@@ -9,6 +9,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: at 1280 by 800, the stage has depth where it was one flat violet plane with a hard horizon. The cabinet and the controls sit where they did.
 - **Checked**: `check-contrast.cjs slots` and `--width=1280 slots gemhd gem3d` are clean (19 text elements each, none under the threshold); `check-sharpness.cjs --dpr=2 slots` is clean; `audit.cjs --ids slots` is clean; the Gem Rush and 3D routes at 390 px read by eye.
 - **Not checked**: the tablet copies at 768 and 1024 px by eye; the desktop weight budget.
+## UI lane: the game titles at 320 pixels fit in two even lines
+
+- On phones 360 pixels wide and narrower, a game's title is 22px (was 26px). Four titles (Dice Thirteen Boost, Over Fourteen Boost, Small Doubles Boost, Lucky Doubles Boost) left the word "Boost" alone on their second line; at 22px each fits in two even lines. The layout audit is clean at 320 and 390 pixels on the four routes.
+
+## UI lane: the Crown Wild Triple Boost odds pill no longer starts a line with a dot
+
+- On phones, the "Three cherries · 17.94:1" pill wrapped so its line began with a stray middle dot. The dot now stays with "Three cherries" (a no-break space before it), on the base and the boost.
 
 ## Art lane: the lobby's 3D hero coin reads as gold, and the ruby sparkles
 

@@ -1546,10 +1546,52 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 935 (2026-12-02: the laps continue from `bothhigh`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Full audit, alone (laps 935 is 3 × 311 + 2, so the full run is due).** Run `node tools/ui/audit.cjs all --report <scratchpad>/audit935.txt` in the foreground with a `timeout` of about 590 seconds. Any finding is fixed in `css/app.css` or recorded here with its reason before the next item.
+2. **Review lap at 390 px from `bothhigh`.** Check, as written: `shots --after bothhigh --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six.
+
+## Laps backlog 934 (2026-12-02: the laps continue from `pickcardboost`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `pickcardboost`.** DONE 2026-12-02 (facepick, facepickboost, fivefaces, fourfaces, threefaces, twofaces): clean, no change; `check` exit 0. The printed cursor is `fivefaces`. Check, as written: `shots --after pickcardboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (aceorking, bothhigh, bothlow, headshigh, headsred, tailseven): clean, no change; `audit centre` exit 0. The printed cursor is `bothhigh`. Check: the same bar at desktop width, with `audit centre` on the six.
+3. **No full audit in this block.** Laps 934 is 1 mod 3. The next full run is laps 935 (935 = 3 × 311 + 2).
+
+## Laps backlog 933 (2026-12-02: the laps continue from `flushthree`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `flushthree`.** DONE 2026-12-02 (dicethirteen, dicethirteenboost, flushthreeboost, loneoneboost, nosix, smalldoubles): clean, no change; `check` exit 0. The printed cursor is `dicethirteenboost`. Check, as written: `shots --after flushthree --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (bothblack, bothblackboost, pickcard, pickcardboost, pickcoin, pickcoinboost): clean, no change; `audit centre` exit 0. The printed cursor is `pickcardboost`. Check: the same bar at desktop width, with `audit centre` on the six.
+3. **No full audit in this block.** Laps 933 is 0 mod 3 (933 = 3 × 311). The next full run is laps 935 (935 = 3 × 311 + 2).
+
+## Laps backlog 932 (2026-12-02: the laps continue from `odddie`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Full audit, alone (laps 932 is 3 × 310 + 2, so the full run is due).** DONE 2026-12-02: `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, in the foreground in about eight minutes. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit932.txt` with a `timeout` of about 590 seconds. Any finding is fixed in `css/app.css` or recorded here with its reason before the next item.
+2. **Review lap at 390 px from `odddie`.** DONE 2026-12-02 (anypair, bothbig, eitherbig, justonebig, loneone, mixedcoins): clean, no change; `check` exit 0. The printed cursor is `anypair`. Check, as written: `shots --after odddie --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (allsame, doubleace, doubleaceboost, flushthree, quadheads, quadheadsboost): clean, no change; `audit centre` exit 0. The printed cursor is `flushthree`. Check: the same bar at desktop width, with `audit centre` on the six.
+
+## Laps backlog 931 (2026-12-02: the laps continue from `topcard`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `topcard`.** DONE 2026-12-02 (luckyseven, luckysevenboost, oddtotal, pairparity, pairparityboost, twinorsuit): clean, no change; `check` exit 0. The printed cursor is `twinorsuit`. Check, as written: `shots --after topcard --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (bigdie, doubleheads, majoritycoins, odddie, tripleheads, twinorsuitboost): clean, no change; `audit centre` exit 0. The printed cursor is `odddie`. Check: the same bar at desktop width, with `audit centre` on the six.
+3. **No full audit in this block.** Laps 931 is 1 mod 3. The next full run is laps 932 (932 = 3 × 310 + 2).
+
+## Laps backlog 930 (2026-12-02: the laps continue from `aces5boost`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `aces5boost`.** DONE 2026-12-02 (hightotal, oddthree, oddthreeboost, samesuit, thirteen, thirteenboost): clean, no change; `check` exit 0. The printed cursor is `samesuit`. Check, as written: `shots --after aces5boost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. A line that starts with a middle dot is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (lowdice, lowdiceboost, over14, over14boost, samesuitboost, topcard): clean, no change; `audit centre` exit 0. The printed cursor is `topcard`. Check: the same bar at desktop width, with `audit centre` on the six.
+3. **No full audit in this block.** Laps 930 is 0 mod 3 (930 = 3 × 310). The last full run was laps 929; the next is laps 932 (932 = 3 × 310 + 2).
+
+## Laps backlog 929 (2026-12-02: the laps continue from `twinboost`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Full audit, alone (laps 929 is 3 × 309 + 2, so the full run is due).** DONE 2026-12-02: `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, run in the foreground in about eight minutes. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit929.txt` in the background, with the `.git/lane-waiting` wait from "Never sit waiting on a test". Read the report once it ends; any finding is fixed in `css/app.css` or recorded in this file with its reason before the next item.
+2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
+3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
+
 ## Laps backlog 928 (2026-12-01: the laps continue from `doubles`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `doubles`.** Check: the six first screens from `shots --after doubles --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`89f7624f`, set by laps 927 item 2).
+1. **Review lap at 390 px from `doubles`.** DONE 2026-12-02 (acehunt, suithunt, wildtriple, wildtripleboost, bellbonus, bellbonusboost): one fix, Crown Wild Triple Boost's "Three cherries · 17.94:1" pill had its middle dot start the second line; see the log. `check` on the six exits 0. The printed cursor is `bellbonusboost`. Check: the six first screens from `shots --after doubles --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (stardouble, stardoubleboost, rising, risingboost, twin, twinboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `twinboost`. Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`89f7624f`, set by laps 927 item 2).
 3. **No full audit in this block.** Laps 928 is 1 mod 3 (928 = 3 × 309 + 1), so the full `audit all` is not due. The next full run is in laps 929 (929 = 3 × 309 + 2), where it is item 3 again.
 
 ## Laps backlog 927 (2026-12-01: the laps continue from `overunderboost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
@@ -7466,6 +7508,15 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 934 done (390 px `pickcardboost` to `fivefaces`, 1280 px `fivefaces` to `bothhigh`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 935 written (full audit is item 1).
+- 2026-12-02: Laps 933 items 1 and 2 done (390 px `flushthree` to `dicethirteenboost`, 1280 px `dicethirteenboost` to `pickcardboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 934 written.
+- 2026-12-02: Laps 932 done: full `audit all` clean (exit 0); 390 px `odddie` to `anypair` and 1280 px `anypair` to `flushthree`: twelve screens read, clean. Laps 933 written.
+- 2026-12-02: Laps 931 items 1 and 2 done (390 px `topcard` to `twinorsuit`, 1280 px `twinorsuit` to `odddie`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 932 written (full audit is item 1).
+- 2026-12-02: Laps 930 items 1 and 2 done (390 px `aces5boost` to `samesuit`, 1280 px `samesuit` to `topcard`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 931 written.
+- 2026-12-02: Laps 929 items 2 and 3 done (390 px `twinboost` to `alldiffboost`, 1280 px `alldiffboost` to `aces5boost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 930 written.
+- 2026-12-02: Laps 929 item 1 done: full `audit all` clean (exit 0). Next: laps 929 items 2 and 3 (390 px from `twinboost`, then 1280 px).
+- 2026-12-02: Laps 928 item 2 done (1280 px, `stardouble` to `twinboost`): six screens read, clean; `audit centre` exit 0. Laps 929 written (its full `audit all` is item 1; not run yet).
+- 2026-12-02: Laps 928 item 1 done (390 px, `doubles` to `bellbonusboost`): six screens read; one fix. The Crown Wild Triple Boost pill "Three cherries · 17.94:1" wrapped with its middle dot at the start of the second line. The pill labels are built in the shared `mountWildTriple` (`js/games/wildtriple.js`, a games-lane file: a no-break space before each middle dot, a five-line change, logged in `cross-lane.md`). Now "Three cherries ·" / "17.94:1". `check` on the six exits 0. Not checked: the other `· N:1` pills in other games at 390 px; a wrap of that kind may still exist there.
 - 2026-12-01: Laps backlog 927 item 2 done: 1280 px lap from `coinstreak` (six screens, `coinstreakboost` to `doubles`) read; `audit centre` clean, exit 0; `audit gap` ran because `js/hero3d.js` changed (`dee35365`): `GAP: clean (280 screens at 1280 px; 251 with a line under a stage, 29 with no line)`, `DONE exit=0`; no change. Sweep baseline now `89f7624f`. Cursor: `doubles`.
 - 2026-12-01: Laps backlog 927 item 1 done: 390 px lap from `overunderboost` (six first screens, `lucky5boost` to `coinstreak`) read; `check --ids` clean, exit 0; no change. Cursor: `coinstreak`.
 - 2026-12-01: Laps backlog 926 item 3 done: full `audit all` (`all1326`) exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. Next full run: laps 929.
@@ -9877,3 +9928,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-11-22: audit tool and ship tool added. First full audit: 142 screens, 15 findings (14 Paytable button rows 8px past the
   dialog edge at 390px; Star Pair tiles 20px past the edge at 320px). Fixed in `css/app.css`; audit clean.
 - 2026-11-22: earlier sweeps of 91, 99, 122, 130, 135 and 140 screens at 320px and 390px were clean after the fixes above.
+- 2026-12-02: Item UI-T320 done (Vision item, check: `text-widows.cjs` at 320 px lists no game-screen title, `title-sizes.cjs` at 320/390/1280 px has two sizes or fewer). `css/app.css`: game titles are 22px at 360 px and under (was 26px), the four "Boost" widows fixed. `tools/ui/title-sizes.cjs` now measures 320 px too. Audit clean on the four routes at 320 and 390 px. Rejected: a wider title column (the header's back link takes the room). Remaining 320 px widows are lobby tile titles, the recorded limit (section 104).
