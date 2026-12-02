@@ -10473,3 +10473,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V18-3 done, no change: M on the lobby flips the sound toggle's `aria-pressed` (true, false, true).
 - 2026-12-02: UI-V18-4 done, no change: exactly one searchbox is named "Search games" at 390 px.
 - 2026-12-02: UI-V18-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V18-5 done: the full default layout audit after UI-V18: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V18 closed. Next: write section UI-V19 from the lane goal, each item with its check, and start the first.
