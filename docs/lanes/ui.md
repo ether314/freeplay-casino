@@ -7629,7 +7629,27 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: Y3 done: `audit.cjs --ids keno --widths 390,1280` clean (the 13px pills in the Keno screen; the dialog read is not separate).
 - 2026-12-02: Y4 done: `return-text.cjs` exit 0.
 - 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
-- 2026-12-02: queue, next items (the first is Y6):
+- 2026-12-02: A1 done: the Gem Rush Paytable (`gem3d`) at 390 by 844, scrolled to the end: the rows and the note read; the sticky Close bar is the design, as on Slots.
+- 2026-12-02: queue, next five (each with its check; the first is B1):
+  B1. The Vault Rush Paytable (`vaultrush`) at 390 by 844, scrolled to the end, read by eye. Check: read; `audit.cjs --ids vaultrush --widths 390` clean.
+  B2. The lobby tile titles at 1024 px read by eye (the two-column band the title and PLAY line share). Check: read; `text-widows.cjs --widths 1024` stays at 0 for the lobby.
+  B3. The 'Daily tokens collected' card's italic line at 320 px (two lines, one word on the second): check `text-widows.cjs --widths 320`, the lobby line count recorded. Check: no new lobby widow in that card.
+  B4. `dice-scale` at 1280: the 13px scale numbers (AA5) read once at desktop width. Check: read; `audit.cjs --ids dice,diceboost --widths 1280` clean.
+  B5. The `bac-zone-odds` at 1280 (AA5, 13px): read once on the baccarat route. Check: read; `audit.cjs` on the baccarat route at 1280 clean.
+- 2026-12-02: Z10 done: the routes with a Paytable are the ones whose source creates it (`js/games/slots.js`, `gem3d.js`, `vaultrush.js`). Slots Paytable read at 390 by 844: the note under the table runs beneath the sticky Close bar until the dialog is scrolled; scrolled to the end, the whole note reads. The sticky action bar is the design (its own fade), so no change.
+- 2026-12-02: Z11 done: 'Your numbers' at 390 by 844 read: the same sticky Close bar and scroll; the rows fit.
+- 2026-12-02: Z12 done: `audit.cjs --ids keno,kenoboost --widths 768` clean.
+- 2026-12-02: Z13 done: Whack-a-Gem start card at 390 px read: the stat boxes fit, Start in view.
+- 2026-12-02: Z14 done: `small-text.cjs --below 13 --width 390`: 0 elements on 0 routes.
+- 2026-12-02: the queue is now empty. The next pass writes five items from the lane goal before starting one.
+- 2026-12-02: Y6 and Y7 closed, premise did not hold: the Six Symbols Boost and Keno screens have no Paytable control (a headless check lists only 'Your numbers' on both). Their odds are shown inline, and the audit covers them at 390 and 1280 px (clean). The Paytable dialogs are covered by `focus-return.cjs` and `dialog-widows.cjs` on the routes that have one.
+- 2026-12-02: queue, next five (each with its check; the first is Z10):
+  Z10. Routes that carry a Paytable control: list them with a headless check (`button, a` text matching Paytable), then read one Paytable at 390 px by eye. Check: the list is recorded; one dialog read; `audit.cjs --ids <that route> --widths 390` clean.
+  Z11. The 'Your numbers' dialog at 390 px read by eye after the label change (it uses the same `.label`). Check: read; `focus-return.cjs` exit 0.
+  Z12. The Keno pay pills at 768 px (the lone-pill check holds, per U-items); read by eye once. Check: `audit.cjs --ids keno,kenoboost --widths 768` clean; read.
+  Z13. The arcade start card `whack` at 390 px read by eye (Y1 read only `stack`). Check: read; `arcade-hud.cjs --widths 390` exit 0.
+  Z14. `small-text.cjs --below 13 --width 390` once more after the phone changes: count recorded (0 at last measure). Check: count recorded; not above 0.
+- 2026-12-02: queue, next items 
   Y6. The Six Symbols Boost Paytable dialog at 1280 px read by eye (carried from Y2). Check: read; `audit.cjs --ids sixsymbolsboost --widths 1280` clean.
   Y7. The Keno Paytable dialog at 390 px read by eye for a lone pill on the last row. Check: read; `audit.cjs --ids keno --widths 390` clean.
 - 2026-12-02: X1 done: the lobby hero at 480 px read: the coin and ruby sit above the title; audit clean.
