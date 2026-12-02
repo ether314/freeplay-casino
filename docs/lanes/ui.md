@@ -10722,3 +10722,18 @@ Next: UI-V31-1.
 - 2026-12-02: UI-V31-2 and 4 PASS: `audit.cjs --ids lobby --widths 768,900,1024` clean (exit 0), covering the 900 px edge and the 1024 px tap targets.
 - 2026-12-02: UI-V31-3 PASS: lobby keyboard audit clean (exit 0, DONE): tab order still reaches every control.
 - 2026-12-02: UI-V31-5 notes-only ship. Section UI-V31 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V32 from the Vision list.
+
+## Section UI-V32: the uneven row gap in the two-column progress card (from UI-V30 at 1280 px)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Measure the vertical gap above each line of the progress card at 1280 px (the line's top minus the previous line's bottom, per column), with computed margins. Check: a written measurement naming the line that carries the extra space.
+2. Fix that one element's margin or line box in css/app.css under `.lobby > .pg-card`. Check: the gaps match within 4 px in both columns.
+3. `audit.cjs --ids lobby --widths 1280` after item 2. Check: exit 0.
+4. Ship with `ship.cjs --smoke dice,slots,lobby`. Check: exit 0.
+
+Next: UI-V32-1.
+- 2026-12-02: UI-V32-1 measured (line boxes at 1280): the extra space was an empty `.pg-latest` line, a grid item with 10 px of margin in the left column, above "Next:". Decision: hide it in the desktop block when empty.
+- 2026-12-02: UI-V32-2 done: `.lobby > .pg-card > .pg-latest:empty { display: none }`, and `.pg-pick` spans both columns so the two buttons share one row (without that, the grid split them across rows, out of tab order). Rows now step evenly (about 29 to 30 px); the shot reads cleanly.
+- 2026-12-02: UI-V32-3 PASS: `audit.cjs --ids lobby --widths 900,1024,1280` clean (exit 0).
+- 2026-12-02: UI-V32-4 ship with the smoke test on dice, slots and lobby (see the ship line). Section UI-V32 closed. Weekly figure: not visible; five-hour figure: not visible.
