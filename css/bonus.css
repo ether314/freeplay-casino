@@ -17,6 +17,8 @@
 .wheel-table th, .wheel-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .wheel-table th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .wheel-table td:last-child, .wheel-table th:last-child { text-align: right; }
+/* K3 (UI lane): on a desktop screen 921 px high and taller the wheel's table headers are not zoomed, so the 11 px header draws at 11 px; 13 px reads at the floor */
+@media (min-width: 901px) and (min-height: 921px) { .wheel-table th { font-size: 13px; } }
 /* the 256 px reflow check (UI-V7): the three columns' padding and header tracking tightened below 290 px so the table fits its column */
 @media (max-width: 289px) { .wheel-table th, .wheel-table td { padding: 6px 4px; } .wheel-table th { letter-spacing: 0.04em; } }
 

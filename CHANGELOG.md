@@ -183,6 +183,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - At 720 px high, the Crash screens' labels and hint, the Coin Pusher's header and hint and PUSHED OFF label, and the Lucky Wheel's chips, bet buttons, back link and status line are a little larger, so every text element on the desktop screens reads at 13 px or more on screen at 1280 by 720. The Bet, Drop and Spin buttons stay in view.
 
+## UI lane: the Lucky Wheel's table headers on tall desktops
+
+- On desktop screens 921 px high and taller, the Lucky Wheel's table headers are a little larger (13 px, up from 11 px), so every text element on the desktop screens reads at 13 px or more at 1280 by 1024 and 1080.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
