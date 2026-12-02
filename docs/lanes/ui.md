@@ -10461,3 +10461,18 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V17-4 done, no change: hovering the first lobby tile leaves the second tile's box at 479, 327, 321 by 287 px.
 - 2026-12-02: UI-V17-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V17-5 done: the full default layout audit after UI-V17: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V17 closed. Next: write section UI-V18 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V18: the game screens' first controls (2026-12-02; take them in order)
+1. **Space starts the main action on Dice**: with no control focused, Space on the Dice screen plays a round (the session chip changes). Check: headless, one Space, the `.net` text changes.
+2. **Lobby tile ENTER label is not the only cue at 1280**: the tile's name and the badge are visible when the tile is focused without hover. Check: headless, focus the first tile and read the title and badge boxes inside the tile.
+3. **The sound toggle's keyboard shortcut M**: pressing M toggles sound on the lobby, and the toggle's `aria-pressed` changes. Check: headless, one M, `aria-pressed` flips.
+4. **The lobby's search has a label for screen readers**: the field's accessible name is "Search games". Check: headless, `getByRole('searchbox', { name })` finds it.
+5. **Full default layout audit after UI-V18**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V18 written; UI-V18-1 started.
+- 2026-12-02: UI-V18-1 done, no change: with nothing focused, Space on Dice plays a round (chip ₿0.00 to −₿5.00).
+- 2026-12-02: UI-V18-2 done, no change: a focused lobby tile has its title, blurb, ENTER label and badge inside its box at 1280 px.
+- 2026-12-02: UI-V18-3 done, no change: M on the lobby flips the sound toggle's `aria-pressed` (true, false, true).
+- 2026-12-02: UI-V18-4 done, no change: exactly one searchbox is named "Search games" at 390 px.
+- 2026-12-02: UI-V18-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V18-5 done: the full default layout audit after UI-V18: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V18 closed. Next: write section UI-V19 from the lane goal, each item with its check, and start the first.
