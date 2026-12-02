@@ -1,7 +1,7 @@
 // Counts the visible text on every game screen at 390 px that is set below 11 px: the elements whose own text
 // is visible, and that are not aria-hidden or visually hidden. It prints the total, the routes with the most,
 // and the shared classes that account for them, so a fix can go to one rule in css/app.css.
-// Usage: node tools/ui/small-text.cjs [--below 11] [--width 390]
+// Usage: node tools/ui/small-text.cjs [--below 11] [--width 390] [--list]  (--list prints every element: route, class, parent class, size, text)
 // A measurement: it exits 0, and the count is written in the lane notes before and after any change.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -45,7 +45,10 @@ const SMALL = `((below) => {
     const size = parseFloat(getComputedStyle(e).fontSize) * (isSvg ? scale : zoom);
     // a text set to font-size 0 is drawn as nothing (a closed Pick a Box cell hides its '?' this way, so its gift-box picture shows, css/scratch.css): not visible text
     if (size === 0) continue;
-    if (size < below) out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), text: own.slice(0, 30), size });
+    if (size < below) {
+      const owner = (el) => (el && (String(el.getAttribute && el.getAttribute('class') || '').split(' ')[0] || (el.tagName || '').toLowerCase())).slice(0, 30);
+      out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), parent: owner(e.parentElement), text: own.slice(0, 30), size });
+    }
   }
   return out;
 })(${BELOW})`;
@@ -76,9 +79,12 @@ const SMALL = `((below) => {
   for (const { items } of rows) {
     for (const it of items) {
       total++;
-      const k = `${it.cls} ${it.size.toFixed(1)}px`;
+      const k = `${it.cls} in ${it.parent} ${it.size.toFixed(1)}px`;
       byClass.set(k, (byClass.get(k) || 0) + 1);
     }
+  }
+  if (process.argv.includes('--list')) {
+    for (const r of rows) for (const it of r.items) console.log(`LIST ${r.id.padEnd(20)} ${it.cls.padEnd(14)} in ${it.parent.padEnd(18)} ${it.size.toFixed(1).padStart(5)}px ${JSON.stringify(it.text)}`);
   }
   const worst = rows.filter((r) => r.items.length).sort((a, b2) => b2.items.length - a.items.length).slice(0, 8);
   console.log(`text elements under ${BELOW}px at ${WIDTH} px: ${total} across ${rows.filter((r) => r.items.length).length} of ${ids.length} routes`);

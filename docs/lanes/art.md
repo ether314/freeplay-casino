@@ -57,7 +57,7 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ### Vision (round three, 2026-12-02; round two is done or dropped on its premises)
 
-1. A glint on the tile's diamond: a small white star on its top facet in `tile-gem-rush.png` (GIMP, the same method as the pile's sparkles, at points measured on the 576 px picture). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; read at 3x by eye.
+1. DONE 2026-12-02 (changed on the way: the glint sits on the crown's gold tips, not the diamond, since a Screen layer cannot show on the white diamond). A glint on the tile's diamond: a small white star on its top facet in `tile-gem-rush.png` (GIMP, the same method as the pile's sparkles, at points measured on the 576 px picture). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; read at 3x by eye.
 2. A thin gold highlight along the tile frame's top edge (GIMP, a Screen strip on the frame's top 6 px of `tile-gem-rush.png`). Check: the same tile checks; the lobby fingerprint moves on purpose.
 3. The Gem Rush logo (`logo-gem-rush.png`): a warm rim on the letters' top edges (GIMP, the same mask method as the crystals' rim, using the letters' own alpha). Check: `check-sharpness.cjs --dpr=2 slots` clean; the logo read at 390 px by eye.
 
@@ -81,7 +81,9 @@ Each has its check; take the first one with no block.
 4. DONE 2026-12-02: a soft sheen on the TOTAL BET coin stack's top coin: `tools/assets/gimp/stack-sheen.sh` (GIMP: a white ellipse at the upper left, cut to the top face and feathered, Screen at 25 percent) on `coin-stack.png`, then `machine-webp.py` and `eu-machine-copies.py` regenerate the copies (`coin-stack.webp`, `-80`, `-40`, `-96`, `-128`). Not done: the one-coin and three-coin tier copies (`coin-stack-1`, `-3`) have no PNG source in the repo, so they have no sheen; the sheen is subtle at the 30 px icon size (read at 390 px). Checks: `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches. Note: `machine-webp.py` rewrites every machine WebP, and it dropped the stage's contact shadows when run on the whole folder: run it only for the coin stack, as here (the other files were restored from git).
 5. DROPPED 2026-12-02, premise checked: the Gem Rush tile already has a gold shimmer on its ring (`gr-tile-shimmer`, and `gr-tile-shimmer-boost` on Boost, `css/scene.css` lines 577 and 897). The ring light the item asked for is there. Was: The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
 
-Next: round two, item 5 (the desktop stage's top edge), then the round-three items below.
+Next: round three, item 2 (the tile's frame highlight). Round two, item 5 is open (the desktop stage's top edge).
+
+Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
 
 Blocked (Tried 2026-12-02, three times, parked): the gem-coloured wash on the back wall (Vision item 1). An emissive disc per cluster with a radial gradient fade (Mix of Emission and Transparent). Tried: the first version drew thin bars (the plane's scale was on the wrong axis; fixed); the mapping scale 2 so the fade reaches zero at the disc's edge; the fade squared. The left wash now reads as a soft round glow; the right one still shows a straight edge at its top-left in the same setup, and I could not find the cause in the node setup. Unblock: a probe that prints the gradient's value along the right disc's edge, or a different wash method (a texture painted in GIMP and placed as the wall's emission). Not taken again in this form.
 
