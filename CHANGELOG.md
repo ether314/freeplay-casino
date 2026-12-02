@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: no visible text under 13px on phones
+
+- The blackjack hand labels on the 3D felt are 13px on phones (were 12px). With the Keno, dice scale and arcade stat changes, no text on any of the 280 routes at 390 px is under 13px.
+
 ## UI lane: the arcade stat labels are 13px
 
 - The Score, Time and Best labels on the arcade games (Catch, Echo, Memory and the rest) were 12px. They are 13px. The stat boxes still fit their values (`tools/ui/arcade-hud.cjs` clean at 320 and 390 px). Visible text under 13px at 390 px falls from 30 to 4 elements.
