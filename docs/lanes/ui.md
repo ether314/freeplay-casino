@@ -10383,3 +10383,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V13-3 done, no change: the first tile is "Gem Rush" before a Slots filter, under Slots, and after returning to All games.
 - 2026-12-02: UI-V13-4 done (cross-lane, `js/main.js` route(), a line in cross-lane.md): after Back from a game, focus goes to that game's tile in the lobby (it was the lobby heading), so the next Tab goes on through the games. Measured: focus lands on the Dice Roll tile. On a first load and on any other route change, focus is unchanged from before. Whole-lobby smoke in the background (its result below).
 - 2026-12-02: UI-V13-5 done: the full keyboard audit after UI-V13 (including the focus change shipped at ddc9ea67): clean on 281 screens, exit 0, report ends in DONE. Section UI-V13 closed. Next: write section UI-V14 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V14: dismissing and matching (2026-12-02; take them in order)
+1. **Escape clears the lobby search**: with a query typed in the lobby search field, Escape empties the field and shows all 280 tiles. Check: headless, the field's value and the tile count after one Escape.
+2. **The sound panel closes on an outside click**: opened from its button, a click on the lobby hero closes it, and focus returns to the button. Check: headless, the panel's `hidden` state after the click, and the focused element.
+3. **The Paytable closes on Escape**: on slots, the Paytable opens, Escape closes it, and focus returns to its opener (`focus-return.cjs` covers the opener; this item checks the Escape path at 390 px). Check: headless, the dialog is gone after Escape.
+4. **Today's feature matches its tile**: the daily card's "Today's feature" name is the same as a lobby tile name. Check: headless, the feature text appears among the tile titles.
+5. **Full default layout audit after UI-V14**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V14 written; UI-V14-1 started.
+- 2026-12-02: UI-V14-1 done, no change: Escape in the lobby search empties the field and brings back all 280 tiles (68 while "dice" was typed).
+- 2026-12-02: UI-V14-2 done, no change: a click on the hero closes the sound panel. Decision: focus does not go back to the sound button after an outside click (the click moves focus itself); the Escape path returns focus, as section 111 recorded.
+- 2026-12-02: UI-V14-3 done, no change: at 390 px on slots, Escape closes the Paytable and focus returns to its opener.
+- 2026-12-02: UI-V14-4 done, no change: today's feature on the daily card ("Gem Stack") is one of the lobby tile titles.
+- 2026-12-02: UI-V14-5 started: the full default layout audit in the background.
