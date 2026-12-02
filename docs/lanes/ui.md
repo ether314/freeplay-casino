@@ -10808,3 +10808,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,progress` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V37-1.
+- 2026-12-02: UI-V37-1 reviewed (Progress at 1280x800): three notes, none a single-rule fix: the dimmed "Claim 30 XP" is the disabled state (0 of 10 rounds); the two bottom cards differ in height with their content; the chest list is long in one column. No change.
+- 2026-12-02: UI-V37-3 found 3 audit findings at 320 and 390 px: (a) a dollar amount in the achievement and weekly copy (features lane's files; a cross-lane copy change, logged in cross-lane.md); (b) the Arcade sort headers 36 and 42 px wide at 390 px, under 44 px. Fixed: `.pg-page .arcade-sort { min-width: 44px }` in the phone block of app.css.
+- 2026-12-02: UI-V37-4 PASS: dialog-widows exit 0 (294 dialogs, 602 paragraphs, 0 one-word last lines).
+- 2026-12-02: UI-V37-3 re-run after the fixes: `audit.cjs --ids progress,arcade --widths 320,390` clean.
+- 2026-12-02: UI-V37-2 Arcade at 390: covered by the audit above (clean); no change.
+- 2026-12-02: Section UI-V37 items 1 to 4 done; item 5 ships this change with the smoke test. Weekly figure: not visible; five-hour figure: not visible.
