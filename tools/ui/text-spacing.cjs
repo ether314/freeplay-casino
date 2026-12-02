@@ -32,7 +32,12 @@ const FIND = `(() => {
     const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     if (!own) continue;
     const cs = getComputedStyle(e);
-    const clipped = /hidden|clip/.test(cs.overflowY + cs.overflowX) && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2);
+    // Clipped means the element's own text runs outside its box. scrollHeight is not used: an absolutely
+    // positioned decoration (a sheen or glow) can make a box scroll without any text being cut (UI-V27-1).
+    const range = document.createRange();
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) range.selectNode(n);
+    const tr = range.getBoundingClientRect(), br = e.getBoundingClientRect();
+    const clipped = /hidden|clip/.test(cs.overflowY + cs.overflowX) && tr.width > 0 && (tr.top < br.top - 2 || tr.bottom > br.bottom + 2 || tr.left < br.left - 2 || tr.right > br.right + 2);
     const r = e.getBoundingClientRect();
     const past = r.width > 0 && r.right > window.innerWidth + 1;
     if (clipped || past) out.push({ tag: e.tagName.toLowerCase(), cls: String(e.className).split(' ')[0].slice(0, 30), why: clipped ? 'clipped' : 'past the edge', text: [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').slice(0, 24) });
