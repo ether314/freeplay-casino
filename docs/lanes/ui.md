@@ -7654,7 +7654,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: E3 done: `return-text.cjs --paytable` exit 0.
 - 2026-12-02: E4 done: the lobby filters at 390 by 844 read after scrolling to them: 'All games · 280' spans the width; the four chips sit in a 2 by 2 grid. 'Player-favored · 127' wraps to two lines while the others stay on one. Decision: keep it. The two-line wrap is the phone rule's `text-wrap: balance` in the two-column grid; one line would need a smaller type size than the 13px floor. Rejected: a smaller font for one chip (inconsistent). Search field reads full width.
 - 2026-12-02: E5 done: the Daily card and progress panel at 1280 by 800 read in U1; no change since.
-- 2026-12-02: queue is empty after E5; the next pass writes five new items before it starts one.
+- 2026-12-02: F1 done: 'Your numbers' at 320 by 568 read: the rows are legible and the dialog scrolls (the Close bar is the design). One minor wrap seen: 'This session' reads '₿0.00 · 0 rounds' then '· 1s' alone on its own line. Not clipped; recorded as a candidate for a later pass (F2).
+- 2026-12-02: queue, next items (each with its check; F2 is next):
+  F2. The 'This session' value's lone '· 1s' fragment at 320 px: keep the three parts together by wrapping at the separators (for example a no-break space before each middle dot in the value's copy, as Crown Wild Triple used). Check: the value's last line holds more than one part at 320 px; `focus-return.cjs` exit 0; `dialog-widows.cjs` exit 0.
+  F3. The top bar at 320 px read by eye (the balance pill and the three icons on one row). Check: read; `audit.cjs --ids lobby --widths 320` clean.
+  F4. The game header's return line ('102% return') at 1024 px read by eye for a wrap. Check: read; `return-text.cjs` exit 0.
+  F5. The Keno Quick pick and Clear buttons at 390 px read by eye. Check: read; `audit.cjs --ids keno --widths 390` clean.
+- 2026-12-02:  the next pass writes five new items before it starts one.
 - 2026-12-02: queue, next items (each with its check; E2 is next):
   E2. Arcade stat boxes at 1024 px (the band the arcade check does not reach): `arcade-hud.cjs --widths 1024`. Check: exit 0; no overflow or null text.
   E3. The Paytable copy at every width: `return-text.cjs --paytable` exit 0 after the label change. Check: exit 0.
