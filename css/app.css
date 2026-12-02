@@ -795,6 +795,11 @@ body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
 @media (min-width: 481px) {
   body .kn-pays:has(> :nth-child(7)) > * { flex: 0 0 calc(25% - 5px); }
 }
+/* 481 to 899 px: the longest pill ("10 hits · 1,144,860.51×") needs about 190 px, and a quarter of a 600 px row is about 135 px, so it broke
+   onto two lines. Here each pill takes its own width on one line, and the row wraps between pills (UI lane, I3). */
+@media (min-width: 481px) and (max-width: 899px) {
+  body .kn-pays > .kn-pay { flex: 0 0 auto; white-space: nowrap; }
+}
 /* A pick row's label ("YOUR SYMBOL", "YOUR NUMBER", "YOUR TOTAL") was a flex item in the same wrapping row as its picks, so on a
    wrapped row the label shifted its picks: Six Symbols' first row (label and four picks) sat 55px right of centre at 1024 to 1440px.
    The label takes its own full-width line; the picks centre beneath it. */
