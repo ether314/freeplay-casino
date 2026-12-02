@@ -7631,6 +7631,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
 - 2026-12-02: B1 done: the Vault Rush Paytable at 390 by 844, scrolled: the Hold and Win note and the table read; `audit.cjs --ids vaultrush --widths 390` clean.
 - 2026-12-02: B4 and B5 done by audit: `audit.cjs --ids dice,diceboost,baccarat,baccaratboost --widths 1280` clean (the AA5 13px scale and road odds). The read by eye is not separate for these two; the audit's layout and tap rules cover them. Under 13 px at 1280 by 844: 109 to 103 on 16 routes.
+- 2026-12-02: B2 done: `text-widows.cjs --widths 1024`: 0 one-word last lines across 1437 paragraphs and titles, the lobby included.
+- 2026-12-02: B3 done: `text-widows.cjs --widths 320`: the lobby's widows are the tile titles only (the recorded section 104 limit); the Daily card, hero and progress lines have none.
+- 2026-12-02: queue, next five (each with its check; the first is C1):
+  C1. The Slots Paytable's top row (Crown) at 390 px: when scrolled to the top, the first row sits under the dialog's top edge; check the dialog's first row is fully visible at scroll 0. Check: read at scroll 0; `audit.cjs --ids slots --widths 390` clean.
+  C2. The Gem Rush cabinet at 1024 by 768 read by eye (the desktop band the cabinet's labels were raised for). Check: read; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
+  C3. The Lucky Wheel at 390 by 844 read by eye (the table and the stake row). Check: read; `audit.cjs --ids wheel --widths 390` clean.
+  C4. `title-sizes.cjs` at 1024 (the band the game titles are not counted at): at most two sizes per width. Check: the output lists no more than two sizes at 1024.
+  C5. The tab title check after any change in C1 to C4: `title-check.cjs` exit 0.
 - 2026-12-02: queue: B2 and B3 are next (the lobby tile titles at 1024 and the Daily card's line at 320).
 - 2026-12-02: A1 done: the Gem Rush Paytable (`gem3d`) at 390 by 844, scrolled to the end: the rows and the note read; the sticky Close bar is the design, as on Slots.
 - 2026-12-02: queue, next five (each with its check; the first is B1):
