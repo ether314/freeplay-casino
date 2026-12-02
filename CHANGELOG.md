@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the TOTAL BET coin stack has a soft sheen on its top coin
+
+- **The change**: a soft white sheen across the top coin of the Gem Rush TOTAL BET stack, made in GIMP (`tools/assets/gimp/stack-sheen.sh`), so the coins read as polished metal rather than a flat disc. The stack's copies are regenerated from the same source.
+- **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
+- **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
+- **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+
 ## UI lane: the arcade stat labels are 13px
 
 - The Score, Time and Best labels on the arcade games (Catch, Echo, Memory and the rest) were 12px. They are 13px. The stat boxes still fit their values (`tools/ui/arcade-hud.cjs` clean at 320 and 390 px). Visible text under 13px at 390 px falls from 30 to 4 elements.
