@@ -10504,3 +10504,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V19-4 done, no change: at 1280 px Escape closes the sound options and focus is on their button.
 - 2026-12-02: UI-V19-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V19-5 done: the full default layout audit after UI-V19: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V19 closed. Next: write section UI-V20 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V20: the lobby's results and the dialogs' focus (2026-12-02; take them in order)
+1. **Lobby search results at 320 by 568, read by eye**: a screenshot with "dice" typed. Check: a recorded reading; no change without a decision.
+2. **The game header's Lobby link shows a focus ring at 390 px**: on slots, a Tab to `.game-head a.back` shows an outline of at least 2 px. Check: headless, the computed outline width.
+3. **Tab stays inside the Paytable dialog**: on slots at 390 px, with the Paytable open, pressing Tab 12 times never focuses an element outside the dialog. Check: headless, each focused element's `closest('dialog, [role="dialog"]')` is the dialog.
+4. **The lobby's category chips stay on one row at 1024 px**: all five `.filter` boxes share a top edge. Check: headless at 1024 px.
+5. **Full default layout audit after UI-V20**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V20 written; UI-V20-1 started.
+- 2026-12-02: UI-V20-1 read at 320 by 568 with "dice" typed (`search-320.png`, scratchpad): the category grid is two columns, "Player-favored" breaks at its hyphen, the search field shows the typed word and its clear button. No change.
+- 2026-12-02: UI-V20-2 done, no change: at 390 px the game header's Lobby link shows a solid 3 px outline when focused.
+- 2026-12-02: UI-V20-3 done, no change: with the Paytable open at 390 px, 12 Tab presses never leave the dialog (its only focusable control is Close).
+- 2026-12-02: UI-V20-4 done, no change: at 1024 px the five category chips share one top edge (852 px).
+- 2026-12-02: UI-V20-5 started: the full default layout audit in the background.
