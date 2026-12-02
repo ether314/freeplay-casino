@@ -10619,3 +10619,18 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby`. Check: exit 0.
 
 Next: UI-V25-1.
+- 2026-12-02: UI-V25-1 reviewed (lobby at 390x844, 2x, `$S/v25/lobby-390-before.png`): hero, daily card and progress card fit; no sideways scroll; no clipped text. The gem ornament over the hero's top-right frame is the designed `.hero-gems` float (app.css lines 155 to 160), not a defect. No issue that one CSS rule fixes, so no change.
+- 2026-12-02: UI-V25-2 and 3 closed, no change needed (no issue to fix). UI-V25-4: name-check exit 0, title-check exit 0.
+- 2026-12-02: Section UI-V25 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write section UI-V26 from the Vision list before starting its first item.
+
+## Section UI-V26: keyboard and focus on the lobby and the game screens
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Run `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/v26-kb.txt`. Check: exit 0; any control Tab never reaches or any focused control with no outline is fixed in css/app.css and re-checked.
+2. Run `node tools/ui/sticky-focus.cjs`. Check: exit 0 (no control under the top bar when focused).
+3. Run `node tools/ui/session-sign.cjs`. Check: mismatches 0.
+4. Run `node tools/ui/focus-return.cjs` after items 1 to 3. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if css/app.css changed, otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V26-1.
