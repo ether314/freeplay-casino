@@ -7623,6 +7623,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   X3. The top bar's 'Your numbers' button at 600 and 768 px wraps to its own row (seen in W1 and W3). Measure the bar's height there against the 36px tap-target rule. Check: `audit.cjs --ids lobby --widths 600,768` clean; the row height is recorded; if it is a defect, fix it in `css/app.css` (the top bar rules).
   X4. The progress panel's bar (empty at level 1) at 390 px: its track is visible against the panel. Check: contrast audit at 390 for the lobby (`audit.cjs contrast --ids lobby --widths 390`) clean.
   X5. Lobby read at 1440 by 900 after all the hero changes: `shots --ids lobby --widths 1440`, read by eye. Check: read; `audit.cjs --ids lobby --widths 1440` clean.
+- 2026-12-02: Y1 done: the Stack Tower start card at 390 px read: the three stat boxes fit, Start in view; `arcade-hud --widths 390` exit 0.
+- 2026-12-02: Y2 partly done: `audit.cjs --ids sixsymbolsboost --widths 1280` clean. The Paytable dialog itself is NOT yet read by eye; that read is carried as Y6 below, so Y2 is not closed.
+- 2026-12-02: Y3 done: `audit.cjs --ids keno --widths 390,1280` clean (the 13px pills in the Keno screen; the dialog read is not separate).
+- 2026-12-02: Y4 done: `return-text.cjs` exit 0.
+- 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
+- 2026-12-02: queue, next items (the first is Y6):
+  Y6. The Six Symbols Boost Paytable dialog at 1280 px read by eye (carried from Y2). Check: read; `audit.cjs --ids sixsymbolsboost --widths 1280` clean.
+  Y7. The Keno Paytable dialog at 390 px read by eye for a lone pill on the last row. Check: read; `audit.cjs --ids keno --widths 390` clean.
 - 2026-12-02: X1 done: the lobby hero at 480 px read: the coin and ruby sit above the title; audit clean.
 - 2026-12-02: X2 done: covered by the 320 px read (W2): 'Gem Stack' and its subline fit the Daily card, no clipped word.
 - 2026-12-02: X3 done: `audit.cjs --ids lobby --widths 600,768,1440` clean (the tap-target rule holds). The 'Your numbers' button wraps to its own row at 600 and 768 px and sits on one row at 1440; a recorded layout, not a defect.
