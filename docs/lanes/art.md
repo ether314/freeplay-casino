@@ -59,7 +59,7 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 1. DONE 2026-12-02 (changed on the way: the glint sits on the crown's gold tips, not the diamond, since a Screen layer cannot show on the white diamond). A glint on the tile's diamond: a small white star on its top facet in `tile-gem-rush.png` (GIMP, the same method as the pile's sparkles, at points measured on the 576 px picture). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; read at 3x by eye.
 2. DONE 2026-12-02 (`tools/assets/gimp/tile-frame-glint.sh`: a Screen band on the frame's top bar, rows 14 to 44 of the 576 px picture, cut to the picture's own alpha, at 25 percent; the first band (rows 0 to 12) sat above the frame and cut to an empty selection, which washed the whole tile, and the first opacity (60 percent) turned the bar nearly white). Checks: `tools/playtest/tile-art.cjs` 0 findings; `tile-sharp.cjs` 0 drawn bigger than the file. Was: A thin gold highlight along the tile frame's top edge (GIMP, a Screen strip on the frame's top 6 px of `tile-gem-rush.png`). Check: the same tile checks; the lobby fingerprint moves on purpose.
-3. The Gem Rush logo (`logo-gem-rush.png`): a warm rim on the letters' top edges (GIMP, the same mask method as the crystals' rim, using the letters' own alpha). Check: `check-sharpness.cjs --dpr=2 slots` clean; the logo read at 390 px by eye.
+3. DROPPED 2026-12-02, premise checked: the logo's letters already carry a bevel and a top highlight (read at 480 px); a warm rim would duplicate the bevel. Was: The Gem Rush logo (`logo-gem-rush.png`): a warm rim on the letters' top edges (GIMP, the same mask method as the crystals' rim, using the letters' own alpha). Check: `check-sharpness.cjs --dpr=2 slots` clean; the logo read at 390 px by eye.
 
 ### Vision (round two, 2026-12-02; the queue was empty after items 2 and 3 shipped)
 
@@ -81,7 +81,13 @@ Each has its check; take the first one with no block.
 4. DONE 2026-12-02: a soft sheen on the TOTAL BET coin stack's top coin: `tools/assets/gimp/stack-sheen.sh` (GIMP: a white ellipse at the upper left, cut to the top face and feathered, Screen at 25 percent) on `coin-stack.png`, then `machine-webp.py` and `eu-machine-copies.py` regenerate the copies (`coin-stack.webp`, `-80`, `-40`, `-96`, `-128`). Not done: the one-coin and three-coin tier copies (`coin-stack-1`, `-3`) have no PNG source in the repo, so they have no sheen; the sheen is subtle at the 30 px icon size (read at 390 px). Checks: `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches. Note: `machine-webp.py` rewrites every machine WebP, and it dropped the stage's contact shadows when run on the whole folder: run it only for the coin stack, as here (the other files were restored from git).
 5. DROPPED 2026-12-02, premise checked: the Gem Rush tile already has a gold shimmer on its ring (`gr-tile-shimmer`, and `gr-tile-shimmer-boost` on Boost, `css/scene.css` lines 577 and 897). The ring light the item asked for is there. Was: The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
 
-Next: round three, item 3 (the logo's warm rim). Round two, item 5 is open (the desktop stage's top edge).
+### Vision (round four, 2026-12-02; round three is done or dropped)
+
+1. A soft drop shadow under the logo letters (`logo-gem-rush.png`, 1024 x 256): a dark copy of the letters' own alpha, blurred and dropped 8 px down, placed BELOW the letters (lower the layer), so it sits behind the gold. Check: the logo read at 390 and 1280 px by eye; `check-contrast.cjs slots` clean (the logo is not text, so check the title strip); `fingerprint --check slots` moves on purpose at phone widths.
+2. The plaque's corner gems (`gemrush-plaque.png`): a small glint on each corner gem's top, the sparkle method on the plaque's gem positions measured on the picture. Check: `check-sharpness.cjs --dpr=2 slots` clean; the plaque read at 390 px by eye.
+3. The big-win heap's Boost copies (`coin-pile-boost*.webp`): the same sparkles as the gold heap, so the Boost win matches. Check: `check-sharpness.cjs --dpr=3 slots` clean on the boost route; read by eye.
+
+Next: round four, item 1 (the logo's drop shadow). Round two, item 5 is open (the desktop stage's top edge).
 
 Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
 
