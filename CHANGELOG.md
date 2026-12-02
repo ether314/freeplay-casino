@@ -171,6 +171,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - At 760 px high and less, the Seven Deadly Sins and Pretty Girls screens' BALANCE, WIN, TOTAL BET, Turbo and Auto spins labels are a little larger, so they read at 13 px or more on screen. The SPIN button moves from 670 to 673 px, in view at 720.
 
+## UI lane: the Gem Rush and Slots labels at 720 px high
+
+- At 740 px high and less, the Gem Rush and Slots screens' HUD labels, Turbo and Auto spins labels and win line are a little larger, so they read at 13 px or more on screen. The Slots SPIN moves from 653 to 680 px and the Seven Deadly Sins' Wrath SPIN from 673 to 697 px, both in view at 720.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
