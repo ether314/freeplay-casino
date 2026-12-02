@@ -76,9 +76,9 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
-## UI lane: the sin stages' Turbo and Auto spins text is larger on short desktop screens
+## UI lane: the sin machines' Turbo and Auto spins text is larger on short desktop screens
 
-- On desktop screens 761 to 920 pixels tall, the Turbo and Auto spins text on the Envy, Greed, Lust, Pride, Gluttony, Sloth and Wrath stages is larger (about 12px on screen, up from 11.2px). Layout checked at 1280 by 800: nothing clips, and the sin audit is clean at 1280 px.
+- On desktop screens 761 to 920 pixels tall, the sin machines' Turbo and Auto spins text is larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
 
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
