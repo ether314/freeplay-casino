@@ -10681,3 +10681,15 @@ Next: UI-V28-1.
 - 2026-12-02: UI-V28-2 closed, no change needed (count 0).
 - 2026-12-02: UI-V28-3 PASS: audit at 768 and 1024 px on lobby, dice and slots: clean, exit 0.
 - 2026-12-02: UI-V28-4 not needed. UI-V28-5: notes-only ship. Section UI-V28 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V29 from the Vision list.
+
+## Section UI-V29: the first screen a new player sees (Vision, from the lobby review)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Take the lobby at 1280 by 800 (desktop) and read it by eye, with the hero, the daily card and the first tile row. Check: a written list of up to three visible issues (a screenshot in the scratchpad); no change without a written decision.
+2. Compare the hero's first line and the daily card's first line at 320, 390 and 1280 px for a widow or an awkward break. Check: a measurement recorded; any break fixed by one rule in css/app.css with `text-widows.cjs` count not rising.
+3. Check the lobby's empty-search state again after UI-V8-2 (type a string with no match, read the message and the Clear search button at 390 px). Check: exit 0 of `audit.cjs --ids lobby --widths 390`.
+4. Check the sound button and the "..." menu at 320 px tap-target size with `audit.cjs --ids lobby --widths 320`. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V29-1.
