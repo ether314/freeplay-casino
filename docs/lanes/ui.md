@@ -10738,3 +10738,15 @@ Next: UI-V32-1.
 - 2026-12-02: UI-V32-2 done: `.lobby > .pg-card > .pg-latest:empty { display: none }`, and `.pg-pick` spans both columns so the two buttons share one row (without that, the grid split them across rows, out of tab order). Rows now step evenly (about 29 to 30 px); the shot reads cleanly.
 - 2026-12-02: UI-V32-3 PASS: `audit.cjs --ids lobby --widths 900,1024,1280` clean (exit 0).
 - 2026-12-02: UI-V32-4 ship with the smoke test on dice, slots and lobby (see the ship line). Section UI-V32 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V33: the daily card and the hero at desktop widths (Vision, from the UI-V29 and UI-V31 reviews)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Read the daily card's title "Daily tokens / collected" at 1280 and 960 px: a two-line break of a three-word title. Check: a measurement of the two lines' widths; a fix only if one line is under half the other (then `text-wrap: balance` on that title, one rule, checked with `text-widows.cjs` at 1280 not rising).
+2. Read the hero's gem ornament against the frame at 1280 px (the float in app.css lines 155 to 160). Check: a written reading; no change unless the ornament crosses the gold text.
+3. `audit.cjs --ids lobby --widths 960,1280` after any change. Check: exit 0.
+4. Keyboard audit on the lobby after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V33-1.
