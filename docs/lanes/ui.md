@@ -10413,3 +10413,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V15-4 done, no change: Escape closes the sound panel and leaves focus on its button.
 - 2026-12-02: UI-V15-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V15-5 done: the full default layout audit after UI-V15 (including the tap-target change at 15775c92): clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V15 closed. Next: write section UI-V16 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V16: the desktop pages and the first keyboard steps (2026-12-02; take them in order)
+1. **Arcade at 1280 by 800, read by eye**: a screenshot of `#/arcade`. Check: a recorded reading; no change without a decision.
+2. **Progress links show focus at 1280**: on `#/progress`, a Tab to a game link in the table shows an outline of at least 2 px. Check: headless, the focused link's computed outline width.
+3. **Escape closes "Your numbers" and returns focus to its button**: from the lobby, the Your numbers button opens the dialog, Escape closes it, and focus is on the button. Check: headless, the focused element after Escape.
+4. **The skip link takes the first Tab and goes to the games**: at 390 px, the first Tab focuses the skip link, Enter moves focus to the first game tile. Check: headless, the focused element after each key.
+5. **Full default layout audit after UI-V16**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V16 written; UI-V16-1 started.
+- 2026-12-02: UI-V16-1 done (`css/app.css`, the Arcade's action buttons): read at 1280 by 800 (`arcade-1280.png`, scratchpad). The two buttons "Clear recent scores" and "Default order" sat flush with no gap. Now an 8 px gap (`.pg-page .arcade-clear { margin-right: 8px }`). The rest of the page reads cleanly. Phone heights unchanged (progress 8011, arcade 2250 px); the small-control count stays 0.
