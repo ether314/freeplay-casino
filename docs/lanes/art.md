@@ -55,6 +55,16 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 - five-hour figure: not visible
 - Shipped this run: the desktop stage depth (`35dfd427` with the vignette; the round above), the lobby-tile item dropped (`20d11f31`), the wall wash parked (`ba2af250`), the TOTAL BET coin stack sheen (`a03119ab`).
 
+### Vision (round two, 2026-12-02; the queue was empty after items 2 and 3 shipped)
+
+Each has its check. Take the first with no block.
+
+1. The reel window's glass (`reel-glass.webp`): a faint diagonal reflection of the lamp bar on the glass, a GIMP Screen layer on `reel-glass.png`. Check: `check-sharpness.cjs --dpr=2 slots` clean; `check-contrast.cjs slots` clean; read the reels at 1280 px by eye; `fingerprint --check` on `slots` (the phone) moves only on purpose.
+2. The spin button's pill (`spin-gem.webp`): a warm inner glow at the bottom of the pill, a GIMP pass on `spin-gem.png`. Check: the SPIN label contrast (`check-contrast.cjs slots`); read at 390 px by eye.
+3. The big-win card's coin pile (`coin-pile.webp`): a sparkle layer (a few small white stars, a GIMP pass). Check: `check-sharpness.cjs` clean on the win route; read at 390 px and 1280 px by eye. Decide: stars sit on the pile's top face only.
+4. The lobby's Gem Rush tile: a dark bottom shadow under the gems (`tile-gem-rush.png`, GIMP). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; the lobby fingerprint moves on purpose.
+5. The desktop stage's top edge: a thin warm line where the back wall meets the title sign's halo (the stage, shared with the phone's shaft glow). Check: `check-contrast.cjs --width=1280 slots` clean; read at 1280 by eye.
+
 ### Vision (round, 2026-12-02; the list was empty after the stage round)
 
 Each has its check; take the first one with no block.
@@ -65,7 +75,7 @@ Each has its check; take the first one with no block.
 4. DONE 2026-12-02: a soft sheen on the TOTAL BET coin stack's top coin: `tools/assets/gimp/stack-sheen.sh` (GIMP: a white ellipse at the upper left, cut to the top face and feathered, Screen at 25 percent) on `coin-stack.png`, then `machine-webp.py` and `eu-machine-copies.py` regenerate the copies (`coin-stack.webp`, `-80`, `-40`, `-96`, `-128`). Not done: the one-coin and three-coin tier copies (`coin-stack-1`, `-3`) have no PNG source in the repo, so they have no sheen; the sheen is subtle at the 30 px icon size (read at 390 px). Checks: `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches. Note: `machine-webp.py` rewrites every machine WebP, and it dropped the stage's contact shadows when run on the whole folder: run it only for the coin stack, as here (the other files were restored from git).
 5. DROPPED 2026-12-02, premise checked: the Gem Rush tile already has a gold shimmer on its ring (`gr-tile-shimmer`, and `gr-tile-shimmer-boost` on Boost, `css/scene.css` lines 577 and 897). The ring light the item asked for is there. Was: The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
 
-Next: Vision item 3 (the phone stage) is held back by the phone weight budget; item 1 stays parked.
+Next: round two, item 1 (the reel glass reflection).
 
 Blocked (Tried 2026-12-02, three times, parked): the gem-coloured wash on the back wall (Vision item 1). An emissive disc per cluster with a radial gradient fade (Mix of Emission and Transparent). Tried: the first version drew thin bars (the plane's scale was on the wrong axis; fixed); the mapping scale 2 so the fade reaches zero at the disc's edge; the fade squared. The left wash now reads as a soft round glow; the right one still shows a straight edge at its top-left in the same setup, and I could not find the cause in the node setup. Unblock: a probe that prints the gradient's value along the right disc's edge, or a different wash method (a texture painted in GIMP and placed as the wall's emission). Not taken again in this form.
 
