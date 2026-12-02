@@ -76,6 +76,24 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the sound panel's volume slider is a 44 px tap target
+
+- **The change**: the Volume slider in the Music, effects and volume panel was 16 px tall, the browser's default. Its box is now 44 px, so the whole row takes a tap or a click; the track stays centred and the width is unchanged.
+- **How it was checked**: headless at 320 px, the slider's box measures 193 by 44 px (was 189 by 16). The lobby audit is clean at 320 and 390 px.
+- **Not checked**: a real phone's slider drag.
+
+## UI lane: an empty lobby search offers "Clear search"
+
+- **The change**: when a search matches no game, the line "No games match that search." now has a Clear search button. It empties the field, shows all the games again and returns focus to the field. Before, the player had to find the field's own × control.
+- **How it was checked**: headless at 390 px: a search for "zzzz" shows the line with the button, and Clear restores all 280 tiles, with the field empty and focused. The lobby audit is clean at 320, 390 and 1280 px.
+- **Not checked**: the button on a real phone's search keyboard.
+
+## UI lane: the Progress and Arcade pages' small links and sort headers are 44 px tall on phones
+
+- **The change**: on the Your numbers and Arcade pages, the game links in the tables and the running-text links, the sort headers and the "Play today's pick" button now have a 44 px tall hit area at widths up to 768 px. The extra height is padding that a matching negative margin cancels, so the pages keep their height.
+- **How it was checked**: headless at 390 px, the small-control count on Your numbers, Arcade and Play money goes from 9, 16 and 0 to 0, 0 and 0. The page heights are unchanged (8011 and 2250 px). The lobby and two games are clean at 390 and 768 px in the layout audit.
+- **Not checked**: the pages' look at 768 px on a real tablet; the audit does not open these two pages.
+
 ## UI lane: the lobby, the dice readout and the wheel table hold at 256 px wide
 
 - **The change**: the lobby's game tiles use `minmax(min(250px, 100%), 1fr)`, so at 256 CSS px a tile fits the 224 px column instead of running 10 px past the edge. Below 290 px the profile level may wrap, so it stays inside its card. At 290 px and wider, and at 320 px and up, nothing changes.
@@ -116,6 +134,14 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 ## UI lane: the Pachinko bins, baccarat road odds and dice scale are larger on desktop screens
 
 - On desktop screens wider than 768 pixels, the Pachinko bin labels, the baccarat road odds ("pays 0.95 to 1") and the dice scale numbers are 13px, up from 12px, the size phones already used. Full layout audit clean at six widths (280 screens and the lobby); the Pachinko screen was read at 1280 by 800.
+
+## UI lane: the play-money page names the Add button as the only other top-up
+
+- The Play money page said "There is no other top-up", which was not true: the Add button under the balance is a top-up the owner chose on 2026-11-29. The line now reads "The Add button under your balance is the only other top-up." Layout checked at 320 and 390 px and by the full audit (280 screens and the lobby, clean).
+
+## UI lane: the Lucky Wheel's pay table
+
+- The Lucky Wheel's pay table, its BET label and its header and hint text are a little larger in the short desktop band (761 to 920 px high), so they read at 13 px or more on screen. The Spin button stays in view at 1280 by 800.
 
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 

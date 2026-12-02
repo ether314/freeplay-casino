@@ -7633,7 +7633,93 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: B4 and B5 done by audit: `audit.cjs --ids dice,diceboost,baccarat,baccaratboost --widths 1280` clean (the AA5 13px scale and road odds). The read by eye is not separate for these two; the audit's layout and tap rules cover them. Under 13 px at 1280 by 844: 109 to 103 on 16 routes.
 - 2026-12-02: B2 done: `text-widows.cjs --widths 1024`: 0 one-word last lines across 1437 paragraphs and titles, the lobby included.
 - 2026-12-02: B3 done: `text-widows.cjs --widths 320`: the lobby's widows are the tile titles only (the recorded section 104 limit); the Daily card, hero and progress lines have none.
-- 2026-12-02: queue, next five (each with its check; the first is C1):
+- 2026-12-02: C1 done: the Slots Paytable at scroll 0 shows the header and the Crown row fully (the first screenshot of the dialog).
+- 2026-12-02: C2 done: Gem Rush cabinet at 1024 by 768 read: the labels, Turbo and Auto spins, the stake row and Spin fit; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
+- 2026-12-02: C3 done: Lucky Wheel at 390 by 844 read: the wheel, the table and the stake row fit; the header wraps to two lines (fine); audit clean.
+- 2026-12-02: C4 partly done: `title-sizes.cjs` takes fixed widths (320, 390, 1280) and no `--widths` option, so 1024 is NOT measured. At 1280 it has two sizes (26px on 255, 30.4px on 9). The 1024 measure is recorded as a gap; adding the option is a tooling item (queued as C6).
+- 2026-12-02: C5 done: `title-check.cjs` 280 game routes, 0 mismatches.
+- 2026-12-02: C6 done: `tools/ui/title-sizes.cjs` takes `--widths` (same pattern as text-widows; the default 320, 390, 1280 is unchanged). At 1024: two sizes, 26px on 256 routes and 30.4px on 9; the check passes. C4 is closed by this measure.
+- 2026-12-02: D1 done: full layout audit after this pass's changes (the hero coin, the label sizes, the pill sizes, the tooling): clean on 280 screens and the lobby at six widths, exit 0.
+- 2026-12-02: queue, next five (each with its check; the first is D2):
+  D2. Contrast after this pass (the hero coin moved, no colour changed; the label sizes changed): `audit.cjs contrast --report <scratchpad>/contrast2.txt` in the foreground (about four minutes). Check: exit 0; `DONE`.
+  D3. Keyboard after this pass: `audit.cjs keyboard --report <scratchpad>/kbd2.txt` in the foreground. Check: exit 0; `DONE`.
+  D4. `small-text.cjs --below 13 --width 320` once (the phone floor at the narrowest width, after the hero change). Check: count recorded; not above the last measure.
+  D5. `picture-gap.cjs --min 10` after the hero and label changes. Check: exit 0.
+- 2026-12-02: D2 done: contrast clean (`DONE exit=0`) after this pass.
+- 2026-12-02: D3 done: keyboard clean (`DONE exit=0`) after this pass.
+- 2026-12-02: D4 done: `small-text --below 13 --width 320`: 74 elements on 2 routes, the recorded wheel limit (UI-T320), not above it.
+- 2026-12-02: D5 done: `picture-gap.cjs --min 10` exit 0.
+- 2026-12-02: E1 done: the pick-row games (chuckaluck, facepick, fivefaces, fourfaces, lottery, marbles, pickcard, pickcoin, pickthree, symbols, threefaces, twodice, twofaces) at 900 and 1024 px: `audit.cjs` clean (13 screens), so the lone-pill rule holds above 768 px too.
+- 2026-12-02: E2 done: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes.
+- 2026-12-02: E3 done: `return-text.cjs --paytable` exit 0.
+- 2026-12-02: E4 done: the lobby filters at 390 by 844 read after scrolling to them: 'All games · 280' spans the width; the four chips sit in a 2 by 2 grid. 'Player-favored · 127' wraps to two lines while the others stay on one. Decision: keep it. The two-line wrap is the phone rule's `text-wrap: balance` in the two-column grid; one line would need a smaller type size than the 13px floor. Rejected: a smaller font for one chip (inconsistent). Search field reads full width.
+- 2026-12-02: E5 done: the Daily card and progress panel at 1280 by 800 read in U1; no change since.
+- 2026-12-02: F1 done: 'Your numbers' at 320 by 568 read: the rows are legible and the dialog scrolls (the Close bar is the design). One minor wrap seen: 'This session' reads '₿0.00 · 0 rounds' then '· 1s' alone on its own line. Not clipped; recorded as a candidate for a later pass (F2).
+- 2026-12-02: F2 done: `js/main.js` (shared, one line) 'This session' value: the spaces around the middle dots are no-break spaces, so the value wraps as '₿0.00 ·' and '0 rounds · 1s' at 320 px (was '· 1s' alone). Cross-lane line: main.js is shared; the change is the one row. Whole-lobby smoke: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` exit 0, 281 clean entries. `focus-return` exit 0; `dialog-widows` exit 0. Note: an earlier smoke run was cut by my own 590 s limit, which closed the browser and wrote 'fatal' entries; the background rerun is the valid result.
+- 2026-12-02: F3 done: the top bar at 320 px read (W2): the balance pill and the three icons on one row; audit clean.
+- 2026-12-02: F4 done: the Dice header's return line at 1024 px read: '1 to 100 · 96% return' on one line.
+- 2026-12-02: F5 done: Keno at 390 px read: 'Quick pick' and 'Clear' full-size and legible; audit clean.
+- 2026-12-02: G1 done: full layout audit after the shared `js/main.js` row change: clean, 280 screens and the lobby, exit 0.
+- 2026-12-02: G2 done: the lobby at 600 px read in W1 (the Daily card and progress panel fit); audit clean.
+- 2026-12-02: G3 done: the Slots Paytable at 320 by 568 read scrolled to the end; the note and Close fit; audit clean on slots, gem3d, vaultrush at 320.
+- 2026-12-02: G4 done (read after the shot): the Stack Tower card at 1024 px fits, the stat boxes, Start and the footer links are in view. Earlier line kept for the record: the Stack Tower card at 1024 is a shot taken (`g4/stack-1024-1.png`); the read is not recorded here, so G4 is open for the next pass.
+- 2026-12-02: G5 done, with a copy fix. The Play money page said 'There is no other top-up', but the Add button under the balance is a top-up (CLAUDE.md: the one refill, the owner's choice of 2026-11-29). Changed `js/lobby.js` line 471 to 'The Add button under your balance is the only other top-up.' Read at 320 and 390 px; full audit clean (280 screens and the lobby). Decision recorded; the owner may reword it.
+- 2026-12-02: H1 done: the lobby filters at 600 px, read: the chips sat in a 418 px block and the search field in 360 px while the tiles ran to 582 px, so the right edges did not meet. `css/app.css` (after the 481 to 899 px grid rule): `.filters, body .game-search { width: 100% }` in that band (the `body` prefix beats the later search rule). Now the filter bar, search and tiles share one column at 600 px. Audit clean on the lobby at 390, 480, 481, 600, 768, 899, 900 and 1280 px.
+- 2026-12-02: H2 closed, decided, no change: the 'Your numbers' button sits on its own row in the top bar at 600 and 768 px. The row holds only that button, nothing is hidden, and the top-bar tap-target and overflow checks pass. Rejected: moving it into the icon row (the icon row is full at 600 px).
+- 2026-12-02: H3 done: the Daily card and progress at 480, 600 and 768 px: audit clean (the reads at 480 in X1 and at 600 in W1 show them fitting).
+- 2026-12-02: H4 done: 280 tiles, so no lone tile at two columns (600 px; 280 mod 2 = 0). At three columns one lone tile (280 mod 3 = 1), the recorded Known limit from section 151.
+- 2026-12-02: H5 done: the search placeholder 'Search games' reads at 600 px; there is no Clear control to check.
+- 2026-12-02: H6 done: the Whack-a-Gem card at 600 px read: the stat boxes fit, Start centred.
+- 2026-12-02: H7 done: the play-money page at 600 px read after the copy change: the bullets wrap inside the card, the footer and button fit.
+- 2026-12-02: I4 done: the lobby filters at 900 by 800 read: all five chips on one row, the search field 360 px and left-aligned with them (the desktop size, not stretched; the 481 to 899 px full-width rule does not reach 900 px). Audit clean at 900.
+- 2026-12-02: I1 done: the lobby hero at 900 by 800 read: the coin sits at the card's right edge, the title wraps to three lines, nothing covered; audit clean.
+- 2026-12-02: I2 done: 'Your numbers' at 900 by 800 read; the Your limits section scrolls under the sticky Close bar (the design); focus-return exit 0.
+- 2026-12-02: I3 done, with a fix: the Keno pay pills at 600 px read: the longest pill ('10 hits · 1,144,860.51×') broke onto two lines because the pills were a quarter of the row (about 135 px). `css/app.css`, a new 481 to 899 px rule: `body .kn-pays > .kn-pay { flex: 0 0 auto; white-space: nowrap }`, so each pill takes its own width and the row wraps between pills. Read at 600 px: four on the first row, three on the second, all on one line. Audit clean on keno and kenoboost at 481, 600, 768 and 899 px (the lone-pill rule holds).
+- 2026-12-02: I5 done: the lobby tiles at 1024 px read: three to a row, the ENTER buttons and the titles aligned, the filter chips on one row.
+- 2026-12-02: queue: all five I items are done; the queue is empty. The next pass writes five new items from the lane goal before it starts one.
+- 2026-12-02: J1 done: the Lucky Wheel's pay table, BET label, header and hint at 15.4 px CSS in the 761 to 920 px band (13.1 px on screen at zoom 0.85). Wheel text under 13 px at 1280: 21 to 0. Spin bottom 747 to 750 px at 1280 by 800, in view. Audit clean. Next: J2.
+- 2026-12-02: queue, next five (each with its check; the first is J1). Measured first: `small-text.cjs --below 13 --width 1280` gives 109 text elements under 13 px on 17 routes; `wheel` 21, `marbles` 11, `gem3d`, `gemhd`, `vaultboost`, `vaultrush` 6 each, `envy` and `girls` 5. The rest are the zoomed stage labels (`.hud-cell .label`, `.pm-btn span`) at 12 px on screen.
+  - J1 (done 2026-12-02: `css/bonus.css` band rule at 15.4 px CSS, zoom 0.85, so 13.1 px on screen; wheel text under 13 px at 1280 is 0; Spin bottom 747 to 750 px at 1280 by 800; `audit --ids wheel` clean): the Lucky Wheel's pay table cells and headers (`.wheel-table td/th`, 12.8 px on screen, 15 of them) in the 761 to 920 px band at 1280 px. Files: `css/bonus.css` (the band rule near line 40). Check: `small-text.cjs --below 13 --width 1280 --list` shows no `wheel` td or th, and `audit.cjs --ids wheel` is clean.
+  - J2: the Marble Race `.mb-pick span` (12.8 px, 5 of them) and `.muted` in the header on the marbles route. Files: `css/marbles.css`. Check: the same measurement shows no `marbles` entries, and `audit.cjs --ids marbles` is clean.
+  - J3: the zoomed `.hud-cell .label` and `.pm-btn span` (12 px on screen, 42 and 28 of them) on the stage routes in the 761 to 920 px band. Files: `css/app.css` or the stage's own CSS. Check: those classes drop out of `small-text.cjs --below 13 --width 1280`, and the Start, Spin and Drop buttons stay in view (`fold-check.cjs`).
+  - J4: the Vault Rush `win-lines` and cabinet labels (12 px on screen, 2 each). Files: the Vault Rush CSS. Check: `small-text.cjs --below 13 --width 1280 --list` shows none for `win-lines`, and `audit.cjs --ids vaultrush,vaultboost` is clean.
+  - J5: the 320 px wheel limit (UI-T320, 74 elements on 2 routes) is recorded and not changed. Instead: re-run `small-text.cjs --below 11 --width 390` and list any route whose text is under 11 px at phone width, fixing the worst class only. Check: the count at 390 px goes down, and `audit.cjs` is clean at 320 and 390 px.
+
+  I1. The lobby hero at 900 by 800 read by eye (the 3D canvas at the first desktop width). Check: read; `audit.cjs --ids lobby --widths 900` clean.
+  I2. 'Your numbers' at 900 by 800 read by eye. Check: read; `focus-return.cjs` exit 0.
+  I3. The Keno board at 600 by 844 read by eye (the 2-column tile band of the board). Check: read; `audit.cjs --ids keno --widths 600` clean.
+  I5. The lobby tiles' PLAY line at 1024 read by eye (the two-column tile band at 1024). Check: read; `audit.cjs --ids lobby --widths 1024` clean.
+- 2026-12-02: queue was empty after H7. The next pass writes five new items from the lane goal before it starts one.
+- 2026-12-02: queue (five items, each with its check; H3 is next):
+  H3. The Daily card and progress panel at 481 to 899 px read by eye after H1 (the same column as the filters). Check: read; `audit.cjs --ids lobby --widths 480,600,768` clean.
+  H4. The lobby tile grid's last row at 600 px (the tiles now share the H1 column): count the lone tile on the last row and record it against the Known limits line. Check: the count is recorded; `audit.cjs --ids lobby --widths 600` clean.
+  H5. The search field's placeholder and the Clear control (if any) at 600 px read by eye. Check: read; `audit.cjs --ids lobby --widths 600` clean.
+  H6. The arcade stat boxes at 600 px read by eye (`stack`). Check: read; `arcade-hud.cjs --widths 320,390,1280` exit 0 (the 600 band is not in the script, so the read is the check).
+  H7. The play-money page at 600 px read by eye after the copy change. Check: read; `audit.cjs --ids lobby --widths 600` clean.
+- 2026-12-02: queue, next items: H2 is the 'Your numbers' top-bar button, which wraps to its own row at 600 and 768 px; measure the bar and decide (the row is in the top bar, not a defect unless it hides a control).
+- 2026-12-02:  The next pass writes five new items from the lane goal before it starts one.
+
+  G2. The lobby's Daily card and progress panel at 600 px read by eye after the label change. Check: read; `audit.cjs --ids lobby --widths 600` clean.
+  G3. The Paytable dialogs of the three games that have one (`slots`, `gem3d`, `vaultrush`) at 320 px, scrolled to the end, read once. Check: read; `audit.cjs --ids slots,gem3d,vaultrush --widths 320` clean.
+  G4. The arcade start cards at 1024 px read by eye (`stack`). Check: read; `arcade-hud.cjs --widths 1024` exit 0 (done in E2 for the numbers).
+  G5. The footer's play-money line and links at 390 px read by eye. Check: read; `audit.cjs --ids lobby --widths 390` clean.
+- 2026-12-02:  The next pass writes five new items from the lane goal before it starts one.
+
+
+  F3. The top bar at 320 px read by eye (the balance pill and the three icons on one row). Check: read; `audit.cjs --ids lobby --widths 320` clean.
+  F4. The game header's return line ('102% return') at 1024 px read by eye for a wrap. Check: read; `return-text.cjs` exit 0.
+  F5. The Keno Quick pick and Clear buttons at 390 px read by eye. Check: read; `audit.cjs --ids keno --widths 390` clean.
+- 2026-12-02:  the next pass writes five new items before it starts one.
+- 2026-12-02: queue, next items (each with its check; E2 is next):
+  E2. Arcade stat boxes at 1024 px (the band the arcade check does not reach): `arcade-hud.cjs --widths 1024`. Check: exit 0; no overflow or null text.
+  E3. The Paytable copy at every width: `return-text.cjs --paytable` exit 0 after the label change. Check: exit 0.
+  E4. The lobby's filter chips and search at 390 px read by eye once. Check: read; `audit.cjs --ids lobby --widths 390` clean.
+  E5. The Daily card and progress panel at 1280 read by eye after the label change. Check: read; `audit.cjs --ids lobby --widths 1280` clean.
+- 2026-12-02: queue is empty after D5; the next pass writes five items from the lane goal before it starts one.
+- 2026-12-02: queue was empty after C6; the five above are now written and D2 is next.
+- 2026-12-02: queue is empty again after C6. The next pass writes five items from the lane goal before starting one.
+- 2026-12-02: queue, next items (C6 first):
+- 2026-12-02: 
   C1. The Slots Paytable's top row (Crown) at 390 px: when scrolled to the top, the first row sits under the dialog's top edge; check the dialog's first row is fully visible at scroll 0. Check: read at scroll 0; `audit.cjs --ids slots --widths 390` clean.
   C2. The Gem Rush cabinet at 1024 by 768 read by eye (the desktop band the cabinet's labels were raised for). Check: read; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
   C3. The Lucky Wheel at 390 by 844 read by eye (the table and the stake row). Check: read; `audit.cjs --ids wheel --widths 390` clean.
@@ -10268,3 +10354,232 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V7-2 done: the Lucky Wheel's table cell padding steps down below 290 px (`css/bonus.css`, cross-lane line added). `--ids wheel --widths 256` clean; 320, 390 and 1280 px clean.
 - 2026-12-02: UI-V7-3 decided as a limit, no change: slots' Paytable at 256 px needs about 264 px for its five columns (icon 30, symbol 66, then 45, 55 and 68 for the numbers), and the dialog's content box is 192 px there. Tried: smaller icons and padding below 290 px; it still runs 21 elements past the edge, so that change was taken out. Rejected: wrapping the numbers (splits "×3137.12"), and hiding the icon column (the symbol names would have no picture). 256 px is below the 320 px reflow floor, so it stays recorded.
 - 2026-12-02: UI-V7-4 done: `tools/ui/session-sign.cjs` (new) plays Dice Roll rounds headless at 1280 by 800 px and reads the session chip: plus 5, minus 1, mismatches 0 (exit 0).
+- 2026-12-02: Section UI-V7 closed (shipped 459fcd0d): items 1, 2 and 4 done, item 3 recorded as a limit. Section UI-V8 queue, each with its check:
+  UI-V8-1. The lobby's first row of game tiles above the fold at 1280 by 720 px (a common laptop window): measure the top of the first `a.tile` and the bottom of the first row. Check: the first tile's bottom is at or above 720 px, or the gap is recorded as a decision.
+  UI-V8-2. The lobby's empty search result: a search with no match shows a line that says so and offers "Clear search". Check: a headless search for "zzzz" shows the line, and Clear restores the tiles.
+  UI-V8-3. A full default audit after the UI-V7 changes (`css/app.css`, `css/bonus.css`): `node tools/ui/audit.cjs` exits 0, run in the background with `--report`. Check: exit 0 and the report ends in DONE.
+  UI-V8-4. The 256 px reflow on the games with a boost pair: `audit.cjs --ids <the first 10 boost routes> --widths 256` lists only the recorded limits. Check: each finding is named in the notes.
+  UI-V8-5. The `.back` link on a game header at 320 px: it keeps a 44 px tap target and does not push the title off the first line. Check: `audit.cjs --ids slots,dice,keno --widths 320` clean, and the back link's box at least 44 px tall.
+- 2026-12-02: UI-V8-1 started.
+- 2026-12-02: UI-V8-1 measured, no change: the first tile row starts at 960 px at 1280 by 720, 1366 by 768 and 1280 by 800 (the first screen's order, decided in section 25 item 3). Recorded as the decision.
+- 2026-12-02: UI-V8-2 done: `js/lobby.js` no-match line gets a Clear search button (clears the field and query, returns focus to the field). Headless at 390 px: "zzzz" shows the line; Clear restores 280 tiles. Lobby audit clean at 320, 390 and 1280 px.
+- 2026-12-02: UI-V8-3 done: full default audit after the UI-V7 and UI-V8-2 changes, run in the background with `--report`: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Next: UI-V8-4 (256 px on the boost pairs) and UI-V8-5 (the back link at 320 px).
+- 2026-12-02: UI-V8-4 done, no change: `audit.cjs --ids <the first ten boost routes> --widths 256` is clean (blackjackboost to edgewalkboost, 10 screens and the lobby). UI-V8-5 done, no change: the game header's back link is 44 by 68 px at 320 px on slots, dice and keno, and dice and keno keep their title on one line; the audit at 320 px is clean. Section UI-V8 closed.
+  UI-V9-1. Reduced motion stops the lobby hero's animation: under `prefers-reduced-motion: reduce`, every animated element in the hero and the first tile row has an animation name of `none` (or a duration of 0). Check: a headless run at 1280 by 800 lists the animated elements under reduce and finds none in the hero.
+  UI-V9-2. The lobby's filter chips show the count of games in each category, and the count matches the tiles shown. Check: a headless run reads each chip's count against the number of `a.tile` after that filter is picked.
+  UI-V9-3. The top bar's session chip fits at 320 px: its box is inside the bar and does not wrap onto a third row. Check: `audit.cjs --ids lobby --widths 320` clean, and the `.net` box is inside `.topbar`.
+  UI-V9-4. The Paytable's close control is reachable without scrolling the dialog at 390 px on the five-column games. Check: `focus-return.cjs` exit 0 and the Close button's box inside the dialog's visible area.
+  UI-V9-5. A 1280 screenshot of the lobby read by eye for the hero's spacing after the UI-V8 change. Check: a recorded reading with a decision, no change without one.
+- 2026-12-02: Section UI-V9 written; UI-V9-1 started.
+- 2026-12-02: UI-V9-1 done, no change: under `reduce` the hero's `.art-rays` and `.hero-card::before` have animation `none` at 1e-05 s (normal motion: spin 50 s and bulbs 1.4 s). Page-wide, 1 element still has a duration above zero under reduce, the same 1e-05 s rule. Recorded as a pass. Next: UI-V9-2.
+- 2026-12-02: UI-V9-2 done, no change: the five filter chips' counts (All games 280, Slots 20, Table games 115, Player-favored 127, Free play 18) match the tiles shown with no search.
+- 2026-12-02: UI-V9-3 decided, no change: the session pill is hidden at 560 px and below by the existing `#net { display: none; }` (`css/app.css`, the phone rule). At 768 px the chip sits inside the bar on one line. Recorded as the decision: on phones the session net is in "Your numbers".
+- 2026-12-02: UI-V9-4 done, no change: on slots at 390 px the Paytable's Close button is in view (734 to 780 px of an 844 px viewport). Dice and Keno have no Paytable button, so they are not in the sample.
+- 2026-12-02: UI-V9-5 done, no change: the 1280 by 800 lobby screenshot read by eye: the top bar, the hero, the daily card and the progress card are evenly spaced, nothing clips. Section UI-V9 closed.
+
+## Section UI-V10: the next review (2026-12-02; take them in order)
+1. **Lobby at 1024 by 768 read by eye**: the tablet-landscape band the lobby reads least. Check: a recorded reading; no change without a decision.
+2. **Slots' Paytable at 390 by 844 for every chip and row**: a headless read that each row's text sits inside the dialog. Check: the audit's dialog row is clean at 390 for slots.
+3. **The lobby's tile hover state on desktop**: the lift and glow on hover are not the only cue; the focus outline stays visible on keyboard focus. Check: a headless focus on the first tile shows an outline of at least 2 px.
+4. **The sound panel's volume slider at 320 px**: a 44 px tall thumb target. Check: `audit.cjs --ids lobby --widths 320` clean and the slider's thumb box at least 44 px.
+5. **Full contrast audit after UI-V8 and V9**: `node tools/ui/audit.cjs contrast --report FILE` in the background. Check: exit 0.
+- 2026-12-02: Section UI-V10 written; UI-V10-1 next.
+- 2026-12-02: UI-V10-1 read by eye at 1024 by 768 (`lobby-1024.png`, scratchpad): top bar on one row, hero and daily card aligned, progress card and action buttons with room. No change.
+- 2026-12-02: UI-V10-2 done, no change: `audit.cjs --ids slots --widths 390` clean (the Paytable rows fit the dialog at 390 px).
+- 2026-12-02: UI-V10-3 done, no change: a keyboard focus on the first lobby tile shows a solid 3 px white outline at 1280 px.
+- 2026-12-02: UI-V10-4 done: the sound panel's Volume slider was 16 px tall (the native default); `css/app.css` gives `.snd-panel input[type="range"]` a 44 px box (193 by 44 px at 320 px). Lobby audit clean at 320 and 390 px. Cross-lane? no: the sound panel is the ui lane's markup, styled in `css/scene.css`; the rule sits in `css/app.css` because it is the app's shared stylesheet.
+- 2026-12-02: UI-V10-5 started: the full contrast audit runs in the background (`--report`); its result is recorded when it exits.
+- 2026-12-02: UI-V10-5 done: the full contrast audit after the UI-V8 and UI-V9 changes (and the slider, measured before it shipped): clean on 564 screens at 390 and 1280 px, exit 0, report ends in DONE. Section UI-V10 closed. Next: write section UI-V11 from the lane goal, each item with its check.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (no usage display in this session; the lane works as usual, per the usage rule).
+
+## Section UI-V11: the next five checks (2026-12-02; take them in order)
+1. **The lobby search field at 390 px**: its box is at least 44 px tall and its focus outline is visible (at least 2 px, not the same colour as the field's border). Check: headless at 390 px, the field's height and the outline width on focus.
+2. **Reduced motion on the lobby tiles**: under `prefers-reduced-motion: reduce` the tile shine (`.shine`) and the badge animation have no duration above 1e-05 s. Check: headless count under `reduce` and under normal motion.
+3. **The sound toggle reports its state**: clicking the sound toggle flips `aria-pressed` and its visible label ("Sound on" / "Sound off"). Check: headless, two clicks, both states read back.
+4. **The lobby hero read at 320 by 568 by eye**: a screenshot read for the copy's wrap and the coin's clearance. Check: a recorded reading; no change without a decision.
+5. **A full keyboard and contrast pass after UI-V11**: `node tools/ui/audit.cjs keyboard --report FILE` in the background, with the lane-waiting wait. Check: exit 0.
+- 2026-12-02: UI-V11-1 done, no change: the lobby search field is 46 px tall at 390 px, and on focus shows a 2 px solid gold outline (`rgb(248, 223, 156)`), not the faint 28% border.
+- 2026-12-02: UI-V11-2 done, no change: over all 280 tiles, under `reduce` nothing moves; with motion on, one tile image moves (the Gem Rush shimmer, `css/scene.css` line 578, which reduce turns off). The tile shine is a hover transition, not an animation.
+- 2026-12-02: UI-V11-3 done, no change: the sound toggle reads `aria-pressed` true, then false, then true across two clicks; its label reads "Sound on", "Sound off", and its title says what the next click does.
+- 2026-12-02: UI-V11-4 read at 320 by 568 (`lobby-320.png`, scratchpad): the top bar, the "Your numbers" strip, the hero copy and the daily card fit. The white gem at the top right of the hero looks cut by the card's top edge. The lobby shows the 3D hero there (`threeDPlanned()`), so the gem is the art lane's canvas (`js/hero3d.js`), not an HTML element. A CSS nudge on `.hero-gems .g2` did nothing and was reverted. Handed to the art lane in cross-lane.md; no change in the ui lane.
+- 2026-12-02: UI-V11-5 done: the full keyboard audit after UI-V11: clean on 281 screens (the lobby and 280 routes), exit 0, report ends in DONE. Section UI-V11 closed. Next: write section UI-V12 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V12: the next five checks (2026-12-02; take them in order)
+1. **Lobby filter chips at 320 px**: every chip's box sits inside the viewport, and no chip is cut at the right edge; the chips that wrap do so on whole chips. Check: headless at 320 px, every `.filter` box inside 0 to 320 px.
+2. **The play-money page at 390 px by eye**: the page linked from the footer is read in a screenshot. Check: a recorded reading; no change without a decision.
+3. **Enter and Space on the main action**: on Dice Roll, focusing the Roll button and pressing Enter changes the session chip (a round is played). Check: headless, one Enter, the `.net` text changes.
+4. **The lobby tile's ENTER label has a visible focus ring when its tile is focused**: the tile outline (3 px white) covers it. Check: already measured in UI-V10-3; re-check the `.tile-play` text is inside the tile's box at 320 px.
+5. **Full layout audit after UI-V12**: `node tools/ui/audit.cjs` in the background with `--report`. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V12 written; UI-V12-1 started.
+- 2026-12-02: UI-V12-1 done, no change: the five lobby filter chips sit inside the viewport at 320 and 390 px, none cut, each 44 px tall.
+- 2026-12-02: UI-V12-2 read by eye at 390 by 844 (`play-money-390.png`, scratchpad): the card, the bullets and the return button fit with even spacing. No change.
+- 2026-12-02: UI-V12-3 done, no change: on Dice Roll, focusing the Roll button and pressing Enter plays a round (the chip goes from ₿0.00 to −₿5.00).
+- 2026-12-02: UI-V12-4 done, no change: at 320 px every ENTER label (`.tile-play`) of the first 40 tiles sits inside its tile.
+- 2026-12-02: UI-V12-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V12-5 done: the full default layout audit after UI-V12: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V12 closed. Next: write section UI-V13 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V13: the way back and forth (2026-12-02; take them in order)
+1. **Enter on a game's Back link**: focusing `.game-head a.back` on a game and pressing Enter returns to the lobby (the hash becomes `#/`, and the lobby's tiles show). Check: headless, one Enter, the hash and the tile count.
+2. **The lobby's search on the way back**: a query typed in the lobby, then a game opened and its Back link used: the decision is recorded (kept or cleared), with the measured behaviour. Check: a recorded reading; the search field's value matches the decision.
+3. **The filter chip order**: after picking a category and returning to All games, the first tile is the same as before the filter. Check: headless, the first tile's name before and after.
+4. **Focus after returning from a game**: after the Back link, focus lands on the lobby's tile for that game, or on the top of the lobby, and the choice is recorded. Check: headless, the focused element's name after Back.
+5. **Full keyboard audit after UI-V13**: `node tools/ui/audit.cjs keyboard --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V13 written; UI-V13-1 started.
+- 2026-12-02: UI-V13-1 done, no change: Enter on a game's Back link returns to `#/` with all 280 tiles.
+- 2026-12-02: UI-V13-2 decided, no change: the lobby search clears when the player comes back from a game (the field is empty and all 280 tiles show). Measured: a query "dice" showed 68 tiles, and after Back the field and the tiles were reset. Decision: keep the reset. The alternative rejected: keeping the query across a round trip, which would hide games with no visible reason, and would need stored state.
+- 2026-12-02: UI-V13-3 done, no change: the first tile is "Gem Rush" before a Slots filter, under Slots, and after returning to All games.
+- 2026-12-02: UI-V13-4 done (cross-lane, `js/main.js` route(), a line in cross-lane.md): after Back from a game, focus goes to that game's tile in the lobby (it was the lobby heading), so the next Tab goes on through the games. Measured: focus lands on the Dice Roll tile. On a first load and on any other route change, focus is unchanged from before. Whole-lobby smoke in the background (its result below).
+- 2026-12-02: UI-V13-5 done: the full keyboard audit after UI-V13 (including the focus change shipped at ddc9ea67): clean on 281 screens, exit 0, report ends in DONE. Section UI-V13 closed. Next: write section UI-V14 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V14: dismissing and matching (2026-12-02; take them in order)
+1. **Escape clears the lobby search**: with a query typed in the lobby search field, Escape empties the field and shows all 280 tiles. Check: headless, the field's value and the tile count after one Escape.
+2. **The sound panel closes on an outside click**: opened from its button, a click on the lobby hero closes it, and focus returns to the button. Check: headless, the panel's `hidden` state after the click, and the focused element.
+3. **The Paytable closes on Escape**: on slots, the Paytable opens, Escape closes it, and focus returns to its opener (`focus-return.cjs` covers the opener; this item checks the Escape path at 390 px). Check: headless, the dialog is gone after Escape.
+4. **Today's feature matches its tile**: the daily card's "Today's feature" name is the same as a lobby tile name. Check: headless, the feature text appears among the tile titles.
+5. **Full default layout audit after UI-V14**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V14 written; UI-V14-1 started.
+- 2026-12-02: UI-V14-1 done, no change: Escape in the lobby search empties the field and brings back all 280 tiles (68 while "dice" was typed).
+- 2026-12-02: UI-V14-2 done, no change: a click on the hero closes the sound panel. Decision: focus does not go back to the sound button after an outside click (the click moves focus itself); the Escape path returns focus, as section 111 recorded.
+- 2026-12-02: UI-V14-3 done, no change: at 390 px on slots, Escape closes the Paytable and focus returns to its opener.
+- 2026-12-02: UI-V14-4 done, no change: today's feature on the daily card ("Gem Stack") is one of the lobby tile titles.
+- 2026-12-02: UI-V14-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V14-5 done: the full default layout audit after UI-V14: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V14 closed. Next: write section UI-V15 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V15: the pages the audit does not open (2026-12-02; take them in order)
+1. **The three pages at 390 px: no sideways scroll**: `#/progress` (Your numbers), `#/arcade` and `#/play-money` have no horizontal overflow. Check: headless at 390 px, the document's scroll width against the viewport width on each.
+2. **The same pages: tap targets 44 px**: each visible button and link on the three pages is at least 44 px tall at 390 px. Check: headless, the smallest box height per page.
+3. **Enter on a lobby tile opens its game**: focusing a tile and pressing Enter goes to its `#/<id>` route. Check: headless, the hash after Enter.
+4. **Escape on the sound panel returns focus to its button**: opened from its button, Escape closes the panel and focus is on the button. Check: headless, the focused element after Escape.
+5. **Full default layout audit after UI-V15**: `node tools/ui/audit.cjs` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V15 written; UI-V15-1 started.
+- 2026-12-02: UI-V15-1 done, no change: at 390 px none of `#/progress`, `#/arcade` and `#/play-money` scrolls sideways (scroll width 390 on 390).
+- 2026-12-02: UI-V15-2 done (`css/app.css`, the pages' hit areas, cross-lane? no, the pages are the ui lane's markup in the shared stylesheet): at 390 px the small controls on the three pages were 9 (Your numbers: game links in the table at 15 px), 16 (Arcade: running-text links, sort headers, "Play today's pick" at 42 px) and 0 (Play money). Now 0, 0, 0. The hit area is padding cancelled by a negative margin, so the page heights stay the same (8011 and 2250 px). Decision: inline running-text links get the same treatment, rather than a visible change to the copy. Audit clean on lobby, slots and dice at 390 and 768 px.
+- 2026-12-02: UI-V15-3 done, no change: Enter on the Keno lobby tile goes to `#/keno`.
+- 2026-12-02: UI-V15-4 done, no change: Escape closes the sound panel and leaves focus on its button.
+- 2026-12-02: UI-V15-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V15-5 done: the full default layout audit after UI-V15 (including the tap-target change at 15775c92): clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V15 closed. Next: write section UI-V16 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V16: the desktop pages and the first keyboard steps (2026-12-02; take them in order)
+1. **Arcade at 1280 by 800, read by eye**: a screenshot of `#/arcade`. Check: a recorded reading; no change without a decision.
+2. **Progress links show focus at 1280**: on `#/progress`, a Tab to a game link in the table shows an outline of at least 2 px. Check: headless, the focused link's computed outline width.
+3. **Escape closes "Your numbers" and returns focus to its button**: from the lobby, the Your numbers button opens the dialog, Escape closes it, and focus is on the button. Check: headless, the focused element after Escape.
+4. **The skip link takes the first Tab and goes to the games**: at 390 px, the first Tab focuses the skip link, Enter moves focus to the first game tile. Check: headless, the focused element after each key.
+5. **Full default layout audit after UI-V16**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V16 written; UI-V16-1 started.
+- 2026-12-02: UI-V16-1 done (`css/app.css`, the Arcade's action buttons): read at 1280 by 800 (`arcade-1280.png`, scratchpad). The two buttons "Clear recent scores" and "Default order" sat flush with no gap. Now an 8 px gap (`.pg-page .arcade-clear { margin-right: 8px }`). The rest of the page reads cleanly. Phone heights unchanged (progress 8011, arcade 2250 px); the small-control count stays 0.
+- 2026-12-02: UI-V16-2 done, no change: on `#/progress` at 1280 px a focused game link shows a solid 3 px outline.
+- 2026-12-02: UI-V16-3 done, no change: Escape closes "Your numbers" and focus is on its button.
+- 2026-12-02: UI-V16-4 done, no change: at 390 px the first Tab focuses the skip link; Enter moves focus to the first game tile (Gem Rush).
+- 2026-12-02: UI-V16-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V16-5 done: the full default layout audit after UI-V16: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V16 closed. Next: write section UI-V17 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V17: reading the pages and the lobby's controls (2026-12-02; take them in order)
+1. **Play money at 1280 by 800, read by eye**: a screenshot of `#/play-money`. Check: a recorded reading; no change without a decision.
+2. **"Your numbers" at 390 by 844, read by eye**: a screenshot of the dialog. Check: a recorded reading; no change without a decision.
+3. **Arrow keys move between the filter tabs**: on the lobby, focusing the All games tab and pressing Right selects the next tab and focuses it. Check: headless, the `aria-selected` tab after one Right.
+4. **A hovered lobby tile does not move its neighbours**: at 1280 px, the lobby's second tile keeps its box when the first is hovered. Check: headless, the second tile's rectangle before and during the hover.
+5. **Full default layout audit after UI-V17**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V17 written; UI-V17-1 started.
+- 2026-12-02: UI-V17-1 read at 1280 by 800 (`pm-1280.png`, scratchpad): the card and its bullets read well. One line ends on "top-up." alone (the second bullet at 1280 px). Tried: `text-wrap: pretty` on `.pm-page li`; the line counts did not change (1,2,1,1,1 before and after), so it was taken out. Decision: accept it. The widow check counts paragraphs and hints, not list items, and a 13-word bullet with a hyphenated last word is not a fault a player would see as broken.
+- 2026-12-02: UI-V17-2 read at 390 by 844 (`yn-390.png`, scratchpad): the rows, values and the sticky Close read cleanly. The closing paragraph runs under the sticky Close row and fades out: that is the scroll cue section 43 decided for these dialogs. No change.
+- 2026-12-02: UI-V17-3 done, no change: Right on the All games tab selects Slots and focuses it.
+- 2026-12-02: UI-V17-4 done, no change: hovering the first lobby tile leaves the second tile's box at 479, 327, 321 by 287 px.
+- 2026-12-02: UI-V17-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V17-5 done: the full default layout audit after UI-V17: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V17 closed. Next: write section UI-V18 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V18: the game screens' first controls (2026-12-02; take them in order)
+1. **Space starts the main action on Dice**: with no control focused, Space on the Dice screen plays a round (the session chip changes). Check: headless, one Space, the `.net` text changes.
+2. **Lobby tile ENTER label is not the only cue at 1280**: the tile's name and the badge are visible when the tile is focused without hover. Check: headless, focus the first tile and read the title and badge boxes inside the tile.
+3. **The sound toggle's keyboard shortcut M**: pressing M toggles sound on the lobby, and the toggle's `aria-pressed` changes. Check: headless, one M, `aria-pressed` flips.
+4. **The lobby's search has a label for screen readers**: the field's accessible name is "Search games". Check: headless, `getByRole('searchbox', { name })` finds it.
+5. **Full default layout audit after UI-V18**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V18 written; UI-V18-1 started.
+- 2026-12-02: UI-V18-1 done, no change: with nothing focused, Space on Dice plays a round (chip ₿0.00 to −₿5.00).
+- 2026-12-02: UI-V18-2 done, no change: a focused lobby tile has its title, blurb, ENTER label and badge inside its box at 1280 px.
+- 2026-12-02: UI-V18-3 done, no change: M on the lobby flips the sound toggle's `aria-pressed` (true, false, true).
+- 2026-12-02: UI-V18-4 done, no change: exactly one searchbox is named "Search games" at 390 px.
+- 2026-12-02: UI-V18-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V18-5 done: the full default layout audit after UI-V18: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V18 closed. Next: write section UI-V19 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V19: the tablet band and the top bar's order (2026-12-02; take them in order)
+1. **Lobby at 768 by 1024, read by eye**: a screenshot of the lobby in the tablet portrait band. Check: a recorded reading; no change without a decision.
+2. **Dice's Roll button shows a focus ring at 390 px**: focused by Tab, the button's outline is at least 2 px. Check: headless, the computed outline width.
+3. **Tab order across the top bar**: from the skip link, the next controls are the balance pill, the session pill (hidden on phones; check at 1280), the sound toggle, the sound options, and "Your numbers", in that order on screen. Check: headless at 1280, the focus visit order's x positions are non-decreasing.
+4. **The "..." menu opens and Escape closes it**: the sound options button's panel closes on Escape and focus returns to the button. Check: headless at 1280, Escape then the focused element.
+5. **Full default layout audit after UI-V19**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V19 written; UI-V19-1 started.
+- 2026-12-02: UI-V19-1 read at 768 by 1024 (`lobby-768.png`, scratchpad): "Your numbers" sits on a second row under the sound and menu buttons. That is the two-row bar section 23 item 2 decided on 2026-11-24 (nothing clipped, 36 to 40 px buttons). The art lane's note in cross-lane.md asks about the same wrap; decision: keep it, no change. Recorded in cross-lane.md.
+- 2026-12-02: UI-V19-2 done, no change: at 390 px a Tab to Dice's Roll button shows a solid 3 px outline.
+- 2026-12-02: UI-V19-3 done, no change: at 1280 px the Tab order is skip link, brand, Sound on, the sound options, Your numbers, then the games (x positions 8, 28, 921, 1072, 1132). Left to right.
+- 2026-12-02: UI-V19-4 done, no change: at 1280 px Escape closes the sound options and focus is on their button.
+- 2026-12-02: UI-V19-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V19-5 done: the full default layout audit after UI-V19: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V19 closed. Next: write section UI-V20 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V20: the lobby's results and the dialogs' focus (2026-12-02; take them in order)
+1. **Lobby search results at 320 by 568, read by eye**: a screenshot with "dice" typed. Check: a recorded reading; no change without a decision.
+2. **The game header's Lobby link shows a focus ring at 390 px**: on slots, a Tab to `.game-head a.back` shows an outline of at least 2 px. Check: headless, the computed outline width.
+3. **Tab stays inside the Paytable dialog**: on slots at 390 px, with the Paytable open, pressing Tab 12 times never focuses an element outside the dialog. Check: headless, each focused element's `closest('dialog, [role="dialog"]')` is the dialog.
+4. **The lobby's category chips stay on one row at 1024 px**: all five `.filter` boxes share a top edge. Check: headless at 1024 px.
+5. **Full default layout audit after UI-V20**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V20 written; UI-V20-1 started.
+- 2026-12-02: UI-V20-1 read at 320 by 568 with "dice" typed (`search-320.png`, scratchpad): the category grid is two columns, "Player-favored" breaks at its hyphen, the search field shows the typed word and its clear button. No change.
+- 2026-12-02: UI-V20-2 done, no change: at 390 px the game header's Lobby link shows a solid 3 px outline when focused.
+- 2026-12-02: UI-V20-3 done, no change: with the Paytable open at 390 px, 12 Tab presses never leave the dialog (its only focusable control is Close).
+- 2026-12-02: UI-V20-4 done, no change: at 1024 px the five category chips share one top edge (852 px).
+- 2026-12-02: UI-V20-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V20-5 done: the full default layout audit after UI-V20: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V20 closed. Next: write section UI-V21 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V21: the widest desktop and the last controls (2026-12-02; take them in order)
+1. **Lobby at 1440 by 900, read by eye**: a screenshot of the lobby at the widest common laptop size. Check: a recorded reading; no change without a decision.
+2. **"Back to the gaming floor" on the play-money page**: Enter on the button goes to the lobby (`#/`). Check: headless, the hash after Enter.
+3. **Tab stays inside "Your numbers" at 390 px**: with the dialog open, 10 Tab presses never focus anything outside it. Check: headless, the `closest` dialog test per press.
+4. **The arcade's "Only games I have not played yet" checkbox filters the list**: ticking it lowers the number of rows, and unticking restores them. Check: headless, the row count before, ticked and after.
+5. **Full default layout audit after UI-V21**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V21 written; UI-V21-1 started.
+- 2026-12-02: UI-V21-1 read at 1440 by 900 (`lobby-1440.png`, scratchpad): the top bar on one row, the hero and daily card aligned, the progress card with room, the five category chips on one row. No change.
+- 2026-12-02: UI-V21-2 done, no change: Enter on "Back to the gaming floor" on the play-money page goes to `#/` with all 280 tiles.
+- 2026-12-02: UI-V21-3 done, no change: with "Your numbers" open at 390 px, 10 Tab presses never leave the dialog.
+- 2026-12-02: UI-V21-4 NOT YET PROVEN: the checkbox toggles and the table returns to 9 rows when unticked, but with no mini-game played all 9 rows stay when it is ticked, so the filter's effect is not seen. The check needs one mini-game played first. Carried into UI-V22-1 below, not counted as passed.
+- 2026-12-02: UI-V21-5 done: full default layout audit clean (280 game screens and the lobby), exit 0, DONE. Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-02: Section UI-V21 closed. UI-V21-4 carried to UI-V22-1 as not yet proven.
+
+## Section UI-V22: prove the arcade filter and keep the layout checks green
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Play one mini-game (the arcade's first tile) headless, then return to the arcade and tick "Only games I have not played yet". Check: the played game's row drops and the row count goes below 9. Files: tools/ui/arcfilter.cjs (new, committed under tools/ui/). Check: exit 0.
+2. Confirm the same checkbox state survives a reload with localStorage on. Check: the reload shows the ticked state; if it does not, record "not persisted" as the decision and move on.
+3. Run tools/ui/title-check.cjs and tools/ui/name-check.cjs after UI-V22-1. Check: both exit 0.
+4. Run tools/ui/small-text.cjs --below 11 at 390 px and write the count into the notes. Check: exit 0 (it is a measurement).
+5. Run tools/ui/focus-return.cjs. Check: exit 0.
+
+Next: UI-V22-1.
+- 2026-12-02: UI-V21-4 reading corrected: the earlier probe counted every `tbody tr`, and the filter hides rows with `r.hidden`, so its 9 → 9 was a probe bug, not a filter bug. Proven by UI-V22-1.
+- 2026-12-02: UI-V22-1 PASS: tools/ui/arcfilter.cjs seeds one play with the store's recordArcade, then ticks the box: 9 → 8 visible rows, count line "8 of 9 mini-games", seeded row hidden; unticked restores 9. 1280 and 390 px.
+- 2026-12-02: UI-V22-2 decision: the filter is a per-visit choice and is not saved. A reload shows it unticked (checked in the same tool). Rejected: saving it to localStorage (a filter that survives a reload hides games from a player who forgot it was on).
+- 2026-12-02: UI-V22-3 PASS: title-check 280/280, name-check 280 tiles 0 mismatches.
+- 2026-12-02: UI-V22-4 PASS: small-text --below 11 at 390 px, 0 text under 11 px on 280 routes.
+- 2026-12-02: UI-V22-5 PASS: focus-return 294 dialogs closed by Escape, 0 focus losses.
+- 2026-12-02: Section UI-V22 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V23: more checks on the lobby and the game screens
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Run `node tools/ui/landscape-check.cjs` (844 by 390 and 667 by 375). Check: no sideways scroll; record the button-height count as a measurement.
+2. Run `node tools/ui/fold-check.cjs` at 390 by 844. Check: each game whose main action sits below the fold is named in the notes with the reason; fix any stage gap outside 8 to 24 px.
+3. Run `node tools/ui/text-widows.cjs` at 390, 1280 and 320 px. Check: no new one-word last line in a game's hint; record the count.
+4. Run `node tools/ui/return-text.cjs --lobby`. Check: exit 0 (every lobby tile's "N% return" matches its note).
+5. Run `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0.
+
+Next: UI-V23-1.

@@ -37,10 +37,11 @@
 /* the pay table's headers and the bet label draw at 11 px in the zoom bands: 13.8 px at 0.8 (760 px high and less) and 13 px at 0.85 (art lane, round one
    hundred and twenty-eight, item AT). The Spin moves from 697 to 701 px at 720 high, and stays in view. */
 @media (min-width: 901px) and (max-height: 760px) { .game.wheel-game .wheel-table th, .game.wheel-game .label { font-size: 13.8px; } }
-@media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game .wheel-table th, .game.wheel-game .wheel-table td, .game.wheel-game .label { font-size: 15px; } }
+/* J1 (UI lane): the pay table and the BET label draw at 12.8 px on screen at zoom 0.85 with 15 px CSS; 15.4 px CSS reads 13.1 px, so they clear the 13 px floor */
+@media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game .wheel-table th, .game.wheel-game .wheel-table td, .game.wheel-game .label { font-size: 15.4px; } }
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game { zoom: 0.85; } }
 /* the wheel's header and footer text (.muted, .hint) is 13px CSS, 11px on screen at zoom 0.85; 15px CSS reads about 12.75px (UI lane, Z7) */
-@media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game .muted, .game.wheel-game .hint { font-size: 15px; } }
+@media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game .muted, .game.wheel-game .hint { font-size: 15.4px; } }
 /* The Vault Rush screens (Vault Rush and Vault Rush Boost, the only routes with `.stage.vault`) are zoomed the same way: at full size the SPIN ends at 978 px,
    below the fold at 1280 by 720, 800 and 1366 by 768 (art lane, round one hundred and twenty-four, item YC). At 0.75 it ends at 763 px, in view at 768, 800 and
    900 high. The Hold & Win board is zoomed with the stage, so its coin values are smaller by the same share (checked by tools/playtest/vaultrush-bonus.cjs).

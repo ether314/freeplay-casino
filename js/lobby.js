@@ -240,7 +240,9 @@ export function mount(root, ctx) {
       renderTiles();
     },
   });
-  const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
+  // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
+  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; renderTiles(); search.focus(); } });
+  const noMatch = h('p', { class: 'muted no-match', hidden: true }, h('span', { text: 'No games match that search. ' }), clearSearch);
 
   // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
   // The pick pill says what the pick is worth today: "+10 XP" until its bonus is claimed, then "claimed".
@@ -466,7 +468,7 @@ export const playMoney = {
           'ul',
           { class: 'pm-list' },
           h('li', { text: 'No store, no way to buy tokens, no cash‑out and no prizes.' }),
-          h('li', { text: 'The daily allowance tops your purse up once a day. There is no other top‑up.' }),
+          h('li', { text: 'The daily allowance tops your purse up once a day. The Add button under your balance is the only other top‑up.' }),
           h('li', { text: 'Free play games hold no tokens and pay nothing.' }),
           h('li', { text: 'Balances and history stay in this browser. Nothing leaves your machine.' }),
           h('li', { text: 'For adults (18+).' }),
