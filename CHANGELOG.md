@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush plaque's corner gems glint
+
+- **The change**: each of the four corner gems on the GEM RUSH plaque has a small glint at its centre, made in GIMP (`tools/assets/gimp/plaque-glint.sh`). The gold frame is unchanged.
+- **The effect**: small; the plaque's gems catch the light.
+- **Checked**: `check-sharpness.cjs --dpr=2 slots`, `check-contrast.cjs slots` and `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches.
+- **Not checked**: the glint at 3x on a real phone, by eye.
+
 ## Art lane: the Gem Rush logo has a soft shadow under its letters
 
 - **The change**: the GEM RUSH logo has a soft dark shadow under its gold letters, so the title lifts off the violet behind it. Made in GIMP (`tools/assets/gimp/logo-shadow.sh`) and carried into its copies.
