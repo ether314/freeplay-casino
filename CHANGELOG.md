@@ -151,6 +151,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On the Seven Deadly Sins, Pretty Girls and Vault Rush screens in the short desktop band (761 to 920 px high), the BALANCE, WIN, TOTAL BET and Turbo and Auto spins labels are a little larger, so they read at 13 px or more on screen. The SPIN button stays in view at 1280 by 800.
 
+## UI lane: the last short-band labels
+
+- In the short desktop bands, the Gem Rush and Slots screens' BALANCE, WIN, TOTAL BET, Turbo and Auto spins labels and the win line, the Coin Pusher's header, hint and PUSHED OFF label, and the Vault Rush win line are a little larger. Every stage now draws its labels at 13 px or more on screen at 1280 by 844. The buttons stay in view.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
