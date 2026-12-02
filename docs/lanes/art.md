@@ -49,6 +49,24 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 - Done 2026-12-02: a soft stage vignette, `tools/assets/gimp/stage-vignette.sh` (GIMP, an ellipse at 92 percent, feathered by a third, black at 22 percent) on the shipped source pictures (`stage-gem.png` and the 2x source; no re-render), re-encoded, shaded once (`gemrush-contact.py`), tablets resized. Subtle by design: the edges fall a little, the centre stays lit. Checks: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths unchanged).
 - Blocked (Tried 2026-12-02, twice, parked): gem-coloured caustic pools on the floor under each cluster. Tried: a spot straight above each base (its own glass shadows the pool: nothing visible); the spots moved in front and aimed at the base at 300 W, then 1500 W (the floor brightens, the pools do not show); then the floor's base colour lifted from 0.04 to 0.13 (still no visible pool). Cause: the floor's diffuse colour is near black, so the lights barely show on it. Unblock: a re-lit floor (a brighter diffuse colour across the stage, checked against the cabinet's contrast), a separate decision for the owner; not done here, the reverted script is the shipped one.
 
+## Run log (2026-12-02)
+
+- weekly figure: not visible (this session has no usage display; the pause rule waits until it is visible)
+- five-hour figure: not visible
+- Shipped this run: the desktop stage depth (`35dfd427` with the vignette; the round above).
+
+### Vision (round, 2026-12-02; the list was empty after the stage round)
+
+Each has its check; take the first one with no block.
+
+1. The desktop stage's floor and wall colour: a gem-coloured wash on the back wall behind each cluster (Blender, `gemrush-stage.py`, desktop only). Check: a 640 px preview read by eye, `check-contrast.cjs --width=1280 slots`, shipped as a re-render through the same chain (bloom, grade, WebP, contact once, tablets).
+2. The stage's crystal shards get a GIMP rim light on their top edges, a thin warm line (a Screen layer on the shard pixels only). Check: `check-sharpness.cjs --dpr=2 slots` clean; read at 1280 px by eye; the reel window unchanged in the fingerprint.
+3. The phone stage (`stage-gem-portrait.webp`) gets the same floor reflections, if the file grows under 8 KB (the phone budget margin). Check: `weight.cjs --width=390 --dpr=2 slots` still under 770 KB; read at 390 px.
+4. The TOTAL BET coin stack (`assets/machine/coin-stack.webp`): a gold sheen on its top coin, a GIMP pass. Check: the bet cell read at 390 px at 2x; `check-sharpness.cjs` clean.
+5. The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
+
+Blocked: the caustic pools (see the stage round above). Not taken again without a re-lit floor.
+
 ## Open queue (the standing queue)
 - Cleared 2026-12-01 (round 217, MJ): XA, the in-cell jackpot names at 390 px. It was unblocked by YA (2026-11-30: a forced jackpot cell with the game's own markup, read by eye at 390 px and 2x, `ya-jackpot-390.png`). Nothing is open here.
 - Cleared 2026-12-01 (round 249, JG2): the lobby's symbol pictures on 2x phones 320 px wide and narrower take the 192 px copy (`sym3` in `js/lobby.js`, commit 03a138ec). The round 186 block was probably a copy the page had already loaded (round 249, JG4 and JG8); the items are in round 249, JG3 to JG8.
