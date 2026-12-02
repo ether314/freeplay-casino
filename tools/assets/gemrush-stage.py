@@ -19,6 +19,8 @@ PORTRAIT = len(argv) > 1 and argv[1] == 'portrait'
 PREVIEW = 'preview' in argv
 # hd renders the desktop stage at 2560 x 1600, the same framing and samples, for screens at 2 device pixels per pixel (art lane, round ninety-three item T93-A)
 HD = 'hd' in argv
+# mask renders only the crystal shards, as white on black, with the same camera (2026-12-02: the rim light needs the shards' own pixels)
+MASK = 'mask' in argv
 opts = {a.split('=')[0]: float(a.split('=')[1]) for a in argv if a.startswith('--') and '=' in a}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -199,9 +201,26 @@ cam.rotation_euler = (math.radians(84), 0.0, 0.0)
 bpy.context.collection.objects.link(cam)
 scene.camera = cam
 
+if MASK:
+    # only the shards, as white emission on a black world: the same framing, so the mask lines up with the stage picture
+    for o in list(bpy.data.objects):
+        if not (o.name.startswith('Shard') or o.name == 'Camera'):
+            bpy.data.objects.remove(o, do_unlink=True)
+    white = bpy.data.materials.new('MaskWhite')
+    white.use_nodes = True
+    wp_ = white.node_tree.nodes['Principled BSDF']
+    wp_.inputs['Base Color'].default_value = (0.0, 0.0, 0.0, 1.0)
+    wp_.inputs['Emission Color'].default_value = (1.0, 1.0, 1.0, 1.0)
+    wp_.inputs['Emission Strength'].default_value = 1.0
+    for o in bpy.data.objects:
+        if o.name.startswith('Shard'):
+            o.data.materials.clear()
+            o.data.materials.append(white)
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.0, 0.0, 0.0, 1.0)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.0
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
-scene.cycles.samples = 48 if PREVIEW else 320   # enough samples that the glass has no sampling grain (64 left a visible speckle); the preview is only for placement
+scene.cycles.samples = 48 if PREVIEW else (64 if MASK else 320)   # enough samples that the glass has no sampling grain (64 left a visible speckle); the preview is only for placement
 scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 6
 # Standard, not AgX: AgX would wash the saturated gems toward white

@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush crystals have a thin warm edge
+
+- **The change**: each crystal shard on the desktop stage has a thin warm gold rim along its inner edge, so the cut glass reads as polished rather than flat. The rim comes from the shards' own silhouette (a mask rendered from the same scene), so nothing outside the crystals changes. The phone stage is unchanged.
+- **The effect**: the two outer crystal clusters' edges are crisper and warmer at 1280 px; the rest of the stage is the same.
+- **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `check-sharpness.cjs --dpr=2 slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
+- **Not checked**: the 2x copy's rim by eye.
+
 ## Art lane: the TOTAL BET coin stack has a soft sheen on its top coin
 
 - **The change**: a soft white sheen across the top coin of the Gem Rush TOTAL BET stack, made in GIMP (`tools/assets/gimp/stack-sheen.sh`), so the coins read as polished metal rather than a flat disc. The stack's copies are regenerated from the same source.
