@@ -10458,3 +10458,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V17-3 done, no change: Right on the All games tab selects Slots and focuses it.
 - 2026-12-02: UI-V17-4 done, no change: hovering the first lobby tile leaves the second tile's box at 479, 327, 321 by 287 px.
 - 2026-12-02: UI-V17-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V17-5 done: the full default layout audit after UI-V17: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V17 closed. Next: write section UI-V18 from the lane goal, each item with its check, and start the first.
