@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush phone stage loses the warm disc above its sign
+
+On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sign. The shaft is now hidden on the phone render only; the desktop stage is unchanged. The phone picture is re-rendered with the same bloom and grade and re-encoded (58.8 KB, 40.6 dB at 984 and 1140 device px). Checked at 390 and 320 px (contrast clean, slots 552 KB under its 770 KB budget, audit clean).
+
 ## Art lane: the Gem Rush medium and small win heaps have sparkles too
 
 - **The change**: the medium and small gold heaps behind the WIN amount glint on their coin tops, as the large heap does, so every size of the win heap matches. Made in GIMP from each heap's own picture.

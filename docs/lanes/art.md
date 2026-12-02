@@ -84,7 +84,7 @@ Each has its check; take the first one with no block.
 ### Vision (round seven, 2026-12-02; from a fresh look at the 1280 and 390 px screens, not the old lists)
 
 1. (DECIDED 2026-12-02, no change; supersedes V101-D's premise only if the owner asks.) The desktop floor's reflections read as soft blocks in a fresh look. A 0.03 floor roughness preview (`blender -b --python tools/assets/gemrush-stage.py -- <scratch>/prev-rough.png preview`, cropped at 2x) gives clear crystal outlines, but it sits nearer the mirror that V101-D rejected, and the full chain (bloom, grade, vignette, WebP, contact shadows, tablets) was not re-run. Kept at roughness 0.25 as V101-D decided. The stage file is unchanged.
-2. On phones the warm glow behind the GEM RUSH sign is a stray blob (the light-shaft cone's top cap, seen at 390 px). Trim the shaft on the phone frame only (`gemrush-stage.py`, portrait) so the glow sits behind the sign as a halo. Check: `check-contrast.cjs slots` at 390 and 320 px clean; `weight.cjs --width=390 --dpr=2 slots` under 770 KB; read at 390 px by eye.
+2. (DONE 2026-12-02, shipped) On phones the warm glow behind the GEM RUSH sign is a stray blob (the light-shaft cone's top cap, seen at 390 px). Trim the shaft on the phone frame only (`gemrush-stage.py`, portrait) so the glow sits behind the sign as a halo. Check: `check-contrast.cjs slots` at 390 and 320 px clean; `weight.cjs --width=390 --dpr=2 slots` under 770 KB; read at 390 px by eye.
 
 ### Vision (round six, 2026-12-02; round five is closed)
 
@@ -106,7 +106,7 @@ Each has its check; take the first one with no block.
 
 Fingerprint note (2026-12-02): `fingerprint.cjs --check slotsboost` moves with the Boost heap change AND without it (checked with the four Boost files restored to the previous commit); the WIN cell at idle shows no heap, so the move comes from other lanes' merges on that route. Not re-baselined here; the owner of that change should baseline it.
 
-Round four is done. Round five is closed (item 1 done, 2 and 3 dropped on their premises). Round six: items 1 and 3 dropped on their premises; item 2 is open (it needs a re-render). Round seven is written from a fresh look (below): item 1 is next. Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
+Round four is done. Round five is closed (item 1 done, 2 and 3 dropped on their premises). Round six: items 1 and 3 dropped on their premises; item 2 is open (it needs a re-render). Round seven is written from a fresh look (below): item 1 decided no change, item 2 done. Round eight is next: write it from a fresh look at 1280 and 390 px. Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
 
 Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
 

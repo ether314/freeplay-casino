@@ -192,7 +192,8 @@ if DESK:
     vol.inputs['Anisotropy'].default_value = 0.35
     vt.links.new(vol.outputs['Volume'], out.inputs['Volume'])
     shaft.data.materials.append(vm)
-    shaft.hide_render = False
+    # the phone frame shows the cone's top cap as a warm disc above the sign (2026-12-02, art lane round seven item 2): the shafts stay on the desktop only
+    shaft.hide_render = PORTRAIT
 
 # the camera looks straight on, a little above the floor, with a long lens so the shards keep their shape
 cam_data = bpy.data.cameras.new('Camera')
