@@ -135,6 +135,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On desktop screens wider than 768 pixels, the Pachinko bin labels, the baccarat road odds ("pays 0.95 to 1") and the dice scale numbers are 13px, up from 12px, the size phones already used. Full layout audit clean at six widths (280 screens and the lobby); the Pachinko screen was read at 1280 by 800.
 
+## UI lane: the play-money page names the Add button as the only other top-up
+
+- The Play money page said "There is no other top-up", which was not true: the Add button under the balance is a top-up the owner chose on 2026-11-29. The line now reads "The Add button under your balance is the only other top-up." Layout checked at 320 and 390 px and by the full audit (280 screens and the lobby, clean).
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
