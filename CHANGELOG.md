@@ -9,6 +9,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the Keno pay pills are 13px on tablets too
+
+- The Keno pay pills are 13px up to 768 px (was up to 480 px), so the tablet screens have no 12px Keno text. Visible text under 13px at 768 px on Keno and Keno Boost is gone (the roulette wheel's numbers are the one left, recorded).
+
 ## UI lane: no visible text under 13px on phones
 
 - The blackjack hand labels on the 3D felt are 13px on phones (were 12px). With the Keno, dice scale and arcade stat changes, no text on any of the 280 routes at 390 px is under 13px.
