@@ -10292,3 +10292,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V8-1 started.
 - 2026-12-02: UI-V8-1 measured, no change: the first tile row starts at 960 px at 1280 by 720, 1366 by 768 and 1280 by 800 (the first screen's order, decided in section 25 item 3). Recorded as the decision.
 - 2026-12-02: UI-V8-2 done: `js/lobby.js` no-match line gets a Clear search button (clears the field and query, returns focus to the field). Headless at 390 px: "zzzz" shows the line; Clear restores 280 tiles. Lobby audit clean at 320, 390 and 1280 px.
+- 2026-12-02: UI-V8-3 done: full default audit after the UI-V7 and UI-V8-2 changes, run in the background with `--report`: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Next: UI-V8-4 (256 px on the boost pairs) and UI-V8-5 (the back link at 320 px).
