@@ -10796,3 +10796,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 2. `sr-names.cjs` at 390 px: clean, 281 routes, every visible control has a name (exit 0). Done. The first run after a worker restart was killed (exit 137); the rerun in the background passed.
 3. The gem overlap on the 390 px hero (a pink gem across the top of the dotted frame): measured. On the lobby the hero is the 3D canvas (`threeDPlanned()`, js/hero3d.js), so the flat `.hero-gems` rules do not apply there. The overlap is in the art lane's file; it is already handed over in cross-lane.md (section 2026-12-02, the 3D gem handover). No change in the ui lane.
 4. Ship: notes only (no CSS changed).
+
+## Section UI-V37: the pages a returning player reads (Vision, five new items)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The Progress page (`#/progress`) at 1280 by 800 read by eye, screenshot in the scratchpad. Check: a written list of up to three issues; any single-rule fix in app.css, then `audit.cjs --ids progress --widths 1280` exit 0.
+2. The Arcade page (`#/arcade`) at 390 by 844 read by eye, the sort headers and the checkbox row. Check: a written reading; no change without a decision.
+3. The chip history inside Progress at 390 px: one card per row, no sideways scroll. Check: `audit.cjs --ids progress --widths 390` exit 0.
+4. The "Your numbers" dialog at 320 px: the figures wrap without clipping. Check: `dialog-widows.cjs` exit 0 and a screenshot read by eye.
+5. Ship with `ship.cjs --smoke dice,slots,progress` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V37-1.
