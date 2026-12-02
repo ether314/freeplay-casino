@@ -10785,3 +10785,12 @@ Next: UI-V35-1.
 - 2026-12-02: UI-V35-2 reviewed (search and filter row at 1280): the search field is a 360 px row under the chips, left aligned, matching the chip widths. A full-width field would read as a form. No change.
 - 2026-12-02: UI-V35-3 reviewed (top bar at 1024 by 768): one row, every control fits, the hero, daily and progress cards line up. No change.
 - 2026-12-02: UI-V35-4 and 5 not needed (no CSS changed). Section UI-V35 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V36 from the Vision list.
+
+## Section UI-V36: accessibility names and the hero at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. `headings.cjs` at 390 px: clean, 281 routes, one title heading each. Done (exit 0).
+2. `sr-names.cjs` at 390 px: clean, 281 routes, every visible control has a name (exit 0). Done. The first run after a worker restart was killed (exit 137); the rerun in the background passed.
+3. The gem overlap on the 390 px hero (a pink gem across the top of the dotted frame): measured. On the lobby the hero is the 3D canvas (`threeDPlanned()`, js/hero3d.js), so the flat `.hero-gems` rules do not apply there. The overlap is in the art lane's file; it is already handed over in cross-lane.md (section 2026-12-02, the 3D gem handover). No change in the ui lane.
+4. Ship: notes only (no CSS changed).
