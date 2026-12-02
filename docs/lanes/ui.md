@@ -1546,10 +1546,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 932 (2026-12-02: the laps continue from `odddie`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Full audit, alone (laps 932 is 3 × 310 + 2, so the full run is due).** Run `node tools/ui/audit.cjs all --report <scratchpad>/audit932.txt` in the foreground with a `timeout` of about 590 seconds (it took about eight minutes in laps 929). Any finding is fixed in `css/app.css` or recorded here with its reason before the next item.
+2. **Review lap at 390 px from `odddie`.** Check, as written: `shots --after odddie --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six.
+
 ## Laps backlog 931 (2026-12-02: the laps continue from `topcard`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Review lap at 390 px from `topcard`.** Check, as written: `shots --after topcard --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six.
+1. **Review lap at 390 px from `topcard`.** DONE 2026-12-02 (luckyseven, luckysevenboost, oddtotal, pairparity, pairparityboost, twinorsuit): clean, no change; `check` exit 0. The printed cursor is `twinorsuit`. Check, as written: `shots --after topcard --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (bigdie, doubleheads, majoritycoins, odddie, tripleheads, twinorsuitboost): clean, no change; `audit centre` exit 0. The printed cursor is `odddie`. Check: the same bar at desktop width, with `audit centre` on the six.
 3. **No full audit in this block.** Laps 931 is 1 mod 3. The next full run is laps 932 (932 = 3 × 310 + 2).
 
 ## Laps backlog 930 (2026-12-02: the laps continue from `aces5boost`, the cursor the 1280 px lap printed; take them in order)
@@ -7484,6 +7490,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 931 items 1 and 2 done (390 px `topcard` to `twinorsuit`, 1280 px `twinorsuit` to `odddie`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 932 written (full audit is item 1).
 - 2026-12-02: Laps 930 items 1 and 2 done (390 px `aces5boost` to `samesuit`, 1280 px `samesuit` to `topcard`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 931 written.
 - 2026-12-02: Laps 929 items 2 and 3 done (390 px `twinboost` to `alldiffboost`, 1280 px `alldiffboost` to `aces5boost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 930 written.
 - 2026-12-02: Laps 929 item 1 done: full `audit all` clean (exit 0). Next: laps 929 items 2 and 3 (390 px from `twinboost`, then 1280 px).
