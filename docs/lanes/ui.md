@@ -1546,10 +1546,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 940 (2026-12-02: the laps continue from `nosixboost`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `nosixboost`.** Check, as written: `shots --after nosixboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+3. **No full audit in this block.** Laps 940 is 1 mod 3. The next full run is laps 941 (941 = 3 × 313 + 2).
+
 ## Laps backlog 939 (2026-12-02: the laps continue from `doublesboost`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Review lap at 390 px from `doublesboost`.** Check, as written: `shots --after doublesboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0 (use the six route names the shots print, not a guess).
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+1. **Review lap at 390 px from `doublesboost`.** DONE 2026-12-02 (suithuntboost, aceorkingboost, headsredboost, justonebigboost, anypairboost, topcardboost): clean, no change; `check` exit 0. The printed cursor is `topcardboost`. Check, as written: `shots --after doublesboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0 (use the six route names the shots print, not a guess).
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (fivefacesboost, bothlowboost, bothhighboost, acehuntboost, hightotalboost, nosixboost): clean, no change; `audit centre` exit 0. The printed cursor is `nosixboost`. Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
 3. **No full audit in this block.** Laps 939 is 0 mod 3. The next full run is laps 941 (941 = 3 × 313 + 2).
 
 ## Laps backlog 938 (2026-12-02: the laps continue from `bothbigboost`, the cursor the 1280 px lap printed; take them in order)
@@ -7532,6 +7538,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 939 done (390 px `doublesboost` to `topcardboost`, 1280 px `topcardboost` to `nosixboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 940 written (cursor `nosixboost`).
 - 2026-12-02: Laps 938 done: full `audit all` clean (exit 0); 390 px `allsameboost` to `twofacesboost` and 1280 px `fourfacesboost` to `doublesboost`: twelve screens read, clean; `check` and `audit centre` exit 0. Laps 939 written (cursor `doublesboost`).
 - 2026-12-02: Laps 937 done (390 px `coinmatch3boost` to `tripleheadsboost`, 1280 px `coinmatch3boost` to `tripleheadsboost`, cursor `bothbigboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 938 written (full audit is item 1).
 - 2026-12-02: Laps 936 done (390 px `starpair` to `cherryscatterboost`, 1280 px `cherryscatterboost` to `coinmatch3boost`): twelve screens read, clean. Laps 937 written.
