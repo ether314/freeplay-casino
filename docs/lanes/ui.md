@@ -10524,3 +10524,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V20-3 done, no change: with the Paytable open at 390 px, 12 Tab presses never leave the dialog (its only focusable control is Close).
 - 2026-12-02: UI-V20-4 done, no change: at 1024 px the five category chips share one top edge (852 px).
 - 2026-12-02: UI-V20-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V20-5 done: the full default layout audit after UI-V20: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V20 closed. Next: write section UI-V21 from the lane goal, each item with its check, and start the first.
