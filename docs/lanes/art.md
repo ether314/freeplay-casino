@@ -83,7 +83,7 @@ Each has its check; take the first one with no block.
 
 ### Vision (round five, 2026-12-02; round four is done)
 
-1. The medium and small heaps (`coin-pile-m.png`, `coin-pile-s.png`) get the same sparkles as the large one, at points measured on each picture (the gold heap's points scaled to each picture's size). Check: `gemrush-pile-sizes.py --check` passes; `check-sharpness.cjs --dpr=3 slots` clean; read the medium and small heaps at 3x by eye.
+1. DONE 2026-12-02 (`tools/assets/gimp/pile-sparkle-m.sh` and `-s.sh`: the points measured on each picture, five on the medium heap and four on the small; the small heap's sparkles sit on its four coin tops). `gemrush-pile-sizes.py` rewrote the 131 and 88 px gold copies; the 112, 56, 72 and 40 px copies are rebuilt by hand (Lanczos, lossless) from the same sources. Only the gold medium and small files changed (git). Checks: `check-sharpness.cjs --dpr=3 slots` clean; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint --check slots` matches. Was: The medium and small heaps (`coin-pile-m.png`, `coin-pile-s.png`) get the same sparkles as the large one, at points measured on each picture (the gold heap's points scaled to each picture's size). Check: `gemrush-pile-sizes.py --check` passes; `check-sharpness.cjs --dpr=3 slots` clean; read the medium and small heaps at 3x by eye.
 2. The Boost crest (`crest-gem-boost.png`, if it has a PNG source) gets a small glint, as the base crest does. Check: `tile-art.cjs` clean at 390 and 320 px; read at 3x by eye.
 3. The three-coin and one-coin stack tiers (`coin-stack-1`, `-3`) get the sheen too, once their PNG sources exist (a note for the owner first: they are built from raw Blender renders that are not in the repo). Check: `check-contrast.cjs slots` clean; read the bet cell at 390 px for each tier.
 
@@ -95,7 +95,7 @@ Each has its check; take the first one with no block.
 
 Fingerprint note (2026-12-02): `fingerprint.cjs --check slotsboost` moves with the Boost heap change AND without it (checked with the four Boost files restored to the previous commit); the WIN cell at idle shows no heap, so the move comes from other lanes' merges on that route. Not re-baselined here; the owner of that change should baseline it.
 
-Round four is done. Round five, item 1 is next. Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
+Round four is done. Round five, item 2 is next. Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
 
 Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
 

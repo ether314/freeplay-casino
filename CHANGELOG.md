@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush medium and small win heaps have sparkles too
+
+- **The change**: the medium and small gold heaps behind the WIN amount glint on their coin tops, as the large heap does, so every size of the win heap matches. Made in GIMP from each heap's own picture.
+- **The effect**: small; the heaps' layout and the WIN amount are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slots`, `check-contrast.cjs slots` and `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots` matches.
+- **Not checked**: the medium and small heaps on a real big win, by eye at 3x.
+
 ## Art lane: the Gem Rush Boost big-win heap has sparkles on its coins
 
 - **The change**: the Boost version of the big-win gold heap has the same small sparkles as the gold one, so the Boost win glints too. Made in GIMP from the Boost heap's own picture.
