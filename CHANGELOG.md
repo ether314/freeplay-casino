@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush phone stage has the same depth as the desktop
+
+- **The change**: the phone stage behind the cabinet has the desktop's depth: soft coloured light pools on the floor and a glow where the wall meets the floor. The floor stays matte on phones, since a glossy floor mirrored the lights as bright spots.
+- **The effect**: a soft gold glow behind the title sign, and a floor with light in it; the cabinet and the controls are unchanged.
+- **Checked**: `weight.cjs --width=390 --dpr=2 slots` is 565 KB (budget 770; was 557); `check-contrast.cjs` at 390 and 320 px clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --update slots gemhd` (the phone picture moved on purpose), read at 390 px.
+- **Not checked**: 320 px by eye.
+
 ## Art lane: the Gem Rush crystals have a thin warm edge
 
 - **The change**: each crystal shard on the desktop stage has a thin warm gold rim along its inner edge, so the cut glass reads as polished rather than flat. The rim comes from the shards' own silhouette (a mask rendered from the same scene), so nothing outside the crystals changes. The phone stage is unchanged.
