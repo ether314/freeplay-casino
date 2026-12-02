@@ -7629,6 +7629,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: Y3 done: `audit.cjs --ids keno --widths 390,1280` clean (the 13px pills in the Keno screen; the dialog read is not separate).
 - 2026-12-02: Y4 done: `return-text.cjs` exit 0.
 - 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
+- 2026-12-02: A1 done: the Gem Rush Paytable (`gem3d`) at 390 by 844, scrolled to the end: the rows and the note read; the sticky Close bar is the design, as on Slots.
+- 2026-12-02: queue, next five (each with its check; the first is B1):
+  B1. The Vault Rush Paytable (`vaultrush`) at 390 by 844, scrolled to the end, read by eye. Check: read; `audit.cjs --ids vaultrush --widths 390` clean.
+  B2. The lobby tile titles at 1024 px read by eye (the two-column band the title and PLAY line share). Check: read; `text-widows.cjs --widths 1024` stays at 0 for the lobby.
+  B3. The 'Daily tokens collected' card's italic line at 320 px (two lines, one word on the second): check `text-widows.cjs --widths 320`, the lobby line count recorded. Check: no new lobby widow in that card.
+  B4. `dice-scale` at 1280: the 13px scale numbers (AA5) read once at desktop width. Check: read; `audit.cjs --ids dice,diceboost --widths 1280` clean.
+  B5. The `bac-zone-odds` at 1280 (AA5, 13px): read once on the baccarat route. Check: read; `audit.cjs` on the baccarat route at 1280 clean.
 - 2026-12-02: Z10 done: the routes with a Paytable are the ones whose source creates it (`js/games/slots.js`, `gem3d.js`, `vaultrush.js`). Slots Paytable read at 390 by 844: the note under the table runs beneath the sticky Close bar until the dialog is scrolled; scrolled to the end, the whole note reads. The sticky action bar is the design (its own fade), so no change.
 - 2026-12-02: Z11 done: 'Your numbers' at 390 by 844 read: the same sticky Close bar and scroll; the rows fit.
 - 2026-12-02: Z12 done: `audit.cjs --ids keno,kenoboost --widths 768` clean.
