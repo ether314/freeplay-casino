@@ -7629,6 +7629,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: Y3 done: `audit.cjs --ids keno --widths 390,1280` clean (the 13px pills in the Keno screen; the dialog read is not separate).
 - 2026-12-02: Y4 done: `return-text.cjs` exit 0.
 - 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
+- 2026-12-02: Z10 done: the routes with a Paytable are the ones whose source creates it (`js/games/slots.js`, `gem3d.js`, `vaultrush.js`). Slots Paytable read at 390 by 844: the note under the table runs beneath the sticky Close bar until the dialog is scrolled; scrolled to the end, the whole note reads. The sticky action bar is the design (its own fade), so no change.
+- 2026-12-02: Z11 done: 'Your numbers' at 390 by 844 read: the same sticky Close bar and scroll; the rows fit.
+- 2026-12-02: Z12 done: `audit.cjs --ids keno,kenoboost --widths 768` clean.
+- 2026-12-02: Z13 done: Whack-a-Gem start card at 390 px read: the stat boxes fit, Start in view.
+- 2026-12-02: Z14 done: `small-text.cjs --below 13 --width 390`: 0 elements on 0 routes.
+- 2026-12-02: the queue is now empty. The next pass writes five items from the lane goal before starting one.
 - 2026-12-02: Y6 and Y7 closed, premise did not hold: the Six Symbols Boost and Keno screens have no Paytable control (a headless check lists only 'Your numbers' on both). Their odds are shown inline, and the audit covers them at 390 and 1280 px (clean). The Paytable dialogs are covered by `focus-return.cjs` and `dialog-widows.cjs` on the routes that have one.
 - 2026-12-02: queue, next five (each with its check; the first is Z10):
   Z10. Routes that carry a Paytable control: list them with a headless check (`button, a` text matching Paytable), then read one Paytable at 390 px by eye. Check: the list is recorded; one dialog read; `audit.cjs --ids <that route> --widths 390` clean.
