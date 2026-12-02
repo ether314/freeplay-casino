@@ -1548,7 +1548,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 929 (2026-12-02: the laps continue from `twinboost`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Full audit, alone (laps 929 is 3 × 309 + 2, so the full run is due).** Run `node tools/ui/audit.cjs all --report <scratchpad>/audit929.txt` in the background, with the `.git/lane-waiting` wait from "Never sit waiting on a test". Read the report once it ends; any finding is fixed in `css/app.css` or recorded in this file with its reason before the next item.
+1. **Full audit, alone (laps 929 is 3 × 309 + 2, so the full run is due).** DONE 2026-12-02: `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, run in the foreground in about eight minutes. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit929.txt` in the background, with the `.git/lane-waiting` wait from "Never sit waiting on a test". Read the report once it ends; any finding is fixed in `css/app.css` or recorded in this file with its reason before the next item.
 2. **Review lap at 390 px from `twinboost`.** Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
@@ -7472,6 +7472,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 929 item 1 done: full `audit all` clean (exit 0). Next: laps 929 items 2 and 3 (390 px from `twinboost`, then 1280 px).
 - 2026-12-02: Laps 928 item 2 done (1280 px, `stardouble` to `twinboost`): six screens read, clean; `audit centre` exit 0. Laps 929 written (its full `audit all` is item 1; not run yet).
 - 2026-12-02: Laps 928 item 1 done (390 px, `doubles` to `bellbonusboost`): six screens read; one fix. The Crown Wild Triple Boost pill "Three cherries · 17.94:1" wrapped with its middle dot at the start of the second line. The pill labels are built in the shared `mountWildTriple` (`js/games/wildtriple.js`, a games-lane file: a no-break space before each middle dot, a five-line change, logged in `cross-lane.md`). Now "Three cherries ·" / "17.94:1". `check` on the six exits 0. Not checked: the other `· N:1` pills in other games at 390 px; a wrap of that kind may still exist there.
 - 2026-12-01: Laps backlog 927 item 2 done: 1280 px lap from `coinstreak` (six screens, `coinstreakboost` to `doubles`) read; `audit centre` clean, exit 0; `audit gap` ran because `js/hero3d.js` changed (`dee35365`): `GAP: clean (280 screens at 1280 px; 251 with a line under a stage, 29 with no line)`, `DONE exit=0`; no change. Sweep baseline now `89f7624f`. Cursor: `doubles`.
