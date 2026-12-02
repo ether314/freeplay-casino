@@ -10301,3 +10301,15 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   UI-V9-5. A 1280 screenshot of the lobby read by eye for the hero's spacing after the UI-V8 change. Check: a recorded reading with a decision, no change without one.
 - 2026-12-02: Section UI-V9 written; UI-V9-1 started.
 - 2026-12-02: UI-V9-1 done, no change: under `reduce` the hero's `.art-rays` and `.hero-card::before` have animation `none` at 1e-05 s (normal motion: spin 50 s and bulbs 1.4 s). Page-wide, 1 element still has a duration above zero under reduce, the same 1e-05 s rule. Recorded as a pass. Next: UI-V9-2.
+- 2026-12-02: UI-V9-2 done, no change: the five filter chips' counts (All games 280, Slots 20, Table games 115, Player-favored 127, Free play 18) match the tiles shown with no search.
+- 2026-12-02: UI-V9-3 decided, no change: the session pill is hidden at 560 px and below by the existing `#net { display: none; }` (`css/app.css`, the phone rule). At 768 px the chip sits inside the bar on one line. Recorded as the decision: on phones the session net is in "Your numbers".
+- 2026-12-02: UI-V9-4 done, no change: on slots at 390 px the Paytable's Close button is in view (734 to 780 px of an 844 px viewport). Dice and Keno have no Paytable button, so they are not in the sample.
+- 2026-12-02: UI-V9-5 done, no change: the 1280 by 800 lobby screenshot read by eye: the top bar, the hero, the daily card and the progress card are evenly spaced, nothing clips. Section UI-V9 closed.
+
+## Section UI-V10: the next review (2026-12-02; take them in order)
+1. **Lobby at 1024 by 768 read by eye**: the tablet-landscape band the lobby reads least. Check: a recorded reading; no change without a decision.
+2. **Slots' Paytable at 390 by 844 for every chip and row**: a headless read that each row's text sits inside the dialog. Check: the audit's dialog row is clean at 390 for slots.
+3. **The lobby's tile hover state on desktop**: the lift and glow on hover are not the only cue; the focus outline stays visible on keyboard focus. Check: a headless focus on the first tile shows an outline of at least 2 px.
+4. **The sound panel's volume slider at 320 px**: a 44 px tall thumb target. Check: `audit.cjs --ids lobby --widths 320` clean and the slider's thumb box at least 44 px.
+5. **Full contrast audit after UI-V8 and V9**: `node tools/ui/audit.cjs contrast --report FILE` in the background. Check: exit 0.
+- 2026-12-02: Section UI-V10 written; UI-V10-1 next.
