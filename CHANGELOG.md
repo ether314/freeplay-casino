@@ -80,6 +80,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On desktop screens 761 to 920 pixels tall, the sin machines' Turbo and Auto spins text is larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
 
+## UI lane: the Lucky Wheel's header and footer text is larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Lucky Wheel's header note and the footer text under the stake row are larger (about 12.75px on screen, up from 11px). Layout checked at 1280 by 800: the table, stake row and Spin button all fit.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
