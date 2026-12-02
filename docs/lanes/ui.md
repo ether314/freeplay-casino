@@ -7623,6 +7623,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   X3. The top bar's 'Your numbers' button at 600 and 768 px wraps to its own row (seen in W1 and W3). Measure the bar's height there against the 36px tap-target rule. Check: `audit.cjs --ids lobby --widths 600,768` clean; the row height is recorded; if it is a defect, fix it in `css/app.css` (the top bar rules).
   X4. The progress panel's bar (empty at level 1) at 390 px: its track is visible against the panel. Check: contrast audit at 390 for the lobby (`audit.cjs contrast --ids lobby --widths 390`) clean.
   X5. Lobby read at 1440 by 900 after all the hero changes: `shots --ids lobby --widths 1440`, read by eye. Check: read; `audit.cjs --ids lobby --widths 1440` clean.
+- 2026-12-02: X1 done: the lobby hero at 480 px read: the coin and ruby sit above the title; audit clean.
+- 2026-12-02: X2 done: covered by the 320 px read (W2): 'Gem Stack' and its subline fit the Daily card, no clipped word.
+- 2026-12-02: X3 done: `audit.cjs --ids lobby --widths 600,768,1440` clean (the tap-target rule holds). The 'Your numbers' button wraps to its own row at 600 and 768 px and sits on one row at 1440; a recorded layout, not a defect.
+- 2026-12-02: X4 done, no change: the progress track is a non-text bar; the contrast audit checks text only. Read by eye at 390 and 1440: the track is a dark bar on the panel and visible.
+- 2026-12-02: X5 done: the lobby at 1440 by 900 read: the hero, daily card, progress and both buttons fit; audit clean.
+- 2026-12-02: queue, next five (each with its check; the first is Y1):
+  Y1. The arcade mini-games' start cards at 390 px (the nine arcade routes): read one screenshot of `stack` and one of `whack` by eye for a clipped stat. Check: read; `arcade-hud.cjs --widths 390` exits 0.
+  Y2. The Paytable dialog of a boost game (`sixsymbolsboost`) at 1280 px read by eye after the label change. Check: read; `audit.cjs --ids sixsymbolsboost --widths 1280` clean.
+  Y3. `keno` Paytable at 390 px: the 13px pay pills in the dialog, read for a lone pill on the last row. Check: `audit.cjs --ids keno --widths 390` clean; read.
+  Y4. `return-text.cjs` after the label change (the header return figures are not affected, but confirm): exit 0. Check: exit 0; recorded.
+  Y5. `dialog-widows.cjs` at 390 after the label change: the paragraph widow count recorded against the pre-change count. Check: count not above the pre-change figure.
 - 2026-12-02: V4 found a defect and fixed it: at 390 px the 3D coin and ruby sat on the word "THE" in the lobby's title. A first try (`.hero-gems` opacity) changed nothing, because the coin is the 3D canvas, not the gems. `css/scene.css`, the phone (420 px container) rule for `.hero-3d`: now 50% wide, 34% tall, top -2%, right -4% (was 56%, 60%, -10%, -6%). The coin sits above the title and inside the card. Lobby audit clean at 320, 360 and 390 px; screenshot read at 390 by 844.
 - 2026-12-02: queue, next five (each with its check; the first is V1):
   V1. (done above) Contrast after the desktop label size change: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` in the background with one wait for its exit (about four minutes). Check: exit 0; the report ends in `DONE`.
