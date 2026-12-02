@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the game titles at 320 pixels fit in two even lines
+
+- On phones 360 pixels wide and narrower, a game's title is 22px (was 26px). Four titles (Dice Thirteen Boost, Over Fourteen Boost, Small Doubles Boost, Lucky Doubles Boost) left the word "Boost" alone on their second line; at 22px each fits in two even lines. The layout audit is clean at 320 and 390 pixels on the four routes.
+
 ## UI lane: the Crown Wild Triple Boost odds pill no longer starts a line with a dot
 
 - On phones, the "Three cherries · 17.94:1" pill wrapped so its line began with a stray middle dot. The dot now stays with "Three cherries" (a no-break space before it), on the base and the boost.

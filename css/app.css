@@ -240,6 +240,8 @@ html { scroll-padding-top: 140px; }
 .game-head h1:not(.sr) { font-family: var(--display); font-size: 26px; margin-right: auto; }
 /* a long game title that wraps (European Roulette Boost, Rock Paper Scissors Boost) left one word alone on its last line at 390 px; balanced wrapping splits it evenly */
 .game-head h1:not(.sr) { text-wrap: balance; }
+/* at 320 px a "Boost" title (Dice Thirteen Boost, Over Fourteen Boost) wrapped with the word "Boost" alone on its second line; 22px fits the title in two even lines */
+@media (max-width: 360px) { .game-head h1:not(.sr) { font-size: 22px; } }
 .game-head .sr + .link, .game-head .sr ~ .link { margin-left: auto; }
 .game-head a.back { color: var(--gold2); font-weight: 800; }
 /* "← Lobby" kept to one line: at 600px a long title ("European Roulette Boost") squeezed the link to a 68px column, so "Lobby" sat alone under the arrow in 22 games. The title wraps instead. */
