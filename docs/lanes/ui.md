@@ -10397,3 +10397,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V14-3 done, no change: at 390 px on slots, Escape closes the Paytable and focus returns to its opener.
 - 2026-12-02: UI-V14-4 done, no change: today's feature on the daily card ("Gem Stack") is one of the lobby tile titles.
 - 2026-12-02: UI-V14-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V14-5 done: the full default layout audit after UI-V14: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V14 closed. Next: write section UI-V15 from the lane goal, each item with its check, and start the first.
