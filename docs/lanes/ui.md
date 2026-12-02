@@ -10633,3 +10633,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if css/app.css changed, otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V26-1.
+- 2026-12-02: UI-V26-1 PASS: lobby keyboard audit clean (exit 0, DONE).
+- 2026-12-02: UI-V26-2 PASS: sticky-focus exit 0, 544 controls over 21 screens at 390 and 1280 px, 0 under the top bar.
+- 2026-12-02: UI-V26-3 FIXED THE CHECK, not the sign: session-sign failed one run with 0 plus and 40 minus and 0 mismatches. The chip shows the session's net, so a plus needs enough wins to lift the net above zero; the loop also stopped at the first round where both signs had been seen. Decision: the loop now plays until ten signed rounds are read (cap 40), and the pass rule is no mismatch with at least ten signed rounds, so a run of only pluses still tests the plus sign. The minus sign is exercised only when a run shows one. Rejected: a fixed bet that forces a win (it would hide the net-sign behaviour the check exists to test). Last run: plus 10, minus 0, mismatches 0, exit 0.
+- 2026-12-02: UI-V26-4 PASS: focus-return exit 0, 294 dialogs closed by Escape, 0 focus losses.
+- 2026-12-02: Section UI-V26 items 1 to 4 done. Item 5: notes and tools/ui/session-sign.cjs shipped (no app file changed, so no smoke run). Weekly figure: not visible; five-hour figure: not visible.
