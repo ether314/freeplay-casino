@@ -10368,3 +10368,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V12-3 done, no change: on Dice Roll, focusing the Roll button and pressing Enter plays a round (the chip goes from ₿0.00 to −₿5.00).
 - 2026-12-02: UI-V12-4 done, no change: at 320 px every ENTER label (`.tile-play`) of the first 40 tiles sits inside its tile.
 - 2026-12-02: UI-V12-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V12-5 done: the full default layout audit after UI-V12: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V12 closed. Next: write section UI-V13 from the lane goal, each item with its check, and start the first.
