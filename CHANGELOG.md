@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush Boost big-win heap has sparkles on its coins
+
+- **The change**: the Boost version of the big-win gold heap has the same small sparkles as the gold one, so the Boost win glints too. Made in GIMP from the Boost heap's own picture.
+- **The effect**: small; the heap's layout and the WIN amount are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slotsboost`, `check-contrast.cjs slotsboost` and `audit.cjs --ids slotsboost` clean; the 3x copy read by eye.
+- **Not checked**: a live Boost big win on a real phone.
+
 ## Art lane: the Gem Rush plaque's corner gems glint
 
 - **The change**: each of the four corner gems on the GEM RUSH plaque has a small glint at its centre, made in GIMP (`tools/assets/gimp/plaque-glint.sh`). The gold frame is unchanged.
