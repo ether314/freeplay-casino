@@ -10432,3 +10432,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V16-3 done, no change: Escape closes "Your numbers" and focus is on its button.
 - 2026-12-02: UI-V16-4 done, no change: at 390 px the first Tab focuses the skip link; Enter moves focus to the first game tile (Gem Rush).
 - 2026-12-02: UI-V16-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V16-5 done: the full default layout audit after UI-V16: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V16 closed. Next: write section UI-V17 from the lane goal, each item with its check, and start the first.
