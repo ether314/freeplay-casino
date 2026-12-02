@@ -7666,6 +7666,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: G5 done, with a copy fix. The Play money page said 'There is no other top-up', but the Add button under the balance is a top-up (CLAUDE.md: the one refill, the owner's choice of 2026-11-29). Changed `js/lobby.js` line 471 to 'The Add button under your balance is the only other top-up.' Read at 320 and 390 px; full audit clean (280 screens and the lobby). Decision recorded; the owner may reword it.
 - 2026-12-02: H1 done: the lobby filters at 600 px, read: the chips sat in a 418 px block and the search field in 360 px while the tiles ran to 582 px, so the right edges did not meet. `css/app.css` (after the 481 to 899 px grid rule): `.filters, body .game-search { width: 100% }` in that band (the `body` prefix beats the later search rule). Now the filter bar, search and tiles share one column at 600 px. Audit clean on the lobby at 390, 480, 481, 600, 768, 899, 900 and 1280 px.
 - 2026-12-02: H2 closed, decided, no change: the 'Your numbers' button sits on its own row in the top bar at 600 and 768 px. The row holds only that button, nothing is hidden, and the top-bar tap-target and overflow checks pass. Rejected: moving it into the icon row (the icon row is full at 600 px).
+- 2026-12-02: H3 done: the Daily card and progress at 480, 600 and 768 px: audit clean (the reads at 480 in X1 and at 600 in W1 show them fitting).
+- 2026-12-02: H4 done: 280 tiles, so no lone tile at two columns (600 px; 280 mod 2 = 0). At three columns one lone tile (280 mod 3 = 1), the recorded Known limit from section 151.
+- 2026-12-02: H5 done: the search placeholder 'Search games' reads at 600 px; there is no Clear control to check.
+- 2026-12-02: H6 done: the Whack-a-Gem card at 600 px read: the stat boxes fit, Start centred.
+- 2026-12-02: H7 done: the play-money page at 600 px read after the copy change: the bullets wrap inside the card, the footer and button fit.
+- 2026-12-02: queue is empty after H7. The next pass writes five new items from the lane goal before it starts one.
 - 2026-12-02: queue (five items, each with its check; H3 is next):
   H3. The Daily card and progress panel at 481 to 899 px read by eye after H1 (the same column as the filters). Check: read; `audit.cjs --ids lobby --widths 480,600,768` clean.
   H4. The lobby tile grid's last row at 600 px (the tiles now share the H1 column): count the lone tile on the last row and record it against the Known limits line. Check: the count is recorded; `audit.cjs --ids lobby --widths 600` clean.
