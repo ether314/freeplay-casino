@@ -16,6 +16,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the desktop labels are 12px (were 11px)
+
+- The small uppercase labels on desktop screens (WIN CHANCE, MULTIPLIER, and the rest of the `.label` class) are 12px at widths above 768 px, up from 11px. Phones keep their 13px. The full layout audit is clean on 280 screens and the lobby.
+
 ## UI lane: the roulette wheel's numbers are larger
 
 - The numbers round the European Roulette and Roulette Boost wheels are about 8% larger (SVG font 7.4 to 8). They were 12.9px at 768 px. Visible text under 13px is now zero on every route at 390 and 768 px. Checked by screenshot at 390 px: the numbers read, none touch.
