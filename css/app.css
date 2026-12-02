@@ -934,3 +934,5 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (min-width: 769px) {
   body .kn-pay { font-size: 13px; }
 }
+/* the volume slider is a native range input (16 px tall by default): a 44 px box makes the whole row a tap target (UI-V10-4); the track stays centred */
+.snd-panel input[type="range"] { height: 44px; margin: 0; cursor: pointer; }
