@@ -796,12 +796,15 @@ app.append(
 
 const ctx = { store, games: GAMES, ensurePlayable };
 let current = null;
+let leftGame = null; // the game the last route showed, so the lobby can put focus back on its tile (UI-V13-4)
 function route(moveFocus = false) {
+  const previousGame = leftGame;
   current?.unmount?.();
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
+  leftGame = game ? game.id : null;
   const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;
   // the tab names the screen: the game, or the page (the title was 'Freeplay' on every route)
   const pageName = !game && id === 'progress' ? 'Your numbers' : !game && id === 'arcade' ? 'Arcade' : !game && id === 'play-money' ? 'Play money' : '';
@@ -813,6 +816,9 @@ function route(moveFocus = false) {
   // a change of screen leaves no focused control: focus moves to the new screen's heading, or to the screen (section 110)
   // on the first load focus stays where it is, so the first Tab reaches the skip link (section UI-V4-3); a route change moves it
   if (moveFocus) {
+    // back from a game: focus its tile in the lobby, so the next Tab goes on through the games (UI-V13-4)
+    const back = !game && previousGame && view.querySelector(`a.tile[href="#/${previousGame}"]`);
+    if (back) { back.focus({ preventScroll: true }); return; }
     const target = view.querySelector('h1') || view;
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({ preventScroll: true });

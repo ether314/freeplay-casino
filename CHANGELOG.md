@@ -88,6 +88,12 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **How it was checked**: headless at 390 px: a search for "zzzz" shows the line with the button, and Clear restores all 280 tiles, with the field empty and focused. The lobby audit is clean at 320, 390 and 1280 px.
 - **Not checked**: the button on a real phone's search keyboard.
 
+## UI lane: the Progress and Arcade pages' small links and sort headers are 44 px tall on phones
+
+- **The change**: on the Your numbers and Arcade pages, the game links in the tables and the running-text links, the sort headers and the "Play today's pick" button now have a 44 px tall hit area at widths up to 768 px. The extra height is padding that a matching negative margin cancels, so the pages keep their height.
+- **How it was checked**: headless at 390 px, the small-control count on Your numbers, Arcade and Play money goes from 9, 16 and 0 to 0, 0 and 0. The page heights are unchanged (8011 and 2250 px). The lobby and two games are clean at 390 and 768 px in the layout audit.
+- **Not checked**: the pages' look at 768 px on a real tablet; the audit does not open these two pages.
+
 ## UI lane: the lobby, the dice readout and the wheel table hold at 256 px wide
 
 - **The change**: the lobby's game tiles use `minmax(min(250px, 100%), 1fr)`, so at 256 CSS px a tile fits the 224 px column instead of running 10 px past the edge. Below 290 px the profile level may wrap, so it stays inside its card. At 290 px and wider, and at 320 px and up, nothing changes.

@@ -936,3 +936,9 @@ body .bac-zone-odds { text-wrap: balance; }
 }
 /* the volume slider is a native range input (16 px tall by default): a 44 px box makes the whole row a tap target (UI-V10-4); the track stays centred */
 .snd-panel input[type="range"] { height: 44px; margin: 0; cursor: pointer; }
+
+/* UI-V15-2: the progress and arcade pages' small links, sort headers and the arcade's "Play today's pick" button: the hit area is 44 px tall at phone widths; the padding that makes it is cancelled by a matching negative margin, so the layout does not move (page heights unchanged) */
+@media (max-width: 768px) {
+  .pg-page td a, .pg-page p a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
+  .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
+}
