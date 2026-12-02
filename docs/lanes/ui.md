@@ -7638,8 +7638,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: C3 done: Lucky Wheel at 390 by 844 read: the wheel, the table and the stake row fit; the header wraps to two lines (fine); audit clean.
 - 2026-12-02: C4 partly done: `title-sizes.cjs` takes fixed widths (320, 390, 1280) and no `--widths` option, so 1024 is NOT measured. At 1280 it has two sizes (26px on 255, 30.4px on 9). The 1024 measure is recorded as a gap; adding the option is a tooling item (queued as C6).
 - 2026-12-02: C5 done: `title-check.cjs` 280 game routes, 0 mismatches.
+- 2026-12-02: C6 done: `tools/ui/title-sizes.cjs` takes `--widths` (same pattern as text-widows; the default 320, 390, 1280 is unchanged). At 1024: two sizes, 26px on 256 routes and 30.4px on 9; the check passes. C4 is closed by this measure.
+- 2026-12-02: queue is empty again after C6. The next pass writes five items from the lane goal before starting one.
 - 2026-12-02: queue, next items (C6 first):
-  C6. Add `--widths` to `tools/ui/title-sizes.cjs` (same pattern as text-widows) and measure 1024. Check: `title-sizes.cjs --widths 1024` lists at most two sizes.
 - 2026-12-02: 
   C1. The Slots Paytable's top row (Crown) at 390 px: when scrolled to the top, the first row sits under the dialog's top edge; check the dialog's first row is fully visible at scroll 0. Check: read at scroll 0; `audit.cjs --ids slots --widths 390` clean.
   C2. The Gem Rush cabinet at 1024 by 768 read by eye (the desktop band the cabinet's labels were raised for). Check: read; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
