@@ -7645,6 +7645,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   D3. Keyboard after this pass: `audit.cjs keyboard --report <scratchpad>/kbd2.txt` in the foreground. Check: exit 0; `DONE`.
   D4. `small-text.cjs --below 13 --width 320` once (the phone floor at the narrowest width, after the hero change). Check: count recorded; not above the last measure.
   D5. `picture-gap.cjs --min 10` after the hero and label changes. Check: exit 0.
+- 2026-12-02: D2 done: contrast clean (`DONE exit=0`) after this pass.
+- 2026-12-02: D3 done: keyboard clean (`DONE exit=0`) after this pass.
+- 2026-12-02: D4 done: `small-text --below 13 --width 320`: 74 elements on 2 routes, the recorded wheel limit (UI-T320), not above it.
+- 2026-12-02: D5 done: `picture-gap.cjs --min 10` exit 0.
+- 2026-12-02: queue is empty after D5; the next pass writes five items from the lane goal before it starts one.
 - 2026-12-02: queue was empty after C6; the five above are now written and D2 is next.
 - 2026-12-02: queue is empty again after C6. The next pass writes five items from the lane goal before starting one.
 - 2026-12-02: queue, next items (C6 first):
