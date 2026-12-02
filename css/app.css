@@ -724,6 +724,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .lobby > .pg-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
   .lobby > .pg-card > .pg-card-top, .lobby > .pg-card > .pg-bar { grid-column: 1 / -1; }
   .lobby > .pg-card > .pg-open { justify-self: start; }
+  .lobby > .pg-card > .pg-pick { grid-column: 1 / -1; } /* the two buttons below then share one row, in the same order as the tab order */
+  .lobby > .pg-card > .pg-latest:empty { display: none; } /* an empty line still took a grid row with its margins: a 10 px gap above "Next" (UI-V32-1) */
 }
 /* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
 .win-lines { text-wrap: balance; }

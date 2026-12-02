@@ -10724,3 +10724,33 @@ Next: UI-V31-1.
 - 2026-12-02: UI-V31-2 and 4 PASS: `audit.cjs --ids lobby --widths 768,900,1024` clean (exit 0), covering the 900 px edge and the 1024 px tap targets.
 - 2026-12-02: UI-V31-3 PASS: lobby keyboard audit clean (exit 0, DONE): tab order still reaches every control.
 - 2026-12-02: UI-V31-5 notes-only ship. Section UI-V31 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V32 from the Vision list.
+
+## Section UI-V32: the uneven row gap in the two-column progress card (from UI-V30 at 1280 px)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Measure the vertical gap above each line of the progress card at 1280 px (the line's top minus the previous line's bottom, per column), with computed margins. Check: a written measurement naming the line that carries the extra space.
+2. Fix that one element's margin or line box in css/app.css under `.lobby > .pg-card`. Check: the gaps match within 4 px in both columns.
+3. `audit.cjs --ids lobby --widths 1280` after item 2. Check: exit 0.
+4. Ship with `ship.cjs --smoke dice,slots,lobby`. Check: exit 0.
+
+Next: UI-V32-1.
+- 2026-12-02: UI-V32-1 measured (line boxes at 1280): the extra space was an empty `.pg-latest` line, a grid item with 10 px of margin in the left column, above "Next:". Decision: hide it in the desktop block when empty.
+- 2026-12-02: UI-V32-2 done: `.lobby > .pg-card > .pg-latest:empty { display: none }`, and `.pg-pick` spans both columns so the two buttons share one row (without that, the grid split them across rows, out of tab order). Rows now step evenly (about 29 to 30 px); the shot reads cleanly.
+- 2026-12-02: UI-V32-3 PASS: `audit.cjs --ids lobby --widths 900,1024,1280` clean (exit 0).
+- 2026-12-02: UI-V32-4 ship with the smoke test on dice, slots and lobby (see the ship line). Section UI-V32 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V33: the daily card and the hero at desktop widths (Vision, from the UI-V29 and UI-V31 reviews)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Read the daily card's title "Daily tokens / collected" at 1280 and 960 px: a two-line break of a three-word title. Check: a measurement of the two lines' widths; a fix only if one line is under half the other (then `text-wrap: balance` on that title, one rule, checked with `text-widows.cjs` at 1280 not rising).
+2. Read the hero's gem ornament against the frame at 1280 px (the float in app.css lines 155 to 160). Check: a written reading; no change unless the ornament crosses the gold text.
+3. `audit.cjs --ids lobby --widths 960,1280` after any change. Check: exit 0.
+4. Keyboard audit on the lobby after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V33-1.
+- 2026-12-02: UI-V33-1 measured (daily title, 22 px): at 960 and 1280 px the lines are "Daily tokens" 168 px and "collected" 136 px, 81% of the first line; the rule (under half) is not met. No change.
+- 2026-12-02: UI-V33-2 reviewed: the hero gem clears the title text at 1280 px (the text ends near 500 px, the gem starts near 620 px). No change.
+- 2026-12-02: UI-V33-3 and 4 not needed (no CSS changed). UI-V33-5 notes-only ship. Section UI-V33 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V34 from the Vision list.
