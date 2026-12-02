@@ -42,7 +42,7 @@
 .pc-count { font-family: var(--display); font-size: 14px; color: var(--gold2); font-variant-numeric: tabular-nums; }
 .pc-bar { width: 100%; height: 64px; background: rgba(255, 255, 255, 0.06); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
 .pc-bar i { display: block; width: 100%; min-height: 0; background: linear-gradient(#ffe28a, #b8780a); border-radius: 8px 8px 0 0; transition: height 0.25s ease; }
-.pc-label { font-size: 11px; color: var(--muted); font-weight: 800; }
+.pc-label { font-size: 12px; color: var(--muted); font-weight: 800; }
 
 .art-pachinko { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art-pachinko .pk-board { position: relative; z-index: 2; width: 150px; height: 90px; display: grid; gap: 14px; align-content: center; }
