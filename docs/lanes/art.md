@@ -95,6 +95,14 @@ Each has its check; take the first one with no block.
    - Decision: the phone floor takes the pools, not the desktop. The desktop floor is the blocked item, and its 2x source is not in the repo, so a desktop change would need a Blender re-render and the full chain. Rejected: a first pass at strength 0.20 (a lift of 11 levels) was too faint to read, so it was raised to 0.34.
 2. (STILL BLOCKED, desktop) The caustic pools on the desktop floor stay parked as recorded in the Stage depth section. Unblock: the 2x source render and the chain.
 
+### Vision (round sixteen, 2026-12-02; queue written from the phone pools, not started beyond item 1)
+
+1. (CHECKED 2026-12-02, no change) The pools on the Boost phone route: `slotsboost` at 390 by 844, 2x (`caustic/boost-390.png`, scratchpad). The first screen shows the cabinet and controls only; the stage's floor, where the pools sit, is below the fold on this route, so the pools cannot be read there. Decision: no change on the Boost route; the pools show on the base route's floor when it is scrolled. Check if revisited: a full-page 2x shot of `slotsboost` at 390 px.
+2. (QUEUED) Phone floor: a horizon glint under the two pools, one line at the wall's foot. Files: `tools/assets/stage-caustic-phone.py`. Check: `check-contrast.cjs --width=390 slots`, `fingerprint.cjs --check gemhd`, read the floor crop by eye.
+3. (QUEUED) Desktop floor pools (the blocked item). Needs the 2x source render; check: the desktop chain's contrast and weight on `slots` at 1280.
+4. (QUEUED) Phone stage: the pools' colours taken from the crystals' own glass (sample the cluster's mean colour in the PNG). Check: the pool colour within 15 percent of the cluster's mean.
+5. (QUEUED) Scroll-depth capture: a full-page 2x shot of `slots` at 390 px saved to scratchpad, to check the whole stage (not only the first screen) for the first time in this lane. Check: the capture is written and read by eye.
+
 ### Vision (round fourteen, 2026-12-02; closed: all three decided, no change; from a fresh lobby capture at 1280 by 800, 2x: `win/hero-art-crop.png`, scratchpad)
 
 1. (DECIDED 2026-12-02, no change: the trade-off was made on 2026-11-25) The hero's white diamond reads as a flat white shape on desktop. The cause is recorded in `js/hero3d.js` (lines 83 to 86): the diamond's glow is 0.15 on desktop, because a strong glow flattens it to a white shape, and 0.6 on phones, where the glint is otherwise lost. The 2x crop agrees with that choice, so the desktop stays as decided. Original item: on the maroon: at 2x the crop shows one pale tone with a faint bevel and few facet tones, unlike the coloured crystals on the Gem Rush stage. Premise confirmed by the crop. Files: `js/hero3d.js` (art lane). Check: a 2x crop of the hero read by eye; the diamond shows at least three facet tones; the hero's three-object check (the canvas size checks in `tools/playtest/canvas-sizes.cjs lobby`) still passes.
