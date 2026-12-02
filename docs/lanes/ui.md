@@ -7662,9 +7662,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: G1 done: full layout audit after the shared `js/main.js` row change: clean, 280 screens and the lobby, exit 0.
 - 2026-12-02: G2 done: the lobby at 600 px read in W1 (the Daily card and progress panel fit); audit clean.
 - 2026-12-02: G3 done: the Slots Paytable at 320 by 568 read scrolled to the end; the note and Close fit; audit clean on slots, gem3d, vaultrush at 320.
-- 2026-12-02: G4 partly: the Stack Tower card at 1024 is a shot taken (`g4/stack-1024-1.png`); the read is not recorded here, so G4 is open for the next pass.
+- 2026-12-02: G4 done (read after the shot): the Stack Tower card at 1024 px fits, the stat boxes, Start and the footer links are in view. Earlier line kept for the record: the Stack Tower card at 1024 is a shot taken (`g4/stack-1024-1.png`); the read is not recorded here, so G4 is open for the next pass.
 - 2026-12-02: G5 done, with a copy fix. The Play money page said 'There is no other top-up', but the Add button under the balance is a top-up (CLAUDE.md: the one refill, the owner's choice of 2026-11-29). Changed `js/lobby.js` line 471 to 'The Add button under your balance is the only other top-up.' Read at 320 and 390 px; full audit clean (280 screens and the lobby). Decision recorded; the owner may reword it.
-- 2026-12-02: queue, next items: G4 (read the Stack Tower card), then the next five from the lane goal.
+- 2026-12-02: queue is empty after G4. The next pass writes five new items from the lane goal before it starts one.
 
   G2. The lobby's Daily card and progress panel at 600 px read by eye after the label change. Check: read; `audit.cjs --ids lobby --widths 600` clean.
   G3. The Paytable dialogs of the three games that have one (`slots`, `gem3d`, `vaultrush`) at 320 px, scrolled to the end, read once. Check: read; `audit.cjs --ids slots,gem3d,vaultrush --widths 320` clean.
