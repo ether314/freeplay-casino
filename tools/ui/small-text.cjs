@@ -89,6 +89,9 @@ const SMALL = `((below) => {
   }
   const worst = rows.filter((r) => r.items.length).sort((a, b2) => b2.items.length - a.items.length).slice(0, 8);
   console.log(`text elements under ${BELOW}px at ${WIDTH} px: ${total} across ${rows.filter((r) => r.items.length).length} of ${ids.length} routes`);
+  const cssSmall = rows.reduce((n, r) => n + r.items.filter((it) => it.css < BELOW).length, 0);
+  const cssRoutes = rows.filter((r) => r.items.some((it) => it.css < BELOW)).length;
+  console.log(`CSS-size under ${BELOW}px (zoom not counted): ${cssSmall} across ${cssRoutes} of ${ids.length} routes`);
   console.log('routes with the most: ' + worst.map((r) => `${r.id} (${r.items.length})`).join(', '));
   console.log('classes and sizes: ' + [...byClass.entries()].sort((a, b2) => b2[1] - a[1]).slice(0, 12).map(([k, n]) => `${k} x${n}`).join('; '));
   process.exit(0);
