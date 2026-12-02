@@ -113,8 +113,10 @@ fp.inputs['Base Color'].default_value = (0.04, 0.02, 0.1, 1.0)
 fp.inputs['Roughness'].default_value = 0.25
 fp.inputs['Metallic'].default_value = 0.2
 # 2026-12-02 (art lane, Vision "stage depth"): the desktop floor is glossy, so the shards reflect in it. The phone stage keeps 0.25.
-DESK = not PORTRAIT
-if DESK:
+# 2026-12-02: the phone stage takes the same depth (item 3 of the art lane's round): DESK is on for both pictures
+DESK = True
+if DESK and not PORTRAIT:
+    # the phone frame looks down at the floor, so a glossy floor mirrors the room's point lights as bright orbs: the phone floor stays matte
     fp.inputs['Roughness'].default_value = 0.08
 floor.data.materials.append(fl)
 

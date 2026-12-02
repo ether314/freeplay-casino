@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush big-win heap has sparkles on its coins
+
+- **The change**: the gold heap behind the WIN amount on a big win has a few small white sparkles on the coin tops, so the heap reads as glinting rather than flat. Made in GIMP (`tools/assets/gimp/pile-sparkle.sh`) and carried into the heap's copies.
+- **The effect**: small and subtle; the WIN amount and the cell's layout are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slots` and `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots` matches; the 3x copy read by eye.
+- **Not checked**: the teal and Boost heaps (they have no sparkles), and a live big-win on a real phone.
+
+## Art lane: the Gem Rush phone stage has the same depth as the desktop
+
+- **The change**: the phone stage behind the cabinet has the desktop's depth: soft coloured light pools on the floor and a glow where the wall meets the floor. The floor stays matte on phones, since a glossy floor mirrored the lights as bright spots.
+- **The effect**: a soft gold glow behind the title sign, and a floor with light in it; the cabinet and the controls are unchanged.
+- **Checked**: `weight.cjs --width=390 --dpr=2 slots` is 565 KB (budget 770; was 557); `check-contrast.cjs` at 390 and 320 px clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --update slots gemhd` (the phone picture moved on purpose), read at 390 px.
+- **Not checked**: 320 px by eye.
+
 ## Art lane: the Gem Rush crystals have a thin warm edge
 
 - **The change**: each crystal shard on the desktop stage has a thin warm gold rim along its inner edge, so the cut glass reads as polished rather than flat. The rim comes from the shards' own silhouette (a mask rendered from the same scene), so nothing outside the crystals changes. The phone stage is unchanged.
@@ -16,6 +30,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the dice scale labels are 12px on desktop
+
+- The 0, 50 and 100 scale under the dice bar is 12px on desktop (was 11px). Phones keep 13px. Full layout audit clean on 280 screens and the lobby.
+
+## UI lane: the desktop labels are 12px (were 11px)
+
+- The small uppercase labels on desktop screens (WIN CHANCE, MULTIPLIER, and the rest of the `.label` class) are 12px at widths above 768 px, up from 11px. Phones keep their 13px. The full layout audit is clean on 280 screens and the lobby.
+
 ## UI lane: the roulette wheel's numbers are larger
 
 - The numbers round the European Roulette and Roulette Boost wheels are about 8% larger (SVG font 7.4 to 8). They were 12.9px at 768 px. Visible text under 13px is now zero on every route at 390 and 768 px. Checked by screenshot at 390 px: the numbers read, none touch.
