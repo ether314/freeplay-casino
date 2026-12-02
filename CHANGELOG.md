@@ -143,6 +143,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - The Lucky Wheel's pay table, its BET label and its header and hint text are a little larger in the short desktop band (761 to 920 px high), so they read at 13 px or more on screen. The Spin button stays in view at 1280 by 800.
 
+## UI lane: the Marble Race's labels and picks
+
+- In the short desktop band (761 to 920 px high) the Marble Race's labels, pick numbers, back link and status line are a little larger, so they read at 13 px or more on screen. The Start race button stays in view at 1280 by 800.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
