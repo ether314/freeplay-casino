@@ -394,7 +394,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 
 @media (min-width: 901px) and (max-height: 740px) { .stage.machine-gem-rush { zoom: 0.65; } }
 
-@media (min-width: 901px) and (min-height: 801px) and (max-height: 900px) { .stage.machine-gem-rush .label { font-size: 13.8px; } }
+@media (min-width: 901px) and (min-height: 801px) and (max-height: 900px) { .stage.machine-gem-rush .label, .stage.machine-gem-rush .pm-btn span { font-size: 15px; } }
 @media (min-width: 901px) and (min-height: 741px) and (max-height: 800px) { .stage.machine-gem-rush .label, .stage.machine-gem-rush .pm-btn span, .game.slots .win-lines, html .game.slots .cabinet.bare .win-lines { font-size: 15.8px; } }
 @media (min-width: 901px) and (max-height: 740px) { .stage.machine-gem-rush .label, .stage.machine-gem-rush .pm-btn span, .game.slots .win-lines, html .game.slots .cabinet.bare .win-lines { font-size: 17px; } }
 @media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat, #120a38; } }
