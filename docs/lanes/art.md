@@ -101,7 +101,7 @@ Each has its check; take the first one with no block.
 2. (QUEUED) Phone floor: a horizon glint under the two pools, one line at the wall's foot. Files: `tools/assets/stage-caustic-phone.py`. Check: `check-contrast.cjs --width=390 slots`, `fingerprint.cjs --check gemhd`, read the floor crop by eye.
 3. (QUEUED) Desktop floor pools (the blocked item). Needs the 2x source render; check: the desktop chain's contrast and weight on `slots` at 1280.
 4. (QUEUED) Phone stage: the pools' colours taken from the crystals' own glass (sample the cluster's mean colour in the PNG). Check: the pool colour within 15 percent of the cluster's mean.
-5. (QUEUED) Scroll-depth capture: a full-page 2x shot of `slots` at 390 px saved to scratchpad, to check the whole stage (not only the first screen) for the first time in this lane. Check: the capture is written and read by eye.
+5. (DONE 2026-12-02, PASS) Scroll-depth capture: a full-page 2x shot of `slots` at 390 px (780 x 2272, `caustic/slots-full-390.png`, scratchpad) read by eye. The stage floor shows below the controls with its horizon line and light shafts; nothing cut or clipped. Scroll-depth capture: a full-page 2x shot of `slots` at 390 px saved to scratchpad, to check the whole stage (not only the first screen) for the first time in this lane. Check: the capture is written and read by eye.
 
 ### Vision (round fourteen, 2026-12-02; closed: all three decided, no change; from a fresh lobby capture at 1280 by 800, 2x: `win/hero-art-crop.png`, scratchpad)
 
