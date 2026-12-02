@@ -12,7 +12,7 @@
 .dice-track { width: 100%; height: 26px; display: block; border-radius: 99px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(30, 14, 70, 0.6)); border: 1px solid var(--line); overflow: visible; }
 .dice-track .zone { fill: #22d283; opacity: 0.55; }
 .dice-track .marker { fill: var(--gold2); filter: drop-shadow(0 0 4px rgba(255, 226, 138, 0.9)); }
-.dice-scale { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; padding: 0 4px; }
+.dice-scale { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; padding: 0 4px; }
 .dice-target { text-align: center; color: var(--muted); font-weight: 700; font-size: 14px; min-height: 18px; }
 
 .dice-message { min-height: 22px; text-align: center; font-weight: 800; font-size: 16px; }

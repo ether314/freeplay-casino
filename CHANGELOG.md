@@ -30,6 +30,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the dice scale labels are 12px on desktop
+
+- The 0, 50 and 100 scale under the dice bar is 12px on desktop (was 11px). Phones keep 13px. Full layout audit clean on 280 screens and the lobby.
+
 ## UI lane: the desktop labels are 12px (were 11px)
 
 - The small uppercase labels on desktop screens (WIN CHANCE, MULTIPLIER, and the rest of the `.label` class) are 12px at widths above 768 px, up from 11px. Phones keep their 13px. The full layout audit is clean on 280 screens and the lobby.
