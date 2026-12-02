@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a soft gold sheen along the Gem Rush lobby tile's frame
+
+- **The change**: the top bar of the Gem Rush lobby tile's gold frame has a soft sheen, made in GIMP (`tools/assets/gimp/tile-frame-glint.sh`), cut to the frame's own shape so the transparent corners stay empty.
+- **The effect**: subtle; the frame keeps its gold.
+- **Checked**: `tools/playtest/tile-art.cjs` (0 findings at 390 px) and `tile-sharp.cjs` (0 drawn bigger than the file at 2x) clean; the top bar compared before and after at 576 px by eye.
+- **Not checked**: the sheen at 3x on a real phone.
+
 ## Art lane: a glint on the Gem Rush lobby tile's crown
 
 - **The change**: a small white glint on the crown's gold tips in the Gem Rush lobby tile, made in GIMP (`tools/assets/gimp/tile-glint.sh`), so the tile's crown catches the light.
