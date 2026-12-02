@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush big-win heap has sparkles on its coins
+
+- **The change**: the gold heap behind the WIN amount on a big win has a few small white sparkles on the coin tops, so the heap reads as glinting rather than flat. Made in GIMP (`tools/assets/gimp/pile-sparkle.sh`) and carried into the heap's copies.
+- **The effect**: small and subtle; the WIN amount and the cell's layout are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slots` and `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots` matches; the 3x copy read by eye.
+- **Not checked**: the teal and Boost heaps (they have no sparkles), and a live big-win on a real phone.
+
 ## Art lane: the Gem Rush phone stage has the same depth as the desktop
 
 - **The change**: the phone stage behind the cabinet has the desktop's depth: soft coloured light pools on the floor and a glow where the wall meets the floor. The floor stays matte on phones, since a glossy floor mirrored the lights as bright spots.
