@@ -7656,7 +7656,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: E5 done: the Daily card and progress panel at 1280 by 800 read in U1; no change since.
 - 2026-12-02: F1 done: 'Your numbers' at 320 by 568 read: the rows are legible and the dialog scrolls (the Close bar is the design). One minor wrap seen: 'This session' reads '₿0.00 · 0 rounds' then '· 1s' alone on its own line. Not clipped; recorded as a candidate for a later pass (F2).
 - 2026-12-02: F2 done: `js/main.js` (shared, one line) 'This session' value: the spaces around the middle dots are no-break spaces, so the value wraps as '₿0.00 ·' and '0 rounds · 1s' at 320 px (was '· 1s' alone). Cross-lane line: main.js is shared; the change is the one row. Whole-lobby smoke: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` exit 0, 281 clean entries. `focus-return` exit 0; `dialog-widows` exit 0. Note: an earlier smoke run was cut by my own 590 s limit, which closed the browser and wrote 'fatal' entries; the background rerun is the valid result.
-- 2026-12-02: queue, next items (each with its check; F3 is next):
+- 2026-12-02: F3 done: the top bar at 320 px read (W2): the balance pill and the three icons on one row; audit clean.
+- 2026-12-02: F4 done: the Dice header's return line at 1024 px read: '1 to 100 · 96% return' on one line.
+- 2026-12-02: F5 done: Keno at 390 px read: 'Quick pick' and 'Clear' full-size and legible; audit clean.
+- 2026-12-02: queue is empty after F5. The next pass writes five new items from the lane goal before it starts one.
+
 
   F3. The top bar at 320 px read by eye (the balance pill and the three icons on one row). Check: read; `audit.cjs --ids lobby --widths 320` clean.
   F4. The game header's return line ('102% return') at 1024 px read by eye for a wrap. Check: read; `return-text.cjs` exit 0.
