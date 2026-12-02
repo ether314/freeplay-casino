@@ -85,7 +85,7 @@ Each has its check; take the first one with no block.
 
 1. (DONE 2026-12-02, PASS, no change) Desktop 2x sharpness on the base stage: `node tools/assets/check-sharpness.cjs --dpr=2 --width=1280 slots` reads 9 raster images, none soft (the phone at 2x, without `--width`, also reads 7 and none soft). Original check: run `node tools/assets/check-sharpness.cjs --dpr=2 slots` (the phone at 3x was run in round nine; the desktop 2x was not). Check: every raster image on `slots` at 2x reports above its bar, or a named copy is added. Files: `assets/machine/`. Read by eye only if a copy is flagged.
 2. (DONE 2026-12-02, PASS, no change) The Boost stage at 3x: 7 raster images at 390 px, none soft. Original check: `node tools/assets/check-sharpness.cjs --dpr=3 slotsboost`. Check: no soft raster; any flagged copy is named.
-3. The Gem3D route at 2x: `node tools/assets/check-sharpness.cjs --dpr=2 gem3d`. Check: no soft raster on the 3D route's pictures.
+3. (DONE 2026-12-02, PASS, no change) The Gem3D route at 2x, desktop width (1280 px): 0 raster images, 1 canvas measured, none soft. Original check: `node tools/assets/check-sharpness.cjs --dpr=2 gem3d`. Check: no soft raster on the 3D route's pictures.
 4. Lobby tiles at 3x: `node tools/playtest/tile-sharp.cjs` (run from the repo root). Check: each tile's picture reads above its bar; a flagged tile names its copy.
 5. Win heap sparkle legibility at 2x (round nine item 5 left a note): read `heaps/gold-large.png` crop at 2x and decide whether the cell's sparkles should be larger on the small copy only. Check: a crop read by eye before and after, and `heap-copies.cjs` still passes.
 
