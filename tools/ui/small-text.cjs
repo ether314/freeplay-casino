@@ -1,13 +1,14 @@
 // Counts the visible text on every game screen at 390 px that is set below 11 px: the elements whose own text
 // is visible, and that are not aria-hidden or visually hidden. It prints the total, the routes with the most,
 // and the shared classes that account for them, so a fix can go to one rule in css/app.css.
-// Usage: node tools/ui/small-text.cjs [--below 11] [--width 390] [--list]  (--list prints every element: route, class, parent class, size, text)
+// Usage: node tools/ui/small-text.cjs [--below 11] [--width 390] [--height 844] [--list]  (--list prints every element: route, class, parent class, size, text)
 // A measurement: it exits 0, and the count is written in the lane notes before and after any change.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
+const HEIGHT = Number((process.argv.includes('--height') && process.argv[process.argv.indexOf('--height') + 1]) || 844);
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
 const BELOW = Number((process.argv.includes('--below') && process.argv[process.argv.indexOf('--below') + 1]) || 11);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
@@ -60,7 +61,7 @@ const SMALL = `((below) => {
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
