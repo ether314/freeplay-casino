@@ -76,6 +76,12 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: an empty lobby search offers "Clear search"
+
+- **The change**: when a search matches no game, the line "No games match that search." now has a Clear search button. It empties the field, shows all the games again and returns focus to the field. Before, the player had to find the field's own × control.
+- **How it was checked**: headless at 390 px: a search for "zzzz" shows the line with the button, and Clear restores all 280 tiles, with the field empty and focused. The lobby audit is clean at 320, 390 and 1280 px.
+- **Not checked**: the button on a real phone's search keyboard.
+
 ## UI lane: the lobby, the dice readout and the wheel table hold at 256 px wide
 
 - **The change**: the lobby's game tiles use `minmax(min(250px, 100%), 1fr)`, so at 256 CSS px a tile fits the 224 px column instead of running 10 px past the edge. Below 290 px the profile level may wrap, so it stays inside its card. At 290 px and wider, and at 320 px and up, nothing changes.
