@@ -44,6 +44,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the sin machines' labels are larger on short desktop screens
+
+- The BALANCE, WIN and TOTAL BET labels on the seven sin machines are larger on desktop screens 761 to 920 pixels tall (they read about 12px, up from 11px). Layout checked on the sin screens at 1280 by 844: nothing clips.
+
 ## UI lane: the Pachinko bin counters are 12px on desktop
 
 - The bin numbers under the Pachinko board are 12px on desktop (were 11px). Phones keep 13px. Full layout audit clean.
