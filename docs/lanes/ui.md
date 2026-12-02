@@ -1546,10 +1546,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 950 (2026-12-02: the laps continue from `nudge`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Full audit.** Laps 950 is 2 mod 3 (950 = 3 × 316 + 2), so the full run is here. Check: `node tools/ui/audit.cjs all --report <scratchpad>/full950.txt` in the foreground with a time limit of ten minutes; exit 0 and the report ends in `DONE`. Record the exit code in the log.
+2. **Review lap at 390 px from `nudge`.** Check, as written: `shots --after nudge --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+
 ## Laps backlog 949 (2026-12-02: the laps continue from `penalty`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Review lap at 390 px from `penalty`.** Check, as written: `shots --after penalty --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+1. **Review lap at 390 px from `penalty`.** DONE 2026-12-02 (gemswap, pachinko, coinpusher, fivecard, fivecardboost, triple): clean, no change; `check` exit 0. The printed cursor is `triple`. Check, as written: `shots --after penalty --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (pickbox, pickboxboost, twodice, lucky5, tripleboost, nudge): clean, no change; `audit centre` exit 0. The printed cursor is `nudge`. Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
 3. **No full audit in this block.** Laps 949 is 1 mod 3 (949 = 3 × 316 + 1). The next full run is laps 950 (950 = 3 × 316 + 2).
 
 ## Laps backlog 948 (2026-12-02: the laps continue from `sicboboost`, the cursor the 1280 px lap printed; take them in order)
@@ -7592,6 +7598,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 949 done (390 px `penalty` to `triple`, 1280 px `triple` to `nudge`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 950 written (full audit is item 1, cursor `nudge`).
 - 2026-12-02: Laps 948 done (390 px `sicboboost` to `crapsboost`, 1280 px `crapsboost` to `penalty`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 949 written (cursor `penalty`).
 - 2026-12-02: Laps 947 done: full `audit all` clean (exit 0); 390 px `kenoboost` to `horsesboost` and 1280 px `horsesboost` to `sicboboost`: twelve screens read, clean; `check` and `audit centre` exit 0. Laps 948 written (cursor `sicboboost`).
 - 2026-12-02: Laps 946 done (390 px `gemhd` to `scratchboost`, 1280 px `scratchboost` to `kenoboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 947 written (full audit is item 1, cursor `kenoboost`).
@@ -10096,3 +10103,10 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   UI-CAP3. Keno pay row at 1280: the 14 `kn-pay` pills (12px) on desktop, the largest pill count on one row. Check: `audit.cjs --ids keno,kenoboost --widths 1280` clean; under-12 count unchanged or lower.
   UI-CAP4. Focus outline on the new HUD labels: `keyboard` audit (`audit.cjs keyboard --report`) after the 15px and 16px changes (cross-check no control's outline moved). Check: keyboard report clean, exit 0 (run in the background per the lane notes, read the report at the end).
   UI-CAP5. Contrast after the size changes: `audit.cjs contrast --report` (background, about four minutes). The sizes changed, not colours, so the check is that no text dropped below 4.5:1 (or 3:1 for large text). Check: report exit 0.
+- 2026-12-02: Section UI-CAP closed, no change needed: UI-CAP1 under-12 captions at 390 px: 0 on 280 routes (the phone rule holds them at 13px). UI-CAP2 320 px lobby widows: 58, all tile titles, none in the hero or prose. UI-CAP3 Keno at 1280 px: no text under 12 px. UI-CAP4 keyboard audit: clean, 281 screens (exit 0). UI-CAP5 contrast audit: clean, 564 screens at 390 and 1280 px (exit 0).
+- 2026-12-02: Section UI-NEXT queue (five, each with its check; start with UI-NEXT1):
+  UI-NEXT1. The three 390 px lobby title widows (Over Fourteen Boost, Small Doubles Boost, Lucky Doubles Boost) are the owner's call. Re-open only if the tile title size changes. Check: `text-widows.cjs` at 390 lists the same three or fewer.
+  UI-NEXT2. The drop-in tile blurb at 320 px: the blurb's last line count across the 240 blurbs (`text-widows.cjs`, class `tile-blurb`). Check: no blurb ends on one word at 320 or 390 px.
+  UI-NEXT3. Paytable dialogs at 1280 px after the label changes: `dialog-widows.cjs` (exit 0) and `focus-return.cjs` (exit 0) re-run. Check: both exit 0.
+  UI-NEXT4. Top bar at 768 px: the sound and menu buttons, the balance and session chip on one row at 768 px (`audit.cjs --ids lobby --widths 768`, the gutter check). Check: audit clean, no wrap of the top bar.
+  UI-NEXT5. Lobby tile count at 1280 by 800 (`landscape-check.cjs` lobby row): the first tile top and the grid's visible rows. Measure only; decide whether a row fits above the fold (the notes' section 101 decision applies). Check: a recorded number and no change without a new decision.
