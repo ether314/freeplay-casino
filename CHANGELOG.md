@@ -139,6 +139,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - The Play money page said "There is no other top-up", which was not true: the Add button under the balance is a top-up the owner chose on 2026-11-29. The line now reads "The Add button under your balance is the only other top-up." Layout checked at 320 and 390 px and by the full audit (280 screens and the lobby, clean).
 
+## UI lane: the Lucky Wheel's pay table
+
+- The Lucky Wheel's pay table, its BET label and its header and hint text are a little larger in the short desktop band (761 to 920 px high), so they read at 13 px or more on screen. The Spin button stays in view at 1280 by 800.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
