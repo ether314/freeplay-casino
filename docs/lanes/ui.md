@@ -10369,3 +10369,16 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V12-4 done, no change: at 320 px every ENTER label (`.tile-play`) of the first 40 tiles sits inside its tile.
 - 2026-12-02: UI-V12-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V12-5 done: the full default layout audit after UI-V12: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V12 closed. Next: write section UI-V13 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V13: the way back and forth (2026-12-02; take them in order)
+1. **Enter on a game's Back link**: focusing `.game-head a.back` on a game and pressing Enter returns to the lobby (the hash becomes `#/`, and the lobby's tiles show). Check: headless, one Enter, the hash and the tile count.
+2. **The lobby's search on the way back**: a query typed in the lobby, then a game opened and its Back link used: the decision is recorded (kept or cleared), with the measured behaviour. Check: a recorded reading; the search field's value matches the decision.
+3. **The filter chip order**: after picking a category and returning to All games, the first tile is the same as before the filter. Check: headless, the first tile's name before and after.
+4. **Focus after returning from a game**: after the Back link, focus lands on the lobby's tile for that game, or on the top of the lobby, and the choice is recorded. Check: headless, the focused element's name after Back.
+5. **Full keyboard audit after UI-V13**: `node tools/ui/audit.cjs keyboard --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V13 written; UI-V13-1 started.
+- 2026-12-02: UI-V13-1 done, no change: Enter on a game's Back link returns to `#/` with all 280 tiles.
+- 2026-12-02: UI-V13-2 decided, no change: the lobby search clears when the player comes back from a game (the field is empty and all 280 tiles show). Measured: a query "dice" showed 68 tiles, and after Back the field and the tiles were reset. Decision: keep the reset. The alternative rejected: keeping the query across a round trip, which would hide games with no visible reason, and would need stored state.
+- 2026-12-02: UI-V13-3 done, no change: the first tile is "Gem Rush" before a Slots filter, under Slots, and after returning to All games.
+- 2026-12-02: UI-V13-4 done (cross-lane, `js/main.js` route(), a line in cross-lane.md): after Back from a game, focus goes to that game's tile in the lobby (it was the lobby heading), so the next Tab goes on through the games. Measured: focus lands on the Dice Roll tile. On a first load and on any other route change, focus is unchanged from before. Whole-lobby smoke in the background (its result below).
