@@ -10697,3 +10697,12 @@ Next: UI-V29-1.
 - 2026-12-02: UI-V29-2 not needed; no widow or awkward break on the lobby hero or daily card at 320, 390 or 1280 px (the lobby widows are the section 104 titles).
 - 2026-12-02: UI-V29-3 and 4 PASS: `audit.cjs --ids lobby --widths 320,390` clean (exit 0), which covers the empty-search state's layout and the sound and menu tap targets at 320 px.
 - 2026-12-02: UI-V29-5 notes-only ship. Section UI-V29 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V30: the lobby's progress card uses the desktop width (from UI-V29-1)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Reviewed the progress card at 1280 by 800 (UI-V29-1): its lines fill the left half of a full-width card. Done (the review is above).
+2. Decision: a two-column grid under the level and XP bar, for `.lobby > .pg-card` at 900 px and wider only. Rejected: a narrower card (it would leave the hero row wider than the card below, which reads worse), and a change to `js/features/progress.js` (the features lane's file; the lobby layout is ours and the CSS is in app.css). DOM order is unchanged, so the tab order is unchanged. Done: css/app.css, a media block after `.pg-card a.pg-open`.
+3. Check: the lobby at 1280 by 800 after the change (the card is about 90 px shorter, both columns used); `audit.cjs --ids lobby` (all six widths) exit 0.
+4. Ship with `ship.cjs --smoke dice,slots,lobby`.
