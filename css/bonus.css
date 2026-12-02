@@ -17,6 +17,8 @@
 .wheel-table th, .wheel-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .wheel-table th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .wheel-table td:last-child, .wheel-table th:last-child { text-align: right; }
+/* K3 (UI lane): on a desktop screen 921 px high and taller the wheel's table headers are not zoomed, so the 11 px header draws at 11 px; 13 px reads at the floor */
+@media (min-width: 901px) and (min-height: 921px) { .wheel-table th { font-size: 13px; } }
 /* the 256 px reflow check (UI-V7): the three columns' padding and header tracking tightened below 290 px so the table fits its column */
 @media (max-width: 289px) { .wheel-table th, .wheel-table td { padding: 6px 4px; } .wheel-table th { letter-spacing: 0.04em; } }
 
@@ -33,10 +35,12 @@
    921 px high and taller are not changed. */
 @media (min-width: 901px) and (max-height: 760px) { .game.wheel-game { zoom: 0.8; } }
 /* the header's 102 percent line draws at 11 px in the 0.8 band: 13.8 px (art lane, round one hundred and twenty-eight, item AQ); at 0.85 it is 11 px already */
-@media (min-width: 901px) and (max-height: 760px) { .game.wheel-game .muted, .game.wheel-game .hint { font-size: 13.8px; } }
+@media (min-width: 901px) and (max-height: 760px) { .game.wheel-game .muted, .game.wheel-game .hint { font-size: 16.4px; } }
 /* the pay table's headers and the bet label draw at 11 px in the zoom bands: 13.8 px at 0.8 (760 px high and less) and 13 px at 0.85 (art lane, round one
    hundred and twenty-eight, item AT). The Spin moves from 697 to 701 px at 720 high, and stays in view. */
-@media (min-width: 901px) and (max-height: 760px) { .game.wheel-game .wheel-table th, .game.wheel-game .label { font-size: 13.8px; } }
+@media (min-width: 901px) and (max-height: 760px) { .game.wheel-game .wheel-table th, .game.wheel-game .wheel-table td, .game.wheel-game .label { font-size: 16.4px; } }
+/* K2 (UI lane): at zoom 0.8 the chips, bet buttons, back link and status line draw at 12.8 px at 16 px CSS; 16.4 px CSS reads 13.1 px */
+@media (min-width: 901px) and (max-height: 760px) { .game.wheel-game .chip, .game.wheel-game .dice-bet-tools .btn, .game.wheel-game .back, .game.wheel-game .dice-message { font-size: 16.4px; } }
 /* J1 (UI lane): the pay table and the BET label draw at 12.8 px on screen at zoom 0.85 with 15 px CSS; 15.4 px CSS reads 13.1 px, so they clear the 13 px floor */
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game .wheel-table th, .game.wheel-game .wheel-table td, .game.wheel-game .label { font-size: 15.4px; } }
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .game.wheel-game { zoom: 0.85; } }
@@ -49,7 +53,7 @@
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .stage.vault { zoom: 0.75; } }
 /* the bottom bar's labels (BALANCE, WIN, TOTAL BET) and the Turbo and Auto spins labels draw at 11 px in that band: 14.8 px (art lane, round one hundred
    and twenty-eight, item AR). The Hold & Win board's own labels are not in the bar and are not changed. Line height 1 keeps the SPIN where it was (763 px). */
-@media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .stage.vault .hud-cell .label, .stage.vault .pm-btn span { font-size: 16px; line-height: 1; } }
+@media (min-width: 901px) and (min-height: 761px) and (max-height: 920px) { .stage.vault .hud-cell .label, .stage.vault .pm-btn span, .stage.vault .win-lines { font-size: 17.4px; line-height: 1; } }
 /* the Hold & Win board inside that band (art lane, round one hundred and twenty-nine, items AU and AV): its header labels (RESPINS, TOTAL) draw at 11 px
    (14.8 px CSS), and its jackpot coin values at 13 px (17.4 px CSS; the coin-fit helper still shrinks a value that would overflow its coin). Base coins
    keep their size. Measured on a synthetic board at the board's coin size (93 px), scratchpad board-sizes6.cjs. */

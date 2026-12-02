@@ -718,6 +718,17 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .pg-card .btn { text-wrap: balance; } /* a full 44px tap row, so the "Today's pick" link is easy to hit on a phone */
 /* the two buttons under the progress card are inline, so they touched at 1440 px: a gap to the right and below */
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
+/* UI-V34-2: the "The Gaming Floor" heading sat 14 px under the progress card, too close to read as a new section; 24 px at every width */
+.lobby > .section-head { margin-top: 24px; }
+/* UI-V30-2: on a desktop the lobby's progress card spans the whole width while its lines fill the left half (1280 px).
+   Two columns under the level and the XP bar use the width; the DOM order, and so the tab order, is unchanged. */
+@media (min-width: 900px) {
+  .lobby > .pg-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .lobby > .pg-card > .pg-card-top, .lobby > .pg-card > .pg-bar { grid-column: 1 / -1; }
+  .lobby > .pg-card > .pg-open { justify-self: start; }
+  .lobby > .pg-card > .pg-pick { grid-column: 1 / -1; } /* the two buttons below then share one row, in the same order as the tab order */
+  .lobby > .pg-card > .pg-latest:empty { display: none; } /* an empty line still took a grid row with its margins: a 10 px gap above "Next" (UI-V32-1) */
+}
 /* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
 .win-lines { text-wrap: balance; }
 /* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */
@@ -808,6 +819,12 @@ body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
    Top Die at 1280px): three to a row from 961 px. At 600 px and below the rows were already 3, 3 and 2, 2, 2. */
 @media (min-width: 961px) {
   body :is(.rr-picks, .td-picks):has(> :nth-child(6)) > * { flex: 0 0 calc(33.333% - 6px); }
+}
+/* L2 (UI lane): on a phone the six picks stack one to a row (six rows, 316 px), which pushes Top Die's Roll below the 844 px fold. In two columns they take
+   three rows (about 162 px): the Roll button moves from 877 to about 715 px at 390 px wide. The inline flex style is overridden with !important. */
+@media (max-width: 560px) {
+  body .td-picks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+  body .td-picks > .td-pick { white-space: normal; text-wrap: balance; }
 }
 /* The pick rows of Lucky Numbers (.lt-picks, six numbers) and Marble Race (.mb-picks, five marbles) are flex rows that wrap beside the
    stat block at 390 px: five numbers and one, four marbles and one. At 480 px and below they are grids: the numbers in two rows of
@@ -948,6 +965,7 @@ body .bac-zone-odds { text-wrap: balance; }
 /* UI-V15-2: the progress and arcade pages' small links, sort headers and the arcade's "Play today's pick" button: the hit area is 44 px tall at phone widths; the padding that makes it is cancelled by a matching negative margin, so the layout does not move (page heights unchanged) */
 @media (max-width: 768px) {
   .pg-page td a, .pg-page p a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
+  .pg-page .arcade-sort { min-width: 44px; } /* UI-V37-5: the sort headers were 36 and 42 px wide at 390 px, under the 44 px tap target */
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
 }
 /* UI-V16-1: on the Arcade page the two action buttons, "Clear recent scores" and "Default order", sat flush with no gap at 1280 px: an 8 px gap between them */

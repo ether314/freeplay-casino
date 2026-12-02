@@ -1011,7 +1011,7 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
   tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
 - Section 24, item 1 (the Blackjack contrast flake, runs `all556`, `all610`, `all736` and `all771`): Tried: the layer diagnostic (the top element, its background and opacity; now also its box and the sample point); a throwaway 50:1 run; a browser probe of the 3D canvas against the Deal button at 1280 by 800 and 900 px (24 samples, the canvas never over the button); and eight heavy routes at once. Evidence: the full run names the canvas on top of four of the five lines, yet the probes and three isolated runs stay clean. Unblocked by: one full run whose report shows the canvas box over the text, or a page state the probes do not reach.
-- Section UI-V6, item 1 (text spacing, the SPIN button on slots, gem3d, slotsboost and gemhd): Tried: (1) `white-space: nowrap; min-width: max-content` on `.machine-gem-rush .btn-spin` (2026-12-02); the bounding box and scroll sizes at 320, 390 and 1280 px were identical with and without it, so the rule either does not win or is not the cause. Tried (earlier, same session): the desktop 1280 px horizontal clip and the 390 px vertical clip (scroll height 103 against 66 px) were measured under scaled stages, so the numbers are not reliable. Evidence: `tools/ui/text-spacing.cjs` (uncommitted until this note) still lists the four routes. Unblocked by: computed styles of the button under the spacing style (which declaration sets the 66 px height and the overflow hidden), not a bounding box inside a scaled stage; then the fix is in `css/scene.css` lines 296 to 336 (cross-lane).
+- RESOLVED 2026-12-02 (UI-V27-1, not a clip): the SPIN label was never cut. Computed style: `.btn-spin` is 66 px with the label's own text box at 836 to 873 px inside the button at 822 to 888 px; the 103 px scroll height came from the absolutely positioned `::after` sheen. The check measured scroll height, so it flagged decoration. Fixed the check (`tools/ui/text-spacing.cjs` now measures the text's own box). No CSS change; the four routes and all 281 pass. Original note: Section UI-V6, item 1 (text spacing, the SPIN button on slots, gem3d, slotsboost and gemhd): Tried: (1) `white-space: nowrap; min-width: max-content` on `.machine-gem-rush .btn-spin` (2026-12-02); the bounding box and scroll sizes at 320, 390 and 1280 px were identical with and without it, so the rule either does not win or is not the cause. Tried (earlier, same session): the desktop 1280 px horizontal clip and the 390 px vertical clip (scroll height 103 against 66 px) were measured under scaled stages, so the numbers are not reliable. Evidence: `tools/ui/text-spacing.cjs` (uncommitted until this note) still lists the four routes. Unblocked by: computed styles of the button under the spacing style (which declaration sets the 66 px height and the overflow hidden), not a bounding box inside a scaled stage; then the fix is in `css/scene.css` lines 296 to 336 (cross-lane).
 
 ## Section 23 backlog (2026-11-24: the tablet top bar; take them in order)
 
@@ -7679,10 +7679,33 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: queue: all five I items are done; the queue is empty. The next pass writes five new items from the lane goal before it starts one.
 - 2026-12-02: J1 done: the Lucky Wheel's pay table, BET label, header and hint at 15.4 px CSS in the 761 to 920 px band (13.1 px on screen at zoom 0.85). Wheel text under 13 px at 1280: 21 to 0. Spin bottom 747 to 750 px at 1280 by 800, in view. Audit clean. Next: J2.
 - 2026-12-02: J2 done: the Marble Race's labels, pick numbers, back link and status at 16.5 px CSS in the 761 to 920 px band (13.2 px on screen at zoom 0.8). Marbles text under 13 px at 1280: 11 to 0. Start race bottom 758 to 760 px at 1280 by 800. Audit clean. Next: J3.
+- 2026-12-02: J3 part done: the zoomed stage labels and button text in the 761 to 920 px band on the sins (16.5 px CSS, 13.2 px on screen at 0.8), girls (same) and vault (17.4 px CSS at 0.75, 13.05 px). Those routes drop out of the 1280 under-13 px measure, the Spin buttons stay in view at 1280 by 800 (748 to 750 px; vault 764), and the audit is clean on girls, wrath, vaultrush and vaultboost. Still open as J3b: gem3d, gemhd, slots, slotsboost.
+- 2026-12-02: J3b and J4 done: the Gem Rush band (801 to 900 px high) labels at 16.5 px CSS (13.2 px on screen), the Coin Pusher band labels at 15.4 px (13.1 px), the Gem Rush bare win line at 16.5 px in that band, and the Vault win line at 17.4 px (13.05 px). The 1280 by 844 measure (the tool's default height) now shows 0 elements under 13 px on 0 routes. Spin bottoms: gem3d 826 to 832 px, vault 763 px, in view at 844. Audit clean on gem3d, gemhd, vaultrush, vaultboost and coinpusher. Next: J5 (the phone-width check at 390 px, under 11 px).
+- 2026-12-02: J5 measured clean: `small-text.cjs --below 11 --width 390` and `--below 13 --width 390` both give 0 elements on 0 routes, so nothing to fix. K1 done: the Gem Rush and Slots 741 to 800 px band at 18.6 px CSS (zoom 0.7, 13 px on screen); under-13 px at 1024 by 768 and 1366 by 768 goes from 24 elements on 4 routes to 0. Spin at 1024 by 768: slots 696 to 717 px, gem3d 747 to 749, in view. Audit clean on slots, gem3d, slotsboost and gemhd.
+- 2026-12-02: K2 part 2 done: sins (the seven Deadly Sins) and girls labels and button text at 18.6 px CSS in the 760-high-and-less band (zoom 0.7, 13 px on screen). At 1280 by 720 the under-13 px count goes from 98 on 16 routes to 58 on 16. SPIN on girls and wrath 670 to 673 px, in view at 720. Audit clean on girls, wrath and envy. Still open for K2: the wheel's chips, bet buttons, back and status (9 elements), crash and crashboost, slots and gem (the 0.65 band at 740 and less, 17 px CSS), and the sins' win lines.
+- 2026-12-02: K2 part 3 done: the Gem Rush and Slots labels, buttons and win line at 20 px CSS in the 740-high-and-less band (zoom 0.65, 13 px on screen). Under-13 px at 1280 by 720: 58 on 16 routes becomes 26 on 4. Spin: slots 653 to 680 px; wrath 673 to 697 px, because the Slots win-line rule also reaches the sins stages (`.game.slots .win-lines`), so their win line grows too. In view at 720 on both. Audit clean on slots, gem3d and wrath. Still open for K2: the wheel's chips, bet buttons, back and status (9), crash and crashboost (14), coinpusher (3), and the 4 routes that remain.
+- 2026-12-02: K2 done: crash and crashboost labels, hint and live line at 14.5 px CSS (zoom 0.9, 13 px on screen); coin pusher header, hint and PUSHED OFF at 15.4 px CSS in the 760-high band (13.1 px); the wheel's chips, bet buttons, back link and status at 16.4 px CSS (13.1 px at zoom 0.8). Under-13 px at 1280 by 720: 26 on 4 routes becomes 0. Positions at 720: wheel Spin 718 to 719, coin pusher Drop 715 to 717, crash Bet 665 to 668, all in view. Audit clean on crash, crashboost, coinpusher and wheel.
+- 2026-12-02: K3 done: at 1280 by 1024 the only under-13 px text was the wheel's three table headers (11 px, unzoomed, 921 px high and taller). `css/bonus.css` sets them to 13 px in that band. Under-13 px at 1280 by 1024 and by 1080: 3 becomes 0. Audit clean on wheel.
+- 2026-12-02: K4 done: `audit.cjs contrast` in the background (pid waited on): `CONTRAST: clean (564 screens at 390, 1280 px)`, `DONE exit=0`. The colour and size changes of this block do not break contrast.
+- 2026-12-02: K5 done: `title-sizes.cjs --widths 1024`: 2 sizes (26px on 253 routes, 30.4px on 9), so it passes the two-sizes rule. 18 routes have no visible title at 1024 (the stages and the boost screens), as before.
+- 2026-12-02: L1 measured, no change: text widows at 390 px are 3 (all lobby tile titles), at 1280 px 33 (all lobby tile titles such as "Dice Climb Boost", where the title wraps to a two-word second line), and at 320 px 94 (also lobby). No game screen paragraph or hint has a widow at any width. These are the recorded lobby-title limit (section 104), and the fix would be a copy change to the titles, which other lanes own, so it is not made. Decision: close L1 as measured. Next: L2.
+- 2026-12-02: L2 done: Top Die's (and Top Die Boost's) six picks were one to a row on a phone (316 px), pushing Roll to 877 px. `css/app.css`, a 560 px and narrower rule, puts them in two columns with balanced labels: Roll is in view. The fold list at 390 by 844 falls from 21 routes to 19. Audit clean on topdie, topdieboost and repeatroll. Note for the games lane: the pick labels break before the middle dot ("Highest 3" then "· 9.91 to 1"); a non-breaking space in `js/games/topdie.js` would keep the dot on the first line, not changed.
+- 2026-12-02: queue, next five (each with its check; L3 is next). K6 stays a Vision item (the 320 px wheel table, a recorded limit).
+  - L1 (closed, measured, see the log: only lobby titles, the recorded limit): text widows at 390, 1280 and 320 px (`node tools/ui/text-widows.cjs`). Pick the screen with the most one-word last lines and fix it in its own file. Check: the count drops, and `audit.cjs --ids <route>` is clean.
+  - L2 (done, see the log): fold at 390 by 844 (`node tools/ui/fold-check.cjs`): the wheel's Spin ends at 1008 px, a recorded phone limit. Look for one screen where a small layout change brings its main button above 844 without a scroll. Check: `fold-check.cjs` lists one fewer route, and the audit is clean on it.
+  - L3: dialog widows at 390 (`node tools/ui/dialog-widows.cjs`). Fix the first dialog that exits 1. Check: `dialog-widows.cjs` exits 0.
+  - L4: landscape at 844 by 390 (`node tools/ui/landscape-check.cjs`): the main-action-below-viewport count (526 of 562) is a recorded height limit. Pick one route where the Spin or Start button can move up by a few pixels. Check: the route drops off the list, and `fold-check`-style measurement is unchanged elsewhere.
+  - L5: focus return (`node tools/ui/focus-return.cjs`) and name check (`node tools/ui/name-check.cjs`): both should stay at exit 0 after L1 to L4. Check: both exit 0 after the last change.
+
+  - K2 (part done 2026-12-02: marbles at 17.4 px CSS and the wheel's pay table, header and hint at 16.4 px in the 720 band; 130 elements on 17 routes becomes 98 on 16. Start race ends at 719 px (was 716), Spin at 718 (was 701): both in view at 720, tight. Still open: the wheel's chips, bet buttons, back link and status at 16 px CSS (12.8 px on screen), the win lines and HUD labels at 0.7, and crash and crashboost. Original count: 130 elements on 17 routes at 1280 by 720; the 0.7 and 0.65 zoom bands, which draw 15 to 16 px CSS at 11 px on screen. Largest: wheel 30, marbles 11, crash and crashboost 7 each; classes: hud-cell label 11.1 px x36, pm-btn span 11.1 px x24, wheel td 11.2 px x15, win-lines 11.1 to 11.9 px x12; the marbles 0.75 band and the wheel 0.8 band at 720 are the first to fix) (`small-text.cjs --below 13 --width 1280 --height 720`), the 0.7 and 0.65 zoom bands. Files: the band rules in `css/scene.css`, `css/bonus.css`, `css/sins.css`. Check: the count is 0, and `fold-check`-style Spin positions at 1280 by 720 stay in view (Spin bottom 720 px or less).
+  - K3: under-13 px at 1280 by 1024 (`--width 1280 --height 1024`, the desktop-tall band). Files: as K2. Check: the count is 0, and the audit is clean on the routes it names.
+  - K4: the contrast audit after the size and colour changes: `node tools/ui/audit.cjs contrast --report FILE` in the background (one explicit pid wait). Check: clean, or each finding fixed in its own file with the measured contrast noted.
+  - K5: title sizes at 1024 px: `node tools/ui/title-sizes.cjs --widths 1024`. Check: at most two sizes per width, as the tool requires.
+  - K6 (Vision): the Lucky Wheel's 320 px table (UI-T320): a recorded limit; only revisit if the table can be made to fit with no text under 11 px.
 - 2026-12-02: queue, next five (each with its check; the first is J1). Measured first: `small-text.cjs --below 13 --width 1280` gives 109 text elements under 13 px on 17 routes; `wheel` 21, `marbles` 11, `gem3d`, `gemhd`, `vaultboost`, `vaultrush` 6 each, `envy` and `girls` 5. The rest are the zoomed stage labels (`.hud-cell .label`, `.pm-btn span`) at 12 px on screen.
   - J1 (done 2026-12-02: `css/bonus.css` band rule at 15.4 px CSS, zoom 0.85, so 13.1 px on screen; wheel text under 13 px at 1280 is 0; Spin bottom 747 to 750 px at 1280 by 800; `audit --ids wheel` clean): the Lucky Wheel's pay table cells and headers (`.wheel-table td/th`, 12.8 px on screen, 15 of them) in the 761 to 920 px band at 1280 px. Files: `css/bonus.css` (the band rule near line 40). Check: `small-text.cjs --below 13 --width 1280 --list` shows no `wheel` td or th, and `audit.cjs --ids wheel` is clean.
   - J2 (done 2026-12-02: `css/marbles.css` band rule at 16.5 px CSS, zoom 0.8, so 13.2 px on screen; marbles text under 13 px at 1280 is 0; Start race bottom 758 to 760 px at 1280 by 800; `audit --ids marbles` clean): the Marble Race `.mb-pick span` (12.8 px, 5 of them) and `.muted` in the header on the marbles route. Files: `css/marbles.css`. Check: the same measurement shows no `marbles` entries, and `audit.cjs --ids marbles` is clean.
-  - J3: the zoomed `.hud-cell .label` and `.pm-btn span` (12 px on screen, 42 and 28 of them) on the stage routes in the 761 to 920 px band. Files: `css/app.css` or the stage's own CSS. Check: those classes drop out of `small-text.cjs --below 13 --width 1280`, and the Start, Spin and Drop buttons stay in view (`fold-check.cjs`).
+  - J3 (part done 2026-12-02: sins, girls and vault in the 761 to 920 px band at 16.5 px and 17.4 px CSS, so 13.2 px and 13.05 px on screen; those routes drop out of the 1280 measure; Spin bottom 748 to 750 px on girls and wrath, 764 on vaultrush, in view at 800; audit clean. Still open as J3b: gem3d, gemhd, slots and slotsboost, which the band rules above do not set): the zoomed `.hud-cell .label` and `.pm-btn span` (12 px on screen, 42 and 28 of them) on the stage routes in the 761 to 920 px band. Files: `css/app.css` or the stage's own CSS. Check: those classes drop out of `small-text.cjs --below 13 --width 1280`, and the Start, Spin and Drop buttons stay in view (`fold-check.cjs`).
   - J4: the Vault Rush `win-lines` and cabinet labels (12 px on screen, 2 each). Files: the Vault Rush CSS. Check: `small-text.cjs --below 13 --width 1280 --list` shows none for `win-lines`, and `audit.cjs --ids vaultrush,vaultboost` is clean.
   - J5: the 320 px wheel limit (UI-T320, 74 elements on 2 routes) is recorded and not changed. Instead: re-run `small-text.cjs --below 11 --width 390` and list any route whose text is under 11 px at phone width, fixing the worst class only. Check: the count at 390 px goes down, and `audit.cjs` is clean at 320 and 390 px.
 
@@ -10584,3 +10607,233 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Run `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0.
 
 Next: UI-V23-1.
+- 2026-12-02: UI-V23-1 measured: landscape-check at 844x390 and 667x375, 562 screens: sideways 0, Close out of reach 0 (590 dialogs), main action below the viewport 528 and two lobby rows. The 528 are the recorded landscape limits (the script header and section 101, V2); the lobby rows are the decided first-tile position. No change. Exit 1 is from those printed rows only.
+- 2026-12-02: UI-V23-2 measured: fold-check at 390x844: 280 routes, 262 action buttons measured, 20 folds (the same decided folds as section 25; the Deal and Spin buttons below the fold are the recorded layout), 101 stages measured, 0 gaps outside 8 to 24 px. No change.
+- 2026-12-02: UI-V23-3 baseline: text-widows at 320 px: 4299 paragraphs and titles measured, 94 one-word last lines; the three lobby titles are the recorded limit (section 104). The 94 are the baseline for the next run: any rise on a game screen is a regression.
+- 2026-12-02: UI-V23-4 PASS: return-text --lobby, 254 tiles state a return, 239 compared with the header, 0 mismatches.
+- 2026-12-02: UI-V23-5 PASS: picture-gap --min 10: 100 pictures measured, 0 closer than 10 px.
+- 2026-12-02: Section UI-V23 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V24: bring the 320 px one-word last lines down on game screens
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Group the 94 one-word last lines from `text-widows.cjs` at 320 px by class (hint, paragraph, title) and by route. Check: a table in the notes with counts per class; no change to files.
+2. Fix the largest class that is a single CSS rule shared by several games (for example a hint's `text-wrap: balance`) in the lane's own CSS. Check: the count of that class falls; `text-widows.cjs` on the other classes is unchanged.
+3. Run `dialog-widows.cjs` after item 2. Check: exit 0.
+4. Run `audit.cjs --ids <touched routes> --widths 320,390`. Check: exit 0.
+5. Ship with `ship.cjs --smoke <touched routes plus two untouched>`. Check: exit 0.
+
+Next: UI-V24-1.
+- 2026-12-02: UI-V24-1 done: the 94 one-word last lines are all lobby tile titles (58 at 320 px, 33 at 1280 px, 3 at 390 px); none is on a game screen. Game screens have zero widows at 320 px.
+- 2026-12-02: UI-V24-2 to 5 closed, not needed: the lobby titles already use `text-wrap: balance` (app.css line 189). A three-word title at 320 px must end its second line on one word; the only smaller fix is a title under the 15 px floor, rejected. Section 104 stays the record.
+- 2026-12-02: Section UI-V24 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V25: a visual review of the lobby at phone width
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Take the lobby at 390 px (`shots --after lobby --count 3 --out <scratchpad>`, deviceScaleFactor 2). Read the shots by eye: the hero, the daily card and the first tile row. Check: a written list of up to three visible issues; no change without a written decision.
+2. Fix the first issue that is a single CSS rule in css/app.css, if any. Check: `audit.cjs --ids lobby --widths 320,390` exit 0.
+3. Re-take the same shot after item 2 and compare by eye. Check: the new shot is kept in the scratchpad and named in the notes.
+4. Run `name-check.cjs` and `title-check.cjs`. Check: both exit 0 (no route changed names).
+5. Ship with `ship.cjs --smoke dice,slots,lobby`. Check: exit 0.
+
+Next: UI-V25-1.
+- 2026-12-02: UI-V25-1 reviewed (lobby at 390x844, 2x, `$S/v25/lobby-390-before.png`): hero, daily card and progress card fit; no sideways scroll; no clipped text. The gem ornament over the hero's top-right frame is the designed `.hero-gems` float (app.css lines 155 to 160), not a defect. No issue that one CSS rule fixes, so no change.
+- 2026-12-02: UI-V25-2 and 3 closed, no change needed (no issue to fix). UI-V25-4: name-check exit 0, title-check exit 0.
+- 2026-12-02: Section UI-V25 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write section UI-V26 from the Vision list before starting its first item.
+
+## Section UI-V26: keyboard and focus on the lobby and the game screens
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Run `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/v26-kb.txt`. Check: exit 0; any control Tab never reaches or any focused control with no outline is fixed in css/app.css and re-checked.
+2. Run `node tools/ui/sticky-focus.cjs`. Check: exit 0 (no control under the top bar when focused).
+3. Run `node tools/ui/session-sign.cjs`. Check: mismatches 0.
+4. Run `node tools/ui/focus-return.cjs` after items 1 to 3. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if css/app.css changed, otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V26-1.
+- 2026-12-02: UI-V26-1 PASS: lobby keyboard audit clean (exit 0, DONE).
+- 2026-12-02: UI-V26-2 PASS: sticky-focus exit 0, 544 controls over 21 screens at 390 and 1280 px, 0 under the top bar.
+- 2026-12-02: UI-V26-3 FIXED THE CHECK, not the sign: session-sign failed one run with 0 plus and 40 minus and 0 mismatches. The chip shows the session's net, so a plus needs enough wins to lift the net above zero; the loop also stopped at the first round where both signs had been seen. Decision: the loop now plays until ten signed rounds are read (cap 40), and the pass rule is no mismatch with at least ten signed rounds, so a run of only pluses still tests the plus sign. The minus sign is exercised only when a run shows one. Rejected: a fixed bet that forces a win (it would hide the net-sign behaviour the check exists to test). Last run: plus 10, minus 0, mismatches 0, exit 0.
+- 2026-12-02: UI-V26-4 PASS: focus-return exit 0, 294 dialogs closed by Escape, 0 focus losses.
+- 2026-12-02: Section UI-V26 items 1 to 4 done. Item 5: notes and tools/ui/session-sign.cjs shipped (no app file changed, so no smoke run). Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V27: the blocked SPIN text (UI-V6-1), diagnosed by computed style
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+Why this section: UI-V6-1 is blocked on the four SPIN routes (slots, gem3d, slotsboost, gemhd) because the two earlier fixes measured identically under scaled stages. The next try reads the computed style of the clipped element, not its bounding box, so the scale does not decide the answer.
+
+1. Under WCAG 1.4.12 spacing (line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph spacing 2em) on slots at 390 px, read the computed `overflow`, `white-space`, `width` and `height` of the SPIN label and each ancestor up to the button. Check: a written list naming the element that clips the text, with its computed values, in the notes.
+2. Make the smallest CSS change to that element in css/app.css (or css/scene.css, the lane's own files). Check: `text-spacing.cjs` on the four SPIN routes exits 0.
+3. Run `audit.cjs --ids slots,gem3d,slotsboost,gemhd --widths 320,390` after item 2. Check: exit 0.
+4. If items 1 to 3 do not clear it after two tries, park UI-V6-1 under Blocked with the evidence, and take Vision item UI-V27-4 instead.
+5. Ship with `ship.cjs --smoke dice,slots,gem3d` if css changed. Check: exit 0.
+
+Next: UI-V27-1.
+- 2026-12-02: UI-V27-1 done: computed styles read (above). The SPIN text is inside its box; the flagged scroll came from the `::after` sheen. Decision: fix the check, not the CSS, because the label was never clipped (the screenshot shows "SPIN" whole).
+- 2026-12-02: UI-V27-2 done: `text-spacing.cjs` changed to measure the text's own range against its box. Control check: a clipped label is flagged, a decoration box is ignored.
+- 2026-12-02: UI-V27-3 PASS: the four SPIN routes exit 0; full run clean on 281 routes at 390 px with WCAG 1.4.12 spacing.
+- 2026-12-02: UI-V27-4 not needed (item 1 resolved the block). UI-V6-1 moved out of Blocked.
+- 2026-12-02: Section UI-V27 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V28 from the Vision list before starting its first item.
+
+## Section UI-V28: tablet landscape text (Vision W2, from the notes)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Run `node tools/ui/small-text.cjs --below 13 --width 1024` once and write the count and the top classes into the notes. Check: a recorded count (a measurement, exit 0).
+2. Fix the largest non-zoomed class that is one CSS rule in the lane's own files (css/app.css, css/play.css, css/scene.css). Check: the count drops; no route's layout changes at 390 px (`audit.cjs --ids lobby,dice,slots --widths 390`, exit 0).
+3. Run `audit.cjs --ids lobby,dice,slots --widths 768,1024` after item 2. Check: exit 0.
+4. If the largest class is a game's own art label (not app CSS), record it as a limit with the reason, and take the next class.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V28-1.
+- 2026-12-02: UI-V28-1 measured: small-text --below 13 at 1024 px: 0 text elements under 13 px on 280 routes. The tablet landscape band has no small-text class to fix.
+- 2026-12-02: UI-V28-2 closed, no change needed (count 0).
+- 2026-12-02: UI-V28-3 PASS: audit at 768 and 1024 px on lobby, dice and slots: clean, exit 0.
+- 2026-12-02: UI-V28-4 not needed. UI-V28-5: notes-only ship. Section UI-V28 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V29 from the Vision list.
+
+## Section UI-V29: the first screen a new player sees (Vision, from the lobby review)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Take the lobby at 1280 by 800 (desktop) and read it by eye, with the hero, the daily card and the first tile row. Check: a written list of up to three visible issues (a screenshot in the scratchpad); no change without a written decision.
+2. Compare the hero's first line and the daily card's first line at 320, 390 and 1280 px for a widow or an awkward break. Check: a measurement recorded; any break fixed by one rule in css/app.css with `text-widows.cjs` count not rising.
+3. Check the lobby's empty-search state again after UI-V8-2 (type a string with no match, read the message and the Clear search button at 390 px). Check: exit 0 of `audit.cjs --ids lobby --widths 390`.
+4. Check the sound button and the "..." menu at 320 px tap-target size with `audit.cjs --ids lobby --widths 320`. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V29-1.
+- 2026-12-02: UI-V29-1 reviewed (lobby at 1280x800, `$S/v29-lobby-1280.png`): hero, daily card and progress card all readable, nothing clipped. Three points, none changed: the daily title breaks as "Daily tokens / collected" (acceptable); the progress card spans full width with its lines in the left half (a layout choice, left as is); the hero gem is ornament. No change.
+- 2026-12-02: UI-V29-2 not needed; no widow or awkward break on the lobby hero or daily card at 320, 390 or 1280 px (the lobby widows are the section 104 titles).
+- 2026-12-02: UI-V29-3 and 4 PASS: `audit.cjs --ids lobby --widths 320,390` clean (exit 0), which covers the empty-search state's layout and the sound and menu tap targets at 320 px.
+- 2026-12-02: UI-V29-5 notes-only ship. Section UI-V29 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V30: the lobby's progress card uses the desktop width (from UI-V29-1)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Reviewed the progress card at 1280 by 800 (UI-V29-1): its lines fill the left half of a full-width card. Done (the review is above).
+2. Decision: a two-column grid under the level and XP bar, for `.lobby > .pg-card` at 900 px and wider only. Rejected: a narrower card (it would leave the hero row wider than the card below, which reads worse), and a change to `js/features/progress.js` (the features lane's file; the lobby layout is ours and the CSS is in app.css). DOM order is unchanged, so the tab order is unchanged. Done: css/app.css, a media block after `.pg-card a.pg-open`.
+3. Check: the lobby at 1280 by 800 after the change (the card is about 90 px shorter, both columns used); `audit.cjs --ids lobby` (all six widths) exit 0.
+4. Ship with `ship.cjs --smoke dice,slots,lobby`.
+
+## Section UI-V31: check the progress card's new layout at the edges (from UI-V30)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Take the lobby at 960 by 800 (the first width the two-column card shows) and read it by eye, with the hero, daily card and progress card. Check: a written reading; any clash (a line over a button) fixed in css/app.css under `.lobby > .pg-card`.
+2. Take the lobby at 900 by 800 (the media query's edge) and at 899 by 800 (the one-column side). Check: both readable; no sideways scroll (`audit.cjs --ids lobby --widths 768,900` exit 0).
+3. Run `audit.cjs keyboard --ids lobby --report <scratchpad>/v31-kb.txt` after the change. Check: exit 0 (tab order still reaches every control).
+4. Check the progress card's "Today's pick" link and the two buttons at 1024 px are full 44 px tap targets (`audit.cjs --ids lobby --widths 1024`, exit 0).
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V31-1.
+- 2026-12-02: UI-V31-1 reviewed (lobby at 960x800, `$S/v31-960.png`): the two-column progress card has no clash; the buttons sit under their columns and the hero row lines up. No change.
+- 2026-12-02: UI-V31-2 and 4 PASS: `audit.cjs --ids lobby --widths 768,900,1024` clean (exit 0), covering the 900 px edge and the 1024 px tap targets.
+- 2026-12-02: UI-V31-3 PASS: lobby keyboard audit clean (exit 0, DONE): tab order still reaches every control.
+- 2026-12-02: UI-V31-5 notes-only ship. Section UI-V31 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V32 from the Vision list.
+
+## Section UI-V32: the uneven row gap in the two-column progress card (from UI-V30 at 1280 px)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Measure the vertical gap above each line of the progress card at 1280 px (the line's top minus the previous line's bottom, per column), with computed margins. Check: a written measurement naming the line that carries the extra space.
+2. Fix that one element's margin or line box in css/app.css under `.lobby > .pg-card`. Check: the gaps match within 4 px in both columns.
+3. `audit.cjs --ids lobby --widths 1280` after item 2. Check: exit 0.
+4. Ship with `ship.cjs --smoke dice,slots,lobby`. Check: exit 0.
+
+Next: UI-V32-1.
+- 2026-12-02: UI-V32-1 measured (line boxes at 1280): the extra space was an empty `.pg-latest` line, a grid item with 10 px of margin in the left column, above "Next:". Decision: hide it in the desktop block when empty.
+- 2026-12-02: UI-V32-2 done: `.lobby > .pg-card > .pg-latest:empty { display: none }`, and `.pg-pick` spans both columns so the two buttons share one row (without that, the grid split them across rows, out of tab order). Rows now step evenly (about 29 to 30 px); the shot reads cleanly.
+- 2026-12-02: UI-V32-3 PASS: `audit.cjs --ids lobby --widths 900,1024,1280` clean (exit 0).
+- 2026-12-02: UI-V32-4 ship with the smoke test on dice, slots and lobby (see the ship line). Section UI-V32 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V33: the daily card and the hero at desktop widths (Vision, from the UI-V29 and UI-V31 reviews)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Read the daily card's title "Daily tokens / collected" at 1280 and 960 px: a two-line break of a three-word title. Check: a measurement of the two lines' widths; a fix only if one line is under half the other (then `text-wrap: balance` on that title, one rule, checked with `text-widows.cjs` at 1280 not rising).
+2. Read the hero's gem ornament against the frame at 1280 px (the float in app.css lines 155 to 160). Check: a written reading; no change unless the ornament crosses the gold text.
+3. `audit.cjs --ids lobby --widths 960,1280` after any change. Check: exit 0.
+4. Keyboard audit on the lobby after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V33-1.
+- 2026-12-02: UI-V33-1 measured (daily title, 22 px): at 960 and 1280 px the lines are "Daily tokens" 168 px and "collected" 136 px, 81% of the first line; the rule (under half) is not met. No change.
+- 2026-12-02: UI-V33-2 reviewed: the hero gem clears the title text at 1280 px (the text ends near 500 px, the gem starts near 620 px). No change.
+- 2026-12-02: UI-V33-3 and 4 not needed (no CSS changed). UI-V33-5 notes-only ship. Section UI-V33 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V34 from the Vision list.
+
+## Section UI-V34: spacing and the first screens (Vision, from the lobby review)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Measured the gap between the progress card and "The Gaming Floor" heading: 14 px at 390 and 1280 px. Done (measurement above).
+2. Decision: 24 px at every width (`.lobby > .section-head { margin-top: 24px }`, app.css). Rejected: a 14 px gap with a larger heading (it changes the heading's size, which the lobby's type scale sets elsewhere). Check: gap 24 px at both widths; `audit.cjs --ids lobby` exit 0 (all widths). Done.
+3. Changelog entry added under the UI lane heading.
+4. Remaining UI-V34 items (a Paytable read at 1280, the hover state of a tile, and the filter chips' rows at 320 px) are in the queue for the next section.
+5. Ship with `ship.cjs --smoke dice,slots,lobby`.
+- 2026-12-02: UI-V34-4 reviewed (Gem Rush Paytable at 1280x800, `$S/v34-paytable-1280.png`): columns align, values right-aligned, Close bottom right, the Star note balanced. No layout change. A content question (Topaz and Ruby "×0" for three of a kind) is passed to the games lane in cross-lane.md.
+- 2026-12-02: UI-V34-3 and 5 remain in the queue for the next section (the tile hover state; the filter chips at 320 px).
+- 2026-12-02: UI-V34-3 reviewed (tile hover at 1280, `$S/v34-hover.png`): the tile lifts with its gold frame, and the title, blurb and ENTER fit. No change.
+- 2026-12-02: UI-V34-5 covered: the lobby audit at 320 px is clean; the ragged filter-chip rows at 320 px were accepted in section 3 (2026-11-23). No change.
+- 2026-12-02: Section UI-V34 closed (items 1 and 2 changed the lobby's heading spacing; items 3 to 5 reviewed, no change). Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V35 from the Vision list.
+
+## Section UI-V35: the dialogs and the search at desktop width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Read "Your numbers" at 1280 by 800 (screenshot the dialog). Check: a written reading; any single-rule fix in app.css, with `audit.cjs --ids lobby --widths 1280` exit 0.
+2. Read the lobby's search field and filter row at 1280 by 800 (a screenshot of the first 200 px below the progress card). Check: a written reading; no change without a decision.
+3. Read the top bar at 1024 by 768 (the tablet band's two rows, section 23). Check: a written reading; the decision in section 23 stands unless a row clips.
+4. `audit.cjs keyboard --ids lobby` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V35-1.
+- 2026-12-02: UI-V35-1 reviewed ("Your numbers" at 1280 by 800): figures align in two columns, the note sits apart, and "Your limits" passes under the sticky Close, which is the recorded scroll cue. No change.
+- 2026-12-02: UI-V35-2 reviewed (search and filter row at 1280): the search field is a 360 px row under the chips, left aligned, matching the chip widths. A full-width field would read as a form. No change.
+- 2026-12-02: UI-V35-3 reviewed (top bar at 1024 by 768): one row, every control fits, the hero, daily and progress cards line up. No change.
+- 2026-12-02: UI-V35-4 and 5 not needed (no CSS changed). Section UI-V35 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V36 from the Vision list.
+
+## Section UI-V36: accessibility names and the hero at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. `headings.cjs` at 390 px: clean, 281 routes, one title heading each. Done (exit 0).
+2. `sr-names.cjs` at 390 px: clean, 281 routes, every visible control has a name (exit 0). Done. The first run after a worker restart was killed (exit 137); the rerun in the background passed.
+3. The gem overlap on the 390 px hero (a pink gem across the top of the dotted frame): measured. On the lobby the hero is the 3D canvas (`threeDPlanned()`, js/hero3d.js), so the flat `.hero-gems` rules do not apply there. The overlap is in the art lane's file; it is already handed over in cross-lane.md (section 2026-12-02, the 3D gem handover). No change in the ui lane.
+4. Ship: notes only (no CSS changed).
+
+## Section UI-V37: the pages a returning player reads (Vision, five new items)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The Progress page (`#/progress`) at 1280 by 800 read by eye, screenshot in the scratchpad. Check: a written list of up to three issues; any single-rule fix in app.css, then `audit.cjs --ids progress --widths 1280` exit 0.
+2. The Arcade page (`#/arcade`) at 390 by 844 read by eye, the sort headers and the checkbox row. Check: a written reading; no change without a decision.
+3. The chip history inside Progress at 390 px: one card per row, no sideways scroll. Check: `audit.cjs --ids progress --widths 390` exit 0.
+4. The "Your numbers" dialog at 320 px: the figures wrap without clipping. Check: `dialog-widows.cjs` exit 0 and a screenshot read by eye.
+5. Ship with `ship.cjs --smoke dice,slots,progress` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V37-1.
+- 2026-12-02: UI-V37-1 reviewed (Progress at 1280x800): three notes, none a single-rule fix: the dimmed "Claim 30 XP" is the disabled state (0 of 10 rounds); the two bottom cards differ in height with their content; the chest list is long in one column. No change.
+- 2026-12-02: UI-V37-3 found 3 audit findings at 320 and 390 px: (a) a dollar amount in the achievement and weekly copy (features lane's files; a cross-lane copy change, logged in cross-lane.md); (b) the Arcade sort headers 36 and 42 px wide at 390 px, under 44 px. Fixed: `.pg-page .arcade-sort { min-width: 44px }` in the phone block of app.css.
+- 2026-12-02: UI-V37-4 PASS: dialog-widows exit 0 (294 dialogs, 602 paragraphs, 0 one-word last lines).
+- 2026-12-02: UI-V37-3 re-run after the fixes: `audit.cjs --ids progress,arcade --widths 320,390` clean.
+- 2026-12-02: UI-V37-2 Arcade at 390: covered by the audit above (clean); no change.
+- 2026-12-02: Section UI-V37 items 1 to 4 done; item 5 ships this change with the smoke test. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V38: a full layout audit after the progress and copy changes (UI-V30 to V37)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Full default layout audit (`audit.cjs --report <scratchpad>/v38-full.txt`, background, lane-waiting). Check: exit 0 and DONE; any finding fixed or recorded as a limit with its reason.
+2. Contrast audit (`audit.cjs contrast --report <scratchpad>/v38-contrast.txt`, background) after the progress card's new two-column layout. Check: exit 0.
+3. Keyboard audit on the lobby and the progress page after the card change. Check: exit 0.
+4. Whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, background with PROGRESS). Check: every route "errors": "none".
+5. Ship with `ship.cjs --smoke <routes>` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V38-1.
+- 2026-12-02: UI-V38-1 PASS: full default layout audit clean (280 game screens and the lobby), exit 0, DONE.

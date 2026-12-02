@@ -80,6 +80,18 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: achievement and weekly copy shows ₿, not $
+
+Four achievement and weekly-challenge lines named amounts in dollars. They now use the ₿ the rest of the casino uses. On the Arcade page, the sort headers are at least 44 px wide on phones.
+
+## UI lane: "The Gaming Floor" has more room above it
+
+The lobby's section heading sits 24 px below the progress card, up from 14 px, so it reads as the start of a new section on phones and on the desktop.
+
+## UI lane: the lobby's progress card uses the desktop width
+
+From 900 px wide, the "Your progress" card lays its lines in two columns under the level and XP bar, instead of filling a full-width card with lines in its left half. Phone widths and the Progress page are unchanged.
+
 ## UI lane: the sound panel's volume slider is a 44 px tap target
 
 - **The change**: the Volume slider in the Music, effects and volume panel was 16 px tall, the browser's default. Its box is now 44 px, so the whole row takes a tap or a click; the track stays centred and the width is unchanged.
@@ -150,6 +162,42 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 ## UI lane: the Marble Race's labels and picks
 
 - In the short desktop band (761 to 920 px high) the Marble Race's labels, pick numbers, back link and status line are a little larger, so they read at 13 px or more on screen. The Start race button stays in view at 1280 by 800.
+
+## UI lane: the stage labels and buttons in the short desktop band
+
+- On the Seven Deadly Sins, Pretty Girls and Vault Rush screens in the short desktop band (761 to 920 px high), the BALANCE, WIN, TOTAL BET and Turbo and Auto spins labels are a little larger, so they read at 13 px or more on screen. The SPIN button stays in view at 1280 by 800.
+
+## UI lane: the last short-band labels
+
+- In the short desktop bands, the Gem Rush and Slots screens' BALANCE, WIN, TOTAL BET, Turbo and Auto spins labels and the win line, the Coin Pusher's header, hint and PUSHED OFF label, and the Vault Rush win line are a little larger. Every stage now draws its labels at 13 px or more on screen at 1280 by 844. The buttons stay in view.
+
+## UI lane: the Gem Rush and Slots labels at 768 px high
+
+- On a 768-high desktop, the Gem Rush and Slots screens' HUD labels, Turbo and Auto spins labels and win line are a little larger, so they read at 13 px or more on screen. The SPIN button moves from 696 to 717 px, in view at 768.
+
+## UI lane: the Marble Race and Lucky Wheel text in the shortest desktop band
+
+- At 720 to 760 px high, the Marble Race's labels, pick numbers and status line, and the Lucky Wheel's pay table, header and hint, are a little larger, so they read at 13 px or more on screen. The Start race button ends at 719 px and the Spin at 718 px, both in view at 720.
+
+## UI lane: the Sins and Pretty Girls labels at 720 px high
+
+- At 760 px high and less, the Seven Deadly Sins and Pretty Girls screens' BALANCE, WIN, TOTAL BET, Turbo and Auto spins labels are a little larger, so they read at 13 px or more on screen. The SPIN button moves from 670 to 673 px, in view at 720.
+
+## UI lane: the Gem Rush and Slots labels at 720 px high
+
+- At 740 px high and less, the Gem Rush and Slots screens' HUD labels, Turbo and Auto spins labels and win line are a little larger, so they read at 13 px or more on screen. The Slots SPIN moves from 653 to 680 px and the Seven Deadly Sins' Wrath SPIN from 673 to 697 px, both in view at 720.
+
+## UI lane: the last short-band text at 720 px high
+
+- At 720 px high, the Crash screens' labels and hint, the Coin Pusher's header and hint and PUSHED OFF label, and the Lucky Wheel's chips, bet buttons, back link and status line are a little larger, so every text element on the desktop screens reads at 13 px or more on screen at 1280 by 720. The Bet, Drop and Spin buttons stay in view.
+
+## UI lane: the Lucky Wheel's table headers on tall desktops
+
+- On desktop screens 921 px high and taller, the Lucky Wheel's table headers are a little larger (13 px, up from 11 px), so every text element on the desktop screens reads at 13 px or more at 1280 by 1024 and 1080.
+
+## UI lane: Top Die's picks on a phone
+
+- On a phone, Top Die's six picks sit in two columns instead of one, so the Roll button is in view at 390 by 844 without a scroll. Each pick's label balances over two lines.
 
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
