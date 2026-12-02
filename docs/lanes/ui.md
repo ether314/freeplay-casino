@@ -10409,3 +10409,6 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: Section UI-V15 written; UI-V15-1 started.
 - 2026-12-02: UI-V15-1 done, no change: at 390 px none of `#/progress`, `#/arcade` and `#/play-money` scrolls sideways (scroll width 390 on 390).
 - 2026-12-02: UI-V15-2 done (`css/app.css`, the pages' hit areas, cross-lane? no, the pages are the ui lane's markup in the shared stylesheet): at 390 px the small controls on the three pages were 9 (Your numbers: game links in the table at 15 px), 16 (Arcade: running-text links, sort headers, "Play today's pick" at 42 px) and 0 (Play money). Now 0, 0, 0. The hit area is padding cancelled by a negative margin, so the page heights stay the same (8011 and 2250 px). Decision: inline running-text links get the same treatment, rather than a visible change to the copy. Audit clean on lobby, slots and dice at 390 and 768 px.
+- 2026-12-02: UI-V15-3 done, no change: Enter on the Keno lobby tile goes to `#/keno`.
+- 2026-12-02: UI-V15-4 done, no change: Escape closes the sound panel and leaves focus on its button.
+- 2026-12-02: UI-V15-5 started: the full default layout audit in the background.
