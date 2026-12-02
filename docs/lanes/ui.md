@@ -10530,3 +10530,30 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V20-4 done, no change: at 1024 px the five category chips share one top edge (852 px).
 - 2026-12-02: UI-V20-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V20-5 done: the full default layout audit after UI-V20: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V20 closed. Next: write section UI-V21 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V21: the widest desktop and the last controls (2026-12-02; take them in order)
+1. **Lobby at 1440 by 900, read by eye**: a screenshot of the lobby at the widest common laptop size. Check: a recorded reading; no change without a decision.
+2. **"Back to the gaming floor" on the play-money page**: Enter on the button goes to the lobby (`#/`). Check: headless, the hash after Enter.
+3. **Tab stays inside "Your numbers" at 390 px**: with the dialog open, 10 Tab presses never focus anything outside it. Check: headless, the `closest` dialog test per press.
+4. **The arcade's "Only games I have not played yet" checkbox filters the list**: ticking it lowers the number of rows, and unticking restores them. Check: headless, the row count before, ticked and after.
+5. **Full default layout audit after UI-V21**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V21 written; UI-V21-1 started.
+- 2026-12-02: UI-V21-1 read at 1440 by 900 (`lobby-1440.png`, scratchpad): the top bar on one row, the hero and daily card aligned, the progress card with room, the five category chips on one row. No change.
+- 2026-12-02: UI-V21-2 done, no change: Enter on "Back to the gaming floor" on the play-money page goes to `#/` with all 280 tiles.
+- 2026-12-02: UI-V21-3 done, no change: with "Your numbers" open at 390 px, 10 Tab presses never leave the dialog.
+- 2026-12-02: UI-V21-4 NOT YET PROVEN: the checkbox toggles and the table returns to 9 rows when unticked, but with no mini-game played all 9 rows stay when it is ticked, so the filter's effect is not seen. The check needs one mini-game played first. Carried into UI-V22-1 below, not counted as passed.
+- 2026-12-02: UI-V21-5 done: full default layout audit clean (280 game screens and the lobby), exit 0, DONE. Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-02: Section UI-V21 closed. UI-V21-4 carried to UI-V22-1 as not yet proven.
+
+## Section UI-V22: prove the arcade filter and keep the layout checks green
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Play one mini-game (the arcade's first tile) headless, then return to the arcade and tick "Only games I have not played yet". Check: the played game's row drops and the row count goes below 9. Files: tools/ui/arcfilter.cjs (new, committed under tools/ui/). Check: exit 0.
+2. Confirm the same checkbox state survives a reload with localStorage on. Check: the reload shows the ticked state; if it does not, record "not persisted" as the decision and move on.
+3. Run tools/ui/title-check.cjs and tools/ui/name-check.cjs after UI-V22-1. Check: both exit 0.
+4. Run tools/ui/small-text.cjs --below 11 at 390 px and write the count into the notes. Check: exit 0 (it is a measurement).
+5. Run tools/ui/focus-return.cjs. Check: exit 0.
+
+Next: UI-V22-1.
