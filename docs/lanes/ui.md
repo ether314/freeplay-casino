@@ -10677,3 +10677,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V28-1.
+- 2026-12-02: UI-V28-1 measured: small-text --below 13 at 1024 px: 0 text elements under 13 px on 280 routes. The tablet landscape band has no small-text class to fix.
+- 2026-12-02: UI-V28-2 closed, no change needed (count 0).
+- 2026-12-02: UI-V28-3 PASS: audit at 768 and 1024 px on lobby, dice and slots: clean, exit 0.
+- 2026-12-02: UI-V28-4 not needed. UI-V28-5: notes-only ship. Section UI-V28 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V29 from the Vision list.
