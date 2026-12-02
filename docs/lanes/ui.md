@@ -1546,11 +1546,29 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 941 (2026-12-02: the laps continue from `rps`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Full audit.** Laps 941 is 2 mod 3 (941 = 3 × 313 + 2), so the full run is here. Check: `node tools/ui/audit.cjs all --report <scratchpad>/full941.txt` in the foreground with a time limit of ten minutes; exit 0 and the report ends in `DONE`. Record the exit code in the log.
+2. **Review lap at 390 px from `rps`.** Check, as written: `shots --after rps --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+
+## Laps backlog 940 (2026-12-02: the laps continue from `nosixboost`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `nosixboost`.** DONE 2026-12-02 (eitherbigboost, doublepick, doublepickboost, triplepick, triplepickboost, pickrank): clean, no change; `check` exit 0. The printed cursor is `pickrank`. Check, as written: `shots --after nosixboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (pickrankboost, picksuit, picksuitboost, pickcolor, pickcolorboost, rps): clean, no change; `audit centre` exit 0. The printed cursor is `rps`. Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+3. **No full audit in this block.** Laps 940 is 1 mod 3. The next full run is laps 941 (941 = 3 × 313 + 2).
+
+## Laps backlog 939 (2026-12-02: the laps continue from `doublesboost`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `doublesboost`.** DONE 2026-12-02 (suithuntboost, aceorkingboost, headsredboost, justonebigboost, anypairboost, topcardboost): clean, no change; `check` exit 0. The printed cursor is `topcardboost`. Check, as written: `shots --after doublesboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0 (use the six route names the shots print, not a guess).
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (fivefacesboost, bothlowboost, bothhighboost, acehuntboost, hightotalboost, nosixboost): clean, no change; `audit centre` exit 0. The printed cursor is `nosixboost`. Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+3. **No full audit in this block.** Laps 939 is 0 mod 3. The next full run is laps 941 (941 = 3 × 313 + 2).
+
 ## Laps backlog 938 (2026-12-02: the laps continue from `bothbigboost`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Full audit.** Laps 938 is 2 mod 3 (938 = 3 × 312 + 2), so the full run is here. Check: `node tools/ui/audit.cjs all --report <scratchpad>/full938.txt` in the foreground with a time limit of ten minutes; exit 0 and the report ends in `DONE`. Record the exit code in the log.
-2. **Review lap at 390 px from `bothbigboost`.** Check, as written: `shots --after bothbigboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
-3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six.
+1. **Full audit.** DONE 2026-12-02: `audit all` exit 0 (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes); the report ends in `DONE exit=0`.
+2. **Review lap at 390 px from `bothbigboost`.** DONE 2026-12-02 (allsameboost, samehalfboost, sevenorelevenboost, smalldoublesboost, threefacesboost, twofacesboost): clean, no change; `check` exit 0. The printed cursor is `samehalfboost`. Check, as written: `shots --after bothbigboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (fourfacesboost, tailsevenboost, oddtotalboost, mixedcoinsboost, headshighboost, doublesboost): clean, no change; `audit centre` exit 0. The printed cursor is `doublesboost`. Check: the same bar at desktop width, with `audit centre` on the six.
 
 ## Laps backlog 937 (2026-12-02: the laps continue from `coinmatch3boost`, the cursor the 1280 px lap printed; take them in order)
 
@@ -7526,6 +7544,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 940 done (390 px `nosixboost` to `pickrank`, 1280 px `pickrank` to `rps`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 941 written (full audit is item 1, cursor `rps`).
+- 2026-12-02: Laps 939 done (390 px `doublesboost` to `topcardboost`, 1280 px `topcardboost` to `nosixboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 940 written (cursor `nosixboost`).
+- 2026-12-02: Laps 938 done: full `audit all` clean (exit 0); 390 px `allsameboost` to `twofacesboost` and 1280 px `fourfacesboost` to `doublesboost`: twelve screens read, clean; `check` and `audit centre` exit 0. Laps 939 written (cursor `doublesboost`).
 - 2026-12-02: Laps 937 done (390 px `coinmatch3boost` to `tripleheadsboost`, 1280 px `coinmatch3boost` to `tripleheadsboost`, cursor `bothbigboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 938 written (full audit is item 1).
 - 2026-12-02: Laps 936 done (390 px `starpair` to `cherryscatterboost`, 1280 px `cherryscatterboost` to `coinmatch3boost`): twelve screens read, clean. Laps 937 written.
 - 2026-12-02: Laps 935 done: full `audit all` clean (exit 0); 390 px `bothhigh` to `dicerun` and 1280 px `dicerun` to `starpair`: twelve screens read, clean. Laps 936 written.
@@ -9961,3 +9982,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   4. Vision: a 1280 px pass over the arcade stat labels (`.mg-stat span` is 13px now on phones; check desktop is still 13px-or-larger and fits).
   5. Vision: `tools/ui/small-text.cjs` gets a `--width` option so the 320, 390, 768 and 1280 checks are one command (shared tooling; keep the existing options working).
 - 2026-12-02: Section UI-T13 item 1 (768 px): `.kn-pay` 13px up to 768 px (was 480 px). `small-text.cjs` gets `--width N` (default 390; the old runs are unchanged). At 768 px: 88 small elements before, 74 after. The 74 left are the two roulette wheels' SVG numbers (37 per route, 12.9px after scale, `js/games/roulette.js` and its SVG). Next (item 1b): size the wheel numbers at 768 px, check with `small-text.cjs --below 13 --width 768` and `audit.cjs --ids roulette,rouletteboost --widths 768`.
+- 2026-12-02: Section UI-T13 item 1b done: roulette wheel numbers SVG font 7.4 to 8 (`js/games/roulette.js`, cross-lane line added). Small text under 13 px: 0 elements on all routes at 390 px and at 768 px (was 88 at 768 px at the start of item 1). Audit clean on roulette and rouletteboost at 320, 390, 768 px. Screenshot read at 390 px.
+- 2026-12-02: Measured for the next section: small text under 13 px at 320 px: 74 elements, all the roulette wheels' numbers (11.5px, the wheel is smaller at 320). At 1280 px: 435 elements on 271 of 280 routes, mostly `label` at 11px (332), `wheel` (21 on its route), `marbles`, `boostdice`, `dice`, `keno` (kn-pay 12px), `pachinko`, `gem3d`.
+
+## Section UI-T320: roulette wheel numbers at 320 px (next)
+1. Measure: `node tools/ui/small-text.cjs --below 13 --width 320` (expect 74, all roulette and rouletteboost). Decide the size from the wheel's own scale: the number labels in `js/games/roulette.js` are SVG units, so raise the unit size only if 320 px clears (no two numbers touch on the screenshot at 320 px). Record the decision and the alternative rejected (a larger wheel, which changes the layout).
+2. Check: the small-text count at 320 px is 0 or the rest is recorded; `audit.cjs --ids roulette,rouletteboost --widths 320` clean; a screenshot at 320 by 568 read by eye.
+3. Ship: `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice,slots,keno`, with a cross-lane line for `js/games/roulette.js`.
+
+## Section UI-T1280: desktop small text (after UI-T320)
+1. Find the `label` rule: `node tools/ui/small-text.cjs --below 13 --width 1280` lists 332 `label` elements at 11px. Find which screens and which rule sets them (probe the route with the same `SMALL` measurement, as in `tools/ui/small-text.cjs`). Pick the largest class first.
+2. Fix one class per item, at 1280 px only, so phone sizes stay as they are. Check: the count drops, `audit.cjs --ids <routes> --widths 1280` clean (the audit is run per route; use the routes the probe names).
+3. Vision: `small-text.cjs --below 13 --width 1024` (tablet landscape), after the 1280 items are done.
+- 2026-12-02: Section UI-T320 item 1 measured and decided: the wheel's numbers stay at 8 units. At 9 units (tried, screenshot at 320 by 568 read) the numbers near 28, 12, 13 and 36 crowd each other, and the 320 px count stays at 74 (the size lands at 12.9px, just under 13). Decision: the limit at 320 px is the wheel's size (about 170 px across), not the font. Rejected: a 9-unit font (crowds the numbers), and a larger wheel at 320 px (a layout change on the game screen, owned by the ui lane but needing its own check; recorded as Vision). The 74 elements at 320 px are the recorded limit for item 2.
+- 2026-12-02: Section UI-T1280 item 1: `.label` 12px at widths above 768 px (was 11px, `css/app.css` line 89). The full default audit is clean (280 screens and the lobby, exit 0). At 1280 px the small-text count moves 435 to 430 (the count is for under 13px, so 12px still counts): 288 `label` at 12px, 39 at 11px left (the coin pusher, the sins and the wheel's tables, each with its own 13.8px or 15.8px rule under a height media query, to read next). Next (item 2): the 39 `label` at 11px and the 24 `span` at 11.2px on boostdice, dice and keno; check each with the probe and the 1280 audit.
