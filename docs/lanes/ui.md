@@ -10665,3 +10665,15 @@ Next: UI-V27-1.
 - 2026-12-02: UI-V27-3 PASS: the four SPIN routes exit 0; full run clean on 281 routes at 390 px with WCAG 1.4.12 spacing.
 - 2026-12-02: UI-V27-4 not needed (item 1 resolved the block). UI-V6-1 moved out of Blocked.
 - 2026-12-02: Section UI-V27 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V28 from the Vision list before starting its first item.
+
+## Section UI-V28: tablet landscape text (Vision W2, from the notes)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Run `node tools/ui/small-text.cjs --below 13 --width 1024` once and write the count and the top classes into the notes. Check: a recorded count (a measurement, exit 0).
+2. Fix the largest non-zoomed class that is one CSS rule in the lane's own files (css/app.css, css/play.css, css/scene.css). Check: the count drops; no route's layout changes at 390 px (`audit.cjs --ids lobby,dice,slots --widths 390`, exit 0).
+3. Run `audit.cjs --ids lobby,dice,slots --widths 768,1024` after item 2. Check: exit 0.
+4. If the largest class is a game's own art label (not app CSS), record it as a limit with the reason, and take the next class.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V28-1.
