@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the arcade stat labels are 13px
+
+- The Score, Time and Best labels on the arcade games (Catch, Echo, Memory and the rest) were 12px. They are 13px. The stat boxes still fit their values (`tools/ui/arcade-hud.cjs` clean at 320 and 390 px). Visible text under 13px at 390 px falls from 30 to 4 elements.
+
 ## Art lane: the Gem Rush desktop stage's edges fall a little into the dark
 
 - **The change**: the desktop stage behind the cabinet has a soft dark vignette (GIMP, `tools/assets/gimp/stage-vignette.sh`), so the corners fall away and the cabinet reads more clearly. The phone stage is unchanged.
