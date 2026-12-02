@@ -92,8 +92,8 @@ Each has its check; take the first one with no block.
 ### Vision (round fourteen, 2026-12-02; from a fresh lobby capture at 1280 by 800, 2x: `win/hero-art-crop.png`, scratchpad)
 
 1. The hero's white diamond reads as a flat white shape on the maroon: at 2x the crop shows one pale tone with a faint bevel and few facet tones, unlike the coloured crystals on the Gem Rush stage. Premise confirmed by the crop. Files: `js/hero3d.js` (art lane). Check: a 2x crop of the hero read by eye; the diamond shows at least three facet tones; the hero's three-object check (the canvas size checks in `tools/playtest/canvas-sizes.cjs lobby`) still passes.
-2. The hero coin's face mark (the ₿ on the coin) reads soft at 2x. Premise to check first: a 2x crop of the coin face. Files: `js/hero3d.js`. Check: the crop read; if the mark is soft, sharpen its texture at the hero's drawn size (no new raster needed if the mark is procedural).
-3. The hero's small ruby at the bottom is below the coin and reads as a red blur at 2x. Premise to check first: a 2x crop. Files: `js/hero3d.js`. Check: the crop read; `canvas-sizes.cjs lobby` unchanged.
+2. (DECIDED 2026-12-02, premise false, no change) The hero coin's face mark: a 2x crop (`win/coin-crop.png`) shows a crisp embossed ₿ with a clean rim. Original item: Premise to check first: a 2x crop of the coin face. Files: `js/hero3d.js`. Check: the crop read; if the mark is soft, sharpen its texture at the hero's drawn size (no new raster needed if the mark is procedural).
+3. (DECIDED 2026-12-02, premise false, no change) The hero's small ruby: a 2x crop (`win/ruby-crop.png`) shows a faceted red gem with a clear highlight, not a blur. Original item: is below the coin and reads as a red blur at 2x. Premise to check first: a 2x crop. Files: `js/hero3d.js`. Check: the crop read; `canvas-sizes.cjs lobby` unchanged.
 
 ### Vision (round thirteen, 2026-12-02 (all three items handed to the ui lane; closed); from a MEGA WIN capture at 390 by 844, 3x, the store's own round calls: `win/mega-phone.png`, scratchpad)
 
