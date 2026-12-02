@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the dice scale's 0, 50 and 100 labels are 13px on phones
+
+- The chance scale under the dice bar read 12px on phones, the last 12px text on the dice screens. It is 13px at 768 px and under. Layout audit clean at 320 and 390 px on Dice, Dice Boost, Dice Duel and Dice Duel Boost. Visible text under 13px at 390 px falls from 34 to 30 elements.
+
 ## UI lane: the Keno pay pills are 13px on phones
 
 - The seven pay pills under the Keno board and Keno Boost board were 12px, the smallest text on the phone screens. They are 13px at phone widths. Layout audit clean at 320 and 390 px on Keno and Keno Boost; visible text under 13px on phones falls from 50 elements to 36.
