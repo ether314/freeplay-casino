@@ -10603,3 +10603,18 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke <touched routes plus two untouched>`. Check: exit 0.
 
 Next: UI-V24-1.
+- 2026-12-02: UI-V24-1 done: the 94 one-word last lines are all lobby tile titles (58 at 320 px, 33 at 1280 px, 3 at 390 px); none is on a game screen. Game screens have zero widows at 320 px.
+- 2026-12-02: UI-V24-2 to 5 closed, not needed: the lobby titles already use `text-wrap: balance` (app.css line 189). A three-word title at 320 px must end its second line on one word; the only smaller fix is a title under the 15 px floor, rejected. Section 104 stays the record.
+- 2026-12-02: Section UI-V24 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V25: a visual review of the lobby at phone width
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Take the lobby at 390 px (`shots --after lobby --count 3 --out <scratchpad>`, deviceScaleFactor 2). Read the shots by eye: the hero, the daily card and the first tile row. Check: a written list of up to three visible issues; no change without a written decision.
+2. Fix the first issue that is a single CSS rule in css/app.css, if any. Check: `audit.cjs --ids lobby --widths 320,390` exit 0.
+3. Re-take the same shot after item 2 and compare by eye. Check: the new shot is kept in the scratchpad and named in the notes.
+4. Run `name-check.cjs` and `title-check.cjs`. Check: both exit 0 (no route changed names).
+5. Ship with `ship.cjs --smoke dice,slots,lobby`. Check: exit 0.
+
+Next: UI-V25-1.
