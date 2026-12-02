@@ -10766,3 +10766,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby`.
 - 2026-12-02: UI-V34-4 reviewed (Gem Rush Paytable at 1280x800, `$S/v34-paytable-1280.png`): columns align, values right-aligned, Close bottom right, the Star note balanced. No layout change. A content question (Topaz and Ruby "×0" for three of a kind) is passed to the games lane in cross-lane.md.
 - 2026-12-02: UI-V34-3 and 5 remain in the queue for the next section (the tile hover state; the filter chips at 320 px).
+- 2026-12-02: UI-V34-3 reviewed (tile hover at 1280, `$S/v34-hover.png`): the tile lifts with its gold frame, and the title, blurb and ENTER fit. No change.
+- 2026-12-02: UI-V34-5 covered: the lobby audit at 320 px is clean; the ragged filter-chip rows at 320 px were accepted in section 3 (2026-11-23). No change.
+- 2026-12-02: Section UI-V34 closed (items 1 and 2 changed the lobby's heading spacing; items 3 to 5 reviewed, no change). Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V35 from the Vision list.
