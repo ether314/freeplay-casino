@@ -10329,3 +10329,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 4. **The sound panel's volume slider at 320 px**: a 44 px tall thumb target. Check: `audit.cjs --ids lobby --widths 320` clean and the slider's thumb box at least 44 px.
 5. **Full contrast audit after UI-V8 and V9**: `node tools/ui/audit.cjs contrast --report FILE` in the background. Check: exit 0.
 - 2026-12-02: Section UI-V10 written; UI-V10-1 next.
+- 2026-12-02: UI-V10-1 read by eye at 1024 by 768 (`lobby-1024.png`, scratchpad): top bar on one row, hero and daily card aligned, progress card and action buttons with room. No change.
+- 2026-12-02: UI-V10-2 done, no change: `audit.cjs --ids slots --widths 390` clean (the Paytable rows fit the dialog at 390 px).
+- 2026-12-02: UI-V10-3 done, no change: a keyboard focus on the first lobby tile shows a solid 3 px white outline at 1280 px.
+- 2026-12-02: UI-V10-4 done: the sound panel's Volume slider was 16 px tall (the native default); `css/app.css` gives `.snd-panel input[type="range"]` a 44 px box (193 by 44 px at 320 px). Lobby audit clean at 320 and 390 px. Cross-lane? no: the sound panel is the ui lane's markup, styled in `css/scene.css`; the rule sits in `css/app.css` because it is the app's shared stylesheet.
+- 2026-12-02: UI-V10-5 started: the full contrast audit runs in the background (`--report`); its result is recorded when it exits.

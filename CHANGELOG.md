@@ -76,6 +76,12 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the sound panel's volume slider is a 44 px tap target
+
+- **The change**: the Volume slider in the Music, effects and volume panel was 16 px tall, the browser's default. Its box is now 44 px, so the whole row takes a tap or a click; the track stays centred and the width is unchanged.
+- **How it was checked**: headless at 320 px, the slider's box measures 193 by 44 px (was 189 by 16). The lobby audit is clean at 320 and 390 px.
+- **Not checked**: a real phone's slider drag.
+
 ## UI lane: an empty lobby search offers "Clear search"
 
 - **The change**: when a search matches no game, the line "No games match that search." now has a Clear search button. It empties the field, shows all the games again and returns focus to the field. Before, the player had to find the field's own × control.
