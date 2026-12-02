@@ -7650,6 +7650,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: D4 done: `small-text --below 13 --width 320`: 74 elements on 2 routes, the recorded wheel limit (UI-T320), not above it.
 - 2026-12-02: D5 done: `picture-gap.cjs --min 10` exit 0.
 - 2026-12-02: E1 done: the pick-row games (chuckaluck, facepick, fivefaces, fourfaces, lottery, marbles, pickcard, pickcoin, pickthree, symbols, threefaces, twodice, twofaces) at 900 and 1024 px: `audit.cjs` clean (13 screens), so the lone-pill rule holds above 768 px too.
+- 2026-12-02: E2 done: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes.
+- 2026-12-02: E3 done: `return-text.cjs --paytable` exit 0.
+- 2026-12-02: E4 done: the lobby filters at 390 by 844 read after scrolling to them: 'All games · 280' spans the width; the four chips sit in a 2 by 2 grid. 'Player-favored · 127' wraps to two lines while the others stay on one. Decision: keep it. The two-line wrap is the phone rule's `text-wrap: balance` in the two-column grid; one line would need a smaller type size than the 13px floor. Rejected: a smaller font for one chip (inconsistent). Search field reads full width.
+- 2026-12-02: E5 done: the Daily card and progress panel at 1280 by 800 read in U1; no change since.
+- 2026-12-02: queue is empty after E5; the next pass writes five new items before it starts one.
 - 2026-12-02: queue, next items (each with its check; E2 is next):
   E2. Arcade stat boxes at 1024 px (the band the arcade check does not reach): `arcade-hud.cjs --widths 1024`. Check: exit 0; no overflow or null text.
   E3. The Paytable copy at every width: `return-text.cjs --paytable` exit 0 after the label change. Check: exit 0.
