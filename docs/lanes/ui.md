@@ -10288,3 +10288,33 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V7-2 done: the Lucky Wheel's table cell padding steps down below 290 px (`css/bonus.css`, cross-lane line added). `--ids wheel --widths 256` clean; 320, 390 and 1280 px clean.
 - 2026-12-02: UI-V7-3 decided as a limit, no change: slots' Paytable at 256 px needs about 264 px for its five columns (icon 30, symbol 66, then 45, 55 and 68 for the numbers), and the dialog's content box is 192 px there. Tried: smaller icons and padding below 290 px; it still runs 21 elements past the edge, so that change was taken out. Rejected: wrapping the numbers (splits "×3137.12"), and hiding the icon column (the symbol names would have no picture). 256 px is below the 320 px reflow floor, so it stays recorded.
 - 2026-12-02: UI-V7-4 done: `tools/ui/session-sign.cjs` (new) plays Dice Roll rounds headless at 1280 by 800 px and reads the session chip: plus 5, minus 1, mismatches 0 (exit 0).
+- 2026-12-02: Section UI-V7 closed (shipped 459fcd0d): items 1, 2 and 4 done, item 3 recorded as a limit. Section UI-V8 queue, each with its check:
+  UI-V8-1. The lobby's first row of game tiles above the fold at 1280 by 720 px (a common laptop window): measure the top of the first `a.tile` and the bottom of the first row. Check: the first tile's bottom is at or above 720 px, or the gap is recorded as a decision.
+  UI-V8-2. The lobby's empty search result: a search with no match shows a line that says so and offers "Clear search". Check: a headless search for "zzzz" shows the line, and Clear restores the tiles.
+  UI-V8-3. A full default audit after the UI-V7 changes (`css/app.css`, `css/bonus.css`): `node tools/ui/audit.cjs` exits 0, run in the background with `--report`. Check: exit 0 and the report ends in DONE.
+  UI-V8-4. The 256 px reflow on the games with a boost pair: `audit.cjs --ids <the first 10 boost routes> --widths 256` lists only the recorded limits. Check: each finding is named in the notes.
+  UI-V8-5. The `.back` link on a game header at 320 px: it keeps a 44 px tap target and does not push the title off the first line. Check: `audit.cjs --ids slots,dice,keno --widths 320` clean, and the back link's box at least 44 px tall.
+- 2026-12-02: UI-V8-1 started.
+- 2026-12-02: UI-V8-1 measured, no change: the first tile row starts at 960 px at 1280 by 720, 1366 by 768 and 1280 by 800 (the first screen's order, decided in section 25 item 3). Recorded as the decision.
+- 2026-12-02: UI-V8-2 done: `js/lobby.js` no-match line gets a Clear search button (clears the field and query, returns focus to the field). Headless at 390 px: "zzzz" shows the line; Clear restores 280 tiles. Lobby audit clean at 320, 390 and 1280 px.
+- 2026-12-02: UI-V8-3 done: full default audit after the UI-V7 and UI-V8-2 changes, run in the background with `--report`: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Next: UI-V8-4 (256 px on the boost pairs) and UI-V8-5 (the back link at 320 px).
+- 2026-12-02: UI-V8-4 done, no change: `audit.cjs --ids <the first ten boost routes> --widths 256` is clean (blackjackboost to edgewalkboost, 10 screens and the lobby). UI-V8-5 done, no change: the game header's back link is 44 by 68 px at 320 px on slots, dice and keno, and dice and keno keep their title on one line; the audit at 320 px is clean. Section UI-V8 closed.
+  UI-V9-1. Reduced motion stops the lobby hero's animation: under `prefers-reduced-motion: reduce`, every animated element in the hero and the first tile row has an animation name of `none` (or a duration of 0). Check: a headless run at 1280 by 800 lists the animated elements under reduce and finds none in the hero.
+  UI-V9-2. The lobby's filter chips show the count of games in each category, and the count matches the tiles shown. Check: a headless run reads each chip's count against the number of `a.tile` after that filter is picked.
+  UI-V9-3. The top bar's session chip fits at 320 px: its box is inside the bar and does not wrap onto a third row. Check: `audit.cjs --ids lobby --widths 320` clean, and the `.net` box is inside `.topbar`.
+  UI-V9-4. The Paytable's close control is reachable without scrolling the dialog at 390 px on the five-column games. Check: `focus-return.cjs` exit 0 and the Close button's box inside the dialog's visible area.
+  UI-V9-5. A 1280 screenshot of the lobby read by eye for the hero's spacing after the UI-V8 change. Check: a recorded reading with a decision, no change without one.
+- 2026-12-02: Section UI-V9 written; UI-V9-1 started.
+- 2026-12-02: UI-V9-1 done, no change: under `reduce` the hero's `.art-rays` and `.hero-card::before` have animation `none` at 1e-05 s (normal motion: spin 50 s and bulbs 1.4 s). Page-wide, 1 element still has a duration above zero under reduce, the same 1e-05 s rule. Recorded as a pass. Next: UI-V9-2.
+- 2026-12-02: UI-V9-2 done, no change: the five filter chips' counts (All games 280, Slots 20, Table games 115, Player-favored 127, Free play 18) match the tiles shown with no search.
+- 2026-12-02: UI-V9-3 decided, no change: the session pill is hidden at 560 px and below by the existing `#net { display: none; }` (`css/app.css`, the phone rule). At 768 px the chip sits inside the bar on one line. Recorded as the decision: on phones the session net is in "Your numbers".
+- 2026-12-02: UI-V9-4 done, no change: on slots at 390 px the Paytable's Close button is in view (734 to 780 px of an 844 px viewport). Dice and Keno have no Paytable button, so they are not in the sample.
+- 2026-12-02: UI-V9-5 done, no change: the 1280 by 800 lobby screenshot read by eye: the top bar, the hero, the daily card and the progress card are evenly spaced, nothing clips. Section UI-V9 closed.
+
+## Section UI-V10: the next review (2026-12-02; take them in order)
+1. **Lobby at 1024 by 768 read by eye**: the tablet-landscape band the lobby reads least. Check: a recorded reading; no change without a decision.
+2. **Slots' Paytable at 390 by 844 for every chip and row**: a headless read that each row's text sits inside the dialog. Check: the audit's dialog row is clean at 390 for slots.
+3. **The lobby's tile hover state on desktop**: the lift and glow on hover are not the only cue; the focus outline stays visible on keyboard focus. Check: a headless focus on the first tile shows an outline of at least 2 px.
+4. **The sound panel's volume slider at 320 px**: a 44 px tall thumb target. Check: `audit.cjs --ids lobby --widths 320` clean and the slider's thumb box at least 44 px.
+5. **Full contrast audit after UI-V8 and V9**: `node tools/ui/audit.cjs contrast --report FILE` in the background. Check: exit 0.
+- 2026-12-02: Section UI-V10 written; UI-V10-1 next.

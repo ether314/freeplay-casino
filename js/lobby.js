@@ -240,7 +240,9 @@ export function mount(root, ctx) {
       renderTiles();
     },
   });
-  const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
+  // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
+  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; renderTiles(); search.focus(); } });
+  const noMatch = h('p', { class: 'muted no-match', hidden: true }, h('span', { text: 'No games match that search. ' }), clearSearch);
 
   // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
   // The pick pill says what the pick is worth today: "+10 XP" until its bonus is claimed, then "claimed".
