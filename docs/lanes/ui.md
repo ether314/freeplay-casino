@@ -10750,3 +10750,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V33-1.
+- 2026-12-02: UI-V33-1 measured (daily title, 22 px): at 960 and 1280 px the lines are "Daily tokens" 168 px and "collected" 136 px, 81% of the first line; the rule (under half) is not met. No change.
+- 2026-12-02: UI-V33-2 reviewed: the hero gem clears the title text at 1280 px (the text ends near 500 px, the gem starts near 620 px). No change.
+- 2026-12-02: UI-V33-3 and 4 not needed (no CSS changed). UI-V33-5 notes-only ship. Section UI-V33 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V34 from the Vision list.
