@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a glint on the Gem Rush lobby tile's crown
+
+- **The change**: a small white glint on the crown's gold tips in the Gem Rush lobby tile, made in GIMP (`tools/assets/gimp/tile-glint.sh`), so the tile's crown catches the light.
+- **The effect**: small; the tile's layout, badge and border are unchanged.
+- **Checked**: `tools/playtest/tile-art.cjs` (0 findings at 390 px) and `tools/playtest/tile-sharp.cjs` (0 drawn bigger than the file at 2x) clean; `audit.cjs --ids -` clean. The lobby fingerprint moves with and without this change (its first screen is day-dependent), so it is recorded in the art notes, not re-baselined.
+- **Not checked**: the glint at 3x by eye on a real phone.
+
 ## Art lane: the Gem Rush big-win heap has sparkles on its coins
 
 - **The change**: the gold heap behind the WIN amount on a big win has a few small white sparkles on the coin tops, so the heap reads as glinting rather than flat. Made in GIMP (`tools/assets/gimp/pile-sparkle.sh`) and carried into the heap's copies.
