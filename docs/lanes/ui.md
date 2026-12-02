@@ -10398,3 +10398,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V14-4 done, no change: today's feature on the daily card ("Gem Stack") is one of the lobby tile titles.
 - 2026-12-02: UI-V14-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V14-5 done: the full default layout audit after UI-V14: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V14 closed. Next: write section UI-V15 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V15: the pages the audit does not open (2026-12-02; take them in order)
+1. **The three pages at 390 px: no sideways scroll**: `#/progress` (Your numbers), `#/arcade` and `#/play-money` have no horizontal overflow. Check: headless at 390 px, the document's scroll width against the viewport width on each.
+2. **The same pages: tap targets 44 px**: each visible button and link on the three pages is at least 44 px tall at 390 px. Check: headless, the smallest box height per page.
+3. **Enter on a lobby tile opens its game**: focusing a tile and pressing Enter goes to its `#/<id>` route. Check: headless, the hash after Enter.
+4. **Escape on the sound panel returns focus to its button**: opened from its button, Escape closes the panel and focus is on the button. Check: headless, the focused element after Escape.
+5. **Full default layout audit after UI-V15**: `node tools/ui/audit.cjs` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V15 written; UI-V15-1 started.
+- 2026-12-02: UI-V15-1 done, no change: at 390 px none of `#/progress`, `#/arcade` and `#/play-money` scrolls sideways (scroll width 390 on 390).
+- 2026-12-02: UI-V15-2 done (`css/app.css`, the pages' hit areas, cross-lane? no, the pages are the ui lane's markup in the shared stylesheet): at 390 px the small controls on the three pages were 9 (Your numbers: game links in the table at 15 px), 16 (Arcade: running-text links, sort headers, "Play today's pick" at 42 px) and 0 (Play money). Now 0, 0, 0. The hit area is padding cancelled by a negative margin, so the page heights stay the same (8011 and 2250 px). Decision: inline running-text links get the same treatment, rather than a visible change to the copy. Audit clean on lobby, slots and dice at 390 and 768 px.
