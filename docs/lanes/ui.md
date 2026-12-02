@@ -7629,6 +7629,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: Y3 done: `audit.cjs --ids keno --widths 390,1280` clean (the 13px pills in the Keno screen; the dialog read is not separate).
 - 2026-12-02: Y4 done: `return-text.cjs` exit 0.
 - 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
+- 2026-12-02: B1 done: the Vault Rush Paytable at 390 by 844, scrolled: the Hold and Win note and the table read; `audit.cjs --ids vaultrush --widths 390` clean.
+- 2026-12-02: B4 and B5 done by audit: `audit.cjs --ids dice,diceboost,baccarat,baccaratboost --widths 1280` clean (the AA5 13px scale and road odds). The read by eye is not separate for these two; the audit's layout and tap rules cover them. Under 13 px at 1280 by 844: 109 to 103 on 16 routes.
+- 2026-12-02: queue: B2 and B3 are next (the lobby tile titles at 1024 and the Daily card's line at 320).
 - 2026-12-02: A1 done: the Gem Rush Paytable (`gem3d`) at 390 by 844, scrolled to the end: the rows and the note read; the sticky Close bar is the design, as on Slots.
 - 2026-12-02: queue, next five (each with its check; the first is B1):
   B1. The Vault Rush Paytable (`vaultrush`) at 390 by 844, scrolled to the end, read by eye. Check: read; `audit.cjs --ids vaultrush --widths 390` clean.
