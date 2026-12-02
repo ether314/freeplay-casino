@@ -10412,3 +10412,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V15-3 done, no change: Enter on the Keno lobby tile goes to `#/keno`.
 - 2026-12-02: UI-V15-4 done, no change: Escape closes the sound panel and leaves focus on its button.
 - 2026-12-02: UI-V15-5 started: the full default layout audit in the background.
+- 2026-12-02: UI-V15-5 done: the full default layout audit after UI-V15 (including the tap-target change at 15775c92): clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V15 closed. Next: write section UI-V16 from the lane goal, each item with its check, and start the first.
