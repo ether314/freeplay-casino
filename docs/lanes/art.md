@@ -83,11 +83,11 @@ Each has its check; take the first one with no block.
 
 ### Vision (round four, 2026-12-02; round three is done or dropped)
 
-1. A soft drop shadow under the logo letters (`logo-gem-rush.png`, 1024 x 256): a dark copy of the letters' own alpha, blurred and dropped 8 px down, placed BELOW the letters (lower the layer), so it sits behind the gold. Check: the logo read at 390 and 1280 px by eye; `check-contrast.cjs slots` clean (the logo is not text, so check the title strip); `fingerprint --check slots` moves on purpose at phone widths.
+1. DONE 2026-12-02 (`tools/assets/gimp/logo-shadow.sh`: a black copy of the letters' alpha, blurred 8 px, dropped 8 px, 80 percent, placed BELOW the letters; the first run filled the top row white because GIMP's offset fill 0 is the background colour, fixed to transparent (1); the first run also hung on the wrong offset call, killed and rerun). The logo's 1024 px source is re-copied at 896, 640, 480 and 320 (Lanczos, quality 95). Checks: `check-sharpness.cjs --dpr=2 slots` clean; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint --update gem3d` (the logo moved on purpose; the crop read by eye missed the logo, so this is by the check, not by eye). Was: A soft drop shadow under the logo letters (`logo-gem-rush.png`, 1024 x 256): a dark copy of the letters' own alpha, blurred and dropped 8 px down, placed BELOW the letters (lower the layer), so it sits behind the gold. Check: the logo read at 390 and 1280 px by eye; `check-contrast.cjs slots` clean (the logo is not text, so check the title strip); `fingerprint --check slots` moves on purpose at phone widths.
 2. The plaque's corner gems (`gemrush-plaque.png`): a small glint on each corner gem's top, the sparkle method on the plaque's gem positions measured on the picture. Check: `check-sharpness.cjs --dpr=2 slots` clean; the plaque read at 390 px by eye.
 3. The big-win heap's Boost copies (`coin-pile-boost*.webp`): the same sparkles as the gold heap, so the Boost win matches. Check: `check-sharpness.cjs --dpr=3 slots` clean on the boost route; read by eye.
 
-Next: round four, item 1 (the logo's drop shadow). Round two, item 5 is open (the desktop stage's top edge).
+Next: round four, item 2 (the plaque's corner gems). Round two, item 5 is open (the desktop stage's top edge).
 
 Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
 

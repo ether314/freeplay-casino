@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush logo has a soft shadow under its letters
+
+- **The change**: the GEM RUSH logo has a soft dark shadow under its gold letters, so the title lifts off the violet behind it. Made in GIMP (`tools/assets/gimp/logo-shadow.sh`) and carried into its copies.
+- **The effect**: subtle; the shadow shows as a soft dark line under the letters on the violet.
+- **Checked**: `check-sharpness.cjs --dpr=2 slots` and `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --update gem3d` (the logo moved on purpose).
+- **Not checked**: the logo at 3x on a real phone, by eye.
+
 ## Art lane: a soft gold sheen along the Gem Rush lobby tile's frame
 
 - **The change**: the top bar of the Gem Rush lobby tile's gold frame has a soft sheen, made in GIMP (`tools/assets/gimp/tile-frame-glint.sh`), cut to the frame's own shape so the transparent corners stay empty.
