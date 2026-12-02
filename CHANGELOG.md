@@ -92,6 +92,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On desktop screens 761 to 920 pixels tall, the Marble Race's BACK A MARBLE label, its header note and its hint are larger (about 12px on screen, up from 11px). Layout checked at 1280 by 800: nothing clips, and the Start race button is in view.
 
+## UI lane: the stat and bet labels are larger on desktop screens
+
+- On desktop screens wider than 768 pixels, the small uppercase labels on every game screen (BET, WIN CHANCE, MULTIPLIER, PAYOUT ON WIN and the like) are 13px, up from 12px. Phone widths already used 13px. Layout checked on the full audit at six widths (280 screens and the lobby, clean), the text-widow and fold scans are unchanged, and the dice screen was read at 1280 by 800.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
