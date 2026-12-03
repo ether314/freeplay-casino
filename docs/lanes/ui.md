@@ -14655,3 +14655,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Dialogs at 320 px: `dialog-widows` exit 0 (the Paytable and "Your numbers" dialogs).
 5. Whack-a-Gem start card at 390 px: `audit --ids whackagem --widths 390` exit 0 plus a screenshot read (only if main's UI-W149-2 has not already recorded it; check the notes first).
 - Next: UI-W150-1 (achievements filter tap sizes at 320 px).
+
+
+## UI-W150 result (2026-12-03)
+
+- Item 1, arcade hub at 390 px: NOT RUN. The audit route list has no arcade hub id (the hub is reached from Progress, "Arcade: every mini-game"). Replaced in UI-W151 with routes that exist. Not a fault, a route gap.
+- Stack Tower at 320 px: audit clean; start card and three stat boxes fit; no sideways scroll.
+- Whack-a-Gem at 1280 px: audit clean; stat boxes and start card centred; no sideways scroll.
+- Vault Rush at 1280 px: audit clean; machine, balance/bet/Spin bar and decorative coin stacks clear of the controls.
+- Sloth at 390 px: audit clean; reel frame, caption, Turbo/Auto, balance and Spin fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W151: next queue, by looking
+
+1. Stack Tower at 390 px: viewport read of the start card. Check: `audit --ids stack --widths 390` exit 0 plus the viewport read.
+2. Sloth at 1280 px: viewport read of the machine and controls. Check: `audit --ids sloth --widths 1280` exit 0 plus the viewport read.
+3. Keno Boost at 320 px: viewport read of the board and pays. Check: `audit --ids kenoboost --widths 320` exit 0 plus the viewport read.
+4. Mines at 320 px: viewport read of the grid and controls. Check: `audit --ids mines --widths 320` exit 0 plus the viewport read.
+5. Vault Boost at 1280 px: viewport read of the machine and controls. Check: `audit --ids vaultboost --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W151-1 (Stack Tower at 390 px).
