@@ -5492,3 +5492,17 @@ Written when the forty-sixth queue closed. Each item names its check.
 1. Decide the hero crown's copy at 1x desktop widths of 82 px and above (the hero's `g2` at 1920 by 1080, 1x, WebGL off): the 128 copy (48.6 dB, 1.56 times) against the 96 copy (42.5 dB, 1.14 times). Check: the decision and both byte counts in these notes; if the 96 copy is chosen, the `g2` `sizes` change goes in a cross-lane line for js/lobby.js and the sprite check reruns on the lobby at 1920 by 1080 and 1280 by 800, 1x, WebGL off.
 2. The coin is flat art in the lobby and the hero: check that the coin tiles draw from their flat files on every route in the lobby sweep, and record the count of coin tiles per width. Check: one line in these notes.
 3. Item 3 of the forty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-seventh item 1 (DONE 2026-12-03, decision: keep the 128 copy, park the row as bytes only): the hero crown at 1920 by 1080, 1x, WebGL off draws 83 device px. `sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@1` flagged crown-128 at 1.55 times (new out-of-band row, exit 1). Options weighed: (a) the 96 copy, 7.9 KB against 12.6 KB, 1.16 times, 42.5 dB at 83 px (passes); it cannot join the shared crown srcset, because `s96` excludes the crown for the 36.0 dB failure at 95 px on 320 px phones; it would need the hero's own srcset in js/lobby.js (ui lane file). (b) keep the 128 copy, 48.6 dB, 4.7 KB more on a desktop page, and park the row as bytes only, the same reasoning as the 1280 by 800 row (rule added in tools/assets/sprite-ratio.cjs). Chose (b): the gain is 4.7 KB on one desktop image, and the change to the ui lane's srcset risks the 320 px tiles. Re-run: 1920 by 1080 and 1280 by 800, 1x, WebGL off: 0 out of band, 1 parked each, exit 0.
+
+Forty-seventh item 2 (NOT MEASURED, carried into the forty-eighth queue): the coin tile count per width was not counted this run.
+
+Forty-seventh item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-eighth (2026-12-03)
+Written when the forty-seventh queue closed. Each item names its check.
+
+1. The coin tile count per width (the item the forty-seventh queue carried): count the coin files each lobby route draws at 320, 390, 1280 and 1920 px, 1x and 2x. Check: one line per width in these notes; any coin draw that is not a flat file is named.
+2. The reels at 1366 by 768, 2x (the laptop width the reel check has not covered): the copy each reel symbol takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix or a parked line with its reason.
+3. The Paytables at 1366 by 768, 1x: the copy each Paytable icon takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix or a parked line with its reason.
+4. Item 3 of the forty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
