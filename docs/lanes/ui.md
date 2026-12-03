@@ -20070,3 +20070,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bt-4 (Vision): the search field and the "Clear search" button do not overlap at 320 on a no-match. Check: boxes do not intersect. Files: css/app.css only if it fails.
 5. UI-V9bt-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bt-1.
+
+## UI-V9bt results (2026-12-03): all pass, no code
+- V9bt-1: a lobby tile is 281 px tall at 320 (≥ 44). Pass.
+- V9bt-2: no pair of filter chips overlaps at 320 (0 pairs). Pass.
+- V9bt-3: "Your numbers" and the sound button do not overlap at 320. Pass.
+- V9bt-4: the search field and "Clear search" do not overlap on a no-match at 320. Pass.
+- V9bt-5: `audit --ids lobby --widths 320` exit 0. Pass.
+- Next: UI-V9bu (the UI-V9bt queue is done).
+
+## Section UI-V9bu: next queue (2026-12-03)
+1. UI-V9bu-1 (Vision): the lobby's search field has a visible placeholder contrast of at least 4.5:1 on its background at 390. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0. Files: css/app.css only if it fails.
+2. UI-V9bu-2 (Vision): the chips' text contrast at 1280 is at least 4.5:1 on both the active and inactive states. Check: the contrast audit's lobby rows for `.filter` are clear. Files: css/app.css only if it fails.
+3. UI-V9bu-3 (Vision): the claim card's muted text has at least 4.5:1 contrast at 390. Check: the contrast audit's rows for `.claim .muted` are clear. Files: css/app.css only if it fails.
+4. UI-V9bu-4 (Vision): the `.search-count` text has at least 4.5:1 at 390 (it is shown on a query). Check: a probe with a query, computed colour against the background. Files: css/app.css only if it fails.
+5. UI-V9bu-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bu-1.
