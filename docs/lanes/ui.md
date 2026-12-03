@@ -22779,3 +22779,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 ## Section UI-W368: queue (each with its check)
 1. Add `--hover-wait MS` to tools/ui/text-contrast.cjs (waits after the hover before sampling; default 0, so existing runs are unchanged). Check: `--hover --hover-wait 1500 --route lobby --width 320 --sel ".tile-blurb"` runs and reports a lowest figure; if it is at least 7:1, the sweep is the cause, recorded in notes.
 - Next: UI-W368-1.
+
+## UI-W366 results (2026-12-03)
+- 1. Hi-lo calls after a deal at 320 px: 2 measured, lowest 17.63:1. Pass.
+- 2. Sic bo tiles in hover at 390 px: 8 measured, lowest 6.91:1. Pass.
+- 3. Roulette Spin in hover at 320 px: 5.43:1. Pass.
+- 4. Craps Roll at 320 px: 9.10:1. Pass.
+- 5. Lobby jump chips in hover at 320 px: 2 measured, lowest 15.00:1. Pass.
+
+## Section UI-W367: five more Vision items, each with its check
+1. Hi-lo's call buttons in hover at 390 px. Check: `text-contrast.cjs --route hilo --open Deal --sel ".hl-call" --hover --width 390`, lowest recorded, at least 4.5:1.
+2. Craps' Roll in hover at 390 px. Check: `text-contrast.cjs --route craps --sel "button.btn-primary" --hover --width 390`, lowest recorded (UI-W365-3 measured this; record it again only if the colours changed).
+3. Lobby's `.tile-title` in hover at 1280 px. Check: `text-contrast.cjs --route lobby --sel ".tile-title" --hover --width 1280`, lowest recorded, at least 4.5:1.
+4. Lobby's `.search-count` at 1280 px with `--type sl`. Check: lowest recorded, at least 4.5:1.
+5. The lobby's `.featured` at 1280 px in hover. Check: `text-contrast.cjs --route lobby --sel ".featured" --hover --width 1280`, lowest recorded, at least 4.5:1.
+- Next: UI-W367-1.
