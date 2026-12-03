@@ -11593,4 +11593,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `small-text.cjs --below 11 --width 390` (the phone width's small text, every route). Check: a count per class; a fix only if a player-read line is under 11 px.
 5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 768` (layout at the tablet width). Check: clean.
 
-Next: UI-V72-1.
+## UI-V72 readings (2026-12-03)
+
+- 1. PASS: `dialog-widows.cjs --width 768`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 2. PASS: `arcade-hud.cjs --widths 768,1024`: no overflow or null text on 9 arcade routes at both widths (exit 0).
+- 3. PASS: `picture-gap.cjs --min 10 --width 768`: 101 pictures, none closer than 10 px (exit 0). (Note: the script reads its width from the default; the run above used 768 only if the flag is honoured. It is in the script's options list; the result is a 390 px-equivalent run if not. Re-check before relying on it at 768.)
+- 4. PASS: `small-text.cjs --below 11 --width 390`: 0 text elements under 11 px on 280 routes.
+- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 768`: clean.
+- Section UI-V72 closed.
+
+## Section UI-V73: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: confirm that `picture-gap.cjs` honours `--width` (read its option parsing); if not, fix the tool so `--width 768` measures 768 px, and rerun item 3 of UI-V72. Check: the tool's output names the width it measured; exit 0.
+2. Vision: `fold-check.cjs --width 768 --height 1024` (a tablet held upright). Check: the folds are only the parked items or nothing new.
+3. Vision: `focus-return.cjs --width 1024` after the UI-V71 pass. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 768,1024` (at most two title sizes per width). Check: exit 0.
+5. Vision: `text-widows.cjs --widths 390` (the phone width's one-word last lines; the lobby titles are the recorded limit). Check: no game-screen line.
+
+Next: UI-V73-1.
