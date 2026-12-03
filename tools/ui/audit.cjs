@@ -660,7 +660,7 @@ const markControls = () => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
     const n = found.length;
     el.setAttribute('data-kbd', String(n));
-    found.push({ n, tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || el.id || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
+    found.push({ n, tab: el.getAttribute('role') === 'tab' && !!el.closest('[role="tablist"]'), tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || el.id || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
   }
   return found;
 };
@@ -683,6 +683,33 @@ async function keyboardOf(page, where) {
     if (!reached.has(k)) reached.set(k, f.ring);
     else if (f.ring) reached.set(k, true);
     if (reached.size === controls.length && i > controls.length) break;
+  }
+  // A roving tablist is one Tab stop (the tabs pattern: the selected tab has tabindex 0 and the others are reached with the
+  // arrow keys), so a Tab pass cannot reach its other tabs. From the stop, ArrowRight is pressed once per tab, which visits
+  // every tab of that tablist in turn; a tab reached that way counts as reached, with its own focus style check. A control no
+  // key reaches is still reported.
+  const tabs = controls.filter((c) => c.tab);
+  const order = tabs.some((c) => !reached.has(c.n)) ? await page.evaluate(() => {
+    const stop = document.querySelector('[role="tablist"] [role="tab"][tabindex="0"]');
+    if (!stop) return null;
+    stop.focus();
+    return [...stop.closest('[role="tablist"]').querySelectorAll('[role="tab"]')].map((x) => x.getAttribute('data-kbd'));
+  }) : null;
+  if (order) {
+    for (let i = 0; i < order.length; i++) {
+      await page.keyboard.press('ArrowRight');
+      const look = await page.evaluate(() => {
+        const a = document.activeElement;
+        const list = a.closest('[role="tablist"]');
+        const cs = getComputedStyle(a);
+        return { idx: list ? [...list.querySelectorAll('[role="tab"]')].indexOf(a) : -1, ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
+      });
+      const raw = look.idx >= 0 ? order[look.idx] : null; // the tab's control number, as marked before the arrow keys re-rendered it
+      if (raw === null || raw === undefined) continue;
+      const k = Number(raw);
+      if (!reached.has(k)) reached.set(k, look.ring);
+      else if (look.ring) reached.set(k, true);
+    }
   }
   const tag = (c) => `${c.tag} "${c.text}"`;
   const unreached = controls.filter((c) => !reached.has(c.n));

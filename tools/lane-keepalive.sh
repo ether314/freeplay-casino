@@ -17,6 +17,10 @@ root="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 # session). Once the pid has exited, keep the lane working so it reads the result and deletes the file. The file lives in .git/, never committed.
 waitdir="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)"
 waitfile="$waitdir/lane-waiting"
+# A checkout that only coordinates other sessions (restarts them, relays messages) has no lane and no backlog, so the keep-working message
+# does not apply to it and every block is a failed loop. Creating .git/lane-manager in that checkout (never committed, like lane-waiting)
+# lets its turns end. Lane checkouts never have the file, so they behave as before.
+if [ -n "$waitdir" ] && [ -e "$waitdir/lane-manager" ]; then exit 0; fi
 # Outside a git repo there is no .git/ to read: skip the check rather than read /lane-waiting at the filesystem root.
 if [ -n "$waitdir" ] && [ -s "$waitfile" ] && kill -0 "$(cat "$waitfile")" 2>/dev/null; then exit 0; fi
 # A session goal is active when the last goal_status attachment in the transcript is not met. The goal writes one with met false each turn
