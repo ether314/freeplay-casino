@@ -3720,6 +3720,17 @@ Written when the seventh queue closed. Each item names its check; the premise is
 2. DECIDED 2026-12-03, no change: the base Gem Rush Paytable at 320 px, 2x (`m2/m2-paytable-top-320.png`, scratchpad). The gold top row and its prize fit, and the widest multiplier clears the right edge. Two columns sit close (×12.24 and ×396.86), but nothing overlaps. `dialog-widows.cjs` exits 0: 294 dialogs, 602 paragraphs, 0 one-word last lines. Item 3 is next.
 3. DECIDED 2026-12-03, no change: the Boost lobby tile on hover at 390 px, 2x (`m3/m3-boost-hover-390.png`, scratchpad). The card lifts from 352 to 357 px wide, and the BOOSTED badge stays inside the tile's top-left corner with the frame and picture whole. Item 4 is next.
 4. DECIDED 2026-12-03, no change: the 3D Gem Rush's TOTAL BET cell against the base's at 390 px, 2x, both at ₿5 (`m4/m4-bet-gem3d-390.png` and `m4-bet-slots-390.png`, scratchpad). The cells match in size, placement, steppers and figure. The 3D stack reads a little brighter gold than the base's muted tan, the same stack family, so nothing is changed. Item 5 is the notes check.
-5. The notes: the eighth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the eighth queue's last line.
+5. DONE 2026-12-03: the notes check. The eighth queue is the last section, and its items 1 to 4 are decided, so the queue is closed.
 
 Items 1 to 4 are decided; item 5 is next.
+
+### Queue, ninth (2026-12-03)
+Written when the eighth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Boost route's STOP at 390 px during an auto run: whether the copper STOP reads as a stop, not a spin. Premise: T73-A fixed the Boost STOP's red; this item reads it again by eye after that fix. Check: a 2x capture of `slotsboost` in the auto run's STOP state, read by eye.
+2. The base Gem Rush's win count-up at 320 px: whether the WIN figure's count reads while it counts. Premise: a real reel win is needed for the count-up; a forced payout does not run it. Check: a 2x capture mid-count from a real win, read by eye, or recorded as not reachable without a real win.
+3. The 3D Gem Rush's STOP at 390 px during an auto run: whether it matches the flat machine's STOP. Check: a 2x capture on `gem3d` in the STOP state, read by eye against `m1/m1-stop-slots-320.png`.
+4. The Boost Paytable's star note at 320 px, 2x: whether its copper rule reads against the copper-tinted dialog. Premise: T77-A read the rule at 320 px below the fold. Check: a scroll to the star note and a 2x capture, read by eye.
+5. The notes: the ninth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the ninth queue's last line.
+
+Item 1 is next; the next session starts it.
