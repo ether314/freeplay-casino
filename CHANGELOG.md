@@ -1,3 +1,7 @@
+## UI lane: Escape clears the lobby search
+
+Escape clears a typed search and keeps the focus in the field. Escape in an empty field leaves the field, so the keys for the lobby work again.
+
 ## UI lane: the arrow keys move between games
 
 With a game tile focused, the Left and Right arrows move to the neighbouring game, and stop at the first and last game.

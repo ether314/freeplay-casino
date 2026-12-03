@@ -277,6 +277,13 @@ export function mount(root, ctx) {
     },
     // UI-V9b-2: Enter opens the game when the search leaves exactly one; with more than one, Enter does nothing
     onkeydown: (e) => {
+      // UI-V9c-3: Escape clears a typed search; in an empty field it leaves the field (so the lobby keys work again)
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (search.value) { search.value = ''; query = ''; queryShown = ''; renderTiles(); }
+        else search.blur();
+        return;
+      }
       // UI-V9c-1: ArrowDown moves from the field to the first tile shown
       if (e.key === 'ArrowDown') {
         const first = tiles.querySelector('.tile');
