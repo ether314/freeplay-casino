@@ -13912,3 +13912,18 @@ UI-W114 is closed (all five items clean). Five new Vision items, each with its c
   5. Lobby title-check after any tile change: `node tools/ui/title-check.cjs`, exit 0.
 =======
 >>>>>>> origin/main
+- UI-W115 item 1 DONE: `arcade-hud --widths 1280`: no overflow or null text on 9 arcade routes (exit 0).
+- UI-W115 item 2 DONE: `audit keyboard --ids gemswap --widths 390`: clean (exit 0).
+- UI-W115 item 3 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0).
+- UI-W115 item 4 DONE: `audit --ids progress --widths 390`: clean (exit 0).
+- UI-W115 item 5 DONE: `return-text --paytable`: 280 routes, 11 Paytables opened, 10 returns checked, 0 mismatches (exit 0).
+
+## Section UI-W116: the next Vision list (2026-12-03)
+
+UI-W115 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tile count per row at 1366 px: `node tools/ui/grid-widows.cjs --widths 1366 --ids lobby`, no lone cell not recorded.
+  2. Progress route focus return at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
+  3. Lobby text lone words at 1366 px: `node tools/ui/text-widows.cjs --widths 1280 --ids progress`, 0 one-word last lines.
+  4. Gem Swap tap sizes at 320 px: `node tools/ui/tap-size.cjs --ids gemswap`, 0 under 44 px.
+  5. Lobby audit at 390 px: `node tools/ui/audit.cjs --ids lobby --widths 390`, exit 0.
+Next: UI-W116-1 (the lobby tile count per row at 1366 px).
