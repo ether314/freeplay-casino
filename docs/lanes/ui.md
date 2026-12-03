@@ -20793,3 +20793,13 @@ The lobby checks now pass on the first measurement. This section starts with the
 - V9cv-1: the search clear button (`::-webkit-search-cancel-button`, `css/app.css`) was 32 px. The tap-size audit does not measure pseudo-elements, so it missed this. Changed to 44 px with margin -12 (the glyph stays 12 px). Probe: a click 6 px in from the right edge now clears the field; the lobby audit at 320 and 390 is clean. The hit test is indicative, since the pseudo-element cannot be measured directly. Pass.
 - Recorded limit: `tap-size.cjs` does not see `::-webkit-` pseudo-elements. A later section could extend it.
 - Next: UI-V9cu-4 (audit exit 0), then UI-V9cu-5 (keyboard audit exit 0).
+- UI-V9cu-4 and -5: the lobby audit (320, 390) and the keyboard audit (281 screens) both pass after UI-V9cv. Done.
+
+## Section UI-V9cw: tap-size tool blind spot (2026-12-03)
+The tap-size check cannot see pseudo-elements, so the 32 px search clear button passed unseen (UI-V9cv-1). Each item names its files and its check.
+1. UI-V9cw-1: `tools/ui/tap-size.cjs` reads the computed size of `input[type=search]::-webkit-search-cancel-button` and reports it when under 44 px. Check: on the pre-UI-V9cv CSS (width 32px) the tool reports the field; on the current CSS it reports nothing. Files: tools/ui/tap-size.cjs (shared tooling, the ui lane may improve it).
+2. UI-V9cw-2: the tool's output reports the pseudo-element count it checked. Check: the summary line names the count. Files: tools/ui/tap-size.cjs.
+3. UI-V9cw-3: `tap-size.cjs` exit 0 on the current build after 1 and 2. Check: exit 0.
+4. UI-V9cw-4: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
+5. UI-V9cw-5: `keyboard` audit exit 0 after the section. Check: exit 0.
+- Next: UI-V9cw-1.
