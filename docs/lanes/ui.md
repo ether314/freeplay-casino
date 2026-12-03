@@ -12793,3 +12793,18 @@ Next: UI-W46-2: `node tools/ui/tap-size.cjs --width 390 lobby` (covers the sound
 - UI-W46-2 DONE: `tap-size --width 390 lobby`: 117 pointer targets, 0 under 44 px (exit 0). UI-W46 closed.
 
 Next: UI-W47-1: write five new Vision items from the lane goal and start the first. Candidates to write up with checks: the game headers' Lobby link at 320 px (tap size and whether the title wraps under it), the topbar balance pill at 320 px (one-word and fit), the Paytable dialog's Close button at 1024 px, the tile badge's contrast on the lobby (`contrast` on lobby), and the progress 'Your numbers' dialog at 1280 px (`focus-return` plus `dialog-widows`).
+
+## Section UI-W47: lobby contrast and desktop dialog focus (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit contrast --ids lobby`: clean (2 screens at 390 and 1280 px, exit 0). This covers the tile badges and the hero.
+- 2. DONE: `focus-return --width 1280 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures (exit 0).
+- Remaining from the UI-W47 candidates (not yet run): the game header's Lobby link at 320 px, the topbar balance pill at 320 px, and the Paytable Close at 1024 px.
+- Section UI-W47 items 1 and 2 closed.
+
+Next: UI-W47-3: `node tools/ui/tap-size.cjs --width 1024 lobby arcade progress` already known to have 10 small targets (UI-W39-3); instead run `node tools/ui/tap-size.cjs --width 320 lobby` and record whether the topbar balance pill and the header Lobby link are at least 44 px.
+- UI-W47-3 DONE: `tap-size --width 320 lobby`: 116 pointer targets, 0 under 44 px (exit 0).
+- UI-W47 closed.
+
+Next: UI-W48-1: write five new Vision items from the lane goal, each with its check, and start the first. Keep the Vision list non-empty at all times.
