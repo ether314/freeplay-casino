@@ -12694,3 +12694,6 @@ Next: UI-W40-2: `dialog-widows --width 390 --ids arcade,progress` and `landscape
 - UI-W40-2 DONE: `dialog-widows --width 390 --ids arcade,progress`: exit 0. `landscape-check --ids arcade,progress`: 4 screens at 2 phone sizes, sideways 0, main action below the viewport 0, dialogs opened 4, Close out of reach 0 (exit 0).
 
 Next: UI-W40-3: write the next five Vision items from the lane goal (phone width first), each with its check, and start the first. Candidates: the arcade table's name column at 320 px (the blurb cell is 74 px wide, UI-W37-0), the Progress weekly list at 320 px height, and a `title-sizes --widths 320,390,1280` recount.
+- UI-W40-3 MEASURED: `title-sizes --widths 320,390,1280`: at most 2 title sizes per width (320: 22px and 22.4px; 390: 26px and 22.4px; 1280: 26px and 30.4px), so the two-size rule holds. 17, 16 and 15 routes have no visible `.game-head h1` (slot, boost and gem screens with their own header), a recorded count, not a failure. Exit 0.
+
+Next: UI-W41-1: write five new Vision items (phone width first) with their checks, put the first in the queue, and start it: the arcade name column at 320 px (UI-W37-0 option b: the join is already in place, so re-measure the blurb cell at 320 px after the join and record it).
