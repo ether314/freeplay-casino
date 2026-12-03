@@ -7357,3 +7357,13 @@ Queue, one-hundred-eighty-sixth (2026-12-03)
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 186 item 1 (the sins' masters against a fresh truth), running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-sixth, results (2026-12-03)
+1. The sins' masters and 288s: DONE from the queue 184 table, no change needed. Masters at 293 px: sloth 41.8, gluttony 43.5, greed 41.5, lust 44.5, envy 40.7 (lossy, over 40), pride 39.7 before its lossless change (now exact). The 288s at 165 px: sloth 40.6, greed 40.6, gluttony 42.5, lust 44.1, envy 39.4 and pride 39.1 before their lossless changes (now 55 and 55 dB).
+2. Win sweep at 1280 by 720, 1x, slots and lust (background, one wait): DONE, RESULT every copy at or above 39 dB. Lowest pride-win-288 and gluttony-win-288 at 113 to 114 px, 43.9 dB; the pride 288 at 105 to 106 px reads 55.6 dB; sloth 288 42.7 dB at 106 px.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-seventh (2026-12-03)
+1. Lobby at 1440 by 900, 1x, no scroll (a laptop's first screen, not yet measured): `SIZES=1440x900@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table (the Gem Rush tile at 154 px is the accepted limit, 31.8 dB, unless its 192 proposal is adopted).
+2. Lobby at 1536 by 864, 1x, no scroll (the common Windows laptop, not yet measured): `SIZES=1536x864@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; the same check as item 1.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
