@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     num: BOOST_NUM,
     title: 'Two Dice Total Boost',
     subtitle: 'Player-favored · about 102% return',
-    note: 'Player-favored: the same two dice and totals, with each payout 2% richer. The return is about 102% on average, so over time the house pays back more than it takes.',
+    note: 'Player-favored: the same two dice and totals, with each payout 6.25% richer. The return is about 102% on average, so over time the house pays back more than it takes.',
   });
 }

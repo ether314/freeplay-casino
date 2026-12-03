@@ -15,12 +15,14 @@ const RUNG_MS = 420;
 export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HOLD, rungs = RUNGS }) {
   const { store } = ctx;
   const HOLD_PER_1000 = Math.round(p * 1000);
+  // A multiplier to the cent, as a cash-out pays it: 0.96 / 0.8^3 is 1.8749999..., which toFixed alone shows as 1.87, but a stake of 1 pays 1.88.
+  const multLabel = (k) => (Math.round(multiplierAt(k, target, p) * 100 + 1e-9) / 100).toFixed(2);
   let bet = 500;
   let busy = false;
   let climbing = null; // { stake, rungs } while a climb is live
   const offSpace = onSpace(() => (climbing ? cashOut() : start()));
 
-  const rungEls = Array.from({ length: rungs }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multiplierAt(i + 1, target, p).toFixed(2)}×` })));
+  const rungEls = Array.from({ length: rungs }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multLabel(i + 1)}×` })));
   const ladderEl = h('div', { class: 'lad-ladder', style: 'display:grid;gap:8px;width:min(340px,100%);margin:0 auto' }, rungEls.slice().reverse());
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then start the climb.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -80,7 +82,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
     if (!held) return lose();
     climbing.rungs++;
     sfx('tick');
-    message.textContent = `Rung ${climbing.rungs} held: ${multiplierAt(climbing.rungs, target, p).toFixed(2)}×.`;
+    message.textContent = `Rung ${climbing.rungs} held: ${multLabel(climbing.rungs)}×.`;
     busy = false;
     if (climbing.rungs === rungs) return settle(climbing.rungs, true); // the top rung cashes out itself
     paint();
