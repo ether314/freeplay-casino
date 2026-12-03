@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1016 (2026-12-03: the laps run from `scratchboost`; 1016 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1016 is complete when all three items are done)
 
-1. **Review lap at 390 px from `scratchboost`.** NEXT. Check, as written: `shots --after scratchboost --count 6 --widths 390 --out <scratchpad>/lap1016`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps, with all six action buttons measured; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1016d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `scratchboost`.** DONE 2026-12-03 (plinko, plinkoboost, mines, minesboost, keno, kenoboost): six first and scrolled frames read. `audit --ids` on the six exits 0. `fold-check` on the six: 6 of 6 action buttons measured, 0 folds, 2 stages measured, 0 gaps. Returns, each checked against its simulator and copy: Plinko 96% (C(8,k)/256 on the 6.08, 2.0, 1.10, 1.0 and 0.40 multipliers; `simulate-plinko` 96.0000%) and Plinko Boost 102% (`simulate-plinko` 102.0000%); Mines 96% and Mines Boost 102% at every cash-out point (`simulate-mines`); Keno 96% and Keno Boost 102% (`simulate-keno`, 96.0000% and 102.0000%). Fixed in the lap: (1) `fold-check` had no entry for "Drop", so Plinko's button was never measured; added to `tools/ui/fold-check.cjs` (shared tooling, the ui lane's). The full run then showed (2) Gem Stack's Drop 96 px below the fold (940 px): fixed in `css/app.css` (the board's width follows the window height, `min(380px, 100%, 35vh)`, and the grid gap falls from 12 to 8 px), so Drop ends at 830 px. (3) Keno Boost's note said "ties included", which Keno has no concept of: removed in `js/games/keno-boost.js` as a cross-lane copy change (logged in cross-lane.md). Timing, not a fault: one full fold-check run showed Mines Boost's Start at 848 px; two solo runs and the next full run (0 folds) did not repeat it, and the lap's frame puts Start at 840 px. The printed cursor is `kenoboost`. Check, as written: `shots --after scratchboost --count 6 --widths 390 --out <scratchpad>/lap1016`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps, with all six action buttons measured; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (dragontiger, dragontigerboost, chuckaluck, chuckaluckboost, horses, horsesboost): clean, no change. Each first frame was read at 1280 px: the stages are centred, nothing is clipped, and each header agrees with its body. Returns, each checked against its math file and simulator: Dragon Tiger 96% (`dragontiger-math.js`: 6/13 × 2 + 1/13 × 0.5 = 96.15%, shown at the header's whole percent; `simulate-dragon` 96.1538%) and Dragon Tiger Boost 102% (a win pays 1.13 to 1: 6/13 × 2.13 + 1/13 × 0.5 = 102.15%, the body's figure; `simulate-dragon` 102.1538%); Chuck-a-luck 96% (`chuck-rules.js` PROFIT 1, 2 and 11.36 on 75, 15 and 1 of 216 rolls; `simulate-chuck` 96.0000%; the pills 1:1, 2:1 and 11.36:1 match the table) and Chuck-a-luck Boost 102% (BOOST_PROFIT 2.88 and 11.12; `simulate-chuck` 102.0000%; the pills 2.88:1 and 11.12:1 match); Horse Race 96% (1/6 × 5.76, the note's 5.76 times; `simulate-horses` 96.0000%) and Horse Race Boost 102% (1/6 × 6.12, the note's 6.12 times; `simulate-horses` 102.0000%). Precision noted, not changed: the base Dragon Tiger header and body say 96% where the math is 96.15%, which is the whole-percent rule (return-text reads headers at their own precision). The printed cursor is `horsesboost`. Check, as written: `shots --after kenoboost --count 6 --widths 1280 --out <scratchpad>/lap1016d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
 3. **Full audit, alone in the background, then the gap check if the layout changed.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit1016.txt` run alone in the background, with one wait on its pid (`.git/lane-waiting`, removed after the exit); then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1016.txt` only if `git diff --stat 5710c178..origin/main -- js/ css/ index.html` shows a change, since the gap baseline is `5710c178` (moved there on 2026-12-03). Block 1016 is complete when both reports read clean, exit 0.
 
 ## Laps backlog 1015 (2026-12-03: the laps run from `wrath` to `scratchboost`; 1015 is not an audit block (mod 3 = 1), so there is no item 3; block 1015 is complete)
@@ -8160,6 +8160,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1016 item 2 done (1280 px `kenoboost` to `horsesboost`): six first frames read, no change; returns match (Dragon Tiger 96%, Dragon Tiger Boost 102%, Chuck-a-luck 96%, Chuck-a-luck Boost 102%, Horse Race 96%, Horse Race Boost 102%; `simulate-dragon`, `simulate-chuck` and `simulate-horses` exact). Item 3 (the full audit) is next.
+- 2026-12-03: Laps backlog 1016 item 1 done (390 px `scratchboost` to `kenoboost`): six first and scrolled frames read; `audit --ids` exit 0; returns match (Plinko 96% and 102%; Mines 96% and 102%; Keno 96% and 102%). Fixed: `fold-check` had no "Drop" entry (added); Gem Stack's Drop sat 96 px below the fold (css/app.css; Drop bottom 830 px); Keno Boost's "ties included" removed (cross-lane, games). Full fold-check: 0 folds on the second run.
 - 2026-12-03: Queued fixes E1 and R1 done: E1 is a cross-lane change in `js/games/edgewalk.js` (one row at 390 px; shipped 03554c84, smoke passed on edgewalk, edgewalkboost, dice, slots); R1 is CSS only in `css/app.css` (the roulette status line above the wheel at phone widths; `audit --ids` exit 0 on roulette and rouletteboost; `fold-check` 0 folds; Spin at 832 and 842 px against 844). Block 1016 is next (390 px from `scratchboost`); A1 is the art lane's.
 - 2026-12-03: Laps backlog 1015 item 2 done (1280 px `gemhd` to `scratchboost`): six first frames read; returns match (Boost Dice 102%, Coin Flip 102%, High-Low 96%, High-Low Boost 102%, Scratch Card 96%, Scratch Card Boost 102%; `simulate-scratch` and `simulate-hilo` exact). Block 1015 is complete. Queued fixes E1 and R1 come next, then block 1016 (390 px from `scratchboost`).
 - 2026-12-03: Laps backlog 1015 item 1 done (390 px `wrath` to `gemhd`): six first and scrolled frames read; `audit --ids` exit 0; `fold-check` 6 of 6 buttons, 0 folds; returns match (Seven Sins and Pretty Girls 99%; Gem Rush 3D 101%).
@@ -20587,6 +20589,23 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
 - UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
+
+## UI-V9co results (2026-12-03): all pass, no code
+- V9co-1: `a.featured` is 89 px tall at 320. Pass.
+- V9co-2: `button.filter` heights at 320 are 44, 53, 53, 53, 53 px. Pass.
+- V9co-3: COLLECT and Add are 46 px tall at 320 (seeded store: claim due, purse under the daily amount). Pass.
+- V9co-4: the Clear search button (`.no-match-clear`) is 46 px tall at 320. Pass.
+- V9co-5: `tap-size.cjs` exit 0 (3451 targets, 0 under 44 px). Pass.
+- Note: a fresh profile shows no COLLECT or Add buttons (the store is already claimed), so the claim check seeds `freeplay.v1` with `claimedDay` in the past and `balance` 0.
+
+## Section UI-V9cp: next queue (2026-12-03)
+Vision items, each measured first. A pass with no code change is recorded as such.
+1. UI-V9cp-1: "Jump to the games" (`.jump-floor`) is ≥ 44 px tall at 320. Check: height. Pass measured 46 px, so no change.
+2. UI-V9cp-2: the Achievements and Arcade `.pg-open` buttons keep a ≥ 44 px tap height at 320 when the progress card wraps. Check: heights at 320 and 390. Files: css/app.css only if it fails.
+3. UI-V9cp-3: the `.search-count` line keeps contrast ≥ 4.5:1 at 390 and 1280. Check: `audit contrast` on the lobby. Files: css/app.css only if it fails.
+4. UI-V9cp-4: no sideways scroll at 320 with the Clear search message showing. Check: `scrollWidth` ≤ `clientWidth` with a no-match query. Files: css/app.css only if it fails.
+5. UI-V9cp-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cp-1 (already measured, pass).
 ## UI-W299 results (2026-12-03)
 - Item 1, rounds added to `result-contrast.cjs` (from result-overlap ROUNDS, msg `.dice-message`):
   - sicbo: lose "13 is big, so small 4–10 loses." #ff9ea8 on rgb(12,69,52) 5.59:1; win "9 is small. You win ₿5.00." --green on rgb(16,69,53) 5.11:1. Pass, but the margin is thin (the dark green panel).
@@ -20594,10 +20613,23 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
   - keno: lose "2 of 10 matched. No prize this time." 10.25:1; the second outcome "4 of 10 matched. Returned ₿5.00 …" is a neutral cream line, 19.34:1. Pass. Keno has no green win line, so its win colour is not checked.
 - Fixed the outcome regex: "loses" and "no prize" are lose outcomes. Before, sicbo's lose line and keno's "No prize" were counted as wins.
 - Next: UI-W299-2 (mines, horses, bingo).
-=======
 - UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
->>>>>>> origin/main
 
+## UI-V9cp results (2026-12-03): all pass, no code
+- V9cp-1: "Jump to the games" is 46 px at 320 (measured in UI-V9co). Pass.
+- V9cp-2: the `.pg-open` buttons are 70 px tall at 320 and at 390. Pass.
+- V9cp-3: `audit contrast --ids lobby` exit 0. Pass.
+- V9cp-4: no sideways scroll at 320 or 390 with a no-match query (scrollWidth equals clientWidth). Pass.
+- V9cp-5: `audit --ids lobby --widths 320,390` reports clean, exit 0. Pass.
+
+## Section UI-V9cq: next queue (2026-12-03)
+Each item names its files and its check. Measure first; change CSS only where the check fails.
+1. UI-V9cq-1: the `.no-match` message has no one-word last line at 320 and 390. Check: `text-widows.cjs`. Files: css/app.css only if it fails.
+2. UI-V9cq-2: the `.filter` chip gives press feedback on touch (`:active` scale 0.97), kept inside `@media (hover: hover)`-free rules and removed under `prefers-reduced-motion`. Check: computed transform while pressed, and reduced-motion off. Files: css/app.css.
+3. UI-V9cq-3: keyboard focus on the COLLECT button shows an outline at least 2 px wide. Check: outline width after `focus({ focusVisible: true })`. Files: css/app.css only if it fails.
+4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
+5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cq-1.
 ## UI-W299-2 results (2026-12-03)
 - mines (₿1 stake, start, up to four cells): "A mine! You lose ₿6.00." #ff9ea8 on rgb(11,6,9) 10.25:1, pass. Neutral line "Find safe cells. 3 mines hidden." 19.35:1, pass. A cash-out win line was not reached.
 - horses (back a horse, ₿1, race): "Horse 6 wins. Not this time." 10.24:1 pass; "Horse 1 wins! You win ₿28.56." --green 9.41:1 pass. Both outcomes pass. Took 20 tries (about 16 s each), so the winning horse is a matter of chance.
@@ -20609,3 +20641,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: add chuckaluck, twodice, pickcard and penalty rounds to `result-contrast.cjs` (from result-overlap ROUNDS, with their result-line selectors). Check: each game's outcome colours recorded here at 4.5:1 or better, or the reason it could not be reached.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W299-3 item 1.
+=======
+
+## UI-V9cp results (2026-12-03): all pass, no code
+- V9cp-1: "Jump to the games" is 46 px at 320 (measured in UI-V9co). Pass.
+- V9cp-2: the `.pg-open` buttons are 70 px tall at 320 and at 390. Pass.
+- V9cp-3: `audit contrast --ids lobby` exit 0. Pass.
+- V9cp-4: no sideways scroll at 320 or 390 with a no-match query (scrollWidth equals clientWidth). Pass.
+- V9cp-5: `audit --ids lobby --widths 320,390` reports clean, exit 0. Pass.
+
+## Section UI-V9cq: next queue (2026-12-03)
+Each item names its files and its check. Measure first; change CSS only where the check fails.
+1. UI-V9cq-1: the `.no-match` message has no one-word last line at 320 and 390. Check: `text-widows.cjs`. Files: css/app.css only if it fails.
+2. UI-V9cq-2: the `.filter` chip gives press feedback on touch (`:active` scale 0.97), kept inside `@media (hover: hover)`-free rules and removed under `prefers-reduced-motion`. Check: computed transform while pressed, and reduced-motion off. Files: css/app.css.
+3. UI-V9cq-3: keyboard focus on the COLLECT button shows an outline at least 2 px wide. Check: outline width after `focus({ focusVisible: true })`. Files: css/app.css only if it fails.
+4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
+5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cq-1.
+>>>>>>> origin/main

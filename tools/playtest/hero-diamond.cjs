@@ -26,6 +26,8 @@
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5. From ZAY5 the diamond and the coin are checked the same way
 //                               (their own pixels, steady across the repeated shots), and exit 1 when either touches the edge too.
+//   HEROBG=1                    paint the hero element black behind the canvas for this run (a trial: separates the card's pixels from the canvas's) (ZBE5)
+//   DNOTRANS=1                  set the diamond's transmission to 0 for this run (a trial: the diamond is transmissive, KHR_materials_transmission 0.9, IOR 2.42) (ZBD5)
 //   SWEEPSAVE=dir               with SWEEP=1: save the four composites (full, full again, without the diamond, without the coin) at each time that
 //                               a model reaches the rim, to look at them (ZBC5)
 //   DSTEP=1                     with DSWEEP=1, sample every 1 s from 8 to 12 s instead of every 2 s over the turn (ZT5)
@@ -94,6 +96,7 @@ if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
   const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : Number(orbitFound[2]);
   served = served.replace(orbitLine, `ruby.position.set(${xExpr}, Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
+if (process.env.DNOTRANS) served = once(served, 'scene.add(diamond, ruby);', 'diamond.traverse((o) => { if (o.material && "transmission" in o.material) o.material.transmission = 0; }); scene.add(diamond, ruby);');
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.9;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
 served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others" || hd === "coinonly") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all" || hd === "coinonly") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
@@ -243,6 +246,28 @@ function edgeSteady({ full, full2, nor, nor2 }) {
   });
 }
 
+// Runs in the page for SWEEP=1 (ZBD5): the rim pixels that are lighter in the full hero than in both single-model shots, by 12 levels or more, in both
+// full shots (so a flicker in one full shot does not count). The top-edge brightening of ZBC5 is counted here, dark or not; a model's clip is counted by edgeSteady.
+function rimBrighten({ full, full2, nd, nc }) {
+  return new Promise((resolve, reject) => {
+    const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
+    Promise.all([load(full), load(full2), load(nd), load(nc)]).then(([a, a2, b, c]) => {
+      const w = a.naturalWidth, h = a.naturalHeight;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
+      const A = read(a), A2 = read(a2), B = read(b), C = read(c);
+      const lum = (P, q) => (P[q] + P[q + 1] + P[q + 2]) / 3;
+      let n = 0;
+      for (let y = 0; y < 2; y++) for (let x = 0; x < w; x++) {
+        const k = (y * w + x) * 4;
+        if (lum(A, k) - lum(B, k) >= 12 && lum(A, k) - lum(C, k) >= 12 && lum(A2, k) - lum(B, k) >= 12 && lum(A2, k) - lum(C, k) >= 12) n++;
+      }
+      resolve({ n });
+    }).catch(reject);
+  });
+}
+
 // Runs in the page for SWEEP=1 (ZJ5): the share of the coin's footprint (the coin alone against the card) that the ruby covers at this time,
 // that is the pixels where the full hero differs from the hero without the ruby.
 function coinCovered({ coinOnly, card, full, nor }) {
@@ -277,6 +302,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(base, { waitUntil: 'load' });
     // HOPACITY (ZAM5) sets the lobby hero's opacity for this run (the phone's stylesheet sets 0.55, scene.css line 142)
     if (process.env.HOPACITY) await page.addStyleTag({ content: `.hero-3d { opacity: ${Number(process.env.HOPACITY)} !important; }` });
+    // HEROBG=1 (ZBE5) paints the hero element black behind the canvas, so the card's pixels cannot be in the composite: a rim effect that stays is the canvas's
+    if (process.env.HEROBG) await page.addStyleTag({ content: '.hero-3d { background: #000 !important; }' });
     await page.waitForTimeout(2500);
     // the card's dotted trim and the copy behind the hero run CSS animations that never end; a composite taken a moment later shows
     // them at another phase, which reads as a footprint. Pause them where they are, so every composite shows the same frame.
@@ -298,6 +325,7 @@ server.listen(0, '127.0.0.1', async () => {
     if (process.env.SWEEP === '1') {
       // the ruby's pixels on the outermost two rows and columns, at each time from 0 to 20 s (the frame time is set, the other models stay)
       const at = [];
+      let rimTotal = 0;
       for (let t = 0; t <= 20; t += 2) {
         await page.evaluate((s) => { window.__heroT = s; }, t);
         const f = await shot('');
@@ -321,6 +349,8 @@ server.listen(0, '127.0.0.1', async () => {
         const cH = await shot('coin'), cH2 = await shot('coin');
         const de = await page.evaluate(edgeSteady, { full: f, full2: f2, nor: dH, nor2: dH2 });
         const ce = await page.evaluate(edgeSteady, { full: f, full2: f2, nor: cH, nor2: cH2 });
+        const rb = await page.evaluate(rimBrighten, { full: f, full2: f2, nd: dH, nc: cH });
+        rimTotal += rb.n;
         at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0, cov: cc.share, dHits: de.hits, dSide: de.side, cHits: ce.hits, cSide: ce.side });
         // SWEEPSAVE=dir (ZAY5): at a time where the diamond or the coin reaches the rim, save the full composites and the ones without each model
         if (process.env.SWEEPSAVE && (de.hits || ce.hits)) {
@@ -334,6 +364,7 @@ server.listen(0, '127.0.0.1', async () => {
       const sides = (s) => Object.entries(s).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ');
       if (bad.length) { missing++; console.log(`${lab}: the ruby touches the hero's edge at ${bad.map((b) => `${b.t} s (${b.hits} px: ${sides(b.side)})`).join(', ')}`); }
       else console.log(`${lab}: the ruby stays clear of the hero's edge at every 2 s from 0 to 20 s (${at.length} times)`);
+      console.log(`  rim brightening with both models in view: ${rimTotal} rim px over the ${at.length} times (ZBD5; the top-edge effect, not a model)`);
       for (const [name, key, sideKey] of [['the diamond', 'dHits', 'dSide'], ['the coin', 'cHits', 'cSide']]) {
         const hitTimes = at.filter((a) => a[key] > 0);
         if (hitTimes.length) { missing++; console.log(`${lab}: ${name} touches the hero's edge at ${hitTimes.map((b) => `${b.t} s (${b[key]} px: ${sides(b[sideKey])})`).join(', ')}`); }
