@@ -13308,3 +13308,17 @@ Next: UI-W87-1: write five new Vision items from the lane goal (the phone-width 
 - Section UI-W87 item 1 closed.
 
 Next: UI-W87-2: the full keyboard pass on every route after the latest merges: `audit keyboard` (about two minutes; foreground), record, then ship.
+
+## Section UI-W87: the playing-surface screens at 320 px (2026-12-03)
+
+- 1. DONE: `audit --ids keno,roulette,vault,wheel --widths 320`: clean (exit 0; 4 game screens and the lobby). No sideways scroll, undersized taps or clipped dialogs on the four boards at 320 px. Their height above the fold is recorded under UI-W83 (the decided scroll-by-design family).
+
+Vision (each with its check):
+  1. `fold-check --width 375 --height 667` on every route: record the count and list; a route whose main action is below the fold gets a recorded decision (UI-W84-1 may already cover this; check the notes first).
+  2. `tap-size --width 320 keno,roulette,vault,wheel`: check 0 under 44 px, or a recorded decision per control.
+  3. `text-widows --widths 320 --ids keno,roulette,vault,wheel`: check 0 one-word last lines in the board copy.
+  4. `keyboard --ids lobby,vault,wheel` (the audit keyboard subcommand, with the route list): check every visible control reachable by Tab with an outline.
+  5. `focus-return --width 320`: check every dialog returns focus to its opener at 320 px.
+- Section UI-W87 item 1 closed.
+
+Next: UI-W87-2 (Vision item 2): `tap-size.cjs --width 320 keno roulette vault wheel`, check 0 under 44 px.
