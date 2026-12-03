@@ -13276,3 +13276,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W83 item 1 closed.
 
 Next: UI-W84-1: `fold-check --width 375 --height 667` on every route (the iPhone 8 size, a common phone), record the count and the list, then ship.
+- UI-W84-1 MEASURED: `fold-check --width 375 --height 667` on every route: 261 action buttons, 151 below the fold; the stage gaps are in the 8 to 24 px band. This is the phone-height condition again (667 px is a common phone height, shorter than the 844 px target). DECISION: recorded with the count, no change. The owner's answer to the phone-height question in REVIEW.md decides whether the 667 px height is a target at all.
+- Section UI-W84 closed for item 1.
+
+Next: UI-W85-1: write five new Vision items for work that does not depend on the phone-height answer (the lobby hero copy at 320, the arcade table at 320, the progress weekly list at 320 with the fold, the Paytable dialog height at 320 by 568 via `dialog-widows --width 320`, the focus return at 320 on the three page routes) and start the first.
