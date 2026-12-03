@@ -18877,3 +18877,26 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9s-5: "Sound on" focused by Tab (three Tabs from the top) → solid 3 px outline. Pass.
 - Next: UI-V9t queue (to be written).
 
+## Section UI-V9t: next queue (2026-12-03)
+1. UI-V9t-1 (Vision): the lobby's filter chips at 320 px are not clipped at the right edge (rightmost chip ≤ 304 px, i.e. 320 − 16). Check: `getBoundingClientRect().right` of every `button.filter` at 320. Files: css/app.css only if it fails.
+2. UI-V9t-2 (Vision): the lobby tile titles at 320 px are at most two lines (no third line under the `min-height` reserve). Check: each `.tile-title` height ≤ 2 × line-height + 1 at 320. Files: css/app.css only if it fails.
+3. UI-V9t-3 (Vision): the featured link's text does not overflow its box at 320 px. Check: `.featured` scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+4. UI-V9t-4 (Vision): the Sound toggle reports its state with `aria-pressed` or its label (it says "Sound on" / "Sound off"). Check: after one click the label reads "Sound off" (or aria-pressed flips). Files: js/lobby.js only if it fails.
+5. UI-V9t-5 (Vision): the game screen header's back link has a visible focus ring at 390 px. Check: open `#/dice`, Tab to the back link, its outline is solid ≥ 2 px. Files: css/app.css only if it fails.
+- Next: UI-V9t-1.
+
+## UI-V9t results (2026-12-03): all pass, no code
+- V9t-1: the rightmost filter chip at 320 px ends at 304 px (= 320 − 16). Pass (exactly at the limit).
+- V9t-2: no lobby tile title runs past two lines at 320 px (first 60 titles measured). Pass.
+- V9t-3: `.featured` at 320 px: scroll 254 = client 254. Pass.
+- V9t-4: the Sound button label flips "Sound on" → "Sound off" on click. Pass.
+- V9t-5: the game header on `#/dice` at 390 px: Tab stops each show a solid 3 px outline, including "← Lobby". Pass.
+
+## Section UI-V9u: next queue (2026-12-03)
+1. UI-V9u-1 (Vision): the game screen's "Your numbers" dialog at 390 px closes with its Close button and returns focus to the header button. Check: open, Close, `document.activeElement` is the "Your numbers" button. Files: none unless it fails.
+2. UI-V9u-2 (Vision): the lobby's featured link opens its game (Enter on the link). Check: Tab to the featured link, Enter → hash is the featured game's route. Files: none unless it fails.
+3. UI-V9u-3 (Vision): the lobby's tile "ENTER" hint is hidden on the phone width (it is a desktop cue) or it is visible and fits. Check: at 390, the `.tile-play` box is inside the tile (already measured, UI-V9e-2). Record only. Files: none.
+4. UI-V9u-4 (Vision): the chip row's selected chip has a non-colour cue (the `on` state has a weight or border change). Check: `.filter.on` computed border or font-weight differs from `.filter`. Files: css/app.css only if it fails.
+5. UI-V9u-5 (Vision): the lobby loads without console errors on `#/` at 390 and 1280. Check: the page error list is empty at both widths. Files: none unless it fails.
+- Next: UI-V9u-1.
+
