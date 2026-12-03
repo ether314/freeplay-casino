@@ -130,12 +130,12 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 ### Vision (round forty-six, 2026-12-03; round forty-five is closed: items 1, 3, 4, 5 pass; item 2 is partial, its script carries into this round)
 
 1. (QUEUED, carries round forty-five item 2) `tools/assets/ref-families.cjs`: enumerate each runtime family's names from its source and check the files exist; exit 1 on a miss. Check: exit 0 on the tree; exit 1 with one file moved aside (a negative test, restored after).
-2. (QUEUED) Gem Rush Boost big win at 320 by 568, 1x: `bigwin-shot.cjs <dir> 320 568 1 slotsboost`. Check: the banner is in the DOM at capture; the title and ribbon read clean by eye.
+2. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 320 by 568, 1x (`coin/bw46`, scratchpad, banner in the DOM at capture): the rays, coins, ribbon and crest read clean. The title wraps to two lines and the amount (₿143.43) sits across the ribbon's lower rule: both are the recorded ui handoffs, not art. The "Achievement unlocked" toast is the features lane's first-round achievement. Original item: the Boost big win at 320 by 568, 1x. Check: the banner is in the DOM; the title and ribbon read clean by eye.
 3. (QUEUED) Gem Rush Boost big win at 1280 by 800, 2x: `bigwin-shot.cjs <dir> 1280 800 2 slotsboost`. Check: the banner is in the DOM; the wide ribbon and halo read clean; the amount's position against the ribbon's rule is recorded as the ui handoff if it repeats.
 4. (QUEUED) Lobby keyboard reach: `node tools/ui/audit.cjs keyboard --ids lobby` (the lobby route id as `list` prints it). Check: clean, exit 0; any unreachable tile named.
 5. (QUEUED) The blackjack card body's aspect (round forty-five item 1's decision): read the two options by eye at 390 by 844, 2x, with `background-size: 100% 100%` (current) and `contain` in a scratch stylesheet, not a repo change. Check: the chosen option recorded with the reason, and whether the change is worth a cross-lane edit to `css/scene.css`.
 
-Round forty-six: queue open (items 1 to 5). Next: item 2 (item 1's script is the larger build).
+Round forty-six: item 2 DONE (PASS). Queue open: items 1, 3, 4, 5. Next: item 3 (item 1's script is the larger build, next after the quick reads).
 
 ### Vision (round forty-five, 2026-12-03; round forty-four is closed: items 1, 2, 5 pass; items 3 and 4 carry over)
 
