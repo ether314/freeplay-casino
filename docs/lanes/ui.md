@@ -11124,5 +11124,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: the game screens' header back link at 320 px is at least 44 px tall. Check: `audit.cjs --ids dice,slots --widths 320` clean (it checks tap targets).
 5. Vision: the Progress "Claim 30 XP" button (UI-V50-2 measured it at 46 px tall) and the chest button at 320 px. Check: each is at least 44 px tall.
 
-Next: UI-V52-2.
+- 2026-12-03: UI-V52-2 PASS, no change: "Play today's pick" is 172 by 56 px at 320 and 390 px, starting at 32 px (inside the gutter).
+- 2026-12-03: UI-V52-3 PASS, no change: `text-widows.cjs` lists no Arcade line at 320 px (its only 320 px entry is a lobby tile title, section 104).
+- 2026-12-03: UI-V52-4 PASS: `audit.cjs --ids dice,slots,arcade,progress --widths 320` clean (its tap-target check covers the game headers' back links).
+- 2026-12-03: UI-V52-5: covered by UI-V52-4's tap-target check on the Progress route (no finding). The Claim button was measured at 46 px in UI-V50-2.
+- Section UI-V52 closed. Next: write UI-V53 from the Vision list before starting its first item.
 
