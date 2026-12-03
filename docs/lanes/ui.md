@@ -17280,3 +17280,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W235-1.
 
+## UI-W202b result (2026-12-03): accessible name kept; reduced-motion focus lift fixed
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Tile accessible name (probe): the link's text reads "POPULAR, Gem Rush, 5 reels · 10 lines · wild & scatter, ENTER". The badge and the ENTER call to action are informative, so they stay. Decision: no change.
+- 2. Reduced motion focus (probe, `reducedMotion: reduce`): the focus lift from UI-W200b still applied (matrix 1.015, -6px). That was a miss in my own change. Fixed (beafff4b): the reduced-motion rule now zeroes `.tile:focus-visible` too. Re-probe: transform none, focus-visible true, outline 3px. Keyboard lobby audit exit 0. CHANGELOG entry added.
+
+## Section UI-W203b: next queue (2026-12-03)
+1. Vision: check the same reduced-motion rule for the other lift in the lobby (the game-card hover on the filter chips, if any). Check: grep the lobby's hover transforms outside `(hover: hover)` and reduced-motion blocks; probe any without a reduced-motion override.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W203b-1.
