@@ -13740,4 +13740,5 @@ Next: UI-W106-1 (the tile PLAY contrast at 390).
 - Section closed. The parked note above is superseded.
 
 - UI-W106 item 1 DONE: `audit contrast --ids lobby --widths 390`: clean, 1 screen at 390 px (exit 0). The PLAY labels pass. Next: UI-W106-2 (the hero gem spacing).
+- UI-W106 item 2 DONE (vacuous, recorded honestly): a bounding-box probe at 1024, 1280 and 1366 px finds 0 `.hero-gems` elements and 2 hero text blocks, so 0 overlaps. The gems are not rendered on desktop; the check proves nothing about their spacing. If gems are added to the desktop hero later, this check must be rerun. Next: UI-W106-3 (filter focus rings at 390).
 - UI-W106 item 4 DONE (reduced-motion lobby, 390 by 844, measured, no change): `css/app.css` 566-568 sets `.tile:hover { transform: none; }` under `prefers-reduced-motion: reduce`. Computed read, hovered first tile: default `matrix(1.015, 0, 0, 1.015, 0, -6)` with transition `0.2s, 0.2s`; reduce `none` with transition `1e-05s`. Hero card and the rays have no keyframe animation in either mode. Next: UI-W106-5 (`name-check` on the arcade and progress routes).
