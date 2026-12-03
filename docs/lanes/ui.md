@@ -13710,3 +13710,6 @@ Queue, each with its check:
   5. The lobby's keyboard order after any change in this queue (`audit keyboard --ids lobby`, exit 0; done in UI-W102).
 - Note: items 2 to 5 were checked in earlier sections; this queue has no new change. The next new item is a real change, to be found in the next pass (a concrete figure per screen, a check, then the change).
 Next: UI-W105-2 check (re-run `text-widows --widths 320 --ids lobby`), then the next pass.
+
+- UI-W104 item 3 DECIDED (no change): the desktop filter pills (36 px at 1280) stay under the 44 px rule's phone scope. UI-W93 already set that the rule is for touch and phone widths; a pointer-only desktop keeps the 36 px pill. Rejected: raising the pills to 44 px on desktop, which would widen the filter row and push the first tile lower for no touch gain.
+- UI-W104 item 4 PARTLY MEASURED: the progress card's height at 1280 by 800 is 315 px with the current probe player (the two-column layout). A "most content" player (a full achievements list) is not reproducible with the audit's fixture, so the figure for that case is not recorded. Written as a limit: the card's `pg-achs` list is capped by its own scroll rule, which should hold the card under 320 px; no change until a full-list fixture exists.
