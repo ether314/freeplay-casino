@@ -12493,3 +12493,23 @@ Next: UI-W31-1.
 - Remaining 51 px, not made: the hands (148 px each: header 34, card row 88, padding and gaps). Cutting cards further (to 56 by 76) saves about 24 px and makes the ranks too small to read, so it is rejected. The bet line's four rows (label, amount, Clear, Deal) are the rest. Unblock: an owner layout choice (the amount and label on one row, or the Clear button moved beside Deal).
 - Status: Baccarat stays in Blocked at 51 px over. The 113 to 51 change is shipped as a partial improvement.
 - Next: UI-W30-2: Dice's Roll (180 px over). Measure its blocks first (`dicemeasure.js` in the scratchpad), decide, then change `css/dice.css` only if the fold moves.
+### UI-W31 readings (2026-12-03)
+
+- 1. COVERED: the UI-W30-1 scan read every entry of `document.styleSheets` (the runtime-added sheets included), and found no font rule for the eyebrow beyond the 12 px base. The 10 px source remains unnamed; recorded.
+- 2. PASS: `audit.cjs --ids lobby --widths 390,1280`: clean (exit 0).
+- 3. PASS: `small-text.cjs --below 11 --width 1280` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 4. PASS: `dialog-widows.cjs --width 1024`: 294 dialogs, 0 one-word last lines (exit 0).
+- 5. PASS: `arcfilter.cjs`: the filter hides and restores the played row at 1280 and 390 px (exit 0).
+- Section UI-W31 closed.
+
+## Section UI-W32: next work (UI-W prefix). Each item names a file the lane owns or a check the lane runs.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `text-widows.cjs` counts lobby one-word lines; add `--ids` coverage for the lobby route ('' in its list) so the lobby is counted alongside games in one run (the lobby is already listed; confirm the count line). Check: `text-widows.cjs --widths 390 --ids lobby` reports the lobby's paragraphs and titles.
+2. Vision: `audit.cjs --ids lobby --widths 320` standing guard after the eyebrow change. Check: clean.
+3. Vision: `sr-names.cjs --width 1024` standing guard. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 1024` standing guard (the eyebrow and badge sizes are not title sizes; confirm the count). Check: exit 0.
+5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
+
+Next: UI-W32-1.
