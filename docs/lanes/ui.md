@@ -13322,3 +13322,8 @@ Vision (each with its check):
 - Section UI-W87 item 1 closed.
 
 Next: UI-W87-2 (Vision item 2): `tap-size.cjs --width 320 keno roulette vault wheel`, check 0 under 44 px.
+
+- UI-W87-2 DONE: `audit keyboard` after the latest merges: clean on 281 screens (exit 0).
+- Section UI-W87 closed.
+
+Next: UI-W88-1: the standing re-check set after each games push is `text-widows --widths 320,390`, `audit keyboard`, `fold-check --width 390`, and `tap-size --width 390` (all routes). Run it as UI-W88 and record the counts against UI-W81, UI-W83 and UI-W87. Start with `tap-size --width 390` on every route.

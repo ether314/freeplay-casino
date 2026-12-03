@@ -3674,8 +3674,8 @@ Written when the third queue closed. Each item names its check; the premise is c
 
 1. DECIDED 2026-12-03, no change: the Boost lobby tile's BOOSTED badge at 320 px, 2x (`f1/f1-boost-tile-320.png`, scratchpad). The bronze badge reads clearly against the violet art. The title wraps to two lines ("Gem / Rush Boost"), which the text-widows check passes. `tile-states.cjs --tile-width=320` exits 0 for the 3D tile; that tool does not cover this tile, so the check is the read. Item 2 is next.
 2. DECIDED 2026-12-03, no change: the base reel window at 390 px, 2x during a spin. Two frames 150 ms apart differ (`f2/f2-a.png` and `f2-b.png`, scratchpad). The symbols run past the window's top and bottom while the glass holds still, which reads as motion. `audit.cjs --ids slots --widths 390` is clean (exit 0). Item 3 is next.
-3. The Boost "Auto spins" setup dialog at 390 px, 2x: whether its copper selection chips read as the stage's family. Premise: U2 decided the shared dialog stays gold; this item checks the Boost-specific chips only. Check: a 2x capture of the dialog on `slotsboost` read by eye, and `focus-return.cjs` exits 0.
+3. DECIDED 2026-12-03, no change: the Boost "Auto spins" setup dialog at 390 px, 2x (`f3/f3-auto-boost-390.png`, scratchpad). It is the shared dialog, and its selected chips are gold, the family U2 decided to keep for every machine, so there is no Boost-specific chip to change. Its note's last line runs under the floating Start button, the same design as the other dialogs. `focus-return.cjs` exits 0 on the merged tree: 294 dialogs, none loses focus. Item 4 is next.
 4. The MEGA WIN amount's crossing at 1280 px on the base route (`bigwin-rule.cjs 1280`): whether the crossing's figures match the 320 and 390 px readings. Check: the tool's output, recorded with its rows.
 5. The 3D Gem Rush's win picture at 390 px, 2x (a forced win on `gem3d`): whether its win card matches the flat machine's card in crest and ribbon. Check: a capture from `bigwin-shot.cjs <dir> 390 844 2 gem3d`, read by eye against the flat card.
 
-Items 1 and 2 are decided; item 3 is next.
+Items 1 to 3 are decided; item 4 is next.
