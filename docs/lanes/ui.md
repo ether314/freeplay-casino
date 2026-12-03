@@ -22414,3 +22414,22 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 1. Vision: result-line contrast at 1280 px for the same three games (`node tools/ui/result-contrast.cjs --ids <game> --width 1280`). Check: each exits 0.
 2. Vision: the lobby tile hover at 320 px, the narrowest width (same method as W352-1). Check: no sideways scroll and no clipped tile edge.
 - Next: UI-W353-1.
+
+## UI-W352 results (2026-12-03)
+- 2. `.no-match` with `--type zzzz` at 390 px: 1 measured, lowest 12.17:1. Pass. (UI-W327 had 13.23:1 from colour alone; the pixel sample is the lower and more accurate figure, and both pass.)
+- 2. `.search-count` with `--type sl`: 1 measured, lowest 12.54:1. Pass.
+- 1. Not run this round: the result lines for the other games (one run per game). Carried to UI-W353-1.
+
+## Section UI-W353: next queue (each with its check)
+1. Vision: `result-contrast.cjs --ids <game>` for each remaining game with an outcome line (games named in the UI-W3xx notes: the ones not yet recorded are the crash, hilo, sicbo and craps result lines). Check: lowest per game recorded, at least 4.5:1.
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W353-1.
+## UI-W353 results (2026-12-03)
+- W353-1 result-line contrast at 1280 px: dice lowest 7.42:1 (win), sicbo lowest 7.18:1 (win). Both exit 0.
+- W353-2 lobby tile hover at 320 px: no sideways scroll (320 = 320), tile starts at x 13.8 under hover scale. Lobby audit at 320 px clean. Pass, same decision as W352-1: keep the hover lift.
+- Note: this log has duplicate headings (W346 to W352) from merges that kept both sides. Their content is kept, not deleted, because it may be another session's record; a later cycle can merge them.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W354: queue (each with its check)
+1. Vision: the lane notes' duplicate headings are reconciled into one block per section, keeping every distinct line. Check: `grep -c "^## UI-W3" docs/lanes/ui.md` shows no heading repeated with the same text.
+- Next: UI-W354-1.
