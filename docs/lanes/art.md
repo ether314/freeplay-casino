@@ -3780,7 +3780,16 @@ Written when the thirteenth queue closed. Each item names its check; the premise
 1. DECIDED 2026-12-03, no change, premise corrected (`v1/v1-gem-family-390.png`, scratchpad): the Gem Rush results under a "Gem Rush" lobby search at 390 px, 2x. The tiles stack in one column at phone width, not side by side. The base tile reads whole: the POPULAR badge, the gold frame, the crown, the diamond and the ruby ornament, with the title and ENTER button inside the card. The 3D tile sits below the fold at this scroll; its art was read at 390 px in the twelfth queue (item 4). Item 2 is next.
 2. DECIDED 2026-12-03, no change (`v2/v2-paytable-top-320.png`, scratchpad): the base Gem Rush Paytable's top row at 320 px, 2x. The crown row keeps its copper tint, the multipliers are bold and whole, and the top prize (×26352.19) reads in gold inside the table's right edge. The star note under the table runs beneath the floating Close bar, the shared design. Item 3 is next.
 3. DECIDED 2026-12-03, no change, the crossing recorded (`v3/mega-1280.png`, scratchpad; a forced win, since a MEGA card exists only on a win): the base Gem Rush's MEGA WIN at 1280 by 800, 2x. The title, crest and ribbon read clearly, and the amount (₿145.00) crosses the ribbon's lower gold rule, the same known crossing handed to the ui lane (no repo change here). Item 4 is next.
-4. The 3D Gem Rush's Paytable crown row at 390 px, 2x: the crown's symbol and its multiplier. Check: a 2x capture of the Paytable's first row, read by eye.
-5. The notes: the fourteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+4. DECIDED 2026-12-03, no change (`v4/v4-gem3d-paytable-top-390.png`, scratchpad): the 3D Gem Rush's Paytable crown row at 390 px, 2x. The crown carries its WILD label, the copper tint holds, the multipliers are whole, and the top prize (×26352.19) is gold. The Star note's last line clears the Close button. Item 5 is next.
+5. DONE 2026-12-03 (this line): the fourteenth queue's notes check; the fifteenth queue is written below.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+### Queue, fifteenth (2026-12-03)
+Written when the fourteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush's "Auto spins" setup dialog at 390 px, 2x: the chips, the note and the Start button. Check: a 2x capture of the dialog, read by eye; the note's last line is not hidden in a way that cuts a word.
+2. The base Gem Rush's "Your numbers" dialog at 320 px, 2x: the title, the note and the Close bar. Check: a 2x capture, read by eye; focus-return stays clean.
+3. The Gem Rush Boost MEGA WIN at 390 px, 2x: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 2 slotsboost`, read by eye. Check: the copper crest and ribbon read; the crossing is named if the amount crosses the lower gold rule.
+4. The 3D Gem Rush at 320 px, 2x, at rest: the drum, the frame and the stage. Check: a 2x capture of the machine, read by eye; no symbol cut at rest.
+5. The notes: the fifteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
