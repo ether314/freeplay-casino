@@ -16398,3 +16398,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a shorter Wheel hint at 390 (the copy is 3 lines under Spin). Check: `text-widows.cjs` still 0, and the hint's height measured.
 
 - Next: UI-W203-1 (the Wheel's chip row at 390).
+
+## UI-W203 result
+
+- W203-1 Wheel's bet line at 390: the chips 60 to 44 px (the tap floor); the bet line on one row from 341 to 560 px (`flex-wrap: nowrap`, with the Spin and tool padding tightened so it fits 358 px). Spin's bottom 881 at 390 (was 1008 before UI-W202, 953 after it), 858 at 360, 932 at 320 (wraps there, as before). No sideways scroll. `audit --ids wheel` clean at 320, 360, 390; `tap-size --width 390 --ids wheel` 0 under 44 px. Pass (check: 881 at or under 900).
+- The first version (nowrap at every width) overflowed by 39 px at 320 and 19 px at 360; it was narrowed to 341 px and up before shipping.
+
+- Next: UI-W203-4 (Vision: a chip row at 390 is now 44 px; check the tap check at 390 for the other screens with 60 px chips is a separate item, see the Vision list).

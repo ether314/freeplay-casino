@@ -1106,3 +1106,6 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) { body .wheel-stage { width: min(300px, 76vw); } }
 /* UI-W202-2: the Lucky Wheel's pays table was 222 px tall at 390 px (six rows at 6 px padding). On phones up to 560 px the rows take 4 px, so the table is shorter and Spin moves up with it. */
 @media (max-width: 560px) { body .wheel-table th, body .wheel-table td { padding-top: 4px; padding-bottom: 4px; } }
+/* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */
+@media (max-width: 560px) { .game.wheel-game .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
+@media (min-width: 341px) and (max-width: 560px) { .game.wheel-game .bet-line { flex-wrap: nowrap; gap: 4px; } .game.wheel-game .bet-line > .btn-primary { padding-left: 12px; padding-right: 12px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 6px; } }
