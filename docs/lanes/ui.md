@@ -18111,3 +18111,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids diceraceboost,diceclimbboost,rouletteboost --widths 1280` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W215b-1.
+
+## UI-W215b result (2026-12-03): gem routes and dice and roulette boosts at 1280 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids gemswap,gemhd,gemstack --widths 1280`: exit 0.
+- 2. `audit --ids diceraceboost,diceclimbboost,rouletteboost --widths 1280`: exit 0.
+
+## Section UI-W216b: next queue (2026-12-03)
+1. Vision: `audit --ids lucky5boost,luckyseven,whack --widths 390` exit 0.
+2. Vision: `audit --ids sloth,slothboost,gemswapboost --widths 1024` exit 0 (routes that exist in the catalogue; if a route id is missing, the audit names it and that is recorded).
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W216b-1.
