@@ -1895,9 +1895,14 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - PG4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile's ENTER opens `#/gem3d`, the 3D drum (`pg4-drum-390-3x.png`, scratchpad): the same drum as PC4, sharp at 3x. The lobby tile and the route agree.
 - PH4 (CANCELLED 2026-12-03): the route finding it was written for was my misreading (see PC4). `#/gem3d` is the 3D drum, and the lobby tile opens it. Nothing is logged for the games lane.
 - PI4 (DONE 2026-12-03, PASS by eye): the Vault Rush 3D drum at 1366 by 768 and 1x (`pi4-vaultrush-1366-1x.png`, scratchpad): the rubies, gold bars, sevens, emeralds and the wild crown read clearly on the drum. No change.
-- PJ4 (Vision, queue): the Gem Rush 3D HD tile's star at 1280 by 800 and 2x, by eye against the emerald and topaz (NS3, NU3). Check: the star's gold reads and its edges are sharp; no change unless soft.
-- PK4 (Vision, queue): the hero's three models at 320 by 568 and 3x with WebGL on, over eight frames (MG3 read 2x). Check: the coin's ₿ reads in at least half the frames; record the count.
-Started now: PJ4, measured first (the Gem Rush 3D HD tile's star at 1280 by 800 and 2x, by eye, against the emerald and the topaz of NU3).
+- PJ4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 1280 by 800 and 2x (`pj4-hd-1280-2x.png`, scratchpad): the star is smooth gold with clean edges, and the emerald and the topaz show their facets. No change.
+- PK4 (DONE 2026-12-03, PASS by eye; about six of eight frames): the hero's coin at 320 by 568 and 3x over eight frames (`pk4-coins-sheet.png`, scratchpad): the ₿ face reads in about six. The ruby covers "ME TO" in four of the frames, the known REVIEW overlap.
+- PL4 (Vision, queue): the Blackjack play route `#/blackjack` at 390 by 844 and 3x, by eye, for the table's cards and chips. Check: the card faces and chips read sharp; no change unless soft.
+- PM4 (Vision, queue): the Crash play route `#/crash` at 390 by 844 and 3x, by eye, for the crash picture on the screen. Check: the art reads sharp at its drawn size; no change unless soft.
+- PN4 (Vision, queue): the Chuck-a-Luck play route `#/chuckaluck` at 390 by 844 and 3x, by eye, for the dice on the play screen. Check: the dice faces and pips read; no change unless soft.
+- PO4 (Vision, queue): the Boost reel route `#/slotsboost` at 390 by 844 and 3x, by eye, for the Boost frame and its gold. Check: the frame's corners are smooth and the symbols read; no change unless soft.
+- PP4 (Vision, queue): the Marbles route `#/marbles` at 390 by 844 and 3x, by eye, for the race's marbles and the track art. Check: the marbles read round and the track reads; no change unless soft.
+Started now: PL4, measured first (the Blackjack route at 390 by 844 and 3x, `#/blackjack`, by eye).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
