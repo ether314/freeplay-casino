@@ -3717,9 +3717,9 @@ Items 1 to 4 are decided; the seventh queue is closed.
 Written when the seventh queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change: the base Gem Rush's STOP at 320 px, 2x during an auto run (`m1/m1-stop-slots-320.png`, scratchpad; the SPIN reads STOP with `is-stop`). The white label on the red pill is clearly legible at the narrowest phone. Item 2 is next.
-2. The base Gem Rush's Paytable top row at 320 px, 2x: whether the gold top row and its prize fit the dialog. Check: a 2x capture of the Paytable top at 320 px, read by eye, and `node tools/ui/dialog-widows.cjs` exits 0.
+2. DECIDED 2026-12-03, no change: the base Gem Rush Paytable at 320 px, 2x (`m2/m2-paytable-top-320.png`, scratchpad). The gold top row and its prize fit, and the widest multiplier clears the right edge. Two columns sit close (×12.24 and ×396.86), but nothing overlaps. `dialog-widows.cjs` exits 0: 294 dialogs, 602 paragraphs, 0 one-word last lines. Item 3 is next.
 3. The Boost lobby tile's art at 390 px, 2x, when hovered: whether the hover lift keeps the BOOSTED badge inside the tile. Premise: the hover state is in `css/app.css`. Check: a 2x capture of the hovered tile, read by eye.
 4. The 3D Gem Rush's TOTAL BET cell at 390 px, 2x: whether its stack and steppers match the flat machine's cell. Check: a 2x capture of the bet cell on `gem3d`, read by eye against the base cell (`h2/h2-bet5-cell-slots-320.png`).
 5. The notes: the eighth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the eighth queue's last line.
 
-Item 1 is decided; item 2 is next.
+Items 1 and 2 are decided; item 3 is next.
