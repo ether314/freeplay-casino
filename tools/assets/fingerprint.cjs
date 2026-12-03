@@ -183,6 +183,15 @@ server.listen(0, '127.0.0.1', async () => {
   if (asJson) console.log(JSON.stringify({ moved, fresh, gone, failedLoads: failedLoads.map(key), all }));
   else {
     for (const m of moved) console.log(`MOVED  ${m.route.padEnd(18)} ${m.why.join('; ')}`);
+    // --why (art lane, round fifty item 3): the commits since the fingerprints file last changed that touched the shared shell
+    // (css, js, index.html, assets), so a moved route's change can be traced to a commit. A reading aid: it cannot say which commit moved which route.
+    if (args.includes('--why') && moved.length) {
+      const cp = require('child_process');
+      const base = cp.execFileSync('git', ['log', '-1', '--format=%H', '--', 'tools/assets/fingerprints.json'], { encoding: 'utf8' }).trim();
+      const log = base ? cp.execFileSync('git', ['log', '--format=%h %s', `${base}..HEAD`, '--', 'css', 'js', 'index.html', 'assets'], { encoding: 'utf8' }).trim() : '';
+      console.log(`--why: ${log ? log.split('\n').length : 0} commit(s) touch the shared shell since the fingerprints were last updated (${base ? base.slice(0, 8) : 'no baseline'}):`);
+      for (const line of log.split('\n').slice(0, 40)) if (line) console.log(`  ${line.slice(0, 150)}`);
+    }
     for (const f of fresh) console.log(`NEW    ${f.padEnd(18)} not in fingerprints.json (run --update)`);
     for (const g of gone) console.log(`GONE   ${g.padEnd(18)} in fingerprints.json but no longer linked from the lobby`);
     console.log(moved.length + fresh.length + gone.length + failedLoads.length === 0

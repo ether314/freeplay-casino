@@ -26,7 +26,10 @@ const srv = http.createServer((q, r) => {
   });
 });
 // the lobby ('' is the hash-less lobby route) is checked too, first
-const ids = [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+// --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
+const ids = process.argv.includes('--ids')
+  ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s, i, a) => s !== undefined && a.indexOf(s) === i)
+  : [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean));
 
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
@@ -42,12 +45,12 @@ const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start
   for (const vp of VIEWPORTS) for (const id of ids) jobs.push({ vp, id });
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: 390 } });
     while (next < jobs.length) {
       const { vp, id } = jobs[next++];
-      await pg.setViewportSize({ width: vp.width, height: vp.height });
+      // a fresh page per route: a page reused across routes keeps the last route's tall elements (M2: blackjackboost read 698 px)
+      const pg = await b.newPage({ viewport: { width: vp.width, height: vp.height } });
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
-      await pg.waitForTimeout(400);
+      await pg.waitForTimeout(1000);
       const tag = `${id || 'lobby'} ${vp.width}x${vp.height}`;
       if (id === '') {
         // the lobby: where its first game tile starts, and whether its PLAY line is in the first screen
@@ -86,8 +89,9 @@ const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start
         await pg.keyboard.press('Escape');
         await pg.waitForTimeout(200);
       }
+      await pg.close();
     }
-    await pg.close();
+
   }
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
   await b.close();

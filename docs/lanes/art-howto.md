@@ -27,7 +27,13 @@ the asset index are in `docs/lanes/art.md`, the finished entries with their evid
    A route you did not touch on that list is the point of the tool: open it (`shot.cjs`), decide whether the change is intended, and if it is run `--update <routeId ...>` for it. Commit the
    file with your change, so the next person's check starts from what you left. It cannot tell a wanted change from a broken one, only that something changed.
 7. **Run the guards and the smoke test.** `node tools/assets/check-all.cjs --quick`, then `GAMES=<your games>,gemhd,vaultrush,gem3d,girls,blackjack node
-   tools/playtest/smoke.cjs` before every push.
+   tools/playtest/smoke.cjs` before every push. Also `node tools/assets/ref-check.cjs` (exit 0): it checks from the source that every literal `assets/`
+   path exists, and every Gem Rush sprite and win-picture copy `js/games/slots.js` can request; the runtime-built names it cannot read are listed with
+   `--verbose`. Run it after you add or rename any art file.
+   The runtime-built names (`${name}` families, 32 of them) are not resolvable from source: a probe of the tokens next to them gave 2,468 candidate paths,
+   almost all not names (2026-12-03). The check for them is the rendered sweep: `node tools/ui/audit.cjs list` for the route ids, then
+   `node tools/playtest/broken-images.cjs <ids>` (280 routes at 320 and 390 px, 2x, about ten minutes, run it in the background with one wait; exit 0 on
+   2026-12-03, 560 checks).
 8. **Record it.** A screenshot in `screenshots/` (`convert in.png -strip -colors 192 PNG8:out.png` keeps it small), a `CHANGELOG.md` entry that says what
    changed for a player, how it was checked and what was not, the lane notes, and `REVIEW.md` if it settles an item. Announce any change to another
    lane's file in the commit message.

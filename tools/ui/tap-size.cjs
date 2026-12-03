@@ -2,7 +2,7 @@
 // the page marks as clickable); for each small one, the element a tap at its centre would land on is checked, and the
 // innermost pointer element there is the target. A child that merely inherits the pointer cursor from a larger parent
 // can be counted here too (the roulette spans in the first run): read the list with that in mind.
-// Usage: node tools/ui/tap-size.cjs [route ids...]    (no ids: every route)
+// Usage: node tools/ui/tap-size.cjs [--width N] [--ids a,b] [route ids...]    (no ids: every route; --width defaults to 390)
 // Measures only; it exits 0. The lane's own controls are fixed in css/app.css; other files are handed to their lane.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -14,7 +14,12 @@ const srv = http.createServer((q, r) => {
   if (p.endsWith('/')) p += 'index.html';
   fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(d); });
 });
-const ids = process.argv.slice(2).length ? process.argv.slice(2).join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
+// --width N sets the viewport (default 390); the other arguments are route ids
+const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
+// --ids a,b is accepted as well as positional ids (an earlier run took '--ids' for a route name and measured nothing extra)
+const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--ids' && all[i - 1] !== '--ids')
+  .concat(process.argv.includes('--ids') ? [process.argv[process.argv.indexOf('--ids') + 1]] : []);
+const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
@@ -22,7 +27,7 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2).join(',').split
   const rows = [];
   let next = 0; let checked = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
@@ -41,6 +46,8 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2).join(',').split
           const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
           if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) { n++; continue; }
           const hit = document.elementFromPoint(cx, cy);
+          // covered by an unrelated overlay (a start card, a dialog): a tap there never reaches this element, so it is not measured here
+          if (hit && !e.contains(hit) && !hit.contains(e)) { n++; continue; }
           // a link or button at the point is the target (its text is part of it); otherwise the innermost pointer element
           const target = (hit && hit.closest('a[href], button, [role="button"]')) || innerPointer(hit) || e;
           const tr = target.getBoundingClientRect();

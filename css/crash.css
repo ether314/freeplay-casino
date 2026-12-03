@@ -46,4 +46,5 @@
    band is only 720 px high and less. Phones and screens 761 px high and taller are not changed. */
 @media (min-width: 901px) and (max-height: 760px) { .game.crash { zoom: 0.9; } }
 /* the zoomed labels (RECENT, AUTO CASH OUT, BET) draw at 11 px in that band: 12.3 px at 0.9 (art lane, round one hundred and twenty-eight, item AO) */
-@media (min-width: 901px) and (max-height: 760px) { .game.crash .label { font-size: 12.3px; } }
+/* K2 (UI lane): at zoom 0.9 the 12.3 px labels draw at 11 px and the 13 px text at 11.7 px; 14.5 px CSS reads 13 px on screen */
+@media (min-width: 901px) and (max-height: 760px) { .game.crash .label, .game.crash .muted, .game.crash .hint, .game.crash .crash-live, .game.crash .bet-line { font-size: 14.5px; } }
