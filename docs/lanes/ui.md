@@ -16418,3 +16418,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a sticky Spin only for the Wheel at 390 (the bet line stays in view while the stage is read). Check: Spin's bottom at or under 844 at 390 with `audit --ids wheel --widths 390` exit 0; decision recorded if it covers the stage.
 
 - Next: UI-W204-2 (tap sizes at 390 for the chip screens).
+
+## UI-W204 results
+
+- W204-2 tap sizes at 390 for dice, mines, coinflip, baccarat, wheel: 66 targets, 0 under 44 px. Pass.
+- W204-3 tap sizes at 390 for the lobby: 120 targets, 0 under 44 px. Pass.
+- W204-4 tap sizes at 1280 for the lobby and the Wheel: 384 targets, 9 under 44 px (the desktop filter pills, the lobby's back link at 20 px tall, and a few 36 px buttons). Decision: the 44 px floor is the phone rule (REVIEW.md, the lane's shared rules); desktop pointers are finer, so these are recorded, not changed. The phone rules do not reach desktop, as this check shows.
+- W204-1 (Wheel at 320, Spin at or under 900) and W204-5 (sticky Spin for the Wheel): not started; queued.
+
+- Next: UI-W204-1.
