@@ -16865,3 +16865,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the desktop lobby's search width versus the tiles grid (measured left and right edges). Check: edges aligned within 4 px, `audit --ids lobby --widths 1280` exit 0.
 
 - Next: UI-W221-1.
+
+## UI-W221 results
+
+- W221-1 Lobby filter pills at 390 by 844: rows at 1241 (All games, full width), 1291 (Slots and Table games), 1341 (Player-favored and Free play). Every row has two pills or one full-width pill; no lone pill. Pass. All pills 44 px tall.
+- W221-2 Keno at 320 by 844 after four picks: Play's bottom 1628 at scroll 0 (the UI-W196-4 decision; reachable with one scroll). `audit --ids keno --widths 320` clean. Recorded.
+- W221-3 Blackjack at 320 by 844: Deal's bottom 612, no sideways scroll. `audit --ids blackjack --widths 320` clean. Pass.
+- W221-4 and W221-5 (Vision: the pill heights, the desktop search edges): not run this cycle; queued.
+
+## Section UI-W222: next queue, by looking
+
+1. Lobby filter pills and the search field's left and right edges at 390 by 844 (measured). Check: the search's left and right edges within 4 px of the pills' outer edges; record.
+2. Lobby tile grid at 1280: the tile column count and the left edge of the first tile versus the section heading's left edge. Check: edges within 4 px; `audit --ids lobby --widths 1280` exit 0.
+3. Roulette at 1280 by 800: the desktop layout's Spin bottom (measured). Check: at or under 800 or recorded; `audit --ids roulette --widths 1280` exit 0.
+4. Vision: the Wheel's sticky panel is off on desktop (measured at 1280: no `position: sticky` on `.bj-panel`). Check: computed position is static at 1280.
+5. Vision: the Keno pay row at 1280 on one line (measured). Check: recorded line count; no change.
+
+- Next: UI-W222-1.
