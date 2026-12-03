@@ -12985,3 +12985,15 @@ Next: UI-W58-2: `audit --ids keno,mines,slots --widths 320` (the layout of the p
 - Section UI-W58 closed (phone picks and slots at 320 px).
 
 Next: UI-W59-1: write five new Vision items for the phone-width game headers (the Lobby "back" link and title at 320 and 390, the `title-sizes` count, the topbar balance at 320) and start the first with `name-check` excluded (it covers tiles only).
+
+## Section UI-W59: phone game headers at 320 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `tap-size --width 320 dice slots`: 22 targets, 0 under 44 px (includes the header's Lobby back link and the controls).
+- 2. DONE: `text-widows --widths 320,390 --ids dice,slots,keno`: 1156 measured, 0 one-word last lines (titles included).
+- 3. DONE: `title-sizes --widths 320`: at most 2 sizes (22px, 22.4px). 16 routes have no visible `.game-head h1` (slot, boost and gem screens with their own header), a recorded count, as UI-W40-3.
+- 4. DONE: `audit --ids dice,slots,keno,mines --widths 320`: exit 0.
+- Section UI-W59 closed.
+
+Next: UI-W60-1: write five new Vision items (phone width, the whole game set in turn): the Lobby back link's hit area on the boost screens at 390 (`tap-size --width 390 threecard vaultboost`), the title-size count at 390 and 1280 on the boost screens, `text-widows --widths 360` on the boost screens, `audit --ids threecard,vaultboost --widths 390`, and `focus-return --width 390 --ids threecard,vaultboost` (the boost screens' Paytable), and start the first.
