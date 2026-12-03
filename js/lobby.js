@@ -304,9 +304,17 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name.replace(/ (\S+)$/, '\u00a0$1') }), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
   };
+
+  // UI-W222b-1: the query's first match in a name is wrapped in <mark> (the name's own text is unchanged)
+  function markQuery(text) {
+    if (!query) return text;
+    const i = text.toLowerCase().indexOf(query);
+    if (i < 0) return text;
+    return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
+  }
 
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
