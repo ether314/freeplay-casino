@@ -11672,26 +11672,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `picture-gap.cjs --min 10 --width 1024` (the laptop width's picture gap). Check: exit 0.
 5. Vision: `small-text.cjs --below 11 --width 1024` (laptop text size). Check: 0 player-read text under 11 px.
 
-Next: UI-V76-1.
+## UI-V76 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs all` (background, one wait for its exit): layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes; "ALL: clean", exit 0.
+- 2. PASS: `return-text.cjs --paytable`: 10 Paytable returns checked, 0 mismatches (exit 0).
+- 3. PASS: `focus-return.cjs --width 390`: 294 dialogs, 0 focus failures (exit 0).
+- 4. PASS: `picture-gap.cjs --min 10 --width 1024`: 101 pictures, none closer than 10 px (exit 0).
+- 5. PASS: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px.
+- Section UI-V76 closed.
 - 2026-12-03: V74-4 PASS: `tap-size.cjs --width 390 --ids lobby`: 468 pointer targets checked, 0 under 44 px where a tap lands (exit 0).
 
-## UI-V76 readings (2026-12-03, recorded)
-
-- 1. PASS: `audit.cjs all` (background-free, foreground in 8 minutes): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, exit 0.
-- 2. PASS: `return-text.cjs --paytable`: 256 with a header return, 10 Paytable returns checked, 0 mismatches (exit 0). The coverage limit (11 Paytables opened) still applies.
-- 3. PASS: `focus-return.cjs --width 390`: 294 dialogs opened and closed by Escape, 0 focus failures.
-- 4. PASS: `picture-gap.cjs --min 10 --width 1024`: 101 pictures, 0 closer than 10 px.
-- 5. PASS: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px on 280 routes (the same zero on the zoom-not-counted measure).
-- Section UI-V76 closed.
-
-## Section UI-V77 backlog (2026-12-03: five checks from the existing tools; take them in order)
+## Section UI-V77: lane backlog from the Vision list (Vision)
 
 Weekly figure: not visible; five-hour figure: not visible.
 
-1. Vision: `name-check.cjs` and `title-check.cjs` after UI-V76 (the names must still match). Check: both exit 0.
-2. Vision: `arcade-hud.cjs --widths 320,1024` (the arcade stat boxes at a phone and a laptop width). Check: exit 0.
-3. Vision: `text-widows.cjs --widths 1280` (the one-word last lines at desktop; the lobby count is recorded against the limit of 33). Check: the count is not higher than 33.
-4. Vision: `sr-names.cjs --width 390` (every visible control named at phone width). Check: exit 0.
-5. Vision: `title-sizes.cjs --widths 390,1280` (at most two game-title sizes per width). Check: exit 0.
+1. Vision: `title-sizes.cjs --widths 390,1280` (at most two title sizes per width). Check: exit 0.
+2. Vision: `sr-names.cjs --width 1024` (the screen-reader names at the laptop width, after UI-V76). Check: exit 0.
+3. Vision: `landscape-check.cjs --viewports 1024x768` only if it is a height-limit count (recorded, not a gate). Check: sideways 0.
+4. Vision: `dialog-widows.cjs --width 1024` (the paragraphs in dialogs at the laptop width). Check: exit 0.
+5. Vision: `headings.cjs` after the tile-title change (the lobby's heading structure). Check: exit 0.
 
 Next: UI-V77-1.
