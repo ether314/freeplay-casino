@@ -21055,3 +21055,10 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: each game's header return line ("102% return") at 390 px, pixel-sampled: each at least 4.5:1 (the lobby-wide check). Check: lowest recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W305-1.
+
+## Section UI-V9dc results (2026-12-03)
+- V9dc-1: `audit --ids lobby --widths 360,768,1024` exit 0. Pass.
+- V9dc-2: `audit keyboard` exit 0 (281 screens). Pass.
+- V9dc-3: `focus-return.cjs --width 768` exit 0 (294 dialogs, 0 focus losses). Pass.
+- V9dc-4: `landscape-check.cjs --viewports 320x568` exit 1 with 255 BELOW rows (the recorded height limit, line 502) and one LOBBY row: the first tile starts at 1548 px on a 568 px viewport. The notes record the lobby first-tile decision for 844x390 and 667x375 (UI-V9ax-1), not for 320x568. It is the same class (games below the fold on a short viewport) and is covered by the compact-hero person-only item in REVIEW.md. Recorded here as a known row, not a new fix.
+- Next: the lane's queue is empty of unblocked code items. The next section depends on the person-only compact-hero decision in REVIEW.md; until then the lane runs the audits above on each change.
