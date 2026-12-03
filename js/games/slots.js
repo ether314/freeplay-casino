@@ -334,7 +334,9 @@ export function mount(root, ctx) {
   // twenty-third queue, item 1 (art lane, 2026-12-03): the Paytable's crown is drawn at 72 device px on a 390 by 844, 2x phone, and its 144 copy
   // measures 38.8 dB there (the bar is 39); the 96 copy measures 46.0 dB. A plain src, with no srcset, keeps the 96 file for this one icon, so
   // the reels' srcset (and its shared copies) is unchanged. Two `sizes` changes to the whole Paytable row leaked into the reels (art lane, Blocked).
-  const payCrown = () => h('img', { src: 'assets/symbols-3d/webp/crown-96.webp', alt: labels.crown || 'Crown', draggable: 'false', 'data-sym': 'crown' });
+  // fifty-sixth queue, item 3 (art lane): the crown takes the Paytable path like the other gem icons (its own `?pt` URLs and sizes). The plain
+  // crown-96 src it had drew 2.67 times at a 1x phone's 36 px (crown-96 50.6 dB there); the 64 copy reads 48.9 dB at 36 px (1.78 times).
+  const payCrown = () => spriteImg('crown', labels.crown || 'Crown', 'crown', true);
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>

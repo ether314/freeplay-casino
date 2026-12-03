@@ -5636,3 +5636,19 @@ Written when the fifty-fifth queue closed. Each item names its check.
 2. The Paytable at 1366 by 768, 1x (the laptop 1x Paytable, now the 96 or 128 copies at 48 px, or the 64 copy by the 48 band): the copy each takes and its PSNR at 48 device px. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
 3. The Paytable crown at 1x phone (payCrown, the plain `crown-96.webp` at 36 px, 2.67 times): decide between the crown's 64 copy through `?pt` (in band at 1.78, the same as the other icons) and the parked row. Check: the PSNR of crown-64 at 36 px and the decision line in these notes.
 4. Item 4 of the fifty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-sixth item 1 (DONE 2026-12-03, shipped b91090af with `--smoke slots,slotsboost,dice,lobby`): the Paytable fix is on main; sprite-ratio exit 0 with the query fix (28 sprites per case, 0 out of band).
+
+Fifty-sixth item 2 (DONE 2026-12-03, `ptslots1366x1b.cjs` at 1366 by 768, 1x): the Paytable takes the 64 copy at 48 device px for seven icons (`?pt`), and crown-96 for the crown (now changed, see item 3). The 64 copies at 48 px read 45.2 to 48.7 dB (measured in the forty-ninth round's 48 px run), so all pass. No change beyond item 3.
+
+Fifty-sixth item 3 (DONE 2026-12-03, decision: the crown takes the Paytable path): crown-96 at 36 px reads 50.6 dB but draws 2.67 times; crown-64 at 36 px reads 48.9 dB at 1.78 times, the same class as the other icons; at 72 px (2x phone) crown-96 reads 46.0 dB (the 96 copy is native on 2x desktop and 1.33 times on 2x phones). The crown now calls `spriteImg(…, true)` (games lane, cross-lane line). Re-run: `--routes slots,slotsboost --cases 390x844@1,390x844@2,1920x1080@2,1366x768@2,1366x768@1`: exit 0; 0 out of band; 16 parked (the phone 1x Paytable icons at 1.78, now the largest parked ratio, bytes only).
+
+Fifty-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-seventh (2026-12-03)
+Written when the fifty-sixth queue closed. Each item names its check.
+
+1. Ship the crown change (fifty-sixth item 3) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The phone 1x Paytable icons (8 parked rows, 1.78 times, bytes only): decide whether the 64 copy is the least bytes that passes at 36 px, or whether a 48 copy is worth adding (no 48 copies exist; a new file would be a new art file). Check: the decision line in these notes with the PSNR of each parked icon at 36 px (the 64 copies read 47.5 to 51.1 dB), and the byte count of the 64 files.
+3. The base Paytable's Vault and HD routes at 1920 by 1080, 2x (vaultrush, gemhd): the copy each icon takes and whether the `sizes` fallback leaks the same way (the Vault icons are flat SVG, so only the HD route's sprites). Check: a line per route with the sprite-ratio exit code, and any new out-of-band row fixed or parked with its reason.
+4. Item 4 of the fifty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
