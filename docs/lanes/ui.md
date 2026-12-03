@@ -13644,3 +13644,5 @@ Next: UI-W102-1.
 Next: UI-W102-1 (Vision item 1).
 - UI-W102 item 5 DONE: `tap-size.cjs --width 320 progress`: 7 pointer targets, 0 under 44 px (exit 0).
 Next: UI-W102-1 (Vision item 1): the lobby's search field at 1280 by 800.
+- UI-W102 item 1 MEASURED (no change): at 1280 by 800 the lobby's filters run 778 to 814 px and the search field 824 to 870 px, so both are below the fold on an 800 px tall desktop; the first tile is at 886 px. The cause is the progress card above them (UI-W37 item 1, UI-W92, UI-W97): not a search-row fault. Recorded.
+Next: UI-W102-2 (Vision item 2): the Daily claim button's height at 320 by 568.
