@@ -23414,3 +23414,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - horses: lose 10.28:1, win 9.45:1. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 3 (phone landscape lobby: first tile at 677 px at 844 by 390).
+
+## UI-W401 results (2026-12-03)
+- 1. Keyboard audit at 390 px after the group roles: clean, 281 screens. Pass.
+- 2. Chip group name on roulette: `role="group"`, `aria-label="Bet chips"`, and the chips keep their amount names (verified in UI-W400). Pass.
+
+## Section UI-W402: five more Vision items, each with its check
+1. Lobby: the search field's `aria-describedby` points at the count line (already set in `js/lobby.js`). Check: probe `input.game-search` `aria-describedby` resolves to `#search-count`.
+2. Game screens: the "Your numbers" dialog is `role="dialog"` with `aria-modal`. Check: probe the dialog's `role` and `aria-modal` on dice.
+3. Lobby: the lobby hero's title is the only H1. Check: count H1 on the lobby.
+4. Game screens: the header's return line has `class="muted small"` text only (no hidden duplicate). Check: count elements matching the return text on dice.
+5. Lobby: the featured link's `aria-label` (if any) matches its visible text. Check: compare `a.featured` aria-label to its text.
+- Next: UI-W402-2 (dialog role and aria-modal on dice).
