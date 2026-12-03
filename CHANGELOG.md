@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush Boost plaque says GEM RUSH BOOST
+
+The boosted machine's plaque read GEM RUSH, the same as the base game, so the word BOOST could only be seen as a colour. The plaque now carries the full name, in lettering set to fit the same plate, on the Boost machine only. Its pictures are lossless, so they stay sharp at 1x, 2x and 3x.
+
 ## Art lane: the Seven Deadly Sins win pictures are sharper
 
 The sins' win pictures (the 288 px copies drawn on a win) are rebuilt from their own SVG, so each is exact at its drawn size. They were lossy and read 40 to 44 dB at that size; they now read 48 to 52 dB against the same picture. The file sizes stay about the same (the page loads the 288 copies, about 2 KB more in total).
