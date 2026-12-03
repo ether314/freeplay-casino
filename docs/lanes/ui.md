@@ -20272,3 +20272,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: run `tools/ui/result-contrast.cjs --ids wheel,dice` as a shared check and record it: the two games' outcome colours pass 4.5:1. Check: exit 0.
 2. Vision: add a roulette and a crash round to the same tool (a setup per game from `tools/ui/result-overlap.cjs` ROUNDS). Check: each game's outcome colours recorded here, at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-W298-2 results (2026-12-03)
+- Item 1 `result-contrast.cjs --ids wheel`: lose 10.11:1, win 9.34:1. Pass. The wheel's dice-style check passes both outcomes.
+- Item 2, crash (₿1 stake, 1.5× auto cash-out): win "Cashed out at 1.50×. You win ₿3.00!" 9.28:1, lose "Crashed at 1.02× before you cashed out." 10.10:1. Both pass. The tool's crash round now sets the 1.5× auto cash-out.
+- Item 2, roulette (one spot, Spin): the result line `.rl-msg` lost with "9 red. No win this time." in cream, 19.03:1, pass. The win colour was not reached in six rounds (each round is about 40 s). Partial: the roulette win line is queued below.
+- Roulette win: the rounds are random, so a bet on a colour or a higher-odds spot should win more often. Next try: a red spot (the first red, not `nth=1`) and eight tries.
+
+## Section UI-W298-3: next queue (each with its check)
+
+1. Vision: the roulette win colour at 390 px, measured with a red-spot bet and up to eight rounds. Check: a ratio recorded here, at least 4.5:1, or the tries recorded as used up.
+2. Vision: run `tools/ui/result-contrast.cjs --ids dice,wheel,crash` as one check at 390 px and record it. Check: exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.

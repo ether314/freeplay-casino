@@ -18,6 +18,8 @@ const { chromium } = require('playwright');
 const GAMES = {
   dice: { setup: [['click', '.game button|₿1'], ['wait', 300]], action: [['click', '.game button|roll'], ['wait', 2500]], msg: '.dice-message' },
   wheel: { setup: [], action: [['click', '.game.wheel-game button|spin'], ['wait', 9000]], msg: '.dice-message' },
+  crash: { setup: [['click', '.game button|₿1'], ['click', '.game button|1.5×'], ['wait', 300]], action: [['click', '.game button|bet'], ['wait', 12000]], msg: '.crash-message' },
+  roulette: { setup: [['click', '.rt-grid .spot >> nth=1'], ['wait', 300]], action: [['click', 'button|spin'], ['wait', 35000]], msg: '.rl-msg' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
