@@ -1034,6 +1034,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
      moves above the wheel, and the result and history follow the wheel as before (display: contents lifts the side column's items). */
   .game.roulette .rl-side { display: contents; }
   .game.roulette .rl-top { gap: 14px; margin-top: 24px; }
+  /* UI-V9dn-1: on a short phone the wheel starts higher, so more of it shows above the bet dock on first view */
+  @media (max-height: 760px) { .game.roulette .rl-top { margin-top: 8px; } }
   .game.roulette .rl-msg { order: -1; text-align: center; }
   /* Gem Stack (ui block 1016 item 1): the 380 px board is 534 px tall, which put the Drop row 96 px below the 844 px fold. The board's
      width now follows the window height (35vh: 295 px on an 844 px phone), and the grid gap drops from 12 to 8 px. */
