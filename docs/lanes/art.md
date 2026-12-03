@@ -9321,7 +9321,16 @@ Queue, three-hundred-and-fifty-fourth (2026-12-03)
 2. The 2x sprite-ratio at the two widths the 256 copies serve most: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1920x1080@2,1280x800@2`. Check: exit 0, parked 0, and the crown and seven rows named with their file and ratio if any is over 1.5.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41 (or since the last check). Check: one line here.
 
-Next: queue 354 item 1.
+1. The Welcome card's overlap with its dotted top border, in CSS px: DONE, by eye from the 3x crops, not measured. A pixel column does not separate the dots from the faded diamond's highlight (both are bright there), so the figure is approximate, about 2 px either way. At 390 by 844, 1x: the faded diamond (REVIEW.md item 268, at the coin's top-left) sits about 3 CSS px over the dotted top line; the coin itself does not reach it. At 320 by 568, 2x: no overlap; the diamond sits about 4 CSS px under the line (the queue 350 item 2 figure stands).
+2. The 2x sprite-ratio at 1920 by 1080 and 1280 by 800: DONE, exit 0, parked 0, out 0; the largest ratio is 1.35 at both widths.
+3. ui reply check: DONE. Since 19b2bd41 the one new non-art line in `docs/lanes/cross-lane.md` is the ui lane's UI-W405-2 (123 game files build a `.chips` row with no `role`; the games lane may add the line to the others). Not an art item.
+
+Queue, three-hundred-and-fifty-fifth (2026-12-03)
+1. The 1x tile diamond, which now draws the 136 px copy: `node tools/playtest/art-shot.cjs 1280 800 1 "img[src*=diamond]" <out.png>` (the selector argument, if the tool scrolls to it; otherwise a scrollY), read the crop by eye. Check: one line saying whether the tile diamond reads sharp at 1x, with the crop's path in scratchpad.
+2. The 2x crown and seven at 390 by 844: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png>`, a crop of the lobby's crown and seven tiles, read by eye (they now take the 256 copies where a tile needs 193 to 256 device px). Check: one line for each symbol, sharp or soft.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41 (or since the last check). Check: one line here.
+
+Next: queue 355 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
