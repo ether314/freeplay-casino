@@ -249,7 +249,8 @@ export function mount(root, ctx) {
   const search = h('input', {
     class: 'game-search',
     type: 'search',
-    placeholder: 'Search games',
+    // UI-W191b-1: the placeholder names the scope (the catalogue size)
+    placeholder: `Search ${games.length} games`,
     'aria-label': 'Search games',
     oninput: (e) => {
       query = e.target.value.trim().toLowerCase();
