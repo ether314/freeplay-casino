@@ -3939,10 +3939,19 @@ Written when the thirtieth queue closed. Each item names its check; the premise 
 ### Queue, thirty-second (2026-12-03)
 Written when the thirty-first queue closed. Each item names its check; the premise is checked before any change. The reads are art: symbols, tiles and icons, at rest, not in a win state.
 
-1. The Gem Rush Boost Paytable's crown (wild) row at 390 by 844, 2x. Check: a 2x capture of the Boost Paytable's first row, read by eye for halo or soft edges.
-2. The base Gem Rush lobby tile at 1280 by 800, 2x, at rest with its POPULAR badge. Check: a 2x capture of the tile at rest, read by eye for the badge and the frame edge.
-3. The Gem Rush 3D reel window at 390 by 844, 2x, before any spin. Check: a 2x capture of `.reels` or the machine window, read by eye for the drum's symbol edges.
-4. The base Gem Rush reel window at 320 by 640, 2x, before any spin. Check: a 2x capture at 320 by 640, read by eye for symbol clipping at the window edges.
-5. The notes: the thirty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q32/q32-boost-crown-row-390.png`, scratchpad): the Boost Paytable's crown (wild) row at 390 by 844, 2x. The icon edges are clean with no halo, and the 26550.79 top prize sits inside its column. Check: a 2x capture of the Boost Paytable's first row, read by eye for halo or soft edges.
+2. DECIDED 2026-12-03, no change (`q32/q32-base-tile-rest-1280.png`, scratchpad): the base Gem Rush tile at 1280 by 800, 2x, at rest. The POPULAR badge sits inside the top-left corner, and the frame and the ruby have clear edges. Check: a 2x capture of the tile at rest, read by eye for the badge and the frame edge.
+3. DECIDED 2026-12-03, no change (`q32/q32-3d-reels-390.png`, scratchpad): the reel window that the selector matches on the 3D route at 390 by 844, 2x, before any spin. Symbols are sharp; the partial symbols at the top and bottom are the curved-drum reading already logged as a limit. Check: a 2x capture of `.reels` or the machine window, read by eye for the drum's symbol edges.
+4. DECIDED 2026-12-03, no change (`q32/q32-base-reels-320.png`, scratchpad): the base reel window at 320 by 640, 2x, before any spin. The Crown (wild) and the other symbols sit cleanly in their columns, cut only at the window edges, as designed. Check: a 2x capture at 320 by 640, read by eye for symbol clipping at the window edges.
+5. DONE 2026-12-03 (this line): the thirty-second queue's notes check; the thirty-third queue is written below.
+
+### Queue, thirty-third (2026-12-03)
+Written when the thirty-second queue closed. Each item names its check; the premise is checked before any change. These are art reads at rest, at the phone width the owner uses most.
+
+1. The Gem Rush Boost tile at 390 by 844, 2x, at rest (no hover) with its BOOSTED badge. Check: a 2x capture of the tile without hover; the badge sits inside the tile's bounding box.
+2. The Gem Rush 3D Paytable's symbol icons (Crown, 7, Diamond) at 1280 by 800, 2x. Check: a 2x capture of the first three rows' icon column, read by eye for halo or soft edges.
+3. The Gem Rush base lobby tile's frame and the ruby at 390 by 844, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the ruby's edge against the frame.
+4. The Gem Rush Boost reel window at 390 by 844, 2x, before any spin. Check: a 2x capture of the Boost machine window, read by eye for symbol edges at the window's top and bottom.
+5. The notes: the thirty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
