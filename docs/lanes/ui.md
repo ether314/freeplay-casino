@@ -20635,6 +20635,9 @@ Each item names its files and its check. Measure first; change CSS only where th
 - V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
 - V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
 - Next: UI-V9cq-3 (COLLECT focus outline).
+- V9cq-3: the focused COLLECT button has a 3 px solid outline at 320. Pass, no code.
+- V9cq-4: the count line had no fade. `css/app.css` now fades `.search-count:not([hidden])` in over 0.2 s (keyframes `search-count-in`). The global reduced-motion rule sets the animation to 0.01 ms, so reduced motion gets no fade. Measured: animation name applied normally and under reduced motion. The duration was checked by the global rule, not by a direct measurement. Pass.
+- Next: UI-V9cq-5 (tap-size exit 0).
 ## UI-W299-2 results (2026-12-03)
 - mines (₿1 stake, start, up to four cells): "A mine! You lose ₿6.00." #ff9ea8 on rgb(11,6,9) 10.25:1, pass. Neutral line "Find safe cells. 3 mines hidden." 19.35:1, pass. A cash-out win line was not reached.
 - horses (back a horse, ₿1, race): "Horse 6 wins. Not this time." 10.24:1 pass; "Horse 1 wins! You win ₿28.56." --green 9.41:1 pass. Both outcomes pass. Took 20 tries (about 16 s each), so the winning horse is a matter of chance.
@@ -20670,4 +20673,9 @@ Each item names its files and its check. Measure first; change CSS only where th
 - V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
 - V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
 - Next: UI-V9cq-3 (COLLECT focus outline).
+>>>>>>> origin/main
+=======
+- V9cq-3: the focused COLLECT button has a 3 px solid outline at 320. Pass, no code.
+- V9cq-4: the count line had no fade. `css/app.css` now fades `.search-count:not([hidden])` in over 0.2 s (keyframes `search-count-in`). The global reduced-motion rule sets the animation to 0.01 ms, so reduced motion gets no fade. Measured: animation name applied normally and under reduced motion. The duration was checked by the global rule, not by a direct measurement. Pass.
+- Next: UI-V9cq-5 (tap-size exit 0).
 >>>>>>> origin/main
