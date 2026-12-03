@@ -11859,3 +11859,10 @@ Next: UI-W4-1.
 - 2026-12-03: UI-V81-3 decision (Keno, Roulette, Wheel at 390 by 844; Roll or Spin bottom 1469, 1795 and 1008 px): the excess is 164 to 951 px, far beyond the size and spacing rules this lane uses, so no code change; each needs an owner-accepted layout (keno's board in a scroll region, the roulette table as a scrolling panel, the wheel's table in a second column). Recorded as known limits. No change made.
 - 2026-12-03: UI-V81-4 decision (Baccarat's road row, 26 px): moving the road row out of the play column alone saves 26 px of a 193 px excess, so it does not close the fold by itself. Recorded; no change.
 - 2026-12-03: UI-V81 is closed for this pass (1, 2, 5 done or recorded; 3 and 4 decided above). The next section waits on the owner's layout choices listed in the notes.
+
+## UI-V82 readings (2026-12-03: read-only checks at 320 px, not yet run at that width)
+
+- 1. PASS: `dialog-widows.cjs --width 320`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 2. PASS: `picture-gap.cjs --min 10 --width 320`: 101 pictures, none closer than 10 px (exit 0).
+- 3. PASS: `title-sizes.cjs --widths 320`: 17 routes with no visible game head (the known set); the size count is in the output (exit 0).
+- Next: UI-V82-4 (`arcade-hud.cjs --widths 320`) and UI-V82-5 (`sr-names.cjs --width 320`), the same read-only pattern.
