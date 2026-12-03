@@ -15202,3 +15202,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Lobby at 1280 px, search open with "rush": viewport read of the results. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W169-1 (Achievements list at 1280 px).
+
+## UI-W169 result (2026-12-03)
+
+- Achievements list at 1280 px (Progress page, scrolled to the list): audit clean; four-column cards, the Locked and Unlocked filters and the counts fit.
+- Sloth at 768 px: audit clean. The step matched "Auto spins" (the name pattern was too loose), so the read is the Auto spins dialog, which fits the width and its Start and Cancel buttons are visible. The spin state itself is not read (carried into W170 with an exact name).
+- Dice Roll at 768 px after one roll: audit clean; the result "Rolled 20. You win ₿4.60!" fits. The achievement toast covers the chip row and the Roll button while it is up (same temporary overlap as UI-W165-1).
+- Keno at 1280 px after ten picks: audit clean; "10 of 10 picked", the lit board, the odds rows and Play fit.
+- Lobby search "rush" at 1280 px: audit clean; the search box is visible, but the results sit below the fold in this capture, so the result cards are not read yet (carried into W170).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W170: next queue, by looking
+
+1. Sloth at 768 px after one spin, with the Spin control matched by the exact name "Spin": viewport read of the spin state. Check: `audit --ids sloth --widths 768` exit 0 plus the viewport read after the spin.
+2. Lobby search "rush" at 1280 px, scrolled to the results: viewport read of the result cards. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read at the results.
+3. Keno at 390 px after ten picks: viewport read of the picked board. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read.
+4. Roulette at 768 px after one red chip: viewport read of the placed chip. Check: `audit --ids roulette --widths 768` exit 0 plus the viewport read.
+5. Vault Rush at 320 px: viewport read of the reels and Spin row. Check: `audit --ids vaultrush --widths 320` exit 0 plus the viewport read.
+
+- Next: UI-W170-1 (Sloth spin state at 768 px).
