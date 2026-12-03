@@ -21043,3 +21043,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 5. UI-V9dc-5: record each result here, and queue the next Vision section from whatever fails.
 - Next: UI-V9dc-1.
 >>>>>>> origin/main
+
+## UI-W304-2 results (2026-12-03)
+- Header controls at 390 px (4 controls: Sound on, the menu control, Freeplay, Your numbers), pixel-sampled: lowest 11.18:1 ("Sound on"), highest 16.59:1. Pass.
+- Section UI-W304 done.
+
+## Section UI-W305: next queue (each with its check)
+
+1. Vision: the lobby's tile titles (not captions) at 390 px, pixel-sampled: each title at least 4.5:1. Check: lowest recorded here.
+2. Vision: each game's header return line ("102% return") at 390 px, pixel-sampled: each at least 4.5:1 (the lobby-wide check). Check: lowest recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W305-1.
