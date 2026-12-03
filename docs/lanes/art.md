@@ -7433,3 +7433,7 @@ Vision (hundred-and-nineteenth, 2026-12-03; from the hundred-and-eighteenth list
 3. A new check, not yet in the sweep set: the lobby at 1280 by 800, 1x, after a full scroll (the desktop 1x, the widest common 1x). Check: RESULT line; any raster copy under 39 dB named.
 4. The Gem Rush HD paytable's 192 copies at 390 by 844, 2x (the 104 device px draw in the HD table, already at 170 KB of icons): read whether the 144 copy would pass there (the bytes are paid only when the Paytable opens). Check: one dB figure per icon at 104 px in the notes; no change unless one is under 39.
 5. The ui reply check, one line per run. Check: one line here.
+
+Vision (hundred-and-nineteenth), results (2026-12-03)
+2. DONE by the sweep: the die-5 128 copy at 109 px reads 40.8 dB against its master (`win-psnr.py`, the same method as the PIL check; the sweep's table is `v118-lobby-320x568x1-full.txt`). Above 39 dB, so no lossless copy is needed.
+3. DONE, PASS, no change: the lobby at 1280 by 800, 1x, after a full scroll: 19 raster copies, every one at or above 39 dB, 56 vector icons skipped (`v119-lobby-1280x800x1-full.txt`, scratchpad). Lowest: the die-5 at 40.8 dB (109 px), the die-4 at 41.2 (107 px). The Gem Rush tile is the 192 copy at 46.3 dB at 154 px.
