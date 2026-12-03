@@ -20,3 +20,6 @@
 .art-gemswap .gw-mini { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; }
 .art-gemswap .gw-mini img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: rgba(255, 255, 255, 0.1); padding: 4px; box-sizing: border-box; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); }
 .art-gemswap .gw-mini img.dim { opacity: 0.35; }
+/* UI-W81: at 320 px the six-column board (16 px gutter) leaves the cells 38 px, under the 44 px tap minimum. Only at this width the board,
+   border and gaps are tighter so the cells reach the minimum; 360 px and wider keep the desktop spacing. */
+@media (max-width: 340px) { .gw-board { padding: 4px; border-width: 2px; } .gw-grid { gap: 2px; } }
