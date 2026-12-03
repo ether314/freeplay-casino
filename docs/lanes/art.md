@@ -6217,3 +6217,10 @@ Written when the ninety-sixth queue closed. The copy sweeps all pass, so these i
 Queue, ninety-seventh, results (2026-12-03)
 2. Reel copies at 1920 by 1080, 1x: DONE, no change. The reels draw the 192 copies at 146 CSS px (146 device px at 1x). `ptpsnr.py 146`: emerald 48.0, amethyst 47.5, ruby 48.7, star 50.6, seven-gem 43.4, diamond 46.9, crown 45.8, bars 50.1, topaz 48.0 dB.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Halo 128 copies on the win at 390 by 844, 2x: DONE from the earlier runs this round, no change. Topaz-halo-128 drew once and emerald-halo-128 twice, each at 114 device px, measured at 44.2 and 43.8 dB. The win cell draws a 128 copy at that width.
+
+Queue, ninety-eighth (2026-12-03)
+Written when the ninety-seventh queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Halo 192 copies at 1366 by 768, 2x: `sinwin2.cjs` with `W=1366 H=768 DPR=2` until a 192 copy is drawn, then `ptpsnr.py` at the drawn px. Check: the file drawn and its PSNR, or the line "no 192 drawn" with the spin count.
+2. Sin win 64 copies at 320 by 568, 2x (a phone's smallest win cell): `sinwin2.cjs` with `W=320 H=568 DPR=2`. Check: the file drawn and its PSNR at the drawn px, or "no win" with the spin count.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
