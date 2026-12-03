@@ -21934,3 +21934,13 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 1. Lobby tile captions (`.tile-blurb`) in hover at 390 px. Check: lowest at least 4.5:1.
 2. Lobby tile captions (`.tile-blurb`) at 320 px at rest, the narrowest phone width. Check: lowest at least 4.5:1.
 - Next: UI-W338-1.
+
+## UI-W338 results (2026-12-03)
+- W338-1 lobby tile captions in hover at 390 px: 280 measured, lowest 12.08:1, highest 12.54:1. Pass.
+- W338-2 lobby tile captions at rest at 320 px: 280 measured, lowest 12.08:1, highest 12.25:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W339: queue (each with its check)
+1. Lobby filter chips (`.filters .filter`) at rest at 320 px. Check: lowest at least 4.5:1.
+2. Lobby tile titles (`.tile-title`) at rest at 320 px. Check: lowest at least 4.5:1.
+- Next: UI-W339-1.
