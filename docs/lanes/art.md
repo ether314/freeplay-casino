@@ -5455,3 +5455,16 @@ Written when the forty-fourth queue closed. Each item names its check.
 1. The reels at 1920 by 1080, 1x, WebGL on (the widest desktop band, the 146 px reel band in the reel's `sizes`): the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
 2. The Vault and HD Paytables at 1920 by 1080, 1x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
 3. Item 3 of the forty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-fifth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 1x, WebGL on): the reels draw 146 device px and take the 192 copies (1.31 times, in band). PSNR at 146 px: amethyst 47.5 dB; bars 50.1; crown 45.8; diamond 46.9; emerald 48.0; ruby 48.7; seven-gem 43.4; topaz 48.0; star 50.6. All pass; the lowest is seven-gem at 43.4 dB. No change.
+
+Forty-fifth item 2 (DONE 2026-12-03, covered, `pt1920.cjs`, the Vault and HD Paytables at 1920 by 1080, 1x, WebGL on): both draw 68 device px and take the 96 copies, the same as the 1280 by 800, 1x and 1024 by 768, 1x runs, whose nine names pass at 68 px (twenty-fourth and twenty-fifth items; forty-second item 2). No change.
+
+Forty-fifth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-sixth (2026-12-03)
+Written when the forty-fifth queue closed. Each item names its check.
+
+1. The lobby tiles at 1920 by 1080, 2x, WebGL on (the 2x widest desktop): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The hero gems at 1920 by 1080, 1x, WebGL off (the 1x flat hero on the widest desktop): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
