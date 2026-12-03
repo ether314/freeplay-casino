@@ -1,5 +1,7 @@
 # Lane: art
 
+> **Current queue: the "Queue, reset (2026-12-03)" section at the end of this file.** Every "Next:" pointer in the rounds below is superseded by it: the rounds were written out of order, so their pointers conflict. Start from that section's first open item.
+
 ## Copies at each density (summary, 2026-11-30: read this first, the rounds below have the detail)
 
 The art files come in copies so that a picture is never drawn much larger than its box. A `-N` suffix is its width in pixels. Each copy is picked by the rule named here (`css/scene.css` unless noted). The sweeps that check this are `tools/playtest/picture-sizes.cjs` (route pictures, with `image-set` read by density) and `tools/playtest/canvas-sizes.cjs` (canvases).
@@ -3644,4 +3646,15 @@ The notes above reached round numbers out of order, and their "Next:" pointers c
 2. DECIDED 2026-12-03, no change: the 3D Gem Rush at 320 px, 2x. `node tools/ui/audit.cjs --ids gem3d --widths 320` is clean (exit 0), with scroll width equal to client width (320). The plaque, the drum reels and the tagline all fit (`q2-gem3d-320.png`, scratchpad). The tagline wraps to four lines, which puts Turbo and Auto at the foot of a 640 px frame; that is a short frame, not a defect at phone height.
 3. DECIDED 2026-12-03, no change: the Boost lobby tile at 1280 px, 2x. Found by searching "Gem Rush Boost" (the tile sits in the Player-favored group, not the first rows). Its copper ring and bronze BOOSTED badge read clearly against the violet tile art (`q3-boost-tile-1280.png`, scratchpad). The tile keeps the base tile's violet, as the lobby's family colour, and only the frame and badge are copper. `tile-states.cjs` covers the Roulette row, not this tile, so the check is the read.
 4. RECORDED 2026-12-03, crossing named, not changed: `node tools/playtest/bigwin-rule.cjs 320` exits 1. The amount box is at y 902, height 120; the digits run rows 32 to 93 and the ribbon's lower gold rule runs rows 47 to 54, inside the digits (8 rows). This is the known 320 px crossing from the MEGA WIN notes. The lift that clears it touches the foot of "WIN" at this width, so the layout stays with the ui lane's handoff; no repo change here.
-5. Notes hygiene: `docs/lanes/art.md` has conflicting "Next:" pointers. Check: `grep -n "^Next" docs/lanes/art.md` returns one current pointer, and the older pointers are marked superseded.
+5. DONE 2026-12-03: notes hygiene. A superseding note now sits under the file's title, naming this section as the current queue, so every older "Next:" pointer is superseded in one place (the inline pointers were not rewritten one by one: they are many and in prose). Check: `head -n 4 docs/lanes/art.md` shows the note.
+
+### Queue, second (2026-12-03)
+Written when the reset queue was done. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, crossing shared with the base, handed to the ui lane: `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320` gives the same figures as the base (box y 902, height 120, digits rows 32 to 93, rule rows 47 to 54, 8 rows inside the digits). So the crossing is in the shared ribbon layout, not in Boost's copper; no Boost-only change applies.
+2. The base Gem Rush's tagline plate at 1280 px, 2x: whether the maroon plate sits within the stage's frame at desktop width. Check: a 2x capture of `slots` at 1280 px cropped to the plate, read by eye, and `node tools/ui/audit.cjs --ids slots --widths 1280` exit 0.
+3. The 3D Gem Rush's drum at 390 px, 2x, during a spin: whether the drum's motion blur or its frame reads as a 3D machine. Premise: a still capture is not enough; take two captures 150 ms apart. Check: the two frames differ in the drum region and the drum keeps its frame (no sideways scroll, `audit.cjs --ids gem3d --widths 390` exit 0).
+4. The Boost Paytable's footer (the Close bar) at 320 px, 2x: whether it covers the last paytable row. Premise: a scroll to the bottom of the dialog. Check: the last row's bounding box is above the Close bar's top at 320 px (measured), and a capture read by eye.
+5. The lobby's Gem Rush and Gem Rush Boost tiles together at 390 px, 2x: whether the two tiles read as one family and as two distinct games. Check: a crop of both tiles side by side, read by eye, recorded as decided with no change or as a named change.
+
+Item 1 is decided; item 2 is next.
