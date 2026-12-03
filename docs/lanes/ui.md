@@ -14192,3 +14192,25 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
 - UI-W130 item 4 DONE: `audit contrast --ids arcade --widths 390`: clean (exit 0).
 - UI-W130 item 5 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
 - UI-W130 is closed with no new fault. Next: UI-W131, a new queue to be written in the next cycle from the lane goal, with at least one item that changes a file.
+
+## Section UI-W131: the phone hero's gem is whole (2026-12-03)
+
+- Found by looking at the lobby at 390 px (a screenshot, not a tool): the hero's 3D gem was cut off along the top edge of the card. The canvas started 2 px above the card (`top: -2%`), so the card's clipping removed the top of the gem.
+- Changed (one rule, `css/scene.css`, the phone band at container width 420 px and under): `.hero-3d` top -2% to 10 px, right -4% to -2%. Height stays 34%, opacity 0.55.
+- Measured after the change: the canvas is 151 to 224 px tall at 390 px (card 139 to 358), inside the dotted frame (inner edge at 151 px); the gem's top is whole. At 320 px the gem is whole and clear of the title.
+- Trade-off recorded: at 390 px the coin touches the top of "the" in "Welcome to the" (at 55% opacity). That is the placement the earlier V4 note already accepted: the coin sits up and to the right of the title's first line. A taller canvas (40%) showed the whole gem but covered "the" more; rejected.
+- Checks: `audit --ids lobby --widths 320,390`: clean (exit 0). `audit contrast --ids lobby --widths 390`: clean (exit 0).
+
+## Section UI-W132: the queue, by looking (2026-12-03)
+
+The measurement sweeps have no open fault. UI-W131 came from looking at a screenshot (the phone hero's gem cut at the top), so the next queue is screenshot review, each item a screen looked at as a player would, a fault fixed in a UI file, and the check that proves it.
+  1. Progress route at 390 px: screenshot, then read the card's spacing and the achievement list's first screen. Check: `audit --ids progress --widths 390` exit 0 plus the screenshot read.
+  2. Arcade at 390 px: screenshot the hub, the first two mini-game cards. Check: `audit --ids arcade --widths 390` exit 0 plus the screenshot read.
+  3. Dice game at 390 px: screenshot the table with a bet placed (the first screen). Check: `audit --ids dice --widths 390` exit 0 plus the screenshot read.
+  4. Gem Swap at 1280 px: screenshot the board. Check: `audit --ids gemswap --widths 1280` exit 0 plus the screenshot read.
+  5. Lobby at 1366 by 768: screenshot the first screen. Check: `audit --ids lobby --widths 1366` exit 0 plus the screenshot read.
+Next: UI-W132-1 (the progress route at 390 px, screenshot).
+- UI-W132 item 1 LOOKED (progress at 390 px, `$S/progress-390.png`): clean. The level, challenge and chest cards are evenly spaced; the disabled claim is clearly dimmed; no fault.
+- UI-W132 item 2 LOOKED (arcade at 390 px): the top stat block stacks about eight short lines with uneven gaps, and "9 mini-games" sits alone above the pick card. The arcade hub is the features lane's file (`js/minigames/`, `css/minigames.css`), so this is passed on in `docs/lanes/cross-lane.md`, not restyled here.
+- UI-W132 item 4 LOOKED (Gem Swap at 1280 px): clean; the board, score and hint read clearly.
+- Next: UI-W132-3 (the dice table at 390 px, screenshot with a bet placed).
