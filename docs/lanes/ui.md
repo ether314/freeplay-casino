@@ -19545,3 +19545,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W286-1.
+
+## UI-W286 results (continued)
+
+- W286-1 Full tap-size sweep at 320 px, all routes: 3441 pointer targets checked, 0 under 44 px. Pass; no code change.
+- W286-2 Roulette history strip against Spin after a spin at 320 px: BLOCKED. Tried: (a) a red spot click, then Spin enabled (the W272 check), (b) the outside Red button, (c) the aria-label red selector, (d) the exact selector of the earlier successful check. In every run Spin stayed disabled after the bet click, so no spin ran and the strip was empty. The earlier check passed, so the cause is in this script's run order, not the page. Parked: the next attempt reads the Spin state after each click to find which bet enables it, and then measures the strip after one spin. Not counted as a pass.
+- Next: UI-W286-3, the standing item, then a new section once W286-2 is measured or re-queued.
