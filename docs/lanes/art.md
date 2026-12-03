@@ -5061,3 +5061,10 @@ Nineteenth items 1 to 4 (2026-12-03):
 - Item 3 (DONE, bytes): the HD table's nine icons total 52,154 bytes at the 144 copies and 170,486 at the 192 copies, +118 KB. It is paid only when the Paytable opens (not on the first screen), and it is the cost of the Vision 3 fix; the 128 copies would pass for five of the nine but do not exist for diamond, seven or bars, so a cheaper mixed band is a games-lane decision for later, recorded here.
 - Item 4 (DONE, `q107/firstscreen1280.cjs`, 1280 by 800, 1x, no scroll): 12 image responses, 110,553 bytes, 10 of them symbol copies.
 - Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
+
+### Vision (twentieth, 2026-12-03; round nineteen is closed, item 5 repeats each run)
+1. The HD Paytable's 192 copies on the first 2x phone (320 by 568, 2x, where the icon is 56 device px and takes the 64 copy): a PSNR for the nine HD names at 56 px on the 64 copy, one line. Check: nine figures in the notes; under 39 dB gets its own item.
+2. The mixed band for the HD Paytable: at 104 device px, the 128 copy for the five names that have it (crown, emerald, topaz, ruby, amethyst) against the 192 copy's bytes, so the games lane has the saving in numbers. Check: the byte totals and the PSNRs in the notes; no change without the games lane.
+3. The desktop Paytable (1280 by 800, 1x, the 68 CSS px icon at dev 68): the HD icon row's copy is the 96 copy; confirm by the copy name from the network log, one line. Check: the copy named in the notes.
+4. The reel symbols' 96 copies at 320 by 568, 1x (the reel's 87 to 96 device px): PSNR of the nine reel names' 96 copies at 95 px, one line on any under 39 dB. Check: the figures in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
