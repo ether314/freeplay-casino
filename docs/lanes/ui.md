@@ -15389,3 +15389,17 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Dice Paytable at 320 px: open the Paytable and read the dialog. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read of the open dialog.
 
 - Next: UI-W175-1 (Wheel at 390 px with the wheel and result in one frame).
+
+## Section UI-W161 result (2026-12-03): all five items clean
+- UI-W161-1 Chip history on Progress at 1280 px: `audit --ids progress --widths 1280` exit 0 (UI-W160-3); screenshot read of the section with an empty ledger: filters, the empty line and Settings fit. A long ledger at phone widths was measured in UI-W122. No change.
+- UI-W161-2 lobby tap sizes at 320 px: `tap-size --width 320 lobby` exit 0; 116 pointer targets, 0 under 44 px.
+- UI-W161-3 dialogs (`dialog-widows`): exit 0; 294 dialogs, 0 one-word last lines.
+- UI-W161-4 keyboard on the lobby at 320 px: `audit keyboard --ids lobby --widths 320` exit 0.
+- UI-W161-5 Lucky Five Boost at 390 px: audit exit 0; screenshot read: title on one line, reels, chips, Spin and rules text fit. No change.
+## Section UI-W162: next queue, by looking (2026-12-03)
+1. Lobby "Free play" filter at 320 px with the search: `audit --ids lobby --widths 320` exit 0 after typing "gem" and a screenshot read.
+2. Mines at 1280 px: `audit --ids mines --widths 1280` exit 0 plus a screenshot read.
+3. Achievements filter "Locked only" at 390 px: tick it and screenshot the list; `audit --ids progress --widths 390` exit 0.
+4. Dice at 390 px after the dice-stat change (css/dice.css, games lane's cross-lane change UI-W147-1): `audit --ids dice --widths 390` exit 0 plus a read of the stat row.
+5. Standing after any lobby change: `tile-art --widths 1024` exit 0.
+- Next: UI-W162-1 (lobby "gem" search at 320 px).
