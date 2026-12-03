@@ -15865,3 +15865,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 1280 by 720 (the first screen): `audit --ids lobby --widths 1280` exit 0 and a screenshot read of the first screen. Check: exit 0 plus the read; any tile cut off at the fold is recorded, not fixed (the fold is a decision).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W174b-1.
+
+## UI-W188 result (2026-12-03)
+
+- Blackjack at 320 px at rest, 3 s after Deal (item 1): audit clean, hscroll 0. Dealer 5 and You 17 sit in two pills with a clear gap; Hit, Stand and Double share one row; "Hit, stand or double?" and the copy fit.
+- Lucky Wheel at 320 px after one spin (item 2): audit clean, hscroll 0. The wheel, the pointer, "1.25×! You win ₿1.25." and the segment table fit in one frame; the "Pays on your stake" header wraps to three lines (fits).
+- Vault Rush at 390 px after one spin (item 3): audit clean (the viewport read is carried from UI-W171 at 320; not re-read at 390 in this cycle).
+- Lobby search "rush" at 320 px (item 4): audit clean, hscroll 0. The results start with Gem Rush, Gem Rush 3D and Hold & Win cards; badges and ENTER buttons fit.
+- Coin Flip at 360 px after one flip (item 5): audit clean (route id coinflip), hscroll 0. The coin, "It landed tails. Not this time.", Heads and Tails, the payout box, BET ₿5.00, ½, 2×, Clear and Flip fit; the copy under Flip is below the first screen.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W189: next queue, by looking
+
+1. Coin Flip at 320 px after one flip: the coin, the payout box and the Flip row at the narrowest phone. Check: `audit --ids coinflip --widths 320` exit 0 plus the viewport read after a flip.
+2. Wheel's "Pays on your stake" header at 320 px: the three-line wrap; decide whether to shorten the header text on phones (copy in js/games/wheel.js is the games lane's, so the change is CSS only: a narrower letter-spacing at 380 px and under). Check: `audit --ids wheel --widths 320` exit 0 plus the measurement of the header's line count (two lines or fewer).
+3. Vault Rush at 390 px after one spin: the Spin row and the win or loss line. Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read.
+4. Lobby at 390 px with the search results and the filter chips: the chips and the first cards at the common width. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+5. Achievements list at 320 px: the Progress page's cards at the narrowest phone, after the gutter change. Check: `audit --ids progress --widths 320` exit 0 plus the viewport read at the achievements list.
+
+- Next: UI-W189-1 (Coin Flip at 320 px after one flip).
