@@ -18861,3 +18861,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9r-5: full layout audit `node tools/ui/audit.cjs --report` → "AUDIT: clean (280 game screens and the lobby)", exit 0. Pass.
 - Next: write the UI-V9s queue (the UI-V9r queue is done).
 
+## Section UI-V9s: next queue (2026-12-03: the search is now well covered, so these move to the wider lobby)
+1. UI-V9s-1 (Vision): the lobby's "Your numbers" dialog at 320 px has no sideways scroll inside the dialog. Check: open it at 320, the dialog's scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
+2. UI-V9s-2 (Vision): the "Daily tokens collected" card's button is ≥ 44 px tall at 390. Check: the claim button height at 390. Files: css/app.css only if it fails.
+3. UI-V9s-3 (Vision): the "Your progress" card's text does not widow at 1024 (text-widows at 1024 is clean; re-measure after the search changes). Check: `node tools/ui/text-widows.cjs --widths 1024` one-word last lines 0. Files: none unless it fails.
+4. UI-V9s-4 (Vision): the lobby hero title is not clipped at 768. Check: the hero's h1 scrollWidth ≤ clientWidth at 768. Files: css/app.css only if it fails.
+5. UI-V9s-5 (Vision): the header "Sound on" button shows a focus ring when focused by Tab at 390. Check: its outline is solid and ≥ 2 px. Files: css/app.css only if it fails.
+- Next: UI-V9s-1.
+
