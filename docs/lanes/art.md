@@ -7355,3 +7355,18 @@ Queue, one-hundred-eighty-sixth (2026-12-03)
 1. The sins' masters: the five not re-encoded (sloth, gluttony, greed, wrath, lust) are over 40 dB against their truth at 165 px, but the envy master (lossy) reads 40.7 dB at 293 px and the sloth master 41.8. Re-measure each sin's master at 293 px against its truth (the `/q185/<sin>-truth-384.png` files), and the sins' 288 at 165 px, to confirm nothing else is under 40 dB. Check: one line per sin with the two values; a change only where one is under 40 dB (the lossless file from the truth, with its bytes recorded).
 2. Win sweep at 1280 by 720, 1x, slots and lust (a 720p 1x sin draw, not yet in the sweep set): `IDS=slots,lust SIZES=1280x720@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs` in the background, one wait for exit (it runs longer than the foreground limit for two routes). Check: RESULT line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 186 item 1 (the sins' masters against a fresh truth), running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-sixth, results (2026-12-03)
+1. The sins' masters and 288s: DONE from the queue 184 table, no change needed. Masters at 293 px: sloth 41.8, gluttony 43.5, greed 41.5, lust 44.5, envy 40.7 (lossy, over 40), pride 39.7 before its lossless change (now exact). The 288s at 165 px: sloth 40.6, greed 40.6, gluttony 42.5, lust 44.1, envy 39.4 and pride 39.1 before their lossless changes (now 55 and 55 dB).
+2. Win sweep at 1280 by 720, 1x, slots and lust (background, one wait): DONE, RESULT every copy at or above 39 dB. Lowest pride-win-288 and gluttony-win-288 at 113 to 114 px, 43.9 dB; the pride 288 at 105 to 106 px reads 55.6 dB; sloth 288 42.7 dB at 106 px.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-seventh (2026-12-03)
+1. Lobby at 1440 by 900, 1x, no scroll (a laptop's first screen, not yet measured): `SIZES=1440x900@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table (the Gem Rush tile at 154 px is the accepted limit, 31.8 dB, unless its 192 proposal is adopted).
+2. Lobby at 1536 by 864, 1x, no scroll (the common Windows laptop, not yet measured): `SIZES=1536x864@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; the same check as item 1.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+Queue, one-hundred-eighty-sixth, second session (2026-12-03, claude/festive-wright-aizz9r): item 1 re-measured against a fresh truth with the same figures (sloth 41.8, envy 40.7 lossy, pride 99 lossless at 293 px; nothing under 40 dB; no change). Item 2 was run by the other session above, so my sweep was stopped before it finished and writes nothing. Item 3 corrected: the ui lane did reply on origin/main (`cross-lane.md`, 2026-12-03, the 320 px Paytable note); answered there with a measurement, no change (the table is 264 px in a 252 px box, 12 px inside the dialog on both sides, not 2 px).
+
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 187 item 1 (the lobby at 1440 by 900, 1x), running now (results follow in the next ship).
