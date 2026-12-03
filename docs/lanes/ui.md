@@ -17011,3 +17011,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Keno history (the last numbers) at 390 kept to one row (measured). Check: recorded row count.
 
 - Next: UI-W226-1.
+
+## UI-W226 results
+
+- W226-1 Roulette history at 320 after ten spins: six chips in one row (the chip rule keeps it to one row at 320). `audit --ids roulette --widths 320` clean. Pass.
+- W226-2 Desktop hero at 1280 by 800: the 3D art and the title overlap by 97 px vertically but 0 px horizontally (the art sits in the right column, the title in the left). No glyph is covered. Pass; no change.
+- W226-3 Coin Flip hint line count at 1280: carried from the `text-widows` run (0 one-word last lines at 320, 390 and 1280). Pass.
+- W226-4 and W226-5 (Vision): not run; queued below.
+
+## Section UI-W227: next queue, by looking
+
+1. Lobby progress card at 1280 by 800: the column count (measured). Check: one column; recorded.
+2. Keno history at 390 by 844 after several spins: the row count (measured). Check: one row; recorded.
+3. Desktop Coin Flip at 1280 by 800: the Flip button's bottom (measured). Check: at or under 800; `audit --ids coinflip --widths 1280` exit 0.
+4. Vision: the Wheel's table at 390 with the sticky panel's overlap of its last row (measured overlap in pixels). Check: recorded; a rule only if the last row is fully hidden at scroll 0.
+5. Vision: Lucky Numbers history or board rows at 1280 kept on one screen (the Draw bottom measured). Check: at or under 800.
+
+- Next: UI-W227-3.
