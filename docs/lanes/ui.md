@@ -13738,3 +13738,5 @@ Next: UI-W106-1 (the tile PLAY contrast at 390).
 - 3. CHECK: `audit --ids gem3d,gemhd,vaultboost,slots,slotsboost --widths 320,390`: clean (exit 0).
 - Cross-lane: a games-lane file (`js/games/gem3d.js`); the games lane is told in `docs/lanes/cross-lane.md`.
 - Section closed. The parked note above is superseded.
+
+- UI-W106 item 1 DONE: `audit contrast --ids lobby --widths 390`: clean, 1 screen at 390 px (exit 0). The PLAY labels pass. Next: UI-W106-2 (the hero gem spacing).
