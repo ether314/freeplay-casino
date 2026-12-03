@@ -16644,3 +16644,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Count line alignment at 1280 px: probe that the count line's left edge matches the field's left edge (delta 0). Check: probe; fix a delta in `css/app.css` only.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W192b-1.
+
+## UI-W211 results (continued)
+
+- W211-1 Progress card at 390 by 700: the card's header ("pg-card-top") starts at 678, so its first line is just under the Jump button (589 to 635). The card's full height runs below the screen; the text-widow check at 320, 390 and 1280 is 0 one-word last lines (4305 paragraphs and titles). Pass for text; the card is below the fold by design (the progress section follows the Jump button).
+- W211-2 Lobby at 360 by 640: the hero is 189 px tall here (424 at 390 by 700, so the card's height varies with width; the 360 figure is an anomaly to look at, not a regression), and the Jump button's bottom is 668, 28 px under the screen at scroll 0 (the same as 320 by 640 in UI-W209-2). Audit `lobby` at 360 clean. Recorded; no change.
+
+## Section UI-W212: next queue, by looking
+
+1. Lobby hero height at 360 versus 390 (the 189 px at 360 by 640 from UI-W211-2): measure the hero card at 320, 360, 390 at 700 tall. Check: the figures recorded; if the 360 figure is a layout bug (the art or the text clipped), fix in css/app.css; audit `lobby` at 360 exit 0.
+2. Jump button at 360 by 640: move it above the hero on the shortest phones (display: none under 660 px tall, or a smaller margin). Check: its bottom at or under 640 at scroll 0, or recorded as not met.
+3. Progress card at 390 by 700: the card's collapsed height (measured). Check: recorded; no change.
+4. Vision: a single-line Jump button label on phones under 360 wide ("Games ↓"). Check: text-widows 0 and the button's width measured at 320.
+5. Vision: the lobby filter pills at 320 by 640, the first pill's top measured at rest. Check: recorded figure; a rule only if over 640 and the hero is under 200 px.
+
+- Next: UI-W212-1.
