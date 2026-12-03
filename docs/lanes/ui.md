@@ -15812,3 +15812,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Lobby hero at 360 px: the gem's clearance after the 4 px rise. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
 
 - Next: UI-W186-1 (Arcade page at 360 px, the 16 px gutter).
+
+## UI-W186 result (2026-12-03)
+
+- Arcade page at 360 px (item 1): read. The page sits on the 16 px gutter (text starts at 16 px, UI-W185-2). The title, the lead, "Try next", the achievements line, the Only games I have not played yet checkbox, the Today's pick card and its Play button, and the picks and level lines all fit; no sideways scroll. The audit has no id for the arcade, so this is a viewport read only.
+- Keno at 360 px after ten picks (item 2): read. "10 of 10 picked", Quick pick and Clear, and the board (the first rows and the picked numbers) fit. Audit clean earlier in this cycle; hscroll 0.
+- Roulette at 360 px after one red chip (item 3): partly read. The wheel, "Place your chips, then spin." and the top of the table fit. The bet row sits below the capture (not read in this cycle; carried into W187).
+- Dice at 360 px after a roll (item 4): read. "Rolled 20. You win ₿4.60!", the stat boxes, the chips, BET and the Roll button all sit on the first screen (Roll's bottom is inside the screen since UI-W183-1).
+- Lobby hero at 360 px (item 5): read. "Welcome to the House" wraps to two lines, the coin sits above "the" with clear space, and the gem's top tip is cut by the card's top edge by about 4 px (the 4 px rise from UI-W185-1). Recorded as a known trade-off: a 10 px rise cleared the tip but cut the diamond more; queued as W187-2 to measure and decide.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W187: next queue, by looking
+
+1. Roulette at 360 px after one red chip: scroll to the bet row and read the red bet and the Spin row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read at the bottom of the page.
+2. Lobby hero's gem tip at 320, 360 and 414 px: measure the cut against the card's top edge; decide whether the 4 px rise stays, or the gem is scaled down a few px instead. Check: `audit --ids lobby --widths 320,360,414` exit 0 plus the viewport read at scrollY 0 at each width.
+3. Blackjack at 360 px after a deal: the three action buttons and the bet row. Check: `audit --ids blackjack --widths 360` exit 0 plus the viewport read after a deal.
+4. Arcade page at 390 px: the same page at a wider phone, to confirm the gutter change did not move the cards' right edge. Check: `audit --ids progress --widths 390` exit 0 plus the measurement of both gutters (16 px each).
+5. Mines at 414 px after one reveal: the bet line on one row and the Cash out button on the first screen. Check: `audit --ids mines --widths 414` exit 0 plus the viewport read after one reveal.
+
+- Next: UI-W187-1 (Roulette at 360 px, the bet row after one red chip).
