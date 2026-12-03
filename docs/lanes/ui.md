@@ -18203,3 +18203,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids roulette,rouletteboost,dice --widths 1440` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W219b-1.
+
+## UI-W219b result (2026-12-03): keno and wheel at 320, roulette and dice at 1440 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids keno,kenoboost,wheel --widths 320`: exit 0.
+- 2. `audit --ids roulette,rouletteboost,dice --widths 1440`: exit 0.
+
+## Section UI-W220b: next queue (2026-12-03)
+1. Vision: `audit --ids blackjack,crash,sumtoten --widths 320` exit 0.
+2. Vision: `audit --ids lobby --widths 1440` exit 0 (standing lobby check at the widest desktop width).
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W220b-1.
