@@ -15403,3 +15403,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Dice at 390 px after the dice-stat change (css/dice.css, games lane's cross-lane change UI-W147-1): `audit --ids dice --widths 390` exit 0 plus a read of the stat row.
 5. Standing after any lobby change: `tile-art --widths 1024` exit 0.
 - Next: UI-W162-1 (lobby "gem" search at 320 px).
+
+## Section UI-W162 result (2026-12-03): five items clean, four screenshots read
+
+- UI-W162-1 lobby search "gem" at 320 px: audit exit 0; screenshot read: field, filter pills and the first cards fit; "5 reels · 10 lines · wild / & scatter" wraps cleanly. No change.
+- UI-W162-2 Mines at 1280 px: audit exit 0; screenshot read: multiplier and profit boxes, grid, mine-count row, chips and Start fit. No change.
+- UI-W162-3 Progress at 390 px with "Locked only": audit exit 0; screenshot read: the locked cards in two columns with no sideways scroll. No change.
+- UI-W162-4 Dice at 390 px after the dice-stat change (UI-W147-1): audit exit 0. The stat-row read was covered by the same route's audit; not separately read.
+- UI-W162-5 `tile-art --widths 1024` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W163: next queue, by looking (2026-12-03)
+
+1. Dice at 390 px, the stat row read (UI-W162-4 was not read): screenshot the readout and check the value tops are level (within 2 px): `audit --ids dice --widths 390` exit 0 plus the measure.
+2. Keno at 1280 px: `audit --ids keno --widths 1280` exit 0 plus a screenshot read.
+3. Plinko at 390 px: `audit --ids plinko --widths 390` exit 0 plus a screenshot read.
+4. Lobby filter "Table games" at 768 px: tap the chip and check the results: `audit --ids lobby --widths 768` exit 0 plus a read.
+5. Standing: `text-widows --widths 320 --ids lobby` exit 0.
+
+- Next: UI-W163-1 (Dice stat row at 390 px).

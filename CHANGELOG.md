@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel no longer scrolls sideways during a spin
+
+At 390 px the spinning wheel reached 34 px past the screen edge for the length of a spin, so the page could be pulled sideways. The wheel's stage now clips the spin layer, and the page stays the width of the screen.
+
 ## UI lane: the achievement toast sits under the top bar on phones
 
 On a phone the "Achievement unlocked" toast now shows under the top bar instead of over the bottom bet row, so it no longer covers the Roll or Spin button for its two seconds. Measured at 390 px: it covered 100% of the Roll button and now covers none.
