@@ -15764,3 +15764,19 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Dice at 360 px after a roll: the result line and the Roll row on the first screen with the tighter layout. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
 
 - Next: UI-W185-1 (lobby hero gem clearance at 414 px).
+
+## UI-W170b result (2026-12-03): four checks clean, no change
+- Note: this session's numbering clashed with the UI-W170 and UI-W171 entries above (written on another ui branch). Both are kept; this section and the next use new IDs, UI-W170b and UI-W172.
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `text-widows --widths 1024 --ids lobby`: exit 0.
+- 2. `audit --ids lobby --widths 1024`: exit 0.
+- 3. `small-text --below 11 --width 390 --ids lobby`: 0 under 11 px. Nothing to fix.
+- 4. `audit --ids lobby --widths 320`: exit 0.
+
+## Section UI-W172: next queue, by looking (2026-12-03)
+1. Game screens at 1024 px: `audit --ids dice,slots,roulette --widths 1024` exit 0.
+2. Game screens at 1024 px: `text-widows --widths 1024 --ids dice,slots,roulette` exit 0.
+3. Game screens at 1024 px: `tap-size` on the same three routes; record the count under 44 px, each with its reason or fixed.
+4. Lobby at 768 px: `audit --ids lobby --widths 768` exit 0.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W172-1.
