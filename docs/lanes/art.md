@@ -6335,6 +6335,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
 | `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
 | `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
+| `diamond-144.webp` (lobby tile) | 127 px (1280 by 800, 1x, after a scroll) | 40.5 | 2026-12-03 | keep; the lobby 144 copies at 1x read 40.5 to 45.8 dB |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
@@ -6570,4 +6571,15 @@ Queue, one-hundred-twenty-second (2026-12-03)
 Written when the one-hundred-twenty-first queue closed. Nothing is parked.
 1. Confirm the other six sin Paytables are SVG: `IDS=pride,greed,wrath,envy,gluttony,sloth SIZES=390x844@2 node tools/playtest/paytable-sweep.cjs`, output to a file. Check: the RESULT line per route (expected: no raster icons), or a raster icon named and measured.
 2. Lobby at 1280 by 800, 1x, after a scroll (the 1x desktop): `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image; any under 41 dB goes on the watch list.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-second, results (2026-12-03)
+1. Sins' Paytables (pride, greed, wrath, envy, gluttony, sloth at 390 by 844, 2x): DONE. 48 vector icons in all (eight per route), no raster icon. RESULT: no raster icons on these routes. The sins' Paytables are SVG, confirmed for all seven routes.
+2. Lobby at 1280 by 800, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster icons, 56 vector skipped). Lowest diamond-144 at 127 px, 40.5 dB (added to the watch table).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-third (2026-12-03)
+Written when the one-hundred-twenty-second queue closed. Nothing is parked.
+1. Lobby at 390 by 844, 1x, after a scroll: `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line, the lowest image, and any under 41 dB on the watch table.
+2. Lobby at 1366 by 768, 2x, after a scroll: `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
