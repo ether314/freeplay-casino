@@ -7703,3 +7703,13 @@ Queue, two-hundred-and-seventeenth (2026-12-03)
 1. Lobby at 1280 by 1024, 1x is done (queue 203 family); replaced by the Paytable at 390 by 844, 1x (the phone's Paytable at 1x, not yet run): `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 390 by 844, 2x, direct check of the seven 288s at 126 to 130 px (the 2x phone's band; the 1x sweep at 390 drew 61 to 63 px only): `python3 -I tools/playtest/win-psnr.py 128 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventeenth, results (2026-12-03)
+1. Paytable at 390 by 844, 1x: DONE, nothing to measure. RESULT: no raster icons on these routes (1 vector icon, skipped), the same as the phone lobby (queue 196 item 1).
+2. The seven sins' 288s at 128 px (direct, the 2x phone's band): DONE, all at or above 39 dB. Lowest sloth 42.0 dB; greed 42.2.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eighteenth (2026-12-03)
+1. Sins at 320 by 568, 2x, direct check of the seven 288s at 100 px (the narrow 2x phone's band; the sweep has not drawn the sins at this width): `python3 -I tools/playtest/win-psnr.py 100 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Paytable at 320 by 568, 2x: `SIZES=320x568@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
