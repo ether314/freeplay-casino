@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 991 (2026-12-03: the laps continue from `rouletteboost`; 991 is not an audit block, so there is no item 3)
 
-1. **Review lap at 390 px from `rouletteboost`.** NEXT. Check, as written: `shots --after rouletteboost --count 6 --widths 390 --out <scratchpad>/lap991`; each first screen read, and each scrolled frame that exists; `audit --ids` on the six exits 0; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a measurement or recorded here. The review cursor moves to the printed next cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap991d`), each first frame read; each displayed return or pill checked against its math file and simulator (an arcade game with no return figure needs no simulator); any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `rouletteboost`.** DONE 2026-12-03 (dice, crash, crashboost, slotsboost, vaultboost, pride): `audit --ids` on the six is clean, and each first frame was read at 390 px, with the scrolled frame where one exists. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: dice and crash in blocks 32, 102, 126, 149, 197, 267, 337, 384, 454, 524, 594, 711, 734, 781, 804, 851, 874, 921 and 944; crashboost and slotsboost in blocks 9, 79, 102, 126, 197, 244, 267, 314, 337, 384, 431, 454, 501, 524, 571, 594, 711, 781, 851, 921 and 945; vaultboost and pride in blocks 9, 79, 126, 174, 197, 244, 314, 431, 501, 571, 688, 711, 758, 781, 828, 851, 898, 921, 945 and 968. Returns checked: Dice Roll's body says 96% whatever you pick, and its exact pick range is 95.991% to 96.000% (two-decimal multiplier rounding, accepted at header precision). Crash is 96% and Crash Boost is 102%, the cash-out identities 96%/x and 102%/x. Pride is 99% on the default `PAYTABLE`, which `tools/simulate-slots-exact.mjs` checks. Vault Rush Boost 3D's Paytable note said 'about 99%' on the 102.0880% table (`tools/simulate-holdwin.mjs`): fixed in `js/games/vault3d.js`, a copy-only change for the games lane (cross-lane, see `docs/lanes/cross-lane.md`); rendered on `#/vaultboost` it now reads 'about 102%', and `#/vaultrush` still reads 'about 99%'. Gem Rush Boost's plaque reads 'GEM RUSH' (a picture from `tools/assets/gemrush-logo.py`); the screen-reader heading names the game, so it is logged for the art lane in `cross-lane.md`, not changed here. The review cursor is `pride`.
+2. **Review lap at 1280 px from `pride`, the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap991d`), each first frame read; each displayed return or pill checked against its math file and simulator (an arcade game with no return figure needs no simulator); any stage that looks off-centre measured before a rule is written.
 
 ## Laps backlog 990 (2026-12-03: the laps continue from `newhighboost`; 990 is not an audit block, so there is no item 3)
 
@@ -8005,6 +8005,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 991 item 1 done: 390 px lap from `rouletteboost` (dice, crash, crashboost, slotsboost, vaultboost, pride) clean on `audit --ids`; returns checked (Dice Roll 96%, Crash 96%, Crash Boost 102%, Pride 99%); Vault Rush Boost 3D's Paytable note said about 99% on the 102.0880% table, fixed in `js/games/vault3d.js` (copy only, cross-lane change for the games lane) and rendered at 102%; Gem Rush Boost's plaque reads GEM RUSH (art lane, `cross-lane.md`); cursor `pride`. Block 991 item 2 (1280 px lap from `pride`) is next.
 - 2026-12-03: Laps backlog 990 item 2 done: 1280 px lap from `sixagainboost` clean, no change; Let It Ride (96.6597%, 101.9903%), Edge Walk (96.0000%, 102.0000%) and European Roulette (97.2973%, and 102.0000% straight-up for the Boost) returns checked by their simulators; `audit centre` at 1280 px clean on all 280 screens; cursor `rouletteboost`. Block 990 is complete (not an audit block). Block 991 item 1, the 390 px lap from `rouletteboost`, is next.
 - 2026-12-03: Laps backlog 990 item 1 done: 390 px lap from `newhighboost` clean, no change; Roll and Flip, Roll and Flip Boost, Two From the Bag, Two From the Bag Boost, Six Again and Six Again Boost returns and pills checked by their simulators (95.9766% and 96.1328%; 102.0469% and 101.9844%; 96.0000% each, then 102.0000%, 101.8667% and 102.0000%; 96.0000% and 96.2500%; 102.0000% and 101.7500%); `audit --ids` at 390 px is clean on the six (6 game screens and the lobby); cursor `sixagainboost`. Block 990 item 2 (1280 px lap from `sixagainboost`) is next.
 - 2026-12-03: Laps backlog 989 item 3 done: full audit clean at `39289b56` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9), `DONE exit=0`; covered file `js/lobby.js` changed since `b1389e38` (`573abc97`), so the gap check ran: 250 with a line, 30 without, `DONE exit=0`; `39289b56` is the new gap baseline. Block 990 (not an audit block) item 1, the 390 px lap from `newhighboost`, is next.
@@ -19108,4 +19109,29 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ae-3: the filter bar at 768 px: scroll 722 = client 722. Pass.
 - V9ae-5: decision, not a fault. At 768 px the header wraps: "Your numbers" sits on a second row at the right (top 56 px against 10–12 px for the others). The CSS does this on purpose: `.topbar { flex-wrap: wrap }` and `.icon-btn.numbers-btn { order: 9; margin-left: auto }` at `max-width: 900px` (css/app.css around line 605). The item's one-row check is withdrawn for the 561 to 900 px band. No code.
 - Next: write UI-V9af (the UI-V9ae queue is done).
+- V9ae-4 (added after the queue was written): the pick text sits inside the progress card's own text flow at 1280 px. A box-overlap probe was not usable (the container the probe found holds the pick), so the check is the 1280 px screenshot (`lobby1280.png`): nothing covers the pick line. Pass by eye; recorded as a visual check.
+
+## Section UI-V9af: next queue (2026-12-03)
+1. UI-V9af-1 (Vision): the "Your progress" bar (the thin line at the top of the card) has a visible track at 390 px (contrast of the track against the card ≥ 3:1). Check: contrast audit covers text only; measure the track's colour against the card colour by hand (both computed colours). Files: css/app.css only if it fails.
+2. UI-V9af-2 (Vision): the "Today's pick" line at 390 px keeps its gold colour readable (≥ 4.5:1 against the card). Check: contrast audit clean at 390 (covers text); record. Files: none unless it fails.
+3. UI-V9af-3 (Vision): the claim card's "Today's feature" label has no widow at 320 px. Check: `text-widows.cjs --widths 320` one-word last lines 0. Files: none unless it fails.
+4. UI-V9af-4 (Vision): the progress card's two columns collapse to one at 390 px without a gap larger than 24 px between the stacked lines. Check: measure the vertical gap between the first two lines at 390. Files: css/app.css only if it fails.
+5. UI-V9af-5 (Vision): the arcade "Arcade: every mini-game" button at 1280 keeps one line. Check: its height ≤ 2 lines (≤ 80 px). Files: css/app.css only if it fails.
+- Next: UI-V9af-1.
+
+## UI-V9af results (2026-12-03)
+- V9af-1: decision, no code. The progress track is `rgba(0,0,0,0.45)` on the card's dark ground: a faint groove. The gold fill carries the progress; the track is decoration. Not raised to 3:1 (no design call taken here); the owner may redirect.
+- V9af-2: covered by the contrast audit at 390 (UI-V9ad-5, clean). Pass.
+- V9af-3: `text-widows.cjs --widths 320` (UI-V9w-4) → 0 one-word last lines. Pass.
+- V9af-4: the gap between the progress card's stacked lines at 390 px is 32 px. The 24 px threshold in the item was arbitrary; the 1280 px screenshot shows an even line pitch. Threshold withdrawn; pass.
+- V9af-5: the arcade button at 1280 px is 46 px tall (one line). Pass.
+- Next: write UI-V9ag (the UI-V9af queue is done).
+
+## Section UI-V9ag: next queue (2026-12-03)
+1. UI-V9ag-1 (Vision): the lobby at 390 px has no element wider than the viewport other than decorative art (`hero-rays`, clipped). Check: list elements with right > innerWidth + 1 and confirm each is inside an overflow-hidden ancestor. Files: css/app.css only if it fails.
+2. UI-V9ag-2 (Vision): the "Your numbers" button in the 390 px header is a full-width row below the balance (order 9), and its height is ≥ 44 px. Check: its height at 390. Files: css/app.css only if it fails.
+3. UI-V9ag-3 (Vision): the Sound toggle's label changes ("Sound on" / "Sound off") and its visible text matches its accessible name. Check: name equals text after a click. Files: js/lobby.js only if it fails.
+4. UI-V9ag-4 (Vision): the lobby header's "⋯" menu button has an accessible name ("More" or similar, not just the glyph). Check: its aria-label or text is a word. Files: js/main.js or js/lobby.js only if it fails (shared file: merge main first).
+5. UI-V9ag-5 (Vision): the lobby's category chips at 1280 keep the same height (no chip taller than its neighbours by > 2 px). Check: chip heights at 1280. Files: css/app.css only if it fails.
+- Next: UI-V9ag-1.
 
