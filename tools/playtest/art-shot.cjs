@@ -1,5 +1,5 @@
 // Screenshot one screen at a size and density, as a person would see it (art lane). Prints the page errors.
-// Usage: node tools/playtest/art-shot.cjs <width> <height> <dpr> <route or ""> <out.png>
+// Usage: node tools/playtest/art-shot.cjs <width> <height> <dpr> <route or ""> <out.png> [scrollY in CSS px]
 //   route "" is the lobby; a route id such as "slots" or "lust" opens that screen. Serves the repo itself, on a free port.
 // Measurement only: it writes the one PNG named, and nothing in the repo.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -11,7 +11,7 @@ const srv = http.createServer((q, s) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); s.end(d); });
 });
-const [W, H, DPR, ROUTE, OUT] = process.argv.slice(2);
+const [W, H, DPR, ROUTE, OUT, SCROLL] = process.argv.slice(2);
 if (!OUT) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 4).join('\n')); process.exit(2); }
 srv.listen(0, '127.0.0.1', async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
@@ -20,6 +20,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const errs = []; pg.on('pageerror', e => errs.push(String(e)));
   await pg.goto(`http://127.0.0.1:${srv.address().port}/#/${ROUTE}`, { waitUntil: 'load' });
   await pg.waitForTimeout(3500);
+  if (SCROLL) { await pg.evaluate(y => window.scrollTo(0, y), +SCROLL); await pg.waitForTimeout(800); }
   await pg.screenshot({ path: OUT });
   console.log('page errors:', errs.length ? errs.join(' | ') : 'none');
   await b.close(); srv.close();
