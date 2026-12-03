@@ -5944,3 +5944,19 @@ Written when the seventy-fifth queue closed. Each item names its check.
 2. The sins' 192 copy decision: if item 1 shows the 288 is drawn at 150 to 158 px at 1x (ratio 1.8 to 1.9), decide between a 192 set for the seven sins (lossless, from the `-win` masters, the halos' method) and keeping the 288. Check: the PSNR of a 192 copy at 158 px and the bytes; the decision line in these notes.
 3. The Gem Rush halos' 64 rung at 320 by 568, 1x after the 64 change (seventy-first): re-confirm the file drawn is the 64 copy (the layout width 44 px) and its PSNR at the 23 device px it draws. Check: one line with the file and PSNR (the 64 copy read 49.5 to 53.2 dB at 23 px).
 4. Item 4 of the seventy-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-sixth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1920 by 1080, 1x, 9 spins): the glow drawn is envy-win-288.webp at 165 to 167 device px (1.7 times), 40.6 dB at 167 and 40.7 at 165. Pass. The 288 is now the drawn file at this width (the `sizes` band), not the master.
+
+Seventy-sixth item 2 (DECIDED 2026-12-03, decision: keep the 288 for the sins): the sins at 1x desktop draw the 288 at 1.7 times and pass at 40.6 dB. A 192 set (seven lossless files, about 40 KB each, from the `-win` masters) would be in band at about 1.16 times at 165 px, but adds about 280 KB for a size that already passes. Rejected alternative: the 192 set. No change.
+
+Seventy-sixth item 3: not run this round (carried into the seventy-seventh queue).
+
+Seventy-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-seventh (2026-12-03)
+Written when the seventy-sixth queue closed. Each item names its check.
+
+1. The Gem Rush halos' 64 rung at 320 by 568, 1x (carried from seventy-sixth item 3): the file drawn and its PSNR at the 23 device px it draws (the 64 copy read 49.5 to 53.2 dB at 23 px in seventy-first). Check: one line with the file and PSNR.
+2. The sins' 288 at 320 by 568, 2x (the 88 device px cell, the narrowest 2x phone): the file drawn with the new `sizes` and its PSNR at the drawn size. Check: a line per sin measured; any under 39 dB gets a 64 or 128 sin copy (the halos' method) or a parked line.
+3. The lobby's sprite sweep at 390 by 844, 1x (the 1x phone's lobby tiles and hero, WebGL off): exit 0 and any parked row named. Check: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@1`.
+4. Item 4 of the seventy-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
