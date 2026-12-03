@@ -4436,3 +4436,7 @@ Written when the seventy-eighth queue closed, so the next run starts from a queu
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 is closed; item 2 is next, then item 3 closes the queue.
+2. DECIDED 2026-12-03, no static defect: the Boost lobby tile at 390 by 844, 3x after a search for "Gem Rush Boost" (`q28/q77/boost-tile-390.png`). The copper frame, crown, diamond and ring render crisply, and the BOOSTED badge sits clear of the art.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 3 are closed; the seventy-ninth queue is closed. Next: the eightieth queue, written from the Vision list in the next run.
