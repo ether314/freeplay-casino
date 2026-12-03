@@ -22579,3 +22579,11 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 3. Vision: the game screen headers' return line ("102% return") at 390 px, colour only (the copy is checked by return-text, the colour by this). Check: lowest recorded, at least 4.5:1.
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W357-1.
+
+## UI-W360 decision (2026-12-03)
+- The mines ERROR lines in the full run are the round ending early: a hit mine leaves no enabled cell, so the next click times out. That try is expected to end, and the other tries reach both colours (mines: two outcome colours, all at least 4.5:1). Decision: no change to the tool; the ERROR lines stay as they are, and the pass/fail rule is unchanged.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W361: queue (each with its check)
+1. Vision: the Paytable body text for the three Paytable games at 1280 px in hover (`--hover --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"` for slots, vaultrush, gem3d). Check: each lowest at least 4.5:1.
+- Next: UI-W361-1.
