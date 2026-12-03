@@ -19989,3 +19989,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bq-4 (Vision): the lobby's first tile is named by its title (no empty accessible name on any tile). Check: every `a.tile` has non-empty text. Files: js/lobby.js only if it fails.
 5. UI-V9bq-5 (Vision): `node tools/ui/audit.cjs --ids lobby,progress,arcade --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bq-1.
+
+## UI-V9bq results (2026-12-03)
+- V9bq-1: the "← Lobby" back link is 44 px tall at 390 on the progress page. Pass.
+- V9bq-2: the brand link on `#/dice` has `href="#/"`. Pass.
+- V9bq-3: "Sound on", "⋯" and "Your numbers" are on screen at 390 on `#/progress`. Pass.
+- V9bq-4: no `a.tile` has an empty name (0). Pass.
+- V9bq-5: FIXED. `audit --ids lobby,progress,arcade --widths 390` exited 1: two links on the Arcade page ("0 of 35 achievements", "Level 1 · Newcomer") reached 12 px, 4 px into the 16 px gutter. Cause: css/app.css `.pg-page p a { margin: -15px -4px; padding: 15px 4px }` (the 44 px tap rule, max-width 768). Change: paragraph links grow vertically only (`padding: 15px 0; margin: -15px 0`); the table and sort rules are unchanged. After: the audit exits 0 and no link is outside the gutter. Pass after the fix.
+- Next: UI-V9br (the UI-V9bq queue is done).
+
+## Section UI-V9br: next queue (2026-12-03)
+1. UI-V9br-1 (Vision): the lobby, progress and arcade pages pass `audit --widths 320` (the narrowest width). Check: exit 0. Files: css/app.css only if it fails.
+2. UI-V9br-2 (Vision): the `.pg-page td a` tap-area rule keeps table links inside the gutter on every game-table route at 390. Check: audit `--ids arcade,progress` exit 0 at 390 (already covered by V9bq-5). Files: none unless it fails.
+3. UI-V9br-3 (Vision): the `.pg-page p a` links still reach 44 px tall at 390 (the vertical tap rule kept). Check: each `.pg-page p a` height ≥ 44 at 390 on `#/arcade`. Files: css/app.css only if it fails.
+4. UI-V9br-4 (Vision): the lobby's `.featured` link stays in the gutter at 320 (`left ≥ 16`). Check: the `a.featured` left edge at 320. Files: css/app.css only if it fails.
+5. UI-V9br-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9br-1.
