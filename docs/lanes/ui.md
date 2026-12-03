@@ -1689,6 +1689,14 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 952 (2026-12-03: the laps continue from `stardoubleboost`, the cursor the 1280 px lap printed; the full audit is not due in this block because 952 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `stardoubleboost`.** DONE 2026-12-03 (rising, risingboost, twin, twinboost, tworeel, tworeelboost): clean, no change. The earlier 390 px reviews are the Rising Three and Rising Three Boost routes in blocks 16, 63, 158, 181, 228, 298, 368, 485, 555, 695, 742, 765, 812, 835, 882 and 905; the Twin Cards and Twin Cards Boost routes in blocks 40, 63, 110, 158, 228, 275, 298, 345, 368, 392, 462, 485, 532, 555, 742, 812 and 882; and the Twin Reels and Twin Reels Boost routes in blocks 40, 110, 134, 158, 205, 275, 345, 392, 462, 532, 719, 742, 789, 812, 859, 882 and 929. Each first screen was read at 390 px. Rising Three and Rising Three Boost: three card backs, the two odds pills each on its own row (the stacked two-pill layout recorded earlier), the chips, Deal and the paragraph; the Boost title fills the width and stays inside the gutter. Twin Cards and Twin Cards Boost: two card backs, the two odds pills in one row, the chips, Deal and the paragraph. Twin Reels and Twin Reels Boost: two reels, the four odds pills in a two-by-two grid, the chips, Spin and the paragraph. `audit check --ids` on the six printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `tworeelboost`.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap952d`), with `audit centre --ids` on the six that `shots` prints. Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`830d5507`, set by laps 951 item 2), measured with `git diff --stat 830d5507 origin/main -- css js index.html`.
+
+3. **No full audit in this block.** DONE 2026-12-03 (none run): laps 952 is 1 mod 3 (952 = 3 × 317 + 1), so `audit all` is not due. The next full run is laps 953 (953 = 3 × 317 + 2).
+
 ## Laps backlog 951 (2026-12-03: the laps continue from `diceduel`, the cursor the 1280 px lap printed; the full audit is not due in this block because 951 is 0 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `diceduel`.** DONE 2026-12-03 (diceduelboost, pickthree, pickthreeboost, doubles, acehunt, suithunt): clean, no change. The earlier 390 px reviews are the Dice Duel Boost and Pick Three of Ten routes in blocks 15, 62, 157, 180, 227, 297, 367, 414, 484, 554, 694, 741, 764, 811, 834, 881 and 904; the Pick Three of Ten Boost and Lucky Doubles routes in blocks 39, 62, 109, 157, 227, 274, 297, 344, 367, 391, 414, 461, 484, 531, 554, 741, 811 and 881; and the Ace Hunt and Suit Hunt routes in blocks 39, 109, 133, 157, 204, 274, 344, 391, 461, 531, 718, 741, 788, 811, 858, 881 and 928. Each first screen was read at 390 px. Dice Duel Boost: the YOU and HOUSE boards with two dice each, the three odds pills in one row, the chips, Roll and the caption on two lines. Pick Three of Ten and Pick Three of Ten Boost: the ten-number grid in two rows of five, the two odds pills in one row, the chips, Draw and the paragraph. Lucky Doubles: the two dice, the two odds pills in one row, the chips, Roll and the paragraph. Ace Hunt: one card back, the two odds pills in one row, the chips, Draw and the paragraph. Suit Hunt: the four suit buttons in a two-by-two grid, one card back, the two odds pills in one row, the chips, Draw and the paragraph. `audit check --ids` on the six printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `suithunt`.
@@ -7755,6 +7763,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 952 item 1 done: 390 px lap from `stardoubleboost` (rising, risingboost, twin, twinboost, tworeel, tworeelboost) read; `audit check` clean, exit 0; no change. Cursor: `tworeelboost`. Block 952 written from it.
 - 2026-12-03: Laps backlog 951 item 2 done: 1280 px lap from `suithunt` (wildtriple, wildtripleboost, bellbonus, bellbonusboost, stardouble, stardoubleboost) read; `audit centre` clean, exit 0; no change. Covered diff since `5793a191` (UI-W193-1, UI-W194-5, gem3d sprite steps, lobby symbol sources) does not reach these stages. `audit gap` at `830d5507`: 247 with a line and 33 without on the first run, 251 and 29 on a rerun of the same commit; both `GAP: clean`, `DONE exit=0`; baseline moves to `830d5507`. Cursor: `stardoubleboost`.
 - 2026-12-03: Laps backlog 951 item 1 done: 390 px lap from `diceduel` (diceduelboost, pickthree, pickthreeboost, doubles, acehunt, suithunt) read; `audit check` clean, exit 0; no change. Cursor: `suithunt`.
 - 2026-12-03: Laps backlog 950 item 3 done: full audit on `0e88920b` (`audit all`): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`; nothing found. Block 951 written from `diceduel`.
@@ -16190,3 +16199,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Blackjack after-deal read at 390 px (carried from UI-W178b-4 and UI-W180b-1).
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W181b-1.
+
+## UI-W198 results
+
+- W198-1 Blackjack at 390 after Stand: `audit --ids blackjack` clean at 390. After the hand the Deal button is on screen (bottom 673). The result line itself was not measured in this cycle; carried into UI-W199-1.
+- W198-2 Baccarat at 390: Deal's bottom 839 (at or above 844). Audit clean at 390. Pass.
+- W198-3 Dice at 390: Roll's bottom 827. `audit --ids dice` clean at 320 and 390. Pass.
+- W198-4 Slots at 320: Spin's bottom 763. `audit --ids slots` clean at 320 and 390. Pass.
+- W198-5 Lobby tap sizes at 320: `tap-size.cjs --width 320 --ids lobby`: 116 pointer targets, 0 under 44 px. Pass.
+
+## Section UI-W199: next queue, by looking
+
+1. Blackjack at 390 after a hand resolves: the result line's bottom at or above 844 (the W198-1 carry). Check: measurement after Stand, plus `audit --ids blackjack --widths 390` exit 0.
+2. Tap sizes at 320 for every route (not only the lobby): `node tools/ui/tap-size.cjs --width 320` exit 0 or the list of each small target with its route.
+3. Dice at 320 after Roll: the result line's bottom at or above 844. Check: measurement after one Roll plus `audit --ids dice --widths 320` exit 0.
+4. Slots at 390 after one Spin: the win line's bottom at or above 844. Check: measurement after one Spin plus `audit --ids slots --widths 390` exit 0.
+5. Baccarat at 320: the Deal button (UI-W176-3 already tightened it, 841 at 320 when recorded). Check: measurement at 320 at or above 844 plus `audit --ids baccarat --widths 320` exit 0.
+
+- Next: UI-W199-1 (Blackjack's result line at 390).
