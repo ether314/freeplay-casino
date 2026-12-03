@@ -7754,7 +7754,15 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: X1 done: `tools/ui/audit.cjs` (shared tooling) takes `--height` for the game screens (default unchanged). `audit.cjs --ids dice,blackjack --widths 667 --height 375` is clean: the sideways phone's tap targets and layout.
 - 2026-12-03: X2 confirmed: the Edge Walk Boost note is in docs/lanes/cross-lane.md for the games lane; no change here.
 - 2026-12-03: X4 clean: under-13 px text at 1024 by 768 and at 390 by 844 is 0 on both.
-- 2026-12-03: queue, next five (each with its check; X3 is next, the keyboard audit in the background):
+- 2026-12-03: X3 clean: keyboard audit (background, pid waited): `KEYBOARD: clean (281 screens)`, `DONE exit=0`.
+- 2026-12-03: queue empty after X1 to X5 (X1, X2, X3 and X4 done); the queue is closed here and the next five are written below. Y1 is next.
+- 2026-12-03: queue, next five (each with its check; Y1 is next):
+  - Y1: the full audit in the background (`node tools/ui/audit.cjs all --report FILE`, one pid wait). Check: `ALL: clean`, `DONE exit=0`.
+  - Y2: the audit at 667 by 375 for every table route (`audit.cjs --widths 667 --height 375`). Check: clean, or each finding fixed in its own file.
+  - Y3: the arcade stat boxes at 390 after the X changes (`arcade-hud.cjs --widths 390`). Check: exit 0.
+  - Y4: the return text on the lobby tiles after the layout changes (`return-text.cjs --lobby`). Check: exit 0.
+  - Y5 (Vision): the three-card and dice screens at 1280 by 720 in the zoom band (the S3 change): the audit at 1280 with `--height 720` on those routes. Check: clean.
+
   - X1 (done, see the log): the audit at 667 by 375 (true sideways height). Add an optional `--height` to `audit.cjs` (shared tooling; default unchanged) and run it on dice and blackjack. Check: the option works and the audit is clean at 667 by 375.
   - X2 (done, see the log): the games lane's Edge Walk Boost title (cross-lane note, V1 and U4). Check: the note is still in cross-lane.md; no change here.
   - X3: keyboard audit after the W and X changes (`node tools/ui/audit.cjs keyboard --report FILE`, one pid wait). Check: `KEYBOARD: clean`, `DONE exit=0`.
