@@ -14141,3 +14141,18 @@ UI-W126 passes with no new fault. Five new Vision items, each with its check:
   4. Gem Swap layout at 1280 px: `node tools/ui/audit.cjs --ids gemswap --widths 1280`, exit 0.
   5. Lobby small text at 1280 px: `node tools/ui/small-text.cjs --below 11 --width 1280 --ids lobby`, 0 visible hits.
 Next: UI-W127-1 (the arcade layout at 1280 px).
+- UI-W127 item 1 DONE: `audit --ids arcade --widths 1280`: clean (exit 0).
+- UI-W127 item 2 DONE: `tap-size progress --width 320`: 7 pointer targets, 0 under 44 px (exit 0).
+- UI-W127 item 3 DONE: `audit contrast --ids lobby --widths 320`: clean (exit 0).
+- UI-W127 item 4 DONE: `audit --ids gemswap --widths 1280`: clean (exit 0).
+- UI-W127 item 5 DONE: `small-text --below 11 --width 1280 --ids lobby`: 0 text elements under 11 px (exit 0).
+
+## Section UI-W128: the next Vision list (2026-12-03)
+
+UI-W127 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tap sizes at 390 px after any tile change: `node tools/ui/tap-size.cjs lobby --width 390`, 0 under 44 px.
+  2. Arcade lone words at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids arcade`, 0 one-word last lines.
+  3. Progress layout at 1280 px: `node tools/ui/audit.cjs --ids progress --widths 1280`, exit 0.
+  4. Gem Swap contrast at 390 px: `node tools/ui/audit.cjs contrast --ids gemswap --widths 390`, exit 0.
+  5. Dialog lone words at 320 px: `node tools/ui/dialog-widows.cjs`, exit 0.
+Next: UI-W128-1 (the lobby tap sizes at 390 px).
