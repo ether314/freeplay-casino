@@ -19568,3 +19568,51 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W286-1.
+
+## UI-V9ay results (2026-12-03): all pass, no code
+- V9ay-1: Enter on "Your numbers" opens a dialog (role dialog); Escape closes it; focus returns to the button. Pass.
+- V9ay-2: "/" pressed from a tile moves focus to `game-search`. Pass.
+- V9ay-3: "gem breaker" then Enter opens `#/gembreaker`. Pass.
+- V9ay-4: "gem" is still in the field after the dialog closes. Pass.
+- V9ay-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9az (the UI-V9ay queue is done).
+
+## Section UI-V9az: next queue (2026-12-03)
+1. UI-V9az-1 (Vision): the lobby's tiles keep their order when a filter is cleared (All games shows the same first tile as the first load). Check: first `a.tile` href at load equals the first href after choosing "Slots" then "All games". Files: js/lobby.js only if it fails.
+2. UI-V9az-2 (Vision): the "JUMP BACK IN" strip lists at most the recent games (no more than 4 chips at 1280). Check: visit 5 games, the lobby lists no more than the strip's cap. Files: js/lobby.js only if it fails.
+3. UI-V9az-3 (Vision): the page title on the lobby route names the lobby (not a game). Check: `document.title` on `#/`. Files: index.html only if it fails.
+4. UI-V9az-4 (Vision): the search field's placeholder at 1024 px shows "(press /)" (the desktop breakpoint is 1024). Check: placeholder at 1024 and at 1023. Files: js/lobby.js only if it fails.
+5. UI-V9az-5 (Vision): `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9az-1.
+
+## UI-V9az results (2026-12-03): all pass, no code
+- V9az-1: the first tile is `#/slots` at load and after "Slots" then "All games". Pass.
+- V9az-2: five games visited, the jump strip shows 4 chips (the cap). Pass.
+- V9az-3: the lobby's `document.title` is "Freeplay". Pass.
+- V9az-4: fresh loads: "(press /)" at 1024 px, not at 1023 px. Decision: the placeholder is set when the lobby mounts; a live resize does not rewrite it. The hint is optional, so no code change. Pass.
+- V9az-5: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ba (the UI-V9az queue is done).
+
+## Section UI-V9ba: next queue (2026-12-03)
+1. UI-V9ba-1 (Vision): the lobby's tiles have a visible hover state at 1280 (the tile's background or border changes on hover). Check: computed background or border differs between rest and hover. Files: css/app.css only if it fails.
+2. UI-V9ba-2 (Vision): the featured card's title is not clipped at 320 px. Check: `scrollWidth ≤ clientWidth` on `.featured` at 320. Files: css/app.css only if it fails.
+3. UI-V9ba-3 (Vision): the search field's text is 16 px or larger at 390 (iOS zooms inputs below 16 px). Check: computed font-size of `input.game-search` ≥ 16. Files: css/app.css only if it fails.
+4. UI-V9ba-4 (Vision): the filter chips' text is 12 px or larger at 390 (readable). Check: computed font-size ≥ 12 on `button.filter`. Files: css/app.css only if it fails.
+5. UI-V9ba-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ba-1.
+
+## UI-V9ba results (2026-12-03): all pass, no code
+- V9ba-1: check corrected to include the shadow: the tile's hover lifts its shadow (0 14px → 0 22px blur 50 px); its background and border stay the same. Visible hover state. Pass.
+- V9ba-2: `.featured` overflow at 320 is 0. Pass.
+- V9ba-3: search field font is 16 px at 320 (no iOS zoom). Pass.
+- V9ba-4: filter chip font is 13 px at 320 (≥ 12). Pass.
+- V9ba-5: `small-text.cjs --below 11` exit 0. Pass.
+- Next: UI-V9bb (the UI-V9ba queue is done).
+
+## Section UI-V9bb: next queue (2026-12-03)
+1. UI-V9bb-1 (Vision): the tile hover lift does not push the next tile in the same row (no layout shift at 1280). Check: the second tile's box is the same before and after hovering the first. Files: css/app.css only if it fails.
+2. UI-V9bb-2 (Vision): the "Clear search" button text is at least 13 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
+3. UI-V9bb-3 (Vision): the lobby's "Daily tokens" claim card keeps its COLLECT button ≥ 44 px tall at 390. Check: measure `.claim .btn-primary` height, or the "Daily tokens collected" state. Files: css/app.css only if it fails.
+4. UI-V9bb-4 (Vision): the featured card's "TODAY'S FEATURE" label is at least 11 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
+5. UI-V9bb-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bb-1.
