@@ -13851,3 +13851,9 @@ UI-W112 passes with no new fault. Five new Vision items, each with its check:
   4. Progress card button labels at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids progress`, 0 one-word last lines.
   5. Lobby search field focus visibility at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
 Next: UI-W113-1 (the lobby tile art gap at 390 px).
+- UI-W113 item 1 NOT MEASURED (the check named the wrong tool): `picture-gap --ids lobby` reports `pictures 0 of 0 routes`, because the tool covers game pictures only. The lobby's tile art gap is still unmeasured. Re-scoped: UI-W113-1b, a bounding-box read of `.tile-art` (or the tile's picture) against its tile edges at 390 px, 0 gaps under 10 px.
+- UI-W113 item 2 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
+- UI-W113 item 3 DONE: `tap-size --ids lobby`: 240 pointer targets, 0 under 44 px (exit 0).
+- UI-W113 item 4 DONE: `text-widows --widths 320 --ids progress`: 649 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W113 item 5 DONE: `audit keyboard --ids lobby --widths 390`: clean (exit 0).
+Next: UI-W113-1b (the lobby tile art gap, measured directly).
