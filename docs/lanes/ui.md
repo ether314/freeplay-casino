@@ -11192,3 +11192,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V55-2 PASS: the lobby search row at 1280 px is 46 px tall and 1004 px wide, with a 360 px input, all on one line.
 - 2026-12-03: UI-V55-3 PASS (recorded): the only 1280 px widow entry is the lobby tile title "Dice Climb Boost" (section 104).
 - Section UI-V55 closed. Next: write UI-V56 from the Vision list before starting its first item.
+
+## Section UI-V56: the fold on laptop and tablet windows (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `fold-check.cjs --width 1024 --height 768` (the same check as UI-V55-5, now run). Result: 9 folds (diceduel, keno, lottery, roulette, sixsymbols and their boosted twins); 0 stage-gap findings. The same routes as UI-V55-4: recorded limit, no change.
+2. Vision: `fold-check.cjs --width 768 --height 1024` (portrait tablet). Result: PASS, 0 folds, 0 gap findings across 261 action buttons.
+3. Vision: `fold-check.cjs --width 1280 --height 800` (a laptop window). Result: 6 folds, all of them the keno, roulette and sixsymbols screens and their boosted twins: keno's Play bottom at 912 px (112 px below the fold), roulette's Spin at 1010 px (210 px), sixsymbols' Roll at 847 px (47 px). This is a real finding, not a limit: a common laptop window puts the main action off screen on these three games. Next: measure what sits above the action on those three (the stage height and the header), then decide whether a shorter stage at 1280 by 800 is a layout change inside `css/play.css` or the games' own CSS (games lane).
+4. Vision: `title-sizes.cjs --widths 768` (the tablet width). Result: PASS, two sizes (26 px on 254 routes, 30.4 px on 9); 17 routes with a hidden title (`h1.sr`, as UI-V54-3).
+5. Vision: the 1280 by 800 folds on the boosted twins (keno, roulette, sixsymbols). Check: the same measurement after the item-3 fix.
+
+Next: UI-V56-3 (measure the stage height above the action on keno, roulette and sixsymbols at 1280 by 800, then decide the fix).
