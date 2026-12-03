@@ -13718,3 +13718,13 @@ Next: UI-W105-2 check (re-run `text-widows --widths 320 --ids lobby`), then the 
 
 - UI-W105 (ui lane, shared tooling): added `tools/lane/keep-notes.cjs`. It takes origin/main's notes file and re-adds only this branch's own lines that main lacks, in order. Self-tested: with no divergence its output equals main's file; with a branch-only line it appends that line. Use it when `ship.cjs` exits 3 on a notes file: `node tools/lane/keep-notes.cjs docs/lanes/ui.md`, read the diff, commit, ship. Replaces the scratchpad resolver, which failed on overlapping hunks.
 - UI-W105 checks (ui lane, measured, no change): `title-check`: lobby title "Freeplay", 280 game routes, 280 name their game, 0 mismatches (exit 0). `picture-gap --min 10`: 100 pictures measured, 0 closer than 10 px (exit 0).
+
+## Section UI-W106: the Vision list, rewritten (2026-12-03)
+
+The queue has no open measured fault, and the one open figure (the progress card with a full achievements list) waits on a features-lane fixture. Five new Vision items, each with the check that proves it:
+  1. Tile PLAY label contrast on the three brightest tile colours at 390 px: `audit contrast --ids lobby --widths 390`, exit 0.
+  2. Lobby hero gem spacing at 1280 by 800 (the gems beside the heading): a bounding-box read of `.hero-gems` against `.hero-text`, 0 overlaps at 1024, 1280 and 1366 px.
+  3. Filter pill focus ring visible on the lobby at 390 px: `audit keyboard --ids lobby --widths 390`, exit 0.
+  4. Reduced-motion lobby: the tile lift is off under `prefers-reduced-motion: reduce`; check by grep of css/app.css and css/motion.css for the media query on `.tile:hover`, and a computed-transform read.
+  5. Page title and heading agree on the arcade and progress routes: `name-check` PAGE_ROUTES block, exit 0 (already in the tool; rerun after any heading change).
+Next: UI-W106-1 (the tile PLAY contrast at 390).
