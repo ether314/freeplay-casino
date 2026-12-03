@@ -13619,3 +13619,15 @@ Queue, each with the check that proves it:
   2. Tile title widows across the 280 routes at 320 and 1366 px: `text-widows --widths 320,1366`, 0 one-word last lines. Check: exit 0.
   3. Hover on touch devices: re-run `hover.cjs`-style probe on the lobby tile after the merge of `acfc116a`. Check: the tile lift is still guarded by `@media (hover: hover)` in `css/app.css` (grep).
 Next: UI-W101-1.
+- UI-W101 item 1 DONE (measured, no change): first tile top at 390 by 844 is 1466 px and at 320 by 568 is 1524 px, the same as UI-W98.
+- UI-W101 item 2 DONE: `text-widows --widths 320,1366`: 2856 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W101 item 3 DONE: the tile hover lift is inside `@media (hover: hover)` at css/app.css line 186 (exit 0 on grep).
+- Section UI-W101 closed. Also run this session: `small-text --below 11 --width 390 --ids lobby` 0; `sr-names --ids lobby` clean.
+
+## Section UI-W102: the queue (2026-12-03)
+
+Queue, each with the check that proves it:
+  1. The lobby hero heading (not counted by `title-sizes`): record its font size at 320 and 390, and confirm it is at least 30 px. Check: a Playwright read of the hero h1's computed font size at 320 by 568 and 390 by 844.
+  2. The lobby search field's placeholder contrast on the hero background: `audit contrast --ids lobby` exit 0 (run in the background, one wait for its exit).
+  3. The lobby's keyboard order from the search field to the first tile: `audit keyboard --ids lobby` exit 0 (already clean in UI-W100; rerun only if CSS changed).
+Next: UI-W102-1.
