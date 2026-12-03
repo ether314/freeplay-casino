@@ -266,6 +266,14 @@ export function mount(root, ctx) {
         best.focus();
         return;
       }
+      // UI-V9f-1: Home and End go to the first and last game shown
+      if (e.key === 'Home' || e.key === 'End') {
+        const list = tiles.querySelectorAll('.tile');
+        if (!e.target.closest?.('.tile') || !list.length) return;
+        e.preventDefault();
+        (e.key === 'Home' ? list[0] : list[list.length - 1]).focus();
+        return;
+      }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       const cur = e.target.closest?.('.tile');
       if (!cur || !tiles.contains(cur)) return;
