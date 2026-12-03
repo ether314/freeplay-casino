@@ -83,7 +83,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
   const betPanel = h(
     'div',
     { class: 'bj-panel' },
-    h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), /* UI-W392-3 (cross-lane, one line): name the amount, as roulette does */ text: CURRENCY + v / 100, onclick: () => {
+    h('div', { class: 'chips', role: 'group', 'aria-label': 'Bet chips' /* UI-W403-2 (cross-lane, one line): the row is named */ }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), /* UI-W392-3 (cross-lane, one line): name the amount, as roulette does */ text: CURRENCY + v / 100, onclick: () => {
       sfx('chip');
       setBet(bet + v);
     } }))),
