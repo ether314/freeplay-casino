@@ -3833,8 +3833,8 @@ Written when the nineteenth queue closed. Each item names its check; the premise
 
 1. DECIDED 2026-12-03, no change (`ab1/ab1-3d-tile-rest-320.png`, scratchpad): the Gem Rush 3D lobby tile at 320 px, 2x, at rest. The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole, with the seven clear of the right edge. Item 2 is next.
 2. DECIDED 2026-12-03, no change, partly read (`ab2/ab2-paytable-star-390.png`, scratchpad): the base Gem Rush's Paytable at 390 px, 2x. The cyan star line and its gold rule read cleanly. The capture did not scroll the dialog's own scroller to its foot, so the return note's last lines sit under the Close bar in this still. Its bottom was read at this width on Boost (`r3`, round seventeen), so this item does not re-clear it. The scroller's selector is a note for the next check. Item 3 is next.
-3. The Gem Rush Boost Paytable at 320 px, 2x: the copper crown row and the top prize at the narrowest width. Check: a 2x capture, read by eye; the top prize stays gold and no multiplier wraps.
+3. DECIDED 2026-12-03, no change (`ab3/ab3-boost-paytable-320.png`, scratchpad): the Gem Rush Boost Paytable at 320 px, 2x. No multiplier wraps, the copper crown row holds, and the top prize (×26550.79) reads in gold. It sits about 2 CSS px inside the table's right rule, the same tight inset the ui lane already has on the 3D table (cross-lane log, 2026-12-03), so it is added to that handoff, not changed here. Item 4 is next.
 4. The base Gem Rush at 390 px, 2x, idle: the reel glass and the crown symbols at rest. Check: a 2x capture of the reel window, read by eye; no symbol cut.
 5. The notes: the twentieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
