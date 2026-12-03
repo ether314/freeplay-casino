@@ -12720,3 +12720,6 @@ Next: UI-W42-3 (Vision item 3): `node tools/ui/small-text.cjs --below 11 --width
 - UI-W42-3 DONE: `small-text --below 11 --width 320 --ids lobby`: 0 text elements under 11 px on the lobby (1 route measured), exit 0.
 
 Next: UI-W42-4 (Vision item 4): `node tools/ui/landscape-check.cjs --viewports 568x320 --ids lobby,arcade,progress`; record each row, then ship.
+- UI-W42-4 RECORDED: `landscape-check --viewports 568x320 --ids lobby,arcade,progress`: exit 1 only because of the LOBBY row (first tile top 1381 px, its PLAY bottom 1736 px, below the 320 px viewport), which is the documented recorded line (UI-W34-2). Sideways 0, main action below the viewport 0, dialogs 3, Close out of reach 0. Decision: the lobby's tiles are below the fold in a short landscape viewport by design (the grid scrolls); no change.
+
+Next: UI-W42-5 (Vision item 5): contrast on arcade and progress at 390 px.
