@@ -12930,3 +12930,21 @@ Started: UI-W53-1.
 - Section UI-W53 closed.
 
 Next: UI-W54-1: write five new Vision items for the game screens at 1024 px (the Paytable and "Your numbers" dialogs' Close target size, the game header at 1024, the Lobby link on game screens, the boost screen's Deal button fold, the balance pill at 1024), each with its check, and start the first.
+
+## Section UI-W54: game screens at 1024 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED: `fold-check --width 1024` (height 844): 261 action buttons, 4 below the fold: dice Roll bottom 851 px (7 over), boostdice Roll 861 px (17 over), roulette Spin 1010 px and rouletteboost Spin 1010 px (166 over; the parked roulette item, UI-W-blocked). The stage gaps are all in the 8 to 24 px band (0 outside it).
+- DECISION: the fold check's target is the phone (390 by 844). At 1024 by 844 the desktop has room for the same layouts in a wider column, so these four are recorded, not changed. The dice 7 px case is the closest; if the owner wants it, the fix belongs to the games lane's dice.css (a smaller board gap), recorded in cross-lane terms only if it is taken up.
+- 2. DONE: `return-text --lobby`: exit 0 (every lobby tile's "N% return" matches its note).
+
+Next: UI-W54-3: write five new Vision items for the game screens at 1024 px and start the first (the dice Roll 7 px case is item 1: measure the dice board's gap at 1024 by 844 with `fold-check --width 1024 --ids dice` to confirm the figure before deciding).
+- Vision for UI-W54 (five items, each with its check):
+  1. `fold-check --width 1024 --ids dice,boostdice`: confirm the 851 and 861 px figures on a second run. Check: the same two routes listed (or not).
+  2. `audit --ids dice,roulette --widths 1024`: the layout of the two board screens at the laptop width. Check: exit 0.
+  3. `tap-size --width 1024 dice roulette`: the board controls' target sizes at 1024 px. Check: each under 44 px named.
+  4. `text-widows --widths 1024 --ids dice,roulette,boostdice`: one-word lines on the board screens. Check: 0.
+  5. `contrast --ids dice,roulette` (background): text on the boards at 390 and 1280 px. Check: clean.
+
+Started: item 1 (UI-W55-1).
