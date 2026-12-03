@@ -281,6 +281,9 @@ of a few minutes.
 - While `.git/lane-waiting` names a live pid, the hook lets the turn end: the lane is waiting for one background check,
   and its completion notice wakes it. Once that pid has exited, the hook keeps the lane working, so it reads the result
   and deletes the file.
+- A checkout that only coordinates other sessions (a manager that restarts lanes and relays messages) has no lane, so the
+  keep-working message is a failed loop there. `touch "$(git rev-parse --absolute-git-dir)/lane-manager"` in that checkout
+  lets its turns end. The file lives in `.git/`, is never committed, and a lane checkout never has it.
 - With a session goal set (`/goal`), the hook lets the turn end and the goal's own stop check keeps the session working until
   its evaluator confirms the goal is met. A block from the hook during a goal ends the turn as "a hook ended the turn" and pauses
   the goal, so the hook does not block then. The hook reads the goal from the session transcript: the last `goal_status` record
