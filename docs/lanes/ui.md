@@ -18586,3 +18586,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9k-5 (Vision): the no-match line at 1024 px is one line (no widow on the second line). Check: `node tools/ui/text-widows.cjs --widths 1024` has no lone word in the no-match line. Files: none unless it fails.
 - Next: UI-V9k-1.
 
+## UI-V9k results (2026-12-03): mostly pass, one observation, no code
+- V9k-1: placeholder at 768 px "Search 280 games" (no hint). Pass.
+- V9k-2: field at 768 px is 722 of 768 px (94%). Pass (measured at 768 only, as the item says).
+- V9k-3: gap between the field and the count line: 8 px at 768 and at 1024. Pass.
+- V9k-4: ArrowDown from tile 0 → tile 2 at 768 (two columns) and → tile 3 at 1024 (three columns). Pass.
+- V9k-5: `text-widows.cjs --widths 1024` → "one-word last lines 0" over 1431 paragraphs and titles, exit 0. Pass.
+- Observation (not in the item): at 1024 px the search field is 360 px wide (35% of the viewport), while at 768 it is 722 px. The desktop layout puts the field in a narrower column. Not changed here; it goes in the queue as a review (V9l-1).
+
+## Section UI-V9l: next queue (2026-12-03)
+1. UI-V9l-1 (Vision): review the 360 px search field at 1024 px against the desktop lobby layout. Check: take a screenshot at 1024 and 1280 (`shot2.cjs` in the scratchpad) and read where the field sits; record the decision (keep the column, or widen the field to the grid's column) in these notes. Files: css/app.css only if the decision is to widen.
+2. UI-V9l-2 (Vision): the search field's height is the same at 1024 and 390 (a 44 px-plus control). Check: `getBoundingClientRect().height` ≥ 44 at both widths. Files: none unless it fails.
+3. UI-V9l-3 (Vision): the count line's colour contrast at 1024 (`contrast` audit already clean at 390 and 1280; 1024 is not measured). Check: `node tools/ui/audit.cjs contrast --report FILE` at 1024 (run in background with one exit wait). Files: css/app.css only if it fails.
+4. UI-V9l-4 (Vision): the arrow walk at 1024 wraps the last row correctly (End → last tile). Check: End focuses the last tile at 1024. Files: none unless it fails.
+5. UI-V9l-5 (Vision): the search keeps focus after a Clear click at 1024. Check: after Clear search at 1024, the field is focused. Files: none unless it fails.
+- Next: UI-V9l-1.
+
