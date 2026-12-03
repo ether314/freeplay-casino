@@ -3816,7 +3816,16 @@ Written when the seventeenth queue closed. Each item names its check; the premis
 1. DECIDED 2026-12-03, no change (`z1/m3-boost-hover-390.png`, scratchpad; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the Gem Rush Boost lobby tile at 390 px, 2x, on hover. The BOOSTED badge sits inside the top-left corner, the copper frame, crown and diamond are whole, and the card lifts from 352 to 357 px wide. Item 2 is next.
 2. DECIDED 2026-12-03, no change (`z2/z2-boost-paytable-1280.png`, scratchpad): the Gem Rush Boost Paytable at 1280 px, 2x. The crown row is copper-tinted, the top prize (×26550.79) is gold, and the multipliers are whole. The copper note's rule and its second line fade toward the Close bar, the same fade item 1 of the seventeenth queue hands to the ui lane. Item 3 is next.
 3. DECIDED 2026-12-03, no change, the crossing recorded (`z3/mega-320.png`, scratchpad, a forced win: a MEGA card exists only on a win): the base Gem Rush's MEGA WIN at 320 px, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 4 is next.
-4. The 3D Gem Rush's Auto spins dialog at 320 px, 2x: the chips and the note. Check: a 2x capture, read by eye; the note's last line is not cut to a single word.
-5. The notes: the eighteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+4. RECORDED 2026-12-03, no change, a finding for the ui lane (`z4/z4-gem3d-auto-320.png`, scratchpad): the 3D Gem Rush's Auto spins dialog at 320 px, 2x. The chips and the Start, Cancel controls read. The note's text runs under the Start bar, so only its first line shows above the button at this width, against the full note at 390 px (`w1`). The dialog's note scroll or layout is a ui-lane file (the shared dialog), so it is handed over, not changed here. Item 5 is next.
+5. DONE 2026-12-03 (this line): the eighteenth queue's notes check; the nineteenth queue is written below.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+### Queue, nineteenth (2026-12-03)
+Written when the eighteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush Boost Auto spins dialog at 390 px, 2x: the chips, the note and the Start button. Check: a 2x capture, read by eye; the note's full text is visible above the Start bar (compared with the 320 px finding in the eighteenth queue, item 4).
+2. The base Gem Rush's Turbo pill pressed at 390 px, 2x: the TOTAL BET block's y before and after, as numbers. Check: `aria-pressed` and the y values, recorded as numbers (the 320 px shift was 21 px; the 3D route's was 47 px at 390 px).
+3. The 3D Gem Rush's Paytable crown row at 1280 px, 2x. Check: a 2x capture of the dialog's first row, read by eye; the top prize stays gold.
+4. The Gem Rush lobby's base tile at 390 px, 2x, at rest (no hover): the POPULAR badge and the frame. Check: a 2x capture, read by eye; the badge sits inside the tile.
+5. The notes: the nineteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
