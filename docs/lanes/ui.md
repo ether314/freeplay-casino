@@ -11224,4 +11224,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `landscape-check.cjs --viewports 1280x720` (a 720 px laptop). Check: no sideways scroll; a count of main buttons below the viewport.
 5. Vision: the lobby at 1366 by 768: the first tile's PLAY button position. Check: a measured bottom edge; a reading.
 
-Next: UI-V57-1 (already known: roulette only; recorded, so take item 3 next).
+- 2026-12-03: UI-V57-3 reading, `fold-check.cjs --width 1366 --height 768` (262 buttons): 8 folds. diceduel and diceduelboost (Roll 772 px, 4 px over), threecardboost (Deal 777 px, 9 px over), keno and kenoboost (Play 788 px, 20 px over), lottery (Draw 789 px, 21 px over), roulette and rouletteboost (Spin 1000 to 1010 px, Blocked). Gap findings 0. The near misses (4 to 21 px) are the candidates for a small spacing rule in a later item; the roulette folds stay in Blocked.
+- UI-V57-1 is the Blocked roulette item (count 2, both in Blocked): recorded.
+
+Next: UI-V57-2 (the 1024 by 768 folds: each one checked against the UI-V56 rules), then UI-V57-4 and UI-V57-5.
