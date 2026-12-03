@@ -11953,3 +11953,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `name-check.cjs` standing guard. Check: exit 0.
 
 Next: UI-W8-1.
+
+### UI-W8 readings (2026-12-03)
+
+- 1. PASS (measured, not by eye): the Arcade back link at 390 px is 87 by 44 px, touch-compliant; nothing overlaps it, and the nearest control below is 117 px away. The 36 px height is at 1024 px only (UI-W6-1). No change.
+- 2. PASS: `dialog-widows.cjs --width 768`: 294 dialogs, 0 one-word last lines (exit 0).
+- 3. PASS: `text-widows.cjs --widths 1024`: 1431 paragraphs and titles, 0 one-word last lines (exit 0).
+- 4. PASS: `sr-names.cjs --width 320`: 281 routes, every visible control named (exit 0).
+- 5. PASS: `name-check.cjs`: 280 tiles, 0 mismatches (exit 0).
+- Section UI-W8 closed.
+
+## Section UI-W9: lane backlog (UI-W prefix). The measurement vision list is close to exhausted; these items change something.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Arcade's "Today's pick" wording (UI-W5-3). Decision: keep "Today's pick" as the label and "Play today's pick" as the button, with the alternative (one of the two removed) recorded. Check: `return-text.cjs` and `name-check.cjs` exit 0 after any copy change in `js/main.js` or the arcade's file; a cross-lane note first if the file is not the lane's.
+2. Vision: the lobby tile titles at 320 px, where the nbsp join from UI-V74-1 may leave a long two-word line; measure the longest line before any change. Check: `text-widows.cjs --widths 320` lobby count stays 0.
+3. Vision: the 15 routes with no visible game head (the "plaque" screens, e.g. slots, vaultrush): record in the notes whether each is a deliberate cabinet title or a missing heading. Check: a written list; a heading added only where a screen has none and the lobby names it.
+4. Vision: the Progress daily-chest button's dim state (UI-W5-1, "Claim 30 XP"): measure its contrast when claimable against the panel. Check: `audit.cjs contrast --ids progress --widths 390` clean.
+5. Vision: `audit.cjs --ids progress,arcade --widths 390` standing guard after items 1 and 4. Check: clean.
+
+Next: UI-W9-1.
