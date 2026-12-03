@@ -249,7 +249,9 @@ export function mount(root, ctx) {
   });
   // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
   const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; renderTiles(); search.focus(); } });
-  const noMatch = h('p', { class: 'muted no-match', hidden: true }, h('span', { text: 'No games match that search. ' }), clearSearch);
+  // UI-W184b-2: the line names the search it found nothing for
+  const noMatchText = h('span', { text: 'No games match that search. ' });
+  const noMatch = h('p', { class: 'muted no-match', hidden: true }, noMatchText, clearSearch);
   // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
   const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
 
@@ -298,6 +300,7 @@ export function mount(root, ctx) {
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
+    noMatchText.textContent = query ? `No games match “${query}”. ` : 'No games match that search. ';
     countLine.hidden = !query;
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${query}”` : '';
   }

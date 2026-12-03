@@ -1,3 +1,7 @@
+## UI lane: the no-match line names the search
+
+A search with no result now reads "No games match “zzzz”." so the player sees what they searched.
+
 ## UI lane: Roulette's vertical column labels pass taps through to their spots
 
 On phones the "1st 12", "2nd 12" and "3rd 12" labels are drawn inside 44 px spots. The labels now pass taps through, so a tap on a label is a tap on its spot.
