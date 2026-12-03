@@ -5351,3 +5351,29 @@ Written when the thirty-sixth queue closed. Each item names its check.
 1. The Gem Rush base and Boost reels at 320 by 568, 1x, WebGL off (the narrowest 1x phone): the copy each symbol takes and PSNR at the drawn size, one line per sharp and non-sharp family. Check: the figures here; any under 39 dB gets a fix or its own item.
 2. The Gem Rush Boost Paytable's icons at 320 by 568, 2x, WebGL on: the copy each takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
 3. Item 3 of the thirty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-seventh item 1 (DONE 2026-12-03, `reelv2.cjs` and `reelboost.cjs` at 320 by 568, 1x, WebGL off): the base and Boost reels draw 43.8 device px and take the 64 copies (1.45 times, in band). PSNR at 44 px: amethyst 48.7 dB; bars 50.3; crown 48.1; diamond 46.6; ruby 48.6; seven-gem 50.1; star 48.1; topaz 48.3; emerald 48.5. All pass. No change.
+
+Thirty-seventh item 2 (DONE 2026-12-03, `ptboost320.cjs`, the Boost Paytable icons at 320 by 568, 2x, WebGL on): the icons draw 28 CSS px (56 device) and take the 96 copies, 1.71 times, bytes only (the sprite tool parks the Boost Paytable's rows). PSNR at 56 px: crown 49.5 dB; diamond 48.3; seven-gem 52.0; bars 53.1; emerald 50.8; amethyst 49.7; topaz 50.5; ruby 51.0. All pass. No change.
+
+Thirty-seventh item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-eighth (2026-12-03)
+Written when the thirty-seventh queue closed. Each item names its check.
+
+1. The Gem Rush base and Boost reels at 390 by 844, 1x, WebGL off (the common 1x phone): the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix or its own item.
+2. The base Paytable's icons at 320 by 568, 1x, WebGL on (the narrowest 1x phone, the Paytable's 28 px rule): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-eighth item 1 (DONE 2026-12-03, `reelv2.cjs` and `reelboost.cjs` at 390 by 844, 1x, WebGL off): both reels draw 57 device px and take the 64 copies (1.12 times). The base reel's nine names and their PSNR at 57 px are already recorded (twenty-sixth item 2: crown 40.4 dB, diamond 40.3, seven-gem 45.4, bars 44.7, emerald 42.6, amethyst 42.5, topaz 43.2, ruby 43.2, star 45.0), and the Boost reel takes the same copies, so no new measurement. All pass; the lowest is diamond at 40.3 dB. No change.
+
+Thirty-eighth item 2 (DONE 2026-12-03, `ptbase320x1.cjs`, the base Paytable icons at 320 by 568, 1x, WebGL on; PIL premultiplied PSNR at 28 device px): the icons draw 28 device px and take the 64 copies, with the crown on its 96 copy (2.3 and 3.4 times, bytes only; the sprite tool parks the base Paytable rows). PSNR: crown-96 51.3 dB; diamond-64 48.7; seven-gem-64 51.8; bars-64 52.1; emerald-64 49.9; amethyst-64 50.1; topaz-64 50.2; ruby-64 49.7. All pass. A possible later item: the crown's 64 copy would be 2.3 times, against 3.4 now, if payCrown were narrowed to this width (a Vision item, not a fault). No change.
+
+Thirty-eighth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-ninth (2026-12-03)
+Written when the thirty-eighth queue closed. Each item names its check.
+
+1. The Vault Rush and HD Paytables at 320 by 568, 1x, WebGL on (the narrowest 1x Paytable): the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix or its own item.
+2. The Gem Rush 3D lobby art tiles at 320 by 568, 1x, WebGL on (the narrowest 1x lobby): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+3. Item 3 of the thirty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
