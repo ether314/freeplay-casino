@@ -893,7 +893,8 @@ body .bac-zone-odds { text-wrap: balance; }
 
 .jump { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
 .jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
-.jump-chip { display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
+/* UI-W381-1: the chip's edge must read at 3:1 (WCAG 1.4.11), like the search field (UI-W379-3); --line at 28% is about 1.8:1. */
+.jump-chip { display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid rgba(218, 178, 98, 0.6); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
 @media (hover: hover) { .jump-chip:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); } }
 @media (prefers-reduced-motion: reduce) { .jump-chip:hover { transform: none; } } /* UI-W203b-1: the 1px lift is motion too */
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
@@ -910,7 +911,8 @@ body .bac-zone-odds { text-wrap: balance; }
 }
 
 .search-row { display: flex; margin: -4px 0 16px; }
-.game-search { width: min(360px, 100%); padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; }
+/* UI-W379-3: the field's edge must read at 3:1 (WCAG 1.4.11); the shared --line token is 28% gold, about 1.7:1 on the dark field. */
+.game-search { width: min(360px, 100%); padding: 10px 16px; border-radius: 99px; border: 1.5px solid rgba(218, 178, 98, 0.6); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 

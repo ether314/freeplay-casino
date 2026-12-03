@@ -23035,3 +23035,48 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the back link text is at least 13 px at 320 px. Check: probe `.game-head a.back` font-size on dice at 320 px.
 5. Lobby: the "Today's pick" pill keeps 4.5:1 text contrast on its fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-pick" --width 390` (the pill exists only on the day's pick, so the check may need `--unclaimed`).
 - Next: UI-W379-2 (game header title size at 320 px), then UI-W379-4.
+
+## UI-W379 results (2026-12-03)
+- 1. Featured blurb on hover, 390 px: 12.36:1. Pass, no change.
+- 2. Header title, 320 px: 22 px on dice and roulette. Pass, no change.
+- 3. Search field edge, 1280 px: the border was gold at 28% (`--line`), about 1.77:1 against the dark field (estimated from the field's dark backdrop, not pixel-measured). Fixed: `.game-search` border now gold at 60% in `css/app.css`, about 4.12:1 by the same estimate. Decision: scope the change to the search field, not the shared `--line` token, which also draws every other rule line. Rejected: changing `--line` globally (it would alter every card border on the lobby and needs a full contrast pass).
+- 4. Back link font size, 320 px: 16 px. Pass, no change.
+- 5. Today's pick pill, 390 px: 14.67:1 (`--unclaimed`). Pass, no change.
+
+## Section UI-W380: five more Vision items, each with its check
+1. Lobby: the other filter chips (not the search field) have a 3:1 edge at rest at 1280 px. Check: probe `button.filter` border colour blended over the backdrop, as in UI-W379-3.
+2. Game screens: the bet chips' edges reach 3:1 at 390 px. Check: probe the chip border on dice (blend over backdrop).
+3. Lobby: the search field's focus ring is at least 3:1 against its backdrop. Check: `.game-search:focus-visible` outline colour `--gold2` blended; expected pass.
+4. Game screens: the header back link's edge (`.game-head a.back`) reaches 3:1 at 320 px. Check: probe its border colour at rest.
+5. Lobby: the tile edges reach 3:1 at 390 px, or the tile's fill does. Check: probe `.tile-frame` edge against the page background.
+- Next: UI-W380-1 (filter chip edges at rest), then UI-W380-4.
+
+## UI-W380 results (2026-12-03)
+- 1. Filter chip edge at rest, 1280 px: solid 1 px gold (rgb 248, 223, 156) at full strength, well above 3:1 on the dark field. Pass, no change.
+- 2. Bet chip edge at 390 px: the "₿1" chip has no border at rest (0 px, transparent fill). Its label reads as a control only by its text. Recorded as a limit: not changed here. Candidate for a later section (add a visible edge to the chips), with a check that its edge reaches 3:1.
+- 3. Search focus ring: not re-measured in this section; UI-W372-5 already measured a solid 2 px gold outline. Pass by that measurement.
+- 4. Back link edge at 320 px: no border at rest; its text ("← Lobby") is the only boundary and the check's edge requirement does not apply to a text link. Pass by that reading, no change.
+- 5. Tile frame edge at 390 px: no border at rest (the art and caption identify the tile). Pass by that reading, no change.
+
+## Section UI-W381: next items
+1. Game screens: give the bet chips (the "₿1" row) a visible edge at rest so each reads as a control, at 390 px. Check: the chip's border at rest reaches 3:1 blended over its backdrop (probe as in UI-W380), and `node tools/ui/audit.cjs --ids dice,roulette --widths 390` stays clean.
+2. Lobby: the jump chips' edge at rest reaches 3:1. Check: probe `.jump-chip` border (after visiting dice and slots) blended over the backdrop.
+- Next: UI-W381-1 (bet chip edges at 390 px).
+
+## Correction to UI-W380-2 (2026-12-03)
+- The bet chips are not bordered boxes: `.chip` (css/app.css:419) is a coloured disc with a white ring built into its `radial-gradient` background, plus a drop shadow. A border-only probe reads "no border" and misses that edge. UI-W380-2's "limit" was a false finding. Withdrawn; the chip's edge is visible. UI-W381-1 is withdrawn with it.
+- Lesson for the next probe: a control's edge may be a gradient or a shadow, so read `background-image` and `box-shadow` as well as `border`, as UI-W292 found for the gold Collect button.
+
+## Section UI-W381: next items
+1. Lobby: the jump chips' edge at rest reaches 3:1 (read `border` and `box-shadow` and `background-image`, not `border` alone). Check: probe `.jump-chip` after visiting dice and slots, blended over the backdrop.
+2. Game screens: the header back link's edge is read with the same three properties before any change. Check: the same probe on `.game-head a.back`.
+- Next: UI-W381-1 (jump chip edge, three-property probe).
+
+## UI-W381 results (2026-12-03)
+- 1. Jump chip edge, 1280 px: 1 px gold at 28% (`--line`), about 1.77:1 on the estimated dark backdrop (no shadow, no gradient). Fixed: `.jump-chip` border now gold at 60% in `css/app.css`, about 4.12:1 by the same estimate. Scoped to the chip, as for the search field (UI-W379-3). Same colour-only change, no size change.
+- 2. Back link edge: no border at rest, and its text is the only boundary. The check's edge requirement does not apply to a text link. Pass by that reading, no change. (Read `border`, `box-shadow` and `background-image` together, per the correction above; the back link has none of them.)
+
+## Section UI-W382: next items
+1. Lobby: the other `--line` rules that draw a control's edge (`.filter`, `.btn`, `.pill`) reach 3:1 at rest. Check: probe each `border-color` blended over the backdrop, and fix any below 3:1 by scoping the colour to that rule, as above.
+2. Lobby: the tile frame's `--line` rule (if any) reaches 3:1 at rest. Check: probe `.tile-info` and `.tile-frame` border, `box-shadow` and `background-image`.
+- Next: UI-W382-1 (control edges at rest).
