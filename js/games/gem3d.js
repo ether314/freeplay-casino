@@ -42,8 +42,9 @@ export const spriteIcon = (base, alt) => {
   // round 209, item IU: below 140 device px the 144 px copy served (2.1 times at a 1x desktop's 68 px). Ninety-first queue, item 1 (art lane,
   // 2026-12-03): the 96 px copy serves from 91 to 140 device px (1.41 times at 68 px, 1.85 at a 1x phone's 52 px), and the 144 px copy
   // stays for the 2x phone (1.38 times at 104) and the 2x desktop (1.06 at 136). Lossless copies from the same 384 px master.
+  // Ninety-second queue, item 3: the 64 px copy serves a 1x phone's 52 device px (1.23 times; the 96 px copy was 1.85).
   const dev = css * (window.devicePixelRatio || 1);
-  const size = dev > 210 ? 288 : dev > 140 ? 192 : dev > 90 ? 144 : 96;
+  const size = dev > 210 ? 288 : dev > 140 ? 192 : dev > 90 ? 144 : dev > 60 ? 96 : 64;
   return h('img', { class: 'pt-sprite', src: `${base}-${size}.webp`, alt, draggable: 'false' });
 };
 const paytableIcon = (name, sprites) =>
