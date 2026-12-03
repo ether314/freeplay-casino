@@ -21250,3 +21250,16 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the disabled sweep's other 220 routes have no disabled buttons: confirm by running `text-contrast.cjs` with `.game button:disabled` on the lobby's own disabled buttons (if any). Check: lowest recorded.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W313-1.
+
+## UI-W313 results (2026-12-03)
+- W313-1 the vault door paint: the door's inline style (js/games/vaultkey.js line 17, DOOR_OFF) sets `opacity:.55` and text `#6a648e`. Inline opacity beats any stylesheet rule, so the earlier override could never apply. The sampled brown is the vault art showing through the 55%-opacity door.
+- Fix (cross-lane change for the games lane, logged in docs/lanes/cross-lane.md): text #bdb6ea, opacity .85. `text-contrast.cjs` on vaultkey and vaultkeyboost: lowest 6.96:1 (pass). The Blocked item for the vault doors is resolved.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W313-2.
+
+## Section UI-W314: next queue (each with its check)
+
+1. Vision: the lobby's disabled buttons, if any (`text-contrast.cjs --route lobby --sel "button:disabled"`). Check: lowest recorded here, or "none" recorded.
+2. Vision: a full-route disabled sweep again after the vault change, in the background, to confirm the 281-route list has no fails. Check: fails 0, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W314-1.
