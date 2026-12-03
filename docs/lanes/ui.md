@@ -17866,3 +17866,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W259-1.
 
+## UI-W259 results
+
+- W259-1 Wheel table body cells at 320: 14 px. Pass.
+- W259-2 Coin Flip heading at 320: 24 px tall (one line). Pass.
+- W259-3 Roulette history numbers: not run (needs a spin); carried to W260-3.
+- W259-4 Blackjack round message at 320: 19 px. Pass.
+- W259-5 Lobby filter chips at 390: 12 px. Pass.
+
+## Section UI-W260: next queue (each with its check)
+
+1. Roulette history numbers at 320 after one spin: 12 px or more (carried from W259-3). Check: computed font size of `.hn`.
+2. Keno pick grid at 390 is 44 px or more per cell (measured at 320 in W253; confirm at 390). Check: `.kn-cell` minimum height at 390.
+3. Vision: the lobby hero title at 320 is 28 px or more. Check: computed font size of `.hero h1` at 320.
+4. Vision: the Baccarat zone name at 320 is 14 px or more. Check: computed font size of `.bac-zone-name` at 320.
+5. Vision: the Dice roll result text at 320 is 14 px or more. Check: computed font size of `.dice-message` on #/dice at 320.
+
+- Next: UI-W260-1.
+
