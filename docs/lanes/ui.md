@@ -17773,3 +17773,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W254-1.
 
+## UI-W254 results
+
+- W254-1 Dice felt at 320: felt bottom 434, Roll top 789, clear. Pass.
+- W254-2 Coin Flip coin at 320: 170 by 170, top 227, bottom 397, in view. Pass.
+- W254-3 "The Gaming Floor" heading at 320: 34 px, one line. Pass.
+- W254-4 Baccarat bet zones at 390: 3 zones, minimum 87 px. Pass.
+- W254-5 Progress XP bar at 390: 10 px tall. Pass (at the 10 px limit).
+
+## Section UI-W255: next queue (each with its check)
+
+1. Progress XP bar at 320: at least 10 px tall and its label not clipped. Check: `.pg-bar` height and scrollWidth at 320 on #/progress.
+2. Keno board at 390 after the W252-style checks: the board's bottom is above the pay row's top. Check: measurement on #/keno at 390.
+3. Vision: the Lobby filter bar at 1280 keeps one row. Check: the filter tops are equal at 1280 on the lobby.
+4. Vision: the Blackjack Hit, Stand and Double buttons at 390 share one row. Check: their tops are equal at 390 on #/blackjack after the deal.
+5. Vision: the Roulette total-bet text at 390 is 16 px or more. Check: its computed font size on #/roulette at 390.
+
+- Next: UI-W255-1.
+
