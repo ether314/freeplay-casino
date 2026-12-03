@@ -28,6 +28,8 @@ Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), t
 
 Blocked (2026-12-03): Tried: eighty-sixth item 1 (eighty-fifth item 2), the star burst at 390 by 844, 2x. Two `sinwin.cjs` runs (9 and 7 spins) drew halo wins only (topaz-halo-128, emerald-halo-128 at 114 px); no star burst appeared. Would unblock: a probe that spins until a star shows, as with the 1920 star.
 
+Blocked (2026-12-03): Tried: eighty-eighth item 2, the halo draw path on a 1x phone. At 320 by 568, 1x, 120 spins drew no glow; at 390 by 844, 1x, the probe reported "no spin button" and 11 spins with no glow. Would unblock: a probe that finds the SPIN control at 1x phone widths (the layout differs there), or a forced win in a scratch page.
+
 Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
 
 
@@ -6109,3 +6111,14 @@ Written when the eighty-seventh queue closed.
 1. Halo 192 copies at 146 px (the 1920 by 1080 halo size): `ptpsnr.py 146` on the eight `-halo-192` copies (topaz, emerald, ruby, amethyst, crown, diamond, bars, seven). Check: a line per copy; any under 39 dB gets a fix or a parked line.
 2. Halo win draw path at 390 by 844, 1x: `sinwin2.cjs` with `W=390 H=844 DPR=1`, to see which halo copy a 1x phone draws. Check: the file drawn and its px; measure it with `ptpsnr.py` at that px.
 3. Item 3 of eighty-seventh repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-eighth, results (2026-12-03)
+1. Halo 192 at 146 px: DONE, no change. `ptpsnr.py 146`: topaz 50.0, emerald 50.2, ruby 52.0, amethyst 50.1, crown 49.7, diamond 47.2, bars 52.3, seven 52.1 dB.
+2. Halo draw path at 390 by 844, 1x: PARKED (see the Blocked note at the top).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-ninth (2026-12-03)
+Written when the eighty-eighth queue closed. Item 2 of eighty-eighth is parked.
+1. Gem Rush Paytable at 390 by 844, 2x (the phone Paytable, `?pt` 48 px copies): `ptslots390x2.cjs`, then `ptpsnr.py 48` on the nine `-64` copies. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Crown and seven at 88 px (the 320 by 568, 2x watch item, diamond and crown at 39.6 and 40.1 dB): re-measure with `ptpsnr.py 88` on `diamond-64.webp` and `crown-64.webp`, and record the decision (keep if above 39 dB, as before).
+3. Item 3 of eighty-eighth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
