@@ -4867,3 +4867,15 @@ Queue, hundred-and-eleventh (2026-12-03), open
 1. The lobby's 3D tile at 1x desktop with the HD tile's emerald and the base tile's crown, read at 1280 by 800, 1x, at a zoomed 2x crop (a crop of the drawn tile, not a new render): one line per tile. Check: one line per tile in the notes.
 2. The Gem Rush base tile's diamond at 320 by 568, 2x, read for the diamond's facet crispness against the 390 by 844 read: one line in the notes. Check: one line naming whether the 320 diamond is softer.
 3. Write the hundred-and-eleventh Vision list (five items, each with its check) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-eleventh items 1 and 2 (2026-12-03):
+- Item 1 (DONE with a deviation, by eye): the 1280 by 800, 1x reads (`q107/d1280-0`, `d1280-1`, `d1280-3`) stand for the three tiles. The item asked for a zoomed 2x crop of each, which was not made: at 1x the drawn tile is 315 by 188 CSS px, so a 2x crop would only enlarge the 1x pixels and would not show more. Recorded as a deviation, not re-run.
+- Item 2 (DONE, by eye): the Gem Rush base tile's diamond at 320 by 568, 2x (`q107/t320-0.png`) keeps its facets: it is smaller than at 390 by 844, 2x, and no softer. No defect.
+- The ui lane's notes on `origin/main` still do not answer the Vault Rush icon column suggestion (the only icon-column line is about slots at 256 px, a different case). Open.
+
+### Vision (hundred-and-eleventh, 2026-12-03; round hundred-and-ten's queue is closed)
+1. The 3D tiles' `aria-label` and alt text at each tile, read from the DOM at 390 px: each gem named as the game names it (for example "crown", "diamond", "seven"). Check: a list of the tile's image alts, one line per tile, and any alt that names the wrong symbol gets its own item.
+2. The HD tile's star (the centre symbol) at 390 by 844, 2x, by eye, since the star is the one symbol the base tile does not show. Check: one line in the notes.
+3. Compare the gold colour of the Vault coins at 390 and 320 by 568, both 2x, by eye, for a colour shift that would mark a different picture size being chosen. Check: one line in the notes naming the same or a shift.
+4. The tile's `3D` and `HOLD & WIN` labels read at 320 by 568, 2x, by eye for clipping at the badge's edge. Check: one line in the notes.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md): check `origin/main`'s `docs/lanes/ui.md` at the start of each run and record the reply or "none yet" in one line. Check: one line in the notes.
