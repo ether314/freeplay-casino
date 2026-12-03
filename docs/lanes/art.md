@@ -6944,3 +6944,13 @@ Queue, one-hundred-fifty-first (2026-12-03)
 1. Win sweep at 1280 by 800, 2x (the item above) run until a star win draws: `SIZES=1280x800@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`, then one line per star copy in the watch table. Check: a star copy drawn and measured, or a line saying none drew in 300 s.
 2. Win sweep at 1920 by 1080, 2x (slots, star burst at its 1920 size): `SIZES=1920x1080@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; the star burst row if one draws.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-first, results (2026-12-03)
+1. Win sweep at 1280 by 800, 2x: DONE, a star did draw. `star-burst-288.webp` at 206 px reads 41.7 dB (the new lossless copy; the watch row was 40.3 lossy), RESULT every copy at or above 39 dB. The halos drawn at 206 px are their 384 masters, because the chooser takes the smallest copy at or above the drawn width and the 192 copy is 14 px short (a bytes cost, not a failure; the 192 copy at 1.07 times is not measured yet, see queue 152).
+2. Win sweep at 1920 by 1080, 2x: DONE, RESULT every copy at or above 39 dB, but NO COPY MEASURED: 12 copies at 293 to 321 px, all masters (the star burst at 293 px is its lossy 384 master, read 99 dB by construction). The master's own loss is unmeasured: its PNG intermediate is not kept by `gemrush-burst.sh`.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-second (2026-12-03)
+1. The star burst's 384 master (`star-burst.webp`, lossy, `-quality 90`) at 293 px: measure it against the pipeline's own 384 intermediate, which `gemrush-burst.sh` makes and then deletes. Rebuild the intermediate in scratch exactly as the script does (same glow, rays and star, the 384 PNG), write it as a lossless PNG-to-WebP copy named `star-burst-293.webp` in its own folder, and run `python3 -I tools/playtest/win-psnr.py 293 <that folder>/star-burst.webp` with the master copied in. Check: the dB value at 293 px. If under 40 dB, record the figure; a lossless 384 master (about 43 KB, as measured this round) would be the next fix, to decide in the next queue.
+2. The halo 192 copy at 206 px (1.07 times): `python3 -I tools/playtest/win-psnr.py 206 /home/user/freeplay-casino/assets/symbols-3d/webp/crown-halo-192.webp` (absolute repo path, the master in the same folder). Check: the dB value; if it reads 39 dB or more, record that the chooser's 384 pick at 206 px is bytes-only over-sized and the chooser change is a games-lane proposal for cross-lane.md.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
