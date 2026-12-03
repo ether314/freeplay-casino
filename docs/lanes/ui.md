@@ -12702,3 +12702,15 @@ Next: UI-W41-1: write five new Vision items (phone width first) with their check
 - UI-W41-1 DONE: the arcade blurb cell at 320 px after the join: `text-widows --widths 320 --ids arcade` shows 0 one-word last lines, so the UI-W37-0 item is closed.
 
 Next: UI-W41-2: write five new Vision items from the lane goal (phone width first), each with its check, and start the first in the same turn.
+
+## Section UI-W42: five new Vision items and the first started (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `fold-check --ids arcade,progress,lobby`: 3 routes, 0 action buttons measured (these pages have no main action, so nothing sits below the fold), 0 stages outside the 8 to 24 px band, exit 0.
+- 2. Vision: the Progress weekly list at 320 px: check `tap-size --width 320 progress` shows 0 under 44 px and `text-widows --widths 320 --ids progress` shows 0 one-word lines.
+- 3. Vision: the lobby hero's eyebrow at 320 px: check `small-text --below 11 --width 320 --ids lobby` exits 0 (the hero eyebrow was 10 px before the 12 px rule above 560 px).
+- 4. Vision: `landscape-check --viewports 568x320 --ids lobby,arcade,progress`: check exit 0 or each row recorded as a decision.
+- 5. Vision: `contrast` on the arcade and progress screens at 390 px (the audit's contrast mode, background run): check exit 0 for those two routes.
+
+Next: UI-W42-2 (item 2 above): `node tools/ui/tap-size.cjs --width 320 progress`, then `node tools/ui/text-widows.cjs --widths 320 --ids progress`; fix in css/app.css if needed, then ship.
