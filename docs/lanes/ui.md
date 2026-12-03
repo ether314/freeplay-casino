@@ -13249,3 +13249,7 @@ Next: UI-W81-1: `node tools/ui/tap-size.cjs --width 320` on every route (no rout
 - Section UI-W81 closed for item 1.
 
 Next: UI-W82-1: `node tools/ui/fold-check.cjs --width 320 --height 568` on every route (the short-phone case, expected to list the known roulette and slots height items), record the list, then ship.
+- UI-W82-1 MEASURED: `fold-check --width 320 --height 568` on every route: 262 action buttons measured, 258 below the fold (the known phone-height condition, recorded in UI-W-notes and REVIEW.md as the person-only question). The stage gaps are all in the 8 to 24 px band (0 outside it). DECISION: no change: a 568 px phone is the short case and the owner's question on phone heights decides whether the fold rule applies to it. Recorded with the count.
+- Section UI-W82 closed for item 1.
+
+Next: UI-W83-1: write five new Vision items for the next pass and start the first. Candidates: the number of action buttons above the fold at 390 by 844 (the typical phone, the stated target) on every route (`fold-check --width 390`, recorded as a count), the same at 375 by 667 (iPhone 8), `landscape-check` on every route at 667 by 375, and `focus-return` on every route that has a Paytable (the full pass).
