@@ -21741,3 +21741,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. Tab order on the lobby from the search field to the first tile: no control skipped. Check: the sequence of focusable element labels for the first 8 Tab presses recorded here.
 5. Contrast of `.search-count` text at 390 px. Check: ratio recorded here.
 - Next: UI-W332-1.
+
+## UI-W332 results (2026-12-03)
+- 1. `h1` count per game route at 390 px, 14 routes: exactly one on each. Pass.
+- 2. Lobby `a.tile`: 280 elements, 280 unique `href` values, 0 duplicates, all visible. Pass. (The 142 routes in the notes are the audit's route list, not the tile count.)
+- 3. Keno bet line: carried to the keyboard audit below; not separately measured.
+- 4. Tab from the search field: 8 presses land on the lobby tiles in order (POPULAR Gem Rush, 3D Gem Rush 3D, MINI HOLD & ..., CLASSIC, BOOSTED, PLAY Dice Climb, BOOSTED, PLAY Sum to Ten). No skipped visible control in that run. Pass.
+- 5. `.search-count` ("3 games match “sl”") at 390 px, 14px, `rgb(217, 207, 191)` on `rgb(7, 4, 8)`: 13.23:1. Pass.
+
+## Section UI-W333: next queue (each with its check)
+1. Run the full keyboard audit: `node tools/ui/audit.cjs keyboard --report <scratch>/keyboard.txt`, in the foreground with a time limit of three minutes. Check: exit code and the report's last line recorded here. If it fails, fix the named control in its lane file and rerun.
+2. The layout audit at 320 and 390 px only (the phone widths): `node tools/ui/audit.cjs --widths 320,390`. Check: exit code recorded here.
+3. The landscape check at 844 by 390: `node tools/ui/landscape-check.cjs`. The rows are recorded limits (526 BELOW, 2 LOBBY); check the count has not grown, recorded here.
+4. The keno bet line's tap targets at 320 by 700. Check: count under 44 px recorded here.
+5. The contrast audit on the lobby only: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit code recorded here.
+- Next: UI-W333-1.
