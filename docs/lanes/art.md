@@ -4585,3 +4585,15 @@ Written when the eighty-sixth queue closed.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
+
+Queue, eighty-seventh, results (2026-12-03)
+1. DECIDED, no change: the lobby's tile symbols at 390 by 844, 2x load the 288 px copies. Crown, seven and emerald are drawn at 213 device px (1.35); diamond and star at 248 to 249 (1.16). Inside the rule.
+2. Closed: the eighty-seventh queue ends here.
+
+Queue, eighty-eighth (2026-12-03)
+Written when the eighty-seventh queue closed.
+
+1. The "Gem Rush 3D HD" Paytable at 390 by 844, 3x (after a search for "HD" and the card's ENTER, or the game's Paytable link): a look at the Paytable's symbol icons and title for static art defects, since the HD game's Paytable was not read in an earlier queue. Check: a named capture, decided either way.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
