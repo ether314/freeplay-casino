@@ -14,7 +14,7 @@ const BASE = 'display:grid;place-items:center;border:0;border-radius:12px;font-w
 const CARD_HIDDEN = BASE + 'width:68px;height:92px;font-size:26px;background:linear-gradient(160deg,#4a3fa0,#2b2468);color:#f6e7a6;box-shadow:inset 0 0 0 2px #8d7bd6,0 8px 16px rgba(0,0,0,.35);cursor:pointer;';
 const CARD_KEY = BASE + 'width:68px;height:92px;font-size:18px;background:#fff3c4;color:#7a5a00;box-shadow:inset 0 0 0 3px #e0b020;cursor:default;';
 const CARD_LOCK = BASE + 'width:68px;height:92px;font-size:15px;background:#e9e6f2;color:#4a4470;box-shadow:inset 0 0 0 2px #b8b2d4;cursor:default;';
-const DOOR_OFF = BASE + 'width:88px;height:104px;font-size:26px;background:#2a2740;color:#6a648e;box-shadow:inset 0 0 0 2px #433e66;cursor:default;opacity:.55;';
+const DOOR_OFF = BASE + 'width:88px;height:104px;font-size:26px;background:#2a2740;color:#bdb6ea;box-shadow:inset 0 0 0 2px #433e66;cursor:default;opacity:.85;';
 const DOOR_ON = BASE + 'width:88px;height:104px;font-size:26px;background:linear-gradient(160deg,#c9962b,#7a5412);color:#fff3c4;box-shadow:inset 0 0 0 3px #f1c85a,0 8px 16px rgba(0,0,0,.35);cursor:pointer;';
 const DOOR_SHOWN = BASE + 'width:88px;height:104px;font-size:20px;background:#fff8e6;color:#8a6a10;box-shadow:inset 0 0 0 2px #d9b25a;cursor:default;';
 
