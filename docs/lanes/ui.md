@@ -17925,3 +17925,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W262-1.
 
+## UI-W262 results
+
+- W262-1 Coin Flip Flip at 320: 20 px. Pass.
+- W262-2 Mines Start at 320: 20 px. Pass.
+- W262-3 Wheel Spin at 320: 20 px. Pass.
+- W262-4 Baccarat Deal at 390: 20 px. Pass.
+- W262-5 Progress eyebrow at 320: 11.5 px (above 11). Pass.
+
+## Section UI-W263: next queue (each with its check)
+
+1. Lobby filter bar at 320: the chip count digits are 12 px or more. Check: computed font size of the count span in `.filter` at 320.
+2. Vision: the Lottery "Quick pick" label at 390 is 16 px or more. Check: computed font size.
+3. Vision: the Keno "Clear" label at 320 is 14 px or more. Check: computed font size.
+4. Vision: the Roulette "Undo" label at 320 is 13 px or more. Check: computed font size.
+5. Vision: the Blackjack "Clear" bet label at 320 is 13 px or more. Check: computed font size.
+
+- Next: UI-W263-1.
+
