@@ -14074,3 +14074,18 @@ UI-W117 is closed (all five clean). Five new Vision items, each with its check:
   3. Lobby keyboard pass at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
   4. Lobby small text at 1280 px: `node tools/ui/small-text.cjs --below 11 --width 1280 --ids lobby`, 0.
   5. Paytable focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
+- UI-W123 item 1 DONE: `tap-size gemswap --width 390`: 76 pointer targets, 0 under 44 px (exit 0).
+- UI-W123 item 2 DONE: `audit keyboard --ids lobby --widths 390`: clean (exit 0).
+- UI-W123 item 3 DONE: `audit --ids progress --widths 1280`: clean (exit 0).
+- UI-W123 item 4 DONE: `audit keyboard --ids arcade --widths 320`: clean (exit 0).
+- UI-W123 item 5 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0).
+
+## Section UI-W124: the next Vision list (2026-12-03)
+
+UI-W123 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby layout at 1280 px: `node tools/ui/audit.cjs --ids lobby --widths 1280`, exit 0.
+  2. Progress lone words at 390 px: `node tools/ui/text-widows.cjs --widths 390 --ids progress`, 0 one-word last lines.
+  3. Arcade lone words at 390 px: `node tools/ui/text-widows.cjs --widths 390 --ids arcade`, 0 one-word last lines.
+  4. Gem Swap layout at 390 px: `node tools/ui/audit.cjs --ids gemswap --widths 390`, exit 0.
+  5. Progress small text at 390 px: `node tools/ui/small-text.cjs --below 11 --width 390 --ids progress`, 0 visible hits.
+Next: UI-W124-1 (the lobby layout at 1280 px).
