@@ -3658,3 +3658,14 @@ Written when the reset queue was done. Each item names its check; the premise is
 5. DECIDED 2026-12-03, no change: the Gem Rush and Gem Rush Boost tiles at 390 px, 2x. Both share the violet art with the crown, diamond and ruby, so they read as one family. They differ at once: the base has a gold frame and a POPULAR badge, Boost has a copper frame, a bronze BOOSTED badge, a copper ENTER and a green-edged card (`s5-tiles-390.png` and `s5-boost-tile-390.png`, scratchpad).
 
 All five items are decided. The second queue is closed; the next session writes a third queue from the goal, with its check first.
+
+### Queue, third (2026-12-03)
+Written when the second queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the Boost MEGA WIN card at 390 px, 2x (`t1/mega-390-slotsboost.png`, scratchpad; banner in DOM at capture). The copper crest reads clearly over the red ribbon. The amount (₿144.99) crosses the ribbon's lower gold rule, which is the known crossing handed to the ui lane; an achievement toast overlaps the header mid-fade, which is the features lane's note already logged. Item 2 is next.
+2. The base MEGA WIN card at 1280 px, 2x: the same read as item 1, on the base route, to compare the two. Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slots`; read by eye; recorded against item 1.
+3. The "Your numbers" dialog on Boost at 390 px, 2x: whether its copper accents read as one family with the stage. Premise: a read of the dialog. Check: a 2x capture of the dialog on `slotsboost`; `node tools/ui/focus-return.cjs` exits 0 at 390 px.
+4. The lobby's Gem Rush ENTER pill at 320 px, 2x: whether its label fits on one line on both tiles. Premise: a read at 320 px. Check: `node tools/ui/text-widows.cjs` exits 0 and a 2x crop read by eye.
+5. The Boost SPIN in its busy state (the copper picture dimmed) at 320 px: whether the dimmed copper still reads as the SPIN. Premise: T75-B recorded the 390 px read only. Check: a 2x capture at 320 px during a spin, read by eye, recorded.
+
+Item 1 is decided; item 2 is next.
