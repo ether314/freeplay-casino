@@ -22398,3 +22398,12 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 2. Vision: the lobby's `.search-count` and `.no-match` at 390 px with `--type` (the `--type` option of text-contrast). Check: lowest recorded (the no-match and count were measured in UI-W327/W332 by hand: 13.23:1; confirm with the tool).
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W352-1.
+## UI-W352 results (2026-12-03)
+- W352-1 lobby tile hover at 390 px (tile 2): no sideways scroll (scrollWidth 390 = clientWidth 390), the tile is not clipped (screenshot checked). Hover scale moves the tile's left edge from x 16 to x 13.3, inside the 16 px rest gutter by 2.7 px. Decision: keep the hover lift; the 16 px gutter is a rest-state rule. Pass.
+- W352-2 result-line contrast at 390 px: dice lowest 8.05:1 (win), sicbo 7.82:1 (win), roulette 18.76:1 (win and lose share one colour, the outcome is in the text). All pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W353: queue (each with its check)
+1. Vision: result-line contrast at 1280 px for the same three games (`node tools/ui/result-contrast.cjs --ids <game> --width 1280`). Check: each exits 0.
+2. Vision: the lobby tile hover at 320 px, the narrowest width (same method as W352-1). Check: no sideways scroll and no clipped tile edge.
+- Next: UI-W353-1.
