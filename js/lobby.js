@@ -249,6 +249,7 @@ export function mount(root, ctx) {
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist' });
   let query = '';
+  let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
   const search = h('input', {
     class: 'game-search',
     type: 'search',
@@ -256,15 +257,26 @@ export function mount(root, ctx) {
     placeholder: `Search ${games.length} games`,
     'aria-label': 'Search games',
     oninput: (e) => {
-      query = e.target.value.trim().toLowerCase();
+      queryShown = e.target.value.trim();
+      query = queryShown.toLowerCase();
       renderTiles();
     },
   });
   // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
-  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; renderTiles(); search.focus(); } });
+  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; queryShown = ''; renderTiles(); search.focus(); } });
   // UI-W184b-2: the line names the search it found nothing for
   const noMatchText = h('span', { text: 'No games match that search. ' });
   const noMatch = h('p', { class: 'muted no-match', hidden: true, 'aria-live': 'polite' }, noMatchText, clearSearch);
+  // UI-V9-1: "/" moves to the search from anywhere on the lobby, the common shortcut. Not while a field has focus or a dialog is open,
+  // and the listener removes itself once the lobby has been replaced.
+  const slashKey = (e) => {
+    if (!search.isConnected) return document.removeEventListener('keydown', slashKey);
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target?.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('.modal-backdrop')) return;
+    e.preventDefault();
+    search.focus();
+  };
+  document.addEventListener('keydown', slashKey);
   // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
   const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
 
@@ -304,19 +316,27 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name.replace(/ (\S+)$/, '\u00a0$1') }), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
   };
+
+  // UI-W222b-1: the query's first match in a name is wrapped in <mark> (the name's own text is unchanged)
+  function markQuery(text) {
+    if (!query) return text;
+    const i = text.toLowerCase().indexOf(query);
+    if (i < 0) return text;
+    return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
+  }
 
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
-    noMatchText.textContent = query ? `No games match “${query}”. ` : 'No games match that search. ';
+    noMatchText.textContent = query ? `No games match “${queryShown}”. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
     countLine.hidden = !query || shown.length === 0;
-    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${query}”` : '';
+    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”` : '';
   }
 
   function renderFilters() {
