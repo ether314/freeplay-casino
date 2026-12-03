@@ -9122,3 +9122,14 @@ Queue, three-hundred-and-thirty-seventh (2026-12-03)
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0726ed64. Check: one line here.
 
 Next: queue 337 item 1.
+
+Queue, three-hundred-and-twenty-eighth, results (2026-12-03)
+1. Measure the 336 copy (scratch, `q328/measure.py`; lossless method 6, Lanczos on RGBa; PSNR against the lobby master, composited as the tools do): crown 40.1 to 43.6 dB, seven 44.3 to 46.9, coin 44.0 to 46.6, diamond 39.8 to 43.4, emerald 41.4 to 44.7, ruby 42.2 to 45.9, at 320, 352 and 385 px. All pass. Bytes against the master: 0.84 to 0.88 (the 336 copy is 57.7 KB for crown, master 68.7 KB; diamond 39.6 KB, master 47.3 KB).
+2. DECIDED, no encode: the master is only 1.14 to 1.19 times the 336 copy's size, under the 1.3 times that item 2 set for paying the bytes. The phone lobby at 3x keeps the 384 master in its 320 to 385 px band. Rejected: encoding the six 336 copies (a srcset change in `js/lobby.js`, cross-lane) for under 20 percent of the master's bytes on one device class.
+3. DECIDED, no change: a lossless re-encode of crown-64 (scratch) reads 45.6, 40.4 and 39.6 dB at 48, 57 and 60 px, the same as the shipped copy (4,038 bytes against 4,046). The 60 px margin comes from the two-step resample, not the encoding, so the file stays. A 96 copy is the only real margin, and the games lane owns that ladder (see queue 313 and the watch table).
+4. Committed the lane's one-command band check: `tools/playtest/art-bands.sh` (shared tooling; the lane's sweeps as one script: Paytable, lobby and sins at each size in `SIZES`, one RESULT line per part, exit 1 on any copy under the bar). The lobby part now scrolls and reads `img.sym3d` at widths under 500 px, the queue 325 finding. Tested: `SIZES=1024x768@1 ONLY=paytable` exit 0; `SIZES=320x568@2 ONLY=lobby` exit 0 (5 raster, real 288s).
+
+Queue, three-hundred-and-twenty-ninth (2026-12-03)
+1. Band check at 1280 by 720, DPR 1.5, all three parts: `SIZES=1280x720@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s (one size per call). Check: the script's last line is `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Band check at 1920 by 1080, DPR 1.25, all three parts: `SIZES=1920x1080@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1. The crown-64 watch row (39.6 dB) is in this run; name any part under the bar.
+3. Band check at 390 by 844, DPR 3, the lobby part only (phone 3x; masters expected, a limit): `SIZES=390x844@3 ONLY=lobby tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0 and the RESULT line; the count of raster masters is recorded here as the limit of queue 325.
