@@ -16323,6 +16323,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W201-1 (Wrath at 390 by 844).
 
+## UI-W184b result (2026-12-03): Escape already clears; no-match line names the query
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Escape in the lobby search (probe): 68 tiles back to 280, the field empties, the count hides. The browser's native search handles it; no change. Clean.
+- 2. The no-match line quotes the query (shipped, `js/lobby.js`, CHANGELOG entry): "No games match “zzzz”. Clear search". Probe: text and visibility correct; lobby audit at 390 exit 0. Shipped (6234f091).
+- Note: the no-match probe's screenshot clip missed the line (it sits lower on the page), so the check is by text and visibility, not by eye.
+
+## Section UI-W185b: next queue (2026-12-03)
+1. Vision: the lobby count line should also say when a filter is on ("3 games match “dice” in Slots"). Decision first: skip it; the filter chips already show the count and the extra copy adds a line to every search. Record the decision; no code.
+2. Vision: the no-match "Clear search" button sits at the 44px target (check the button's height in the audit at 390). Check: `tap-size --width 390 --ids lobby` reports 0 under 44 px for the Clear search button when the no-match line shows.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W185b-2.
+
 ## UI-W201 results
 
 - W201-1 Wrath at 390 by 844: Spin's bottom 807, no sideways scroll. Pass.
@@ -16347,3 +16359,88 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W202-2 and W202-3: not started this cycle; they stay queued.
 
 - Next: UI-W202-2 (the Wheel's pays table row height at 390).
+
+## UI-W185b result (2026-12-03): decision and measured button; no code
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Filter in the count line: decided no. The filter chips already show each filter's total, and the extra words would add a line to every search. Rejected: "3 games match “dice” in Slots". Recorded.
+- 2. "Clear search" on the no-match line (probe at 390 px with "zzzz"): 138 by 46 px, above the 44 px target. Clean; no change.
+
+## Section UI-W186b: next queue (2026-12-03)
+1. Vision: the lobby search count and the filter chips agree when a filter is on: with "Slots" chosen and "dice" typed, the count reads the number of visible tiles, not the whole-catalogue count. Check: probe with the Slots chip and "dice" (count = visible tiles).
+2. Vision: the search field keeps its text when a game is entered and the player returns to the lobby (or it clears; decide and record). Check: probe enter a game and go back via the "Lobby" link; record the state; if the text is lost, keep it and record.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W186b-1.
+
+- W202-2 Wheel pays table rows at phones up to 560 px: padding 4 px top and bottom (css/app.css). Table height 222 to 198 px; Spin's bottom 953 at 390 (was 977), 930 at 360, 948 at 320. `audit --ids wheel --widths 320,360,390` clean. The check (table under 200 px) is met; Spin at or above 844 is not: the remaining 110 px are the bet panel and the stage. Note: UI-W195-1 recorded Spin at 605 at 320 measured after a spin; a static measurement today gives 948, so the post-spin layout differs, and the 605 figure is not a static fold.
+- W202-3 (the hint under Spin at 390): not started; stays queued.
+
+- Next: UI-W202-3.
+
+## UI-W186b result (2026-12-03): count agrees with the filter; return resets, kept
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Slots chip with "dice" typed: 0 visible tiles, the count reads "0 games match “dice”" (the no-match line shows). The count is the visible tiles, with the filter applied. Clean.
+- 2. Return from a game (probe: open #/dice, go back): the lobby reopens with the search empty, the filter on All and 280 tiles. Decision: keep. The lobby is rebuilt on each visit, and saving the search and filter across routes would add lobby state for a small gain. Recorded; no change.
+
+## Section UI-W187b: next queue (2026-12-03)
+1. Vision: the lobby's count line announces changes politely; check the live region reads once per keystroke without flooding (probe: the line's aria-live is "polite", and the text changes only when the count changes). Check: the probe counts text changes over five keystrokes.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W187b-1.
+
+## UI-W202-3 result
+
+- W202-3 text widows at 320, 390 and 1280: 4308 paragraphs and titles measured, 0 one-word last lines (the Wheel's hint included). Pass; no change.
+
+## Section UI-W203: next queue, by looking
+
+1. Wheel at 390 by 844: Spin's bottom is 953 after UI-W202-1 and -2; the bet panel's chips row (60 px) could move to one line with the bet line at phones. Check: Spin's bottom at or under 900 at 390, and `audit --ids wheel --widths 390` exit 0.
+2. Keno at 390 by 844: the Play bottom after picks (1155 to 1328 at 320 and 360 earlier). Recorded decision (UI-W196-4); check only that the number is in the notes, no change.
+3. Lobby at 844 by 390 (landscape) first tile: recorded (UI-W201-4). No change.
+4. Vision: a phone-only chips row at 390 for the Wheel (chips at 40 px) if item 1 is not enough. Check: chips 44 px at the tap check, `tap-size.cjs --width 390 --ids wheel` exit 0.
+5. Vision: a shorter Wheel hint at 390 (the copy is 3 lines under Spin). Check: `text-widows.cjs` still 0, and the hint's height measured.
+
+- Next: UI-W203-1 (the Wheel's chip row at 390).
+
+## UI-W203 result
+
+- W203-1 Wheel's bet line at 390: the chips 60 to 44 px (the tap floor); the bet line on one row from 341 to 560 px (`flex-wrap: nowrap`, with the Spin and tool padding tightened so it fits 358 px). Spin's bottom 881 at 390 (was 1008 before UI-W202, 953 after it), 858 at 360, 932 at 320 (wraps there, as before). No sideways scroll. `audit --ids wheel` clean at 320, 360, 390; `tap-size --width 390 --ids wheel` 0 under 44 px. Pass (check: 881 at or under 900).
+- The first version (nowrap at every width) overflowed by 39 px at 320 and 19 px at 360; it was narrowed to 341 px and up before shipping.
+
+- Next: UI-W203-4 (Vision: a chip row at 390 is now 44 px; check the tap check at 390 for the other screens with 60 px chips is a separate item, see the Vision list).
+
+- W203-2 (Keno's Play, recorded in UI-W196-4) and W203-3 (landscape lobby, UI-W201-4): decisions, no change.
+- W203-4 and W203-5 (Vision): replaced by W204-1 and W204-5 below.
+
+## Section UI-W204: next queue, by looking
+
+1. Wheel at 320 by 844: Spin's bottom is 932 with the bet line wrapping. Check: `audit --ids wheel --widths 320` exit 0 and Spin's bottom at or under 900 after a measured change (chip or tool sizes at 320 only).
+2. Tap sizes at 390 for the chip screens: `node tools/ui/tap-size.cjs --width 390 --ids dice,mines,coinflip,baccarat,wheel` exit 0.
+3. Tap sizes at 390 for the lobby tiles: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exit 0.
+4. Tap sizes at 1280 (desktop) for the lobby and the Wheel: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,wheel` exit 0 (the phone rules must not shrink desktop targets).
+5. Vision: a sticky Spin only for the Wheel at 390 (the bet line stays in view while the stage is read). Check: Spin's bottom at or under 844 at 390 with `audit --ids wheel --widths 390` exit 0; decision recorded if it covers the stage.
+
+- Next: UI-W204-2 (tap sizes at 390 for the chip screens).
+
+## UI-W187b result (2026-12-03): live count is polite and changes only with the count
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Typing "dice" one key at a time (probe, MutationObserver on the count): `aria-live` is polite; four keys gave four text changes, 249, 92, 71, 68 games, and each change is a real change in the number. No extra announcements. Clean; no change.
+
+## Section UI-W188b: next queue (2026-12-03)
+1. Vision: the count line's colour contrast at 320 px on the lobby (the contrast audit covers 390 and 1280 only). Check: `audit contrast --ids lobby` at 320 if the tool takes a width, else record "390 and 1280 only, the same token as the placeholder".
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W188b-1.
+
+## UI-W204 results
+
+- W204-2 tap sizes at 390 for dice, mines, coinflip, baccarat, wheel: 66 targets, 0 under 44 px. Pass.
+- W204-3 tap sizes at 390 for the lobby: 120 targets, 0 under 44 px. Pass.
+- W204-4 tap sizes at 1280 for the lobby and the Wheel: 384 targets, 9 under 44 px (the desktop filter pills, the lobby's back link at 20 px tall, and a few 36 px buttons). Decision: the 44 px floor is the phone rule (REVIEW.md, the lane's shared rules); desktop pointers are finer, so these are recorded, not changed. The phone rules do not reach desktop, as this check shows.
+- W204-1 (Wheel at 320, Spin at or under 900) and W204-5 (sticky Spin for the Wheel): not started; queued.
+
+- Next: UI-W204-1.
+
+## UI-W204-1 result
+
+- W204-1 Wheel at 320: the bet line stays on one row up to 340 px (the BET caption hidden, the Spin and tool padding a step tighter; css/app.css). Spin's bottom 828 (was 932), no sideways scroll, `audit --ids wheel --widths 320` clean. Pass (check: at or under 900). Decision: the BET caption is hidden on this screen at 320 only; the amount still shows the bet. Rejected: a smaller Spin (the 44 px rule keeps it), and a shorter pays table (already at 198 px).
+- W204-5 (sticky Spin for the Wheel): not started; stays queued.
+
+- Next: UI-W204-5.

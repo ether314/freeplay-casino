@@ -1,3 +1,11 @@
+## UI lane: the Lucky Wheel's bet line fits on one row at 320 px
+
+At 320 px the BET caption is hidden on the Wheel and the bet line stays on one row, so Spin is on the first screen (its bottom moved from 932 to 828 px). The amount still reads as the bet.
+
+## UI lane: the Lucky Wheel's bet line fits on one row at phone widths
+
+Between 341 and 560 px the Wheel's chips are 44 px and the bet line (the amount, the half and double buttons, and Spin) stays on one row, so Spin moved up from 1008 to 881 px at 390 px. At 320 px the line still wraps.
+
 ## UI lane: the Roulette bet panel has a solid background on phones
 
 The bet panel's top edge was see-through, so board numbers showed between the chips as the board scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
