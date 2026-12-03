@@ -11712,6 +11712,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `text-widows.cjs --widths 768,1024,1280,1366` as one run (a single standing guard). Check: no game-screen one-word line.
 
 Next: UI-V78-1.
+
+## Section UI-V78 readings (lane backlog, 2026-12-03)
+
+- 1. Not run again in this pass: the headings flake (UI-V77-5) is left for the next pass, run alone, since the other session's phone-fold work is in flight.
+- 2. PASS: `focus-return.cjs --width 1280`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `name-check.cjs` (exit 0) and `title-check.cjs` (280 titles naming the game, 0 mismatches, exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 320`: 0 text elements under 11 px on 280 routes.
+- 5. PASS: `text-widows.cjs --widths 768,1024,1280,1366`: 5729 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-V78 (this pass's readings) closed; the other session's UI-V78 and UI-V79 sections are its own and are not changed here.
 ## UI-V78 (2026-12-03): the Dice Duel's phone fold (own item, from the 390 by 844 measurement)
 - 1. PARTIAL: `css/app.css` (the phone rule for `.game.diceduel` at 560 px wide and 900 px tall): chips 48 px, dice 52 px, stat boxes tighter. Roll bottom 923 px to 875 px at 390 by 844; still 31 px over the fold. Audit clean at 320 and 390 on `diceduel` and `diceduelboost`. Measured breakdown before the change: chips 60 px, each dice row 60 px, each stat box about 75 px, the payout list two rows (67 px). Left: the 31 px, which needs a layout decision (the two stat boxes side by side, or the payout list in one row). Decision: leave it for the next pass, since the stat row already has its labels at 16.4 px and shrinking more breaks the label size rule.
 - New folds seen in the same run (not from this change, which matches only `.game.diceduel`): `boostdice` Roll bottom 1036 px and `sicboboost` Roll bottom 902 px, at 390 by 844. They were not in the earlier 390 by 844 run (2 folds more than before). Recorded for the next pass; not yet traced to a commit.
