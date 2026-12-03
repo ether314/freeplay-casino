@@ -14482,3 +14482,13 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W145-1 (Vault Rush at 320 px).
+
+## Section UI-W145 result (2026-12-03): queue done, one fix
+
+- UI-W145-1 Vault Rush at 320 px: audit clean; reel frame, tagline and Turbo / Auto row fit the gutter. No change.
+- UI-W145-2 Roulette at 320 px: audit clean, and the status line "Place your chips, then spin." left "spin." alone on its last line. FIXED: `.rl-msg` gets `text-wrap: balance` (`css/app.css`). The widow tool did not measure `.rl-msg` (a div, not in its selector list), so it reported 0 where the line had one. Fix to the tool: `tools/ui/text-widows.cjs` now also measures `.rl-msg`, `.pm-status`, `.pm-note`, `.lp-status`, `.hs-status`, `.ge-status`, `.gd-status`. Check after the change: `text-widows --widths 320,390,1280` exit 0, 0 one-word last lines in 4302 paragraphs and titles over 281 screens and the lobby; the tool before the selector change had caught the one at 320 (exit 1). Audit roulette at 390 also clean.
+- UI-W145-3 Keno Boost at 390 px: audit clean; board, pick count and Quick pick / Clear fit. No change.
+- UI-W145-4 Lucky Wheel at 1280 px: audit clean. Measured: the wheel stage is 289 px wide at 1280 by 800 (Spin bottom at 750) and 340 px at 1280 by 1000 (Spin bottom at 852). The stage is sized by window height, so a larger wheel would push Spin below the fold on common desktop windows. Decision: no change. Recorded so the size is not raised without a height rule. Art note for the art lane: the thin top segments (4.5x, 12x) crowd their labels at some rotations; not changed here (wheel art is the art lane's).
+- UI-W145-5 Blackjack at 1280 px: audit clean; table, bet row and Deal fit above the fold. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W146 (Vision: the lobby's "The Gaming Floor" heading at 1024 by 768 sits below the fold; decide whether the hero should shrink at short desktop heights; measure first).

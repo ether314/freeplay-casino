@@ -1,3 +1,7 @@
+## UI lane: the roulette status line wraps in balance
+
+The "Place your chips, then spin." line no longer leaves "spin." alone on its last line at 320 px.
+
 ## Art lane: the Gem Rush Boost SPIN sheen is drawn from copies sized to its button
 
 The Boost version of the SPIN sheen now uses the same 256, 96 and 48 px copies as the base sheen (it was the 512 px file, at 2 to 6 times its drawn size). Checked: `picture-sizes.cjs slotsboost` at 390 and 1280 px, 2x, flags nothing; the four Gem Rush fingerprints match.
