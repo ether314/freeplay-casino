@@ -1,3 +1,7 @@
+## UI lane: on a phone held sideways, the games come before the progress card
+
+On a short landscape phone the lobby's games start about 450 px higher, so they are nearer the top. The progress card now sits below the games in that layout only; portrait is unchanged. The keyboard order follows the screen.
+
 ## UI lane: the search field's clear button is a 44 px tap target
 
 The clear (×) button in the game search is 44 px across, up from 32 px, so it is easier to hit on a phone. Its glyph is the same size.

@@ -552,6 +552,20 @@ export function mount(root, ctx) {
     ),
   );
 
+  // UI-V9dd-1: on a short landscape phone (a phone held sideways) the games come before the progress card, so the games are nearer the top.
+  // The card moves in the DOM, not only in CSS, so the keyboard order follows what is on screen. Portrait keeps the card above the games.
+  const shortLandscape = matchMedia('(orientation: landscape) and (max-height: 500px)');
+  const placeProgress = () => {
+    const sec = root.querySelector('.lobby');
+    const sh = sec?.querySelector('.section-head');
+    const tl = sec?.querySelector('#game-tiles');
+    if (!sh || !tl) return;
+    if (shortLandscape.matches) tl.after(progress.el);
+    else sh.before(progress.el);
+  };
+  placeProgress();
+  shortLandscape.addEventListener?.('change', placeProgress);
+
   let hero = null;
   let alive = true;
   const host = root.querySelector('.hero-3d');

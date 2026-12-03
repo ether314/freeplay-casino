@@ -21160,3 +21160,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: re-run `audit.cjs --ids dice,pickthree,keno --widths 390` to confirm no layout change from the opacity edit. Check: exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W311-1.
+
+## Section UI-V9dd: the games before the progress card on a short landscape phone (2026-12-03)
+- Decision (made by the lane, not a person-only item): on a short landscape phone (max-height 500px, landscape) the progress card moves below the games. A layout choice that is measurable, so it is built here. The compact-hero item in REVIEW.md stays for a real-phone check of the look.
+- V9dd-1: the first tile at 844x390 moved from 1154 px to 677 px; at 667x375 from 1381 px to 904 px. Pass.
+- The move is in the DOM (`js/lobby.js`, `placeProgress`), not only CSS, so keyboard order matches the screen (WCAG 1.3.2). Portrait keeps the card above the games (checked at 390x844). A first attempt used CSS `order`; it was replaced because it changed the visual order without the DOM order.
+- Checks: `audit --ids lobby --widths 320,390` exit 0; `audit keyboard` exit 0 (281 screens); `landscape-check.cjs`: sideways 0, dialogs with Close out of reach 0, 2 lobby rows (the games are still below the fold, nearer the top), 525 game rows (526 recorded). Pass.
+- Recorded limit: the games still start below a 390 px viewport at 844x390. Fully above the fold would need the hero text to shrink, which is a design change for a person to judge.
+- Next: UI-V9de (to be written from the landscape rows, or the next Vision section).
