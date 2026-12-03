@@ -6670,3 +6670,14 @@ Written when the one-hundred-twenty-ninth queue closed. Nothing is parked.
 1. Phone lobby dice: the dice are below the first screen at 400 px; find the scroll at which the dice first show (try `SCROLL_PX=600` and `SCROLL_PX=800`). Check: the RESULT line at the scroll where the dice show; the dice's PSNR is in the watch table if under 41 dB (they read 40.3 to 42.3 at the full scroll).
 2. Lobby at 1366 by 768, 1x, after a scroll: `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirtieth, results (2026-12-03)
+1. Phone lobby dice: DONE. The dice are not on the screen at 400, 600, 1000 or 1400 px (the tile row shows, no dice). At 3000 px they show: die-4 at 190 px 41.4 dB, die-3 at 213 px 41.5 dB, die-5 at 218 px 40.3 dB (the watch row). RESULT every icon at or above 39 dB.
+2. Lobby at 1366 by 768, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 56 vector). Lowest diamond-144 at 125 px, 40.9 dB (the watch table's diamond-144 row is at 127 and 130 px, so this is a new drawn size: add it to the row's note).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-first (2026-12-03)
+Written when the one-hundred-thirtieth queue closed. Nothing is parked.
+1. Diamond-144 watch row: re-measure at 125 px (`win-psnr.py 125 diamond-144.webp`) and add the value to the row's note with the other drawn sizes (127, 130). Check: the three values and the lowest, so the next session sees the whole range.
+2. Lobby at 1280 by 800, 1x, after a scroll: `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Already done at 1280 by 800, 1x (40.5 at 127 px); re-run to confirm the same lowest value. Check: the RESULT line and the lowest value.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
