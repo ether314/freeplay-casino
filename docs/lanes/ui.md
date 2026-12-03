@@ -18400,3 +18400,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9d-5 (Vision): ArrowUp from the first tile returns focus to the search field. Check: from tile 1, ArrowUp focuses `game-search` with the query intact. Files: js/lobby.js.
 - Next: UI-V9d-1.
 
+## UI-V9d-1 result (2026-12-03): focus stays on the chip
+- Probe before: Enter on "Slots", Space on "Table games" → focus on the body (the chips are rebuilt on each click).
+- Decision: after the rebuild, focus goes back to the chip that was pressed. A mouse click also focuses the chip, but `:focus-visible` stays false (probe), so no ring shows for a tap. Rejected: keeping the old chip nodes (a larger change to renderFilters).
+- Probe after: Enter on "Slots" → focused "Slots · 20"; Space on "Table games" → focused "Table games · 115"; mouse click on "Slots" → no focus-visible; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9d-2.
+
+
+## UI-W272 sweep result (full run, 390 px, all 280 routes)
+
+- First full sweep: 280 routes, 1610 controls pressed, 785 covered (skipped), 160 gaps. Every gap was a chance-game control with no press state: pick numbers (`.ck-num`, incl. `.on`), Sic Bo bets (`.sb-bet`), Bingo cells (`.bg-cell`), Crash auto-cash-out (`.crash-auto`), Pick Three/cards/coins (`.pk-card`, `.pc-coin`) and penalty zones (`.pen-zone`). Routes: bingo, chuckaluck, crash, facepick, fivefaces, fourfaces, penalty, pickcard, pickcoin, pickthree, sicbo, sixsymbols, threefaces, twodice, twofaces, plus the boost variants.
+- W272-3 fix (css/app.css, one rule): all seven classes sink 2 px while pressed, `:not(:disabled)` only.
+- Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
+- Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
+- Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.
