@@ -13523,3 +13523,6 @@ Next: UI-W95-3 (Vision item 3): the chip row of the 10 most used games at 320 px
 Next: UI-W95-4 (Vision item 4): `audit keyboard --ids lobby` (the search field's focus order; no change yet).
 - UI-W95 item 4 DONE: `audit keyboard --ids lobby`: clean (exit 0).
 Next: UI-W95-5 (Vision item 5): the Gem Swap win readout at 320 px (one line after a match).
+- UI-W95 item 5 DONE: the Gem Swap readout (`.dice-message`, set to each message the game writes) at 320 px: the fresh-board text and the no-match text take 2 lines, the cascade, no-moves and glow texts 1 line. Nothing overflows; the shared `text-wrap: balance` on `.dice-message` (css/app.css line 804) keeps the second line from being one word. No change.
+- Section UI-W95 closed (items 1 to 5).
+Next: write the UI-W96 Vision list (five items) and start the first; the owner's progress-card decision stays open in REVIEW.md.
