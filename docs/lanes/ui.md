@@ -11299,4 +11299,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `focus-return.cjs` after the UI-V58 changes (the dialogs are unchanged, so a rerun confirms it). Check: exit 0.
 5. Vision: `fold-check.cjs --width 1280 --height 800` and `--width 1024 --height 768`, and record the counts beside the UI-V56 to V58 numbers (keno and roulette, recorded). Check: a count per size and no new route.
 
-Next: UI-V59-3.
+
+- 2026-12-03: UI-V59-3 PASS: `return-text.cjs --paytable`: 256 headers, 10 Paytable returns checked, 0 mismatches (exit 0).
+- 2026-12-03: UI-V59-4 PASS: `focus-return.cjs`: 294 dialogs closed by Escape, 0 without focus back on the opener (exit 0).
+- 2026-12-03: UI-V59-5: `fold-check.cjs --width 1280 --height 800`: 2 folds (roulette and rouletteboost, Blocked), down from 6 before UI-V56. `--width 1024 --height 768` (UI-V58-3 readings): keno and kenoboost (parked), roulette and rouletteboost (Blocked), and one dice or threecard reading that varies between runs.
+- Section UI-V59 closed. Next: write UI-V60 from the Vision list before starting its first item.
+
