@@ -15168,3 +15168,17 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Gem Swap at 768 px: viewport read of the board. Check: `audit --ids gemswap --widths 768` exit 0 plus the viewport read.
 
 - Next: UI-W168-1 (Progress achievements list at 1280 px).
+
+## Section UI-W157 result (2026-12-03): items 1, 2, 3 and 5 clean; item 4 skipped by its own condition
+- UI-W157-1 Coin Pusher at 390 px: audit exit 0; screenshot read: scoreboard, shelf, drop prompt fit. No change.
+- UI-W157-2 Marble Race at 768 px (route id `marbles`, checked with `audit list`): audit exit 0; screenshot read: five marble chips, the track, Start race and rules fit. No change.
+- UI-W157-3 Penalty Shootout at 320 px: audit exit 0; screenshot read: goal, pitch, prompt and the rules text run down with no sideways scroll. No change.
+- UI-W157-4 not re-run: the lobby's tile code (`js/lobby.js`) has not changed since UI-W146-Q2 (its last commit is older), so the 1440 px tile-frame check stands.
+- UI-W157-5 `text-widows --widths 390` exit 0: 1430 paragraphs and titles, 0 one-word last lines.
+## Section UI-W158: next queue, by looking (2026-12-03)
+1. Ring Toss (or the closest route in `audit list`) at 390 px: `audit --ids <id> --widths 390` exit 0 plus a screenshot read.
+2. Lucky Numbers at 768 px: `audit --ids luckynumbers --widths 768` exit 0 plus a screenshot read (check the id with `audit list` first).
+3. Quick Draw at 320 px: `audit --ids quickdraw --widths 320` exit 0 plus a screenshot read (check the id first).
+4. Achievements list on Progress at 320 px, the locked and unlocked filters: tap "Unlocked only" and screenshot. Check: `audit --ids progress --widths 320` exit 0 plus the read.
+5. Keyboard at 320 px for Marble Race and Penalty Shootout: `audit keyboard --ids marbles,penalty --widths 320` exit 0.
+- Next: UI-W158-1 (check the route id first).
