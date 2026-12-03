@@ -8864,3 +8864,25 @@ Queue, three-hundred-and-twenty-fourth (2026-12-03)
 1. The hero coin's contrast at 320 by 568, 1x and at 390 by 844, 2x, as numbers, for the owner's decision in REVIEW.md line 268: screenshot both (`node tools/playtest/art-shot.cjs <w> <h> <dpr> "" <out.png>`), crop the coin's rim and face and a patch of the card beside it with no coin (find the coin's box with the hero's DOM: `.hero` or its canvas, measured by `getBoundingClientRect` in a short script in the scratchpad), and report the mean luma of each and their ratio (relative luminance contrast, WCAG style). Check: two ratios in one line in the notes and in the REVIEW.md entry; no code change.
 2. The lobby at 360 by 640, 1x (the common Android width, not yet on record for the lobby hero or the tiles): `node tools/playtest/art-shot.cjs 360 640 1 "" <out.png>` and a scrolled read of one tile by selector (`a.tile[href="#/gemstack"]`). Check: one line for the hero, one for the tile.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-nineteenth, results (2026-12-03)
+1. Paytable (slots) at 1280 by 720, DPR 1.5: DONE. RESULT every icon at or above 39 dB (8 raster; lowest 46.0 dB, crown and diamond at 72 px).
+2. Sins at 1366 by 768, DPR 1.25 (IDS=lust, 15 copies): DONE. RESULT every copy at or above 39 dB (lowest envy-win-288 at 151 px, 49.0 dB).
+3. Watch row, sloth-win-288 at 233 to 260 px: NOT REACHED by the sweep. At 1920 by 1080 (1x and 2x) and 2560 by 1440 (1x) the sweep never drew the 288 copy in that band (sloth 288 drew only at 148 to 150 px; at 2x the master drew at 295 px). Direct check, `python3 -I tools/playtest/win-psnr.py <px> sloth-win-288.webp`: 233 px 46.0 dB, 246 px 45.5 dB, 260 px 44.9 dB. This disagrees with the 39.2 to 39.6 dB recorded for that band earlier. Not reconciled: the earlier reading's method or master is unknown. No file change; see queue 320 item 1.
+
+Queue, three-hundred-and-twentieth (2026-12-03)
+1. Reconcile the sloth band: find the earlier 39.2 to 39.6 dB measurement for sloth-win-288 at 233 to 260 px in this file (queues 190 to 317) and note its method (tool version, master, px). Run `python3 -I tools/playtest/win-psnr.py 233 sloth-win-288.webp` again. Check: a line here saying which reading stands and why. If the earlier one used a different master, correct the watch row; if not, record that the current tool reads higher and move the row to closed.
+2. Paytable (slots) at 1920 by 1080, DPR 1.25: `SIZES=1920x1080@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Lobby at 1920 by 1080, DPR 1.5: `SIZES=1920x1080@1.5 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+
+Queue, three-hundred-and-twentieth, results (2026-12-03)
+1. Reconcile the sloth band: DONE, the old reading is superseded. The 39.2 to 39.6 dB figures (233 and 260 px) were measured against the lossy sloth master before commit dfd3c86f (2026-12-03, "the sins' win pictures are rebuilt lossless from their SVG truth"). The rebuilt files read 46.0 dB at 233 px, 45.5 at 246 and 44.9 at 260 (the direct checks above). The sloth watch row is CLOSED. The 300 px note in queue 199 stays as recorded (the 288 is not drawn there).
+2. Paytable (slots) at 1920 by 1080, DPR 1.25: DONE. RESULT every icon at or above 39 dB (8 raster). WATCH: crown-64 at 60 px reads 39.6 dB (the 64 copy stays; the 96 copy reads 49.0 and costs bytes on every 1x open, as recorded for queue 255).
+3. Lobby at 1920 by 1080, DPR 1.5: DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 231 px, 41.2 dB).
+4. Sins 288 copies at 233 px on the rebuilt files (direct, win-psnr.py): DONE, all seven at or above 39 dB: envy 45.1, greed 47.5, wrath 49.3, pride 47.2, lust 50.2, gluttony 49.6, sloth 46.0.
+Sins 288 at 1280 by 720 DPR 1.5 (queue 318) and 1366 by 768 DPR 1.25 (queue 319) were swept before dfd3c86f and are not re-read; the rebuilt files only raise these figures, but they are not re-measured here.
+
+Queue, three-hundred-and-twenty-first (2026-12-03)
+1. Lobby at 1280 by 800, DPR 2 (the 2x desktop size): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 1280 by 800, DPR 2: `SIZES=1280x800@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Sins 288 copies at 260 px on the rebuilt files (direct): `for s in envy greed wrath pride lust gluttony sloth; do python3 -I tools/playtest/win-psnr.py 260 $s-win-288.webp; done`. Check: seven lines, each at or above 39 dB; the lowest named here.
