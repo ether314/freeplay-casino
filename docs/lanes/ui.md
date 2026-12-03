@@ -22282,3 +22282,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Lobby hero picture at 390 px (REVIEW.md item): the 3D canvas is 142 x 81 px. Decide whether the hero gives the picture more height on phones. Check: the canvas area is measured before and after; the welcome text does not move up off the screen at 390 px.
 2. Pachinko and Gem Breaker: the title scrolls under the top bar after Launch (REVIEW.md item). Check: `node tools/playtest/gembreaker-hit.cjs` or an equivalent measurement shows the title inside the viewport after Launch.
 - Next: UI-W348-1.
+## UI-W348 results (2026-12-03)
+- W348-1 lobby hero at 390 px: the REVIEW figures (142 x 81 canvas, 243 px card) are stale. Now the canvas is 177 x 73 px and the welcome card is about 218 px tall. Decision: no change, because a taller canvas moves "Welcome to the House" down and the picture is decoration. Recorded in REVIEW.md.
+- W348-2 Gem Breaker and Pachinko titles at 390 px before and after Launch or a drop: title at y 147, top bar ends at y 117, scrollY 0. Not reproduced. Recorded in REVIEW.md with the note that a person may confirm by eye.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W349: queue (each with its check)
+1. Read the remaining UI-lane REVIEW.md items (Keno board bulbs, Lobby hero, Chuck-a-luck Boost title, Crash auto cash-out row) for ui-owned work. Pick the first one that is a UI file and has a check, and do it. Check: the item's measurement before and after, plus the lobby audit.
+- Next: UI-W349-1.
+=======
+>>>>>>> origin/main
