@@ -28,7 +28,7 @@ Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), t
 
 RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/playtest/win-draws.cjs` (new: it keeps spinning until a target draws, rather than stopping at the first win): after 79 spins `star-burst-288.webp` at 112 and 114 px, measured 43.6 and 43.5 dB. The probe that stopped at the first win was the cause.
 
-Blocked (2026-12-03): Tried: eighty-eighth item 2, the halo draw path on a 1x phone. At 320 by 568, 1x, 120 spins drew no glow; at 390 by 844, 1x, the probe reported "no spin button" and 11 spins with no glow. Would unblock: a probe that finds the SPIN control at 1x phone widths (the layout differs there), or a forced win in a scratch page.
+RESOLVED (2026-12-03): the 1x phone draw path was seen with `tools/playtest/win-draws.cjs` at 390 by 844, 1x, after 11 spins: halo 64 copies at 57 and 59 px (topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8, crown at 59 px 42.8 dB) and the star 288 at 57 px (47.3 dB). The earlier probe was the cause (it stopped at the first win).
 
 RESOLVED (2026-12-03): the star burst at 1920 by 1080, 2x was seen with `tools/playtest/win-draws.cjs` after 9 spins: `star-burst.webp` (the master) at 293 px, which is 99 dB by construction (no copy involved).
 
@@ -6346,3 +6346,12 @@ Queue, one-hundred-sixth, results (2026-12-03)
 1. Star burst at 1920 by 1080, 2x (second sighting): DONE, no change. SEEN after 22 spins: `star-burst.webp` (the master) at 293 device px (three times). 99 dB by construction.
 2. Star 288 at 1366 by 768, 2x (the watch item): DONE. Re-measured in a second run (12 spins, `star-burst-288.webp` at 206 px, three times): 40.3 dB again, the same value. Watch item kept on the list.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixth, results, the parked 1x phone (2026-12-03)
+- 1x phone draw path at 390 by 844, 1x: SEEN with `win-draws.cjs` after 11 spins (the Blocked note at the top is marked RESOLVED). Halo 64 copies at 57 px: topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8 dB; crown-halo-64 at 59 px 42.8 dB; star-288 at 57 px 47.3 dB. All pass (lowest diamond 41.6, the value already on the watch list, now confirmed at 57 px).
+
+Queue, one-hundred-seventh (2026-12-03)
+Written when the one-hundred-sixth queue closed. Nothing is parked now except the 1920 by 1080, 1x star, which the new probe may see with more runs.
+1. Star burst at 1920 by 1080, 1x: one more run of `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: a sighting with `ptpsnr.py` on the copy at its px; or "not seen" with the total spins (the third try).
+2. Watch list: add the diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB, pass, not a watch). Check: the table has the diamond line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
