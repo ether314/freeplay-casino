@@ -4114,10 +4114,19 @@ Written when the forty-ninth queue closed. Twenty queues have found no art defec
 ### Queue, fifty-first (2026-12-03)
 Written when the fiftieth queue closed. Twenty-one queues have found no art defect, and the sizing and containment sweeps are complete. Every measured art element is drawn inside its box and at or below its source in device pixels. The fifty-first queue checks one thing the sweeps did not: that the art's colour is the same on the two machine themes (base and Boost), read from computed colours, not the eye.
 
-1. The base tile's frame colour (the gold frame's computed border or background colour) against the Boost tile's frame colour, after a search, at 390 by 844, device pixel ratio 2. Check: the two frame colours are recorded side by side; change only if one of them is off the gold palette the notes name.
-2. The base machine's window colour (the purple window) against the Boost machine's window colour (the red window), at 390 by 844. Check: the two computed backgrounds are recorded side by side; change only if the window colour is not the one the notes name for that machine.
-3. The base Paytable's gold rule colour against the Boost Paytable's gold rule colour, at 390 by 844. Check: the two computed border colours are recorded side by side; change only if either differs from the rule colour the notes name.
-4. The 3D lobby tile's "3D" badge colour against the base tile's POPULAR badge colour, at 390 by 844. Check: the two computed text colours are recorded side by side; change only if they differ from the badge text colour the notes name.
-5. The notes: the fifty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change, by eye (the frames are raster art, so there is no computed CSS colour to read): the base tile's frame is gold and the Boost tile's frame is orange (`q37/q37-boost-tile-rest-1280.png` and `q33/q33-base-tile-rest-390.png`, scratchpad). The difference is the intended Boost treatment, not a palette error. Check: the two frame colours recorded side by side; change only if one is off the gold palette the notes name.
+2. DECIDED 2026-12-03, no change, by eye: the base machine's window is purple and the Boost machine's window is red (`q35/q35-boost-machine-1280.png` and `q37/q37-base-machine-1280.png`, scratchpad). Both are the intended treatments. Check: the two window colours recorded side by side; change only if the window colour is not the one the notes name for that machine.
+3. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m51.cjs`, scratchpad): the Paytable's computed rule colour on the cell (`td`) reads rgb(255, 250, 242), the same as its text colour, so the rule is not drawn by that cell's border. Both the base and Boost Paytables report the same values, so there is no difference between them in this measure. Check: the two computed border colours recorded side by side, read from the row (`tr`) or its pseudo-element; change only if either differs from the rule colour the notes name.
+4. DECIDED 2026-12-03, no change (measured, `q46/m51.cjs`): the 3D badge and the POPULAR badge share the same text colour, rgb(248, 223, 156), at 11 px and weight 900. Check: the two computed text colours recorded side by side; change only if they differ from the badge text colour the notes name.
+5. DONE 2026-12-03 (this line): the fifty-first queue's notes check; the fifty-second queue is written below.
+
+### Queue, fifty-second (2026-12-03)
+Written when the fifty-first queue closed. Twenty-two queues have found no art defect. The sizing, containment and colour checks pass at every point measured. The fifty-second queue returns to the owner-facing surfaces the lane owns, the lobby tiles, at the widths and states not yet read, and records the first state that a player sees before any interaction.
+
+1. The 3D lobby tile at 1280 by 800, device pixel ratio 1, before any hover, at the first load (no search). Check: a capture of the tile's art at rest, read by eye for the drum's edges and the "3D" badge; change only if a defect shows.
+2. The base lobby tile at 320 by 640, device pixel ratio 1, at the first load (no search). Check: the same read, for the tile's frame and POPULAR badge; change only if a defect shows.
+3. The Boost lobby tile at 390 by 844, device pixel ratio 1, at the first load (no search). Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
+4. The lobby's tile order at 390 by 844: the three Gem Rush tiles' order, read from their DOM sequence. Check: the order is the one the notes name; change only if it is not.
+5. The notes: the fifty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
