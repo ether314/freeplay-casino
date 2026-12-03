@@ -1,3 +1,7 @@
+## UI lane: the recently played chips are 44 px tall, and their category uses American spelling
+
+The "Jump back in" chips are at least 44 px tall to tap, and say "Player-favored" like the filter.
+
 ## UI lane: the featured game reads as a phrase
 
 A screen reader now reads "Today's feature" and the game name as separate words.

@@ -289,7 +289,8 @@ server.listen(0, '127.0.0.1', async () => {
         const sds = ok.map((x) => x.r.sd), lumas = rows.map((x) => x.r.coinLuma);
         const mean = sds.reduce((a, b) => a + b, 0) / sds.length;
         const lo = ok[sds.indexOf(Math.min(...sds))], hi = ok[sds.indexOf(Math.max(...sds))];
-        console.log(`  diamond sd mean ${mean.toFixed(2)}, minimum ${lo.r.sd} (at ${lo.t} s), maximum ${hi.r.sd} (at ${hi.t} s); coin luma ${Math.min(...lumas)} to ${Math.max(...lumas)}`);
+        const lumaMean = lumas.reduce((a, b) => a + b, 0) / lumas.length;
+        console.log(`  diamond sd mean ${mean.toFixed(2)}, minimum ${lo.r.sd} (at ${lo.t} s), maximum ${hi.r.sd} (at ${hi.t} s); coin luma mean ${lumaMean.toFixed(1)}, ${Math.min(...lumas)} to ${Math.max(...lumas)}`);
       }
       if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
       await ctx.close();

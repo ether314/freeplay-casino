@@ -19169,10 +19169,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 ## UI-V9ah results (2026-12-03): all pass, no code
 - V9ah-1: opening "Gem Rush" from the lobby (Enter on the first tile) → its h1 sits at 161 px of an 844 px viewport. Pass.
 - V9ah-2: "← Lobby" returns with "All games · 280" selected. Pass.
-- V9ah-3: not measured this run (focus after the back link). Open for the next queue.
+- V9ah-3: Enter on "← Lobby" → focus on the first game tile ("Dice Roll") inside the grid, not on the body. Pass.
 - V9ah-4: the recently played jump strip shows "Gem Rush" after the visit (`.jump-chip`, lobby.js line ~507). Pass.
 - V9ah-5: `document.title` at `#/gem…` route: "Gem Rush · Freeplay". Pass.
-- Next: UI-V9ah-3 (open).
+- Next: write UI-V9ai (the UI-V9ah queue is done).
 
 
 
@@ -19181,7 +19181,50 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W275-1 Press sweep at 768 px, all 280 routes: 1563 controls pressed, 832 covered (skipped), 0 gaps. Pass; no code change.
 - Next: UI-W276-1, the layout audit across all routes at 768 px (`node tools/ui/audit.cjs --widths 768`, one background run with a wait on its pid). Check: exit 0, or each finding recorded and fixed as one rule per class.
 
+## Section UI-V9ai: next queue (2026-12-03)
+1. UI-V9ai-1 (Vision): the game screen's "Your numbers" button (header) opens the dialog at 390 px and its Close returns focus to it (focus-return covers it: run `node tools/ui/focus-return.cjs`, exit 0). Check: exit 0. Files: none unless it fails.
+2. UI-V9ai-2 (Vision): the lobby's jump strip (recent games) chips are ≥ 44 px tall at 390. Check: `.jump-chip` height at 390 with one recent game. Files: css/app.css only if it fails.
+3. UI-V9ai-3 (Vision): the jump strip's label names what it is for a screen reader (it should not read as "Recently played" if the text differs). Check: the strip's heading text. Files: js/lobby.js only if it fails.
+4. UI-V9ai-4 (Vision): the jump chips' category text ("Slots", "Table", "Free play", "Player-favoured") matches the filter chip names (one vocabulary). Check: recorded decision (the jump uses "Table", the filter "Table games"). Decide and record. Files: js/lobby.js only if the decision is to match.
+5. UI-V9ai-5 (Vision): the game screen title check (`node tools/ui/title-check.cjs`) still exits 0 after the search changes. Check: exit 0. Files: none unless it fails.
+
+
 ## UI-W276 results
 
 - W276-1 Layout audit at 768 px, all 280 screens and the lobby: clean (`audit --widths 768`, exit 0). Pass; no code change.
 - Next: UI-W277-1, the layout audit at 1024 px across all routes (`node tools/ui/audit.cjs --widths 1024`, one background run and one wait on its pid). Check: exit 0, or each finding fixed as one rule per class.
+
+## UI-V9ai results (2026-12-03)
+- V9ai-1: `focus-return.cjs` → exit 0. Pass.
+- V9ai-5: `title-check.cjs` → exit 0. Pass.
+- V9ai-2: FAIL, then fixed. A "Jump back in" chip was 41 px tall at 390 px (under the 44 px rule). Fix: `.jump-chip { min-height: 44px }` (css/app.css). After: 44 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- V9ai-3: the strip's heading reads "JUMP BACK IN" (the visible text). Pass.
+- V9ai-4: the jump strip's category said "Player-favoured" (British spelling, against the organization's American English rule) while the filter chip says "Player-favored". Fix: js/lobby.js now says "Player-favored". Decision: the jump strip keeps its short captions ("Slots", "Table", "Free play") rather than the full filter names; the caption is a chip label, not a filter name. Pass after the fix.
+
+
+## UI-W277 results
+
+- W277-1 Layout audit at 1024 px, all 280 screens and the lobby: clean (exit 0). Pass; no code change.
+- Next: UI-W278-1, the contrast audit at 390 px on every route (`node tools/ui/audit.cjs contrast --widths 390 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each failing line is fixed or recorded as an accepted exception with its reason.
+
+## Section UI-V9aj: next queue (2026-12-03: American spelling and tap targets, swept)
+1. UI-V9aj-1 (Vision): a sweep of the lobby's visible text for British spellings (favoured, colour, centre, grey, honour, programme, etc.). Check: `grep -n "favour\|colour\|centre\|grey\|honour\|programme" js/lobby.js js/main.js index.html` lists only code comments or non-visible text. Files: js/lobby.js, index.html only where a visible word is British.
+2. UI-V9aj-2 (Vision): every visible `.jump-chip`, `.featured`, `.filter`, `.btn` at 390 px is ≥ 44 px tall (the tap rule, swept for the lobby). Check: a script over those classes at 390; list any under 44. Files: css/app.css only if one is under.
+3. UI-V9aj-3 (Vision): the `.tile` link height at 390 is ≥ 44 px (it is large, so this is expected; record). Check: measure one tile. Files: none unless it fails.
+4. UI-V9aj-4 (Vision): the lobby's "Your numbers" dialog text uses American spelling. Check: open the dialog, grep its text for the same British list. Files: js/main.js only if it fails (shared file: merge main first).
+5. UI-V9aj-5 (Vision): the search placeholder and messages use "matches" (not "matche"s). Check: the count line text for "gem" reads "games match". Files: none unless it fails.
+
+
+## UI-W278 results
+
+- W278-1 Contrast audit at 390 px, 282 screens: clean. Pass; no code change.
+- Next: UI-W279-1, the contrast audit at 1280 px (`node tools/ui/audit.cjs contrast --widths 1280 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each is fixed or recorded as an accepted exception.
+
+## UI-V9aj results (2026-12-03): all pass, no code
+- V9aj-1: a grep of js/lobby.js and index.html for British spellings → only `colour` as a JavaScript parameter name (code, not visible text). Pass.
+- V9aj-2: no visible `.jump-chip`, `.featured`, `.filter`, `.btn` or `a.tile` under 44 px at 390 px. Pass.
+- V9aj-3: a tile at 390 px is 284 px tall. Pass.
+- V9aj-4: the "Your numbers" dialog text (1086 characters) has no British spellings in the list checked. Pass.
+- V9aj-5: "gem" → "12 games match “gem”". Pass.
+- Next: write UI-V9ak (the UI-V9aj queue is done).
+
