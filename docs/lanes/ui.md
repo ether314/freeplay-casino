@@ -17090,6 +17090,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W199b-1.
 
+## UI-W199b result (2026-12-03): route count recorded; full tap-size sweep clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Route count: 281 entries, recorded in UI-W198b (the lane notes' old 142 figure is out of date).
+- 2. Full sweep, `tools/ui/tap-size.cjs --width 390` (every route): 3775 pointer targets checked, 0 under 44 px. Clean; no change. (Earlier three-route sample at 390 px was also 0.)
+
+## Section UI-W200b: next queue (2026-12-03)
+1. Vision: the tile hover state on desktop (1280 px): a tile lifts and its ENTER button brightens on hover. Files: `css/app.css`. Check: probe hover on a tile changes its transform or shadow (computed style differs); `audit --ids lobby --widths 1280` exit 0; a screenshot read of the hover.
+2. Vision: keyboard focus on a tile shows the same lift as hover (focus-visible parity). Files: `css/app.css`. Check: keyboard-tab to a tile; computed style matches hover; `keyboard --ids lobby` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W200b-1.
+
 ## UI-W228 results (completed)
 
 - W228-1 Progress grid at 1280 by 800: two columns (471 px each) with the header spanning them, as designed for desktop. Recorded; the check (one column) is not the desktop design, so no change.
@@ -17105,3 +17116,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Wheel's stage at 252 px checked for the wheel's pointer clipping at 390 (a screenshot read). Check: the pointer visible.
 
 - Next: UI-W229-1.
+
+## UI-W229 results (checks run, no visual change needed)
+
+- W229-1 Wheel Spin at 390 by 844, scroll 0, 252 px stage: Spin bottom 832 (top 772). At 320: bottom 830. Pass (under 844).
+- W229-2 Roulette sticky panel: at scroll 0 the grid sits below the fold (grid bottom 1575) and the panel is not yet stuck, so no overlap. While the board scrolls past, the panel (272 px tall) covers up to 340 px of spots at scroll 600 and 90 px at 900, then releases at 1100. Decision: keep. The panel is the reason Spin is reachable without scrolling to the bottom, and the board is scrollable past it. Recorded; no change.
+- W229-3 Dice Roll at 390 by 844: bottom 827, felt bottom 456. Audit `--ids dice --widths 390` exit 0. Pass.
+- W229-4 Keno pay row at 390: bottom 1321, Play top 1409 (no overlap at scroll 0; the pay row is not sticky). Pass.
+- W229-5 Wheel pointer at 390 and 320 (2x screenshot read): pointer, all five segments and the 12x label visible; wheel round. Pass.
+
+## Section UI-W230: next queue (each with its check)
+
+1. Roulette phone panel height: measure the sticky panel's height (272 px at 390) and list which controls are in it. Check: the panel is 240 px or less with every control still at 44 px or more (`tap-size.cjs --width 390 --ids roulette`), or record why it stays.
+2. Wheel pays table header: "PAYS ON YOUR STAKE" wraps to two lines at 390. Check: one line or a recorded reason (`text-widows.cjs`, no new widows).
+3. Keno Play at 390 after a full pick of ten: the Play button's bottom under 844 at scroll 0 (measured after the picks). Check: recorded; a fix only if it is below the fold and a one-line change moves it up.
+4. Vision: the Lucky Numbers screen at 320 by 844: the first Quick pick button's bottom. Check: `fold-check.cjs` lists no Lucky Numbers entry.
+5. Vision: the Dice felt's last row against Roll at 320 by 844 (overlap in px). Check: overlap 0 or recorded.
+
+- W230-1 Roulette sticky panel at 390: 272 px tall. Controls: chips 60 px, Undo, Clear and Repeat last 46 px, Spin 60 px, total line 36 px. Reaching 240 px needs chips 44 px (saves 16) and the tool row at 40 px, which breaks the 44 px tap rule. Decision: keep 272 px; the panel is the first-screen Spin. Recorded; no change.
+- Next: UI-W230-2.
