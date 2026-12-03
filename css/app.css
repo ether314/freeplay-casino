@@ -967,7 +967,10 @@ body .bac-zone-odds { text-wrap: balance; }
   .pg-page td a, .pg-page p a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
   .pg-page .arcade-sort { min-width: 44px; } /* UI-V37-5: the sort headers were 36 and 42 px wide at 390 px, under the 44 px tap target */
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
+/* UI-V39-2: the pick button sat about 4 px under its callout and 4 px above "0 picks claimed." The phone block's tap padding is kept; the margin gives 10 px either side of the visible button. */
+@media (max-width: 768px) { .pg-page a.arcade-play-pick { display: inline-block; margin-block: -5px; } }
 }
+@media (min-width: 769px) { .pg-page a.arcade-play-pick { display: inline-block; margin-block: 10px; } }
 /* UI-V39-1: on the Progress page's two columns the Daily bonus card was stretched to the Daily chest card's height (637 px for about 200 px of content). Top-aligned at 700 px and wider; the chest card keeps its height. */
 @media (min-width: 700px) { .pg-page .pg-daily:not(.pg-chest) { align-self: start; } }
 /* UI-V16-1: on the Arcade page the two action buttons, "Clear recent scores" and "Default order", sat flush with no gap at 1280 px: an 8 px gap between them */
