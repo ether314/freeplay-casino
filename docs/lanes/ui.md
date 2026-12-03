@@ -16140,3 +16140,19 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 ## UI-W196 result
 
 - W196-1 Roulette at 320 and 390 with a red bet, scrolled to 500: the bet panel is sticky at the bottom (css/app.css, phones up to 560 px), Spin's bottom is 832, no sideways scroll. `audit --ids roulette --widths 320,390` clean. Trade-off, recorded: the panel is about 260 px tall, so it covers roughly the board's lower third while it sticks; the board scrolls behind it and the cells are reached by scrolling up, as on any sticky action bar. Rejected: a shorter panel (the 44 px rule keeps the chips and Spin at their size), and a sticky Spin alone (the chips are needed on the same screen).
+
+## UI-W196 results (the rest)
+
+- W196-2 Lobby pill "Player-favored" breaking at the hyphen at 320: decision, leave. A non-breaking hyphen (U+2011) risks a font fallback in the display face, and the pill is readable as "Player- / favored". Recorded as a nit (UI-W195-2).
+- W196-3 Wheel's toast over the result line: decision, already recorded (UI-W195-1). No new toast place reaches Spin.
+- W196-4 Keno sticky bet panel: tried and reverted. The pay row (three lines of multipliers) plus chips and Play is about 310 px at 360, covering 40% of the screen and most of the board's bottom rows. Play at 360 is 1155 to 1328 after a scroll, as before. Rejected: a sticky Play alone (the chips and the pay row would still scroll away from it). Recorded in Vision (a shorter pay row at phone widths, a copy change in keno.js, if a later cycle wants it).
+
+## Section UI-W197: next queue, by looking
+
+1. Lucky Numbers (lottery) at 320: the Draw button's bottom and the board's last row (the grid-widows check already passes). Check: `audit --ids lottery --widths 320` exit 0 plus a measurement of the Draw button.
+2. Mines at 390 after one reveal: Cash out's bottom. Check: `audit --ids mines --widths 390` exit 0 plus the measurement at or above 844.
+3. Vision: a shorter Keno pay row at phone widths (the three-line multiplier list as one line that scrolls sideways within its box, so the panel is about half as tall). Check: `keno` panel height at 360 under 160 px, `audit --ids keno --widths 360` exit 0.
+4. Vision: the Lucky Wheel result line above its toast (the toast's place, UI-W195-1). Check: the result line's top on screen at 320 after a spin, with the toast open, at or above 200 px.
+5. Vision: the Roulette sticky panel's height at 320 (about 260 px). Check: panel height under 220 px at 320, the chips and Spin still at 44 px or more.
+
+- Next: UI-W197-1 (Lucky Numbers at 320).
