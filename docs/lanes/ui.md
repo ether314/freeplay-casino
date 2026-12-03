@@ -21358,3 +21358,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Not looked at by eye at 320 (sideways scroll 0 measured only): dice, hilo. Recorded as such; the next review pass covers them.
 - Roulette: the wheel limit at 320x700 is recorded in UI-V9dn.
 - Next: UI-V9dq, the dice and hilo screenshots at 320 px.
+## UI-W316 results (2026-12-03)
+- W316-1 every enabled game button (`.game button:not(:disabled)`) at 390 px: roulette 53 measured, pickthree 17, keno 87, slots 6, vaultrush 6, gem3d 6, lottery 50. All pass. Lowest 5.02:1 (the green "₿10" chip on rgb(21,128,61)); highest 18.90:1.
+- penalty: the kick zones have no visible text (`.pen-zone` matches nothing); the banners were measured in W299. Not applicable.
+- Every game's enabled buttons are now measured (W315-2 for the 13 with `.btn-primary`, W316-1 for the rest). The green chip (5.02:1) is the tightest; it passes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W317: next queue (each with its check)
+
+1. Vision: the green "₿10" chip's own ratio on its hover and pressed states (hover is inside `@media (hover: hover)`, so the default state is the one to keep). Check: a ratio at least 4.5:1 for each state, or the chip's default recorded as the only state a player sees on a phone.
+2. Vision: the lobby's tile hover state text at 1280 px (desktop hover applies there), `text-contrast.cjs --width 1280 --route lobby --sel .tile-title`. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W317-1.
