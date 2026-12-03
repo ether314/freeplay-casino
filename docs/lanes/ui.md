@@ -23267,6 +23267,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Game screens: the paytable dialog opens from a button with an accessible name that names the game. Check: probe the Paytable button's name on dice.
 - Next: UI-W393-1.
 
+## UI-W393 results (2026-12-03)
+- 1. Lobby reading order: `H1 "Welcome to the House"` comes first, then `H2 "The Gaming Floor"`. Pass.
+- 2. Paytable button name on dice: no button on dice has "Paytable" in its text or aria-label, so the probe found nothing. Not resolved: the Paytable control is not labelled that on dice, and I have not yet found which control opens it. Open as UI-W394-1, so the next run finds the control before judging its name.
+
+## Section UI-W394: the Paytable control
+1. Find which control opens the Paytable on dice (grep `js/games/dice.js` and `js/ui.js` for the dialog it opens, then the button that calls it). Check: a probe that opens the Paytable on dice and reports the opener's accessible name.
+2. If the name does not say "Paytable" or the game, record it and fix the label in its file (one line). Check: the same probe reads the new name.
+- Next: UI-W394-1.
 ## UI-W373-1 result (2026-12-03)
 - Tile captions in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 12.08:1 ("Player-favored · reveal safe cells" on rgb(28,15,20)), highest 12.34:1. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
