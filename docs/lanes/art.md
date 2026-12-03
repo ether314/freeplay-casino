@@ -117,6 +117,16 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round forty, 2026-12-03; round thirty-nine is closed: items 1 to 5 done or read)
+
+1. (QUEUED) The Boost phone stage at 390 px 1x: `WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slotsboost`. Check: the list is recorded; the Boost stage's copies (`stage-gem-portrait-390` and `-boost` variants, if any) are noted with their drawn sizes.
+2. (QUEUED) Gem Rush and the lobby at 320 px 2x: `WIDTH=320 DPR=2 node tools/playtest/picture-sizes.cjs slots lobby`. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
+3. (QUEUED) Re-run `ref-check.cjs` and the four-route fingerprint after round thirty-nine's velvet copy. Check: exit 0; the lobby's NEW fingerprint status is recorded as it stands (a baseline is a separate decision).
+4. (QUEUED) Byte cost of round thirty-nine's copy: `weight.cjs --width=1280 --dpr=1 lobby` before and after the velvet copy (the 384 file replaces the 512 at 1x). Check: the figure is recorded; the lobby stays within its budget, if one exists for the lobby.
+5. (QUEUED) A short look at the lobby's Gem Rush tile at 1x desktop (`shot.cjs` at 1280 by 800, the lobby): read the tile's velvet by eye. Check: a read; no softening from the 384 copy.
+
+Round forty: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
 
 1. (DONE 2026-12-03, PASS, read) Lobby at 390 px: 2x has one overage, the roulette wheel at 1.6 times (the recorded trade-off, round thirty-six item 6); 3x has none. Nothing new to add. Original item:: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs` and `DPR=3`, the default lobby route. Check: the list of over-size pictures is recorded; each art item gets its own line; the roulette decision (round thirty-six item 6) is cited, not re-measured.
