@@ -23508,3 +23508,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Lobby: the tile grid name is read before its first tile (group label, then tiles). Check: probe the first tile's ancestor chain for the labelled group.
 3. Lobby: the filter tabs' `aria-selected` follows a click. Check: click the second tab and read `aria-selected`.
 - Next: UI-W406-3.
+
+## UI-W376 results (2026-12-03): second Vision set, items 2 and 3
+- Item 2, dialog widows at 390 px (`dialog-widows.cjs`): 294 dialogs, 602 paragraphs, 0 one-word last lines. Exit 0. Pass.
+- Item 3, text widows at 320, 390 and 1280 px (`text-widows.cjs`): 4308 paragraphs and titles measured across 281 screens and the lobby, 0 one-word last lines. Exit 0. Pass; the 11.5 px filter pills create no new widow.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 4 (focus-return at 844 by 390; add a width option if needed).
