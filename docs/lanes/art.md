@@ -5377,3 +5377,16 @@ Written when the thirty-eighth queue closed. Each item names its check.
 1. The Vault Rush and HD Paytables at 320 by 568, 1x, WebGL on (the narrowest 1x Paytable): the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix or its own item.
 2. The Gem Rush 3D lobby art tiles at 320 by 568, 1x, WebGL on (the narrowest 1x lobby): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
 3. Item 3 of the thirty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-ninth item 1 (DONE 2026-12-03, `pt320x1.cjs`, the Paytables at 320 by 568, 1x, WebGL on; PIL premultiplied PSNR at the drawn size): the Vault Paytable's icon column is hidden at 320 (0 CSS px; the ui lane's rule, with its open suggestion in cross-lane.md), so nothing is drawn to judge. The HD Paytable draws 28 CSS px and takes the 32 copies (1.14 times): PSNR at 28 px: crown 40.9 dB; diamond 40.4; seven-gem 45.5; bars 42.8; emerald 42.9; amethyst 41.8; topaz 41.8; ruby 42.2; star 42.0. All pass; the lowest is diamond at 40.4 dB. No change.
+
+Thirty-ninth item 2 (FIXED 2026-12-03, `lobby320x1` probe at 320 by 568, 1x, WebGL on; the Gem Rush 3D lobby art tiles): the tiles draw 95 to 100 device px. The crown took crown-96 (36.0 dB at 95 px, UNDER the bar) and the diamond took diamond-96 (35.4 dB at 100 px, UNDER). The seven's seven-96 reads 42.8 dB at 95 px (passes). FIXED: the crown and the diamond leave `s96` in lobby.js (cross-lane line in cross-lane.md), so they take crown-128 (46.7 dB at 95 px) and diamond-144 (45.6 dB at 100 px). The coin is flat art, not judged. Checks: sprite exit 0, 2 parked, 0 new rows; the probe reads crown-128 and diamond-144.
+
+Thirty-ninth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fortieth (2026-12-03)
+Written when the thirty-ninth queue closed. Each item names its check.
+
+1. The 1x 360 by 740 lobby tiles (the same 1x 96 copy question for the crown, diamond and seven, one width above 320): the copy each tile takes and PSNR at the drawn size. Check: a line per tile; any under 39 dB gets a fix (drop the 96 copy for that name in `s96`, as for the crown and diamond).
+2. The 1x 390 by 844 lobby tiles, every name, the same way: the copy each takes and PSNR at the drawn size. Check: a line per tile; any under 39 dB gets a fix.
+3. Item 3 of the thirty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.

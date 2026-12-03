@@ -17,7 +17,10 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald', 'topaz']);
 // ninety-fifth queue, item 2 (art lane, cross-lane change for the ui lane): the 96 px copy leads the srcset, so a 320 px 1x phone's gold 7 (95 device px)
 // takes it at 1.01 times, not the 144 px copy at 1.52. `coin` is a flat SVG-style file with no 96 px copy, so it keeps its list.
-const s96 = (n) => (['coin', 'emerald', 'topaz'].includes(n) ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
+// thirty-ninth queue, item 2 (art lane, 2026-12-03): the 96 copies of the crown and the diamond fail the 39 dB bar at the 1x 320 tile widths they
+// are picked for: crown-96 36.0 dB at 95 device px, diamond-96 35.4 dB at 100 px. Their 128 and 144 copies read 46.7 dB (crown at 95) and 45.6 dB
+// (diamond at 100), so the 96 copies leave the list for them. The seven keeps its 96 copy (42.8 dB at 95 px).
+const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n) ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
 // thirty-second queue, item 1 (art lane, 2026-12-03): on a 2x phone from 320 to 360 wide the art tiles draw 189 to 200 device px, and the 192 copy
 // sits just off that size: crown 38.4 dB at 190, diamond 37.4 dB at 200, seven 42.5 dB at 190 (the bar is 39). The 288 copies read 50 to 54 dB at
 // the same sizes. The narrow 2x band (100 CSS px, 200 device) sends these tiles to 288. Wider screens keep the 96 CSS px default.
