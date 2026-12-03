@@ -17316,3 +17316,134 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W236-1.
 
+## UI-W203b result (2026-12-03): one more reduced-motion lift fixed
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Grep of the lobby's hover lifts outside the hover and reduced-motion blocks: one hit, `.jump-chip:hover` (1px lift). Fixed (a25f9407): a reduced-motion override. Lobby audit 390 exit 0. CHANGELOG entry added. The tile lifts were already covered (UI-W202b).
+
+## Section UI-W204b: next queue, five Vision items (2026-12-03)
+1. Lobby: the empty-search "Clear search" button gets the 32px target like the field's clear (check: `tap-size --width 390 --ids lobby` shows no target under 44 px, and the no-match button stays 46px tall).
+2. Lobby: the filter chips show the count of visible games under the active search, not the catalogue total (decision first: record whether it helps; if yes, change `renderFilters` text; check: a probe reads the Slots chip count with "dice" typed).
+3. Lobby: the lobby hero's "Daily tokens" card text stays on one line at 1024 px (check: `text-widows --widths 1024 --ids lobby` exit 0 and a measure of the card's text lines).
+4. Lobby: the count line's `aria-live` is cleared on route change so it does not re-announce on return (check: the probe in UI-W186b (return) shows the line hidden and no announcement text).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W204b-1.
+
+## UI-W236 results
+
+- W236-1 Lobby hero at 1280 by 800: card 276 px, 0.34 of the viewport height, under 0.45. Pass.
+- W236-2 Tile blurbs at 390: 280 blurbs, 0 clipped (scrollHeight within clientHeight). Pass.
+- W236-3 Lobby contrast audit: clean (2 screens, 390 and 1280). Pass.
+- W236-4 Focused lobby filter (Tab to a chip): outline 2px solid, focus-visible. Pass.
+- W236-5 Tap sizes on the lobby at 390: 120 targets, 0 under 44 px. "Your numbers" lives in the game headers, not the lobby, so the lobby run does not cover it; the earlier game-screen tap runs did, with the recorded inherited-cursor limit. Pass for the lobby; the game-header button is recorded as covered earlier.
+
+## Section UI-W237: next queue (each with its check)
+
+1. Lobby tile art at 320 by 844: each tile's art frame is at least 150 px tall (measured). Check: a measurement of `.tile-frame` heights at 320, all 150 px or more.
+2. Game header "Your numbers" at 390 on one game (dice): the button's height is 44 px or more. Check: `getBoundingClientRect` of the button on `#/dice`, height at or over 44.
+3. Vision: the balance pill (`₿100.00`) has no wrap at 320 (single line). Check: the pill's height at 320 equals one line (under 40 px).
+4. Vision: the coin icon in the topbar animates only when motion is allowed (reduced-motion disables it). Check: the global reduced-motion rule covers `.coin-ico`, or it is added to `css/app.css` in the reduced-motion block.
+5. Vision: the lobby section heading "The Gaming Floor" has one line at 390 (measured). Check: its height is one line (under 40 px).
+
+- Next: UI-W237-1.
+
+## UI-W237 results
+
+- W237-1 Lobby tile art at 320: 280 frames, all 188 px tall. Pass.
+- W237-2 "Your numbers" on #/dice at 390: 358 by 44 px. Pass.
+- Next: UI-W237-3 (balance pill on one line at 320).
+- W237-3 Balance pill at 320: 38 px tall with a 24 px line, one line. Pass.
+- W237-4 Coin icon (`.coin-ico`, infinite bob): the global reduced-motion rule in css/app.css sets every animation to 0.01 ms and one iteration. Covered. Pass.
+- W237-5 "The Gaming Floor" heading at 390: h2 39 px tall, one line. Pass.
+
+## Section UI-W238: next queue (each with its check)
+
+1. Lobby filter chip counts stay on the chip at 320 (no wrapped count). Check: each `.filter` at 320 has a height of 44 px or less per chip row (single line of text).
+2. Game screen title at 320 fits one line on wheel (measured). Check: `title-sizes.cjs` shows at most two sizes per width and the heading is one line.
+3. Keno board tap cells at 320 are 36 px or more. Check: `tap-size.cjs --width 320 --ids keno`; a recorded decision if a cell is under 44 px with the board fixed.
+4. Vision: the progress card level number is legible at 320 (font size 16 px or more). Check: computed font size of `.pg-level` at 320.
+5. Vision: the toast's close button has a 44 px target on phones. Check: measure the toast dismiss control at 390 after a toast appears.
+
+- Next: UI-W238-1.
+
+## UI-W204b result (2026-12-03): Clear search target confirmed
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `tap-size --width 390 --ids lobby`: exit 0, no target under 44 px. The no-match "Clear search" button measures 138 by 46 px. Clean; no change (it already had its target from UI-W151).
+
+## UI-W238 results
+
+- W238-1 Lobby filter chips at 320: "All games" and "Slots" are one line; "Table games · 115" and "Player-favored · 127" wrap to two lines (53 px chips). At 320 the chip is about 141 px wide, and the longer label needs about 158 px at 12 px type, so one line would need a shorter label. Decision: keep two balanced lines (text-wrap: balance), each chip at least 44 px. Recorded; no change.
+- W238-2 Titles at 390 and 1280: `title-sizes` shows at most two sizes per width (390: 26 and 22.4 px; 1280: 26 and 30.4 px). The routes with no visible `.game-head h1` are the slot-frame screens by design. Pass.
+- W238-3 Keno tap targets at 320: 89 targets, 0 under 44 px. Pass.
+- W238-4 Progress level number at 320: 41.6 px. Pass.
+- W238-5 Toast: `js/ui.js` renders a text-only toast that auto-dismisses; there is no dismiss control to size. Not applicable; the item is dropped.
+
+## Section UI-W239: next queue (each with its check)
+
+1. Lobby filter chips at 320: keep the two-line chips, but check that no chip's text runs past its box (measured text extent within the chip's width). Check: a range measurement over `.filters .filter` at 320; zero overflow.
+2. Progress page at 390: the level box and the progress bar do not overlap (measured). Check: bottoms and tops of `.pg-level-box` and the bar; overlap 0 px.
+3. Vision: the Keno board at 1280 by 800 keeps its cells square (width equals height within 1 px). Check: a measurement of `.kn-cell` at 1280.
+4. Vision: the Roulette history strip (`.rl-history`) does not overflow the screen at 320 (scrollWidth equals clientWidth). Check: a measurement at 320.
+5. Vision: the lobby hero badge images have an `alt` or `aria-hidden`. Check: each `img` in the hero has `alt` or `aria-hidden="true"` (grep / DOM check).
+
+- Next: UI-W239-1.
+
+## UI-W239 results
+
+- W239-1 Lobby filter chips at 320: each label's text box sits inside its chip (negative overflow on both axes). Pass.
+- W239-2 Progress at 390: the XP bar (`.pg-bar`) is inside `.pg-level-box`'s parent `.pg-top`, so the 10 px "overlap" was nesting, not a collision. Pass.
+- W239-3 Keno cells at 1280 by 800: 80 cells, all square within 1 px. Pass.
+- W239-4 Roulette history strip (`.rl-history`): not in the DOM at rest on #/roulette (it appears after the first spin), so there is nothing to measure at 320. Recorded; the check runs after a spin in the next pass.
+- W239-5 Lobby hero images: none in the hero at rest, so no missing alt text. Pass.
+
+## Section UI-W240: next queue (each with its check)
+
+1. Roulette history strip at 320 after one spin: scrollWidth equals clientWidth (no sideways overflow). Check: spin once on #/roulette at 320, then measure `.rl-history`.
+2. Keno pay row at 320: no text runs past its box (overflow measured as in W239-1). Check: range measurement over `.kn-pays` children at 320.
+3. Lottery number grid at 320: the numbers are at least 36 px tall. Check: `tap-size` or a measurement of the grid cells at 320.
+4. Vision: the lobby tile `ENTER` label is at least 12 px at 390. Check: computed `font-size` of `.tile-play` at 390.
+5. Vision: the Wheel's table header contrast after the 11 px change (W231-1). Check: `audit.cjs contrast --ids wheel` clean at 320 too.
+
+- Next: UI-W240-1.
+
+## UI-W240 results
+
+- W240-1 Roulette history after one spin at 320: not measured. A Red bet and Spin did not produce a result in 4 s, and the strip is empty at rest (0 by 0). Tried: `button[aria-label="Bet on Red"]` then the Spin button. The next pass checks the bet and spin selectors in js/games/roulette.js before measuring.
+- W240-2 Keno pay row at 320: 7 children, no text past its box. Pass.
+- W240-3 Lottery number cells at 320: 52 cells, at least 50 px tall. Pass.
+- W240-4 Lobby tile ENTER label at 390: 16 px. Pass.
+- W240-5 Wheel contrast at 320: `audit.cjs contrast` measures 390 and 1280 only, so 320 is not measured. The header colour is unchanged by W231-1 and passed at 390. Recorded as covered at 390; 320 is a gap in the tool, not a layout fault.
+
+## Section UI-W241: next queue (each with its check)
+
+1. Roulette spin selectors: find the bet and spin control labels in js/games/roulette.js, then re-run W240-1 (history strip at 320 after one spin). Check: `rl-history` scrollWidth equals clientWidth at 320.
+2. Contrast tool width: add 320 to the contrast audit's widths, or record why not. Check: `audit.cjs contrast --ids wheel` reports 320 screens too, and is clean.
+3. Vision: the Keno history (recent draws) strip at 320 has no sideways scroll. Check: scrollWidth equals clientWidth on that strip after a draw.
+4. Vision: the Lottery number cells keep one size across rows at 320 (max minus min height under 2 px). Check: measurement of `.lt-num` heights.
+5. Vision: the lobby ENTER label contrast on the tile gradient (contrast audit lobby is clean at 390 and 1280). Check: already covered by W236-3; record and close.
+
+- Next: UI-W241-1.
+
+## UI-W204b result (2026-12-03): decision and two checks
+- Weekly figure: not visible; five-hour figure: not visible.
+- 2. Filter chip counts under a search: decided no change. The chips are navigation and keep catalogue totals; the count line already reports the visible results. Changing the chips would also change their widths at 320 px. Recorded.
+- 3. `text-widows --widths 1024 --ids lobby`: exit 0, 0 one-word last lines of 1140 measured. The Daily tokens card's text has no widow. Clean; the check is the widow count, not a fixed line count.
+- 4. Count line on return from a game: already hidden (UI-W186b's probe). Clean.
+
+## UI-W241 results
+
+- W241-1 Roulette history after one spin at 320: `.rl-history` has 1 item, scrollWidth 30 equal to clientWidth 30, no page overflow. Pass. The earlier "no result" was a 4 s wait; the spin takes longer, so the check waits for Spin to re-enable (30 s limit).
+- W241-2 Contrast at 320: `audit.cjs contrast --ids wheel --widths 320` clean (1 screen at 320). The tool does take `--widths`, so the 320 gap is closed. Pass.
+- W241-3 Keno drawn balls at 320: `.kn-drawn` is empty at rest (scrollWidth 288 equal to clientWidth 288), and it wraps by flex, so no sideways overflow. Pass (at rest; a draw is flex-wrap by construction).
+- W241-4 Lottery number cells at 320: 49 cells, all 54.3 px tall, spread 0. Pass.
+- W241-5 Lobby ENTER contrast: covered by W236-3 (lobby contrast clean at 390 and 1280). Closed.
+
+## Section UI-W242: next queue (each with its check)
+
+1. Roulette history strip at 390 after a spin with 3 results: items wrap, no sideways overflow. Check: a measurement after three spins: scrollWidth equals clientWidth.
+2. Contrast audit at 320 for the lobby: `audit.cjs contrast --ids lobby --widths 320`. Check: clean.
+3. Vision: the Roulette wheel SVG (`.wheel`) at 320 fits inside the screen without horizontal overflow. Check: its right edge is at or under 320.
+4. Vision: the Keno board cells at 390 keep a 36 px minimum height. Check: `.kn-cell` heights at 390, minimum 36.
+5. Vision: the lobby hero title keeps one line at 1280 by 720 (measured W235-2). Check: `.hero h1` height under two line-heights.
+
+- Next: UI-W242-1.
+

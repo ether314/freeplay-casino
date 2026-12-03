@@ -52,13 +52,13 @@ server.listen(0, '127.0.0.1', async () => {
     const velvet = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
     check(/reel-velvet(-768|-1024)?\./.test(velvet), 'the reel window is the Blender-rendered velvet (512 px on a phone, 768 px on a 1x wide screen, 1024 px on a 2x wide screen)');
     const spin = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x).backgroundImage);
-    check(spin.includes('spin-gem.'), 'the spin button is the Blender-rendered gold pill');
+    check(/spin-gem(-\d+)?\./.test(spin), 'the spin button is the Blender-rendered gold pill');
     const glass = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').backgroundImage);
     check(glass.includes('reel-glass.'), 'the reel glass is the GIMP-painted overlay');
     const bezel = await page.$eval('.machine-gem-rush .frame', (x) => getComputedStyle(x, '::after').borderImageSource);
     check(bezel.includes('window-bezel.'), 'the window bezel is the Blender-rendered gold ring');
     const logo = await page.$eval('.machine-gem-rush .logo', (x) => getComputedStyle(x).backgroundImage);
-    check(logo.includes('logo-gem-rush.'), 'the title is the Blender-rendered 3D gold logo');
+    check(/logo-gem-rush(-\d+)?\./.test(logo), 'the title is the Blender-rendered 3D gold logo');
     const stage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
     check(stage.includes('stage-gem.'), 'the stage is the Blender-rendered crystal backdrop');
     const winGlow = await page.$eval('.machine-gem-rush .hud-cell.win', (x) => getComputedStyle(x).backgroundImage);
@@ -483,7 +483,7 @@ server.listen(0, '127.0.0.1', async () => {
     });
     await page.waitForTimeout(150);
     const crestBg = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').backgroundImage).catch(() => 'none');
-    check(crestBg.includes('crest-gem.webp'), 'the Gem Rush big-win card shows the winged crest');
+    check(/crest-gem(-\d+)?\.webp/.test(crestBg), 'the Gem Rush big-win card shows the winged crest');
     const crestAnim = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
     check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
@@ -1709,10 +1709,10 @@ server.listen(0, '127.0.0.1', async () => {
     const plaqueRL = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .plaque'); return p ? getComputedStyle(p).borderImageSource : null; });
     check(!!plaqueRL && plaqueRL.includes('gemrush-plaque-boost'), `Gem Rush Boost's title plaque ring is copper (border-image ${String(plaqueRL).slice(-50)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
-    check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
+    check(!!spinYD && /spin-gem-boost(-\d+)?\.webp/.test(spinYD), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     // VL (round-sixty-seven item VL): the SPIN's sweeping glint is copper light on Boost, the base keeps the white one
     const sheenVL = await page.evaluate(() => getComputedStyle(document.querySelector('.stage.machine-gem-rush.boost .btn-spin'), '::after').backgroundImage);
-    check(sheenVL.includes('spin-sheen-boost.webp'), `Gem Rush Boost's SPIN glint is copper light (background ${sheenVL.slice(-50)})`);
+    check(/spin-sheen-boost(-\d+)?\.webp/.test(sheenVL),`Gem Rush Boost's SPIN glint is copper light (background ${sheenVL.slice(-50)})`);
     // T73-A (round-seventy-three item T73-A): Boost's STOP (an auto run's SPIN) is the red gradient, as the other machines' are, not the copper picture
     await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); b.classList.add('is-stop'); });
     const stopT73 = await page.evaluate(() => getComputedStyle(document.querySelector('.stage.machine-gem-rush.boost .btn-spin')).backgroundImage);
@@ -1808,7 +1808,7 @@ server.listen(0, '127.0.0.1', async () => {
     const plaqueBaseRL = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p).borderImageSource : null; });
     check(!!plaqueBaseRL && plaqueBaseRL.includes('gemrush-plaque.webp') && !plaqueBaseRL.includes('boost'), `the base title plaque ring keeps its gold (border-image ${String(plaqueBaseRL).slice(-50)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
-    check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
+    check(!!spinBaseYD && /spin-gem(-\d+)?\.webp/.test(spinBaseYD) && !spinBaseYD.includes('boost'),`the base SPIN keeps its gold (background ${spinBaseYD})`);
     // VB (round-sixty-seven item VB): Boost's big-win crest is the copper picture. The card is appended to the body, so the Boost stage on the page is what selects it.
     // The check runs on the Boost route: section 14 returns to the base route above, so the route is opened again here
     await page.goto(base + '#/slotsboost', { waitUntil: 'load' });
@@ -1822,7 +1822,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(150);
     const crestBoost = await page.$eval('.bw.gem-tier .bw-inner', (x) => { const s = getComputedStyle(x, '::after'); return [s.backgroundImage, s.filter]; }).catch(() => ['none', 'none']);
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((b) => b.remove()));
-    check(crestBoost[0].includes('crest-gem-boost.webp') && crestBoost[1].includes('255, 150, 80'), `Boost's big-win card shows the copper crest (${crestBoost.join(' / ').slice(0, 160)})`);
+    check(/crest-gem-boost(-\d+)?\.webp/.test(crestBoost[0]) && crestBoost[1].includes('255, 150, 80'),`Boost's big-win card shows the copper crest (${crestBoost.join(' / ').slice(0, 160)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
