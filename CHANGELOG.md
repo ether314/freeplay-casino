@@ -157,6 +157,10 @@ On a desktop the lobby hero's diamond has less of its own glow, so its facets sh
 
 The ruby has a stronger red glow at every width, so it stands out more from its card.
 
+## Art lane: the lobby hero's ruby is no longer cut off at the edge of its picture on a 1024 px screen
+
+The ruby's swing is a little narrower on a desktop, so it stays inside the picture at every desktop width. A phone and a tablet are unchanged.
+
 ## Art lane: the big-win crest clears the title at every width
 
 On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). On tablets and desktops, 421 px and wider, the same ring covered the top of the letters by 8 to 14 px; it now sits 4 to 12 px clear. The rest of the card is unchanged.
