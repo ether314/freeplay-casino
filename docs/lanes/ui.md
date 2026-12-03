@@ -20544,3 +20544,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cn-4 (Vision): the search field's tap target is ≥ 44 px at 320. Check: height. Files: css/app.css only if it fails.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
+
+## UI-V9cn results (2026-12-03): all pass, no code
+- V9cn-1: `.jump-chip` is 54 px tall at 320 (after the hover change). Pass.
+- V9cn-2: the PLAY cue is visible without hover (display not none). Pass.
+- V9cn-3: "Your numbers" is 44 px tall at 320. Pass.
+- V9cn-4: the search field is 46 px tall at 320. Pass.
+- V9cn-5: `tap-size.cjs` exit 0 (no undersized targets listed), and `audit --ids lobby --widths 320` exit 0. Pass.
+- Next: UI-V9co (the UI-V9cn queue is done).
+
+## Section UI-V9co: next queue (2026-12-03)
+1. UI-V9co-1 (Vision): the lobby's `.featured` tap target is ≥ 44 px tall at 320 (it is 89 px at 320 and 390). Check: height at 320. Files: css/app.css only if it fails.
+2. UI-V9co-2 (Vision): the filter chips' tap targets at 320 are ≥ 44 px (the mobile rule). Check: height of each `button.filter` at 320. Files: css/app.css only if it fails.
+3. UI-V9co-3 (Vision): the claim card's COLLECT and Add buttons are ≥ 44 px at 320. Check: heights. Files: css/app.css only if it fails.
+4. UI-V9co-4 (Vision): the search clear ("Clear search") is ≥ 44 px at 320 on a no-match. Check: height. Files: css/app.css only if it fails.
+5. UI-V9co-5 (Vision): `node tools/ui/tap-size.cjs` exit 0 after the hover change. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9co-1.
