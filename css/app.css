@@ -670,6 +670,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .filter { text-wrap: balance; }
 
   @media (min-width: 361px) { .filter { white-space: nowrap; font-size: 12px; letter-spacing: 0.04em; } }
+  /* UI-W347-1: at 320 px the pills wrapped to three lines ("Player-" / "favored · 127"); one line each now, at 11.5 px */
+  @media (max-width: 360px) { .filter { white-space: nowrap; font-size: 11.5px; letter-spacing: 0.03em; padding: 6px 9px; } }
 
   .tile-play { min-height: 44px; display: flex; align-items: center; justify-content: center; }
 
