@@ -4141,10 +4141,19 @@ Written when the fifty-second queue closed. Twenty-three queues have found no ar
 ### Queue, fifty-fourth (2026-12-03)
 Written when the fifty-third queue closed. Twenty-four queues have found no art defect. The one open question is the ui lane's (whether "Gem Rush 3D HD" should show art); the art lane waits for that answer and does not make a tile on its own. The fifty-fourth queue keeps the art reads at rest on the lobby's tiles and the machines, at the widths the lane has used least.
 
-1. The base tile after a search at 320 by 640, device pixel ratio 3, at rest. Check: the tile's art read by eye for the frame's edge and the POPULAR badge; change only if a defect shows.
-2. The Boost tile after a search at 768 by 1024, device pixel ratio 2, at rest. Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
-3. The 3D tile after a search at 390 by 844, device pixel ratio 3, at rest. Check: the same read, for the drum's edges and the "3D" badge; change only if a defect shows.
-4. The base machine at 320 by 640, device pixel ratio 3, before any spin. Check: the same read, for the machine's frame and symbol edges; change only if a defect shows.
-5. The notes: the fifty-fourth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q54/q54-base-320.png`, scratchpad): the base tile after a search at 320 by 640, device pixel ratio 3. The POPULAR badge sits inside the top-left corner, and the gold frame, crown, diamond and ruby are sharp. Check: the tile's art read by eye for the frame's edge and the POPULAR badge; change only if a defect shows.
+2. DECIDED 2026-12-03, no change (`q54/q54-boost-768.png`, scratchpad): the Boost tile after a search at 768 by 1024, device pixel ratio 2. The BOOSTED badge and the orange frame are sharp and inside the tile. Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
+3. DECIDED 2026-12-03, no change (`q54/q54-3d-390.png`, scratchpad): the 3D tile after a search at 390 by 844, device pixel ratio 3. The drum's crown, diamond and 7 are sharp, and the "3D" badge sits inside the top-left corner. Check: the same read, for the drum's edges and the "3D" badge; change only if a defect shows.
+4. DECIDED 2026-12-03, no change (`q54/q54-base-machine-320.png`, scratchpad): the base machine at 320 by 640, device pixel ratio 3, before any spin. The title plate's dark panel sits inside the gold ring, and the reels and their frame are clean. Check: the same read, for the machine's frame and symbol edges; change only if a defect shows.
+5. DONE 2026-12-03 (this line): the fifty-fourth queue's notes check; the fifty-fifth queue is written below.
+
+### Queue, fifty-fifth (2026-12-03)
+Written when the fifty-fourth queue closed. Twenty-five queues have found no art defect. The open question for the ui lane (whether "Gem Rush 3D HD" should show art) still stands, and the art lane is not making that tile without an answer. The fifty-fifth queue reads the machines and tiles at the widest desktop width at device pixel ratio 3, which the lane has not captured at that density.
+
+1. The Boost machine at 320 by 640, device pixel ratio 3, before any spin. Check: a capture read by eye for the frame and symbol edges; change only if a defect shows.
+2. The 3D machine at 320 by 640, device pixel ratio 3, before any spin. Check: the same read, for the drum's edges; change only if a defect shows.
+3. The base tile after a search at 1280 by 800, device pixel ratio 3, at rest. Check: the tile's art read by eye; change only if a defect shows.
+4. The Boost tile after a search at 1280 by 800, device pixel ratio 3, at rest. Check: the tile's art and BOOSTED badge read by eye; change only if a defect shows.
+5. The notes: the fifty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
