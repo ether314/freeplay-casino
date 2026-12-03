@@ -14913,3 +14913,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Lobby at 1280 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W159-1 (Achievements list at 320 px).
+
+## UI-W159 result (2026-12-03): all clean
+
+- Achievements list at 320 px (opened from the Progress route's button): audit clean; two-column cards and the Locked/Unlocked filters fit, text wraps without clipping.
+- Settings rows at 320, 390 and 1280 px (`w158-measure.cjs`): every checkbox shares its label's line (sameLine true).
+- Blackjack at 320 px: audit clean; table, chips, bet row, Deal and the rules text fit.
+- Keno at 320 px: audit clean; the header, Quick pick and the 10-column board fit. The lower rows of the board sit below the fold at this height, which is expected.
+- Lobby at 1280 px: audit clean; hero, daily tokens card, progress card and the first filter row fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W160: next queue, by looking
+
+1. Vault Boost at 1280 px: viewport read. Check: `audit --ids vaultboost --widths 1280` exit 0 plus the viewport read.
+2. Gem Rush at 320 px: viewport read of the reels and Spin row. Check: `audit --ids slots --widths 320` exit 0 plus the viewport read.
+3. Whack-a-Gem at 1024 px: viewport read. Check: `audit --ids whack --widths 1024` exit 0 plus the viewport read.
+4. Roulette at 320 px: viewport read of the wheel and the bet row. Check: `audit --ids roulette --widths 320` exit 0 plus the viewport read.
+5. Stack Tower at 320 px: viewport read of the start card and stat boxes. Check: `audit --ids stack --widths 320` exit 0 plus the viewport read.
+
+- Next: UI-W160-1 (Vault Boost at 1280 px).
