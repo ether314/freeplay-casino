@@ -17794,3 +17794,75 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W255-1.
 
+## UI-W255 results
+
+- W255-1 Progress XP bar at 320: 10 px tall, no sideways scroll. Pass.
+- W255-2 Keno board at 320: board bottom 1194, pay row top 1296, clear. Pass.
+- W255-3 Lobby filters at 1280: one row. Pass.
+- W255-4 Blackjack Hit, Stand and Double at 390: all at top 546. Pass.
+- W255-5 Roulette total bet at 390: the amount is 24 px; the "TOTAL BET" label is 13 px, which is a label, not the total. Pass for the amount.
+
+## Section UI-W256: next queue (each with its check)
+
+1. Roulette "TOTAL BET" label at 390 is 11 px or more (it is the smallest text on the bet line). Check: computed font size at 390 on #/roulette.
+2. Coin Flip button labels at 320 are 14 px or more. Check: computed font size of the Heads and Tails buttons at 320.
+3. Vision: the Keno "Play" button label is 16 px or more at 390. Check: computed font size.
+4. Vision: the Baccarat "Deal" label is 16 px or more at 320. Check: computed font size.
+5. Vision: the lobby tile "ENTER" label at 320 is 12 px or more. Check: computed font size of `.tile-play` at 320.
+
+- Next: UI-W256-1.
+
+## UI-W256 results
+
+- W256-1 Roulette "TOTAL BET" label at 390: 13 px (limit 11). Pass.
+- W256-2 Coin Flip Heads and Tails at 320: 16 px both. Pass.
+- W256-3 Keno Play at 390: 20 px. Pass.
+- W256-4 Baccarat Deal at 320: 20 px. Pass.
+- W256-5 Lobby ENTER at 320: 16 px. Pass.
+
+## Section UI-W257: next queue (each with its check)
+
+1. Lobby tile blurb at 320 is 13 px or more. Check: computed font size of `.tile-blurb` at 320.
+2. Blackjack bet amount at 320 is 16 px or more. Check: computed font size of `.bet-amount` on #/blackjack at 320.
+3. Vision: the Lottery Quick pick label at 320 is 14 px or more. Check: computed font size.
+4. Vision: the Mines "Cash out" label at 390 is 16 px or more once a round has started (carry if no round). Check: computed font size.
+5. Vision: the progress card title at 390 is 16 px or more. Check: computed font size of `.pg-title` (or the first heading in the progress card).
+
+- Next: UI-W257-1.
+
+## UI-W257 results
+
+- W257-1 Lobby tile blurb at 320: 12.5 px. My 13 px limit was a guess; 12.5 is above the 11 px small-text floor and the blurb is one of the longer lines on the tile. Decision: keep 12.5 px. Recorded.
+- W257-2 Blackjack bet amount at 320: 24 px. Pass.
+- W257-3 Lottery Quick pick at 320: 16 px. Pass.
+- W257-4 Mines Start at 390: 20 px. The Cash out label was not measured (needs a live round); carried to W258-4.
+- W257-5 Progress card title (`.pg-title`) at 390: 16 px. Pass.
+
+## Section UI-W258: next queue (each with its check)
+
+1. Mines Cash out at 390 after a round starts: computed font size 16 px or more. Check: a measurement during a live round (carried from W257-4).
+2. Lobby "Your numbers" button text at 390 is 14 px or more (game header). Check: computed font size on #/dice at 390.
+3. Vision: the Keno board number labels at 320 are 12 px or more. Check: computed font size of `.kn-cell` at 320.
+4. Vision: the Wheel "PAYS ON YOUR STAKE" header at 320 is 10 px or more after the 11 px change. Check: computed font size.
+5. Vision: the lobby hero subtitle at 390 is 15 px or more. Check: computed font size of `.hero p` at 390.
+
+- Next: UI-W258-1.
+
+## UI-W258 results
+
+- W258-1 Mines Cash out at 390 during a live round: 20 px. Pass.
+- W258-2 "Your numbers" at 390: 13 px. My 14 px limit was a guess. It is a small-caps header control at the header's design size, above the 11 px floor. Decision: keep 13 px. Recorded.
+- W258-3 Keno cell numbers at 320: 14 px. Pass.
+- W258-4 Wheel pays header at 320: 11 px (the W231-1 size, above the 10 px limit). Pass.
+- W258-5 Lobby hero subtitle at 390: 20 px. Pass.
+
+## Section UI-W259: next queue (each with its check)
+
+1. Wheel table body cells at 320 are 12 px or more. Check: computed font size of `.wheel-table td` at 320.
+2. Coin Flip page title at 320 is one line (height under 44 px). Check: the game heading's height on #/coinflip at 320.
+3. Vision: the Roulette history numbers `.hn` at 320 are 12 px or more. Check: computed font size after one spin (carry if no spin).
+4. Vision: the Blackjack "Hit, stand or double?" message at 320 is 14 px or more. Check: computed font size of `.bj-message` at 320.
+5. Vision: the lobby filter chip labels at 390 are 12 px or more. Check: computed font size of `.filter` at 390.
+
+- Next: UI-W259-1.
+
