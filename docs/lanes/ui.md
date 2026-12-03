@@ -22902,3 +22902,49 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Vision: the "Your numbers" dialog's close button at 320 px sits at least 44 px from the dialog edge. Check: `node tools/ui/focus-return.cjs` plus a probe for the close button's bounding box at 320 px.
 5. Vision: the lobby's search field shows a visible focus ring at 1280 px in dark mode. Check: `node tools/ui/audit.cjs keyboard --report FILE` with no finding on `input.game-search`, plus a dark-mode focus-outline probe.
 - Next: UI-W372-1 (Vision item 1, the game Tab order at 320 px).
+
+## UI-W372 results (2026-12-03)
+- 1. Game Tab order, 320 px (dice, slots, roulette): `keyboard --widths 320` clean. Limit: the audit proves each control is reachable with a focus outline, not reading order. Pass as the check was written.
+- 2. Lobby tile grid, 768 px: 280 unique tiles, 2 per row, last row full. Pass. New finding: at 1024 px the grid is 3 per row and the last row holds 1 tile (280 mod 3). Queued as UI-W373.
+- 3. Coin bob under reduced motion: `.coin-ico` ran `coinbob` even with reduced motion. Fixed in `css/app.css` (one rule under the keyframes). Probe: reduced motion now has no running animation; normal motion keeps `coinbob`. Fail before, pass after.
+- 4. "Your numbers" close button, 320 px: 46 px tall, 14 px from the dialog's right edge. Pass.
+- 5. Pending.
+
+## Section UI-W373: last-row tile at 1024 px
+1. Measure how the lobby tile grid fills the last row at 1024 and 1280 px. Check: probe as in UI-W372-2 (`a.tile` tops, last-row count).
+2. If the last row holds one tile, leave the grid as it is unless the fix is one CSS rule. Record the decision either way. Check: the same probe, then `node tools/ui/audit.cjs --ids lobby --widths 390,1280`.
+- Next: UI-W372-5 (search field focus ring in dark mode), then UI-W373.
+
+## UI-W372 item 5 and UI-W373 results (2026-12-03)
+- 5. Search field focus ring: `input.game-search` has a solid 2 px gold outline (#f8df9c), offset 2 px, in dark and light schemes. Pass.
+- UI-W373 decision: leave the lobby tile grid as it is. At 1024, 1280 and 1440 px it stays at 3 columns (94 rows, last row 1 tile) because the lobby's content width is fixed, so the lone tile is the same at every desktop width. Rejected: a column change at 1024 px alone. It would reshape the lobby at a width no one has reported, to fix a last-row gap that is normal for a 280-tile grid. Recorded, no code change.
+
+## Section UI-W374: five more Vision items, each with its check
+1. Lobby search: an empty query with no results shows one line of help, not a blank list. Check: type `zzzz` in `input.game-search` at 390 px and read the text of the empty-state element (it must be non-empty).
+2. Lobby jump chips: the active chip has `aria-current` or `aria-pressed` so screen-reader users hear which section they are in. Check: `aria-current` or `aria-pressed` on the chip after scrolling to a section, probed in Playwright.
+3. Game screens: the "Your numbers" button has a visible label at 320 px (not icon-only). Check: `.numbers-btn` text length > 0 at 320 px.
+4. Lobby hero: the hero coin keeps its drop shadow at 320 px without clipping. Check: `.hero-3d` bounding box inside the 320 px viewport with no horizontal scroll (audit `--ids lobby --widths 320`).
+5. Game headers: the "102% return" line has a `title` tooltip on hover at 390 px. Check: `node tools/ui/return-text.cjs` still passes after the change, plus a probe for the `title` attribute.
+- Next: UI-W374-1 (lobby search empty-state help).
+
+## UI-W374 results (2026-12-03)
+- 1. Lobby search with no match: already in place. "No games match “zzzz”" with a Clear search button; the count reads "0 games match". Pass, no change.
+- 2. Jump chips with `aria-current`: not applicable. The chips are links to recently played games, not sections, and the lobby has no current section. Rejected: adding `aria-current` to a game link would say "current page" on a game the player is not on. Recorded, no change.
+- 3. "Your numbers" label at 320 px: present as text ("Your numbers"). Pass, no change.
+- 4. Hero inside 320 px: hero spans 166 to 308 px in a 320 px viewport, no horizontal scroll. Pass, no change.
+- 5. `title` on the "96% return" line: rejected. The line's text is fully visible, so a tooltip repeats it and adds nothing for touch users. Recorded, no change.
+
+## Section UI-W375: five more Vision items, each with its check
+1. Game headers: the back link keeps its 44 px tap target at 320 px with the title wrapping. Check: `node tools/ui/tap-size.cjs` (or a probe of `.game-head a.back` height at 320 px).
+2. Lobby tiles: the play-hover state keeps text contrast at 4.5:1 or better. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-info p" --hover --width 390`.
+3. Lobby hero copy: the line-height keeps the hero title's lines from touching at 320 px. Check: probe `getComputedStyle(.hero h1).lineHeight` against font size (ratio 1.1 or more).
+4. Game screens: the bet input keeps a 44 px height at 390 px. Check: probe the first `input[type=number]` or `.bet-input` height on dice and slots.
+5. Dialogs: "Your numbers" traps focus while open (Tab stays inside). Check: `node tools/ui/focus-return.cjs` plus a Tab-cycle probe staying within the dialog.
+- Next: UI-W375-1 (game back link tap size at 320 px).
+## UI-W369-1 result (2026-12-03)
+- Tile titles in hover with a 1500 ms wait at 320 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154)), highest 14.32:1. Pass, and the figure is the same as without the wait: this tile's purple is a static background, not the sweep. Nothing to change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W370: queue (each with its check)
+1. Vision: check the lobby tile captions in hover with the wait at 390 px in the background (`--width 390 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1, recorded with the lowest tile.
+- Next: UI-W370-1.
