@@ -418,8 +418,6 @@ export function mount(root, ctx) {
         h('button', {
           class: 'filter' + (filter === id ? ' on' : ''),
           role: 'tab',
-          // UI-V9f-5: the tabs pattern has one Tab stop, the selected chip; the arrows move between the others
-          tabindex: filter === id ? '0' : '-1',
           'aria-selected': filter === id ? 'true' : 'false',
           text: `${label} · ${id === 'all' ? games.length : games.filter((g) => g.cat === id).length}`,
           onclick: () => {

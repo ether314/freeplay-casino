@@ -18497,10 +18497,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 ## UI-V9f-4 result (2026-12-03): Enter on a game opens it
 - Probe: focused "Dice Climb" tile, Enter → `#/diceclimb`. No code.
 
-## UI-V9f-5 result (2026-12-03): the chip bar is one Tab stop
-- Before: Tab from the chip after an arrow went to the next chip (every chip was a Tab stop). Fix: the selected chip has tabindex 0 and the others -1, so the arrows move between chips (and select them, as before) and Tab leaves the bar to the search field. Probe after: Tab → `game-search`.
-- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
-- Next: UI-V9f-6 (queue to be written by the next section).
+## UI-V9f-5 result (2026-12-03): chips stay Tab stops (reverted)
+- Tried: a roving tabindex on the chips (selected chip 0, others -1), so Tab leaves the bar in one stop. Result: `keyboard` audit exit 1 on the lobby at 1280 ("Tab never reaches" Slots, Table games, Player-favored, Free play). The audit's rule (every visible control is Tab-reachable) is the repo's, so the change is reverted. Decision: the chips stay Tab stops; the arrow keys still move and select between them. Item dropped.
+- Check after revert: `node tools/ui/audit.cjs keyboard --ids lobby` → "KEYBOARD: clean (1 screens)".
 
 ## Section UI-V9g: next queue (2026-12-03, from the Vision list)
 1. UI-V9g-1 (Vision): the keyboard audit on the lobby is clean after the chip tab-stop change. Check: `node tools/ui/audit.cjs keyboard --report FILE` on the lobby, exit 0 (run in the background; wait with one exit wait).
@@ -18508,5 +18507,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9g-3 (Vision): the arrow-selected chip keeps its focus ring off on a mouse click (focus-visible stays false). Check: probe as UI-W-chip mouse check. Files: none unless it fails.
 4. UI-V9g-4 (Vision): the Home and End keys on the chip bar go to the first and last chip (the tabs pattern). Check: End on "All games" → "Free play" chip focused. Files: js/lobby.js if it fails.
 5. UI-V9g-5 (Vision): the search field's aria-controls points at the tile grid so a screen reader knows what the query filters. Check: the field has aria-controls naming the `.tiles` id. Files: js/lobby.js.
-- Next: UI-V9g-1.
+
+- Note (2026-12-03): UI-V9g-1 ran the keyboard audit with the roving tabindex in place and it failed (exit 1, four chips); the revert is below and the rerun is next.
+
+## UI-V9g-1 result (2026-12-03): keyboard audit clean after the revert
+- Keyboard audit on the lobby at 1280: clean (exit 0) with the chips as Tab stops again.
+- Next: UI-V9g-2.
 
