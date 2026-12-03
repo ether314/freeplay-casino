@@ -6092,3 +6092,9 @@ Written when the eighty-fifth queue closed. The non-halo 288 probe and the 2x st
 2. Halo 128 copies at phone widths (partial): `emerald-halo-128.webp` drawn at 114 device px in the second run above; measured with `ptpsnr.py 114` (see the line below). `ruby-halo-128.webp` and `amethyst-halo-128.webp` not drawn yet.
    Measured: `emerald-halo-128.webp` at 114 px, 43.8 dB against `emerald-halo.webp`. Pass.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-seventh (2026-12-03)
+Written when the eighty-sixth queue was partly closed. The star burst at 390 by 844, 2x stays parked.
+1. Eighty-sixth item 2 (rest): `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the drawn px. Check: run `sinwin.cjs` with `W=390 H=844 DPR=2` until each wins, then `ptpsnr.py` at the drawn size; a line per copy at or above 39 dB.
+2. Halo 64 copies at 23 px (the lobby's smallest halo): `sinwin2.cjs` with `W=320 H=568 DPR=1`, the 64 copy drawn at its px. Check: PSNR of each copy drawn, with the bar at 39 dB.
+3. Item 3 of eighty-sixth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
