@@ -13667,3 +13667,5 @@ Next: UI-W103-3 (Vision item 3): the Paytable's Close reach at 320 by 568 (`focu
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
 - UI-W102 (ui lane, a session that merged late): hero h1 is 30 px at 320 by 568 and 390 by 844 (floor met); `audit contrast --ids lobby` clean at 390 and 1280; `audit keyboard --ids lobby` clean. No change.
+- UI-W103 item 4 DONE: the arcade start card's Start button at 390 by 844 (`strike` and `whack`): 46 px tall, 92 px wide (at or above 44 px). No change.
+Next: UI-W103-5 (Vision item 5): the dice message's lines at 320 by 568 (`text-widows --widths 320 --ids dice`).
