@@ -6297,3 +6297,14 @@ Written when the one-hundred-first queue closed. The 1x phone halo draw path sta
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
+
+Queue, one-hundred-second, results (2026-12-03)
+1. Sins at 1920 by 1080, 1x: DONE, no change. The 288 copies drawn at 148 to 150 device px (sloth, greed, pride, wrath). `ptpsnr2.py` at 148 and 150: sloth 41.5, greed 41.7, pride 41.4 to 41.5, wrath 44.7 to 44.8 dB.
+2. Sins at 390 by 844, 1x: DONE, no change. The 288 copies drawn at 61 to 65 device px (greed, envy, lust, pride). `ptpsnr2.py` at 61 and 65: greed 45.6 and 45.2, envy 44.7 and 44.3, lust 47.8 and 47.5, pride 45.3 and 44.8 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-third (2026-12-03)
+Written when the one-hundred-second queue closed. The 1x phone halo draw path stays parked.
+1. Sin win copies at 320 by 568, 1x: `IDS=lust,sloth W=320 H=568 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
+2. Sin win copies at 320 by 568, 2x: the same at DPR=2. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
