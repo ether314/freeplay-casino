@@ -4514,3 +4514,17 @@ Written when the eighty-second queue closed.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-third, results (2026-12-03)
+1. DECIDED, no change: the Boost centre symbol at 390 by 844, 2x loads `ruby-144.webp`, drawn at 57 CSS px (114 device px): a ratio of 1.26, inside the rule (`q28/q57/symboost390x2/`).
+2. DECIDED, no static defect: the lobby's 3D tile at 390 by 844, 2x (`q28/q77/lobby-3d-390x2.png`). The crown, diamond and seven render crisply. The "Gem Rush 3D HD" card below it now shows the same tile art, which was not there at the fifty-third queue. The art lane did not make it; the question in the fifty-third queue is answered on the live page, and nothing needs deciding for it here.
+3. Closed: the eighty-third queue ends here.
+
+Queue, eighty-fourth (2026-12-03)
+Written when the eighty-third queue closed.
+
+1. The Boost lobby tile at 320 by 640, 2x (after a search for "Gem Rush Boost"): the tile's loaded file and drawn device pixels at the narrowest phone, at the lower density. Check: the ratio against the rule, decided with the file named.
+2. The "Gem Rush 3D HD" tile at 390 by 844, 2x (after a search for "HD"): a look at its art for any static defect, since it is new art on the live page. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
