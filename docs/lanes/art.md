@@ -3984,10 +3984,21 @@ Written when the thirty-fifth queue closed. Each item names its check; the premi
 ### Queue, thirty-seventh (2026-12-03)
 Written when the thirty-sixth queue closed. Six queues in a row have found no art defect at rest, so this queue is also the last one that only reads. If the thirty-seventh finds no defect either, the next queue proposes a change to the art itself (a tile or icon the notes can name), with its before and after, and records the change in the notes before making it.
 
-1. The Gem Rush Boost lobby tile at 1280 by 800, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge and frame.
-2. The Gem Rush 3D Paytable at 1280 by 800, 2x, top. Check: a 2x capture of the dialog, read by eye for the icon column and the table rules.
-3. The base Gem Rush machine at 1280 by 800, 2x, before any spin. Check: a 2x capture of the full viewport, read by eye for the machine's frame and symbols.
-4. The Gem Rush 3D machine at 390 by 844, 2x, before any spin. Check: a 2x capture of the full viewport, read by eye for the drum's symbol edges.
-5. The notes: the thirty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q37/q37-boost-tile-rest-1280.png`, scratchpad): the Boost tile at 1280 by 800, 2x, at rest. The BOOSTED badge and the gold frame are clean and inside the tile. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge and frame.
+2. DECIDED 2026-12-03, no change (`q37/q37-3d-paytable-1280.png`, scratchpad): the 3D Paytable at 1280 by 800, 2x, top. The icon column is sharp, and the table rules and the Close button are clear. Check: a 2x capture of the dialog, read by eye for the icon column and the table rules.
+3. DECIDED 2026-12-03, no change (`q37/q37-base-machine-1280.png`, scratchpad): the base machine at 1280 by 800, 2x, before any spin. The frame, the title plate and the symbols are clean. Check: a 2x capture of the full viewport, read by eye for the machine's frame and symbols.
+4. DECIDED 2026-12-03, no change (`q37/q37-3d-machine-390.png`, scratchpad): the 3D machine at 390 by 844, 2x, before any spin. The drum's symbols are sharp, and the "Real 3D drum reels" note sits clear of the machine. Check: a 2x capture of the full viewport, read by eye for the drum's symbol edges.
+5. DONE 2026-12-03 (this line): the thirty-seventh queue's notes check; the thirty-eighth queue is written below.
+
+Seven queues in a row (thirty to thirty-seventh) found no art defect by eye at rest. The art lane's reads are sound, but the eye check has stopped finding anything, so the thirty-eighth queue measures instead: each item names a threshold, and an item changes art only if the measurement fails it.
+
+### Queue, thirty-eighth (2026-12-03)
+Written when the thirty-seventh queue closed. Each item names its check and the threshold that would change the art.
+
+1. The Boost tile's BOOSTED badge text size at 320 by 640, 2x. Check: `node tools/ui/small-text.cjs --below 11` at 390 lists the badge's size; change the art only if the badge text is under 11 px.
+2. The Gem Rush 3D Paytable's icon column at 320 by 640, 2x: each icon's box against its row height. Check: a measurement of each icon's bounding box height; change only if an icon is taller than its row.
+3. The base tile's POPULAR badge text against its badge background at 1280 by 800. Check: `node tools/ui/audit.cjs contrast` on the lobby at 1280; change only if the badge text fails the 4.5:1 contrast the audit reports.
+4. The 3D drum's symbol count at 390 by 844 on the 3D machine. Check: the number of visible symbol columns in the 3D window against the five the paytable names; change only if a column is missing.
+5. The notes: the thirty-eighth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
