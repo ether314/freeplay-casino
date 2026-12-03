@@ -14323,3 +14323,7 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The top bar at 768 px (the header wrap, decided in UI-W135): look at a 2-row header against a 1-row header; decide to keep. Check: `audit --ids lobby --widths 768` exit 0.
   5. The lobby hero at 1024 by 768 (the desktop band with the coin beside the copy): screenshot, read the coin clearance. Check: heroph-style overlap read 0 px at 1024.
 - Next: UI-W140-5 (the lobby hero at 1024 by 768).
+- UI-W140 item 3 DECIDED (no change): the 320 px "Player-favored" chip keeps its hyphen break. Changing the label means editing the shared category text in `js/main.js` (games and features lanes read it) for a 320 px case only; the 390 px phone fix (UI-W139 item 4) covers the common width. Recorded as a limit.
+- UI-W140 item 4 DONE: `audit --ids lobby --widths 768`: clean (exit 0). The two-row header at 768 px is the decided wrap (UI-W135).
+- UI-W140 item 5 LOOKED and measured (lobby at 1024 by 768): the gem renders whole in the desktop band; the coin sits clear of the copy, 0 px overlap at 1024, 1280 and 1366 px (`heroov.js`).
+- UI-W140 is closed. Next: write the UI-W141 queue from the lane goal in the next cycle; the screen looks in this queue found two real faults (UI-W131 hero gem, UI-W139 filter chip) and they were the only ones fixed.
