@@ -20985,3 +20985,16 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - Next: UI-W303-2 item 1.
 =======
 >>>>>>> origin/main
+
+## UI-W303-2 results (2026-12-03)
+- `tools/ui/paytable-contrast.cjs --ids slots,vaultrush,gem3d` (new, committed with this section): all three pass. Slots 40 solid lines, vaultrush 40, gem3d 44; lowest 8.94:1 (the Close button, on gold) in all three; highest 17.84:1; one gradient-filled line exempt in each.
+- bellbonus and fivecard have no Paytable dialog: "Paytable" appears only in their source comments. They are not measured. The tool reports them as NOPAYTABLE (exit 2).
+- Section UI-W303 done. Paytable contrast passes for every game that has one.
+- Next: a new section (UI-W304) from the Vision list. Start with the lobby's filter chips at 390 px.
+
+## Section UI-W304: next queue (each with its check)
+
+1. Vision: the lobby's filter chips (`button.filter`) at 390 px, pixel-sampled: each label at least 4.5:1. Check: lowest recorded here. Tool: extend `tools/ui/paytable-contrast.cjs` or write `tools/ui/chip-contrast.cjs`.
+2. Vision: the header's sound and "Your numbers" controls at 390 px. Check: each label at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W304-1.
