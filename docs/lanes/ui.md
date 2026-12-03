@@ -14306,3 +14306,8 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
 
 - Item 1 DONE: `tools/playtest/gemswap-win.cjs` (new, shared playtest tooling): tries adjacent swaps until one scores, screenshots the win readout, exits 0 on a win. Run at 390 px: won, "+30" (exit 0). Screenshot read: the "+30" readout sits under the board and is fully visible; the board, score and buttons fit. No fault.
 - Items 2 to 5: carried to UI-W140.
+- UI-W139 item 3 LOOKED (Gem Swap win at 320 by 844 via the new check, `--width 320`): "+30" readout under the board, fully visible. No fault.
+- UI-W139 item 4 FIXED (filter row at 390 px, `css/app.css`): "Player-favored · 127" broke at its hyphen, so its pill was 53 px tall and stretched its grid row. Now one line at 361 px and up (12 px, 0.04em tracking): all four lower chips 44 px tall at 390 px, the audit clean at 320 and 390 px. Found on the way: `text-wrap: balance` on the same rule resets the wrap mode, so the no-wrap rule must come after it. At 320 px two one-line labels need 2 x 164 px, wider than the 288 px row, so the no-wrap rule starts at 361 px; at 320 px the label still breaks at its hyphen (recorded limit, UI-W139-4b).
+- UI-W139 item 5 LOOKED (progress at 320 by 568): clean; the level card and challenge card fit.
+- UI-W139 item 2 (tile hover at 1280, screenshot) carried to UI-W140 item 1.
+- Recorded limit (UI-W139-4b): the lobby's "Player-favored · 127" chip at 320 px breaks at its hyphen. Fix options for a later cycle: shorten the label (lobby.js copy, games or features lane's text) or a non-breaking hyphen (U+2011) in the label text, which needs the lobby owner's copy call.
