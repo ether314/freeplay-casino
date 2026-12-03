@@ -22889,5 +22889,9 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 ## Section UI-W372: next step
 Every item in the queue up to UI-W371 is measured and recorded, with no failure and no page change since the last code fix (keno, UI-W336). The contrast Vision list is now close to exhausted: the remaining lobby selectors repeat the same copy at other widths.
 The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (covers 56% of the wheel) and keno's dock at 390 by 844 (covers 75 px). Both are recorded with their reasons.
-1. Vision: propose one new check area for the next run (for example, the game screens' focus order at 320 px, or the lobby's `.tiles` grid at 768 px). Check: the check is written here with its command and a pass criterion, and run in the next section.
-- Next: UI-W372-1.
+1. Vision: game screens' Tab order at 320 px, so the bet controls come before Play in reading order. Check: `node tools/ui/audit.cjs keyboard --report FILE` with no finding on dice, slots and roulette at 320 px.
+2. Vision: lobby tile grid at 768 px, so tiles fill the row without a lone last tile. Check: `node tools/ui/audit.cjs --ids lobby --widths 768` with no finding on the lone-tile rule.
+3. Vision: reduced-motion path for the hero coin's entrance on the lobby. Check: the coin has no transform animation under `prefers-reduced-motion: reduce` (probe with Playwright, reducedMotion 'reduce', computed `animation-name` is `none`).
+4. Vision: the "Your numbers" dialog's close button at 320 px sits at least 44 px from the dialog edge. Check: `node tools/ui/focus-return.cjs` plus a probe for the close button's bounding box at 320 px.
+5. Vision: the lobby's search field shows a visible focus ring at 1280 px in dark mode. Check: `node tools/ui/audit.cjs keyboard --report FILE` with no finding on `input.game-search`, plus a dark-mode focus-outline probe.
+- Next: UI-W372-1 (Vision item 1, the game Tab order at 320 px).
