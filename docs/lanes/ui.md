@@ -14052,3 +14052,18 @@ UI-W121 passes with no new fault. Five new Vision items, each with its check:
   4. Dialog focus return at 1280 px: `node tools/ui/focus-return.cjs --width 1280`, exit 0.
   5. Gem Swap tap sizes at 1280 px: `node tools/ui/tap-size.cjs gemswap --width 1280`, 0 under 44 px (desktop decisions in UI-W118 apply to any pill or back link that falls short).
 Next: UI-W122-1 (the progress route's keyboard focus at 1280 px).
+- UI-W122 item 1 DONE: `audit keyboard --ids progress --widths 1280`: clean (exit 0).
+- UI-W122 item 2 DONE: `text-widows --widths 390 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W122 item 3 DONE: `audit --ids arcade --widths 1280`: clean (exit 0).
+- UI-W122 item 4 DONE: `focus-return --width 1280`: 294 dialogs, 0 failures (exit 0).
+- UI-W122 item 5 MEASURED, decided (no change): `tap-size gemswap --width 1280`: 76 targets, 1 under 44 px: the back link `a.back` at 68 by 24 px, exactly the 24 px WCAG AA minimum on a desktop pointer. Same decision as UI-W118 item 1: the 44 px rule is for phones.
+
+## Section UI-W123: the next Vision list (2026-12-03)
+
+UI-W122 passes with the desktop decision above. Five new Vision items, each with its check:
+  1. Gem Swap back link at 390 px: `node tools/ui/tap-size.cjs gemswap --width 390`, 0 under 44 px.
+  2. Lobby filter pills focus outline at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
+  3. Progress layout at 1280 px: `node tools/ui/audit.cjs --ids progress --widths 1280`, exit 0.
+  4. Arcade keyboard focus at 320 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 320`, exit 0.
+  5. Lobby title sizes at 390 px: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
+Next: UI-W123-1 (the Gem Swap back link at 390 px).
