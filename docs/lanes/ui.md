@@ -12185,3 +12185,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `sr-names.cjs --width 390` standing guard. Check: exit 0.
 
 Next: UI-W19-1.
+
+### UI-W19 readings (2026-12-03)
+
+- 1. PASS: `text-widows.cjs --widths 320,390`: 2865 paragraphs and titles, 0 one-word last lines anywhere, the lobby included (exit 0).
+- 2. PASS (parked items as recorded): `fold-check.cjs --width 1280 --height 800`: roulette and rouletteboost only, Spin at 1000 and 1010 px. Nothing new.
+- 3. NOT RUN: the claimable-state button at 320 px (carried; the 390 px figures in UI-W10-1 already pass with margin).
+- 4. PASS: `audit.cjs contrast --ids lobby --widths 390`: clean (exit 0).
+- 5. PASS: `sr-names.cjs --width 390`: 281 routes, every visible control named (exit 0).
+- Section UI-W19 closed.
+
+## Section UI-W20: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the claimable-state button at 320 px (UI-W19-3): seed ten rounds (as in UI-W10-1), read the computed colours, compute contrast by hand as before. Check: all three gradient stops at or above 4.5:1.
+2. Vision: the "Today's pick" copy option list for the owner (UI-W9-1): write the options into REVIEW.md as a person-only item, with the current wording and one alternative. Check: REVIEW.md item present; no copy change.
+3. Vision: `audit.cjs --ids progress --widths 320` standing guard. Check: clean.
+4. Vision: `small-text.cjs --below 11 --width 390` standing guard. Check: 0 player-read text under 11 px.
+5. Vision: `focus-return.cjs --width 390` standing guard. Check: exit 0.
+
+Next: UI-W20-1.
