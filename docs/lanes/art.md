@@ -117,6 +117,16 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
+
+1. (QUEUED) Lobby pictures at 390 px 2x and 3x: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs` and `DPR=3`, the default lobby route. Check: the list of over-size pictures is recorded; each art item gets its own line; the roulette decision (round thirty-six item 6) is cited, not re-measured.
+2. (QUEUED) Lobby pictures at 1280 px 1x and 2x (`WIDTH=1280`): the same sort as item 1 on the desktop lobby. Check: the list is recorded with each picture's drawn size.
+3. (QUEUED) Blackjack and dice pictures at 390 px 1x (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs blackjack dice`): the copies named in `js/` for the cards and the dice. Check: the list is recorded; a flagged copy with a 320 or 128 px sibling gets its copy; a flagged copy with no sibling is named for the games lane.
+4. (QUEUED) Gem Rush at 1920 by 1080, 2x: `WIDTH=1920 DPR=2 node tools/playtest/picture-sizes.cjs slots`, the full-HD desktop at the retina density. Check: the list is recorded; the stage (`stage-gem-2x.webp`) is noted with its drawn size.
+5. (QUEUED) Gem Rush route sharpness at 390 px 2x, reading the phone stage and the reels by eye (scratch capture): `shot.cjs` at DPR 2 is not available, so use the scratch playwright script (`coin/logo.cjs` pattern) on `slots` at 390 by 844, 2x. Check: a crop read by eye; no softening introduced by rounds thirty-five to thirty-eight.
+
+Round thirty-nine: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round thirty-eight, 2026-12-03; round thirty-seven is closed: items 1 to 5 done or read)
 
 1. (DONE 2026-12-03, PASS, read) `picture-sizes.cjs slots` at 390 px: 2x has one overage (the decided SPIN sheen, 2.03 times); 3x has none. The phone stage is not flagged at either density. Original item: at 390 px 2x and 3x after round thirty-five's 1x copy: `WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs slots` and `WIDTH=390 DPR=2`. Check: the stage picture is not flagged at either density; any flag is named with its copy.
