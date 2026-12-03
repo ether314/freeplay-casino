@@ -11612,4 +11612,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `title-sizes.cjs --widths 768,1024` (at most two title sizes per width). Check: exit 0.
 5. Vision: `text-widows.cjs --widths 390` (the phone width's one-word last lines; the lobby titles are the recorded limit). Check: no game-screen line.
 
-Next: UI-V73-1.
+## UI-V73 readings (2026-12-03)
+
+- 1. DONE: `picture-gap.cjs` honours `--width` (line 11). No change.
+- 2. PASS: `fold-check.cjs --width 768 --height 1024`: 264 action buttons measured, 0 below the fold, 0 gaps outside the band (exit 0).
+- 3. PASS: `focus-return.cjs --width 1024`: 294 dialogs, 0 focus failures (exit 0).
+- 4. PASS: `title-sizes.cjs --widths 768,1024`: 2 sizes at each width (26px and 30.4px); 17 and 18 routes have no visible game head, as before (exit 0).
+- 5. PASS with a recorded limit: `text-widows.cjs --widths 390`: 3 one-word last lines, all lobby tile titles ("Over Fourteen Boost", "Small Doubles Boost", "Lucky Doubles Boost"; section 104 limit). No game-screen line (exit 1 only because of the recorded lobby limit).
+- Section UI-V73 closed.
+
+## Section UI-V74: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's three-word tile titles (the section 104 limit) at 390 px: test a `text-wrap: balance` rule on `.tile-title` in `css/app.css`, and see whether the three one-word lines go. Check: `text-widows.cjs --widths 390` shows 0 lobby lines, `audit.cjs --ids lobby --widths 390` clean; revert if either fails.
+2. Vision: `dialog-widows.cjs --width 390` (after any change to dialog text). Check: exit 0.
+3. Vision: `landscape-check.cjs --viewports 844x390` (a phone held sideways, the default). Check: exit 0 for the lobby and the Arcade.
+4. Vision: `tap-size.cjs` on the lobby at 390 px (the tiles' own controls). Check: each small target named.
+5. Vision: `fold-check.cjs` at 390 by 844 (the phone's fold, every route). Check: only the parked items.
+
+Next: UI-V74-1.
