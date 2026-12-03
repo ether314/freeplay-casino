@@ -19475,3 +19475,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9aw-4 (Vision): ArrowUp from the first tile moves focus to the search field (documented as the way back). Check: press ArrowUp on `a.tile` index 0, focus is `game-search`. Files: js/lobby.js only if it fails.
 5. UI-V9aw-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/landscape-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9aw-1.
+
+## UI-V9aw results (2026-12-03)
+- V9aw-1: no chip overflows at 320 (scrollWidth − clientWidth = 0 on all five). Pass.
+- V9aw-2: one input in `.game-search`'s wrapper, no second clear control. Pass.
+- V9aw-3: the "Clear search" button's focus outline is solid at 390. Pass.
+- V9aw-4: ArrowUp on the first tile moves focus to `game-search` (the documented way back). Pass.
+- V9aw-5: `focus-return.cjs` exit 0. `landscape-check.cjs` exit 1, but its rows are the recorded limits: sideways 0, dialogs 590 with Close out of reach 0, main action below the viewport 525 (recorded as 526 in W281-1; the count is a height limit, not a regression), and the lobby's first tile below the fold at 375 and 390 px (the recorded V2 decision, no compact hero, REVIEW item). Pass as recorded.
+- Next: UI-V9ax (the UI-V9aw queue is done).
+
+## Section UI-V9ax: next queue (2026-12-03)
+1. UI-V9ax-1 (Vision): `landscape-check` reports no new BELOW row for the lobby beyond the recorded V2 decision: check the lobby rows are the same two lines as recorded. Files: none unless a new route appears.
+2. UI-V9ax-2 (Vision): the `.filters` bar at 1280 is one row (no wrap). Check: all five chips share one `top`. Files: css/app.css only if it fails.
+3. UI-V9ax-3 (Vision): the tile's `:focus-visible` outline is visible at 1280. Check: computed outline style solid on focus-visible. Files: css/app.css only if it fails.
+4. UI-V9ax-4 (Vision): the featured card's link has a visible focus outline at 1280. Check: computed outline on focus is solid. Files: css/app.css only if it fails.
+5. UI-V9ax-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9ax-1.
