@@ -21699,6 +21699,20 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 5. The hero title's `h1` is the only `h1` on the lobby. Check: `document.querySelectorAll('h1').length` recorded here (one heading per page).
 - Next: UI-W330-1.
 
+## UI-W330 results (2026-12-03)
+- 1. Paytable opener: inconclusive. The label is `button.link` with text "Paytable" in the game head (js/games/gem3d.js:651). Roulette, craps and sic bo have no such button on their route, so the item needs a route-by-route inventory first. Carried to UI-W331-1.
+- 2. Keno's bet line (`.bj-panel > .bet-line`, 75 px tall) at 390 px: 3 controls, 0 under 44 px. Pass. (The `.bj-panel` probe is zero-height; the line is the measured element.)
+- 3. "Your numbers" dialog at 320 px: has no `aria-labelledby`; it carries `aria-label` "Your numbers", so it has an accessible name. Pass.
+- 4. Lobby jump chips at 320 px: 16px font on all 4 chips. Pass (11px or more).
+- 5. Lobby `h1` count: 1. Pass.
+
+## Section UI-W331: next queue (each with its check)
+1. Route inventory: list every game route that has a "Paytable" button (`button` with text "Paytable"), at 320 px. Check: the list and count recorded here; then measure each Close button's rect (at least 44 px tall).
+2. The `aria-labelledby` gap on the "Your numbers" dialog: adding `aria-labelledby` pointing at its `h2` would make the name come from its visible title. Check: the change (css/app.css does not hold it; js/features/ is the features lane's file, so this is a cross-lane change) is recorded as a decision here, and not made unless the features lane's notes allow it.
+3. The lobby's `.tile` count at 320 by 700: the number of tiles visible above the fold. Check: count recorded here.
+4. Roulette's `.rl-top` heading at 390: one `h1` or `h2` per route. Check: count recorded here.
+5. The `.game-head a.back` link's accessible name on every game route. Check: each name is non-empty, recorded here.
+- Next: UI-W331-1.
 ## UI-W327 results (2026-12-03)
 - W327-1 result line at 1280 px: crash (lose 10.16:1, win 9.34:1), sicbo (lose 7.89:1, win 7.18:1), roulette (win and lose 18.91:1). Pass.
 - W327-2 result line at 1280 px: pickthree (lose 9.23:1, win 8.28:1), chuckaluck (lose 9.12:1, win 8.43:1), keno (lose 10.28:1, win 19.20:1, the cream "Returned" line). Pass.
