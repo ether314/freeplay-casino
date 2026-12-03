@@ -16384,3 +16384,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: the lobby's count line announces changes politely; check the live region reads once per keystroke without flooding (probe: the line's aria-live is "polite", and the text changes only when the count changes). Check: the probe counts text changes over five keystrokes.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W187b-1.
+
+## UI-W202-3 result
+
+- W202-3 text widows at 320, 390 and 1280: 4308 paragraphs and titles measured, 0 one-word last lines (the Wheel's hint included). Pass; no change.
+
+## Section UI-W203: next queue, by looking
+
+1. Wheel at 390 by 844: Spin's bottom is 953 after UI-W202-1 and -2; the bet panel's chips row (60 px) could move to one line with the bet line at phones. Check: Spin's bottom at or under 900 at 390, and `audit --ids wheel --widths 390` exit 0.
+2. Keno at 390 by 844: the Play bottom after picks (1155 to 1328 at 320 and 360 earlier). Recorded decision (UI-W196-4); check only that the number is in the notes, no change.
+3. Lobby at 844 by 390 (landscape) first tile: recorded (UI-W201-4). No change.
+4. Vision: a phone-only chips row at 390 for the Wheel (chips at 40 px) if item 1 is not enough. Check: chips 44 px at the tap check, `tap-size.cjs --width 390 --ids wheel` exit 0.
+5. Vision: a shorter Wheel hint at 390 (the copy is 3 lines under Spin). Check: `text-widows.cjs` still 0, and the hint's height measured.
+
+- Next: UI-W203-1 (the Wheel's chip row at 390).
