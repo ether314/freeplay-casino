@@ -3853,6 +3853,15 @@ Written when the twenty-first queue closed. Each item names its check; the premi
 2. DECIDED 2026-12-03, no change (`ad2/ad2-numbers-foot-390.png`, scratchpad; the dialog's one scroller, found by its overflow, set to its foot): the base Gem Rush's "Your numbers" dialog at 390 px, 2x. The note, Your limits, Speed tools and Take a break read clearly, and the Close button clears the text. One note for the ui lane: the "Turn off" button in Speed tools wraps onto two lines in its square (no clipping). Item 3 is next.
 3. DECIDED 2026-12-03, no change (`ad3/m5-3d-hover-390.png`, scratchpad; `m6.cjs`; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the 3D Gem Rush lobby tile at 390 px, 2x, on hover, after the search "Gem Rush 3D". The card lifts from 352 to 357 px wide, the same lift the twelfth queue read, and the art sits whole with the 3D badge in its corner. Item 4 is next.
 4. DECIDED 2026-12-03, no change (`ad4.cjs`, scratchpad, numbers only): the Gem Rush Boost reel window at 1280 by 800, 2x, before and after Turbo. The reel box is identical both times (x 383, y 212.1, 514 by 308.4 CSS px), so Turbo moves nothing inside the window at desktop width either, the same as at 390 px (twenty-first queue, item 1). Item 5 is next.
-5. The notes: the twenty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+5. DONE 2026-12-03 (this line): the twenty-second queue's notes check; the twenty-third queue is written below.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+### Queue, twenty-third (2026-12-03)
+Written when the twenty-second queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush 3D reel window at 390 px, 2x, at rest, after Turbo is pressed: the drum and frame, with the reel box before and after. Check: the box numbers are recorded before and after; a 2x capture read by eye.
+2. The base Gem Rush's Auto spins dialog at 320 px, 2x, the note's first lines (the cut-off recorded in the eighteenth queue, item 4): a recapture after the dialog's scroller is set to its top. Check: a 2x capture, read by eye; the first lines are whole above the Start bar.
+3. The Gem Rush Boost lobby tile at 390 px, 2x, after a search for "Gem Rush Boost": the card's frame and the picture at rest. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 and a 2x capture read by eye.
+4. The base Gem Rush's MEGA WIN at 1280 px, 2x: the title, crest and ribbon only (the amount's crossing is already handed to the ui lane). Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slots`, read by eye.
+5. The notes: the twenty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
