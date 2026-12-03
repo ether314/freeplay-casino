@@ -22878,3 +22878,16 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Lobby `.jump-chip` in hover at 390 px after `--visit dice,slots`. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 390`, lowest recorded, at least 4.5:1.
 5. Lobby `.claim p` in hover at 390 px with `--unclaimed`. Check: `text-contrast.cjs --route lobby --sel ".claim p" --hover --unclaimed --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W371-1.
+
+## UI-W371 results (2026-12-03)
+- 1. Filter chips in hover at 320 px: 5 measured, lowest 9.47:1. Pass.
+- 2. Search count in hover at 390 px: 12.50:1. Pass.
+- 3. Progress card copy in hover at 390 px: 8 measured, lowest 11.87:1. Pass.
+- 4. Jump chips in hover at 390 px: 2 measured, lowest 13.56:1. Pass.
+- 5. Claim copy in hover at 390 px, unclaimed: 2 measured, lowest 14.05:1. Pass.
+
+## Section UI-W372: next step
+Every item in the queue up to UI-W371 is measured and recorded, with no failure and no page change since the last code fix (keno, UI-W336). The contrast Vision list is now close to exhausted: the remaining lobby selectors repeat the same copy at other widths.
+The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (covers 56% of the wheel) and keno's dock at 390 by 844 (covers 75 px). Both are recorded with their reasons.
+1. Vision: propose one new check area for the next run (for example, the game screens' focus order at 320 px, or the lobby's `.tiles` grid at 768 px). Check: the check is written here with its command and a pass criterion, and run in the next section.
+- Next: UI-W372-1.
