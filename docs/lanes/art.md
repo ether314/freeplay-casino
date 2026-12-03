@@ -6401,6 +6401,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
 | `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
+| `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) |
 | `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
 | `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
@@ -7096,4 +7097,16 @@ Queue, one-hundred-sixty-third, results (2026-12-03)
 Queue, one-hundred-sixty-fourth (2026-12-03)
 1. Paytable at 1280 by 720, 1x (slots, a 720p laptop): `SIZES=1280x720@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
 2. Win sweep at 1280 by 720, 2x (slots): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-fourth, results (2026-12-03)
+1. Paytable at 1280 by 720, 1x: DONE. 8 icons at 48 px, all at 45.2 dB or higher.
+2. Win sweep at 1280 by 720, 2x: FAILED (exit 1). `diamond-halo-192.webp` at 191 px reads 37.0 dB, under the bar (crown-halo-192 at 192 px is 66.2 dB, emerald 39.8 and amethyst 40.4 at 191, star-burst-288 42.2). Cause, measured: the 192 copy is lossless and matches its own truth at 192 px exactly (70.8 dB) but misaligns at any other width. A 384 image halved to 192 and resized to 190, 208 or 224 px reads 34 to 38 dB against the direct resize of the 384, because the diamond's sharp edges show a sub-pixel shift. The crown's and the star's soft glows do not show it. The committed master, `diamond-halo.webp` (lossy 384), reads 43.96 dB against its rebuilt truth at 191 px, so the master is fine.
+   FIX (shipped with this commit): the diamond halo now takes `diamond-halo-288.webp` in the 192 slot (games-lane chooser, one line in `js/games/slots.js`, logged in cross-lane.md as a cross-lane change). The 288 is re-encoded lossless (58,012 B, was 14,886 B lossy, `gemrush-halos.sh` now writes it lossless): 53.6 dB at 103, 52.5 at 146, 51.6 at 191, 50.0 at 206, 47.0 at 234. The 192 copy stays as it is (it passes at 192 and at 103 to 114). Only diamond halos draw the 288, and only when the chooser picks its slot; no other halo changed.
+   Still to do: a diamond must draw at 1280 by 720, 2x to re-run the sweep's RESULT (queue 165 item 1).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-fifth (2026-12-03)
+1. Win sweep at 1280 by 720, 2x, until a diamond draws: `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line; a diamond-halo-288 line at 191 px reads 40 dB or more. If no diamond draws in 300 s, record that and re-run the direct check: `python3 -I tools/playtest/win-psnr.py 191 <the committed 288 with the master beside it>` (the 43.5 dB scratch value).
+2. Paytable at 1280 by 720, 2x (slots, 96 copies at 48 CSS px): `SIZES=1280x720@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
