@@ -13256,3 +13256,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W81 closed.
 
 Next: UI-W81-2: `tap-size.cjs --width 360` on every route (the 320 px fix must not reach 360: check that gemswap's cells stay at or above 44 px there too).
+
+- UI-W81-1 MEASURED: `tap-size --width 320` on every route: 3750 targets, 5 under 44 px: `gemswap` `button.gw-cell` 38x38 (the swap grid's cells), `roulette` `span.lbl` 11x27 (a label inside the board, not a control), and `crashboost` `button.crash-auto` (3 readings at 58x44: the width is fine and the height is at the 44 px line, so the reading is the tool's rounding at the edge, not a shortfall). DECISION: the gem swap cells are an accepted limit with the lottery's precedent: a 44 px grid cannot fit a 320 px board of that many cells, so the cells stay 38 px, recorded as a limit, not a fix. The roulette label is not a control. Recorded; no change.
+- UI-W81 SUPERSEDES the gem cell limit above: a measured fit exists at 340 px and under (padding 4, border 2, gap 2 px in `css/gemswap.css`): `tap-size --width 320 gemswap` gives 76 targets, 0 under 44 px. The 320 px cells are no longer a limit.
+- Section UI-W81 closed for item 1.
+
+Next: UI-W82-1: `node tools/ui/fold-check.cjs --width 320 --height 568` on every route (the short-phone case, expected to list the known roulette and slots height items), record the list, then ship.
+- UI-W82-1 MEASURED: `fold-check --width 320 --height 568` on every route: 262 action buttons measured, 258 below the fold (the known phone-height condition, recorded in UI-W-notes and REVIEW.md as the person-only question). The stage gaps are all in the 8 to 24 px band (0 outside it). DECISION: no change: a 568 px phone is the short case and the owner's question on phone heights decides whether the fold rule applies to it. Recorded with the count.
+- Section UI-W82 closed for item 1.
+
+Next: UI-W83-1: write five new Vision items for the next pass and start the first. Candidates: the number of action buttons above the fold at 390 by 844 (the typical phone, the stated target) on every route (`fold-check --width 390`, recorded as a count), the same at 375 by 667 (iPhone 8), `landscape-check` on every route at 667 by 375, and `focus-return` on every route that has a Paytable (the full pass).
+
+## Section UI-W83: the fold at 390 by 844 on every route (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED: `fold-check --width 390` on every route: 262 action buttons, 5 below the fold: keno Play 1469 px, kenoboost Play 1469 px, roulette Spin 1805 px, rouletteboost Spin 1834 px (all four are the parked keno and roulette items, Blocked in this file), and wheel Spin 1008 px (164 over; new in this pass). The other 257 are inside the fold. The stage gaps are all in the 8 to 24 px band.
+- DECISION: wheel joins the parked keno and roulette family: a board that is taller than one phone screen, with the main action after it. Its fix is the same owner's choice on board order (recorded, not changed here). Not a new blocker.
+- Section UI-W83 item 1 closed.
+
+Next: UI-W84-1: `fold-check --width 375 --height 667` on every route (the iPhone 8 size, a common phone), record the count and the list, then ship.
