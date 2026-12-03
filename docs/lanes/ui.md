@@ -13684,6 +13684,10 @@ Queue, each with the figure it must move and its check:
   4. The progress card's two-column rows at 1280 by 800: measure the taller column; check the card's height does not grow past 320 px when a player has the most content (the `pg-achs` list). Record the figures.
   5. Keyboard order after any item 1 change: `audit keyboard --ids lobby` exit 0.
 Next: UI-W104-1 (the desktop hero's paragraph).
+- UI-W104 item 1 TRIED, REJECTED (no change): the desktop hero is 276 px at 1280 and 1024 by 768 because its text (eyebrow 26, the 97 px heading on two lines, the paragraph 56 px) sets the height, and the claim card in the right column stretches to match. Two tries: a smaller hero minimum (no change: the text sets the height); a wider text column (`max-width: 82%`) keeps the heading on two lines and puts the 3D gem in front of the text (overlap). Claim padding (18 px) made no change either. First tile stays at 886 px. Not applied.
+- UI-W104 item 2 DONE (no visible overlap): at 390 by 844 the phone hero has no `.hero-gems` elements; a probe that matched an empty decorative container overlapped the text box, and the text sits at z-index 2 above it. Recorded.
+Next: UI-W104-3 (the desktop filter pills, decision in UI-W93, record only) and UI-W104-4 (the progress card's tallest column at 1280 by 800).
+
 - UI-W103 item 3 DONE: `focus-return.cjs --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). The Escape path is the keyboard close; the Close button's reach at 320 is covered by the audit's clipped-dialog check (UI-W95 item 2, clean).
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
