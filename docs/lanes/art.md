@@ -9260,4 +9260,14 @@ Queue, three-hundred-and-forty-ninth (2026-12-03)
 2. The lobby's "Welcome" card's coin at 390 by 844, 1x (the phone at 1x): `node tools/playtest/art-shot.cjs 390 844 1 "" <out.png>`, read the coin and the diamond beside the copy by eye. Check: one line saying whether they read as on record (REVIEW.md items 207 and 268) or are new.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since b7498528. Check: one line here.
 
-Next: queue 349 item 1.
+Queue, three-hundred-and-forty-ninth, results (2026-12-03)
+1. The lobby hero's banding at 1366 by 768, 1x (`q348-lobby-1366-1x.png`, scratchpad): DONE, no banding. Dark rows y 240 and y 480 (x 20 to 120) each have 0 steps of 3 or more; the raw spikes of 6 levels are specks, as the tool's rule shows.
+2. The lobby hero at 390 by 844, 1x (`q349-hero-390-crop.png`, scratchpad): DONE. The faded coin (55 percent, REVIEW.md item 268) reads as a pale smudge beside the copy, on record. One detail is new: the coin sits across the card's dotted top border at the top right, where it overlaps the dotted line. Logged for the ui lane in `docs/lanes/cross-lane.md` (art not changed).
+3. ui reply check: DONE. 0 new replies since 19b2bd41: `git diff 19b2bd41..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-fiftieth (2026-12-03)
+1. The hero coin's drawn size against the sprite-ratio check: `node tools/assets/sprite-ratio.cjs --routes lobby`, exit code and the hero coin's line (at 390 by 844, 1x and 2x). Check: the exit code is 0 with no out-of-band row, or the out-of-band row is named.
+2. The Welcome card at 320 by 568, 2x (the narrowest phone): `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png>`, read the coin's overlap with the dotted border by eye. Check: one line saying whether the overlap is the same as at 390 (cross-lane note) or worse (say how much).
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 19b2bd41. Check: one line here.
+
+Next: queue 350 item 1.
