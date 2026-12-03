@@ -1,3 +1,7 @@
+## UI lane: Keno picks answer a press
+
+Keno number cells sink 2 px while pressed, like the other picks. Mines cells already pressed during a round; with no round they are disabled, so they do not press.
+
 ## UI lane: Lottery numbers answer a press
 
 The Lottery number cells sink 2 px while pressed, like the other picks.
