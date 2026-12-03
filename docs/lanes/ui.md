@@ -14939,3 +14939,93 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Stack Tower at 320 px: viewport read of the start card and stat boxes. Check: `audit --ids stack --widths 320` exit 0 plus the viewport read.
 
 - Next: UI-W160-1 (Vault Boost at 1280 px).
+
+## UI-W160 result (2026-12-03): all clean
+
+- Vault Rush Boost at 1280 px: audit clean; reels, Turbo and Auto spins, balance and Spin panel fit.
+- Gem Rush at 320 px: audit clean; reel frame, the line caption, Turbo and Auto spins fit. The Total bet row and the lower panel sit below the fold, which is expected at 844 px.
+- Whack-a-Gem at 1024 px: audit clean; stat boxes, start card and rules text fit.
+- European Roulette at 320 px: audit clean; wheel, title, the chip button and the start of the bet row fit. The bet table sits below the fold, which is expected.
+- Stack Tower at 320 px: audit clean; stat boxes, start card and rules text fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W161: next queue, by looking
+
+1. Mines at 320 px: viewport read of the grid and the mine-count row. Check: `audit --ids mines --widths 320` exit 0 plus the viewport read.
+2. Keno at 390 px: viewport read of the board and Play row. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read.
+3. Blackjack at 1280 px: viewport read of the table. Check: `audit --ids blackjack --widths 1280` exit 0 plus the viewport read.
+4. Sloth at 390 px: viewport read of the reels and Spin row. Check: `audit --ids sloth --widths 390` exit 0 plus the viewport read.
+5. Lobby at 390 px, search open with "dice": viewport read of the results. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W161-1 (Mines at 320 px).
+
+## Section UI-W153 result (2026-12-03): items 1 to 5 done, no change
+- UI-W153-1 Crash at 390 px: audit exit 0; screenshot read: auto cash-out pills wrap 3 and 2; Bet and the stats fit.
+- UI-W153-2 Keno at 320 px: audit exit 0. Observation (decided, no change): the board's dotted frame (`.frame::before`, css/app.css line 301) draws a partial bulb at its top corners where the dash pattern does not divide the edge. It is how a dotted border draws, part of the frame's design, cosmetic.
+- UI-W153-3 Lobby at 600 px: audit exit 0; screenshot read: hero, daily tokens and progress stack cleanly; the header's "Your numbers" second row is the decided wrap (UI-W135).
+- UI-W153-4 Progress at 1280 px: audit exit 0; `text-widows --widths 1280 --ids progress` exit 0.
+- UI-W153-5 "Whack-a-Gem" hyphen break on Progress: DECIDED (no change). The pick line is a plain string in `js/features/progress.js` (features lane) with no class on the name, so CSS cannot keep the name together, and a non-breaking hyphen would change the game's name everywhere. Cosmetic.
+## Section UI-W154: next queue, by looking (2026-12-03)
+1. Bingo at 390 px: `audit --ids bingo --widths 390` exit 0 plus a screenshot read.
+2. Scratch Card at 320 px: `audit --ids scratch --widths 320` exit 0 plus a screenshot read.
+3. Plinko at 768 px: `audit --ids plinko --widths 768` exit 0 plus a screenshot read.
+4. Wheel at 390 px: `audit --ids wheel --widths 390` exit 0 plus `fold-check --ids wheel` (recorded limit: Spin below the fold, UI-W109 item 5; check no new fold appears).
+5. Hi-Lo Boost at 1280 px: `audit --ids hiloboost --widths 1280` exit 0 plus a screenshot read.
+- Next: UI-W154-1 (Bingo at 390 px).
+
+## UI-W161 result (2026-12-03): all clean
+
+- Mines at 320 px: audit clean; multiplier and profit, grid, the three mine-count buttons and chips fit. The lower row of Half, 2x and Clear sits at the fold, which is expected.
+- Keno at 390 px: audit clean; header, Quick pick and Clear, and the board's first rows fit.
+- Blackjack at 1280 px: audit clean; table, labels, chips and bet row fit. The rules text sits at the fold.
+- Sloth at 390 px: audit clean; reel frame, caption, Turbo and Auto spins, and the Spin panel fit.
+- Lobby search "dice" at 390 px: audit clean; 68 matches (already recorded), the first two result cards fill the column and their ENTER buttons fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W162: next queue, by looking
+
+1. Vault Key at 390 px: viewport read of the card rows and Deal. Check: `audit --ids vaultkey --widths 390` exit 0 plus the viewport read.
+2. Gem Swap at 390 px with a selected gem: viewport read of the selection state. Check: `audit --ids gemswap --widths 390` exit 0 plus the viewport read after one tap.
+3. Progress at 1280 px: viewport read of the progress grid. Check: `audit --ids progress --widths 1280` exit 0 plus the viewport read.
+4. Roulette at 1280 px: viewport read of the wheel and the full table. Check: `audit --ids roulette --widths 1280` exit 0 plus the viewport read.
+5. Dice at 320 px: viewport read of the table and stat boxes. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read.
+
+- Next: UI-W162-1 (Vault Key at 390 px).
+
+## UI-W162 result (2026-12-03): all clean
+
+- Vault Key at 390 px: audit clean; both card rows, odds pills, chips, bet row and Deal fit.
+- Gem Swap at 390 px: audit clean; board, Hint and New board, and the instruction line fit. Base state only: the selection state after one tap is not yet read (carried into W163).
+- Progress at 1280 px: audit clean; level, challenge, chest and bonus cards sit in two columns.
+- European Roulette at 1280 px: audit clean; wheel, chip button and the full table fit.
+- Dice Roll at 320 px: audit clean; roll display, odds slider, the three stat boxes (labels wrap to two lines) and the chip row fit. The Roll button sits at the fold, which is expected.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W163: next queue, by looking
+
+1. Gem Swap at 390 px after one tap on a gem: viewport read of the selected-gem state. Check: `audit --ids gemswap --widths 390` exit 0 plus a viewport read taken after one tap.
+2. Sloth at 320 px: viewport read of the reels and Spin row. Check: `audit --ids sloth --widths 320` exit 0 plus the viewport read.
+3. Mines at 1280 px: viewport read. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
+4. Keno at 1024 px: viewport read of the board and Play row. Check: `audit --ids keno --widths 1024` exit 0 plus the viewport read.
+5. Vault Boost at 390 px: viewport read of the reels and Spin row. Check: `audit --ids vaultboost --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W163-1 (Gem Swap selection state at 390 px).
+
+## UI-W163 result (2026-12-03): all clean
+
+- Gem Swap at 390 px after one tap: audit clean; the selected gem shows a gold ring, nothing else moves, and the instruction line and buttons fit.
+- Sloth at 320 px: audit clean; reel frame, caption, Turbo and Auto spins, and the Spin panel fit.
+- Mines at 1280 px: audit clean; multiplier and profit, grid, mine-count buttons, chips and Start fit.
+- Keno at 1024 px: audit clean; header, Quick pick and Clear, the 80-number board, the odds rows and Play fit.
+- Vault Rush Boost at 390 px: audit clean; title plate, reels, Turbo and Auto spins, and the Spin panel fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W164: next queue, by looking
+
+1. Blackjack at 390 px after Deal (cards dealt): viewport read of the dealt hand. Check: `audit --ids blackjack --widths 390` exit 0 plus a viewport read taken after one Deal.
+2. Baccarat at 390 px after Deal: viewport read of the Player and Banker hands. Check: `audit --ids baccarat --widths 390` exit 0 plus the viewport read after Deal.
+3. Dice at 390 px after one roll: viewport read of the result state. Check: `audit --ids dice --widths 390` exit 0 plus a viewport read after one roll.
+4. Lobby at 768 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 768` exit 0 plus the viewport read.
+5. Wheel at 390 px: viewport read of the wheel and the bet row. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W164-1 (Blackjack at 390 px after Deal).
