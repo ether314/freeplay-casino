@@ -16320,3 +16320,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a short-screen rule for wrath in landscape (a 390-tall viewport). Check: the SPIN bottom at 844 by 390 at or under 390 px is not required; record the number and whether a height rule would cut a reel. Decision recorded in the next cycle.
 
 - Next: UI-W201-1 (Wrath at 390 by 844).
+
+## UI-W184b result (2026-12-03): Escape already clears; no-match line names the query
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Escape in the lobby search (probe): 68 tiles back to 280, the field empties, the count hides. The browser's native search handles it; no change. Clean.
+- 2. The no-match line quotes the query (shipped, `js/lobby.js`, CHANGELOG entry): "No games match “zzzz”. Clear search". Probe: text and visibility correct; lobby audit at 390 exit 0. Shipped (6234f091).
+- Note: the no-match probe's screenshot clip missed the line (it sits lower on the page), so the check is by text and visibility, not by eye.
+
+## Section UI-W185b: next queue (2026-12-03)
+1. Vision: the lobby count line should also say when a filter is on ("3 games match “dice” in Slots"). Decision first: skip it; the filter chips already show the count and the extra copy adds a line to every search. Record the decision; no code.
+2. Vision: the no-match "Clear search" button sits at the 44px target (check the button's height in the audit at 390). Check: `tap-size --width 390 --ids lobby` reports 0 under 44 px for the Clear search button when the no-match line shows.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W185b-2.
