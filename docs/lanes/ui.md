@@ -13225,3 +13225,15 @@ Next: UI-W79-1: write five new Vision items for the phone-width game screens not
 - Section UI-W79 closed.
 
 Next: UI-W80-1: write five new Vision items and start the first. Candidates: the contrast pass on every route at 320 px (`audit contrast --widths 320`, about four minutes, background-safe), the tap-size pass on every route at 320 px, the small-text pass on every route at 320 px, the `picture-gap` on every route at 320 px, and the `fold-check` on every route at 320 by 568.
+
+## Section UI-W80: every route at 320 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `small-text --below 11 --width 320` on all 281 routes: 0 under 11 px (exit 0).
+- 2. DONE: `picture-gap --width 320 --min 10` on all routes: exit 0 (no picture closer than 10 px).
+- 3. DONE: `audit contrast --widths 320` on all routes: clean on 282 screens at 320 px (exit 0).
+- Remaining Vision items for UI-W80: the tap-size pass on every route at 320 px, and the fold-check at 320 by 568 on every route (the short-phone case; expected to list the known roulette and slots height items).
+- Section UI-W80 items 1 to 3 closed.
+
+Next: UI-W81-1: `node tools/ui/tap-size.cjs --width 320` on every route (no route ids; about several minutes, so run it in the foreground with a long timeout), record the count and the families, then ship.
