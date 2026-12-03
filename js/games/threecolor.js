@@ -125,7 +125,7 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'tc-table', style: 'display:flex;gap:12px;justify-content:center;margin:14px 0' }, slots),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `All one color · ${pay}×` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `All one color · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
       h('p', { class: 'hint', text: note }),
     ),

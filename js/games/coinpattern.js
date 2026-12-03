@@ -136,7 +136,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'cp-picks', style: 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0' }, pickBtns),
       h('div', { class: 'cp-coins', style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0' }, coins),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Your pattern in order · ${pay}×` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Your pattern in order · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), flipBtn)),
       h('p', { class: 'hint', text: note }),
     ),
