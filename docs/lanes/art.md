@@ -4040,10 +4040,21 @@ Written when the forty-first queue closed. Twelve queues have found no art defec
 ### Queue, forty-third (2026-12-03)
 Written when the forty-second queue closed. Thirteen queues have found no art defect. Every raster image measured so far is drawn smaller than its source at the widths and device pixel ratios tested, so the art's sizing holds. The forty-third queue extends the same device-pixel check to the widths the lane has not yet tested at 2x, and it keeps a fallback: if an item finds a real upscale, the change goes in as one art file edit with its before and after recorded here.
 
-1. The base Paytable's icons at 320 by 640, device pixel ratio 2. Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
-2. The Boost tile at 1280 by 800, device pixel ratio 1. Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
-3. The Boost machine's symbol images at 320 by 640, device pixel ratio 2. Check: each symbol's source width against its drawn device size; change only if a symbol is drawn larger than its source.
-4. The base tile at 320 by 640, device pixel ratio 2. Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
-5. The notes: the forty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`, scratchpad; source width checked with PIL): the base Paytable's icons at 320 by 640, device pixel ratio 2, are 96 px sources drawn 56 device px (a ratio of 0.58). Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`): the Boost tile at 1280 by 800, device pixel ratio 1, is drawn 154 device px from its 160 px source (a ratio of 0.96). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`): the Boost machine's 96 px symbols at 320 by 640, device pixel ratio 2, are drawn 88 device px (a ratio of 0.92). Check: each symbol's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+4. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`): the base tile at 320 by 640, device pixel ratio 2, loads the 384 px source and is drawn 276 device px (a ratio of 0.72). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-third queue's notes check; the forty-fourth queue is written below.
+
+Correction (2026-12-03): the WebP width parser used by `q41/m42.cjs` and `q41/m43.cjs` misreads some lossless WebP files (it gave 6081 px for the 96 px files). The 144 px symbol sources in the forty-second queue were rechecked with PIL and are 144 px, so those results stand. Image sizes are now read with PIL, not the parser.
+
+### Queue, forty-fourth (2026-12-03)
+Written when the forty-third queue closed. Fourteen queues have found no art defect. Every raster checked is drawn at or below its source in device pixels, at every width and device pixel ratio tested. The forty-fourth queue keeps the same method on the remaining device pixel ratio (3) for the symbols, and on the widest phone width the lane has not used.
+
+1. The base Paytable's icons at 390 by 844, device pixel ratio 3. Check: each icon's source (PIL width) against its drawn device size; change only if an icon is drawn larger than its source.
+2. The Boost machine's symbols at 390 by 844, device pixel ratio 3. Check: each symbol's source (PIL width) against its drawn device size; change only if a symbol is drawn larger than its source.
+3. The base tile at 390 by 844, device pixel ratio 1. Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+4. The Boost tile at 768 by 1024, device pixel ratio 2 (the widest tablet width the audit uses). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+5. The notes: the forty-fourth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
