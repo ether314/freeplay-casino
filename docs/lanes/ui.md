@@ -12774,6 +12774,18 @@ Next: UI-W44-5: `node tools/ui/fold-check.cjs --width 360 --height 740 --ids lob
 
 Next: UI-W45-1: write five Vision items from the lane goal for the game screens at 360 px (the 9 arcade mini-games' stat boxes via `arcade-hud --widths 360`, the Paytable dialogs via `dialog-widows --width 360`, the game headers via `title-check`, the picture gap via `picture-gap --width 360 --min 10`, and `return-text --paytable`), each with its check, and start the first.
 
+## UI-W35 (2026-12-03): the desktop readings, and five new Vision items
+
+- 1024 by 768 (`fold-check`, full): 4 folds of 261: Keno and Keno Boost (Play 788 px), Roulette and Roulette Boost (Spin 1010 px). All four are the playing-surface case, decided above (scroll on a short window).
+- 1280 by 800 (`fold-check`, full): 2 folds of 260: Roulette and Roulette Boost (Spin 1010 px), the same decision.
+- 1280 by 720 after UI-W34: 6 folds (Keno, Roulette and the Vault screens), all decided; Lucky Numbers in view.
+- Five new Vision items (each with its check; the first is started in this pass):
+  1. Tablet width: `fold-check --width 768 --height 1024` full run, the folds recorded by route. Check: the list is written with the count, and any route under 40 px over is noted for the next pass.
+  2. Keyboard path through the two bet-line screens changed in UI-W31-1 (Dice and Baccarat): `audit.cjs keyboard --ids dice,boostdice,baccarat,baccaratboost`. Check: exit 0.
+  3. Contrast after the Lucky Numbers and Mines spacing changes (no colour changed, so this is a confirmation): `audit.cjs contrast --ids lottery,mines,minesboost,dice,baccarat --report <scratchpad>/contrast-ui35.txt`, run in the background with one wait. Check: exit 0 or the findings recorded.
+  4. Landscape phones after the band rule: `landscape-check.cjs` on the 760-tall band routes. Check: no sideways scroll and no action button beyond the viewport on the 844 by 390 phone-landscape size, or each one recorded.
+  5. Widow scan after the bet-line change: `text-widows.cjs --widths 390 --ids dice,boostdice,baccarat,baccaratboost,lottery`. Check: 0 one-word last lines.
+- Next: Vision 1 (tablet width, 768 by 1024).
 ## Section UI-W45: game screens at 360 px (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
@@ -12786,3 +12798,10 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W45 closed. Vision queue is empty again.
 
 Next: UI-W46-1: write five new Vision items from the lane goal (the phone and desktop look of the game headers, the sound-off toggle's tap size, the hero at 768 px, the arcade's Today's pick tag contrast, and the lobby's tile badges at 1024 px), each with its check, and start the first.
+- UI-W46 (partly done, 2026-12-03): 3 DONE: `small-text --below 11 --width 1024 --ids lobby`: 0 under 11 px (the tile badges, 11 px since UI-W30). 4 DONE: `audit --ids lobby --widths 768`: exit 0 (the hero at 768 px). 5 DONE earlier: `contrast --ids arcade,progress` clean (the Today's pick tag is on the arcade page).
+- Remaining: 1 (the game headers' look at phone width, via `fold-check`/`title-sizes` already clean) and 2 (the sound toggle's tap size, `tap-size --width 390 --ids lobby`).
+
+Next: UI-W46-2: `node tools/ui/tap-size.cjs --width 390 lobby` (covers the sound toggle on the lobby), record, then ship.
+- UI-W46-2 DONE: `tap-size --width 390 lobby`: 117 pointer targets, 0 under 44 px (exit 0). UI-W46 closed.
+
+Next: UI-W47-1: write five new Vision items from the lane goal and start the first. Candidates to write up with checks: the game headers' Lobby link at 320 px (tap size and whether the title wraps under it), the topbar balance pill at 320 px (one-word and fit), the Paytable dialog's Close button at 1024 px, the tile badge's contrast on the lobby (`contrast` on lobby), and the progress 'Your numbers' dialog at 1280 px (`focus-return` plus `dialog-widows`).
