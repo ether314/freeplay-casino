@@ -13944,3 +13944,6 @@ UI-W116 passes with no new fault. Five new Vision items, each with its check:
   4. Lobby contrast at 1280 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 1280`, exit 0.
   5. Arcade layout at 390 px: `node tools/ui/audit.cjs --ids arcade --widths 390`, exit 0.
 Next: UI-W117-1 (the lobby tap sizes at 1280 px).
+- UI-W115 item 4 DONE (standing): `name-check`: 280 tiles, 0 mismatches, both page headings name their routes (exit 0).
+- UI-W115 item 5 DONE (standing): `title-check`: 280 game routes name their game, 0 mismatches (exit 0).
+- Section UI-W115 closed (all five items run, all clean).
