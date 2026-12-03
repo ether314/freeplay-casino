@@ -245,7 +245,19 @@ export function mount(root, ctx) {
   const { store, games } = ctx;
   let filter = 'all';
 
-  const tiles = h('div', { class: 'tiles' });
+  // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
+  const tiles = h('div', {
+    class: 'tiles',
+    onkeydown: (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const cur = e.target.closest?.('.tile');
+      if (!cur || !tiles.contains(cur)) return;
+      const sibling = e.key === 'ArrowLeft' ? cur.previousElementSibling : cur.nextElementSibling;
+      if (!sibling || !sibling.classList.contains('tile')) return;
+      e.preventDefault();
+      sibling.focus();
+    },
+  });
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist' });
   let query = '';
