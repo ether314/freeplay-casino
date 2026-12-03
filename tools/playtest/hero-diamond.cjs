@@ -16,6 +16,7 @@
 //   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
 //   GLOW=0.3                    set the diamond's glow at every width for this run (a trial; the committed value is 0.6 under 230 px and 0.05 from 230 px up) (ZR5)
 //   DTILT=-0.7                  set the diamond's x tilt for this run (a trial; the committed value is -0.45) (ZN5)
+//   HOPACITY=1                  set the lobby hero's opacity for this run (a trial; the phone's stylesheet sets 0.55 under scene.css line 142) (ZAM5)
 //   DZROT=0.3                   set the diamond's z tilt for this run (a trial; the committed value is 0.1) (ZAC5)
 //   DROTY=0.5                   add an offset to the diamond's spin for this run (a trial; the committed offset is 0) (ZAH5)
 //   COINX=0.85                  set the coin's base x tilt for this run (a trial; the committed value is 1.0) (ZO5)
@@ -232,6 +233,8 @@ server.listen(0, '127.0.0.1', async () => {
     if (process.env.GLB) await page.route('**/assets/3d/gem-diamond.glb*', (route) => route.fulfill({ status: 200, contentType: 'model/gltf-binary', body: fs.readFileSync(process.env.GLB) }));
     await page.addInitScript(() => { window.__heroT = 2.5; });
     await page.goto(base, { waitUntil: 'load' });
+    // HOPACITY (ZAM5) sets the lobby hero's opacity for this run (the phone's stylesheet sets 0.55, scene.css line 142)
+    if (process.env.HOPACITY) await page.addStyleTag({ content: `.hero-3d { opacity: ${Number(process.env.HOPACITY)} !important; }` });
     await page.waitForTimeout(2500);
     // the card's dotted trim and the copy behind the hero run CSS animations that never end; a composite taken a moment later shows
     // them at another phase, which reads as a footprint. Pause them where they are, so every composite shows the same frame.
