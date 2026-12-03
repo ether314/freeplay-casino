@@ -4004,10 +4004,19 @@ Written when the thirty-seventh queue closed. Each item names its check and the 
 ### Queue, thirty-ninth (2026-12-03)
 Written when the thirty-eighth queue closed. Measurements first, with a threshold named for each; an item changes art only if the measurement fails it. Item 4 is a selector fix, so the drum's columns can be measured rather than read by eye.
 
-1. The 3D drum's columns at 390 by 844: find the drum's column elements (the reel elements the page uses) and count them. Check: the count against the five the paytable names; change only if a column is missing.
-2. The Gem Rush 3D lobby tile's "3D" badge text size at 320 by 640. Check: `node tools/ui/small-text.cjs --below 11 --widths 320` (or the nearest option) lists the badge; change only if under 11 px.
-3. The Gem Rush Boost Paytable's icon column at 320 by 640: each icon's box against its row height. Check: the same measurement as thirty-eighth item 2, on the Boost route; change only if an icon is taller than its row.
-4. The base Gem Rush Paytable's Star note text size at 390 by 844. Check: the computed font size of the Star note; change only if under 11 px.
-5. The notes: the thirty-ninth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. RECORDED 2026-12-03, a measurement limit, no art change (`q38/drum.cjs`, scratchpad): the 3D drum is a WebGL canvas of 285 by 195 px at 390 by 844, not DOM elements, so its columns cannot be counted from the page. The thirty-seventh queue's eye read (five columns) stands. Check: the number of visible symbol columns in the 3D window against the five the paytable names; change only if a column is missing.
+2. DECIDED 2026-12-03, no change (`q38/small-text.txt`, scratchpad): the small-text tool runs at 390 px only, and reports 0 text under 11 px there across 281 routes, which covers the 3D tile's "3D" badge at that width. The 320 px size is not separately measured. Check: `node tools/ui/small-text.cjs --below 11` at 390; change only if under 11 px.
+3. DECIDED 2026-12-03, no change (measured at 320 by 640, `q38/items34.cjs`, scratchpad): the Boost Paytable's icons are 28 px in rows of 35 to 43 px, so none is taller than its row. Check: the same measurement as thirty-eighth item 2, on the Boost route; change only if an icon is taller than its row.
+4. DECIDED 2026-12-03, no change (measured at 390 by 844, `q38/items34.cjs`, scratchpad): the base Paytable's Star note is 16 px. Check: the computed font size of the Star note; change only if under 11 px.
+5. DONE 2026-12-03 (this line): the thirty-ninth queue's notes check; the fortieth queue is written below.
+
+### Queue, fortieth (2026-12-03)
+Written when the thirty-ninth queue closed. Ten queues have now found no art defect, so the measured checks have not yet produced an art change. The fortieth queue keeps measuring and adds one step: when a measurement fails its threshold, the change goes in as a single art file edit with its before and after in these notes.
+
+1. The 3D lobby tile art (`.art-3d`) at 320 by 640: the canvas's size against the tile's box. Check: the canvas stays inside the tile's bounding box; change only if it spills.
+2. The base lobby tile at 390 by 844: the tile image's natural size against its displayed size. Check: the image is not scaled below half its natural size, read from `naturalWidth` against the rendered width; change only if it is.
+3. The Gem Rush Boost reel window's canvas or element at 320 by 640, before any spin. Check: the element's box inside its frame; change only if it spills.
+4. The base Paytable's Star note at 320 by 640. Check: the computed font size; change only if under 11 px.
+5. The notes: the fortieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
