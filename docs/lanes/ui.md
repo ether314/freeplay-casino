@@ -16104,6 +16104,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W195-1 (Wheel at 320 after one Spin).
 
+## UI-W179b result (2026-12-03): three checks clean; read carried
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Blackjack after-deal read: carried (not read in this section).
+- 2. Lobby "Free play" at 320 px: no sideways scroll (320 = 320); 18 tiles.
+- 3. Lobby "Table games" at 320 px: no sideways scroll (320 = 320); 115 tiles.
+- 4. `audit --ids gembreaker --widths 390`: exit 0.
+- Lane note: the last several sections found no layout fault. The checks are clean at every width I have measured. The next real gains are in the Vision list, which needs code changes, not more audits. UI-W180b starts with one.
+
+## Section UI-W180b: next queue (2026-12-03)
+1. Blackjack after-deal read at 390 px (carried): read the action row. Check: the read; fix only a clipped action.
+2. Vision: the lobby's search field gets a clear (x) button when text is typed. Files: `js/lobby.js`, `css/app.css`. Check: `audit --ids lobby --widths 390` exit 0, and a probe that the button clears the field and returns the full grid (tile count 280).
+3. Vision: the lobby search results count line ("N games") under the field, at every width. Files: `js/lobby.js`, `css/app.css`. Check: the probe reads the count for "dice" (matches the tile count) and `audit --ids lobby --widths 390,1280` exit 0.
+4. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W180b-2.
+
 ## UI-W195 results
 
 - W195-1 Wheel at 320 after one Spin: Spin's bottom 605, no sideways scroll. The result line ("1.25×: You win ₿1.25.") is partly covered by the achievement toast for a few seconds (the phone toast's place from UI-W173-3, top 128 px). Decision: leave, it is transient and the toast auto-dismisses; a bottom toast would cover Spin again (UI-W173-3's reason). Pass with a recorded trade-off.
