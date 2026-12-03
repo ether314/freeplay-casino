@@ -15930,3 +15930,37 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Wheel at 390 px: the header after the change (no change expected at 390). Check: `audit --ids wheel --widths 390` exit 0 plus the measurement that the header row stays 52 px.
 
 - Next: UI-W190-1 (Coin Flip at 320 px after one flip).
+
+## UI-W190 result (2026-12-03)
+
+- Coin Flip at 320 px after one flip (item 1): audit clean, hscroll 0. The coin, "It landed tails. Not this time.", Heads and Tails, the payout box, and the bet row fit. The bet line wraps: BET ₿5.00 on one row, ½ 2× Clear on the next, and Flip below them, with Flip's bottom at the screen's bottom edge (inside the first screen, not below it). Recorded; the same two-row wrap that UI-W178 fixed for Mines is a candidate if Flip ever moves down.
+- Vault Rush at 390 px after one spin (item 2): audit clean, hscroll 0. Viewport read not made in this cycle.
+- Lobby at 390 px with the filter bar (item 3): audit clean, hscroll 0. Viewport read not made in this cycle.
+- Progress achievements at 320 px (item 4): read. The Level card, Today's challenge with its Claim 30 XP button, the Daily chest card and its copy sit on the 16 px gutter (cards from 16 px to 304 px at 320 px); audit clean, hscroll 0.
+- Wheel at 390 px (item 5): audit clean. The header row stays two lines (no change expected at 390; the measurement was not repeated).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W191: next queue, by looking
+
+1. Coin Flip at 320 px: move the bet line to one row (as Mines in UI-W178) so Flip has space above the bottom edge. Check: `audit --ids coinflip --widths 320` exit 0 plus the measurement that Flip's bottom is at least 8 px above 844.
+2. Vault Rush at 390 px after one spin: the Spin row and the win or loss line (viewport read). Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read after the spin.
+3. Lobby at 390 px with the filter bar: the chips at the common width (viewport read). Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+4. Mines at 320 px after one reveal, the Cash out row, with the UI-W178 rule in place: read again. Check: `audit --ids mines --widths 320` exit 0 plus the measurement that Cash out's bottom is at or above 844.
+5. Keno at 320 px: the board's last rows at the narrowest phone, after scrolling. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read at scrollY 400.
+
+- Next: UI-W191-1 (Coin Flip at 320 px, the bet line on one row).
+
+## UI-W175b result (2026-12-03): four checks clean, two screenshot reads
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Roulette at 1024 by 768 (read): "Your numbers" stays on the header row; the wrap is only at 768 px (UI-W170). Decision: no change.
+- 2. Lobby at 1280 by 720 (read): the first screen holds the hero, the daily card and the progress panel; no tile is cut. The game grid starts below the fold, the existing first-screen decision (UI-V29). Decision: no change.
+- 3. `audit --ids keno --widths 390`: exit 0. Read at 390 by 844: board, Quick pick and Clear fit. Clean.
+- 4. `audit --ids wheel --widths 390`: exit 0.
+
+## Section UI-W176b: next queue, by looking (2026-12-03)
+1. Mini-games at 390 px: `audit --ids` for the first three arcade routes in `list` (stat boxes), exit 0. Check: exit 0; `arcade-hud --widths 390` exit 0.
+2. Lucky Numbers at 320 px: `audit --ids lucky5 --widths 320` exit 0 (the Best-match line wrap noted in UI-W150).
+3. Dice Race at 1024 px: `audit --ids` on the Dice Race route at 1024, exit 0, and a read of the header. Check: exit 0 plus the read.
+4. Lobby at 390 px after a "Free play" filter: `audit --ids lobby --widths 390` exit 0 (filter state is not covered by the default audit; record the click path).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W176b-1.
