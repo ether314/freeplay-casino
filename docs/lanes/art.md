@@ -113,9 +113,9 @@ Each has its check; take the first one with no block.
 
 1. (DONE 2026-12-03, PASS, no change) The desktop pools at 1440 by 900, the most common desktop size (`caustic/desk-1440.png`, scratchpad): the floor shows at the sides of the cabinet, and each cluster has a lighter floor under it in its glass colour. The read is good; nothing to change.
 2. (DONE 2026-12-03, PASS) Contrast at 1440 px: `check-contrast.cjs --width=1440 slots` clean (every measured text element meets the threshold).
-3. (QUEUED) Desktop pools at 1024 by 768 (landscape tablet): capture and read the floor at the sides. Check: a capture is read by eye; no change unless the pools are cut or read as a blob.
+3. (DONE 2026-12-03, PASS, no change) Desktop pools at 1024 by 768 (`caustic/desk-1024.png`, scratchpad): the lilac floor shows at the sides of the cabinet, with a glass-coloured pool under the left and right clusters. The centre sits under the control bar, a layout matter already recorded. The pools are not cut and do not read as a blob. Check: read by eye, passes.
 4. (QUEUED) Phone Boost floor (the pools' hidden case): decided earlier (no change); re-check only if the Boost phone layout changes.
-5. (QUEUED) Desktop stage weight at 1280 by 800, 2x (`weight.cjs --width=1280 --dpr=2 slots`): record the bytes against the 1x and 2x budgets; no change unless one exceeds its budget.
+5. (DONE 2026-12-03, PASS, measured, no change) Desktop stage weight at 1280 by 800, 2x (`weight.cjs --width=1280 --dpr=2 slots`): slots 822 KB over 88 requests (other art 307 KB, reel sprites 259 KB, js 139 KB), median 822 KB, exit 0. The desktop set has no byte budget of its own, so nothing exceeds one. Check: the bytes are recorded here.
 
 ### Vision (round twenty-four, 2026-12-03; round twenty-three is closed: all five items pass)
 
