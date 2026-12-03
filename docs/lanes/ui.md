@@ -22935,3 +22935,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the bet input keeps a 44 px height at 390 px. Check: probe the first `input[type=number]` or `.bet-input` height on dice and slots.
 5. Dialogs: "Your numbers" traps focus while open (Tab stays inside). Check: `node tools/ui/focus-return.cjs` plus a Tab-cycle probe staying within the dialog.
 - Next: UI-W375-1 (game back link tap size at 320 px).
+## UI-W369-1 result (2026-12-03)
+- Tile titles in hover with a 1500 ms wait at 320 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154)), highest 14.32:1. Pass, and the figure is the same as without the wait: this tile's purple is a static background, not the sweep. Nothing to change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W370: queue (each with its check)
+1. Vision: check the lobby tile captions in hover with the wait at 390 px in the background (`--width 390 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1, recorded with the lowest tile.
+- Next: UI-W370-1.
