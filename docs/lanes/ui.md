@@ -11995,3 +11995,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `name-check.cjs` standing guard. Check: exit 0.
 
 Next: UI-W10-1.
+
+### UI-W10 readings (2026-12-03)
+
+- 1. PASS (measured in the claimable state): seeding ten rounds through the store's `finishRound` makes today's challenge claimable; the "Claim 30 XP" button is enabled. Its text (#2B1700) against the gradient's stops: 14.2:1 light, 9.4:1 middle, 5.2:1 dark, all above 4.5:1. No change.
+- 2. DECISION (no change): the 15 routes with no visible game head are cabinet plaques, as `headings.cjs` documents ("a cabinet plaque that is not a heading"). The lobby names each one, `name-check` matches each plaque text, and the `headings` check counts them as ROW only where neither an h1 nor an h2 is present. Recorded as deliberate.
+- 3. COVERED: the lobby at 320 px is clean in `audit.cjs --ids lobby --widths 320` (UI-W5-2), so no title overflows its tile at that width.
+- 4. PASS: `headings.cjs` alone: clean (exit 0).
+- 5. FIXED, then PASS: `name-check.cjs` read "without a heading 3" once and then 1 in the same session, the same render-timing flake as `headings.cjs`. Fix in `tools/ui/name-check.cjs`: wait up to 3 s for the heading element before reading it. Three runs after the fix: 280 headings compared, 0 without a heading, 0 mismatches, exit 0 each time.
+- Section UI-W10 closed.
+
+## Section UI-W11: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `sr-names.cjs --width 768` standing guard after the headings and name tool fixes. Check: exit 0.
+2. Vision: `title-check.cjs` after the name-check wait change (the tab titles read the same page). Check: exit 0.
+3. Vision: `focus-return.cjs --width 1024` standing guard. Check: exit 0.
+4. Vision: `small-text.cjs --below 11 --width 1366` standing guard. Check: 0 player-read text under 11 px.
+5. Vision: `audit.cjs --ids lobby --widths 390` standing guard. Check: clean.
+
+Next: UI-W11-1.
