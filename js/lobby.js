@@ -24,9 +24,15 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 // thirty-second queue, item 1 (art lane, 2026-12-03): on a 2x phone from 320 to 360 wide the art tiles draw 189 to 200 device px, and the 192 copy
 // sits just off that size: crown 38.4 dB at 190, diamond 37.4 dB at 200, seven 42.5 dB at 190 (the bar is 39). The 288 copies read 50 to 54 dB at
 // the same sizes. The narrow 2x band (100 CSS px, 200 device) sends these tiles to 288. Wider screens keep the 96 CSS px default.
-const sym3 = (n, cls = '', sizes = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)') => SHARP_AT_1X.has(n)
+const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)';
+const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
   ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
-  : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}${n === 'diamond' ? '' : `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, `}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
+  : n === 'diamond' && sizes === TILE_SIZES // queue 350 item 1 (art lane, cross-lane change for the ui lane): a 1x screen draws the diamond at 100 to 130 px, where its 288 copy is 2.2 to 2.9 times
+    // (sprite-ratio). The 136 px copy reads 39.3 to 46.9 dB there, and it is offered to 1dppx screens only. At 1.25x the 192 copy is offered instead (48.4 dB at 134 px, 43.7 at 163; the 136 copy reads 37.5 dB at 134 px).
+    // The hero's diamond passes its own sizes (heroGems; 155 device px at 1x), so it keeps the 288 list: the 136 copy would be a 1.14 times upscale there.
+    // 7e109131 keeps the 192 copy out of the list (36.6 dB at 193 device px at 150 percent), so the 1x source is a `picture` source, not a srcset candidate.
+    ? h('picture', { style: 'display: contents' }, h('source',{ media: '(max-resolution: 1dppx)', srcset: 'assets/symbols-3d/webp/diamond-136.webp' }), h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }), h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
+    : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}${n === 'diamond' ? '' : `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, `}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
 // the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
@@ -517,7 +523,7 @@ export function mount(root, ctx) {
         'div',
         { class: 'jump' },
         h('span', { class: 'label', text: 'JUMP BACK IN' }),
-        h('div', { class: 'jump-list' }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
+        h('div', { class: 'jump-list', role: 'group', 'aria-label': 'Recently played' /* UI-W404-2: the list is named */ }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
       )
     : null;
 

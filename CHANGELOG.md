@@ -1,3 +1,11 @@
+## UI lane: the lobby's first tile starts higher on a phone held sideways
+
+On a phone held sideways (844 by 390 px), the hero card and the claim card had more padding than the short screen needs, so the first game tile started at 677 px. The padding is smaller on short landscape screens now, and the first tile starts at 651 px. Portrait phones are unchanged.
+
+## Art lane: the lobby's diamond loads a smaller copy on 1x screens
+
+On 1x and 1.25x screens the lobby's diamond tiles loaded a 288 px copy, more than twice the size they were drawn at. 1x screens now load a 136 px copy (8.5 KB, lossless), which reads 39 to 47 dB against the master at the tiles' sizes; 1.25x screens load the 192 px copy, which reads 44 to 48 dB at the sizes it is drawn at. Screens at 1.5x and 2x, and the hero's diamond, are unchanged.
+
 ## Art lane: the Gem Rush plaques are sharp on phones and desktops
 
 The Gem Rush and Gem Rush Boost plaques were drawn larger than their copies, so on a phone the lettering read soft: about 29 dB against the master, where the bar is 39. Each screen size now loads a copy that fits its plaque, so the gold edges and the BOOST lettering stay crisp. A 1x phone loads about 18 KB more for the plaque, and a 2x or 3x phone about 14 to 28 KB more.

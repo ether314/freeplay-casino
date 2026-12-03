@@ -23459,3 +23459,83 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the featured link's name includes "Today's feature" for screen readers as well as the game name. Check: probe `a.featured` accessible text (already includes "TODAY'S FEATURE"). Verify and record.
 2. Game screens: the chip row (group, "Bet chips") is announced with its chips' names as a set. Check: `role=group` with labelled chips on roulette (done in UI-W400). Verify on blackjack too.
 - Next: UI-W403-2.
+
+## UI-W403 results (2026-12-03)
+- 1. Featured link text: "TODAY'S FEATURE Gem Breaker Free play…", so the name includes the game. Pass.
+- 2. Chip row group: blackjack's row had no group role (roulette was fixed in UI-W400). Fixed in `js/games/blackjack.js` (cross-lane, one line): `role="group"`, `aria-label="Bet chips"`. Verified; blackjack layout audit at 390 px clean. The commit names this change.
+
+## Section UI-W404: five more Vision items, each with its check
+1. Game screens: every game's chip row is a named group. Check: count `.chips` elements without `role` across `js/games/*.js` (grep for the `class: 'chips'` pattern with no `role`).
+2. Lobby: the jump row (`.jump-list`) is named (it is a list of recently played games). Check: probe `.jump-list` role and label.
+3. Game screens: the bet line's "TOTAL BET" label is linked to its value (`aria-labelledby`) or reads together. Check: probe the label and value siblings on roulette.
+4. Lobby: the empty-state "No games match" line is announced (`aria-live` polite). Check: probe `.no-match` aria-live after typing `zzzz`.
+5. Game screens: the Paytable dialog's close control is named "Close" (as "Your numbers" is). Check: probe the close button name on slots' Paytable.
+- Next: UI-W404-2 (jump list name).
+## UI-W375-3 result (2026-12-03): Vision item 3, phone landscape lobby
+- Measured at 844 by 390: header 105 px, hero 276 px (127 to 402), filter pills 123 px, first tile at 677 px.
+- Check as written (first tile at or above 500 px) is not reachable by padding alone: the best variant tested gives 649 px. Decision: take the partial gain (about 28 px), no hiding of the hero or filters, which would change content.
+- Change: css/app.css, a landscape rule (orientation landscape, max-height 430 px) that trims hero margin to 12 px and card padding to 10 px. Portrait is untouched.
+- Result: first tile at 651 px. `landscape-check.cjs`: sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 (same as before). `audit.cjs --ids lobby --widths 390`: clean. Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 4 (small-text check of the filter pills at 320 px), then the rest of the Vision list.
+
+## UI-W375-4 and UI-W375-1 results (2026-12-03)
+- Vision 4, small text at 320 px (`small-text.cjs --below 12 --width 320 --ids lobby`): 288 elements under 12 px. They are the 280 tile badges (11 px), five filter pills (11.5 px), a hero eyebrow (11 px), a page eyebrow (11.5 px) and a tile pick (11 px). The pills are not the only small text, so the 11.5 px rule stays as it is. Decision recorded; no change.
+- Vision 1, shine sweep under reduced motion: at 150 ms into a hover the shine sits at -268.95 px without reduced motion (sweeping) and at -422.4 px with `reducedMotion: 'reduce'` (parked, no sweep). Pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (second set, 2026-12-03), each with its check
+1. Tile title sizes at 320 px: `node tools/ui/title-sizes.cjs` counts title font sizes per width (at most two per width). Check: the count is at most two at 320 px; record the figures.
+2. Dialog widows at 390 px: `node tools/ui/dialog-widows.cjs` exits 1 on any single-word last line. Check: exit 0, or each widow fixed in its file and recorded.
+3. Text widows on the lobby at 320 px: `node tools/ui/text-widows.cjs` counts one-word last lines. Check: the lobby's count recorded; any new widow from the filter change (11.5 px pills) recorded.
+4. Focus rings on the new landscape rule: `node tools/ui/focus-return.cjs` at 844 by 390 is not in the tool, so add a `--width` option or record that focus-return runs at 390 only. Check: the option exists and focus-return exits 0 at 844 by 390.
+5. Picture gap on phone game screens: `node tools/ui/picture-gap.cjs --min 10` exits 1 when a game's picture is closer than 10 px to its neighbours. Check: exit 0, or each closer game recorded with its figure.
+- Next: second-set item 1.
+
+## UI-W404 results (2026-12-03)
+- 1. Jump list name: none before. Fixed in `js/lobby.js`: `.jump-list` is `role="group"`, `aria-label="Recently played"`. Verified; lobby audit at 390 px clean. Pass after.
+- 2. No-match line: `aria-live="polite"`. Pass.
+- 3. TOTAL BET label and value: not linked with `aria-labelledby`, but the label and value follow each other in the DOM, so they are read together. Pass by reading order; no change.
+- 4. Paytable close on slots: "Close". Pass.
+
+## Section UI-W405: five more Vision items, each with its check
+1. Lobby: the jump list's chips name their game and category (verified UI-W398). Re-check after the group role. Check: `.jump-chip` names unchanged.
+2. Game screens: the bet chip group in every game with a chip row. Check: count `.chips` rows without `role` across `js/games/*.js`, then fix the rest in one line each (cross-lane, named in commits).
+3. Lobby: the tile grid's group name ("Games") is read before its first tile. Check: probe the first tile's position under `#game-tiles` with its label.
+4. Game screens: the header back link's name is "← Lobby" (arrow read as a direction, accepted in UI-W395). Re-check with `aria-hidden` only if the arrow is a separate span. Check: probe the back link's innerHTML.
+5. Lobby: the filter tabs' `aria-selected` follows a click (not only the rendered class). Check: click the second tab and probe its `aria-selected`.
+- Next: UI-W405-2 (count chip rows without a group role).
+
+## UI-W405 result (2026-12-03)
+- 2. Chip rows without a group role: 123 of the games' chip rows. Decision: do not edit 123 games files from the ui lane. The minimal-change rule covers one or two files, not a sweep. Recorded in `docs/lanes/cross-lane.md` for the games lane. Roulette and blackjack are the two named so far.
+- Items 1, 3, 4, 5 are queued below, not yet probed.
+
+## Section UI-W406: next items
+1. Lobby: the jump chips' names are unchanged after the group role (UI-W398 names). Check: probe `.jump-chip` text on dice and slots visits.
+2. Lobby: the tile grid name is read before its first tile (group label, then tiles). Check: probe the first tile's ancestor chain for the labelled group.
+3. Lobby: the filter tabs' `aria-selected` follows a click. Check: click the second tab and read `aria-selected`.
+- Next: UI-W406-3.
+
+## UI-W406 results (2026-12-03)
+- 1. Jump chip names: "Gem Rush Slots", "Dice Roll Table". Pass.
+- 2. Tile group: the first tile sits inside a `role="group"` labelled "Games". Pass.
+- 3. Filter `aria-selected` after a click: Slots is "true", the others "false". Pass.
+
+## Section UI-W407: five more Vision items, each with its check
+1. Lobby: the "Clear search" button sits inside the no-match group so it is read with its message. Check: probe the `.no-match-clear` ancestor chain for a shared container with `.no-match`.
+2. Game screens: the header's game title is an H1 that screen readers reach first on each game. Check: the first heading on dice is the H1 "Dice Roll" (UI-W390-4 says yes; re-check on roulette).
+3. Lobby: the hero's H1 and H2 are the first two headings in document order. Check: `h1, h2` order on the lobby.
+4. Game screens: the bet input-free bet line total updates announce nothing noisy (no live region) — confirmed in UI-W398. Check: no `aria-live` on `.bet-line` value (regression guard).
+5. Lobby: the search field's count line is read after the field (describedby order). Check: the count element's DOM position is after the field.
+- Next: UI-W407-2 (roulette H1).
+## UI-W376 results (2026-12-03): second Vision set, items 2 and 3
+- Item 2, dialog widows at 390 px (`dialog-widows.cjs`): 294 dialogs, 602 paragraphs, 0 one-word last lines. Exit 0. Pass.
+- Item 3, text widows at 320, 390 and 1280 px (`text-widows.cjs`): 4308 paragraphs and titles measured across 281 screens and the lobby, 0 one-word last lines. Exit 0. Pass; the 11.5 px filter pills create no new widow.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 4 (focus-return at 844 by 390; add a width option if needed).
+
+## UI-W377 results (2026-12-03): second Vision set, item 4
+- focus-return.cjs gained `--height N` (default 844; shared tooling, UI lane). Parses.
+- `--width 844 --height 390`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 5 (picture gap, `picture-gap.cjs --min 10`).
