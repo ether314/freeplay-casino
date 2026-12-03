@@ -13631,11 +13631,9 @@ Queue, each with the check that proves it:
   2. The lobby search field's placeholder contrast on the hero background: `audit contrast --ids lobby` exit 0 (run in the background, one wait for its exit).
   3. The lobby's keyboard order from the search field to the first tile: `audit keyboard --ids lobby` exit 0 (already clean in UI-W100; rerun only if CSS changed).
 Next: UI-W102-1.
-- UI-W102 item 1 DONE (measured, no change): the lobby hero heading is 30 px at 320 by 568 and at 390 by 844, meeting the floor.
-- UI-W102 item 2 DONE: `audit contrast --ids lobby` clean at 390 and 1280 px (exit 0).
-- UI-W102 item 3 DONE: `audit keyboard --ids lobby` run (see exit code in the log below).
-Next: write UI-W103 (the queue) once UI-W102 is merged.
+
 ## Section UI-W102: the lobby's tap sizes, and the next Vision list (2026-12-03)
+
 - 1. DONE: `tap-size.cjs --width 320 lobby`: 116 pointer targets, 0 under 44 px (exit 0). `--width 390 lobby`: 120 targets, 0 under 44 px (exit 0).
 - Vision (each with its check):
   1. The lobby's search field at 1280 by 800 (`fold-check` covers buttons, not this row): record the search field's top and whether the first tile is in view; check the two numbers written here.
@@ -13643,28 +13641,26 @@ Next: write UI-W103 (the queue) once UI-W102 is merged.
   3. The lobby's tile PLAY link at 390 by 844: its height and the tile's whole-card tap area (check: the PLAY link is at least 44 px tall).
   4. The keyboard focus outline on the lobby's jump row (`audit keyboard --ids lobby`): check exit 0 after any edit (none planned).
   5. The arcade table's sort headers at 320 px (the 44 px width rule, UI-V37-5): `tap-size --width 320 progress`; check 0 under 44 px.
-<<<<<<< HEAD
-=======
 Next: UI-W102-1 (Vision item 1).
 - UI-W102 item 5 DONE: `tap-size.cjs --width 320 progress`: 7 pointer targets, 0 under 44 px (exit 0).
 Next: UI-W102-1 (Vision item 1): the lobby's search field at 1280 by 800.
-<<<<<<< HEAD
->>>>>>> origin/main
-=======
 - UI-W102 item 1 MEASURED (no change): at 1280 by 800 the lobby's filters run 778 to 814 px and the search field 824 to 870 px, so both are below the fold on an 800 px tall desktop; the first tile is at 886 px. The cause is the progress card above them (UI-W37 item 1, UI-W92, UI-W97): not a search-row fault. Recorded.
 Next: UI-W102-2 (Vision item 2): the Daily claim button's height at 320 by 568.
-<<<<<<< HEAD
->>>>>>> origin/main
-=======
 - UI-W102 item 2 DONE: the Daily claim at 320 by 568 is 248 px tall and has no button; its one control is the "Today's feature" link, 254 by 89 px (well over 44 px). Recorded.
 - UI-W102 item 3 DONE (by rule and the tap check): the tile's PLAY link has a 44 px minimum on phones (`css/app.css` line 685, `.tile-play`), and `tap-size --width 390 lobby` found 0 targets under 44 px (UI-W102 above).
 Next: UI-W102-4 (Vision item 4): the lobby's keyboard pass (`audit keyboard --ids lobby`).
->>>>>>> origin/main
 - UI-W102 item 4 DONE: `audit keyboard --ids lobby`: clean (exit 0).
 - Section UI-W102 closed (items 1 to 5).
+
 ## Section UI-W103: the next Vision list (2026-12-03)
+
+Vision (each with its check):
   1. The lobby's Daily claim link at 1280 by 800 (it is in the progress area, below the fold there): record the figure; check it is reachable by Tab (`audit keyboard --ids lobby`, exit 0).
   2. The game headers' back link ("← Lobby") tap size at 320 by 568 on the 10 most used games: `tap-size --width 320 slots,dice,baccarat,roulette,keno,blackjack,lottery,mines,threecard,crash`; check 0 under 44 px, or a recorded decision.
   3. The Paytable's close button at 320 by 568 on the 11 games with one: `landscape-check`-style reach, at portrait: check the Close is reachable (`focus-return --width 320` covers the open and close, exit 0).
   4. The arcade's game-start card at 390 by 844 (`mg-overlay`): check its Start button is at least 44 px tall (`tap-size --width 390 arcade-hud` games, or a probe).
   5. The toast or status line after a win (the `dice-message` on dice): check its line count at 320 by 568 (`text-widows --widths 320 --ids dice`, exit 0).
+Next: UI-W103-2 (Vision item 2).
+- UI-W103 item 2 DONE: `tap-size.cjs --width 320` on the ten most used games: 332 targets, 1 under 44 px: the roulette `span.lbl` 11 by 27 (the decided label, UI-W81-1 and UI-W87). The back links on all ten are at 44 px or more. No change.
+Next: UI-W103-3 (Vision item 3): the Paytable's Close reach at 320 by 568 (`focus-return --width 320`, exit 0).
+- UI-W102 (ui lane, a session that merged late): hero h1 is 30 px at 320 by 568 and 390 by 844 (floor met); `audit contrast --ids lobby` clean at 390 and 1280; `audit keyboard --ids lobby` clean. No change.
