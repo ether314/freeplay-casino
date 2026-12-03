@@ -1693,7 +1693,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 Queued from block 1018 (found on the laps, not yet fixed; to be done before items 1 to 3 below):
 
-- P1 (ui, CSS only): at 1280 by 800, Pachinko's Drop a ball button ends at 808 px, 8 px below the fold (`fold-check --ids pachinko --width 1280 --height 800` prints FOLD). Decision: a rule in `css/app.css` for the board's height at this desktop size brings the button above 800 px; `js/games/pachinko.js` is not changed, and the 390 by 844 layout is not changed. Check: `fold-check --ids pachinko --width 1280 --height 800` exits 0; `fold-check --ids pachinko` (390 by 844) still 0 folds; `audit --ids pachinko --widths 390,1280` exit 0.
+- P1 DONE 2026-12-03 (ui, CSS only: a desktop-only rule at the end of `css/app.css`): at 1280 by 800, Pachinko's Drop a ball button ended at 808 px, 8 px below the fold (`fold-check --ids pachinko --width 1280 --height 800` prints FOLD). Decision: a rule in `css/app.css` for the board's height at this desktop size brings the button above 800 px; `js/games/pachinko.js` is not changed, and the 390 by 844 layout is not changed. Check: `fold-check --ids pachinko --width 1280 --height 800` exits 0; `fold-check --ids pachinko` (390 by 844) still 0 folds; `audit --ids pachinko --widths 390,1280` exit 0. Result: `fold-check --ids pachinko --width 1280 --height 800` prints 0 folds (exit 0), and 0 at 1280 by 900 and at 390 by 844 (coinpusher also 0 at 390 by 844); `audit --ids pachinko --widths 390,1280` exit 0. The board is 365 px wide at 800 px tall and reaches the full 380 px from 822 px tall; phones keep the arcade cap unchanged. Because `css/app.css` changed, item 3 below runs the gap check as well.
 
 1. **Review lap at 390 px from `triple`.** NEXT. Check, as written: `shots --after triple --count 6 --widths 390 --out <scratchpad>/lap1019`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1019d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
@@ -20736,3 +20736,11 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cs-4: the hero text stays inside the hero card at 320 with no overflow. Check: each `.hero-text` child's right edge is at most the card's right edge. Files: css/app.css only if it fails.
 5. UI-V9cs-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cs-2.
+
+## UI-V9cs results (2026-12-03): all pass, no code
+- V9cs-1: no change (see above). Pass.
+- V9cs-2: `.hero-eyebrow` is one line at 320 and 390. Pass.
+- V9cs-3: `title-sizes.cjs` exit 0, at most two sizes per width (26px and 22.4px at 390). Pass.
+- V9cs-4: no hero text child crosses the hero card edge at 320 or 390. Pass.
+- V9cs-5: `audit --ids lobby --widths 320,390` clean, exit 0. Pass.
+- Section UI-V9cs done with no code change. The lobby checks now mostly pass on the first measurement, so the next section needs real visible work: see UI-V9ct.

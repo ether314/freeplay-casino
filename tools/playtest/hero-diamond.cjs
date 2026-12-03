@@ -24,9 +24,12 @@
 //   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.9, it was 0.6 before ZU5 and ZAB5)
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
-//                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5. From ZAY5 the diamond and the coin are checked the same way
+//                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
+//                               At a phone the card clips the canvas's top 4 CSS px (app.css), so the composite's top two rows are the page above the card, not the
+//                               canvas: the top edge there is read with TOPROWS=8 instead (ZBG5). From ZAY5 the diamond and the coin are checked the same way
 //                               (their own pixels, steady across the repeated shots), and exit 1 when either touches the edge too.
 //   HEROBG=1                    paint the hero element black behind the canvas for this run (a trial: separates the card's pixels from the canvas's) (ZBE5)
+//   DDROP=0.2                   set the diamond's drop at a phone or tablet width (under 230 px) for this run (a trial; the committed value is 0.35) (ZBG5)
 //   DNOTRANS=1                  set the diamond's transmission to 0 for this run (a trial: the diamond is transmissive, KHR_materials_transmission 0.9, IOR 2.42) (ZBD5)
 //   SWEEPSAVE=dir               with SWEEP=1: save the four composites (full, full again, without the diamond, without the coin) at each time that
 //                               a model reaches the rim, to look at them (ZBC5)
@@ -96,15 +99,20 @@ if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
   const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : Number(orbitFound[2]);
   served = served.replace(orbitLine, `ruby.position.set(${xExpr}, Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
+if (process.env.DDROP) served = once(served, 'diamondDrop = w < 230 ? 0.35 : 0;', `diamondDrop = w < 230 ? ${Number(process.env.DDROP)} : 0;`);
 if (process.env.DNOTRANS) served = once(served, 'scene.add(diamond, ruby);', 'diamond.traverse((o) => { if (o.material && "transmission" in o.material) o.material.transmission = 0; }); scene.add(diamond, ruby);');
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.9;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
-served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others" || hd === "coinonly") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all" || hd === "coinonly") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
+// TOPROWS=n (ZBF5): read the canvas's top n device rows after each render (TOPROWS=1 reads 2, the default for the mode); n = 8 at 2x covers the 4 CSS px
+// above the card at phone widths (app.css: .hero-card.has3d .hero-3d top -4px under a 420 px container), where the card clips the canvas
+const TOPN = Math.max(2, Number(process.env.TOPROWS) || 2);
+served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others" || hd === "coinonly") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all" || hd === "coinonly") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;' + (process.env.TOPROWS ? ' const gl = renderer.getContext(); const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight; const TR = ' + TOPN + '; const buf = new Uint8Array(W * TR * 4); gl.readPixels(0, H - TR, W, TR, gl.RGBA, gl.UNSIGNED_BYTE, buf); window.__top = Array.from(buf);' : ''));
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
 // 1024 and 1920 were added on 2026-12-03 (ZBA5), so every desktop width the hero is drawn at has a guard.
-const BASELINES = { '320x568x2': { sd: 15.91, luma: 146.1 }, '390x844x2': { sd: 14.49, luma: 148.4 }, '768x1024x2': { sd: 13.62, luma: 149 }, '1280x800x1': { sd: 25.54, luma: 236.6 }, '1024x768x1': { sd: 25.89, luma: 236.5 }, '1920x1080x2': { sd: 22.27, luma: 234.4 } };
+// The phone and tablet figures were re-recorded on 2026-12-03 (ZBG5): the diamond's drop under 230 px moved its pose at t 2.5 (before: 320 sd 15.91 luma 146.1; 390 sd 14.49 luma 148.4; 768 sd 13.62 luma 149). The drop keeps the diamond's top inside the card at 2 s and 18 s; the coin's luma moved by under one level.
+const BASELINES = { '320x568x2': { sd: 16.55, luma: 145.3 }, '390x844x2': { sd: 16.62, luma: 147.6 }, '768x1024x2': { sd: 14.78, luma: 148.2 }, '1280x800x1': { sd: 25.54, luma: 236.6 }, '1024x768x1': { sd: 25.89, luma: 236.5 }, '1920x1080x2': { sd: 22.27, luma: 234.4 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {
@@ -322,6 +330,44 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForFunction((b) => (window.__rendered || 0) >= b + 2, before, { timeout: 30000 });
       return 'data:image/png;base64,' + (await hero.screenshot()).toString('base64');
     };
+    if (process.env.TOPROWS) {
+      // ZBF5: the hero canvas's own top two device rows, read from WebGL right after each render (TOPROWS=1 patches the render line). No card and no
+      // compositing are in these numbers, so a difference here is in the canvas. For each time: the full hero, then the hero with the diamond, the coin,
+      // the ruby, or all three left out, and the full hero again.
+      const settle = async (hide) => {
+        const before = await page.evaluate(() => window.__rendered || 0);
+        await page.evaluate((h2) => { window.__hide = h2; }, hide);
+        await page.waitForFunction((b) => (window.__rendered || 0) >= b + 2, before, { timeout: 30000 });
+        return page.evaluate(() => window.__top);
+      };
+      const L = (P, i) => (P[i] + P[i + 1] + P[i + 2]) / 3;
+      // pixels where the full hero is lighter than the state by 12 levels or more, in both full shots
+      const brighter = (F, F2, X) => { let n = 0; for (let i = 0; i < F.length; i += 4) if (L(F, i) - L(X, i) >= 12 && L(F2, i) - L(X, i) >= 12) n++; return n; };
+      const flick = (F, F2) => { let n = 0; for (let i = 0; i < F.length; i += 4) if (Math.abs(L(F, i) - L(F2, i)) >= 12) n++; return n; };
+      const tot = { d: 0, c: 0, r: 0, all: 0, flick: 0 };
+      const hitTimes = [];
+      for (let t = 0; t <= 20; t += 2) {
+        await page.evaluate((s2) => { window.__heroT = s2; }, t);
+        const F = await settle(''); const D = await settle('diamond'); const C = await settle('coin');
+        const R = await settle('ruby'); const A = await settle('all'); const F2 = await settle('');
+        const row = { d: brighter(F, F2, D), c: brighter(F, F2, C), r: brighter(F, F2, R), all: brighter(F, F2, A), flick: flick(F, F2) };
+        tot.d += row.d; tot.c += row.c; tot.r += row.r; tot.all += row.all; tot.flick += row.flick;
+        if (row.d + row.c + row.r + row.all > 0) hitTimes.push(`${t} s (diamond ${row.d}, coin ${row.c}, ruby ${row.r}, all ${row.all}, full shots differ ${row.flick})`);
+        // TOPSAMPLE=1 prints the first hit pixels of the diamond's check: column, row, luma in the full hero and with the diamond left out, and the coin's luma there
+        if (process.env.TOPSAMPLE === '1' && row.d > 0) {
+          const Wd = F.length / 8; const out = [];
+          for (let i = 0; i < F.length && out.length < 12; i += 4) if (L(F, i) - L(D, i) >= 12 && L(F2, i) - L(D, i) >= 12) { const px = i / 4; out.push(`(${px % Wd},${Math.floor(px / Wd)}) full ${L(F, i).toFixed(0)}, no diamond ${L(D, i).toFixed(0)}, no coin ${L(C, i).toFixed(0)}`); }
+          const lums = []; for (let i = 0; i < F.length; i += 4) if (L(F, i) - L(D, i) >= 12 && L(F2, i) - L(D, i) >= 12) lums.push(L(F, i));
+          console.log(`  ${t} s: the diamond's top-row pixels, luma in the full hero from ${Math.min(...lums).toFixed(0)} to ${Math.max(...lums).toFixed(0)}; first ones: ${out.join('; ')}`);
+        }
+      }
+      await page.evaluate(() => { window.__hide = ''; window.__heroT = 2.5; });
+      console.log(`${w}x${h} ${dpr}x: canvas top rows, full hero lighter than the state by 12 levels or more in both full shots, over 11 times: than the diamond left out ${tot.d} px, than the coin left out ${tot.c} px, than the ruby left out ${tot.r} px, than all three left out ${tot.all} px; the two full shots differ at ${tot.flick} px`);
+      console.log(`  times with a difference: ${hitTimes.length ? hitTimes.join('; ') : 'none'}`);
+      if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
+      await ctx.close();
+      continue;
+    }
     if (process.env.SWEEP === '1') {
       // the ruby's pixels on the outermost two rows and columns, at each time from 0 to 20 s (the frame time is set, the other models stay)
       const at = [];
@@ -353,7 +399,7 @@ server.listen(0, '127.0.0.1', async () => {
         rimTotal += rb.n;
         at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0, cov: cc.share, dHits: de.hits, dSide: de.side, cHits: ce.hits, cSide: ce.side });
         // SWEEPSAVE=dir (ZAY5): at a time where the diamond or the coin reaches the rim, save the full composites and the ones without each model
-        if (process.env.SWEEPSAVE && (de.hits || ce.hits)) {
+        if (process.env.SWEEPSAVE && (process.env.SWEEPSAVEALL === '1' || de.hits || ce.hits)) {
           const fs = require('fs'); fs.mkdirSync(process.env.SWEEPSAVE, { recursive: true });
           for (const [nm, d] of [['full', f], ['full2', f2], ['nodiamond', dH], ['nocoin', cH]]) fs.writeFileSync(`${process.env.SWEEPSAVE}/${w}x${h}-t${t}-${nm}.png`, Buffer.from(d.split(',')[1], 'base64'));
         }
