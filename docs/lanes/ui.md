@@ -19825,3 +19825,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bk-4 (Vision): the lobby has no `img` without `alt` anywhere in the lobby. Check: `document.querySelectorAll('img:not([alt]):not([aria-hidden])').length === 0`. Files: js/lobby.js or index.html only if it fails.
 5. UI-V9bk-5 (Vision): `node tools/ui/audit.cjs keyboard --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bk-1.
+
+## UI-W290 results
+
+- W290-1 Keno result line after one Quick pick and draw at 320 px ("3 of 10 matched. No prize this…"): 0 overlaps. Pass. (The bet is placed by Quick pick, which enables Play; a chip alone does not.)
+- W290-2 Mines result line after one reveal at 320 px ("Find safe cells. 3 mines hidden…"): 0 overlaps. Pass.
+- W290-3 Horses result line after one race at 320 px ("Horse 1 wins! You win ₿28.56."): 0 overlaps. Pass.
+
+## UI-W291 results
+
+- W291-1 New tool `tools/ui/result-overlap.cjs`: plays one scripted round on each of ten games (dice, blackjack, roulette, wheel, sicbo, pickthree, crash, keno, mines, horses) at a phone width and reports any result line that overlaps a button, a sideways scroll, or a SKIP with its reason. Run at 320 px: 10 PASS, 0 SKIP, 0 FAIL; exit 0.
+
+## Section UI-W292: next queue (each with its check)
+
+1. Vision: `result-overlap.cjs --width 390` clean. Check: exit 0 with 10 PASS.
+2. Vision: `result-overlap.cjs --width 768` clean. Check: exit 0 with 10 PASS.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W292-1.
