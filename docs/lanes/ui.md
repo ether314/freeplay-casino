@@ -11368,4 +11368,38 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `landscape-check.cjs --viewports 667x375` on the five routes of item 1 (the phone held sideways). Check: no sideways scroll on any; a count of main buttons below the viewport, recorded.
 5. Vision: `picture-gap.cjs --min 10` (the pictures on the pick and dice games). Check: exit 0.
 
-Next: UI-V62-1.
+- 2026-12-03: UI-V62-1 PASS: `audit.cjs --ids sixsymbols,chuckaluck,lottery,diceduel,keno --widths 320,390` clean (5 game screens and the lobby).
+- 2026-12-03: UI-V62-2 PASS: `text-spacing.cjs` clean on 281 routes at 390 px.
+- 2026-12-03: UI-V62-3 PASS: `tap-size.cjs` 0 targets under 44 px (3741 checked; the hole buttons are still counted).
+- 2026-12-03: UI-V62-4 reading (recorded limit): `landscape-check.cjs --viewports 667x375`: sideways scroll 0; 262 main buttons below the 375 px viewport (the phone-held-sideways height limit); the five games are in the list (chuckaluck 650 px, diceduel 822 px, keno 913 px, lottery 829 px, sixsymbols 1021 px). Dialogs 295, Close in reach 0.
+- 2026-12-03: UI-V62-5 PASS: `picture-gap.cjs --min 10`: 101 pictures, 0 closer than 10 px.
+- Section UI-V62 closed. Next: write UI-V63 from the Vision list before starting its first item.
+
+## Section UI-V63: the Progress and Arcade pages at 1024 px, the width the lane has not read (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids arcade,progress --widths 1024` (a tablet-landscape width the page audit has not covered on these two routes). Check: exit 0.
+2. Vision: the Progress top row at 1024 px: the level card and the daily card sit side by side with matching bottoms (measured at 1024 in UI-V49-1). Check: a re-measure after any change; a reading only.
+3. Vision: the Arcade filter row at 1024 px: the checkbox label and the count line share one row. Check: a measured top per element; a fix only if they wrap apart.
+4. Vision: `text-widows.cjs --widths 1024` for the Arcade and Progress paragraphs. Check: no one-word last line on either route.
+5. Vision: `contrast` audit on arcade and progress at 1024 px (the contrast audit covers 390 and 1280 only). Check: a note of whether 1024 adds anything; run `audit.cjs contrast --ids arcade,progress` if the tool accepts a width, otherwise record that it does not.
+
+- 2026-12-03: UI-V63-1 PASS: `audit.cjs --ids arcade,progress --widths 1024` clean (2 game screens and the lobby).
+- 2026-12-03: UI-V63-3 reading, no change: at 1024 px the Arcade filter label is two lines (top 362 px) and the count line sits below it (top 399 px) at the same left edge (88 px). They stack and do not overlap, so this is the intended layout, not a wrap apart.
+- 2026-12-03: UI-V63-4 PASS: `text-widows.cjs --widths 1024`: 1428 paragraphs and titles, 0 one-word last lines.
+- UI-V63-2: measured at 1024 px in UI-V49-1 (both top-row cards end at 410 px); not re-measured here because no CSS changed.
+- UI-V63-5 NOT RUN as written: `audit.cjs contrast` measures 390 and 1280 px only; a 1024 contrast run needs a width option in the tool. Recorded.
+- Section UI-V63 closed. Next: write UI-V64 from the Vision list before starting its first item.
+
+## Section UI-V64: the tablet width, 768 px, on the checks the lane runs at phone and desktop (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 768` on the 280 routes. Check: a count per class; a fix only if a player-read line is under 11 px.
+2. Vision: `text-widows.cjs --widths 768`. Check: a written list; no game-screen one-word last line.
+3. Vision: `arcade-hud.cjs --widths 768` (the nine arcade stat boxes). Check: exit 0 (the tool's default widths are 320 and 390).
+4. Vision: `sr-names.cjs` (every visible control has a name) at 768 px. Check: exit 0; the tool may only read 390 px, so record its width if so.
+5. Vision: `focus-return.cjs` at 768 px (the Paytable and "Your numbers" dialogs at the tablet width). Check: exit 0; the tool may only read 390 px, so record its width if so.
+
+Next: UI-V64-1.
