@@ -5211,3 +5211,16 @@ Written when the twenty-sixth queue closed. Each item names its check.
 1. The reel at 2x phones from 361 to 430 px wide, with WebGL off: the copies the page takes at 390 by 844 and 414 by 896, 2x, and PSNR at the drawn size, one line per name. Check: a line per name; any under 39 dB gets its own item.
 2. The reel's 2x tablet widths (768 by 1024 and 820 by 1180, 2x, WebGL on): the copy each symbol takes, and its PSNR at the drawn size. Check: the figures in these notes; any under 39 dB gets its own item.
 3. Item 3 of the twenty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-seventh item 1 (DONE 2026-12-03, reel at 2x phones with WebGL off, `reelv2.cjs`): at 390 by 844 the reel takes the 128 copies for the sharp set (114 device px) and 144 for diamond, seven-gem and star; at 414 by 896 (123 device px) bars-128 and the 128 sharp set, with 144 for diamond and seven-gem. These are the same copies and drawn sizes as the WebGL-on checks, whose figures are already recorded: the lowest at 114 px is seven-gem-144 at 42.0 dB... and at 123 px the lowest is emerald-128 at 40.6 dB. All pass. No change.
+
+Twenty-seventh item 2 (DONE 2026-12-03, PIL premultiplied PSNR, the reel at 2x tablets, WebGL on, `reelv2.cjs`): both tablet widths take the 288 copies. At 768 by 1024, 2x (250 device px, 1.15 times): crown 45.0 dB; diamond 45.2; seven-gem 44.5; bars 49.8; emerald 46.4; amethyst 46.2; topaz 46.6; ruby 47.3; star 50.4. At 820 by 1180, 2x (269 device px, 1.07 times): crown 42.8; diamond 42.5; seven-gem 44.1; bars 48.1; emerald 43.7; amethyst 43.5; topaz 44.2; ruby 44.6; star 49.1. All pass. No change.
+
+Twenty-seventh item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, twenty-eighth (2026-12-03)
+Written when the twenty-seventh queue closed. Each item names its check.
+
+1. The Vault Rush and HD Gem Rush Paytables at 390 by 844, 1x, WebGL off: the copies the icons take (36 CSS px phone rule) and PSNR at the drawn size, one line per name. Check: one line each; any under 39 dB gets its own item.
+2. The base Gem Rush boost reel (`slotsboost`) at 1280 by 800, 1x: the copies the reel takes and PSNR at 103 device px, one line per name. Check: the figures in these notes; any under 39 dB gets a fix or its own item.
+3. Item 3 of the twenty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
