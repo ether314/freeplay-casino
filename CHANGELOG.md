@@ -1,3 +1,7 @@
+## UI lane: the lobby search suits a phone keyboard
+
+The search field's keyboard action reads Search on a phone, browsers do not offer old queries, and game names are not spell-checked.
+
 ## UI lane: a very long search no longer scrolls the lobby sideways
 
 The search messages break a long unbroken query so the page does not scroll sideways on a phone.

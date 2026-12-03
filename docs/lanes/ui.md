@@ -19008,3 +19008,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9z-5 (Vision): the lobby search keeps its focus after an ArrowUp/ArrowDown round trip (field → first tile → field). Check: focus returns to the field with the query intact. Files: none unless it fails.
 - Next: UI-V9z-1.
 
+## UI-V9z results (2026-12-03)
+- Change: `enterkeyhint="search"`, `autocomplete="off"`, `spellcheck="false"` on the search field (js/lobby.js). Decision: these are plain attributes, with no effect on matching.
+- V9z-1: superseded. Escape on a tile returns focus to the search by decision UI-V9f-3, so the item's old expectation (focus stays on the tile) is withdrawn.
+- V9z-2, -3, -4: the three attributes are present on `input.game-search` ("search", "off", "false"). Pass.
+- V9z-5: field → ArrowDown → ArrowUp returns focus to the field with "dice" intact; no page errors. Pass.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: write UI-V9aa (the UI-V9z queue is done).
+
