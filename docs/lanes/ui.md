@@ -13479,3 +13479,5 @@ Vision (each with its check):
   4. Arcade stat boxes at 1280: `arcade-hud.cjs --widths 1280`; check each label and value sits inside its box.
   5. The lobby's progress card at 1280 by 800: check its position relative to the tiles (above or beside), and record the decision if it pushes the tiles below the fold.
 - Next: UI-W93-2 (Vision item 2): `title-sizes.cjs --widths 1280`.
+- UI-W93 item 2 DONE: `title-sizes.cjs --widths 1280`: 280 routes, 2 title sizes (26 px on 253 routes, 30.4 px on 9): within the limit of two (exit 0). The probe reports 18 routes with no `.game-head h1`; `headings.cjs` is clean (every route has one title heading), so those screens use another title element. Not a missing heading; the probe's selector is the only mismatch. No change.
+Next: UI-W93-3 (Vision item 3): the Paytable dialog's Close button at 1280 by 800 on the 11 games with a Paytable (`return-text --paytable` names them).
