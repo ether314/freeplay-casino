@@ -16358,3 +16358,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W202-2 and W202-3: not started this cycle; they stay queued.
 
 - Next: UI-W202-2 (the Wheel's pays table row height at 390).
+
+## UI-W185b result (2026-12-03): decision and measured button; no code
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Filter in the count line: decided no. The filter chips already show each filter's total, and the extra words would add a line to every search. Rejected: "3 games match “dice” in Slots". Recorded.
+- 2. "Clear search" on the no-match line (probe at 390 px with "zzzz"): 138 by 46 px, above the 44 px target. Clean; no change.
+
+## Section UI-W186b: next queue (2026-12-03)
+1. Vision: the lobby search count and the filter chips agree when a filter is on: with "Slots" chosen and "dice" typed, the count reads the number of visible tiles, not the whole-catalogue count. Check: probe with the Slots chip and "dice" (count = visible tiles).
+2. Vision: the search field keeps its text when a game is entered and the player returns to the lobby (or it clears; decide and record). Check: probe enter a game and go back via the "Lobby" link; record the state; if the text is lost, keep it and record.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W186b-1.
