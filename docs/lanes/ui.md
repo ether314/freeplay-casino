@@ -21203,3 +21203,32 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dh-1: dice (`#/dice`) at 390x844, screenshot: the whole game fits one screen (table, roll mode, win chance, stats, chips, bet and Roll). Clean.
 - V9dh-2 (polish candidate, not changed): the stat labels wrap unevenly ("PAYOUT ON WIN" and "PROFIT ON WIN" take two lines, "MULTIPLIER" one). The values stay aligned and nothing clips, so it is recorded, not fixed. A later section may give the three labels one line each at 390 px (`arcade-hud.cjs` style check).
 - Next: UI-V9di, the same screenshot review of one more game (roulette) at 390, then the queue is re-written from what it shows.
+## UI-W311 results (2026-12-03)
+- W311-1 disabled-button sweep, every route (`text-contrast.cjs --sel ".game button:disabled, main button:disabled"`, 281 routes, background): 58 routes have disabled buttons and pass (lowest 5.21:1); 220 have none; 2 fail: vaultkey and vaultkeyboost.
+- Failing: the disabled `.vk-door` buttons ("?", lavender rgb(157,150,201) at opacity 0.55, lowest 3.90:1 on the vault's brown background).
+- Tried (two attempts, evidence):
+  1. `body .vk-card:disabled, body .vk-door:disabled { opacity: 0.9 }`: the lowest stayed 3.90:1 on rgb(76,58,51). The door's opacity does not set the measured pixels, so the override did nothing for the door.
+  2. Reverted both overrides. Only the shared 0.75 change stays.
+- Blocked (for the lane's Blocked list): vaultkey and vaultkeyboost doors. Unblock: find what paints the brown behind the door (likely the scene's background image or an overlay in css/scene.css, `.game.vaultkey .vk-doors`) before changing the door's own style. Parked; it does not block the lane.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- W311-2 (audit on dice, pickthree, keno at 390 px after the opacity change): next.
+
+## Section UI-W312: next queue (each with its check)
+
+1. Vision: run `node tools/ui/audit.cjs --ids dice,pickthree,keno --widths 390` (foreground, time limit 3 minutes). Check: exit 0.
+2. Vision: the vault doors blocked item: read css/scene.css around `.game.vaultkey .vk-doors` and find the brown source. Check: the source named here, and a measured door ratio at least 4.5:1 or the next step recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W312-1.
+=======
+## Section UI-V9dg: visual review of the lobby (2026-12-03)
+- Reviewed the lobby at 1280x800 and 390x844 by screenshot. Desktop: clean (hero, claim card, progress, floor chips). Phone: clean except one thing considered.
+- V9dg-1 (decision, no change): at 390 px the 3D coin (`.hero-3d`, css/scene.css:129 and the 420px container rule) runs past the dotted frame (box 137 to 379 px, frame 147 to 366 px). This is the designed look: scene.css says the coin sits faded (opacity 0.55) "behind the title" on phones, and an earlier item (UI V4) placed it to clear the title. It is not a defect, so it is kept. Recorded so a later review does not re-open it.
+- Next: UI-V9dh. The lobby's visual review is done; the next items come from the game screens (a screenshot review of a few routes at 390) and are written into the queue when that review runs.
+>>>>>>> origin/main
+=======
+
+## Section UI-V9dh: visual review of a game screen (2026-12-03)
+- V9dh-1: dice (`#/dice`) at 390x844, screenshot: the whole game fits one screen (table, roll mode, win chance, stats, chips, bet and Roll). Clean.
+- V9dh-2 (polish candidate, not changed): the stat labels wrap unevenly ("PAYOUT ON WIN" and "PROFIT ON WIN" take two lines, "MULTIPLIER" one). The values stay aligned and nothing clips, so it is recorded, not fixed. A later section may give the three labels one line each at 390 px (`arcade-hud.cjs` style check).
+- Next: UI-V9di, the same screenshot review of one more game (roulette) at 390, then the queue is re-written from what it shows.
+>>>>>>> origin/main
