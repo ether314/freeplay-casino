@@ -3698,6 +3698,17 @@ Written when the fifth queue closed. Each item names its check; the premise is c
 2. DECIDED 2026-12-03, no change: the base TOTAL BET cell at ₿5 (the default) at 320 px, 2x (`h2/h2-bet5-cell-slots-320.png`, scratchpad). The stack reads as small gold coins, the minus and plus buttons and the ₿5.00 figure all fit, and nothing is cut. Item 3 is next.
 3. DECIDED 2026-12-03, no change: the Boost MEGA WIN card at 320 px, 2x (`h3/mega-320-slotsboost.png`, scratchpad). The copper crest holds on the red ribbon, and the two-line title fits. The amount (₿145.00) crosses the lower gold rule, the known crossing handed to the ui lane. Item 4 is next.
 4. DECIDED 2026-12-03, no change: the lobby's 3D tile at 1280 px, 2x (`h4/s5-boost-tile-390.png` holds the search row at 1280 px, scratchpad). The 3D tile's art is a diamond and a red 7 on violet, with no frame ring, so there is no ring to match; its gold card border is the same gold as the base tile's. The base tile's gold ring and Boost's copper ring stay as they are. Item 5 is next.
-5. The notes: the sixth queue's items are checked in order by the next session; this item is the check that the queue section is the last one in the file. Check: `tail -n 1 docs/lanes/art.md` is the sixth queue's last line.
+5. DONE 2026-12-03: the notes check. The sixth queue is the last section of the file, and its items 1 to 4 are decided, so the queue is closed.
 
-Items 1 to 4 are decided; item 5 is next.
+Items 1 to 5 are done or decided; the sixth queue is closed.
+
+### Queue, seventh (2026-12-03)
+Written when the sixth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush at 390 px, 2x, with Turbo on: whether the Turbo pill's gold ring reads on the stage at phone width. Check: a 2x capture with Turbo pressed (`aria-pressed="true"`) and a read by eye of the pill.
+2. The Boost route at 1280 px, 2x during a spin: whether the copper reels' glass reads as one glass with the base's at desktop width. Premise: the two routes' glass is the same picture. Check: a 2x capture of each route mid-spin, read by eye side by side.
+3. The Boost "Paytable" top row at 390 px, 2x: whether the copper tint and the bold multiplier read together. Premise: T72-A recorded the 1280 px read only. Check: a 2x capture of the Paytable's top row at 390 px, read by eye.
+4. The lobby's Boost tile ENTER pill at 390 px, 2x: whether its copper fill holds its label's contrast. Check: `audit.cjs contrast --ids slotsboost` clean at 390 px (the existing contrast check), and a 2x crop read by eye.
+5. The notes: the seventh queue is the last section; the next session starts its item 1. Check: `tail -n 1 docs/lanes/art.md` is the seventh queue's last line.
+
+Item 1 is next; the next session starts it.
