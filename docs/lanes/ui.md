@@ -13609,3 +13609,13 @@ Next: write the cross-lane note for item 1 in docs/lanes/cross-lane.md (the feat
 - 3. TRIED (attempt 2): a 12 px table font and 2 px cell padding: gem3d's table is 272 px (right inset 4): still over the box. Not applied.
 - 4. PARKED (two failed attempts, rule 1 of Blocked items): the overflow is in the Star row's content (the sprite and its label). The fix that closes it is a shorter Star label or a smaller sprite on that row, which is copy and art (the games and art lanes). Cross-lane note for the art lane: the Star row's sprite size at 320 px (`.paytable img.pt-sprite`, 68 px) and the label are the parts to shrink. No clipping on any route (the audit's clipped-cell check is clean with the reverted CSS).
 - Section UI-W101 closed as parked. The reverted CSS is unchanged on `main`.
+
+- UI-W100 item 1 DONE: the cross-lane note for the features lane is in `docs/lanes/cross-lane.md` (the progress card's labels, the 1466 px first tile at 390 by 844). Section UI-W100 closed.
+
+## Section UI-W101: the queue (2026-12-03)
+
+Queue, each with the check that proves it:
+  1. The lobby hero at 390 by 844: confirm the first tile's position after the UI-W98 change is the only hero change needed (no new CSS). Check: `fold-check --ids lobby --width 390` prints the same figures as recorded in UI-W98.
+  2. Tile title widows across the 280 routes at 320 and 1366 px: `text-widows --widths 320,1366`, 0 one-word last lines. Check: exit 0.
+  3. Hover on touch devices: re-run `hover.cjs`-style probe on the lobby tile after the merge of `acfc116a`. Check: the tile lift is still guarded by `@media (hover: hover)` in `css/app.css` (grep).
+Next: UI-W101-1.
