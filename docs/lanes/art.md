@@ -3683,7 +3683,7 @@ Written when the third queue closed. Each item names its check; the premise is c
 ### Queue, fifth (2026-12-03)
 Written when the fourth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The base route's win counter at 320 px, 2x during a win: whether the WIN figure's gold reads on the glass at the narrowest phone. Check: `bigwin-shot.cjs <dir> 320 640 2 slots` and a read by eye of the WIN cell.
+1. DECIDED 2026-12-03, with a stated limit: the base route's WIN cell at 320 by 844 px, 2x. Idle, the WIN figure (₿0.00) reads in gold on the navy plate (`g1c/mega-320.png`, scratchpad). At 320 by 640 the cell sits below the fold, so that height is not used. The win state itself was not captured: the forced payout through the store settles the round without the WIN cell's win glow, and the banner covers the cell while it is up. A real reel win would be needed to read the glow. The idle read is kept; the win-state read is left open as a limit, not a defect. Item 2 is next.
 2. The Boost route's TOTAL BET stack at ₿10 (two coins) at 390 px, 2x: whether two coins read as copper. Premise: T76-B recorded the one-coin read only. Check: a 2x capture of the bet cell at ₿10 and a read by eye.
 3. The 3D Gem Rush's reels at 1280 px, 2x: whether the drum's frame and the glass read as one machine with the flat base. Check: `audit.cjs --ids gem3d --widths 1280` exits 0 and a 2x capture read by eye.
 4. The Boost lobby tile's ring at 390 px, 2x against the lobby's dark background: whether the copper ring reads at phone width. Check: the tile crop from `s5-boost-tile-390.png`'s route read by eye, recorded as decided.

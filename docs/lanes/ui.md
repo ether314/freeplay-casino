@@ -13347,6 +13347,9 @@ Next: UI-W88-4: `fold-check --width 390` on every route, compare to the UI-W83 c
 - Section UI-W88 closed.
 
 Next: UI-W89-1: write five new Vision items and start the first. The honest lane backlog is now the standing re-check set (UI-W88) on a schedule the lane runs after each games push, plus the owner-facing decisions already in REVIEW.md. Propose the first new visual item: a before-and-after screenshot pair of the lobby tile hover on desktop (the lift from UI-W72), for the owner to see, saved to the scratchpad.
+- UI-W87 item 4 DONE: `audit keyboard --ids lobby,vault,wheel`: clean on 3 screens (exit 0). Every visible control is reached by Tab, and each focused control has an outline.
+Next: UI-W87-5 (Vision item 5): `focus-return --width 320`, check every dialog returns focus to its opener.
+
 
 ## Section UI-W89: the hover before and after, for the owner to see (2026-12-03)
 
