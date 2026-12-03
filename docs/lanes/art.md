@@ -4096,10 +4096,28 @@ Written when the forty-seventh queue closed. Eighteen queues have found no art d
 ### Queue, forty-ninth (2026-12-03)
 Written when the forty-eighth queue closed. Nineteen queues have found no art defect. Items 1, 2 and 4 of the forty-eighth could not be measured without a search, so the forty-ninth queue measures the same tiles through the search, then scrolls the page, which is how a player reaches them.
 
-1. The base tile's POPULAR badge after a search for "Gem Rush", with the page scrolled to the tile, at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after the scroll; change only if it spills.
-2. The Boost tile's BOOSTED badge after a search for "Gem Rush Boost", with the page scrolled to the tile, at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
-3. The 3D tile's art after a search for "Gem Rush 3D", with the page scrolled to the tile, at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
-4. The base Paytable's Crown icon at 320 by 640, device pixel ratio 3, with the scroller at its foot. Check: the icon's bounding box inside its row; change only if it spills.
-5. The notes: the forty-ninth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`, scratchpad): after the search and a scroll to the tile, the POPULAR badge (29 to 117 by 408 to 435 px) sits inside its tile (19 to 371 by 398 to 586 px) at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after the scroll; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): after the search and a scroll, the BOOSTED badge (491 to 582 by 386 to 413 px) sits inside its tile (482 to 798 by 376 to 564 px) at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): after the search and a scroll, the 3D tile's art fills its tile exactly (19 to 301 by 296 to 484 px) at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): the base Crown icon (28 to 56 px wide) sits inside its row (28 to 293 px wide) at 320 by 640, device pixel ratio 3, with the Paytable scroller at its foot. At the foot the scroller has moved the row above the viewport (top at -140 px), which is the scroller working, not a defect: the check is containment within the row, which holds. Check: the icon's bounding box inside its row; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-ninth queue's notes check; the fiftieth queue is written below.
+
+### Queue, fiftieth (2026-12-03)
+Written when the forty-ninth queue closed. Twenty queues have found no art defect. The containment and sizing checks pass at every point the lane has measured, through the search and at the Paytable's foot. The fiftieth queue is the last of the containment sweep: it checks the badges and icons at the one width the sweep has not used (768 by 1024, the tablet width the audit uses), then the lane's notes are closed for the sweep.
+
+1. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`, scratchpad): after the search and a scroll, the POPULAR badge (36 to 124 by 498 to 525 px) sits inside its tile (26 to 371 by 488 to 676 px) at 768 by 1024, device pixel ratio 2. Check: the badge's bounding box inside its tile; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`): after the search and a scroll, the BOOSTED badge (36 to 125 by 516 to 543 px) sits inside its tile (26 to 371 by 506 to 694 px) at 768 by 1024, device pixel ratio 2. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`): after the search and a scroll, the 3D tile's art fills its tile exactly (26 to 371 by 506 to 694 px) at 768 by 1024, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`): the base Crown icon (100 to 148 by 182 to 230 px) sits inside its row (92 to 676 by 179 to 234 px) at 768 by 1024, device pixel ratio 2. The scroller did not move at this width (scrollTop 0), so the row was measured at the top of the Paytable, not at its foot. Check: the icon's bounding box inside its row; change only if it spills.
+5. DONE 2026-12-03 (this line): the fiftieth queue's notes check; the containment sweep is closed. The fifty-first queue is written below.
+
+### Queue, fifty-first (2026-12-03)
+Written when the fiftieth queue closed. Twenty-one queues have found no art defect, and the sizing and containment sweeps are complete. Every measured art element is drawn inside its box and at or below its source in device pixels. The fifty-first queue checks one thing the sweeps did not: that the art's colour is the same on the two machine themes (base and Boost), read from computed colours, not the eye.
+
+1. The base tile's frame colour (the gold frame's computed border or background colour) against the Boost tile's frame colour, after a search, at 390 by 844, device pixel ratio 2. Check: the two frame colours are recorded side by side; change only if one of them is off the gold palette the notes name.
+2. The base machine's window colour (the purple window) against the Boost machine's window colour (the red window), at 390 by 844. Check: the two computed backgrounds are recorded side by side; change only if the window colour is not the one the notes name for that machine.
+3. The base Paytable's gold rule colour against the Boost Paytable's gold rule colour, at 390 by 844. Check: the two computed border colours are recorded side by side; change only if either differs from the rule colour the notes name.
+4. The 3D lobby tile's "3D" badge colour against the base tile's POPULAR badge colour, at 390 by 844. Check: the two computed text colours are recorded side by side; change only if they differ from the badge text colour the notes name.
+5. The notes: the fifty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
