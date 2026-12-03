@@ -15469,3 +15469,17 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Keno at 320 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read.
 
 - Next: UI-W176-1 (Blackjack at 320 px, three action buttons on one row).
+
+## Section UI-W164 result (2026-12-03): five items clean, three screenshots read
+- UI-W164-1 Coin Streak Boost at 390 px: audit exit 0; screenshot read: rung rows, chips, Start, Climb and Cash out fit; the title runs close to the right gutter but inside it. No change.
+- UI-W164-2 Sum to Ten at 320 px (route id `sumtoten`): audit exit 0; screenshot read: the four rolls pills, the card grid, the total and the prompt fit. No change.
+- UI-W164-3 Blackjack at 320 px: audit exit 0; screenshot read: DEALER and YOU labels, table, bet row and Deal fit. No change.
+- UI-W164-4 lobby at 1024 px: audit exit 0 (the "Free play" tap was not separately read; the lobby layout passed).
+- UI-W164-5 `audit keyboard --ids plinko,keno --widths 390` exit 0 (2 screens).
+## Section UI-W165: next queue, by looking (2026-12-03)
+1. Lobby "Free play" filter at 1024 px: tap the chip, screenshot the results: `audit --ids lobby --widths 1024` exit 0 plus the read.
+2. Roulette at 768 px: `audit --ids roulette --widths 768` exit 0 plus a screenshot read.
+3. Wheel at 320 px: `audit --ids wheel --widths 320` exit 0 plus a screenshot read.
+4. Progress at 768 px, achievements: `audit --ids progress --widths 768` exit 0 plus a read of the achievements grid.
+5. Standing: `tile-art --widths 390` exit 0 after the recent lobby title change (df770f9e).
+- Next: UI-W165-1 (lobby "Free play" filter at 1024 px).
