@@ -9110,3 +9110,15 @@ Queue, three-hundred-and-twenty-eighth (2026-12-03): a copy for the phone lobby'
 1. Measure the cost: the byte sizes of the six lobby masters (`assets/symbols-3d/webp/{crown,seven,coin,diamond,emerald,...}.webp`, 384 px) and of their 288 copies, and the PSNR of a candidate 336 px copy (Lanczos on RGBa, lossless method 6, as the 144 copy) against the master at 320, 352 and 385 device px. Check: a table in these notes, one line per symbol, with bytes and the three PSNR values; the decision (encode or not) written under it.
 2. If item 1's copies hold 39 dB at 320 to 385 px: encode `assets/symbols-3d/webp/<name>-336.webp` for the six symbols, and add `<name>-336.webp 336w` to the lobby's srcset between the 288 and 384 candidates in `js/lobby.js` line 29 (ui lane, cross-lane: one line in `docs/lanes/cross-lane.md`, commit prefix `cross-lane change for the ui lane:`). Check: `SIZES=390x844@3 IDS= CLICK=0 SCROLL=1 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` shows copies (not masters) at 320 to 385 px, every icon at or above 39 dB; `node tools/lane/ship.cjs --smoke lobby,dice,slots` after the change.
 3. If the copies miss the bar or the bytes do not pay (the 384 master is under 1.3 times the 336 size): record the decision and the rejected option in these notes, and take the next item from the Vision list.
+
+Queue, three-hundred-and-thirty-sixth, results (2026-12-03)
+1. The Vault Rush Boost coins: DONE. Sharp at 390 by 844, 2x (`q336-vaultboost-390-2x.png`, scratchpad; 1:1 crop enlarged in `q336-vaultboost-crop.png`): the crown with its gems, the gold bars and the two coins have clean edges and no clipping. No new item.
+2. The arcade tiles at 390 by 844, 2x (`q336-tile-<id>-390-2x.png`, crops `q336-tile-<id>-crop.png`, scratchpad): Gem Stack, sharp, the three blocks and the peaks are clean. Gem Breaker, sharp, the bricks, paddle and ball are clean. Gem Swap, sharp, but two gems read dimmer than their neighbours: the middle-left gem reads olive and the bottom-middle gem reads dark red. The picture alone does not say whether that is intended: queue 337 item 1.
+3. ui reply check: DONE. 0 new replies: `git diff 089ce717..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-seventh (2026-12-03)
+1. The Gem Swap tile's two dim gems: find the generator (`grep -rln "gemswap\|gem-swap" tools/assets`) and read it for a dimming step. Write one line: intended (name the line and why it stays) or a fault (fix it in the generator and name the file that changes). Check: the mean RGB of the middle-left and bottom-middle gems against their neighbours in `q336-tile-gemswap-390-2x.png`, and that line.
+2. The arcade pictures at the narrowest phone: `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png> "a.tile[href=\"#/gemstack\"]"`, and the same for `gembreaker` and `gemswap`, read by eye. Check: one line per tile at 320 by 568.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0726ed64. Check: one line here.
+
+Next: queue 337 item 1.
