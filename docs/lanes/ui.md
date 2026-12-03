@@ -1689,6 +1689,10 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 969 (2026-12-03: the laps continue from `coinflip`; 969 is not an audit block, so there is no item 3)
+
+1. **Review lap at 390 px from `coinflip`.** DONE 2026-12-03 (hilo, hiloboost, scratch, scratchboost, plinko, plinkoboost): clean, no change. The earlier 390 px reviews are the hilo and hiloboost routes in blocks 10, 80, 127, 175, 198, 245, 315, 432, 502, 572, 689, 712, 759, 782, 829, 852, 899, 922 and 946; the scratch and scratchboost routes in blocks 10, 57, 58, 80, 175, 222, 245, 292, 315, 362, 409, 432, 479, 502, 549, 572, 689, 759, 829, 899 and 946; and the plinko and plinkoboost routes in blocks 34, 57, 58, 152, 175, 222, 292, 362, 409, 479, 549, 689, 736, 759, 806, 829, 876, 899 and 946. Each first frame and each scrolled second frame was read at 390 px. High-Low and High-Low Boost: the headers (96% and 102%, ties push) match the paragraphs' every-call returns. Scratch Card and Scratch Card Boost: the 3×3 foil grid and Buy card read clean; the Boost pays 1.58×, 3.21×, 10.65× and 53.1×, which match `js/games/scratch-math.js` and its exact 102%. Plinko and Plinko Boost: the 9 bins read clean; the Boost bins (6.43×, 2.12×, 1.15×, 1.07×, 0.43×) match `js/games/plinko-math.js`, and the base bins match their paragraphs. `node tools/ui/return-text.cjs` reports 0 mismatches over 280 routes. The printed cursor is `plinkoboost`.
+
 ## Laps backlog 968 (2026-12-03: the laps continue from `slotsboost`; 968 is an audit block, so item 3 runs the full audit)
 
 1. **Review lap at 390 px from `slotsboost`.** DONE 2026-12-03 (vaultboost, pride, greed, wrath, envy, sloth): clean, no change. The earlier 390 px reviews are the vaultboost and pride routes in blocks 9, 79, 126, 174, 197, 244, 314, 431, 501, 571, 688, 711, 758, 781, 828, 851, 898, 921 and 945; the greed and wrath routes in blocks 9, 56, 57, 79, 174, 221, 244, 291, 314, 361, 408, 431, 478, 501, 548, 571, 688, 758, 828, 898 and 945; and the envy and sloth routes in blocks 33, 56, 57, 150, 174, 221, 291, 361, 408, 478, 548, 688, 735, 758, 805, 828, 875, 898 and 945. Each first frame and each scrolled second frame was read at 390 px. Vault Rush Boost 3D: the 3D reel sign, the copy ("6 or more bonus coins start Hold & Win") and the Turbo and Auto spins sit clear; the Spin button and the ₿5.00 stepper are in the second frame. Pride, Greed, Wrath, Envy and Sloth: each sign, its 10-line copy (none ends with a single word), balance and win, Spin and the stepper read at phone width with no sideways scroll. The Paytable link sits in the header on every frame. The printed cursor is `sloth`.
@@ -7873,6 +7877,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 969 item 1 done: 390 px lap from `coinflip` clean, no change; return-text 0 mismatches; cursor `plinkoboost`.
 - 2026-12-03: Laps backlog 968 item 3 done: full audit clean on `0339d024` (layout 280, contrast 564, keyboard 281, arcade HUD 9); next audit block 971; next: block 969 item 1 from cursor `coinflip`.
 - 2026-12-03: Laps backlog 968 item 2 done: 1280 px lap from `sloth` clean, no change; gap clean on `f5a225ff` (249 with a line, 31 with none; was 250 and 30 on `4646c8dd`); gap baseline now `f5a225ff`; cursor `coinflip`.
 - 2026-12-03: Laps backlog 968 item 1 done: 390 px lap from `slotsboost` clean, no change; cursor `sloth`.
@@ -17712,8 +17717,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W252-1.
 
+## UI-W210b result (2026-12-03): Boost variants and newer routes clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids diceboost,rouletteboost,blackjackboost --widths 390`: exit 0.
+- 2. `audit --ids newhigh,sixagain,lucky5boost --widths 1024`: exit 0.
+
+## Section UI-W211b: next queue (2026-12-03)
+1. Vision: `audit --ids crash,crashboost,edgewalk --widths 390` exit 0 (routes not in UI-W208b or UI-W210b).
+2. Vision: `audit --ids twobag,letitride,sumtoten --widths 1280` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W211b-1.
+
 ## UI-W252 results
 
 - W252-1 Lottery grid at 320: baseline grid top 365 to Draw bottom 1144 (grid to Draw 780 px), 54 px squares. Fixed (UI-W252-1 in css/app.css): 46 px squares at 340 px and under, centred in the columns. Grid to Draw now 697 px (83 px shorter); Draw bottom 1061; the action row is still one row (tops 1005). Audit `--ids lottery --widths 320,390` exit 0.
 - Next: UI-W252-2 (Progress page at 320: no sideways overflow).
-
