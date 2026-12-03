@@ -1,3 +1,7 @@
+## UI lane: the lobby's progress card starts higher on short phones
+
+On phones up to 560 px wide and 760 px tall the gap under the hero and under the Jump button is smaller, so the "Your progress" card starts 20 px higher (its header is at 658 px at 390 by 700, was 678).
+
 ## UI lane: a search with no result shows one message
 
 With no match, the lobby shows only "No games match “zzzz”. Clear search", not a count line as well. Screen readers announce that line.
