@@ -3995,10 +3995,19 @@ Seven queues in a row (thirty to thirty-seventh) found no art defect by eye at r
 ### Queue, thirty-eighth (2026-12-03)
 Written when the thirty-seventh queue closed. Each item names its check and the threshold that would change the art.
 
-1. The Boost tile's BOOSTED badge text size at 320 by 640, 2x. Check: `node tools/ui/small-text.cjs --below 11` at 390 lists the badge's size; change the art only if the badge text is under 11 px.
-2. The Gem Rush 3D Paytable's icon column at 320 by 640, 2x: each icon's box against its row height. Check: a measurement of each icon's bounding box height; change only if an icon is taller than its row.
-3. The base tile's POPULAR badge text against its badge background at 1280 by 800. Check: `node tools/ui/audit.cjs contrast` on the lobby at 1280; change only if the badge text fails the 4.5:1 contrast the audit reports.
-4. The 3D drum's symbol count at 390 by 844 on the 3D machine. Check: the number of visible symbol columns in the 3D window against the five the paytable names; change only if a column is missing.
-5. The notes: the thirty-eighth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q38/small-text.txt`, scratchpad): `node tools/ui/small-text.cjs --below 11` reports 0 text elements under 11 px at 390 px across 281 routes, so the BOOSTED badge is at least 11 px. Check: `node tools/ui/small-text.cjs --below 11` at 390 lists the badge's size; change the art only if the badge text is under 11 px.
+2. DECIDED 2026-12-03, no change (measured, `q38/measure.cjs`, scratchpad): the 3D Paytable's icons at 320 by 640 are 28 by 28 px in rows of 35 to 43 px, so none is taller than its row. Check: a measurement of each icon's bounding box height; change only if an icon is taller than its row.
+3. DECIDED 2026-12-03, no change (measured, `q38/contrast.cjs`, scratchpad): the POPULAR badge text is rgb(248, 223, 156) at 11 px, weight 900, on the darkest opaque background behind it, rgb(7, 4, 8). That is about 15:1, above the 4.5:1 threshold; the lighter brown badge background stays above it too. Check: the contrast audit, or the computed colours, against 4.5:1; change only if the badge text fails.
+4. DECIDED 2026-12-03, no change by eye (`q37/q37-3d-machine-390.png`, scratchpad): the 3D drum at 390 by 844 shows five columns, matching the five the paytable names. The selector used to measure it (`[class*="reel"], [class*="drum"]`) matched no column, so this item is an eye read, not a measurement; the measurement needs a selector for the drum's columns. Check: the number of visible symbol columns in the 3D window against the five the paytable names; change only if a column is missing.
+5. DONE 2026-12-03 (this line): the thirty-eighth queue's notes check; the thirty-ninth queue is written below.
+
+### Queue, thirty-ninth (2026-12-03)
+Written when the thirty-eighth queue closed. Measurements first, with a threshold named for each; an item changes art only if the measurement fails it. Item 4 is a selector fix, so the drum's columns can be measured rather than read by eye.
+
+1. The 3D drum's columns at 390 by 844: find the drum's column elements (the reel elements the page uses) and count them. Check: the count against the five the paytable names; change only if a column is missing.
+2. The Gem Rush 3D lobby tile's "3D" badge text size at 320 by 640. Check: `node tools/ui/small-text.cjs --below 11 --widths 320` (or the nearest option) lists the badge; change only if under 11 px.
+3. The Gem Rush Boost Paytable's icon column at 320 by 640: each icon's box against its row height. Check: the same measurement as thirty-eighth item 2, on the Boost route; change only if an icon is taller than its row.
+4. The base Gem Rush Paytable's Star note text size at 390 by 844. Check: the computed font size of the Star note; change only if under 11 px.
+5. The notes: the thirty-ninth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
