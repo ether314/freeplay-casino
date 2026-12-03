@@ -16434,3 +16434,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W204-5 (sticky Spin for the Wheel): not started; stays queued.
 
 - Next: UI-W204-5.
+
+## UI-W204-5 result
+
+- W204-5 Wheel's sticky bet panel at phones up to 560 px (css/app.css, the same rule as Roulette's in UI-W196-1): Spin's bottom at scroll 0 is 830 at 320 and 832 at 390; no sideways scroll; `audit --ids wheel --widths 320,390` clean. Pass (check: at or under 844). Trade-off, as Roulette: the panel covers the pays table's lower rows while it sticks; the table scrolls behind it. Rejected: a shorter panel (the 44 px floor keeps chips and Spin).
+
+## Section UI-W205: next queue, by looking
+
+1. Sticky panel check on the other chip screens at 390: Mines and Coin Flip keep their panel in flow (no sticky there). Measure Spin/Start/Flip bottoms at 390 at scroll 0. Check: all at or under 844; if not, record the figure; no change unless it is over 844 and a sticky rule would fix it.
+2. Keno and Lucky Numbers at 390, scroll 0: the action button bottoms. Check: recorded figures; Keno stays as UI-W196-4; Lucky Numbers at or under 844 (Draw was 559 at 320).
+3. Vision: a sticky bet panel for the Blackjack and Baccarat screens at phones, if their action row is below 844. Check: measured first; a rule only if over 844.
+4. Desktop tap sizes (UI-W204-4): record the nine desktop targets in the notes with their sizes; no change.
+5. Vision: the Wheel's sticky panel height (about 150 px) reduced at 320 by hiding the hint row under Spin on phones. Check: Spin's bottom unchanged and the hint still reads (text-widows 0).
+
+- Next: UI-W205-1.
