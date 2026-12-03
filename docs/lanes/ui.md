@@ -12433,3 +12433,24 @@ Next: UI-W29-1.
 - 1. PASS: `small-text.cjs --below 11 --width 1024 --ids lobby,arcade,progress`: 0 elements under 11 px. The 281 badge hits in an earlier run were a stale checkout: the 11 px badge (4ece0b81) was already on main. The lane branch was fast-forwarded to main first.
 - DECIDED, Mines at 390 by 844 (was 38 px over, parked in Blocked): the grid's cells are aspect-ratio 1, so the grid height follows its width. The phone rule now sets the grid to 264 px wide with 8 px padding and 6 px gaps, which gives 44 px cells (the tap minimum) and a 264 px grid, 36 px shorter. The mines screen gap is 10 px (was 12) on phones, for the last 2 px. Start is in view (`fold-check --ids mines,minesboost`: 0 folds). Alternative rejected: 44 px cells at the old 300 px width (the grid would still be 300 px tall, so no saving); a single-row readout (a layout change for the 2 px that the gap change gives). Audit `audit.cjs --ids mines,minesboost --widths 320,390`: clean.
 - Next: UI-W29-1 (the remaining 390 by 844 folds: Lottery 32, Baccarat 113, Dice 180, Three Card boosted 20; Mines is no longer among them).
+
+### UI-W29 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 320` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 2. PASS: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes (exit 0).
+- 3. PASS: `name-check.cjs`: 280 tiles, 0 without a heading, 0 mismatches (exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 480` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W29 closed. Open: the 10 px source behind the eyebrow at 1024 px (fixed by a rule, the cause not found; UI-W28-2).
+
+## Section UI-W30: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: find the eyebrow's 10 px source, with the walker fixed to read every stylesheet (including `@import`ed and `<style>` blocks in index.html): `grep -n "10px" index.html` and the inline `<style>` in the page. Check: the source named in these notes, or recorded as not in the page.
+2. Vision: `audit.cjs contrast --ids lobby --widths 1024` after the badge's size change (the badge's colour is unchanged; a standing guard). Check: clean.
+3. Vision: `text-widows.cjs --widths 1366` standing guard (the eyebrow's new 12 px). Check: 0 lobby one-word lines.
+4. Vision: `landscape-check.cjs --ids lobby --viewports 844x390` standing guard. Check: sideways 0.
+5. Vision: `tap-size.cjs --width 390 lobby` standing guard. Check: 0 under 44 px.
+
+Next: UI-W30-1.
