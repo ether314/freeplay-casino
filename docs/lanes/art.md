@@ -6122,3 +6122,14 @@ Written when the eighty-eighth queue closed. Item 2 of eighty-eighth is parked.
 1. Gem Rush Paytable at 390 by 844, 2x (the phone Paytable, `?pt` 48 px copies): `ptslots390x2.cjs`, then `ptpsnr.py 48` on the nine `-64` copies. Check: a line per icon; any under 39 dB gets a fix or a parked line.
 2. Crown and seven at 88 px (the 320 by 568, 2x watch item, diamond and crown at 39.6 and 40.1 dB): re-measure with `ptpsnr.py 88` on `diamond-64.webp` and `crown-64.webp`, and record the decision (keep if above 39 dB, as before).
 3. Item 3 of eighty-eighth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-ninth, results (2026-12-03)
+1. Paytable at 390 by 844, 2x: DONE, no change. The Paytable draws the 96 copies at 36 CSS px (72 device px). `ptpsnr.py 72`: crown 46.0, diamond 46.0, seven-gem 49.2, bars 49.9, emerald 47.4, amethyst 46.8, topaz 47.7, ruby 47.8 dB.
+2. Diamond and crown at 88 px: DONE, decision KEEP. A 64 copy at 88 px is an upscale (29.0 and 29.8 dB), but the browser never picks it there: the smallest copy at or above 88 px is the 96. Measured the 96 copies at 88 px: diamond 39.6, crown 40.1 dB. Both pass, at the bar's edge: a watch item. A 128 copy would raise the margin but needs a `slots.js` ladder change (cross-lane), which the margin does not justify.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninetieth (2026-12-03)
+Written when the eighty-ninth queue closed. The 1x phone halo draw path stays parked.
+1. Diamond 128 copy for the 88 px watch item: encode `diamond-128.webp` from the master with the same Lanczos method, then `ptpsnr.py 88` on it. Check: PSNR at 88 px. If it is 42 dB or more, write the ladder change for `slots.js` in cross-lane (a decision for the games lane, not made here).
+2. Gem Rush Paytable at 1920 by 1080, 2x: `ptslots1920x2.cjs`, then `ptpsnr.py` at the drawn px on each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+3. Item 3 of eighty-ninth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
