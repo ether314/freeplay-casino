@@ -1,3 +1,7 @@
+## UI lane: "Clear search" sits on its own line when no game matches
+
+The "No games match that search." message keeps its text on one line, and the Clear search button is centred below it, instead of sitting in the middle of the sentence.
+
 ## UI lane: the roulette status line wraps in balance
 
 The "Place your chips, then spin." line no longer leaves "spin." alone on its last line at 320 px.
