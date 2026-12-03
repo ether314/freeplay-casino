@@ -17289,3 +17289,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: check the same reduced-motion rule for the other lift in the lobby (the game-card hover on the filter chips, if any). Check: grep the lobby's hover transforms outside `(hover: hover)` and reduced-motion blocks; probe any without a reduced-motion override.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W203b-1.
+
+## UI-W235 results
+
+- W235-1 Text widows at 320 (281 screens and the lobby): 0 one-word last lines in 4308 paragraphs and titles, the wheel's status line included. Pass.
+- W235-2 Lobby hero at 1280 by 720: title bottom 255, first tile top 886, overlap 0 px; hero card bottom 359. Pass.
+- W235-3 Keno cell hover at 1280: game cells have no hover transform, and the hovered cell sits 12 px inside the board padding. Pass.
+- W235-4 Mines cells at 390: 25 cells, all 44.0 px wide, spread 0. Pass.
+- W235-5 Jump button at 1280 by 800: display none (phone only). Pass.
+
+## Section UI-W236: next queue (each with its check)
+
+1. Lobby hero art on desktop 1280 by 800: the hero card is at most 45% of the viewport height (measured). Check: `.hero-card` height / 800 at or under 0.45, else a recorded decision.
+2. Lobby tile blurb text is not clipped at 390 (scrollHeight equals clientHeight on each `.tile-blurb`). Check: a measurement across all tiles, zero clipped.
+3. Lobby contrast: `audit.cjs contrast --ids lobby` (background, one wait) lists no tile badge or pill line.
+4. Vision: the filter chips' focus outline is visible at 390 after Tab (the outline width is at least 2 px). Check: computed `outline-width` on the focused `.filter` is at least 2 px.
+5. Vision: the "Your numbers" button at 390 is 44 px or more tall on the lobby (tap-size). Check: `tap-size.cjs --width 390 --ids lobby` reports no 44 px failures for that button.
+
+- Next: UI-W236-1.
+
