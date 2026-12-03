@@ -134,6 +134,10 @@ The coin in the lobby hero used to sit almost edge-on, so its ₿ face showed as
 
 The red ruby in the lobby hero comes a little nearer the camera. It now passes in front of the gold coin for about 79 percent of its footprint over the turn, up from about two thirds, and behind it for the rest. It is about 5 percent larger, and it stays inside the hero's edges through a full turn at 320 and 1280 px wide. The diamond is unchanged.
 
+## Art lane: the lobby hero's diamond shows more facets on a desktop
+
+On a desktop the lobby hero's diamond has less of its own glow, so its facets show more contrast. A phone and a tablet look the same as before.
+
 ## Art lane: the big-win crest clears the title at every width
 
 On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). On tablets and desktops, 421 px and wider, the same ring covered the top of the letters by 8 to 14 px; it now sits 4 to 12 px clear. The rest of the card is unchanged.
