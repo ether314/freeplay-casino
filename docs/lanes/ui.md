@@ -15077,3 +15077,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby filter "Free play" at 390 px: tap `Free play · 18` and screenshot the results. Check: `audit --ids lobby --widths 390` exit 0 plus the read.
 5. Keyboard pass at 390 px for Mines Boost and Keno Boost: `audit keyboard --ids minesboost,kenoboost --widths 390` exit 0.
 - Next: UI-W156-1 (Gem Rush at 320 px).
+
+## Section UI-W156 result (2026-12-03): five items clean
+
+- UI-W156-1 Gem Rush at 320 px: audit exit 0; screenshot read: reels, message plate, Turbo / Auto spins and balance row fit; Spin below the fold (recorded). No change.
+- UI-W156-2 Dice Duel at 390 px: audit exit 0; screenshot read: table, odds chips, stakes and Roll fit above the fold. No change.
+- UI-W156-3 Three Card Poker at 768 px: audit exit 0; screenshot read: both hands, Deal and the rules text fit. The header "98% return" and the rules' 97.99% agree at the header's precision. No change.
+- UI-W156-4 lobby "Free play · 18" filter at 390 px: tapped (the filter chip, not the feature card; the first probe hit the feature card by mistake and was rerun). 18 tiles listed, the chip selected, audit exit 0. Observation (decided, no change): the Arcade button's label breaks at "mini-" / "game", the same hyphen break as Whack-a-Gem (UI-W153-5): it is copy in the features lane's file.
+- UI-W156-5 keyboard at 390 px, Mines Boost and Keno Boost: `audit keyboard` exit 0 (2 screens).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W157: next queue, by looking (2026-12-03)
+
+1. Coin Pusher at 390 px: `audit --ids coinpusher --widths 390` exit 0 plus a screenshot read (route id checked by `audit list` first).
+2. Marble Race at 768 px: `audit --ids marble --widths 768` exit 0 plus a screenshot read (check the id with `audit list`).
+3. Penalty Shootout at 320 px: `audit --ids penalty --widths 320` exit 0 plus a screenshot read.
+4. Lobby at 1440 px, the tile grid: `tile-art --widths 1440` exit 0 (done for 1440 in UI-W146-Q2; re-run only if the lobby changed since: `git log --oneline -3 -- css/app.css js/lobby.js` first).
+5. Text widows on every route at 390 px: `text-widows --widths 390` exit 0 (standing, after the no-match change).
+
+- Next: UI-W157-1 (Coin Pusher at 390 px, after checking the route id).
