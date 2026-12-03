@@ -4597,3 +4597,15 @@ Written when the eighty-seventh queue closed.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
+
+Queue, eighty-eighth, results (2026-12-03)
+1. DECIDED, no art defect; a layout finding for the ui lane: the Gem Rush 3D HD Paytable at 390 by 844, 3x (`q28/q77/pt-hd-390.png`). The icons are crisp and the title reads cleanly. The cyan star note runs under the Close button at scroll top, hiding its second line. Logged for the ui lane in `cross-lane.md`; no art change.
+2. Closed: the eighty-eighth queue ends here.
+
+Queue, eighty-ninth (2026-12-03)
+Written when the eighty-eighth queue closed.
+
+1. The HD Paytable's star-row icon at 390 by 844, 3x: the file the browser loads and the drawn device pixels, since the star is the HD game's own copy (`star-*.webp`). Check: the ratio against the rule, decided with the file name.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
