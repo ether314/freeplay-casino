@@ -4,7 +4,7 @@
 // draws (its CSS width times the density). The rule is 0.9 to 1.5 (the lane's band). Flat SVG art and the coin's flat tiles are
 // listed but not judged. It runs headless Chromium from /opt/pw-browsers, serves the repo itself, and exits 1 on any sprite out of band.
 //
-// Usage: node tools/assets/sprite-ratio.cjs [--webgl-off] [--routes lobby,slots,slotsboost,gem3d,gemhd] [--cases 320x568@1,390x844@2]
+// Usage: node tools/assets/sprite-ratio.cjs [--webgl-off] [--routes lobby,slots,slotsboost,gem3d,gemhd,vaultrush] [--cases 320x568@1,390x844@2]
 // Defaults: every route, the cases 320x568@1, 320x568@2, 390x844@1, 390x844@2, 390x844@3, 1280x800@1.
 // Route notes: `slots` and `slotsboost` open the Paytable first, then read the reels (img[data-sym]) and the Paytable icons.
 // The lobby is read after a scroll, so its lazy tiles are loaded.
@@ -20,7 +20,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
 const WEBGL_OFF = args.includes('--webgl-off');
-const ROUTE_LIST = opt('--routes', 'lobby,slots,slotsboost,gem3d,gemhd').split(',');
+const ROUTE_LIST = opt('--routes', 'lobby,slots,slotsboost,gem3d,gemhd,vaultrush,vaultboost').split(',');
 const DEFAULT_CASES = '320x568@1,320x568@2,390x844@1,390x844@2,390x844@3,1280x800@1';
 const CASES = opt('--cases', DEFAULT_CASES).split(',').map((c) => {
   const [size, dpr] = c.split('@'); const [w, h] = size.split('x').map(Number);
@@ -32,6 +32,8 @@ const ROUTES = {
   slotsboost: { hash: '#/slotsboost', selector: 'img[data-sym], .paytable img', paytable: true },
   gem3d: { hash: '#/gem3d', selector: '.paytable img', paytable: true },
   gemhd: { hash: '#/gemhd', selector: '.paytable img', paytable: true },
+  vaultrush: { hash: '#/vaultrush', selector: 'img[data-sym], .paytable img', paytable: true },
+  vaultboost: { hash: '#/vaultboost', selector: 'img[data-sym], .paytable img', paytable: true },
 };
 
 const server = http.createServer((req, res) => {
