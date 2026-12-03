@@ -5416,3 +5416,16 @@ Written when the forty-first queue closed. Each item names its check.
 1. The lobby tiles at 1024 by 768, 1x, WebGL on (a small desktop, the 1x band between phones and the 1280 desktop): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
 2. The Vault and HD Paytables at 1024 by 768, 1x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
 3. Item 3 of the forty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-second item 1 (DONE 2026-12-03, `lobby390x1.cjs` at 1024 by 768, 1x, WebGL on): the tiles draw 107 device px (crown, emerald, topaz, seven) and 116 px (crown), and 120 px (diamond) and 122 px (star). The first five are covered by earlier measurements at the same sizes (crown-128 at 107 px 43.8 dB; crown-128 at 116 px 41.3 dB; emerald-128 at 107 px 45.3 dB; topaz-128 at 107 px 45.8 dB; seven-144 at 107 px 41.4 dB). New today: diamond-144 at 120 px 42.4 dB; star-144 at 122 px 40.7 dB. All pass; the closest is the star at 40.7 dB. No change.
+
+Forty-second item 2 (DONE 2026-12-03, covered, `pt1024.cjs`, the Vault and HD Paytables at 1024 by 768, 1x, WebGL on): both draw 68 device px and take the 96 copies (1.41 times). These are the same copies at the same drawn size as the twenty-fourth item 2 (HD, nine names, 46.2 to 51.0 dB) and the twenty-fifth item 1 (Vault, eight names, 46.2 to 49.0 dB) measurements at 1280 by 800, 1x. All pass. No change.
+
+Forty-second item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-third (2026-12-03)
+Written when the forty-second queue closed. Each item names its check.
+
+1. The lobby tiles at 1024 by 768, 2x, WebGL on (a 2x small desktop): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The base and Boost Gem Rush reels at 1024 by 768, 1x, WebGL on: the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
