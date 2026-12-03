@@ -17694,3 +17694,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W251-1.
 
+## UI-W251 results
+
+- W251-1 Blackjack chips at 320 with ₿50 chosen: all four chips share one layout row (offsetTop 485 for each). The selected chip is 64 px only in its scaled rect, a transform, which moved its bounding top by 2 px. Not a wrap. Pass.
+- W251-2 Keno Play after ten picks and a scroll of 800 px: top 768, inside the 844 fold. Pass.
+- W251-3 Roulette sticky panel at 390: 272 px, unchanged from W244. Pass.
+- W251-4 Lottery grid at 320: not run; carried to W252-1.
+- W251-5 Coin Flip Heads at 390: bottom 501, in view. Pass.
+
+## Section UI-W252: next queue (each with its check)
+
+1. Lottery grid cells at 320: measure the page length from the grid top to the Draw bottom now (baseline), then decide 46 px cells if the shortening is at least 40 px. Check: the baseline is recorded and the change, if made, keeps the W245-5 one-row check.
+2. Progress page at 320: the level box and stat cards do not overflow the screen sideways. Check: scrollWidth equals clientWidth on the page at 320.
+3. Vision: the Wheel stage and the pays table do not overlap at 1280 by 800. Check: a measurement of the stage bottom and the table top (no overlap).
+4. Vision: the Blackjack felt at 1280 by 800 is under 60% of the viewport height. Check: `.bj-felt` height over 800 at or under 0.6.
+5. Vision: the lobby hero keeps its gradient under reduced-motion (the global rule already applies). Check: `prefers-reduced-motion` rule covers `.hero-card::before` (existing line in app.css).
+
+- Next: UI-W252-1.
+
