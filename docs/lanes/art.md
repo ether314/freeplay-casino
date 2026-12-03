@@ -4717,3 +4717,9 @@ Queue, ninety-fifth (2026-12-03), open
 2. DONE 2026-12-03 (cross-lane, `js/lobby.js`, logged in cross-lane.md): the gold 7 in the lobby's 3D symbol tiles at 320 by 568, 1x reads 1.52 times (`seven-144` drawn at 95 device px). Make the cross-lane change for the ui lane: `js/lobby.js` adds `seven-gem-96.webp 96w` to the lobby tile srcset (the copy exists) and the same for any sprite that lacks a 96 candidate. Check: the gold 7 at 320 by 568, 1x reads at most 1.5 (the 96 px file at 95 device px is 1.01), and `node tools/lane/ship.cjs --smoke gemhd,gem3d,slots,dice` exits 0 on the merged tree.
 3. The Boost Paytable's gem icons at 390 by 844, 1x (`#/slots`, Boost): record the file and ratio per icon. This is the base Paytable's block (see Blocked); the result is a record, not a fix.
 After ninety-fifth items 1 and 2: the lobby's sprites read 0.97 to 1.01 at 320 (1x and 2x), 1.10 to 1.35 at 390 (1x) and 1.10 to 1.35 at 1280 (1x). The gold 7 at 320 1x is 1.01 with the 96 px candidate (lobby.js, `s96`). Coins are flat art and have no sprite ratio.
+
+Queue, ninety-sixth (2026-12-03), open
+1. The lobby's Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
+2. The hero's flat gems (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
+3. The Gem Rush 3D Paytable's Boost variant (`#/gemhd`, Boost): the icons' ratio by name at 390 by 844, 1x. Same as ninety-fifth item 3, for the 3D game. Record only.
+
