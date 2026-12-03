@@ -20587,3 +20587,20 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
 - UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
+
+## UI-V9co results (2026-12-03): all pass, no code
+- V9co-1: `a.featured` is 89 px tall at 320. Pass.
+- V9co-2: `button.filter` heights at 320 are 44, 53, 53, 53, 53 px. Pass.
+- V9co-3: COLLECT and Add are 46 px tall at 320 (seeded store: claim due, purse under the daily amount). Pass.
+- V9co-4: the Clear search button (`.no-match-clear`) is 46 px tall at 320. Pass.
+- V9co-5: `tap-size.cjs` exit 0 (3451 targets, 0 under 44 px). Pass.
+- Note: a fresh profile shows no COLLECT or Add buttons (the store is already claimed), so the claim check seeds `freeplay.v1` with `claimedDay` in the past and `balance` 0.
+
+## Section UI-V9cp: next queue (2026-12-03)
+Vision items, each measured first. A pass with no code change is recorded as such.
+1. UI-V9cp-1: "Jump to the games" (`.jump-floor`) is ≥ 44 px tall at 320. Check: height. Pass measured 46 px, so no change.
+2. UI-V9cp-2: the Achievements and Arcade `.pg-open` buttons keep a ≥ 44 px tap height at 320 when the progress card wraps. Check: heights at 320 and 390. Files: css/app.css only if it fails.
+3. UI-V9cp-3: the `.search-count` line keeps contrast ≥ 4.5:1 at 390 and 1280. Check: `audit contrast` on the lobby. Files: css/app.css only if it fails.
+4. UI-V9cp-4: no sideways scroll at 320 with the Clear search message showing. Check: `scrollWidth` ≤ `clientWidth` with a no-match query. Files: css/app.css only if it fails.
+5. UI-V9cp-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cp-1 (already measured, pass).
