@@ -23000,3 +23000,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the "102% return" line uses the same colour token as the rest of the header meta. Check: probe the computed colour of the return line against the header meta line on dice.
 5. Lobby: the jump row's chips keep a 44 px height at 320 px. Check: `node tools/ui/tap-size.cjs` (or a probe of `.jump-chip` height at 320 px, as in UI-W372 `v9cn`).
 - Next: UI-W378-5 (jump chip height at 320 px), then UI-W378-2.
+
+## UI-W370-1 result (2026-12-03)
+- Tile captions in hover with a 1500 ms wait at 390 px: 280 measured, lowest 5.77:1 ("Arcade · dig for three gems · points" on rgb(105,60,79)), highest 12.54:1. Pass (AA 4.5:1), but the margin is smaller than elsewhere. This is the arcade tile's own background, not the sweep: the wait did not raise it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W371: queue (each with its check)
+1. Find which element paints rgb(105,60,79) behind the arcade caption at 390 px in hover (the tile's art layers, `.tile .art` or the arcade art class in css/app.css). Check: the element and its colour are named in notes; if the caption's lowest is below 7:1 the decision (darken the art layer under the caption, or keep) is recorded with the figure.
+- Next: UI-W371-1.
