@@ -8304,3 +8304,13 @@ Queue, two-hundred-and-seventy-seventh (2026-12-03)
 1. Paytable (slots) at 1680 by 1050, 2x, re-run after main's latest changes (queue 232 ran it once): `SIZES=1680x1050@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 2. Sins at 1680 by 1050, 2x, direct check of the seven 288s at 233 px, re-run after main's latest changes (queue 232 ran it once): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-seventh, results (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 233 px (direct, the large laptop's 2x band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-eighth (2026-12-03)
+1. Stop-and-review: the sins' 288 measurements have repeated the same values since queue 211 (the file set has not changed since 2 December), so this queue runs no new sins check. Instead: confirm the sins files are unchanged on main, `git log --oneline -1 -- assets/sins/win/` and `git diff --stat 2026-12-02..origin/main -- assets/sins/win/` (empty diff means no change). Check: the output; a non-empty diff re-opens the sins rows.
+2. Paytable (slots) at 2560 by 1440, 2x, re-run after main's latest changes (queue 253 ran it once): `SIZES=2560x1440@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
