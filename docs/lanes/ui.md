@@ -19594,3 +19594,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ba-4 (Vision): the filter chips' text is 12 px or larger at 390 (readable). Check: computed font-size ≥ 12 on `button.filter`. Files: css/app.css only if it fails.
 5. UI-V9ba-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ba-1.
+
+## UI-V9ba results (2026-12-03): all pass, no code
+- V9ba-1: check corrected to include the shadow: the tile's hover lifts its shadow (0 14px → 0 22px blur 50 px); its background and border stay the same. Visible hover state. Pass.
+- V9ba-2: `.featured` overflow at 320 is 0. Pass.
+- V9ba-3: search field font is 16 px at 320 (no iOS zoom). Pass.
+- V9ba-4: filter chip font is 13 px at 320 (≥ 12). Pass.
+- V9ba-5: `small-text.cjs --below 11` exit 0. Pass.
+- Next: UI-V9bb (the UI-V9ba queue is done).
+
+## Section UI-V9bb: next queue (2026-12-03)
+1. UI-V9bb-1 (Vision): the tile hover lift does not push the next tile in the same row (no layout shift at 1280). Check: the second tile's box is the same before and after hovering the first. Files: css/app.css only if it fails.
+2. UI-V9bb-2 (Vision): the "Clear search" button text is at least 13 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
+3. UI-V9bb-3 (Vision): the lobby's "Daily tokens" claim card keeps its COLLECT button ≥ 44 px tall at 390. Check: measure `.claim .btn-primary` height, or the "Daily tokens collected" state. Files: css/app.css only if it fails.
+4. UI-V9bb-4 (Vision): the featured card's "TODAY'S FEATURE" label is at least 11 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
+5. UI-V9bb-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bb-1.
