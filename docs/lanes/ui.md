@@ -10874,3 +10874,15 @@ Next: UI-V40-1.
 - 2026-12-03: UI-V40-1 measured (Arcade top block, 390 and 1280 px): the text lines sit 13 to 16 px apart (a 3 px spread, inside the 8 px rule). The checkbox row's 37 px gap is the form control's own row; the 73 to 93 px around the pick block is the space added in UI-V39-2. No change.
 - 2026-12-03: UI-V40-2 read from the earlier Progress shots at 390 px: the card lines are 13 to 16 px apart. No change.
 - 2026-12-03: UI-V40-3 and 4 not needed (no CSS changed). UI-V40-5 notes-only ship. Section UI-V40 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V41 from the Vision list.
+
+## Section UI-V41: the lobby's returning-player parts at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Seed one played game through the store's `recordArcade` (as in tools/ui/arcfilter.cjs), then read the lobby's "Jump back in" chips at 390 px (screenshot). Check: a written reading; no clipped chip; any single-rule fix in app.css; `audit.cjs --ids lobby --widths 390` exit 0.
+2. Read "Your numbers" at 390 px with its figures (a screenshot of the dialog's top half). Check: a written reading; the figures' labels and values do not wrap into each other.
+3. Read the Paytable of one slot at 390 px (the 256 px limit is recorded; check 390 only). Check: a written reading; no change without a decision.
+4. `audit.cjs keyboard --ids lobby` and `dialog-widows.cjs` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V41-1.
