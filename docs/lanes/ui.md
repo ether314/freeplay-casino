@@ -1689,6 +1689,13 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 1020 (2026-12-03: the laps run from `twodiceboost`; 1020 is not an audit block (mod 3 = 0), so there is no item 3; block 1020 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `twodiceboost`.** NEXT. Check, as written: `shots --after twodiceboost --count 6 --widths 390 --out <scratchpad>/lap1020`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1020d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+
+Still open from earlier sections, for the next run once the laps are between passes: UI-W299-2 (mines, horses, bingo; the section UI-W299 at the end of this file names its check).
+
 ## Laps backlog 1019 (2026-12-03: the laps run from `triple`; 1019 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1019 is complete when all three items are done)
 
 Queued from block 1018 (found on the laps, not yet fixed; to be done before items 1 to 3 below):
