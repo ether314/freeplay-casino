@@ -12851,3 +12851,18 @@ Next: UI-W50-1: write five new Vision items (the tablet width 561 to 768 px is n
 - Next: Vision 4 (landscape phones, `landscape-check.cjs` on the band routes).
 - UI-W35 Vision 4, MEASURED and recorded (2026-12-03): `landscape-check.cjs` (with `--ids dice,baccarat,lottery,mines,threecard,cherryscatter`: 6 routes at 844 by 390 and 667 by 375, 12 screens): sideways scroll 0, dialogs' Close out of reach 0, main action below the viewport 12 (the height limit the README records; the phone-landscape height is 375 to 390 px, so a main action sits below it on every game screen). No change: the height limit is recorded, not fixed (README: "The button count is a height limit"). Correction (same day): the tool has `--ids` (line 30); the 'does not exist' note above was my error, from a `grep` call with the flag, not from the tool.
 - UI-W35 Vision list: 1, 2, 3, 4 and 5 done. The queue is empty of unblocked items again: the next session starts from the decisions in this file.
+
+## Section UI-W50: tablet checks at 768 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `fold-check --width 768 --ids lobby,arcade,progress`: 0 action buttons below the fold, exit 0.
+- 2. DONE: `focus-return --width 768 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures, exit 0.
+- Remaining from the UI-W50 candidates (not yet run): the hero at 561 px (`audit --ids lobby --widths 561`), the tile grid at 600 px (`audit --ids lobby --widths 600`), and the balance pill at 600 px (`text-widows --widths 600 --ids lobby`).
+
+Next: UI-W50-3: `node tools/ui/audit.cjs --ids lobby --widths 561,600` (the hero and the tile grid at the tablet edge), record, then ship.
+- UI-W50-3 DONE: `audit --ids lobby --widths 561,600`: exit 0 (hero and tile grid at the tablet edge).
+- UI-W50-4 DONE: `text-widows --widths 600 --ids lobby`: 0 one-word last lines (balance pill and tile titles).
+- Section UI-W50 closed.
+
+Next: UI-W51-1: write five new Vision items (phone and desktop) and start the first.
