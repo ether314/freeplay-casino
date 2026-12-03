@@ -71,3 +71,12 @@
   .bingo .bg-ball { width: 60px; height: 60px; font-size: 22px; }
   .bingo .bg-card { width: min(380px, 100%, 280px); }
 }
+/* Marble Race on a phone (block 995 item 6): Start race sat at 934 to 994 px at 390 by 844. The track is 534 px tall and cannot shrink enough, so the
+   action row moves above the track with CSS order only. The DOM, and so the focus order (picks, Start race, hint), does not change, and the track
+   is not focusable. The track is about 72% in view at 390 by 844; the rest, the finish, is reached by a scroll. Rejected: a track about 290 px wide (too small to
+   watch), and a sticky action bar (it would cover the finish line at the foot of the track). */
+@media (max-width: 560px) and (min-height: 700px) {
+  .game.marbles > .gs-actions { order: 1; }
+  .game.marbles > .gs-screen { order: 2; }
+  .game.marbles > .hint { order: 3; }
+}
