@@ -12703,3 +12703,24 @@ Next: UI-W41-1: write five new Vision items (phone width first) with their check
 
 Next: UI-W41-2: write five new Vision items from the lane goal (phone width first), each with its check, and start the first in the same turn.
 - UI-W33 (2026-12-03): Three Card Boost's Deal in view at 390 by 844 (was 863 px, 19 over). `css/threecard.css` phone rule (this screen's rule, the title and header unchanged): felt gap 10 and padding 14 by 12, hand gap 6, the bet line gap 6 and its Deal padding 12 px top and bottom. `fold-check --ids threecard,threecardboost`: 0 folds. Audit `--ids threecard,threecardboost --widths 320,360,390`: clean. The header-layout question is no longer needed for the fold; it stays an owner choice for the title's wrap only if the owner wants it changed.
+
+## Section UI-W42: five new Vision items and the first started (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `fold-check --ids arcade,progress,lobby`: 3 routes, 0 action buttons measured (these pages have no main action, so nothing sits below the fold), 0 stages outside the 8 to 24 px band, exit 0.
+- 2. Vision: the Progress weekly list at 320 px: check `tap-size --width 320 progress` shows 0 under 44 px and `text-widows --widths 320 --ids progress` shows 0 one-word lines.
+- 3. Vision: the lobby hero's eyebrow at 320 px: check `small-text --below 11 --width 320 --ids lobby` exits 0 (the hero eyebrow was 10 px before the 12 px rule above 560 px).
+- 4. Vision: `landscape-check --viewports 568x320 --ids lobby,arcade,progress`: check exit 0 or each row recorded as a decision.
+- 5. Vision: `contrast` on the arcade and progress screens at 390 px (the audit's contrast mode, background run): check exit 0 for those two routes.
+
+Next: UI-W42-2 (item 2 above): `node tools/ui/tap-size.cjs --width 320 progress`, then `node tools/ui/text-widows.cjs --widths 320 --ids progress`; fix in css/app.css if needed, then ship.
+- UI-W42-2 DONE: `tap-size --width 320 progress`: 7 pointer targets, 0 under 44 px. `text-widows --widths 320 --ids progress`: 649 measured, 0 one-word last lines. No change needed.
+
+Next: UI-W42-3 (Vision item 3): `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby`; if any text is under 11 px, raise it in css/app.css, then ship.
+- UI-W42-3 DONE: `small-text --below 11 --width 320 --ids lobby`: 0 text elements under 11 px on the lobby (1 route measured), exit 0.
+
+Next: UI-W42-4 (Vision item 4): `node tools/ui/landscape-check.cjs --viewports 568x320 --ids lobby,arcade,progress`; record each row, then ship.
+- UI-W42-4 RECORDED: `landscape-check --viewports 568x320 --ids lobby,arcade,progress`: exit 1 only because of the LOBBY row (first tile top 1381 px, its PLAY bottom 1736 px, below the 320 px viewport), which is the documented recorded line (UI-W34-2). Sideways 0, main action below the viewport 0, dialogs 3, Close out of reach 0. Decision: the lobby's tiles are below the fold in a short landscape viewport by design (the grid scrolls); no change.
+
+Next: UI-W42-5 (Vision item 5): contrast on arcade and progress at 390 px.
