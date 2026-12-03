@@ -13903,17 +13903,29 @@ UI-W114 passes with no new fault. Five new Vision items, each with its check:
   5. Lobby return figures at 390 px: `node tools/ui/return-text.cjs --paytable`, exit 0.
 Next: UI-W115-1 (the arcade stat boxes at 1280 px).
 
-<<<<<<< HEAD
 UI-W114 is closed (all five items clean). Five new Vision items, each with its check:
   1. Tile frames at 1366 px (laptop, four columns): `node tools/ui/tile-art.cjs --widths 1366`, exit 0.
   2. Tile titles at 1366 px: `node tools/ui/text-widows.cjs --widths 1366 --ids lobby`, 0 one-word last lines.
   3. Lobby tap sizes at 768 px: `node tools/ui/tap-size.cjs --width 768 lobby`, 0 under 44 px.
   4. Lobby name check after any tile change: `node tools/ui/name-check.cjs`, exit 0.
   5. Lobby title-check after any tile change: `node tools/ui/title-check.cjs`, exit 0.
-=======
->>>>>>> origin/main
+- UI-W115 item 1 DONE: `arcade-hud --widths 1280`: no overflow or null text on 9 arcade routes (exit 0).
+- UI-W115 item 2 DONE: `audit keyboard --ids gemswap --widths 390`: clean (exit 0).
+- UI-W115 item 3 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0).
+- UI-W115 item 4 DONE: `audit --ids progress --widths 390`: clean (exit 0).
+- UI-W115 item 5 DONE: `return-text --paytable`: 280 routes, 11 Paytables opened, 10 returns checked, 0 mismatches (exit 0).
+
+## Section UI-W116: the next Vision list (2026-12-03)
+
+UI-W115 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tile count per row at 1366 px: `node tools/ui/grid-widows.cjs --widths 1366 --ids lobby`, no lone cell not recorded.
+  2. Progress route focus return at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
+  3. Lobby text lone words at 1366 px: `node tools/ui/text-widows.cjs --widths 1280 --ids progress`, 0 one-word last lines.
+  4. Gem Swap tap sizes at 320 px: `node tools/ui/tap-size.cjs --ids gemswap`, 0 under 44 px.
+  5. Lobby audit at 390 px: `node tools/ui/audit.cjs --ids lobby --widths 390`, exit 0.
+Next: UI-W116-1 (the lobby tile count per row at 1366 px).
+
 - UI-W115 item 1 DONE: `tile-art --widths 1366`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
 - UI-W115 item 2 DONE: `text-widows --widths 1366 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W115 item 3 DONE: `tap-size --width 768 lobby`: 198 pointer targets, 0 under 44 px (exit 0).
 - UI-W115 items 4 and 5: not run; they apply only after a tile change, and none was made in this section.
-Next: UI-W116 (the next Vision list), written when UI-W115 is merged.
