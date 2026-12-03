@@ -1,3 +1,7 @@
+## UI lane: the search marks the matched part of a game name
+
+While a search is typed, the matching part of each game's name is marked in gold, so the player sees why each game is listed.
+
 ## UI lane: the Horses picks answer a press
 
 The six horse picks sink 2 px while they are pressed, like the other picks.
