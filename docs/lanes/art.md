@@ -7282,3 +7282,13 @@ Queue, one-hundred-eightieth (2026-12-03)
 1. Win sweep at 1366 by 768, 2x, after the halo change (the 206 px band, where the 288 slot now serves every halo): `SIZES=1366x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 at 206 px 40 dB or more.
 2. Paytable at 2560 by 1440, 2x (slots, a QHD 2x desktop, not yet in the sweep set): `SIZES=2560x1440@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eightieth, results (2026-12-03)
+1. Win sweep at 1366 by 768, 2x, after the halo change: DONE, RESULT every copy at or above 39 dB. The 288s at 206 to 225 px read 49.2 to 50.7 dB (crown 49.2 to 50.2, topaz 50.7); the star burst 41.7 dB.
+2. Paytable at 2560 by 1440, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-first (2026-12-03)
+1. Watch table refresh: the rows for copies the chooser no longer serves (`crown-halo-192`, `diamond-halo-192`, the five gems' `-halo-192` copies, `seven-halo-192`; all removed) and the rows for the lossy halo 288s and masters (now lossless) are marked "superseded" with the date and the item that replaced them. Check: `grep -n "halo-192\|halo.webp\|halo-288" docs/lanes/art.md` on the watch table lines; each stale row marked, none deleted.
+2. Win sweep at 2560 by 1440, 2x (slots, the QHD 2x win draw, where the masters are drawn): `SIZES=2560x1440@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; the masters it draws named as masters, and any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
