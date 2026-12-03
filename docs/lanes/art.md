@@ -4275,8 +4275,17 @@ Items 1 and 2 are closed; item 3 closes the queue. The reel symbol sizing is com
 Queue, sixty-seventh (2026-12-03)
 Written when the sixty-sixth queue closed. The reel sizing is done, so this queue moves to the lobby's Gem Rush tile, an art asset (`assets/machine/tile-gem-rush*.webp`), measured the same way: the file the browser loads and the drawn device pixels.
 
-1. The lobby's Gem Rush tile at 390 by 844, 3x: the file loaded (`currentSrc`) and the drawn device pixels of the tile image. Premise: `gemRushTile` in `js/lobby.js` uses a srcset of `tile-gem-rush-384.webp 2x` and `tile-gem-rush.webp 3x`. Check: the ratio of the file's pixel width to the drawn device pixels, decided against the 1-to-1.5 rule, with the file named.
-2. The same tile at 1280 by 800, 2x. Check: the same ratio, decided the same way.
+1. DECIDED 2026-12-03, no change: the lobby's Gem Rush tile at 390 by 844, 3x (after a search for "Gem Rush", `q28/q67/tile.cjs`) loads `tile-gem-rush.webp`, a 576 px file, drawn at 462 device px: a ratio of 1.25.
+2. DECIDED 2026-12-03, no change: the same tile at 1280 by 800, 2x loads `tile-gem-rush-384.webp`, a 384 px file, drawn at 308 device px: a ratio of 1.25. Both tile copies sit inside the 1-to-1.5 rule.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-eighth (2026-12-03)
+Written when the sixty-seventh queue closed. Three open items, all on the lobby's Gem Rush tile at the widths the reel sizing did not cover, measured as before.
+
+1. The lobby's Gem Rush tile at 320 by 640, 3x (after the search): the file loaded and the drawn device pixels. Premise: the narrowest phone draws the tile at the smallest size, so the ratio is the most likely to exceed 1.5 here. Check: the ratio against the rule, decided with the file named.
+2. The lobby's Gem Rush tile at 1920 by 1080, 2x (after the search): the same read at the widest common desktop. Check: the ratio, decided the same way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
