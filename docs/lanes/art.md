@@ -131,11 +131,11 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 
 1. (QUEUED, carries round forty-five item 2) `tools/assets/ref-families.cjs`: enumerate each runtime family's names from its source and check the files exist; exit 1 on a miss. Check: exit 0 on the tree; exit 1 with one file moved aside (a negative test, restored after).
 2. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 320 by 568, 1x (`coin/bw46`, scratchpad, banner in the DOM at capture): the rays, coins, ribbon and crest read clean. The title wraps to two lines and the amount (₿143.43) sits across the ribbon's lower rule: both are the recorded ui handoffs, not art. The "Achievement unlocked" toast is the features lane's first-round achievement. Original item: the Boost big win at 320 by 568, 1x. Check: the banner is in the DOM; the title and ribbon read clean by eye.
-3. (QUEUED) Gem Rush Boost big win at 1280 by 800, 2x: `bigwin-shot.cjs <dir> 1280 800 2 slotsboost`. Check: the banner is in the DOM; the wide ribbon and halo read clean; the amount's position against the ribbon's rule is recorded as the ui handoff if it repeats.
+3. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 1280 by 800, 2x (`coin/bw46/mega-1280-slotsboost.png`, banner in the DOM at capture): MEGA WIN, the rays and the ribbon's ends read sharp at 2x. The amount (₿145.00) sits across the lower gold rule again: the same ui handoff as round forty-four item 1, now seen on both Gem Rush routes. Original item: the Boost big win at 1280 by 800, 2x. Check: the banner is in the DOM; the wide ribbon and halo read clean by eye; the amount's position recorded as the ui handoff.
 4. (QUEUED) Lobby keyboard reach: `node tools/ui/audit.cjs keyboard --ids lobby` (the lobby route id as `list` prints it). Check: clean, exit 0; any unreachable tile named.
 5. (QUEUED) The blackjack card body's aspect (round forty-five item 1's decision): read the two options by eye at 390 by 844, 2x, with `background-size: 100% 100%` (current) and `contain` in a scratch stylesheet, not a repo change. Check: the chosen option recorded with the reason, and whether the change is worth a cross-lane edit to `css/scene.css`.
 
-Round forty-six: item 2 DONE (PASS). Queue open: items 1, 3, 4, 5. Next: item 3 (item 1's script is the larger build, next after the quick reads).
+Round forty-six: items 2 and 3 DONE (PASS). Queue open: items 1, 4, 5. Next: item 4 (item 1's script is the larger build, after the quick reads).
 
 ### Vision (round forty-five, 2026-12-03; round forty-four is closed: items 1, 2, 5 pass; items 3 and 4 carry over)
 
