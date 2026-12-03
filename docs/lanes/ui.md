@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 937 (2026-12-03: the laps continue from `coinmatch3boost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `coinmatch3boost`.** Open. Check: `shots --after coinmatch3boost --count 6 --widths 390 --out <scratchpad>/lap937`; take the six routes from the `shots` output, not from older notes (the 2026-12-02 pass of this block read `bigdieboost`, `bothbigboost`, `doubleheadsboost`, `majoritycoinsboost`, `odddieboost` and `tripleheadsboost`). Each first screen is read; `check --ids` on the same six exits 0. The printed cursor is where item 2 starts. Item 2 is next.
+1. **Review lap at 390 px from `coinmatch3boost`.** DONE 2026-12-03 (bigdieboost, bothbigboost, doubleheadsboost, majoritycoinsboost, odddieboost, tripleheadsboost): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Big Die Boost and Majority Coins Boost routes in blocks 48, 95, 118, 142, 213, 260, 283, 330, 353, 400, 447, 470, 517, 540, 587, 727, 797 and 867; the Both Big Boost route in blocks 25, 95, 142, 190, 260, 330, 377, 447, 517, 587, 704, 727, 774, 797, 844, 867 and 914; the Odd Die Boost route in blocks 25, 95, 142, 190, 260, 330, 447, 517, 587, 704, 727, 774, 797, 844, 867 and 914; and the Double Heads Boost and Triple Heads Boost routes in blocks 48, 118, 142, 166, 213, 283, 353, 400, 470, 540, 727, 750, 797, 820, 867 and 890. Each first screen was read: the Big Die Boost frame with one die, its A 5 or 6 and 1 to 4 pills in one row, and Roll; the Both Big Boost frame with two dice, its Both 5 or 6 and Otherwise pills in one row, and Roll; the Double Heads Boost frame with two coins, its Two heads and Anything else pills in one row, and Flip; the Majority Coins Boost frame with three coins, its Two or three heads and One or none pills in one row, and Flip; the Odd Die Boost frame with one die, its Odd face and Even face pills in one row, and Roll; and the Triple Heads Boost frame with three coins, its Three heads and Anything else pills in one row, and Flip. Double Heads Boost and Majority Coins Boost put their titles on their own line under Lobby, as built. The Triple Heads Boost title ends inside the right gutter. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `bothbigboost`. Item 2 (the 1280 px lap from `bothbigboost`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same bar at desktop width, with `audit centre` on the six that `shots` prints after the cursor item 1 prints. Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`d74e497b`, set by laps 936 item 2), measured with `git diff --stat d74e497b origin/main -- css js index.html`.
 3. **No full audit in this block.** Open. Laps 937 is 1 mod 3 (937 = 3 × 312 + 1). The next full run is laps 938 (938 = 3 × 312 + 2).
 
@@ -7667,6 +7667,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 937 item 1 done: 390 px lap from `coinmatch3boost` (six first screens, `bigdieboost` to `tripleheadsboost`) read; `check --ids` clean, exit 0; no change. Cursor: `bothbigboost`.
 - 2026-12-03: Laps backlog 936 item 3 done: no full audit (laps 936 is 0 mod 3); none run.
 - 2026-12-03: Laps backlog 936 item 2 done: 1280 px lap from `cherryscatterboost` (six screens, `coinmatch3boost` to `longestrunboost`) read; `audit centre` clean, exit 0 (rerun after a first call that named `coinmatch3`); `audit gap` ran for `js/games/gem3d.js`: `GAP: clean (280 screens at 1280 px; 251 with a line under a stage, 29 with no line)`, `DONE exit=0` at `d74e497b`; the count moved by one and is not named (gem routes unchanged). No change. Sweep baseline now `d74e497b`. Cursor: `coinmatch3boost`. Laps backlog 937 is written from it and is next.
 - 2026-12-03: Laps backlog 936 item 1 done: 390 px lap from `starpair` (six first screens, `cherryscatter` to `vaultkeyboost`) read; `check --ids` clean, exit 0; no change. Cursor: `cherryscatterboost`.
@@ -15106,3 +15107,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Vault Key at 320 px after Deal: viewport read of the card reveal. Check: `audit --ids vaultkey --widths 320` exit 0 plus the viewport read after Deal.
 
 - Next: UI-W166-1 (Lobby tile grid at 390 px).
+
+## UI-W166 result (2026-12-03)
+
+- Lobby tile grid at 390 px: audit clean. The first screen is the hero, daily tokens and progress cards; the tile grid starts below the fold, so the viewport read covers the hero only. The hero coin sits just above "the" at this width (not touching it).
+- Progress at 1024 px: audit clean; level, challenge, chest and bonus cards fit in two columns.
+- Keno at 768 px after three picks: audit clean; "3 of 10 picked" shows, the three picked numbers are lit, the board and odds rows fit.
+- Roulette at 390 px after the Red bet tap: audit clean. The tap did not place a visible chip (the Red button sits below the fold at this height), so the placed-bet state is not yet read (carried into W167).
+- Vault Key at 320 px after Deal: audit clean. Deal without a card pick keeps the pick prompt, so the card-reveal state is not yet read (carried into W167).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W167: next queue, by looking
+
+1. Roulette at 390 px after one chip placed on Red (scroll the table into view first): viewport read of the placed chip. Check: `audit --ids roulette --widths 390` exit 0 plus the viewport read after the bet.
+2. Vault Key at 320 px after picking a card and Deal: viewport read of the reveal. Check: `audit --ids vaultkey --widths 320` exit 0 plus the viewport read after one card pick and Deal.
+3. Lobby tile grid at 390 px (scroll to the tiles): viewport read. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the tile grid.
+4. Dice at 1024 px: viewport read. Check: `audit --ids dice --widths 1024` exit 0 plus the viewport read.
+5. Achievements list at 1280 px: viewport read of the badges. Check: `audit --ids progress --widths 1280` exit 0 plus the viewport read after opening the Achievements button.
+
+- Next: UI-W167-1 (Roulette placed bet at 390 px).
