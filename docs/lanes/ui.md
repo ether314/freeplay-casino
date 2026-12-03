@@ -19094,3 +19094,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ad-5: `contrast` audit → "CONTRAST: clean (564 screens at 390, 1280 px)". Pass.
 - Next: write UI-V9ae (the UI-V9ad queue is done).
 
+## Section UI-V9ae: next queue (2026-12-03)
+1. UI-V9ae-1 (Vision): the lobby at 1024 px keeps the hero and the claim card side by side with equal heights. Check: the hero and `.claim` boxes have the same top and their bottoms differ by ≤ 4 px. Files: css/app.css only if it fails.
+2. UI-V9ae-2 (Vision): the tile grid at 1024 has no tile narrower than 200 px. Check: the minimum tile width at 1024 ≥ 200. Files: css/app.css only if it fails.
+3. UI-V9ae-3 (Vision): the filter chip bar at 768 px does not scroll sideways. Check: `.filters` scrollWidth ≤ clientWidth + 1 at 768. Files: css/app.css only if it fails.
+4. UI-V9ae-4 (Vision): the "Today's pick" pill and the progress card do not overlap at 1280. Check: no pairwise overlap of `.pg-pick` and the progress card. Files: css/app.css only if it fails.
+5. UI-V9ae-5 (Vision): the header keeps all controls on one row at 768 px (no wrap to a second row). Check: the header's buttons share one top within 4 px. Files: css/app.css only if it fails.
+- Next: UI-V9ae-1.
+
