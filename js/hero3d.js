@@ -94,9 +94,11 @@ export async function mountHero3D(container) {
     if (document.visibilityState !== 'visible' || !onScreen.on) return;
     const t = (now - t0) / 1000;
     const k = reducedMotion() ? 0 : 1;
-    // the coin turns slowly and is tilted a little, so the ₿ face reads most of the time
+    // the coin turns slowly and is tilted so the ₿ face reads most of the time. Its face is its local y axis (the coin lies flat in the GLB), so the
+    // spin does not move the face and the tilt sets what the camera sees: at 0.28 rad the face was about 72 degrees from the camera, a grazing sliver
+    // for the whole 20 seconds; at 1.0 rad it is within 35 degrees for about 80 percent of the time (tools/playtest/coin-face.cjs, art lane, round 255, YB5)
     coin.rotation.y = t * 0.8 * k + 0.4;
-    coin.rotation.x = 0.28 + Math.sin(t * 0.7) * 0.08 * k;
+    coin.rotation.x = 1.0 + Math.sin(t * 0.7) * 0.08 * k;
     coin.position.y = Math.sin(t * 1.3) * 0.1 * k;
     // at 1024 px the card's right edge is about 1.37 units from the centre, and the diamond (about 0.95 wide) reached it when its centre passed 0.9 (14 of 150
     // frames, 2026-11-24), so the swing is 0.8 and the centre sits at -0.1: its tips keep about 0.2 units clear of the card's edge on each side at 1024 px
