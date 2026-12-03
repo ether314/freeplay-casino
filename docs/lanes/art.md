@@ -4993,3 +4993,4 @@ Queue, hundred-and-sixteenth (2026-12-03), open
 - Vision 4 (DONE 2026-12-03, weight table): the HD tile's `star-288` (1.13 at 390 by 844, 2x) is 21,664 bytes against 12,588 for `star-192`, which is the same +72 percent pattern as the other sharp symbols; sharp by eye at 390 and 320.
 - Vision 2 (DEFERRED): the first-screen byte total needs a request sum over a full first-screen load, not a single tile; carried to the seventeenth round as its own item, not claimed here.
 - Vision 5 (OPEN, unchanged): no ui reply on the Vault icon column or pill in `origin/main`'s ui notes (checked 2026-12-03).
+- Hundred-and-sixteenth Vision 2 (DONE 2026-12-03, `q107/firstscreen.cjs`, 390 by 844, 2x, no scroll): the first screen loads 5 image responses totalling 123,126 bytes, four of them symbol copies. The seven's 288 to 192 saving (about 9 KB) would be about 7 percent of that total. Recorded as the number for any later weight budget; no change.
