@@ -5068,3 +5068,10 @@ Nineteenth items 1 to 4 (2026-12-03):
 3. The desktop Paytable (1280 by 800, 1x, the 68 CSS px icon at dev 68): the HD icon row's copy is the 96 copy; confirm by the copy name from the network log, one line. Check: the copy named in the notes.
 4. The reel symbols' 96 copies at 320 by 568, 1x (the reel's 87 to 96 device px): PSNR of the nine reel names' 96 copies at 95 px, one line on any under 39 dB. Check: the figures in the notes.
 5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
+
+Twentieth items 1, 2 and 4 (2026-12-03, PIL, premultiplied, 39 dB bar):
+- Item 1 (DONE): the nine HD names on the 64 copy at 56 device px (the 320 by 568, 2x icon): ruby 42.4, topaz 42.3, amethyst 41.9, emerald 42.2, diamond 40.5, bars 44.6, seven 45.0, star 43.8, crown 42.4 dB. All pass.
+- Item 2 (DONE, a games-lane decision with numbers): at 104 device px, the five names that have a 128 copy (crown, emerald, topaz, ruby, amethyst) pass on 128 at 44.8 to 46.8 dB, and the 128 set is 59,440 bytes against 116,540 for the 192 set, so a mixed band (128 where it exists) would save about 57 KB per open of the HD Paytable. Diamond, seven and bars have no 128 copy and keep the 192. Not changed: the games lane owns `spriteIcon`; the number is recorded for it.
+- Item 4 (DONE, reel 96 copies at 95 device px): ruby 38.4, topaz 38.3, amethyst 37.3, emerald 37.6, crown 36.0, diamond 35.4 dB fail; bars 39.9, seven 42.8, star 41.1 pass. The reels draw at 88 device px on their narrowest 2x phone, where the encoder checked the 96 copies (39.5 to 44.7 dB, round 241), so the reel is not exposed. The only picker of a 96 copy at 95 px is the lobby tile at 1x 320, which the eighteenth round already fixed for emerald and topaz; crown and diamond there take 128 and 144 by the hero's reuse. No live exposure left; no change.
+- Item 3 (NOT RUN this round): the HD Paytable's copy at 1280 by 800, 1x needs a network-log run with the Paytable open. Carried to the twenty-first round as its own item.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
