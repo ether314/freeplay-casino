@@ -5586,3 +5586,19 @@ Written when the fifty-second queue closed. Each item names its check.
 2. The base Gem Rush Paytable at 390 by 844, 1x (the phone's 48 CSS px icons, 48 device px): the copy each takes and its PSNR. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
 3. The reels at 390 by 844, 2x for the diamond-144 watch item (43.3 dB at 114 px, the copy the 2x phone takes): measure diamond-192 at 114 px for a decision line. Check: the figure and a decision line; no change unless the 192 copy reads at least 3 dB higher and stays in band.
 4. Item 4 of the fifty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-third item 1 (DONE 2026-12-03, decision: keep both copies): at 88 px (320 by 568, 2x), the crown-128 copy reads 48.3 dB (1.45 times, in band) against crown-96's 40.1 dB (1.09 times). The diamond-144 copy reads 47.0 dB but at 1.64 times (out of band), against diamond-96's 39.6 dB. The reels take their copies from js/games/slots.js (games lane), and the 96 copies are the in-band picks there. Taking the crown 128 copy would be a games-lane change for a 8 dB gain that still passes at 40.1 dB, so it is not made. Watch items stay.
+
+Fifty-third item 2 (DONE 2026-12-03, `ptslots390.cjs` at 390 by 844, 1x, then `ptpsnr.py` at 36 px): crown-96 50.6 dB; diamond-64 47.5; seven-gem-64 50.7; bars-64 51.1; emerald-64 49.1; amethyst-64 48.4; topaz-64 48.3; ruby-64 48.5. All pass. No change.
+
+Fifty-third item 3 (DONE 2026-12-03): diamond-192 at 114 px reads 50.1 dB, against diamond-144's 43.3 dB. But 192/114 is 1.68 times, out of band, so the 144 copy stays (in band at 1.26, passes). Same trade-off as item 1. No change.
+
+Fifty-third item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-fourth (2026-12-03)
+Written when the fifty-third queue closed. Each item names its check.
+
+1. The lobby's flat hero gem at 1920 by 1080, 2x, WebGL off (the 2x desktop hero the flat fallback draws): the copy each takes and its PSNR at the drawn size (`hero-off1.cjs` at 2x, then `ptpsnr.py`). Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+2. The reels at 1280 by 800, 1x (the 1x laptop width the reel check has not covered): the copy each reel takes and its PSNR at the drawn size (`reelv2.cjs`, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+3. The sprite-ratio sweep of the base slots routes at 390 by 844, 1x (`--routes slots,slotsboost --cases 390x844@1`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
+4. Item 4 of the fifty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
