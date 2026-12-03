@@ -1,3 +1,11 @@
+## UI lane: a pressed filter chip stays still when motion is reduced
+
+With reduced motion on, a filter chip no longer drops 2 px when pressed. Its colour change still shows the press.
+
+## UI lane: the search count line fades in
+
+When a search first shows its "games match" line, it fades in over 0.2 s. With reduced motion on, it appears at once.
+
 ## UI lane: a tap does not leave buttons and cards lit on a touch screen
 
 Four more hover highlights (the step, the spin button, the dice faces and the progress ranks) now apply to mouse hover only, like the rest of the lobby. A tap no longer leaves them lit.
