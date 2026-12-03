@@ -9144,4 +9144,14 @@ Queue, three-hundred-and-thirty-eighth (2026-12-03)
 2. The Gem Stack game screen at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 gemstack <out.png>`), read by eye: the blocks, the base and the background. Check: one line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a52250b2. Check: one line here.
 
-Next: queue 338 item 1.
+Queue, three-hundred-and-thirty-eighth, results (2026-12-03)
+1. The Gem Swap tile against its game board: DONE. The board (`q338-gemswap-390-2x.png`, scratchpad) shows the same five drawn gems as the tile: heart, diamond, emerald, topaz and amethyst. The tile's file names are fruit words for gem pictures (`cherry` is the heart, `lemon` the topaz, `grape` the amethyst, `bell` the emerald). That is an internal naming matter with no player-visible fault, so no change.
+2. The Gem Stack game screen at 390 by 844, 2x (`q338-gemstack-390-2x.png`, crop `q338-gemstack-crop.png`): DONE, sharp. The falling block's highlight, the aurora, the mountains and the base line read cleanly.
+3. ui reply check: DONE. 0 new replies: `git diff a52250b2..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-ninth (2026-12-03)
+1. The Gem Breaker game screen at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 gembreaker <out.png>`, read by eye (the bricks, the paddle and the ball). Check: one line.
+2. The Gem Breaker and Gem Stack screens at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 gembreaker <out.png>` and the same for `gemstack`, read by eye. Check: one line per game.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a8237e09. Check: one line here.
+
+Next: queue 339 item 1.
