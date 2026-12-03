@@ -1423,7 +1423,7 @@ T69-G is decided with no change (2026-11-30, `t69g-gem3d-390.png`): the 3D Gem R
 
 Decided 2026-11-30, round sixty-nine's last four items:
 - T69-H: no change. At 1280 px the Boost route's gold is the symbols (the gold bars, the gold sevens and the gold star); the plaque, the frame and the tagline are copper. The side crystals are gems, as round sixty-six's RK decided (`t69h-slotsboost-1280.png`).
-- T69-I: no change on the audit. `node tools/ui/audit.cjs --ids slots --widths 320` is clean (sideways scroll, tap targets, clipped dialogs). No 320 px look was taken, so this rests on the audit.
+- T69-I: no change on the audit, and now a look as well (2026-12-03). `node tools/ui/audit.cjs --ids slots --widths 320` is clean. A 320 by 640 px, 2x capture of `slots` and `slotsboost` (scratchpad `t320/t69i-*-320.png`) shows the title plaque, the tagline and the Turbo and Auto pills all fitting, with scroll width equal to client width (320) on both. One thing to measure next: the Boost tagline's text reads dimmer on its brown plate than the base's does by eye. That is a new item (see round seventy-two's queue below), not decided here.
 - T69-J: no change. The Boost plaque's copper ring reads at 1280 px (`t69h-slotsboost-1280.png`).
 - T69-K: no change. The base's crown-row tint and the star note's rule are the same gold family (`#ffd65a` and its tint), read from the computed rules.
 
