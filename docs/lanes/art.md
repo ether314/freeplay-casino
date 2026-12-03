@@ -6182,3 +6182,4 @@ Queue, ninety-fourth, results (2026-12-03)
 1. Reel copies at 1024 by 768, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px), the same size as the 1280 by 800 run. All symbols but star were measured there (45.5 to 51.0 dB). Star-288 at 206 px: 54.1 dB.
 2. Lobby symbols at 768 by 1024, 2x: carried to the next queue (not run in this pass).
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Lobby symbols at 768 by 1024, 2x: DONE, no change. The tiles draw the 288 copies at 213, 218, 232 and 252 device px, the sizes measured in the 1280 by 800 run. Diamond at 252 px: 45.1 dB (the others as before: crown 48.6 and 46.8, seven 53.0, coin 50.7).
