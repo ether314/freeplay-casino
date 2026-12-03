@@ -13,6 +13,24 @@ const id = opt('--ids', 'dice');
 const width = Number(opt('--width', '390'));
 const tries = Number(opt('--tries', '8'));
 const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const report = opt('--report', '');
+// --ids all runs every game in turn (one child process each) and writes the lines to --report.
+if (id === 'all') {
+  const games = ['dice','wheel','crash','roulette','sicbo','pickthree','keno','mines','horses','bingo','chuckaluck','twodice','pickcard','penalty'];
+  const lines = []; let bad = 0;
+  for (const g of games) {
+    let out = '';
+    try { out = execFileSync('node', [__filename, '--ids', g, '--width', String(width), '--tries', String(tries)], { encoding: 'utf8', timeout: 600000 }); }
+    catch (e) { out = (e.stdout || '') + (e.message ? '' : ''); bad++; }
+    lines.push(...out.trim().split('\n').filter(Boolean));
+  }
+  lines.push(bad ? 'result-contrast all: ' + bad + ' game(s) with a failure or an unreached outcome' : 'result-contrast all: every game passes');
+  const txt = lines.join('\n');
+  console.log(txt);
+  if (report) require('fs').writeFileSync(report, txt + '\nDONE\n');
+  process.exit(bad ? 1 : 0);
+}
 
 // Setup and action per game. A setup step runs before the action on each fresh page.
 const GAMES = {
@@ -23,6 +41,13 @@ const GAMES = {
   sicbo: { setup: [['click', '.sb-bet'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 6000]], msg: '.dice-message' },
   pickthree: { setup: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|draw'], ['wait', 6000]], msg: '.dice-message' },
   keno: { setup: [['click', '.game button|quick pick'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 9000]], msg: '.dice-message' },
+  mines: { setup: [['click', '.game button|₿1'], ['click', '.game button|start'], ['wait', 800]], action: [['click', '.mn-cell:not(:disabled)'], ['wait', 600], ['click', '.mn-cell:not(:disabled)'], ['wait', 600], ['click', '.mn-cell:not(:disabled)'], ['wait', 600], ['click', '.mn-cell:not(:disabled)'], ['wait', 1200]], msg: '.dice-message' },
+  horses: { setup: [['click', '.hr-pick'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|race'], ['wait', 14000]], msg: '.dice-message' },
+  bingo: { setup: [], action: [['click', '.game button|call'], ['wait', 2500]], msg: '.dice-message' },
+  chuckaluck: { setup: [['click', '.game button|1'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 3000]], msg: '.dice-message' },
+  twodice: { setup: [['click', '.game button|7'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 3000]], msg: '.dice-message' },
+  pickcard: { setup: [['click', '.game button|₿1'], ['click', '.game button|?'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 3000]], msg: '.dice-message' },
+  penalty: { setup: [], action: [['click', '.pen-zone >> nth=1'], ['wait', 3000]], msg: '.pen-banner' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -55,7 +80,7 @@ async function step(page, [kind, arg]) {
       const el = page.locator(game.msg).filter({ hasText: /\S/ }).first();
       if (!(await el.count())) { await page.close(); continue; }
       const info = await el.evaluate(e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { text: e.textContent.trim().slice(0, 48), color: getComputedStyle(e).color, box: { x: r.left, y: r.top, w: r.width, h: r.height } }; });
-      const outcome = /no win|no prize|not this time|before you cashed|lost|loses|lose\b/i.test(info.text) ? 'lose' : 'win';
+      const outcome = /no win|no prize|not this|not this time|before you cashed|lost|loses|lose\b|saved!|was blank/i.test(info.text) ? 'lose' : 'win';
       const key = outcome + ' ' + info.color;
       if (seen.has(key)) { await page.close(); continue; }
       await el.evaluate(e => { e.style.color = 'transparent'; e.style.textShadow = 'none'; });
