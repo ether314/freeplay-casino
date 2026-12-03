@@ -22658,3 +22658,12 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the bingo ball caller (`.bg-caller`) and the last-called ball (`.bg-ball`) at 390 px. Check: lowest per selector recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W360-1.
+
+## UI-W364-1 result (2026-12-03)
+- Lobby filter pills in hover at 320 px: 5 measured, lowest 9.47:1. Pass.
+- Lobby tile titles in hover at 320 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154), a purple tile). Pass, but the lowest of the tile titles so far; the next section checks it at 390 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W365: queue (each with its check)
+1. "Gem Dig" tile title in hover at 390 px (`--width 390 --hover --sel ".tile-title"`, check the lowest line names Gem Dig or another purple tile). Check: lowest at least 4.5:1; if below 7:1, record the tile's background and decide whether to darken the tile's title shadow.
+- Next: UI-W365-1.
