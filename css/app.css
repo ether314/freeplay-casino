@@ -1004,6 +1004,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 }
 
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
+/* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
+@media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 
 @media (max-width: 560px) { body .wheel-stage { width: min(252px, 76vw); } }
 
