@@ -14284,3 +14284,20 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
 - UI-W137 item 1 MEASURED (shipped state, no change): the hero canvas against the dotted frame's inner edge, at 320, 390, 414, 768 and 1024 px. The canvas sits inside the frame on the left, top and bottom (negative overhang) and overhangs the frame's right inner edge by 16 to 18 px, about 4 px past the card's own edge (the card clips that 4 px). So the shipped state has no visible clipping.
 - Correction to UI-W136: the clipping at 768 and 414 px was seen only in the threshold-320 experiment, which was reverted. It is not a shipped fault, and UI-W137 items 2 and 3 are not needed. Closed with no change.
 - Next: UI-W138, a new queue by looking (the lobby's first screen at 1280 by 720, the Paytable on gem3d at 390, the Gem Swap win state, the dice Roll button at 320, the lobby tile hover at 1280).
+
+## Section UI-W138: the queue, by looking (2026-12-03)
+
+- Item 1 LOOKED (lobby at 1280 by 720): clean. The hero, claim card and progress card fit above the fold; the tiles below it are the recorded owner decision on the progress card, not a new fault.
+- Item 2 LOOKED (Gem Rush 3D Paytable at 390 px): clean. The five-of-a-kind figure reads "×26352" (UI-W104-PT whole-number display), and the Star row wraps neatly. `focus-return --width 320`: 294 dialogs, 0 failures (exit 0).
+- Item 3 NOT REACHED: the Gem Swap win state needs a scripted match (a swap that clears three); no script yet. Carried to UI-W139 item 3.
+- Item 4 LOOKED (dice at 320 by 568): clean. The Roll button sits below the fold at this height, the recorded height limit (UI-W102/UI-W104 notes).
+- Item 5: the tile lift on hover at 1280 px was measured in UI-W106 item 4 (`matrix(1.015, 0, 0, 1.015, 0, -6)`), so no new look.
+
+## Section UI-W139: the queue (2026-12-03)
+
+  1. Write a scripted Gem Swap match (`tools/playtest/`, a headless check that finds one swap that clears three, then screenshots the win state). Check: the script exits 0 and the screenshot read at 390 px shows the win readout not clipped.
+  2. The lobby tile hover at 1280 px with a screenshot (the lift visible, the PLAY label readable). Check: `audit contrast --ids lobby --widths 1280` exit 0 (done in UI-W129) plus the screenshot read.
+  3. Gem Swap win state at 320 px (after item 1): `audit --ids gemswap --widths 320` exit 0 plus the screenshot read.
+  4. The lobby's filter row at 390 px (screenshot, scrolled to the pills). Check: `text-widows --widths 390 --ids lobby` 0 lone words (done in UI-W113) plus the screenshot read.
+  5. The progress route at 320 px (screenshot the top two cards). Check: `audit --ids progress --widths 320` exit 0 (done) plus the screenshot read.
+- Next: UI-W139-1 (write the scripted Gem Swap match).
