@@ -336,7 +336,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .stage.machine-gem-rush.boost .btn-spin:disabled { animation: none; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .btn-spin { animation: none; } }
 /* the reel glass: a GIMP-painted overlay of faint glare and scratches (tools/assets/gimp/glass.sh) over the reels, under the glare above */
-.machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.webp') center / 100% 100% no-repeat; }
+.machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: image-set(url('../assets/machine/reel-glass-320.webp') 1x, url('../assets/machine/reel-glass.webp') 2x) center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
 .machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.webp') 35 / 9px stretch; }
 /* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
