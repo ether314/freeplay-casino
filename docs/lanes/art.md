@@ -1826,9 +1826,14 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - LY3 (DONE 2026-12-03, PASS): `AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 320` and `--widths 390` are both clean (1 screen each), so the flat hero's copy over its dimmed gems passes the contrast audit with WebGL off. The audit gained the opt-in `AUDIT_NO_WEBGL` switch (shared tooling; the default is unchanged), recorded in its header.
 - LZ3 (DONE 2026-12-03, PASS): the Gem Rush 3D tile's crown at 1280 by 800 and 2x (`lz3-tile-webgl-0.png`, scratchpad) is sharp and gold, with its gems clear; the open part of LW3 is closed.
 - MA3 (DECIDED 2026-12-03, no change; a trial, reverted): the diamond with transmission 0.0 (opaque), regenerated in Blender and read at 390 by 844 and 2x (`ma3-2.png`, scratchpad). It reads as a flat, pale, solid shape with no facets, so transmission is not the cause. Reverted, with the 16-sided GLB from KO kept.
-- MB3 (Vision, queue): the lobby's hero copy at 768 by 1024 with WebGL on, by eye (the 420 to 620 px column; KL checked 768 at 394 px card width). Check: the column rule applies, and the copy and the coin do not overlap.
-- MC3 (Vision, queue): the sprite coins in the Vault Rush tile at 390 by 844 and 2x, against LF3's read at 1x. Check: the tile's coins read gold at 2x as at 1x; decided with no change if they do.
-Started now: MB3, measured first (the hero at 768 by 1024 and 2x with WebGL on, by eye, against the column rule of KL and KW2).
+- MB3 (DECIDED 2026-12-03, no change): the hero at 768 by 1024 and 2x with WebGL on (`mb3-768-1.png`, scratchpad). The card is about 394 CSS px wide there, so the phone rule applies: the cluster sits at the top right, the ruby is above the title's line, and the copy is clear.
+- MC3 (DONE 2026-12-03, PASS): the Vault Rush tile at 390 by 844 and 2x (`mc3-tile-webgl-1.png`, scratchpad): the coin sprites read as bright gold with clear ₿ faces, and the crown is gold. No change.
+- MD3 (DECIDED 2026-12-03, no change; a trial, reverted): the coin's environment intensity raised to 4.5 (the coin only). Eight phone frames at 390 by 844 and 2x (`md3-390-sheet.png`) and one desktop frame (`md3-desk-1.png`, scratchpad): the desktop coin is a little brighter with a clearer ₿ face, the phone coin is only marginally brighter, so the gain is too small to keep. Reverted.
+- ME3 (DECIDED 2026-12-03, no change; a trial, reverted): the diamond scaled to 1.2 on phones. Eight frames at 390 by 844 and 2x (`me3-390-sheet.png`, scratchpad): the larger diamond clips the card's top border in most frames and covers the coin, so it is worse. Reverted.
+- MF3 (DONE 2026-12-03, PASS): the Vault Rush tile at 320 by 568 and 2x (`tile-webgl-1.png`, read in round 250): the ₿2.50 and MINI bubbles sit above the coins, and neither covers a coin's face.
+- MG3 (Vision, queue): the hero's three models at 320 by 568 and 2x with WebGL on, over eight frames (KU read one frame). Check: the coin, the ruby and the diamond read in the frames where they are at the title's line; record the frame numbers.
+- MH3 (Vision, queue): the flat hero (no WebGL) at 768 by 1024 and 2x, by eye. Check: the flat gems read as art at tablet size with the copy clear; no change if they do.
+Started now: MG3, measured first (the eight-frame script at 320 by 568 and 2x with WebGL on, `la2-orbit.cjs` with W=320 H=568, tiled as before).
 
 Round two hundred and forty-nine (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the open item JG (blocked since round 186) is the lobby's symbol copies on 2x phones 320 px wide and narrower, where the 288 px copy is about 1.5 times what a symbol draws. Round 186's block said the browser ignored a 192 px candidate in the lobby. This round measures the real markup, and the candidate works. Codes JG3, JG4, JG5, JG6 and JG7 (checked unused). Items:
 - JG3 (DONE 2026-12-01, the measurement): at 320 by 568 and 2x every visible symbol drew 189 to 194 device px and took the 288 copy (1.5 times: bytes only). At 360, 390, 412 and 430 px at 2x the symbols draw 213 to 255 device px, and the 288 copy is in band. The picks were read from the page with a scratch probe (`jg-probe.cjs`, scratchpad); the committed `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` is the repeatable form, and it was run after the change (see JG6). (The item's wording was: the lobby's symbol picks at 2x across the narrow phones, read from the page, not the file names.)
@@ -4422,3 +4427,12 @@ Written when the seventy-seventh queue closed: a look at the lobby at 390 by 844
 Items 1 and 2 are closed; item 3 closes the queue. The lane's look at the product (the screens, the tiles and the 3D machine) has found no static art defect in this queue. The open items remain the ui questions (the Close overlap at 320 px, the Paytable note) and the two decided questions above.
 
 Next: the seventy-ninth queue, to be written from the Vision list in the next run.
+
+Queue, seventy-ninth (2026-12-03)
+Written when the seventy-eighth queue closed, so the next run starts from a queue, not from the Vision list.
+
+1. DECIDED 2026-12-03, no static defect: the 3D Paytable at 1280 by 800, 2x (`q28/q77/pt-3d-1280.png`). The symbol icons are crisp, the multipliers fit their columns, and the Close button sits clear of the rule note at desktop width. The Close overlap is only at 320 px (fifty-seventh queue), already logged for the ui lane.
+2. The Boost lobby tile at 390 by 844, 3x (after a search for "Gem Rush Boost"): a look at the tile art for any static defect, as the base tile was read in the seventy-eighth queue. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 is closed; item 2 is next, then item 3 closes the queue.
