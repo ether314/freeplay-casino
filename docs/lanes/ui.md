@@ -21168,3 +21168,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Checks: `audit --ids lobby --widths 320,390` exit 0; `audit keyboard` exit 0 (281 screens); `landscape-check.cjs`: sideways 0, dialogs with Close out of reach 0, 2 lobby rows (the games are still below the fold, nearer the top), 525 game rows (526 recorded). Pass.
 - Recorded limit: the games still start below a 390 px viewport at 844x390. Fully above the fold would need the hero text to shrink, which is a design change for a person to judge.
 - Next: UI-V9de (to be written from the landscape rows, or the next Vision section).
+
+## Section UI-V9de: checks after the landscape move (2026-12-03)
+- V9de-1: "Jump to the games" (`.jump-floor`) is shown only at width 560 px or less and height 760 px or less (css/app.css:1079-1080). It is hidden in every landscape phone size, so the DOM move cannot affect it. Pass, no change.
+- V9de-2: `audit --ids lobby --widths 360,768` exit 0. Pass.
+- V9de-3: `focus-return.cjs` (390) exit 0. Pass.
+- V9de-4: `title-check.cjs` exit 0 (280 routes, 0 mismatches). Pass.
+- Decision: portrait keeps the progress card above the games (the UI-W208-5 design: a short phone sees the games after the hero and the progress cards). No change to portrait.
+- Next: UI-V9df. The lane's next Vision items come from the lobby rows still below the fold in landscape (the hero text height, a design choice for the lane to record) and from the games' own screens.
