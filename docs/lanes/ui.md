@@ -16179,3 +16179,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Tap sizes on the lobby at 320: every visible tile link at least 44 px tall. Check: `node tools/ui/tap-size.cjs` (or the lobby's tap measurement) exit 0 at 320.
 
 - Next: UI-W198-1 (Blackjack's result line at 390).
+
+## UI-W180b result (2026-12-03): search clear is a 32px target; one probe
+- Weekly figure: not visible; five-hour figure: not visible.
+- 2. Found already there: the lobby field is `type="search"`, so Chromium shows a native clear (x) that fires `input` and restores the grid (probe: 68 tiles back to 280). Its glyph was about 14 px, below the phone tap size. Change (css/app.css, `.game-search::-webkit-search-cancel-button`): a 32px target with a visible cross. Check: probe clicks 26px in from the right edge and clears (68 to 280); `audit --ids lobby --widths 390` exit 0. Shipped with a CHANGELOG entry.
+- 1. Blackjack after-deal read: still carried.
+
+## Section UI-W181b: next queue (2026-12-03)
+1. Lobby search results count line ("N games") under the field (Vision, the 3rd UI-W180b item). Files: `js/lobby.js`, `css/app.css`. Check: the probe reads the count for "dice" equal to the visible tile count (68), and `audit --ids lobby --widths 390,1280` exit 0.
+2. Blackjack after-deal read at 390 px (carried from UI-W178b-4 and UI-W180b-1).
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W181b-1.
