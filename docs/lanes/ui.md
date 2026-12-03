@@ -23265,3 +23265,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the hero coin and title keep a single reading order for screen readers (the heading comes first). Check: probe the first heading's position in the DOM against the hero's other text.
 2. Game screens: the paytable dialog opens from a button with an accessible name that names the game. Check: probe the Paytable button's name on dice.
 - Next: UI-W393-1.
+
+## UI-W393 results (2026-12-03)
+- 1. Lobby reading order: `H1 "Welcome to the House"` comes first, then `H2 "The Gaming Floor"`. Pass.
+- 2. Paytable button name on dice: no button on dice has "Paytable" in its text or aria-label, so the probe found nothing. Not resolved: the Paytable control is not labelled that on dice, and I have not yet found which control opens it. Open as UI-W394-1, so the next run finds the control before judging its name.
+
+## Section UI-W394: the Paytable control
+1. Find which control opens the Paytable on dice (grep `js/games/dice.js` and `js/ui.js` for the dialog it opens, then the button that calls it). Check: a probe that opens the Paytable on dice and reports the opener's accessible name.
+2. If the name does not say "Paytable" or the game, record it and fix the label in its file (one line). Check: the same probe reads the new name.
+- Next: UI-W394-1.
