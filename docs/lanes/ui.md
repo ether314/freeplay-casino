@@ -16405,3 +16405,16 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - The first version (nowrap at every width) overflowed by 39 px at 320 and 19 px at 360; it was narrowed to 341 px and up before shipping.
 
 - Next: UI-W203-4 (Vision: a chip row at 390 is now 44 px; check the tap check at 390 for the other screens with 60 px chips is a separate item, see the Vision list).
+
+- W203-2 (Keno's Play, recorded in UI-W196-4) and W203-3 (landscape lobby, UI-W201-4): decisions, no change.
+- W203-4 and W203-5 (Vision): replaced by W204-1 and W204-5 below.
+
+## Section UI-W204: next queue, by looking
+
+1. Wheel at 320 by 844: Spin's bottom is 932 with the bet line wrapping. Check: `audit --ids wheel --widths 320` exit 0 and Spin's bottom at or under 900 after a measured change (chip or tool sizes at 320 only).
+2. Tap sizes at 390 for the chip screens: `node tools/ui/tap-size.cjs --width 390 --ids dice,mines,coinflip,baccarat,wheel` exit 0.
+3. Tap sizes at 390 for the lobby tiles: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exit 0.
+4. Tap sizes at 1280 (desktop) for the lobby and the Wheel: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,wheel` exit 0 (the phone rules must not shrink desktop targets).
+5. Vision: a sticky Spin only for the Wheel at 390 (the bet line stays in view while the stage is read). Check: Spin's bottom at or under 844 at 390 with `audit --ids wheel --widths 390` exit 0; decision recorded if it covers the stage.
+
+- Next: UI-W204-2 (tap sizes at 390 for the chip screens).
