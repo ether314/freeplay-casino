@@ -4446,3 +4446,12 @@ Items 1 is closed; item 2 is next, then item 3 closes the queue.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 3 are closed; the seventy-ninth queue is closed. Next: the eightieth queue, written from the Vision list in the next run.
+
+Queue, eightieth (2026-12-03)
+Written when the seventy-ninth queue closed, so the next run starts from a queue.
+
+1. The base Gem Rush Paytable at 1280 by 800, 2x (after the Paytable link): a look at the crown row, the star note and the Close button for any static art defect, as the 3D Paytable was read in the seventy-ninth queue. Check: a named capture, decided either way.
+2. The Boost Paytable at 390 by 844, 3x: a look at the copper Paytable title, the crown row and the rule note for any static defect. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
