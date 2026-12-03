@@ -124,6 +124,8 @@ html { scroll-padding-top: 140px; }
 .pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .coin-ico { width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); animation: coinbob 3s ease-in-out infinite; }
 @keyframes coinbob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(6deg); } }
+/* UI-W372-3: the header coin's bob is motion too; reduced-motion users get a still coin. */
+@media (prefers-reduced-motion: reduce) { .coin-ico { animation: none; } }
 .net { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); font-weight: 800; }
 .net.up { color: var(--green); }
 .net.down { color: var(--red); }

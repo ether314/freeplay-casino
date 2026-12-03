@@ -22895,3 +22895,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Vision: the "Your numbers" dialog's close button at 320 px sits at least 44 px from the dialog edge. Check: `node tools/ui/focus-return.cjs` plus a probe for the close button's bounding box at 320 px.
 5. Vision: the lobby's search field shows a visible focus ring at 1280 px in dark mode. Check: `node tools/ui/audit.cjs keyboard --report FILE` with no finding on `input.game-search`, plus a dark-mode focus-outline probe.
 - Next: UI-W372-1 (Vision item 1, the game Tab order at 320 px).
+
+## UI-W372 results (2026-12-03)
+- 1. Game Tab order, 320 px (dice, slots, roulette): `keyboard --widths 320` clean. Limit: the audit proves each control is reachable with a focus outline, not reading order. Pass as the check was written.
+- 2. Lobby tile grid, 768 px: 280 unique tiles, 2 per row, last row full. Pass. New finding: at 1024 px the grid is 3 per row and the last row holds 1 tile (280 mod 3). Queued as UI-W373.
+- 3. Coin bob under reduced motion: `.coin-ico` ran `coinbob` even with reduced motion. Fixed in `css/app.css` (one rule under the keyframes). Probe: reduced motion now has no running animation; normal motion keeps `coinbob`. Fail before, pass after.
+- 4. "Your numbers" close button, 320 px: 46 px tall, 14 px from the dialog's right edge. Pass.
+- 5. Pending.
+
+## Section UI-W373: last-row tile at 1024 px
+1. Measure how the lobby tile grid fills the last row at 1024 and 1280 px. Check: probe as in UI-W372-2 (`a.tile` tops, last-row count).
+2. If the last row holds one tile, leave the grid as it is unless the fix is one CSS rule. Record the decision either way. Check: the same probe, then `node tools/ui/audit.cjs --ids lobby --widths 390,1280`.
+- Next: UI-W372-5 (search field focus ring in dark mode), then UI-W373.
