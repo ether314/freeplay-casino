@@ -17999,6 +17999,17 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W266-1.
 
+## UI-W211b result (2026-12-03): crash, edgewalk, twobag, letitride, sumtoten clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids crash,crashboost,edgewalk --widths 390`: exit 0.
+- 2. `audit --ids twobag,letitride,sumtoten --widths 1280`: exit 0.
+
+## Section UI-W212b: next queue (2026-12-03)
+1. Vision: `audit --ids gemstack,gemswap,gemhd --widths 768` exit 0.
+2. Vision: `audit --ids rollflip,newhighboost,sixagainboost --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W212b-1.
+
 ## UI-W266 results
 
 - W266-1 Roulette Tab order: carried to W267-1.
@@ -18016,4 +18027,3 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. Vision: the Lottery number cells sink on press at 390. Check: transform changes while pressed on `.lt-num`.
 
 - Next: UI-W267-1.
-
