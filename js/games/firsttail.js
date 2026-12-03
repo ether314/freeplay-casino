@@ -142,7 +142,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'ft-picks', style: 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0' }, pickBtns),
       h('div', { class: 'ft-coins', style: 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0' }, coins),
       message,
-      h('div', { class: 'ck-pays' }, Array.from({ length: FLIPS }, (_, i) => h('span', { class: 'ck-pay', text: `Flip ${i + 1} · ${pay[i + 1]}×` }))),
+      h('div', { class: 'ck-pays' }, Array.from({ length: FLIPS }, (_, i) => h('span', { class: 'ck-pay', text: `Flip ${i + 1} · ${pay[i + 1]}:1` }))),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), flipBtn)),
       h('p', { class: 'hint', text: note }),
     ),
