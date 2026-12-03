@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reel's gold 7 shows at 320 px wide phones
+
+On a 320 px phone the reels asked for a 96 px copy of the gold 7 that was not in the game, so the seven showed as a broken picture with the words "Lucky 7". The copy is added, and a new check (`tools/playtest/broken-images.cjs`) lists any picture that fails to load on the Gem Rush routes at 320 and 390 px.
+
 ## Art lane: the Gem Rush phone stage has soft gem-coloured light pools on its floor
 
 The phone's Gem Rush stage now shows a soft pool of light under each crystal cluster on the floor's top edge, in that cluster's own glass colour (rose under the left, green-teal under the right), as the crystals' light would fall. The wall and the horizon are unchanged.
@@ -210,6 +214,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 ## UI lane: Top Die's picks on a phone
 
 - On a phone, Top Die's six picks sit in two columns instead of one, so the Roll button is in view at 390 by 844 without a scroll. Each pick's label balances over two lines.
+
+## UI lane: the chips on a phone held sideways
+
+- On a phone held sideways (430 px high or less), the bet chips are 40 px instead of 60 px, so the table games' bet and deal buttons sit higher on the screen. Desktop and portrait phones are not changed.
 
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 

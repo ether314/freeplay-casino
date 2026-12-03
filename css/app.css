@@ -405,6 +405,9 @@ body.shake #app { animation: shake 0.5s; }
 .chip.c500 { --chip: #c1202f; }
 .chip.c1000 { --chip: #15803d; }
 .chip.c5000 { --chip: #6d28d9; }
+/* L4 (UI lane): a phone held sideways is 390 px or less high, and the 60 px chips push the main bet button below the fold on the short table games.
+   At 430 px high and less (landscape phones), the chips are 40 px. Desktop and portrait phones are not changed. */
+@media (orientation: landscape) and (max-height: 430px) { .chip { width: 40px; height: 40px; font-size: 12px; } }
 .felt { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); position: relative; max-width: 780px; margin: 0 auto; padding: 26px 20px 22px; border-radius: 32px; border: 10px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 70px rgba(0, 0, 0, 0.45), 0 0 0 3px #2a1608; display: grid; gap: 14px; }
 .felt::before { content: 'BLACKJACK PAYS 3 TO 2'; position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--display); font-size: 15px; letter-spacing: 0.34em; color: rgba(255, 226, 138, 0.28); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); pointer-events: none; }
 .hand { min-height: 134px; position: relative; z-index: 1; }
