@@ -18623,7 +18623,6 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9m-3 (Vision): the featured link's focus ring at 1024 (keyboard focus on "TODAY'S FEATURE"). Check: outline on focus is solid and ≥ 2 px. Files: css/app.css only if it fails.
 4. UI-V9m-4 (Vision): the "Your numbers" button's keyboard path opens and returns focus (focus-return probe). Check: `node tools/ui/focus-return.cjs` exit 0. Files: none unless it fails.
 5. UI-V9m-5 (Vision): the title-check (`node tools/ui/title-check.cjs`) still names every game's tab title after the lobby changes. Check: exit 0. Files: none unless it fails.
-- Next: UI-V9m-1.
 
 
 
@@ -18761,3 +18760,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W273-1 Press sweep at 320 px, all 280 routes: 1642 controls pressed, 753 covered (skipped), 1 gap. The gap, the Add ₿50.00 chip on bothhigh, passes on a fresh read (matrix 0, 2) and was a measurement artifact.
 - W273-2 Fix to the sweep (tools/ui/press-sweep.cjs): a gap is re-checked once on a freshly loaded page, and reported only if it fails twice. Check: `press-sweep --ids bothhigh,roulette --width 320` reports 0 gaps.
 - Next: W274, the 390 px press sweep rerun on the full lobby to confirm the chance-game fix holds at phone width (`press-sweep --width 390`, background, wait on its pid).
+
+## UI-V9m results (2026-12-03): all pass, no code
+- V9m-1: five chips at 1024 px: rightmost edge 827 of 1024; no sideways scroll on the bar or the page. Pass.
+- V9m-2: the arcade pick's `.pg-pick` sits inside its tile at 1024 px. Pass.
+- V9m-3: the featured link's keyboard focus outline: solid, 2 px. Pass (meets the 2 px minimum).
+- V9m-4: `node tools/ui/focus-return.cjs` → exit 0. Pass.
+- V9m-5: `node tools/ui/title-check.cjs` → exit 0. Pass.
+
+## Section UI-V9n: next queue (2026-12-03)
+1. UI-V9n-1 (Vision): the pick pill's text at 390 px fits its box (no clipped "+10 XP"). Check: `scrollWidth <= clientWidth` on `.pg-pick` at 390. Files: css/app.css only if it fails.
+2. UI-V9n-2 (Vision): the lobby's "Today's feature" block at 390 px has its tap target at least 44 px tall. Check: `.featured` height ≥ 44 at 390. Files: none unless it fails.
+3. UI-V9n-3 (Vision): the chip row at 390 px wraps to two rows with no chip clipped at the right edge. Check: each chip's right edge ≤ 390 − 16 px. Files: css/app.css only if it fails.
+4. UI-V9n-4 (Vision): the tile hover lift is off for touch (the `(hover: hover)` gate) at 390 px. Check: `matchMedia('(hover: hover)')` is false in the touch emulation, and no `.tile` transform after tap. Files: none unless it fails.
+5. UI-V9n-5 (Vision): the "Search N games" placeholder is the same count as the tile total at 390 px. Check: placeholder number equals `.tile` count with no filter. Files: none unless it fails.
+- Next: UI-V9n-1.
+
