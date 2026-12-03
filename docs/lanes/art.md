@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round forty, 2026-12-03; round thirty-nine is closed: items 1 to 5 done or read)
 
-1. (QUEUED) The Boost phone stage at 390 px 1x: `WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slotsboost`. Check: the list is recorded; the Boost stage's copies (`stage-gem-portrait-390` and `-boost` variants, if any) are noted with their drawn sizes.
-2. (QUEUED) Gem Rush and the lobby at 320 px 2x: `WIDTH=320 DPR=2 node tools/playtest/picture-sizes.cjs slots lobby`. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
-3. (QUEUED) Re-run `ref-check.cjs` and the four-route fingerprint after round thirty-nine's velvet copy. Check: exit 0; the lobby's NEW fingerprint status is recorded as it stands (a baseline is a separate decision).
+1. (DONE 2026-12-03, PASS, read) `slotsboost` at 390 px 1x: the stage is not flagged. The overages are the nine reel symbols' 144 px copies (games lane, sent in round thirty-five) and the decided Boost sheen. No new art item. Original item:: `WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slotsboost`. Check: the list is recorded; the Boost stage's copies (`stage-gem-portrait-390` and `-boost` variants, if any) are noted with their drawn sizes.
+2. (DONE 2026-12-03, PASS, one cross-lane change) `slots` at 320 px 2x: the three-coin stack's 80 px copy drew at 1.82 times on the narrowest 2x phone. It now uses `coin-stack-3-56.webp` at 360 px and narrower (`css/scene.css` line 616). The lobby at 320 px 2x has only the roulette wheel (the recorded trade-off). The SPIN sheen (decided) is the other overage. Logged in `docs/lanes/cross-lane.md`. Original item:: `WIDTH=320 DPR=2 node tools/playtest/picture-sizes.cjs slots lobby`. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
+3. (DONE 2026-12-03, PASS) `ref-check.cjs` exit 0 (157 paths, 0 missing); `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches all four after round forty's coin copy. The lobby's NEW status (no baseline) is still as recorded in round thirty-nine. Original item: after round thirty-nine's velvet copy. Check: exit 0; the lobby's NEW fingerprint status is recorded as it stands (a baseline is a separate decision).
 4. (QUEUED) Byte cost of round thirty-nine's copy: `weight.cjs --width=1280 --dpr=1 lobby` before and after the velvet copy (the 384 file replaces the 512 at 1x). Check: the figure is recorded; the lobby stays within its budget, if one exists for the lobby.
 5. (QUEUED) A short look at the lobby's Gem Rush tile at 1x desktop (`shot.cjs` at 1280 by 800, the lobby): read the tile's velvet by eye. Check: a read; no softening from the 384 copy.
 
-Round forty: queue open (items 1 to 5). Next: item 1.
+Round forty: items 1 to 3 are done; items 4 and 5 are queued. Next: item 4.
 
 ### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
 

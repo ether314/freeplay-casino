@@ -613,6 +613,7 @@ html .hl-calls { margin-top: 12px; }
 
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: url('../assets/machine/coin-stack-3-56.webp'); } }
 
 .stage.machine-gem-rush.boost .hud-cell.bet::before { filter: hue-rotate(-14deg) saturate(1.2); }
 
