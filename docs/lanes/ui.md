@@ -19890,6 +19890,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bm-5 (Vision): `node tools/ui/landscape-check.cjs` rows are unchanged from the recorded limits (UI-V9aw-5): exit as recorded. Check: no new row beyond the lobby V2 decision. Files: none unless it fails.
 - Next: UI-V9bm-1.
 
+## UI-V9bm results (2026-12-03): all pass, no code
+- V9bm-1: after the skip link moves focus to the first tile, Tab goes to the second tile ("3D Gem Rush 3D"). Pass.
+- V9bm-2: Tab order: skip link, brand, sound, more, "Your numbers", featured, today's pick, achievements, arcade, then the filter chips. Header controls come before the filters. Pass.
+- V9bm-3: `enterkeyhint` is "search". Pass.
+- V9bm-4: the focused filter chip's outline is solid. Pass.
+- V9bm-5: `landscape-check.cjs` summary: sideways 0, main action below the viewport 526 (the recorded height limit), dialogs 590 with Close out of reach 0. Same as UI-V9aw-5. Pass as recorded.
+- Next: UI-V9bn (the UI-V9bm queue is done).
+
+## Section UI-V9bn: next queue (2026-12-03)
+1. UI-V9bn-1 (Vision): the tile count line and the filter chips are in the same reading order for a screen reader (the count line sits before the tiles). Check: the count line's DOM index is before `#game-tiles`. Files: js/lobby.js only if it fails.
+2. UI-V9bn-2 (Vision): the `.featured` card's gold top rule is still visible at 390 (the card is a link; its rule is its border). Check: computed `border-top-style` solid at 390. Files: css/app.css only if it fails.
+3. UI-V9bn-3 (Vision): the "Today's pick" line (`.pg-pick`) has a visible label at 390. Check: its text is at least 11 px. Files: css/app.css only if it fails.
+4. UI-V9bn-4 (Vision): the "Achievements" and "Arcade" open links are at least 44 px tall at 390. Check: `.pg-open` height. Files: css/app.css only if it fails.
+5. UI-V9bn-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bn-1.
 ## UI-W292 results
 
 - W292-1 `result-overlap.cjs --width 390`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
