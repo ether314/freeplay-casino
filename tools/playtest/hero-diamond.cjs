@@ -17,7 +17,7 @@
 //   GLOW=0.3                    set the diamond's glow at every width for this run (a trial; the committed value is 0.6 under 230 px and 0.05 from 230 px up) (ZR5)
 //   DTILT=-0.7                  set the diamond's x tilt for this run (a trial; the committed value is -0.45) (ZN5)
 //   COINX=0.85                  set the coin's base x tilt for this run (a trial; the committed value is 1.0) (ZO5)
-//   ENVI=2.4                    set the scene's environment intensity (scene.environmentIntensity) for this run (a trial; the committed value is 2.4, it was 1 before ZS5; material.envMapIntensity has no effect here) (ZS5)
+//   ENVI=2.4                    set the scene's environment intensity (scene.environmentIntensity) for this run (a trial; the committed value is the default, 1; material.envMapIntensity has no effect here) (ZS5, ZW5)
 //   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
@@ -68,7 +68,7 @@ if (process.env.GLOW) served = once(served, 'const glow = w < 230 ? 0.6 : 0.05;'
 if (process.env.DTILT) served = once(served, 'diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);', `diamond.rotation.set(${Number(process.env.DTILT)}, t * 0.9 * k, 0.1);`);
 if (process.env.COINX) served = once(served, 'coin.rotation.x = 1.0 + Math.sin(t * 0.7) * 0.08 * k;', `coin.rotation.x = ${Number(process.env.COINX)} + Math.sin(t * 0.7) * 0.08 * k;`);
 // ENVI (ZS5) sets the scene's environment intensity (committed 1, the default). The models have no envMap, so the renderer reads scene.environmentIntensity, not material.envMapIntensity (the old 3.2 loop in js/hero3d.js did nothing: ENVI=0 gave an identical render)
-if (process.env.ENVI) served = once(served, 'scene.environmentIntensity = 2.4;', `scene.environmentIntensity = ${Number(process.env.ENVI)};`);
+if (process.env.ENVI) served = once(served, 'scene.environment = heroEnvironment(THREE, renderer);', `scene.environment = heroEnvironment(THREE, renderer); scene.environmentIntensity = ${Number(process.env.ENVI)};`);
 // The ruby's orbit: the committed line is ruby.position.set(x, y, z) with x = cos * 1.0, y = sin * 0.4 - 0.4 and z = sin * 0.8 + z0, where z0 is
 // the depth offset (0.3 at YE5; 0.6 from ZG5). The line is found by its shape, so a trial works whatever z0 is committed.
 // RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset
@@ -88,7 +88,7 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
-const BASELINES = { '390x844x2': { sd: 15.19, luma: 151.9 }, '1280x800x1': { sd: 24.37, luma: 244.4 } };
+const BASELINES = { '390x844x2': { sd: 14.49, luma: 148.4 }, '1280x800x1': { sd: 25.54, luma: 236.6 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {
@@ -110,10 +110,12 @@ function measure({ fulls, nods, nocs, nors }) {
       const n = idx.length;
       // the coin: the footprint between the full frame and the frame without it, counting only pixels steady across both shots of each
       // composite (ZE5: a run at glow 0.3 moved the coin's footprint from 6810 to 7086 px)
-      let coinN = 0, coinL = 0;
-      for (let i = 0; i < w * h; i++) { const k = i * 4; if (differs(A, C, k) && !differs(A, N, k) && !differs(A, A2, k) && !differs(C, C2, k) && !differs(N, N2, k)) { coinN++; coinL += lum(A, k); } }
+      let coinN = 0, coinL = 0, coinC = 0;
+      for (let i = 0; i < w * h; i++) { const k = i * 4; if (differs(A, C, k) && !differs(A, N, k) && !differs(A, A2, k) && !differs(C, C2, k) && !differs(N, N2, k)) { coinN++; coinL += lum(A, k); coinC += Math.max(A[k], A[k + 1], A[k + 2]) - Math.min(A[k], A[k + 1], A[k + 2]); } }
       const coinLuma = coinN ? +(coinL / coinN).toFixed(1) : 0;
-      if (!n) return resolve({ n: 0, coinN, coinLuma });
+      // the coin's chroma (ZW5): the mean of max minus min over its RGB, so a washed gold reads lower
+      const coinChroma = coinN ? +(coinC / coinN).toFixed(1) : 0;
+      if (!n) return resolve({ n: 0, coinN, coinLuma, coinChroma });
       let sum = 0; for (const i of idx) sum += lum(A, i * 4);
       const mean = sum / n;
       let sq = 0; for (const i of idx) sq += (lum(A, i * 4) - mean) ** 2;
@@ -123,7 +125,7 @@ function measure({ fulls, nods, nocs, nors }) {
       const disc = idx.filter((i) => (i % w - cx) ** 2 + (Math.floor(i / w) - cy) ** 2 <= (0.4 * r) ** 2);
       const use = disc.length ? disc : idx;
       const centre = [0, 1, 2].map((ch) => Math.round(use.reduce((s, i) => s + A[i * 4 + ch], 0) / use.length));
-      resolve({ n, mean: +mean.toFixed(1), sd: +sd.toFixed(2), centre, spread: Math.max(...centre) - Math.min(...centre), coinN, coinLuma });
+      resolve({ n, mean: +mean.toFixed(1), sd: +sd.toFixed(2), centre, spread: Math.max(...centre) - Math.min(...centre), coinN, coinLuma, coinChroma });
     }).catch(reject);
   });
 }
@@ -295,13 +297,14 @@ server.listen(0, '127.0.0.1', async () => {
       const lab = `${w}x${h} ${dpr}x`;
       const ok = rows.filter((x) => x.r.n);
       if (ok.length < rows.length) missing++;
-      for (const x of rows) console.log(`${lab}: t ${x.t} s: ${x.r.n ? `diamond sd ${x.r.sd}, centre RGB ${x.r.centre.join(', ')}` : "the diamond's footprint was not found"}, coin luma ${x.r.coinLuma}`);
+      for (const x of rows) console.log(`${lab}: t ${x.t} s: ${x.r.n ? `diamond sd ${x.r.sd}, centre RGB ${x.r.centre.join(', ')}` : "the diamond's footprint was not found"}, coin luma ${x.r.coinLuma}, coin chroma ${x.r.coinChroma}`);
       if (ok.length) {
-        const sds = ok.map((x) => x.r.sd), lumas = rows.map((x) => x.r.coinLuma);
+        const sds = ok.map((x) => x.r.sd), lumas = rows.map((x) => x.r.coinLuma), chromas = rows.map((x) => x.r.coinChroma);
+        const chromaMean = chromas.reduce((a, b) => a + b, 0) / chromas.length;
         const mean = sds.reduce((a, b) => a + b, 0) / sds.length;
         const lo = ok[sds.indexOf(Math.min(...sds))], hi = ok[sds.indexOf(Math.max(...sds))];
         const lumaMean = lumas.reduce((a, b) => a + b, 0) / lumas.length;
-        console.log(`  diamond sd mean ${mean.toFixed(2)}, minimum ${lo.r.sd} (at ${lo.t} s), maximum ${hi.r.sd} (at ${hi.t} s); coin luma mean ${lumaMean.toFixed(1)}, ${Math.min(...lumas)} to ${Math.max(...lumas)}`);
+        console.log(`  diamond sd mean ${mean.toFixed(2)}, minimum ${lo.r.sd} (at ${lo.t} s), maximum ${hi.r.sd} (at ${hi.t} s); coin luma mean ${lumaMean.toFixed(1)}, ${Math.min(...lumas)} to ${Math.max(...lumas)}; coin chroma mean ${chromaMean.toFixed(1)}`);
       }
       if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
       await ctx.close();
