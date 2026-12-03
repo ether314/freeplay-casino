@@ -62,3 +62,12 @@
 @media (max-width: 560px) and (min-height: 700px) {
   .gembreaker .gs-screen, .pachinko .gs-screen, .coinpusher .gs-screen { width: min(380px, 100%, calc(56vh * 2 / 3)); }
 }
+/* Bingo on a phone (block 995 item 4): its Call button sat at 903 to 963 px at 390 by 844, below the first screen. The caller ball goes from 92 to
+   60 px, the card is 280 px wide (its cells about 45 px, still a full tap target), and the gap between sections goes from 12 to 8 px. The order of
+   the controls is unchanged, so the keyboard order is too. Rejected: moving Call above the card, which changes the tab order, and a card narrower
+   than this, whose cells would be too small to tap. The gap selector is .game.bingo because bingo.css loads after this file. */
+@media (max-width: 560px) and (min-height: 700px) {
+  .game.bingo { gap: 8px; }
+  .bingo .bg-ball { width: 60px; height: 60px; font-size: 22px; }
+  .bingo .bg-card { width: min(380px, 100%, 280px); }
+}
