@@ -20262,3 +20262,13 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 1. Vision: the dice result line after a win and after a lose at 390 px, measured with one round per call (no loop in one page): `node tools/ui/...` is not yet written, so write the sample as a short script under tools/ui/ that rolls once and samples the result line. Check: a ratio per outcome recorded here, at least 4.5:1.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-W298 results (2026-12-03)
+- W298-1 `tools/ui/result-contrast.cjs --ids dice` (one round per fresh page, pixel sample): lose "Rolled 61. Not this time." #ff9ea8 on rgb(11,63,47) 6.06:1 (pass); win "Rolled 30. You win ₿5.52!" --green on rgb(11,62,47) 5.64:1 (pass). Both pass 4.5:1. The dark green panel is the tighter background, so it is the one to watch.
+- Next: UI-W298-2.
+
+## Section UI-W298-2: next queue (each with its check)
+
+1. Vision: run `tools/ui/result-contrast.cjs --ids wheel,dice` as a shared check and record it: the two games' outcome colours pass 4.5:1. Check: exit 0.
+2. Vision: add a roulette and a crash round to the same tool (a setup per game from `tools/ui/result-overlap.cjs` ROUNDS). Check: each game's outcome colours recorded here, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
