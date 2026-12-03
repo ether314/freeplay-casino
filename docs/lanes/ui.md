@@ -7715,9 +7715,10 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Q5 clean: `arcade-hud.cjs --widths 600` exits 0 (9 routes, no overflow or null).
 - 2026-12-03: queue empty after Q1 to Q5; five new items written below. R1 is next.
 - 2026-12-03: R1 done: under-13 px text at 600 px was 98 elements on 2 routes (roulette and rouletteboost; the table zoomed to 0.7). `css/app.css`, in the 561 to 700 px band: the spot numbers and outside labels go to 18.6 px CSS (13 px on screen). Under-13 px at 600 px: 0. Audit clean on roulette and rouletteboost; a 600 px screenshot reads cleanly.
-- 2026-12-03: queue, next five (each with its check; R2 is next):
+- 2026-12-03: R2 measured, recorded limit: `fold-check.cjs --width 600 --height 900` gives 14 folds of 260 buttons. The closest are slots and slotsboost (SPIN at 901 to 907 px) and the vault and gem stages (923 to 925 px). Trimming the Gem Rush HUD's margin and padding in the 561 to 700 band moved slotsboost the wrong way (901 to 905 px), so the change was reverted. Recorded as a height limit: the cabinet's content is taller than a 900 px window at that width.
+- 2026-12-03: queue, next five (each with its check; R3 is next):
   - R1 (done, see the log): small text at 600 px (`small-text.cjs --below 13 --width 600`): the 561 to 700 px band, which has its own zoom rules. Check: 0, or each class fixed in its own band rule with the main button in view.
-  - R2: fold at 600 by 900 (`fold-check.cjs --width 600 --height 900`). Check: the count is recorded and every route that can move under 900 without a new layout rule is fixed, else recorded.
+  - R2 (measured, recorded limit, see the log): fold at 600 by 900 (`fold-check.cjs --width 600 --height 900`). Check: the count is recorded and every route that can move under 900 without a new layout rule is fixed, else recorded.
   - R3: return text and name check after the Q changes (`return-text.cjs --paytable` and `name-check.cjs`). Check: both exit 0.
   - R4: text widows at 600 px outside the lobby (`text-widows.cjs --widths 600`). Check: 0 non-lobby one-word last lines.
   - R5 (Vision): the dialog paragraphs at 600 px (`dialog-widows.cjs --width 600`). Check: exit 0.
@@ -11131,3 +11132,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V52-5: covered by UI-V52-4's tap-target check on the Progress route (no finding). The Claim button was measured at 46 px in UI-V50-2.
 - Section UI-V52 closed. Next: write UI-V53 from the Vision list before starting its first item.
 
+## Section UI-V53: the existing checks on the Whack-a-Gem holes and the headings (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `headings.cjs` (one title heading per route at 390 px). Result: PASS, 281 routes clean.
+2. Vision: `text-spacing.cjs` (WCAG 1.4.12 spacing at 390 px). Result: PASS, 281 routes clean, no clipped text.
+3. Vision: `tap-size.cjs` reports one target under 44 px: `span.wg-mound` 51 by 20 px on the Whack-a-Gem route. Measured: its parent `button.wg-hole` is 67 by 67 px at 320 px and 91 by 91 px at 390 px, and the hole is the control that takes the tap (`whack.js` line 25 puts `onclick` on the button). Result: the game is fine; the check resolves the tap to the span instead of the hole. Open: the tool should resolve a tap on a decorative child to its interactive ancestor (`tools/ui/tap-size.cjs` line 45 already does this when `elementFromPoint` returns a child of a button, so the cause is not yet known). Check to close it: tap-size reports 0 on whack, with the hole still counted.
+4. Vision: `sticky-focus.cjs` on the Arcade and Progress routes at 390 px. Check: exit 0.
+5. Vision: `session-sign.cjs` (the session chip's sign after a round). Check: exit 0.
+
+Next: UI-V53-4, then UI-V53-3 (close the tap-size question).
