@@ -22508,3 +22508,7 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W359: queue (each with its check)
 1. Run `node tools/ui/result-contrast.cjs --ids all --width 390 --report <scratchpad>/rc-all.txt` (about several minutes; foreground, timeout 590000). Check: report ends DONE with exit 0, or the failing games are recorded with their lines.
 - Next: UI-W359-1.
+
+## UI-W353 incident (2026-12-03): conflict markers reached main, fixed
+- A ship retry committed `tools/ui/result-contrast.cjs` with conflict markers (the file on main did not parse for one ship, 02bdaca4). Cause: the retry loop committed while a merge conflict was still open in that file. Fixed in the next commit: both game lists kept (the union, with `hilo`, `craps` and `bothblack`), no markers left anywhere in the repo (scanned).
+- Rule added to the retry loop: refuse to commit if any tracked file still has conflict markers.
