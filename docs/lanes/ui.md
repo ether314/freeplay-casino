@@ -22920,3 +22920,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby hero: the hero coin keeps its drop shadow at 320 px without clipping. Check: `.hero-3d` bounding box inside the 320 px viewport with no horizontal scroll (audit `--ids lobby --widths 320`).
 5. Game headers: the "102% return" line has a `title` tooltip on hover at 390 px. Check: `node tools/ui/return-text.cjs` still passes after the change, plus a probe for the `title` attribute.
 - Next: UI-W374-1 (lobby search empty-state help).
+
+## UI-W374 results (2026-12-03)
+- 1. Lobby search with no match: already in place. "No games match “zzzz”" with a Clear search button; the count reads "0 games match". Pass, no change.
+- 2. Jump chips with `aria-current`: not applicable. The chips are links to recently played games, not sections, and the lobby has no current section. Rejected: adding `aria-current` to a game link would say "current page" on a game the player is not on. Recorded, no change.
+- 3. "Your numbers" label at 320 px: present as text ("Your numbers"). Pass, no change.
+- 4. Hero inside 320 px: hero spans 166 to 308 px in a 320 px viewport, no horizontal scroll. Pass, no change.
+- 5. `title` on the "96% return" line: rejected. The line's text is fully visible, so a tooltip repeats it and adds nothing for touch users. Recorded, no change.
+
+## Section UI-W375: five more Vision items, each with its check
+1. Game headers: the back link keeps its 44 px tap target at 320 px with the title wrapping. Check: `node tools/ui/tap-size.cjs` (or a probe of `.game-head a.back` height at 320 px).
+2. Lobby tiles: the play-hover state keeps text contrast at 4.5:1 or better. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-info p" --hover --width 390`.
+3. Lobby hero copy: the line-height keeps the hero title's lines from touching at 320 px. Check: probe `getComputedStyle(.hero h1).lineHeight` against font size (ratio 1.1 or more).
+4. Game screens: the bet input keeps a 44 px height at 390 px. Check: probe the first `input[type=number]` or `.bet-input` height on dice and slots.
+5. Dialogs: "Your numbers" traps focus while open (Tab stays inside). Check: `node tools/ui/focus-return.cjs` plus a Tab-cycle probe staying within the dialog.
+- Next: UI-W375-1 (game back link tap size at 320 px).
