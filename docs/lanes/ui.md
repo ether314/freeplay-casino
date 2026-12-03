@@ -18929,3 +18929,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9v-5 (Vision): the lobby's "Level 1 · Newcomer" progress line at 320 px does not overflow. Check: the element's scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
 - Next: UI-V9v-1.
 
+## UI-V9v results (2026-12-03)
+- V9v-1: open. Needs the claimable state of the daily tokens card (a day's allowance). Not measured this run; the next run sets the state from js/lobby.js and measures the button at 390.
+- V9v-2: `.pg-pick` is 44 px tall at 320 and at 390. Pass.
+- V9v-3: the Achievements button at 320 is 70 px tall with a 24 px line: two lines plus padding (a third line would be about 94 px). Pass.
+- V9v-4: the arcade button at 390: scroll 312 = client 312, 70 px tall. Pass.
+- V9v-5: the "Level 1 · Newcomer" line at 320: scroll 229 = client 229. Pass.
+- Next: UI-V9v-1 (open, the claim state).
+
