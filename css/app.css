@@ -902,7 +902,8 @@ body .bac-zone-odds { text-wrap: balance; }
 /* the toast on phones: it is centred with left: 50% and no width, so on a 320 px screen it had 160 px and wrapped into a tall oval over the
    game's controls. On phones it spans the screen within the 16px gutters, and its corners are a rounded box, not a pill. */
 @media (max-width: 480px) {
-  .toast { left: 16px; right: 16px; bottom: 16px; transform: none; text-align: center; border-radius: 16px; white-space: normal; }
+  /* UI-W173-3: at a phone width the toast sits under the top bar, not over the bet row: at 390 px it covered 100% of the Roll button (73% at 320) */
+  .toast { left: 16px; right: 16px; top: 128px; bottom: auto; transform: none; text-align: center; border-radius: 16px; white-space: normal; }
 }
 /* the mini-game intro card (Lockpick, Pick a Rank and the rest) sits on a scrim over the game. At 82% the game's controls showed through the
    card's title and copy, so the scrim is 94%: the game beneath reads as inactive, and the card's words stand clear of it. */

@@ -15341,3 +15341,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Keyboard on the lobby at 320 px: `audit keyboard --ids lobby --widths 320` exit 0.
 5. Lucky Five Boost at 390 px: `audit --ids lucky5boost --widths 390` exit 0 plus a screenshot read.
 - Next: UI-W161-2 (lobby filter tap sizes at 320 px).
+
+## UI-W173 result (2026-12-03)
+
+- Mines at 390 px after one reveal (item 1): audit clean, hscroll 0. Multiplier 1.09×, Profit +₿0.45, the revealed safe cell, "Find safe cells. 3 mines hidden.", and Cash out (fully on the first screen) fit.
+- Lucky Wheel at 1024 px after one spin (item 2): audit clean, hscroll 0. "1.25×! You win ₿1.25." under the wheel; the achievement toast covers the explainer line for its two seconds.
+- Dice Roll at 390 px (item 3): measured the toast over the Roll button in px. At the bottom it covered 100% of Roll at 390 px and 73% at 320 px, which is more than half, so the decision in UI-W165-1 is reversed for phones. Changed: css/app.css, the phone `.toast` rule, now `top: 128px` (under the top bar). Measured after: coverage 0% of Roll at 320 and 390 px; the Roll button and the bet row are visible in the capture. The toast now covers the game title and the Lobby link for its two seconds (pointer-events none, so taps pass through). Audit clean on dice and sloth at 320 and 390 px. Desktop and tablet keep the bottom position.
+- Lobby filter bar at 390 px (item 4): audit clean, hscroll 0. Five chips in two columns ("Slots · 20", "Table games · 115", "Player-favoured · 127", "Free play · 18") and the search box fit.
+- Progress achievements at 390 px (item 5): audit clean, hscroll 0. Two-column cards; the Locked only and Unlocked only checkboxes fit on one line; each card's "Locked · 0 of N" line wraps without clipping.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W174: next queue, by looking
+
+1. Achievement toast at 1280 px: confirm the desktop position still sits at the bottom centre and covers nothing interactive on Dice. Check: `audit --ids dice --widths 1280` exit 0 plus a measurement of the Roll button against the toast.
+2. Achievement toast at 768 px: the tablet band (561 to 900 px) keeps the bottom position. Measure the toast against the Roll button at 768. Check: `audit --ids dice --widths 768` exit 0 plus the measurement; if it covers more than half, move the tablet band to the top too.
+3. Toast position on the game title at 390 px: the top placement covers "Dice Roll" and "← Lobby" for two seconds. Decide whether the toast should start below the game header (about 170 px). Check: `audit --ids dice,sloth --widths 390` exit 0 plus a viewport read at the first second.
+4. Lobby hero at 320 px: read the Welcome card and its coin/gem art at the narrowest phone. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read at scrollY 0.
+5. Wheel at 390 px after one spin: read the spin state on a phone. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read after the spin.
+
+- Next: UI-W174-1 (achievement toast at 1280 px on Dice).
