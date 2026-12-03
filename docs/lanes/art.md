@@ -3876,10 +3876,10 @@ Written when the twenty-third queue closed. Each item names its check; the premi
 ### Queue, twenty-fifth (2026-12-03)
 Written when the twenty-fourth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The base Gem Rush's MEGA WIN at 320 px, 2x, on the flat route: the title, crest and ribbon at the narrowest width (the amount's crossing is already handed to the ui lane). Check: `node tools/playtest/bigwin-shot.cjs <dir> 320 640 2 slots`, read by eye.
+1. DECIDED 2026-12-03, no change, the crossing recorded (`ah1/mega-320.png`, scratchpad): the base Gem Rush's MEGA WIN at 320 by 640, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 2 is next.
 2. The 3D Gem Rush's Paytable at 320 px, 2x, scrolled to its foot: the star note and the return note above the Close bar. Check: the "modal wide" scroller set to its foot, read by eye.
 3. The Gem Rush Boost lobby tile at 1280 px, 2x, on hover: the BOOSTED badge and the copper frame at desktop width. Check: a 2x capture after the search "Gem Rush Boost", read by eye; the badge sits inside the tile.
 4. The base Gem Rush reel window at 1280 px, 2x, after Turbo is pressed: the reel box before and after, as numbers. Check: `ac1.cjs`-style reel box at 1280 by 800; the page scrollY recorded beside it (the Turbo click may scroll the page, as at 320 px).
 5. The notes: the twenty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is decided; items 2 to 5 are open, item 2 is next.
