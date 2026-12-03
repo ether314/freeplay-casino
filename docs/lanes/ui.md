@@ -20454,3 +20454,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cl-4 (Vision): the lobby's tiles have no `:active` scale that sticks on touch. Check: grep `.tile:active`. Files: css/app.css only if it fails.
 5. UI-V9cl-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cl-1.
+
+## UI-V9cl results (2026-12-03)
+- V9cl-1: FIXED. `.step:hover` (css/app.css:286) and `.btn-spin:hover` (:333) were unguarded. Both now inside `(hover: hover)`. Audit `--ids lobby,dice,slots,progress --widths 390` exit 0. Pass after the fix.
+- V9cl-2: FIXED. `.dp-face:hover` (:858) and `.pr-rank:hover` (:863) were unguarded. Both now inside `(hover: hover)`. Same audit, exit 0. Pass after the fix.
+- V9cl-3: the back link's keyboard focus ring is solid 3 px on `#/dice`. Pass.
+- V9cl-4: no `:active` scale on the tiles; `.tile:active` does not exist (the `:active` rules are for buttons, chips and cells with `:not(:disabled)`). Pass.
+- V9cl-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9cm (the UI-V9cl queue is done).
+
+## Section UI-V9cm: next queue (2026-12-03)
+1. UI-V9cm-1 (Vision): every remaining `:hover` rule in css/app.css is inside `(hover: hover)` or is an underline/text change only (grep the list again). Check: grep for `:hover` lines not in a `hover: hover` guard, excluding underline rules. Files: css/app.css only if one is found.
+2. UI-V9cm-2 (Vision): `.game-head a.back:hover` (:269) underline does not shift layout. Check: its box is unchanged on hover. Files: none unless it fails.
+3. UI-V9cm-3 (Vision): `.jump-chip` tap state after a tap on touch is not lifted (the guard works). Check: a touch emulation tap on a chip leaves no raised transform. Files: none unless it fails.
+4. UI-V9cm-4 (Vision): the lobby still passes `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs`. Check: both exit codes. Files: none unless it fails.
+5. UI-V9cm-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,320` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cm-1.
