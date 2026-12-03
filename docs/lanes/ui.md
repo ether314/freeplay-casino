@@ -21581,6 +21581,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Next: UI-W324-1.
 
 ## UI-W324 results (2026-12-03)
+- 1. Lobby focus rings at 390 px: `.jump-chip` 15.56:1 (2px ring), `input.game-search` 15.56:1 (2px ring), `.numbers-btn` 15.56:1 (3px), claim button (`.claim button`) 15.56:1 (2px). The search clear button is a pseudo-element; its ring is not measurable this way and is not measured here. All at least 3:1. No change.
+- 2. Covered by item 1 (`.numbers-btn`, claim button). Pass.
+- 3. Dock ring clipping at 390 px, 8 routes (`.bj-panel` plus the last control): no ancestor has overflow other than `visible`, so no ring is clipped. On baccarat, craps, sicbo, hilo and crash the last control's 3px ring extends a few pixels past the dock panel's own edge. Decision: keep it. The ring is meant to show over the edge, and clipping it would hide the focus. Keno's first `.bj-panel` is zero-sized (a hidden copy), so it was not measured.
+
+## Section UI-W325: next queue (each with its check)
+1. Vision: measure keno's visible `.bj-panel` (the second match, not the zero-sized one) for the same ring check as UI-W324-3. Check: the control's ring sits inside an ancestor with `overflow: visible`, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W325-1. The lane has no further code item from these checks; the next Vision list (UI-V9dy) is written from a new check.
 - W324-1 lobby tile titles in hover at 1280 px (`--hover`): 280 measured, lowest 13.72:1 (Blackjack), highest 13.89:1. Pass.
 - W324-2 Paytable Close focus ring (slots, reached by Tab from the dialog, `:focus-visible` true): 3px solid rgb(248,223,156), 3px offset, the same ring as the game controls, about 15:1 against the dark dialog. Pass. (A script `focus()` does not show the ring, because it is not keyboard focus; only the Tab path counts.)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
