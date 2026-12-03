@@ -288,7 +288,10 @@ export function mount(root, ctx) {
               // The Gem Rush halos (`-halo`) therefore skip the 288: their 192 copy (51 to 54 dB at 103 and 114 px) covers the sizes below 192,
               // and anything 206 px or above takes the 384 master, which is the reference. The star burst and the sins keep the 288 rung.
               const isHalo = name.endsWith('-halo');
+              // seventy-first queue, item 1 (art lane): the halos' 64 copy serves the 320 and 390 1x cells (44 and 57 device px, 41.6 to 52.1 dB),
+              // where the 128 and 192 copies were 2.2 to 4.4 times; each 64 copy is 5.7 to 7.2 KB against 20 to 40 KB for those.
               const ladder = [
+                isHalo ? `${picture.replace('-288.webp', '-64.webp')} 64w` : null,
                 WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null,
                 isHalo ? `${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
                 `${master} 384w`,

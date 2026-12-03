@@ -5872,3 +5872,19 @@ Written when the seventieth queue closed. Each item names its check.
 2. The sins' glows at 320 by 568, 1x (their 288 rung at 44 px would be 6.5 times, and the sins' ladder has no 384 at that width): spin one sin there and measure the glow drawn, its PSNR at its size. Check: the file name and PSNR; a 64 copy for the sins if the 288 or master is out of band by more than 3 times.
 3. The Gem Rush halos' 192 copies at 320 by 568, 2x (88 device px, where a 192 is 2.2 times): the file the probe draws (the 128 copy for the WIN_128 four, the 192 for the others) and PSNR at 88 px. Check: a line per halo; any under 39 dB gets a fix.
 4. Item 4 of the seventieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-first item 1 (DONE 2026-12-03, decision: the halos take a 64 copy first): eight lossless 64 copies (`<name>-halo-64.webp`, 5.7 to 7.2 KB each, from the 384 masters). PSNR at 44 px: amethyst 50.6, emerald 49.9, topaz 50.2, ruby 50.4, crown 51.1, diamond 48.4, bars 51.9, seven 52.1. At 57 px: amethyst 43.8, emerald 43.3, topaz 44.6, ruby 44.3, crown 43.2, diamond 41.6, bars 46.4, seven 47.5. All pass. The ladder gets the 64 rung first, so the layout width of 44 or 57 px takes it. Probe: the 320 by 568, 1x glow measures 22.6 CSS px (23 device) because the Gem Rush zoom band scales the cell by a transform; the browser picks by layout width (44), and the 64 copy at 23 device px reads 49.5 to 53.2 dB (288 at 23: 49.5 to 52.8). Pass either way; the drawn size is recorded here so the next check uses it.
+
+Seventy-first probe note: the 390 by 844, 1x spin probe found no win in its first run (60 spins), and a win (star burst, 65 px, 46.6 dB) in the next, so the miss was chance, not a fault. The star's 288 is 4.4 times at 65 px, bytes only, and passes.
+
+Seventy-first items 2 and 3 (not run, carried into the seventy-second queue): the sins at 320 by 568, 1x, and the halos at 88 px (320 by 568, 2x).
+
+Seventy-first item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-second (2026-12-03)
+Written when the seventy-first queue closed. Each item names its check.
+
+1. Ship the 64 rung (seventy-first item 1): `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The sins' glows at 320 by 568, 1x (their 288 rung at the layout width of about 44 px, drawn at about 23 px after the zoom): spin one sin at that width (`W=320 H=568 DPR=1 IDS=pride`) and measure the glow drawn at its device size. Check: the file name and PSNR; a 64 copy for the sins if the 288 is under 39 dB at the drawn size.
+3. The halos at 320 by 568, 2x (88 device px): the file the probe draws (the 128 for the WIN_128 four, the 192 for the rest) and PSNR at 88 px. Check: a line per halo; any under 39 dB gets a fix.
+4. Item 4 of the seventy-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
