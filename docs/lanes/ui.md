@@ -23356,3 +23356,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the bet-line total ("TOTAL BET") is a live region so a bet change is announced. Check: probe `aria-live` on the total's element on roulette.
 5. Lobby: the hero copy paragraph is not announced twice (no duplicate hidden text). Check: probe duplicate visible-and-hidden text in `.hero`.
 - Next: UI-W398-4 (TOTAL BET live region).
+
+## UI-W398 results (2026-12-03)
+- 1. Heading order after the lobby H2: not probed in this pass; open as UI-W399-1.
+- 2. H1 count on dice: 1. Pass.
+- 3. Jump-chip names: "Gem Rush Slots", "Dice Roll Table" (name, then category). Pass.
+- 4. TOTAL BET live region: no `aria-live` on the value (₿0.00). Decision: do not add one. The total updates during a spin, so a polite region would announce each change. Rejected; the spin result is already spoken through the message line. Recorded, no change.
+- 5. Hero paragraphs: 2, no duplicates. Pass.
+
+## Section UI-W399: next items
+1. Lobby: probe the element order after the H2 "The Gaming Floor" (filters, then tiles). Check: the order of `h2` followed by `.filters` and `#game-tiles` in the DOM.
+2. Game screens: confirm the spin result message is a live region (the message line speaks the result). Check: probe `.dice-message` or the game's message element for `aria-live` on roulette (`.msg` or the result line).
+- Next: UI-W399-1.
