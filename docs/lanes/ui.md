@@ -16374,3 +16374,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W202-3 (the hint under Spin at 390): not started; stays queued.
 
 - Next: UI-W202-3.
+
+## UI-W186b result (2026-12-03): count agrees with the filter; return resets, kept
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Slots chip with "dice" typed: 0 visible tiles, the count reads "0 games match “dice”" (the no-match line shows). The count is the visible tiles, with the filter applied. Clean.
+- 2. Return from a game (probe: open #/dice, go back): the lobby reopens with the search empty, the filter on All and 280 tiles. Decision: keep. The lobby is rebuilt on each visit, and saving the search and filter across routes would add lobby state for a small gain. Recorded; no change.
+
+## Section UI-W187b: next queue (2026-12-03)
+1. Vision: the lobby's count line announces changes politely; check the live region reads once per keystroke without flooding (probe: the line's aria-live is "polite", and the text changes only when the count changes). Check: the probe counts text changes over five keystrokes.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W187b-1.
