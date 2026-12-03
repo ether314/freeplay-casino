@@ -7303,7 +7303,7 @@ Queue, one-hundred-eighty-second (2026-12-03)
 2. Star burst's 384 master (`star-burst.webp`, lossy, 39.95 dB at 293 px against its PNG intermediate): if a star win draws at 293 px or above, the master is the one lossy star file left. Decide with the same rule as the halos: a lossless 384 from the rebuilt intermediate (`gemrush-burst.sh`'s recipe in scratch) and its bytes, measured against its truth. Check: the dB against the truth at 293 px and the bytes; if under 40 dB, the lossless master replaces it and the script writes it lossless (one line in `tools/assets/gemrush-burst.sh`, a rebuild note in the cross-lane log if the chooser needs nothing).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
-Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 182 item 1, running now (results follow in the next ship).
+
 
 Queue, one-hundred-eighty-second, results (2026-12-03)
 1. Win sweep at 2560 by 1440, 2x: DONE, RESULT every copy at or above 39 dB; 3 copies, all masters (star burst, amethyst, crown at 293 px, 99 dB by construction).
@@ -7314,3 +7314,8 @@ Queue, one-hundred-eighty-third (2026-12-03)
 1. The star burst's lossy 288 (`star-burst-288.webp`, the file the chooser serves from 96 to 288 px): it was the lossy file before the lossless re-encode in queue 150 (committed 7ff0ebb2); confirm it is still the lossless copy: `python3 -I -c` reading its VP8L chunk (bytes 12 to 16 of its header are "VP8X", and the codec chunk at byte 30 reads "VP8L" for a lossless file without an alpha chunk, or "ALPH" then "VP8L" for alpha). Check: the codec at byte 30 is recorded here; if it is not VP8L, re-encode from the rebuilt truth (as queue 150) and measure at 234 px.
 2. Win sweep at 1920 by 1080, 2x, until a star win draws (its 384 master at 293 px, now lossless): `SIZES=1920x1080@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the star burst line (if drawn) at 99 dB by construction (master), and the RESULT line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eighty-second, results (2026-12-03)
+1. DONE, PASS: `SIZES=2560x1440@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs` (exit 0): 11 copies drawn, all masters at 293, 297, 298 and 322 px: the seven halo masters, the star burst master, and crown-halo at 297, 298 and 322 px. RESULT every copy at or above 39 dB (`q182-winsweep-2560x1440x2.txt`, scratchpad). The sweep prints "master (99 dB by construction)" for every master it draws, and that label is wrong for `star-burst.webp`, which is lossy (39.95 dB at 293 px, item 2 below). Its line here is not a measurement.
+2. Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 182 item 2 (the star burst master), starting now.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
