@@ -21351,3 +21351,10 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 ## Section UI-V9do: the lobby at 320 px, screenshot (2026-12-03)
 - V9do-1: the lobby at 320x700 is clean: the topbar, "Your numbers", the hero (the coin sits faded at the corner, as designed), the claim card, the jump button and the start of the progress card. No overlap, no clipping. Pass, no change.
 - Phone review now covers 320 (lobby) and 390 (lobby and every game family). The 320 review of the games is not done yet: the roulette wheel at 320x700 is the recorded limit (UI-V9dn).
+
+## Section UI-V9dp: the game screens at 320 px, screenshots (2026-12-03)
+- Screenshot at 320x700 and sideways scroll 0 on dice, blackjack, baccarat, plinko, mines, hilo, crash and slots.
+- Looked at (by eye): slots, blackjack, crash, plinko, baccarat, mines. All clean: no clipping, no overlap. Crash shows the five auto cash-out choices in one row (UI-V9dm-1). Baccarat's Banker odds wrap to two lines (recorded decision, UI-V9dl-1).
+- Not looked at by eye at 320 (sideways scroll 0 measured only): dice, hilo. Recorded as such; the next review pass covers them.
+- Roulette: the wheel limit at 320x700 is recorded in UI-V9dn.
+- Next: UI-V9dq, the dice and hilo screenshots at 320 px.
