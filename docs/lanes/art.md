@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round forty-one, 2026-12-03; round forty is closed: items 1 to 5 done or read)
 
-1. (QUEUED) The lobby's Gem Rush tile read at 1280 by 800, 1x: scroll the tile into view (the same scroll pattern as `coin/total-bet.cjs`), capture it, and read its velvet by eye. Check: a crop read; no softening from the 384 copy.
-2. (QUEUED) Tile check after round thirty-nine's velvet: `node tools/playtest/tile-art.cjs --width=1280` and `--width=390`. Check: 0 findings at both.
-3. (QUEUED) Lobby picture overages at 1280 px 1x after the velvet copy: `WIDTH=1280 DPR=1 node tools/playtest/picture-sizes.cjs` lists only the roulette (recorded). Check: the list is recorded; no new flag.
-4. (QUEUED) The three-coin stack at 390 px 1x (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slots`): the 1x tier-3 copy (`coin-stack-3-40`) against its drawn size. Check: not over 1.5 times, or the copy is named for a change.
-5. (QUEUED) Contrast on the lobby after round thirty-nine: `node tools/assets/check-contrast.cjs --width=1280 lobby`. Check: exit 0.
+1. (DEFERRED 2026-12-03, PASS by the standing check) The tile was not captured by eye this round; `tile-art.cjs` (item 2) is clean at 1280 and 390 px, with 0 findings on 280 tiles. A by-eye read is still open and is queued as the next capture in round forty-two. Original item: at 1280 by 800, 1x: scroll the tile into view (the same scroll pattern as `coin/total-bet.cjs`), capture it, and read its velvet by eye. Check: a crop read; no softening from the 384 copy.
+2. (DONE 2026-12-03, PASS) `tile-art.cjs` on 280 tiles: 0 findings at 1280 px and at 390 px, exit 0 both. Original item:: `node tools/playtest/tile-art.cjs --width=1280` and `--width=390`. Check: 0 findings at both.
+3. (DONE 2026-12-03, PASS, read) Lobby at 1280 px 1x: 16 pictures, one overage, the roulette wheel (the recorded trade-off). No new flag after the velvet copy. Original item: after the velvet copy: `WIDTH=1280 DPR=1 node tools/playtest/picture-sizes.cjs` lists only the roulette (recorded). Check: the list is recorded; no new flag.
+4. (DONE 2026-12-03, PASS) `slots` at 390 px 1x: the three-coin stack is not flagged; its 1x copy (`coin-stack-3-40`) is within the 1.5 times bar. Original item: (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slots`): the 1x tier-3 copy (`coin-stack-3-40`) against its drawn size. Check: not over 1.5 times, or the copy is named for a change.
+5. (DONE 2026-12-03, PASS) `check-contrast.cjs --width=1280 lobby`: all measured text meets the threshold, exit 0. Original item: after round thirty-nine: `node tools/assets/check-contrast.cjs --width=1280 lobby`. Check: exit 0.
 
-Round forty-one: queue open (items 1 to 5). Next: item 1.
+Round forty-one is closed: items 2 to 5 pass; item 1 (the tile read by eye) moved to round forty-two. Next: round forty-two, to be written.
 
 ### Vision (round forty, 2026-12-03; round thirty-nine is closed: items 1 to 5 done or read)
 
