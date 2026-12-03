@@ -13792,3 +13792,4 @@ The UI-W108 list passes with no change. Five new Vision items, each with its che
   5. Phone fold on the arcade and progress: `node tools/ui/fold-check.cjs`, no new main action below the fold on those routes beyond the recorded limits.
 Next: UI-W109-1 (the arcade HUD at 320 and 390 px).
 - UI-W109 item 1 DONE: `arcade-hud --widths 320,390`: no overflow or null text on 9 arcade routes (exit 0). Next: UI-W109-2 (`return-text --lobby`).
+- UI-W109 item 2 DONE: `return-text --lobby`: 254 tiles state a return, 239 compared with the header, 5 with the note, 0 mismatches (exit 0). Next: UI-W109-3 (`sr-names`).
