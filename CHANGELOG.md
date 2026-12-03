@@ -1,3 +1,7 @@
+## UI lane: a screen reader reads the game name, not "ENTER"
+
+Each game tile reads its name and description; the "ENTER" cue is hidden from screen readers.
+
 ## UI lane: the search result count names the category
 
 With a category chip on, the count reads "3 games match “gem” in Slots", and the search field reads that count when focus enters it.

@@ -1018,6 +1018,17 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
 }
+/* Keno (block 995 item 5): the 80-number board is about 810 px tall at 390 px, so Play sat 1409 to 1469 px down. On phones up to 560 px only the bet
+   line (½, 2× and Play) sticks to the bottom edge; the pays row and the chips scroll with the board. The panel's box is dropped (display: contents) so
+   the bet line can stick inside the game, and the spacing it gave is restated as margins. Sticking the whole panel covered about 38% of the screen at the
+   top of the page (321 px), so it was rejected. */
+@media (max-width: 560px) {
+  .game.keno .bj-panel { display: contents; }
+  .game.keno .bj-panel > .kn-pays { margin-top: 8px; }
+  .game.keno .bj-panel > .chips { margin-top: 14px; }
+  .game.keno .bj-panel > .bet-line { position: sticky; bottom: 0; z-index: 6; margin-top: 14px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); flex-wrap: nowrap; gap: 8px; }
+  .game.keno .bj-panel > .bet-line > .btn.big { padding: 12px 10px; font-size: 18px; }
+}
 
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
