@@ -21176,3 +21176,8 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9de-4: `title-check.cjs` exit 0 (280 routes, 0 mismatches). Pass.
 - Decision: portrait keeps the progress card above the games (the UI-W208-5 design: a short phone sees the games after the hero and the progress cards). No change to portrait.
 - Next: UI-V9df. The lane's next Vision items come from the lobby rows still below the fold in landscape (the hero text height, a design choice for the lane to record) and from the games' own screens.
+
+## Section UI-V9df: the hero height in landscape (2026-12-03)
+- UI-V9df-1 (tried, reverted): a smaller headline and tagline in short landscape left the hero at 276 px and the games at 677 px. The claim card in the right column sets the hero height, not the text. Reverted. No change.
+- Finding: the claim card (title, copy, COLLECT, Add, and the featured game) is the height driver at 844x390. Shrinking it is a content decision (which of those to move), not a padding fix. Recorded for a person to judge with the compact-hero item in REVIEW.md.
+- Next: the lane's queue has no unblocked code item for landscape. The next Vision items are the games' own screens at 844x390 (the BELOW rows, 525), which the rules keep as recorded limits.
