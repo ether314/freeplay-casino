@@ -1,3 +1,7 @@
+## UI lane: a keyboard-focused game tile lifts like a hovered one
+
+Tabbing to a game tile now lifts it the same way a mouse hover does, so keyboard players see the same focus as mouse players. The white focus ring is unchanged.
+
 ## UI lane: the Lucky Wheel's last pays row shows above its bet panel on phones
 
 On phones the Wheel's bet panel sticks to the bottom edge, and at the top of the page it covered the table's last row (the 12x segment). The wheel is now at most 252 px wide on phones up to 560 px, so the whole table sits above the panel at 320 and 390 px. The wheel stays round.
