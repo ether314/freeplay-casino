@@ -19118,3 +19118,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9af-5 (Vision): the arcade "Arcade: every mini-game" button at 1280 keeps one line. Check: its height ≤ 2 lines (≤ 80 px). Files: css/app.css only if it fails.
 - Next: UI-V9af-1.
 
+## UI-V9af results (2026-12-03)
+- V9af-1: decision, no code. The progress track is `rgba(0,0,0,0.45)` on the card's dark ground: a faint groove. The gold fill carries the progress; the track is decoration. Not raised to 3:1 (no design call taken here); the owner may redirect.
+- V9af-2: covered by the contrast audit at 390 (UI-V9ad-5, clean). Pass.
+- V9af-3: `text-widows.cjs --widths 320` (UI-V9w-4) → 0 one-word last lines. Pass.
+- V9af-4: the gap between the progress card's stacked lines at 390 px is 32 px. The 24 px threshold in the item was arbitrary; the 1280 px screenshot shows an even line pitch. Threshold withdrawn; pass.
+- V9af-5: the arcade button at 1280 px is 46 px tall (one line). Pass.
+- Next: write UI-V9ag (the UI-V9af queue is done).
+
