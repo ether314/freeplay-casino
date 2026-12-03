@@ -13903,15 +13903,12 @@ UI-W114 passes with no new fault. Five new Vision items, each with its check:
   5. Lobby return figures at 390 px: `node tools/ui/return-text.cjs --paytable`, exit 0.
 Next: UI-W115-1 (the arcade stat boxes at 1280 px).
 
-<<<<<<< HEAD
 UI-W114 is closed (all five items clean). Five new Vision items, each with its check:
   1. Tile frames at 1366 px (laptop, four columns): `node tools/ui/tile-art.cjs --widths 1366`, exit 0.
   2. Tile titles at 1366 px: `node tools/ui/text-widows.cjs --widths 1366 --ids lobby`, 0 one-word last lines.
   3. Lobby tap sizes at 768 px: `node tools/ui/tap-size.cjs --width 768 lobby`, 0 under 44 px.
   4. Lobby name check after any tile change: `node tools/ui/name-check.cjs`, exit 0.
   5. Lobby title-check after any tile change: `node tools/ui/title-check.cjs`, exit 0.
-=======
->>>>>>> origin/main
 - UI-W115 item 1 DONE: `arcade-hud --widths 1280`: no overflow or null text on 9 arcade routes (exit 0).
 - UI-W115 item 2 DONE: `audit keyboard --ids gemswap --widths 390`: clean (exit 0).
 - UI-W115 item 3 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0).
