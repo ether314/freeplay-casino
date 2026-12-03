@@ -1023,3 +1023,6 @@ body .bac-zone-odds { text-wrap: balance; }
   .game .chips { gap: 6px; }
   .game .bet-line > .btn-primary { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* UI-W49: the Lobby back link on the mini-game and progress screens is 36 px tall at 561 to 768 px (tablet), under the 44 px target; the phone rule above stops at 560 px */
+@media (min-width: 561px) and (max-width: 768px) { body .mg-back { min-height: 44px; display: inline-flex; align-items: center; } }
