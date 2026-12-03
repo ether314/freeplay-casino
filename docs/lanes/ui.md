@@ -20838,3 +20838,13 @@ The tap-size check cannot see pseudo-elements, so the 32 px search clear button 
 5. UI-V9cw-5: `keyboard` audit exit 0 after the section. Check: exit 0.
 - Next: UI-V9cw-1.
 >>>>>>> origin/main
+
+## UI-W300-2 results (2026-12-03)
+- Lobby tile captions (`.tile-blurb`, "N% return" lines and the rest of each caption) at 390 px, pixel-sampled as in result-contrast: 280 captions, all at least 4.5:1; lowest 12.12:1 (on the card background rgb(27,14,19)). Pass.
+- Next: UI-W300-3 (the queue below; W300-1's missing outcomes are the open item).
+
+## Section UI-W301: next queue (each with its check)
+
+1. Vision: the five games with one outcome reached in W300-1 (wheel, keno, mines, horses, bingo): run `result-contrast.cjs --ids <game> --tries 25` one at a time, recording each reached outcome's ratio. Check: each reached outcome at least 4.5:1, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W301-1.
