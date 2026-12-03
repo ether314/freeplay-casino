@@ -932,7 +932,9 @@ body .bac-zone-odds { text-wrap: balance; }
 .snd-panel input[type="range"] { height: 44px; margin: 0; cursor: pointer; }
 
 @media (max-width: 768px) {
-  .pg-page td a, .pg-page p a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
+  .pg-page td a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
+  /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
+  .pg-page p a { padding: 15px 0; margin: -15px 0; }
   .pg-page .arcade-sort { min-width: 44px; }
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
 

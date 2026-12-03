@@ -1,3 +1,7 @@
+## UI lane: the arcade page's summary links stay inside the gutter on a phone
+
+The achievement and level links on the Arcade page reached 4 px into the side gutter, from the enlarged tap area. The tap area now grows up and down only, so the links stay in the gutter and keep their height.
+
 ## UI lane: the recently played strip fits its column on a small phone
 
 At 480 px and narrower, a long game name in "Jump back in" can no longer push its chip past the column.
