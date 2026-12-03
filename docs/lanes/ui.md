@@ -19264,3 +19264,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W279-1 Contrast audit at 1280 px, 282 screens: clean. Pass; no code change.
 - Next: the queue is empty. Vision items for the next section, each with its check: (1) the keyboard audit (`audit --ids <all> keyboard`, the Tab walk through every screen at 1280), (2) the press sweep at 1280 px, (3) a phone-landscape check (`landscape-check.cjs`) on the chance games.
+
+## UI-V9al results (2026-12-03): all pass, no code
+- V9al-1: typing "gem" slowly and quickly → the count line changes once per letter ("77 games match “g”", "20 … “ge”", "12 … “gem”"); no repeats. Pass.
+- V9al-2: each filter chip count equals its tile count (All 280, Slots 20, Table games 115, Player-favored 127, Free play 18). Pass.
+- V9al-3: Escape on an empty query moves focus off the field (to the body). Pass.
+- V9al-4: "Clear search" button is 46 px tall at 390. Pass.
+- V9al-5: "/" with "Your numbers" open leaves focus on the dialog's button, not the search field. Pass.
+- Next: UI-V9am (the UI-V9al queue is done).
+
+## Section UI-V9am: next queue (2026-12-03)
+1. UI-V9am-1 (Vision): the search field's clear (×) control, when the browser draws one, is a 44 px tap target at 390. Check: measure `input.game-search::-webkit-search-cancel-button` is not used; instead confirm the field's height is ≥ 44 px at 390. Files: css/app.css only if it fails.
+2. UI-V9am-2 (Vision): the count line and the no-match line are not both visible at once. Check: type "zzzqqq" and confirm `.search-count` is hidden or empty. Files: js/lobby.js only if it fails.
+3. UI-V9am-3 (Vision): ArrowDown from the search field with no matches does nothing (no focus trap). Check: focus stays on the field. Files: js/lobby.js only if it fails.
+4. UI-V9am-4 (Vision): the "Player-favored" chip, when chosen, keeps the jump strip's caption consistent ("Player-favored" in both). Check: the jump caption text. Files: none unless it fails.
+5. UI-V9am-5 (Vision): the lobby still passes `node tools/ui/name-check.cjs` after the search changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9am-1.
