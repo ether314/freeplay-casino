@@ -19702,3 +19702,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W287-1 Result line against the buttons after one round at 320 px: Dice (2 result lines, 0 overlaps), Blackjack (1, 0), Roulette (2, 0; "17 black. No win this time."). No sideways scroll. Pass.
 - W287-2 Keno Play at 390 px: the single visible Play sits at 832 px, inside the first 844 px screen (no scroll needed). A rerun of `fold-check` reports 0 folds across 269 buttons. The earlier two Keno folds (UI-W282-1, Play at 1469 px) did not reproduce: that run measured six pages at once, which the tool's own comment says can draw a button late. The decision recorded at UI-W282-1 is withdrawn; there is no Keno fold.
 - Next: a new section from the Vision list, to be written when this ships.
+
+## UI-W288 results
+
+- W288-1 Roulette history chips at 320 px: 30 by 30 px each (display only, not tap targets, so the 44 px rule does not apply; above the 24 px legibility floor I set for this check). Pass; no code change.
+
+## Section UI-W288: next queue (each with its check)
+
+1. Vision: the Wheel result line after a spin at 320 px does not overlap the Spin button. Check: the overlap measurement used for UI-W287-1 on `#/wheel` after one spin.
+2. Vision: the Sic Bo result line after a roll at 320 px does not overlap a bet control. Check: the same overlap measurement on `#/sicbo` after one roll.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W288-1.
