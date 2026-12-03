@@ -14861,3 +14861,53 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
 5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
 - Next: UI-W152-1 (lobby search "slot" at 768 px).
+
+## UI-W157 result (2026-12-03)
+
+- Progress at 390 px, Chip history: audit clean; filter buttons, empty-state line and Settings fit. No stray "null".
+- Found: at 320 and 390 px each Settings checkbox sat on its own line, 28 px above its label (measured, `w158-measure.cjs` in the scratchpad). At 1280 px they were already on one line.
+- Fix (UI-W158-1): `css/app.css`, `body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }`. After: every checkbox shares its label's line at 320, 390 and 1280 px; audit clean at 390 and 1280 px; viewport read clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W158: next queue, by looking
+
+1. Lobby at 320 px: viewport read of the hero and first tiles. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+2. Mines at 1024 px: viewport read. Check: `audit --ids mines --widths 1024` exit 0 plus the viewport read.
+3. Dice at 768 px: viewport read. Check: `audit --ids dice --widths 768` exit 0 plus the viewport read.
+4. Settings checkboxes at 320 px: measure the checkbox and label line for all Settings rows, including Reset progress. Check: `w158-measure.cjs` shows sameLine true at 320 and 390 px.
+5. Achievements at 320 px: viewport read of the badge list. Check: `audit --ids achievements --widths 320` exit 0 plus the viewport read (record a route gap if the id is not in `audit.cjs list`).
+
+- Next: UI-W158-1 is shipped; next is UI-W158-2 (Lobby at 320 px).
+
+## Section UI-W152 result (2026-12-03): five audits clean, five screenshots read
+- UI-W152-1 lobby search "slot" at 768 px: audit exit 0; two results in a row, ENTER aligned; the gap above each blurb is the recorded two-line reserve for 481 to 849 px. No change.
+- UI-W152-2 Progress at 768 px: audit exit 0; the four cards in two columns, no overflow. Observation (no change): "Today's pick: Whack-a-Gem" breaks at its hyphen ("Whack-a-" / "Gem."). Cosmetic, not a one-word last line, so the widow tool does not count it.
+- UI-W152-3 Keno at 768 px: audit exit 0; board, pay pills (two rows, two pills on the last) and Play fit.
+- UI-W152-4 Hi-Lo at 390 px: audit exit 0. Decided (no change): Deal sits in the Lower / Deal / Higher call row above the bet panel. That row is the game's own layout after a deal too, so the order is intentional.
+- UI-W152-5 Crash at 1024 px: audit exit 0; multiplier, auto cash-out, chips and Bet fit.
+## Section UI-W153: next queue, by looking (2026-12-03)
+1. Crash at 390 px: `audit --ids crash --widths 390` exit 0 plus a screenshot read.
+2. Keno at 320 px: `audit --ids keno --widths 320` exit 0 plus a screenshot read (the pay pills wrap; the lone-pill rule must hold).
+3. Lobby at 600 px: `audit --ids lobby --widths 600` exit 0 plus a screenshot read (the 481 to 849 px tile band).
+4. Progress at 1280 px, the arcade bests table: `audit --ids progress --widths 1280` exit 0 plus `text-widows --widths 1280 --ids progress` exit 0.
+5. The "Today's pick" hyphen break at 390 px on Progress: measure whether "Whack-a-Gem" breaks inside the name; if it does, set `white-space: nowrap` on that name span in `css/app.css` (text only the Progress card renders) and re-run item 1 of UI-W152's check.
+- Next: UI-W153-1 (Crash at 390 px).
+
+## UI-W158 result (2026-12-03): all clean
+
+- Lobby at 320 px: audit clean; hero, daily tokens card and progress card fit.
+- Mines at 1024 px: audit clean; multiplier and profit, grid, mine-count buttons, chips and Start fit.
+- Dice at 768 px: audit clean; roll display, odds slider, Roll under/over and the three stat boxes fit. The chip row and the bet row sit at the fold at this height.
+- Settings checkboxes at 320 px: UI-W158-1 measured (see the UI-W157 result); label and checkbox share a line.
+- Achievements route: no id in `audit.cjs list` (no achievements or arcade hub id). Route gap recorded; reads go through the Progress route's Achievements button from now on.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W159: next queue, by looking
+
+1. Achievements list at 320 px, opened from the Progress route's Achievements button: viewport read. Check: `audit --ids progress --widths 320` exit 0 plus the viewport read of the opened list.
+2. Settings checkbox rows at 320 px: run `w158-measure.cjs` at 320 and confirm sameLine on every row. Check: script output shows sameLine true at 320 px.
+3. Blackjack at 320 px: viewport read of the table and bet row. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read.
+4. Keno at 320 px: viewport read of the board. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read.
+5. Lobby at 1280 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W159-1 (Achievements list at 320 px).

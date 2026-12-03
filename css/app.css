@@ -1061,3 +1061,6 @@ body .bac-zone-odds { text-wrap: balance; }
 /* UI-W122: the arcade table's "Last five" column holds five scores. At a phone width a score of seven digits could not
    wrap, so the table (334 px in a 256 px wrapper at 320 px) needed a sideways swipe. Long scores may now break inside the cell. */
 @media (max-width: 560px) { body .pg-table td:last-child { overflow-wrap: anywhere; } }
+/* UI-W158-1: at a phone width the settings label (long text) wrapped below its checkbox, 28 px lower than the box. The label takes the
+   row's free width, so it sits beside the checkbox at 320 and 390 px. css/minigames.css loads later, so this rule is made more specific. */
+body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }
