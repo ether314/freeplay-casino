@@ -6813,3 +6813,13 @@ Written when the one-hundred-forty-first queue closed. Nothing is parked.
 1. The phone tile row, first screen at 390 by 844, 2x with `SCROLL_PX=400` (done earlier: 5 images, all passing). Re-run with `SCROLL_PX=200` to see whether the dice or the tiles show earlier. Check: the RESULT line and the count at that scroll.
 2. Gems' Paytable at 390 by 844, 1x (the phone's 36 px icons, the 64 copies): `SIZES=390x844@1 IDS=slots node tools/playtest/paytable-sweep.cjs` (done earlier this round at 390 by 844, 1x: 8 icons, 48.3 to 48.9 dB). Re-run to confirm the values. Check: the RESULT line and each value to 0.1 dB.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-second, results (2026-12-03)
+1. Phone lobby, 390 by 844, 2x, `SCROLL_PX=200`: DONE. 2 icons (1 raster at 308 px, tile-gem-rush-384, 39.8 dB; 1 vector skipped). The 400 px scroll result stands.
+2. Gems Paytable, 390 by 844, 1x: DONE. 8 raster icons at 36 px, all at or above 39 dB: lowest diamond-64 at 47.5 dB, highest bars-64 at 51.1 dB (the earlier note's 48.3 to 48.9 was a subset).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-third (2026-12-03)
+1. Paytable at 768 by 1024, 1x: `SIZES=768x1024@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line, each value to 0.1 dB, and the px group listed against the watch table.
+2. Lobby at 320 by 568, 2x, after a 400 px scroll: `SIZES=320x568@2 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB is recorded in the watch table, not silently passed.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
