@@ -24,7 +24,7 @@ BAR = 39.0
 # Accepted limits: copies under the bar that the art lane has decided to keep, each with its reason
 # (the lane's notes in docs/lanes/art.md hold the measurement). A limit is printed, not failed.
 ACCEPTED = {
-    'tile-gem-rush-160.webp': 'KU (2026-11-30): the Gem Rush tile is a lossy encode, accepted by the art lane; drawn at 154 px it reads about 32 dB (the 384 copy reads 43.3 dB at the same size)',
+    # (the Gem Rush 1x tile's accepted limit, 'tile-gem-rush-160.webp', is retired: the lobby takes the lossless 192 copy since queue 187)
 }
 
 

@@ -21398,3 +21398,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 1. Vision: measure the green "₿10" chip in its hover state at 1280 px: hover it with Playwright before sampling (`locator.hover()`), then sample. Check: at least 4.5:1, recorded here.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W318-1.
+
+## Section UI-V9dq: dice and High-Low at 320 px (2026-12-03)
+- V9dq-0: dice at 320x700 by eye: clean.
+- UI-V9dq-1: High-Low at 320x700: the two card slots (124 px + 18 px gap = 266 px) wrapped one above the other, so the Deal button started at 697 px, below the 700 px fold. Fixed with a 340 px rule (`css/app.css`): slots 112 px, cards 104 px, gap 10 px, and the felt's padding and gap tightened. Deal now sits at 469 to 529 px at 320x700; at 390x844 it is unchanged (503 to 563 px). Sideways scroll 0. `audit --ids hilo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
+- Lesson recorded: `css/hilo.css` loads after `css/app.css`, so a rule with equal specificity in app.css loses to it. The fix uses `body .hilo .hl-felt` for that reason.
+- Section UI-V9dq done. The 320 review of every game screen is now complete (roulette's wheel is the recorded limit in UI-V9dn).

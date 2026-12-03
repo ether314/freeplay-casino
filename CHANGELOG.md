@@ -1,3 +1,7 @@
+## UI lane: High-Low's Deal button is above the fold at 320 px
+
+At 320 px the two cards sit side by side again, slightly smaller, so the Deal button is visible on a short phone without scrolling.
+
 ## UI lane: the crash cash-out choices fit one row at 320 px too
 
 At 320 px the five auto cash-out choices use slightly narrower buttons, so they sit in one row.
