@@ -12288,3 +12288,22 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W23-1.
 - 2026-12-03: queue closed for this pass. Every open 390 by 844 fold is parked under Blocked with its evidence and unblock step; the 320 by 568 count (259 of 263) is recorded. The next pass starts from the Vision list, not from these parked items.
+
+### UI-W23 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby --widths 1280`: clean (exit 0).
+- 2. PASS: `headings.cjs` alone: clean, 281 routes at 390 px (exit 0).
+- 3, 4, 5. NOT RUN in this pass; carried to UI-W24.
+- Section UI-W23 closed for items 1 and 2.
+
+## Section UI-W24: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `fold-check.cjs --ids arcade,progress --width 390 --height 844` (the `--ids` filter on the two page routes, as UI-W23-3). Check: the two routes named, no route added.
+2. Vision: `small-text.cjs --below 11 --ids arcade,progress` (UI-W23-3). Check: 2 routes reported.
+3. Vision: `tap-size.cjs` header usage line (UI-W23-4). Check: the header matches its usage.
+4. Vision: `name-check.cjs --ids` (UI-W23-5): add the option the same way if it is missing, default unchanged. Check: a one-route run exits 0.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 390` standing guard. Check: clean.
+
+Next: UI-W24-1.
