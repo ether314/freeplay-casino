@@ -1929,11 +1929,11 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - RI4 (DONE 2026-12-03, PASS by eye; a size note): the felt's arc text at 390 by 844 and 3x, from the PL4 shot (`ri4-felt-arc.png`, scratchpad): "BLACKJACK PAYS 3 TO 2" and "DEALER STANDS ON ALL 17s" read. The smaller line is soft at this size, as felt print is by design. No change.
 - RJ4 (DONE 2026-12-03, PASS by eye): the Crash curve mid-climb at 1280 by 800 and 2x, at 2.38× (`rj4-curve-zoom.png`, scratchpad): the cyan line has a clean edge, the figure reads over it, and the starfield is crisp. The line is cyan while climbing and red once it crashes (PT4). No change.
 - RK4 (DONE 2026-12-03, PASS by eye): the Crash curve in its crashed state at 390 by 844 and 3x, at 1.90× (`rk4-crashed-zoom.png`, scratchpad): the red line has a clean edge, and the figure reads in red over the starfield. No change.
-- RL4 (Vision, queue): the Chuck-a-Luck dice at rest at 1280 by 800 and 2x, by eye for the pips at the desktop size. Check: the pips read; no change unless soft.
-- RM4 (Vision, queue): the Lucky Wheel at rest at 1280 by 800 and 2x, by eye for its gold rim and labels at the desktop size (WHEEL rest was read at 390 in RR/PR4). Check: the labels read at 1280; no change unless soft.
-- RN4 (Vision, queue): the Marbles picker's coloured marble buttons at 1280 by 800 and 2x, by eye. Check: the five marbles read as round and their numbers read; no change unless soft.
+- RL4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck dice at rest at 1280 by 800 and 2x (`rl4-dice-zoom.png`, scratchpad): the three cubes have crisp gold edges, and the purple pips read. No change.
+- RM4 (DONE 2026-12-03, PASS by eye; the crop cut the wheel's top): the Lucky Wheel at rest at 1280 by 800 and 2x (`rm4-wheel-zoom.png`, scratchpad): the gold rim, the lights and the 1.25×, 0× and 12× labels read crisply. The top segments were above the crop and are not in this read. No change.
+- RN4 (DONE 2026-12-03, PASS by eye; the crop cut the picker's right side): the Marbles picker at 1280 by 800 and 2x (`rn4-picker-zoom.png`, scratchpad): the marbles 1 to 4 read round in red, gold, green and cyan, with their numbers, and 5 is at the crop's edge. No change.
 - RO4 (Vision, queue): the Penalty keeper at 1280 by 800 and 2x, by eye for the keeper's outline and the net. Check: the keeper and the net read sharp at the desktop size; no change unless soft.
-Started now: RL4, measured first (the Chuck-a-Luck dice at rest at 1280 by 800 and 2x, by eye for the pips).
+Started now: RO4, measured first (the Penalty keeper at 1280 by 800 and 2x, `#/penalty`, by eye for the outline and the net).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -4719,7 +4719,12 @@ Queue, ninety-fifth (2026-12-03), open
 After ninety-fifth items 1 and 2: the lobby's sprites read 0.97 to 1.01 at 320 (1x and 2x), 1.10 to 1.35 at 390 (1x) and 1.10 to 1.35 at 1280 (1x). The gold 7 at 320 1x is 1.01 with the 96 px candidate (lobby.js, `s96`). Coins are flat art and have no sprite ratio.
 
 Queue, ninety-sixth (2026-12-03), open
-1. The lobby's Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
-2. The hero's flat gems (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
-3. The Gem Rush 3D Paytable's Boost variant (`#/gemhd`, Boost): the icons' ratio by name at 390 by 844, 1x. Same as ninety-fifth item 3, for the 3D game. Record only.
+1. DONE as a record 2026-12-03 (the lobby's six sprite tiles at 390 by 844: 1x 1.10 to 1.35, 2x 1.11 to 1.35; the Vault and Slots tiles are among them, all in the rule; no change). The Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
+2. RECORDED 2026-12-03, not measurable here: the 3D hero runs in this browser (a canvas is present) and the flat hero gems are not in the DOM (count 0 at 390 by 844). They are the fallback for a device without WebGL; the next queue item checks that path (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
+3. RECORDED 2026-12-03, does not apply: the 3D HD game (`#/gemhd`) has no Boost variant (no `boost` in js/games/gem-hd.js or gem3d.js). The Boost Paytable is the 2D Slots route, the parked block.
+
+Queue, ninety-seventh (2026-12-03), open
+1. The flat hero gems (`heroGems`, 130 px sizes) on the path without WebGL: launch the lobby with WebGL off (`--disable-webgl --disable-3d-apis`) at 390 by 844, 1x, and read each flat gem's file and drawn width by name. Check: each 0.9 to 1.5. If the gems are still not in the DOM, record that and the flag that hides them.
+2. The lobby's sprite tiles at 1280 by 800, 2x, by name (the ninety-sixth item 1 covered 390). Check: every sprite 0.9 to 1.5. Record only.
+3. The 2D Gem Rush Boost Paytable's icons at 390 by 844, 1x (`#/slots`, Boost). The ninetieth block; record the file and ratio per icon, one line each.
 
