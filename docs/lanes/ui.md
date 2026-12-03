@@ -18563,3 +18563,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9i-5: the Clear button has no aria-label; its accessible name is its visible text "Clear search". Pass, no code.
 - Next: write UI-V9j (the queue is empty after this).
 
+## Section UI-V9j: next queue (2026-12-03, from the Vision list)
+1. UI-V9j-1 (Vision): a long match count line at 320 px does not overflow (the V9i-2 gap: a matching query, not a zero-match one). Check: type "dice" at 320, the `.search-count` scrollWidth is within its clientWidth. Files: css/app.css only if it fails.
+2. UI-V9j-2 (Vision): a highlighted title (`.q-mark`) at 320 px does not break a tile title across a line in the middle of a word. Check: at 320, "Dice" marked in "Dice Climb" keeps the word whole on its line. Files: css/app.css only if it fails.
+3. UI-V9j-3 (Vision): the no-match "Clear search" leaves the category chip where it is (decision recorded). Check: Slots + "zzzz" → Clear search → the Slots chip is still `.on`. Files: none unless it fails.
+4. UI-V9j-4 (Vision): the "/" shortcut is ignored while a dialog is open (the modal guard). Check: open a Paytable or "Your numbers" dialog on a game, press "/", the search field is not focused. Files: js/lobby.js only if it fails.
+5. UI-V9j-5 (Vision): the lobby search's `aria-controls` target exists at every width (the id is on the grid even with zero tiles). Check: zero matches → `#game-tiles` exists. Files: none unless it fails.
+- Next: UI-V9j-1.
+
