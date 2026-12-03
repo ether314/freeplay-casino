@@ -20062,3 +20062,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W295-1.
+
+## UI-V9bs results (2026-12-03): all pass, no code
+- V9bs-1: the arcade table's links are 45 px tall at 390 (first six). Pass.
+- V9bs-2: the sort button is 44 × 49 px at 390. Pass.
+- V9bs-3: the "Try next" link is 50 px tall at 390. Pass.
+- V9bs-4: the progress page's "← Lobby" link starts at 16 px (the gutter edge). Pass.
+- V9bs-5: `audit --ids arcade,progress --widths 320,390` exit 0. Pass.
+- Next: UI-V9bt (the UI-V9bs queue is done).
+
+## Section UI-V9bt: next queue (2026-12-03)
+1. UI-V9bt-1 (Vision): the lobby's tiles are at least 44 px tall at 320 (the grid's tap rule). Check: a tile's height at 320. Files: css/app.css only if it fails.
+2. UI-V9bt-2 (Vision): the lobby's filter chips do not overlap at 320 (each chip's box is clear of the next). Check: no pair of `button.filter` boxes intersects at 320. Files: css/app.css only if it fails.
+3. UI-V9bt-3 (Vision): the header's "Your numbers" button and the sound button do not overlap at 320. Check: boxes do not intersect. Files: css/app.css only if it fails.
+4. UI-V9bt-4 (Vision): the search field and the "Clear search" button do not overlap at 320 on a no-match. Check: boxes do not intersect. Files: css/app.css only if it fails.
+5. UI-V9bt-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bt-1.
