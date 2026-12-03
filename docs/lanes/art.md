@@ -24,6 +24,8 @@ The art files come in copies so that a picture is never drawn much larger than i
 - **Lobby hero (3D)**: `assets/3d/coin-gold.glb` and the two gems, quantized (`tools/assets/quantize-glb.py`); the hero renders its own pixel ratio (`js/three-kit.js`).
 - **Gem Rush 3D reel textures**: sized to the reel in `js/games/gem3d.js` (192, 288 or 384 px).
 
+Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), the non-halo sins' 288 rung at 1366 by 768, 2x. Two `sinwin2.cjs` runs (6 and 2 spins, 7 wins) drew halo wins only (topaz, crown, emerald); no crown, diamond or seven win appeared. Would unblock: a probe that keeps spinning until a non-halo sin wins, or a forced win in a scratch page.
+
 Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
 
 
@@ -6051,3 +6053,25 @@ Written when the eighty-second queue closed. The 2x star burst stays in the Bloc
 1. The sins' 288 rung at 1366 by 768, 2x: the sins' 288 rung was not drawn at 1366 2x last window (the master was). Run `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots` and log the `currentSrc`, `sizes` and `srcset` of each win. Check: name the file drawn and the rule it follows (the smallest candidate at or above the drawn width), and write the rule here. If the rule gives 288 and the browser drew 384, record the reason (the width at which `sizes` makes it choose 384).
 2. The halo 192 set at 1920 by 1080, 2x: `sinwin.cjs` with `W=1920 H=1080 DPR=2`, watching for a halo win that draws a 192 copy. Check: any 192 copy drawn at 146 px or above is measured with `ptpsnr.py`, and the PSNR is recorded.
 3. Item 3 of the eighty-second queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-third, results (2026-12-03)
+1. Sins' rung at 1366 by 768, 2x: PARTLY DONE. `sinwin2.cjs` (6 spins, 4 wins) drew `topaz-halo.webp`, the 384 master, at 206 device px (103 CSS px). The rule: `WIN_SIZES` says 146 px, which is 292 device px, so the smallest candidate at or above that is the 384 (the 192 rung is 192 px, too small). Halos skip the 288 rung by design, so this run could not show a 288 choice. The 288 choice for non-halo sins was not observed here; carried to the next queue. No change.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Halo 192 set at 1920 by 1080, 2x: DONE from this window's run, no change. Two `sinwin.cjs` runs at 1920 2x (earlier, 7 spins each) drew only halo masters (`topaz-halo.webp` at 293 px, `crown-halo.webp` at 317 px, `amethyst-halo.webp` at 293 px). No 192 copy was drawn at 146 CSS px or above, so there was nothing to measure.
+
+Queue, eighty-fourth (2026-12-03)
+Written when the eighty-third queue closed. The 2x star burst stays in the Blocked note.
+1. Non-halo sins' 288 rung at 1366 by 768, 2x: spin until a non-halo sin (crown, diamond or seven) wins, using `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots CAP=120`. Check: the file drawn and its device px; if it is `-288`, measure it with `ptpsnr.py` at the drawn size. This finishes eighty-third item 1.
+2. Lobby star tile at 1920 by 1080, 1x (the 40.5 dB watch item of an earlier round): re-measure with `lobby1920x1.cjs` and `ptpsnr.py` at the drawn size. Check: a line with the file and PSNR; the bar is 39 dB.
+3. Item 3 of the eighty-third queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-fourth, results (2026-12-03)
+1. Non-halo sins' 288 rung at 1366 by 768, 2x: PARKED (see the Blocked note at the top).
+2. Lobby star tile at 1920 by 1080, 1x: DONE, no change. `lobby390.cjs` (W=1920 H=1080 DPR=1) draws `star-288.webp` at 126 CSS px; `ptpsnr.py 126` gives 57.2 dB against `star.webp`.
+3. ui reply check: 0 replies on the Vault icon column on origin/main (2026-12-03).
+
+Queue, eighty-fifth (2026-12-03)
+Written when the eighty-fourth queue closed. Item 1 of eighty-fourth is parked.
+1. Watch item at the phone widths: the sins' glow copies at 390 by 844, 1x (the 1x phone's win picture, `sinwin2.cjs` with `W=390 H=844 DPR=1`). Check: the file drawn and its device px; measure each with `ptpsnr.py` at the drawn size against the 39 dB bar.
+2. Star burst at 390 by 844, 2x: find a `star-burst-*` drawn at a phone width (`sinwin.cjs` with `W=390 H=844 DPR=2`). Check: the file and the PSNR at the drawn size, or a line saying no star burst showed in the run.
+3. Item 3 of eighty-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
