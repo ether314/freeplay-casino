@@ -13498,3 +13498,5 @@ Vision (each with its check):
   4. Mines and Dice desktop: `fold-check --width 1280 --height 800 --ids mines,dice`: check each main action in view (recorded if not).
   5. Lane ownership check: `grep` the UI-owned CSS for rules that target another lane's class (none should exist); check: the list, and any rule moved or recorded.
 Next: UI-W94-1 (Vision item 1).
+- UI-W94 item 3 DONE (measured, no change): Keno at 1280 by 800: the board (`.kn-board`) is 380 by 308 px at top 178; the Play button is at 728 to 788 px, so it is in view below the board. No decision needed.
+Next: UI-W94-4 (Vision item 4): `fold-check --width 1280 --height 800 --ids mines,dice`.
