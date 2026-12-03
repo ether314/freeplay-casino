@@ -96,7 +96,9 @@ const spriteImg = (file, alt, sym) => {
   // desktops and the 1x tablet (the 117 and 125 px bands, 1.02 to 1.42 times). The phone bands keep the 144 px copy: a 1x phone is 130 px so
   // the 128 px copy is not picked, and a 2x phone is 72 px, which is 144 device px.
   const SHORT = '(min-width: 500px) and (max-width: 600px) and (max-height: 500px) 90px';
-  const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 130px';
+  // ninety-second queue, item 2 (art lane, 2026-12-03): the 1x phones draw the reel at 44 (320 wide), 51 (360) and 57 (390) device px, not 130,
+  // so the 130 px band sent them to the 144 px copy (2.5 to 3.3 times). 57 px sends them to the 64 px copy (1.1 to 1.45 times).
+  const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 57px';
   const PHONE_2X = '(max-resolution: 2.49dppx) and (max-width: 600px) 72px';
   // round 241, item XG (art lane): a 320 CSS px phone at 2x draws the symbols at 43.75 px (87.5 device px), so the 144 px copy was 1.65 times
   // that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
@@ -105,9 +107,10 @@ const spriteImg = (file, alt, sym) => {
   const sizes = SHARP_AT_1X.has(file)
     ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, ${bands}`;
+  // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   const srcset = SHARP_AT_1X.has(file)
-    ? `${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
-    : `${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
+    ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
+    : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
