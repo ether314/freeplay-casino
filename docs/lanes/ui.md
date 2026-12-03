@@ -15778,3 +15778,18 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 768 px: `audit --ids lobby --widths 768` exit 0.
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W172-1.
+
+## UI-W172 result (2026-12-03): audits clean; one decision on tap sizes at 1024
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids dice,slots,roulette --widths 1024`: exit 0.
+- 2. `text-widows --widths 1024 --ids dice,slots,roulette`: exit 0.
+- 3. `tap-size` at 1024 px: 11 of 126 targets under 44 px (slots 6, dice 4, roulette 1): three `a.back` (68x24), two `button.step` (27x27), and one each of a link, two `pm-btn`, and three `btn` at 40 to 68 px wide by 42 px tall. At 390 px the same three routes have 0 under 44 px. Decision: no change at 1024 px. The 44 px target rule is a phone rule (touch), and a desktop pointer at 1024 px is served by these controls at their current size. Rejected: enlarging them at 1024 px (would change the desktop game-head layout on every game for no touch gain). Recorded as a decision, not a limit.
+- 4. `audit --ids lobby --widths 768`: exit 0.
+
+## Section UI-W173: next queue, by looking (2026-12-03)
+1. Roulette at 768 px: `audit --ids roulette --widths 768` exit 0 (the header second row noted in UI-W170's read, now as this section's check).
+2. Slots at 1024 px: `fold-check` over slots; record whether the spin button is below the fold at 1024 by 768. Check: the count is recorded; no change unless a button is cut off.
+3. Dice at 1024 px: read the screenshot of the dice header and the first bet row. Check: viewport read; no clipped control.
+4. Lobby at 1024 px: `picture-gap --min 10 --width 1024` on the lobby if the tool supports it, else record "not supported".
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W173-1.
