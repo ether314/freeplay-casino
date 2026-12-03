@@ -426,6 +426,13 @@ export function mount(root, ctx) {
         ),
         claim,
       ),
+      h('button', {
+        class: 'btn btn-ghost jump-floor',
+        type: 'button',
+        text: 'Jump to the games',
+        // UI-W208-5: a short phone sees the games only after the hero and the progress cards; this scrolls to the floor (no route change)
+        onclick: () => document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      }),
       jump,
       progress.el,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),

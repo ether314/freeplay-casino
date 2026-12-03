@@ -16535,3 +16535,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W208-2 and W208-3 (the filter pills' top at 390 by 700 and 844 at rest): not re-measured after this change; the 1214 figure at 700 is measured now (filter pills at 1214 to 1258).
 
 - Next: UI-W208-5 (the "Jump to games" link).
+
+## UI-W208-5 result
+
+- W208-5 "Jump to the games" button (js/lobby.js, a plain button with no route change, scrolls The Gaming Floor to the top; css/app.css shows it only up to 560 px wide and 760 px tall, 46 px tall, 44 px tap floor). Measured at 390 by 700: after the click the floor's heading is at 140 px, the address stays `#/`, no page errors. `audit --ids lobby --widths 390` clean; `tap-size --width 390 --ids lobby` 0 under 44 px. Pass. The lobby.js change is UI-owned; no other lane's file changed.
+
+## Section UI-W209: next queue, by looking
+
+1. The Jump button at 390 by 700 at scroll 0: its top and bottom on screen (measured). Check: bottom at or under 700 (or the figure recorded if not), audit exit 0.
+2. The Jump button at 320 by 640 (a very short phone): on screen at scroll 0. Check: measured, audit `lobby` at 320 exit 0.
+3. Keyboard: Tab reaches the Jump button in the lobby at 390 by 700 and Enter scrolls. Check: a script pressing Tab from the top; record the result.
+4. Vision: the progress card collapsed behind its title at phones up to 760 tall. Check: the floor's top at or under 500 at 390 by 700 after the collapse, audit exit 0.
+5. Vision: the lobby filter pills on one row scrolled sideways at phones up to 560 tall. Check: the first pill's top at or under 700 at 390 by 700, text-widows 0.
+
+- Next: UI-W209-1.

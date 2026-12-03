@@ -1,3 +1,7 @@
+## UI lane: a "Jump to the games" button on short phones
+
+On phones up to 560 px wide and 760 px tall the games sit well below the hero and the progress cards. A "Jump to the games" button now sits above them and scrolls to The Gaming Floor. It shows only on those short phones; the page address does not change.
+
 ## UI lane: the lobby's hero is a little shorter on short phones
 
 On phones up to 560 px wide and 760 px tall the hero card's padding, title and italic line are tighter, so the card is 28 px shorter (452 to 424 px at 390 by 700). The art and the text stay.
