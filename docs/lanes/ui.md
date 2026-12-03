@@ -20310,3 +20310,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cd-4 (Vision): the "Free play" chip's category suffix reads "in Free play". Check: count text. Files: js/lobby.js only if it fails.
 5. UI-V9cd-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cd-1.
+
+## UI-V9cd results (2026-12-03): all pass, no code
+- V9cd-1: with "zzzqqq" on All games the count line is hidden (display none) and the no-match line reads "No games match “zzzqqq”. Clear search". Pass.
+- V9cd-2: with "Table games" and "zzzqqq": "No games match “zzzqqq” in Table games. Clear search"; no "undefined". Pass.
+- V9cd-3: "All games" with "gem": "12 games match “gem”" (no suffix). Pass.
+- V9cd-4: "Free play" with "a": "18 games match “a” in Free play". Pass.
+- V9cd-5: `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ce (the UI-V9cd queue is done).
+
+## Section UI-V9ce: next queue (2026-12-03)
+1. UI-V9ce-1 (Vision): the "Player-favored" chip's count suffix reads "in Player-favored" on a query (the bonus category label). Check: count text with that filter and "a". Files: js/lobby.js only if it fails.
+2. UI-V9ce-2 (Vision): the "Slots" chip's count suffix reads "in Slots". Check: count text with that filter and "gem". Files: js/lobby.js only if it fails.
+3. UI-V9ce-3 (Vision): the count line's `aria-live` text is not duplicated when the filter changes with the query unchanged. Check: the number of `[aria-live]` text changes after one chip click is at most one. Files: js/lobby.js only if it fails.
+4. UI-V9ce-4 (Vision): the search field's `aria-describedby` still resolves to the count line after the chip changes. Check: description text equals the count text. Files: none unless it fails.
+5. UI-V9ce-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ce-1.
