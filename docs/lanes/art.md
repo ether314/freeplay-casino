@@ -6467,3 +6467,14 @@ Written when the one-hundred-fourteenth queue closed. Nothing is parked.
 1. Sweep at 2560 by 1440, 1x (a large desktop: `SIZES=2560x1440@1 IDS=slots MAX_MS=150000`): record the RESULT line; the wins should draw the 384 masters, so note each as by construction.
 2. Sweep at 1280 by 800, 1x (a small laptop, `SIZES=1280x800@1 IDS=slots,lust MAX_MS=150000`): record the RESULT line and each copy under 41 dB as a watch line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifteenth, results (2026-12-03)
+1. Sweep at 2560 by 1440, 1x: DONE. RESULT: every copy at or above 39 dB. Five halo-192 copies drawn at 146 px (49.7 to 52.3 dB), the same copies measured earlier at this size. No large-desktop win drew a master in this window.
+2. Sweep at 1280 by 800, 1x (slots and lust): DONE. RESULT: every copy at or above 39 dB. Ten copies: halo-192 at 103 px 51.0 to 54.2 dB; sins 288 at 119 to 120 px 41.8 to 45.3 dB (lowest envy at 119 px, 41.8). Nothing added to the watch list.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixteenth (2026-12-03)
+Written when the one-hundred-fifteenth queue closed. Nothing is parked.
+1. Sweep at 1366 by 768, 2x for the sins (`IDS=lust,sloth SIZES=1366x768@2 MAX_MS=150000`): record the RESULT line. The sins' masters were drawn here earlier (237 to 242 px), so expect the masters, by construction.
+2. Sweep at 390 by 844, 1x for the sins and the reels (`IDS=slots,lust SIZES=390x844@1 MAX_MS=150000`): record the RESULT line and each copy under 41 dB as a watch line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
