@@ -11227,4 +11227,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V57-3 reading, `fold-check.cjs --width 1366 --height 768` (262 buttons): 8 folds. diceduel and diceduelboost (Roll 772 px, 4 px over), threecardboost (Deal 777 px, 9 px over), keno and kenoboost (Play 788 px, 20 px over), lottery (Draw 789 px, 21 px over), roulette and rouletteboost (Spin 1000 to 1010 px, Blocked). Gap findings 0. The near misses (4 to 21 px) are the candidates for a small spacing rule in a later item; the roulette folds stay in Blocked.
 - UI-V57-1 is the Blocked roulette item (count 2, both in Blocked): recorded.
 
-Next: UI-V57-2 (the 1024 by 768 folds: each one checked against the UI-V56 rules), then UI-V57-4 and UI-V57-5.
+- 2026-12-03: UI-V57-2 reading, `fold-check.cjs --width 1024 --height 768` after UI-V56: 7 folds, down from 9 (sixsymbols and its boosted twin now fit). Remaining: diceduel and diceduelboost (Roll 772 px, 4 px over), keno and kenoboost (Play 788 px, 20 px over; the UI-V56-6 rule holds it here), lottery (Draw 789 px, 21 px over), roulette and rouletteboost (Blocked). Candidates for a small spacing rule: diceduel (4 px) and keno (20 px at 768 high, the 380 px board could lose a further 20 px). Decision: not changed in this item; each game is checked by its own screenshot before a rule, so one rule does not move another game's layout.
+
+Next: UI-V57-4 (the landscape check at 1280 by 720), then UI-V57-5 (the lobby's first PLAY at 1366 by 768).
