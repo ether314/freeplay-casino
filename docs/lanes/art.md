@@ -4720,6 +4720,11 @@ After ninety-fifth items 1 and 2: the lobby's sprites read 0.97 to 1.01 at 320 (
 
 Queue, ninety-sixth (2026-12-03), open
 1. DONE as a record 2026-12-03 (the lobby's six sprite tiles at 390 by 844: 1x 1.10 to 1.35, 2x 1.11 to 1.35; the Vault and Slots tiles are among them, all in the rule; no change). The Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
-2. The hero's flat gems (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
-3. The Gem Rush 3D Paytable's Boost variant (`#/gemhd`, Boost): the icons' ratio by name at 390 by 844, 1x. Same as ninety-fifth item 3, for the 3D game. Record only.
+2. RECORDED 2026-12-03, not measurable here: the 3D hero runs in this browser (a canvas is present) and the flat hero gems are not in the DOM (count 0 at 390 by 844). They are the fallback for a device without WebGL; the next queue item checks that path (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
+3. RECORDED 2026-12-03, does not apply: the 3D HD game (`#/gemhd`) has no Boost variant (no `boost` in js/games/gem-hd.js or gem3d.js). The Boost Paytable is the 2D Slots route, the parked block.
+
+Queue, ninety-seventh (2026-12-03), open
+1. The flat hero gems (`heroGems`, 130 px sizes) on the path without WebGL: launch the lobby with WebGL off (`--disable-webgl --disable-3d-apis`) at 390 by 844, 1x, and read each flat gem's file and drawn width by name. Check: each 0.9 to 1.5. If the gems are still not in the DOM, record that and the flag that hides them.
+2. The lobby's sprite tiles at 1280 by 800, 2x, by name (the ninety-sixth item 1 covered 390). Check: every sprite 0.9 to 1.5. Record only.
+3. The 2D Gem Rush Boost Paytable's icons at 390 by 844, 1x (`#/slots`, Boost). The ninetieth block; record the file and ratio per icon, one line each.
 
