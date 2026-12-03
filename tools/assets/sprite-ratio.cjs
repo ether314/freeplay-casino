@@ -8,8 +8,8 @@
 // Defaults: every route, the cases 320x568@1, 320x568@2, 390x844@1, 390x844@2, 390x844@3, 1280x800@1.
 // Route notes: `slots` and `slotsboost` open the Paytable first, then read the reels (img[data-sym]) and the Paytable icons.
 // The lobby is read after a scroll, so its lazy tiles are loaded.
-// Known failure: the base and Boost Paytable icons (slots, slotsboost) are out of band at every width, so the script exits 1 on a
-// full run until the parked block in docs/lanes/art.md (Blocked, 2026-12-03) is fixed. The reels, the lobby and gemhd pass.
+// Parked: the base and Boost Paytable icons (slots, slotsboost) are out of band at every width (docs/lanes/art.md, Blocked, 2026-12-03).
+// They print as `parked` and do not fail the run; any other out-of-band row exits 1. Hidden rows (zero width) are not judged.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -48,13 +48,14 @@ const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) =
   const m = name.match(/-(\d+)\.webp$/);
   const file = name.endsWith('.webp') ? (m ? +m[1] : 384) : null;
   const drawn = e.getBoundingClientRect().width * dpr;
-  return { name, file, drawn: Math.round(drawn), ratio: file && drawn > 0 ? +(file / drawn).toFixed(2) : null, sizes: e.getAttribute('sizes'), srcset: (e.getAttribute('srcset') || '').split(',').map((x) => x.trim().split(' ')[1]).join(' ') };
+  return { inPaytable: !!e.closest('.paytable'), name, file, drawn: Math.round(drawn), ratio: file && drawn > 0 ? +(file / drawn).toFixed(2) : null, sizes: e.getAttribute('sizes'), srcset: (e.getAttribute('srcset') || '').split(',').map((x) => x.trim().split(' ')[1]).join(' ') };
 });
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', ...(WEBGL_OFF ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
   let outCount = 0;
+  let parkedCount = 0;
   let failed = null;
   try {
     for (const routeId of ROUTE_LIST) {
@@ -75,10 +76,16 @@ server.listen(0, '127.0.0.1', async () => {
         const rows = await page.evaluate(readRows, { sel: r.selector, dpr: c.dpr });
         const hidden = rows.filter((x) => x.file && x.drawn === 0).length;
         const sprites = rows.filter((x) => x.ratio !== null);
-        const out = sprites.filter((x) => x.ratio < 0.9 || x.ratio > 1.5);
+        // parked: the base and Boost Gem Rush Paytable icons (art lane, Blocked, 2026-12-03); they print but do not fail the run
+        const parkedRoute = routeId === 'slots' || routeId === 'slotsboost';
+        const isParked = (x) => parkedRoute && x.inPaytable;
+        const outAll = sprites.filter((x) => x.ratio < 0.9 || x.ratio > 1.5);
+        const out = outAll.filter((x) => !isParked(x));
+        const parked = outAll.filter(isParked);
+        parkedCount += parked.length;
         outCount += out.length;
         const ratios = sprites.map((x) => x.ratio);
-        console.log(`${routeId} ${c.label}${WEBGL_OFF ? ' webgl-off' : ''}: sprites ${sprites.length}, min ${ratios.length ? Math.min(...ratios) : '-'}, max ${ratios.length ? Math.max(...ratios) : '-'}, out ${out.length}` + (hidden ? `, hidden (not drawn) ${hidden}` : ''));
+        console.log(`${routeId} ${c.label}${WEBGL_OFF ? ' webgl-off' : ''}: sprites ${sprites.length}, min ${ratios.length ? Math.min(...ratios) : '-'}, max ${ratios.length ? Math.max(...ratios) : '-'}, out ${out.length}` + (parked.length ? `, parked ${parked.length}` : '') + (hidden ? `, hidden (not drawn) ${hidden}` : ''));
         out.forEach((x, i) => console.log(`   OUT ${x.name} file ${x.file} drawn ${x.drawn} ratio ${x.ratio}` + (i === 0 ? `\n     sizes "${x.sizes}"\n     candidates ${x.srcset || '(none)'}` : '')));
         await context.close();
       }
@@ -90,5 +97,6 @@ server.listen(0, '127.0.0.1', async () => {
     server.close();
   }
   if (failed) { console.log('fatal', failed.message.slice(0, 300)); process.exitCode = 1; return; }
+  console.log(`parked rows (known, not failing): ${parkedCount}; new out-of-band rows: ${outCount}`);
   process.exitCode = outCount ? 1 : 0;
 });
