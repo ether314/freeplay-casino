@@ -103,6 +103,14 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty, 2026-12-03; round nineteen is closed: its five checks all pass)
+
+1. (DONE 2026-12-03, PASS) Fold check at 390 by 844: `fold-check.cjs` measures 280 routes and lists 19 folds, none of them a Gem Rush route (slots, slotsboost, gemhd, gem3d); the 19 are other lanes' games (baccarat, dice, dragontiger and so on), which the games and ui lanes own. Gaps above the stage: 0 outside the band. Check: no Gem Rush route in the fold list.
+2. (DONE 2026-12-03, PASS) Picture gap at 390 px: `picture-gap.cjs --min 10` measures 101 of 280 routes with 0 closer than 10 px (exit 0).
+3. (QUEUED) Small text at 390 on the Gem Rush routes: `small-text.cjs --below 11`. Check: no text under 11 px on slots, or each one named.
+4. (QUEUED) Dialog widows at 390 px: `dialog-widows.cjs`. Check: exit 0 (the Gem Rush Paytable has no one-word last line).
+5. (QUEUED) Title check: `title-check.cjs`. Check: exit 0 (every Gem Rush route's tab title names its tile).
+
 ### Vision (round nineteen, 2026-12-03; round eighteen is closed: its queue is done, and item 4 is decided, no desktop pools)
 
 1. (DONE 2026-12-03, PASS) Sharpness at 1x on the phone: `check-sharpness.cjs --dpr=1 --width=390 slots` reads no soft raster image or canvas. Check: the run is clean.
