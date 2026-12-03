@@ -3868,9 +3868,9 @@ Written when the twenty-second queue closed. Each item names its check; the prem
 Written when the twenty-third queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change (`ag1/ag1-3d-tile-1280.png`, scratchpad): the Gem Rush 3D lobby tile at 1280 px, 2x, at rest. The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole, with the seven clear of the right edge. Item 2 is next.
-2. The Gem Rush Boost Paytable at 320 px, 2x, scrolled to its foot: the return note above the Close bar. Check: `r3.cjs`-style scroll with the dialog's scroller (the "modal wide" selector), read by eye.
+2. DECIDED 2026-12-03, no change (`ag2/ag2-boost-paytable-foot-320.png`, scratchpad; the "modal wide" scroller set to its foot): the Gem Rush Boost Paytable at 320 by 640, 2x. The copper star line and its rule read, and the whole return note sits above the Close button (Close top at 540 px, last row bottom at 148 px). Item 3 is next.
 3. The base Gem Rush's "Your numbers" dialog at 320 px, 2x, at its foot. Check: a 2x capture with the scroller at the bottom, read by eye; the Close bar clears the last row.
 4. The 3D Gem Rush reel window at 320 px, 2x, after Turbo is pressed: the reel box before and after. Check: the numbers recorded before and after, as in the twenty-third queue, item 1.
 5. The notes: the twenty-fourth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Item 1 is decided; items 2 to 5 are open, item 2 is next.
+Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
