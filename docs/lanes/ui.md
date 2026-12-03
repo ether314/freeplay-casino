@@ -19496,3 +19496,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, and a notes line for each result.
 
 - Next: UI-W285-1.
+
+## UI-W285 results
+
+- W285-1 Blackjack at 320 px after a deal: two cards, two Hit and Stand buttons, no overlap; no sideways scroll. `audit --ids blackjack,blackjackboost --widths 320` exit 0. Pass.
+- W285-2 Roulette spot tap sizes at 320 px: the tool reported one target at 11 by 27 px, a number label inside a spot. That was a tool error: a label inside a button is part of the button, and the spots measure 48 by 46 px or more. Fixed the tool (tools/ui/tap-size.cjs skips a child of a link or button). Rerun: 55 targets checked, 0 under 44 px. Pass.
+- W285-3 Dice roll button after one roll at 320 px: 444 to 490 px of a 640 px viewport, inside the view. Pass.
+- W285-4 Lobby search at 320 px: 288 by 46 px. Pass. Lobby, dice, blackjack and slots tap sizes at 320 px: 0 under 44 px.
+- W285-5 Standing: the queue is clear. Next section to be written from the Vision list when this ships.
