@@ -239,6 +239,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - On a tablet held upright (481 to 899 px wide and 921 px high or taller), the roulette wheel is a little smaller, so its Spin button is in view at 768 by 1024 without a scroll.
 
+## UI lane: the Vault Rush rules dialog at phone width
+
+- The Hold & Win paragraph in the Vault Rush paytable no longer leaves a single word alone on its last line at 320 px.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.

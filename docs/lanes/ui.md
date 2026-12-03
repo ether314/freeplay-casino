@@ -7709,7 +7709,18 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: P5 clean: `text-widows.cjs --widths 768` reports 0 one-word last lines outside the lobby (1434 paragraphs and titles).
 - 2026-12-03: queue empty after P1 to P5; five new items (Q1 to Q5) written below. Q1 is next.
 - 2026-12-03: Q1 done: tablet portrait fold at 768 by 1024 was 2 folds (roulette and rouletteboost, Spin at 1053 px). `css/app.css`: in the 481 to 899 px band at 921 px high and taller, the roulette wheel column is 300 px with a 24 px top margin. Spin now ends at 973 px; folds at 768 by 1024 are 0. Audit clean on roulette and rouletteboost.
-- 2026-12-03: queue, next five (each with its check; Q2 is next):
+- 2026-12-03: Q2 clean: `picture-gap.cjs --min 10 --width 320` exits 0 (101 pictures, 0 closer than 10 px). The script ignored `--width` before this round (it always measured 390); the option is now real (shared tooling, default 390 unchanged).
+- 2026-12-03: Q3 clean: `title-sizes.cjs --widths 320` shows 2 sizes (22px on 255, 22.4px on 9).
+- 2026-12-03: Q4 done: `dialog-widows.cjs --width 320` found 2 widows (the Vault Rush and Vault Boost paytable's Hold & Win paragraph). `css/app.css`: `.modal p.muted { text-wrap: pretty }`. Both widths now report 0. The script takes `--width` now (default 390). Audit clean on vaultrush, vaultboost and dice.
+- 2026-12-03: Q5 clean: `arcade-hud.cjs --widths 600` exits 0 (9 routes, no overflow or null).
+- 2026-12-03: queue empty after Q1 to Q5; five new items written below. R1 is next.
+- 2026-12-03: queue, next five (each with its check; R1 is next):
+  - R1: small text at 600 px (`small-text.cjs --below 13 --width 600`): the 561 to 700 px band, which has its own zoom rules. Check: 0, or each class fixed in its own band rule with the main button in view.
+  - R2: fold at 600 by 900 (`fold-check.cjs --width 600 --height 900`). Check: the count is recorded and every route that can move under 900 without a new layout rule is fixed, else recorded.
+  - R3: return text and name check after the Q changes (`return-text.cjs --paytable` and `name-check.cjs`). Check: both exit 0.
+  - R4: text widows at 600 px outside the lobby (`text-widows.cjs --widths 600`). Check: 0 non-lobby one-word last lines.
+  - R5 (Vision): the dialog paragraphs at 600 px (`dialog-widows.cjs --width 600`). Check: exit 0.
+
   - Q1 (done, see the log): fold at tablet portrait 768 by 1024 (`fold-check.cjs --width 768 --height 1024`). Check: the count is recorded, and any route whose main button is under 1024 px is fixed in its own file, else recorded as a limit.
   - Q2: picture gap at 320 px (`picture-gap.cjs --min 10` with the 320 width if it takes one, else a note). Check: exit 0.
   - Q3: title sizes at 320 (`title-sizes.cjs --widths 320`). Check: at most two sizes per width.

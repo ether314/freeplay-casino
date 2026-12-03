@@ -8,6 +8,7 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
+const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
 const MIN = Number((process.argv.includes('--min') && process.argv[process.argv.indexOf('--min') + 1]) || 10);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => {
@@ -29,7 +30,7 @@ const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), '
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });

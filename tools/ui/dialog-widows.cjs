@@ -60,11 +60,12 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
+  const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
   const b = await chromium.launch();
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });

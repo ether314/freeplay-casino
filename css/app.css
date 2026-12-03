@@ -256,6 +256,8 @@ html { scroll-padding-top: 140px; }
 .game.keno p.hint, .game.mines p.hint { text-wrap: balance; } /* two-line hints that pretty leaves a lone word on (section 104) */
 /* the notes under a game's title and the arcade rules: no lone word on the last line (section 104) */
 p.muted, .mg-rules, .honest { text-wrap: balance; }
+/* Q4 (UI lane): a long dialog paragraph (the Vault Rush Hold & Win rules) left one word alone on its last line at 320 px under balance; pretty keeps two words there */
+.modal p.muted { text-wrap: pretty; }
 .mg-overlay p { text-wrap: balance; } /* the start card's text of the arcade games */
 .bet-stepper { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .bet-amount { font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; min-width: 4.4ch; text-align: center; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
