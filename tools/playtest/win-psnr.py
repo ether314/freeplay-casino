@@ -70,6 +70,20 @@ def copy_for(name):
     return find_asset(name) or os.path.join(SYMBOLS, name)
 
 
+def is_lossless(path):
+    """True when the WebP file's codec is VP8L (lossless), read from its RIFF chunks (an ALPH-plus-VP8 file is lossy)."""
+    import struct
+    with open(path, 'rb') as f:
+        data = f.read()
+    i, tags = 12, []
+    while i + 8 <= len(data):
+        tag = data[i:i + 4].decode('latin-1')
+        n = struct.unpack('<I', data[i + 4:i + 8])[0]
+        tags.append(tag)
+        i += 8 + n + (n & 1)
+    return 'VP8L' in tags
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -81,7 +95,12 @@ def main(argv):
             print(f'{name} at {size} px: an SVG, not a webp copy (skipped)')
             continue
         if not re.search(r'-(64|96|128|144|160|192|256|288|384|576)\.webp$', name):
-            # a master (no size suffix) is the reference itself: 99 dB by construction, never a failure
+            # a master (no size suffix) is the reference itself: 99 dB by construction, never a failure, when it is lossless
+            # (its own truth). A lossy master is compared with itself by this tool, which is not a measure: say so, and skip it
+            # (the lane measured the lossy masters against their truth in docs/lanes/art.md, e.g. the envy master at 40.7 dB at 293 px)
+            if not is_lossless(master_for(name)):
+                print(f'{name} at {size} px: master, LOSSY: not measured here (the tool has no truth for it; see docs/lanes/art.md)')
+                continue
             print(f'{name} at {size} px: master (99 dB by construction)')
             continue
         copy = copy_for(name)
