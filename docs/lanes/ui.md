@@ -13339,3 +13339,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W88 items 1 to 3 closed.
 
 Next: UI-W88-4: `fold-check --width 390` on every route, compare to the UI-W83 count of 5 (keno, kenoboost, roulette, rouletteboost, wheel), record any change, then ship.
+- UI-W88-4 DONE: `fold-check --width 390` after the games pushes: the same 5 routes as UI-W83 (keno, kenoboost, roulette, rouletteboost, wheel), the same counts within 10 px (roulette Spin 1795 px now, 1805 before; rouletteboost 1824, 1834 before). No new route below the fold; the count is unchanged.
+- Section UI-W88 closed.
+
+Next: UI-W89-1: write five new Vision items and start the first. The honest lane backlog is now the standing re-check set (UI-W88) on a schedule the lane runs after each games push, plus the owner-facing decisions already in REVIEW.md. Propose the first new visual item: a before-and-after screenshot pair of the lobby tile hover on desktop (the lift from UI-W72), for the owner to see, saved to the scratchpad.
