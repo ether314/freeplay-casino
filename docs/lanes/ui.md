@@ -13947,3 +13947,18 @@ Next: UI-W117-1 (the lobby tap sizes at 1280 px).
 - UI-W115 item 4 DONE (standing): `name-check`: 280 tiles, 0 mismatches, both page headings name their routes (exit 0).
 - UI-W115 item 5 DONE (standing): `title-check`: 280 game routes name their game, 0 mismatches (exit 0).
 - Section UI-W115 closed (all five items run, all clean).
+- UI-W117 item 1 DONE (note: `tap-size` measures at 390 px by default, so this is the phone width, not the desktop width the item named): `tap-size --ids lobby`: 240 pointer targets, 0 under 44 px (exit 0).
+- UI-W117 item 2 DONE: `audit keyboard --ids arcade --widths 390`: clean (exit 0).
+- UI-W117 item 3 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0).
+- UI-W117 item 4 DONE: `audit contrast --ids lobby --widths 1280`: clean, 1 screen (exit 0).
+- UI-W117 item 5 DONE: `audit --ids arcade --widths 390`: clean (exit 0).
+
+## Section UI-W118: the next Vision list (2026-12-03)
+
+UI-W117 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tap sizes at 1280 px, with the desktop width set: `node tools/ui/tap-size.cjs --ids lobby --width 1280` (check the flag with `--help` first), 0 under 44 px.
+  2. Arcade tap sizes at 320 px: `node tools/ui/tap-size.cjs --ids arcade --width 320`, 0 under 44 px.
+  3. Progress keyboard focus at 320 px: `node tools/ui/audit.cjs keyboard --ids progress --widths 320`, exit 0.
+  4. Paytable dialog text at 1280 px: `node tools/ui/dialog-widows.cjs`, exit 0 (rerun after any copy change).
+  5. Lobby hero at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids lobby`, 0 one-word last lines.
+Next: UI-W118-1 (the lobby tap sizes at 1280 px).
