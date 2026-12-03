@@ -17081,3 +17081,19 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: record the current route count in the lane notes (281, from the run above) so the next smoke check's time is known. Check: the number is in the notes; no code.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W199b-1.
+
+## UI-W228 results (completed)
+
+- W228-1 Progress grid at 1280 by 800: two columns (471 px each) with the header spanning them, as designed for desktop. Recorded; the check (one column) is not the desktop design, so no change.
+- W228-2 Keno drawn balls at 390 after a full pick of ten and one Play: twenty balls in three rows, 114 px tall. Keno's draw is twenty balls, which do not fit one row at 390; recorded.
+- W228-3 Wheel's last pays row at 390 by 844 at scroll 0: the sticky bet panel (top 704) covered the 12x row (716 to 746), a 30 px overlap. Fixed: the stage cap is 252 px on phones (was 300), so the table ends at 703 at 390 and 694 at 320, with no overlap. `audit --ids wheel --widths 320,390` clean. Pass.
+
+## Section UI-W229: next queue, by looking
+
+1. Wheel at 390 by 844 with the 252 px stage: Spin's bottom at scroll 0 (measured after the change). Check: at or under 844.
+2. Roulette at 390 by 844 with the sticky panel: the board's last row against the panel top at scroll 0 (overlap in pixels). Check: recorded; a fix only if the last row is fully hidden.
+3. Dice at 390 by 844: Roll's bottom and the felt's last row (measured). Check: `audit --ids dice --widths 390` exit 0.
+4. Vision: the Keno pay row at 390 kept above the Play button at scroll 0 (overlap measured). Check: recorded.
+5. Vision: the Wheel's stage at 252 px checked for the wheel's pointer clipping at 390 (a screenshot read). Check: the pointer visible.
+
+- Next: UI-W229-1.
