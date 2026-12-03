@@ -13347,6 +13347,9 @@ Next: UI-W88-4: `fold-check --width 390` on every route, compare to the UI-W83 c
 - Section UI-W88 closed.
 
 Next: UI-W89-1: write five new Vision items and start the first. The honest lane backlog is now the standing re-check set (UI-W88) on a schedule the lane runs after each games push, plus the owner-facing decisions already in REVIEW.md. Propose the first new visual item: a before-and-after screenshot pair of the lobby tile hover on desktop (the lift from UI-W72), for the owner to see, saved to the scratchpad.
+- UI-W87 item 4 DONE: `audit keyboard --ids lobby,vault,wheel`: clean on 3 screens (exit 0). Every visible control is reached by Tab, and each focused control has an outline.
+Next: UI-W87-5 (Vision item 5): `focus-return --width 320`, check every dialog returns focus to its opener.
+
 
 ## Section UI-W89: the hover before and after, for the owner to see (2026-12-03)
 
@@ -13354,3 +13357,16 @@ Next: UI-W89-1: write five new Vision items and start the first. The honest lane
 - Section UI-W89 closed.
 
 Next: UI-W90-1: re-run the standing set (UI-W88) after the next games push, and between pushes, write the lane's next Vision items from the lane goal with checks; start the first.
+
+## Section UI-W90: the queue at the end of this pass (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- Checked the name-check scope (UI-W43-5 follow-up): the tool compares game tiles with their headings by design; arcade and progress are page routes with no tile, so a page-route name check would be a new check, not a fix. Recorded as a Vision item, not built this pass.
+- Standing set (UI-W88) is clean at 390 px and the phone tap pass has 0 targets under 44 px.
+- What is open, and who decides it:
+  1. Phone height (375 by 667 and 390 by 844): REVIEW.md, owner's answer.
+  2. Keno, roulette and wheel board order (below the fold at 390 px): owner's choice on board layout (games lane's files).
+  3. Dice Roll fold at 900 to 1366 px: games lane's dice.css, a smaller board gap if the owner wants it.
+  4. Desktop tap sizes (under 44 px above 768 px) and the gem swap cells at 320 px: recorded decisions, not bugs.
+- Next: UI-W91-1: the re-run of the standing set (UI-W88) after the next games push; the page-route name check (a new tool option) is the Vision item to build when there is time.
