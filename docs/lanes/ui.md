@@ -19209,3 +19209,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9aj-5 (Vision): the search placeholder and messages use "matches" (not "matche"s). Check: the count line text for "gem" reads "games match". Files: none unless it fails.
 - Next: UI-V9aj-1.
 
+
+## UI-W278 results
+
+- W278-1 Contrast audit at 390 px, 282 screens: clean. Pass; no code change.
+- Next: UI-W279-1, the contrast audit at 1280 px (`node tools/ui/audit.cjs contrast --widths 1280 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each is fixed or recorded as an accepted exception.
