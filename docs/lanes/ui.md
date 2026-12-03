@@ -17508,3 +17508,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - 2. Zero result (five keystrokes ending "zzzz"): the no-match line changes each step (announced via its polite region); the count stays hidden (its text updates while hidden, so nothing is read). Decision: no change; the hidden text is harmless.
 - 3. Free play count (18): covered by UI-W177b; not re-run.
 - 4. Clear search: focus returns to the field (probe). Clean.
+
+## UI-W243 results
+
+- W243-1 Roulette history after three spins at 390: 3 items, scrollWidth 102 equal to clientWidth 102, no page overflow. Pass.
+- W243-2 Roulette wheel SVG (`svg.wheel`): zero size during and after a spin, so the screen does not show it. Nothing to measure; item closed.
+- W243-3 Keno drawn balls after a draw: not run this cycle; carried to W244 if still open.
+- W243-4 Roulette bet line at 320 was 176 px. The cause was the chip row: four 60 px chips with 14 px gaps in a 268 px box wrapped three and one, so the sticky panel was 346 px. Fixed (UI-W244-1 below): chips 52 px, gap 8 px on screens 340 px and under. Panel now 264 px, one chip row, Spin top 772 bottom 832. Audit `--ids roulette --widths 320,390` exit 0.
+- W243-5 Lottery grid at 390: 7 rows of 7, last row full. Pass.
+
+## Section UI-W244: next queue (each with its check)
+
+1. Keno drawn balls after one draw at 390: `.kn-drawn` height at or under 120 px. Check: measurement after a draw.
+2. Roulette chip row at 390 (60 px chips, unchanged): one row. Check: four chips share one top (already true at 390, recorded).
+3. Vision: the Blackjack chip row at 320 stays one row (the same wrap risk as Roulette). Check: the chips' tops are equal at 320 on #/blackjack.
+4. Vision: the Baccarat chip row at 320 stays one row. Check: same as item 3, on #/baccarat.
+5. Vision: the Dice chip row at 320 stays one row. Check: same as item 3, on #/dice.
+
+- Next: UI-W244-1 (done in this commit: roulette chips at 320; the measurement above).
+
