@@ -11169,4 +11169,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `title-sizes.cjs` at 320 and 390 px (the same two-size check). Check: exit 0 at both widths.
 5. Vision: `small-text.cjs --below 11 --width 1280` on the lobby. Check: a count and the classes named.
 
-Next: UI-V54-4, then UI-V54-5.
+- 2026-12-03: UI-V54-4 PASS: `title-sizes.cjs` at 320 px (two sizes: 22 px and 22.4 px) and 390 px (26 px and 22.4 px), exit 0 at both. The 14 and 16 routes with no visible title are the same `h1.sr` routes as at 1280 px.
+- 2026-12-03: UI-V54-5 PASS: `small-text.cjs --below 11 --width 1280`: 0 text elements under 11 px on the 280 routes (CSS-size 0 as well).
+- Section UI-V54 closed. Next: write UI-V55 from the Vision list before starting its first item. Open verification from UI-V54-3: screenshot slots at 1280 px to confirm the stage art shows the game's name.
