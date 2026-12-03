@@ -19763,3 +19763,4 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bh-4 (Vision): the lobby keeps its layout when the Add button is shown (no sideways scroll at 320). Check: scrollWidth ≤ clientWidth at 320 with the Add shown. Files: css/app.css only if it fails.
 5. UI-V9bh-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bh-1.
+
