@@ -23452,3 +23452,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the featured link's name includes "Today's feature" for screen readers as well as the game name. Check: probe `a.featured` accessible text (already includes "TODAY'S FEATURE"). Verify and record.
 2. Game screens: the chip row (group, "Bet chips") is announced with its chips' names as a set. Check: `role=group` with labelled chips on roulette (done in UI-W400). Verify on blackjack too.
 - Next: UI-W403-2.
+
+## UI-W403 results (2026-12-03)
+- 1. Featured link text: "TODAY'S FEATURE Gem Breaker Free play…", so the name includes the game. Pass.
+- 2. Chip row group: blackjack's row had no group role (roulette was fixed in UI-W400). Fixed in `js/games/blackjack.js` (cross-lane, one line): `role="group"`, `aria-label="Bet chips"`. Verified; blackjack layout audit at 390 px clean. The commit names this change.
+
+## Section UI-W404: five more Vision items, each with its check
+1. Game screens: every game's chip row is a named group. Check: count `.chips` elements without `role` across `js/games/*.js` (grep for the `class: 'chips'` pattern with no `role`).
+2. Lobby: the jump row (`.jump-list`) is named (it is a list of recently played games). Check: probe `.jump-list` role and label.
+3. Game screens: the bet line's "TOTAL BET" label is linked to its value (`aria-labelledby`) or reads together. Check: probe the label and value siblings on roulette.
+4. Lobby: the empty-state "No games match" line is announced (`aria-live` polite). Check: probe `.no-match` aria-live after typing `zzzz`.
+5. Game screens: the Paytable dialog's close control is named "Close" (as "Your numbers" is). Check: probe the close button name on slots' Paytable.
+- Next: UI-W404-2 (jump list name).
