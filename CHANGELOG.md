@@ -271,6 +271,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - On a desktop window 760 px high and less, the Dice, Dice Duel, Boost Dice and Three Card Poker screens are zoomed to 80%, so their Roll and Deal buttons are in view without a scroll, and their text is raised to keep it at 13 px or more on screen.
 
+## UI lane: lobby game titles on a tablet
+
+- Game tile titles in the lobby are a little smaller between 561 and 700 px wide (18 px, down from 19 px), so no tile title leaves one word alone on its second line there.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
