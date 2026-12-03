@@ -11738,3 +11738,20 @@ Next: UI-V78-1.
 - Next: UI-V79-4 (Baccarat's Deal, 1037 px, the same cards-and-chips approach, `css/baccarat.css`), then the Mines, Three Card and Sicbo checks in the queue above.
 - 2026-12-03: UI-V79-4 measured, not changed: Baccarat's Deal at 390 by 844 is at 1037 px (fold 844), 193 px over. Breakdown: two hands at 194 px each (cards 120 px each row), the zones 86 px, the road row 26 px, the chips 60 px, the bet line 116 px. Shrinking the chips (to 48 px) and the cards (to 90 px) saves about 75 px and the Deal would still be about 120 px below the fold, so no partial change was made. Recorded as a known limit for Baccarat at 390 by 844; the owner's options are a two-column hand layout or moving the road row out of the play column.
 - Next: UI-V79-5 (Three Card's Deal, 886 and 915 px, `css/threecard`), then the Mines and Sicbo checks.
+- 2026-12-03: UI-V79-5 PARTIAL (Three Card): `css/threecard.css` phone rule (560 px wide and 900 tall or less): cards 62 by 90 px, chips 48 px. `threecard` Deal now ends at 844 px (on the fold, was 884). Audit clean on `threecard` and `threecardboost` at 320 and 390. Left: `threecardboost` at 875 px (31 over): its header title wraps to two lines (the header is 96 px tall, the plain route's 66 px). The fix is the title's length, a games-lane copy decision; recorded as a cross-lane question, nothing changed there. Total 390 by 844 folds 18 to 17.
+- 2026-12-03: UI-V79-6 DONE (Sic Bo, and its boosted twin): `css/sicbo.css` phone rule (560 px wide or less): the three dice on one row (84 px, gap 10); they wrapped to two rows before (the third die at 365 px). Roll bottom 902 to in view at 390 by 844; `fold-check` no longer lists `sicbo` or `sicboboost`; total 390 by 844 folds 17 to 15. Audit clean on `sicbo`, `sicboboost` at 320 and 390.
+- 2026-12-03: UI-V79-5 correction: the boosted Three Card twin is still 875 px, but its title's two-line wrap is the cause; recorded (see above).
+- 2026-12-03: UI-V79-7 measured, not changed: Mines at 390 by 844: Start at 961 px (117 px over). The grid is 5 rows of 60 px cells (the tap-target floor is 44, so 48 is allowed), the readout 75 px, the bet panel 200 px. Shrinking the cells to 48, the readout and the chips would save about 90 px, still about 27 px over. Recorded as a known limit with the breakdown; the owner's option is the bet panel below the grid in one row.
+- Remaining in the lane's 390 by 844 list: Baccarat (193 px, known limit), Lottery (58 px, the tap floor), Dice Duel (31 px, known limit), Mines (27 px after the shrink, known limit), Three Card boosted (31 px, title wrap). Total 390 by 844 folds: 15 of 280 routes.
+
+## Section UI-V80 backlog (2026-12-03: the known 390 by 844 limits, each a layout decision; take them in order)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Decide and prototype: Baccarat's two hands side by side at 560 px and under (`css/baccarat.css`, the two `.bac-hand` in one row). Check: a screenshot read by eye (scratch file) and `fold-check.cjs --width 390 --height 844` shows `baccarat` at or under 844, and `audit.cjs --ids baccarat,baccaratboost --widths 320,390` clean.
+2. Decide and prototype: Mines' bet panel in one row under the grid (`css/mines.css`), with the cells at 48 px. Check: `fold-check` shows `mines` at or under 844; `audit.cjs --ids mines,minesboost --widths 320,390` clean.
+3. Decide and prototype: Dice Duel's payout list in one row by shortening its pill text (a copy change in `js/games/diceduel.js`: a cross-lane note first). Check: `fold-check` shows `diceduel` at or under 844; `return-text.cjs --paytable` still exit 0 for the duel.
+4. Decide: the Lottery's pick chips and stat strip (`css/lottery.css`), 58 px over the fold. Check: `fold-check` shows `lottery` at or under 844 with the number cells still 44 px (`audit.cjs --ids lottery --widths 320,390` clean).
+5. Vision: the total 390 by 844 folds after items 1 to 4. Check: the count is recorded; no route added to the list.
+
+Next: UI-V80-1.
