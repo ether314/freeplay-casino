@@ -17624,3 +17624,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W248-1.
 
+## UI-W248 results
+
+- W248-1 Blackjack Deal at 320 after a round: not measured. The round script at 320 found no visible Deal after Stand, so the round may not have ended at that width. Carried to W249-1 with a check that reads the round state first.
+- W248-2 Roulette total-bet label against the chips at 320: the chip row sits above the bet line (chips 590 to 642, label 669 to 689), so there is no overlap. Pass.
+- W248-3 Mines Start at 320: bottom 844, exactly on the fold. Visible in full, so it passes at the limit, but with no margin. Recorded; a margin fix is a W249 vision item.
+- W248-4 Keno Play at 320: not run this cycle (its 390 measurement is W230-3; the 320 one is carried).
+- W248-5 Lottery Draw at 320 at scroll 0: bottom 1144, below the fold. The number grid (seven rows of 54 px cells) sits above the action row. Decision: keep, the same as Keno (the action is one scroll away). Recorded.
+
+## Section UI-W249: next queue (each with its check)
+
+1. Blackjack Deal at 320 after a round: read the round state first (a visible Stand or Hit means the round is live; keep playing until Deal returns), then measure the Deal bottom. Check: visible, enabled, bottom under 844.
+2. Mines Start at 320: a 4 px margin above the fold (bottom at or under 840). Check: measurement, and the fix only if the bottom is over 840 (a padding or gap trim in css/app.css, not a size change).
+3. Keno Play at 320 after ten picks: bottom under 1600 and enabled (reachable with one scroll). Check: the measurement from W246-1's script at 320.
+4. Vision: the Lottery number grid at 320 is 44 px per cell or more with a 6 px gap, to shorten the page above Draw. Check: cell heights at 320 with the change, and the W245-5 row still one row.
+5. Vision: the lobby filter chips at 390 keep one line for "Table games · 115". Check: a measurement at 390.
+
+- Next: UI-W249-1.
+
