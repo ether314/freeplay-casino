@@ -3788,8 +3788,8 @@ Written when the fourteenth queue closed. Each item names its check; the premise
 
 1. DECIDED 2026-12-03, no change (`w1/w1-base-auto-390.png`, scratchpad): the base Gem Rush's "Auto spins" setup dialog at 390 px, 2x. The chips, the cost note and Cancel and Start read clearly. The note's last line runs under the floating Start button, the shared dialog design already decided for the Boost dialog (`f3`, round fifteen), so no change. Item 2 is next.
 2. DECIDED 2026-12-03, no change (`w2/w2-numbers-320.png`, scratchpad): the base Gem Rush's "Your numbers" dialog at 320 px, 2x. The labels and values align, the wrapped rows read, and the last row sits under the Close bar, the scroll design T77-A decided. Item 3 is next.
-3. The Gem Rush Boost MEGA WIN at 390 px, 2x: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 2 slotsboost`, read by eye. Check: the copper crest and ribbon read; the crossing is named if the amount crosses the lower gold rule.
+3. DECIDED 2026-12-03, no change, the crossing recorded (`w3/mega-390-slotsboost.png`, scratchpad): the Gem Rush Boost MEGA WIN at 390 px, 2x. The title and ribbon read whole, and the amount (₿144.99) crosses the ribbon's lower gold rule, the same known crossing handed to the ui lane (no repo change here). Item 4 is next.
 4. The 3D Gem Rush at 320 px, 2x, at rest: the drum, the frame and the stage. Check: a 2x capture of the machine, read by eye; no symbol cut at rest.
 5. The notes: the fifteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
