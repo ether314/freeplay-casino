@@ -17138,3 +17138,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W230-1 Roulette sticky panel at 390: 272 px tall. Controls: chips 60 px, Undo, Clear and Repeat last 46 px, Spin 60 px, total line 36 px. Reaching 240 px needs chips 44 px (saves 16) and the tool row at 40 px, which breaks the 44 px tap rule. Decision: keep 272 px; the panel is the first-screen Spin. Recorded; no change.
 - Next: UI-W230-2.
+
+## UI-W200b result (2026-12-03): keyboard focus lifts tiles like hover
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Desktop hover (probe, mouse on the first tile, 500 ms wait): transform matrix(1.015, ..., -6px), the existing rule at app.css:179. Confirmed; no change.
+- 2. Keyboard focus parity (shipped 1c3aa869): `.tile:focus-visible` takes the same lift. Probe after Tab: transform matrix(1.014, ..., -5.76px) with focus-visible true; screenshot read at 1280: the lifted tile, white ring intact. `audit keyboard --ids lobby` exit 0; `audit --ids lobby --widths 1280` exit 0.
+- Note: reading a transform straight after focus gives the identity matrix; the 0.2 s transition has to finish first. The probe waits 500 ms.
+
+## Section UI-W201b: next queue (2026-12-03)
+1. Vision: the tile's ENTER button shows its focus ring when the tile is keyboard-focused, not only when the button itself is focused (parity with the tile ring). Files: `css/app.css`. Check: keyboard focus on a tile, screenshot read; `keyboard --ids lobby` exit 0.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W201b-1.
