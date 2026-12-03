@@ -7426,3 +7426,10 @@ Queue, one-hundred-ninety-first, results (2026-12-03)
 1. Lobby at 1024 by 768, 1x, after a 400 px scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q191-lobby-1024x768x1.txt`, scratchpad). The Gem Rush tile at 154 px is the 192 copy at 46.3 dB; the lowest is the die at 41.7 dB.
 2. Lobby at 768 by 1024, 1x, after a 400 px scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q191-lobby-768x1024x1.txt`, scratchpad). The tile is the 192 copy at 46.3 dB; the lowest is the die at 41.7 dB.
 3. ui reply check: 0 new ui-to-art entries on origin/main.
+
+Vision (hundred-and-nineteenth, 2026-12-03; from the hundred-and-eighteenth list, item 2: the lobby's symbols at 1x 320)
+1. DONE, PASS, no change: the lobby at 320 by 568, 1x, after a full scroll (`SCROLL=1`): 14 raster copies, every one at or above 39 dB (`v118-lobby-320x568x1-full.txt`, scratchpad). The crown's 128 copy reads 46.8 dB at 96 px, the diamond's 144 copy 48.5 dB at 99 px, the seven's 96 copy 42.8 dB at 95 px. The lowest is the die-5 128 copy at 40.8 dB at 109 px, 1.8 dB above the bar; no change.
+2. Check the die-5 copy at 109 px against its 384 master in PIL, the same method as the table. Check: one figure in this block; under 39 dB means a lossless 128 for the die-5 (a new copy, its bytes recorded).
+3. A new check, not yet in the sweep set: the lobby at 1280 by 800, 1x, after a full scroll (the desktop 1x, the widest common 1x). Check: RESULT line; any raster copy under 39 dB named.
+4. The Gem Rush HD paytable's 192 copies at 390 by 844, 2x (the 104 device px draw in the HD table, already at 170 KB of icons): read whether the 144 copy would pass there (the bytes are paid only when the Paytable opens). Check: one dB figure per icon at 104 px in the notes; no change unless one is under 39.
+5. The ui reply check, one line per run. Check: one line here.
