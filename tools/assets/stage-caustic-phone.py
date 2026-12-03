@@ -4,7 +4,7 @@
 
 The desktop floor is near black, so the cabinet's lights barely show on it (see the blocked note in docs/lanes/art.md). The phone
 floor is a violet mirror that already holds the crystals' reflections, and a pool of light under each cluster's base reads as the
-light the crystals throw. This adds a screen-blended pool under the left cluster (teal) and the right one (rose), in the floor
+light the crystals throw. This adds a screen-blended pool under each cluster in that cluster's own glass colour, in the floor
 rows only: the wall above the horizon strip is not touched, so the picture's top half is unchanged to the pixel.
 
 It edits `assets/machine/stage-gem-portrait.png` (the lane's source, 780 x 1200) in place. The first run keeps the original as
@@ -28,8 +28,10 @@ PATH = os.path.join("assets", "machine", "stage-gem-portrait.png")
 HORIZON_Y = 596                  # the wall stops above here; the horizon strip sits near 592 to 598
 POOLS = [
     # (centre x, centre y, radius x, radius y, colour, strength) at 780 x 1200
-    (215, 612, 120, 34, (0.35, 0.95, 0.78), 0.34),   # the left cluster's teal and mint
-    (565, 612, 125, 34, (0.98, 0.48, 0.72), 0.34),   # the right cluster's rose
+    # colours are each cluster's measured glass mean (saturated pixels above the horizon, 2026-12-03): the left cluster
+    # averages rose and the right one green-teal, so the pools take the colour of the cluster above them
+    (215, 612, 120, 34, (0.798, 0.554, 0.636), 0.34),   # the left cluster's rose glass
+    (565, 612, 125, 34, (0.652, 0.736, 0.637), 0.34),   # the right cluster's green-teal glass
 ]
 BLUR = 22                        # gaussian radius in px: the pools read as light, not as shapes
 MIN_LIFT, MAX_LIFT = 4, 60       # levels, under each base and anywhere on the floor
