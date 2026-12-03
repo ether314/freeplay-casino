@@ -23329,3 +23329,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog on slots restores focus to the Paytable button (already checked by focus-return; re-check after the roulette edit). Check: `node tools/ui/focus-return.cjs --width 390`.
 5. Lobby: the search field has an accessible name (a label or aria-label). Check: probe `input.game-search` accessible name (not only the placeholder).
 - Next: UI-W397-5 (search field accessible name).
+
+## UI-W375 result (2026-12-03)
+- Landscape check (`node tools/ui/landscape-check.cjs`, 844 by 390 and 667 by 375): 562 screens, sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 (recorded baseline 526, plus 2 lobby rows as before). Not grown. Exit 1 by design (recorded height limit). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (2026-12-03), each with its check
+1. Lobby tile hover shine: the sweep (css/app.css `.tile:hover .shine`, 0.9 s) is decorative motion. Check: it is reduced to a single short pass under `prefers-reduced-motion` (already present at css/app.css line 568) and the reduced-motion rule is confirmed in a measurement with `--reduced-motion` emulation.
+2. Tile captions on the arcade tiles: no change needed (12.08:1 measured in hover with the fixed tool). Skip.
+3. Phone landscape lobby: the first tile starts at 677 px at 844 by 390 (below the fold). Check: the hero is shorter at max-height 430 px so the first tile starts at or above 500 px; measured with the landscape check's position line.
+4. Filter pills at 320 px: the 11.5 px label is the smallest text in the lobby. Check: `small-text.cjs --below 12 --width 320` lists only the pill class, so the rule can stay as it is or move to 12 px with the fit check.
+5. Result-line contrast at 1280 px for crash, mines, keno and horses (the games not yet re-measured at 1280). Check: `result-contrast.cjs --ids <game> --width 1280 --tries 16` exits 0 for each.
+- Next: Vision item 5 (cheapest, measurement only), then item 3.
