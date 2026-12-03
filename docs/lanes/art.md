@@ -4229,8 +4229,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, sixty-second (2026-12-03)
 Written when the sixty-first queue closed. Two open items, each measured from the element's own box rather than a guessed corner.
 
-1. The desktop bulb ring's real box at 1280 by 800, 2x: read the frame's `::before` box (its inset is -39 px, so the ring's box is the frame's box grown by 39 px on each side), and clip its top-left corner from that box. Check: the clip is named, read by eye for a soft edge at 2x; decided either way.
-2. The base machine's centre reel symbol at 1280 by 800, 2x: the file the browser loads (`currentSrc`) and the drawn device pixels. Premise: desktop uses a larger copy than the phone's 192 px. Check: the ratio of the file's width to the drawn device pixels, decided against the sizing rule (about 1 to 1.5 times).
+1. LIMIT 2026-12-03: the ring's real box corner at 1280 by 800, 2x (`q28/q62/ring62/ring-box-topleft.png`, the frame grown by 39 px) is empty purple backdrop. The bulb ring is an SVG with transparent corners, so a corner crop cannot test its edge. The desktop check moves to the ring's left edge, in the sixty-third queue.
+2. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 1280 by 800, 2x (`#/slots`) loads `amethyst-288.webp` (`currentSrc`) and is drawn at 206 device px (102.8 CSS px), a ratio of about 1.4. Inside the 1-to-1.5 rule (`q28/q62/sym62/`). The 288 copy is the desktop size, as the phone's 192 is.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-third (2026-12-03)
+Written when the sixty-second queue closed. Two open items, each with a check.
+
+1. The desktop bulb ring's left edge at 1280 by 800, 2x: a 40 CSS px clip at x 0 and y frame top plus 70 (the same place as the 320 and 390 checks, the sixtieth queue's item 1). Check: the clip is named and read by eye for a soft edge at 2x; decided either way.
+2. The Boost centre reel symbol at 390 by 844, 3x (`#/slotsboost`): the file the browser loads (`currentSrc`) and the drawn device pixels, against the base's 1.12 times. Check: the ratio decided against the 1-to-1.5 rule, with the file name in the note.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
