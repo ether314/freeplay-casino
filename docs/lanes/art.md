@@ -5888,3 +5888,19 @@ Written when the seventy-first queue closed. Each item names its check.
 2. The sins' glows at 320 by 568, 1x (their 288 rung at the layout width of about 44 px, drawn at about 23 px after the zoom): spin one sin at that width (`W=320 H=568 DPR=1 IDS=pride`) and measure the glow drawn at its device size. Check: the file name and PSNR; a 64 copy for the sins if the 288 is under 39 dB at the drawn size.
 3. The halos at 320 by 568, 2x (88 device px): the file the probe draws (the 128 for the WIN_128 four, the 192 for the rest) and PSNR at 88 px. Check: a line per halo; any under 39 dB gets a fix.
 4. Item 4 of the seventy-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-first ship (DONE 2026-12-03, shipped 4af8cb1e with `--smoke slots,slotsboost,dice,lobby`).
+
+Seventy-second item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 320 by 568, 1x, 7 spins): the glow drawn is `envy-win.webp`, the 384 master, at 53 device px (a 7.2 ratio, bytes only). PSNR is the reference, so it passes by construction. The sin ladder has a 288 rung that should have been picked at this width (288 is the smallest candidate at or above the 57 px sizes band), so the master choice is not explained yet; it costs bytes (about 15 KB per win), not quality. Recorded as observed; no change.
+
+Seventy-second item 3 (DONE 2026-12-03, measured at 88 device px, the 320 by 568, 2x cells): the 192 copies read crown 52.3 dB, diamond 51.7, bars 54.7, seven 54.6; the 128 copies read amethyst 50.9, emerald 51.0, topaz 51.0, ruby 52.1. All pass. The 64 rung does not apply at 88 px. No change.
+
+Seventy-second item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-third (2026-12-03)
+Written when the seventy-second queue closed. Each item names its check.
+
+1. Explain the sin glow's master choice at 320 by 568, 1x (seventy-second item 2): log the `sizes` attribute and the `currentSrc` of the sin's cell right after a win, and the cell's layout width, in the probe (`sinwin.cjs` with a log line). Check: one line naming the `sizes` the cell holds at the win and which candidate the browser picked, and whether the 288 rung is ever drawn for a sin on a 1x phone.
+2. The sins' 288 rung at its drawn size on the 1x phone (the rung the browser should pick): PSNR at the device size of that cell (about 53 px per the probe). Check: one PSNR figure; if under 39 dB, a sin 64 copy (the halos' method) goes in the sin ladder as a cross-lane change.
+3. The star burst's 288 at 320 by 568, 1x (the star's cell is 22 to 65 device px across the zoom bands): one PSNR at 23 px and one at 65 px (65 already 46.6 dB). Check: both figures in these notes; under 39 dB at 23 px gets a 64 copy (the halos' method) and a srcset rung in slots.js (cross-lane).
+4. Item 4 of the seventy-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
