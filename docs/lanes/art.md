@@ -8701,3 +8701,13 @@ Queue, three-hundred-and-sixteenth (2026-12-03) — the new scaling class (125 a
 1. Paytable (slots) at 1280 by 720, DPR 1.25 (the 125 percent 720p laptop, 1600 by 900 device): `SIZES=1280x720@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named (a diamond line means the diamond's 96 at its band needs the same treatment; a seven or star line is a new miss to record).
 2. Lobby at 1280 by 720, DPR 1.25: `SIZES=1280x720@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-sixteenth, results (2026-12-03)
+1. Paytable (slots) at 1280 by 720, DPR 1.25: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. Lobby at 1280 by 720, DPR 1.25: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-seventeenth (2026-12-03)
+1. Paytable (slots) at 1920 by 1080, DPR 1.5 (the 150 percent full-HD laptop's Paytable, 2880 by 1620 device; the 1.5 class has not had its Paytable run at this width): `SIZES=1920x1080@1.5 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Paytable (slots) at 1366 by 768, DPR 1.25 (the 125 percent 1366 laptop, 1708 by 960 device): `SIZES=1366x768@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
