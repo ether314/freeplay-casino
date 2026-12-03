@@ -19741,14 +19741,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W289-1.
 
-- W289-1 Pick Three result line after one draw at 320 px ("1 match. Two or more to win. N…"): 0 overlaps. Pass.
-- W289-2 Crash result line after one round at 320 px ("Crashed at 1.02× before you ca…"): 0 overlaps. Pass.
+## UI-V9bg results (2026-12-03): all pass, no code
+- V9bg-1: `text-widows.cjs --widths 390` exit 0. Pass.
+- V9bg-2: on an uncollected day, the first Tab from the card lands on COLLECT (46 px). Pass.
+- V9bg-3: after collecting, the card holds no button of its own (the only match in its scope is the featured link, which sits outside the card's controls). Pass.
+- V9bg-4: the "Add ₿100.00" top-up button (`canTopUp()`, shown when the balance is below the daily amount) is 46 px tall at 390, at top 485. Measured with the balance set to ₿5.00 in the test store. Pass.
+- V9bg-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bh (the UI-V9bg queue is done).
 
-## Section UI-W290: next queue (each with its check)
+## Section UI-V9bh: next queue (2026-12-03)
+1. UI-V9bh-1 (Vision): the top-up "Add" button is announced with the amount it adds (its text "Add ₿100.00" already does). Check: its accessible name contains "₿". Files: none unless it fails.
+2. UI-V9bh-2 (Vision): after "Add" is pressed, a toast confirms the gain ("+₿x in tokens") (the live region announces it). Check: press Add on a low balance, the live region text contains "+₿". Files: js/lobby.js only if it fails.
+3. UI-V9bh-3 (Vision): after "Add", the Add button disappears once the purse is at the daily amount. Check: the Add count goes to 0. Files: js/lobby.js only if it fails.
+4. UI-V9bh-4 (Vision): the lobby keeps its layout when the Add button is shown (no sideways scroll at 320). Check: scrollWidth ≤ clientWidth at 320 with the Add shown. Files: css/app.css only if it fails.
+5. UI-V9bh-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bh-1.
 
-1. Vision: the Keno result line after one draw at 320 px does not overlap a control. Check: the overlap measurement on `#/keno` after one draw.
-2. Vision: the Mines result line after one reveal at 320 px does not overlap a control. Check: the same measurement on `#/mines` after one reveal.
-3. Vision: the Horses result line after one race at 320 px does not overlap a control. Check: the same measurement on `#/horses` after one race.
-4. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
-
-- Next: UI-W290-1.

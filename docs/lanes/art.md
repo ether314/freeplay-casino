@@ -6880,3 +6880,23 @@ Queue, one-hundred-forty-fifth, closed (2026-12-03), item 146.1 (a failure found
 - Item 2 of the one-hundred-forty-sixth queue (the 1366 by 768 win sweep) is still to run. The 145 queue's item 1 found that the lobby at 3x draws masters, so it measures no copies.
 - Commit message note: `64286278` says "one-hundred-sixth queue"; it should read "one-hundred-forty-sixth". The commit is on main and was not rewritten.
 - ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-sixth, results (2026-12-03)
+1. Paytable at 390 by 844, 3x: see item 146.1 above (first run failed, fixed by lossless 144 copies, re-run passes).
+2. Win sweep at 1366 by 768, 1x (slots): DONE. 6 copies at 103 to 105 px, RESULT every copy at or above 39 dB; lowest star-burst-288 at 44.0 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-seventh (2026-12-03)
+1. `seven-gem-144.webp` (the Paytable's seven icon at 3x, lossy, 42.4 dB at 108 px, a caveat in 146.1): find its source. If `assets/symbols-3d/seven-gem.png` exists, re-encode it with `tools/assets/symbol-144.py seven-gem` (check: the file's PSNR at 108 px and its bytes); if there is no PNG, record that the file has no source and leave it. Check: the RESULT line of `SIZES=390x844@3 IDS=slots node tools/playtest/paytable-sweep.cjs`, and the seven icon's value.
+2. The lobby at 390 by 844, 3x: the masters it draws (crown and seven at 320 px, diamond at 378 px, tile-gem-rush at 462 px) have no copy, so no copy check runs there. Measure the master's size against the drawn size, and name any master drawn at 1.5 times or more of its source. Check: each master's drawn ratio, one line each in the notes. Measure only; no change without a copy in its place.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-seventh, results (2026-12-03)
+1. `seven-gem-144.webp`: NO CHANGE. There is no PNG render for the seven-gem set (only `seven.png`, which is the `seven` set). Its master, `seven-gem.webp`, is a lossy VP8 with an ALPH chunk, so a lossless copy cannot be made from it here. The copy stays at 42.4 dB at 108 px (passes). Recorded as the source limit; the fix would be a seven-gem PNG render from the owner's art source, which is not in this repo.
+2. The lobby masters at 390 by 844, 3x: MEASURED, no copy needed. The masters are drawn below their source size: crown 320 px of 384 (0.83 times), seven 320 of 384 (0.83), diamond 378 of 384 (0.98), the Gem Rush tile 462 of 576 (0.80). None is drawn larger than its source, so none is over-sized.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-eighth (2026-12-03)
+1. Win sweep at 1920 by 1080, 1x (slots): `SIZES=1920x1080@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+2. Paytable at 1366 by 768, 1x (slots): `SIZES=1366x768@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 or 64 copy drawn.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
