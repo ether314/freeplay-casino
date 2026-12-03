@@ -4257,8 +4257,17 @@ Items 1 to 3 are closed; item 4 closes the queue.
 Queue, sixty-fifth (2026-12-03)
 Written when the sixty-fourth queue closed. Three open items, each measured at the smallest phone or from the file the browser loads.
 
-1. The flat base's centre symbol at 320 by 640, 3x: the 1.47 ratio from item 3 is close to the limit. Premise: the flat machine's `srcset` (`js/games/slots.js` lines 109 to 111) chooses 192 for this width. Check: at 1.47, decide whether the 144 band is worth the games lane's change; decided either way, with the reason in the note.
-2. The Boost centre symbol at 320 by 640, 3x (`#/slotsboost`): the same read as item 1 for the Boost machine. Check: the loaded file and the ratio, decided against the rule.
+1. DECIDED 2026-12-03, no change: at 1.47 the flat base's 320 px symbol passes the rule, and a 144 band would be a games-lane `srcset` change for a gain of about 0.4 times one symbol's bytes. Not made.
+2. DECIDED 2026-12-03, no change: the Boost centre symbol at 320 by 640, 3x (`#/slotsboost`, `q28/q65/symboost320/`) loads `amethyst-192.webp` and is drawn at about 131 device px, a ratio of 1.47, the same as the base.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-sixth (2026-12-03)
+Written when the sixty-fifth queue closed. Three open items, each a measurement from the file the browser loads.
+
+1. The flat base's centre symbol at 1920 by 1080, 2x (`#/slots`): the file loaded and the drawn device pixels. Premise: the desktop's larger copy keeps the ratio at or under 1.5 at the widest desktop. Check: the ratio, decided against the rule, with the file named.
+2. The Boost centre symbol at 1280 by 800, 2x (`#/slotsboost`): the same read as item 1 for Boost at a common desktop width. Check: the ratio, decided against the rule.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
