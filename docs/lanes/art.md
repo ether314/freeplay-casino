@@ -5271,3 +5271,16 @@ Written when the thirtieth queue closed. Each item names its check.
 1. The hero's crown (`g2`, 124 px hint) at 320 by 568 and 360 by 740, 1x: the copy it takes and the PSNR at its drawn size (the 122 px reading was 39.1 dB). Check: the figures here; a fix only if it is under 39 dB at a width a player sees.
 2. The lobby tiles at 390 by 844, 2x, WebGL on: the copy each sprite tile takes and PSNR at its drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
 3. Item 3 of the thirtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-first item 1 (DECIDED 2026-12-03, no change; the hero crown at 320 by 568 and 360 by 740, 1x): the crown draws 121.8 device px at both widths (the `g2` hint is 124 px) and takes crown-128. PSNR at the drawn size: crown-128 39.1 dB (passes, 0.1 dB to spare); crown-192 47.6 dB at 1.57 times, over the band, bytes only. Decision: keep 128. The margin is thin: a change to the resample or the encoder could take it under 39, so the next lobby run should re-measure the crown first (a fix then is the `g2` hint at 130 px, which sends it to 192).
+
+Thirty-first item 2 (DONE 2026-12-03, `lobby390.cjs`, the lobby's sprite tiles at 390 by 844, 2x, WebGL on; PIL premultiplied PSNR at the drawn size): crown-288 at 213 device px (106.6 CSS) 48.6 dB; crown-288 at 232 px (116 CSS) 46.8 dB; diamond-288 at 260 px (129.8 CSS) 43.8 dB; seven-288 at 213 px 53.0 dB. All pass. The coin is flat art and not judged. No change.
+
+Thirty-first item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-second (2026-12-03)
+Written when the thirty-first queue closed. Each item names its check.
+
+1. The sprite tiles of the other lobby art families (the Vault art `c`, the Gem Rush 3D art, and the slot art) at 320 by 568, 2x, WebGL on: the copy each takes and its PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+2. The hero crown's margin (`g2`, 39.1 dB at 122 px): re-measure it at 320 by 568, 1x, and at 360 by 740, 1x, with the resample rounded as the browser rounds the device width, and record both. Check: two figures here; a figure under 39 dB gets the `g2` fix (a 130 px hint).
+3. Item 3 of the thirty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
