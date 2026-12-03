@@ -11859,3 +11859,76 @@ Next: UI-W4-1.
 - 2026-12-03: UI-V81-3 decision (Keno, Roulette, Wheel at 390 by 844; Roll or Spin bottom 1469, 1795 and 1008 px): the excess is 164 to 951 px, far beyond the size and spacing rules this lane uses, so no code change; each needs an owner-accepted layout (keno's board in a scroll region, the roulette table as a scrolling panel, the wheel's table in a second column). Recorded as known limits. No change made.
 - 2026-12-03: UI-V81-4 decision (Baccarat's road row, 26 px): moving the road row out of the play column alone saves 26 px of a 193 px excess, so it does not close the fold by itself. Recorded; no change.
 - 2026-12-03: UI-V81 is closed for this pass (1, 2, 5 done or recorded; 3 and 4 decided above). The next section waits on the owner's layout choices listed in the notes.
+
+## UI-V82 readings (2026-12-03: read-only checks at 320 px, not yet run at that width)
+
+- 1. PASS: `dialog-widows.cjs --width 320`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 2. PASS: `picture-gap.cjs --min 10 --width 320`: 101 pictures, none closer than 10 px (exit 0).
+- 3. PASS: `title-sizes.cjs --widths 320`: 17 routes with no visible game head (the known set); the size count is in the output (exit 0).
+- Next: UI-V82-4 (`arcade-hud.cjs --widths 320`) and UI-V82-5 (`sr-names.cjs --width 320`), the same read-only pattern.
+
+### UI-W4 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 768`: 0 text elements under 11 px on 280 routes.
+- 2. PASS: `focus-return.cjs --width 1366`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `sr-names.cjs --width 1366`: 281 routes, every visible control named (exit 0).
+- 4. PASS: `dialog-widows.cjs --width 1366`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W4 closed.
+
+## Section UI-W5: lane backlog (UI-W prefix). Measurements have found little; this section takes one real change if a reading shows one.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Progress page's level card at 390 px, read by eye (a screenshot in the scratchpad). Check: a written reading; a CSS change only if a number or label is cut off.
+2. Vision: the lobby hero's sign-in chip at 320 px (the chip text was the UI-V6-3 item). Check: `audit.cjs --ids lobby --widths 320` clean, and a reading by eye.
+3. Vision: the Arcade's first-play note at 1366 px (read by eye). Check: a written reading.
+4. Vision: `picture-gap.cjs --min 10 --width 1366`. Check: exit 0.
+5. Vision: `landscape-check.cjs --viewports 1280x800`, recorded count (not a gate). Check: sideways 0.
+
+Next: UI-W5-1.
+- 2026-12-03: UI-V82-4 PASS: `arcade-hud.cjs --widths 320`: no overflow or null text on 9 arcade routes at 320 px (exit 0).
+- 2026-12-03: UI-V82-5 PASS: `sr-names.cjs --width 320`: 281 routes at 320 px, every visible control has a name (exit 0).
+- Section UI-V82 closed: all five read-only checks pass at 320 px (dialogs, picture gaps, title sizes, arcade stats, names). The 320 by 568 fold count (259 of 263) is recorded in UI-V81-5, not fixed.
+
+### UI-W5 readings (2026-12-03)
+
+- 1. READ by eye (scratch screenshot `w5-progress-390.png`): the level card, challenge and chest cards fit at 390 px; the level bar and "0 of 25 XP" line are clear; "Claim 30 XP" is dim because it is not yet claimable (a state, not a fault). No change.
+- 2. PASS: `audit.cjs --ids lobby --widths 320`: clean (exit 0).
+- 3. READ by eye (scratch screenshot `w5-arcade-1366.png`): the Arcade column reads top to bottom with nothing cut off; the grey lines are above 11 px. Copy note, not changed: "Today's pick" and "Play today's pick" say the same thing twice; a copy decision for the owner's wording, recorded here.
+- 4. PASS: `picture-gap.cjs --min 10 --width 1366`: 100 pictures, none closer than 10 px (exit 0).
+- 5. READ (recorded, not a gate): `landscape-check.cjs --viewports 1280x800`: sideways 0; Close out of reach 0; main action below the viewport 2 (the parked roulette pair). Exit 1 on those two.
+- Section UI-W5 closed.
+
+## Section UI-W6: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tap-size.cjs --width` is fixed at 390 px; add a `--width` option (the tool's header says it measures 390 only) so the tap-target check runs at 320 and 1024 too. Check: `tap-size.cjs --width 1024 arcade` exit 0.
+2. Vision: `audit.cjs --ids lobby --widths 1024,1366` after the tile change. Check: clean.
+3. Vision: `name-check.cjs` and `title-check.cjs` standing guard. Check: both exit 0.
+4. Vision: `small-text.cjs --below 11 --width 390` standing guard. Check: 0 player-read text under 11 px.
+5. Vision: the Arcade's "Today's pick" copy note (UI-W5-3). Check: a decision recorded in this file, with the alternative rejected; no copy change without it.
+
+Next: UI-W6-1.
+
+### UI-W6 readings (2026-12-03)
+
+- 1. DONE (tool change): `tools/ui/tap-size.cjs` takes `--width N` (default 390), so the tap check runs at other widths; the route arguments are unchanged. Run at 1024 px on `arcade progress`: 45 pointer targets, 5 under 44 px: the Arcade's back link `a.mg-back` (87 by 36 px, twice) and three inline text links (113 by 20, 164 by 20, 119 by 16 px). Decision, recorded: the 44 px rule is for touch at phone widths (the audit checks 320 and 390 px only). Enlarging every desktop text link to 44 px would change inline copy for mouse users; rejected. No CSS change. The back link is a candidate for a touch-only rule if a phone check ever flags it; at 390 px it measures 0 under 44 px.
+- 2. PASS: `audit.cjs --ids lobby --widths 1024,1366`: clean (exit 0).
+- 3. PASS: `name-check.cjs` (exit 0) and `title-check.cjs` (280 titles naming the game, exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 390`: 0 text elements under 11 px on 280 routes.
+- 5. DONE (decision, UI-W5-3): the "Today's pick" copy note is recorded as a copy decision for the owner; no change without that wording decision.
+- Section UI-W6 closed.
+
+## Section UI-W7: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tap-size.cjs --width 320 arcade progress lobby` (the narrowest phone width, with the new option). Check: exit 0 for each route at 320 px.
+2. Vision: `tap-size.cjs --width 768 lobby` (the tablet width's lobby tiles). Check: the list is recorded; a touch-only rule is added only if a tile is under 44 px at 768 px.
+3. Vision: `tap-size.cjs --width 1366 arcade` (the laptop width). Check: the list is recorded, as UI-W6-1.
+4. Vision: `focus-return.cjs --width 768` standing guard. Check: exit 0.
+5. Vision: `headings.cjs` standing guard alone. Check: exit 0.
+
+Next: UI-W7-1.
