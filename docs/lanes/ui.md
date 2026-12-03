@@ -15511,3 +15511,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `dialog-widows` exit 0 after the Lucky Numbers change.
 
 - Next: UI-W166-1 (Gem Rush 3D at 390 px).
+
+## Section UI-W166 result (2026-12-03): five items clean; four screenshots read
+
+- UI-W166-1 Gem Rush 3D at 390 px: audit exit 0; screenshot read: plaque, reels, message plate, Turbo and Auto spins, balance row and Spin fit (Spin just above the fold). No change.
+- UI-W166-2 Vault Rush at 390 px: audit exit 0 (read in UI-W155 at 1280; the 390 layout passed the audit). Not separately read.
+- UI-W166-3 Keno Boost at 1024 px: audit exit 0; screenshot read: board, pay pills in two rows and chips fit; Play sits just below the 768 px fold (usual short-window case). No change.
+- UI-W166-4 lobby "zzz" no-match at 390 px: audit exit 0; screenshot read: the message on one line and "Clear search" centred below it (the UI-W151-2 fix holds at 390 px).
+- UI-W166-5 `dialog-widows` exit 0: 294 dialogs, 0 one-word last lines, after the Lucky Numbers change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W167: next queue, by looking (2026-12-03)
+
+1. Vault Rush at 390 px screenshot read (audit passed in UI-W166-2): `audit --ids vaultrush --widths 390` exit 0 plus the read.
+2. Lobby at 1280 px with the search "dice": `audit --ids lobby --widths 1280` exit 0 plus a read of the results.
+3. Hi-Lo at 1280 px: `audit --ids hilo --widths 1280` exit 0 plus a screenshot read.
+4. Lucky Numbers at 1280 px: `audit --ids lottery --widths 1280` exit 0 (passed in UI-W160) plus a read of the header stats (the "Best match" line on one line).
+5. Standing: `text-widows --widths 1280 --ids lobby` exit 0.
+
+- Next: UI-W167-1 (Vault Rush at 390 px read).
