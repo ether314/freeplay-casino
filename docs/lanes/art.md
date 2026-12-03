@@ -6133,3 +6133,14 @@ Written when the eighty-ninth queue closed. The 1x phone halo draw path stays pa
 1. Diamond 128 copy for the 88 px watch item: encode `diamond-128.webp` from the master with the same Lanczos method, then `ptpsnr.py 88` on it. Check: PSNR at 88 px. If it is 42 dB or more, write the ladder change for `slots.js` in cross-lane (a decision for the games lane, not made here).
 2. Gem Rush Paytable at 1920 by 1080, 2x: `ptslots1920x2.cjs`, then `ptpsnr.py` at the drawn px on each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
 3. Item 3 of eighty-ninth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninetieth, results (2026-12-03)
+1. Diamond 128 copy for the 88 px watch item: MEASURED, no file added. Encoded in scratch from `diamond.webp` (Lanczos on RGBa, lossless method 6, 7.7 KB). At 88 px it reads 47.7 dB against the master, against 39.6 dB for the 96 copy now drawn. Decision: keep the 96 for now. It passes, and a ladder change in `slots.js` belongs to the games lane; if the games lane wants the margin, the 128 copy is measured and ready (the 47.7 dB figure above).
+2. Gem Rush Paytable at 1920 by 1080, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-first (2026-12-03)
+Written when the ninetieth queue closed. The 1x phone halo draw path stays parked.
+1. Paytable at 320 by 568, 2x: `ptslots320x2.cjs` (write it from `ptslots390x2.cjs`, changing the viewport) and `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Halo 384 masters at 1366 by 768, 2x (the rule from the eighty-third run): `sinwin2.cjs` with the same size, measure the drawn master at its px with `ptpsnr.py` (the master is 99 dB against itself by construction, so record it as a no-op check). Check: the file and px in one line.
+3. Item 3 of ninetieth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
