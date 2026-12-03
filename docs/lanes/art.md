@@ -5195,3 +5195,8 @@ Written when the twenty-fifth queue closed. Each item names its check.
 1. The reel band at 2x phones from 361 to 430 px wide (the `MID_2X` band shipped in dd2ed039): the reel copies at 375 by 667 and 414 by 896, 2x, with PSNR at the drawn size, one line per sharp name. Check: the figures in these notes; any under 39 dB gets a fix or its own item.
 2. The reel at 1x phones (WebGL off), 390 by 844 and 360 by 740: the copies the reel takes, with PSNR, one line per name. Check: one line each; any under 39 dB gets its own item.
 3. Item 3 of the twenty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-sixth item 1 (DONE 2026-12-03, PIL premultiplied PSNR, the reel copies at 2x phone widths 375 by 667 and 414 by 896, WebGL on). Drawn: 108 device px at 375 (54.1 CSS), 123 device px at 414 (61.4 CSS).
+- At 375 (108 px), the copies the page takes: topaz-128 45.6 dB; emerald-128 45.6; ruby-128 46.3; amethyst-128 45.3; bars-144 39.6; star-144 41.9; diamond-144 44.6. All pass.
+- At 414 (123 px), before the fix: topaz-128 41.0; emerald-128 40.6; ruby-128 41.5; amethyst-128 40.7; bars-144 38.4 (UNDER the bar); star-144 40.8; diamond-144 42.1; seven-gem-144 41.1.
+- Fix shipped: `assets/symbols-3d/webp/bars-128.webp` (new, lossless, method 6, from `bars.png`), and `bars` added to `SHARP_AT_1X` in `js/games/slots.js` (cross-lane line in cross-lane.md). After: bars-128 44.2 dB at 123 px and 47.7 at 108 px, and the reel takes it at 414 by 896, 2x. The sprite check over the six cases: exit 0, 0 new rows.
