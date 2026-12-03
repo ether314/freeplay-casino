@@ -5618,3 +5618,21 @@ Written when the fifty-fourth queue closed. Each item names its check.
 2. The base Gem Rush Paytable at 1920 by 1080, 2x (the desktop Paytable icons at the density the Paytable draws most often): the copy each icon takes and its PSNR (`ptslots1366x2.cjs` at 1920 by 1080, then `ptpsnr.py`). Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (games lane, cross-lane line) or a parked line with its reason.
 3. The sprite-ratio sweep of the lobby at 1920 by 1080, 2x with WebGL on (`--routes lobby --cases 1920x1080@2`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
 4. Item 4 of the fifty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-fifth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 2x): the reels draw the 384 master files at 293 device px (ratio 1.31, in band). A master compared with itself is the reference, so the PSNR is 99 by construction and says nothing; no change. The probe caps its output at 40 entries, so the seventh symbol is not in the list.
+
+Fifty-fifth item 2 (FOUND A FAULT, FIXED 2026-12-03, `ptslots1920x2.cjs`): the base Paytable at 1920 by 1080, 2x took the 384 master for all eight icons, at 96 device px (4 times). The reel bands (`146px` as the fallback) sized the Paytable's icons, which are 48 CSS px. The earlier `sizes` changes were rejected because the same URL leaked into the reels (art.md, the base Paytable Blocked note). Fix in js/games/slots.js (games lane, cross-lane line in cross-lane.md): the Paytable's gem icons take `spriteImg(..., forPaytable)`, with their own `?pt` URLs and `sizes` of `(max-width: 600px) 36px, 48px`. The copies: 96 at 2x (1920 by 1080 and 390 by 844 at 72 device px: 46.0 to 49.9 dB, 1.33 times), 64 at 1x (390 by 844 at 36 px: 47.5 to 51.1 dB, 1.78 times, bytes only, parked as before). At 1920 by 1080, 2x the old master was 36 KB against a 96 copy near 8 KB.
+
+Fifty-fifth item 2 also found a gap in the sprite check: `sprite-ratio.cjs` read a `?pt` name as not a webp file and left those rows unjudged (the sprite count fell from 28 to 21). Fixed in the tool (the query is stripped before the name is read). Re-run with the fix: `--routes slots,slotsboost --cases 390x844@1,390x844@2,1920x1080@2,1366x768@2`: exit 0; 28 sprites per case; 0 out of band; 16 parked (the known phone Paytable icons at 1x).
+
+Fifty-fifth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes lobby --cases 1920x1080@2`): exit 0; 12 sprites, 0 out of band, 0 parked (widest 1.35, narrowest 1.13).
+
+Fifty-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-sixth (2026-12-03)
+Written when the fifty-fifth queue closed. Each item names its check.
+
+1. Ship the Paytable fix (fifty-fifth item 2) with the smoke test on slots, slotsboost, dice and lobby: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the Paytable copies named in fifty-fifth item 2 in the notes.
+2. The Paytable at 1366 by 768, 1x (the laptop 1x Paytable, now the 96 or 128 copies at 48 px, or the 64 copy by the 48 band): the copy each takes and its PSNR at 48 device px. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+3. The Paytable crown at 1x phone (payCrown, the plain `crown-96.webp` at 36 px, 2.67 times): decide between the crown's 64 copy through `?pt` (in band at 1.78, the same as the other icons) and the parked row. Check: the PSNR of crown-64 at 36 px and the decision line in these notes.
+4. Item 4 of the fifty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.

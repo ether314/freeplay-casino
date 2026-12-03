@@ -44,7 +44,8 @@ const server = http.createServer((req, res) => {
 });
 
 const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) => {
-  const name = e.currentSrc.split('/').pop();
+  // fifty-sixth queue (art lane): the Paytable's icons carry a `?pt` query (their own URLs); strip it, or those rows go unjudged
+  const name = e.currentSrc.split('/').pop().split('?')[0];
   const m = name.match(/-(\d+)\.webp$/);
   const file = name.endsWith('.webp') ? (m ? +m[1] : 384) : null;
   const drawn = e.getBoundingClientRect().width * dpr;
