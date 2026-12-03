@@ -18473,3 +18473,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9f-5 (Vision): the lobby's filter bar keeps its tab order after a Home/End move. Check: after ArrowRight on the chips, Tab leaves the bar to the games. Files: none unless it fails.
 - Next: UI-V9f-1.
 
+## UI-V9f-1 result (2026-12-03): Home and End in the grid
+- Decision: Home and End go to the first and last game shown (the filtered list when a query or chip is on). Rejected: Home and End moving the caret in the search field (they are for the field when it has focus; the grid handles them only from a tile).
+- Probe at 390 px: End from tile 5 → 279 (Gem Pairs); Home → 0 (Gem Rush); "dice" + ArrowDown + End → 67 (the last of 68 matches); no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9f-2.
+
