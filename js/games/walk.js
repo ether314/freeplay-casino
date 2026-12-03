@@ -137,7 +137,7 @@ export function mountWalk(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'wk-steps', style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0' }, tiles),
       h('div', { style: 'text-align:center' }, endEl),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Ends at -1 or +1 · ${pay[1]}×` }), h('span', { class: 'ck-pay', text: `Ends at -3 or +3 · ${pay[3]}×` }), h('span', { class: 'ck-pay', text: 'Any other end · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Ends at -1 or +1 · ${pay[1]}:1` }), h('span', { class: 'ck-pay', text: `Ends at -3 or +3 · ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: 'Any other end · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), walkBtn)),
       h('p', { class: 'hint', text: note }),
     ),
