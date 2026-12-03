@@ -21091,3 +21091,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the Lottery, Blackjack and Baccarat game pages' header return lines (`.game .muted.small`), which were not in W305-2. Check: each at least 4.5:1, recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W308-1.
+
+## UI-W308 results (2026-12-03)
+- W308-1 bottom navigation: the lobby has none (the selectors `nav a`, `.tabbar button`, `.bottom-nav button` match nothing). Not applicable.
+- W308-2 header return lines: lottery 12.61:1 (lowest), blackjack 12.49:1, baccarat 12.73:1. Pass.
+
+## Section UI-W309: next queue (each with its check)
+
+1. Vision: the lobby search field's placeholder text at 390 px, pixel-sampled (placeholder colour via `::placeholder`, sampled with the same method). Check: at least 4.5:1, recorded here.
+2. Vision: a toast (`.toast`) after a bet at 390 px, if one appears, via `text-contrast.cjs`. Check: at least 4.5:1, or the toast's absence recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W309-1.
