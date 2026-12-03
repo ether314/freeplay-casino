@@ -13776,3 +13776,18 @@ Next: UI-W108-1 (the progress card's keyboard focus at 390 px).
 - UI-W107 (ui lane, measured): `audit keyboard --widths 390` across all 281 screens: clean (exit 0). Every visible control is reached by Tab at phone width and shows a focus style. This is the first full keyboard pass at 390 px; the earlier full pass was at 1280 px.
 =======
 >>>>>>> origin/main
+- UI-W108 item 1 DONE: `audit keyboard --ids progress --widths 390`: clean, 1 screen (exit 0).
+- UI-W108 item 2 DONE: `text-widows --widths 320 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W108 item 3 DONE: `title-sizes`: 2 sizes at 320, 390 and 1280 px (exit 0). The 14 to 17 routes without a visible `.game-head h1` are the art-titled screens, a recorded design choice, not a fault.
+- UI-W108 item 4 DONE: `picture-gap --min 10`: 101 pictures, 0 closer than 10 px (exit 0).
+- UI-W108 item 5 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
+
+## Section UI-W109: the next Vision list (2026-12-03)
+
+The UI-W108 list passes with no change. Five new Vision items, each with its check:
+  1. Arcade HUD stat boxes at 320 and 390 px: `node tools/ui/arcade-hud.cjs --widths 320,390`, exit 0.
+  2. Lobby return text matches the notes: `node tools/ui/return-text.cjs --lobby`, exit 0.
+  3. Screen reader names on the lobby and the busiest games: `node tools/ui/sr-names.cjs`, exit 0.
+  4. Landscape phone (568 by 320) on the lobby and progress: `node tools/ui/landscape-check.cjs --viewports 568x320`, no sideways scroll on those routes.
+  5. Phone fold on the arcade and progress: `node tools/ui/fold-check.cjs`, no new main action below the fold on those routes beyond the recorded limits.
+Next: UI-W109-1 (the arcade HUD at 320 and 390 px).
