@@ -7333,3 +7333,14 @@ Queue, one-hundred-eighty-fourth (2026-12-03)
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 184 items 1 and 2, running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-fourth, results (2026-12-03)
+1. Win sweep at 1280 by 1024, 2x: DONE, RESULT every copy at or above 39 dB, 8 copies (all masters at 293 and 329 px: the seven halos, the star burst; 99 dB by construction).
+2. Paytable at 1280 by 1024, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher.
+3. ui reply check on origin/main: 0 replies.
+4. The sins' win pictures against their truth (a new item, run in queue 185): DONE. The truth is each sin's SVG rendered at 384 (`tools/assets/render-svg.cjs`, the same as `sins-halos.sh`), with its glow composited as the script does. At 165 px: the 288s read envy 39.4, pride 39.1, sloth 40.6, greed 40.6, gluttony 42.5, lust 44.1 dB; the masters 42.2 to 46.6 dB at 165 px. At 293 px the masters read pride 39.7 (the lowest), envy 40.7, sloth 41.8, greed 41.5, gluttony 43.5, lust 44.5 dB.
+
+Queue, one-hundred-eighty-fifth (2026-12-03)
+1. The sins under 40 dB (envy 288, pride 288, pride master): DONE, a change, no games-lane file (the sins keep the 288 rung and their names). Lossless copies from the truth: `pride-win.webp` 26,886 B (was 13,440), `pride-win-288.webp` 53,026 B (was 11,348), `envy-win-288.webp` 68,406 B (was 12,954). Against the truth: pride 288 at 165 px 54.6 dB, envy 288 55.3 dB. The sins' other copies (sloth, greed, gluttony, lust, and the other masters) are over 40 dB and stay lossy. Bytes: about +110 KB across the three, all paid on a sin win; the sins' own draw (165 px and 293 px) takes the 288 or the master. `tools/assets/sins-halos.sh` writes all seven pictures lossless now. Note: envy's and pride's lossy files are replaced; the other five sins' pictures are still the lossy ones (not re-encoded this round, since they are over 40 dB).
+2. Win sweep at 1920 by 1080, 1x (slots and lust, so a sin draws): `IDS=slots,lust SIZES=1920x1080@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any sin copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

@@ -16,8 +16,8 @@ for item in $SINS; do
   convert -size 384x384 radial-gradient:"rgba($rgb,0.8)"-"rgba($rgb,0)" "$TMP/$name-glow.png"
   convert "$TMP/$name-glow.png" "$TMP/svg/$name.png" -background none -composite "$TMP/$name-win-384.png"
   convert "$TMP/$name-win-384.png" -resize 288x288 "$TMP/$name-win-288.png"
-  convert "$TMP/$name-win-384.png" -quality 90 "assets/sins/win/$name-win.webp"
-  convert "$TMP/$name-win-288.png" -quality 90 "assets/sins/win/$name-win-288.webp"
+  convert "$TMP/$name-win-384.png" -define webp:lossless=true -define webp:method=6 "assets/sins/win/$name-win.webp"  # lossless (art lane, queue 185)
+  convert "$TMP/$name-win-288.png" -define webp:lossless=true -define webp:method=6 "assets/sins/win/$name-win-288.webp"
 done
 rm -rf "$TMP"
 echo "wrote the sin win pictures in assets/sins/win/"
