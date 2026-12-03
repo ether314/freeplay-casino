@@ -11568,4 +11568,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `focus-return.cjs --width 768` (the dialogs' focus at the tablet width). Check: exit 0.
 5. Vision: `sr-names.cjs --width 768`. Check: exit 0.
 
-Next: UI-V71-1.
+## UI-V71 readings (2026-12-03)
+
+- 1. PASS: `return-text.cjs --paytable`: 280 routes; 10 Paytable returns checked; 0 mismatches (exit 0).
+- 2. PASS: `return-text.cjs --lobby`: 280 tiles; 239 compared with the header, 5 with the note; 0 mismatches (exit 0). Informational: 12 screens state no return at all (the Seven Sins and boost tiles), so there is nothing to compare; this is recorded, not a failure.
+- 3. PASS: `name-check.cjs` (280 tiles, 0 mismatches) and `title-check.cjs` (280 tab titles, 0 mismatches), both exit 0.
+- 4. PASS: `focus-return.cjs --width 768`: 294 dialogs, 0 focus failures (exit 0).
+- 5. PASS: `sr-names.cjs --width 768`: 281 routes, every visible control named (exit 0).
+- Section UI-V71 closed.
+
+## Section UI-V72: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `dialog-widows.cjs --width 768` (Paytable and "Your numbers" paragraphs at the tablet width). Check: exit 0.
+2. Vision: `arcade-hud.cjs --widths 768,1024` (the arcade stat boxes at the tablet and laptop widths). Check: exit 0.
+3. Vision: `picture-gap.cjs --min 10` at 768 px (the picture gap at the tablet width; the 390 px run is UI-V69-4). Check: exit 0.
+4. Vision: `small-text.cjs --below 11 --width 390` (the phone width's small text, every route). Check: a count per class; a fix only if a player-read line is under 11 px.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 768` (layout at the tablet width). Check: clean.
+
+Next: UI-V72-1.
