@@ -13024,3 +13024,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W61 closed. The lobby's phone filter row is clean at 320 px.
 
 Next: UI-W62-1: write five new Vision items for the Progress page and arcade at 1366 px (the Progress weekly list, the arcade table, `text-widows`, `tap-size`, and `small-text`), and start the first.
+
+## Section UI-W62: Progress and arcade at 1366 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit --ids arcade,progress --widths 1366`: exit 0.
+- 2. DONE: `text-widows --widths 1366 --ids arcade,progress`: 683 measured, 0 one-word last lines.
+- 3. MEASURED: `tap-size --width 1366 arcade progress`: 45 targets, 5 under 44 px: the same desktop items as UI-W53-3 (`a.mg-back` 87x36 x2 on arcade, and three inline text links in running copy). Decision unchanged: desktop sizes are recorded, not changed.
+- 4. DONE: `small-text --below 11 --width 1366 --ids arcade,progress`: 0 under 11 px.
+- Section UI-W62 closed.
+
+Next: UI-W63-1: write five new Vision items (the game headers' title and back link at 1366 px across the page's game screens, `title-sizes --widths 1366` already clean at 2 sizes, so the next checks are `tap-size --width 1366 dice slots`, `text-widows --widths 1366 --ids dice,slots`, `fold-check --width 1366 --ids dice,slots`, `focus-return --width 1366 --ids dice`, and `picture-gap --width 1366 --min 10 --ids dice,slots`) and start the first.
