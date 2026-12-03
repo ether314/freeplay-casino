@@ -6760,3 +6760,14 @@ Written when the one-hundred-thirty-seventh queue closed. Nothing is parked.
 1. Sweep at 390 by 844, 1x (slots and lust, the phone's win copies): `IDS=slots,lust SIZES=390x844@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest copy.
 2. Lobby at 390 by 844, 1x, after a scroll (the phone at 1x): `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img SCROLL=1 node tools/playtest/paytable-sweep.cjs`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-eighth, results (2026-12-03)
+1. Win sweep at 390 by 844, 1x (slots and lust): DONE. RESULT every copy at or above 39 dB, 29 copies. Lowest the halo-64 copies at 57 and 58 px: crown 43.2 and 42.5, amethyst 43.8, bars 46.4 dB. No new watch row.
+2. Lobby at 390 by 844, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (14 raster, 5 vector). Lowest diamond-144 at 130 px, 39.9 dB (the watch row, unchanged).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-ninth (2026-12-03)
+Written when the one-hundred-thirty-eighth queue closed. Nothing is parked.
+1. Review the notes' open ends: the table rows against the latest runs (`docs/lanes/art.md` watch table), and the Blocked note at the top (which should list only items still parked: none, as of this round). Check: a one-line result, and any stale line corrected.
+2. Sweep at 2560 by 1440, 2x (slots and lust, the large 2x desktop): `IDS=slots,lust SIZES=2560x1440@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
