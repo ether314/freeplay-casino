@@ -12624,3 +12624,16 @@ Next: UI-W37-1: find why `balance` leaves those two lines alone (the Arcade blur
 - Result: Draw bottom 876 px before (32 over), 0 folds after (`fold-check --ids lottery`). Audit `--ids lottery --widths 320,360,390`: clean.
 - Next: the lane's parked items are all measured at 0 folds now at 390 by 844 except Keno, Roulette, Wheel (very tall) and Vault. The next item is UI-W32-1: the same measure at 360 by 740, a common Android size, which no check has covered yet.
 - 2026-12-03: full `fold-check --width 390 --height 844` after UI-W30 to UI-W31-2: 6 folds of 280 routes (was 12 at the start of this pass): keno and kenoboost (1469 px), roulette (1805), rouletteboost (1834), wheel (1008), threecardboost (863, parked above). Dice, Baccarat, Lottery, Mines, Sic Bo and the rest are in view.
+
+## UI-W32 (2026-12-03): the 360 by 740 reading, a short-phone band recorded as a limit
+
+- 1. MEASURED: `fold-check --width 360 --height 740` (full run): 95 folds of 263 action buttons. The lane's reference is 390 px wide (REVIEW.md) and no height is named for phones; the 320 by 568 band is recorded as a limit already (259 of 263). The 360 by 740 band is a new reading, not a regression: the folds are mostly short (about 2 to 60 px over at the 740 fold) with a few tall screens (Keno 1455 to 1489 px, Lottery 1050, Repeat Roll 931, Dice 894, Baccarat 889).
+- DECIDED: the 360 by 740 band is not fixed in this pass. Reason: the lane's rules for phones are measured at 390 by 844, and a phone-height rule (max-height 760 px) would touch about 90 screens at once. The change needs its own section with a check per screen, not one pass. Recorded as the lane's next band, not a Blocked item (no owner decision is needed to do it).
+- Vision (each with its check):
+  1. `css/app.css`: a band rule for phones 560 px wide and 760 px tall or less (chip and button padding only). Check: `fold-check --width 360 --height 740` folds fall from 95 to under 60, and `audit.cjs --widths 320,360,390` is clean.
+  2. Keno and Keno Boost at 360 by 740 (1455 px): the board's height. Check: `fold-check --ids keno,kenoboost --width 360 --height 740` lists no fold, or the block is written with its measurement.
+  3. Lucky Numbers at 360 by 740 (1050 px): the number grid is 7 rows of 44 px cells, so the draw strip and the Quick pick row sit under it. Check: `fold-check --ids lottery --width 360 --height 740` below 800 px.
+  4. Mines and its boost twin at 360 by 740 (842 px, 102 over): the grid at 264 px. Check: `fold-check --ids mines,minesboost --width 360 --height 740` clean.
+  5. Cherry Scatter and Dice Duel at 360 by 740 (746 and 857 px): their chips and dice. Check: `fold-check --ids cherryscatter,diceduel --width 360 --height 740` below 800 px.
+- Next: Vision item 1 (the band rule), since it covers the most routes at once; then item 2 (Keno) as the largest single block.
+
