@@ -19143,6 +19143,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ag-5: all five chips at 1280 px are 36 px tall. Pass.
 - Next: write UI-V9ah (the UI-V9ag queue is done).
 
+## Section UI-V9ah: next queue (2026-12-03: game screens reached from the lobby)
+1. UI-V9ah-1 (Vision): opening a tile from the lobby (Enter on the first tile) lands on the game screen with a visible heading at 390 px. Check: the game's h1/h2 is in view after the route change. Files: none unless it fails.
+2. UI-V9ah-2 (Vision): the "← Lobby" link on a game screen returns to the lobby with the filter reset to All games. Check: after the link, the chip "All games" is `.on`. Files: none unless it fails.
+3. UI-V9ah-3 (Vision): the game screen's back link keeps focus after returning via Escape (no focus loss to body). Check: from `#/dice`, the `← Lobby` link then Enter → `game-search` or a tile focused (not body). Files: none unless it fails.
+4. UI-V9ah-4 (Vision): the lobby's `recentIds` strip (recently played) shows the game just opened at 390 px. Check: after opening dice and returning, a recent entry names Dice Climb (if the strip exists). Files: js/lobby.js only if it fails.
+5. UI-V9ah-5 (Vision): the page title changes with the route (the tab title names the game on its screen). Check: `document.title` at `#/dice` contains "Dice". Files: none unless it fails (title-check covers it: run it).
+- Next: UI-V9ah-1.
+
 
 ## UI-W275 results
 
