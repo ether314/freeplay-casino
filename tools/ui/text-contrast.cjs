@@ -3,7 +3,7 @@
 // matched leaf's text, samples the pixels behind it, and prints the WCAG ratio. Gradient-filled and
 // transparent-colour text is exempt (the audit's rule) and reported as such.
 //
-// Usage: node tools/ui/text-contrast.cjs --route lobby --sel ".tile-title" [--width 390] [--visit dice,slots]
+// Usage: node tools/ui/text-contrast.cjs --route lobby --sel ".tile-title" [--width 390] [--visit dice,slots] [--unclaimed]
 // Exit 0 when every measured line is at least 4.5:1; 1 when any is below; 2 when nothing matched.
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
@@ -19,6 +19,8 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
   if (!sel) { console.log('need --sel'); process.exit(2); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const p = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+  // --unclaimed: seed the store as unclaimed today (the lobby shows its Collect card), before any page loads (UI-W368)
+  if (args.includes('--unclaimed')) await p.addInitScript(() => { try { localStorage.setItem('freeplay.v1', JSON.stringify({ claimedDay: '2000-01-01', balance: 0 })); } catch (e) {} });
   // --visit a,b: open these game routes first, so the lobby shows recently played state (the jump chips, UI-W348)
   const visit = opt('--visit', '');
   for (const id of visit ? visit.split(',').filter(Boolean) : []) { await p.goto('http://127.0.0.1:8765/#/' + id, { waitUntil: 'load' }); await p.waitForTimeout(300); }
