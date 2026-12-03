@@ -13691,3 +13691,4 @@ Next: UI-W104-3 (the desktop filter pills, decision in UI-W93, record only) and 
 - UI-W103 item 3 DONE: `focus-return.cjs --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). The Escape path is the keyboard close; the Close button's reach at 320 is covered by the audit's clipped-dialog check (UI-W95 item 2, clean).
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
+- UI-W104 tablet checks (ui lane, the session that wrote the first UI-W104 section did not record these): `text-widows --widths 768,1024 --ids lobby`: 2280 measured, 0 one-word last lines (exit 0). `small-text --below 11 --width 768 --ids lobby`: 0 (exit 0). No change.
