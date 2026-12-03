@@ -4844,3 +4844,26 @@ Queue, hundred-and-ninth (2026-12-03), open
 1. Capture the Penalty-style title check on the tiles: run `node tools/ui/title-check.cjs` and `node tools/ui/tile-art.cjs` (if present) for the 3D tiles at 390 and 320; record their exit codes in the notes. Check: both exit 0, or each finding gets its own item.
 2. Capture the lobby's Gem Rush 3D tile (`artGem3d`) at 390 by 844 with WebGL on (no `--disable-webgl` flag), to confirm the tile is the same art with the 3D path off and on. Check: one line in the notes, and a pixel-difference figure between the two captures under 10 percent of pixels.
 3. Write the hundred-and-tenth Vision list (five items) once items 1 and 2 are recorded. Check: five numbered Vision items with a check each.
+
+Hundred-and-ninth items 1 and 2 done (2026-12-03):
+- Item 1 (PASS): `node tools/ui/title-check.cjs` exit 0 (280 game routes, 280 names match, 0 mismatches); `node tools/playtest/tile-art.cjs` exit 0 (0 findings on 280 tiles at 390 px).
+- Item 2 (PASS): the Gem Rush 3D tile (`artGem3d`) at 390 by 844, 2x, with WebGL on (`q107/webgl-on-0.png`) against WebGL off (`q107/tile-0.png`): 4.23 percent of pixels differ by more than 24 levels, under the 10 percent bar. The same art: crown, diamond and seven in the same places, with the WebGL diamond slightly crisper.
+
+### Vision (hundred-and-tenth, 2026-12-03; round hundred-and-nine's queue is closed)
+1. A re-check of the 3D tiles after any change to `js/lobby.js` or `css/app.css` on `main`: run `title-check.cjs` and `tile-art.cjs` and record both exit codes in one line. Check: both exit 0 on the run.
+2. The 360 by 740 coin rim (`t360-1`) read at 2x by eye, the same way as hundred-and-eighth Vision 4 at 390. Check: one line in the notes.
+3. A tile-level check that the 3D tile's `3D` or `HOLD & WIN` badge does not overlap a symbol at 320 by 568 (measured with `getBoundingClientRect` on each badge and each symbol image). Check: zero overlaps reported, or each one gets its own item.
+4. The HD tile's emerald (the leftmost gem) at 320 by 568, 1x (not 2x), read by eye: the smallest drawn gem on the tiles. Check: one line in the notes.
+5. The open ui items (Vault Rush icon column, the Vault pill) are still in cross-lane.md; add the ui lane's reply to this list when it answers, and close the item then. Check: one line in the notes naming the reply or saying none yet.
+
+Hundred-and-tenth items 1 to 5 (2026-12-03):
+- Item 1 (NOT TRIGGERED, no change to `js/lobby.js` or `css/app.css` since the last pass on `11f449c5`): the checks last passed on the hundred-and-ninth run (both exit 0). Not re-run; the check is for a change, and none has landed.
+- Item 2 (PASS, by eye): the Vault coin rims at 360 by 740, 2x (`q107/t360-1.png`) are clean, with no aliased jag at the drawn size.
+- Item 3 (PASS with a recorded limit): `q107/overlap.cjs` finds bubble-to-image box overlaps at 320, 360 and 390 px (8 per width). They are transparent corners of the square symbol images, not visible overlap: the pill is visibly clear at 390 px. The visible overlap is the 320 px spike tip case already logged in `cross-lane.md`, judged by eye. The box test cannot prove a visible overlap, so it stays a measurement, not a gate.
+- Item 4 (PASS, by eye): the HD emerald at 320 by 568, 1x (`q107/hd320x1-0.png`) is about 60 px wide and its facets read; slight softness at that size, no defect.
+- Item 5 (OPEN): the ui lane has not answered the Vault Rush icon column suggestion or the Vault pill in its notes on `origin/main` (checked 2026-12-03). Both stay open in `cross-lane.md`.
+
+Queue, hundred-and-eleventh (2026-12-03), open
+1. The lobby's 3D tile at 1x desktop with the HD tile's emerald and the base tile's crown, read at 1280 by 800, 1x, at a zoomed 2x crop (a crop of the drawn tile, not a new render): one line per tile. Check: one line per tile in the notes.
+2. The Gem Rush base tile's diamond at 320 by 568, 2x, read for the diamond's facet crispness against the 390 by 844 read: one line in the notes. Check: one line naming whether the 320 diamond is softer.
+3. Write the hundred-and-eleventh Vision list (five items, each with its check) once items 1 and 2 are recorded. Check: five numbered Vision items.

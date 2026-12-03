@@ -15641,6 +15641,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W181-1 (Lobby at 360 px, hero and Daily tokens card).
 
+## UI-W181 result (2026-12-03)
+
+- Lobby at 360 px (item 1): audit clean, hscroll 0. "Welcome to the House" wraps to two lines and fits the card; the Daily tokens card and the progress card fit. The gem and coin art sit above "the" with about 1 to 2 px of clearance, the same close call as UI-W136/137 at 768 px (recorded; the art is decorative and the title is not cut). Carried into W182 as a measurement.
+- Vault Rush at 360 px (item 2), Dice at 360 px (item 3), Progress at 360 px (item 4), Sloth at 360 px (item 5): audit clean, hscroll 0 on each. The viewport reads after a spin or roll and the settings row are not made in this cycle (carried into W182 as viewport reads).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W182: next queue, by looking
+
+1. Lobby hero art clearance at 360 px and 390 px: measure the gap between the coin's bottom and the top of "the" in the title. Decide: keep if the gap is 2 px or more; otherwise move the hero's art up on screens 400 px and under. Check: `audit --ids lobby --widths 360,390` exit 0 plus the measurement.
+2. Vault Rush at 360 px after one spin: read the reel frame and the Spin row after the spin. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read.
+3. Dice at 360 px after one roll: read the result line and the Roll row. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read.
+4. Progress at 360 px: read the settings checkbox row. Check: `audit --ids progress --widths 360` exit 0 plus the viewport read of the settings card.
+5. Sloth at 360 px after one spin: read the win or loss line and the Spin row. Check: `audit --ids sloth --widths 360` exit 0 plus the viewport read after a spin.
+
+- Next: UI-W182-1 (lobby hero art clearance at 360 and 390 px).
+
 ## Section UI-W167 carried reads and UI-W168 result (2026-12-03): one fix (lobby blurbs level above 1040 px)
 - UI-W168-1 lobby search "dice" at 1280 px (carried from UI-W167-2): audit exit 0; screenshot read showed a fault: "Dice Climb Boost" wraps its title to two lines and "Dice Climb" stays on one, so the blurbs of one row started 28 px apart (blurb top 236 px against 264 px, measured at 1041, 1280 and 1440 px). FIXED: `@media (min-width: 1041px) { .tile-title { min-height: 3em } }` at the end of `css/app.css`, the same two-line reserve the 481 to 1040 px bands already keep. Measured after: every blurb of the row starts at 264 px at 1041, 1280 and 1440 px. Checks after: `audit --ids lobby` exit 0 at 1280 and 1440 px; `tile-art --widths 1280` exit 0; screenshot read at 1280 (blurbs and ENTER level). CHANGELOG line added.
 - UI-W168-2 Hi-Lo at 1280 px (carried from UI-W167-3): screenshot read: felt, Deal, chips and bet row fit. No change.
