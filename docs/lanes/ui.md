@@ -21556,6 +21556,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
 - No code change. These checks found nothing new after the changes of this session.
 - Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+
+## UI-W323 results (2026-12-03)
+- 1. Focus ring on bet chips (`.chip`, `.hr-pick`, `.kn-cell`) at 390 px, 9 game routes, 40 chips: outline colour against the parent panel. Lowest 9.93:1 (roulette ₿5, gold on the dark panel); 0 below 3:1. No change needed.
+- 2. Disabled controls (`button:disabled`, `input:disabled`, `[aria-disabled="true"]`) at 390 px, 10 routes: 6 found (roulette 4, keno 2). `focus()` moved focus to none of them, and none is tabbable. Tab skips them; the dim is the only cue, which is the native behaviour. No change needed.
+
+## Section UI-W324: next queue (each with its check)
+1. Vision: the focus ring on the lobby's search clear button and the `.jump-chip` links at 390 px, the same 3:1 method as UI-W323-1. Check: lowest ratio recorded here.
+2. Vision: the `.numbers-btn` and `.claim` focus rings at 390 px and 1280 px. Check: each at least 3:1, or recorded with the fix.
+3. Vision: the outline width of the focus ring on the sticky bet docks (`.bj-panel`) at 390 px, so a dock's ring is not clipped by its own `overflow`. Check: a focused control at the dock's edge shows its full 3px ring (`getBoundingClientRect` inside the dock's box).
+
+## UI-W324 results (2026-12-03)
+- Nothing run yet. The first item is next.
 ## UI-W323 results (2026-12-03)
 - W323-1 focus rings on bet chips (dice `.chip`), horse picks (`.hr-pick`), keno cells (`.kn-cell`) and roulette spots (`.spot`) at 390 px: each `:focus-visible` ring is a 3px solid rgb(248,223,156) with a 3px offset, about 15:1 against the dark page. Pass.
 - W323-2 disabled controls and Tab: a disabled control carries the `disabled` attribute, which removes it from the Tab order. The keyboard audit (`audit.cjs keyboard`, earlier cycles) was clean on all 281 screens. Pass; recorded from the earlier audit, not re-run.
@@ -21567,5 +21579,35 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the Paytable dialog's close button focus ring at 390 px (the dialog's own focus return is already checked by focus-return.cjs; this checks the ring). Check: ratio recorded here, at least 3:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W324-1.
-=======
->>>>>>> origin/main
+
+## UI-W324 results (2026-12-03)
+- 1. Lobby focus rings at 390 px: `.jump-chip` 15.56:1 (2px ring), `input.game-search` 15.56:1 (2px ring), `.numbers-btn` 15.56:1 (3px), claim button (`.claim button`) 15.56:1 (2px). The search clear button is a pseudo-element; its ring is not measurable this way and is not measured here. All at least 3:1. No change.
+- 2. Covered by item 1 (`.numbers-btn`, claim button). Pass.
+- 3. Dock ring clipping at 390 px, 8 routes (`.bj-panel` plus the last control): no ancestor has overflow other than `visible`, so no ring is clipped. On baccarat, craps, sicbo, hilo and crash the last control's 3px ring extends a few pixels past the dock panel's own edge. Decision: keep it. The ring is meant to show over the edge, and clipping it would hide the focus. Keno's first `.bj-panel` is zero-sized (a hidden copy), so it was not measured.
+
+## Section UI-W325: next queue (each with its check)
+1. Vision: measure keno's visible `.bj-panel` (the second match, not the zero-sized one) for the same ring check as UI-W324-3. Check: the control's ring sits inside an ancestor with `overflow: visible`, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W325-1. The lane has no further code item from these checks; the next Vision list (UI-V9dy) is written from a new check.
+- W324-1 lobby tile titles in hover at 1280 px (`--hover`): 280 measured, lowest 13.72:1 (Blackjack), highest 13.89:1. Pass.
+- W324-2 Paytable Close focus ring (slots, reached by Tab from the dialog, `:focus-visible` true): 3px solid rgb(248,223,156), 3px offset, the same ring as the game controls, about 15:1 against the dark dialog. Pass. (A script `focus()` does not show the ring, because it is not keyboard focus; only the Tab path counts.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W325: next queue (each with its check)
+
+1. Vision: the header's "Your numbers" button hover state at 390 px via `--hover` (probe the selector first). Check: ratio at least 4.5:1, recorded here.
+2. Vision: the pressed (`:active`) state of the lobby tiles: transform only, so the contrast equals rest. Check: confirm no `:active` rule in css/ changes a tile's background or colour, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W325-1.
+
+## UI-W325 results (2026-12-03)
+- W325-1 header buttons in hover at 390 px (`--hover`, "header button, header a"): 4 measured; lowest 10.42:1 ("Sound on"), highest 16.34:1 ("Your numbers"). Pass.
+- W325-2 lobby tile pressed state: the only `.tile:active` rule (css/app.css:196) sets transform and box-shadow, not background or colour. A pressed tile keeps its rest contrast (the title ratios above, 13.56:1 or better). Pass by the rule, not sampled while held.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W326: next queue (each with its check)
+
+1. Vision: the Paytable's "honest" paragraph colour on the Paytable's own panel at 1280 px (desktop width, where the dialog is wider). Check: lowest solid-colour line recorded, at least 4.5:1 (`paytable-contrast.cjs --width 1280 --ids slots,vaultrush,gem3d`).
+2. Vision: the result line after a win at 1280 px (`result-contrast.cjs` takes `--width`). Check: each outcome at least 4.5:1, recorded here, for dice and wheel.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W326-1.
