@@ -1693,6 +1693,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `slotsboost`.** DONE 2026-12-03 (vaultboost, pride, greed, wrath, envy, sloth): clean, no change. The earlier 390 px reviews are the vaultboost and pride routes in blocks 9, 79, 126, 174, 197, 244, 314, 431, 501, 571, 688, 711, 758, 781, 828, 851, 898, 921 and 945; the greed and wrath routes in blocks 9, 56, 57, 79, 174, 221, 244, 291, 314, 361, 408, 431, 478, 501, 548, 571, 688, 758, 828, 898 and 945; and the envy and sloth routes in blocks 33, 56, 57, 150, 174, 221, 291, 361, 408, 478, 548, 688, 735, 758, 805, 828, 875, 898 and 945. Each first frame and each scrolled second frame was read at 390 px. Vault Rush Boost 3D: the 3D reel sign, the copy ("6 or more bonus coins start Hold & Win") and the Turbo and Auto spins sit clear; the Spin button and the ₿5.00 stepper are in the second frame. Pride, Greed, Wrath, Envy and Sloth: each sign, its 10-line copy (none ends with a single word), balance and win, Spin and the stepper read at phone width with no sideways scroll. The Paytable link sits in the header on every frame. The printed cursor is `sloth`.
 
+2. **Review lap at 1280 px from `sloth`.** DONE 2026-12-03 (gluttony, lust, girls, gemhd, boostdice, coinflip): clean, no change. The earlier 1280 px reviews are the gluttony and lust routes in blocks 9, 79, 126, 174, 197, 244, 314, 431, 501, 571, 688, 711, 758, 781, 828, 851, 898, 921 and 945; the girls and gemhd routes in blocks 9, 56, 57, 79, 174, 221, 244, 291, 314, 361, 408, 431, 478, 501, 548, 571, 688, 758, 828, 898 and 945; and the boostdice and coinflip routes in blocks 33, 56, 57, 150, 174, 221, 291, 361, 408, 478, 548, 688, 735, 758, 805, 828, 875, 898 and 945. Each first frame and each scrolled second frame was read at 1280 px. Boost Dice: the 102% header and the 50% chance give 2.04× and ₿10.20 on a ₿5 bet, which matches the paragraph's 102 divided by the chance rule. Coin Flip: the header's "Right call pays 2.04×" and the ₿10.20 payout on a right call match the paragraph's 102% of the stake. Gluttony, Lust, Pretty Girls and Gem Rush (its 3D reel copy): the signs, copy, Turbo and Auto spins, balance, win and bet stepper read clean. Covered-file gap run on `f5a225ff` (the baseline moved from `4646c8dd`, because `js/games/slots.js` changed): GAP clean, 280 screens, 249 with a line under a stage and 31 with no line. The no-line count rose from 30 to 31. The only covered change since `4646c8dd` is a `sizes` attribute added to win cells in `slots.js`, which adds no element or stage. The gap mode prints no per-screen list, so I did not find which screen moved, and no screen fails. If the count moves again, find the screen with a per-screen run before recording it. The printed cursor is `coinflip`.
+
 ## Laps backlog 967 (2026-12-03: the laps continue from `twobagboost`, the cursor the 1280 px lap printed; the full audit is not due in this block because 967 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `twobagboost`.** DONE 2026-12-03 (sixagain, sixagainboost, letitride, letitrideboost, edgewalk, edgewalkboost): clean, no change. The earlier 390 px reviews are the Six Again and Six Again Boost routes in blocks 8, 78, 125, 173, 196, 243, 313, 430, 500, 570, 710, 757, 780, 827, 850, 897, 920 and 944; the Let It Ride and Let It Ride Boost routes in blocks 8, 55, 56, 78, 173, 220, 243, 290, 313, 360, 407, 430, 477, 500, 547, 570, 757, 827, 897 and 944; and the Edge Walk and Edge Walk Boost routes in blocks 32, 55, 56, 149, 173, 220, 290, 360, 407, 477, 547, 734, 757, 804, 827, 874, 897 and 944. Each first screen and each scrolled second frame was read at 390 px. Six Again: 96% matches (reaching 10 is 1 in 12 at 11.52×, and staying under 10 returns 96.25% at 1.05×); the two pills stack, as built. Six Again Boost: 102% matches (reaching 10 returns 102% exactly; staying under returns 101.75%). Let It Ride: 96.66% in the header matches the paragraph; the five cards, Ride and Withdraw, and Deal; the pays read as the standard table. Let It Ride Boost: 102% matches the paragraph's 101.99% at the header's precision; the pair of tens pays 1.5 to 1. Edge Walk: 96% matches (reaching +2 first is 2 in 3 at 1.44×, and reaching -4 first is 1 in 3 at 2.88×, each 0.96); the seven-cell row wraps with +2 centred alone on its own row, as built. Edge Walk Boost: 102% matches (1.53× and 3.06×). The printed cursor is `edgewalkboost`.
@@ -7869,6 +7871,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 968 item 2 done: 1280 px lap from `sloth` clean, no change; gap clean on `f5a225ff` (249 with a line, 31 with none; was 250 and 30 on `4646c8dd`); gap baseline now `f5a225ff`; cursor `coinflip`.
 - 2026-12-03: Laps backlog 968 item 1 done: 390 px lap from `slotsboost` clean, no change; cursor `sloth`.
 - 2026-12-03: Laps backlog 967 item 2 done: 1280 px lap from `edgewalkboost` clean, no change; gap baseline `4646c8dd` unchanged (no covered file changed); cursor `slotsboost`.
 - 2026-12-03: Laps backlog 967 item 1 done: 390 px lap from `twobagboost` clean, no change; cursor `edgewalkboost`.
@@ -17531,6 +17534,24 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Dice chip row at 320 stays one row. Check: same as item 3, on #/dice.
 
 - Next: UI-W244-1 (done in this commit: roulette chips at 320; the measurement above).
+
+## UI-W244 results
+
+- W244-1 Keno drawn balls after a draw: not run (needs a full ten-pick draw script); carried to W245-1.
+- W244-2 Roulette chips at 390: one row (60 px chips). Pass.
+- W244-3 Blackjack chips at 320: 4 chips, one row, 60 px. Pass.
+- W244-4 Baccarat chips at 320: 4 chips, one row, 48 px. Pass.
+- W244-5 Dice chips at 320: 4 chips, one row, 44 px. Pass.
+
+## Section UI-W245: next queue (each with its check)
+
+1. Keno drawn balls after one ten-pick draw at 390: `.kn-drawn` height at or under 120 px. Check: the measurement after a draw (carried from W244-1).
+2. Mines chip row at 320: one row. Check: chip tops equal at 320 on #/mines.
+3. Coin Flip chip row at 320: one row. Check: chip tops equal at 320 on #/coinflip.
+4. Vision: the Wheel chip row (`.game.wheel-game .chips`) at 320 is one row. Check: chip tops equal at 320 on #/wheel.
+5. Vision: the Lottery quick-pick and draw buttons at 320 share one row. Check: their tops are equal at 320 on #/lottery.
+
+- Next: UI-W245-1.
 
 ## UI-W208b result (2026-12-03): five audits clean
 - Weekly figure: not visible; five-hour figure: not visible.

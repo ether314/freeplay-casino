@@ -5992,3 +5992,19 @@ Written when the seventy-eighth queue closed. Each item names its check.
 2. The sins' Paytables: the sin routes have no `.paytable` raster in the sprite sweep at load; check whether a sin Paytable exists and what it draws (`sinimgs.cjs` after opening the Paytable). Check: one line naming the files drawn and whether any raster is out of band.
 3. The lobby's art tiles at 1920 by 1080, 1x with WebGL on (the 3D hero's fallback tiles): the copy each takes and PSNR at the drawn size (`lobby390.cjs` with W=1920 H=1080 at 1x, then `ptpsnr.py`). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
 4. Item 4 of the seventy-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-ninth item 1 (DONE 2026-12-03, `ptslots390x2.cjs` at 390 by 844, 2x: the eight icons take their 96 `?pt` copies at 36 CSS px = 72 device px; PSNR from the seventy-second-round measurement at 72 px, the same files): crown-96 46.0 dB, diamond-96 46.0, seven-gem-96 49.2, bars-96 49.9, emerald-96 47.4, amethyst-96 46.8, topaz-96 47.7, ruby-96 47.8. All pass. No change.
+
+Seventy-ninth item 2 (DONE 2026-12-03, `sinpt.cjs`, which opens each sin's Paytable and lists `.paytable img`): every sin's Paytable draws 8 SVG symbols (`sins/<name>.svg`, `sins/lust.svg`, and so on). No raster, so no band or PSNR check applies. No change.
+
+Seventy-ninth item 3 (DONE 2026-12-03, `lobby1920x1.cjs` at 1920 by 1080, 1x, WebGL on): coin-128 at 109 px 44.9 dB; crown-128 at 107 px 43.8 and at 116 px 41.3; diamond-144 at 124 px 41.3; emerald-128 at 107 px 45.3; seven-144 at 107 px 41.4; star-144 at 126 px 40.5; topaz-128 at 107 px 45.8. All pass; the tightest is star at 40.5 dB. No change.
+
+Seventy-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, eightieth (2026-12-03)
+Written when the seventy-ninth queue closed. Each item names its check.
+
+1. The lobby's art tiles at 1280 by 800, 2x (the 2x laptop tiles, WebGL on): the copy each tile takes and PSNR at the drawn size (`lobby390.cjs` with W=1280 H=800). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+2. The hero gems at 1280 by 800, 1x, WebGL off (the 1x flat hero on a laptop): the copy each takes and PSNR at the drawn size (`hero-off1.cjs` with W=1280 H=800). Check: a line per gem; any under 39 dB gets a fix or a parked line.
+3. The star burst at 1920 by 1080, 2x (the win glow, 293 to 322 device px, the 384 master by the ladder): confirm the master is drawn and no 288 is picked there. Check: one line with the file name from a spin probe (`sinwin.cjs` with `IDS=slots W=1920 H=1080 DPR=2`).
+4. Item 4 of the seventy-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
