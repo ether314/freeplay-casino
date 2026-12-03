@@ -14851,3 +14851,20 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
 5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
 - Next: UI-W152-1 (lobby search "slot" at 768 px).
+
+## UI-W157 result (2026-12-03)
+
+- Progress at 390 px, Chip history: audit clean; filter buttons, empty-state line and Settings fit. No stray "null".
+- Found: at 320 and 390 px each Settings checkbox sat on its own line, 28 px above its label (measured, `w158-measure.cjs` in the scratchpad). At 1280 px they were already on one line.
+- Fix (UI-W158-1): `css/app.css`, `body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }`. After: every checkbox shares its label's line at 320, 390 and 1280 px; audit clean at 390 and 1280 px; viewport read clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W158: next queue, by looking
+
+1. Lobby at 320 px: viewport read of the hero and first tiles. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+2. Mines at 1024 px: viewport read. Check: `audit --ids mines --widths 1024` exit 0 plus the viewport read.
+3. Dice at 768 px: viewport read. Check: `audit --ids dice --widths 768` exit 0 plus the viewport read.
+4. Settings checkboxes at 320 px: measure the checkbox and label line for all Settings rows, including Reset progress. Check: `w158-measure.cjs` shows sameLine true at 320 and 390 px.
+5. Achievements at 320 px: viewport read of the badge list. Check: `audit --ids achievements --widths 320` exit 0 plus the viewport read (record a route gap if the id is not in `audit.cjs list`).
+
+- Next: UI-W158-1 is shipped; next is UI-W158-2 (Lobby at 320 px).
