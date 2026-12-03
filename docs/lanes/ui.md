@@ -18602,3 +18602,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9l-5 (Vision): the search keeps focus after a Clear click at 1024. Check: after Clear search at 1024, the field is focused. Files: none unless it fails.
 - Next: UI-V9l-1.
 
+## UI-V9l results (2026-12-03)
+- V9l-1: screenshot at 1024 × 800 (scrolled to the games): the field sits on its own row under the chips, 360 px wide, left-aligned. Decision: keep it. The chip row already fills about 800 px, so the field cannot share it, and a full-width field would be an empty bar of 960 px. No code.
+- V9l-2: field height 46 px at 390 and at 1024 px (≥ 44). Pass.
+- V9l-3: the contrast audit measures 390 and 1280 px only (no width option). The count line uses the same muted colour token at every width, and the 390 and 1280 audits are clean (UI-V9d-3, 564 screens). Decision: covered by those results; no 1024 run. No code.
+- V9l-4: End from tile 0 at 390 and 1024 → tile 67 of 68 (the last of the "dice" matches). Pass.
+- V9l-5: Clear search click at 390 and 1024 → focus on `game-search`. Pass.
+
+## Section UI-V9m: next queue (2026-12-03)
+1. UI-V9m-1 (Vision): the chip row at 1024 px wraps or clips (`Player-favored · 127` and `Free play · 18` both visible at 1024). Check: all five chips are inside the 1024 viewport with no horizontal scroll. Files: css/app.css only if it fails.
+2. UI-V9m-2 (Vision): the "Today's pick" pill on the arcade pick tile reads at 1024 (not clipped by the tile edge). Check: `.pg-pick` box inside its tile at 1024. Files: css/app.css only if it fails.
+3. UI-V9m-3 (Vision): the featured link's focus ring at 1024 (keyboard focus on "TODAY'S FEATURE"). Check: outline on focus is solid and ≥ 2 px. Files: css/app.css only if it fails.
+4. UI-V9m-4 (Vision): the "Your numbers" button's keyboard path opens and returns focus (focus-return probe). Check: `node tools/ui/focus-return.cjs` exit 0. Files: none unless it fails.
+5. UI-V9m-5 (Vision): the title-check (`node tools/ui/title-check.cjs`) still names every game's tab title after the lobby changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9m-1.
+
