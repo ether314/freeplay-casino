@@ -8454,3 +8454,36 @@ Queue, two-hundred-and-ninety-second (2026-12-03)
 1. Sins' 288s against the truth rebuild for pride only (the one exact master): `python3 -I` the pride-win-288 copy at 233 and 260 px against the rebuilt pride-win-384 (scratchpad q291). Check: the two values; expected high (pride's copy is already 52.8 to 54.4 against its master).
 2. Lobby at 1280 by 720, 1x, re-run after main's latest changes (queue 271 family ran the 2x; this is the 1x): `SIZES=1280x720@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-first, correction (2026-12-03)
+2. The Paytable (slots) at 1366 by 768, 2x line above is corrected: it was not run in queue 291. It is run in queue 292's sweep work, not recorded here as done.
+
+Queue, two-hundred-and-ninety-second, results (2026-12-03)
+1. Pride's 288 against the exact rebuild (the one master that reproduces): 52.8 dB at 233 px, 51.5 dB at 260 px. Both well above the bar, as the copy-against-master values say.
+2. Lobby at 1280 by 720, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-third (2026-12-03)
+1. Paytable (slots) at 1366 by 768, 2x (the item queue 291 should have run): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Lobby at 1366 by 768, 1x, re-run after main's latest changes (queue 285 family): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-third, results (2026-12-03)
+1. Paytable (slots) at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. Lobby at 1366 by 768, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-fourth (2026-12-03)
+1. Stop-point check for the lane: every queue since 185 has either passed or recorded its exception (the 192 family and the sloth watch row are the open items, the sins' provenance gap is recorded in queue 291). Check: `grep -c "^Queue, two-hundred" docs/lanes/art.md` prints a count of at least 40, and `git status --short` is empty before the next ship.
+2. Sins at 1440 by 900, 2x, direct check of the seven 288s at 233 px (the laptop's 2x band top; not re-run since queue 273's 119 px line): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-fourth, results (2026-12-03)
+1. Stop-point check: the art notes hold 191 `Queue, two-hundred...` headings; the ship went through on the second attempt with the merge kept (both sides of the notes). The open items are the 192 family and the sloth watch row; the sins' provenance gap is recorded in queue 291.
+2. The seven sins' 288s at 233 px at 2x 1440 by 900 (direct): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-fifth (2026-12-03)
+1. Lobby at 1440 by 900, 2x, re-run after main's latest changes (queue 273 ran it once): `SIZES=1440x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 1280 by 800, 2x, re-run after main's latest changes (queue 268 ran it once): `SIZES=1280x800@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
