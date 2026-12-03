@@ -6075,3 +6075,14 @@ Written when the eighty-fourth queue closed. Item 1 of eighty-fourth is parked.
 1. Watch item at the phone widths: the sins' glow copies at 390 by 844, 1x (the 1x phone's win picture, `sinwin2.cjs` with `W=390 H=844 DPR=1`). Check: the file drawn and its device px; measure each with `ptpsnr.py` at the drawn size against the 39 dB bar.
 2. Star burst at 390 by 844, 2x: find a `star-burst-*` drawn at a phone width (`sinwin.cjs` with `W=390 H=844 DPR=2`). Check: the file and the PSNR at the drawn size, or a line saying no star burst showed in the run.
 3. Item 3 of eighty-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-fifth, results (2026-12-03)
+1. Sin win copies at 390 by 844, 1x: DONE, no change. `sinwin2.cjs` (13 spins) drew `star-burst-288.webp` at 65 device px three times; `ptpsnr.py 65` gives 46.6 dB against `star-burst.webp`.
+2. Star burst at 390 by 844, 2x: NO STAR BURST in the run (9 spins). The win drawn was `topaz-halo-128.webp` at 114 device px; `ptpsnr.py 114` gives 44.2 dB against `topaz-halo.webp`. Pass. The star burst at this width is not confirmed; carried to the next queue.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-sixth (2026-12-03)
+Written when the eighty-fifth queue closed. The non-halo 288 probe and the 2x star burst at 1920 stay in the Blocked note.
+1. Star burst at 390 by 844, 2x (carried from eighty-fifth item 2): `sinwin.cjs` with `W=390 H=844 DPR=2 IDS=slots CAP=120`, run until a star burst is drawn. Check: the file name and PSNR at the drawn size with `ptpsnr.py`, or the line "no star burst" with the spin count.
+2. Halo 128 copies at phone widths: measure `emerald-halo-128.webp`, `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the sizes they are drawn (`sinwin2.cjs` names them when they win). Check: a line per copy, each at or above 39 dB.
+3. Item 3 of eighty-fifth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
