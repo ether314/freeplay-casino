@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 933 (2026-12-03: the laps continue from `flushthree`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `flushthree`.** Check: the six first screens from `shots --after flushthree --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+1. **Review lap at 390 px from `flushthree`.** DONE 2026-12-03 (flushthreeboost, loneoneboost, smalldoubles, nosix, dicethirteen, dicethirteenboost): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Flush Three Boost and Lone One Boost routes in blocks 44, 114, 138, 162, 209, 279, 349, 396, 466, 536, 723, 746, 793, 816, 863 and 886; the Small Doubles and No Six routes in blocks 44, 91, 114, 138, 209, 256, 279, 326, 349, 396, 443, 466, 513, 536, 583, 723, 793 and 863; and the Dice Thirteen and Dice Thirteen Boost routes in blocks 21, 91, 138, 186, 209, 256, 326, 443, 513, 583, 700, 723, 770, 793, 840, 863 and 910 (Dice Thirteen Boost also in block 373). Each first screen was read: the Flush Three Boost frame with three card backs, the All one suit and Mixed suits pills, the chip row, and Deal inside the gutter; the Lone One Boost frame with three dice, the Exactly one 1 pill and the None or two or more pill, the chip row, and Roll inside the gutter; the Small Doubles frame with two dice, the Double of 1, 2 or 3 and Anything else pills, the chip row, and Roll inside the gutter; the No Six frame with three dice, the No 6 showing and Any 6 pills, the chip row, and Roll inside the gutter; the Dice Thirteen frame with three dice, the Total exactly 13 and Any other total pills, the chip row, and Roll inside the gutter; and the Dice Thirteen Boost frame with the same layout and its title on its own line under Lobby, as built. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `dicethirteenboost`. Item 2 (the 1280 px lap from `dicethirteenboost`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`6d7955a8`, set by laps 931 item 2).
 3. **No full audit in this block.** Laps 933 is 0 mod 3 (933 = 3 × 311), so the full `audit all` is not due. The next full run is in laps 935 (935 = 3 × 311 + 2), where it is item 3 again.
 
@@ -7641,6 +7641,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 933 item 1 done: 390 px lap from `flushthree` (six first screens, `flushthreeboost` to `dicethirteenboost`) read; `check --ids` clean, exit 0; no change. Cursor: `dicethirteenboost`.
 - 2026-12-03: Laps backlog 932 item 3 done: full `audit all` (`all1332`) exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. Next full run: laps 935.
 - 2026-12-03: Laps backlog 932 item 2 done: 1280 px lap from `anypair` (six screens, `allsame` to `flushthree`) read; `audit centre` clean, exit 0; `audit gap` skipped (no css/js/index.html change since `6d7955a8`); no change. Cursor: `flushthree`.
 - 2026-12-03: Laps backlog 932 item 1 done: 390 px lap from `odddie` (six first screens, `bothbig` to `anypair`) read; `check --ids` clean, exit 0; no change. Cursor: `anypair`.
@@ -14787,3 +14788,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Baccarat at 1280 px: viewport read of the Banker and Player hands. Check: `audit --ids baccarat --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W155-1 (Sloth at 768 px).
+
+## UI-W155 result (2026-12-03): all clean
+
+- Sloth at 768 px: audit clean; reel frame, caption, Turbo and Auto spins, and the balance and Spin panel fit.
+- Stack Tower at 768 px: audit clean; stat boxes and start card centred.
+- Whack-a-Gem at 768 px: audit clean; stat boxes, start card and rules text fit.
+- Blackjack at 1024 px: audit clean; table, labels, chip tray, bet row and Deal fit. Rules text sits at the fold at this height.
+- Baccarat at 1280 px: audit clean; both felts, the road, the three bet buttons and the bet row fit. Banker zone alignment is a games-lane item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W156: next queue, by looking
+
+1. Lobby at 390 px, search open with "slot": viewport read of the results. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+2. Progress at 390 px, scrolled to Chip history: viewport read. Check: `audit --ids progress --widths 390` exit 0 plus the viewport read.
+3. Vault Rush at 1024 px: viewport read. Check: `audit --ids vaultrush --widths 1024` exit 0 plus the viewport read.
+4. Gem Swap at 320 px: viewport read of the board and buttons. Check: `audit --ids gemswap --widths 320` exit 0 plus the viewport read.
+5. Keno at 1280 px: viewport read. Check: `audit --ids keno --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W156-1 (lobby search results at 390 px).
