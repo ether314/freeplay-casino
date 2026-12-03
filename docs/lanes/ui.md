@@ -16332,3 +16332,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: the no-match "Clear search" button sits at the 44px target (check the button's height in the audit at 390). Check: `tap-size --width 390 --ids lobby` reports 0 under 44 px for the Clear search button when the no-match line shows.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W185b-2.
+
+## UI-W201 results
+
+- W201-1 Wrath at 390 by 844: Spin's bottom 807, no sideways scroll. Pass.
+- W201-2 Wheel at 390 by 844: Spin's bottom 1008 (the check needs 844). Blocks: the stage is `min(340px, 84vw)` (css/bonus.css:12), 327 px tall at 390; the pays table is 222 px; the bet panel 190 px with the hint under Spin. At 320 the same screen measured Spin at 605 (the stage is smaller there). Not fixed this cycle: the stage alone saves about 30 px per 20 px of width, and the rest needs the pays table or the bet panel changed. Recorded as the Wheel's known fold at 390; Vision item below.
+- W201-3 Wild Triple at 390 by 844: Spin's bottom 695. Pass.
+- W201-4 Lobby first-tile PLAY in landscape: decision, record only (a scrollable list; no code change).
+- W201-5 Wrath at 844 by 390: the recorded count stands (910 and 923 px); no height rule added, since a rule cutting the reels would change the game's look.
+
+## Section UI-W202: next queue, by looking
+
+1. Wheel at 390 by 844: a stage width cap at phones, `min(300px, 76vw)` in css/app.css under the 560 px rule, and the Spin bottom measured. Check: Spin's bottom at 390 and 360 measured, `audit --ids wheel --widths 360,390` exit 0. Recorded even if Spin is still below 844.
+2. Wheel's pays table at 390: the row height (33 px) to 28 px at phones, measured by the table's height. Check: table height under 200 px at 390, audit exit 0.
+3. Wheel's bet panel at 390: the hint under Spin moved out of the first screen (already below); check that the hint is a 2-line copy at 390 (text-widows exit 0).
+4. Vision: a short-screen layout for the Wheel (the stage and the table side by side at 390 landscape). Check: no sideways scroll at 844 by 390 with Spin at or above 390.
+5. Vision: the Wheel's stage at 320 and 360 kept unchanged (regression guard). Check: Spin bottoms at 320 and 360 recorded before and after items 1 and 2.
+
+- Next: UI-W202-1 (the Wheel stage cap at phones).

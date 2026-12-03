@@ -1996,12 +1996,12 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - VG4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 390 by 844 and 3x (`vg4-dicerace-390-3x.png`, scratchpad): the dice's purple pips and gold edges are clean, and the PLAY badge reads. No change.
 - VH4 (DONE 2026-12-03, PASS by eye): the Crash tile at 390 by 844 and 3x (`vh4-crash-390-3x.png`, scratchpad): the curve is smooth, the ×3.42 badge and the NEW badge read, and the starfield is crisp. No change.
 - VI4 (DONE 2026-12-03, PASS by eye): the Gem Breaker tile at 768 by 1024 and 2x (`vi4-gembreaker-768-2x.png`, scratchpad): the brick rows are crisp, the sunset and grid are smooth, and the paddle and ball sit clear. No change.
-- VJ4 (Vision, queue): the Sum to Ten tile at 390 by 844 and 3x, by eye for the die's pips and the PLAY badge at the phone's 3x (UX4 read it at 768). Check: the pips read; no change unless soft.
-- VK4 (Vision, queue): the Penalty Shootout tile at 768 by 1024 and 2x, by eye for the goal art on the tablet tile, with the ENTER overlap noted if it appears. Check: the goal and net read; the overlap is logged, not re-logged.
+- VJ4 (DONE 2026-12-03, PASS by eye): the Sum to Ten tile at 390 by 844 and 3x (`vj4-sumtoten-390-3x.png`, scratchpad): the die's purple pips and gold edges are crisp, and the PLAY badge reads. No change.
+- VK4 (DONE 2026-12-03, PASS for the art; the ENTER overlap is logged already): the Penalty Shootout tile at 768 by 1024 and 2x (`vk4-penalty-768-2x.png`, scratchpad): the goal, the net and the ball are crisp. No change.
 - VL4 (Vision, queue): the Lucky Wheel tile at 390 by 844 and 1x (UZ4's Boost tile is open; the wheel tile is open at 320, SN4). Check: the wheel's labels read on the tile at the phone's 1x, or the tile is recorded as not found.
 - VM4 (Vision, queue): the Gem Rush Boost tile at 390 by 844 and 1x, for the copper frame and the crest at the phone's 1x (the Boost tile matched at 390 in NT3). Check: the frame reads copper and the crest reads; no change unless soft.
 - VN4 (Vision, queue): the Vault Rush tile at 1280 by 800 and 2x, for the coins and the bubble over the crown at the desktop 2x (UU4 read 1x at 1366). Check: the coins read gold at 2x on the desktop; no change unless soft.
-Started now: VJ4, measured first (the Sum to Ten tile at 390 by 844 and 3x, by eye for the die's pips and the PLAY badge).
+Started now: VL4, measured first (the Lucky Wheel tile at 390 by 844 and 1x, by eye; if no tile matches by name, record it as not found).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -5164,3 +5164,16 @@ Written when the twenty-third queue closed. Each item names its check.
 1. Re-run the sprite tool on every route at 390 by 844, 2x, and 320 by 568, 2x, with WebGL off, and count the parked rows by route. Check: the counts in these notes; any new out-of-band row is fixed before the next item.
 2. The HD Gem Rush's Paytable (`gemhd`, the 3D icons) at 1280 by 800, 1x: the copies it takes for each symbol, with PSNR at the drawn size, one line each. Check: nine lines; any under 39 dB gets its own item.
 3. Item 3 of the twenty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-fourth item 1 (DONE 2026-12-03, `tools/assets/sprite-ratio.cjs`): the first run of every route at 390 by 844, 2x and 320 by 568, 2x with WebGL off exited 1 with 31 new rows. They are the bytes-only rows the lane had already decided: the HD Gem Rush Paytable (gem3d, gemhd) with WebGL off (72 device px takes 144 copies, 2.0 times; 56 device px takes 96 copies, 1.71 times) and the lobby's 320 by 568, 2x crown at 1.52 times (the hero reuse). The tool now parks them with the reason in its code. The default run (WebGL on) also flagged the HD and Vault Paytable 192 copies at 104 device px (1.85 times, the games lane's 600eda5d band, PSNR 48.8 to 53.6 dB), and those park too. Results after the change: default run exit 0, 119 parked, 0 new; `--cases 390x844@2,320x568@2 --webgl-off` exit 0, 61 parked, 0 new. The parked count is the bytes-only list, not a list of sharp-looking faults.
+
+Twenty-fourth item 2 (DONE 2026-12-03, PIL premultiplied PSNR, the HD Gem Rush Paytable at 1280 by 800, 1x, WebGL on; the page takes the -96 copies at 68 device px, 1.41 times, in band): crown 47.4 dB; diamond 46.2; seven 49.0; bars 50.9; emerald 48.8; amethyst 47.9; topaz 48.8; ruby 48.9; star 51.0. All pass the 39 dB bar. No new item.
+
+Twenty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open. No change.
+
+### Queue, twenty-fifth (2026-12-03)
+Written when the twenty-fourth queue closed. Each item names its check.
+
+1. The Vault Rush Paytable's icons at 1280 by 800, 1x (WebGL on): the copy each icon takes and its PSNR at the drawn size, one line per name. Check: eight lines; any under 39 dB gets its own item.
+2. The base Gem Rush reel symbols at 390 by 844, 2x: the copy each reel takes and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in these notes.
+3. Item 3 of the twenty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
