@@ -19336,3 +19336,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W282-1 Fold check at 390 px: 264 action buttons measured, 2 below the fold (Keno and Keno boost, Play at 1469 px). Decision: accepted, as recorded for Keno at 320 px: the 80-cell pick grid sits above Play by design. Gaps above the stage outside the 8 to 24 px band: 0. Pass.
 - W282-2 Small text at 390 px, all 281 routes: 0 text elements under 11 px; 0 CSS sizes under 11 px. Pass.
 - Next: a new section, from the Vision list: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background, one wait); (2) the picture-gap measurement (`picture-gap.cjs --min 10`) on the games with a picture.
+
+## UI-W283 results
+
+- W283-1 Press sweep at 1280 px, all 280 routes: 1559 controls pressed, 836 covered (skipped), 0 gaps. Pass; no code change.
+- Next: UI-W284-1, the picture-gap measurement (`node tools/ui/picture-gap.cjs --min 10`, background, one wait on its pid). Check: exit 0, or each closer gap fixed by a spacing rule in the game's own stylesheet owned by the UI lane, or recorded with its reason.
