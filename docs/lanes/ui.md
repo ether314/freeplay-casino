@@ -20326,3 +20326,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ce-4 (Vision): the search field's `aria-describedby` still resolves to the count line after the chip changes. Check: description text equals the count text. Files: none unless it fails.
 5. UI-V9ce-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ce-1.
+
+## UI-V9ce results (2026-12-03): all pass, no code
+- V9ce-1: "Player-favored" with "a": "118 games match “a” in Player-favored". Pass.
+- V9ce-2: "Slots" with "gem": "3 games match “gem” in Slots". Pass.
+- V9ce-3: one chip click changes the count line once (1 mutation). Pass.
+- V9ce-4: the field's description equals the count text after the chip change. Pass.
+- V9ce-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9cf (the UI-V9ce queue is done).
+
+## Section UI-V9cf: next queue (2026-12-03)
+1. UI-V9cf-1 (Vision): the search field's clear (×) of the native search input, where drawn, is inside the field's box (not outside it). Check: on a query, the field's `::-webkit-search-cancel-button` is not used (no custom control); the field's height stays ≥ 44 at 390. Files: none unless it fails.
+2. UI-V9cf-2 (Vision): Enter on the search field with two matches does not open a game (only a single match opens). Check: type "gem", Enter, the hash is unchanged. Files: js/lobby.js only if it fails.
+3. UI-V9cf-3 (Vision): ArrowDown from the search with matches moves focus to the first tile. Check: focus is `a.tile`. Files: js/lobby.js only if it fails.
+4. UI-V9cf-4 (Vision): Escape on a tile returns focus to the search field. Check: focus is `game-search`. Files: js/lobby.js only if it fails.
+5. UI-V9cf-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cf-1.
