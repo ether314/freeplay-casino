@@ -117,15 +117,25 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-five, 2026-12-03; from round thirty-four item 3's pre-existing finds, all at 2x and 1x, not the logo)
+
+1. (QUEUED) `glow-ring.webp` (512 px) at 1280 px 2x draws 286 device px (1.79 times) and at 390 px 2x 291 px (1.76 times). Check: a copy at 288 px brings it under 1.5 times at both widths, and `check-sharpness.cjs --dpr=2` stays clean on `gemhd`.
+2. (QUEUED) `spin-sheen.webp` (512 px) draws 116 device px at 1280 px 2x (4.41 times), 253 at 390 px 2x (2.03 times) and 126 at 390 px 1x (4.06 times). Check: a copy sized for the box (about 256 px at 2x, 128 px at 1x) passes `picture-sizes.cjs` at all three.
+3. (QUEUED) `coin-stack-96.webp` draws 60 device px at 2x (1.6 times). Check: a 128 px copy (or the -80 copy at 2x) passes; the TOTAL BET coin stack stays readable.
+4. (QUEUED) `stage-gem-portrait.webp` (780 px) draws 356 device px at 390 px 1x (2.19 times). Check: a 390 px copy for 1x passes; `fingerprint.cjs --check gemhd slots` is re-baselined on purpose or unchanged.
+5. (QUEUED) `reel-glass.webp` (480 px) draws 285 device px at 390 px 1x (1.69 times). Check: a copy at 320 px for 1x passes `picture-sizes.cjs`; the reel glass read by eye unchanged.
+
+Round thirty-five: queue open. Next: item 1.
+
 ### Vision (round thirty-four, 2026-12-03; round thirty-three is closed: items 1 to 5 done, item 5 with a ui handoff)
 
 1. (DONE 2026-12-03, PASS, recorded limit) Phone landscape at 844 by 390 on the Gem Rush routes: no sideways scroll on `slots`, `slotsboost`, `gemhd` or `gem3d`; SPIN sits below the viewport at 958, 958, 1006 and 1020 px, the round-eleven height limit, not a new issue. `landscape-check.cjs` runs every route whatever routes are named (its route arguments are not read), and its exit 1 is the recorded count of 262 main-action limits. Original item: a phone-landscape check on the Gem Rush routes at 844 by 390.
 2. (DONE 2026-12-03, PASS, no change) Big win at 768 by 1024, 2x (`coin/bw768/mega-768.png`, scratchpad): MEGA WIN sits on one line over the reel, the amount is on the ribbon, the win halos show behind the overlay, and no halo is cut by a frame. The coin shower is the feel lane's and reads as intended. Original item: (the portrait tablet): `node tools/playtest/bigwin-shot.cjs <dir> 768 1024`. Check: a read by eye, no halo cut; the ribbon handoff is the only known item.
-3. (QUEUED) Gem Rush halo copies at the win picture's size: `ref-check.cjs` checks the -288 copy; check the 3x phone draws it at most 1.5 times its box with `picture-sizes.cjs` on the Gem Rush route. Check: no picture over 1.5 times its drawn size.
+3. (DONE 2026-12-03, PASS, one change) Halo and logo sizes at 390 px, 3x (`picture-sizes.cjs`): the Gem Rush logo's 3x copy was 640 px for a box of about 330 device px (1.95 times). The logo now draws from `logo-gem-rush-112.webp`, `-224.webp` and `-336.webp` (Lanczos from the 1024 px source, `css/scene.css` line 282). The logo is no longer flagged at 390 px 3x, 1280 px 2x, or 390 px 2x and 1x. `gemhd` at 390 px 3x reads 0 over, and the logo reads crisp at 3x by eye (scratch capture). CHANGELOG entry added. Original item: : `ref-check.cjs` checks the -288 copy; check the 3x phone draws it at most 1.5 times its box with `picture-sizes.cjs` on the Gem Rush route. Check: no picture over 1.5 times its drawn size.
 4. (QUEUED) Gem Rush phone weight after the round thirty-three breakdown: the fonts (30 KB) are the lobby's and the game's shared font files; record whether they load on the Gem Rush route. Check: a note in this section with the answer, no change.
 5. (QUEUED) Gem Rush route at 1024 by 768 landscape tablet, 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=1024 slots`. Check: exit 0, no soft raster image named.
 
-Round thirty-four: item 1 is done; items 2 to 5 are queued. Next: item 2.
+Round thirty-four: items 1 to 3 are done; items 4 and 5 are queued. Next: item 4.
 
 ### Vision (round thirty-three, 2026-12-03; round thirty-two is closed: items 1 to 5 pass)
 
