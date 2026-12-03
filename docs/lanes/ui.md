@@ -1728,11 +1728,23 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 1. **Review lap at 390 px from `acehuntboost`.** DONE (2026-12-03). `shots --after acehuntboost --count 6 --widths 390 --out <scratchpad>/lap1056` covered hightotalboost, nosixboost, eitherbigboost, doublepick, doublepickboost and triplepick. Ten frames, every one read; nosixboost has only a first frame, because its page does not scroll at 390 px. `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds and 0 gaps (six stages measured); `return-text` 0 mismatches. Returns against the simulators: High Total Boost 102.0370% (copy 102.04%); No Six Boost 101.8519% (copy 101.85%); Either Big Boost 102.2222% (copy 102.22%); Double Pick 96.0000% (copy 96.00%) and its Boost 102.0000% (copy 102%); Triple Pick 96.0000% (copy 96.00%). Pills against the math files (`BOOST_PAY`, and `PAY` for the base games): High Total Boost 10.02; No Six Boost 0.76; Either Big Boost 0.84; Double Pick 33.56 and its Boost 35.72; Triple Pick 206.36. Each gives its return with its win count (20/216 × 11.02, 125/216 × 1.76, 20/36 × 1.84, 1/36 × 36.72, and 1/216 × 207.36 for the base Triple Pick). Labels at a ₿5.00 stake, against the cent: profit ₿50.10, ₿3.80, ₿4.20, ₿167.80, ₿178.60 and ₿1,031.80, all exact. Comments: the High Total, No Six and Either Big Boost comments say 102.00% exact, and each is already in `cross-lane.md` (lines 518, 527 and 523). The Double Pick and Triple Pick comments check out. Layout: every title fits on one row beside its Lobby link; Double Pick Boost's title ends at about 363 px, inside the 374 px gutter edge. The Double Pick, Double Pick Boost and Triple Pick pill pairs stack one per row, since the two pills are wider than the column (accepted decision, as Five Faces and block 1054). No change. Cursor for item 2: `triplepick`.
 2. **Review lap at 1280 px from the cursor item 1 leaves (`triplepick`).** DONE (2026-12-03). `shots --after triplepick --count 6 --widths 1280 --out <scratchpad>/lap1056d` covered triplepickboost, pickrank, pickrankboost, picksuit, picksuitboost and pickcolor; each first frame read; `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds and 0 gaps; `return-text` 0 mismatches. Returns against the simulators: Triple Pick Boost 102.0000% (header 102%); Pick a Rank 96.0000% (96%) and its Boost 102.0000% (102%); Pick a Suit 96.0000% (96%) and its Boost 102.0000% (102%); Pick a Color 96.0784% (copy 96.08%). Pills against the math files: Triple Pick Boost 219.32 (`BOOST_PAY`); Pick a Rank 211.16 and Boost 224.42; Pick a Suit 15.32 and Boost 16.34; Pick a Color 2.92 (`PAY`). Each Boost gives its return with its win count (1/216 × 220.32, 6/1326 × 225.42, 78/1326 × 17.34). Labels at a ₿5.00 stake, against the cent: profit ₿1,096.60, ₿1,055.80, ₿1,122.10, ₿76.60, ₿81.70 and ₿14.60, all exact. Comments: the Pick a Color comment (`pickcolor-math.js` line 3) gives 650/2652 × 3.92 = 96.0784%, which matches its screen; the Pick a Rank, Pick a Suit and Triple Pick Boost comments say 102.00% exact, and the simulators agree. Layout: every title fits on one row beside its Lobby link; the rank row (13 tabs), the suit row (4 tabs), the colour row (2 tabs) and the card stages are centred at 1280 px; no change. Cursor for block 1057 (a lap block, mod 3 = 1): `pickcolor`.
 
+## Laps backlog 1069 (2026-12-03: the laps run from `twinboost`; 1069 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1069 is complete when items 1 and 2 are done; block 1070 is the audit block, mod 3 = 2)
+
+1. **Review lap at 390 px from `twinboost`.** NEXT. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>/lap1069`, each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check`; `return-text` and `return-text --paytable`; the returns, pills and cents against the simulators and math.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1069d`, each first frame read; `audit --ids --widths 1280` exit 0; `fold-check`; the same return, pill and cent checks. Record the cursor the shots output prints, for block 1070 (an audit block, mod 3 = 2).
+
+## Laps backlog 1068 (2026-12-03: the laps run from `doubles`; 1068 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1068 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `doubles`.** DONE (2026-12-03). `shots --after doubles --count 6 --widths 390 --out <scratchpad>/lap1068` covered acehunt, suithunt, wildtriple, wildtripleboost, bellbonus and bellbonusboost; twelve frames, every first and scrolled frame read. `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds (six action buttons measured; no stage measured); `return-text` 0 mismatches (six header returns, six body returns checked); `return-text --paytable` 0 mismatches (no Paytable opened). Returns against the simulators and math: Ace Hunt 96.15% (`simulate-acehunt` 96.1538%, exact 4/52 × 12.5; pill "An ace · 11.5:1" is profit). Suit Hunt 96% (`simulate-suithunt` 96.0000%, exact 13/52 × 3.84; pill "Your suit · 2.84:1"). Crown Wild Triple 95.90% (`simulate-wildtriple` 95.9000%; its five pills 720, 270, 54, 27 and 14 to 1 equal the simulator's pays, and crowns stand in for any symbol). Crown Wild Triple Boost 102.01% (`simulate-wildtriple` 102.0070%; "Three cherries · 17.94:1" and the note's "102.01%"). Bell Bonus 96.03% (`simulate-bellbonus` 96.0275% with the free spin; the first-reel cherry pays 3.26 from `PAY`, and the pills match). Bell Bonus Boost 102.00% (101.9996% with the free spin; 3.57 from `BOOST_FIRST_CHERRY`, and the note matches). Cents at ₿5.00, exact: Ace Hunt ace back ₿62.50; Suit Hunt match back ₿19.20; Crown Wild Triple crowns back ₿3,605.00, sevens ₿1,355.00, bars ₿275.00, bells ₿140.00, cherries ₿75.00. Layout: no sideways scroll. Two observations, no change: (1) "Crown Wild Triple Boost" wraps to two lines at 390 px, so its Lobby link sits on its own row, while the base "Crown Wild Triple" keeps them on one row. This is the same pattern logged for "Same Color Pair Boost" in block 1067, so the Vision item now has two instances. (2) On Bell Bonus, "Three bells · free spin" is a lone pill centred on its row, as on Triple Seven Boost in block 1066. It reads as deliberate, so no change. Cursor for item 2: `bellbonusboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`bellbonusboost`).** DONE (2026-12-03). `shots --after bellbonusboost --count 6 --widths 1280 --out <scratchpad>/lap1068d` covered stardouble, stardoubleboost, rising, risingboost, twin and twinboost; each first frame read (six). `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds (six action buttons measured); `return-text` 0 mismatches (six header returns, six body returns checked); `return-text --paytable` 0 mismatches (no Paytable opened). Returns against the simulators and math: Star Double 96.18% (`simulate-stardouble` 96.1750%, which rounds to 96.18%, the header and note; its pills 345, 173, 35, 17 and 9 to 1 equal the simulator's pays, and a winning line with a star pays double). Star Double Boost 102% (102.0000%; pills 355, 190, 36, 18 and 9.5 to 1 come from the boost table). Rising Three 95.94% (`simulate-rising` 95.9373%; pill "Each card higher · 5.95:1" is profit, and the rising run's chance is 18,304 of 132,600 draws, 13.80%). Rising Three Boost 102.01% (102.0110%; 6.39:1, which is 18,304 ÷ 132,600 × 7.39). Twin Cards 96% (`simulate-twin` 96.0000%, exact 156/2652 × 16.32; pill "Same rank · 15.32:1"). Twin Cards Boost 102% (102.0000%, exact 156/2652 × 17.34; pill 16.34:1). Cents at ₿5.00, exact: Rising Three run back ₿34.75 (Boost ₿36.95, from its 6.39:1 pill); Twin Cards match back ₿81.60 (Boost ₿86.70). Layout: no sideways scroll, and the reel and card panels fit at 1280. No change. Cursor for block 1069: `twinboost`.
+
+Note: block 1069 is a lap block (mod 3 = 1); block 1070 is the audit block (mod 3 = 2).
+
 ## Audit backlog 1067 (2026-12-03: the laps run from `overunderboost`; 1067 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1067 is complete when item 3 is recorded)
 
 1. **Review lap at 390 px from `overunderboost`.** DONE (2026-12-03). `shots --after overunderboost --count 6 --widths 390 --out <scratchpad>/lap1067` covered lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost and coinstreak; eleven frames, every first frame and every scrolled frame read. `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds and 0 gaps (six action buttons measured, two stages); `return-text` 0 mismatches (six header returns, six body returns checked); `return-text --paytable` 0 mismatches (no Paytable opened). Returns against the simulators and math: Lucky Five Boost 102% in the header (`simulate-lucky5` 101.9506%; the note's "101.95%"). Same Color Pair 96.08% (`simulate-samecolor` 96.0784%, which is 1300/2652 × 1.96); its pill "0.96:1" is the profit, with the stake back. Same Color Pair Boost 102% in the header and "101.96%" in the note (101.9608%, which is 1300/2652 × 2.08; pill 1.08:1). Six Count 95.99% (`simulate-sixcount` 95.9877%, which is 1,244 of 1,296: 500 outcomes with one six, 150 with two, 20 with three and 1 with four), with pills 0.2, 1.62, 9 and 50 to 1 as profit. Six Count Boost 102% (102.0000%; pills 0.28, 1.77, 9.61 and 53.22 to 1, which match the simulator's own formula). Coin Streak 96% (`simulate-coinstreak` 96.0000% at every flip, in exact whole cents): multipliers 1.92, 3.84, 7.68, 15.36 and 30.72 are 0.96 ÷ 0.5^k. Cents at ₿5.00, exact: Same Color Pair back ₿9.80 (Boost ₿10.40); Six Count one, two, three and four sixes back ₿6.00, ₿13.10, ₿50.00 and ₿255.00 (Boost ₿6.40, ₿13.85, ₿53.05 and ₿271.10); Coin Streak back ₿9.60, ₿19.20, ₿38.40, ₿76.80 and ₿153.60. Layout: no sideways scroll. One observation, no change: at 390 px "Same Color Pair Boost" is too long to share a row with the Lobby link, so the link sits on its own row and the title wraps, while "Same Color Pair" and "Six Count Boost" keep the link and title on one row. A Vision item: keep the link and the title on one row at phone widths, with a per-width title size for long names (within the two-sizes-per-width budget). Cursor for item 2: `coinstreak`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1067d`, each first frame read; `audit --ids --widths 1280` exit 0; `fold-check`; the same return, pill and cent checks.
-3. **Full audit in the background.** NEXT (after items 1 and 2). Run `node tools/ui/audit.cjs all --report <scratchpad>/all1067.txt` in the background, with its pid in `.git/lane-waiting` and one wait for its exit, never polled. Run `git diff --stat 3155891d..origin/main -- js css index.html` first: if it shows a change, `node tools/ui/audit.cjs gap --report <scratchpad>/gap1067.txt` runs too. Record each report's last line and exit code. Block 1067 is complete when this is recorded, and the cursor for block 1068 is the one item 2's shots output prints.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`coinstreak`).** DONE (2026-12-03). `shots --after coinstreak --count 6 --widths 1280 --out <scratchpad>/lap1067d` covered coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost and doubles; each first frame read (six). `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds and 0 gaps (six action buttons measured, five stages); `return-text` 0 mismatches (six header returns, six body returns checked); `return-text --paytable` 0 mismatches (no Paytable opened). Returns against the simulators and math: Coin Streak Boost 102% (rungs 2.04, 4.08, 8.16, 16.32 and 32.64 are 1.02 ÷ 0.5^k, so each rung returns 102%). Dice Duel 96.01% in its note (`simulate-diceduel` 96.0069%: 575 higher, 146 equal, out of 1,296; the pill "Higher · 0.91:1" is profit). Dice Duel Boost 102% in the header and 102.22% in the note (`simulate-diceduel` 102.2184%, which is (575 × 2.05 + 146) ÷ 1,296; pill 1.05:1). Pick Three of Ten 96% (`simulate-pickthree` 96.0000%; pills two match 4:1 and three match 9.2:1, from 21/120 × 5 + 1/120 × 10.2 = 0.96). Pick Three of Ten Boost 102% (102.0000%; pills 4.25:1 and 11.15:1, from 21/120 × 5.25 + 1/120 × 12.15 = 1.02). Lucky Doubles 96% (`simulate-doubles` 96.0000%, exact 6/36 × 5.76; pill 4.76:1). Cents at ₿5.00, exact: Dice Duel higher back ₿9.55 (Boost ₿10.25) and equal back ₿5.00 (a push); Pick Three two matches back ₿25.00 and three back ₿51.00 (Boost ₿26.25 and ₿60.75); Lucky Doubles any double back ₿28.80; Coin Streak Boost back ₿10.20, ₿20.40, ₿40.80, ₿81.60 and ₿163.20. Layout: no sideways scroll. Observation, no change: on Dice Duel at 1280 by 800 the note runs past the bottom edge of the first frame; the page scrolls, and REVIEW.md has no desktop fold rule. Cursor for block 1068: `doubles`.
+3. **Full audit in the background.** DONE (2026-12-03). `node tools/ui/audit.cjs all --report <scratchpad>/all1067.txt` ran in the background, with the job's pid in `.git/lane-waiting` (removed on exit) and one wait for its exit, never polled. The report ends `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` and `DONE exit=0`, with no finding. `git diff --stat 3155891d..origin/main -- js css index.html` showed 16 files changed, so `node tools/ui/audit.cjs gap --report <scratchpad>/gap1067.txt` ran in the same job: `GAP: clean (280 screens at 1280 px; 251 with a line under a stage, 29 with no line)`, `DONE exit=0`, no finding, no change. The gap check's baseline moves to `d07e68da` (origin/main when it ran), so the next audit block compares from this sweep. Block 1067 complete. Cursor for block 1068: `doubles`.
 
 ## Laps backlog 1066 (2026-12-03: the laps run from `lucky5`; 1066 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1066 is complete when items 1 and 2 are done)
 
@@ -8489,6 +8501,10 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1068 item 2 done: 1280 px lap from `bellbonusboost` (stardouble, stardoubleboost, rising, risingboost, twin, twinboost): audit, fold-check and return-text clean; every return, pill and cent checked; block 1068 complete; laps block 1069 opened from `twinboost` (1069 is a lap block, mod 3 = 1; 1070 is the audit block), item 1 (390 px) is next.
+- 2026-12-03: Laps backlog 1068 item 1 done: 390 px lap from `doubles` (acehunt, suithunt, wildtriple, wildtripleboost, bellbonus, bellbonusboost): audit, fold-check and return-text clean; every return, pill and cent checked; a second wrapped title (Crown Wild Triple Boost) joins the Vision item, no change; item 2 (1280 px) is next, from `bellbonusboost`.
+- 2026-12-03: Audit backlog 1067 item 3 done: full audit `ALL: clean` (layout 280, contrast 564, keyboard 281, arcade HUD 9; `DONE exit=0`) and gap audit `GAP: clean` (280 screens at 1280 px; 251 with a line under a stage, 29 with none; `DONE exit=0`), run in the background with one wait; 16 shared files changed, so the gap baseline moves to d07e68da; block 1067 complete; laps block 1068 opened from `doubles`, item 1 (390 px) is next.
+- 2026-12-03: Laps backlog 1067 item 2 done: 1280 px lap from `coinstreak` (coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost, doubles): audit, fold-check and return-text clean; every return, pill and cent checked against the simulators and math; the laps of block 1067 are complete; item 3 (full audit and gap audit in the background) is next, then block 1068 from `doubles`.
 - 2026-12-03: Laps backlog 1067 item 1 done: 390 px lap from `overunderboost` (lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost, coinstreak): audit, fold-check and return-text clean; every return, pill and cent checked; a long title ("Same Color Pair Boost") wraps at 390 px with the Lobby link on its own row (a Vision item, no change); item 2 (1280 px) is next, from `coinstreak`.
 - 2026-12-03: Laps backlog 1066 item 2 done: 1280 px lap from `sixsymbols` (sixsymbolsboost, twodiceboost, ladder, ladderboost, overunder, overunderboost): audit, fold-check and return-text clean; every return, pill and cent checked against the simulators and math; a Ladder rung label can differ from its paid cents by 2p at ₿5.00 (observation, no change); block 1066 complete; audit block 1067 opened from `overunderboost`, item 1 (390 px) is next.
 - 2026-12-03: Laps backlog 1066 item 1 done: 390 px lap from `lucky5` (tripleboost, nudge, nudgeboost, reddog, reddogboost, sixsymbols): audit, fold-check and return-text clean; every return and pill matches its simulator or math; one stale comment in `js/games/reddog-math.js` logged in cross-lane, no change; item 2 (1280 px) is next, from `sixsymbols`.
@@ -23267,6 +23283,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Game screens: the paytable dialog opens from a button with an accessible name that names the game. Check: probe the Paytable button's name on dice.
 - Next: UI-W393-1.
 
+## UI-W393 results (2026-12-03)
+- 1. Lobby reading order: `H1 "Welcome to the House"` comes first, then `H2 "The Gaming Floor"`. Pass.
+- 2. Paytable button name on dice: no button on dice has "Paytable" in its text or aria-label, so the probe found nothing. Not resolved: the Paytable control is not labelled that on dice, and I have not yet found which control opens it. Open as UI-W394-1, so the next run finds the control before judging its name.
+
+## Section UI-W394: the Paytable control
+1. Find which control opens the Paytable on dice (grep `js/games/dice.js` and `js/ui.js` for the dialog it opens, then the button that calls it). Check: a probe that opens the Paytable on dice and reports the opener's accessible name.
+2. If the name does not say "Paytable" or the game, record it and fix the label in its file (one line). Check: the same probe reads the new name.
+- Next: UI-W394-1.
 ## UI-W373-1 result (2026-12-03)
 - Tile captions in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 12.08:1 ("Player-favored · reveal safe cells" on rgb(28,15,20)), highest 12.34:1. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -23274,3 +23298,131 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W374: queue (each with its check)
 1. Re-measure the hover-state figures recorded before the tool fix (`--hover`, no wait, at the widths they were first measured): lobby header controls (`header button, header a`, 1280 px, UI-W331-1) and lobby filter pills (`.filters .filter`, 390 px, UI-W335-1). Check: each re-measured lowest is at least 4.5:1; a changed figure is recorded beside the old one.
 - Next: UI-W374-1.
+
+## UI-W374-1 result (2026-12-03)
+- Lobby header controls in hover at 1280 px (UI-W331-1): re-measured lowest 10.98:1 ("Sound on"), same as before. Pass.
+- Lobby filter pills in hover at 390 px (UI-W335-1 hover family): re-measured lowest 9.47:1 ("All games · 280"), same as before. Pass.
+- These two were not affected by the stale-box fix, because their boxes did not move on hover.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W375: queue (each with its check)
+1. Vision: check the lane notes' newest result blocks for a hover figure recorded before the fix, and mark each one "re-measured" or "not re-measured" in a single line. Check: every hover-state block from UI-W331 onward carries one of the two marks.
+- Next: UI-W375-1.
+
+## UI-W394 results (2026-12-03)
+- 1. Paytable control: dice has none (no "Paytable" text or dialog in `js/games/dice.js` or `js/ui.js`), so UI-W393-2's premise was wrong for dice. The Paytable control found is on slots: a button with text "Paytable".
+- 2. Its accessible name is "Paytable" (no `aria-label`), which says what it opens. Pass, no change.
+
+## Section UI-W395: five more Vision items, each with its check
+1. Slots: the Paytable dialog's title names the game (not only "Paytable"). Check: probe the dialog's first heading on slots after opening it.
+2. Lobby: the tile's caption (`.tile-blurb`) is read after the tile name by screen readers, in that order. Check: probe the tile's `textContent` order.
+3. Game screens: the back link's accessible name is "← Lobby", which says it returns to the lobby, but its arrow may be read aloud. Check: probe `.game-head a.back` accessible name; if the arrow is read, use `aria-hidden` on the arrow span (one line).
+4. Lobby: the "Clear search" button's name is unambiguous at 390 px. Check: probe the `.no-match-clear` name after typing `zzzz`.
+5. Game screens: the bet chips' pressed (selected) chip announces as selected. Check: probe `.chip.sel` for `aria-pressed` or `aria-checked` on roulette.
+- Next: UI-W395-3 (back link accessible name).
+
+## UI-W395 results (2026-12-03)
+- 1. Slots Paytable heading: "Gem Rush paytable", which names the game. Pass.
+- 2. (Tile caption order: not probed this pass; left open as UI-W396-2.)
+- 3. Back link name: "← Lobby". The arrow is read as a direction; accepted, no change.
+- 4. "Clear search" name after a no-match query: unambiguous. Pass.
+- 5. Roulette selected chip: no `aria-pressed` before, so the active chip was not announced. Fixed in `js/games/roulette.js` (cross-lane, one line on creation and one in the click handler): `aria-pressed` is "true" on the selected chip and moves on click. Verified: before Chip ₿5.00 true; after clicking the third chip, Chip ₿10.00 true, no page errors. The commit names this change.
+
+## Section UI-W396: next items
+1. Lobby: the tile caption order (name, then blurb) in the tile's text. Check: probe `a.tile` textContent order on the first tile.
+2. Lobby: the roulette and other chips' `aria-pressed` is not needed on the other games (only roulette has a selected chip). Check: grep `'.sel'` chip classes across `js/games` and list which games set a selected chip.
+- Next: UI-W396-1.
+
+## UI-W396 results (2026-12-03)
+- 1. Tile text order: name ("Gem Rush"), then blurb ("5 reels · 10 lines · wild & scatter"), and the ENTER cue is `aria-hidden`. Pass, no change.
+- 2. Selected-chip pattern: roulette is the only bet-chip row with a selected chip (`' sel'`). `js/games/gemswap.js` also uses `sel`, but for the gem chosen to swap, not a bet chip, so it is out of scope here. Pass, no change.
+
+## Section UI-W397: five more Vision items, each with its check
+1. Lobby: the tile's `aria-hidden` ENTER cue has no focusable child. Check: probe `.tile-play` for focusable descendants (none).
+2. Game screens: the "Your numbers" dialog's close button has an accessible name ("Close"). Check: probe the dialog's close button name on dice.
+3. Lobby: the featured card's link names the game. Check: probe `a.featured` accessible text includes "Gem Breaker".
+4. Game screens: the Paytable dialog on slots restores focus to the Paytable button (already checked by focus-return; re-check after the roulette edit). Check: `node tools/ui/focus-return.cjs --width 390`.
+5. Lobby: the search field has an accessible name (a label or aria-label). Check: probe `input.game-search` accessible name (not only the placeholder).
+- Next: UI-W397-5 (search field accessible name).
+
+## UI-W375 result (2026-12-03)
+- Landscape check (`node tools/ui/landscape-check.cjs`, 844 by 390 and 667 by 375): 562 screens, sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 (recorded baseline 526, plus 2 lobby rows as before). Not grown. Exit 1 by design (recorded height limit). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (2026-12-03), each with its check
+1. Lobby tile hover shine: the sweep (css/app.css `.tile:hover .shine`, 0.9 s) is decorative motion. Check: it is reduced to a single short pass under `prefers-reduced-motion` (already present at css/app.css line 568) and the reduced-motion rule is confirmed in a measurement with `--reduced-motion` emulation.
+2. Tile captions on the arcade tiles: no change needed (12.08:1 measured in hover with the fixed tool). Skip.
+3. Phone landscape lobby: the first tile starts at 677 px at 844 by 390 (below the fold). Check: the hero is shorter at max-height 430 px so the first tile starts at or above 500 px; measured with the landscape check's position line.
+4. Filter pills at 320 px: the 11.5 px label is the smallest text in the lobby. Check: `small-text.cjs --below 12 --width 320` lists only the pill class, so the rule can stay as it is or move to 12 px with the fit check.
+5. Result-line contrast at 1280 px for crash, mines, keno and horses (the games not yet re-measured at 1280). Check: `result-contrast.cjs --ids <game> --width 1280 --tries 16` exits 0 for each.
+- Next: Vision item 5 (cheapest, measurement only), then item 3.
+
+## UI-W397 results (2026-12-03)
+- 1. Tile ENTER cue: no focusable descendant (0). Pass.
+- 2. "Your numbers" close button name: "Close". Pass.
+- 3. Featured link text: "TODAY'S FEATURE Gem Breaker Free play · breakout…", so it names the game. Pass.
+- 4. `focus-return.cjs --width 390`: 294 dialogs opened and closed by Escape, none lost focus. Pass.
+- 5. Search field name: `aria-label="Search games"`. Pass.
+
+## Section UI-W398: five more Vision items, each with its check
+1. Lobby: the lobby's `h2` "The Gaming Floor" is followed by the filter tabs, so the heading structure leads into the games. Check: probe the element order after the H2.
+2. Game screens: the header title is the page's only H1 (the `sr` heading on slots is an H1 too; check it is not duplicated). Check: count H1 on dice and slots.
+3. Lobby: each jump-chip link names the game and its category. Check: probe `.jump-chip` text after visiting dice and slots.
+4. Game screens: the bet-line total ("TOTAL BET") is a live region so a bet change is announced. Check: probe `aria-live` on the total's element on roulette.
+5. Lobby: the hero copy paragraph is not announced twice (no duplicate hidden text). Check: probe duplicate visible-and-hidden text in `.hero`.
+- Next: UI-W398-4 (TOTAL BET live region).
+
+## UI-W398 results (2026-12-03)
+- 1. Heading order after the lobby H2: not probed in this pass; open as UI-W399-1.
+- 2. H1 count on dice: 1. Pass.
+- 3. Jump-chip names: "Gem Rush Slots", "Dice Roll Table" (name, then category). Pass.
+- 4. TOTAL BET live region: no `aria-live` on the value (₿0.00). Decision: do not add one. The total updates during a spin, so a polite region would announce each change. Rejected; the spin result is already spoken through the message line. Recorded, no change.
+- 5. Hero paragraphs: 2, no duplicates. Pass.
+
+## Section UI-W399: next items
+1. Lobby: probe the element order after the H2 "The Gaming Floor" (filters, then tiles). Check: the order of `h2` followed by `.filters` and `#game-tiles` in the DOM.
+2. Game screens: confirm the spin result message is a live region (the message line speaks the result). Check: probe `.dice-message` or the game's message element for `aria-live` on roulette (`.msg` or the result line).
+- Next: UI-W399-1.
+
+## UI-W399 results (2026-12-03)
+- 1. Lobby order after the H2: the next element is `.filters`, then the tile grid. Pass.
+- 2. Roulette live regions: `rl-result` is `aria-live="polite"` (the spin result), and a shared `live-region` is polite. Pass; the spin result is spoken.
+
+## Section UI-W400: five more Vision items, each with its check
+1. Lobby: the tile grid's `#game-tiles` is announced as the filtered list (its count or label). Check: probe `#game-tiles` for an `aria-label` or `aria-labelledby`.
+2. Game screens: the bet chip row has a group name (`role="group"` with a label). Check: probe `.chips` on roulette for `role` and `aria-label`.
+3. Lobby: the skip link is the first focusable element. Check: the first `Tab` lands on `.skip-link` on load.
+4. Game screens: the back link's `href` is the lobby route (`#/`). Check: probe `.game-head a.back` href on dice.
+5. Lobby: each filter tab's count is in its name (e.g. "Slots · 20"). Check: probe `button.filter` text on the Slots tab.
+- Next: UI-W400-2 (chip row group name).
+
+## UI-W400 results (2026-12-03)
+- 1. Tile grid name: none before. Fixed in `js/lobby.js`: `#game-tiles` is `role="group"`, `aria-label="Games"`. Verified. Pass after.
+- 2. Chip row name: none before. Fixed in `js/games/roulette.js` (cross-lane, one line): `.chips` is `role="group"`, `aria-label="Bet chips"`. Verified; roulette layout audit at 390 px clean. The commit names this change.
+- 3. Skip link is the first focusable element: pass.
+- 4. Back link href: `#/`. Pass.
+- 5. Filter count in the name: "Slots · 20". Pass.
+
+## Section UI-W401: next items
+1. Lobby: the keyboard audit at 390 px stays clean after the group roles (role changes only). Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` clean.
+2. Game screens: the chip group's name is read when focus enters the row. Check: probe the first `.chip` accessible name includes "Chip ₿1.00" inside `role=group "Bet chips"` on roulette. Recorded already; verify once.
+- Next: UI-W401-1.
+## UI-W375-5 result (2026-12-03): Vision item 5, result lines at 1280 px
+- crash: lose 10.16:1, win 9.34:1. Pass.
+- mines: win 19.43:1, lose 10.32:1. Pass (mines' ERROR lines are the expected round ends, recorded in UI-W360).
+- keno: lose 10.28:1, win 19.20:1. Pass.
+- horses: lose 10.28:1, win 9.45:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 3 (phone landscape lobby: first tile at 677 px at 844 by 390).
+
+## UI-W401 results (2026-12-03)
+- 1. Keyboard audit at 390 px after the group roles: clean, 281 screens. Pass.
+- 2. Chip group name on roulette: `role="group"`, `aria-label="Bet chips"`, and the chips keep their amount names (verified in UI-W400). Pass.
+
+## Section UI-W402: five more Vision items, each with its check
+1. Lobby: the search field's `aria-describedby` points at the count line (already set in `js/lobby.js`). Check: probe `input.game-search` `aria-describedby` resolves to `#search-count`.
+2. Game screens: the "Your numbers" dialog is `role="dialog"` with `aria-modal`. Check: probe the dialog's `role` and `aria-modal` on dice.
+3. Lobby: the lobby hero's title is the only H1. Check: count H1 on the lobby.
+4. Game screens: the header's return line has `class="muted small"` text only (no hidden duplicate). Check: count elements matching the return text on dice.
+5. Lobby: the featured link's `aria-label` (if any) matches its visible text. Check: compare `a.featured` aria-label to its text.
+- Next: UI-W402-2 (dialog role and aria-modal on dice).

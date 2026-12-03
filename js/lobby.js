@@ -256,6 +256,8 @@ export function mount(root, ctx) {
   const tiles = h('div', {
     class: 'tiles',
     id: 'game-tiles',
+    role: 'group', // UI-W400-1: the grid is named, so a screen reader says what the list is
+    'aria-label': 'Games',
     onkeydown: (e) => {
       // UI-V9d-5: ArrowUp from the first tile returns to the search field, with its query intact
       // UI-V9e-1: Up and Down move to the tile in the same column of the row above or below
