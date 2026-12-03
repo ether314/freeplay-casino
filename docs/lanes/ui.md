@@ -13720,3 +13720,13 @@ Next: UI-W105-2 check (re-run `text-widows --widths 320 --ids lobby`), then the 
 - UI-W101 FINAL (2026-12-03): two more tries, no change. (a) The name column at `width: 1px`: it stays 76 px, because its longest word "(anywhere)" (in "Star (anywhere)") needs that width at 13 px, so the cell cannot wrap narrower. (b) The earlier 12 px font with 2 px padding still leaves the table at 272 px. The overflow needs a copy change (the label "Star (anywhere)" or the multiplier format), which is the games lane's text. Parked for the games lane (cross-lane note above). No CSS change on `main`.
 
 - UI-W105 checks (ui lane, measured, no change): `title-check`: lobby title "Freeplay", 280 game routes, 280 name their game, 0 mismatches (exit 0). `picture-gap --min 10`: 100 pictures measured, 0 closer than 10 px (exit 0).
+
+## Section UI-W106: the Vision list, rewritten (2026-12-03)
+
+The queue has no open measured fault, and the one open figure (the progress card with a full achievements list) waits on a features-lane fixture. Five new Vision items, each with the check that proves it:
+  1. Tile PLAY label contrast on the three brightest tile colours at 390 px: `audit contrast --ids lobby --widths 390`, exit 0.
+  2. Lobby hero gem spacing at 1280 by 800 (the gems beside the heading): a bounding-box read of `.hero-gems` against `.hero-text`, 0 overlaps at 1024, 1280 and 1366 px.
+  3. Filter pill focus ring visible on the lobby at 390 px: `audit keyboard --ids lobby --widths 390`, exit 0.
+  4. Reduced-motion lobby: the tile lift is off under `prefers-reduced-motion: reduce`; check by grep of css/app.css and css/motion.css for the media query on `.tile:hover`, and a computed-transform read.
+  5. Page title and heading agree on the arcade and progress routes: `name-check` PAGE_ROUTES block, exit 0 (already in the tool; rerun after any heading change).
+Next: UI-W106-1 (the tile PLAY contrast at 390).
