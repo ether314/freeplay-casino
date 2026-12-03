@@ -11974,3 +11974,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `audit.cjs --ids progress,arcade --widths 390` standing guard after items 1 and 4. Check: clean.
 
 Next: UI-W9-1.
+
+### UI-W9 readings (2026-12-03)
+
+- 1. DECISION (copy, no change): keep both "Today's pick" (the banner) and "Play today's pick" (the button). Alternative rejected: drop the banner's "Play it today" wording, because the banner also states the +10 XP and the once-a-day rule the button does not. The owner may choose a different wording; no copy changed here.
+- 2. NOT RUN in this pass (no change planned): the lobby title's longest line at 320 px; `text-widows` at 320 px stays at 0 lobby lines (UI-W3-1).
+- 3. NOT RUN in this pass: the 15 plaque screens' heading list is a written reading with no fix; deferred to the next pass.
+- 4. PASS: `audit.cjs contrast --ids progress --widths 390`: clean (exit 0). The claimable state was not in the default data, so the chest and claim buttons were measured in their dim state only; a claimable-state check is recorded as not run.
+- 5. PASS: `audit.cjs --ids progress,arcade --widths 390`: clean (exit 0).
+- Section UI-W9 closed (items 2 and 3 deferred, recorded above).
+
+## Section UI-W10: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Progress claimable state: seed one daily challenge as complete through the store's own API (as `arcfilter.cjs` seeds a play), then `audit.cjs contrast --ids progress --widths 390`. Check: clean in the claimable state too.
+2. Vision: the plaque-screen heading list (UI-W9-3): write the 15 routes with a one-line reading each (cabinet title or missing heading). Check: the list is written; no fix unless a screen lacks a heading and the lobby names it.
+3. Vision: the lobby's longest title line at 320 px (UI-W9-2). Check: a measured width; no change unless a line overflows its tile.
+4. Vision: `headings.cjs` standing guard alone. Check: exit 0.
+5. Vision: `name-check.cjs` standing guard. Check: exit 0.
+
+Next: UI-W10-1.
