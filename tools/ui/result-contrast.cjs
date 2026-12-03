@@ -17,7 +17,7 @@ const { execFileSync } = require('child_process');
 const report = opt('--report', '');
 // --ids all runs every game in turn (one child process each) and writes the lines to --report.
 if (id === 'all') {
-  const games = ['dice','wheel','crash','roulette','sicbo','pickthree','keno','mines','horses','chuckaluck','twodice','pickcard','penalty'];
+  const games = ['dice','wheel','crash','roulette','sicbo','hilo','craps','pickthree','keno','mines','horses','chuckaluck','twodice','pickcard','penalty','bothblack'];
   const lines = []; let bad = 0;
   for (const g of games) {
     let out = '';
@@ -38,6 +38,9 @@ const GAMES = {
   wheel: { setup: [], action: [['click', '.game.wheel-game button|spin'], ['wait', 9000]], msg: '.dice-message' },
   crash: { setup: [['click', '.game button|₿1'], ['click', '.game button|1.5×'], ['wait', 300]], action: [['click', '.game button|bet'], ['wait', 12000]], msg: '.crash-message' },
   roulette: { setup: [['click', '.spot[data-key="red"]'], ['wait', 300]], action: [['click', 'button|spin'], ['wait', 35000]], msg: '.rl-msg' },
+  // UI-W353: hi-lo deals one card, calls higher, and reads the message; craps passes a line bet and rolls.
+  hilo: { setup: [['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|deal'], ['wait', 900], ['click', '.game button|lower*'], ['wait', 1500]], msg: '.dice-message' },
+  craps: { setup: [['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 2500]], msg: '.dice-message' },
   sicbo: { setup: [['click', '.sb-bet'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 6000]], msg: '.dice-message' },
   pickthree: { setup: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|draw'], ['wait', 6000]], msg: '.dice-message' },
   keno: { setup: [['click', '.game button|quick pick'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 9000]], msg: '.dice-message' },
@@ -48,6 +51,8 @@ const GAMES = {
   twodice: { setup: [['click', '.game button|7'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 3000]], msg: '.dice-message' },
   pickcard: { setup: [['click', '.game button|₿1'], ['click', '.game button|?'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 3000]], msg: '.dice-message' },
   penalty: { setup: [], action: [['click', '.pen-zone >> nth=1'], ['wait', 3000]], msg: '.pen-banner' },
+  // UI-W358-1: two cards, resolved on Deal; each fresh page is one round, so both outcomes are reached in a few tries.
+  bothblack: { setup: [['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|deal'], ['wait', 1500]], msg: '.dice-message' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -58,7 +63,10 @@ async function step(page, [kind, arg]) {
   const [sel, label] = arg.includes('|') ? arg.split('|') : [arg, null];
   let loc = page.locator(sel);
   if (label) {
-    const re = new RegExp('^' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i');
+    // a trailing * makes the label a prefix match (for example 'lower*' for the button 'Lower ▼0.96×', UI-W353)
+    const prefix = label.endsWith('*');
+    const txt = prefix ? label.slice(0, -1) : label;
+    const re = new RegExp('^' + txt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (prefix ? '' : '$'), 'i');
     loc = page.locator(sel.includes('button') ? sel : '.game button').filter({ hasText: re });
   }
   await loc.first().click({ timeout: 8000 });

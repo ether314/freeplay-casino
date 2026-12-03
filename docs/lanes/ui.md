@@ -22482,3 +22482,50 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W357: queue (each with its check)
 1. Sample the blackjack lose line on screen: play one busting hand (Hit until over 21), then measure `.bj-message` with a sampling script. Check: at least 4.5:1, or the reason it cannot be reached is recorded.
 - Next: UI-W357-1.
+
+## UI-W353 results (2026-12-03): result lines at 1280 px for the four games not yet covered
+- Crash: 2 outcomes, lowest 9.34:1 ("Cashed out at 1.50×. You win"). Pass.
+- Sic bo: 2 outcomes, lowest 7.89:1 ("11 is big, so small 4–10 loses"). Pass.
+- Craps: 2 outcomes, lowest 6.75:1 (the win-colour sample is the "Rolling…" message on the green felt; the lose message 8.39:1). Pass.
+- Hi-lo: 2 outcomes, lowest 7.42:1 ("4! You win"). Pass.
+- Shared tooling (`tools/ui/result-contrast.cjs`), two changes:
+  1. Round recipes for `hilo` (deal, then call Lower: Higher is disabled when the card is K) and `craps` (bet ₿1, roll). Both were skipped before ("no round defined").
+  2. A trailing `*` in a click label makes it a prefix match (`lower*` for "Lower ▼0.96×"). Existing labels (exact match) are unchanged.
+- Note: the earlier hi-lo attempt timed out because the recipe clicked Higher, which is disabled on a K. The result of the fix is the Lower call above.
+
+## Section UI-W354: next queue (each with its check)
+1. Vision: the Paytable close ring and text in hover at 390 px for the remaining Paytable games (`text-contrast.cjs --route <game> --open Paytable --sel "[role=dialog] button" --hover`), one run per game with a Paytable button (UI-W331 found slots and gem3d). Check: lowest recorded, at least 4.5:1.
+2. Vision: the hi-lo and craps result colours at 390 px (the phone width; UI-W353 measured 1280). Check: lowest per game recorded.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W354-1.
+## UI-W357-1 result (2026-12-03)
+- Sampled on screen after a busted hand: "Bust. Dealer wins." (`.bj-message.lose`), 13.12:1 on rgb(13,7,11). Matches the computed figure. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W358: queue (each with its check)
+1. Add a bothblack round to tools/ui/result-contrast.cjs (setup and action from js/games/bothblack.js; the outcome line selector from its file). Check: `node tools/ui/result-contrast.cjs --ids bothblack --width 390` exits 0 with two outcome colours, or it exits 2 with the reason recorded.
+- Next: UI-W358-1.
+
+## UI-W358-1 result (2026-12-03)
+- result-contrast.cjs: bothblack round added (GAMES entry and the `all` list). Setup: ₿1 chip; action: Deal; message `.dice-message`.
+- `--ids bothblack --width 390 --tries 12`: win "Both black! You win ₿17.52." 9.43:1; lose "At least one red card. Not this time." 10.27:1. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W359: queue (each with its check)
+1. Run `node tools/ui/result-contrast.cjs --ids all --width 390 --report <scratchpad>/rc-all.txt` (about several minutes; foreground, timeout 590000). Check: report ends DONE with exit 0, or the failing games are recorded with their lines.
+- Next: UI-W359-1.
+
+## UI-W353 incident (2026-12-03): conflict markers reached main, fixed
+- A ship retry committed `tools/ui/result-contrast.cjs` with conflict markers (the file on main did not parse for one ship, 02bdaca4). Cause: the retry loop committed while a merge conflict was still open in that file. Fixed in the next commit: both game lists kept (the union, with `hilo`, `craps` and `bothblack`), no markers left anywhere in the repo (scanned).
+- Rule added to the retry loop: refuse to commit if any tracked file still has conflict markers.
+
+## UI-W354 results (2026-12-03)
+- 2. Result colours at 390 px: hi-lo 8.05:1 or better (lose "Q. Not this time." 8.75:1); craps 7.02:1 or better ("Point 4 made. You win" 7.02:1). Pass.
+- 1. Paytable hover, gem3d at 390 px (`--route gem3d --open Paytable --hover`): 4 measured, lowest 11.88:1 (the "Close" button). Pass. (Slots was UI-W348, 10.09:1.) No other game in the Paytable inventory (UI-W331) remains to measure.
+
+## Section UI-W355: next queue (each with its check)
+1. Vision: the result colours at 390 px for roulette, dice and crash (UI-W349 and UI-W353 measured at 1280; the phone width is not yet measured). Check: lowest per game recorded, at least 4.5:1.
+2. Vision: the lobby selector table at 320 px for `.tile-title`, `.hero p` and `.claim p` (the table in UI-W351 was at 390). Check: lowest per selector recorded, at least 4.5:1.
+3. Vision: the lobby filter chips (`button.filter`) at 320 px. Check: lowest recorded (UI-W351 had 9.47:1 at 390).
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; any shared-tool change gets a marker scan before commit.
+- Next: UI-W355-1.
