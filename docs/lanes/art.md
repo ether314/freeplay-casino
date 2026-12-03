@@ -6320,6 +6320,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `diamond-96.webp` | 88 px (320 by 568, 2x) | 39.6 | 2026-12-03 | keep; a 128 copy measures 47.7 dB (proposal in cross-lane.md) |
 | `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
 | `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
+| `envy-win-288` (sin) | 162 to 164 px (1920 by 1080, 1x) | 40.6 to 40.7 | 2026-12-03 sweep | keep (passes) |
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
@@ -6440,4 +6441,15 @@ Queue, one-hundred-thirteenth (2026-12-03)
 Written when the one-hundred-twelfth queue closed. Nothing is parked. The sweep is the lane's check now: each run records its RESULT line.
 1. Sweep at 1920 by 1080, 1x (`SIZES=1920x1080@1 IDS=slots,lust`, 150 s each): record the RESULT line and each copy under 41 dB as a watch line.
 2. Sweep at 768 by 1024, 2x (portrait tablet, `SIZES=768x1024@2 IDS=slots`): record the RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirteenth, results (2026-12-03)
+1. Sweep at 1920 by 1080, 1x (slots and lust, 150 s each): DONE. RESULT: every copy at or above 39 dB. 28 copies: halo-192 at 146 px 49.7 to 52.3 dB; star-288 at 146 px 42.2; sins 288 at 148 to 152 px 41.0 to 44.8 dB; crown-halo-192 at 155 px 48.3; sins 288 at 162 to 167 px 40.6 to 42.9 dB. Lowest envy at 162 to 164 px (40.6 to 40.7 dB): added to the watch list.
+2. Sweep at 768 by 1024, 2x (slots, 150 s): DONE. RESULT: every copy at or above 39 dB. Two copies drawn, both the 384 masters (amethyst-halo at 250 px, crown-halo at 252 px), 99 dB by construction.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fourteenth (2026-12-03)
+Written when the one-hundred-thirteenth queue closed. Nothing is parked.
+1. Sweep for the phone at 320 by 568, 2x (`SIZES=320x568@2 IDS=slots,lust MAX_MS=150000`): record the RESULT line and each copy under 41 dB as a watch line.
+2. Sweep for the lobby symbols (the tiles, not the reels): a run of `lobby390.cjs` with W=1280 H=800 DPR=2 and `ptpsnr.py` on the drawn px is in the notes; repeat it with `win-psnr.py` for the star and crown tiles. Check: the RESULT line, or the drawn px and PSNR for each tile.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
