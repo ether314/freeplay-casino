@@ -18258,3 +18258,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: highlight the matched text in a tile's name during a search (a `<mark>` around the query in `tile-title`). Files: `js/lobby.js`, `css/app.css`. Check: probe "dice" finds a `<mark>` in a matching tile whose text is "Dice Climb"; `audit --ids lobby --widths 390` exit 0; `contrast --ids lobby` exit 0 (the mark colour is checked).
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W222b-1.
+
+## UI-W272 results
+
+- W272-1 Press sweep: `tools/ui/press-sweep.cjs` presses each visible enabled control on each route at 390 px, releases off the control (no click, no state change), and reports any control whose transform and shadow do not change. Covered controls and text links styled as links are skipped and counted. A full run over all routes is in progress; its gaps go in the next results block.
+- W272-2 Lobby category filters: no press state (sweep gap). Fixed in css/app.css: `body .filter:active:not(:disabled)` sinks 2 px. Sweep on roulette, slots, lobby: 0 gaps.
+- Next: read the full sweep report and fix each real gap as its own item (W272-3 onward).

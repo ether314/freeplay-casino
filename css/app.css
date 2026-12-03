@@ -172,6 +172,8 @@ html { scroll-padding-top: 140px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filter { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.08), rgba(255, 240, 220, 0.02)); border-radius: 99px; padding: 7px 18px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
 .filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); }
+/* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
+body .filter:active:not(:disabled) { transform: translateY(2px); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c 84%, #f8e2a0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); transition: transform 0.2s, box-shadow 0.2s; }
 
