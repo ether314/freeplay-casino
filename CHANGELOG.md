@@ -1,6 +1,10 @@
 ## Art lane: the Seven Deadly Sins win pictures are sharper
 
 The sins' win pictures (the 288 px copies drawn on a win) are rebuilt from their own SVG, so each is exact at its drawn size. They were lossy and read 40 to 44 dB at that size; they now read 48 to 52 dB against the same picture. The file sizes stay about the same (the page loads the 288 copies, about 2 KB more in total).
+## Art lane: the Paytable's diamond stays sharp at 125 percent scaling
+
+The Paytable's diamond icon drew from a 64 px copy that misaligned its sharp edges at 60 device px (38 dB). It now takes the 96 px copy there (48 to 51 dB from 36 to 72 px).
+
 ## Art lane: the lobby's diamond stays sharp at 125 percent Windows scaling
 
 At 1536 by 864 with 125 percent display scaling, the lobby's diamond drew from a copy that misaligned its sharp edges (34 dB). The diamond now draws its 288 copy there and on every width from 144 device px up (51 to 54 dB; the 192 copy read 36 dB at 193 px).
