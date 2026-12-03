@@ -7321,3 +7321,13 @@ Queue, one-hundred-eighty-second, results (2026-12-03)
 3. ui reply check: 0 replies on origin/main (2026-12-03).
 
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 183 items 1 and 2, running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-third, results (2026-12-03)
+1. The star burst's 288 (`star-burst-288.webp`) is lossless: a plain VP8L file (30,196 B). The 384 master is VP8L too (42,644 B, queue 182). Both checked from the file headers. DONE.
+2. Win sweep at 1920 by 1080, 2x: DONE. RESULT every copy at or above 39 dB, 10 copies, all masters (the seven halos and the star burst at 293 to 322 px; 99 dB by construction, now lossless against their truth).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-fourth (2026-12-03)
+1. Win sweep at 1280 by 1024, 2x (slots, a 5:4 monitor at 2x, not yet in the sweep set): `SIZES=1280x1024@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+2. Paytable at 1280 by 1024, 2x (slots): `SIZES=1280x1024@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
