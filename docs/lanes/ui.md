@@ -11035,4 +11035,17 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V48-1 PASS, no change: the Top bests rows ("High Striker · 150 points", "Whack-a-Gem · 120 points", "Gem Pairs · 80 points") are one line each at 320 and 390 px.
 - 2026-12-03: UI-V48-2 FIXED: the two buttons touched (0 px apart) when stacked at 320 and 390 px. `css/app.css`: `@media (max-width: 768px) { .pg-page .arcade-clear { margin-bottom: 8px; } }`. Measured after: 8 px apart at 320 and 390. Audit clean on arcade and progress at 320, 390, 768; keyboard clean.
 
-Next: UI-V48-3 (the sort headers' height at 1280 px, before and after a sort), then write UI-V49 from the Vision list.
+- 2026-12-03: UI-V48-3 PASS, no change: at 1280 px the header row is 39 px before and after a sort, and the five column widths (316, 141, 138, 127, 124 px) do not change when "Best ▼" appears.
+- Section UI-V48 closed.
+
+## Section UI-V49: the Progress page at tablet and desktop widths (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Progress page's two-column top row (`.pg-top`) at 1024 px: the level card and the challenge card end at about the same height. Check: a measured bottom edge for each card at 1024 and 1280 px; a fix in `css/minigames.css` only with the features lane's note, otherwise a reading.
+2. Vision: the Progress page's daily chest card at 1280 px: the button sits on the card's bottom padding, not floating. Check: a reading and a measured gap from the button to the card bottom.
+3. Vision: the Progress page's heading and subtitle at 1280 px: the subtitle's measure stays under 70 characters. Check: a reading of the character count per line from the text-widows script's line data.
+4. Vision: `fold-check.cjs` on the Progress route at 390 by 844: the main action button is above the fold. Check: exit 0 or a reading.
+5. Vision: `picture-gap.cjs --min 10` on the arcade and progress routes. Check: exit 0.
+
+Next: UI-V49-1.
