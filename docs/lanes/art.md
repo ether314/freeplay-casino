@@ -3709,6 +3709,17 @@ Written when the sixth queue closed. Each item names its check; the premise is c
 2. DECIDED 2026-12-03, no change: the Boost route and the base at 1280 px, 2x mid-spin (`k2/k2-slotsboost-a.png` and `k2/k2-slots-a.png`, scratchpad). Both show the same diagonal glass glare across the reels, over the copper and purple stages alike, so the glass reads as one pane on both routes. Item 3 is next.
 3. DECIDED 2026-12-03, no change: the Boost Paytable's top row at 390 px, 2x (`k3/k3-paytable-top-390.png`, scratchpad). The copper tint and the bold white multipliers read together, and the top prize (×26550.79) stays in the base's gold, as T72-A decided at desktop width. Item 4 is next.
 4. DECIDED 2026-12-03, no change: the lobby's Boost tile ENTER pill at 390 px. `audit.cjs contrast --ids slotsboost` is clean at 390 and 1280 px (2 screens), so the copper fill holds the label's contrast. The label reads dark on the copper in the tile capture (`s5/s5-boost-tile-390.png`, scratchpad). The seventh queue is closed; the next session writes the eighth.
-5. The notes: the seventh queue is the last section; the next session starts its item 1. Check: `tail -n 1 docs/lanes/art.md` is the seventh queue's last line.
+5. DONE 2026-12-03: the notes check. The seventh queue is the last section, and its items 1 to 4 are decided.
 
 Items 1 to 4 are decided; the seventh queue is closed.
+
+### Queue, eighth (2026-12-03)
+Written when the seventh queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush's STOP at 320 px during an auto run: whether the red STOP reads at the narrowest phone. Premise: T73-A checked the Boost STOP only. Check: a 2x capture of `slots` at 320 px with the SPIN in its STOP state, read by eye.
+2. The base Gem Rush's Paytable top row at 320 px, 2x: whether the gold top row and its prize fit the dialog. Check: a 2x capture of the Paytable top at 320 px, read by eye, and `node tools/ui/dialog-widows.cjs` exits 0.
+3. The Boost lobby tile's art at 390 px, 2x, when hovered: whether the hover lift keeps the BOOSTED badge inside the tile. Premise: the hover state is in `css/app.css`. Check: a 2x capture of the hovered tile, read by eye.
+4. The 3D Gem Rush's TOTAL BET cell at 390 px, 2x: whether its stack and steppers match the flat machine's cell. Check: a 2x capture of the bet cell on `gem3d`, read by eye against the base cell (`h2/h2-bet5-cell-slots-320.png`).
+5. The notes: the eighth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the eighth queue's last line.
+
+Item 1 is next; the next session starts it.
