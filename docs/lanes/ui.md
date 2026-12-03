@@ -13521,3 +13521,5 @@ Next: UI-W95-1 (Vision item 1).
 Next: UI-W95-3 (Vision item 3): the chip row of the 10 most used games at 320 px (one line each).
 - UI-W95 item 3 DONE: the chip row at 320 by 568 on 10 common games: 8 show one row of 4 chips; `slots` and `lottery` have no visible `.chips` row (their bets sit elsewhere, so nothing wraps). 0 wrapped rows (exit 0).
 Next: UI-W95-4 (Vision item 4): `audit keyboard --ids lobby` (the search field's focus order; no change yet).
+- UI-W95 item 4 DONE: `audit keyboard --ids lobby`: clean (exit 0).
+Next: UI-W95-5 (Vision item 5): the Gem Swap win readout at 320 px (one line after a match).
