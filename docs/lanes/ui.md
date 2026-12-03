@@ -15831,3 +15831,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Mines at 414 px after one reveal: the bet line on one row and the Cash out button on the first screen. Check: `audit --ids mines --widths 414` exit 0 plus the viewport read after one reveal.
 
 - Next: UI-W187-1 (Roulette at 360 px, the bet row after one red chip).
+
+## UI-W187 result (2026-12-03)
+
+- Roulette at 360 px after one red chip (item 1): read at the bottom of the page. The table's bottom rows, the chips, TOTAL BET ₿5.00, Undo, Clear, Repeat last (disabled) and Spin fit; audit clean, hscroll 0.
+- Lobby hero's gem tip (item 2): decided to keep the 4 px rise (UI-W185-1). The tip of the 3D diamond is cut by the card's top edge by about 4 px at 320 to 414 px. A 10 px rise cut it more; the clearance from "the" is about 10 css px, and no text is covered. Recorded as the trade-off.
+- Blackjack at 360 px during a deal (item 3): the dealer and player score pills overlapped in a capture taken 0.9 s after Deal, because the "You" pill is still moving into its corner. At rest (3 s after Deal) they do not overlap: the gap is 12 px at 320 px and 51 px at 360 px (measured). Audit clean, hscroll 0. Transient; no change.
+- Arcade/Progress gutter at 390 px (item 4): measured again: both gutters 16 px (UI-W185-2).
+- Mines at 414 px after one reveal (item 5): audit clean, hscroll 0. The bet line sits on one row (BET ₿5.00, ½, 2×, Clear) and Cash out is on the first screen.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W188: next queue, by looking
+
+1. Blackjack at 320 px after a deal, at rest: read the pills, the cards and the message. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read at 3 s after Deal.
+2. Lucky Wheel at 320 px after one spin, with the wheel and result in one frame. Check: `audit --ids wheel --widths 320` exit 0 plus the viewport read after the spin.
+3. Vault Rush at 390 px after one spin: the Spin row and the win or loss line. Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read.
+4. Lobby search at 320 px with "rush": the results cards at the narrowest phone. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read at the results.
+5. Coin Flip at 360 px after one flip: the coin, the result line and the Flip row. Check: `audit --ids coinflip --widths 360` exit 0 plus the viewport read (if the route id differs, use `list`).
+
+- Next: UI-W188-1 (Blackjack at 320 px at rest after a deal).
