@@ -21944,3 +21944,13 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 1. Lobby filter chips (`.filters .filter`) at rest at 320 px. Check: lowest at least 4.5:1.
 2. Lobby tile titles (`.tile-title`) at rest at 320 px. Check: lowest at least 4.5:1.
 - Next: UI-W339-1.
+
+## UI-W339 results (2026-12-03)
+- W339-1 lobby filter chips at rest at 320 px: 5 measured, lowest 9.47:1, highest 16.98:1. Pass.
+- W339-2 lobby tile titles at rest at 320 px: 280 measured, lowest 13.43:1, highest 13.72:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W340: queue (each with its check)
+1. Lobby hero text (`.hero h1, .hero p`) at rest at 390 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+2. Lobby hero text (`.hero h1, .hero p`) at rest at 1280 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+- Next: UI-W340-1.
