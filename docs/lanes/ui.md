@@ -7740,8 +7740,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: U4 done: the Edge Walk Boost note is now in docs/lanes/cross-lane.md for the games lane (the title's wording is theirs). Non-lobby widows at 600 px: 1, the same title.
 - 2026-12-03: queue empty after U1 to U5; the next five (V1 to V5) are written below. V1 is next.
 - 2026-12-03: V2 clean: under-13 px text at 390 px is 0. V3 clean: dialog widows at 1280 are 0 (294 dialogs). V4 clean: arcade stat boxes at 1280 are fine on 9 routes.
-- 2026-12-03: queue, next five (each with its check; V1 is next, then V5):
-  - V1: the 600 px non-lobby widow count (`text-widows.cjs --widths 600`): 1 (Edge Walk Boost, games lane). Check: unchanged; no new non-lobby widow at 600, 390 or 320 px.
+- 2026-12-03: V1 clean: non-lobby one-word widows are 1 at 600 px (the games-lane title), 0 at 390 and 0 at 320.
+- 2026-12-03: queue, next five (each with its check; V5 is next, the Vision item):
+  - V1 (clean, see the log): the 600 px non-lobby widow count (`text-widows.cjs --widths 600`): 1 (Edge Walk Boost, games lane). Check: unchanged; no new non-lobby widow at 600, 390 or 320 px.
   - V2 (clean, see the log): small text at 390 px by 844 (`small-text.cjs --below 13 --width 390`) after the U1 and S changes. Check: 0.
   - V3 (clean, see the log): dialog widows at 1280 (`dialog-widows.cjs --width 1280`). Check: exit 0.
   - V4 (clean, see the log): arcade stat boxes at 1280 (`arcade-hud.cjs --widths 1280`). Check: exit 0.
