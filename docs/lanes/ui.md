@@ -13740,3 +13740,4 @@ Next: UI-W106-1 (the tile PLAY contrast at 390).
 - Section closed. The parked note above is superseded.
 
 - UI-W106 item 1 DONE: `audit contrast --ids lobby --widths 390`: clean, 1 screen at 390 px (exit 0). The PLAY labels pass. Next: UI-W106-2 (the hero gem spacing).
+- UI-W106 item 2 DONE (vacuous, recorded honestly): a bounding-box probe at 1024, 1280 and 1366 px finds 0 `.hero-gems` elements and 2 hero text blocks, so 0 overlaps. The gems are not rendered on desktop; the check proves nothing about their spacing. If gems are added to the desktop hero later, this check must be rerun. Next: UI-W106-3 (filter focus rings at 390).
