@@ -11631,4 +11631,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `tap-size.cjs` on the lobby at 390 px (the tiles' own controls). Check: each small target named.
 5. Vision: `fold-check.cjs` at 390 by 844 (the phone's fold, every route). Check: only the parked items.
 
-Next: UI-V74-1.
+## UI-V74 readings (2026-12-03)
+
+- 1. DONE (change): `js/lobby.js` joins the last two words of each tile title with a non-breaking space, as the blurb already did. `text-widows.cjs --widths 390`: 3 lobby lines fixed, 0 one-word last lines of 1430 paragraphs and titles (exit 0). Measured before the change: `text-wrap: balance` alone (already in `css/app.css`) left the same 3. `name-check` (280 tiles, 0 mismatches) and `title-check` (280 tabs, 0 mismatches) exit 0; `audit.cjs --ids lobby --widths 390,320` clean. Recorded decision: the nbsp joins only the final two words, so a two-word title is unchanged.
+
+Next: UI-V74-2.
