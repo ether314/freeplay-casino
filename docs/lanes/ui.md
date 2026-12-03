@@ -13536,3 +13536,5 @@ Vision (each with its check):
   4. `text-spacing.cjs` (the WCAG text-spacing check, not yet run on this list): run on the lobby and five game screens; check no text is clipped when the line, letter and word spacing are raised.
   5. `sr-names.cjs` (the screen-reader names of the controls): run on the lobby and the five busiest games; check every control has a name.
 Next: UI-W96-1 (Vision item 1).
+- UI-W96 item 1 MEASURED, DECIDED (recorded limit, no change): `fold-check --width 320 --height 568` on dice (Roll bottom 884 px), baccarat (Deal 889 px), keno (Play 1620 px) and roulette (Spin 1801 px): all four main actions are below the 568 px fold. The gap is 316 to 1233 px, the same height limit as the bet-panel screens at 360 by 740 (UI-V81 and UI-W30). A 568 px screen (the smallest phone this lane tracks) cannot show a bet panel above a board of this size at the 44 px tap minimum, so these stay scroll-by-decision. Exit 1 is that fold count only.
+Next: UI-W96-2 (Vision item 2): `arcade-hud.cjs --widths 320`.
