@@ -1,3 +1,7 @@
+## UI lane: a search shows how many games match
+
+While a search is typed, a line under the field reads "68 games match “dice”" (the count is announced to screen readers). It hides when the field is empty.
+
 ## UI lane: the lobby search's clear (x) is a 32px target with a visible cross
 
 The search field's clear button was the browser's 14px glyph. It is now a 32px target with a clear cross, and it clears the search as before (68 tiles back to 280 in the probe).
