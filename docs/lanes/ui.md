@@ -1008,6 +1008,8 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
+- UI-V60-1 keno's Play at 1024 by 768 px (788 px, fold 768): measured blocks: header 83 to 112; top row 124 to 170; board 178 to 485; drawn balls 493 to 531; message 539 to 563; action panel 579 to 788 (its payout pills 579 to 640). Tried (three attempts in all, with UI-V58-3): a 360 px board (828 px), a 340 px board (812 px), a 6 px gap (782 px), board padding 6 px and cell gap 4 px (781 px), panel padding 6 px (788 px), pill gap 4 px (786 px), a 0 px message margin (788 px). None clears 20 px alone. Resolves with: a layout decision to move the drawn-balls row or the message beside the board at this window only, which the lane makes in its next pass (a layout choice, not a person-only item).
+- UI-V60-2 roulette's table at 1280 by 800 px (Spin 1000 px): the table's spots are 168 px tall in the grid, and a spot height of 34 or 38 px leaves the table at 320 px (the grid's rows set its height, not the spot). Tried (two attempts with UI-V56-6): spacing and a 280 px wheel (868 px); spot height 34 and 38 px (no change). Resolves with: the table's grid row template at this window (a layout choice in `css/app.css` `.rt-grid`), which the lane makes in its next pass.
 - UI-V56-6 roulette (`fold-check --width 1280 --height 800`: Spin at 1000 px, 200 px below the fold; the boosted twin too). Tried (2 attempts, evidence in the UI-V56 log): (1) spacing only, `.rl-top` margins 12 px and `.rt-wrap` padding 0: Spin 938 px; (2) the same plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. About 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Resolves with: a decision on the table's height at 1280 by 800 (a smaller cell at that window only), which the lane makes in its next pass (it is a layout choice, not a person-only item).
 
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
@@ -11320,3 +11322,10 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V60-5 PASS: `text-widows.cjs --widths 1024`: 1428 paragraphs and titles, 0 one-word last lines.
 - 2026-12-03: UI-V60-3 NOT RUN as written: `dialog-widows.cjs` measures 390 px only (its header says so); a 320 px run needs a width option in the tool. Recorded; the dialog check at 390 px stays clean (UI-V59 and earlier).
 - Next: UI-V60-1 and UI-V60-2 (the parked fold work: keno's payout pills and bet panel, roulette's table), each a measurement before any change.
+
+## Section UI-V60 progress (2026-12-03, this pass)
+
+- UI-V60-4 and -5 PASS (recorded above). UI-V60-3 NOT RUN as written (the tool measures 390 px only).
+- UI-V60-1 and UI-V60-2: parked in the Blocked section with their measurements (three attempts and two attempts). Both need a layout decision at 1024 by 768 and 1280 by 800; the lane takes that decision in its next pass.
+- Next: write UI-V61 from the Vision list before starting its first item.
+
