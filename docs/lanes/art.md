@@ -4567,3 +4567,16 @@ Written when the eighty-fifth queue closed.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-sixth, results (2026-12-03)
+1. DECIDED, no change: the HD tile's symbols at 1280 by 800, 2x (`q28/q77/symtile.cjs`) load the 288 px copies. Emerald is drawn at 213 device px (ratio 1.35), star at 260 (1.11). Inside the rule.
+2. DECIDED, no change: the 3D tile's symbols on the same screen: crown and seven at 213 device px (1.35), diamond at 254 (1.13). Inside the rule.
+3. Closed: the eighty-sixth queue ends here.
+
+Queue, eighty-seventh (2026-12-03)
+Written when the eighty-sixth queue closed.
+
+1. The lobby's HD and 3D tile symbols at 390 by 844, 2x (after a search for "3D"): the same read as the 1280 pass, with the phone's smaller tiles. Check: each symbol's file and ratio against the rule, decided with the file names.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
