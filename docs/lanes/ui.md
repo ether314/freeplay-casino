@@ -19057,3 +19057,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ac-5 (Vision): the lobby loads with the search field focusable by the `/` key on a fresh page with no prior click. Check: fresh load, press "/", focus is the field. Files: none unless it fails.
 - Next: UI-V9ac-1.
 
+## UI-V9ac results (2026-12-03): all pass, no code
+- V9ac-1: "/" then typing "dice" one key at a time → focus stays in the field, value "dice", count "68 games match “dice”". Pass.
+- V9ac-2: an input event carrying "pride" (the paste path) → "1 game matches “pride”". Pass.
+- V9ac-3: a click on the native clear button (16 px in from the right edge) → value "", 280 tiles. Pass.
+- V9ac-4: with a query set, the All chip still reads "All games · 280" (UI-W204b decision). Pass.
+- V9ac-5: on a fresh page, "/" with no prior click → focus on the search field. Pass.
+- Next: write UI-V9ad (the UI-V9ac queue is done).
+
