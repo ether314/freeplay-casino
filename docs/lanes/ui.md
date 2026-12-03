@@ -20221,3 +20221,35 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bz-4 (Vision): the page's `<html lang>` is set. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
 5. UI-V9bz-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0 and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bz-1.
+
+## UI-V9bz results (2026-12-03)
+- V9bz-1: `.tile-title` is 17 px at 390. Pass.
+- V9bz-2: FIXED. `.tile-blurb` was 12.5 px (under 13). Change: `font-size: 13px` (css/app.css:210). After: 13 px; lobby audit `--ids lobby --widths 320,390` exit 0; `text-widows --widths 390` exit 0. Pass after the fix.
+- V9bz-3: lobby contrast audit at 390 clean (exit 0), covering the "FREE PLAY" cue. Pass.
+- V9bz-4: `<html lang>` is "en". Pass.
+- V9bz-5: `small-text --below 11` exit 0, `name-check` exit 0. Pass.
+- Next: UI-V9ca (the UI-V9bz queue is done).
+
+## Section UI-V9ca: next queue (2026-12-03)
+1. UI-V9ca-1 (Vision): the tile blurb at 13 px does not push a tile past 320 px width (no sideways scroll at 320). Check: `audit --ids lobby --widths 320` exit 0 (recheck after V9bz-2). Files: css/app.css only if it fails.
+2. UI-V9ca-2 (Vision): the tile blurb at 13 px keeps its `min-height` so the tile grid rows stay even (every tile in a row the same height). Check: tile heights equal within 1 px in the first row at 390. Files: css/app.css only if it fails.
+3. UI-V9ca-3 (Vision): the 1280 contrast audit stays clean after the blurb change. Check: `audit contrast --ids lobby --widths 1280` exit 0. Files: css/app.css only if it fails.
+4. UI-V9ca-4 (Vision): `node tools/ui/title-sizes.cjs` shows at most two title sizes per width (the blurb change does not add one). Check: exit 0. Files: none unless it fails.
+5. UI-V9ca-5 (Vision): `node tools/ui/picture-gap.cjs` exit 0 (it is a measurement of the game picture; the blurb change should not move it). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ca-1.
+
+## UI-V9ca results (2026-12-03): all pass, no code
+- V9ca-1: `audit --ids lobby --widths 320` exit 0 after the blurb change. Pass.
+- V9ca-2: at 390 each row holds one tile (a vacuous equal-height check), so it was measured at 1280: the first row's three tiles are 317, 317 and 317 px. Pass.
+- V9ca-3: `audit contrast --ids lobby --widths 1280` exit 0. Pass.
+- V9ca-4: `title-sizes.cjs` exit 0 (at most two sizes per width). Pass.
+- V9ca-5: `picture-gap.cjs` exit 0. Pass.
+- Next: UI-V9cb (the UI-V9ca queue is done).
+
+## Section UI-V9cb: next queue (2026-12-03)
+1. UI-V9cb-1 (Vision): the "Your numbers" dialog's Close button is at least 44 px tall at 390. Check: open the dialog at 390, measure its Close button. Files: css/app.css only if it fails.
+2. UI-V9cb-2 (Vision): the "Your numbers" dialog text is readable at 390 (its body is at least 14 px). Check: computed `font-size` of `.modal-body` text. Files: css/app.css only if it fails.
+3. UI-V9cb-3 (Vision): the dialog's Escape and backdrop click both close it. Check: Escape closes (probe) and a click on the backdrop closes. Files: none unless it fails.
+4. UI-V9cb-4 (Vision): the dialog is announced as a dialog with a name (`aria-label` set to its title). Check: `role=dialog` has `aria-label`. Files: js/ui.js only if it fails (shared helper: note it in cross-lane.md if changed).
+5. UI-V9cb-5 (Vision): `node tools/ui/dialog-widows.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cb-1.

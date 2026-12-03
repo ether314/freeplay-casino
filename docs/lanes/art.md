@@ -6399,6 +6399,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
 | `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
+| `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
 | `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
 | `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
@@ -7029,4 +7030,48 @@ Queue, one-hundred-fifty-seventh, results (2026-12-03)
 Queue, one-hundred-fifty-eighth (2026-12-03)
 1. Lobby at 1280 by 800, 2x, no scroll (the lobby's first screen at a 2x laptop, not yet measured): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
 2. Win sweep at 1024 by 768, 1x (slots, the tablet's landscape 1x, a size the sweep has run before but not with the lossless star burst): `SIZES=1024x768@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-eighth, results (2026-12-03)
+1. Lobby at 1280 by 800, 2x, no scroll: DONE. 9 images; 7 raster checked, RESULT every icon at or above 39 dB. Lowest the Gem Rush tile at 308 px (39.8 dB, on the watch list); die-4-192 at 190 px reads 41.4 dB, crown-288 at 213 and 232 px 46.8 to 48.6 dB, diamond-288 at 259 px 43.9 dB.
+2. Win sweep at 1024 by 768, 1x (slots): DONE. 4 copies at 103 px, RESULT every copy at or above 39 dB; lowest the crown and emerald at 47.4 dB or more.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-ninth (2026-12-03)
+1. Lobby at 1366 by 768, 1x, no scroll (the 1x laptop's first screen, not yet measured): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
+2. Paytable at 1024 by 768, 1x (slots): `SIZES=1024x768@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-ninth, results (2026-12-03)
+1. Lobby at 1366 by 768, 1x, no scroll: DONE, RESULT every icon at or above 39 dB, with one accepted limit: the Gem Rush tile at 154 px reads 31.8 dB (KU, 2026-11-30). This is a visible soft tile on a 1x laptop's first screen, so the accepted limit is not a fix. Queue 160 item 1 measures a 192 rung for it. Other icons: die-4-128 at 95 px 41.7, crown-128 at 107 and 116 px 43.8 and 41.3, seven-144 at 107 px 51.2, diamond-144 at 129 px 41.7, coin-128 at 109 px 44.9.
+2. Paytable at 1024 by 768, 1x (slots): DONE. 8 icons at 48 px, all at 45.2 dB or higher, the same values as the other 1x runs.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixtieth (2026-12-03)
+1. The Gem Rush tile at 154 px (1366 by 768, 1x, the lobby's first screen): `assets/machine/tile-gem-rush-160.webp` (the 1x copy, lossy, 31.8 dB) is the only copy the lobby's 1x source names. Measure a lossless 192 copy for it (encoded in scratch from the master `assets/machine/tile-gem-rush.webp` at 576, Lanczos, then lossless WebP method 6) against the master at 154 px, with its bytes. Check: the dB value and bytes. If it reads 41 dB or more, record the cross-lane proposal in `docs/lanes/cross-lane.md` (one line: the ui lane's `js/lobby.js` srcset for the 1x tile takes the 192 copy), since `js/lobby.js` is the ui lane's file. Do not change `js/lobby.js`.
+2. Lobby at 1920 by 1080, 1x, no scroll (the full-HD 1x first screen, not yet measured): `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixtieth, results (2026-12-03)
+1. Gem Rush tile at 154 px (1x laptop): DONE, a new copy, no change to `js/lobby.js`. A lossless 192 copy, `assets/machine/tile-gem-rush-192.webp` (32,306 B, new), reads 46.35 dB at 154 px against the master (`tile-gem-rush.webp`, 576). The committed 160 copy reads 31.77 dB at the same size (7,562 B). The 192 copy is 0.80 times the draw width (a downscale, bytes only), so it is a quality choice. Proposal to the ui lane (`js/lobby.js` srcset, one line in `docs/lanes/cross-lane.md`). Byte cost if adopted: +24,744 B on the 1x first screen. Scratch encode method: Lanczos premultiplied, lossless WebP method 6.
+2. Lobby at 1920 by 1080, 1x: not yet run; next queue.
+3. ui reply check on origin/main:  replies.
+
+Queue, one-hundred-sixty-first (2026-12-03)
+1. Lobby at 1920 by 1080, 1x, no scroll: `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table (the 1x Gem Rush tile at 1920 is a known row: 31.8 at 154 px on 1366, and it is drawn at a different size here, so measure it too).
+2. Check the 192 tile copy against the lobby's 1x and 2x sizes: at 1920 by 1080 1x the tile draws near 154 px; at 390 by 844 2x it draws at 308 px (the 384 copy). Measure `tile-gem-rush-192.webp` at 1366 by 768 at 2x (the 192 copy would be upscaled: 1.25 times the 154 CSS px at 2x would be 308 px, so it is not a candidate there). Check: the dB value of the 192 copy at 1920 1x's drawn width, from item 1, so the proposal's scope is written down.
+3. ui reply check, repeats each run:  replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixtieth, results (2026-12-03)
+1. (Item 1 above: the new 192 tile copy, 46.4 dB at 154 px.)
+2. Scope of the 192 tile proposal (queue 161 item 2): the tile draws at 154 px on both the 1366 by 768 and the 1920 by 1080 1x screens (the 1920 lobby run: 12 images, 7 raster checked, the tile at 154 px reads 31.8 dB, the accepted limit). On 2x phones it draws at 308 px from the 384 copy, which is not part of the proposal.
+3. ui reply check on origin/main: 0 replies.
+4. Lobby at 1920 by 1080, 1x (queue 160 item 2, now run): DONE, every icon at or above 39 dB except the accepted Gem Rush tile limit (31.8 at 154 px).
+
+Queue, one-hundred-sixty-first, results (2026-12-03)
+1. Lobby at 1920 by 1080, 1x: DONE (above).
+
+Queue, one-hundred-sixty-second (2026-12-03)
+1. Asset reference check: `node tools/assets/check-assets.cjs` (the art lane's own check on the assets folders; exit code read directly, not through a pipe). Check: exit 0; any missing file or broken reference named in the notes and fixed.
+2. Reference check for the copies: `node tools/assets/ref-check.cjs` if it exists, otherwise the notes name the check that covers the `symbols-3d/webp` copies. Check: exit 0; the new copies (crown-halo-128, tile-gem-rush-192, the nine 144 copies, star-burst-288) named as unreferenced by design where no code requests them yet.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

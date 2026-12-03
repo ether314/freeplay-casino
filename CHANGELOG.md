@@ -1,3 +1,7 @@
+## UI lane: the game blurbs in the lobby are 13 px
+
+The one-line description under each game name was 12.5 px. It is now 13 px, which reads more easily on a phone.
+
 ## UI lane: the Wheel's result line fits a small phone
 
 On phones 340 px wide and narrower, the Wheel's result line is 14 px, so it no longer runs into the chip row below it.
