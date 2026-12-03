@@ -21911,3 +21911,52 @@ Every check in UI-W334 passes. No code change was needed.
 1. Lobby tile titles (`.tile-title`) in hover at 1280 px. Check: lowest at least 4.5:1.
 2. Lobby tile titles (`.tile-title`) in hover at 390 px. Check: lowest at least 4.5:1.
 - Next: UI-W337-1.
+
+## UI-W335 results (2026-12-03)
+- 1. `audit all --report`: exit 0, "ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)". Pass.
+- 2. `picture-gap.cjs --min 10`: exit 0, 100 pictures, 0 closer than 10 px. Pass.
+- 3. `arcade-hud.cjs --widths 320,390`: exit 0, no overflow or null text on 9 arcade routes. Pass.
+- 4. `text-widows.cjs`: exit 0, 4298 paragraphs and titles at 320 px, 0 one-word last lines. Pass.
+- 5. `fold-check.cjs --width 390 --height 844`: exit 0, 276 action buttons measured, 0 below the fold. Pass.
+
+## Section UI-W336: a decision on the keno short-screen dock (a code item)
+The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet line covers the board's bottom row on first view. Decision: on short screens (`max-height: 760px`, phone widths) the keno bet line stops being sticky, so the board is not covered and Play is reached by scrolling. The roulette dock is not changed in this item (it is a different layout). Rejected: moving the line markup (games lane file, a larger change).
+
+1. The change: css/app.css, the keno rule for `.game.keno .bj-panel > .bet-line` (around line 1051), inside a `@media (max-height: 760px)` block set `position: static`. Check: `node tools/ui/fold-check.cjs --width 390 --height 844` still exit 0 (the 844 height is above 760, so unchanged), and a probe at 320 by 700 shows the bet line's top below the board's bottom (no coverage on first view). Record the before and after tops here.
+2. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` (keno added).
+3. Then re-run `audit --ids keno --widths 320`, recorded here.
+- Next: UI-W336-1.
+## UI-W337 results (2026-12-03)
+- W337-1 lobby tile titles in hover at 1280 px: 280 measured, lowest 13.72:1 (Blackjack), highest 13.90:1. Pass.
+- W337-2 lobby tile titles in hover at 390 px: 280 measured, lowest 13.33:1 (Same Color Pair Boost), highest 14.25:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W338: queue (each with its check)
+1. Lobby tile captions (`.tile-blurb`) in hover at 390 px. Check: lowest at least 4.5:1.
+2. Lobby tile captions (`.tile-blurb`) at 320 px at rest, the narrowest phone width. Check: lowest at least 4.5:1.
+- Next: UI-W338-1.
+
+## UI-W338 results (2026-12-03)
+- W338-1 lobby tile captions in hover at 390 px: 280 measured, lowest 12.08:1, highest 12.54:1. Pass.
+- W338-2 lobby tile captions at rest at 320 px: 280 measured, lowest 12.08:1, highest 12.25:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W339: queue (each with its check)
+1. Lobby filter chips (`.filters .filter`) at rest at 320 px. Check: lowest at least 4.5:1.
+2. Lobby tile titles (`.tile-title`) at rest at 320 px. Check: lowest at least 4.5:1.
+- Next: UI-W339-1.
+
+## UI-W336 result (2026-12-03), decision shipped
+- Change: css/app.css, new rule `@media (max-width: 560px) and (max-height: 760px) { .game.keno .bj-panel > .bet-line { position: static; } }` after the keno dock block.
+- Before (320 by 700): bet line sticky at top 625, covering 75 px of the board's bottom row on first view.
+- After (320 by 700): bet line static at top 1504, board bottom 1194, cover 0. Play in the document and reachable by scrolling. Pass.
+- 390 by 844 (height above 760, rule not applied): unchanged, sticky at top 769, 75 px cover. Recorded; that is the decision's scope, not a fix.
+- `audit --ids keno --widths 320,390`: exit 0, clean. `fold-check --width 390 --height 844`: exit 0.
+- Rejected: moving the line markup (a games-lane file, larger change).
+- CHANGELOG entry added under the ui heading.
+
+## Section UI-W337: next queue (each with its check)
+1. Roulette at 320 by 700: decide whether the same static rule suits its dock (the wheel is still half under the dock on first view, recorded limit). Check: probe the wheel's coverage before and after, recorded here; ship only if the cover drops to 0 and the Spin control stays reachable.
+2. Keno at 390 by 844: the 75 px cover is a recorded limit at heights above 760. Check: a probe at 390 by 844 with the sticky line measuring the board's visible rows, recorded here as a decision (keep sticky, or make static).
+3. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` after each change.
+- Next: UI-W337-1.
