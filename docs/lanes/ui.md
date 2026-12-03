@@ -18907,3 +18907,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9u-5 (Vision): the lobby loads without console errors on `#/` at 390 and 1280. Check: the page error list is empty at both widths. Files: none unless it fails.
 - Next: UI-V9u-1.
 
+## UI-V9u results (2026-12-03)
+- V9u-1: "Your numbers" closed with its button → focus returns to "Your numbers". Pass.
+- V9u-2: the featured link's Enter → `#/gembreaker` (its href). Pass.
+- V9u-3: recorded only (UI-V9e-2 measured the ENTER hint inside the tile at 390). No code.
+- V9u-4: partial. The selected chip (`.filter.on`) differs from the others by a brighter border colour and a gold fill; the font weight is the same (600). Decision: keep it. The fill is a strong cue at a glance, and a weight or underline change is a visual decision the lane has not taken. Recorded for the owner to redirect if wanted; no code.
+- V9u-5: no page errors at 390 or 1280 px on `#/` (the lobby). Pass.
+- Next: write UI-V9v (the UI-V9u queue is done).
+
+## Section UI-V9v: next queue (2026-12-03)
+1. UI-V9v-1 (Vision): the claim state of the "Daily tokens collected" card. The probe in UI-V9s-2 found no claim button in the collected state; the next run sets the allowance state (see the card's code in js/lobby.js) and measures the button at 390 (≥ 44 px). Check: the claim button height at 390 in the claimable state. Files: js/lobby.js only if it fails.
+2. UI-V9v-2 (Vision): the "Today's pick" pill and the lobby's pick tile keep the same size at 320 and 390 px. Check: `.pg-pick` height equal at both widths (±2 px). Files: css/app.css only if it fails.
+3. UI-V9v-3 (Vision): the lobby's "Achievements, chip history and settings" button label does not wrap to a third line at 320 px. Check: the button's height ≤ 2 lines at 320. Files: css/app.css only if it fails.
+4. UI-V9v-4 (Vision): the arcade "Arcade: every mini-game" button keeps its label inside its box at 390 px. Check: scrollWidth ≤ clientWidth for the button. Files: css/app.css only if it fails.
+5. UI-V9v-5 (Vision): the lobby's "Level 1 · Newcomer" progress line at 320 px does not overflow. Check: the element's scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+- Next: UI-V9v-1.
+
