@@ -146,9 +146,9 @@ The red ruby in the lobby hero comes a little nearer the camera. It now passes i
 
 On a desktop the lobby hero's diamond has less of its own glow, so its facets show more contrast. A phone and a tablet look the same as before.
 
-## Art lane: the lobby hero's ruby glows a little more on a desktop
+## Art lane: the lobby hero's ruby glows a little more
 
-On a desktop the ruby has a stronger red glow, so it stands out more from the card. A phone and a tablet are unchanged.
+The ruby has a stronger red glow at every width, so it stands out more from its card.
 
 ## Art lane: the big-win crest clears the title at every width
 

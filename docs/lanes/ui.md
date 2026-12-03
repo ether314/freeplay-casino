@@ -19770,3 +19770,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bh-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bh-1.
 
+## UI-V9bh results (2026-12-03): all pass, no code
+- V9bh-1: the Add button's name contains "₿" ("Add ₿100.00"). Pass.
+- V9bh-2: pressing Add shows "+₿100.00 in tokens" (one toast; the text appears twice in my selector only because it matched the toast and its `role=status` container). Pass.
+- V9bh-3: after Add, no "Add ₿" button remains (the purse is at the daily amount). Pass.
+- V9bh-4: no sideways scroll at 320 with the Add button shown (0 px). Pass.
+- V9bh-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bi (the UI-V9bh queue is done).
+
+## Section UI-V9bi: next queue (2026-12-03)
+1. UI-V9bi-1 (Vision): the "Out of tokens" dialog's "Add" action is the primary button and "Back to lobby" the second (its order is in js/main.js). Check: the dialog's first button text is "Add ₿…" when the balance is 0. Files: js/main.js only if it fails (shared file: merge main first).
+2. UI-V9bi-2 (Vision): the "Out of tokens" dialog's Escape closes it and returns focus to the control that opened it. Check: the focus-return probe covers it; run `node tools/ui/focus-return.cjs` exit 0. Files: none unless it fails.
+3. UI-V9bi-3 (Vision): the lobby's `.claim` card keeps the Add and COLLECT buttons in one row at 390 when both show (no overlap). Check: the two buttons' boxes do not intersect. Files: css/app.css only if it fails.
+4. UI-V9bi-4 (Vision): the lobby's top-up toast is announced once, not twice (one live region). Check: the count of `[role=status]` containing the text is 1. Files: js/ui.js or js/lobby.js only if it fails.
+5. UI-V9bi-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bi-1.

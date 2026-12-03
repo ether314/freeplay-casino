@@ -18,7 +18,7 @@
 //   DTILT=-0.7                  set the diamond's x tilt for this run (a trial; the committed value is -0.45) (ZN5)
 //   COINX=0.85                  set the coin's base x tilt for this run (a trial; the committed value is 1.0) (ZO5)
 //   ENVI=2.4                    set the scene's environment intensity (scene.environmentIntensity) for this run (a trial; the committed value is the default, 1; material.envMapIntensity has no effect here) (ZS5, ZW5)
-//   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
+//   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.9, it was 0.6 before ZU5 and ZAB5)
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
@@ -83,7 +83,7 @@ if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
   served = served.replace(orbitLine, `ruby.position.set(Math.cos(t * 0.7 + 3) * ${rxa} + (${rxc}), Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
-if (process.env.RUBYGLOW) served = once(served, 'const rubyGlow = w < 230 ? 0.6 : 0.9;', `const rubyGlow = ${Number(process.env.RUBYGLOW)};`);
+if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.9;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
 served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others" || hd === "coinonly") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all" || hd === "coinonly") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
