@@ -6880,3 +6880,13 @@ Queue, one-hundred-forty-fifth, closed (2026-12-03), item 146.1 (a failure found
 - Item 2 of the one-hundred-forty-sixth queue (the 1366 by 768 win sweep) is still to run. The 145 queue's item 1 found that the lobby at 3x draws masters, so it measures no copies.
 - Commit message note: `64286278` says "one-hundred-sixth queue"; it should read "one-hundred-forty-sixth". The commit is on main and was not rewritten.
 - ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-sixth, results (2026-12-03)
+1. Paytable at 390 by 844, 3x: see item 146.1 above (first run failed, fixed by lossless 144 copies, re-run passes).
+2. Win sweep at 1366 by 768, 1x (slots): DONE. 6 copies at 103 to 105 px, RESULT every copy at or above 39 dB; lowest star-burst-288 at 44.0 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-seventh (2026-12-03)
+1. `seven-gem-144.webp` (the Paytable's seven icon at 3x, lossy, 42.4 dB at 108 px, a caveat in 146.1): find its source. If `assets/symbols-3d/seven-gem.png` exists, re-encode it with `tools/assets/symbol-144.py seven-gem` (check: the file's PSNR at 108 px and its bytes); if there is no PNG, record that the file has no source and leave it. Check: the RESULT line of `SIZES=390x844@3 IDS=slots node tools/playtest/paytable-sweep.cjs`, and the seven icon's value.
+2. The lobby at 390 by 844, 3x: the masters it draws (crown and seven at 320 px, diamond at 378 px, tile-gem-rush at 462 px) have no copy, so no copy check runs there. Measure the master's size against the drawn size, and name any master drawn at 1.5 times or more of its source. Check: each master's drawn ratio, one line each in the notes. Measure only; no change without a copy in its place.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
