@@ -21893,3 +21893,13 @@ Every check in UI-W334 passes. No code change was needed.
 1. Paytable body text for vaultrush in hover at 390 px (`--route vaultrush --width 390 --hover --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"`). Check: lowest at least 4.5:1.
 2. Paytable body text for gem3d in hover at 390 px (same selector, `--route gem3d`). Check: lowest at least 4.5:1.
 - Next: UI-W336-1.
+
+## UI-W336 results (2026-12-03)
+- W336-1 vaultrush Paytable body text in hover at 390 px: 3 measured, lowest 12.03:1, highest 12.75:1. Pass.
+- W336-2 gem3d Paytable body text in hover at 390 px: 3 measured, lowest 12.16:1, highest 14.19:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W337: queue (each with its check)
+1. Lobby tile titles (`.tile-title`) in hover at 1280 px. Check: lowest at least 4.5:1.
+2. Lobby tile titles (`.tile-title`) in hover at 390 px. Check: lowest at least 4.5:1.
+- Next: UI-W337-1.
