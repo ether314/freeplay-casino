@@ -84,7 +84,7 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
-const BASELINES = { '390x844x2': { sd: 17.76, luma: 148.4 }, '1280x800x1': { sd: 20.31, luma: 236.8 } };
+const BASELINES = { '390x844x2': { sd: 14.49, luma: 148.4 }, '1280x800x1': { sd: 25.54, luma: 236.6 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {

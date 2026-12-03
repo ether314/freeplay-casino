@@ -82,8 +82,11 @@ export async function mountHero3D(container) {
     // a wide canvas also sits the camera lower, so the models sit higher in it: the ruby's swing no longer touches the bottom edge
     camera.position.set(0, camera.aspect > 1.2 ? 0.15 : 0.25, camera.aspect > 1.2 ? 5.6 : 6.5);
     camera.updateProjectionMatrix();
-    // the diamond's glow is strong on a phone, where its glint is lost, and gentle on a desktop, where a strong glow flattens it to a white shape (art lane, 2026-11-25)
-    const glow = w < 600 ? 0.6 : 0.15;
+    // the diamond's glow is strong on a phone and a tablet, where its glint is lost, and gentle on a desktop, where a strong glow flattens it to a white shape (art lane, 2026-11-25)
+    // w is the hero's own width, not the window's: 177 px on a phone, 195 on a tablet, 254 at 1024 and 269 from 1280 up (art lane, round 255, ZR5). The old test,
+    // w < 600, held at every width, so the desktop kept the phone's 0.6. The threshold of 230 separates the two. The desktop value 0.05 raises the diamond's mean sd
+    // by about 20 percent: 27.80 against 23.12 at 1280 (twice), 27.99 against 23.37 at 1024
+    const glow = w < 230 ? 0.6 : 0.05;
     diamond.traverse((o) => { if (o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity = glow; });
   });
   const t0 = performance.now();
