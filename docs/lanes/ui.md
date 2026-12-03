@@ -23136,3 +23136,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the lobby's `.btn` buttons (not on game screens) keep the same 60% edge at 1280 px. Check: probe the first visible `.btn` on the lobby at 1280 px.
 2. Game screens: the `.btn-subtle` buttons stay exempt (no edge by design). Check: the `.btn-subtle` border stays `transparent` on dice.
 - Next: UI-W385-1.
+
+## UI-W385 results (2026-12-03)
+- 1. Lobby `.btn` at 1280 px (Achievements, Arcade: ever…): border rgba(218, 178, 98, 0.6). Pass.
+- 2. `.btn-subtle`: `border-color: transparent` (css/app.css, after `.btn`, so it wins at equal specificity), by design. Pass by reading the rule.
+
+## Section UI-W386: next items
+1. Game screens: the `.btn-primary` brass button keeps its own edge and reaches 3:1 against its fill. Check: probe `.btn-primary` border `#6b4510` and fill `var(--brass)` contrast by computed colours; expected pass (the fill is brass, the edge is a dark ring, so record the ratio).
+2. Lobby: the `.tile-play` "ENTER" cue stays readable on the tile's hover fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-play" --hover --width 390`.
+- Next: UI-W386-1.
