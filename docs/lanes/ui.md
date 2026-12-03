@@ -14156,3 +14156,10 @@ UI-W127 passes with no new fault. Five new Vision items, each with its check:
   4. Gem Swap contrast at 390 px: `node tools/ui/audit.cjs contrast --ids gemswap --widths 390`, exit 0.
   5. Dialog lone words at 320 px: `node tools/ui/dialog-widows.cjs`, exit 0.
 Next: UI-W128-1 (the lobby tap sizes at 390 px).
+- UI-W128 item 1 DONE: `tap-size lobby --width 390`: 120 pointer targets, 0 under 44 px (exit 0).
+- UI-W128 item 2 DONE: `text-widows --widths 320 --ids arcade`: 604 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W128 item 3 DONE: `audit --ids progress --widths 1280`: clean (exit 0).
+- UI-W128 item 4 DONE: `audit contrast --ids gemswap --widths 390`: clean (exit 0).
+- UI-W128 item 5 DONE: `dialog-widows`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+
+Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap. The lane's Vision list is now a repeat sweep; the next list (UI-W129) will target a different kind of measure in the next cycle.
