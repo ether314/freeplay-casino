@@ -1689,11 +1689,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 936 (2026-12-03: the laps continue from `starpair`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `starpair`.** Open. Check: `shots --after starpair --count 6 --widths 390 --out <scratchpad>/lap936`; the six routes after `starpair` are `cherryscatter`, `cherryscatterboost`, `lowthreeboost`, `starpairboost`, `vaultkey` and `vaultkeyboost` (the 2026-12-02 pass of this block read them). Each first screen is read; `check --ids` on the same six exits 0. The printed cursor is where item 2 starts. Item 2 is next.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same bar at desktop width, with `audit centre` on the six (the 2026-12-02 pass read `coinmatch3`, `exactlytwoboost`, `fourdice`, `fourdiceboost`, `longestrun` and `longestrunboost` after `cherryscatterboost`). Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`5ff11473`, set by laps 935 item 2), measured with `git diff --stat 5ff11473 origin/main -- css js index.html`.
+3. **No full audit in this block.** Open. Laps 936 is 0 mod 3 (936 = 3 × 312), so the full `audit all` is not due. The next full run is laps 938 (938 = 3 × 312 + 2).
+
 ## Laps backlog 935 (2026-12-03: the laps continue from `bothhigh`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `bothhigh`.** DONE 2026-12-03 (coinmatch3, dicerun, exactlytwo, lowthree, samehalf, sevenoreleven): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Coin Match Three and Exactly Two routes in blocks 46, 93, 116, 140, 211, 258, 281, 328, 351, 398, 445, 468, 515, 538, 585, 725, 795 and 865; the Dice Run route in blocks 23, 93, 140, 188, 211, 258, 328, 375, 445, 515, 585, 702, 725, 772, 795, 842, 865 and 912; the Low Three route in blocks 23, 93, 140, 188, 211, 258, 328, 445, 515, 585, 702, 725, 772, 795, 842, 865 and 912; and the Same Half and Seven or Eleven routes in blocks 46, 116, 140, 164, 211, 281, 351, 398, 468, 538, 725, 748, 795, 818, 865 and 888. Each first screen was read: the Coin Match Three frame with three coins in the framed stage, its All three the same and Any mix pills in one row, the chip row, and Flip; the Dice Run frame with three dice, its Three in a row and Anything else pills in one row, and Roll; the Exactly Two frame with three coins, its Exactly two heads and Any other count pills stacked one per row (the two-pill layout recorded as built), and Flip; the Low Three frame with three dice, its Total 7 or less and Over 7 pills in one row, and Roll; the Same Half frame with two dice, its Both 1 to 3, or both 4 to 6 and Split pills in one row, and Roll; and the Seven or Eleven frame with two dice, its Total 7 or 11 and Any other total pills in one row, and Roll. Each title sits on one line, and Coin Match Three, the widest, ends inside the gutter. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `dicerun`. Item 2 (the 1280 px lap from `dicerun`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (acefirst, acefirstboost, cardrun, cardrunboost, dicerunboost, starpair): clean, no change. Each was reviewed at 1280 px in an earlier block, and the full lists from the parser are: the Ace First route in blocks 46, 93, 116, 140, 211, 258, 281, 328, 351, 398, 445, 468, 515, 538, 585, 725, 795 and 865; the Ace First Boost route in blocks 23, 93, 140, 188, 211, 258, 328, 445, 515, 585, 702, 725, 772, 795, 842, 865 and 912; the Card Run route in blocks 46, 116, 140, 164, 211, 281, 351, 398, 468, 538, 725, 748, 795, 818, 865 and 888; the Card Run Boost route in blocks 46, 93, 116, 140, 211, 258, 281, 328, 351, 398, 445, 468, 515, 538, 585, 725, 795 and 865; the Dice Run Boost route in blocks 46, 116, 140, 164, 211, 281, 351, 398, 468, 538, 725, 748, 795, 818, 865 and 888; and the Star Pair route in blocks 23, 93, 140, 188, 211, 258, 305, 328, 375, 445, 515, 585, 702, 725, 772, 795, 842, 865 and 912. Each frame was read at 1280 px: the Ace First and Ace First Boost frames with three card backs, their three pills in one row, the chip row, and Deal on the bet row; the Card Run and Card Run Boost frames with three card backs, the Three in a row and Anything else pills, and Deal; the Dice Run Boost frame with three dice in the framed stage, its Three in a row and Anything else pills, and Roll; and the Star Pair frame with ten tiles in two centred rows of five, its three pills in one row, and Deal. Each title sits on one line. `audit centre` printed `CENTRE: clean (6 screens at 1280 px; 6 against their controls, 0 against their game column, 0 not measured: no game section)`, exit 0. `audit gap` ran because `css/app.css` gained three lines on `main` since `9b8e6ce2` (`body label.pg-setting > span`, UI-W158-1: the settings label beside its checkbox, a settings rule and not a game screen). It ran in the background with one pid wait, and the report was read once: `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)`, `DONE exit=0`, at `5ff11473`. The gap baseline moves to `5ff11473`. The printed cursor is `starpair`, where block 936 starts.
-3. **Full audit, alone (laps 935 is 3 × 311 + 2, so the full run is due).** Open. Run `node tools/ui/audit.cjs all --report <scratchpad>/all1335.txt` in the background with the `.git/lane-waiting` pid wait from "Never sit waiting on a test", and read the report once when it ends. Any finding is fixed in `css/app.css` or recorded here with its reason before the block ends.
+3. **Full audit, alone (laps 935 is 3 × 311 + 2, so the full run is due).** DONE 2026-12-03 (`all1335`, exit 0): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. It ran in the background with its variables set before the `&` and one explicit pid wait, and the report was read once. Laps 935 is 2 mod 3, so this block carried it. The next full run is in laps 938 (938 = 3 × 312 + 2).
 
 ## Laps backlog 934 (2026-12-03: the laps continue from `pickcardboost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
@@ -7654,6 +7660,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 935 item 3 done: full `audit all` (`all1335`) exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. Next full run: laps 938. Laps backlog 936 is written from `starpair` and is next.
 - 2026-12-03: Laps backlog 935 item 2 done: 1280 px lap from `dicerun` (six screens, `acefirst` to `starpair`) read; `audit centre` clean, exit 0; `audit gap` ran for the `css/app.css` line UI-W158-1: `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)`, `DONE exit=0` at `5ff11473`; no change. Sweep baseline now `5ff11473`. Cursor: `starpair`. Item 3 (the full audit) is next.
 - 2026-12-03: Laps backlog 935 item 1 done: 390 px lap from `bothhigh` (six first screens, `coinmatch3` to `sevenoreleven`) read; `check --ids` clean, exit 0; no change. Cursor: `dicerun`.
 - 2026-12-03: Laps backlog 934 item 3 done: no full audit (laps 934 is 1 mod 3); none run.
@@ -15022,3 +15029,36 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Wheel at 390 px: viewport read of the wheel and the bet row. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read.
 
 - Next: UI-W164-1 (Blackjack at 390 px after Deal).
+
+## Section UI-W154 result (2026-12-03): five items clean, five screenshots read
+- UI-W154-1 Bingo at 390 px: audit exit 0; screenshot read: call board, FREE cell and the status line fit; "Quickest bingo" wraps in its box. No change.
+- UI-W154-2 Scratch Card at 320 px: audit exit 0; the 3 by 3 card, chips and Bet row fit. No change.
+- UI-W154-3 Plinko at 768 px: audit exit 0; board, nine bins and Drop fit. No change.
+- UI-W154-4 Wheel at 390 px: audit exit 0; `fold-check --ids wheel` reports Spin at 1008 px, the recorded limit (UI-W109 item 5), no new fold.
+- UI-W154-5 High-Low Boost at 1280 px: audit exit 0; table, Deal and bet row fit. No change.
+## Section UI-W155: next queue, by looking (2026-12-03)
+1. Mines Boost at 320 px: `audit --ids minesboost --widths 320` exit 0 plus a screenshot read.
+2. Keno Boost at 768 px: `audit --ids kenoboost --widths 768` exit 0 plus a screenshot read.
+3. Vault Rush at 1280 px: `audit --ids vaultrush --widths 1280` exit 0 plus a screenshot read.
+4. Lobby at 390 px, the first two tile rows: `fold-check --ids lobby --width 390` prints the recorded first-tile position (UI-W98); no new change.
+5. Progress at 390 px, Chip history table: `audit --ids progress --widths 390` exit 0 plus the scrollWidth read.
+- Next: UI-W155-1 (Mines Boost at 320 px).
+
+## UI-W164 result (2026-12-03)
+
+- Blackjack at 390 px after Deal: audit clean; dealer and you totals, the cards, Hit, Stand and Double fit.
+- Baccarat at 390 px after Deal: audit clean; both hands with totals, the road, bet buttons and the bet row fit.
+- Dice Roll at 390 px after one roll: audit clean; result, slider, Roll under/over, stat boxes and chips fit. Finding: the "Achievement unlocked" toast (css/app.css `.toast`, fixed to the bottom at phone width) covers the chip row and the Roll button while it is on screen. It has `pointer-events: none`, so taps still reach the controls; the cover is visual and temporary. Queued as UI-W165-1.
+- Lobby at 768 px: audit clean; hero, daily tokens and progress fit. Known limit (UI-W136/137): the 3D coin touches "the" in the hero title at this width.
+- Lucky Wheel at 390 px: audit clean; wheel, odds table and chips fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W165: next queue, by looking
+
+1. Achievement toast at 390 px: measure how long it stays up and how much of the Roll button it covers. Decide the placement (kept off the action row, or above it) and record the decision. Check: a measurement script in the scratchpad plus `audit --ids dice --widths 390` exit 0 and a viewport read with the toast visible.
+2. Lucky Wheel at 320 px: viewport read of the wheel and the odds table. Check: `audit --ids wheel --widths 320` exit 0 plus the viewport read.
+3. Lobby at 1024 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the viewport read.
+4. Whack-a-Gem at 390 px after Start: viewport read of the playfield. Check: `audit --ids whack --widths 390` exit 0 plus the viewport read after Start.
+5. Stack Tower at 390 px after Start: viewport read of the tower. Check: `audit --ids stack --widths 390` exit 0 plus the viewport read after Start.
+
+- Next: UI-W165-1 (achievement toast at 390 px).
