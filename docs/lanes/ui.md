@@ -12287,3 +12287,66 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `name-check.cjs --ids` (the same option, for one route at a time). Check: a one-route run exits 0.
 
 Next: UI-W23-1.
+- 2026-12-03: queue closed for this pass. Every open 390 by 844 fold is parked under Blocked with its evidence and unblock step; the 320 by 568 count (259 of 263) is recorded. The next pass starts from the Vision list, not from these parked items.
+
+### UI-W23 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby --widths 1280`: clean (exit 0).
+- 2. PASS: `headings.cjs` alone: clean, 281 routes at 390 px (exit 0).
+- 3, 4, 5. NOT RUN in this pass; carried to UI-W24.
+- Section UI-W23 closed for items 1 and 2.
+
+## Section UI-W24: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `fold-check.cjs --ids arcade,progress --width 390 --height 844` (the `--ids` filter on the two page routes, as UI-W23-3). Check: the two routes named, no route added.
+2. Vision: `small-text.cjs --below 11 --ids arcade,progress` (UI-W23-3). Check: 2 routes reported.
+3. Vision: `tap-size.cjs` header usage line (UI-W23-4). Check: the header matches its usage.
+4. Vision: `name-check.cjs --ids` (UI-W23-5): add the option the same way if it is missing, default unchanged. Check: a one-route run exits 0.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 390` standing guard. Check: clean.
+
+Next: UI-W24-1.
+
+### UI-W24 readings (2026-12-03)
+
+- 1. PASS: `fold-check.cjs --ids arcade,progress --width 390 --height 844`: 2 routes, the filter works on page routes (0 action buttons on either, exit 0).
+- 2. PASS: `small-text.cjs --below 11 --ids arcade,progress`: 2 routes, 0 text under 11 px.
+- 3. PASS: `tap-size.cjs` header usage line matches its options (`[--width N] [route ids...]`). No change.
+- 4. DONE (tool): `name-check.cjs --ids` added (route ids as the tiles' links name them); `--ids keno`: 1 tile, exit 0. The default run is unchanged: 280 tiles, 0 mismatches, exit 0.
+- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 390`: clean (exit 0).
+- Section UI-W24 closed.
+
+## Section UI-W25: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `name-check.cjs --ids` on the nine arcade routes (`arcade`-family names as the tiles give them). Check: 9 tiles, exit 0 (the route ids are the arcade's, confirm before running).
+2. Vision: `title-check.cjs --ids` (the same option, same pattern) if its tile list is a plain route list. Check: a one-route run exits 0; default unchanged.
+3. Vision: `sr-names.cjs --ids` (same). Check: one route exits 0.
+4. Vision: `focus-return.cjs --ids` (the dialogs' focus, same). Check: one route exits 0.
+5. Vision: `audit.cjs --ids lobby --widths 390` standing guard. Check: clean.
+
+Next: UI-W25-1.
+
+### UI-W25 readings (2026-12-03)
+
+- 1. PASS: `name-check.cjs --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`: 9 tiles, 9 exact, 0 mismatches (exit 0). The arcade's nine route ids are the ones `arcade-hud` prints.
+- 2. DONE (tool): `title-check.cjs --ids` added (route ids, as name-check does). `--ids keno`: 1 route, exit 0. Default run unchanged: 280 game routes, 280 titles naming the game, exit 0.
+- 3. PASS: `sr-names.cjs --ids keno` (the option already existed): 1 route, clean (exit 0).
+- 4. DONE (tool): `focus-return.cjs --ids` added, the same filter as sr-names. `--ids keno`: 1 route, 1 dialog, 0 focus failures (exit 0). Default run unchanged (not re-run in full this pass; the filter only applies when the flag is given).
+- 5. NOT RUN this pass: `audit.cjs --ids lobby --widths 390` (carried to UI-W26).
+- Section UI-W25 closed for items 1 to 4.
+
+## Section UI-W26: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `focus-return.cjs` full default run (the flag change above must not alter the default; confirm). Check: 294 dialogs, 0 focus failures.
+2. Vision: `audit.cjs --ids lobby --widths 390` (UI-W25-5). Check: clean.
+3. Vision: `sr-names.cjs` full default run at 390 px (standing guard). Check: exit 0.
+4. Vision: `title-check.cjs --ids` on the nine arcade routes. Check: 9 tiles, exit 0.
+5. Vision: `arcfilter.cjs` standing guard. Check: exit 0.
+
+Next: UI-W26-1.
+- 2026-12-03: UI-V83-1 READ: `fold-check.cjs --width 1280 --height 720`: 10 folds (keno and kenoboost 788, lottery 749, pickthree and pickthreeboost 763, roulette and rouletteboost 1010, twodice and twodiceboost 737, vaultrush 982). No baseline at this size in these notes; recorded as a reading, not a regression. UI-V83-2 PASS: `small-text.cjs --below 13 --width 1280`: 0 elements under 13 px.
