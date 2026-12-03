@@ -19193,3 +19193,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W277-1 Layout audit at 1024 px, all 280 screens and the lobby: clean (exit 0). Pass; no code change.
 - Next: UI-W278-1, the contrast audit at 390 px on every route (`node tools/ui/audit.cjs contrast --widths 390 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each failing line is fixed or recorded as an accepted exception with its reason.
+
+## UI-W278 results
+
+- W278-1 Contrast audit at 390 px, 282 screens: clean. Pass; no code change.
+- Next: UI-W279-1, the contrast audit at 1280 px (`node tools/ui/audit.cjs contrast --widths 1280 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each is fixed or recorded as an accepted exception.
