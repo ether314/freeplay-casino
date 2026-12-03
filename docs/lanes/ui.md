@@ -1689,6 +1689,12 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 956 (2026-12-03: the laps continue from `doubleace`, the cursor the 1280 px lap printed; the full audit is due in this block because 956 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `doubleace`.** DONE 2026-12-03 (doubleaceboost, quadheads, quadheadsboost, flushthree, flushthreeboost, loneoneboost): clean, no change. The earlier 390 px reviews are the Double Ace Boost and Quad Heads routes in blocks 20, 67, 162, 185, 232, 302, 372, 419, 489, 559, 699, 746, 769, 816, 839, 886 and 909 (the Quad Heads route in the same blocks as Double Ace Boost); the Quad Heads Boost route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 372, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Flush Three route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Flush Three Boost and Lone One Boost routes in blocks 44, 114, 138, 162, 209, 279, 349, 396, 466, 536, 723, 746, 793, 816, 863, 886 and 933. Each first screen was read at 390 px. Double Ace Boost: two backs, the two odds pills in one row, the chips, Deal and the paragraph; 102% matches. Quad Heads and Boost: four coins, the two pills in one row, the chips, Flip and the paragraph; 96% and 102% match. Flush Three and Boost: three backs, the two pills in one row, the chips, Deal and the paragraph; 96% matches (its 96.02% rounds to 96%), and 102% matches (101.98% rounds to 102%). Lone One Boost: three dice, the two pills stacked one per row (the recorded decision), the chips, Roll and the paragraph; 102% matches (102.08%). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (smalldoubles, nosix, dicethirteen, dicethirteenboost, bothblack, bothblackboost): clean, no change. The earlier 1280 px reviews are the Small Doubles and No Six routes in blocks 20, 67, 162, 185, 232, 302, 372, 419, 489, 559, 699, 746, 769, 816, 839, 886 and 909; the Dice Thirteen route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 372, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Dice Thirteen Boost route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 396, 419, 466, 489, 536, 559, 746, 816 and 886; and the Both Black and Both Black Boost routes in blocks 44, 114, 138, 162, 209, 279, 349, 396, 466, 536, 723, 746, 793, 816, 863, 886 and 933. Each first screen was read at 1280 px. Small Doubles: the dice box, the two odds pills in one row, the chips, Roll and the paragraph; 96% matches. No Six: three dice, the two pills in one row; 96% matches (96.06%). Dice Thirteen: three dice, the two pills in one row; 96% matches (96.25%). Dice Thirteen Boost: the header and the paragraph both say 101.99%. Both Black: two backs, the two pills in one row, the chips, Deal and the paragraph; 96% matches (96.08%). Both Black Boost: the header says 102%, and the paragraph's 101.96% rounds to it. The printed cursor is `bothblackboost`.
+
 ## Laps backlog 955 (2026-12-03: the laps continue from `tripleheads`, the cursor the 1280 px lap printed; the full audit is not due in this block because 955 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `tripleheads`.** DONE 2026-12-03 (majoritycoins, doubleheads, bigdie, odddie, bothbig, eitherbig): clean, no change. The earlier 390 px reviews are the Majority Coins and Double Heads routes in blocks 19, 66, 161, 184, 231, 301, 371, 418, 488, 558, 698, 745, 768, 815, 838, 885 and 908; the Big Die route in blocks 43, 66, 113, 161, 231, 278, 301, 348, 371, 395, 418, 465, 488, 535, 558, 745, 815 and 885; the Odd Die route in blocks 43, 66, 113, 161, 231, 278, 301, 348, 395, 418, 465, 488, 535, 558, 745, 815 and 885; and the Both Big and Either Big routes in blocks 43, 113, 137, 161, 208, 278, 348, 395, 465, 535, 722, 745, 792, 815, 862, 885 and 932. Each first screen was read at 390 px. Majority Coins: three coins, the two odds pills in one row, the chips, Flip and the paragraph; 96% matches. Double Heads: two coins, the two pills in one row (2.84:1 and Anything else lose), the chips, Flip and the paragraph; 96% matches. Big Die and Odd Die: one die, the two pills in one row, the chips, Roll and the paragraph; 96% matches. Both Big: two dice, the two pills in one row (7.64:1 and Otherwise lose), the chips, Roll and the paragraph; 96% matches. Either Big: two dice, the two pills in one row (0.73:1 and Neither lose), the chips, Roll and the paragraph; 96% matches (its 96.11% rounds to 96%). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault.
@@ -7785,6 +7791,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 956 item 2 done: 1280 px lap from `loneoneboost` clean, no change; cursor `bothblackboost`.
+- 2026-12-03: Laps backlog 956 item 1 done: 390 px lap from `doubleace` clean, no change; cursor `loneoneboost`.
 - 2026-12-03: Laps backlog 955 item 2 done: 1280 px lap from `eitherbig` clean, no change. Gap clean: 249 with a line under a stage, 31 with no line (`DONE exit=0`) on `73c89112`. Baseline now `73c89112`; cursor `doubleace`.
 - 2026-12-03: Laps backlog 955 item 1 done: 390 px lap from `tripleheads` clean, no change; cursor `eitherbig`.
 - 2026-12-03: Laps backlog 954 item 3 done (extra): the Lucky Wheel's sticky bet panel had a see-through top edge, so the contrast check failed on the pays table's "1%" at 390 px. Fix: solid background in `css/app.css` (UI-W204-5, as Roulette's). `contrast --ids wheel` and `check --ids wheel` clean.
@@ -16569,3 +16577,33 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: the count line says "No games" (not "0 games match") when a search matches nothing, so the zero case reads as a result, not a number. Check: probe "zzzz" reads the line hidden (the no-match line already speaks); decide and record.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W191b-1.
+
+## UI-W208-5 result
+
+- W208-5 "Jump to the games" button (js/lobby.js, a plain button with no route change, scrolls The Gaming Floor to the top; css/app.css shows it only up to 560 px wide and 760 px tall, 46 px tall, 44 px tap floor). Measured at 390 by 700: after the click the floor's heading is at 140 px, the address stays `#/`, no page errors. `audit --ids lobby --widths 390` clean; `tap-size --width 390 --ids lobby` 0 under 44 px. Pass. The lobby.js change is UI-owned; no other lane's file changed.
+
+## Section UI-W209: next queue, by looking
+
+1. The Jump button at 390 by 700 at scroll 0: its top and bottom on screen (measured). Check: bottom at or under 700 (or the figure recorded if not), audit exit 0.
+2. The Jump button at 320 by 640 (a very short phone): on screen at scroll 0. Check: measured, audit `lobby` at 320 exit 0.
+3. Keyboard: Tab reaches the Jump button in the lobby at 390 by 700 and Enter scrolls. Check: a script pressing Tab from the top; record the result.
+4. Vision: the progress card collapsed behind its title at phones up to 760 tall. Check: the floor's top at or under 500 at 390 by 700 after the collapse, audit exit 0.
+5. Vision: the lobby filter pills on one row scrolled sideways at phones up to 560 tall. Check: the first pill's top at or under 700 at 390 by 700, text-widows 0.
+
+- Next: UI-W209-1.
+
+## UI-W209 results
+
+- W209-1 Jump button at 390 by 700 at scroll 0: top 589, bottom 635, on screen. Pass.
+- W209-2 Jump button at 320 by 640: top 622, bottom 668, so its bottom is 28 px under the 640 screen at scroll 0. Not met; recorded. Decision: a 640 px screen is shorter than most phones (the hero alone is over 400 px); the button is on screen once the hero is scrolled 40 px. Audit `lobby` at 320 clean. No change.
+- W209-3 Keyboard: Tab reaches "Jump to the games" in the lobby at 390 by 700, and Enter scrolls the floor to 140 px. Pass.
+
+## Section UI-W210: next queue, by looking
+
+1. Lobby at 320 by 640: the hero's padding and the progress card height measured; record the figure, and a 2-line title check (text-widows 0). Check: measurement and `audit --ids lobby --widths 320` exit 0.
+2. Lobby at 390 by 844 (the common phone) at rest: the Jump button is hidden (760 px rule) and the floor's top measured. Check: the floor's top recorded; the button is hidden at 844 (display none).
+3. The Jump button's focus ring at 390 by 700 (keyboard): the outline is visible (focus-visible rule). Check: a screenshot after Tab reads a gold ring.
+4. Vision: the Jump button's copy on phones "Games ↓" in place of "Jump to the games" if the button is narrower than 160 px at 320. Check: width measured; text-widows 0.
+5. Vision: a sticky "Jump to the games" at the top of the lobby on short phones (after scroll) — no; keep the button static. Record the decision.
+
+- Next: UI-W210-2.

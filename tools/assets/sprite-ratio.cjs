@@ -83,7 +83,9 @@ server.listen(0, '127.0.0.1', async () => {
         // 320 by 568 2x crown takes the 288 copy from the hero (1.52 times, the accepted limit in docs/lanes/art.md). All three park, bytes only.
         const isParked = (x) => (parkedRoute && x.inPaytable)
           || (WEBGL_OFF && (routeId === 'gem3d' || routeId === 'gemhd') && x.inPaytable)
-          || (routeId === 'lobby' && c.label === '320x568@2' && x.name === 'crown-288.webp')
+          // thirty-second queue, item 1: the narrow 2x lobby tiles take the 288 copy (lobby.js, sym3's default sizes); seven-288 at 189 px is 1.52 times,
+          // sharp (54 dB), bytes only, like the crown above.
+          || (routeId === 'lobby' && c.label === '320x568@2' && (x.name === 'crown-288.webp' || x.name === 'seven-288.webp'))
           // twenty-ninth queue, item 2 (art lane, 2026-12-03): the lobby's crown at 1280 by 800, 1x with WebGL off is drawn at 83 device px, and its
           // sizes say 124 px, so the 128 copy is 1.55 times (sharp: 48.6 dB at 83 px; the 96 copy reads 41.9 dB). Bytes only, accepted; the sizes
           // belong to the ui lane's lobby (js/lobby.js), so this is a recorded limit rather than a change.
