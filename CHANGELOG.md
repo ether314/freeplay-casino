@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush desktop stage has soft light pools on its floor
+
+The Gem Rush desktop stage now shows a soft pool of light on the floor in front of each crystal cluster, in that cluster's own glass colour, as the crystals' light would fall. The wall, the horizon and the crystals are unchanged.
+
 ## Art lane: the Gem Rush reel's gold 7 shows at 320 px wide phones
 
 On a 320 px phone the reels asked for a 96 px copy of the gold 7 that was not in the game, so the seven showed as a broken picture with the words "Lucky 7". The copy is added, and a new check (`tools/playtest/broken-images.cjs`) lists any picture that fails to load on the Gem Rush routes at 320 and 390 px.
