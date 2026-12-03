@@ -21834,3 +21834,52 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Lobby tile captions (`.tile-blurb`) in hover at 1280 px: 280 measured, lowest 12.22:1 (rgb(26,14,18), "6 decks · pays 3:2 · double down"), highest 12.43:1. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W332-2 (Paytable Close button and dialog text in hover at 390 px).
+
+## UI-W334 results (2026-12-03)
+- 1. `return-text.cjs`: exit 0. 280 routes, 240 with a header return, 220 body returns checked, 0 mismatches. Pass.
+- 2. `name-check.cjs`: exit 0 (two page headings, "Arcade" and "Your progress", name their routes). `title-check.cjs`: exit 0, 280 of 280 game titles name the game, 0 mismatches. Pass.
+- 3. `dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
+- 4. `focus-return.cjs --width 390`: exit 0. 294 dialogs opened and closed by Escape, focus returned to the opener in all 294. Pass.
+- 5. `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across 281 routes. Pass.
+
+Every check in UI-W334 passes. No code change was needed.
+
+## Section UI-W335: next queue (each with its check)
+1. Run the whole audit in the background (`node tools/ui/audit.cjs all --report <scratch>/all.txt`, about eight minutes), with a `.git/lane-waiting` pid wait as the README describes. Check: exit 0, and the report's last line recorded here.
+2. `node tools/ui/picture-gap.cjs --min 10` at 390 px: the gap above and below each game's picture. Check: exit 0, or each gap under 10 px recorded with the fix.
+3. `node tools/ui/arcade-hud.cjs --widths 320,390`: the nine arcade stat boxes at both widths. Check: exit 0, recorded here.
+4. `node tools/ui/text-widows.cjs` (390, 1280, 320 px): one-word last lines. Check: the count recorded here; the lobby's three-word titles are a recorded limit (section 104).
+5. `node tools/ui/fold-check.cjs` at 390 by 844: the game action buttons below the fold. Check: the count recorded here (lane standard: zero).
+- Next: UI-W335-1.
+## UI-W332-2 result (2026-12-03)
+- Paytable Close button of slots in hover at 390 px: 1 measured, 11.32:1 on rgb(250,203,117). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W333: queue (each with its check)
+1. Paytable Close button in hover at 390 px for vaultrush and gem3d (`--hover --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
+2. Paytable dialog body text at 390 px in hover (`--hover --open Paytable --sel "[role=dialog] p, [role=dialog] li"`) for slots. Check: lowest at least 4.5:1.
+- Next: UI-W333-1.
+
+## UI-W333-1 result (2026-12-03)
+- Paytable Close button in hover at 390 px: vaultrush 11.88:1, gem3d 11.88:1 (both rgb(255,208,121)). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W333-2 (slots Paytable body text in hover at 390 px).
+
+## UI-W333-2 result (2026-12-03)
+- Slots Paytable body text (p, li, span) in hover at 390 px: 3 measured, lowest 12.03:1, highest 14.09:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W334: queue (each with its check)
+1. Lobby filter chips in hover at 1280 px (`--route lobby --width 1280 --hover --sel <filter chip selector>`). Check: lowest at least 4.5:1. Files: none unless a fix is needed (css/app.css).
+2. Disabled controls at 1280 px on slots (`--route slots --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or a recorded measurement with the reason.
+- Next: UI-W334-1.
+
+## UI-W334 results (2026-12-03)
+- W334-1 lobby filter chips (`.filters .filter`) in hover at 1280 px: 5 measured, lowest 9.30:1 (rgb(226,185,110), "All games · 280"), highest 16.98:1. Pass.
+- W334-2 disabled buttons at 1280 px: slots has none at rest (NOMATCH, not a pass). pickthree `button:disabled`: 1 measured, Draw 5.35:1 on rgb(171,139,83). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W335: queue (each with its check)
+1. Lobby filter chips in hover at 390 px (`--route lobby --width 390 --hover --sel ".filters .filter"`). Check: lowest at least 4.5:1.
+2. Disabled buttons at 1280 px on blackjack, where a rest state exists (`--route blackjack --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or NOMATCH recorded as no rest-state control.
+- Next: UI-W335-1.
