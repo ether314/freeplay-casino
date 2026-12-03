@@ -7633,3 +7633,13 @@ Queue, two-hundred-and-tenth (2026-12-03)
 1. Sins at 1440 by 900, 2x, direct check at 233 px for the six sins other than sloth (the sloth line is already on record): `python3 -I tools/playtest/win-psnr.py 233 envy-win-288.webp greed-win-288.webp wrath-win-288.webp pride-win-288.webp lust-win-288.webp gluttony-win-288.webp`. Check: all six at or above 39 dB; the lowest recorded.
 2. Lobby at 1280 by 1024, 2x, is done (queue 198 was 1x; 2x in queue 198 item 2). Replaced by the lobby at 2560 by 1440, 2x (the largest 2x desktop, not yet run for the lobby): `SIZES=2560x1440@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs` — the same run as queue 193 item 1, re-run after main's changes. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-tenth, results (2026-12-03)
+1. The six other sins' 288s at 233 px (direct): DONE, all at or above 39 dB, none UNDER. Lowest greed 40.4 dB; envy 41.1; the rest above 41.
+2. Lobby at 2560 by 1440, 2x: DONE. RESULT every icon at or above 39 dB (12 raster, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-5-192 at 218 px 40.3.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eleventh (2026-12-03)
+1. Sins at 1920 by 1080, 1x, direct check of the seven 288s at 233 px (the full-HD 1x size where the 288 draws at its band's top; the 1x sweep drew masters here, so this is the direct line): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Lobby at 1024 by 768, 2x, is done (queue 195). Replaced by the Paytable at 1024 by 768, 2x, the phone-landscape Paytable's size at 2x, not yet run: `SIZES=1024x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
