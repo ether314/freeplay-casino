@@ -13593,3 +13593,5 @@ Queue, each with the figure it must move and its check:
   4. The Gem Swap readout (`.dice-message`) on desktop at 1280: check it is one line for the four messages (UI-W95 figures at 320 only).
   5. The keyboard pass after any change in items 2 or 3: `audit keyboard --ids lobby` exit 0.
 Next: UI-W100-2 (the filter block at 320 px).
+- UI-W100 item 2 MEASURED, REJECTED (no change): at 320 by 568 the filters as three columns give 2 rows (151 px, not 162) and the first tile moves from 1524 to 1513 px, 11 px. The pills narrow from 141 to 92 px, and the labels risk wrapping. Eleven pixels does not justify narrower tap targets at the smallest phone. Recorded; the `All` full-width layout stays.
+Next: UI-W100-3 (the tile grid's columns at 390 and 320).
