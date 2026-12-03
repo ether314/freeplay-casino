@@ -23055,3 +23055,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Game screens: give the bet chips (the "₿1" row) a visible edge at rest so each reads as a control, at 390 px. Check: the chip's border at rest reaches 3:1 blended over its backdrop (probe as in UI-W380), and `node tools/ui/audit.cjs --ids dice,roulette --widths 390` stays clean.
 2. Lobby: the jump chips' edge at rest reaches 3:1. Check: probe `.jump-chip` border (after visiting dice and slots) blended over the backdrop.
 - Next: UI-W381-1 (bet chip edges at 390 px).
+
+## Correction to UI-W380-2 (2026-12-03)
+- The bet chips are not bordered boxes: `.chip` (css/app.css:419) is a coloured disc with a white ring built into its `radial-gradient` background, plus a drop shadow. A border-only probe reads "no border" and misses that edge. UI-W380-2's "limit" was a false finding. Withdrawn; the chip's edge is visible. UI-W381-1 is withdrawn with it.
+- Lesson for the next probe: a control's edge may be a gradient or a shadow, so read `background-image` and `box-shadow` as well as `border`, as UI-W292 found for the gold Collect button.
+
+## Section UI-W381: next items
+1. Lobby: the jump chips' edge at rest reaches 3:1 (read `border` and `box-shadow` and `background-image`, not `border` alone). Check: probe `.jump-chip` after visiting dice and slots, blended over the backdrop.
+2. Game screens: the header back link's edge is read with the same three properties before any change. Check: the same probe on `.game-head a.back`.
+- Next: UI-W381-1 (jump chip edge, three-property probe).
