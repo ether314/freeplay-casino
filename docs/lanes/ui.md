@@ -19526,3 +19526,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W285-3 Dice roll button after one roll at 320 px: 444 to 490 px of a 640 px viewport, inside the view. Pass.
 - W285-4 Lobby search at 320 px: 288 by 46 px. Pass. Lobby, dice, blackjack and slots tap sizes at 320 px: 0 under 44 px.
 - W285-5 Standing: the queue is clear. Next section to be written from the Vision list when this ships.
+
+## UI-W286 results
+
+- W286-0 Keno, Mines, Lottery and Pick Three tap sizes at 320 px: 173 targets checked, 0 under 44 px. Pass.
+
+## Section UI-W286: next queue (each with its check)
+
+1. Vision: the full tap-size sweep at 320 px across every route (`node tools/ui/tap-size.cjs --width 320`, background, one wait on its pid). Check: 0 targets under 44 px, or each one fixed by a rule in the game's own stylesheet, or recorded with its reason.
+2. Vision: the Roulette history strip at 320 px does not overlap the Spin button after a spin. Check: a bounding-box overlap measurement after one spin (about 30 s wait for Spin to re-enable).
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W286-1.
