@@ -6397,6 +6397,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 202 px (1440 by 900, 2x) | 41.8 (was 40.4 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1; +14,600 B) |
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
+| `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
 | `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
 | `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
@@ -6996,4 +6997,14 @@ Queue, one-hundred-fifty-fourth, results (2026-12-03)
 Queue, one-hundred-fifty-fifth (2026-12-03)
 1. Win sweep at 390 by 844, 1x (the narrow phone's 1x path, the halo 64 and 128 rungs; the watch rows for diamond-halo-64 at 57 px (41.6) and the 64 copies are the reference): `SIZES=390x844@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each halo copy's value against its watch row (0.1 dB), and any copy under 39 dB named in the watch table.
 2. Paytable at 1280 by 800, 1x (slots): `SIZES=1280x800@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 48 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-fifth, results (2026-12-03)
+1. Win sweep at 390 by 844, 1x: DONE. 10 copies, RESULT every copy at or above 39 dB. The halo 64 copies at 57 to 59 px read 42.5 to 46.4 dB (the watch row's diamond-halo-64 at 41.6 is the same class). Near the bar: `crown-halo-64.webp` at 63 px reads 39.0 dB, exactly the bar. The crown set has no 128 rung (the other four halos have one), so a 63 px draw has only the 64 copy. Watch row added. The star burst at 55 px reads 49.0.
+2. Paytable at 1280 by 800, 1x (slots): DONE. 8 icons at 48 px, all at or above 39 dB (lowest diamond-64 at 45.2 dB).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-sixth (2026-12-03)
+1. `crown-halo-128.webp` (the crown halo's missing 128 rung, for the 63 px phone draw): find the crown halo's generator (`tools/assets/gemrush-crown.sh`, `tools/assets/gemrush-crown-shine.py`). If it renders a 384 or larger intermediate, rebuild the 128 copy in scratch as a lossless WebP and measure it at 63 px. Commit it only if it reads 41 dB or more at 63 px; then add one line to `docs/lanes/cross-lane.md` proposing the chooser's halo ladder take the 128 rung for crown (the games lane decides). If there is no intermediate, record the source limit. Check: the dB value at 63 px and its bytes.
+2. Win sweep at 1280 by 800, 1x (slots): `SIZES=1280x800@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
