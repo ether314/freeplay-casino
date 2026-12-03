@@ -22186,3 +22186,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W344-1.
+
+## UI-W344 results (2026-12-03)
+- 1. Tablet 768 by 1024, store seeded: no horizontal scroll (0), no overlaps among hero, claim, progress and tiles, Collect above the fold at bottom 299 px. Pass.
+- 2. Landscape phone 844 by 390, store seeded: no horizontal scroll (0), no overlaps, Collect above the fold at bottom 299 px. Pass. (Same value as the tablet: both widths use the side-by-side hero, so the claim button sits at the same height.)
+
+## Section UI-W345: next queue (each with its check)
+1. Desktop 1920 by 1080, store seeded: the content column's width and the lobby's tile grid columns. Check: no horizontal scroll; the column width recorded here.
+2. The `.hero-3d` coin at 390 by 844 (the designed "behind the title" placement): its rect does not cover the hero's title text. Check: rect intersection with the `h1` recorded here.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W345-1.
