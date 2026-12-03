@@ -1,3 +1,7 @@
+## UI lane: the Arcade's "Only games I have not played yet" has a 44 px tap area
+
+The filter's label was 24 px tall, under the 44 px tap rule on phones. The whole label is now a 44 px target, and the box still sits on its first line.
+
 ## UI lane: Coin Flip's bet line sits on one row at 320 px
 
 At 320 px the bet line wrapped and pushed Flip about 45 px below the bottom edge. On screens 340 px wide and under, the chips, the bet line and the Flip button take a step tighter, so Flip is on the first screen. Phones 360 px and wider are unchanged.

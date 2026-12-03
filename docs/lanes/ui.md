@@ -16024,3 +16024,7 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Blackjack at 320 px after Deal: the action row with the Double button. Check: `audit --ids blackjack --widths 320` exit 0 plus the measurement that Stand's bottom is at or above 844.
 
 - Next: UI-W193-1 (Arcade page at 320 and 390 px).
+
+## UI-W193 result
+
+- W193-1 Arcade at 320 and 390: arcade-hud exit 0 on nine stat boxes; no sideways scroll; every link and button 44 px or more. The filter checkbox's label was 24 px tall, so it is now 44 px (css/app.css, `label:has(> input.arcade-unplayed)`). Re-measured at 320: label 44 px, box still on its first line. No audit id covers the Arcade, so this was a script (`/tmp` scratch, not committed; the rule is in app.css).
