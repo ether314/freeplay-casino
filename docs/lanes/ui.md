@@ -16274,3 +16274,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W200-4 and W200-5 not yet run this cycle (queued).
 
 - Next: UI-W200-4 (small text at 390).
+
+## UI-W182b result (2026-12-03): plural fixed; two reads clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 2. Singular fixed in `js/lobby.js`: one match reads "1 game matches" (probed: sloth, marble, pachinko, bingo, penalty, coin pusher); plural unchanged ("68 games match" for dice). Shipped (03e5456d).
+- 1. Blackjack at 390 px, before a deal (read): the table, the bet chips, Bet, Clear and Deal fit; the rules line fits. Clean. The after-deal action row is still not read (the deal path is not probed yet).
+- 3. Desktop search clear at 1280 px (read): the × sits inside the field border at a size that matches the placeholder text. No change.
+
+## Section UI-W183b: next queue (2026-12-03)
+1. Blackjack after a deal at 390 px: a deal probe (click Deal, wait for the cards), then the read of the action row. Check: the read; fix only a clipped action.
+2. Vision: the search field's count line at 320 px: the probe at 320 (line fits, no wrap beyond two lines). Check: `countprobe` at 320 shows the line on one row; audit lobby 320 exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W183b-1.
