@@ -3898,6 +3898,15 @@ Written when the twenty-sixth queue closed. Each item names its check; the premi
 2. DECIDED 2026-12-03, no change (`aj2/aj2-gem3d-after-spin-390.png`, scratchpad; `ai4.cjs` on `gem3d`): the 3D Gem Rush reel window at 390 px, 2x, after a spin. The middle row sits centred in the window, with the crown wild and the gems sharp in the gold frame. The partial symbols at the top and bottom edges are the drum's curved faces, as recorded at rest. Item 3 is next.
 3. DECIDED 2026-12-03, no change (`aj3/aj3-3d-tile-rest-390.png`, scratchpad): the Gem Rush lobby's 3D tile at 390 px, 2x, at rest after the search "Gem Rush 3D". The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole. Item 4 is next.
 4. DECIDED 2026-12-03, no change (`aj4/aj4-numbers-1280.png`, scratchpad, the dialog at its foot): the base Gem Rush's "Your numbers" dialog at 1280 by 800, 2x. The rows, the note, Your limits, Speed tools and Take a break read clearly, and Close clears the last row. `node tools/ui/focus-return.cjs` exits 0: 294 dialogs open and close by Escape, none loses focus. Item 5 is next.
-5. The notes: the twenty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+5. DONE 2026-12-03 (this line): the twenty-seventh queue's notes check; the twenty-eighth queue is written below.
 
-Items 1 to 4 are decided; item 5 (the notes check) is open and next.
+### Queue, twenty-eighth (2026-12-03)
+Written when the twenty-seventh queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush 3D Paytable at 390 px, 2x, at its foot: the Star row and the return note above Close. Check: "modal wide" set to its foot at 390 by 844, read by eye.
+2. The Gem Rush Boost Auto spins dialog at 1280 px, 2x: the chips, the cost note and Start. Check: a 2x capture at 1280 by 800 with the dialog open, read by eye.
+3. The base Gem Rush's Turbo pill pressed at 1280 px, 2x: the TOTAL BET y before and after, recorded as numbers (the page scroll reported with them). Check: `aria-pressed` and the y values at 1280 by 800.
+4. The Gem Rush Boost lobby tile at 1280 px, 2x, at rest: the BOOSTED badge and frame. Check: `ah3`-style capture without the hover; the badge sits inside the tile.
+5. The notes: the twenty-eighth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
