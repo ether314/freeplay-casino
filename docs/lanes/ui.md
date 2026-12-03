@@ -13085,3 +13085,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 Next: UI-W66-1: write five new Vision items (the sound toggle and the lobby's topbar at 700 px, `tap-size --width 700 lobby`, `text-widows --widths 700 --ids lobby`, `audit --ids lobby --widths 700`, `small-text --below 11 --width 700 --ids lobby`, `contrast --ids lobby` at 700 if the tool allows) and start the first.
 - UI-W37 item 4, DONE (2026-12-03): `small-text.cjs --below 11 --width 360` on all 281 routes: 0 text elements under 11 px (exit 0).
 - Next: item 2 (`title-sizes.cjs --widths 360`), then items 1, 3 and 5.
+
+## Section UI-W66: the lobby at 700 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit --ids lobby --widths 700`: exit 0.
+- 2. DONE: `text-widows --widths 700 --ids lobby`: 1140 measured, 0 one-word last lines.
+- 3. DONE: `tap-size --width 700 lobby`: 190 targets, 0 under 44 px (the tablet rule's pills at 561 to 768 px are 44 px; 700 px is inside that band).
+- 4. DONE: `small-text --below 11 --width 700 --ids lobby`: 0 under 11 px.
+- Section UI-W66 closed. The contrast item is not run at 700 px (the contrast tool measures 390 and 1280 px by design).
+
+Next: UI-W67-1: write five new Vision items (the lobby at 1280 px in the game-tile grid: `tap-size --width 1280 lobby` was covered in UI-W39-3; the next honest items are the hero copy and the tile grid's tap targets at 1024 px, `text-widows --widths 1024 --ids lobby`, `audit --ids lobby --widths 1024`, `small-text --below 11 --width 1024 --ids lobby`) and start the first.
