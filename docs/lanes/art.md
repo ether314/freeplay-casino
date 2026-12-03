@@ -1992,11 +1992,11 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - VC4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 768 by 1024 and 1x (`vc4-chuck-768-1x.png`, scratchpad): the three dice's pips read, and the NEW badge is legible. The same as the 2x read. No change.
 - VD4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 390 by 844 and 3x (`vd4-vault-390-3x.png`, scratchpad): the coins are gold with clear ₿ faces, the crown and its gems are sharp, and the bubbles sit clear of the coins. No change.
 - VE4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 390 by 844 and 3x (`ve4-blackjack-390-3x.png`, scratchpad): the ace and king are sharp with legible suits, and the chip stack reads. No change.
-- VF4 (Vision, queue): the Gem Rush 3D tile at 390 by 844 and 1x, by eye for the crown and the gems at the phone's 1x. Check: the crown and the gems read; no change unless soft.
+- VF4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 390 by 844 and 1x (`vf4-gem3d-390-1x.png`, scratchpad): the crown has its coloured gems, the diamond shows its facets, and the red 7 is sharp with a clean gold edge. No change.
 - VG4 (Vision, queue): the Dice Race tile at 390 by 844 and 3x, by eye for the dice on the tile art at the phone's 3x. Check: the pips read; no change unless soft.
 - VH4 (Vision, queue): the Crash tile at 390 by 844 and 3x, by eye for the curve and the badge on the tile at the phone's 3x. Check: the curve reads; no change unless soft.
 - VI4 (Vision, queue): the Gem Breaker tile at 768 by 1024 and 2x, by eye for the brick art and the gem on the tablet tile (UI4 read the Boost tile there). Check: the bricks and gem read; no change unless soft.
-Started now: VF4, measured first (the Gem Rush 3D tile at 390 by 844 and 1x, by eye for the crown and the gems).
+Started now: VG4, measured first (the Dice Race tile at 390 by 844 and 3x, by eye for the dice on the tile art).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
