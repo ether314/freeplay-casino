@@ -5522,3 +5522,35 @@ Written when the forty-eighth queue closed. Each item names its check.
 2. Measure the Paytable PSNR at 1366 by 768, 1x, for the 8 parked base Paytable icons: the copy each takes and its PSNR at the drawn size. Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (cross-lane, games lane) or a parked line naming the reason.
 3. The coin files: decide whether the `coin-N.webp` sprite copies in the sharp set (2 draws at 320 to 390 px, 4 at 1280 and up) need their own check at 1366 by 768, 1x. Check: the count of coin.svg and coin-N.webp draws at 1366 by 768 (one line), and the decision in these notes.
 4. Item 4 of the forty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-ninth item 1 (DONE 2026-12-03, `scratchpad/q108/reelv2.cjs` at 1366 by 768, 2x, then `reelpsnr.py` at 206 px): the reels take the 288 copy at 102.8 CSS px (1.40 times, in band). PSNR per file: seven-gem 45.5 dB, ruby 51.0, amethyst 50.0, crown 48.9, diamond 50.4, emerald 50.5, topaz 50.7. All pass; the lowest is the seven at 45.5. No change.
+
+Forty-ninth item 2 (DONE 2026-12-03, `ptslots1366.cjs` at 1366 by 768, 1x, then `ptpsnr.py` at 48 px): the base Gem Rush Paytable takes crown-96 (50.1 dB), diamond-144 (49.9), seven-gem-144 (48.4), bars-128 (54.1), emerald-128 (51.8), amethyst-128 (51.4), topaz-128 (52.1), ruby-128 (52.4). All pass the 39 dB bar; the over-size is bytes only (the parked rows, decision 9d9f3744). No change.
+
+Forty-ninth item 3 (DONE 2026-12-03, decision: no new check beyond the band check): the coin count at 1366 by 768, 1x is 14 draws (10 coin.svg, 4 coin-128.webp), the same as 1280 and 1920. `sprite-ratio.cjs --webgl-off --routes lobby --cases 1366x768@1` flagged the hero crown-128 at 83 px (1.55 times, the same row as at 1920 and 1280). Parked it with the same reason (rule added in tools/assets/sprite-ratio.cjs). Re-run: 0 out of band, 1 parked, exit 0. The coin-128 copies are in band at 1x (their sizes are 108 to 128 CSS px), so they need no PSNR check here.
+
+Forty-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fiftieth (2026-12-03)
+Written when the forty-ninth queue closed. Each item names its check.
+
+1. The base Gem Rush Paytable at 1366 by 768, 2x: the copy each icon takes at its 2x drawn size and its PSNR (the 8 icons, `ptslots1366.cjs` with `deviceScaleFactor: 2`, `ptpsnr.py` at the device size). Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (games lane, cross-lane line) or a parked line with its reason.
+2. The lobby art tiles at 1366 by 768, 2x: the copy each tile takes and its PSNR at the drawn size (the 2x tile sizes are 190 to 260 device px). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+3. The Vault Paytable (`#/vaultrush`) at 1366 by 768, 1x: the copy each icon takes and its PSNR at the drawn size, with WebGL off. Check: a line per icon; any under 39 dB gets a fix or a parked line naming the reason.
+4. Item 4 of the forty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fiftieth item 1 (DONE 2026-12-03, `ptslots1366x2.cjs` at 1366 by 768, 2x, then `ptpsnr.py` at 96 px): the base Gem Rush Paytable takes crown-96 (native, 59.8 dB), diamond-288 (54.8), seven-gem-288 (49.0), bars-288 (57.8), emerald-288 (54.3), amethyst-288 (53.9), topaz-288 (54.3), ruby-288 (54.4). All pass. No change.
+
+Fiftieth item 2 (DONE 2026-12-03, `lobby390.cjs` at 1366 by 768, 2x, then `ptpsnr.py`): coin-288 at 218 px 50.7 dB; crown-288 at 213 px 48.6 and at 232 px 46.8; diamond-288 at 249 px 45.3; emerald-288 at 213 px 49.8; seven-288 at 213 px 53.0; star-288 at 251 px 50.7; topaz-288 at 213 px 50.0. All pass; the lowest is the diamond at 45.3. No change.
+
+Fiftieth item 3 (DONE 2026-12-03, decision: not a raster check): the Vault Paytable at 1366 by 768, 1x, WebGL off, draws the flat SVG icons (crown.svg, diamond.svg, seven.svg, bar.svg, bell.svg, grape.svg, lemon.svg, cherry.svg), 48 CSS px each. SVG is vector, so there is no copy to measure against the 39 dB bar, and PSNR is not applicable here. Recorded as the decision; no change.
+
+Fiftieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-first (2026-12-03)
+Written when the fiftieth queue closed. Each item names its check.
+
+1. The Gem Rush reels at 390 by 844, 2x and 1x, with the flat-art and copy list (`reelv2.cjs` at each size, then `reelpsnr.py` at each drawn size, all seven symbols): a line per size and symbol. Check: any under 39 dB gets a fix or a parked line with its reason.
+2. The hero gems at 1366 by 768, 1x, WebGL off (the 1x flat hero at a laptop width): the copy each takes and its PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+3. A sprite-ratio sweep of the whole lobby at 1366 by 768, 2x (`--routes lobby --cases 1366x768@2`): any new out-of-band row is named and fixed or parked with a reason. Check: exit 0, and a line in these notes naming each parked row.
+4. Item 4 of the fiftieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
