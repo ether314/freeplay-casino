@@ -11834,4 +11834,25 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W3-1.
 - 2026-12-03: UI-V81-2 tried and REVERTED (Dice, 390 by 844): a three-column readout with 48 px chips made the Roll worse (1046 to 1053 px), the stat labels wrap taller in the narrower column. File restored; Dice stays at 1046 px as a known limit (the bet line in one row would be the owner's layout choice).
-- 2026-12-03: UI-V81-5 reading: `fold-check.cjs --width 320 --height 568`: 259 folds of 263 buttons measured. The recorded figure was 258 of 262, so one more fold and one more button now than the note says. The added button is on a route main changed; the list of the old run is not in these notes, so the new route is not named here (the next pass can name it from `fold-check` output). Not a fix: 320 by 568 is the recorded phone-height limit. Recorded, not changed.
+
+### UI-W3 readings (2026-12-03)
+
+- 1. PASS: `text-widows.cjs --widths 320`: 1440 paragraphs and titles; 0 one-word last lines on game screens (the 0 total is the 0 lobby lines at 320 px here too; exit 0).
+- 2. PASS: `audit.cjs --ids lobby --widths 768,1280`: clean (exit 0).
+- 3. PASS: `return-text.cjs --lobby`: 254 tiles state a return, 0 mismatches (exit 0). Informational: 12 screens state no return, as before.
+- 4. PASS: `tap-size.cjs arcade progress lobby` (measured at 390 px, the tool's width): 145 pointer targets, 0 under 44 px (exit 0).
+- 5. READ: `fold-check.cjs --width 1280 --height 800`: 2 folds, both roulette and rouletteboost (the parked Blocked item at 1010 px). Nothing new.
+- Section UI-W3 closed.
+
+## Section UI-W4: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 768` once more after the other session's table-game CSS (a standing guard). Check: 0 player-read text under 11 px.
+2. Vision: `focus-return.cjs --width 1366` (the laptop width's dialog focus, recorded at UI-V68-2 before the tile change). Check: exit 0.
+3. Vision: `sr-names.cjs --width 1366` (the screen-reader names at the laptop width). Check: exit 0.
+4. Vision: `dialog-widows.cjs --width 1366`. Check: exit 0.
+5. Vision: `headings.cjs` standing guard, alone, after the flake fix. Check: exit 0.
+
+Next: UI-W4-1.
+- 2026-12-03: UI-V81-5 reading: `fold-check.cjs --width 320 --height 568`: 259 folds of 263 buttons measured; the recorded figure was 258 of 262, so one more fold than the note says. The new route is not named here. Recorded as the phone-height limit, not changed.
