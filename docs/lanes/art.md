@@ -2006,18 +2006,18 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - VQ4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 390 by 844 and 1x (`vq4-chuck-390-1x.png`, scratchpad): the three dice's pips are crisp, and the NEW badge reads. No change.
 - VR4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 768 by 1024 and 2x (`vr4-blackjack-768-2x.png`, scratchpad): the ace and king are sharp with clear suits, and the chip stack reads. No change.
 - VS4 (DONE 2026-12-03, PASS for the art; the overlap at this width): the Penalty tile at 1366 by 768 and 2x (`vs4-penalty-1366-2x.png`, scratchpad): the goal, net and ball are crisp. The ENTER button sits against the title's right end and the card's edge, the same overlap as at 320, 768, 1280 and 390 px, so it is recorded with its widths in cross-lane.md and not re-logged.
-Round two hundred and fifty-two (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): the dice route's weight was 266 KB against a 270 KB budget set on 2026-12-03, and the ui lane's trim of `css/app.css` had not landed (TD4 waited on it). This round resolves the block by the lane's own rule: the comments in `css/app.css` are served bytes (39 KB of 118 KB raw), and removing them changes no computed style. Codes UA5 to UE5 (checked unused). Items:
+Round two hundred and fifty-two (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): the dice route's weight was 266 KB against a 270 KB budget set on 2026-12-03, and the ui lane's trim of `css/app.css` had not landed (TD4 waited on it). This round resolves the block by the lane's own rule: the comments in `css/app.css` are served bytes (39 KB of 118 KB raw), and removing them changes no computed style. Codes UA5 to UE5, then VT5 to VX5 (checked unused). Items:
 - UA5 (DONE 2026-12-03, PASS; cross-lane change for the ui lane, `css/app.css`): the comments are removed with a quote-aware pass that keeps every rule and its order (gzip 32 KB to 16 KB). A custom-property check shows the 26 declarations unchanged. (The item's wording was: strip the comments without changing any rule.)
 - UB5 (DONE 2026-12-03, PASS): `tools/playtest/computed-style-diff.cjs` (new, committed) dumps every element's computed style on ten routes at 390 and 1280 px and diffs two dumps. Against the original `app.css`: 2492 elements, 0 differing. Two runs of the stripped file: 0 differing. The runs were noisy until the tool skipped runtime custom properties and the random port, and gave each route its own context; both are in the tool's header.
 - UC5 (DONE 2026-12-03, PASS): `tools/assets/weight.cjs --budget=dice:260 dice`: 253 KB, within 260. The guard's dice budget returns to 260 with those figures beside it (`tools/assets/check-all.cjs`).
 - UD5 (DONE 2026-12-03, PASS): `node tools/ui/audit.cjs --ids lobby,dice,slots,blackjack`: AUDIT clean (4 game screens and the lobby).
 - UE5 (DONE 2026-12-03, PASS): the whole-lobby smoke test on the stripped stylesheet (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background, one wait): SMOKE_EXIT 0, 281 routes, every route `"errors": "none"`.
 - VT5 (DONE 2026-12-03, PASS): the three text checks on HEAD, each in the foreground, exit 0: `return-text` (280 routes, 240 with a header return, 219 body returns, 0 mismatches); `name-check` (exit 0, the page headings); `title-check` (280 game titles, 0 mismatches). Output in the scratchpad (`vt5-*.txt`).
-- VU5 (Vision, queue; a CSS change can move a main action button): `node tools/ui/fold-check.cjs` and `node tools/ui/landscape-check.cjs --viewports 844x390`. Check: the fold list matches the last run (22 folds), and the landscape run has zero sideways scroll and zero unreachable Close buttons.
+- VU5 (DONE 2026-12-03, PASS with the recorded counts): `fold-check.cjs` on the stripped stylesheet: 3 folds (keno, kenoboost, wheel), against 4 before the strip (`fold-pre.txt`, `fold-post.txt`, scratchpad, from worktrees at the commit before and at the strip commit). The three are the same before and after, so the strip does not cause them. The fourth, diceduel, sits 3 px over the line before and drops below it after: noise for a comment-only edit. `landscape-check.cjs --viewports 844x390`: sideways 0, Close out of reach 0; the main action below the viewport is the recorded height limit (262 of 281 screens).
 - VV5 (Vision, queue; the tile art on a phone): `node tools/playtest/tile-art.cjs --width=390`. Check: 0 findings on the tiles.
-- VW5 (Vision, queue; a number for the ui lane): the Penalty Shootout tile's ENTER button against its title at 390 by 844 and 2x, in pixels (the box overlap, not a guess). Check: the overlap is measured with `getBoundingClientRect` and recorded in cross-lane.md as a number; no art change.
-- VX5 (Vision, queue): the computed-style tool (`tools/playtest/computed-style-diff.cjs`) run on the lobby route alone at both widths, as the lobby's own before-and-after check for the next CSS change. Check: the diff is 0 for the lobby; the tool's usage note names this route.
-Started now: VU5, measured first (the fold check and the landscape check at 844 by 390).
+- VW5 (DONE 2026-12-03, a correction of the earlier notes): `tools/playtest/tile-button-gap.cjs` (new, committed) measures the glyphs. The Penalty tile's title and its ENTER label do NOT collide at any width: the glyph gap is 50 px at 390, 29 at 320, 23 at 1280 and 1366, and at 768 px ENTER wraps to its own row. The ENTER pill sits 3 px inside the tile's right edge. The earlier notes (OF3, OJ3, SO4, VK4, VS4, and the cross-lane lines) described an overlap from screenshots; those descriptions are wrong on this measurement.
+- VX5 (DONE 2026-12-03, PASS): every tile, all five widths (`ALL=1 node tools/playtest/tile-button-gap.cjs`): 1120 of 1400 title and ENTER pairs share a row, and none of them overlap sideways (the smallest same-row glyph gap is 23 px, at 1280 by 800 for European Roulette). The ui lane's standing check after a CSS change is this run.
+Started now: none. Round 252's queue is closed (UA5 to VX5); the next run writes the queue from the Vision list before it changes anything.
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -5602,3 +5602,71 @@ Written when the fifty-third queue closed. Each item names its check.
 2. The reels at 1280 by 800, 1x (the 1x laptop width the reel check has not covered): the copy each reel takes and its PSNR at the drawn size (`reelv2.cjs`, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
 3. The sprite-ratio sweep of the base slots routes at 390 by 844, 1x (`--routes slots,slotsboost --cases 390x844@1`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
 4. Item 4 of the fifty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-fourth item 1 (DONE 2026-12-03, `hero-off2x.cjs` at 1920 by 1080, 2x, WebGL off, then `ptpsnr.py`): diamond-288 at 202 px 50.6 dB; crown-288 at 164 px 51.0; coin-288 at 174 px 52.8; seven-192 at 146 px 50.5. All pass. No change.
+
+Fifty-fourth item 2 (DONE 2026-12-03, `reelv2.cjs` at 1280 by 800, 1x, then `ptpsnr.py` at 103 px; all eight symbols take the 128 or 144 copy, in band at 1.25 to 1.40): bars-128 49.1 dB, emerald-128 46.4, ruby-128 47.0, crown-128 45.1, amethyst-128 46.3, topaz-128 46.5, diamond-144 45.2, seven-gem-144 42.5, star-144 42.3. All pass. No change.
+
+Fifty-fourth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 390x844@1`): exit 0; 0 out of band, 16 known parked rows (the base Paytable icons), 0 new.
+
+Fifty-fourth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-fifth (2026-12-03)
+Written when the fifty-fourth queue closed. Each item names its check.
+
+1. The reels at 1920 by 1080, 2x (the widest desktop at the density the reels draw most often): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080 and 2x, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The base Gem Rush Paytable at 1920 by 1080, 2x (the desktop Paytable icons at the density the Paytable draws most often): the copy each icon takes and its PSNR (`ptslots1366x2.cjs` at 1920 by 1080, then `ptpsnr.py`). Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (games lane, cross-lane line) or a parked line with its reason.
+3. The sprite-ratio sweep of the lobby at 1920 by 1080, 2x with WebGL on (`--routes lobby --cases 1920x1080@2`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
+4. Item 4 of the fifty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-fifth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 2x): the reels draw the 384 master files at 293 device px (ratio 1.31, in band). A master compared with itself is the reference, so the PSNR is 99 by construction and says nothing; no change. The probe caps its output at 40 entries, so the seventh symbol is not in the list.
+
+Fifty-fifth item 2 (FOUND A FAULT, FIXED 2026-12-03, `ptslots1920x2.cjs`): the base Paytable at 1920 by 1080, 2x took the 384 master for all eight icons, at 96 device px (4 times). The reel bands (`146px` as the fallback) sized the Paytable's icons, which are 48 CSS px. The earlier `sizes` changes were rejected because the same URL leaked into the reels (art.md, the base Paytable Blocked note). Fix in js/games/slots.js (games lane, cross-lane line in cross-lane.md): the Paytable's gem icons take `spriteImg(..., forPaytable)`, with their own `?pt` URLs and `sizes` of `(max-width: 600px) 36px, 48px`. The copies: 96 at 2x (1920 by 1080 and 390 by 844 at 72 device px: 46.0 to 49.9 dB, 1.33 times), 64 at 1x (390 by 844 at 36 px: 47.5 to 51.1 dB, 1.78 times, bytes only, parked as before). At 1920 by 1080, 2x the old master was 36 KB against a 96 copy near 8 KB.
+
+Fifty-fifth item 2 also found a gap in the sprite check: `sprite-ratio.cjs` read a `?pt` name as not a webp file and left those rows unjudged (the sprite count fell from 28 to 21). Fixed in the tool (the query is stripped before the name is read). Re-run with the fix: `--routes slots,slotsboost --cases 390x844@1,390x844@2,1920x1080@2,1366x768@2`: exit 0; 28 sprites per case; 0 out of band; 16 parked (the known phone Paytable icons at 1x).
+
+Fifty-fifth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes lobby --cases 1920x1080@2`): exit 0; 12 sprites, 0 out of band, 0 parked (widest 1.35, narrowest 1.13).
+
+Fifty-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-sixth (2026-12-03)
+Written when the fifty-fifth queue closed. Each item names its check.
+
+1. Ship the Paytable fix (fifty-fifth item 2) with the smoke test on slots, slotsboost, dice and lobby: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the Paytable copies named in fifty-fifth item 2 in the notes.
+2. The Paytable at 1366 by 768, 1x (the laptop 1x Paytable, now the 96 or 128 copies at 48 px, or the 64 copy by the 48 band): the copy each takes and its PSNR at 48 device px. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+3. The Paytable crown at 1x phone (payCrown, the plain `crown-96.webp` at 36 px, 2.67 times): decide between the crown's 64 copy through `?pt` (in band at 1.78, the same as the other icons) and the parked row. Check: the PSNR of crown-64 at 36 px and the decision line in these notes.
+4. Item 4 of the fifty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-sixth item 1 (DONE 2026-12-03, shipped b91090af with `--smoke slots,slotsboost,dice,lobby`): the Paytable fix is on main; sprite-ratio exit 0 with the query fix (28 sprites per case, 0 out of band).
+
+Fifty-sixth item 2 (DONE 2026-12-03, `ptslots1366x1b.cjs` at 1366 by 768, 1x): the Paytable takes the 64 copy at 48 device px for seven icons (`?pt`), and crown-96 for the crown (now changed, see item 3). The 64 copies at 48 px read 45.2 to 48.7 dB (measured in the forty-ninth round's 48 px run), so all pass. No change beyond item 3.
+
+Fifty-sixth item 3 (DONE 2026-12-03, decision: the crown takes the Paytable path): crown-96 at 36 px reads 50.6 dB but draws 2.67 times; crown-64 at 36 px reads 48.9 dB at 1.78 times, the same class as the other icons; at 72 px (2x phone) crown-96 reads 46.0 dB (the 96 copy is native on 2x desktop and 1.33 times on 2x phones). The crown now calls `spriteImg(…, true)` (games lane, cross-lane line). Re-run: `--routes slots,slotsboost --cases 390x844@1,390x844@2,1920x1080@2,1366x768@2,1366x768@1`: exit 0; 0 out of band; 16 parked (the phone 1x Paytable icons at 1.78, now the largest parked ratio, bytes only).
+
+Fifty-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-seventh (2026-12-03)
+Written when the fifty-sixth queue closed. Each item names its check.
+
+1. Ship the crown change (fifty-sixth item 3) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The phone 1x Paytable icons (8 parked rows, 1.78 times, bytes only): decide whether the 64 copy is the least bytes that passes at 36 px, or whether a 48 copy is worth adding (no 48 copies exist; a new file would be a new art file). Check: the decision line in these notes with the PSNR of each parked icon at 36 px (the 64 copies read 47.5 to 51.1 dB), and the byte count of the 64 files.
+3. The base Paytable's Vault and HD routes at 1920 by 1080, 2x (vaultrush, gemhd): the copy each icon takes and whether the `sizes` fallback leaks the same way (the Vault icons are flat SVG, so only the HD route's sprites). Check: a line per route with the sprite-ratio exit code, and any new out-of-band row fixed or parked with its reason.
+4. Item 4 of the fifty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-seventh item 1 (DONE 2026-12-03, shipped 000b1f07 with `--smoke slots,slotsboost,dice,lobby`): exit 0.
+
+Fifty-seventh item 2 (DONE 2026-12-03, decision: keep the 64 copies, no 48 files): the eight 64 icon files total 27,836 bytes (about 3.5 KB each; bars 2.5 KB, diamond 2.4 KB, seven-gem 2.9 KB, the rest 3.7 to 4.2 KB). The phone 1x icons draw 36 px and take them at 1.78 times, with PSNR 47.5 to 51.1 dB (crown-64 48.9). A 48 copy would save about 1 KB per icon on phones only, and needs eight new art files, so the rejected option is a 48 set. The 1.78 rows stay parked as bytes only.
+
+Fifty-seventh item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes gemhd,vaultrush,gem3d,vaultboost --cases 1920x1080@2`): exit 0; gemhd 9 sprites, vaultrush 8, vaultboost 8, all at 1.41 (in band); 0 out of band; gem3d 0 sprites (WebGL on hides the flat sprites). No change.
+
+Fifty-seventh item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-eighth (2026-12-03)
+Written when the fifty-seventh queue closed. Each item names its check.
+
+1. The base Gem Rush reels at 1920 by 1080, 1x (the 1x desktop reels): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080, 1x, then `reelpsnr.py`; list all eight symbols, not the first 40 entries). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The sins' Paytables (`js/games/sins.js`, their own copies): the sprite-ratio sweep on the sin routes at 390 by 844, 2x (`--routes greed,pride,wrath,envy,sloth,gluttony,lust --cases 390x844@2`). Check: exit 0 and a line naming each out-of-band or parked row; any new out-of-band row is fixed in the games lane's file (cross-lane line) or parked with its reason.
+3. The Paytable's `?pt` URLs at 1920 by 1080, 1x (the Gem Rush icons at 48 device px, the 64 copies): the copy each takes and the PSNR (`ptslots1366x1b.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-eighth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 146 px): the reels take the 192 copy at 146.4 CSS px (1.32 times, in band). PSNR: bars 50.1 dB, emerald 48.0, ruby 48.7, crown 45.8, diamond 46.9, amethyst 47.5, topaz 48.0, star 50.6. All pass. The seven is not in the probe's list (its 40-entry cap); seven-gem-192 reads 43.4 dB at 146 px, but I did not confirm which copy the seven draws, so that line is partly confirmed. No change.

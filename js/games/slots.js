@@ -81,8 +81,15 @@ function flyCoins(rl, wins, target) {
 }
 
 // data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
-const spriteImg = (file, alt, sym) => {
+const spriteImg = (file, alt, sym, forPaytable = false) => {
   const base = `assets/symbols-3d/webp/${file}`;
+  // fifty-sixth queue, item 1 (art lane, 2026-12-03): the Paytable's icons are 48 CSS px, but the reel bands above sent them to the 384 master at
+  // 1920 by 1080, 2x (4 times). They take their own `sizes` and their own URLs (`?pt`), so the browser's copy of a file is not shared with a reel
+  // (the two rejected `sizes` changes leaked into the reels through one shared URL). The static server ignores the query.
+  if (forPaytable) {
+    const c = (s, w) => `${base}${s}.webp?pt ${w}w`;
+    return h('img', { src: `${base}-96.webp?pt`, srcset: [c('-64', 64), c('-96', 96), c('-144', 144), c('-192', 192), c('-288', 288), c('', 384)].join(', '), sizes: '(max-width: 600px) 36px, 48px', alt, draggable: 'false', 'data-sym': sym });
+  }
   // the reel cell's drawn width, by band, so the browser picks the smallest copy that is not upscaled at 2x (art lane, round one hundred and
   // forty-seven SI). The zoom bands of Gem Rush (css/scene.css, 0.65 to 0.8 at 901 px and wider) shrink the cell, which the browser cannot see:
   // at 1280 by 800 the cell is 103 CSS px, and the old 160 px sizes picked the 384 px file (1.9 times). Measured: 57 px on a phone,
@@ -327,11 +334,13 @@ export function mount(root, ctx) {
   // twenty-third queue, item 1 (art lane, 2026-12-03): the Paytable's crown is drawn at 72 device px on a 390 by 844, 2x phone, and its 144 copy
   // measures 38.8 dB there (the bar is 39); the 96 copy measures 46.0 dB. A plain src, with no srcset, keeps the 96 file for this one icon, so
   // the reels' srcset (and its shared copies) is unchanged. Two `sizes` changes to the whole Paytable row leaked into the reels (art lane, Blocked).
-  const payCrown = () => h('img', { src: 'assets/symbols-3d/webp/crown-96.webp', alt: labels.crown || 'Crown', draggable: 'false', 'data-sym': 'crown' });
+  // fifty-sixth queue, item 3 (art lane): the crown takes the Paytable path like the other gem icons (its own `?pt` URLs and sizes). The plain
+  // crown-96 src it had drew 2.67 times at a 1x phone's 36 px (crown-96 50.6 dB there); the 64 copy reads 48.9 dB at 36 px (1.78 times).
+  const payCrown = () => spriteImg('crown', labels.crown || 'Crown', 'crown', true);
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, gemRush && n === 'crown' ? payCrown() : img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
+      h('tr', {}, h('td', {}, gemRush && n === 'crown' ? payCrown() : gemRush ? spriteImg(GEM_SPRITES[n] ?? n, labels[n] || n, n, true) : img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
       title: `${heading} paytable`,
