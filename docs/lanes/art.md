@@ -2004,9 +2004,9 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - VO4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`vo4-vault-768-1x.png`, scratchpad): the coins' ₿ faces, the crown's gems and the bubbles read at the tablet's 1x. No change.
 - VP4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 768 by 1024 and 1x (`vp4-boost-768-1x.png`, scratchpad): the copper frame reads smooth, and the crown, diamond and crest's ruby are clear. No change.
 - VQ4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 390 by 844 and 1x (`vq4-chuck-390-1x.png`, scratchpad): the three dice's pips are crisp, and the NEW badge reads. No change.
-- VR4 (Vision, queue): the Blackjack tile at 768 by 1024 and 2x, for the card art and the chip stack at the tablet (VE4 read 3x at 390; UT4 1x at 1280). Check: the cards and chips read; no change unless soft.
+- VR4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 768 by 1024 and 2x (`vr4-blackjack-768-2x.png`, scratchpad): the ace and king are sharp with clear suits, and the chip stack reads. No change.
 - VS4 (Vision, queue): the Penalty tile at 1366 by 768 and 2x, by eye for the goal art and the ENTER overlap's width at the common laptop size. Check: the goal reads; the overlap is recorded with its width, not re-logged as a new finding.
-Started now: VR4, measured first (the Blackjack tile at 768 by 1024 and 2x, for the card art and the chip stack).
+Started now: VS4, measured first (the Penalty tile at 1366 by 768 and 2x, for the goal art and the ENTER overlap's width).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
