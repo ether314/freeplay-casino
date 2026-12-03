@@ -1692,8 +1692,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Laps backlog 992 (2026-12-03: the laps continue from `lust`; 992 is an audit block, so item 3 runs the full audit)
 
 1. **Review lap at 390 px from `lust`.** DONE 2026-12-03 (girls, gemhd, boostdice, coinflip, hilo, hiloboost): `audit --ids` on the six is clean (`AUDIT: clean (6 game screens and the lobby)`), and each first frame and each scrolled frame was read at 390 px. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: girls and gemhd in blocks 33, 103, 127, 150, 198, 268, 338, 385, 455, 525, 595, 712, 735, 782, 805, 852, 875, 922 and 945; boostdice and coinflip in blocks 10, 80, 103, 127, 198, 245, 268, 315, 338, 385, 432, 455, 502, 525, 572, 595, 712, 782, 852, 922 and 946; hilo and hiloboost in blocks 10, 80, 127, 175, 198, 245, 315, 432, 502, 572, 689, 712, 759, 782, 829, 852, 899, 922, 946 and 969. Returns checked: Pretty Girls' Paytable reads 99% (the default `PAYTABLE`; `tools/simulate-slots-exact.mjs` gives 99.0000%), and Gem Rush HD's reads 101% ('Same math as Gem Rush'; the same simulator gives 101.0000%). Boost Dice's header reads 102%. It runs the base table's mechanism at `BOOST_RTP` 1.02 (`js/games/boost-dice.js`), so its 2.04× at a 50% chance is exact (₿10.20 on a ₿5 bet), and `tools/simulate-dice.mjs` gives the base table's rounding range (95.991% to 96.000%), so its 102% is accepted at header precision. Coin Flip reads 2.04× and 102% (`PAYOUT_NUM` 204: a right call on a fair coin gives 50% × 2.04 = 102%). High-Low reads 96%, and `tools/simulate-hilo.mjs` gives 96.0000% for every rank and call; High-Low Boost reads 102%, and the same simulator gives 102.0000%. The review cursor is `hiloboost`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap992d`), each first frame read; each displayed return or pill checked against its math file and simulator (an arcade game with no return figure needs no simulator); any stage that looks off-centre measured before a rule is written.
-3. **Full audit, alone in the background, then the gap check.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit992.txt` runs alone, with one wait for its exit (see "Never sit waiting on a test"), and must print `ALL: clean` and `DONE exit=0`. Since the gap baseline `39289b56`, `js/games/vault3d.js`, `js/hero3d.js` and `js/lobby.js` have changed, so `node tools/ui/audit.cjs gap --report <scratchpad>/gap992.txt` runs after it on the same tree, and must print `GAP: clean`; the new gap baseline is then this block's tree.
+2. **Review lap at 1280 px from `hiloboost`, the cursor item 1 leaves.** DONE 2026-12-03 (scratch, scratchboost, plinko, plinkoboost, mines, minesboost): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: scratch and scratchboost in blocks 33, 103, 127, 150, 198, 268, 338, 385, 455, 525, 595, 712, 735, 782, 805, 852, 875, 922 and 945; plinko and plinkoboost in blocks 10, 80, 103, 127, 198, 245, 268, 315, 338, 385, 432, 455, 502, 525, 572, 595, 712, 782, 852, 922 and 946; mines and minesboost in blocks 10, 80, 127, 175, 198, 245, 315, 432, 502, 572, 689, 712, 759, 782, 829, 852, 899, 922, 946 and 969. Each first frame was read at 1280 px: every title, header and board sits inside the card or the page, and nothing is clipped. Returns checked against the math and the simulators: Scratch Card 96% (`tools/simulate-scratch.mjs` gives 96.0000%, the weights summing to 1000 of 1000); Scratch Card Boost 102% (its 1.58×, 3.21×, 10.65× and 53.1× give 102.0000% in that simulator); Plinko 96% (`tools/simulate-plinko.mjs` gives 96.0000% exact; a 2,000,000-drop run gives 95.99%); Plinko Boost 102% (its 6.43×, 2.12×, 1.15×, 1.07× and 0.43× bins give 102.0000%); Mines 96% and Mines Boost 102% (`tools/simulate-mines.mjs`: 96.0000% and 102.0000% for every mine count and cash-out point). Mines' header shows no return on the stage, so its 96% is checked through the lobby blurb and the simulator. The review cursor is `minesboost`.
+3. **Full audit, alone in the background, then the gap check.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit992.txt` runs alone, with one wait for its exit (see "Never sit waiting on a test"), and must print `ALL: clean` and `DONE exit=0`. Since the gap baseline `39289b56`, `js/games/vault3d.js`, `js/hero3d.js` and `js/lobby.js` have changed, so `node tools/ui/audit.cjs gap --report <scratchpad>/gap992.txt` runs after it on the same tree, and must print `GAP: clean`; the new gap baseline is then this block's tree.
 
 ## Laps backlog 991 (2026-12-03: the laps continue from `rouletteboost`; 991 is not an audit block, so there is no item 3)
 
@@ -8011,6 +8011,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 992 item 2 done: 1280 px lap from `hiloboost` (scratch, scratchboost, plinko, plinkoboost, mines, minesboost) clean, no change; returns checked against the simulators (scratch 96.0000% and 102.0000%, plinko 96.0000% and 102.0000%, mines 96.0000% and 102.0000%); cursor `minesboost`. Block 992 item 3 (the full audit, then the gap check) is next.
 - 2026-12-03: Laps backlog 992 item 1 done: 390 px lap from `lust` (girls, gemhd, boostdice, coinflip, hilo, hiloboost) clean on `audit --ids`; returns checked: Pretty Girls 99% and Gem Rush HD 101% (Paytables), Boost Dice 102% (2.04× at 50%), Coin Flip 102% (2.04×), High-Low 96% (96.0000%), High-Low Boost 102% (102.0000%); cursor `hiloboost`. Block 992 item 2 (1280 px lap from `hiloboost`) is next.
 - 2026-12-03: Laps backlog 991 item 2 done: 1280 px lap from `pride` (greed, wrath, envy, sloth, gluttony, lust) clean, no change; each Seven Sins Paytable reads 'Long-run return is 99%' when rendered, and `tools/simulate-slots-exact.mjs` gives 99.0000% for the default machines; cursor `lust`. Block 991 is complete (not an audit block). Block 992 (an audit block) item 1, the 390 px lap from `lust`, is next.
 - 2026-12-03: Laps backlog 991 item 1 done: 390 px lap from `rouletteboost` (dice, crash, crashboost, slotsboost, vaultboost, pride) clean on `audit --ids`; returns checked (Dice Roll 96%, Crash 96%, Crash Boost 102%, Pride 99%); Vault Rush Boost 3D's Paytable note said about 99% on the 102.0880% table, fixed in `js/games/vault3d.js` (copy only, cross-lane change for the games lane) and rendered at 102%; Gem Rush Boost's plaque reads GEM RUSH (art lane, `cross-lane.md`); cursor `pride`. Block 991 item 2 (1280 px lap from `pride`) is next.
@@ -19162,10 +19163,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 ## UI-V9ah results (2026-12-03): all pass, no code
 - V9ah-1: opening "Gem Rush" from the lobby (Enter on the first tile) → its h1 sits at 161 px of an 844 px viewport. Pass.
 - V9ah-2: "← Lobby" returns with "All games · 280" selected. Pass.
-- V9ah-3: not measured this run (focus after the back link). Open for the next queue.
+- V9ah-3: Enter on "← Lobby" → focus on the first game tile ("Dice Roll") inside the grid, not on the body. Pass.
 - V9ah-4: the recently played jump strip shows "Gem Rush" after the visit (`.jump-chip`, lobby.js line ~507). Pass.
 - V9ah-5: `document.title` at `#/gem…` route: "Gem Rush · Freeplay". Pass.
-- Next: UI-V9ah-3 (open).
+- Next: write UI-V9ai (the UI-V9ah queue is done).
 
 
 
@@ -19173,6 +19174,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W275-1 Press sweep at 768 px, all 280 routes: 1563 controls pressed, 832 covered (skipped), 0 gaps. Pass; no code change.
 - Next: UI-W276-1, the layout audit across all routes at 768 px (`node tools/ui/audit.cjs --widths 768`, one background run with a wait on its pid). Check: exit 0, or each finding recorded and fixed as one rule per class.
+
+## Section UI-V9ai: next queue (2026-12-03)
+1. UI-V9ai-1 (Vision): the game screen's "Your numbers" button (header) opens the dialog at 390 px and its Close returns focus to it (focus-return covers it: run `node tools/ui/focus-return.cjs`, exit 0). Check: exit 0. Files: none unless it fails.
+2. UI-V9ai-2 (Vision): the lobby's jump strip (recent games) chips are ≥ 44 px tall at 390. Check: `.jump-chip` height at 390 with one recent game. Files: css/app.css only if it fails.
+3. UI-V9ai-3 (Vision): the jump strip's label names what it is for a screen reader (it should not read as "Recently played" if the text differs). Check: the strip's heading text. Files: js/lobby.js only if it fails.
+4. UI-V9ai-4 (Vision): the jump chips' category text ("Slots", "Table", "Free play", "Player-favoured") matches the filter chip names (one vocabulary). Check: recorded decision (the jump uses "Table", the filter "Table games"). Decide and record. Files: js/lobby.js only if the decision is to match.
+5. UI-V9ai-5 (Vision): the game screen title check (`node tools/ui/title-check.cjs`) still exits 0 after the search changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ai-1.
+
 
 ## UI-W276 results
 
