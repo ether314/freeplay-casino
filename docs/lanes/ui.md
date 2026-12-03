@@ -19310,3 +19310,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9an-4 (Vision): the search field has a visible focus ring at 1280. Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
 5. UI-V9an-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 after the search changes. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9an-1.
+
+## UI-W281 results
+
+- W281-1 Landscape check, 562 screens at 667×375 and 844×390: sideways scroll 0; dialogs opened 590, Close out of reach 0. Main action below the viewport: 526, the recorded height limit (phone landscape is 375 to 390 px tall, and a game's stage plus its main button does not fit). Decision: accepted, not changed; the action is reachable by scrolling, and a fix would shrink every game's stage. Pass on the two checks that can fail.
+- Next: a new section. Vision items with checks: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background); (2) the fold check at 390 (`fold-check.cjs`) on the chance games only; (3) the small-text scan (`small-text.cjs --below 11`) at 390 on the lobby, to confirm nothing dropped below 11 px.
