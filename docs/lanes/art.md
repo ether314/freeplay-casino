@@ -9088,4 +9088,14 @@ Queue, three-hundred-and-thirty-fifth (2026-12-03)
 2. The 1024 px render path: add an optional size argument to `tools/assets/gemrush-frame.py` (default 624 px, so its output is unchanged), render 1024 px into the scratchpad, and measure its PSNR against the shipped webp at the 2x corner size (501 px) and the 1x corner size (251 px). Check: the three numbers in this file, so the re-render option is priced before any decision.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 089ce717. Check: one line here.
 
-Next: queue 335 item 1.
+Queue, three-hundred-and-thirty-fifth, results (2026-12-03)
+1. The band on screen: DONE. At 390 by 844, 2x (`q333-slots-390-2x.png`, scratchpad), the band's core is (124, 24, 3) one to two device pixels wide, between the gold and the purple backdrop. At 1280 by 720, 1x (`q333-slots-1280-1x.png`), it is one device pixel, (148, 30, 7), a hairline beside the gold and the bulbs. The band is a hairline at 1x and a one- to two-pixel line at 2x. It stays under the person-only item in REVIEW.md.
+2. The 1024 px render path: DONE, decided no. `tools/assets/gemrush-frame.py` takes an optional second argument, the size in px (default 624: the default output is still 624 px). The 1024 px render (scratchpad `gemrush-frame-1024.png`) against the shipped webp: 26.6 dB at full size, 27.4 dB at the 2x corner (501 px) and 28.2 dB at the 1x corner (251 px). It is a different picture from the shipped frame at every drawn size, so option (b) of queue 332 stays a visible change.
+3. ui reply check: DONE. 0 new replies: `git diff 089ce717..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-sixth (2026-12-03)
+1. The Vault Rush Boost coins (route `vaultboost`) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>` (scratchpad), read by eye. Check: one line for the coins and the crown (sharp, soft or clipped); a new item only if one is soft.
+2. The arcade tiles (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png> <tile selector>`, the selectors from `js/main.js` (the arcade row's ids), scrolled into view. Check: one line per tile.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 089ce717. Check: one line here.
+
+Next: queue 336 item 1.

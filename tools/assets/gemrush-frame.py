@@ -16,6 +16,8 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else 'assets/machine/gemrush-frame.png')
+# Optional second argument: the picture's size in px (art lane, queue 335 item 2). The default 624 is the size of the master PNG
+RES = int(argv[1]) if len(argv) > 1 else 624
 
 # ring geometry in scene units: the outer square is 2 * HALF wide
 HALF = 1.0
@@ -156,8 +158,8 @@ scene.view_settings.view_transform = 'Standard'
 # 624 px (art lane, 2026-11-24; it was 480): the frame is drawn 24 CSS px wide, which is 72 device px on a 3x phone, and the slice
 # (the ring's thickness in this picture, 46 px at 480) grows with the size to 60. 72 / 60 = 1.2 device px per image px, under the
 # 1.25 limit of tools/playtest/machine-pixels.cjs (at 480 px it was 72 / 46 = 1.57). The composition is set by the camera, so only the size changes
-scene.render.resolution_x = 624
-scene.render.resolution_y = 624
+scene.render.resolution_x = RES
+scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'
