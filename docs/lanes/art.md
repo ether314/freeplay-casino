@@ -7262,3 +7262,13 @@ Queue, one-hundred-seventy-eighth (2026-12-03)
 1. `seven-halo-192.webp`: grep for its name (`grep -rn "seven-halo-192" js css index.html tools`); the grep above printed nothing, so it is unrequested. Remove it (`git rm`) and note its bytes (check with `stat`). Check: the grep is empty and the file is gone.
 2. Win sweep at 1024 by 768, 2x, until a halo's 288 draws (the 206 px band, the 288 slot): `SIZES=1024x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 at 206 to 220 px 40 dB or more.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventy-eighth, results (2026-12-03)
+1. Removed `seven-halo-192.webp` (the grep was empty; the file had no reference). DONE.
+2. Win sweep at 1024 by 768, 2x: DONE, RESULT every copy at or above 39 dB, 5 copies at 206 px: the 288s of emerald 50.1, bars 53.1, crown 50.2, ruby 50.8 dB; the star burst 41.7.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-seventy-ninth (2026-12-03)
+1. Unused-asset check for the halo family after the changes: `node tools/assets/unused-assets.cjs` and read the halo lines only (`| grep -i halo`, no pipe into the exit code: write the output to a file first). Check: the list of halo files the tool reports as unused, recorded here; any 128 or 64 rung listed as unused is named (the chooser builds them by name, so a listed one is a tool miss, not a removal).
+2. Win sweep at 1280 by 800, 1x, until a gem halo's 288 draws (the 96 to 146 px band; the 288 at 146 px is a downscale): `SIZES=1280x800@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 line at its drawn width 40 dB or more.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
