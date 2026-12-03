@@ -13253,3 +13253,13 @@ Next: UI-W82-1: `node tools/ui/fold-check.cjs --width 320 --height 568` on every
 - Section UI-W82 closed for item 1.
 
 Next: UI-W83-1: write five new Vision items for the next pass and start the first. Candidates: the number of action buttons above the fold at 390 by 844 (the typical phone, the stated target) on every route (`fold-check --width 390`, recorded as a count), the same at 375 by 667 (iPhone 8), `landscape-check` on every route at 667 by 375, and `focus-return` on every route that has a Paytable (the full pass).
+
+## Section UI-W83: the fold at 390 by 844 on every route (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED: `fold-check --width 390` on every route: 262 action buttons, 5 below the fold: keno Play 1469 px, kenoboost Play 1469 px, roulette Spin 1805 px, rouletteboost Spin 1834 px (all four are the parked keno and roulette items, Blocked in this file), and wheel Spin 1008 px (164 over; new in this pass). The other 257 are inside the fold. The stage gaps are all in the 8 to 24 px band.
+- DECISION: wheel joins the parked keno and roulette family: a board that is taller than one phone screen, with the main action after it. Its fix is the same owner's choice on board order (recorded, not changed here). Not a new blocker.
+- Section UI-W83 item 1 closed.
+
+Next: UI-W84-1: `fold-check --width 375 --height 667` on every route (the iPhone 8 size, a common phone), record the count and the list, then ship.
