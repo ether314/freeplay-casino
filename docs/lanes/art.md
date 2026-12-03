@@ -1948,12 +1948,12 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - SH4 (PARTLY READ 2026-12-03, PASS for the visible part): the Gem Breaker route at 320 by 568 and 2x after a Launch (`sh4-game.png`, scratchpad): the sunset, the grid, the paddle and the ball read crisply. The game reset to Launch during the run, and the brick rows are above the crop, so the bricks are not in this read. The bricks were read at 390 by 844 and 3x in PW4.
 - SI4 (DONE 2026-12-03, PASS by eye): the Vault Rush 3D drum at 320 by 568 and 2x (`si4-drum.png`, scratchpad): the coin, the crown, the emerald, the diamond and the ruby read sharp, and the plaque's "VAULT RUSH 3D" title is clear. No change.
 - SJ4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 320 by 568 and 2x (`sj4-dicerace-320-2x.png`, scratchpad): the two dice's purple pips and gold edges are crisp. No change.
-- SK4 (Vision, queue): the Chuck-a-Luck tile at 320 by 568 and 2x, by eye for the three dice's pips on the tile art. Check: the pips read at the narrowest 2x phone; no change unless soft.
+- SK4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 320 by 568 and 2x (`sk4-chuck-tile-320-2x.png`, scratchpad): the three dice's dark pips and cream faces are crisp, and the NEW badge reads. No change.
 - SL4 (Vision, queue): the Blackjack tile at 320 by 568 and 2x, by eye for the card art on the tile. Check: the cards read; no change unless soft.
 - SM4 (Vision, queue): the Crash tile at 320 by 568 and 2x, by eye for the tile's climbing curve art. Check: the curve reads; no change unless soft.
 - SN4 (Vision, queue): the Lucky Wheel tile at 320 by 568 and 2x, by eye for the wheel art on the tile. Check: the labels read at the narrowest 2x phone; no change unless soft.
 - SO4 (Vision, queue): the Penalty Shootout tile at 320 by 568 and 2x, by eye for the keeper art and the goal on the tile. Check: the keeper and the net read; no change unless soft.
-Started now: SK4, measured first (the Chuck-a-Luck tile at 320 by 568 and 2x, by eye for the dice).
+Started now: SL4, measured first (the Blackjack tile at 320 by 568 and 2x, by eye for the card art).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
