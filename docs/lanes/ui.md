@@ -22407,3 +22407,13 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 1. Vision: result-line contrast at 1280 px for the same three games (`node tools/ui/result-contrast.cjs --ids <game> --width 1280`). Check: each exits 0.
 2. Vision: the lobby tile hover at 320 px, the narrowest width (same method as W352-1). Check: no sideways scroll and no clipped tile edge.
 - Next: UI-W353-1.
+
+## UI-W352 results (2026-12-03)
+- 2. `.no-match` with `--type zzzz` at 390 px: 1 measured, lowest 12.17:1. Pass. (UI-W327 had 13.23:1 from colour alone; the pixel sample is the lower and more accurate figure, and both pass.)
+- 2. `.search-count` with `--type sl`: 1 measured, lowest 12.54:1. Pass.
+- 1. Not run this round: the result lines for the other games (one run per game). Carried to UI-W353-1.
+
+## Section UI-W353: next queue (each with its check)
+1. Vision: `result-contrast.cjs --ids <game>` for each remaining game with an outcome line (games named in the UI-W3xx notes: the ones not yet recorded are the crash, hilo, sicbo and craps result lines). Check: lowest per game recorded, at least 4.5:1.
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W353-1.
