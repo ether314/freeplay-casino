@@ -11353,3 +11353,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V61-4 PASS, no change: the Progress level card at 1280 px reads as a column: LEVEL label, the large 1, Newcomer, the bar, the XP line (`v61-level-1280.png`).
 - 2026-12-03: UI-V61-5 PASS: `audit.cjs --ids lobby,arcade,progress --widths 1280` clean (no CSS change in this section).
 - Section UI-V61 closed. Next: write UI-V62 from the Vision list before starting its first item.
+
+## Section UI-V62: the phone pass on the games added since UI-V45 (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids sixsymbols,chuckaluck,lottery,diceduel,keno --widths 320,390` (the games whose CSS changed in UI-V56 to V58). Check: exit 0.
+2. Vision: `text-spacing.cjs` on the same five routes at 390 px (WCAG 1.4.12 spacing). Check: exit 0.
+3. Vision: `tap-size.cjs` after UI-V53-3 (its covered-target rule). Check: exit 0 with the hole buttons still counted.
+4. Vision: `landscape-check.cjs --viewports 667x375` on the five routes of item 1 (the phone held sideways). Check: no sideways scroll on any; a count of main buttons below the viewport, recorded.
+5. Vision: `picture-gap.cjs --min 10` (the pictures on the pick and dice games). Check: exit 0.
+
+Next: UI-V62-1.
