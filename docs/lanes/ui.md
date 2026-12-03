@@ -12808,3 +12808,5 @@ Next: UI-W47-1: write five new Vision items from the lane goal and start the fir
 - UI-W35 Vision 1, DONE (2026-12-03): tablet portrait, `fold-check --width 768 --height 1024` (full run): 0 folds of 262 action buttons. No change needed.
 - UI-W35 Vision 2, DONE (2026-12-03): `audit.cjs keyboard --ids dice,boostdice,baccarat,baccaratboost` (the bet-line screens changed in UI-W31-1): clean, 4 screens, exit 0.
 - Next: Vision 3 (the contrast run after the spacing changes, in the background with one wait), then Vision 4 (landscape phones) and Vision 5 (the widow scan).
+- UI-W35 Vision 5, DONE (2026-12-03): `text-widows.cjs --widths 390 --ids dice,boostdice,baccarat,baccaratboost,lottery`: 585 paragraphs and titles on 6 screens and the lobby, 0 one-word last lines (exit 0).
+- Next: Vision 3 (the contrast run in the background, with one wait) and Vision 4 (landscape phones).
