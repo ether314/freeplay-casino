@@ -13745,3 +13745,14 @@ Next: UI-W106-1 (the tile PLAY contrast at 390).
 - UI-W106 item 4 DONE (read of the CSS, no change): `css/app.css` line 566 sets `.tile:hover { transform: none; }` and `.tile:hover .shine` under `prefers-reduced-motion: reduce`, after the hover lift at line 186, so the reduce rule wins on equal specificity. The tile keeps its gold frame and glow on hover. Browser check not run.
 - UI-W106 item 5 DONE: `name-check`: 280 tiles checked, page headings "Arcade" and "Your progress" name their routes (exit 0). Section UI-W106 closed.
 - UI-W106 item 3 CORRECTED: the previous line said the keyboard pass takes no `--widths`. It does (`opt.widths` in `tools/ui/audit.cjs`, the header only documents 1280). Run now: `audit keyboard --ids lobby --widths 390`: clean, 1 screen (exit 0). The 390 px focus-ring check passes.
+- UI-W106 item 5 DONE (`name-check`, measured, no change): 280 tiles, 280 headings compared (271 exact, 9 by containment, the Seven Sins and 3D titles), 0 mismatches; the arcade and progress page headings name their routes. Exit 0.
+
+## Section UI-W107: the next Vision list (2026-12-03)
+
+The UI-W106 list is closed. The lane's measured faults are fixed or recorded as limits. Five new Vision items, each with its check:
+  1. Lobby keyboard focus on the tiles at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
+  2. Arcade and progress tap sizes at 390 px: `node tools/ui/tap-size.cjs --ids arcade,progress`, no control under 44 px.
+  3. Small text on the arcade and progress routes at 390 px: `node tools/ui/small-text.cjs --below 11 --ids arcade,progress`, 0 visible hits.
+  4. Lone words on the arcade and progress text: `node tools/ui/text-widows.cjs --widths 390 --ids arcade,progress`, 0 one-word last lines.
+  5. Dialog widows: `node tools/ui/dialog-widows.cjs`, exit 0 (rerun after any copy change).
+Next: UI-W107-1 (the lobby's keyboard focus at 390 px).
