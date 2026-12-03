@@ -21865,3 +21865,13 @@ Every check in UI-W334 passes. No code change was needed.
 1. Lobby filter chips in hover at 1280 px (`--route lobby --width 1280 --hover --sel <filter chip selector>`). Check: lowest at least 4.5:1. Files: none unless a fix is needed (css/app.css).
 2. Disabled controls at 1280 px on slots (`--route slots --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or a recorded measurement with the reason.
 - Next: UI-W334-1.
+
+## UI-W334 results (2026-12-03)
+- W334-1 lobby filter chips (`.filters .filter`) in hover at 1280 px: 5 measured, lowest 9.30:1 (rgb(226,185,110), "All games · 280"), highest 16.98:1. Pass.
+- W334-2 disabled buttons at 1280 px: slots has none at rest (NOMATCH, not a pass). pickthree `button:disabled`: 1 measured, Draw 5.35:1 on rgb(171,139,83). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W335: queue (each with its check)
+1. Lobby filter chips in hover at 390 px (`--route lobby --width 390 --hover --sel ".filters .filter"`). Check: lowest at least 4.5:1.
+2. Disabled buttons at 1280 px on blackjack, where a rest state exists (`--route blackjack --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or NOMATCH recorded as no rest-state control.
+- Next: UI-W335-1.
