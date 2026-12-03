@@ -4988,3 +4988,16 @@ Queue, hundred-and-sixteenth (2026-12-03), open
 3. The Vault coins at 1x 390 (1.17): copy-level check through `netlog.cjs` at DPR 1, one line on the request. Check: the requested copy and its ratio.
 4. The `HD` tile's `star-288` at 390 by 844, 2x (1.13): by eye already sharp; record the copy's byte size against the 192 (12,588 against 21,664 bytes) in the weight table. Check: one line.
 5. The ui lane's reply on the Vault icon column and pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+- Hundred-and-sixteenth Vision 1 (DONE 2026-12-03, negative, no change): in the throwaway site, the tile's image is fixed at 94 CSS px in a stylesheet (applied before any layout, so the image never has a larger width to choose from). The pick is still `crown-288.webp` (1.52 at 189 device px, 1.53 at 188). So the layout-settled hypothesis is not supported: the browser's choice does not come from a changing width. The cause remains unexplained; the notes keep it as an open question, not a fix.
+- Hundred-and-sixteenth Vision 3 (DONE 2026-12-03, `q107/netlog-coin1x.cjs`, 390 by 844, 1x): the Vault coin requests `coin-128.webp` (the flat `coin.svg` fallback is also requested); 128 against 109 drawn device px is 1.17, in band.
+- Vision 4 (DONE 2026-12-03, weight table): the HD tile's `star-288` (1.13 at 390 by 844, 2x) is 21,664 bytes against 12,588 for `star-192`, which is the same +72 percent pattern as the other sharp symbols; sharp by eye at 390 and 320.
+- Vision 2 (DEFERRED): the first-screen byte total needs a request sum over a full first-screen load, not a single tile; carried to the seventeenth round as its own item, not claimed here.
+- Vision 5 (OPEN, unchanged): no ui reply on the Vault icon column or pill in `origin/main`'s ui notes (checked 2026-12-03).
+- Hundred-and-sixteenth Vision 2 (DONE 2026-12-03, `q107/firstscreen.cjs`, 390 by 844, 2x, no scroll): the first screen loads 5 image responses totalling 123,126 bytes, four of them symbol copies. The seven's 288 to 192 saving (about 9 KB) would be about 7 percent of that total. Recorded as the number for any later weight budget; no change.
+
+### Vision (hundred-and-seventeenth, 2026-12-03; round hundred-and-sixteen's queue is closed except item 5, the ui reply check, which repeats each run)
+1. The sharp symbols' 192 copies against the 288 copies at the 390 by 844 phone, with the PSNR of each 192 copy at its drawn size (the same PIL method as hundred-and-fifteenth item 2, for crown, emerald and topaz, which were not measured). Check: one PSNR per symbol in the notes; any under 39 dB is recorded as a limit.
+2. The HD tile's emerald-288 (1.35 at 390 by 844, 2x) against the emerald-192 (0.90): the same question as the seven, one line on the emerald's PSNR at 192. Check: the figure in the notes.
+3. The first-screen image total at 320 by 568, 2x (the 390 total is 123 KB): the same method, one line. Check: the total and the image count in the notes.
+4. The Vault Boost tile's coins at 1x (`netlog-coin1x.cjs` with `vaultboost` in view): confirm the Boost tile requests the same coin copy as the base tile. Check: one line naming the copy.
+5. The ui lane's reply on the Vault icon column and pill: one line per run. Check: one line in the notes.
