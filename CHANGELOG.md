@@ -1,3 +1,7 @@
+## UI lane: the Baccarat zones answer a press
+
+The Player, Banker and Tie zones sink 2 px while they are pressed, like the other picks.
+
 ## UI lane: Keno picks answer a press
 
 Keno number cells sink 2 px while pressed, like the other picks. Mines cells already pressed during a round; with no round they are disabled, so they do not press.
