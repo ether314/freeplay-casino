@@ -1808,12 +1808,22 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - LI3 (DONE 2026-12-03, PASS by eye): eight frames at 1280 by 800 and 2x (`li3-1280-sheet.png`, scratchpad). The ruby stays in the right column and never crosses the title. The diamond overlaps the coin's top edge in two frames, which is normal occlusion in 3D.
 - LE3 (DONE 2026-12-03, a finding; the material is KK's item): the 3D coin at 390 by 844 and 2x with WebGL on reads dark bronze in the frame compared, with its face visible but dim; the flat hero's coin, dimmed by the hero's design, reads more clearly as gold (`le3-coin-compare.png`, scratchpad). The brightness depends on the coin's angle to the key light, so the fix is the material and the lights, the same as KK and KN. No change here.
 - LF3 (DONE 2026-12-03, a finding; the material is KK's item): at 390 by 844 and 1x, the Vault Rush tile's coin sprites read as bright gold, and the 3D hero's coin is small and bronze, so the two do not read as one gold at that size (`lf3-compare.png`, scratchpad). No change to the tile; the hero's coin is the material item, as LE3 says.
-- LJ3 (Vision, queue): the coin's material for the hero (KK, LE3, LF3): a trial that raises the key light's share on the coin's top, not its env intensity, read at 390 by 844 and 2x over eight frames. Check: the coin's top reads gold in most frames; the desktop coin is unchanged in one frame; keep only if both hold.
-- LK3 (Vision, queue): the hero at 390 by 844 and 1x with WebGL on (a 1x phone). Check: by eye, the coin and the ruby are visible at that size; if the coin is too small to read, decide with no change and say so, since 1x phones are rare for this lane's art.
-- LL3 (Vision, queue): the diamond overlapping the coin's top edge (LI3, frames 3 and 6): a by-eye read at 1280 by 800 and 2x. Check: the overlap reads as a gem in front of the coin, not as a clipped shape; no change if it does.
-- LM3 (Vision, queue): the lobby's contrast over the hero's copy at 1366 by 768, where `audit.cjs contrast` runs at 390 and 1280 px by default. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 1366` exits 0, or each finding is named with its cause.
-- LN3 (Vision, queue): the flat hero's gems (no WebGL) at 1280 by 800 and 2x, by eye. Check: the gems read as art at desktop size, with the title clear; no change unless a gem is soft at its drawn size.
-Started now: LJ3, measured first (the coin's top in the 390 frames of `la2-390-sheet.png`, as the baseline).
+- LJ3 (DECIDED 2026-12-03, no change; a trial, reverted): the hero's key light raised from 3.2 to 4.4 (`js/hero3d.js`). At 390 by 844 and 2x over eight frames (`lj3-390-sheet.png`, scratchpad) the coin's top is only a little brighter, and the diamond is unchanged; on the 1280 by 800 desktop the coin stays gold (`lj3-desk-1.png`). The gain is too small to keep, so the change was reverted.
+- LK3 (DECIDED 2026-12-03, no change): the hero at 390 by 844 and 1x (`lf3-hero-1.png`, scratchpad, read in LF3): the cluster is small, about 60 CSS px, but the coin and the ruby read. 1x phones are rare for this art, so no change.
+- LL3 (DECIDED 2026-12-03, no change): the diamond over the coin's top edge at 1280 by 800 and 2x (LI3's frames 3 and 6): the diamond reads as a gem in front of the coin, which is normal occlusion; no clipped shape.
+- LM3 (DONE 2026-12-03, PASS): `node tools/ui/audit.cjs contrast --ids lobby --widths 1366` is clean (1 screen at 1366 px).
+- LN3 (DONE 2026-12-03, PASS; a finding): the flat hero with WebGL off at 1280 by 800 and 2x (`ln3-flat-1.png`, scratchpad). The sprite gems are crisp and bright at desktop size, and the sprite diamond shows clear facets, which the 3D diamond does not. That makes the sprite diamond the reference for the 3D diamond's look (LO3).
+- LO3 (DONE 2026-12-03, a finding): the sprite diamond (`ln3-flat-1.png`) and the 3D diamond (`ko-desk-16.png`) at the same drawn size, side by side (`lo3-diamonds.png`, scratchpad). The sprite shows strong dark and white facets, each reading on its own. The 3D diamond is an almost uniform pale shape with little facet contrast, so its top reads as a dome. The target for the 3D diamond is high facet contrast, and the trials so far (KP, KQ, KR, KT, LD2) did not change the uniform look. Next: the model or its material (LS3).
+- LP3 (DECIDED 2026-12-03, no change): the flat hero's gems at 390 by 844 and 2x with WebGL off (`hero-nogl-390x844-2x.png`, read in round 250): the crown is crisp at its drawn size, and the diamond and the coin are dimmed behind the title by the hero's design. They read as art with the title clear, so no change.
+- LQ3 (DECIDED 2026-12-03, not applicable): the 3D hero has no crown; its models are the coin, the diamond and the ruby (`js/hero3d.js`). The flat crown (`ln3-flat-1.png`) is the only crown in the hero, so there is nothing to compare.
+- LR3 (DONE 2026-12-03, PASS by eye): at 1280 by 800 and 2x, the 3D coin (`ko-desk-16.png`) and the flat coin sprite (`ln3-flat-1.png`) both read as gold with a visible ₿ face; the sprite is a little brighter. Both are gold at their drawn size, so no change.
+- LS3 (DECIDED 2026-12-03, no change): `tools/assets/gem.py` already shades the diamond flat: `shade_smooth` and then `shade_flat`, so each face has one normal and the facets are separate. The shading is not the cause; the sprite's facet contrast comes from its dark studio world and key light (`symbols-studio.py`), and the 3D diamond's uniform look comes from its material (transmission 0.9, coat 0.6). The material trials were KQ, KR, KT and LD2, none of which changed it. The diamond stays a person-only item (REVIEW.md).
+- LT3 (DECIDED 2026-12-03, no change; a trial, reverted): the hero's key light moved to the upper left, `key.position.set(-4, 6, 3)`, with the intensity unchanged. Eight frames at 390 by 844 and 2x (`lt3-390-sheet.png`, scratchpad): no sharp facet highlights show on the diamond, and the coin and the ruby look the same. Reverted.
+- LU3 (Vision, queue): the desktop hero's coin rim at 1280 by 800 and 2x, read in one frame by eye for the bead detail. Check: the rim beads read as beads; no change if they do.
+- LV3 (Vision, queue): the lobby's flat hero gem sprites at 320 by 568 and 2x with WebGL off (the narrowest phone without 3D), by eye. Check: the gems are sharp at their drawn size (`ks-` shots are not needed; a plain screenshot is).
+- LW3 (Vision, queue): the Gem Rush 3D tile's crown sprite at 1280 by 800 and 2x, by eye for gold and facets, against the flat crown (LN3). Check: the tile's crown reads as gold; no change unless the crown is soft.
+- LX3 (Vision, queue): the hero's copy legibility at 390 by 844 with WebGL on, for the body text over the coin's bronze tone (LE3). Check: the body text's contrast over the canvas at 390 is clean (`audit.cjs contrast --ids lobby`, already run in KS); record the measurement, and decide with no change if it passes.
+Started now: LU3, measured first (the desktop coin's rim at 1280 by 800 and 2x, from `ko-desk-16.png` in the scratchpad, read by eye for the beads).
 
 Round two hundred and forty-nine (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the open item JG (blocked since round 186) is the lobby's symbol copies on 2x phones 320 px wide and narrower, where the 288 px copy is about 1.5 times what a symbol draws. Round 186's block said the browser ignored a 192 px candidate in the lobby. This round measures the real markup, and the candidate works. Codes JG3, JG4, JG5, JG6 and JG7 (checked unused). Items:
 - JG3 (DONE 2026-12-01, the measurement): at 320 by 568 and 2x every visible symbol drew 189 to 194 device px and took the 288 copy (1.5 times: bytes only). At 360, 390, 412 and 430 px at 2x the symbols draw 213 to 255 device px, and the 288 copy is in band. The picks were read from the page with a scratch probe (`jg-probe.cjs`, scratchpad); the committed `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` is the repeatable form, and it was run after the change (see JG6). (The item's wording was: the lobby's symbol picks at 2x across the narrow phones, read from the page, not the file names.)
@@ -4358,8 +4368,26 @@ Items 2 and 3 are closed; item 3 closes the queue.
 Queue, seventy-fourth (2026-12-03)
 Written when the seventy-third queue closed. Three open items, each a look at a drum band the 144 change did not touch, on the same method.
 
-1. The drum at 1280 by 800, 2x (the 288 band at a desktop stage width): the capture read by eye for crispness, against the 384 band's reel at 1920. Check: a capture named, read by eye, decided either way.
-2. The drum at 1920 by 1080, 2x (the 288 band at the widest common desktop, reel near the 300 px limit): the same read. Check: decided the same way.
+1. DECIDED 2026-12-03, no change: the drum at 1280 by 800, 2x (`q28/q74/drum1280/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+2. DECIDED 2026-12-03, no change: the drum at 1920 by 1080, 2x (`q28/q74/drum1920/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are open; item 1 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-fifth (2026-12-03)
+Written when the seventy-fourth queue closed. Two open items, on the drum's bands at densities the lane has not yet read by eye.
+
+1. DECIDED 2026-12-03, no change: the drum at 390 by 844, 2x (`q28/q75/drum390x2/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+2. DECIDED 2026-12-03, no change: the drum at 768 by 1024, 2x (`q28/q75/drum768/drum-320.png`, the name from the script) is crisp on all five reels, the 288 band, with no page error.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
+
+Queue, seventy-sixth (2026-12-03)
+Written when the seventy-fifth queue closed. Two open items on the lobby's Gem Rush tile at two widths the tile sweep did not cover, measured as before (the file loaded and the drawn device pixels, after a search for "Gem Rush").
+
+1. The lobby's Gem Rush tile at 768 by 1024, 2x. Check: the ratio against the 1-to-1.5 rule, decided with the file named.
+2. The lobby's Gem Rush tile at 1440 by 900, 2x. Check: the same ratio, decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
