@@ -297,9 +297,10 @@ export function mount(root, ctx) {
                 WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null,
                 // art lane, queue 164 (cross-lane change): the diamond halo's 192 copy reads 36 to 37 dB at 191 to 206 px (sharp edges, a sub-pixel
                 // shift at any width but 192), so the diamond takes its lossless 288 (43 to 54 dB from 103 to 234 px) in that slot instead.
-                // art lane, queue 170 (cross-lane change): the crown takes its lossless 288 too (its 192 copy read 35.6 to 36.7 dB against the truth
-                // at 191 to 209 px, and the lossy master 36 dB at 293 px; the lossless master and 288 read 50 to 51 dB against it).
-                isHalo && !['diamond-halo', 'crown-halo'].includes(name) ?`${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
+                // art lane, queues 170 and 174 (cross-lane change): every halo takes its lossless 288 in this slot. Their 192 copies read 33 to 41 dB
+                // against the truth from 103 to 234 px (the 192 grid misaligns at any width but 192), and the lossy masters read 33 to 40 dB at 234 to 293 px;
+                // the lossless 288 and 384 master read 48 to 55 dB and exact, so the halos draw from them.
+                `${picture} 288w`,
                 `${master} 384w`,
               ];
               cell.srcset = ladder.filter(Boolean).join(', ');
