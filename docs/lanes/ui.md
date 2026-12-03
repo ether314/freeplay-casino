@@ -21241,3 +21241,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dh-4 (slots and crash review, UI-V9di): slots at 390 looks complete (reels, message, Turbo and Auto spins, balance and win, Spin). Clean.
 - UI-V9di-1: crash at 390 had the Auto cash out choices in 3 + 2 rows (the label took the first row's width). The label now takes its own line on phones (`css/app.css`, beside `.crash-autos`), so the five choices sit in one row at 390 px. Measured: 1 row at 390, 2 rows at 320 (five 58 px minimum chips do not fit in 320 px: recorded, not changed), no sideways scroll. `audit --ids crash --widths 320,390` exit 0. Pass.
 - Next: UI-V9dj, the same phone review of the cards and the Wheel routes, then the queue is rewritten from what it shows.
+
+## UI-W311-2 and UI-W312 results (2026-12-03)
+- W311-2 layout audit `--ids dice,pickthree,keno --widths 390`: clean, exit 0. Pass.
+- W312-2 vault doors source: the only rule for the vault containers is the `.vk-doors` background in css/scene.css (line 241: `bg-vault.svg` over #1a0f3a). The door buttons (`.vk-door`) have no rule in css/. Their computed background is rgb(42,39,64), but the sampled median behind the "?" is brown rgb(76,58,51). So the measured brown is not the door's own paint. Next step (still open): find what paints over the door at that point (an overlay or a pseudo-element in the vault's JS, `js/games/vaultkey*.js`, or the svg). Parked under Blocked.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W313: next queue (each with its check)
+
+1. Vision: read the vault door markup in `js/games/vaultkey*.js` for an overlay or a pseudo-element painted over the door. Check: the overlay named here, with its colour, or "none found".
+2. Vision: the disabled sweep's other 220 routes have no disabled buttons: confirm by running `text-contrast.cjs` with `.game button:disabled` on the lobby's own disabled buttons (if any). Check: lowest recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W313-1.
