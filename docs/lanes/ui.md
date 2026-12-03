@@ -21658,3 +21658,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. Roulette spin/bet line: the number of visible controls in the sticky dock at 390 px that are under 44 px tall. Check: count recorded here; fix only a control the lane owns (css/app.css).
 5. Lobby hero (`.hero`) at 1280 by 800: the claim card and the hero title do not overlap (no intersecting rects). Check: intersection test, recorded here.
 - Next: UI-W328-1.
+
+## UI-W328 results (2026-12-03)
+- 1. Lobby tile focus ring (`a.tile:focus-visible`) at 390 px: 3px outline `rgb(255, 255, 255)` on `rgb(7, 4, 8)`, 20.39:1. Pass.
+- 2. Game back link (`.game-head a.back`) at 320 px: 68 by 44 px, so the tap target is 44 px tall. Pass.
+- 3. "Your numbers" dialog at 320 px: every visible button is at least 46 px tall (Close 95 by 46). Pass. The Paytable dialog was not measured this round; the queue does not add it, so it stays unrecorded.
+- 4. Not measured this round (sticky dock controls under 44 px). Carried to UI-W329.
+- 5. Hero at 1280 by 800: the text lines are inside `.hero-card`, which is the hero panel itself, not a collision. Screenshot checked (`w328-hero-1280.png`). Pass. No change.
+
+## Section UI-W329: next queue (each with its check)
+1. Carried from UI-W328-4: count the visible controls in the sticky dock (`.bj-panel`) at 390 px under 44 px tall, on roulette, keno and baccarat. Check: count recorded here; fix only a control the lane owns (css/app.css).
+2. The Paytable dialog's Close button at 320 px, 44 px or taller. Check: rect recorded here (the opener is the Paytable control on each game).
+3. Keyboard: the Escape key closes "Your numbers" and returns focus to its opener, at 320 px (the focus-return tool covers 390 only). Check: `tools/ui/focus-return.cjs --width 320` exits 0, recorded here.
+4. The lobby's `.featured` card: its title's contrast on its background at 390 px. Check: ratio recorded here (computed-colour method).
+5. Roulette's `.rl-top` at 320 by 700: the wheel's bounding box is inside the viewport's width (no horizontal overflow). Check: `scrollWidth` no greater than `clientWidth` on the page, recorded here.
+- Next: UI-W329-1.
