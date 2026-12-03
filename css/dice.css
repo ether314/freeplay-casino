@@ -67,6 +67,10 @@
 @media (max-width: 560px) and (max-height: 900px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
   body .game.dice .dice-readout { grid-template-columns: repeat(3, 1fr); gap: 6px; } body .game.dice .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: auto; }
   .game.dice .dice-stat { padding: 4px 4px; } .game.dice .dice-stat strong { font-size: 20px; } .game.dice .dice-felt { padding: 14px 12px 12px; gap: 10px; }
+  /* UI-W147-1: a label that wraps to two lines ("Payout on win") pushed its value down, so the three values did not share a line. Each label holds two lines, values align. */
+  .game.dice .dice-stat .label { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; text-align: center; line-height: 1.25; }
+  /* UI-W147-1: a label that wraps to two lines ("Payout on win") pushed its value down, so the three values did not share a line. Each label holds two lines, values align. */
+  .game.dice .dice-stat .label { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; text-align: center; line-height: 1.25; }
   .game.dice .dice-screen, .game.dice .dice-panel, .game.dice .bj-panel { gap: 10px; }
   /* UI-W31-1: the bet line is two rows (label, amount and tools; then Roll). Their widths (32 + 67 + 172 + 116 px) fit one 358 px row with an 8 px gap
      and tighter tool buttons, which saves the second row (about 56 px). */
