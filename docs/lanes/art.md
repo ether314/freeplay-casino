@@ -103,6 +103,11 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty-four, 2026-12-03; round twenty-three is closed: all five items pass)
+
+1. (DONE 2026-12-03, NOT art: a ui-lane recorded limit) Text widows at 320 px (`text-widows.cjs`): 94 one-word last lines, all on lobby tile titles (for example "Over Fourteen Boost", "Three Card Poker"), which section 104 records as the lobby's three-word titles limit. None on a Gem Rush screen. Check: no Gem Rush screen in the list (passes).
+2. (DONE 2026-12-03, decided no change) Title sizes at 1280 (`title-sizes.cjs`): 280 routes, 16 without a visible `.game-head h1`, among them slots, slotsboost, gemhd and gem3d. The Gem Rush name is the plaque picture (art), not a heading, so the tool's h1 count does not see it. Decided: no change; the plaque shows the name (the tab title check passes: round twenty). Check: the title sizes at 1280 are two (26 and 30.4 px), within the tool's limit.
+
 ### Vision (round twenty-three, 2026-12-03; round twenty-two is closed: its five checks all pass)
 
 1. (DONE 2026-12-03, PASS) Picture sizes at 390 px, 3x (`picture-sizes.cjs`, the lobby): 16 pictures, 0 over 1.5 times their drawn size; the one accepted case (the SPIN pill at 1x, 1.85 to 2.65 times) is already recorded in its own note. Check: exit 0.
