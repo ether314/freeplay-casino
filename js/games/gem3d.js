@@ -610,8 +610,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     return { spun: true, bet, total, feature };
   }
 
-  // Paytable multipliers of 1000 and more show as whole numbers, so the five-of-a-kind column fits a 320 px dialog (UI-W101). Payouts are unchanged.
-  const payText = (v) => (v >= 1000 ? String(Math.round(v)) : String(v));
+  // Paytable multipliers show to two decimals, as the engine pays them (a whole number was 6 to 10 cents out at the ₿5.00 stake). Payouts are unchanged; the five-of-a-kind column is measured at 320 px.
+  const payText = (v) => String(Number(v.toFixed(2)));
   function showPaytable() {
     if (cfg.paytable) return cfg.paytable();
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
