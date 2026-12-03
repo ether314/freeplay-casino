@@ -16692,3 +16692,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Arcade page's "Try next" line at 320 (the wrap count). Check: text-widows 0 and the line count recorded.
 
 - Next: UI-W214-1.
+
+## UI-W192b result (2026-12-03): both probes clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Placeholder "Search 280 games" needs 147 px; the field has 222 px inside its padding at 320 px and 292 px at 390 px. Fits at both. Clean.
+- 2. Count line at 1280 px: left edge 138 px, field left edge 138 px, delta 0. Clean.
+
+## Section UI-W193b: next queue (2026-12-03)
+1. Vision: the search field's focus ring at 1280 px is the existing keyboard outline (`.game-search:focus-visible`); probe that the ring is visible (outline width > 0) on Tab focus. Check: probe reads outline-style not none on focus-visible.
+2. Vision: pressing Enter in the search field does nothing harmful (no form submit, no page reload). Check: probe Enter; page URL and tile count unchanged; no page errors.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W193b-1.
