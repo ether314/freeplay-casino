@@ -16073,3 +16073,7 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 4. Vision: the Gem Breaker screen at 390 px: `audit --ids gembreaker --widths 390` exit 0 and a read of the brick field's bottom edge.
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W179b-1.
+
+## UI-W194 result
+
+- W194-5 checkbox tap areas at 320: Progress's "Locked only" and "Unlocked only" were 24 px, now 44 px; the Arcade's filter is 44 px (UI-W193-1). The settings rows (96 and 72 px) are unchanged. The rule is one line in css/app.css (`body label:has(> input[type='checkbox'])`, with the pg-setting rows excluded from the flex layout). Progress at 390 px: both filters sit on one row, no sideways scroll. `audit --ids progress --widths 320,390` clean.
