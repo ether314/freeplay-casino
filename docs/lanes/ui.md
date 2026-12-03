@@ -13526,3 +13526,13 @@ Next: UI-W95-5 (Vision item 5): the Gem Swap win readout at 320 px (one line aft
 - UI-W95 item 5 DONE: the Gem Swap readout (`.dice-message`, set to each message the game writes) at 320 px: the fresh-board text and the no-match text take 2 lines, the cascade, no-moves and glow texts 1 line. Nothing overflows; the shared `text-wrap: balance` on `.dice-message` (css/app.css line 804) keeps the second line from being one word. No change.
 - Section UI-W95 closed (items 1 to 5).
 Next: write the UI-W96 Vision list (five items) and start the first; the owner's progress-card decision stays open in REVIEW.md.
+
+## Section UI-W96: the next Vision list (2026-12-03)
+
+Vision (each with its check):
+  1. `fold-check --width 320 --height 568 --ids dice,baccarat,roulette,keno`: the main action of the four most used games at the shortest phone; record each fold and the gap above the stage.
+  2. `arcade-hud.cjs --widths 320`: the nine arcade stat boxes at 320 px (run at 360 and 390 only so far); check exit 0.
+  3. `focus-return.cjs --width 1280`: the dialogs at desktop width; check every dialog returns focus to its opener.
+  4. `text-spacing.cjs` (the WCAG text-spacing check, not yet run on this list): run on the lobby and five game screens; check no text is clipped when the line, letter and word spacing are raised.
+  5. `sr-names.cjs` (the screen-reader names of the controls): run on the lobby and the five busiest games; check every control has a name.
+Next: UI-W96-1 (Vision item 1).
