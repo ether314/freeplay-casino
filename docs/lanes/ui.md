@@ -20544,6 +20544,22 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cn-4 (Vision): the search field's tap target is ≥ 44 px at 320. Check: height. Files: css/app.css only if it fails.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
+
+## UI-V9cn results (2026-12-03): all pass, no code
+- V9cn-1: `.jump-chip` is 54 px tall at 320 (after the hover change). Pass.
+- V9cn-2: the PLAY cue is visible without hover (display not none). Pass.
+- V9cn-3: "Your numbers" is 44 px tall at 320. Pass.
+- V9cn-4: the search field is 46 px tall at 320. Pass.
+- V9cn-5: `tap-size.cjs` exit 0 (no undersized targets listed), and `audit --ids lobby --widths 320` exit 0. Pass.
+- Next: UI-V9co (the UI-V9cn queue is done).
+
+## Section UI-V9co: next queue (2026-12-03)
+1. UI-V9co-1 (Vision): the lobby's `.featured` tap target is ≥ 44 px tall at 320 (it is 89 px at 320 and 390). Check: height at 320. Files: css/app.css only if it fails.
+2. UI-V9co-2 (Vision): the filter chips' tap targets at 320 are ≥ 44 px (the mobile rule). Check: height of each `button.filter` at 320. Files: css/app.css only if it fails.
+3. UI-V9co-3 (Vision): the claim card's COLLECT and Add buttons are ≥ 44 px at 320. Check: heights. Files: css/app.css only if it fails.
+4. UI-V9co-4 (Vision): the search clear ("Clear search") is ≥ 44 px at 320 on a no-match. Check: height. Files: css/app.css only if it fails.
+5. UI-V9co-5 (Vision): `node tools/ui/tap-size.cjs` exit 0 after the hover change. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9co-1.
 ## UI-W298-3 item 2 results (2026-12-03)
 - `result-contrast.cjs` on dice, wheel and crash: each shows 2 outcome colours, all at least 4.5:1. Pass.
 - Section UI-W298 done. Shipped in 596ca318 and bbfddf05.
@@ -20555,7 +20571,6 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Vision: the same for chuckaluck, twodice, pickcard and penalty. Check: as item 1.
 4. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W299-1.
-=======
 ## UI-V9cm results (2026-12-03)
 - V9cm-1: the unguarded hover rules left are underline-only (css/app.css:164 and :269) or reduced-motion resets (:560, :561, :878). All lifts, scales and brightness changes are inside `(hover: hover)`. Pass.
 - V9cm-2: `.game-head a.back:hover` changes only the text decoration, which does not move the box. Pass by the rule (no layout change).
@@ -20571,8 +20586,7 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cn-4 (Vision): the search field's tap target is ≥ 44 px at 320. Check: height. Files: css/app.css only if it fails.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
->>>>>>> origin/main
-
+- UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
 ## UI-W299 results (2026-12-03)
 - Item 1, rounds added to `result-contrast.cjs` (from result-overlap ROUNDS, msg `.dice-message`):
   - sicbo: lose "13 is big, so small 4–10 loses." #ff9ea8 on rgb(12,69,52) 5.59:1; win "9 is small. You win ₿5.00." --green on rgb(16,69,53) 5.11:1. Pass, but the margin is thin (the dark green panel).
@@ -20580,3 +20594,6 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
   - keno: lose "2 of 10 matched. No prize this time." 10.25:1; the second outcome "4 of 10 matched. Returned ₿5.00 …" is a neutral cream line, 19.34:1. Pass. Keno has no green win line, so its win colour is not checked.
 - Fixed the outcome regex: "loses" and "no prize" are lose outcomes. Before, sicbo's lose line and keno's "No prize" were counted as wins.
 - Next: UI-W299-2 (mines, horses, bingo).
+=======
+- UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
+>>>>>>> origin/main
