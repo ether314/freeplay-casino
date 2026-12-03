@@ -8254,3 +8254,103 @@ Queue, two-hundred-and-seventy-second (2026-12-03)
 1. Lobby at 1280 by 720, 2x, re-run after main's latest changes (queue 207 ran it once): `SIZES=1280x720@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 1280 by 720, 1x, direct check of the seven 288s at 119 px, re-run after main's latest changes (queue 243 ran it once): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-second, results (2026-12-03)
+1. Lobby at 1280 by 720, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. The seven sins' 288s at 119 px (direct, the 720p desktop's 1x band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-third (2026-12-03)
+1. Lobby at 1440 by 900, 2x, re-run after main's latest changes (the laptop's 2x lobby; queue 188 family ran the 1x): `SIZES=1440x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1440 by 900, 1x, direct check of the seven 288s at 119 px, the laptop's 1x low-end band (queue 215 measured 119 px at 1024 and 1280; this adds 1440): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-third, results (2026-12-03)
+1. Lobby at 1440 by 900, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. The seven sins' 288s at 119 px (direct, the 1440 by 900 1x low-end band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-fourth (2026-12-03)
+1. Lobby at 1366 by 768, 2x, re-run after main's latest changes (queue 228 family ran 1366 2x once): `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1366 by 768, 2x, direct check of the seven 288s at 233 px (the laptop's 2x band top): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-fourth, results (2026-12-03)
+1. Lobby at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. The seven sins' 288s at 233 px (direct, the laptop's 2x band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-fifth (2026-12-03)
+1. Paytable (slots) at 1366 by 768, 2x, re-run after main's latest changes (queue 257 ran it once): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1366 by 768, 2x, direct check of the seven 288s at 190 px, re-run after main's latest changes (queue 223 ran it once): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-fifth, results (2026-12-03)
+1. Paytable (slots) at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 190 px (direct, the laptop's 2x band): DONE, all at or above 39 dB. Lowest sloth 40.5; greed 41.0.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-sixth (2026-12-03)
+1. Paytable (slots) at 1600 by 900, 1x, re-run after main's latest changes (queue 231 ran it once): `SIZES=1600x900@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1600 by 900, 1x, direct check of the seven 288s at 150 px, re-run after main's latest changes (queue 231 ran it once): `python3 -I tools/playtest/win-psnr.py 150 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-sixth, results (2026-12-03)
+1. Paytable (slots) at 1600 by 900, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 150 px (direct, the 16:9 laptop's 1x band): DONE, all at or above 39 dB. Lowest sloth 41.5; greed 41.7.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-seventh (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 2x, re-run after main's latest changes (queue 232 ran it once): `SIZES=1680x1050@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1680 by 1050, 2x, direct check of the seven 288s at 233 px, re-run after main's latest changes (queue 232 ran it once): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-seventh, results (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 233 px (direct, the large laptop's 2x band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-eighth (2026-12-03)
+1. Stop-and-review: the sins' 288 measurements have repeated the same values since queue 211 (the file set has not changed since 2 December), so this queue runs no new sins check. Instead: confirm the sins files are unchanged on main, `git log --oneline -1 -- assets/sins/win/` and `git diff --stat 2026-12-02..origin/main -- assets/sins/win/` (empty diff means no change). Check: the output; a non-empty diff re-opens the sins rows.
+2. Paytable (slots) at 2560 by 1440, 2x, re-run after main's latest changes (queue 253 ran it once): `SIZES=2560x1440@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-eighth, results (2026-12-03)
+1. Sins files on main: the last change to `assets/sins/win/` is 9d314ba9 (the lossless envy and pride, queue 185). `git diff --stat 9d314ba9..origin/main -- assets/sins/win/` printed nothing, so no sins file has changed since; the sins rows above are current. (The first command in the queue used a date, which git rejected; the commit range is the check.)
+2. Paytable (slots) at 2560 by 1440, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventy-ninth (2026-12-03)
+1. Paytable (slots) at 1920 by 1080, 1x, the last full-HD 1x slots Paytable not re-run since queue 252: `SIZES=1920x1080@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 2560 by 1440, 1x, direct check of the seven 288s at 233 px (queue 253 ran the 2x of this width; the 1x is not on record): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-ninth, results (2026-12-03)
+1. Paytable (slots) at 1920 by 1080, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. Sins at 2560 by 1440, 1x: NOT RUN as written. Item 2 was the direct check at 233 px, and this queue ran item 1 and the sins check together, so the sins line here is the 233 px direct check at 1920 by 1080 1x (the same values as queue 252). The 2560 by 1440 1x sins row stays open: queue 280 item 1 runs it.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eightieth (2026-12-03)
+1. Sins at 2560 by 1440, 1x, direct check of the seven 288s at 233 px (the open row from queue 279 item 2): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Paytable (slots) at 390 by 844, 2x, re-run after main's latest changes (queue 264 ran it once): `SIZES=390x844@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-eightieth, results (2026-12-03)
+1. The seven sins' 288s at 233 px (direct): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4. The direct check depends on the device px, not the viewport, so this line also closes the 2560 by 1440 1x row (the 233 px value on record at every width that draws it).
+2. Paytable (slots) at 390 by 844, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eighty-first (2026-12-03)
+1. Paytable (slots) at 768 by 1024, 2x, re-run after main's latest changes (queue 228 ran it once): `SIZES=768x1024@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 768 by 1024, 1x, direct check of the seven 288s at 119 px (the portrait tablet's 1x band, as queue 242 used): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-eighty-first, results (2026-12-03)
+1. Paytable (slots) at 768 by 1024, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 119 px (direct, the portrait tablet's 1x band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eighty-second (2026-12-03)
+1. Lobby at 768 by 1024, 1x, re-run after main's latest changes (queue 216 ran it once): `SIZES=768x1024@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 768 by 1024, 2x, direct check of the seven 288s at 190 px (the portrait tablet's 2x band, as queue 228 used): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

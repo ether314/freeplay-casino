@@ -22536,3 +22536,16 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 3. Vision: the lobby filter chips (`button.filter`) at 320 px. Check: lowest recorded (UI-W351 had 9.47:1 at 390).
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; any shared-tool change gets a marker scan before commit.
 - Next: UI-W355-1.
+
+## UI-W355 results (2026-12-03)
+- 1. Result colours at 390 px: dice 8.06:1 or better ("Rolled 28. You win"), crash 9.28:1 or better ("Cashed out at 1.50×"), roulette 18.76:1 ("20 black. No win this time"). All pass.
+- 2. Lobby text at 320 px: `.tile-title` 280 measured, lowest 13.43:1; `.hero p` lowest 13.57:1; `.claim p` 14.55:1. Pass.
+- 3. `button.filter` at 320 px: 5 measured, lowest 9.47:1 (selected "All games · 280"). Pass.
+- Every measured line in this round is at least 4.5:1. No page change.
+
+## Section UI-W356: next queue (each with its check)
+1. Vision: the result colours at 320 px for hi-lo, craps and sic bo (the phone widths: 390 is done for hi-lo and craps; sic bo has no 390 run yet). Check: lowest per game recorded, at least 4.5:1.
+2. Vision: the lobby's `.jump-chip` and `.featured` text at 320 px (`--visit dice,slots`). Check: lowest recorded.
+3. Vision: `audit contrast` after this session's changes (the keno static rule, UI-W336, has no colour change, so this is a confirmation): `node tools/ui/audit.cjs contrast --ids lobby,keno`. Check: exit 0, recorded here.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W356-1.
