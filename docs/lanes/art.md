@@ -4964,3 +4964,7 @@ Hundred-and-fourteenth Vision 1 (NOT RUN this round): the 192 candidate for the 
 3. The HD tile's `3D`-style labels: confirm the `HD` badge in the HD tile is 11 px at 390 by 844 (the same floor as the base badge), with `fonts.cjs` at 390. Check: one line in the notes.
 4. The Vault tile's `MINI` pill's font size at 320 by 568: the same floor check, so the bubble text is at least 11 px. Check: one line in the notes.
 5. The ui lane's reply on the Vault icon column and the Vault pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-fifteenth items 3 and 4 (2026-12-03, `q107/fonts390.cjs`, 390 by 844):
+- Item 4 (DONE): the Vault tile's `₿2.50` and `MINI` bubbles are 14 px, above the 11 px floor.
+- Item 3 (NOT READ): the `HD` badge was not in the result: the script keeps the first eight matches and the BOOSTED badges filled them. The `3D` and `HOLD & WIN` labels read 11 px. The next run must raise the cap (or search for `HD` alone) and record the `HD` badge's size; it is not a pass yet.
