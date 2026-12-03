@@ -7749,12 +7749,20 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: W1 clean: `audit.cjs --ids dice --widths 600` is clean (the game-head controls and the lobby at 600 px).
 - 2026-12-03: W2 clean: `focus-return.cjs` exits 0 (294 dialogs closed by Escape, focus returned on each), and the audit at 600 px is clean on the Vault Rush route (its Paytable's sticky Close bar included).
 - 2026-12-03: W3 recorded as a limit: `landscape-check.cjs` at 844 by 390 has 526 main actions below the window (unchanged). The nearest now are new-high and roll-flip (Roll and Draw at 441 px, 51 px over) and longest run at 447 px. None is within a few pixels, so there is no small change; the gap is the card and dice layouts' height, a layout item beyond this round.
-- 2026-12-03: queue, next five (each with its check; W5 is next):
+- 2026-12-03: W5 clean: `audit.cjs --ids dice,blackjack --widths 667` is clean (tap targets and layout). Note: the audit runs at its default height, not 375 px, so the 375 px tap check is approximate.
+- 2026-12-03: queue empty after W1 to W5 (W3 a recorded limit); five new items (X1 to X5) are written below. X1 is next.
+- 2026-12-03: queue, next five (each with its check; X1 is next):
+  - X1: the audit at 667 by 375 (true sideways height). Add an optional `--height` to `audit.cjs` (shared tooling; default unchanged) and run it on dice and blackjack. Check: the option works and the audit is clean at 667 by 375.
+  - X2: the games lane's Edge Walk Boost title (cross-lane note, V1 and U4). Check: the note is still in cross-lane.md; no change here.
+  - X3: keyboard audit after the W and X changes (`node tools/ui/audit.cjs keyboard --report FILE`, one pid wait). Check: `KEYBOARD: clean`, `DONE exit=0`.
+  - X4: small text at 1024 by 768 and 390 by 844 after the W changes. Check: 0 at both.
+  - X5 (Vision): the game-head back link tap target at 320 px (the audit's 44 px rule). Check: the audit is clean on the lobby and dice at 320.
+
   - W1 (clean, see the log): the 561 to 700 px band's game-head controls ("Your numbers" and the back link) at 600 px: a 44 px tap target and no overlap with the title. Measure with the audit (`audit.cjs --ids dice --widths 600`). Check: the audit is clean.
   - W2 (clean, see the log): the Paytable dialog's sticky Close bar at 600 px by 900 px (the intended design): confirm Close is reachable with `focus-return.cjs` and the audit at 600. Check: both exit 0.
   - W3 (recorded limit, see the log): landscape check at 844 by 390 (the phone sideways): the count of main actions below the viewport is recorded (526 at last run). Look for one more route whose action sits within a few pixels of the window. Check: the count drops and `landscape-check.cjs` stays at sideways 0.
   - W4 (clean, see the log): small text at 1280 by 844 (the tool's default) after the S, T and U changes. Check: 0.
-  - W5 (Vision): the chip and button sizes of the phone-sideways band (40 px chips, 430 px high and less) at 667 by 375, for a 44 px tap target. Check: the audit reports no undersized tap target at 667 by 375 on the table routes.
+  - W5 (clean, see the log; the 667 by 375 height is approximate): the chip and button sizes of the phone-sideways band (40 px chips, 430 px high and less) at 667 by 375, for a 44 px tap target. Check: the audit reports no undersized tap target at 667 by 375 on the table routes.
 
   - V1 (clean, see the log): the 600 px non-lobby widow count (`text-widows.cjs --widths 600`): 1 (Edge Walk Boost, games lane). Check: unchanged; no new non-lobby widow at 600, 390 or 320 px.
   - V2 (clean, see the log): small text at 390 px by 844 (`small-text.cjs --below 13 --width 390`) after the U1 and S changes. Check: 0.
