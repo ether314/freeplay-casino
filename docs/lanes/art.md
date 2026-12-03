@@ -5508,3 +5508,17 @@ Written when the forty-seventh queue closed. Each item names its check.
 4. Item 3 of the forty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
 
 Forty-eighth item 1 (DONE 2026-12-03, `scratchpad/q108/coinprobe.cjs`, every lobby route scrolled through): coin draws per width (flat coin.svg / sprite coin-N.webp): 320x568@1 5 (3 / 2); 390x844@1 5 (3 / 2); 390x844@2 5 (3 / 2, the 288 copy); 1280x800@1 14 (10 / 4); 1920x1080@1 14 (10 / 4); 1920x1080@2 14 (10 / 4, the 288 copy). None hidden. So the flat file is most of the coin draws; the sprite copies are the sharp set (`SHARP_AT_1X` in js/lobby.js lists coin), and both pass the sprite check. The lobby.js comment that calls coin "flat" is only half right: the coin.svg draws are flat, the coin-N.webp draws are raster. No change.
+
+Forty-eighth item 2 (PARTLY DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 1366x768@2,1366x768@1`): 0 out of band at both densities; parked rows 7 (2x) and 8 (1x), the known base Paytable icons. The band check prints the ratio, not the PSNR of each copy, so the reel PSNR figures at 1366 by 768 are NOT measured yet. Carried into the forty-ninth queue as item 2.
+
+Forty-eighth item 3 (PARTLY DONE 2026-12-03, same run, 1x): 0 out of band; 8 parked rows, the known base Paytable icons (decision 9d9f3744). The PSNR of those parked copies at 1366 by 768 is not measured; carried into the forty-ninth queue as item 3.
+
+Forty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-ninth (2026-12-03)
+Written when the forty-eighth queue closed. Each item names its check.
+
+1. Measure the reel PSNR at 1366 by 768, 2x: list each reel file and its drawn device size (a new probe in the scratchpad, like `reel390.cjs` at 1366 by 768), then compare each against its master with the premultiplied method. Check: a line per file with its PSNR; any under 39 dB gets a fix or a parked line with its reason.
+2. Measure the Paytable PSNR at 1366 by 768, 1x, for the 8 parked base Paytable icons: the copy each takes and its PSNR at the drawn size. Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (cross-lane, games lane) or a parked line naming the reason.
+3. The coin files: decide whether the `coin-N.webp` sprite copies in the sharp set (2 draws at 320 to 390 px, 4 at 1280 and up) need their own check at 1366 by 768, 1x. Check: the count of coin.svg and coin-N.webp draws at 1366 by 768 (one line), and the decision in these notes.
+4. Item 4 of the forty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
