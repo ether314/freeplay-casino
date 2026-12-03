@@ -11347,4 +11347,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: the Progress page's level card at 1280 px: the level number and the XP text share a baseline or sit in a clear column. Check: a reading from a screenshot.
 5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1280` after any change. Check: exit 0.
 
-Next: UI-V61-1 (the lobby's last tile row at 1280 px).
+- 2026-12-03: UI-V61-1 read and decided, no change: at 1280 px the lobby's 280 tiles are three to a row, so the last row holds one tile (93 full rows and a lone tile). Tried: four to a row (`repeat(4, minmax(0, 1fr))`, 239 px tiles, 70 full rows): the titles wrap onto three lines ("Odd / Three / Boost") and the blurbs get cramped (screenshot `v61-tiles4-b.png`). Decision: keep three to a row; a lone last tile costs less than cramped tiles on every desktop screen. The lone tile is a count fact: it changes with the number of games, not with the layout.
+- Next: UI-V61-2 (the Arcade table's Last five at 1280 px).
