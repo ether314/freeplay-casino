@@ -23105,3 +23105,8 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Contrast audit of the buttons: run `node tools/ui/audit.cjs contrast --ids dice,roulette --widths 390` in the background (about 4 minutes) and check no new text finding comes from the edge change. Check: its report file ends in DONE with no new line.
 2. Measure the disabled `.btn` edge on roulette at 390 px and record whether a disabled button still reads as a control. Check: a probe of a disabled `.btn`, edge and fill against the backdrop.
 - Next: UI-W384-1 (contrast audit in the background).
+
+## UI-W384 results (2026-12-03)
+- 1. `audit.cjs contrast --ids dice,roulette` (390 and 1280 px, 4 screens): clean, exit 0. The edge change adds no text finding.
+- 2. Disabled `.btn` edge: not yet measured. The limit in UI-W383 is still an assumption until this probe runs. Stays open as UI-W384-2.
+- Next: UI-W384-2 (disabled `.btn` probe on roulette at 390 px).
