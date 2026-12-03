@@ -12485,3 +12485,24 @@ Next: UI-W31-1.
 - 5. PASS: `headings.cjs`: clean on 281 routes at 390 px, one title heading each.
 - DECIDED, Lottery at 390 by 844 (32 px over, still in Blocked): measured floor. The number grid is 7 columns of 45 px cells (a 358 px panel, 3 px gaps, 338 px tall); 44 px cells cannot shrink it, and 9 columns would put cells under 35 px. Below the grid, the draw strip (balls 52 px, 56 px minimum) and the hint line hold the Draw button 32 px low. The one change that would save height on the draw strip (balls at 44 px, the strip at 44 px) saves about 12 px and still leaves Draw 20 px below the fold, so it is not made: the hint line or the strip is a copy or layout choice for the owner. Recorded, not changed.
 - Section UI-W29 closed. Next: UI-W30-1 (Baccarat's road row: the measured Deal at 390 by 844 is 113 px over, and the road row is the largest block below the bet panel; measure it first and decide before changing `css/baccarat.css`). Check: `fold-check --ids baccarat,baccaratboost --width 390 --height 844` lists no folds, or the recorded limit is written with its measurement.
+
+### UI-W31 readings (2026-12-03)
+
+- 1. COVERED: the UI-W30-1 scan read every entry of `document.styleSheets` (the runtime-added sheets included), and found no font rule for the eyebrow beyond the 12 px base. The 10 px source remains unnamed; recorded.
+- 2. PASS: `audit.cjs --ids lobby --widths 390,1280`: clean (exit 0).
+- 3. PASS: `small-text.cjs --below 11 --width 1280` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 4. PASS: `dialog-widows.cjs --width 1024`: 294 dialogs, 0 one-word last lines (exit 0).
+- 5. PASS: `arcfilter.cjs`: the filter hides and restores the played row at 1280 and 390 px (exit 0).
+- Section UI-W31 closed.
+
+## Section UI-W32: next work (UI-W prefix). Each item names a file the lane owns or a check the lane runs.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `text-widows.cjs` counts lobby one-word lines; add `--ids` coverage for the lobby route ('' in its list) so the lobby is counted alongside games in one run (the lobby is already listed; confirm the count line). Check: `text-widows.cjs --widths 390 --ids lobby` reports the lobby's paragraphs and titles.
+2. Vision: `audit.cjs --ids lobby --widths 320` standing guard after the eyebrow change. Check: clean.
+3. Vision: `sr-names.cjs --width 1024` standing guard. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 1024` standing guard (the eyebrow and badge sizes are not title sizes; confirm the count). Check: exit 0.
+5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
+
+Next: UI-W32-1.
