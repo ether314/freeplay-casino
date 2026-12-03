@@ -6633,3 +6633,14 @@ Written when the one-hundred-twenty-sixth queue closed. Nothing is parked.
 1. Lobby at 1280 by 800, 2x, after a scroll (the 2x desktop, `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`). Check: the RESULT line and the lowest image; any under 41 dB goes on the watch table.
 2. Win sweep at 390 by 844, 2x for the gems and the sins together (`IDS=slots,lust SIZES=390x844@2 MAX_MS=150000`). Check: the RESULT line and each 288 copy's PSNR; a line under 41 dB goes on the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-seventh, results (2026-12-03)
+1. Lobby at 1280 by 800, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 56 vector). Lowest die-2-192 at 218 px, 41.1 dB; no watch line.
+2. Win sweep at 390 by 844, 2x (slots and lust): DONE. RESULT every copy at or above 39 dB, 16 copies. Lowest amethyst-halo-128 at 114 px, 44.3 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-eighth (2026-12-03)
+Written when the one-hundred-twenty-seventh queue closed. Nothing is parked.
+1. Watch-table audit: confirm the watch table and the accepted-limit table in `win-psnr.py` agree (the tile-gem-rush-160 limit is in both; the diamond-144 and star-144 lines are watch lines, not limits). Check: a one-line result per entry, and any entry that is neither a watch nor an accepted limit corrected.
+2. Lobby at 390 by 844, 2x, before the scroll (the top of the page only, no `SCROLL`): the first screen's images. Check: the RESULT line and the count; the count is compared with the scrolled run (32) to say how much of the list is below the fold.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
