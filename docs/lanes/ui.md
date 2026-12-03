@@ -19032,3 +19032,50 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9aa-5 (Vision): the lobby's `lang` attribute is set on the html element. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
 - Next: UI-V9aa-1.
 
+## UI-V9aa results (2026-12-03): all pass, no code
+- V9aa-1: one h1 ("Welcome to the House"). Pass.
+- V9aa-2: "The Gaming Floor" is an H2. Pass.
+- V9aa-3: a tile's accessible name is its text ("POPULAR Gem Rush 5 reels · …"), which includes the title. Pass.
+- V9aa-4: the skip link (Enter) moves focus to a tile inside `#game-tiles`. Pass.
+- V9aa-5: `<html lang="en">`. Pass.
+
+## Section UI-V9ab: next queue (2026-12-03)
+1. UI-V9ab-1 (Vision): the tile's `POPULAR` / `3D` / `HOLD & WIN` badges are read as part of the name without repetition issues (no duplicated words). Check: the tile text has each badge once. Files: none unless it fails.
+2. UI-V9ab-2 (Vision): the lobby's images (tile art) have alt text or are aria-hidden. Check: every `img` in the tiles has an alt attribute (may be empty when decorative). Files: js/lobby.js or js/wheelart.js only if it fails.
+3. UI-V9ab-3 (Vision): the featured link's text is not split into three unrelated fragments for a screen reader ("TODAY'S FEATURE", name, blurb read as one phrase). Check: the link's text content contains the name. Files: none unless it fails.
+4. UI-V9ab-4 (Vision): the "Your numbers" dialog title is read as the dialog name (aria-label). Check: the dialog's aria-label equals its h2. Files: none unless it fails.
+5. UI-V9ab-5 (Vision): the search count and no-match lines are not both announced for one change (only the visible one is polite-announced). Check: UI-V9d-4 covers it; re-check after UI-V9z. Files: none unless it fails.
+- Next: UI-V9ab-1.
+
+## UI-V9ab results (2026-12-03)
+- V9ab-1: the tile's badge appears once ("POPULAR" on Gem Rush). Pass.
+- V9ab-2: no tile image lacks alt or aria-hidden. Pass.
+- V9ab-3: fix. The featured link's three spans ran together in its text ("TODAY'S FEATUREGem Breaker"). Change: a space text node between the spans in js/lobby.js `featured()`. The link is a grid, which ignores whitespace-only text, so the layout does not change. After: "TODAY’S FEATURE Gem Breaker …". Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- V9ab-4: the "Your numbers" dialog's aria-label equals its h2. Pass.
+- V9ab-5: decision from UI-V9d-4 still holds (one message per change); not re-measured this run. Open for the next queue.
+- Next: UI-V9ac (write the queue; the V9ab queue is done after V9ab-5 is re-checked).
+
+## Section UI-V9ac: next queue (2026-12-03)
+1. UI-V9ac-1 (Vision): the search count line updates on each keystroke without losing focus or the caret. Check: type "dice" one character at a time, the field keeps focus and the value is "dice". Files: none unless it fails.
+2. UI-V9ac-2 (Vision): a paste into the search field runs the filter (the input event fires on paste). Check: `fill` (which emits input) shows the count; a paste simulated with a clipboard-equivalent input event filters. Files: none unless it fails.
+3. UI-V9ac-3 (Vision): the search's clear (×) native button works by mouse (click it at 390 → value empty, 280 tiles). Check: click the native cancel button position; value empty after. Files: css/app.css only if it fails.
+4. UI-V9ac-4 (Vision): the filter chips' counts stay the catalogue totals while a query is set (decision UI-W204b). Check: "dice" + All → "All games · 280" still. Files: none unless it fails.
+5. UI-V9ac-5 (Vision): the lobby loads with the search field focusable by the `/` key on a fresh page with no prior click. Check: fresh load, press "/", focus is the field. Files: none unless it fails.
+- Next: UI-V9ac-1.
+
+## UI-V9ac results (2026-12-03): all pass, no code
+- V9ac-1: "/" then typing "dice" one key at a time → focus stays in the field, value "dice", count "68 games match “dice”". Pass.
+- V9ac-2: an input event carrying "pride" (the paste path) → "1 game matches “pride”". Pass.
+- V9ac-3: a click on the native clear button (16 px in from the right edge) → value "", 280 tiles. Pass.
+- V9ac-4: with a query set, the All chip still reads "All games · 280" (UI-W204b decision). Pass.
+- V9ac-5: on a fresh page, "/" with no prior click → focus on the search field. Pass.
+- Next: write UI-V9ad (the UI-V9ac queue is done).
+
+## Section UI-V9ad: next queue (2026-12-03: the lobby cards beyond the search)
+1. UI-V9ad-1 (Vision): the "Your progress" card at 1280 px keeps its two columns with no widow in either column. Check: `text-widows.cjs --widths 1280` one-word last lines 0 (the card's lines are in the count). Files: none unless it fails.
+2. UI-V9ad-2 (Vision): the hero's "Welcome to the House" title is one h1 with no clipping at 1280. Check: scroll ≤ client width for the h1. Files: css/app.css only if it fails.
+3. UI-V9ad-3 (Vision): the "Daily tokens collected" card's right column at 1024 px does not overflow its box. Check: `.claim` scrollWidth ≤ clientWidth at 1024. Files: css/app.css only if it fails.
+4. UI-V9ad-4 (Vision): the header's "Session ₿0.00" pill does not wrap at 390 px. Check: its height ≤ one line + padding (≤ 34 px). Files: css/app.css only if it fails.
+5. UI-V9ad-5 (Vision): the header's balance "₿100.00" chip keeps its gold colour contrast (contrast audit covers the lobby; re-run after the search changes in the background). Check: `node tools/ui/audit.cjs contrast --report FILE` exit 0. Files: css/app.css only if it fails.
+- Next: UI-V9ad-1.
+
