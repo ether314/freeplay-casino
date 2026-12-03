@@ -7413,3 +7413,13 @@ Queue, one-hundred-ninety-first (2026-12-03)
 2. Win sweep at 1440 by 900, 2x, slots and lust (the sins at a 2x laptop, a size not yet run for the sins): `IDS=slots,lust SIZES=1440x900@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, in the background with one wait for exit. Check: RESULT line; any copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 190 items 1 and 2, running now (results follow in the next ship).
+
+Queue, one-hundred-ninety-first, results (2026-12-03)
+1. Lobby at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (7 raster icons, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (on the watch list); die-4-192 at 190 px 41.4; seven-288 at 213 px 53.0; coin-288 at 218 px 50.7.
+2. Sins and slots at 1440 by 900, 2x: first run stalled (no output for ten minutes), killed and rerun with `IDS=lust`. DONE: RESULT every copy at or above 39 dB, but NO COPY MEASURED: the sins drew masters only (sloth, greed, gluttony, envy at 237 and 238 px, 99 dB by construction). The 288 copies did not draw in the run's window; the 1440 by 900 2x size is therefore not covered for the sins' 288s.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-ninety-second (2026-12-03)
+1. Sins at 390 by 844, 1x (the phone's 1x copies, not yet run): `IDS=lust SIZES=390x844@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any sin copy under 39 dB named, and a 288 copy line present (if none draws, say so).
+2. Lobby at 1440 by 900, 2x, no scroll (the laptop's 2x first screen, not yet measured): `SIZES=1440x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
