@@ -7530,3 +7530,13 @@ Queue, two-hundredth (2026-12-03)
 1. The sins' 288s at the common 2x widths, measured directly (the sweep draws them rarely at 2x, so the 2x gap is filled by the direct check, as in queue 194 item 1): `python3 -I tools/playtest/win-psnr.py 190 <sin>-win-288.webp` and the same at 233 px, for envy, greed, wrath, pride, lust, gluttony and sloth. Check: all fourteen lines at or above 39 dB; the lowest named in the watch table.
 2. Lobby at 1536 by 864, 2x (the Windows laptop at 2x, not yet run): `SIZES=1536x864@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundredth, results (2026-12-03)
+1. The sins' 288s measured directly at 190 and 233 px (win-psnr.py, the seven sins): DONE, all fourteen at or above 39 dB. At 190 px: envy 41.8, greed 41.0, wrath 44.2, pride 54.4, lust 44.2, gluttony 42.5, sloth 40.5. At 233 px: envy 41.1, greed 40.4, wrath 43.6, pride 52.8, lust 43.7, gluttony 42.1, sloth 39.6. WATCH: sloth-win-288 at 233 px, 39.6 dB, is the closest sins copy to the bar so far (added to the watch table).
+2. Lobby at 1536 by 864, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-4-192 at 190 px 41.4; diamond-288 at 259 px 43.9.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-first (2026-12-03)
+1. Lobby at 1280 by 720, 1x (the 720p first screen at 1x, not yet run for the lobby): `SIZES=1280x720@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. The sins' 288s measured directly at 260 and 300 px, the widths between the 2x laptop sizes and the 2560 desktop: `python3 -I tools/playtest/win-psnr.py 260 <seven sins' 288s>` and `... 300 ...`. Check: all fourteen lines at or above 39 dB; the lowest named in the watch table (sloth at 233 px, 39.6, is the reference).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
