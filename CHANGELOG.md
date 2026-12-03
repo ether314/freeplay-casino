@@ -1,3 +1,7 @@
+## UI lane: ArrowUp from the first game returns to the search
+
+With the first game focused, the Up arrow moves focus back to the lobby search, with its text kept.
+
 ## UI lane: focus stays on a category chip
 
 Pressing Enter or Space on a category chip keeps the keyboard focus on that chip. It used to drop to the top of the page.

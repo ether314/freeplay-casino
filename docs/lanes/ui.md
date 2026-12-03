@@ -18401,3 +18401,25 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9d-2.
 
+## UI-V9d-2 result (2026-12-03): Clear search is in the Tab order
+- Probe at 390 px: "zzzz" in the field, Tab → "Clear search" at once; Enter → the field is focused and empty. No code.
+
+## UI-V9d-3 result (2026-12-03): contrast clean
+- `node tools/ui/audit.cjs contrast --report` on all routes: "CONTRAST: clean (564 screens at 390, 1280 px)", exit 0. No code.
+
+## UI-V9d-4 result (2026-12-03): one message on zero matches
+- Probe at 390 px: "zzzz" → count line hidden, no-match line shown. The code path (UI-W191b-2) already does this. No code.
+
+## UI-V9d-5 result (2026-12-03): ArrowUp returns to the search
+- Decision: only the first tile's ArrowUp moves to the field; other tiles' ArrowUp does nothing (a column move is not in the lane's list). Rejected: ArrowUp from any tile in the first row (it would need a row measure, and the first tile is the case the item names).
+- Probe: "dice" + ArrowDown + ArrowUp → focus on the field, value "dice"; zero matches → count hidden, no-match shown; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+
+## Section UI-V9e: next queue (2026-12-03, from the Vision list)
+1. UI-V9e-1 (Vision): the Up and Down arrows move between the game rows in a column (a column move, not reading order). Check: from tile 1 in a 390 px grid, Down focuses the tile below it (the same column). Files: js/lobby.js.
+2. UI-V9e-2 (Vision): the "ENTER" hint on a focused tile is visible at 390 px and not cut off. Check: focus a tile, the `.tile-play` span is inside the tile's box (no overflow). Files: css/app.css only if it clips.
+3. UI-V9e-3 (Vision): the featured "TODAY'S FEATURE" link is reachable by Tab before the filter chips. Check: Tab order from the field starts with the featured link's place in the DOM; record the order. Files: none unless it is wrong.
+4. UI-V9e-4 (Vision): the search field keeps its typed query when a game opened by Enter is closed with Back on a phone. Decision already recorded as "clear on return" (UI-V9b-1); check it still matches the probe. Files: none.
+5. UI-V9e-5 (Vision): the tile grid at 320 px keeps one column with the arrow moves (no tile skipped). Check: at 320 px Right from tile 1 goes to tile 2 and the tiles are all reachable. Files: none unless a tile is hidden.
+- Next: UI-V9e-1.
+
