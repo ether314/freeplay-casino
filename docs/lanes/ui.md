@@ -17712,3 +17712,8 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W252-1.
 
+## UI-W252 results
+
+- W252-1 Lottery grid at 320: baseline grid top 365 to Draw bottom 1144 (grid to Draw 780 px), 54 px squares. Fixed (UI-W252-1 in css/app.css): 46 px squares at 340 px and under, centred in the columns. Grid to Draw now 697 px (83 px shorter); Draw bottom 1061; the action row is still one row (tops 1005). Audit `--ids lottery --widths 320,390` exit 0.
+- Next: UI-W252-2 (Progress page at 320: no sideways overflow).
+
