@@ -80,7 +80,7 @@ if (process.env.ENVI) served = once(served, 'scene.environment = heroEnvironment
 // the depth offset (0.3 at YE5; 0.6 from ZG5). The line is found by its shape, so a trial works whatever z0 is committed.
 // RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset
 // (without RUBYZ the committed z0 is kept). The old orbit before YE5 is RUBYX=-0.2,1.0 RUBYY=-0.6,0.5 RUBYZ=0.
-const orbitLine = /ruby\.position\.set\(Math\.cos\(t \* 0\.7 \+ 3\) \* 1\.0, Math\.sin\(t \* 0\.9 \+ 2\) \* 0\.4 - 0\.4, Math\.sin\(t \* 0\.7 \+ 3\) \* 0\.8 \+ ([0-9.]+)\);/;
+const orbitLine = /ruby\.position\.set\(Math\.cos\(t \* 0\.7 \+ 3\) \* (?:1\.0|rubyAmp), Math\.sin\(t \* 0\.9 \+ 2\) \* 0\.4 - 0\.4, Math\.sin\(t \* 0\.7 \+ 3\) \* 0\.8 \+ ([0-9.]+)\);/;
 const orbitFound = served.match(orbitLine);
 if (!orbitFound) throw new Error('hero3d.js: the ruby position line is not as expected');
 if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
