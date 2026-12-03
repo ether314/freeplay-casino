@@ -13331,3 +13331,15 @@ Next: UI-W88-1: the standing re-check set after each games push is `text-widows 
 - UI-W87 item 2 DONE: `tap-size.cjs --width 320 keno roulette vault wheel`: 319 targets, 1 under 44 px: `span.lbl` 11x27 on roulette. DECIDED: the same label as UI-W81-1 above (a text label inside the board, the pointer cursor inherited from its parent), not a control. No change.
 - UI-W87 item 3 DONE: `text-widows --widths 320 --ids keno,roulette,vault,wheel`: 1149 paragraphs and titles, 0 one-word last lines (exit 0).
 Next: UI-W87-4 (Vision item 4): `audit keyboard` on lobby, vault and wheel, check every visible control reachable with an outline.
+
+## Section UI-W88: the standing re-check set after the games pushes (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `tap-size --width 390` on every route: 3774 pointer targets, 0 under 44 px (exit 0). This is the first full phone tap pass with no open items; the 5 gem-swap and crash cases at 320 px (UI-W81) are the 320 px reading, not 390.
+- 2. DONE (UI-W87-2): `audit keyboard`: clean on 281 screens.
+- 3. DONE (UI-W87): `text-widows --widths 320,390`: 2865 measured, 0 one-word lines.
+- 4. Still to run: `fold-check --width 390` on every route (the count is 5 below the fold, UI-W83; re-run after the games pushes to see whether the count changed).
+- Section UI-W88 items 1 to 3 closed.
+
+Next: UI-W88-4: `fold-check --width 390` on every route, compare to the UI-W83 count of 5 (keno, kenoboost, roulette, rouletteboost, wheel), record any change, then ship.
