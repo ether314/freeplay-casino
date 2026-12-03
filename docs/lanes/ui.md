@@ -21111,3 +21111,17 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: a toast (`.toast`) after a bet at 390 px, if one appears, via `text-contrast.cjs`. Check: at least 4.5:1, or the toast's absence recorded.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W309-1.
+
+## UI-W309 results (2026-12-03)
+- W309-1 lobby search placeholder "Search 280 games": rgb(217,207,191) on rgb(34,25,29), 11.13:1. Pass. (The sample shows the field's own background; the placeholder's pixels are a small part of the box.)
+- W309-2 toast: not measured. Toasts appear only after a game action and are not present at rest on any page this sweep covered. Recorded as not measured, not as a pass. To measure, a round must trigger a toast on a page (for example after a bet on dice), then sample it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Section UI-W309 done (item 2 deferred as above).
+- Next: a new section (UI-W310) from the Vision list.
+
+## Section UI-W310: next queue (each with its check)
+
+1. Vision: the toast after one bet on dice (`.toast` or a `[role="status"]` element that appears after a roll), sampled with `text-contrast.cjs` after the roll. Check: at least 4.5:1 or recorded as absent.
+2. Vision: the pickthree "Draw" disabled-state label (a disabled control's text is exempt in the audit only when it is not the only cue; measure it and record). Check: lowest recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W310-1.
