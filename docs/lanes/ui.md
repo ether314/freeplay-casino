@@ -23526,3 +23526,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Item 3, text widows at 320, 390 and 1280 px (`text-widows.cjs`): 4308 paragraphs and titles measured across 281 screens and the lobby, 0 one-word last lines. Exit 0. Pass; the 11.5 px filter pills create no new widow.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: second-set item 4 (focus-return at 844 by 390; add a width option if needed).
+
+## UI-W407 results (2026-12-03)
+- 1. Clear button and message: in different containers. The message text already says "Clear search", and the button is a focusable control with that name. Pass by reading; no change.
+- 2. Roulette H1: "European Roulette". Pass.
+- 3. Lobby heading order: H1, then H2. Pass.
+- 4. Bet line live regions: none (regression guard holds). Pass.
+- 5. Count line position: after the search field. Pass.
+
+## Section UI-W408: five more Vision items, each with its check
+1. Lobby: the lobby's H2 "The Gaming Floor" names the list it introduces (already so). Check: heading text unchanged and followed by the filter group.
+2. Game screens: the back link is the first focusable element on each game (before the Paytable and numbers buttons). Check: first `Tab` on dice lands on `.game-head a.back`.
+3. Lobby: the featured card is not a duplicate of a tile in the accessibility tree. Check: count of links to `#/gem-breaker` (or the featured game) on the lobby.
+4. Game screens: the Paytable dialog's title is an H2 or named by `aria-labelledby`. Check: probe the dialog's first heading on slots.
+5. Lobby: the empty filter state (a category with no games) does not occur; if it does, it names itself. Check: probe each category count is above zero.
+- Next: UI-W408-2 (back link first focus on dice).
