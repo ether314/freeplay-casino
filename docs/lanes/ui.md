@@ -16751,3 +16751,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the "Your progress" card's first line ("Level 1 · Newcomer") above 700 at 390 by 700. Check: recorded figure.
 
 - Next: UI-W216-1.
+
+## UI-W216 results
+
+- W216-1 Hero italic line: two lines at 320 by 640, 360 by 640 and 390 by 700; the line ends 18 px above the card's bottom edge (italic bottom 310, card bottom 328). Pass; no copy change.
+- W216-2 Lobby at 390 by 700 after the spacing change: the Jump button's bottom 623 (on screen) and the progress header's top 658 (on screen). Pass. Audit `lobby` at 390 clean (UI-W215-5).
+- W216-3 Lobby at 360 by 640: the progress header at 691 and the Jump button's bottom at 656, both under the 640 screen at scroll 0. Recorded; not met (the 640-tall screen is the shortest phone case, as in UI-W209-2).
+- W216-4 and W216-5 (Vision: the "Games ↓" label under 360 wide; the "Level 1" line above 700): not started; they stay queued.
+
+- Next: UI-W216-4.
