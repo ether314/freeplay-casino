@@ -4202,8 +4202,17 @@ Queue, fifty-ninth (2026-12-03)
 Written when the fifty-eighth queue closed. Three open items, each with a check, drawn from the same premise: whether the phone stage's art has any facet that reads as a square corner on the other Gem Rush machine.
 
 1. DONE 2026-12-03, no pink on either machine's outer stage corner: at 390 by 844, 3x, a 44 CSS px clip at the stage's top-left (16, 195) holds 0 pink pixels on `#/slotsboost` and 0 on `#/slots` (`q28/q57/stages/`, script `q28/q57/stages.cjs`). Scope: the clip is the outer corner, not the inner drum corner where the crystal facet sat at 320 px, so the inner corner on the flat machines is item 2's check.
-2. The inner drum corner on the flat base (`#/slots`) at 390 by 844, 3x: the inner corner's offset in the stage (about 35 by 135 CSS px from the stage's top-left, where the crystal facet sat on the 3D machine at 320 px) counted for pink in a 40 CSS px clip. Check: the count on `#/slots` and `#/slotsboost` at the same offset, against the 3D machine's zero at 390 (fifty-sixth queue, item 4). Decided either way, with the count in the note.
-3. The 3D drum's bulb ring (`.frame::before`, the bulb-ring image) at 320 by 640, 3x: read the ring's top-edge clip for blur or a soft edge at 3x. Check: a 3x clip of the ring's top edge, read by eye; decided either way with the clip named.
+2. DECIDED 2026-12-03, no change: the inner corner at 390 by 844, 3x (a 40 CSS px clip at the stage's top-left plus (15, 115), `q28/q57/inner/`): `#/slots` holds 85 pink px, `#/slotsboost` 0 and `#/gem3d` 0. The 85 px are the edge of a purple gem beside the gold reel rim (`slots-inner.png`), not a square corner, so nothing is changed.
+3. LIMIT 2026-12-03: the bulb-ring check as written cannot be read. A 60 by 34 CSS px clip at the frame's top edge at 320 by 640, 3x (`q28/q57/ring/ring-top.png`) holds the title plaque's lower edge and the copper band, not the ring: at this width the ring's top sits behind the plaque. Recorded as a limit; the check moves to the ring's left edge in the sixtieth queue.
 4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 2 to 4 are open; item 2 is next.
+Items 2 to 4 are closed; item 4 closes the queue.
+
+Queue, sixtieth (2026-12-03)
+Written when the fifty-ninth queue closed. Two open items, each with a check, on the bulb ring that the fifty-ninth queue could not read at its top edge.
+
+1. The bulb ring's left edge at 320 by 640, 3x: a 34 by 40 CSS px clip at the frame's left edge, at the frame's middle height, where the plaque does not cover the ring. Check: the clip is read by eye for blur or a soft edge at 3x; decided either way, with the clip named.
+2. The same left-edge clip at 390 by 844, 3x. Check: the same read, so the two widths are compared on one method.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 3 are open; item 1 is next.
