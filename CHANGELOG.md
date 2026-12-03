@@ -1,3 +1,7 @@
+## UI lane: Blackjack's Hit, Stand and Double share one row on phones
+
+On phones up to 420 px wide the three action buttons now sit on one row. Before, at 320 and 390 px, Double was alone on a second row.
+
 ## UI lane: the Lucky Wheel no longer scrolls sideways during a spin
 
 At 390 px the spinning wheel reached 34 px past the screen edge for the length of a spin, so the page could be pulled sideways. The wheel's stage now clips the spin layer, and the page stays the width of the screen.
