@@ -4031,10 +4031,19 @@ Written when the fortieth queue closed. Eleven queues have found no art defect, 
 ### Queue, forty-second (2026-12-03)
 Written when the forty-first queue closed. Twelve queues have found no art defect. Every upscale check in the last two queues was a downscale, so the sources are sized for their drawn sizes at the widths tested. The forty-second queue checks the remaining images the lobby and the Boost route draw, in device pixels, the same way.
 
-1. The Boost machine's symbol images at 390 by 844, device pixel ratio 2. Check: each symbol's source width against its drawn device size, with the `measure.cjs` pattern; change only if a symbol is drawn larger than its source.
-2. The base Paytable's icon images at 390 by 844, device pixel ratio 2. Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
-3. The Boost tile at 320 by 640, device pixel ratio 3. Check: the loaded source covers the drawn device size; change only if it does not.
-4. The lobby hero image (the lobby's largest picture) at 390 by 844, device pixel ratio 2. Check: its natural width against its drawn device size; change only if it is drawn larger than its source.
-5. The notes: the forty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q41/m42.cjs`, scratchpad): the Boost machine's 144 px symbol images at 390 by 844, device pixel ratio 2, are drawn 114 device px (a ratio of 0.79); the coin is a vector. Check: each symbol's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m42.cjs`): the base Paytable's 144 px icons at 390 by 844, device pixel ratio 2, are drawn 72 device px (a ratio of 0.50). Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m42.cjs`): the Boost tile at 320 by 640, device pixel ratio 3, loads the 576 px `tile-gem-rush.webp` and is drawn 413 device px from it (a ratio of 0.72). Check: the loaded source covers the drawn device size; change only if it does not.
+4. RECORDED 2026-12-03, a measurement limit, no art change (`q41/m42.cjs`): the lobby has no raster hero `img` element at 390 by 844, device pixel ratio 2 (its only `img` is the coin SVG), so the hero is not measured in this form. Check: its natural width against its drawn device size, once it is found as a background or a canvas; change only if it is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-second queue's notes check; the forty-third queue is written below.
+
+### Queue, forty-third (2026-12-03)
+Written when the forty-second queue closed. Thirteen queues have found no art defect. Every raster image measured so far is drawn smaller than its source at the widths and device pixel ratios tested, so the art's sizing holds. The forty-third queue extends the same device-pixel check to the widths the lane has not yet tested at 2x, and it keeps a fallback: if an item finds a real upscale, the change goes in as one art file edit with its before and after recorded here.
+
+1. The base Paytable's icons at 320 by 640, device pixel ratio 2. Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
+2. The Boost tile at 1280 by 800, device pixel ratio 1. Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+3. The Boost machine's symbol images at 320 by 640, device pixel ratio 2. Check: each symbol's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+4. The base tile at 320 by 640, device pixel ratio 2. Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+5. The notes: the forty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
