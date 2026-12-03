@@ -507,7 +507,7 @@ html .hl-calls { margin-top: 12px; }
 
 .art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }
 
-.machine-gem-rush .hud-cell.win { background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
+.machine-gem-rush .hud-cell.win { background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring-288.webp') 2x, url('../assets/machine/glow-ring.webp') 3x) center / 100% 100% no-repeat; }
 
 @media (max-width: 480px) {
   .felt.is3d .hand-player { left: auto; right: 20px; bottom: auto; top: 14px; text-align: right; }
