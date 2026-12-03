@@ -91,7 +91,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .honest { border-left: 3px solid var(--gold); padding: 8px 12px; background: rgba(247, 201, 72, 0.08); border-radius: 6px; color: var(--gold2); font-size: 14px; }
 .gold-text { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-.btn { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 10px 18px; font-weight: 800; transition: transform 0.12s, filter 0.12s, box-shadow 0.12s; }
+/* UI-W383: a secondary button's only boundary is its edge over a faint fill; at 28% it is about 1.8:1, so the edge is 60% gold (about 4.1:1). Colour only. */
+.btn { border: 1px solid rgba(218, 178, 98, 0.6); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 10px 18px; font-weight: 800; transition: transform 0.12s, filter 0.12s, box-shadow 0.12s; }
 @media (hover: hover) { .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); } }
 .btn-primary { font-family: var(--display); font-weight: 700; letter-spacing: 0.08em; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 8px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
 .btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 #6b4510, 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
