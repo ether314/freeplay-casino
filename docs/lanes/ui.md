@@ -13730,5 +13730,14 @@ The queue has no open measured fault, and the one open figure (the progress card
   4. Reduced-motion lobby: the tile lift is off under `prefers-reduced-motion: reduce`; check by grep of css/app.css and css/motion.css for the media query on `.tile:hover`, and a computed-transform read.
   5. Page title and heading agree on the arcade and progress routes: `name-check` PAGE_ROUTES block, exit 0 (already in the tool; rerun after any heading change).
 Next: UI-W106-1 (the tile PLAY contrast at 390).
+
+## Section UI-W104-PT: the Gem Rush 3D Paytable fits at 320 px (2026-12-03)
+
+- 1. RESOLVED (kind 1, blocked on the games lane's copy): the five-of-a-kind multiplier ("×26352.19", 68 px column) set the table to 274 px in a 252 px box. Decision: the Paytable shows multipliers of 1000 and more as whole numbers (`payText` in `js/games/gem3d.js`). The payouts, the math and the other rows are unchanged; only the displayed figure is rounded.
+- 2. MEASURED after the change, at 320 px: gem3d 12 and 12 px inset (was 12 and 2), gemhd 12/12, vaultboost 12/12, slots 11/12, slotsboost 8/12 (all fit, no sideways scroll). The Paytable return text is unchanged (`return-text --paytable`: 10 checked, 0 mismatches).
+- 3. CHECK: `audit --ids gem3d,gemhd,vaultboost,slots,slotsboost --widths 320,390`: clean (exit 0).
+- Cross-lane: a games-lane file (`js/games/gem3d.js`); the games lane is told in `docs/lanes/cross-lane.md`.
+- Section closed. The parked note above is superseded.
+
 - UI-W106 item 1 DONE: `audit contrast --ids lobby --widths 390`: clean, 1 screen at 390 px (exit 0). The PLAY labels pass. Next: UI-W106-2 (the hero gem spacing).
 - UI-W106 item 2 DONE (vacuous, recorded honestly): a bounding-box probe at 1024, 1280 and 1366 px finds 0 `.hero-gems` elements and 2 hero text blocks, so 0 overlaps. The gems are not rendered on desktop; the check proves nothing about their spacing. If gems are added to the desktop hero later, this check must be rerun. Next: UI-W106-3 (filter focus rings at 390).
