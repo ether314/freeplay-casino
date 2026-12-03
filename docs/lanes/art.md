@@ -9250,4 +9250,14 @@ Queue, three-hundred-and-forty-eighth (2026-12-03)
 2. The lobby hero at 1366 by 768, 1x: `node tools/playtest/art-shot.cjs 1366 768 1 "" <out.png>`, read by eye against REVIEW.md items 207 (the ruby glow) and 268 (the coin and the diamond at the phone fade). Check: one line saying whether they read as on record, with no new item unless something is new.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 8934d5b1. Check: one line here.
 
-Next: queue 348 item 1.
+Queue, three-hundred-and-forty-eighth, results (2026-12-03)
+1. The committed self-test: DONE. `python3 tools/playtest/band-steps.py selftest` prints PASS and exits 0: the positive control (a ramp of 4-level steps on 4 px plateaus) gives 14 steps, and the negative control (a one-pixel speck on a flat row) gives 0. Sensitivity: with the speck rule removed, the negative control gives 2 steps and would print FAIL, so the control can catch the fault it guards against. The step rule is now one function (`count_steps`), used by both `band` and `selftest`. Every earlier `band` check reads the same as before (lobby rows 0, Vault backdrop 0, control file 14 and exit 1, speck file 0, the 390 by 844 glow row 1 step and exit 1).
+2. The lobby hero at 1366 by 768, 1x (`q348-hero-1366.png`, scratchpad): DONE, on record. The coin is crisp; the ruby's red glow sits at its bottom-right, which is REVIEW.md item 207; the diamond at the coin's top-left reads as a pale, flat white shape, which is the desktop case of REVIEW.md item 268. No new item.
+3. ui reply check: DONE. 0 new replies since b7498528: `git diff b7498528..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-ninth (2026-12-03)
+1. The lobby hero's banding at 1366 by 768, 1x (desktop): `node tools/playtest/art-shot.cjs 1366 768 1 "" <out.png>`, dark rows from a margin scan (x 20 to 120, channel range 3 to 9), then `python3 tools/playtest/band-steps.py band <out.png> --row Y:X0:X1` on two of them. Check: the step counts per row; a run that is not a speck becomes an item.
+2. The lobby's "Welcome" card's coin at 390 by 844, 1x (the phone at 1x): `node tools/playtest/art-shot.cjs 390 844 1 "" <out.png>`, read the coin and the diamond beside the copy by eye. Check: one line saying whether they read as on record (REVIEW.md items 207 and 268) or are new.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since b7498528. Check: one line here.
+
+Next: queue 349 item 1.
