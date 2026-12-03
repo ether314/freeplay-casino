@@ -17311,3 +17311,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W236-1.
 
+## UI-W236 results
+
+- W236-1 Lobby hero at 1280 by 800: card 276 px, 0.34 of the viewport height, under 0.45. Pass.
+- W236-2 Tile blurbs at 390: 280 blurbs, 0 clipped (scrollHeight within clientHeight). Pass.
+- W236-3 Lobby contrast audit: clean (2 screens, 390 and 1280). Pass.
+- W236-4 Focused lobby filter (Tab to a chip): outline 2px solid, focus-visible. Pass.
+- W236-5 Tap sizes on the lobby at 390: 120 targets, 0 under 44 px. "Your numbers" lives in the game headers, not the lobby, so the lobby run does not cover it; the earlier game-screen tap runs did, with the recorded inherited-cursor limit. Pass for the lobby; the game-header button is recorded as covered earlier.
+
+## Section UI-W237: next queue (each with its check)
+
+1. Lobby tile art at 320 by 844: each tile's art frame is at least 150 px tall (measured). Check: a measurement of `.tile-frame` heights at 320, all 150 px or more.
+2. Game header "Your numbers" at 390 on one game (dice): the button's height is 44 px or more. Check: `getBoundingClientRect` of the button on `#/dice`, height at or over 44.
+3. Vision: the balance pill (`₿100.00`) has no wrap at 320 (single line). Check: the pill's height at 320 equals one line (under 40 px).
+4. Vision: the coin icon in the topbar animates only when motion is allowed (reduced-motion disables it). Check: the global reduced-motion rule covers `.coin-ico`, or it is added to `css/app.css` in the reduced-motion block.
+5. Vision: the lobby section heading "The Gaming Floor" has one line at 390 (measured). Check: its height is one line (under 40 px).
+
+- Next: UI-W237-1.
+
