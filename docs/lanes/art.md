@@ -4165,4 +4165,17 @@ Written when the fifty-fifth queue closed. Item 2 of the fifty-fifth is the firs
 4. The same corner at 390 by 844, device pixel ratio 3, on the 3D machine: check whether the square corner appears there too. Check: a capture of the corner at 390, read for the pink square; recorded.
 5. The notes: the fifty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are done; items 3 to 5 are open; item 3 is next.
+3. DONE 2026-12-03: the 3D Paytable at 320 by 640, device pixel ratio 3 (`q28/q56/item3/paytable-320.png`). No pink square. Its only images are the nine 28 px symbol SVGs (no stage raster), so the corner cannot appear there. RECORDED: the Close button covers the last line of the rule note in that capture (the note scrolls under it); a containment item for the ui lane, not an art defect.
+4. DONE 2026-12-03: the 3D machine's frame corner at 390 by 844, device pixel ratio 3 (`q28/q56/item4/`, a 40 CSS px clip from the frame's top-left). Zero pink pixels, base and with the drum canvas hidden. RECORDED: the check covers the frame's corner only; the stage art was not counted at 390.
+5. DONE 2026-12-03: the fifty-sixth queue is closed; the fifty-seventh is written below it.
+
+Queue, fifty-seventh (2026-12-03)
+Written when the fifty-sixth queue closed. Round sixty-nine is closed (T69-G to T69-K decided), and the pink corner is traced to the ui lane's stage raster. The fifty-seventh queue takes the open items that are in the art lane's files, and records the two that belong to other lanes.
+
+1. The drum symbol texture at 320 and 390 px, device pixel ratio 3: `symbolTexture` in `js/three-kit.js` (art-owned) sets the drum's symbol textures. Premise: whether a texture is smaller than its drawn size in device pixels. Check: read each drum symbol's texture width and the drawn width in device pixels at both widths; a texture below its drawn width is a defect and is raised here, not changed in the same pass.
+2. The base Gem Rush's idle glint (Vision NN, round fifty-nine): the premise is whether the idle reels already move anywhere. Premise check first: a computed animation on one idle `.machine-gem-rush .strip img` at base, read in the browser. The rule belongs to the feel lane's `css/motion.css`, so if the premise holds, log it in `cross-lane.md` and do not change the file. Check: the computed animation list on one symbol, and whether the idle reels show any motion.
+3. The 3D Paytable's Close button against the rule note at 320 by 640 (item 3 above): read the note's last line's box against the Close box with the scroller at its top. Check: the boxes overlap or not; if they do, a containment line for the ui lane in `cross-lane.md`, with the capture named.
+4. The ui lane's stage raster (`assets/machine/stage-gem-portrait*.webp`): at the start of this queue, read `cross-lane.md` for a ui-lane reply to the pink-corner line. Check: a reply or a changed raster, or no reply; the result is written here either way.
+5. The notes: the fifty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
