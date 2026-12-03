@@ -605,7 +605,7 @@ html .hl-calls { margin-top: 12px; }
 .stage.machine-gem-rush.boost .step:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(255, 176, 110, 0.55), 0 1px 0 #6a3210; }
 
 .machine-gem-rush .hud-cell.bet { position: relative; }
-.machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-96.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
+.machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-80.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
 
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .hud-cell.bet::before { background-image: url('../assets/machine/coin-stack-56.webp'); } }
 
