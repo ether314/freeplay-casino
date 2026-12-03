@@ -13290,3 +13290,7 @@ Next: UI-W85-1: write five new Vision items for work that does not depend on the
 - Section UI-W85 items 1 to 3 closed.
 
 Next: UI-W86-1: `audit --ids arcade,progress --widths 320` (the table layout at 320 px), record, then ship.
+- UI-W86-1 DONE: `audit --ids arcade,progress --widths 320`: exit 0 (the arcade table and the progress layout at 320 px are clean).
+- Section UI-W86 closed. The UI lane's standing checks are clean at every width and on every route the tools cover.
+
+Next: UI-W87-1: write five new Vision items. The honest next candidates are the owner's and the other lanes' decisions (the roulette and keno board order, the phone-height question, the dice Roll fold), so the lane's own next work is measurement of copy that changes with other lanes' pushes: a re-run of `text-widows --widths 320,390` on every route after the games lane's next merge, and a re-run of the full keyboard pass. Start the first.
