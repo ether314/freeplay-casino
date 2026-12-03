@@ -22463,3 +22463,14 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W357: queue (each with its check)
 1. Sample the blackjack lose line on screen: play one hand that busts (deal, then Hit until over 21, or stand on a low total against a dealer 21) and run `text-contrast.cjs`-style sampling on `.bj-message`. Check: the measured lose line is at least 4.5:1, or it is recorded with the reason it cannot be reached.
 - Next: UI-W357-1.
+
+## UI-W356-1 result (2026-12-03), re-added after a merge dropped it
+- The blackjack outcome line is `.bj-message` (js/games/blackjack.js line 74, set at line 123).
+- At rest at 390 px ("Place your bet"): 1 measured, 19.11:1 on rgb(13,7,11). Pass.
+- Lose state (`.bj-message.lose`, #ffc2c8, css/app.css line 451): computed, not sampled: 13.12:1 against the same dark background. Pass by computation. A sampled check needs a played hand, not yet written.
+- Win state (`.bj-message.win`) is gradient-filled text (background-clip: text), exempt under the audit rule.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W357: queue (each with its check)
+1. Sample the blackjack lose line on screen: play one busting hand (Hit until over 21), then measure `.bj-message` with a sampling script. Check: at least 4.5:1, or the reason it cannot be reached is recorded.
+- Next: UI-W357-1.
