@@ -19243,3 +19243,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ak-5 (Vision): the lobby's `.featured` card keeps its top border (the gold rule) at 1280 px. Check: computed `border-top-style` is solid at 1280. Files: none unless it fails.
 - Next: UI-V9ak-1.
 
+
+## UI-W279 results
+
+- W279-1 Contrast audit at 1280 px, 282 screens: clean. Pass; no code change.
+- Next: the queue is empty. Vision items for the next section, each with its check: (1) the keyboard audit (`audit --ids <all> keyboard`, the Tab walk through every screen at 1280), (2) the press sweep at 1280 px, (3) a phone-landscape check (`landscape-check.cjs`) on the chance games.
