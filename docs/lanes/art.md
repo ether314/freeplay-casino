@@ -9121,4 +9121,14 @@ Queue, three-hundred-and-thirty-seventh (2026-12-03)
 2. The arcade pictures at the narrowest phone: `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png> "a.tile[href=\"#/gemstack\"]"`, and the same for `gembreaker` and `gemswap`, read by eye. Check: one line per tile at 320 by 568.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0726ed64. Check: one line here.
 
-Next: queue 337 item 1.
+Queue, three-hundred-and-thirty-seventh, results (2026-12-03)
+1. The Gem Swap tile's two dim cells: DONE, intended, no change. The tile is built in `js/lobby.js` (`artGemSwap`, line 136), which gives the cells at index 3 and 7 the class `dim` (`i % 4 === 3`); `css/gemswap.css` line 22 sets that class to opacity 0.35. Index 3 is the lemon (middle-left) and index 7 the cherry (bottom-middle), the two cells that read dim on screen. A deliberate faded cell, kept. The look is from code, not from the picture, so no art source is involved.
+2. The arcade tiles at 320 by 568, 2x (`q337-tile-<id>-320-2x.png`, crops `q337-tile-<id>-crop.png`, scratchpad): DONE. Gem Stack, sharp, the three blocks and the peaks are clean. Gem Breaker, sharp, the bricks, paddle and ball are clean. Gem Swap, sharp, the gems read with their highlights and the dim cells read as item 1 says.
+3. ui reply check: DONE. 0 new replies: `git diff 0726ed64..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-eighth (2026-12-03)
+1. The Gem Swap tile against its game board: the tile's cells come from the symbol files in `assets/symbols/` (the names in `js/lobby.js` line 136). Screenshot the game at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 gemswap <out.png>`) and compare the symbols on the board with the tile's. Check: one line saying whether the same symbols appear in both; a mismatch becomes an item that names the file.
+2. The Gem Stack game screen at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 gemstack <out.png>`), read by eye: the blocks, the base and the background. Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a52250b2. Check: one line here.
+
+Next: queue 338 item 1.
