@@ -17363,3 +17363,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 ## UI-W204b result (2026-12-03): Clear search target confirmed
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `tap-size --width 390 --ids lobby`: exit 0, no target under 44 px. The no-match "Clear search" button measures 138 by 46 px. Clean; no change (it already had its target from UI-W151).
+
+## UI-W238 results
+
+- W238-1 Lobby filter chips at 320: "All games" and "Slots" are one line; "Table games · 115" and "Player-favored · 127" wrap to two lines (53 px chips). At 320 the chip is about 141 px wide, and the longer label needs about 158 px at 12 px type, so one line would need a shorter label. Decision: keep two balanced lines (text-wrap: balance), each chip at least 44 px. Recorded; no change.
+- W238-2 Titles at 390 and 1280: `title-sizes` shows at most two sizes per width (390: 26 and 22.4 px; 1280: 26 and 30.4 px). The routes with no visible `.game-head h1` are the slot-frame screens by design. Pass.
+- W238-3 Keno tap targets at 320: 89 targets, 0 under 44 px. Pass.
+- W238-4 Progress level number at 320: 41.6 px. Pass.
+- W238-5 Toast: `js/ui.js` renders a text-only toast that auto-dismisses; there is no dismiss control to size. Not applicable; the item is dropped.
+
+## Section UI-W239: next queue (each with its check)
+
+1. Lobby filter chips at 320: keep the two-line chips, but check that no chip's text runs past its box (measured text extent within the chip's width). Check: a range measurement over `.filters .filter` at 320; zero overflow.
+2. Progress page at 390: the level box and the progress bar do not overlap (measured). Check: bottoms and tops of `.pg-level-box` and the bar; overlap 0 px.
+3. Vision: the Keno board at 1280 by 800 keeps its cells square (width equals height within 1 px). Check: a measurement of `.kn-cell` at 1280.
+4. Vision: the Roulette history strip (`.rl-history`) does not overflow the screen at 320 (scrollWidth equals clientWidth). Check: a measurement at 320.
+5. Vision: the lobby hero badge images have an `alt` or `aria-hidden`. Check: each `img` in the hero has `alt` or `aria-hidden="true"` (grep / DOM check).
+
+- Next: UI-W239-1.
+
