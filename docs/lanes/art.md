@@ -1843,11 +1843,16 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - MO3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1280 by 800 and 2x (`mo3-tile-webgl-1.png`, scratchpad): the coins are bright gold with clear ₿ faces, and the crown is sharp. The ₿2.50 bubble covers part of the crown's top point in this frame; it is a placed tile overlay, so no change is made.
 - MP3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 320 by 568 and 2x (`mp3-mp3-tile-webgl-0.png`, scratchpad): the diamond shows clear facets, and the crown and the seven are sharp. No change.
 - MS3 (DECIDED 2026-12-03, no change): the flat hero's coin at 320 by 568 and 2x with WebGL off (`ms3-flat-coin.png`, a crop of `hero-nogl-320x568-2x.png`, scratchpad). The coin is dim and sits behind the body copy, a warm gold disc with its ₿ faintly visible; the flat hero dims all its art by design, so no change.
-- MT3 (Vision, queue): the ₿2.50 bubble over the crown's top point on the Vault Rush tile (MO3), at 1280 by 800 and 2x. Check: whether the bubble hides a point for more than a fifth of the tile's frames; if so, record it, and decide with no change because the bubble is a placed overlay.
+- MT3 (DECIDED 2026-12-03, no change): the ₿2.50 bubble over the crown's top point on the Vault Rush tile at 1280 by 800 and 2x, eight frames (`mt3-sheet.png`, scratchpad). The bubble overlaps the tip of one point in every frame, but the crown's shape reads whole. It is a placed overlay, so no change.
 - MU3 (Vision, queue): the Vault Rush tile at 390 by 844 and 1x, by eye for the coins at 1x. Check: the coins read as gold at 1x; no change unless the faces are lost.
 - MV3 (Vision, queue): the Gem Rush 3D tile's crown at 390 by 844 and 2x, by eye for its gems. Check: the gems read as coloured; no change unless they are lost.
 - MW3 (Vision, queue): the hero's cluster placement at 1366 by 768 and 1x, measured for the diamond's top edge against the card's top border. Check: the diamond clears the border in eight frames; record the frame numbers.
-Started now: MT3, measured first (the ₿2.50 bubble over the crown's top point on the Vault Rush tile at 1280 by 800 and 2x, `mo3-tile-webgl-1.png`, counted over the tile's frames).
+- MU3 (Vision, queue): the Vault Rush tile at 390 by 844 and 1x, by eye for the coins at 1x. Check: the coins read as gold at 1x; no change unless the faces are lost.
+- MV3 (Vision, queue): the Gem Rush 3D tile's crown at 390 by 844 and 2x, by eye for its gems. Check: the gems read as coloured; no change unless they are lost.
+- MW3 (Vision, queue): the hero's cluster placement at 1366 by 768 and 1x, measured for the diamond's top edge against the card's top border. Check: the diamond clears the border in eight frames; record the frame numbers.
+- MX3 (Vision, queue): the Hold and Win coin tile at 1024 by 1366 and 2x, by eye, against the 1280 read (MO3). Check: the coins read gold and sharp at the tablet width; no change unless soft.
+- MY3 (Vision, queue): the hero's copy at 320 by 568 and 2x with WebGL off, by eye for the line breaks (the flat hero's copy is the copy the phone reads most). Check: no one-word last line; no change if there is none.
+Started now: MU3, measured first (the Vault Rush tile at 390 by 844 and 1x, `lf3-tile-webgl-1.png` read in LF3 at 1x as the baseline).
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
 
