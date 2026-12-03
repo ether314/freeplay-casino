@@ -127,6 +127,16 @@ Each has its check; take the first one with no block.
 
 Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
 
+### Vision (round forty-six, 2026-12-03; round forty-five is closed: items 1, 3, 4, 5 pass; item 2 is partial, its script carries into this round)
+
+1. (QUEUED, carries round forty-five item 2) `tools/assets/ref-families.cjs`: enumerate each runtime family's names from its source and check the files exist; exit 1 on a miss. Check: exit 0 on the tree; exit 1 with one file moved aside (a negative test, restored after).
+2. (QUEUED) Gem Rush Boost big win at 320 by 568, 1x: `bigwin-shot.cjs <dir> 320 568 1 slotsboost`. Check: the banner is in the DOM at capture; the title and ribbon read clean by eye.
+3. (QUEUED) Gem Rush Boost big win at 1280 by 800, 2x: `bigwin-shot.cjs <dir> 1280 800 2 slotsboost`. Check: the banner is in the DOM; the wide ribbon and halo read clean; the amount's position against the ribbon's rule is recorded as the ui handoff if it repeats.
+4. (QUEUED) Lobby keyboard reach: `node tools/ui/audit.cjs keyboard --ids lobby` (the lobby route id as `list` prints it). Check: clean, exit 0; any unreachable tile named.
+5. (QUEUED) The blackjack card body's aspect (round forty-five item 1's decision): read the two options by eye at 390 by 844, 2x, with `background-size: 100% 100%` (current) and `contain` in a scratch stylesheet, not a repo change. Check: the chosen option recorded with the reason, and whether the change is worth a cross-lane edit to `css/scene.css`.
+
+Round forty-six: queue open (items 1 to 5). Next: item 2 (item 1's script is the larger build).
+
 ### Vision (round forty-five, 2026-12-03; round forty-four is closed: items 1, 2, 5 pass; items 3 and 4 carry over)
 
 1. (DONE 2026-12-03, PASS, decided with a recorded aspect note) Blackjack card art at 390 by 844, 2x, with the table filter selected (`coin/bj-art.cjs`, scratchpad). The `::before` is the white card body, and it is visible: with only the card face made transparent it shows (`coin/bjd/bj-tile-pseudo-390-2x.png`). Its drawn box is about 138 by 164 CSS px (276 by 328 device px); the 2x copy `blackjack-card-256.webp` (256 by 339) is 1.08 times upscaled, under the 1.5 bar. Aspect: the file's own body is 173 by 248 px (0.698), and `100% 100%` stretches the copy into a 0.84 box, about 11% wider than the art. Decision: keep it. The fix (`background-size: contain`, which would shrink the card about 10%) is a visible shape change, so it waits for a read of the two options by eye; the stretch is recorded here. Earlier this round I wrote the art as not visible: that was my own test hiding the pseudo-element, and it is corrected. Check: the drawn size recorded; a copy over 1.5 times named (none).
