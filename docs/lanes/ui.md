@@ -22694,3 +22694,11 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the lobby's `.hero-card` text and button at 1280 px in hover (`--route lobby --sel ".hero p" --hover --width 1280`). Check: lowest recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W362-1.
+
+## UI-W365-1 result (2026-12-03)
+- Lobby tile titles in hover at 390 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154)), highest 14.25:1. Pass. Decision: no change; 7.01:1 clears AA with room, so the purple tile title is not darkened.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W366: queue (each with its check)
+1. Vision: the lobby tile captions (`.tile-blurb`) in hover at 320 px (`--width 320 --hover --sel ".tile-blurb"`). Check: lowest at least 4.5:1.
+- Next: UI-W366-1.
