@@ -19718,3 +19718,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bg-4 (Vision): the lobby's "Add" top-up button is reachable and at least 44 px at 390 (a tap target). Check: measure `.claim` Add button, if rendered after COLLECT. Files: css/app.css only if it fails.
 5. UI-V9bg-5 (Vision): `node tools/ui/tap-size.cjs` (if it exists) or `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bg-1.
+## UI-W288 results
+
+- W288-1 Roulette history chips at 320 px: 30 by 30 px each (display only, not tap targets, so the 44 px rule does not apply; above the 24 px legibility floor I set for this check). Pass; no code change.
+
+## Section UI-W288: next queue (each with its check)
+
+1. Vision: the Wheel result line after a spin at 320 px does not overlap the Spin button. Check: the overlap measurement used for UI-W287-1 on `#/wheel` after one spin.
+2. Vision: the Sic Bo result line after a roll at 320 px does not overlap a bet control. Check: the same overlap measurement on `#/sicbo` after one roll.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W288-1.

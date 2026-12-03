@@ -6844,3 +6844,13 @@ Queue, one-hundred-forty-fifth (2026-12-03)
 1. Lobby at 390 by 844, 3x, after a 400 px scroll: `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each raster copy at or above 39 dB, and any at 0.9 times or less of its copy's size named.
 2. Win sweep at 390 by 844, 3x (slots): `SIZES=390x844@3 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-fifth, results (2026-12-03)
+1. Lobby at 390 by 844, 3x, after a 400 px scroll: DONE, but no copy measured. At 3x the lobby draws the master files (crown and seven at 320 px, diamond at 378 px, the Gem Rush tile at 462 px), so each reads 99 dB by construction and the RESULT is not evidence about copies. The 3x phone has no copy rung for these; a copy check needs the masters' drawn size against their source size, which is the lobby item the ui lane owns (`js/lobby.js`). Recorded, not changed.
+2. Win sweep at 390 by 844, 3x (slots): DONE. 6 copies, all halo-192 at 171 to 174 px, RESULT every copy at or above 39 dB; lowest crown-halo-192 at 174 px, 44.9 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-sixth (2026-12-03)
+1. Paytable at 390 by 844, 3x (the phone's Paytable at 3x): `SIZES=390x844@3 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB, and the px group against the 96 copies at 56 px (or the 64 copies, whichever is drawn).
+2. Win sweep at 1366 by 768, 1x (slots, a common laptop size not yet in the sweep set): `SIZES=1366x768@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
