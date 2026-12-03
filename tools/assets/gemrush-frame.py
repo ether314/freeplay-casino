@@ -1,6 +1,9 @@
 # Gem Rush cabinet frame (art lane, 2026-11-23): a gold 3D ring with a rounded profile and a ring of bulbs, rendered with Cycles
 # as a transparent square. The CSS uses it as a 9-slice border-image, so the frame stretches to any width and keeps its corners.
 #
+# NOT the shipped frame (art lane, 2026-12-03, queue 332 item 2): assets/machine/gemrush-frame.webp (1024 px) is a separate picture,
+# and neither this render nor the 624 px master PNG reproduces it. The shipped webp is kept; do not regenerate it from here.
+#
 # Run from the repo root:   blender -b --python tools/assets/gemrush-frame.py -- assets/machine/gemrush-frame.png
 # Blender 4.0 (apt: blender). Deterministic: no random numbers, so a re-run gives the same picture.
 import math
