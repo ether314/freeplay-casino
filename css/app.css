@@ -270,6 +270,7 @@ html { scroll-padding-top: 140px; }
 .game.keno p.hint, .game.mines p.hint { text-wrap: balance; } /* two-line hints that pretty leaves a lone word on (section 104) */
 /* the notes under a game's title and the arcade rules: no lone word on the last line (section 104) */
 p.muted, .mg-rules, .honest { text-wrap: balance; }
+.pg-page p, .pg-page .muted.small { text-wrap: balance; } /* UI-W36: the Progress lines and the Arcade blurbs left one word alone at 390 px; balance splits them (copy unchanged, features files untouched) */
 /* Q4 (UI lane): a long dialog paragraph (the Vault Rush Hold & Win rules) left one word alone on its last line at 320 px under balance; pretty keeps two words there */
 .modal p.muted { text-wrap: pretty; }
 .mg-overlay p { text-wrap: balance; } /* the start card's text of the arcade games */
@@ -1016,3 +1017,9 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (min-width: 1024px) and (max-height: 780px) { body .lt-panel { width: min(340px, 100%); } }
 /* UI-V48-2: at phone width the two Arcade buttons stack on the left edge and touched (0 px between them at 320 and 390 px). An 8 px gap below the first one matches the desktop gap. */
 @media (max-width: 768px) { .pg-page .arcade-clear { margin-bottom: 8px; } }
+/* UI-W32 band (phones 560 px wide and 760 px tall or less, e.g. 360 by 740): the bet chips and the main action button take less height,
+   on every game screen. The chips keep their 48 px tap size; only the button padding and the chip gap change. */
+@media (max-width: 560px) and (max-height: 760px) {
+  .game .chips { gap: 6px; }
+  .game .bet-line > .btn-primary { padding-top: 10px; padding-bottom: 10px; }
+}

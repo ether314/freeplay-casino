@@ -135,7 +135,7 @@ function weeklySection() {
       },
     });
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
-      h('strong', { text: c.text }),
+      h('strong', { text: c.text.replace(/ (\S+)$/, '\u00a0$1') }),
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
@@ -340,7 +340,7 @@ export function mount(root, ctx) {
         'li',
         { class: 'pg-ach' + (when ? ' on' : '') },
         h('strong', { text: a.name }),
-        h('span', { class: 'muted small', text: a.text }),
+        h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
         h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
       );
     });
