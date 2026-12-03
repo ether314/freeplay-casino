@@ -3975,10 +3975,19 @@ Written when the thirty-fourth queue closed. Each item names its check; the prem
 ### Queue, thirty-sixth (2026-12-03)
 Written when the thirty-fifth queue closed. Each item names its check; the premise is checked before any change. Five queues in a row found no art defect at rest. Items 1 and 4 read the base machine and the 3D tile at widths the earlier queues did not use.
 
-1. The base Gem Rush machine (purple window) at 390 by 844, 2x, before any spin. Check: a 2x capture of the base machine window, read by eye for symbol edges.
-2. The Gem Rush Boost Paytable at 1280 by 800, 2x, top. Check: a 2x capture of the dialog, read by eye for the icon column and the gold rules.
-3. The base Gem Rush lobby tile at 1280 by 800, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the frame's corner gems.
-4. The Gem Rush 3D lobby tile art at 320 by 640, 2x, at rest. Check: a 2x capture of `.art-3d`, read by eye for the drum and gem edges.
-5. The notes: the thirty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q36/q36-base-machine-390.png`, scratchpad): the base machine (purple window) at 390 by 844, 2x, before any spin. The 7s, gold bars and gems sit cleanly in their columns, and the window's edge gems are clear. Check: a 2x capture of the base machine window, read by eye for symbol edges.
+2. DECIDED 2026-12-03, no change (`q36/q36-boost-paytable-1280.png`, scratchpad): the Gem Rush Boost paytable at 1280 by 800, 2x, top. The icon column, the gold rules and the Star note clear the Close button. Check: a 2x capture of the dialog, read by eye for the icon column and the gold rules.
+3. DECIDED 2026-12-03, no change (`q36/q36-base-tile-rest-1280.png`, scratchpad): the base tile at 1280 by 800, 2x, at rest. The POPULAR badge sits inside the top-left corner, and the frame's gold edge and the ruby are clean. Check: a 2x capture of the tile without hover, read by eye for the frame's corner gems.
+4. DECIDED 2026-12-03, no change (`q36/q36-3d-tile-rest-320.png`, scratchpad): the 3D lobby tile art at 320 by 640, 2x, at rest. The crown, diamond and 7 are sharp, and the "3D" badge sits inside the tile. Check: a 2x capture of `.art-3d`, read by eye for the drum and gem edges.
+5. DONE 2026-12-03 (this line): the thirty-sixth queue's notes check; the thirty-seventh queue is written below.
+
+### Queue, thirty-seventh (2026-12-03)
+Written when the thirty-sixth queue closed. Six queues in a row have found no art defect at rest, so this queue is also the last one that only reads. If the thirty-seventh finds no defect either, the next queue proposes a change to the art itself (a tile or icon the notes can name), with its before and after, and records the change in the notes before making it.
+
+1. The Gem Rush Boost lobby tile at 1280 by 800, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge and frame.
+2. The Gem Rush 3D Paytable at 1280 by 800, 2x, top. Check: a 2x capture of the dialog, read by eye for the icon column and the table rules.
+3. The base Gem Rush machine at 1280 by 800, 2x, before any spin. Check: a 2x capture of the full viewport, read by eye for the machine's frame and symbols.
+4. The Gem Rush 3D machine at 390 by 844, 2x, before any spin. Check: a 2x capture of the full viewport, read by eye for the drum's symbol edges.
+5. The notes: the thirty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
