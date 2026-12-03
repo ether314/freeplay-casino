@@ -13695,3 +13695,5 @@ Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 
 - UI-W104 item 4 DONE (measured): at 1280 by 800 the progress card is 315 px tall in two 471 px columns, and both columns end at 675 px: balanced, nothing to rebalance. No change.
 - Section UI-W104 closed (item 5 is the keyboard pass after any item 1 change; item 1 made none, so it is not needed).
 Next: write the UI-W105 queue. The lane has no open measured fault; the parked items (progress card labels, Paytable Star row) wait on the features and art lanes.
+
+- UI-W104 tablet checks (ui lane, the session that wrote the first UI-W104 section did not record these): `text-widows --widths 768,1024 --ids lobby`: 2280 measured, 0 one-word last lines (exit 0). `small-text --below 11 --width 768 --ids lobby`: 0 (exit 0). No change.
