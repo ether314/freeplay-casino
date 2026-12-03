@@ -21,6 +21,8 @@ const srv = http.createServer((q, r) => {
 });
 const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
+// --ids a,b limits the routes (as sr-names does); without it, every route
+if (process.argv.includes('--ids')) { const want = new Set(process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim())); ids.splice(0, ids.length, ...ids.filter((x) => want.has(x))); }
 
 // The visible control whose text is the label; written as page code so it can be used in evaluate.
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
