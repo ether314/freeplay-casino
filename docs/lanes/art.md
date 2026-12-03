@@ -5554,3 +5554,19 @@ Written when the fiftieth queue closed. Each item names its check.
 2. The hero gems at 1366 by 768, 1x, WebGL off (the 1x flat hero at a laptop width): the copy each takes and its PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
 3. A sprite-ratio sweep of the whole lobby at 1366 by 768, 2x (`--routes lobby --cases 1366x768@2`): any new out-of-band row is named and fixed or parked with a reason. Check: exit 0, and a line in these notes naming each parked row.
 4. Item 4 of the fiftieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-first item 1 (DONE 2026-12-03, `reelv2.cjs` at 390 by 844, 2x and 1x, then `ptpsnr.py`): at 2x (114 px) the reels take the 128 or 144 copies: bars 46.1 dB, emerald 42.8, ruby 44.3, crown 42.3, diamond-144 43.3, amethyst 42.9, topaz 43.3, seven-gem-144 42.0, star-144 41.5. At 1x (57 px) the 64 copies: bars 44.7, ruby 43.2, diamond 40.3, amethyst 42.5, topaz 43.2, seven-gem 45.4, star 45.0. All pass; the tightest is diamond-64 at 40.3 dB (1.3 dB over the bar). The bell is not in the 1x list (the probe's first 40 entries). No change; the diamond-64 margin is recorded as a watch item.
+
+Fifty-first item 2 (DONE 2026-12-03, `hero-off1.cjs` at 1366 by 768, 1x, WebGL off): diamond-144 at 101 px 45.8 dB; crown-128 at 83 px 48.6 dB (the parked row); coin-128 at 87 px 48.9 dB; seven-96 at 72 px 49.0 dB. All pass. No change.
+
+Fifty-first item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes lobby --cases 1366x768@2`): exit 0; 12 sprites, 0 out of band, 0 parked (the widest ratio is 1.35, the narrowest 1.14).
+
+Fifty-first item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-second (2026-12-03)
+Written when the fifty-first queue closed. Each item names its check.
+
+1. The diamond at 390 by 844, 1x (57 px, the 40.3 dB watch item): measure the diamond-96 copy at 57 px for comparison (it is the next copy up from 64 for a larger 1x file, so the 96 would only be a candidate if it reads higher). Check: the two PSNR figures and a decision line in these notes; no change unless the 96 copy reads at least 3 dB higher.
+2. The reels at 320 by 568, 2x (the narrowest 2x phone): the copy each reel symbol takes and its PSNR at the drawn size, with the same method (`reelv2.cjs` at 320 by 568, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+3. The hero gems at 390 by 844, 1x, WebGL off (the 1x hero on a phone): the copy each takes and its PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+4. Item 4 of the fifty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
