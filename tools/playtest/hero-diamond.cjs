@@ -1,7 +1,8 @@
 // The lobby hero's diamond and coin, measured as they are seen (art lane, rounds 254 items XC5 and XA5; the measurement behind
 // WK5). The hero is rendered at a fixed pose (t = 2.5 s: js/hero3d.js is served with its frame time frozen). The composite
-// (the hero element's screenshot, over the card) is taken three times: all three models, the diamond left out, and the coin
-// left out. Each stone's footprint is the difference between two composites. This prints, for the diamond, how many pixels
+// (the hero element's screenshot, over the card) is taken twice over the run: all three models, the diamond left out, and the coin
+// left out. Each stone's footprint is the difference between two composites, and counts only the pixels that are steady across
+// both shots of each composite (ZE5: the card's top edge flickers between identical shots). This prints, for the diamond, how many pixels
 // it covers, the luminance mean and spread over them (the standard deviation), and the colour at its centre; and for the
 // coin, its pixel count and luminance mean. Nothing is saved.
 //
@@ -23,6 +24,9 @@
 //                               diamond left out of the frame that counts it).
 //   WIDTHS=390x844x2,1280x800x1  the viewports to measure (width x height x device pixel ratio)
 //   SAVE=/path/to/dir            with MODEL=ruby, also save the three composites there as PNG (for a look at the footprint)
+//   REPEAT=3                     measure the same pose this many times on the same page (default 1). With more than one, each run is
+//                                printed and the line says whether the figures repeat: the diamond's sd within 3 percent of its mean,
+//                                and the coin's luma within 1 level. Otherwise the reading is "not reliable". ZD5.
 // Exits 0 when the diamond's and the coin's footprints are found at every width, 1 when they are not.
 const http = require('http');
 const fs = require('fs');
@@ -70,24 +74,27 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
-function measure({ full, nod, noc, nor }) {
+function measure({ fulls, nods, nocs, nors }) {
   return new Promise((resolve, reject) => {
     const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
-    Promise.all([load(full), load(nod), load(noc), load(nor)]).then(([a, b, c, d]) => {
+    Promise.all([...fulls, ...nods, ...nocs, ...nors].map(load)).then(([a, a2, b, b2, c, c2, d, d2]) => {
       const w = a.naturalWidth, h = a.naturalHeight;
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       const g = cv.getContext('2d', { willReadFrequently: true });
       const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
-      const A = read(a), B = read(b), C = read(c), N = read(d);
+      const A = read(a), A2 = read(a2), B = read(b), B2 = read(b2), C = read(c), C2 = read(c2), N = read(d), N2 = read(d2);
       const lum = (D, k) => 0.2126 * D[k] + 0.7152 * D[k + 1] + 0.0722 * D[k + 2];
       const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
-      // the diamond: the footprint between the full frame and the frame without it
+      // the diamond: the footprint between the full frame and the frame without it. The card, the coin and the ruby can flicker by a
+      // few dozen pixels between identical shots (a scratch check, 2026-12-03: the top four rows of the hero, 62 to 113 px), so a pixel
+      // counts only when it is steady across the two full shots and across the two without the diamond, and differs in each pair (ZE5).
       const idx = [];
-      for (let i = 0; i < w * h; i++) if (differs(A, B, i * 4)) idx.push(i);
+      for (let i = 0; i < w * h; i++) { const k = i * 4; if (differs(A, B, k) && differs(A, B2, k) && !differs(A, A2, k) && !differs(B, B2, k)) idx.push(i); }
       const n = idx.length;
-      // the coin: the footprint between the full frame and the frame without it
+      // the coin: the footprint between the full frame and the frame without it, counting only pixels steady across both shots of each
+      // composite (ZE5: a run at glow 0.3 moved the coin's footprint from 6810 to 7086 px)
       let coinN = 0, coinL = 0;
-      for (let i = 0; i < w * h; i++) if (differs(A, C, i * 4) && !differs(A, N, i * 4)) { coinN++; coinL += lum(A, i * 4); }
+      for (let i = 0; i < w * h; i++) { const k = i * 4; if (differs(A, C, k) && !differs(A, N, k) && !differs(A, A2, k) && !differs(C, C2, k) && !differs(N, N2, k)) { coinN++; coinL += lum(A, k); } }
       const coinLuma = coinN ? +(coinL / coinN).toFixed(1) : 0;
       if (!n) return resolve({ n: 0, coinN, coinLuma });
       let sum = 0; for (const i of idx) sum += lum(A, i * 4);
@@ -251,16 +258,33 @@ server.listen(0, '127.0.0.1', async () => {
       await ctx.close();
       continue;
     }
-    const full = await shot('');
-    const nod = await shot('diamond');
-    const noc = await shot('coin');
-    const nor = await shot('ruby');
-    await page.evaluate(() => { window.__hide = ''; });
-    const r = await page.evaluate(measure, { full, nod, noc, nor });
+    // REPEAT=n measures the same pose n times on this page, so the figures can be checked for repeatability (ZD5)
+    const REPEAT = Math.max(1, Number(process.env.REPEAT) || 1);
+    const runs = [];
+    for (let rep = 0; rep < REPEAT; rep++) {
+      // each composite is taken twice, once in each half of the run, so that a pixel which moves between shots is left out (ZE5)
+      const f1 = await shot(''), d1 = await shot('diamond'), c1 = await shot('coin'), r1 = await shot('ruby');
+      const f2 = await shot(''), d2 = await shot('diamond'), c2 = await shot('coin'), r2 = await shot('ruby');
+      await page.evaluate(() => { window.__hide = ''; });
+      runs.push(await page.evaluate(measure, { fulls: [f1, f2], nods: [d1, d2], nocs: [c1, c2], nors: [r1, r2] }));
+    }
     const opacity = await page.evaluate(() => getComputedStyle(document.querySelector('.hero-3d')).opacity);
     const label = `${w}x${h} ${dpr}x`;
-    if (!r.n) { missing++; console.log(`${label}: the diamond's footprint was not found; coin px ${r.coinN}, coin luma ${r.coinLuma}`); }
-    else console.log(`${label}: coin px ${r.coinN}, coin luma ${r.coinLuma}; diamond px ${r.n}, luma mean ${r.mean}, luma sd ${r.sd}, centre RGB ${r.centre.join(', ')}, centre spread ${r.spread} (${r.spread <= 8 ? 'neutral' : 'not neutral'}), hero opacity ${opacity}`);
+    const fmt = (r) => (!r.n ? `the diamond's footprint was not found; coin px ${r.coinN}, coin luma ${r.coinLuma}`
+      : `coin px ${r.coinN}, coin luma ${r.coinLuma}; diamond px ${r.n}, luma mean ${r.mean}, luma sd ${r.sd}, centre RGB ${r.centre.join(', ')}, centre spread ${r.spread} (${r.spread <= 8 ? 'neutral' : 'not neutral'})`);
+    if (runs.some((r) => !r.n)) missing++;
+    if (REPEAT === 1) console.log(`${label}: ${fmt(runs[0])}, hero opacity ${opacity}`);
+    else {
+      runs.forEach((r, i) => console.log(`${label}: run ${i + 1} of ${REPEAT}: ${fmt(r)}`));
+      if (runs.every((r) => r.n)) {
+        const sds = runs.map((r) => r.sd), luma = runs.map((r) => r.coinLuma);
+        const sdMean = sds.reduce((a, b) => a + b, 0) / sds.length;
+        const sdPct = (100 * (Math.max(...sds) - Math.min(...sds))) / sdMean;
+        const lumaSpan = Math.max(...luma) - Math.min(...luma);
+        const reliable = sdPct <= 3 && lumaSpan <= 1;
+        console.log(`  repeat: diamond sd ${Math.min(...sds)} to ${Math.max(...sds)} (spread ${sdPct.toFixed(1)} percent of the mean, bar 3), coin luma ${Math.min(...luma)} to ${Math.max(...luma)} (spread ${lumaSpan.toFixed(1)} levels, bar 1): ${reliable ? 'reliable' : 'not reliable'}; hero opacity ${opacity}`);
+      } else console.log(`  repeat: a run found no diamond footprint, so the reading is not reliable; hero opacity ${opacity}`);
+    }
     if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
     await ctx.close();
   }
