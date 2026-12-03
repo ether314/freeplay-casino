@@ -18371,3 +18371,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9c-3.
 
+## UI-V9c-3 result (2026-12-03): Escape in the search
+- Decision: Escape with text clears it and keeps the focus in the field (the no-match line and the tiles reset); Escape in an empty field blurs the field. Rejected: Escape always blurring (the owner would lose the typed text to a stray key).
+- Probe at 390 px: "dice" + Escape → value "", 280 tiles, still focused in the field; Escape again → focus on the body; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9c-4.
+
