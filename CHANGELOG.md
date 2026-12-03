@@ -1,3 +1,11 @@
+## Art lane: the Gem Rush reel's gold 7 shows at 320 px wide phones
+
+On a 320 px phone the reels asked for a 96 px copy of the gold 7 that was not in the game, so the seven showed as a broken picture with the words "Lucky 7". The copy is added, and a new check (`tools/playtest/broken-images.cjs`) lists any picture that fails to load on the Gem Rush routes at 320 and 390 px.
+
+## Art lane: the Gem Rush phone stage has soft gem-coloured light pools on its floor
+
+The phone's Gem Rush stage now shows a soft pool of light under each crystal cluster on the floor's top edge, in that cluster's own glass colour (rose under the left, green-teal under the right), as the crystals' light would fall. The wall and the horizon are unchanged.
+
 # Changelog
 
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
@@ -76,6 +84,14 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: "Play today's pick" has room above and below it on the Arcade page
+
+The button sat against the line above and the line below it. It now has about 9 px of space on a phone and about 24 px on a desktop, and its phone tap target is unchanged.
+
+## UI lane: the Progress page's daily bonus card is no taller than its content
+
+On a desktop, the Daily bonus card was stretched to the height of the Daily chest card beside it, leaving an empty band. It now ends where its content does.
+
 ## UI lane: achievement and weekly copy shows ₿, not $
 
 Four achievement and weekly-challenge lines named amounts in dollars. They now use the ₿ the rest of the casino uses. On the Arcade page, the sort headers are at least 44 px wide on phones.
