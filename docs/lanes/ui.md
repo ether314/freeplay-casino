@@ -12851,3 +12851,12 @@ Next: UI-W50-1: write five new Vision items (the tablet width 561 to 768 px is n
 - Next: Vision 4 (landscape phones, `landscape-check.cjs` on the band routes).
 - UI-W35 Vision 4, MEASURED and recorded (2026-12-03): `landscape-check.cjs` (with `--ids dice,baccarat,lottery,mines,threecard,cherryscatter`: 6 routes at 844 by 390 and 667 by 375, 12 screens): sideways scroll 0, dialogs' Close out of reach 0, main action below the viewport 12 (the height limit the README records; the phone-landscape height is 375 to 390 px, so a main action sits below it on every game screen). No change: the height limit is recorded, not fixed (README: "The button count is a height limit"). Correction (same day): the tool has `--ids` (line 30); the 'does not exist' note above was my error, from a `grep` call with the flag, not from the tool.
 - UI-W35 Vision list: 1, 2, 3, 4 and 5 done. The queue is empty of unblocked items again: the next session starts from the decisions in this file.
+
+## UI-W36 Vision list (2026-12-03): five items with checks, for the next session
+
+1. Keno at 390 by 844 (Play 1469 px): measure the board's cell size against the 44 px floor and record whether the board's 14-row layout can drop to 13 rows at 7 columns with the cells unchanged. Check: `fold-check --ids keno,kenoboost --width 390 --height 844` prints the same figure as this note, or a smaller one with the cause written.
+2. Wheel at 390 by 844 (Spin 1008 px): measure the wheel's diameter and the bet panel below it. Check: the wheel's diameter, the panel's top and the Spin bottom recorded, and whether the wheel may shrink while its segments stay readable (screenshot at 2x).
+3. Vault screens at 1280 by 720 (SPIN 976 and 982 px): measure the vault stage's height. Check: the stage height and the cell count written, with the decision (scroll or a shorter stage) recorded in this file.
+4. Three Card Boost's header (title on its own row under the Lobby link, 390 px): measure the title width against the header's free width and record whether a two-line balanced title beside the link fits (no new font size: `title-sizes.cjs` counts sizes). Check: `title-sizes.cjs --widths 390` still shows two sizes at most, and the header height is written.
+5. A cross-check of the notes: count the open Blocked entries against the decisions in this file, and move each decided entry out of Blocked. Check: no entry under "Blocked" is also recorded as DECIDED in the same file (grep both).
+- Next: item 5 (a notes-only tidy is allowed as a step when the others need measuring), then item 1.
