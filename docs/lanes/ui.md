@@ -21347,3 +21347,7 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 1. Vision: find the main action button class on roulette, pickthree, keno, penalty, slots, vaultrush, gem3d and lottery (probe each page for the enabled button whose text matches the action), then measure it. Check: a ratio per game recorded here, at least 4.5:1.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W316-1.
+
+## Section UI-V9do: the lobby at 320 px, screenshot (2026-12-03)
+- V9do-1: the lobby at 320x700 is clean: the topbar, "Your numbers", the hero (the coin sits faded at the corner, as designed), the claim card, the jump button and the start of the progress card. No overlap, no clipping. Pass, no change.
+- Phone review now covers 320 (lobby) and 390 (lobby and every game family). The 320 review of the games is not done yet: the roulette wheel at 320x700 is the recorded limit (UI-V9dn).
