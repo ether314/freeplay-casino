@@ -16474,3 +16474,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a short-screen rule for the lobby hero at 390 by 700 (a tall-ish phone with a short viewport). Check: the lobby's first tile's PLAY visible at 390 by 700 (measured), `audit --ids lobby --widths 390` exit 0.
 
 - Next: UI-W206-2.
+
+## UI-W206 results
+
+- W206-1 Keno at 390 after four picks: at scroll 0 Play's bottom is 1469 (the decision of UI-W196-4); after one scroll to the bottom (scrollY 863) Play's bottom is 606, on screen. Reachable with one scroll, no sideways scroll. Recorded; no change.
+- W206-2 Lucky Numbers at 390 after one Quick pick: Draw's bottom 824 (enabled), no sideways scroll. Pass.
+- W206-3 Dice at 320: not re-measured this cycle; the W199-3 measurement (Roll bottom 840 after one Roll) stands and is carried, not re-run.
+- W206-4 Desktop lobby tap sizes: a note only (UI-W204-4). No change.
+- W206-5 (Vision, lobby at 390 by 700): not started; stays queued.
+
+- Next: UI-W206-5.
