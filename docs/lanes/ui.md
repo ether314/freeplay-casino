@@ -11833,3 +11833,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `fold-check.cjs --width 1280 --height 800` count after the other session's merges (a standing guard, read only). Check: the count is recorded and no new route is listed.
 
 Next: UI-W3-1.
+- 2026-12-03: UI-V81-2 tried and REVERTED (Dice, 390 by 844): a three-column readout with 48 px chips made the Roll worse (1046 to 1053 px), the stat labels wrap taller in the narrower column. File restored; Dice stays at 1046 px as a known limit (the bet line in one row would be the owner's layout choice).
