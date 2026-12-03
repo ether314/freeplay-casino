@@ -10835,3 +10835,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-V38-1.
 - 2026-12-02: UI-V38-1 PASS: full default layout audit clean (280 game screens and the lobby), exit 0, DONE.
+- 2026-12-03: UI-V38-2 PASS: contrast audit clean (564 screens at 390 and 1280 px), exit 0.
+- 2026-12-03: UI-V38-3 PASS: keyboard audit clean on lobby and progress, exit 0.
+- 2026-12-03: UI-V38-4 PASS: whole-lobby smoke (GAMES=all, strict) exit 0, 281 routes "errors": "none".
+- 2026-12-03: UI-V38-5 notes-only ship. Section UI-V38 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V39 from the audit results and the Vision list.
