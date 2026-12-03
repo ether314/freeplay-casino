@@ -5698,3 +5698,17 @@ Written when the fifty-ninth queue closed. Each item names its check.
 2. The sin reels' SVG symbols: confirm they draw `.svg` at every width (no raster copies) and record the count per route. Check: one line per sin with the file names; any raster draw is named.
 3. The Gem Rush Paytable's `?pt` URLs at 1366 by 768, 2x (the 96 copies at 48 CSS px): the PSNR at 96 device px for each copy (`ptpsnr.py` at 96, the 96 files). Check: a line per icon; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the fifty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixtieth item 2 (DONE 2026-12-03, `scratchpad/q108/sinimgs.cjs` at 390 by 844, 1x): every sin route draws 21 images at load, all SVG (the sin symbols, seals and halos, plus `symbols/coin.svg` from the shared coin). No raster reel copy on any sin route at load; the raster glows appear only on a win (sixtieth item 1). No change.
+
+Sixtieth item 3 (DONE 2026-12-03, measured in the fifty-fifth round at 96 device px, the same copies): the Gem Rush Paytable's 96 copies at 96 px read crown 59.8 dB, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9. All pass. No change.
+
+Sixtieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-first (2026-12-03)
+Written when the sixtieth queue closed. Each item names its check.
+
+1. The sins' win glows (sixtieth item 1, not yet run): write the probe that spins one sin machine until a win shows its `-win-288.webp` glows, and record the number of spins. Check: the spin count, and the glow file names drawn; the PSNR comes in item 2.
+2. The win glows' PSNR at their drawn size (after item 1): one line per sin per width (390 by 844, 2x and 1920 by 1080, 1x). Check: any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+3. The Gem Rush Paytable's `?pt` 64 copies at 390 by 844, 1x: already passing at 36 px (fifty-seventh item 2). Re-confirm the drawn size after the crown change (the crown's `?pt` copy at 36 px). Check: one line naming the crown's copy and PSNR.
+4. Item 4 of the sixtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
