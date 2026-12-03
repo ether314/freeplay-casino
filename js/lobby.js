@@ -299,7 +299,7 @@ export function mount(root, ctx) {
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
     countLine.hidden = !query;
-    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game' : 'games'} match “${query}”` : '';
+    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${query}”` : '';
   }
 
   function renderFilters() {
