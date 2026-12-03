@@ -316,6 +316,10 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    A 128 px copy fits them (about 1.0 times). Base and Boost. */
 @media (max-width: 900px) and (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-128.webp'); } }
 @media (max-width: 900px) and (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-128.webp'); } }
+/* round fifty-two item 3 (art lane, 2026-12-03): tablets 601 to 900 px wide at 2x draw the sheens at 116 device px (768 by 1024 2x), where the
+   256 px phone copies were 2.21 times. The 128 px copies fit them (1.10 times). Base and Boost. */
+@media (min-width: 601px) and (max-width: 900px) and (min-resolution: 1.5dppx) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-128.webp'); } }
+@media (min-width: 601px) and (max-width: 900px) and (min-resolution: 1.5dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-128.webp'); } }
 
 .stage.machine-gem-rush.boost .btn-spin.is-stop { background: radial-gradient(ellipse at 50% 18%, #ff9aa6 0%, #ff4d62 42%, #c42b3d 72%, #8c1226 100%); }
 

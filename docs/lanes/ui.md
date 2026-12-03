@@ -12895,3 +12895,18 @@ Started: UI-W51-1.
 
 Next: UI-W52-1: write five new Vision items for the game screens (not the page routes) at 561 px and 1024 px, each with its check, and start the first.
 - UI-W36 item 1, DONE (2026-12-03): Keno at 390 by 844 uses seven columns, so 80 numbers make 12 rows (the last row holds 3). Eight columns would make 10 rows, but at 390 px that leaves cells of about 36 px, under the 44 px floor. So the board cannot be made shorter at 44 px cells; the 1469 px Play position is the playing-surface case already decided. No change.
+
+## Section UI-W52: game screens at the tablet edge, 561 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `small-text --below 11 --width 561` on all routes: 0 under 11 px (exit 0).
+- 2. DONE: `picture-gap --width 561 --min 10`: exit 0 (no picture closer than 10 px to its text).
+- Remaining: 3 (`tap-size --width 561 lobby arcade progress`) and 4 (`dialog-widows --width 561`), 5 (`return-text --paytable` already clean at 390; no new width needed).
+
+Next: UI-W52-3: `node tools/ui/tap-size.cjs --width 561 lobby arcade progress`, record, then ship.
+- UI-W52-3 DONE: `tap-size --width 561 lobby arcade progress`: 231 targets, 0 under 44 px (exit 0).
+- UI-W52-4 DONE: `dialog-widows --width 561`: exit 0.
+- Section UI-W52 closed.
+
+Next: UI-W53-1: write five new Vision items (the lobby's tile grid at 1366 px and the Paytable layout at 561 px, the progress page's weekly list at 1024 px, the arcade table at 1024 px, the topbar at 561 px), each with its check, and start the first.
