@@ -13308,7 +13308,34 @@ Next: UI-W87-1: write five new Vision items from the lane goal (the phone-width 
 - Section UI-W87 item 1 closed.
 
 Next: UI-W87-2: the full keyboard pass on every route after the latest merges: `audit keyboard` (about two minutes; foreground), record, then ship.
+
+## Section UI-W87: the playing-surface screens at 320 px (2026-12-03)
+
+- 1. DONE: `audit --ids keno,roulette,vault,wheel --widths 320`: clean (exit 0; 4 game screens and the lobby). No sideways scroll, undersized taps or clipped dialogs on the four boards at 320 px. Their height above the fold is recorded under UI-W83 (the decided scroll-by-design family).
+
+Vision (each with its check):
+  1. `fold-check --width 375 --height 667` on every route: record the count and list; a route whose main action is below the fold gets a recorded decision (UI-W84-1 may already cover this; check the notes first).
+  2. `tap-size --width 320 keno,roulette,vault,wheel`: check 0 under 44 px, or a recorded decision per control.
+  3. `text-widows --widths 320 --ids keno,roulette,vault,wheel`: check 0 one-word last lines in the board copy.
+  4. `keyboard --ids lobby,vault,wheel` (the audit keyboard subcommand, with the route list): check every visible control reachable by Tab with an outline.
+  5. `focus-return --width 320`: check every dialog returns focus to its opener at 320 px.
+- Section UI-W87 item 1 closed.
+
+Next: UI-W87-2 (Vision item 2): `tap-size.cjs --width 320 keno roulette vault wheel`, check 0 under 44 px.
+
 - UI-W87-2 DONE: `audit keyboard` after the latest merges: clean on 281 screens (exit 0).
 - Section UI-W87 closed.
 
 Next: UI-W88-1: the standing re-check set after each games push is `text-widows --widths 320,390`, `audit keyboard`, `fold-check --width 390`, and `tap-size --width 390` (all routes). Run it as UI-W88 and record the counts against UI-W81, UI-W83 and UI-W87. Start with `tap-size --width 390` on every route.
+
+## Section UI-W88: the standing re-check set after the games pushes (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `tap-size --width 390` on every route: 3774 pointer targets, 0 under 44 px (exit 0). This is the first full phone tap pass with no open items; the 5 gem-swap and crash cases at 320 px (UI-W81) are the 320 px reading, not 390.
+- 2. DONE (UI-W87-2): `audit keyboard`: clean on 281 screens.
+- 3. DONE (UI-W87): `text-widows --widths 320,390`: 2865 measured, 0 one-word lines.
+- 4. Still to run: `fold-check --width 390` on every route (the count is 5 below the fold, UI-W83; re-run after the games pushes to see whether the count changed).
+- Section UI-W88 items 1 to 3 closed.
+
+Next: UI-W88-4: `fold-check --width 390` on every route, compare to the UI-W83 count of 5 (keno, kenoboost, roulette, rouletteboost, wheel), record any change, then ship.
