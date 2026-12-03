@@ -127,15 +127,25 @@ Each has its check; take the first one with no block.
 
 Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
 
+### Vision (round fifty-one, 2026-12-03; round fifty is closed: items 1 to 5 pass)
+
+1. (QUEUED) The Gem Rush MEGA WIN amount's fix, offered as a measured proposal: a css-only change that moves the amount's line up or the ribbon's lower rule down (a test in `bigwin-rule.cjs` says how far), tried in a scratch stylesheet (not the repo), then measured with `bigwin-rule.cjs` at 320, 390 and 1280. Check: exit 0 in the scratch style at all three widths; the proposed rule written into the ui lane's cross-lane note; no repo change.
+2. (QUEUED) The Gem Rush reel symbols at 1x phones, the games lane's `sizes` note (round thirty-five item 7): re-measure with `WIDTH=390 DPR=1 picture-sizes.cjs slots` and record the drawn sizes. Check: the list recorded; the games lane's note is either still true or closed in cross-lane.md.
+3. (QUEUED) The pick-game art's contrast: `node tools/assets/check-contrast.cjs --width=390 pickthree` (and `dice` for comparison). Check: exit 0, or each failing line named with its measured ratio.
+4. (QUEUED) A fingerprint re-check after round fifty-one: `fingerprint.cjs --check --why` on the Gem Rush routes. Check: all four match, or each moved route's commits listed with `--why`.
+5. (QUEUED) A self-review of the art lane's notes: count the open PARTIAL or QUEUED items in `docs/lanes/art.md` and close any whose check has already passed in an earlier round, recording the round that passed it. Check: the count before and after recorded; no item closed without its evidence named.
+
+Round fifty-one: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round fifty, 2026-12-03; round forty-nine is closed: items 1 to 5 pass)
 
 1. (DONE 2026-12-03, PASS, changed) The Boost SPIN sheen: the same file and drawn sizes as the base sheen (512 by 160; 253 device px at 390 by 844 2x, 81 at 1280 by 800 2x, so 2.0 and 6.3 times). Changed as round forty-nine item 2: `spin-sheen-boost-256.webp` on the Boost button by the stage rule, `spin-sheen-boost-96.webp` and `-48.webp` for desktop, 1x desktop, in `css/scene.css` (the rules after the Boost rule). After the change, `picture-sizes.cjs slotsboost` flags nothing at 390 or 1280 px 2x, and the four Gem Rush fingerprints match. Logged in CHANGELOG.md. Original item: the drawn sizes and a copy if it flags. Check: the drawn sizes recorded; the copies and rules named and cross-lane.
 2. (DONE 2026-12-03, PASS, the test can fail) `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320`: exit 1; slotsboost 320 px: rule rows 47 to 54 inside digits 32 to 81, 8 rows. The Boost route crosses at all three widths now measured (320, 390, 1280). Original item: the Boost figures at 320 px. Check: the figures recorded.
 3. (DONE 2026-12-03, PASS, the test can fail) `tools/assets/fingerprint.cjs --check --why`: lists, after a moved route, the commits since the fingerprints file last changed that touch the shared shell (css, js, index.html, assets). Negative test: an `html { filter: invert(1) }` in `css/app.css` (reverted after) made `slots` move (50.28% against a 0.93% limit) and `--why` listed nine commits, the last of them the Boost sheen. A reading aid only: it cannot say which commit moved which route. Two notes from the test: a page-wide hue rotation moved `slots` by only 0.7%, under its 0.93% limit, so the tool passed it, as designed; and an outline on the reels did not move the first screen (the start overlay covers it). Original item: the attribution listing. Check: a moved route names the commit that touched the shared file on the test tree.
-4. (QUEUED) Pick-game tile art at 390 by 844, 2x: read the pick-game tiles (`coin/` capture of the arcade route) by eye. Check: a read; no softened tile art.
-5. (QUEUED) Round forty-nine's sheen change, read in motion: capture 3 frames of the SPIN sweep at 390 by 844, 2x (waiting into the 55 to 100 percent of the keyframe) and read them. Check: the sweep is soft and not blocky at 2x.
+4. (DONE 2026-12-03, PASS, read) Pick Three of Ten at 390 by 844, 2x (`coin/bjd/pick3-390-2x.png`, scratchpad): the question-mark tiles, the velvet frame, the number grid, the match pills and the chips all read sharp; nothing softened. Original item: a pick-game screen at 390 by 844, 2x, read by eye. Check: a read; no softened tile art.
+5. (DONE 2026-12-03, PASS, read in motion) The SPIN sheen at 390 by 844, 2x, paused at 3.1, 3.9 and 4.6 s of its 5 s cycle (`coin/bjd/sweep-strip.png`, scratchpad; the Web Animations API sets the time): the 3.9 s frame shows the sweep as two pale diagonal bands with soft edges, not blocky at 2x; the two other frames show the button clean. Original item: three frames in the sweep. Check: the sweep is soft and not blocky at 2x.
 
-Round fifty: items 1 to 3 DONE (PASS). Queue open: items 4 and 5. Next: item 4.
+Round fifty is closed: items 1 to 5 PASS. Round fifty-one is queued below.
 
 ### Vision (round forty-nine, 2026-12-03; round forty-eight is closed: items 1 to 5 pass)
 
