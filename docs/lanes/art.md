@@ -3841,9 +3841,9 @@ Written when the nineteenth queue closed. Each item names its check; the premise
 Written when the twentieth queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change (`ac1/ac1-before-turbo.png` and `ac1-after-turbo.png`, scratchpad; `ac1.cjs`): the Gem Rush Boost reel window at 390 px, 2x, before and after Turbo. The reel box is identical both times (x 52.7, y 302.4, 284.6 by 170.8 CSS px), so Turbo moves nothing inside the window; the TOTAL BET shift is the separate ui-lane item already recorded. Item 2 is next.
-2. The 3D Gem Rush's Auto spins dialog at 390 px, 2x: the chips and the note above the Start bar. Check: a 2x capture, read by eye; the note's lines are above the bar, with only its closing paragraph under it (the shared design).
+2. DECIDED 2026-12-03, no change (`ac2/ac2-gem3d-auto-390.png`, scratchpad): the 3D Gem Rush's Auto spins dialog at 390 px, 2x. The chips and the cost note sit above the Start bar, and only the closing paragraph runs under it, the same as the Boost dialog (`aa1`). The 320 px cut-off stays a narrow-width finding for the ui lane. Item 3 is next.
 3. The Gem Rush lobby's Boost tile at 320 px, 2x, at rest: the BOOSTED badge and the copper frame. Check: a 2x capture of the card, read by eye; the badge sits inside the tile.
 4. The base Gem Rush's MEGA WIN at 390 px, 2x, the title and crest only (the amount's crossing is already handed to the ui lane). Check: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 2 slots`, read by eye; the title and crest read clear.
 5. The notes: the twenty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Item 1 is decided; items 2 to 5 are open, item 2 is next.
+Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
