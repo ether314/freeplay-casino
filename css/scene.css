@@ -279,12 +279,13 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 
 .stage.machine-gem-rush.boost .plaque { border-image: url('../assets/machine/gemrush-plaque-boost.webp') 57 / 18px stretch; }
 
-.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: image-set(url('../assets/machine/logo-gem-rush-112.webp') 1x, url('../assets/machine/logo-gem-rush-224.webp') 2x, url('../assets/machine/logo-gem-rush-336.webp') 3x) center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
+.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: image-set(url('../assets/machine/logo-gem-rush-288.webp') 1x, url('../assets/machine/logo-gem-rush-512.webp') 2x) center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
 
-@media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .machine-gem-rush .logo { background-image: url('../assets/machine/logo-gem-rush-896.webp'); } }
+/* queue 325 (art lane, 2026-12-03): the copies follow the drawn box, which is 146 CSS px on a phone (146, 291 and 437 device px at 1x, 2x and 3x) and 160 to 246 on a desktop. The old 112, 224 and 336 copies drew 1.3 to 2.2 times too big and read 28.7 to 29.9 dB at 146 px. 896 is for 2.5x and wider screens of 600 px and up (a sideways phone, a tablet or a desktop) */
+@media (min-resolution: 2.5dppx) and (min-width: 600px) { .machine-gem-rush .logo { background-image: url('../assets/machine/logo-gem-rush-896.webp'); } }
 /* queue 320 (art lane, 2026-12-03): the Boost plaque says GEM RUSH BOOST; its copies are lossless (tools/assets/logo-boost-copies.py: the lossy base copies read 34 to 37 dB) */
-.stage.machine-gem-rush.boost .logo { background-image: image-set(url('../assets/machine/logo-gem-rush-boost-112.webp') 1x, url('../assets/machine/logo-gem-rush-boost-224.webp') 2x, url('../assets/machine/logo-gem-rush-boost-336.webp') 3x); }
-@media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .stage.machine-gem-rush.boost .logo { background-image: url('../assets/machine/logo-gem-rush-boost-896.webp'); } }
+.stage.machine-gem-rush.boost .logo { background-image: image-set(url('../assets/machine/logo-gem-rush-boost-288.webp') 1x, url('../assets/machine/logo-gem-rush-boost-512.webp') 2x); }
+@media (min-resolution: 2.5dppx) and (min-width: 600px) { .stage.machine-gem-rush.boost .logo { background-image: url('../assets/machine/logo-gem-rush-boost-896.webp'); } }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: image-set(url('../assets/machine/reel-velvet-320.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
