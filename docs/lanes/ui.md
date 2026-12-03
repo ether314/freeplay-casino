@@ -19292,3 +19292,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W280-1 Keyboard audit at 1280 px, 281 screens (Tab through each, every visible control reached, every focused control outlined): clean. Pass; no code change.
 - Next: UI-W281-1, the landscape check on the chance games (`node tools/ui/landscape-check.cjs`, background, one wait on its pid). Check: no sideways scroll, no main action button below the viewport, and no dialog whose Close cannot be reached; each finding recorded and fixed or accepted with its reason.
+
+## UI-V9am results (2026-12-03): all pass, no code
+- V9am-1: search field is 46 px tall at 390. Pass.
+- V9am-2: with "zzzqqq", `.search-count` is display:none (0 px) and `.no-match` shows "No games match “zzzqqq”. Clear search". Pass.
+- V9am-3: ArrowDown with no matches leaves focus on `game-search`. Pass.
+- V9am-4: the jump caption reads "Player-favored" (lobby.js:515 and the chip at :422, same spelling). The strip only renders after a game is visited, so the check is the source, not a browser probe. Pass.
+- V9am-5: `node tools/ui/name-check.cjs` exit 0. Pass.
+- Next: UI-V9an (the UI-V9am queue is done).
+
+## Section UI-V9an: next queue (2026-12-03)
+1. UI-V9an-1 (Vision): the "Clear search" button resets the filter chip to "All games" too, so the list is not left empty by a hidden filter. Check: pick "Slots", type "zzzqqq", click Clear search, the active chip is "All games" and the tile count is 280. Files: js/lobby.js only if it fails.
+2. UI-V9an-2 (Vision): the jump strip hides when its only game is the one open (no self-link). Check: visit `#/dice`, return to `#/`, the jump strip does not list dice on the first screen. Files: js/lobby.js only if it fails.
+3. UI-V9an-3 (Vision): the search field keeps its text when the lobby re-renders after a claim (COLLECT). Check: type "gem", click COLLECT when the claim is shown, the field still reads "gem". Files: js/lobby.js only if it fails.
+4. UI-V9an-4 (Vision): the search field has a visible focus ring at 1280. Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
+5. UI-V9an-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 after the search changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9an-1.
