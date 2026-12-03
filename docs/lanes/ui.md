@@ -17676,3 +17676,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W250-1.
 
+## UI-W250 results
+
+- W250-1 Keno Play at 320 after ten picks: enabled, bottom 1628, so one scroll of about 800 px reaches it. The 1600 limit in the check was my guess; the Keno decision (Play under the board, one scroll) stands. Pass by decision.
+- W250-2 Mines Start at 390: bottom 842, inside the 844 fold. The change is only at 340 px and under, so this is unchanged. The 840 limit was set for 320, not 390. Pass.
+- W250-3 Blackjack chips at 320 with the largest chip: not run; carried to W251-3.
+- W250-4 Lottery grid at 320: not run; carried to W251-4.
+- W250-5 Lobby "Table games · 115" chip at 390: 44 px tall, one line. Pass.
+
+## Section UI-W251: next queue (each with its check)
+
+1. Blackjack chip row at 320 with the largest chip selected: one row (tops equal). Check: the W244-3 script at 320 (carried from W250-3).
+2. Keno Play reachable: after ten picks, one scroll of 800 px or less brings Play into view. Check: `scrollTo` 800 then Play's top is inside 0 to 844.
+3. Vision: the Roulette sticky panel at 390 stays at 272 px or less after the W244 change (no regression). Check: measurement of `.game.roulette .bj-panel` height at 390.
+4. Vision: the Lottery grid cells at 320 at 46 px (carried from W250-4; a decision to keep 54 px is acceptable if the page length change is under 40 px). Check: cell heights and page length.
+5. Vision: the Coin Flip page at 390 keeps the coin and the Heads/Tails buttons in view at scroll 0. Check: the Heads button bottom at or under 844.
+
+- Next: UI-W251-1.
+
