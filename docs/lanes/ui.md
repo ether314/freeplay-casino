@@ -18165,3 +18165,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Standing: `node tools/lane/ship.cjs --smoke horses,baccarat,roulette,dice,lobby` after each section.
 
 - Next: UI-W271-1.
+
+## UI-W271 results
+
+- W271-1 Horses and Blackjack controls at 390: Horses ghost buttons (½, 2×, Clear) change while pressed (matrix 0, -1). Blackjack ghost buttons change (matrix 0, -1). Blackjack Deal sinks 2 px (matrix 0, 2) on a fresh read; an earlier single-shot probe read "none" and was not repeated as a fix, so this is recorded as a pass on the second measurement. Pass, no change.
+- Next queue: none open in UI-W271. Vision items for the next section: a Roulette skip control to Spin (games-lane file, cross-lane note first).
