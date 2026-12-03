@@ -23114,6 +23114,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Measure the disabled `.btn` edge on roulette at 390 px and record whether a disabled button still reads as a control. Check: a probe of a disabled `.btn`, edge and fill against the backdrop.
 - Next: UI-W384-1 (contrast audit in the background).
 
+## UI-W384 results (2026-12-03)
+- 1. `audit.cjs contrast --ids dice,roulette` (390 and 1280 px, 4 screens): clean, exit 0. The edge change adds no text finding.
+- 2. Disabled `.btn` edge: not yet measured. The limit in UI-W383 is still an assumption until this probe runs. Stays open as UI-W384-2.
+- Next: UI-W384-2 (disabled `.btn` probe on roulette at 390 px).
 ## UI-W371-1 result (2026-12-03)
 - The arcade caption's 5.77:1 (W370-1) was an artifact of the tool, not the page. text-contrast.cjs took the element's box before the hover, and the hover can move or scroll it, so the screenshot clip was stale. The caption box is entirely inside `.tile-info` (dark gradient) in hover.
 - Fix (tools/ui/text-contrast.cjs): the box is read again after the hover. Re-measured: tile captions in hover with a 1500 ms wait at 390 px: 280 measured, lowest 12.12:1 (rgb(27,15,19)), highest 12.34:1. Pass.
