@@ -265,7 +265,7 @@ export function progressCard() {
     latestLine.textContent = newestDef ? `Latest: ${newestDef.name}.` : '';
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     const nextFraction = next ? achievementProgress(next.id, st) : null;
-    nextLine.textContent = next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.';
+    nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
     const pickId = dailyPickId(store.today());
     pickLink.href = '#/' + pickId;
     pickLink.textContent = `Today's pick: ${GAME_NAMES[pickId]}, ${st.pickDay === store.today() ? 'bonus claimed' : `+${PICK_XP} XP once`}`;
@@ -500,7 +500,7 @@ export function mount(root, ctx) {
     return h(
       'p',
       { class: 'pg-next muted small' },
-      a ? `Next: ${a.name}. ${a.text} +${a.xp} XP.` : 'Every achievement is unlocked.',
+      (a ? `Next: ${a.name}. ${a.text} +${a.xp} XP.` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1'),
     );
   }
 
