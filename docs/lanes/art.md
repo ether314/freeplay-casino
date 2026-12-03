@@ -24,6 +24,8 @@ The art files come in copies so that a picture is never drawn much larger than i
 - **Lobby hero (3D)**: `assets/3d/coin-gold.glb` and the two gems, quantized (`tools/assets/quantize-glb.py`); the hero renders its own pixel ratio (`js/three-kit.js`).
 - **Gem Rush 3D reel textures**: sized to the reel in `js/games/gem3d.js` (192, 288 or 384 px).
 
+Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
+
 
 
 ## Goal
@@ -6030,3 +6032,10 @@ Queue, eighty-first, results (2026-12-03)
 2. Gem Rush Paytable at 1920 by 1080, 1x: not run this window; carried forward.
 3. Reels at 390 by 844, 1x (57 px, 64 copies, `reelv2all.cjs` then `reelpsnr.py` at 57): all nine pass, no change. bars 44.7, emerald 42.6, ruby 43.2, crown 40.4, diamond 40.3, amethyst 42.5, topaz 43.2, seven-gem 45.4, star 45.0 dB. Watch items: diamond-64 (40.3) and crown-64 (40.4), both near the 39 dB bar.
 4. ui lane reply check on origin/main docs/lanes/ui.md: 0 replies on the Vault icon column or the ₿2.50 pill. The one hit for ₿2.50 is an unrelated count-up note (2026-12-02), not a reply.
+2. Gem Rush Paytable at 1920 by 1080, 1x (`ptslots1920x1.cjs`, then `ptpsnr.py 48` on the nine `-64` copies): all pass, 45.2 to 48.7 dB (crown 45.6, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7, star 48.1). DONE, no change. Note: the probe prints 48 CSS px copies with `?pt`.
+
+Queue, eighty-second (2026-12-03)
+Written when the eighty-first queue closed. Item 1 is parked in the Blocked note at the top of this file.
+1. Sin win glow at 1920 by 1080, 1x: `sinwin.cjs` with `W=1920 H=1080 DPR=1 IDS=slots`, then `ptpsnr2.py` on each drawn file. Check: every drawn file named and at or above 39 dB at its drawn size.
+2. Watch items at 57 px (390 by 844, 1x): crown-64 (40.4 dB) and diamond-64 (40.3 dB). Check: re-measure with `reelpsnr.py 57`. If either is still under 41 dB, record the decision (keep, since both pass 39 dB) in this file; a new copy needs a `slots.js` change, so it goes to cross-lane first.
+3. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line here (0 replies at 2026-12-03).
