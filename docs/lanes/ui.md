@@ -15183,3 +15183,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Achievements list on Progress at 320 px, the locked and unlocked filters: tap "Unlocked only" and screenshot. Check: `audit --ids progress --widths 320` exit 0 plus the read.
 5. Keyboard at 320 px for Marble Race and Penalty Shootout: `audit keyboard --ids marbles,penalty --widths 320` exit 0.
 - Next: UI-W158-1 (check the route id first).
+
+## UI-W168 result (2026-12-03)
+
+- Stack Tower at 1024 px after Start and two drops: audit clean; the tower stacks, score 2, the playfield and text fit.
+- Whack-a-Gem at 768 px after Start: audit clean; stat boxes, the playfield with a bomb showing, and the rules text fit.
+- Gem Swap at 768 px: audit clean; board, score, Hint and New board fit.
+- Achievements at 1280 px: partly read. The lobby's "Achievements, chip history and settings" link opens the Progress page; the achievements list sits below the first screen and is not yet read (carried into W169).
+- Sloth at 768 px: audit clean, but the capture is the resting reels, not a win state. The Spin control did not match by its accessible name, so the spin was not made (carried into W169).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W169: next queue, by looking
+
+1. Achievements list at 1280 px: scroll the Progress page to the list and read it. Check: `audit --ids progress --widths 1280` exit 0 plus the viewport read at the list.
+2. Sloth at 768 px after one spin: find the Spin control by its visible text, press it, read the state. Check: `audit --ids sloth --widths 768` exit 0 plus the viewport read after the spin.
+3. Dice at 768 px after one roll: viewport read of the result state. Check: `audit --ids dice --widths 768` exit 0 plus the viewport read after a roll.
+4. Keno at 1280 px after 10 picks: viewport read of the picked board. Check: `audit --ids keno --widths 1280` exit 0 plus the viewport read.
+5. Lobby at 1280 px, search open with "rush": viewport read of the results. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W169-1 (Achievements list at 1280 px).
