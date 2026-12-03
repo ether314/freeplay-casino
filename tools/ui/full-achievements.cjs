@@ -4,6 +4,7 @@
 //
 //   node tools/ui/full-achievements.cjs                 320, 390 and 1280 px (the default)
 //   node tools/ui/full-achievements.cjs --widths 390
+//   node tools/ui/full-achievements.cjs --widows       also count one-word last lines in each achievement row
 //
 // Prints one line per width. Exit 0 always: this is a measurement. The phone rule in css/app.css (UI-W119) gives two
 // columns at 320 and 390 px; a list of one column at those widths means that rule has been lost.
@@ -16,6 +17,7 @@ const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const widths = arg('--widths', '320,390,1280').split(',').map(Number);
+const WIDOWS = process.argv.includes('--widows');
 const heights = { 320: 568, 390: 844, 1280: 800 };
 const ids = fs.readFileSync(path.join(root, 'js/features/achievements.js'), 'utf8').match(/id: '([^']+)'/g).map((m) => m.slice(5, -1));
 
@@ -56,7 +58,38 @@ const srv = http.createServer((q, r) => {
       const cols = getComputedStyle(list).gridTemplateColumns.split(' ').length;
       return { items, cols, listH: Math.round(box.height) };
     });
-    console.log(`${w} px: ${r.items} achievements in ${r.cols} column(s), list ${r.listH} px tall`);
+    let widows = '';
+    if (WIDOWS) {
+      const n = await pg.evaluate(() => {
+        let bad = 0, total = 0;
+        for (const p of document.querySelectorAll('.pg-ach p, .pg-ach span, .pg-ach strong, .pg-ach .muted')) {
+          if (!p.textContent.trim() || p.children.length > 0) continue;
+          const tops = [];
+          const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const re = /\S+/g;
+            let m;
+            while ((m = re.exec(node.data))) {
+              const rg = document.createRange();
+              rg.setStart(node, m.index);
+              rg.setEnd(node, m.index + m[0].length);
+              const rect = rg.getClientRects()[0];
+              if (rect) tops.push(Math.round(rect.top));
+            }
+          }
+          if (!tops.length) continue;
+          total++;
+          const byLine = {};
+          for (const t of tops) byLine[t] = (byLine[t] || 0) + 1;
+          const lines = Object.keys(byLine).map(Number).sort((a, b) => a - b);
+          if (lines.length >= 2 && byLine[lines[lines.length - 1]] === 1 && byLine[lines[lines.length - 2]] >= 2) bad++;
+        }
+        return { bad, total };
+      });
+      widows = `, widows ${n.bad} of ${n.total} text blocks`;
+    }
+    console.log(`${w} px: ${r.items} achievements in ${r.cols} column(s), list ${r.listH} px tall${widows}`);
     await ctx.close();
   }
   await browser.close();
