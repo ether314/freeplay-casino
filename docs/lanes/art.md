@@ -6055,3 +6055,10 @@ Written when the eighty-second queue closed. The 2x star burst stays in the Bloc
 Queue, eighty-third, results (2026-12-03)
 1. Sins' rung at 1366 by 768, 2x: PARTLY DONE. `sinwin2.cjs` (6 spins, 4 wins) drew `topaz-halo.webp`, the 384 master, at 206 device px (103 CSS px). The rule: `WIN_SIZES` says 146 px, which is 292 device px, so the smallest candidate at or above that is the 384 (the 192 rung is 192 px, too small). Halos skip the 288 rung by design, so this run could not show a 288 choice. The 288 choice for non-halo sins was not observed here; carried to the next queue. No change.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Halo 192 set at 1920 by 1080, 2x: DONE from this window's run, no change. Two `sinwin.cjs` runs at 1920 2x (earlier, 7 spins each) drew only halo masters (`topaz-halo.webp` at 293 px, `crown-halo.webp` at 317 px, `amethyst-halo.webp` at 293 px). No 192 copy was drawn at 146 CSS px or above, so there was nothing to measure.
+
+Queue, eighty-fourth (2026-12-03)
+Written when the eighty-third queue closed. The 2x star burst stays in the Blocked note.
+1. Non-halo sins' 288 rung at 1366 by 768, 2x: spin until a non-halo sin (crown, diamond or seven) wins, using `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots CAP=120`. Check: the file drawn and its device px; if it is `-288`, measure it with `ptpsnr.py` at the drawn size. This finishes eighty-third item 1.
+2. Lobby star tile at 1920 by 1080, 1x (the 40.5 dB watch item of an earlier round): re-measure with `lobby1920x1.cjs` and `ptpsnr.py` at the drawn size. Check: a line with the file and PSNR; the bar is 39 dB.
+3. Item 3 of the eighty-third queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
