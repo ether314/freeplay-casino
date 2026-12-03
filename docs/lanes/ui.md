@@ -13134,3 +13134,7 @@ Next: UI-W71-1: add a `--width` option to `audit.cjs contrast` only if it is mis
 - Section UI-W71 closed for item 1.
 
 Next: UI-W71-2: `audit contrast --ids arcade,dice --widths 1024` (the page and a board at the laptop width), record, then ship.
+- UI-W71-2 DONE: `audit contrast --ids arcade,dice --widths 1024`: clean on 2 screens at 1024 px (exit 0).
+- Section UI-W71 closed.
+
+Next: UI-W72-1: write five new Vision items for the desktop lobby hover (the tile's hover state, read by the `tap-size` probe approach with `hover`, which the tool does not do yet, so the first item is a probe script in the scratchpad that hovers one tile and reads its computed box-shadow), and start the first.
