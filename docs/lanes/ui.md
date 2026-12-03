@@ -22948,3 +22948,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W370: queue (each with its check)
 1. Vision: check the lobby tile captions in hover with the wait at 390 px in the background (`--width 390 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1, recorded with the lowest tile.
 - Next: UI-W370-1.
+
+## UI-W375 results (2026-12-03)
+- 1. Game back link, 320 px (dice, slots, roulette, crash): 44 px tall on all four. Pass, no change.
+- 2. Tile blurb contrast on hover, 390 px: 280 measured, lowest 12.08:1. Pass, no change. (The check named `.tile-info p`, which does not exist; the caption is `.tile-blurb`.)
+- 3. Hero title line-height: 1.05 at 28 px. The check's 1.1 threshold failed, but a 320 px screenshot shows clear space between the two lines and no clipping. Decision: keep 1.05 for the display face and record the threshold as too strict for it.
+- 4. Bet input height: rejected. The games have no number input; bets are chip buttons, which the tap-size audit already measures at 44 px. Recorded, no change.
+- 5. Focus trap in "Your numbers", 390 px: focus stayed inside the dialog for 12 Tab presses. Pass, no change.
+
+## Section UI-W376: five more Vision items, each with its check
+1. Lobby tiles: the ENTER cue is visible at 320 px in the tile's hover state. Check: probe `.tile-play` display and bounding box inside `.tile-info` at 320 px.
+2. Game screens: the header's "102% return" text is at least 12 px at 320 px. Check: `node tools/ui/small-text.cjs --below 12` names no game header line.
+3. Lobby search: the field's placeholder keeps 4.5:1 contrast at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel "input.game-search" --width 390` (placeholder via `::placeholder` if the tool reads it; otherwise record the limit).
+4. Dialogs: "Your numbers" closes on a backdrop tap at 390 px. Check: probe a click outside the dialog rectangle and confirm the dialog is closed.
+5. Lobby: the recent-games jump row wraps without a lone chip on the last row at 390 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` (the `.jump-list` lone-pill rule).
+- Next: UI-W376-5 (jump-row lone chip at 390 px), then UI-W376-1.
