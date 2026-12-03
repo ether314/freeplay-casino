@@ -13083,3 +13083,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W65 closed.
 
 Next: UI-W66-1: write five new Vision items (the sound toggle and the lobby's topbar at 700 px, `tap-size --width 700 lobby`, `text-widows --widths 700 --ids lobby`, `audit --ids lobby --widths 700`, `small-text --below 11 --width 700 --ids lobby`, `contrast --ids lobby` at 700 if the tool allows) and start the first.
+- UI-W37 item 4, DONE (2026-12-03): `small-text.cjs --below 11 --width 360` on all 281 routes: 0 text elements under 11 px (exit 0).
+- Next: item 2 (`title-sizes.cjs --widths 360`), then items 1, 3 and 5.
