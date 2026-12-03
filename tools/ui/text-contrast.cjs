@@ -3,7 +3,7 @@
 // matched leaf's text, samples the pixels behind it, and prints the WCAG ratio. Gradient-filled and
 // transparent-colour text is exempt (the audit's rule) and reported as such.
 //
-// Usage: node tools/ui/text-contrast.cjs --route lobby --sel ".tile-title" [--width 390]
+// Usage: node tools/ui/text-contrast.cjs --route lobby --sel ".tile-title" [--width 390] [--visit dice,slots]
 // Exit 0 when every measured line is at least 4.5:1; 1 when any is below; 2 when nothing matched.
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
@@ -19,8 +19,17 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
   if (!sel) { console.log('need --sel'); process.exit(2); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const p = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+  // --visit a,b: open these game routes first, so the lobby shows recently played state (the jump chips, UI-W348)
+  const visit = opt('--visit', '');
+  for (const id of visit ? visit.split(',').filter(Boolean) : []) { await p.goto('http://127.0.0.1:8765/#/' + id, { waitUntil: 'load' }); await p.waitForTimeout(300); }
   await p.goto('http://127.0.0.1:8765/#/' + route, { waitUntil: 'load' });
   await p.waitForTimeout(1200);
+  // --open "Label": click the button whose text contains the label first (for example, a dialog)
+  const openLabel = opt('--open', '');
+  if (openLabel) { await p.locator('button').filter({ hasText: openLabel }).first().click({ timeout: 8000 }); await p.waitForTimeout(700); }
+  // --type "text": fill the lobby search (.game-search) before measuring, for states that only show while a query is typed
+  const typeText = opt('--type', '');
+  if (typeText) { await p.locator('.game-search').first().fill(typeText, { timeout: 8000 }); await p.waitForTimeout(500); }
   const n = await p.evaluate(s => { const els = [...document.querySelectorAll(s)].filter(e => e.offsetParent && e.textContent.trim()); els.forEach((e, i) => e.setAttribute('data-tc', String(i))); return els.length; }, sel);
   if (!n) { console.log(`NOMATCH ${route} ${sel}`); await browser.close(); process.exit(2); }
   const rows = [];
