@@ -16543,6 +16543,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W208-5 (the "Jump to games" link).
 
+## UI-W189b result (2026-12-03): keyboard audit clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit keyboard --ids lobby`: exit 0 (every visible control reached by Tab and shows a focus outline; the search field, the count line (not focusable) and the no-match Clear button are in order).
+
+## Section UI-W190b: next queue (2026-12-03)
+1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W190b-1.
+
 ## UI-W208-5 result
 
 - W208-5 "Jump to the games" button (js/lobby.js, a plain button with no route change, scrolls The Gaming Floor to the top; css/app.css shows it only up to 560 px wide and 760 px tall, 46 px tall, 44 px tap floor). Measured at 390 by 700: after the click the floor's heading is at 140 px, the address stays `#/`, no page errors. `audit --ids lobby --widths 390` clean; `tap-size --width 390 --ids lobby` 0 under 44 px. Pass. The lobby.js change is UI-owned; no other lane's file changed.
