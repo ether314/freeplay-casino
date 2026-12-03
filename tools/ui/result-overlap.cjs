@@ -25,6 +25,11 @@ const ROUNDS = {
   keno: [['click', '.game button|quick pick'], ['click', '.game button|play'], ['wait', 9000]],
   mines: [['click', '.game button|₿1'], ['click', '.game button|start'], ['wait', 800], ['click', '.mn-cell:not(:disabled)'], ['wait', 1200]],
   horses: [['click', '.hr-pick'], ['click', '.game button|₿1'], ['click', '.game button|race'], ['wait', 14000]],
+  bingo: [['click', '.game button|call'], ['wait', 2500]],
+  chuckaluck: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 3000]],
+  twodice: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 3000]],
+  pickcard: [['click', '.game button|₿1'], ['click', '.game button|?'], ['click', '.game button|play'], ['wait', 3000]],
+  // penalty has no text labels on its controls, so it cannot be scripted here; it is reported as SKIP.
 };
 
 const overlapCheck = () => {

@@ -19902,3 +19902,16 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W293-1.
+
+## UI-W293 results
+
+- W293-1 `result-overlap.cjs --width 1280`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
+- W293-2 Added bingo, chuckaluck, twodice and pickcard to `tools/ui/result-overlap.cjs` (each a scripted round). At 320 px: 4 PASS, 0 overlaps. Penalty is not in the tool: its controls have no text labels, so it cannot be scripted by label (noted in the tool). The tool now covers 14 games.
+
+## Section UI-W294: next queue (each with its check)
+
+1. Vision: script Penalty in `result-overlap.cjs` by its control position (the first kick button in `.game`), so the tool covers all 15 games. Check: Penalty PASS at 320 px with a result line.
+2. Vision: run `result-overlap.cjs --width 320` across all 15 games. Check: 15 PASS, 0 SKIP, exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W294-1.
