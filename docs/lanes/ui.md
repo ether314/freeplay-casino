@@ -12825,3 +12825,5 @@ Next: UI-W48-1: write five new Vision items from the lane goal, each with its ch
 - Next: Vision 3 (the contrast run after the spacing changes, in the background with one wait), then Vision 4 (landscape phones) and Vision 5 (the widow scan).
 - UI-W35 Vision 5, DONE (2026-12-03): `text-widows.cjs --widths 390 --ids dice,boostdice,baccarat,baccaratboost,lottery`: 585 paragraphs and titles on 6 screens and the lobby, 0 one-word last lines (exit 0).
 - Next: Vision 3 (the contrast run in the background, with one wait) and Vision 4 (landscape phones).
+- UI-W35 Vision 3, DONE (2026-12-03): `audit.cjs contrast --ids lottery,mines,minesboost,dice,baccarat,threecard` at 390 and 1280 px: clean, 12 screens (exit 0). No colour was changed; this confirms the spacing changes left the contrast alone.
+- Next: Vision 4 (landscape phones, `landscape-check.cjs` on the band routes).
