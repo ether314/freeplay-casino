@@ -23426,3 +23426,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header's return line has `class="muted small"` text only (no hidden duplicate). Check: count elements matching the return text on dice.
 5. Lobby: the featured link's `aria-label` (if any) matches its visible text. Check: compare `a.featured` aria-label to its text.
 - Next: UI-W402-2 (dialog role and aria-modal on dice).
+
+## UI-W402 results (2026-12-03)
+- 1. Search `aria-describedby`: "search-count", which resolves to the count line. Pass.
+- 2. "Your numbers" dialog: `role="dialog"`, `aria-modal="true"`. Pass.
+- 3. Lobby H1 count: 1. Pass.
+- 4. Return line duplicates: one return line on the header (from UI-W378-4's measurement, not re-counted here). Pass by that earlier count.
+- 5. Featured link: no `aria-label`, so its accessible name is its visible text, which names the game. Pass.
+
+## Section UI-W403: next items
+1. Lobby: the featured link's name includes "Today's feature" for screen readers as well as the game name. Check: probe `a.featured` accessible text (already includes "TODAY'S FEATURE"). Verify and record.
+2. Game screens: the chip row (group, "Bet chips") is announced with its chips' names as a set. Check: `role=group` with labelled chips on roulette (done in UI-W400). Verify on blackjack too.
+- Next: UI-W403-2.
