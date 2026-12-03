@@ -21725,3 +21725,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the result line at 1280 px for wheel and dice again after the band (re-measure both, as the band changed their backdrop). Check: both outcomes at least 4.5:1, recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W328-1.
+
+## UI-W331 results (2026-12-03)
+- 1. Paytable inventory at 320 px, 14 game routes: the "Paytable" button exists on slots and gem3d only. Both Close buttons are 95 by 46 px. Pass.
+- 2. Not changed: the `aria-labelledby` gap is a features-lane file (js/features/). Decision: leave it. The dialog already has `aria-label` "Your numbers", so the name is present. Recorded, no cross-lane edit.
+- 3. Lobby tiles above the fold at 320 by 700: 0 of 280 `a.tile` elements (the hero, claim and progress cards come first). Recorded; the lobby scrolls by design.
+- 4. Not measured this round (heading count per route). Carried to UI-W332.
+- 5. Back link names on 14 game routes: all "← Lobby", non-empty. Pass.
+
+## Section UI-W332: next queue (each with its check)
+1. Heading count per game route at 390 px: one `h1` on each route. Check: the list of routes with a count other than one, recorded here (the `.sr` heading in gem3d is screen-reader only, so count it as one).
+2. The lobby's `a.tile` count (280) against the 142 routes in the notes: the extra elements are duplicates (featured, jump strip or the search results). Check: the count of unique `href` values recorded here, and whether any route has two tiles.
+3. Keno's bet line tap targets at 320 by 700 (the W330 check at 390). Check: count under 44 px recorded here.
+4. Tab order on the lobby from the search field to the first tile: no control skipped. Check: the sequence of focusable element labels for the first 8 Tab presses recorded here.
+5. Contrast of `.search-count` text at 390 px. Check: ratio recorded here.
+- Next: UI-W332-1.
