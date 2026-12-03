@@ -23181,6 +23181,20 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 5. Lobby: the hero coin image keeps alt "" (decorative) at 390 px. Check: probe `.hero-3d` or `.coin-ico` alt attribute.
 - Next: UI-W388-4 (`.btn` hover edge at 390 px on dice).
 
+## UI-W388 results (2026-12-03)
+- 1. Bet chip white ring at 320 px (roulette): the radial gradient carries the 56 to 57% white ring, 52 px wide. Pass, no change.
+- 2. Featured card edge: no fill (transparent, no gradient), the 25% gold edge is decorative, and the link is identified by its text ("TODAY'S FEATURE", "Gem Breaker"). Pass by that reading, no change.
+- 3. Tile hover edge: no border and no shadow, even on hover; the art and caption identify the tile. Pass by that reading, no change.
+- 4. `.btn` hover edge, 390 px (dice): rest and hover both rgba(218, 178, 98, 0.6); hover adds brightness(1.15). Pass.
+- 5. Hero coin alt: "" (decorative). Pass.
+
+## Section UI-W389: five more Vision items, each with its check
+1. Game screens: the header's "← Lobby" link has a visible hover state at 390 px (its colour or underline changes). Check: probe `.game-head a.back` colour on hover against rest.
+2. Lobby: the jump row's chips show a visible press state (`:active`) at 390 px. Check: probe `.jump-chip` transform or background on `:active` against rest.
+3. Game screens: the bet chips show a press state on tap at 390 px. Check: probe `.chip:active` transform against rest.
+4. Lobby: the filter chips show a selected state distinct from rest by more than colour alone (a border or weight change). Check: probe `button.filter[aria-pressed=true]` against rest for a non-colour change (font-weight or outline).
+5. Lobby: the search field's placeholder changes to none on focus so the cursor is not competing with it. Check: probe `input.game-search:focus` placeholder colour and `::placeholder` opacity.
+- Next: UI-W389-1 (back link hover state at 390 px).
 ## UI-W372-1 result (2026-12-03)
 - Tile titles in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 13.43:1 ("Mines Boost" on rgb(37,20,26)), highest 13.77:1. Pass. The earlier Gem Dig figure (7.01:1) was the same stale-box artifact; it is withdrawn.
 - Usage: weekly figure: not visible; five-hour figure: not visible.

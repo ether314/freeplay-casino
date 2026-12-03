@@ -9154,4 +9154,34 @@ Queue, three-hundred-and-thirty-ninth (2026-12-03)
 2. The Gem Breaker and Gem Stack screens at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 gembreaker <out.png>` and the same for `gemstack`, read by eye. Check: one line per game.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a8237e09. Check: one line here.
 
-Next: queue 339 item 1.
+Queue, three-hundred-and-thirty-ninth, results (2026-12-03)
+1. The Gem Breaker game screen at 390 by 844, 2x (`q339-gembreaker-390-2x.png`, crop `q339-gembreaker-crop.png`, scratchpad): DONE, sharp. The bricks, the paddle, the ball, the sun and the grid read cleanly.
+2. The Gem Breaker and Gem Stack screens at 1280 by 720, 1x (`q339-gembreaker-1280-1x.png`, `q339-gemstack-1280-1x.png`): DONE, both sharp. Gem Breaker's bricks, sun and mountains read crisply; Gem Stack's block, aurora and peaks read crisply.
+3. ui reply check: DONE. 0 new replies: `git diff c1fe165e..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-fortieth (2026-12-03)
+1. The Sins (`lust`) screen at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 lust <out.png>`, read the girl pictures by eye. Check: one line per picture (sharp, soft or clipped); a soft one becomes an item that names its file.
+2. The Vault Rush Boost screen at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 vaultboost <out.png>`, read the backdrop for banding in its gradients. Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since c1fe165e. Check: one line here.
+
+Queue, three-hundred-and-fortieth, results (2026-12-03)
+1. The Sins (`lust`) screen: DONE, the premise was wrong. That screen has symbol pictures (eyes, snails, money bags, a rose, a mirror, apples, a flame), not girl illustrations, and all read sharp at 390 by 844, 2x (`q340-lust-390-2x.png`, scratchpad). The girl illustrations (`assets/girls/*.svg`, vector) are on the Pretty Girls screen (route `girls`), read at 390 by 844, 2x (`q340-girls-390-2x.png`): sharp; the seven heroines and the queen read cleanly, with faces, hats, headphones and the crown.
+2. The Vault Rush Boost screen at 1280 by 720, 1x (`q340-vaultboost-1280-1x.png`): DONE. No banding visible in the brown backdrop or the purple cabinet's lattice at this size; the gems, coins, bars, the 7 and the frame read sharp.
+3. ui reply check: DONE. 0 replies to art items: `git diff c1fe165e..origin/main -- docs/lanes/cross-lane.md` adds one ui line, a note to the games lane about a comment in `js/games/fivecard-math.js` line 23 (no change for art).
+
+Queue, three-hundred-and-forty-first (2026-12-03)
+1. A banding check on the Vault Rush Boost backdrop at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 vaultboost <out.png>`, then, in the scratchpad, read a horizontal line of the brown backdrop (x 150 to 240 at y 300, and the same at y 600) and count the steps between neighbouring pixels that are 3 or more levels. Check: the step count per line; if any line has steps of 3 or more levels in a run, it becomes an item that names the file (the backdrop's source in `css/` or `assets/`).
+2. The Pretty Girls screen at the narrowest phone: `node tools/playtest/art-shot.cjs 320 568 2 girls <out.png>`, read by eye (the portraits at the reel size). Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0bddc75c. Check: one line here.
+
+Queue, three-hundred-and-forty-first, results (2026-12-03)
+1. The banding check on the Vault Rush Boost backdrop at 1280 by 720, 1x (`q340-vaultboost-1280-1x.png`, scratchpad): DONE, no banding. Along x 150 to 240, y 300: the largest step between neighbouring pixels is 2 levels, with 0 steps of 3 or more; the levels run from (68, 38, 8) to (82, 46, 12). At y 600: the largest step is 2, 0 steps of 3 or more; the levels run from (49, 24, 5) to (70, 41, 16).
+2. The Pretty Girls screen at 320 by 568, 2x (`q341-girls-320-2x.png`, crop `q341-girls-320-crop.png`): DONE, sharp. The portraits at reel size read clearly, with the faces and hats distinct. The plaque's title wraps to two lines (PRETTY / GIRLS) and fits; not an art fault.
+3. ui reply check: DONE. 0 new replies since 0bddc75c: `git diff 0bddc75c..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-second (2026-12-03)
+1. The Pretty Girls lobby tile at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png> "a.tile[href=\"#/girls\"]"`, read by eye. Check: one line (the portrait and the tile's picture, sharp or soft).
+2. The banding check on the slots backdrop at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 slots <out.png>`): read two rows of the brown backdrop (x 20 to 60 at y 300, and at y 700) and count the neighbour steps of 3 or more levels, as queue 341 item 1 did. Check: the step counts per row; a run of 3 or more levels becomes an item that names the backdrop's file.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since d797fc32. Check: one line here.
+
+Next: queue 342 item 1.
