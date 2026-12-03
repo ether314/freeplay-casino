@@ -14542,3 +14542,37 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W147-1 (dice stat boxes at 390 px).
+
+
+## UI-W147 item 1 result (2026-12-03): dice stat values aligned
+
+- Dice at 390 px: "Payout on win" and "Profit on win" wrap to two lines; their values sat a few px lower than "Multiplier". Fix: `.game.dice .dice-stat .label` gets a min-height of 2.5em, bottom-aligned, in the phone block of css/dice.css (2 lines, games lane file, minimal change).
+- Measured value tops: 662, 662, 662 at 320 and 390 px (were uneven). Audit clean at 390 px; fold check reports no dice problem; screenshot read.
+- Next: UI-W147-2 (lobby tile grid at 1280 px).
+
+## Section UI-W145 result (2026-12-03): queue done, one fix
+- UI-W145-1 Vault Rush at 320 px: audit clean; reel frame, tagline and Turbo / Auto row fit the gutter. No change.
+- UI-W145-2 Roulette at 320 px: audit clean, and the status line "Place your chips, then spin." left "spin." alone on its last line. FIXED: `.rl-msg` gets `text-wrap: balance` (`css/app.css`). The widow tool did not measure `.rl-msg` (a div, not in its selector list), so it reported 0 where the line had one. Fix to the tool: `tools/ui/text-widows.cjs` now also measures `.rl-msg`, `.pm-status`, `.pm-note`, `.lp-status`, `.hs-status`, `.ge-status`, `.gd-status`. Check after the change: `text-widows --widths 320,390,1280` exit 0, 0 one-word last lines in 4302 paragraphs and titles over 281 screens and the lobby; the tool before the selector change had caught the one at 320 (exit 1). Audit roulette at 390 also clean.
+- UI-W145-3 Keno Boost at 390 px: audit clean; board, pick count and Quick pick / Clear fit. No change.
+- UI-W145-4 Lucky Wheel at 1280 px: audit clean. Measured: the wheel stage is 289 px wide at 1280 by 800 (Spin bottom at 750) and 340 px at 1280 by 1000 (Spin bottom at 852). The stage is sized by window height, so a larger wheel would push Spin below the fold on common desktop windows. Decision: no change. Recorded so the size is not raised without a height rule. Art note for the art lane: the thin top segments (4.5x, 12x) crowd their labels at some rotations; not changed here (wheel art is the art lane's).
+- UI-W145-5 Blackjack at 1280 px: audit clean; table, bet row and Deal fit above the fold. No change.
+- Next: UI-W146 (Vision: the lobby's "The Gaming Floor" heading at 1024 by 768 sits below the fold; decide whether the hero should shrink at short desktop heights; measure first).
+
+
+## UI-W147 items 2 to 5 result (2026-12-03): all clean
+
+- Lobby tile grid at 1280 px: audit clean; three even columns, aligned tiles, badges and buttons in line (a real 1280 px viewport was read).
+- Keno at 1280 px: audit clean; 10-by-8 board, pay pills in two even rows, chips and Play fit.
+- Roulette at 1280 px: audit clean; wheel, full betting table, chips and action row fit.
+- Gem Rush at 390 px: audit clean; reel frame, win-line caption, Turbo and Auto, balance/bet/Spin panel fit.
+
+## Section UI-W148: next queue, by looking
+
+1. Mines at 390 px: screenshot the grid and mine-count row. Check: `audit --ids mines --widths 390` exit 0 plus the screenshot read.
+2. Dice at 320 px: screenshot the readout (three stat boxes now share a line) and the Roll row. Check: `audit --ids dice --widths 320` exit 0 plus the screenshot read and the value-top measure (equal within 2 px).
+3. Lobby tile grid at 320 px: capture one grid viewport. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+4. Progress page at 1280 px: screenshot the progress cards. Check: `audit --ids progress --widths 1280` exit 0 plus the screenshot read.
+5. Baccarat at 390 px: screenshot the hands, zones and Deal (games lane file, read only). Check: `audit --ids baccarat --widths 390` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W148-1 (mines at 390 px).

@@ -464,7 +464,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .rl-result.red { background: #c1202f; }
 .rl-result.black { background: #14121c; }
 .rl-result.green { background: #0e8a4a; }
-.rl-msg { font-family: var(--display); font-size: 20px; min-height: 28px; }
+.rl-msg { font-family: var(--display); font-size: 20px; min-height: 28px; text-wrap: balance; }
 .rl-history { display: flex; gap: 6px; flex-wrap: wrap; }
 .hn { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 13px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
 .hn.red { background: #c1202f; }
