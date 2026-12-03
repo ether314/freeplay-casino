@@ -17214,3 +17214,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W232-1 Wheel contrast at 390 and 1280: `audit.cjs contrast --ids wheel` clean (2 screens). Pass.
 - W232-2 Lobby tile press: the transform at rest is none, and while the mouse is down it is matrix(0.985, 0, 0, 0.985, 0, -1). Added `.tile:active` in css/app.css. Lobby audit at 390 exit 0. Pass.
 - Next: UI-W232-3 (Blackjack bet panel measurement at 390).
+- W232-3 Blackjack at 390: felt 217 to 530, bet panel 546 to 673, Deal 620 to 673 (in view). Gap felt to panel 16 px, inside 8 to 24. Pass.
+- W232-4 Keno drawn-ball pop: `.kn-cell.drawn.hit` animates with knPop, and the global `prefers-reduced-motion` rule in css/app.css sets every animation to 0.01 ms. Covered. Pass; no change.
+- W232-5 Lobby filters: `.filters` is `flex-wrap: wrap`, so it wraps to rows and never scrolls sideways. The queue's premise (a horizontal scroll) is wrong; wrapping is the design. Decision: keep; no change.
+
+## Section UI-W233: next queue (each with its check)
+
+1. Blackjack felt to bet panel gap at 320 by 844 (measured): the gap is 8 to 24 px. Check: the measurement script (felt bottom, panel top) prints a gap in range.
+2. Lobby filter bar at 320: at most two rows of filters. Check: count the distinct `offsetTop` values of `.filters .filter` at 320; two or fewer.
+3. Mines cells at 390: each cell at least 44 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids mines` reports no cell under 44 px.
+4. Coin Flip pick buttons at 320 by 844: the buttons' bottoms under 844 at scroll 0. Check: `fold-check.cjs` lists no coinflip entry at 390, and the 320 measurement is recorded.
+5. Vision: the Dice felt's corner radius matches the lobby tile radius (22 px on the tile, computed style compare). Check: `getComputedStyle` on the felt equals the design token, or the decision to keep it is recorded.
+
+- Next: UI-W233-1.
+
