@@ -11712,6 +11712,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `text-widows.cjs --widths 768,1024,1280,1366` as one run (a single standing guard). Check: no game-screen one-word line.
 
 Next: UI-V78-1.
+
+## Section UI-V78 readings (lane backlog, 2026-12-03)
+
+- 1. Not run again in this pass: the headings flake (UI-V77-5) is left for the next pass, run alone, since the other session's phone-fold work is in flight.
+- 2. PASS: `focus-return.cjs --width 1280`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `name-check.cjs` (exit 0) and `title-check.cjs` (280 titles naming the game, 0 mismatches, exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 320`: 0 text elements under 11 px on 280 routes.
+- 5. PASS: `text-widows.cjs --widths 768,1024,1280,1366`: 5729 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-V78 (this pass's readings) closed; the other session's UI-V78 and UI-V79 sections are its own and are not changed here.
 ## UI-V78 (2026-12-03): the Dice Duel's phone fold (own item, from the 390 by 844 measurement)
 - 1. PARTIAL: `css/app.css` (the phone rule for `.game.diceduel` at 560 px wide and 900 px tall): chips 48 px, dice 52 px, stat boxes tighter. Roll bottom 923 px to 875 px at 390 by 844; still 31 px over the fold. Audit clean at 320 and 390 on `diceduel` and `diceduelboost`. Measured breakdown before the change: chips 60 px, each dice row 60 px, each stat box about 75 px, the payout list two rows (67 px). Left: the 31 px, which needs a layout decision (the two stat boxes side by side, or the payout list in one row). Decision: leave it for the next pass, since the stat row already has its labels at 16.4 px and shrinking more breaks the label size rule.
 - New folds seen in the same run (not from this change, which matches only `.game.diceduel`): `boostdice` Roll bottom 1036 px and `sicboboost` Roll bottom 902 px, at 390 by 844. They were not in the earlier 390 by 844 run (2 folds more than before). Recorded for the next pass; not yet traced to a commit.
@@ -11734,3 +11743,15 @@ Next: UI-V78-1.
 - 2026-12-03: UI-V79-5 correction: the boosted Three Card twin is still 875 px, but its title's two-line wrap is the cause; recorded (see above).
 - 2026-12-03: UI-V79-7 measured, not changed: Mines at 390 by 844: Start at 961 px (117 px over). The grid is 5 rows of 60 px cells (the tap-target floor is 44, so 48 is allowed), the readout 75 px, the bet panel 200 px. Shrinking the cells to 48, the readout and the chips would save about 90 px, still about 27 px over. Recorded as a known limit with the breakdown; the owner's option is the bet panel below the grid in one row.
 - Remaining in the lane's 390 by 844 list: Baccarat (193 px, known limit), Lottery (58 px, the tap floor), Dice Duel (31 px, known limit), Mines (27 px after the shrink, known limit), Three Card boosted (31 px, title wrap). Total 390 by 844 folds: 15 of 280 routes.
+
+## Section UI-V80 backlog (2026-12-03: the known 390 by 844 limits, each a layout decision; take them in order)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Decide and prototype: Baccarat's two hands side by side at 560 px and under (`css/baccarat.css`, the two `.bac-hand` in one row). Check: a screenshot read by eye (scratch file) and `fold-check.cjs --width 390 --height 844` shows `baccarat` at or under 844, and `audit.cjs --ids baccarat,baccaratboost --widths 320,390` clean.
+2. Decide and prototype: Mines' bet panel in one row under the grid (`css/mines.css`), with the cells at 48 px. Check: `fold-check` shows `mines` at or under 844; `audit.cjs --ids mines,minesboost --widths 320,390` clean.
+3. Decide and prototype: Dice Duel's payout list in one row by shortening its pill text (a copy change in `js/games/diceduel.js`: a cross-lane note first). Check: `fold-check` shows `diceduel` at or under 844; `return-text.cjs --paytable` still exit 0 for the duel.
+4. Decide: the Lottery's pick chips and stat strip (`css/lottery.css`), 58 px over the fold. Check: `fold-check` shows `lottery` at or under 844 with the number cells still 44 px (`audit.cjs --ids lottery --widths 320,390` clean).
+5. Vision: the total 390 by 844 folds after items 1 to 4. Check: the count is recorded; no route added to the list.
+
+Next: UI-V80-1.
