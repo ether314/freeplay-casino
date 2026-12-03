@@ -15976,6 +15976,21 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W176b-1.
 
+## UI-W176b result (2026-12-03): five checks clean; one read
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids whack,gembreaker,gemswap --widths 390`: exit 0. `arcade-hud --widths 320,390`: exit 0.
+- 2. `audit --ids lucky5 --widths 320`: exit 0 (the Best-match wrap at 320 stays the UI-W150 record).
+- 3. `audit --ids dicerace --widths 1024`: exit 0. Read at 1024 by 768: header, odds pills, stat bars, chips, Race and copy all fit. Clean.
+- 4. Lobby "Free play" filter at 390 px: page width 390 = client width 390, no sideways scroll; the filtered tiles start at Gem Stack. Note: the default-lobby audit (`--ids lobby --widths 390`, exit 0) was run as the standing check; the filter state was checked by the probe above, not by the audit.
+
+## Section UI-W177b: next queue, by looking (2026-12-03)
+1. Lobby "Table games" filter at 390 px: the same probe as UI-W176b-4 (no sideways scroll; tile count recorded).
+2. Lobby "Slots" filter at 1024 px: the same probe at 1024 (no sideways scroll; tile count recorded).
+3. Vision: the Lucky Wheel's Spin row at 320 by 568: `audit --ids wheel --widths 320` exit 0 and a read (the recorded fold is 1008 px at 390; at 320 the Spin row is the check).
+4. Vision: the Keno board at 1280 by 720: `audit --ids keno --widths 1280` exit 0 and a read of the board's bottom rows.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W177b-1.
+
 ## UI-W191 result
 
 - UI-W191-1 done: Coin Flip at 320 px, the bet line on one row (css/app.css, max-width 340 px). Flip bottom 760 at 320 (was about 844), 796 at 360. Audits `coinflip` at 320 and 360 exit 0. Decision: the Mines rule (UI-W178) reused, not a new layout.
@@ -15989,3 +16004,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Coin Flip copy under Flip at 320 px sits below the first screen. Check: measure the copy's top; if it is below 844, tighten the copy's spacing in css/app.css under the same 340 px rule.
 
 - Next: UI-W192-1 (Vault Rush at 390 px after one spin).
+
+## UI-W192 result (checks only, no CSS change)
+
+- W192-1 Vault Rush 390 after one spin: Spin bottom 795, no sideways scroll; "No win this spin." and the balance line read clearly. Pass.
+- W192-2 Lobby 390 filter bar: four pills in pairs plus full-width "All games", no lone pill, search below them at 469 px. Pass.
+- W192-3 Mines 320 after one reveal: Cash out bottom 818 (at or above 844). Pass.
+- W192-4 Keno 320 at scrollY 400: no sideways scroll; the board's last row sits on the screen edge after scrolling, as expected. Pass.
+- W192-5 Coin Flip copy at 320: Flip bottom 760; the copy runs from 776 to 874, so its last lines are below the fold. Decision: leave it. The copy is a hint, the action (Flip) is on the first screen, and the rule would otherwise need a copy cut. Rejected: shrinking the copy to 11 px (below the text floor).
+
+Next: write UI-W193's queue from a fresh look (the W193 items come from the lobby's tile grid at 320 and the Arcade page, which has no audit id).
+
+## Section UI-W193: next queue, by looking
+
+1. Arcade page at 320 and 390 px: no audit id, so measure sideways scroll and the first mini-game card's tap sizes by script. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0 plus a viewport read of the top of the page.
+2. Lobby tile grid at 320 px: the last row of tiles (`node tools/ui/grid-widows.cjs --ids lobby --widths 320`) and the viewport read of that row. Check: exit 0, or a recorded widow with its reason.
+3. Coin Flip at 320 px, the hint copy: decide between a line-break rule and leaving it (UI-W192-5 recorded the decision to leave it). Check: no change unless the copy's last line is a single word (`node tools/ui/text-widows.cjs`).
+4. Keno at 360 px after a pick: the chip row above the board. Check: `audit --ids keno --widths 360` exit 0 plus a viewport read.
+5. Blackjack at 320 px after Deal: the action row with the Double button. Check: `audit --ids blackjack --widths 320` exit 0 plus the measurement that Stand's bottom is at or above 844.
+
+- Next: UI-W193-1 (Arcade page at 320 and 390 px).
