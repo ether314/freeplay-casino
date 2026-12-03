@@ -22349,3 +22349,16 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Vision: the result line for the remaining games with a result line (`result-contrast.cjs --ids <game>`), one game per run. Check: lowest per game recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W350-1.
+
+## UI-W350 results (2026-12-03): result lines at 1280 px
+- Mines: 2 outcomes, lowest 10.32:1 ("A mine! You lose"). Pass.
+- Horses: 2 outcomes, lowest 9.45:1 ("Horse 1 wins! You win"). Pass.
+- Wheel: 2 outcomes, lowest 9.43:1 ("1.25×! You win"). Pass.
+- (Roulette and dice are in UI-W349; lowest 8.07:1 for dice.)
+- Item 1 (the lobby selector table) is not run: it needs one run per selector and is the next step.
+
+## Section UI-W351: next queue (each with its check)
+1. Vision: the lobby selector table (`tools/ui/text-contrast.cjs`, one run per selector, with the server). Check: a table recorded here, every row at least 4.5:1.
+2. Vision: the result lines for the games not yet covered (`result-contrast.cjs --ids <game>` for each game with an outcome line). Check: lowest per game recorded.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W351-1.
