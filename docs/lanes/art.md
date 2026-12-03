@@ -4266,8 +4266,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, sixty-sixth (2026-12-03)
 Written when the sixty-fifth queue closed. Three open items, each a measurement from the file the browser loads.
 
-1. The flat base's centre symbol at 1920 by 1080, 2x (`#/slots`): the file loaded and the drawn device pixels. Premise: the desktop's larger copy keeps the ratio at or under 1.5 at the widest desktop. Check: the ratio, decided against the rule, with the file named.
-2. The Boost centre symbol at 1280 by 800, 2x (`#/slotsboost`): the same read as item 1 for Boost at a common desktop width. Check: the ratio, decided against the rule.
+1. DECIDED 2026-12-03, no change: the flat base's centre symbol at 1920 by 1080, 2x loads `seven-gem.webp` (a 384 px file, `assets/symbols-3d/webp/`), drawn at 293 device px: a ratio of 1.31 (`q28/q66/sym1920/`).
+2. DECIDED 2026-12-03, no change: the Boost centre symbol at 1280 by 800, 2x loads `emerald-288.webp`, drawn at 206 device px: a ratio of 1.40 (`q28/q66/symboost1280/`).
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The reel symbol sizing is complete at every width measured (320, 390, 1280, 1920 and the Boost route at 320, 390 and 1280): every ratio is between 1.0 and 1.5, with the one 3D-drum fix (sixty-fourth queue, item 1).
+
+Queue, sixty-seventh (2026-12-03)
+Written when the sixty-sixth queue closed. The reel sizing is done, so this queue moves to the lobby's Gem Rush tile, an art asset (`assets/machine/tile-gem-rush*.webp`), measured the same way: the file the browser loads and the drawn device pixels.
+
+1. The lobby's Gem Rush tile at 390 by 844, 3x: the file loaded (`currentSrc`) and the drawn device pixels of the tile image. Premise: `gemRushTile` in `js/lobby.js` uses a srcset of `tile-gem-rush-384.webp 2x` and `tile-gem-rush.webp 3x`. Check: the ratio of the file's pixel width to the drawn device pixels, decided against the 1-to-1.5 rule, with the file named.
+2. The same tile at 1280 by 800, 2x. Check: the same ratio, decided the same way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
