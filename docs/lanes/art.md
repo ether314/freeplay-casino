@@ -6398,6 +6398,11 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `diamond-96.webp` | 88 px (320 by 568, 2x) | 39.6 | 2026-12-03 | keep; a 128 copy measures 47.7 dB (proposal in cross-lane.md) |
 | `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
 | `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
+| `crown-64.webp` | 60 px (1280 by 720, 1.25) | 39.6 | 2026-12-03 | keep; the 96 copy reads 49.0 at 60 px, but the 96 costs 3.9 KB more on every 1x Paytable open (the 64 reads 45.6 at 48 px), and `sizes` cannot split 1.25 from 2x |
+| `amethyst-64.webp` | 60 px (1280 by 720, 1.25) | 39.8 | 2026-12-03 | keep (same as crown; the 96 reads 49.4 at 60 px) |
+| `emerald-64.webp` | 60 px (1280 by 720, 1.25) | 40.0 | 2026-12-03 | keep (same as crown; the 96 reads 50.3 at 60 px) |
+| `topaz-64.webp` | 60 px (1280 by 720, 1.25) | 40.2 | 2026-12-03 | keep (same as crown; the 96 reads 50.2 at 60 px) |
+| `ruby-64.webp` | 60 px (1280 by 720, 1.25) | 40.8 | 2026-12-03 | keep (same as crown; the 96 reads 50.4 at 60 px) |
 | `envy-win-288` (sin) | 162 to 164 px (1920 by 1080, 1x) | 40.6 to 40.7 | 2026-12-03 sweep | keep (passes) |
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
@@ -8722,3 +8727,5 @@ Queue, three-hundred-and-eighteenth (2026-12-03)
 1. Sins at 1280 by 720, DPR 1.5 (the 150 percent 720p laptop, 1920 by 1080 device; the sins at the 1.5 class are not on record): `IDS=lust SIZES=1280x720@1.5 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
 2. Lobby at 1366 by 768, DPR 1.25, re-run after the lobby changes on main (queue 316 ran 1280 by 720 at 1.25): `SIZES=1366x768@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Decision, queue 316 item 1 (the 1280 by 720 at 1.25 Paytable; the watch-list rows are above, 2026-12-03, from the lane's own run): the five 64 copies that pass only just at 60 device px (crown 39.6, amethyst 39.8, emerald 40.0, topaz 40.2, ruby 40.8) are KEPT, with no code change. Rejected: (a) drop the 64 rung from the Paytable's srcset, because the 96 copies read 49.0 to 50.4 at 60 px but cost about 3.9 KB more per icon on every 1x Paytable open too, where the 64 reads 45.6 to 48.7 at 48 px; (b) raise the Paytable's `sizes` to 52px so that 1.25 picks the 96, because the same change sends 2x (96 device px) to the 144 copy, so no `sizes` value splits the two bands. A 64 under 39 dB at a later width is a new miss, and then the games lane's `js/games/slots.js` gets the decision, as in queue 315. Also to run next (added to the lane's queue): the lobby at 1440 by 900, DPR 1.25 (`SIZES=1440x900@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`; check: RESULT line; any raster copy under 39 dB named).
