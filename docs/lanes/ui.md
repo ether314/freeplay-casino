@@ -11680,6 +11680,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 4. PASS: `picture-gap.cjs --min 10 --width 1024`: 101 pictures, none closer than 10 px (exit 0).
 - 5. PASS: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px.
 - Section UI-V76 closed.
+- 2026-12-03: V74-4 PASS: `tap-size.cjs --width 390 --ids lobby`: 468 pointer targets checked, 0 under 44 px where a tap lands (exit 0).
 
 ## Section UI-V77: lane backlog from the Vision list (Vision)
 
