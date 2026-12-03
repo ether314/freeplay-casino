@@ -20588,3 +20588,13 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
 - UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
+## UI-W299 results (2026-12-03)
+- Item 1, rounds added to `result-contrast.cjs` (from result-overlap ROUNDS, msg `.dice-message`):
+  - sicbo: lose "13 is big, so small 4–10 loses." #ff9ea8 on rgb(12,69,52) 5.59:1; win "9 is small. You win ₿5.00." --green on rgb(16,69,53) 5.11:1. Pass, but the margin is thin (the dark green panel).
+  - pickthree: lose "1 match. Two or more to win. Not this time." 9.83:1; win "2 matches! You win ₿24.00." --green 9.01:1. Pass.
+  - keno: lose "2 of 10 matched. No prize this time." 10.25:1; the second outcome "4 of 10 matched. Returned ₿5.00 …" is a neutral cream line, 19.34:1. Pass. Keno has no green win line, so its win colour is not checked.
+- Fixed the outcome regex: "loses" and "no prize" are lose outcomes. Before, sicbo's lose line and keno's "No prize" were counted as wins.
+- Next: UI-W299-2 (mines, horses, bingo).
+=======
+- UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
+>>>>>>> origin/main
