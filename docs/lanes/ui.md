@@ -10997,4 +10997,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 3. Vision: the Arcade table at 320 px is already 291 px in a 256 px wrapper (it scrolls inside its wrapper). Check: a reading of whether the wrapper's scroll is marked (a visible edge) or whether the Game column can give 24 px back at 320 px without a name wrapping to more than three lines.
 4. Vision: `tools/ui/arcfilter.cjs` at 320 px, the "Show unplayed only" row. Check: the checkbox and its label sit inside the 16 px gutter and the count line stays on one row.
 
-Next: UI-V46-2 (the "No scores yet" cell), then the rest in order.
+- 2026-12-03: UI-V46-2 PASS, no change: at 390 px the Last five cell "No scores yet" wraps to three lines ("No / scores / yet"); the table is 324 px in a 326 px wrapper, so nothing overflows and the check's fix condition (more than two lines and an overflow) is not met. Recorded as a reading.
+- 2026-12-03: UI-V46-3 recorded limit, no change: at 320 px the Arcade table is 291 px in a 256 px wrapper, which has `overflow-x: auto`, so the table scrolls inside its own box and the page does not. The page-level audit is clean. Rejected: giving the Game column 35 px back (names would wrap to four lines on the 320 px phone, a worse trade than a scroll inside the table).
+
+Next: UI-V46-4 (the filter row at 320 px, `arcfilter.cjs` plus a 320 px screenshot). Then write UI-V47 from the Vision list.
