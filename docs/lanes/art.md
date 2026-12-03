@@ -117,15 +117,25 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
+
+1. (QUEUED) Lobby pictures at 390 px 2x and 3x: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs` and `DPR=3`, the default lobby route. Check: the list of over-size pictures is recorded; each art item gets its own line; the roulette decision (round thirty-six item 6) is cited, not re-measured.
+2. (QUEUED) Lobby pictures at 1280 px 1x and 2x (`WIDTH=1280`): the same sort as item 1 on the desktop lobby. Check: the list is recorded with each picture's drawn size.
+3. (QUEUED) Blackjack and dice pictures at 390 px 1x (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs blackjack dice`): the copies named in `js/` for the cards and the dice. Check: the list is recorded; a flagged copy with a 320 or 128 px sibling gets its copy; a flagged copy with no sibling is named for the games lane.
+4. (QUEUED) Gem Rush at 1920 by 1080, 2x: `WIDTH=1920 DPR=2 node tools/playtest/picture-sizes.cjs slots`, the full-HD desktop at the retina density. Check: the list is recorded; the stage (`stage-gem-2x.webp`) is noted with its drawn size.
+5. (QUEUED) Gem Rush route sharpness at 390 px 2x, reading the phone stage and the reels by eye (scratch capture): `shot.cjs` at DPR 2 is not available, so use the scratch playwright script (`coin/logo.cjs` pattern) on `slots` at 390 by 844, 2x. Check: a crop read by eye; no softening introduced by rounds thirty-five to thirty-eight.
+
+Round thirty-nine: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round thirty-eight, 2026-12-03; round thirty-seven is closed: items 1 to 5 done or read)
 
-1. (QUEUED) The phone portrait stage at 390 px 2x and 3x after round thirty-five's 1x copy: `WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs slots` and `WIDTH=390 DPR=2`. Check: the stage picture is not flagged at either density; any flag is named with its copy.
-2. (QUEUED) Gem Rush HD route (`gemhd`) at 1280 by 800, 2x: `node tools/playtest/picture-sizes.cjs gemhd` with `WIDTH=1280 DPR=2`. Check: the list is recorded; the HD's own stage (`stage-gem-2x.webp`) is noted with its drawn size.
-3. (QUEUED) The decided SPIN sheen, once more: measure its drawn box on the 1x and 2x desktops and at 390 px (the button's width per layout), to see whether one copy could serve a narrow band (the 390 px 2x draw is 253 device px). Check: a short table in this section; no change unless a single copy passes the 1.5 times bar at all three widths.
-4. (QUEUED) Gem3D route (`gem3d`) at 1280 px 1x and 2x: `WIDTH=1280 DPR=1` and `DPR=2` with `picture-sizes.cjs gem3d`. Check: the list is recorded; any over-size art copy is named.
-5. (QUEUED) Re-run `check-contrast.cjs --width=390 slots` and `--width=1280 slots` after round thirty-five and thirty-seven's copies (the phone stage, the velvet and the glass are the background changes). Check: both exit 0.
+1. (DONE 2026-12-03, PASS, read) `picture-sizes.cjs slots` at 390 px: 2x has one overage (the decided SPIN sheen, 2.03 times); 3x has none. The phone stage is not flagged at either density. Original item: at 390 px 2x and 3x after round thirty-five's 1x copy: `WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs slots` and `WIDTH=390 DPR=2`. Check: the stage picture is not flagged at either density; any flag is named with its copy.
+2. (DONE 2026-12-03, PASS, read) `gemhd` at 1280 px 2x: 7 pictures, one overage, the decided SPIN sheen at 4.41 times. The HD stage is not flagged. Original item: (`gemhd`) at 1280 by 800, 2x: `node tools/playtest/picture-sizes.cjs gemhd` with `WIDTH=1280 DPR=2`. Check: the list is recorded; the HD's own stage (`stage-gem-2x.webp`) is noted with its drawn size.
+3. (DECIDED 2026-12-03, no change) SPIN sheen drawn sizes: 58 device px at 1280 px 1x, 116 at 1280 px 2x, 126 at 390 px 1x, 253 at 390 px 2x (the box is 42% of the button, so it follows the layout). A single copy that passes 1.5 times at all four would need to be 39 to 380 px wide: the sheen is a blurred highlight, so an enlarged copy shows no softening, and a smaller copy only moves the flag. Rejected: per-layout copies (tied to the ui lane's button width). Round thirty-seven's note stands. Original item:: measure its drawn box on the 1x and 2x desktops and at 390 px (the button's width per layout), to see whether one copy could serve a narrow band (the 390 px 2x draw is 253 device px). Check: a short table in this section; no change unless a single copy passes the 1.5 times bar at all three widths.
+4. (DONE 2026-12-03, PASS, read) `gem3d` at 1280 px 1x and 2x: 7 pictures each, one overage, the decided SPIN sheen (8.82 and 4.41 times). No art copy flags. Original item: (`gem3d`) at 1280 px 1x and 2x: `WIDTH=1280 DPR=1` and `DPR=2` with `picture-sizes.cjs gem3d`. Check: the list is recorded; any over-size art copy is named.
+5. (DONE 2026-12-03, PASS) `check-contrast.cjs --width=390 slots`: 17 text elements, 0 under, exit 0. `--width=1280 slots`: 19 text elements, 0 under, exit 0. Original item: --width=390 slots` and `--width=1280 slots` after round thirty-five and thirty-seven's copies (the phone stage, the velvet and the glass are the background changes). Check: both exit 0.
 
-Round thirty-eight: queue open (items 1 to 5). Next: item 1.
+Round thirty-eight is closed: items 1, 2, 4 and 5 pass, and item 3 is decided (no change). The next round is to be written.
 
 ### Vision (round thirty-seven, 2026-12-03; round thirty-six is closed: items 1 to 7 done or decided)
 
