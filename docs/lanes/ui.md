@@ -1689,11 +1689,18 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 1038 (2026-12-03: the laps run from `slotsboost`; 1038 is not an audit block (mod 3 = 0), so there is no item 3; block 1038 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `slotsboost`.** NEXT. Check, as written: `shots --after slotsboost --count 6 --widths 390 --out <scratchpad>/lap1038`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1038d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+
+The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
+
 ## Laps backlog 1037 (2026-12-03: the laps run from `twobagboost`; 1037 is an audit block (mod 3 = 2), so item 3 is the full audit; block 1037 is complete when items 1, 2 and 3 are done)
 
 1. **Review lap at 390 px from `twobagboost`.** DONE (2026-12-03). Shots: `shots --after twobagboost --count 6 --widths 390` for sixagain, sixagainboost, letitride, letitrideboost, edgewalk and edgewalkboost; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. Returns checked against the math files and simulators: Six Again 11.52× and 1.05× (`simulate-sixagain`: 96.0000%, 96.2500%), Six Again Boost 12.24× and 1.11× (102.0000%, 101.7500%); Let It Ride 96.66% (`simulate-letitride`: 96.6597%) and Boost 101.99% with the pair at 1.5 to 1 (101.9903%), and the pay table matches `PAY`; Edge Walk 1.44× and 2.88× (`simulate-edgewalk`: 96.0000% each), Edge Walk Boost 1.53× and 3.06× (102.0000% each). None of the six shows a `ck-pay` pill. Cursor for item 2: `edgewalkboost`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1037d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
-3. **Full audit, alone.** NEXT. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit1037.txt` in the background, with the `.git/lane-waiting` pid wait from "Never sit waiting on a test"; read the report once it ends (its `DONE` line and exit). Run `audit gap` only if `git diff --stat 3155891d..origin/main -- js css index.html` shows a change, and otherwise record that it was skipped. Any finding is fixed in `css/app.css` or recorded in this file with its reason before the next item.
+2. **Review lap at 1280 px from `edgewalkboost`.** DONE (2026-12-03). Shots: `shots --after edgewalkboost --count 6 --widths 1280` for roulette, rouletteboost, dice, crash, crashboost and slotsboost; each first frame read. European Roulette shows 35:1 (₿175.00 profit on ₿5.00; the base returns 97.2973%, `simulate-roulette`); Boost shows straight-up 36.74:1 (₿183.70; 102.0000%), with even money at 1.10:1 (₿5.50) and dozens at 2.15:1 (₿10.75; 102.1622%). The Boost's column bets were labelled 2:1 for a 2.15:1 pay, so the label now comes from the table: `js/games/roulette.js` line 108, a cross-lane copy change, shipped as fa193908; the labels read back at 390 and 1280 px as 2.15:1 on the Boost and 2:1 on the base, nothing clipped. Dice Roll shows 1.92× (96 ÷ 50, exact), which pays ₿9.60, or +₿4.60, on ₿5.00 (`simulate-dice`: the targets range from 95.991% to 96.000%). Crash shows 96% and Crash Boost 102% (`simulate-crash`: 96.0000% and 102.0000% at every target); the cash-out rungs 1.5×, 2×, 5× and 10× pay ₿7.50, ₿10.00, ₿25.00 and ₿50.00 in total on ₿5.00, all whole cents. Gem Rush Boost (`slotsboost`) shows no return on the board; its Paytable, which I did not open in this lap (I read `slots-math.js` and the dialog's code), says 102%, and `simulate-slots-exact` gives 102.0000%. Eleven of its line-bet rungs pay a fraction of a cent at ₿5.00 (eight on Gem Rush): a games-lane question, logged in `cross-lane.md`, not changed here. The marquee reads GEM RUSH on the Boost too: the logo is a shared art picture, and the screen-reader heading and the Paytable title say Gem Rush Boost, so the logo is left as it is. Cursor for the next block: `slotsboost`.
+3. **Full audit, alone.** DONE (2026-12-03). `node tools/ui/audit.cjs all --report <scratchpad>/audit1037.txt` ran in the background with the `.git/lane-waiting` wait: `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), `DONE exit=0`. `git diff --stat 3155891d..origin/main -- js css index.html` shows a change (`js/games/roulette.js`, `js/games/plus3.js`, `js/games/walk.js`, `js/games/firsttail.js`, `js/games/threecolor.js`, `js/games/vaultkey.js`, `js/lobby.js`), so `audit gap` ran: `GAP: clean` (280 screens at 1280 px), `gap exit 0`. No finding to fix. Block 1037 is complete. Cursor `slotsboost`, and block 1038 (laps from `slotsboost`) is next.
 
 The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
 
@@ -8313,6 +8320,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1037 item 3 done: full audit `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; `DONE exit=0`); the diff under `js`, `css` and `index.html` since 3155891d showed a change, so `audit gap` ran: `GAP: clean` (exit 0). Block 1037 complete; block 1038 (laps from `slotsboost`) is next.
+- 2026-12-03: Laps backlog 1037 item 2 done (1280 px `edgewalkboost` to `slotsboost`): six first frames read; returns and pays match `simulate-roulette`, `simulate-dice`, `simulate-crash` and `simulate-slots-exact`; the Boost's column label read 2:1 for a 2.15:1 pay, fixed in `roulette.js` (cross-lane, `fa193908`); eleven Gem Rush Boost rungs pay a fraction of a cent at ₿5.00, logged for the games lane. Cursor `slotsboost`; item 3 (full audit) is next.
 - 2026-12-03: Laps backlog 1037 item 1 done (390 px `twobagboost` to `edgewalkboost`): twelve frames read, clean; returns match `simulate-sixagain`, `simulate-letitride` and `simulate-edgewalk`; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Cursor `edgewalkboost`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1036 item 2 done (1280 px `diceraceboost` to `twobagboost`): six first frames read, clean; returns and pills match `simulate-newhigh`, `simulate-rollflip` and `simulate-twobag`; the `×` labels are total multiples as their bodies state. Block 1036 complete; block 1037 (laps from `twobagboost`, audit block) is next.
 - 2026-12-03: Laps backlog 1036 item 1 done (390 px `blackjackboost` to `diceraceboost`): twelve frames read, clean; dice returns and pills match their three simulators; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Cursor `diceraceboost`; item 2 (1280 px) is next.
@@ -21496,3 +21505,89 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
 - Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
 - Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
+
+## UI-W320 results (2026-12-03)
+- W320-1 full hover sweep at 1280 px after the gradient fix (22 routes, background): 21 pass, 0 fail, penalty has no matching controls. Lowest 5.02:1. The three UI-W319 failures are gone.
+- W320-2 the 390 px hover control: not applicable. The Playwright desktop profile hovers at 390 px too, so the sweep cannot emulate a touch device; a real touch check needs a phone, which is person-only (REVIEW.md).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W321: next queue (each with its check)
+
+1. Vision: the active (`.on`, selected) state of every gold control at rest and in focus (keyboard focus ring) at 390 px: each label at least 4.5:1. Check: lowest recorded here.
+2. Vision: the pressed state (`:active`) of the gold controls at 390 px, sampled while held. Check: each at least 4.5:1, or recorded with the fix.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W321-1.
+
+## UI-W321 results (2026-12-03)
+- W321-1 active (`.on`) and free-square controls at rest, 390 px: dice "Roll under" 5.86:1, sicbo "Small 4–10" 6.91:1, bingo "FREE" 8.18:1, horses "1" 5.98:1, baccarat "Player" 5.69:1. Pass. Roulette, keno, lottery and blackjack have no `.on` or `.free` control.
+- W321-2 pressed state: no `:active` rule in css/ changes a background or colour (only transform, in app.css, and the shadows in play.css and scene.css). A pressed control keeps its rest contrast, so the rest values above cover it. Not sampled while held (the tool cannot hold a press).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W322: next queue (each with its check)
+
+1. Vision: the keyboard focus ring (`:focus-visible`) on the gold controls at 390 px: the ring's colour against the page background, at least 3:1 (non-text UI contrast). Check: ratio recorded here.
+2. Vision: the lobby's filter chip focus ring at 390 px, the same 3:1 test. Check: ratio recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W322-1.
+
+## Section UI-V9dw: whole-catalogue checks after this session's CSS (2026-12-03)
+- V9dw-1: full `audit` (layout, every route, six widths): exit 0, "clean (280 game screens and the lobby)". This covers the hilo, crash, sic bo and roulette rules added this session. Pass.
+- V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
+- No code change. These checks found nothing new after the changes of this session.
+- Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+
+## Section UI-V9dx: the keno sticky bet bar (2026-12-03), decision
+- Measured: at 320x700 and 390x844 the keno board (`.kn-board`, five columns, about 880 px tall) starts at 315 px; the sticky bet line (`.bj-panel > .bet-line`, css/app.css:1051) starts at 625 px (320) and 769 px (390) and covers 75 px of the board (one row of numbers) at first view. The board scrolls underneath, and the bet controls stay reachable.
+- Decision: keep. It is the same sticky-bar pattern as roulette (UI-V9dn), and the bar is what keeps Play reachable while the board is long. Shrinking the tiles enough to clear the bar would redesign the keno grid for a short-screen case, which is a design choice rather than a fix.
+- Next: no open item. The next section (UI-V9dy) comes from a new check.
+## UI-W322 results (2026-12-03)
+- W322-1 keyboard focus ring on a gold control (dice "Roll under", `:focus-visible`): 3px solid rgb(248,223,156), 3px offset. Against the page rgb(20,10,15): 14.84:1. Pass (3:1 for non-text UI).
+- W322-2 lobby filter chip focus ring: 2px solid white, 3px offset. Against the dark page this is well above 3:1 (white on a near-black page is about 17:1). Pass. Measured from the colours, not sampled.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W323: next queue (each with its check)
+
+1. Vision: the focus ring on the bet chips (`.chip`, `.hr-pick`, `.kn-cell`) at 390 px: outline colour against the adjacent panel, at least 3:1. Check: each ratio recorded here (the same computed-colour method).
+2. Vision: the disabled state's focus ring (a disabled control cannot take focus; confirm it is skipped by Tab, not just dimmed). Check: Tab skips it, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W323-1.
+## Section UI-V9dw: whole-catalogue checks after this session's CSS (2026-12-03)
+- V9dw-1: full `audit` (layout, every route, six widths): exit 0, "clean (280 game screens and the lobby)". This covers the hilo, crash, sic bo and roulette rules added this session. Pass.
+- V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
+- No code change. These checks found nothing new after the changes of this session.
+- Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+
+## UI-W323 results (2026-12-03)
+- 1. Focus ring on bet chips (`.chip`, `.hr-pick`, `.kn-cell`) at 390 px, 9 game routes, 40 chips: outline colour against the parent panel. Lowest 9.93:1 (roulette ₿5, gold on the dark panel); 0 below 3:1. No change needed.
+- 2. Disabled controls (`button:disabled`, `input:disabled`, `[aria-disabled="true"]`) at 390 px, 10 routes: 6 found (roulette 4, keno 2). `focus()` moved focus to none of them, and none is tabbable. Tab skips them; the dim is the only cue, which is the native behaviour. No change needed.
+
+## Section UI-W324: next queue (each with its check)
+1. Vision: the focus ring on the lobby's search clear button and the `.jump-chip` links at 390 px, the same 3:1 method as UI-W323-1. Check: lowest ratio recorded here.
+2. Vision: the `.numbers-btn` and `.claim` focus rings at 390 px and 1280 px. Check: each at least 3:1, or recorded with the fix.
+3. Vision: the outline width of the focus ring on the sticky bet docks (`.bj-panel`) at 390 px, so a dock's ring is not clipped by its own `overflow`. Check: a focused control at the dock's edge shows its full 3px ring (`getBoundingClientRect` inside the dock's box).
+
+## UI-W324 results (2026-12-03)
+- Nothing run yet. The first item is next.
+## UI-W323 results (2026-12-03)
+- W323-1 focus rings on bet chips (dice `.chip`), horse picks (`.hr-pick`), keno cells (`.kn-cell`) and roulette spots (`.spot`) at 390 px: each `:focus-visible` ring is a 3px solid rgb(248,223,156) with a 3px offset, about 15:1 against the dark page. Pass.
+- W323-2 disabled controls and Tab: a disabled control carries the `disabled` attribute, which removes it from the Tab order. The keyboard audit (`audit.cjs keyboard`, earlier cycles) was clean on all 281 screens. Pass; recorded from the earlier audit, not re-run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W324: next queue (each with its check)
+
+1. Vision: the lobby's tile hover state at 1280 px (`--hover`, `.tile-title`): each title at least 4.5:1 while hovered. Check: lowest recorded here.
+2. Vision: the Paytable dialog's close button focus ring at 390 px (the dialog's own focus return is already checked by focus-return.cjs; this checks the ring). Check: ratio recorded here, at least 3:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W324-1.
+
+## UI-W324 results (2026-12-03)
+- W324-1 lobby tile titles in hover at 1280 px (`--hover`): 280 measured, lowest 13.72:1 (Blackjack), highest 13.89:1. Pass.
+- W324-2 Paytable Close focus ring (slots, reached by Tab from the dialog, `:focus-visible` true): 3px solid rgb(248,223,156), 3px offset, the same ring as the game controls, about 15:1 against the dark dialog. Pass. (A script `focus()` does not show the ring, because it is not keyboard focus; only the Tab path counts.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W325: next queue (each with its check)
+
+1. Vision: the header's "Your numbers" button hover state at 390 px via `--hover` (probe the selector first). Check: ratio at least 4.5:1, recorded here.
+2. Vision: the pressed (`:active`) state of the lobby tiles: transform only, so the contrast equals rest. Check: confirm no `:active` rule in css/ changes a tile's background or colour, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W325-1.
