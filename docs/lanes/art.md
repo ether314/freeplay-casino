@@ -8477,3 +8477,8 @@ Queue, two-hundred-and-ninety-fourth (2026-12-03)
 1. Stop-point check for the lane: every queue since 185 has either passed or recorded its exception (the 192 family and the sloth watch row are the open items, the sins' provenance gap is recorded in queue 291). Check: `grep -c "^Queue, two-hundred" docs/lanes/art.md` prints a count of at least 40, and `git status --short` is empty before the next ship.
 2. Sins at 1440 by 900, 2x, direct check of the seven 288s at 233 px (the laptop's 2x band top; not re-run since queue 273's 119 px line): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-fourth, results (2026-12-03)
+1. Stop-point check: the art notes hold 191 `Queue, two-hundred...` headings; the ship went through on the second attempt with the merge kept (both sides of the notes). The open items are the 192 family and the sloth watch row; the sins' provenance gap is recorded in queue 291.
+2. The seven sins' 288s at 233 px at 2x 1440 by 900 (direct): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
