@@ -19422,3 +19422,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9at-4 (Vision): the no-match line has `role` or `aria-live` so the "No games match" message is announced. Check: `.no-match` has aria-live polite. Files: js/lobby.js only if it fails.
 5. UI-V9at-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9at-1.
+
+## UI-V9at results (2026-12-03): all pass, no code
+- V9at-1: ArrowRight on the first chip moves focus to "Slots · 20". Pass.
+- V9at-2: Escape with "gem" clears the field and keeps focus in it. Pass.
+- V9at-3: "Clear search" returns focus to `game-search`. Pass.
+- V9at-4: `.no-match` is inside an `aria-live="polite"` region. Pass.
+- V9at-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9au (the UI-V9at queue is done).
+
+## Section UI-V9au: next queue (2026-12-03)
+1. UI-V9au-1 (Vision): the jump strip's links are announced with the category ("Gem Rush, Slots"), so a screen reader hears both. Check: the `.jump-chip` accessible text contains the name and the caption. Files: js/lobby.js only if it fails.
+2. UI-V9au-2 (Vision): the featured card's link has a distinct accessible name from the tile for the same game (so the list is not read as duplicates). Check: the featured link text, if the game is also a tile, is the same name; record the decision. Files: none unless it fails.
+3. UI-V9au-3 (Vision): the lobby's `ENTER` text on a tile is hidden from the accessible name (it is an action cue, the link already names the game). Check: the tile link's accessible text does not end with "ENTER" when it is `aria-hidden`. Files: js/lobby.js only if it fails.
+4. UI-V9au-4 (Vision): the tile grid is a list or has `role` so a screen reader counts the games. Check: `#game-tiles` role or element type exposes the count. Files: js/lobby.js only if it fails.
+5. UI-V9au-5 (Vision): `node tools/ui/audit.cjs keyboard --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9au-1.
