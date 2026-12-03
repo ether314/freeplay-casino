@@ -12958,6 +12958,7 @@ Started: item 1 (UI-W55-1).
 - Section UI-W55 closed (1024 px board screens).
 
 Next: UI-W56-1: write five new Vision items for the phone-width board screens (dice, roulette, slots at 390 px: `fold-check`, `tap-size`, `landscape-check` and `small-text` on those three), each with its check, and start the first.
+- UI-W36 item 3, DONE (2026-12-03): Vault Rush at 1280 by 720: the stage is 906 px tall; the cabinet inside it is 846 px (plaque 70, reel frame 534, win lines 30, the bet tools 66, the HUD 102), and the hint sits 1043 px down. The reel frame is the playing surface: shrinking it to fit 720 px would make the reels smaller than the cell floor the lane keeps for play. Decision: the vault scrolls on a 720-tall window, the same case as Keno and Roulette (UI-W34). No change.
 
 ## Section UI-W56: phone-width board screens (2026-12-03)
 
@@ -12977,3 +12978,10 @@ Next: UI-W57-4: the remaining board check, `landscape-check --viewports 568x320 
 - Section UI-W57 closed.
 
 Next: UI-W58-1: write five new Vision items (phone width, game screens) and start the first: the slots Spin at 390 by 844 is inside the fold (confirmed), so the next item is `tap-size --width 320 --ids keno,mines` for the picks at the smallest width.
+- UI-W58-1 DONE: `tap-size --width 320 keno mines`: 102 targets, 0 under 44 px (exit 0). The keno and mines picks meet 44 px at the smallest phone width.
+
+Next: UI-W58-2: `audit --ids keno,mines,slots --widths 320` (the layout of the picks and the slot screen at 320 px), record, then ship.
+- UI-W58-2 DONE: `audit --ids keno,mines,slots --widths 320`: exit 0.
+- Section UI-W58 closed (phone picks and slots at 320 px).
+
+Next: UI-W59-1: write five new Vision items for the phone-width game headers (the Lobby "back" link and title at 320 and 390, the `title-sizes` count, the topbar balance at 320) and start the first with `name-check` excluded (it covers tiles only).
