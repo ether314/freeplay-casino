@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// The sprite ratio check (art lane, ninety-ninth queue, item 3). For each sprite image the page actually loads, it reads the
+// file's pixel width from its name (`-288` is 288 px; no suffix is the 384 px master) and divides it by the device pixels the image
+// draws (its CSS width times the density). The rule is 0.9 to 1.5 (the lane's band). Flat SVG art and the coin's flat tiles are
+// listed but not judged. It runs headless Chromium from /opt/pw-browsers, serves the repo itself, and exits 1 on any sprite out of band.
+//
+// Usage: node tools/assets/sprite-ratio.cjs [--webgl-off] [--routes lobby,slots,slotsboost,gem3d,gemhd] [--cases 320x568@1,390x844@2]
+// Defaults: every route, the cases 320x568@1, 320x568@2, 390x844@1, 390x844@2, 390x844@3, 1280x800@1.
+// Route notes: `slots` and `slotsboost` open the Paytable first, then read the reels (img[data-sym]) and the Paytable icons.
+// The lobby is read after a scroll, so its lazy tiles are loaded.
+// Known failure: the base and Boost Paytable icons (slots, slotsboost) are out of band at every width, so the script exits 1 on a
+// full run until the parked block in docs/lanes/art.md (Blocked, 2026-12-03) is fixed. The reels, the lobby and gemhd pass.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.glb': 'model/gltf-binary' };
+const args = process.argv.slice(2);
+const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
+const WEBGL_OFF = args.includes('--webgl-off');
+const ROUTE_LIST = opt('--routes', 'lobby,slots,slotsboost,gem3d,gemhd').split(',');
+const DEFAULT_CASES = '320x568@1,320x568@2,390x844@1,390x844@2,390x844@3,1280x800@1';
+const CASES = opt('--cases', DEFAULT_CASES).split(',').map((c) => {
+  const [size, dpr] = c.split('@'); const [w, h] = size.split('x').map(Number);
+  return { label: `${w}x${h}@${dpr}`, w, h, dpr: Number(dpr) };
+});
+const ROUTES = {
+  lobby: { hash: '', selector: 'img.sym', paytable: false },
+  slots: { hash: '#/slots', selector: 'img[data-sym], .paytable img', paytable: true },
+  slotsboost: { hash: '#/slotsboost', selector: 'img[data-sym], .paytable img', paytable: true },
+  gem3d: { hash: '#/gem3d', selector: '.paytable img', paytable: true },
+  gemhd: { hash: '#/gemhd', selector: '.paytable img', paytable: true },
+};
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) => {
+  const name = e.currentSrc.split('/').pop();
+  const m = name.match(/-(\d+)\.webp$/);
+  const file = name.endsWith('.webp') ? (m ? +m[1] : 384) : null;
+  const drawn = e.getBoundingClientRect().width * dpr;
+  return { name, file, drawn: Math.round(drawn), ratio: file ? +(file / drawn).toFixed(2) : null };
+});
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', ...(WEBGL_OFF ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
+  let outCount = 0;
+  let failed = null;
+  try {
+    for (const routeId of ROUTE_LIST) {
+      const r = ROUTES[routeId];
+      if (!r) throw new Error(`unknown route ${routeId}`);
+      for (const c of CASES) {
+        const context = await browser.newContext({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: c.dpr });
+        const page = await context.newPage();
+        await page.goto(base + r.hash, { waitUntil: 'load' });
+        await page.waitForTimeout(1500);
+        if (routeId === 'lobby') {
+          for (let y = 0; y < 6000; y += 400) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(120); }
+        }
+        if (r.paytable) {
+          await page.getByText('Paytable', { exact: true }).first().click();
+          await page.waitForTimeout(900);
+        }
+        const rows = await page.evaluate(readRows, { sel: r.selector, dpr: c.dpr });
+        const sprites = rows.filter((x) => x.ratio !== null);
+        const out = sprites.filter((x) => x.ratio < 0.9 || x.ratio > 1.5);
+        outCount += out.length;
+        const ratios = sprites.map((x) => x.ratio);
+        console.log(`${routeId} ${c.label}${WEBGL_OFF ? ' webgl-off' : ''}: sprites ${sprites.length}, min ${ratios.length ? Math.min(...ratios) : '-'}, max ${ratios.length ? Math.max(...ratios) : '-'}, out ${out.length}`);
+        for (const x of out) console.log(`   OUT ${x.name} file ${x.file} drawn ${x.drawn} ratio ${x.ratio}`);
+        await context.close();
+      }
+    }
+  } catch (e) {
+    failed = e;
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  if (failed) { console.log('fatal', failed.message.slice(0, 300)); process.exitCode = 1; return; }
+  process.exitCode = outCount ? 1 : 0;
+});
