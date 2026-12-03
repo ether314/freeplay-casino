@@ -32,7 +32,8 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    const WIDTH = Number((process.argv[process.argv.indexOf('--width') + 1])) || 390;
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });

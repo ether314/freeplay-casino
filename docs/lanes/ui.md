@@ -11442,3 +11442,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: each change in items 1 to 4 keeps its old default (no width flag runs the same 390 check as before). Check: the default runs of the four tools exit as before.
 
 Next: UI-V65-1.
+
+## UI-V65 readings (2026-12-03)
+
+- 1. DONE: `tools/ui/sr-names.cjs` honours `--width` (default still 390): `--width 768` reports "281 routes at 768 px", exit 0.
+- 2. DONE: `tools/ui/focus-return.cjs` honours `--width` (default still 390): 768 and 390 both give 294 dialogs, 0 focus failures.
+- 3. DONE, and it corrects UI-V60-3 (which I had recorded as "not run"): `dialog-widows.cjs` already took `--width`; `--width 320` gives 294 dialogs, 602 paragraphs, 0 one-word last lines.
+- 4. DONE, no change needed: `audit.cjs contrast --ids arcade,progress --widths 1024` already works (the header names `--widths`); CONTRAST clean at 1024 px. That closes UI-V63-5 (which I had recorded as "not run").
+- 5. PASS: the default runs are unchanged: `dialog-widows.cjs` 294 dialogs, 0 one-word last lines; `sr-names.cjs` 281 routes at 390 px, clean.
+- Section UI-V65 closed. Next: write UI-V66 from the Vision list before starting its first item.
+
+## Section UI-V66: the 768 px checks, now that the tools read their width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `dialog-widows.cjs --width 768` (the Paytable and "Your numbers" paragraphs at the tablet width). Check: exit 0.
+2. Vision: `focus-return.cjs --width 1024` (a laptop width, the dialogs' focus). Check: exit 0.
+3. Vision: `sr-names.cjs --width 1024`. Check: exit 0.
+4. Vision: `audit.cjs contrast --ids lobby --widths 768` (the lobby's contrast at the tablet width). Check: exit 0.
+5. Vision: `title-check.cjs` and `name-check.cjs` (the names do not depend on width; a rerun after the UI-V65 tool edits confirms they still parse and pass). Check: both exit 0.
+
+Next: UI-V66-1.
