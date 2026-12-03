@@ -11673,3 +11673,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `small-text.cjs --below 11 --width 1024` (laptop text size). Check: 0 player-read text under 11 px.
 
 Next: UI-V76-1.
+- 2026-12-03: V74-4 PASS: `tap-size.cjs --width 390 --ids lobby`: 468 pointer targets checked, 0 under 44 px where a tap lands (exit 0).
