@@ -18617,3 +18617,147 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9m-5 (Vision): the title-check (`node tools/ui/title-check.cjs`) still names every game's tab title after the lobby changes. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9m-1.
 
+
+
+## UI-W272 sweep result (full run, 390 px, all 280 routes)
+
+- First full sweep: 280 routes, 1610 controls pressed, 785 covered (skipped), 160 gaps. Every gap was a chance-game control with no press state: pick numbers (`.ck-num`, incl. `.on`), Sic Bo bets (`.sb-bet`), Bingo cells (`.bg-cell`), Crash auto-cash-out (`.crash-auto`), Pick Three/cards/coins (`.pk-card`, `.pc-coin`) and penalty zones (`.pen-zone`). Routes: bingo, chuckaluck, crash, facepick, fivefaces, fourfaces, penalty, pickcard, pickcoin, pickthree, sicbo, sixsymbols, threefaces, twodice, twofaces, plus the boost variants.
+- W272-3 fix (css/app.css, one rule): all seven classes sink 2 px while pressed, `:not(:disabled)` only.
+- Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
+- Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
+- Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.
+
+## UI-V9e-1 result (2026-12-03): Up and Down in the grid
+- Decision: Up and Down move to the tile in the same column of the row above or below (nearest column when the rows differ in width). Up from the first tile still goes to the search (UI-V9d-5). Rejected: reading-order steps for Up and Down (that is what Left and Right do).
+- Probe: 390 px (one column) Down, Down → tiles 1, 2; 1280 px (three columns) Down from 0 → 3, Down → 6, Up from 7 → 4; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9e-2.
+
+## UI-V9e-2 result (2026-12-03): the ENTER hint sits inside the tile
+- Probe at 390 px: the focused tile is 13 to 377 px wide, 342 to 630 px tall; the "ENTER" hint is 253 to 357 px by 550 to 595 px, opacity 1. No code.
+
+## UI-V9e-3 result (2026-12-03): the featured link's Tab place
+- Probe: Tab order from the top is skip link, brand, Sound, menu, Your numbers, the featured game link ("TODAY'S FEATURE"), today's pick, Achievements, Arcade, then the games and filters. Sensible; no code.
+
+## UI-V9e-4 result (2026-12-03): the search still clears on return
+- Re-probe: "dice", open the game, go back → value "", 280 tiles. Matches the UI-V9b-1 decision. No code.
+
+## UI-V9e-5 result (2026-12-03): the arrow walk at 320 px
+- Probe: at 320 px, Right from tile 1 walks all 280 tiles (279 steps), ends on the last tile, no page errors. No code.
+
+## Section UI-V9f: next queue (2026-12-03, from the Vision list)
+1. UI-V9f-1 (Vision): Home and End in the grid go to the first and last game shown. Check: on the lobby, End focuses the last tile and Home the first; with a query, both use the filtered list. Files: js/lobby.js.
+2. UI-V9f-2 (Vision): the count line follows a category chip while a query is set. Check: "dice" + the Slots chip → the count reads the matches inside Slots (not 68). Files: js/lobby.js.
+3. UI-V9f-3 (Vision): Escape on a focused tile returns focus to the search field, with its text kept. Check: tile focused → Escape → the field is focused and holds "dice". Files: js/lobby.js.
+4. UI-V9f-4 (Vision): Enter on a focused tile opens its game (the native link). Check: focus a tile, Enter → the hash is the tile's route. Files: none unless it fails.
+5. UI-V9f-5 (Vision): the lobby's filter bar keeps its tab order after a Home/End move. Check: after ArrowRight on the chips, Tab leaves the bar to the games. Files: none unless it fails.
+- Next: UI-V9f-1.
+
+## UI-V9f-1 result (2026-12-03): Home and End in the grid
+- Decision: Home and End go to the first and last game shown (the filtered list when a query or chip is on). Rejected: Home and End moving the caret in the search field (they are for the field when it has focus; the grid handles them only from a tile).
+- Probe at 390 px: End from tile 5 → 279 (Gem Pairs); Home → 0 (Gem Rush); "dice" + ArrowDown + End → 67 (the last of 68 matches); no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9f-2.
+
+## UI-V9f-2 result (2026-12-03): the count follows the chip
+- Probe at 390 px: "gem" + Slots → "3 games match “gem”" and 3 tiles. "dice" + Slots (no Slots match) → count hidden, no-match line "in Slots". No code.
+
+## UI-V9f-3 result (2026-12-03): Escape on a game returns to the search
+- Before: focus stayed on the game after Escape. Fix: Escape on a focused tile focuses the field, its text kept. Probe after: focus on `game-search` with "dice".
+
+## UI-V9f-4 result (2026-12-03): Enter on a game opens it
+- Probe: focused "Dice Climb" tile, Enter → `#/diceclimb`. No code.
+
+## UI-V9f-5 result (2026-12-03): chips stay Tab stops (reverted)
+- Tried: a roving tabindex on the chips (selected chip 0, others -1), so Tab leaves the bar in one stop. Result: `keyboard` audit exit 1 on the lobby at 1280 ("Tab never reaches" Slots, Table games, Player-favored, Free play). The audit's rule (every visible control is Tab-reachable) is the repo's, so the change is reverted. Decision: the chips stay Tab stops; the arrow keys still move and select between them. Item dropped.
+- Check after revert: `node tools/ui/audit.cjs keyboard --ids lobby` → "KEYBOARD: clean (1 screens)".
+
+## Section UI-V9g: next queue (2026-12-03, from the Vision list)
+1. UI-V9g-1 (Vision): the keyboard audit on the lobby is clean after the chip tab-stop change. Check: `node tools/ui/audit.cjs keyboard --report FILE` on the lobby, exit 0 (run in the background; wait with one exit wait).
+2. UI-V9g-2 (Vision): Shift+Tab from the search goes to the selected chip, not the last chip. Check: probe Shift+Tab from the field lands on the "On" chip. Files: none unless it fails.
+3. UI-V9g-3 (Vision): the arrow-selected chip keeps its focus ring off on a mouse click (focus-visible stays false). Check: probe as UI-W-chip mouse check. Files: none unless it fails.
+4. UI-V9g-4 (Vision): the Home and End keys on the chip bar go to the first and last chip (the tabs pattern). Check: End on "All games" → "Free play" chip focused. Files: js/lobby.js if it fails.
+5. UI-V9g-5 (Vision): the search field's aria-controls points at the tile grid so a screen reader knows what the query filters. Check: the field has aria-controls naming the `.tiles` id. Files: js/lobby.js.
+
+- Note (2026-12-03): UI-V9g-1 ran the keyboard audit with the roving tabindex in place and it failed (exit 1, four chips); the revert is below and the rerun is next.
+
+## UI-V9g-1 result (2026-12-03): keyboard audit clean after the revert
+- Keyboard audit on the lobby at 1280: clean (exit 0) with the chips as Tab stops again.
+- Next: UI-V9g-2.
+
+## UI-V9g-2 result (2026-12-03): dropped
+- It depended on the roving chip tab stop, which was reverted (UI-V9f-5). Dropped; no code.
+
+## UI-V9g-3 result (2026-12-03): no ring on a chip tap
+- Probe (earlier, UI-V9d-1): a mouse click on "Slots" leaves `:focus-visible` false. No code.
+
+## UI-V9g-4 result (2026-12-03): Home and End on the chips
+- Probe: End on "All games" → "Free play · 18"; Home → "All games · 280". The chip handler already does this. No code.
+
+## UI-V9g-5 result (2026-12-03): the search names the grid
+- Decision: the grid has id `game-tiles` and the field carries `aria-controls="game-tiles"`. Rejected: a visible hint (the screen-reader link needs no visible text).
+- Probe: aria-controls `game-tiles`, the tiles element has that id.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: the next Vision section. The UI-V9g queue is done; write UI-V9h before the next item.
+
+## Section UI-V9h: next queue (2026-12-03, from the Vision list)
+1. UI-V9h-1 (Vision): the "Clear search" button shows a focus ring at 390 px when focused by Tab. Check: focus it with Tab, the computed outline is not "none" and is at least 2 px. Files: css/app.css only if it fails.
+2. UI-V9h-2 (Vision): the search count line is read by a screen reader once a query changes (aria-live polite stays on). Check: `aria-live` is "polite" on `.search-count` and the no-match line. Files: none unless it fails.
+3. UI-V9h-3 (Vision): the search field's width is full at 320 px (no clipped placeholder). Check: the field's box width is the game column width at 320, and the placeholder text is not truncated (scrollWidth <= clientWidth). Files: css/app.css only if it fails.
+4. UI-V9h-4 (Vision): the "/" shortcut is not triggered while typing in the search field. Check: type "a/b" in the field; the field value is "a/b" and focus stays in it. Files: none unless it fails.
+5. UI-V9h-5 (Vision): the tile grid keeps focus on the same tile after a filter chip press is re-rendered with the same tile visible. Check: focus a tile, press Enter on the "All games" chip (the same list), the focused tile is still the one focused before, or the decision is recorded. Files: js/lobby.js.
+- Next: UI-V9h-1.
+
+## UI-V9h results (2026-12-03): all pass, no code
+- V9h-1: Tab to "Clear search" at 390 px → outline solid 3 px. Pass.
+- V9h-2: `.search-count` and `.no-match` both aria-live polite. Pass.
+- V9h-3: the field at 390 px: client width 324 = scroll width 324, no clipped placeholder. Measured at 390 only; the 320 px width is not measured here and is open for a later run.
+- V9h-4: "a/b" typed in the field → value "a/b", focus stays in the field. Pass.
+- V9h-5: moot. A chip press moves focus to the chip (UI-V9d-1), so a tile's focus cannot survive a chip press; no code.
+
+## Section UI-V9i: next queue (2026-12-03, from the Vision list)
+1. UI-V9i-1 (Vision): the search field's width at 320 px (UI-V9h-3's open measure). Check: at 320 px, client width equals scroll width on the field. Files: css/app.css only if it fails.
+2. UI-V9i-2 (Vision): the count line text is not clipped at 320 px when a long query is typed. Check: type a 30-character query at 320; the count line's scrollWidth is within its box (no horizontal scroll). Files: css/app.css only if it fails.
+3. UI-V9i-3 (Vision): the no-match line wraps at 320 px without a lone word on its last line. Check: `node tools/ui/text-widows.cjs` at 320 reports no lone word in the no-match line. Files: none unless it fails.
+4. UI-V9i-4 (Vision): the lobby search keeps its typed text when the window is resized across 1024 px (the placeholder hint updates on reload only; the text is kept). Check: type "dice", resize 1280 → 390 in the page, the field value is still "dice". Files: none unless it fails.
+5. UI-V9i-5 (Vision): the "Clear search" button's name is the visible text (no separate aria-label that differs). Check: the button's accessible name equals "Clear search". Files: js/lobby.js only if it differs.
+- Next: UI-V9i-1.
+
+## UI-V9i results (2026-12-03): all pass, no code
+- V9i-1: the field at 320 px: client 254 = scroll 254. Pass (closes the UI-V9h-3 open measure).
+- V9i-2: a 30-character query at 320 px with zero matches: the count line is hidden and the no-match line does not overflow; the page does not scroll sideways. Measured on a zero-match query only (a match count line at 320 is not measured here).
+- V9i-3: `node tools/ui/text-widows.cjs --widths 320` → "one-word last lines 0" over 1435 paragraphs and titles, exit 0.
+- V9i-4: "dice" kept through a 1280 → 390 resize. Pass.
+- V9i-5: the Clear button has no aria-label; its accessible name is its visible text "Clear search". Pass, no code.
+- Next: write UI-V9j (the queue is empty after this).
+
+## Section UI-V9j: next queue (2026-12-03, from the Vision list)
+1. UI-V9j-1 (Vision): a long match count line at 320 px does not overflow (the V9i-2 gap: a matching query, not a zero-match one). Check: type "dice" at 320, the `.search-count` scrollWidth is within its clientWidth. Files: css/app.css only if it fails.
+2. UI-V9j-2 (Vision): a highlighted title (`.q-mark`) at 320 px does not break a tile title across a line in the middle of a word. Check: at 320, "Dice" marked in "Dice Climb" keeps the word whole on its line. Files: css/app.css only if it fails.
+3. UI-V9j-3 (Vision): the no-match "Clear search" leaves the category chip where it is (decision recorded). Check: Slots + "zzzz" → Clear search → the Slots chip is still `.on`. Files: none unless it fails.
+4. UI-V9j-4 (Vision): the "/" shortcut is ignored while a dialog is open (the modal guard). Check: open a Paytable or "Your numbers" dialog on a game, press "/", the search field is not focused. Files: js/lobby.js only if it fails.
+5. UI-V9j-5 (Vision): the lobby search's `aria-controls` target exists at every width (the id is on the grid even with zero tiles). Check: zero matches → `#game-tiles` exists. Files: none unless it fails.
+- Next: UI-V9j-1.
+
+## UI-V9j results (2026-12-03): all pass, no code
+- V9j-1: "dice" match count at 320 px: 288 = 288, not hidden, no overflow. Pass.
+- V9j-2: the marked "Dice" in "Dice Climb" at 320 px: one line (mark 21 px inside a 23 px title), the word is not split. Pass.
+- V9j-3: Slots + "zzzz" → Clear search → the Slots chip stays on. Pass.
+- V9j-4: "Your numbers" open, "/" pressed → focus stays on the dialog button, search empty. Pass (the modal guard works).
+- V9j-5: zero matches → `#game-tiles` exists. Pass.
+
+## Section UI-V9k: next queue (2026-12-03, from the Vision list: the widths between phone and desktop)
+1. UI-V9k-1 (Vision): the search placeholder at 768 px has no "(press /)" hint (the hint is for 1024 px and up; 768 is a touch width). Check: placeholder at 768 is "Search N games". Files: none unless it fails.
+2. UI-V9k-2 (Vision): the search field spans the lobby column at 768 px (no narrow field). Check: field box width at 768 is at least 60% of the viewport. Files: css/app.css only if it fails.
+3. UI-V9k-3 (Vision): the count line at 1024 px sits under the field without a gap larger than 24 px. Check: the gap between the field bottom and the count top at 1024. Files: css/app.css only if it fails.
+4. UI-V9k-4 (Vision): the arrow keys work on a 1024 px grid (three or four columns). Check: ArrowDown from tile 0 goes to the tile in the column below. Files: none unless it fails.
+5. UI-V9k-5 (Vision): the no-match line at 1024 px is one line (no widow on the second line). Check: `node tools/ui/text-widows.cjs --widths 1024` has no lone word in the no-match line. Files: none unless it fails.
+- Next: UI-V9k-1.
+
+
+## UI-W273 results
+
+- Usage figures: weekly figure: not visible; five-hour figure: not visible (this session has no usage display, so no pause was taken).
+- W273-1 Press sweep at 320 px, all 280 routes: 1642 controls pressed, 753 covered (skipped), 1 gap. The gap, the Add ₿50.00 chip on bothhigh, passes on a fresh read (matrix 0, 2) and was a measurement artifact.
+- W273-2 Fix to the sweep (tools/ui/press-sweep.cjs): a gap is re-checked once on a freshly loaded page, and reported only if it fails twice. Check: `press-sweep --ids bothhigh,roulette --width 320` reports 0 gaps.
+- Next: W274, the 390 px press sweep rerun on the full lobby to confirm the chance-game fix holds at phone width (`press-sweep --width 390`, background, wait on its pid).
