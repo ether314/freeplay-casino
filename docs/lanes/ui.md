@@ -22614,3 +22614,29 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W363: queue (each with its check)
 1. Vision: the Paytable Close button at 320 px at rest for the three Paytable games (`--width 320 --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
 - Next: UI-W363-1.
+
+## UI-W358 results (2026-12-03): the header return line on each game route at 390 px (`span.muted.small`)
+| route | lowest | result |
+|---|---|---|
+| roulette | 12.65:1 | pass |
+| keno | 12.65:1 | pass |
+| baccarat | 12.73:1 | pass |
+| craps | 12.57:1 | pass |
+| sicbo | 12.67:1 | pass |
+| hilo | 12.60:1 | pass |
+| bingo | 12.65:1 | pass |
+| crash | 12.59:1 | pass |
+| triple | 12.48:1 | pass |
+| nudge | 12.62:1 | pass |
+| wheel | 12.65:1 | pass |
+| dice | 12.73:1 | pass (UI-W357) |
+| slots | no header return line (not measured; its return is in the Paytable) | n/a |
+| gem3d | no header return line (not measured; its return is in the Paytable) | n/a |
+
+Lowest across the measured routes: 12.48:1. No change.
+
+## Section UI-W359: next queue (each with its check)
+1. Vision: the header return line at 320 px for dice and roulette (the narrower phone width for item 2 of UI-W358). Check: lowest recorded, at least 4.5:1.
+2. Vision: the bingo and keno card or grid labels at 390 px (`.bingo-cell` and `.kn-cell` text, the smaller numbers). Check: lowest per selector recorded, at least 4.5:1; a fail is fixed in the game's CSS (css/app.css or the lane's own files).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W359-1.
