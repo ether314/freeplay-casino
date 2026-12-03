@@ -13112,6 +13112,8 @@ Next: UI-W68-2: `audit keyboard --ids arcade,progress` (the page routes' focus o
 - Section UI-W68 items 2 and 3 closed. Items 1, 4 and 5 stay as Vision items (they need a tool option or a read in the feel lane).
 
 Next: UI-W69-1: a keyboard pass on the game screens with the most controls: `audit keyboard --ids dice,slots,keno` (background if it runs long; it takes about two minutes), record, then ship.
+- UI-W37 item 2, DONE (2026-12-03): `title-sizes.cjs --widths 360`: 280 routes, 16 without a visible title (the art-titled screens, as before); 2 sizes: 22 px (255 routes) and 22.4 px (9 routes). At most two sizes, exit 0.
+- Next: item 1 (the lobby's first tile row at 360 by 740 and 390 by 844).
 - UI-W69-1 DONE: `audit keyboard --ids dice,slots,keno`: clean on 3 screens (exit 0).
 - Section UI-W69 closed for item 1.
 
