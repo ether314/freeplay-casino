@@ -14311,3 +14311,15 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
 - UI-W139 item 5 LOOKED (progress at 320 by 568): clean; the level card and challenge card fit.
 - UI-W139 item 2 (tile hover at 1280, screenshot) carried to UI-W140 item 1.
 - Recorded limit (UI-W139-4b): the lobby's "Player-favored · 127" chip at 320 px breaks at its hyphen. Fix options for a later cycle: shorten the label (lobby.js copy, games or features lane's text) or a non-breaking hyphen (U+2011) in the label text, which needs the lobby owner's copy call.
+- UI-W138 item 3 closed by UI-W139 item 1 (the scripted win check, `tools/playtest/gemswap-win.cjs`, 390 and 320 px).
+- UI-W139 item 2 LOOKED (lobby tile hover at 1280 by 800): the Gem Rush 3D tile lifts with a deeper shadow; its neighbours stay aligned. No fault.
+- UI-W139-4b tried and rejected: a non-breaking hyphen in the "Player-favored" label (`js/lobby.js:300`) wraps the 320 px chip at its middle dot instead (still two lines) and makes the two half-width columns uneven (150 and 132 px). Reverted; the 320 px limit stays as recorded.
+
+## Section UI-W140: the queue (2026-12-03)
+
+  1. The lobby's filter row at 390 px after UI-W139 item 4: `audit --ids lobby --widths 390` exit 0 (done in UI-W139) plus a tap-size check: `tap-size lobby --width 390`, 0 under 44 px (done). Look: the four lower chips on one line each (done).
+  2. Gem Swap win at 390 px, the readout in motion (a second frame 300 ms after the first): `tools/playtest/gemswap-win.cjs --width 390`, exit 0 (done in UI-W139).
+  3. The 320 px filter chips (the recorded limit): decide whether to shorten the chip labels in `js/main.js` categories (shared, games and features lanes) or leave the hyphen break. Check: `tap-size lobby --width 320` 0 under 44 px and `audit --ids lobby --widths 320` exit 0 (both pass now).
+  4. The top bar at 768 px (the header wrap, decided in UI-W135): look at a 2-row header against a 1-row header; decide to keep. Check: `audit --ids lobby --widths 768` exit 0.
+  5. The lobby hero at 1024 by 768 (the desktop band with the coin beside the copy): screenshot, read the coin clearance. Check: heroph-style overlap read 0 px at 1024.
+- Next: UI-W140-5 (the lobby hero at 1024 by 768).
