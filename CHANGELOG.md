@@ -1,3 +1,7 @@
+## UI lane: the lobby's hero is a little shorter on short phones
+
+On phones up to 560 px wide and 760 px tall the hero card's padding, title and italic line are tighter, so the card is 28 px shorter (452 to 424 px at 390 by 700). The art and the text stay.
+
 ## UI lane: the Lucky Wheel's Spin stays on the phone's first screen
 
 On phones up to 560 px the Wheel's bet panel (chips, bet line and Spin) sticks to the bottom edge while the wheel and the pays table are read. Spin is on the first screen at 320 and 390 px (bottom 830 and 832).
