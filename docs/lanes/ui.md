@@ -21410,3 +21410,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
 - The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
 - Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
+
+## Section UI-V9ds: the 320 px review, the next families (2026-12-03)
+- Screenshots at 320x700, sideways scroll 0 on keno, bingo, craps, sic bo and three-card. Looked at by eye: keno, craps, sic bo.
+- UI-V9ds-1: sic bo at 320: the three 84 px dice ran past the felt (16 to 304 px) to 314 px and sat off-centre. At 340 px and below the dice are 72 px with an 8 px gap (`css/app.css`, with `body .sb-dice` for specificity: sicbo.css loads after app.css). Measured: dice 44 to 276 px, centred on the felt. 390 unchanged. `audit --ids sicbo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
+- Keno at 320 (recorded, not changed): the sticky bet bar covers the bottom row (26 to 30) on first view; the board scrolls into view. Same class as the roulette limit in UI-V9dn.
+- Not looked at by eye: bingo and three-card (sideways scroll 0 only). Next: UI-V9dt.

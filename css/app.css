@@ -682,6 +682,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   /* UI-V9dm-1: at 320 px the five choices fit one row only with narrower chips (the 58 px minimum is for wider phones) */
   @media (max-width: 340px) { .crash-autos .crash-auto { min-width: 50px; padding: 6px 8px; } }
   /* UI-V9dq-1: at 320 px the two hilo cards (124 px slots + 18 px gap = 266 px) wrapped one above the other, so Deal fell below the fold. Smaller slots keep them on one row */
+  /* UI-V9ds-1: at 320 px the three sic bo dice (84 px each) ran past the felt by about 10 px and sat off-centre. Smaller dice keep them inside */
+  @media (max-width: 340px) { body .sb-dice { gap: 8px; } body .sb-dice .craps-die { width: 72px; height: 72px; border-radius: 16px; } }
   @media (max-width: 340px) { .hilo .hl-row { gap: 10px; } .hilo .hl-slot { width: 112px; height: 160px; } .hilo .hl-card { width: 104px; height: 150px; } body .hilo .hl-felt { gap: 10px; padding: 14px 12px 12px; } }
 
   body .kn-board { grid-template-columns: repeat(8, 1fr); }
