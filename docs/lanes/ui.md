@@ -17553,6 +17553,23 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W245-1.
 
+## UI-W208b result (2026-12-03): five audits clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids roulette --widths 320`: exit 0.
+- 2. `audit --ids dice --widths 768`: exit 0.
+- 3. `audit --ids keno --widths 768`: exit 0.
+- 4. `audit --ids slots --widths 320`: exit 0.
+- 5. `audit --ids blackjack --widths 1280`: exit 0.
+- Decision: no change. These routes were not measured at these widths before; all are clean.
+
+## Section UI-W209b: next queue, five Vision items (2026-12-03)
+1. Game screens at 1024 px: `tap-size --width 1024 --ids keno,blackjack,roulette` count recorded (desktop size, not a fault; decision recorded as in UI-W172b).
+2. Lobby at 768 px: `landscape-check` is not needed; instead `audit --ids lobby --widths 768` (standing, after the UI-W200b and UI-W202b CSS changes).
+3. Lucky Wheel at 768 px: `audit --ids wheel --widths 768` exit 0.
+4. Vault Rush at 390 px: `audit --ids vaultrush --widths 390` exit 0.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W209b-2 (the first item is a measurement with a recorded decision, so it is next after the audits).
+
 ## UI-W245 results
 
 - W245-1 Keno drawn balls after a draw: still not run; open in the queue.
@@ -17570,4 +17587,3 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Baccarat Player, Banker and Tie zones at 320 share one row. Check: `.bac-zone` tops are equal at 320 on #/baccarat.
 
 - Next: UI-W246-1.
-
