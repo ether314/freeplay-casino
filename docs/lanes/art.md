@@ -4308,8 +4308,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, seventieth (2026-12-03)
 Written when the sixty-ninth queue closed. Three open items, each a measurement on a density the sizing sweep has not yet covered.
 
-1. The base lobby tile at 390 by 844, 2x (a lower-density phone, after a search for "Gem Rush"): the file loaded and the drawn device pixels. Premise: the srcset's `2x` copy is `tile-gem-rush-384.webp`, so a 2x phone should take 384, not 576. Check: the ratio against the rule, decided with the file named.
-2. The Boost lobby tile at 320 by 640, 3x (after a search for "Gem Rush Boost"): the same read as the base tile at this width (sixty-eighth queue, item 1). Check: the ratio, decided the same way.
+1. DECIDED 2026-12-03, no change: the base lobby tile at 390 by 844, 2x loads `tile-gem-rush-384.webp` (384 px), drawn at 308 device px: a ratio of 1.25. The premise held: a 2x phone takes the 384 copy.
+2. DECIDED 2026-12-03, no change: the Boost lobby tile at 320 by 640, 3x loads `tile-gem-rush.webp` (576 px), drawn at 413 device px: a ratio of 1.39, the same as the base tile at this width.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-first (2026-12-03)
+Written when the seventieth queue closed. The sizing sweep is complete. Three open items, each a read of the shared log or a check on the ui lane's open questions, since those are the lane's only outstanding work.
+
+1. Read `docs/lanes/cross-lane.md` on `origin/main` for a ui-lane reply to the pink-corner line (fifty-sixth queue) and to the 3D Paytable Close overlap (fifty-seventh queue, item 3). Check: a reply, a change, or none; each result written here, decided either way.
+2. Read `docs/lanes/cross-lane.md` for a reply to the "Gem Rush 3D HD" tile question (fifty-third queue). Check: an answer or none; the lane makes no tile until the answer is in the notes.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
