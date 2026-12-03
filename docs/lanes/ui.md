@@ -12059,3 +12059,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `small-text.cjs --below 11 --width 320` standing guard. Check: 0 player-read text under 11 px.
 
 Next: UI-W13-1.
+
+### UI-W13 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs contrast --ids arcade --widths 1366`: clean (exit 0).
+- 2. PASS: `arcade-hud.cjs --widths 320`: no overflow or null text on 9 arcade routes (exit 0).
+- 3. PASS: `picture-gap.cjs --min 10 --width 320`: 101 pictures, none closer than 10 px (exit 0).
+- 4. READ (recorded count, not a gate): `fold-check.cjs --width 320 --height 568`: 264 action buttons, 260 below the fold, the phone-height condition in REVIEW.md (2026-11-24). Gaps above the stage outside the band: 0. Exit 1 on the count; nothing changed, no route added.
+- 5. PASS: `small-text.cjs --below 11 --width 320`: 0 text elements under 11 px on 280 routes.
+- Section UI-W13 closed.
+
+## Section UI-W14: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1280` standing guard at the desktop width. Check: clean.
+2. Vision: `focus-return.cjs --width 320` standing guard. Check: exit 0.
+3. Vision: `sr-names.cjs --width 1280` standing guard. Check: exit 0.
+4. Vision: `text-widows.cjs --widths 1280` standing guard. Check: 0 one-word last lines.
+5. Vision: `landscape-check.cjs --viewports 667x375` (the phone held sideways, the smaller size); a recorded count, not a gate. Check: sideways 0.
+
+Next: UI-W14-1.
