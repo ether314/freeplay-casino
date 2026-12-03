@@ -3728,9 +3728,9 @@ Items 1 to 4 are decided; item 5 is next.
 Written when the eighth queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change: the Boost route's STOP at 390 px, 2x during an auto run (`n1/n1-stop-boost-390.png`, scratchpad). The STOP is the same red as the base's, as the T73-A fix set it, with a white label, so it reads as a stop rather than a spin. Item 2 is next.
-2. The base Gem Rush's win count-up at 320 px: whether the WIN figure's count reads while it counts. Premise: a real reel win is needed for the count-up; a forced payout does not run it. Check: a 2x capture mid-count from a real win, read by eye, or recorded as not reachable without a real win.
-3. The 3D Gem Rush's STOP at 390 px during an auto run: whether it matches the flat machine's STOP. Check: a 2x capture on `gem3d` in the STOP state, read by eye against `m1/m1-stop-slots-320.png`.
+2. RECORDED 2026-12-03, a limit, not a defect: the win count-up at 320 px needs a real reel win. The count-up runs from the reel result in `js/games/slots.js`, and the store's forced payout settles the round without it, so no mid-count frame can be taken from a forced win. Reaching it would mean forcing a reel result, which is the games lane's file; that is not done here. The count-up stays unread at 320 px, and the rest of the queue goes on.
+3. DECIDED 2026-12-03, no change: the 3D Gem Rush's STOP at 390 px, 2x during an auto run (`n3/n3-stop-gem3d-390.png`, scratchpad). It matches the flat machine's STOP: the same red and white label, with the same sheen glint at the right edge. Item 4 is next.
 4. The Boost Paytable's star note at 320 px, 2x: whether its copper rule reads against the copper-tinted dialog. Premise: T77-A read the rule at 320 px below the fold. Check: a scroll to the star note and a 2x capture, read by eye.
 5. The notes: the ninth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the ninth queue's last line.
 
-Item 1 is decided; item 2 is next.
+Items 1 and 3 are decided; item 2 is a recorded limit; item 4 is next.
