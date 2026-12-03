@@ -859,6 +859,7 @@ body .bac-zone-odds { text-wrap: balance; }
 .jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
 .jump-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
 .jump-chip:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .jump-chip:hover { transform: none; } } /* UI-W203b-1: the 1px lift is motion too */
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em;  white-space: nowrap; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
