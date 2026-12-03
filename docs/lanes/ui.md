@@ -13409,3 +13409,9 @@ Next: UI-W93-1: the standing set again after the next merge that changes a game 
 - Section UI-W93 closed.
 
 Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that changes a game file.
+
+## Section UI-W94: the four open layout items are now person-only (2026-12-03)
+
+- Written to REVIEW.md (person-only, not blocking): board order on phones; phone height; dice Roll on desktop; accepted limits (desktop taps above 768 px, gem swap cells at 320 px).
+- Decisions the lane holds until the owner answers, per "Blocked items: resolve them yourself" (kind 2): keep the board order as it is; keep the phone-height counts recorded; keep the dice Roll unchanged (no new zoom rule); keep both accepted limits. Each is recorded with its alternative above.
+- Section UI-W94 closed. Standing set: UI-W92 (re-run after the next game-file merge).
