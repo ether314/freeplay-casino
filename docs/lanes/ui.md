@@ -22856,3 +22856,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Header controls in hover at 390 px. Check: `text-contrast.cjs --route lobby --sel "header button, header a" --hover --width 390`, lowest recorded, at least 4.5:1.
 5. Lobby `.no-match` in hover at 390 px after `--type zzzz` (the clear-search link). Check: `text-contrast.cjs --route lobby --type zzzz --sel ".no-match" --hover --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W370-1.
+
+## UI-W370 results (2026-12-03)
+- 1. Hero copy at 1280 px, claimed: 2 measured, lowest 14.15:1. Pass.
+- 2. Filter chips in hover at 390 px: 5 measured, lowest 9.47:1 (selected chip). Pass.
+- 3. Featured card in hover at 320 px: 17.91:1. Pass.
+- 4. Header controls in hover at 390 px: 4 measured, lowest 10.42:1. Pass.
+- 5. No-match text in hover at 390 px: 12.18:1. Pass.
+
+## Section UI-W371: five more Vision items, each with its check
+1. Lobby's filter chips at 320 px in hover. Check: `text-contrast.cjs --route lobby --sel "button.filter" --hover --width 320`, lowest recorded, at least 4.5:1.
+2. Lobby's `.search-count` in hover at 390 px after `--type sl`. Check: `text-contrast.cjs --route lobby --type sl --sel ".search-count" --hover --width 390`, lowest recorded, at least 4.5:1.
+3. Lobby `.pg-card p` at 390 px in hover. Check: `text-contrast.cjs --route lobby --sel ".pg-card p" --hover --width 390`, lowest recorded, at least 4.5:1.
+4. Lobby `.jump-chip` in hover at 390 px after `--visit dice,slots`. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 390`, lowest recorded, at least 4.5:1.
+5. Lobby `.claim p` in hover at 390 px with `--unclaimed`. Check: `text-contrast.cjs --route lobby --sel ".claim p" --hover --unclaimed --width 390`, lowest recorded, at least 4.5:1.
+- Next: UI-W371-1.
