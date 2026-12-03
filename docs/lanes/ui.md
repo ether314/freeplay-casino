@@ -11812,3 +11812,24 @@ Weekly figure: not visible; five-hour figure: not visible (the session's usage d
 
 Next: UI-V81-1.
 - 2026-12-03: UI-V81-1 PARTIAL (Mines, and its boosted twin): `css/mines.css` phone rule (560 px wide and 900 tall or less): grid 300 px (cells 48 px), readout padding 6 px, chips 48 px. Start bottom 961 to 882 px at 390 by 844; still 38 over (my estimate of 27 was low: the readout's two rows are the rest). Audit clean on `mines`, `minesboost` at 320 and 390. Left: 38 px, the readout in one row (a layout choice, not made here).
+
+### UI-W2 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids arcade --widths 768`: clean (exit 0).
+- 2. PASS: `audit.cjs --ids progress --widths 320`: clean (exit 0).
+- 3. PASS: `small-text.cjs --below 11 --width 1280`: 0 text elements under 11 px on 280 routes.
+- 4. PASS: `focus-return.cjs --width 320`: 294 dialogs, 0 focus failures (exit 0).
+- 5. PASS: `dialog-widows.cjs --width 320`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- Section UI-W2 closed.
+
+## Section UI-W3: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `text-widows.cjs --widths 320` for game screens only (the lobby's titles are the recorded limit). Check: no game-screen one-word last line.
+2. Vision: `audit.cjs --ids lobby --widths 768,1280` (the lobby at the two widths the tile change touches most). Check: clean.
+3. Vision: `return-text.cjs --lobby` after the tile change (the lobby names and returns). Check: exit 0.
+4. Vision: `tap-size.cjs arcade progress lobby` at 1024 px (the wider tap set; the tool measures 390 only, so record that and rerun at 390). Check: exit 0 at 390 for the three.
+5. Vision: `fold-check.cjs --width 1280 --height 800` count after the other session's merges (a standing guard, read only). Check: the count is recorded and no new route is listed.
+
+Next: UI-W3-1.
