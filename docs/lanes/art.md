@@ -8729,3 +8729,13 @@ Queue, three-hundred-and-eighteenth (2026-12-03)
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
 Decision, queue 316 item 1 (the 1280 by 720 at 1.25 Paytable; the watch-list rows are above, 2026-12-03, from the lane's own run): the five 64 copies that pass only just at 60 device px (crown 39.6, amethyst 39.8, emerald 40.0, topaz 40.2, ruby 40.8) are KEPT, with no code change. Rejected: (a) drop the 64 rung from the Paytable's srcset, because the 96 copies read 49.0 to 50.4 at 60 px but cost about 3.9 KB more per icon on every 1x Paytable open too, where the 64 reads 45.6 to 48.7 at 48 px; (b) raise the Paytable's `sizes` to 52px so that 1.25 picks the 96, because the same change sends 2x (96 device px) to the 144 copy, so no `sizes` value splits the two bands. A 64 under 39 dB at a later width is a new miss, and then the games lane's `js/games/slots.js` gets the decision, as in queue 315. Also to run next (added to the lane's queue): the lobby at 1440 by 900, DPR 1.25 (`SIZES=1440x900@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`; check: RESULT line; any raster copy under 39 dB named).
+
+Queue, three-hundred-and-eighteenth, results (2026-12-03)
+1. Sins at 1280 by 720, DPR 1.5 (IDS=lust, 32 copies): DONE. RESULT every copy at or above 39 dB (lowest sloth-win-288 at 157 px, 49.3 dB; envy-win-288 at 164 px, 48.3 dB).
+2. Lobby at 1366 by 768, DPR 1.25 (9 icons): DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 193 px, 42.0 dB).
+3. ui reply check: not re-run this cycle (carried from the 0-replies result above).
+
+Queue, three-hundred-and-nineteenth (2026-12-03)
+1. Paytable (slots) at 1280 by 720, DPR 1.5: `SIZES=1280x720@1.5 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1366 by 768, DPR 1.25: `IDS=lust SIZES=1366x768@1.25 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
+3. Watch row, sloth-win-288 at 233 to 260 px (39.2 to 39.6 dB on record): `IDS=sloth SIZES=1920x1080@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: the sloth 288 lines at 233 to 260 px in the output; record the lowest.

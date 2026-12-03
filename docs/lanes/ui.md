@@ -22727,6 +22727,13 @@ Lowest across the measured routes: 12.48:1. No change.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W363-1.
 
+## UI-W366-1 result (2026-12-03)
+- Lobby tile captions in hover at 320 px: 280 measured, lowest 6.08:1 ("Arcade · dig for three gems · points" on rgb(101,57,76)), highest 12.57:1. Pass. At rest the same tile measured 12.08:1, so the hover tint lowers it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W367: queue (each with its check)
+1. Find the hover background of the arcade tiles (the `.tile:hover` rule in css/app.css, and any tile tint for `.arcade` or the Free play category). Check: at 320 px, the arcade caption's lowest hover ratio is at least 7:1, or the rule is left and the decision is recorded with the figure.
+- Next: UI-W367-1.
 ## UI-W363 results (2026-12-03)
 - 1. `audit --widths 320,390`: exit 0, "clean (280 game screens and the lobby)". Pass.
 - 2. `audit keyboard`: exit 0, "clean (281 screens)". Pass.
@@ -22736,3 +22743,14 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 1. Vision: write five new items from the lane goal that have checks (for example, the hero coin's legibility at 320 px, the claim button's hover contrast, and the crash cash-out button at 390 px in hover). Check: the list is in this section with checks, and the first one is started in the next run.
 2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W364-1.
+
+## UI-W364 results (2026-12-03)
+- 1. Crash primary Bet button in hover at 390 px (`--route crash --sel "button.btn-primary" --hover`): 1 measured, 10.20:1. Pass. (A plain `button` selector failed: the first button on crash sits outside the viewport and the screenshot clip is empty. Use a visible selector.)
+
+## Section UI-W365: five new Vision items, each with its check (written from the lane goal)
+1. Hi-lo's Higher/Lower call buttons (`.hl-call`) text at 390 px, including the disabled state. Check: `text-contrast.cjs --route hilo --sel ".hl-call" --width 390`, lowest recorded, at least 4.5:1 for each enabled label.
+2. Sic bo's bet tiles (`.sb-bet`) text at 390 px. Check: `text-contrast.cjs --route sicbo --sel ".sb-bet" --width 390`, lowest recorded, at least 4.5:1.
+3. Craps' Roll button in hover at 390 px. Check: `text-contrast.cjs --route craps --sel "button.btn-primary" --hover --width 390`, lowest recorded, at least 4.5:1.
+4. The lobby's `.jump-chip` in hover at 1280 px after `--visit dice,slots`. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 1280`, lowest recorded, at least 4.5:1.
+5. Roulette's spin button (`button.btn-primary`) in hover at 390 px. Check: `text-contrast.cjs --route roulette --sel "button.btn-primary" --hover --width 390`, lowest recorded, at least 4.5:1.
+- Next: UI-W365-1 (start in the next run; the tool needs the static server on 8765 during the run).
