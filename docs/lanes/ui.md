@@ -13384,3 +13384,11 @@ Weekly figure: not visible; five-hour figure: not visible.
   4. `return-text.cjs --paytable`: check exit 0 and the count of paytables that disagree with their note.
   5. The 12 screens with no return on the screen (from item 3): decide per screen whether the header or the Paytable states the return; record the decision per route; fix the copy only where the header is the one place a player looks, with `return-text.cjs` clean after.
 - Next: UI-W88-4: `return-text.cjs --paytable` (exit code and mismatch count).
+
+## Section UI-W91: the name check covers the two page routes (2026-12-03)
+
+- DONE: `tools/ui/name-check.cjs` now also checks the arcade and progress pages: each page's `.pg-head h2` must name its route ("Arcade" names arcade; "Your progress" names progress). Before this, the tool compared 0 headings for those two routes (UI-W43-5). Full run: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches, both page routes named (exit 0). `--ids arcade,progress` now checks the two pages (exit 0).
+- Options kept: `--ids` still limits the tile checks; the page check runs when no `--ids` is given or when it names arcade or progress.
+- Section UI-W91 closed.
+
+Next: UI-W92-1: a changelog-free tool change, so the commit names the tool. Re-run the standing set (UI-W88) after the next games push.

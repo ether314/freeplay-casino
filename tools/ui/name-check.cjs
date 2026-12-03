@@ -68,7 +68,6 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   }
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
   await b.close();
-  srv.close();
 
   rows.sort((x, y) => (x.id < y.id ? -1 : 1));
   // a name matches when one contains the other after normalising: "Gem Rush 3D" and "Gem Rush 3D paytable" agree
@@ -83,5 +82,25 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
     if (r.paytable !== null && !agrees(r.name, r.paytable)) { mismatches++; console.log(`MISMATCH ${r.id.padEnd(20)} tile "${r.name}"  paytable "${r.paytable}"`); }
   }
   console.log(`tiles ${tiles.length}; headings compared ${checked} (${exact} exact, ${contained} by containment); without a heading ${noHeading}; mismatches ${mismatches}`);
+
+  // Page routes (the arcade and the progress page) have no lobby tile, so they are checked against their own route name:
+  // the page's h2 must name the page (UI-W90). Runs only when no --ids list was given, or when it names one of them.
+  const PAGE_ROUTES = ['arcade', 'progress'];
+  const wantPages = !process.argv.includes('--ids') || PAGE_ROUTES.some((id) => process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim()).includes(id));
+  if (wantPages) {
+    const pb = await chromium.launch();
+    const pp = await pb.newPage({ viewport: { width: 390, height: 844 } });
+    for (const id of PAGE_ROUTES) {
+      await pp.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pp.waitForFunction(() => !!document.querySelector('.pg-head h2'), null, { timeout: 3000 }).catch(() => {});
+      await pp.waitForTimeout(150);
+      const h = await pp.evaluate(() => { const e = document.querySelector('.pg-head h2'); return e ? e.textContent.trim() : null; });
+      if (h === null) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} page has no .pg-head h2`); continue; }
+      if (!agrees(id, h)) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} route name "${id}"  page heading "${h}"`); }
+      else console.log(`PAGE ${id.padEnd(20)} page heading "${h}" names the route`);
+    }
+    await pb.close();
+  }
+  srv.close();
   process.exit(mismatches ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
