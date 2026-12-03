@@ -8841,3 +8841,15 @@ Queue, three-hundred-and-twenty-second (2026-12-03)
 2. The Gem Rush 3D reels (route `gem3d`) at 320 by 568, 1x, the smallest phone: `node tools/playtest/art-shot.cjs 320 568 1 gem3d <out.png>`, read by eye. Check: one line; a blurred gem or a clipped symbol gets its own item with the draw size.
 3. The Vault Rush 3D (route `vaultrush`) lobby tile at 320 by 568, 1x, scrolled to it by selector `a.tile[href="#/vaultrush"]`: the picture, the ₿2.50 badge and the MINI pill, read by eye. Check: one line per element.
 4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twenty-second, results, closed (2026-12-03, this session)
+1. The blackjack card copies against their master (`assets/machine/blackjack-card.png`, 440 by 584; the sizes in the old note, 330 px, are out of date: the files on disk are 128, 136, 256 and the 330 by 438 full card): DONE, no change. Against the master resampled to each copy's own size: `-128` 52.4 dB (5.0 KB), `-136` 50.7 dB (5.4 KB), `-256` 51.3 dB (20.4 KB), the full card 51.2 dB (36.0 KB). All far above the bar, so no copy is a candidate. Method: RGBa Lanczos, composited over (30, 20, 40), the win tool's method.
+2. The 3D Gem Rush reels (route `gem3d`) at 320 by 568, 1x: DONE, no fault. Read by eye at 1x and enlarged 4x (`gem3d-320-reel-zoom.png`, scratchpad): the hearts, rubies, coins, emeralds and the star are clean at 1x, soft only as the 4x zoom enlarges them; no clipping; the drum's partial symbols are the drum's. The sheen streak is the machine's own.
+3. The Vault Rush tile (`vaultrush`) at 320 by 568, 1x, scrolled by selector: DONE, no fault. The coins, the crown, the ₿2.50 badge and the MINI pill read; the badge sits over the crown's top point (intended, as on the 2x tile). `q322-2-3.png`, scratchpad.
+4. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-third (2026-12-03)
+1. The base Gem Rush machine (route `slots`) at 320 by 568, 1x, the smallest phone: `node tools/playtest/art-shot.cjs 320 568 1 slots <out.png>`, read by eye, the plaque and the reel cells. Check: one line for the plaque, one for the reels.
+2. A sin (route `lust`) at 320 by 568, 1x: `node tools/playtest/art-shot.cjs 320 568 1 lust <out.png>`, read by eye, the seal and the halo cell. Check: one line.
+3. The lobby hero at 320 by 568, 1x, read by eye: the coin, the copy and the buttons, with no new fault against REVIEW.md lines 207 and 268 (the known person-only items). Check: one line.
+4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
