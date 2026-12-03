@@ -16024,3 +16024,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Blackjack at 320 px after Deal: the action row with the Double button. Check: `audit --ids blackjack --widths 320` exit 0 plus the measurement that Stand's bottom is at or above 844.
 
 - Next: UI-W193-1 (Arcade page at 320 and 390 px).
+
+## UI-W177b result (2026-12-03): four checks clean; one read
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Lobby "Table games" at 390 px: no sideways scroll (390 = 390); 115 tiles, matching the chip count.
+- 2. Lobby "Slots" at 1024 px: no sideways scroll (1024 = 1024); 20 tiles, matching the chip count.
+- 3. `audit --ids wheel --widths 320`: exit 0. Read at 320 by 568: the wheel, the header and the stake line fit; the table header "PAYS ON YOUR STAKE" wraps to two lines (the recorded K6 limit); Spin is below the 568 px fold (the recorded wheel fold). Decision: no change.
+- 4. `audit --ids keno --widths 1280`: exit 0.
+
+## Section UI-W178b: next queue, by looking (2026-12-03)
+1. Lobby at 1280 by 720: `audit --ids lobby --widths 1280` exit 0 (standing; the filter probes are done).
+2. Lobby "Player-favored" filter at 390 px: the probe in `tools/ui/` style (no sideways scroll; tile count recorded). Check: 127 tiles, no sideways scroll.
+3. Lobby "Free play" at 1024 px: the same probe at 1024 px. Check: 18 tiles, no sideways scroll.
+4. Vision: the Blackjack screen at 390 px after a deal: `audit --ids blackjack --widths 390` exit 0 and a read of the action row.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W178b-1.
