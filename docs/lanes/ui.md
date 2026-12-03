@@ -22176,3 +22176,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W342-1.
+
+## UI-W345 results (2026-12-03)
+- W345-1 focus-return.cjs: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0.
+- W345-2 name-check.cjs: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches. Exit 0. title-check.cjs: 280 game routes, 0 mismatches. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W346: queue (each with its check)
+1. Run `node tools/ui/fold-check.cjs` at 390 by 844 px. Check: exit 0, or each game named in its output is recorded with the reason in the notes.
+2. Run `node tools/ui/small-text.cjs --below 11` at 390 px. Check: it exits 0 (a measurement); record the classes and sizes it names.
+- Next: UI-W346-1.
