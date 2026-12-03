@@ -20311,3 +20311,67 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cd-4 (Vision): the "Free play" chip's category suffix reads "in Free play". Check: count text. Files: js/lobby.js only if it fails.
 5. UI-V9cd-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cd-1.
+
+## UI-V9cd results (2026-12-03): all pass, no code
+- V9cd-1: with "zzzqqq" on All games the count line is hidden (display none) and the no-match line reads "No games match “zzzqqq”. Clear search". Pass.
+- V9cd-2: with "Table games" and "zzzqqq": "No games match “zzzqqq” in Table games. Clear search"; no "undefined". Pass.
+- V9cd-3: "All games" with "gem": "12 games match “gem”" (no suffix). Pass.
+- V9cd-4: "Free play" with "a": "18 games match “a” in Free play". Pass.
+- V9cd-5: `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ce (the UI-V9cd queue is done).
+
+## Section UI-V9ce: next queue (2026-12-03)
+1. UI-V9ce-1 (Vision): the "Player-favored" chip's count suffix reads "in Player-favored" on a query (the bonus category label). Check: count text with that filter and "a". Files: js/lobby.js only if it fails.
+2. UI-V9ce-2 (Vision): the "Slots" chip's count suffix reads "in Slots". Check: count text with that filter and "gem". Files: js/lobby.js only if it fails.
+3. UI-V9ce-3 (Vision): the count line's `aria-live` text is not duplicated when the filter changes with the query unchanged. Check: the number of `[aria-live]` text changes after one chip click is at most one. Files: js/lobby.js only if it fails.
+4. UI-V9ce-4 (Vision): the search field's `aria-describedby` still resolves to the count line after the chip changes. Check: description text equals the count text. Files: none unless it fails.
+5. UI-V9ce-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ce-1.
+
+## UI-V9ce results (2026-12-03): all pass, no code
+- V9ce-1: "Player-favored" with "a": "118 games match “a” in Player-favored". Pass.
+- V9ce-2: "Slots" with "gem": "3 games match “gem” in Slots". Pass.
+- V9ce-3: one chip click changes the count line once (1 mutation). Pass.
+- V9ce-4: the field's description equals the count text after the chip change. Pass.
+- V9ce-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9cf (the UI-V9ce queue is done).
+
+## Section UI-V9cf: next queue (2026-12-03)
+1. UI-V9cf-1 (Vision): the search field's clear (×) of the native search input, where drawn, is inside the field's box (not outside it). Check: on a query, the field's `::-webkit-search-cancel-button` is not used (no custom control); the field's height stays ≥ 44 at 390. Files: none unless it fails.
+2. UI-V9cf-2 (Vision): Enter on the search field with two matches does not open a game (only a single match opens). Check: type "gem", Enter, the hash is unchanged. Files: js/lobby.js only if it fails.
+3. UI-V9cf-3 (Vision): ArrowDown from the search with matches moves focus to the first tile. Check: focus is `a.tile`. Files: js/lobby.js only if it fails.
+4. UI-V9cf-4 (Vision): Escape on a tile returns focus to the search field. Check: focus is `game-search`. Files: js/lobby.js only if it fails.
+5. UI-V9cf-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cf-1.
+
+## UI-V9cf results (2026-12-03): all pass, no code
+- V9cf-1: the search field is 46 px tall at 390, and there is no custom clear control (the browser's native one only). Pass.
+- V9cf-2: Enter with "gem" (two or more matches) leaves the hash at `#/`. Pass.
+- V9cf-3: ArrowDown from the field moves focus to a tile. Pass.
+- V9cf-4: Escape on a tile returns focus to the search field. Pass.
+- V9cf-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9cg (the UI-V9cf queue is done).
+
+## Section UI-V9cg: next queue (2026-12-03)
+1. UI-V9cg-1 (Vision): the lobby's first-visit state (no claim collected, no recent games) shows the search, chips and grid with no empty jump strip. Check: `.jump` absent on a fresh context at 390. Files: none unless it fails.
+2. UI-V9cg-2 (Vision): the lobby's featured card is the same game on a reload of the same day (the daily pick is stable). Check: the featured link's href is identical across two loads. Files: js/lobby.js only if it fails.
+3. UI-V9cg-3 (Vision): the page title is unchanged after a filter click (the title does not flip to a filter name). Check: `document.title` before and after a chip click. Files: none unless it fails.
+4. UI-V9cg-4 (Vision): the lobby route name (`#/`) returns the same tile order after a reload. Check: first 5 tile hrefs equal across two loads. Files: js/lobby.js only if it fails.
+5. UI-V9cg-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cg-1.
+
+## UI-V9cg results (2026-12-03): all pass, no code
+- V9cg-1: on a first visit there is no `.jump` strip. Pass.
+- V9cg-2: the featured link (`#/gembreaker`) is the same after a reload. Pass.
+- V9cg-3: the page title is the same after a filter click. Pass.
+- V9cg-4: the first five tile links are the same after a reload. Pass.
+- V9cg-5: `audit --ids lobby --widths 390,1280` exit 0. Pass.
+- Next: UI-V9ch (the UI-V9cg queue is done).
+
+## Section UI-V9ch: next queue (2026-12-03)
+1. UI-V9ch-1 (Vision): the lobby's "Your numbers" dialog keeps its content scrollable at 320 × 568 (short phone), with its Close reachable. Check: at 320×568, the dialog's Close is inside the viewport after scrolling it into view. Files: css/app.css only if it fails.
+2. UI-V9ch-2 (Vision): the lobby's grid at 320 × 568 shows the first tile's PLAY cue inside the viewport after a scroll. Check: the first tile's bottom is reachable (`scrollIntoView` then within viewport). Files: none unless it fails.
+3. UI-V9ch-3 (Vision): the lobby's search field stays visible when scrolled to the grid at 390 × 844 (no sticky overlap of the grid under the field). Check: after scrolling to the second row, the search field is still at the top. Files: none unless it fails.
+4. UI-V9ch-4 (Vision): no element overflows the viewport right edge at 320 × 568. Check: the document's scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
+5. UI-V9ch-5 (Vision): `node tools/ui/landscape-check.cjs` rows unchanged (recorded limits). Check: no new route or row beyond UI-V9bw-5. Files: none unless it fails.
+- Next: UI-V9ch-1.

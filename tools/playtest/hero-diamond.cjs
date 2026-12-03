@@ -24,7 +24,8 @@
 //   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.9, it was 0.6 before ZU5 and ZAB5)
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
-//                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
+//                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5. From ZAY5 the diamond and the coin are checked the same way
+//                               (their own pixels, steady across the repeated shots), and exit 1 when either touches the edge too.
 //   DSTEP=1                     with DSWEEP=1, sample every 1 s from 8 to 12 s instead of every 2 s over the turn (ZT5)
 //   DSWEEP=1                    the diamond's sd and the coin's luma at each time, every 2 s from 0 to 20 s, with their mean, minimum
 //                               and maximum over the turn (ZI5). Each time is measured as the default run is, at that pose.
@@ -203,6 +204,39 @@ function edgeHit({ full, nor }) {
   });
 }
 
+// Runs in the page for SWEEP=1 (ZAY5): the diamond's or the coin's pixels on the outermost two rows and columns. A model's pixels are those that
+// differ between the full hero and the hero without that model, and that are LIGHTER with the model in: the diamond and the coin are lighter than the
+// card they cover. A pixel counts only if it is lighter with the model in by more than twice the flicker measured at that pixel (and by more than 12
+// levels): the card's edge and the lobby's sparkles change between identical shots by up to 25 levels (ZE5). At 320 px at 6 s a dark band of 343 rim
+// pixels (luma 57 or less) was darker with the diamond in, so it is not a model, and the light test drops it.
+function edgeSteady({ full, full2, nor, nor2 }) {
+  return new Promise((resolve, reject) => {
+    const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
+    Promise.all([load(full), load(full2), load(nor), load(nor2)]).then(([a, a2, b, b2]) => {
+      const w = a.naturalWidth, h = a.naturalHeight;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
+      const A = read(a), A2 = read(a2), B = read(b), B2 = read(b2);
+      const diff = (P, Q, k) => Math.max(Math.abs(P[k] - Q[k]), Math.abs(P[k + 1] - Q[k + 1]), Math.abs(P[k + 2] - Q[k + 2]));
+      let hits = 0; const side = { top: 0, bottom: 0, left: 0, right: 0 };
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (x > 1 && x < w - 2 && y > 1 && y < h - 2) continue;
+        const k = (y * w + x) * 4;
+        const lum = (P, q) => (P[q] + P[q + 1] + P[q + 2]) / 3;
+        // the card's top edge flickers between identical shots by 10 to 25 levels (ZE5; at 390 px, 4 s: 65 rim pixels differed between two full shots),
+        // so a pixel must be lighter with the model in by more than twice the flicker measured at it, and by more than 12 levels
+        const flick = Math.max(Math.abs(lum(A, k) - lum(A2, k)), Math.abs(lum(B, k) - lum(B2, k)));
+        if (diff(A, B, k) > 12 && lum(A, k) - lum(B, k) > Math.max(12, 2 * flick)) {
+          hits++;
+          if (y < 2) side.top++; if (y >= h - 2) side.bottom++; if (x < 2) side.left++; if (x >= w - 2) side.right++;
+        }
+      }
+      resolve({ hits, side });
+    }).catch(reject);
+  });
+}
+
 // Runs in the page for SWEEP=1 (ZJ5): the share of the coin's footprint (the coin alone against the card) that the ruby covers at this time,
 // that is the pixels where the full hero differs from the hero without the ruby.
 function coinCovered({ coinOnly, card, full, nor }) {
@@ -276,7 +310,17 @@ server.listen(0, '127.0.0.1', async () => {
         const cd2 = await shot('all');
         const sv = await page.evaluate(measureRuby, { alone: al, alone2: al2, card: cd, card2: cd2, full: f, full2: f2, nor: n, nor2: n2, dpr: 1 });
         const cc = await page.evaluate(coinCovered, { coinOnly: co, card: cd, full: f, nor: n });
-        at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0, cov: cc.share });
+        // the diamond and the coin at their own edges (ZAY5): each without its own model, twice, against the two full shots
+        const dH = await shot('diamond'), dH2 = await shot('diamond');
+        const cH = await shot('coin'), cH2 = await shot('coin');
+        const de = await page.evaluate(edgeSteady, { full: f, full2: f2, nor: dH, nor2: dH2 });
+        const ce = await page.evaluate(edgeSteady, { full: f, full2: f2, nor: cH, nor2: cH2 });
+        at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0, cov: cc.share, dHits: de.hits, dSide: de.side, cHits: ce.hits, cSide: ce.side });
+        // SWEEPSAVE=dir (ZAY5): at a time where the diamond or the coin reaches the rim, save the full composites and the ones without each model
+        if (process.env.SWEEPSAVE && (de.hits || ce.hits)) {
+          const fs = require('fs'); fs.mkdirSync(process.env.SWEEPSAVE, { recursive: true });
+          for (const [nm, d] of [['full', f], ['full2', f2], ['nodiamond', dH], ['nocoin', cH]]) fs.writeFileSync(`${process.env.SWEEPSAVE}/${w}x${h}-t${t}-${nm}.png`, Buffer.from(d.split(',')[1], 'base64'));
+        }
       }
       await page.evaluate(() => { window.__hide = ''; window.__heroT = 2.5; });
       const bad = at.filter((a) => a.hits > 0);
@@ -284,6 +328,11 @@ server.listen(0, '127.0.0.1', async () => {
       const sides = (s) => Object.entries(s).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ');
       if (bad.length) { missing++; console.log(`${lab}: the ruby touches the hero's edge at ${bad.map((b) => `${b.t} s (${b.hits} px: ${sides(b.side)})`).join(', ')}`); }
       else console.log(`${lab}: the ruby stays clear of the hero's edge at every 2 s from 0 to 20 s (${at.length} times)`);
+      for (const [name, key, sideKey] of [['the diamond', 'dHits', 'dSide'], ['the coin', 'cHits', 'cSide']]) {
+        const hitTimes = at.filter((a) => a[key] > 0);
+        if (hitTimes.length) { missing++; console.log(`${lab}: ${name} touches the hero's edge at ${hitTimes.map((b) => `${b.t} s (${b[key]} px: ${sides(b[sideKey])})`).join(', ')}`); }
+        else console.log(`${lab}: ${name} stays clear of the hero's edge at every 2 s from 0 to 20 s (${at.length} times)`);
+      }
       const covMean = at.reduce((q, a) => q + a.cov, 0) / at.length, covMax = Math.max(...at.map((a) => a.cov));
       console.log(`  the ruby covers ${(covMean * 100).toFixed(0)} percent of the coin's footprint on average over the times (most ${(covMax * 100).toFixed(0)} percent at one time)`);
       const seenMean = at.reduce((q, a) => q + a.seen, 0) / at.length, seenMin = Math.min(...at.map((a) => a.seen));
