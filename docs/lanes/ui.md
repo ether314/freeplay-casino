@@ -7703,7 +7703,18 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: N5 clean: under-11 px text 0 at 320 px.
 - 2026-12-03: queue empty after N1 to N5; five new items written (Vision-sourced) below. P1 is next.
 - 2026-12-03: P1 done: the roulette wheel's numbers at 9.2 units (`js/games/roulette.js`, cross-lane change for the games lane, logged in cross-lane.md). Under-13 px text at 320 px: 74 on 2 routes becomes 0. Audit clean on roulette and rouletteboost. Next: P2.
-- 2026-12-03: queue, next five (each with its check; P2 is next):
+- 2026-12-03: P2 clean: under-13 px text 0 at 768 by 1024.
+- 2026-12-03: P3 measured, tool extended: `fold-check.cjs` now takes `--width` and `--height` (default 390 by 844, unchanged). At 320 by 568 it reports 258 folds of 262 action buttons: a recorded height limit (the phone content is taller than a 568 px window), not fixed here. Baseline for later runs.
+- 2026-12-03: P4 recorded: `landscape-check.cjs --viewports 568x320` reports 263 main actions below 320 px high (the closest is Deal at 528 px on acefirst). A 320 px window is shorter than any table game's controls, so no single-route change clears it; recorded as a height limit. The 844 by 390 and 667 by 375 checks are unchanged.
+- 2026-12-03: P5 clean: `text-widows.cjs --widths 768` reports 0 one-word last lines outside the lobby (1434 paragraphs and titles).
+- 2026-12-03: queue empty after P1 to P5; five new items (Q1 to Q5) written below. Q1 is next.
+- 2026-12-03: queue, next five (each with its check; Q1 is next):
+  - Q1: fold at tablet portrait 768 by 1024 (`fold-check.cjs --width 768 --height 1024`). Check: the count is recorded, and any route whose main button is under 1024 px is fixed in its own file, else recorded as a limit.
+  - Q2: picture gap at 320 px (`picture-gap.cjs --min 10` with the 320 width if it takes one, else a note). Check: exit 0.
+  - Q3: title sizes at 320 (`title-sizes.cjs --widths 320`). Check: at most two sizes per width.
+  - Q4: dialog widows at 320 (`dialog-widows.cjs` at 320 if it takes a width, else a note). Check: exit 0.
+  - Q5: arcade stat boxes at 600 px (`arcade-hud.cjs --widths 600`). Check: exit 0.
+
   - P1 (done 2026-12-03: the roulette wheel's numbers 8 -> 9.2 units in `js/games/roulette.js`, a cross-lane change logged in cross-lane.md; under-13 px at 320 is 0; audit clean on roulette and rouletteboost; screenshot checked): under-13 px text at 320 px (`small-text.cjs --below 13 --width 320`). Find the worst class and fix it in its own file, keeping the 16px gutter. Check: the count drops, and `audit.cjs --widths 320` is clean on the route.
   - P2: tablet portrait at 768 by 1024 (`small-text.cjs --below 13 --width 768 --height 1024`). Check: 0, or each class fixed in its own band rule.
   - P3: small phone at 320 by 568 (`fold-check.cjs` with a 320 by 568 viewport if it takes one, else `small-text.cjs --height 568 --width 320` for the sizes). Check: the main button count does not rise, and the audit is clean at 320.
