@@ -5918,3 +5918,13 @@ Written when the seventy-third queue closed. Each item names its check.
 2. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 2x once `sizes` is set: the file drawn and PSNR at each drawn size (the 288 at 114 px and the 384 at 293 px). Check: a line per width; any under 39 dB gets a 192 copy for the sin (the halos' method) or a parked line.
 3. The Gem Rush halo ladder's 384 rung: confirm the halos at 1920 by 1080, 2x still draw the 384 master after any `sizes` change, and at 1366 by 768, 2x the 192 is not drawn above 192 px. Check: one line per width with the file drawn.
 4. Item 4 of the seventy-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-fourth item 1 (DONE 2026-12-03, decision: the win block gives a cell with no `sizes` the reel band, `WIN_SIZES`, in js/games/slots.js): with it, `sinwin2.cjs` at 320 by 568, 1x logs `SIZES (max-width: 600px) 57px, 146px` and draws greed-win-288.webp at 53 device px (was envy-win.webp, the 384 master, before). The 288 reads 45.4 to 45.9 dB at 53 px. The Gem Rush halos keep their own `sizes` from `spriteImg`. Slots sprite sweep at 390 by 844, 2x and 1920 by 1080, 2x: exit 0, 28 sprites per route, 0 out of band, 0 parked.
+
+### Queue, seventy-fifth (2026-12-03)
+Written when the seventy-fourth queue closed. Each item names its check.
+
+1. Ship the sin `sizes` change (seventy-fourth item 1): `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 2x with the new `sizes`: the file drawn and PSNR at each drawn size (288 at 114 px, the 384 at 293 px). Check: a line per width; any under 39 dB gets a 192 copy for the sin or a parked line.
+3. The Gem Rush halos at 1920 by 1080, 2x still draw the 384 master, and at 1366 by 768, 2x draw it at 206 px and above (their `sizes` came from spriteImg, so the new fallback should not touch them). Check: one line per width with the file drawn.
+4. Item 4 of the seventy-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
