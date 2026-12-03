@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1029 (2026-12-03: the laps run from `dicerunboost`; 1029 is not an audit block (mod 3 = 0), so there is no item 3; block 1029 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `dicerunboost`.** NEXT. Check, as written: `shots --after dicerunboost --count 6 --widths 390 --out <scratchpad>/lap1029`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+1. **Review lap at 390 px from `dicerunboost`.** DONE. Cursor `lowthreeboost`. Twelve frames read (first and scrolled, six routes), clean; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on six buttons (one stage measured: the stage selector's card and dice limit is recorded); returns and pills match (Card Run Boost 102% at 31.02:1; Ace First 96% at 3:1, 3:1 and 4.33:1; Ace First Boost 101.98% at 3.25:1, 3.25:1 and 4.66:1; Star Pair 96% at 6× and 1.2×, Star Pair Boost 102% at 6.9× and 1.2×, the multiples counting the stake back; Low Three Boost 101.92% at 5.29:1; `simulate-cardrun`, `simulate-acefirst`, `simulate-starpair`, `simulate-lowthree`, all exit 0). Observation for a later section, not a defect the audit flags: at 390 px the Ace First pill "One card, then an ace · 3:1" wraps to two lines, so the three pills do not share a height and the third sits alone on the last row. Its check when taken up: the pill heights and row tops at 390 px on `acefirst`, before and after the change, with `audit --ids` exit 0.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1029d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
 
 Still open from earlier sections, for the next run once the laps are between passes: UI-W299-2 (mines, horses, bingo; the section UI-W299 at the end of this file names its check).
@@ -8255,6 +8255,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1029 item 1 done (390 px `dicerunboost` to `lowthreeboost`): twelve frames read, clean; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on six buttons; returns and pills match (Card Run Boost 102%, Ace First 96%, Ace First Boost 101.98%, Star Pair 96%, Star Pair Boost 102%, Low Three Boost 101.92%; `simulate-cardrun`, `simulate-acefirst`, `simulate-starpair`, `simulate-lowthree`). Ace First's two-line pill at 390 px is recorded in item 1 for a later section. Cursor `lowthreeboost`. Item 2 (1280 px from `lowthreeboost`) is next.
 - 2026-12-03: Laps backlog 1028 item 3 done: full `audit all` alone, in the background: `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), `DONE exit=0`. No change under `js`, `css` or `index.html` since `3155891d`, so `audit gap` skipped. Block 1028 is complete. Cursor `dicerunboost`. Block 1029 (390 px lap from `dicerunboost`) is next.
 - 2026-12-03: Laps backlog 1028 item 2 done (1280 px `samehalf` to `dicerunboost`): six first frames read, clean and centred; returns and pills match (Coin Match Three 96%, Exactly Two 96%, Low Three 96.09%, Dice Run 96%, Card Run 96.01%, Dice Run Boost 102%; `simulate-coinmatch3`, `simulate-exactlytwo`, `simulate-lowthree`, `simulate-dicerun`, `simulate-cardrun`). Cursor `dicerunboost`. Item 3 (the full audit) is next.
 - 2026-12-03: Laps backlog 1028 item 1 done (390 px `headsred` to `samehalf`): twelve frames read, clean; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on six buttons; returns and pills match (Tails and Even 96%, Ace or King 96%, Both Low 96.00%, Both High 95.93%, Seven or Eleven 96%, Same Half 96%; `simulate-tailseven`, `simulate-aceorking`, `simulate-bothlow`, `simulate-bothhigh`, `simulate-sevenoreleven`, `simulate-samehalf`). Cursor `samehalf`. Item 2 (1280 px from `samehalf`) is next.
@@ -21110,3 +21111,17 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: a toast (`.toast`) after a bet at 390 px, if one appears, via `text-contrast.cjs`. Check: at least 4.5:1, or the toast's absence recorded.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W309-1.
+
+## UI-W309 results (2026-12-03)
+- W309-1 lobby search placeholder "Search 280 games": rgb(217,207,191) on rgb(34,25,29), 11.13:1. Pass. (The sample shows the field's own background; the placeholder's pixels are a small part of the box.)
+- W309-2 toast: not measured. Toasts appear only after a game action and are not present at rest on any page this sweep covered. Recorded as not measured, not as a pass. To measure, a round must trigger a toast on a page (for example after a bet on dice), then sample it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Section UI-W309 done (item 2 deferred as above).
+- Next: a new section (UI-W310) from the Vision list.
+
+## Section UI-W310: next queue (each with its check)
+
+1. Vision: the toast after one bet on dice (`.toast` or a `[role="status"]` element that appears after a roll), sampled with `text-contrast.cjs` after the roll. Check: at least 4.5:1 or recorded as absent.
+2. Vision: the pickthree "Draw" disabled-state label (a disabled control's text is exempt in the audit only when it is not the only cue; measure it and record). Check: lowest recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W310-1.
