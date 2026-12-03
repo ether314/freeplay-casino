@@ -13810,3 +13810,14 @@ Next: UI-W110-1 (the lobby tile hover on touch).
 - UI-W110 item 2 DONE: `tap-size --ids keno,roulette`: 313 pointer targets, 0 under 44 px (exit 0).
 - UI-W110 item 3 DONE: `text-widows --widths 390 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W110 item 4 DONE (measured by the fold check already run, no change): the wheel's Spin folds at 1008 px and `fold-check` reports gaps above the stage outside the 8 to 24 px band: 0. Next: UI-W110-5 (`reduce` on the progress card, computed `.pg-open` transition).
+- UI-W110 item 5 DONE (measured, no change): the lobby's progress card button `.pg-open` has transition `0.12s, 0.12s, 0.12s` by default and `1e-05s` under reduced motion; no keyframe animation in either mode.
+
+## Section UI-W111: the next Vision list (2026-12-03)
+
+UI-W110 is closed with no new fault. Five new Vision items, each with its check:
+  1. Lobby hero lone words at 1280 px: `node tools/ui/text-widows.cjs --widths 1280 --ids lobby`, 0 one-word last lines.
+  2. Lobby contrast at 320 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 320`, exit 0.
+  3. Arcade tap sizes at 390 px: `node tools/ui/tap-size.cjs --ids arcade`, 0 under 44 px.
+  4. Progress layout at 1280 px: `node tools/ui/audit.cjs --ids progress --widths 1280`, exit 0.
+  5. Lobby and progress headings: `node tools/ui/headings.cjs --ids lobby,progress`, exit 0.
+Next: UI-W111-1 (the lobby hero's lone words at 1280 px).
