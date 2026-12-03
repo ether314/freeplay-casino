@@ -312,6 +312,10 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    6.3 times at 1280 by 800 2x); the same three copies, drawn on the Boost button. */
 @media (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-96.webp'); } }
 @media (min-width: 901px) and (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-48.webp'); } }
+/* round fifty-one item 2 (art lane, 2026-12-03): 1x phones draw the sheens at 126 device px (390 by 844), where the 256 px copies were 2.03 times.
+   A 128 px copy fits them (about 1.0 times). Base and Boost. */
+@media (max-width: 900px) and (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-128.webp'); } }
+@media (max-width: 900px) and (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-128.webp'); } }
 
 .stage.machine-gem-rush.boost .btn-spin.is-stop { background: radial-gradient(ellipse at 50% 18%, #ff9aa6 0%, #ff4d62 42%, #c42b3d 72%, #8c1226 100%); }
 
