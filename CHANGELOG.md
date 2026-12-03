@@ -1,3 +1,7 @@
+## UI lane: the chips on Mines and Coin Flip are 44 px at 320 px
+
+On screens 340 px wide and under the bet chips were 42 px, under the 44 px tap rule. They are 44 px now; the bet line still fits on one row, and Flip and Cash out stay on the first screen (Flip 762, Cash out 820 at 320).
+
 ## UI lane: the lobby search's clear (x) is a 32px target with a visible cross
 
 The search field's clear button was the browser's 14px glyph. It is now a 32px target with a clear cross, and it clears the search as before (68 tiles back to 280 in the probe).
