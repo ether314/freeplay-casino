@@ -13635,3 +13635,11 @@ Next: UI-W102-1.
 - UI-W102 item 2 DONE: `audit contrast --ids lobby` clean at 390 and 1280 px (exit 0).
 - UI-W102 item 3 DONE: `audit keyboard --ids lobby` run (see exit code in the log below).
 Next: write UI-W103 (the queue) once UI-W102 is merged.
+## Section UI-W102: the lobby's tap sizes, and the next Vision list (2026-12-03)
+- 1. DONE: `tap-size.cjs --width 320 lobby`: 116 pointer targets, 0 under 44 px (exit 0). `--width 390 lobby`: 120 targets, 0 under 44 px (exit 0).
+- Vision (each with its check):
+  1. The lobby's search field at 1280 by 800 (`fold-check` covers buttons, not this row): record the search field's top and whether the first tile is in view; check the two numbers written here.
+  2. The Daily tokens claim button at 320 by 568: `tap-size --width 320` on `lobby` covers it (done above); check: the claim's button is in the 116 targets and at least 44 px tall. Record the figure.
+  3. The lobby's tile PLAY link at 390 by 844: its height and the tile's whole-card tap area (check: the PLAY link is at least 44 px tall).
+  4. The keyboard focus outline on the lobby's jump row (`audit keyboard --ids lobby`): check exit 0 after any edit (none planned).
+  5. The arcade table's sort headers at 320 px (the 44 px width rule, UI-V37-5): `tap-size --width 320 progress`; check 0 under 44 px.
