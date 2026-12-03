@@ -8691,3 +8691,13 @@ Queue, three-hundred-and-fifteenth (2026-12-03)
 1. Paytable (slots) at 1536 by 864, DPR 1.25 (the Paytable's diamond at the 125 percent band, where the lobby found the 144 miss): `SIZES=1536x864@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any diamond-144 line under 39 dB named (if one is named, the Paytable's diamond needs the same srcset treatment in `js/games/slots.js`, a games-lane file, as a cross-lane change).
 2. Lobby at 1920 by 1080, DPR 1.5 (the 150 percent full-HD laptop, which is 1280 by 720 CSS, measured in item 1 of queue 314, so this is 1920 by 1080 CSS at DPR 1.5, a 2880 by 1620 device screen): `SIZES=1920x1080@1.5 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-fifteenth, results (2026-12-03)
+1. Paytable (slots) at 1536 by 864, DPR 1.25: FOUND A MISS, FIXED. Before: `diamond-64.webp` at 60 device px read 38.1 dB, UNDER THE BAR. DECISION: the Paytable's diamond takes no 64 candidate (`js/games/slots.js` line 96, `spriteImg` Paytable branch, one condition plus a filter; cross-lane change, logged in cross-lane.md and CHANGELOG). Measured: `diamond-96` 48.7 dB at 60 px, 50.5 at 36, 49.9 at 48, 46.0 at 72. After: RESULT every icon at or above 39 dB (8 raster, 0 vector). Also 390 by 844 at 1x: RESULT every icon at or above 39 dB (8 raster, 0 vector). Ship: `--smoke dice,slots,lust` passed (shipped fca9c86e).
+2. Lobby at 1920 by 1080, DPR 1.5: RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-sixteenth (2026-12-03) — the new scaling class (125 and 150 percent) has found two misses in the diamond's small rungs in one session. Check the rest of the symbols in that class, not only the diamond.
+1. Paytable (slots) at 1280 by 720, DPR 1.25 (the 125 percent 720p laptop, 1600 by 900 device): `SIZES=1280x720@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named (a diamond line means the diamond's 96 at its band needs the same treatment; a seven or star line is a new miss to record).
+2. Lobby at 1280 by 720, DPR 1.25: `SIZES=1280x720@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
