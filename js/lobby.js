@@ -261,7 +261,7 @@ export function mount(root, ctx) {
   const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; renderTiles(); search.focus(); } });
   // UI-W184b-2: the line names the search it found nothing for
   const noMatchText = h('span', { text: 'No games match that search. ' });
-  const noMatch = h('p', { class: 'muted no-match', hidden: true }, noMatchText, clearSearch);
+  const noMatch = h('p', { class: 'muted no-match', hidden: true, 'aria-live': 'polite' }, noMatchText, clearSearch);
   // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
   const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
 
@@ -311,7 +311,8 @@ export function mount(root, ctx) {
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
     noMatchText.textContent = query ? `No games match “${query}”. ` : 'No games match that search. ';
-    countLine.hidden = !query;
+    // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
+    countLine.hidden = !query || shown.length === 0;
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${query}”` : '';
   }
 

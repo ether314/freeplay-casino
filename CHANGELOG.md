@@ -1,3 +1,7 @@
+## UI lane: a search with no result shows one message
+
+With no match, the lobby shows only "No games match “zzzz”. Clear search", not a count line as well. Screen readers announce that line.
+
 ## UI lane: Dice's Roll is 36 px higher on short 390 px phones
 
 On a 390 px phone up to 760 px tall, Dice's felt, slider, stat boxes and Roll button take the same tighter spacing that 320 and 360 px phones already had. Roll sits at 791 px (was 827); it is still below a 700 px screen, and that is recorded.
