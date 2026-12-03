@@ -14611,3 +14611,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
   4. Dice at 320 px: `node tools/ui/small-text.cjs --below 11 --width 320 --ids dice`; any UI-lane class under 11 px is raised or recorded as a limit.
   5. Standing after any lobby change: `full-achievements.cjs --widows` and `max-balance.cjs` (exit 0).
 - Next (after the UI-W148 queue on main): UI-W146-Q1 (roulette tap sizes at 390 px).
+
+## Section UI-W146 queue result (2026-12-03): Q1 to Q4 clean; UI-W149-5 clean
+
+- UI-W146-Q1 Roulette tap sizes at 390 px: `tap-size --width 390 roulette` exit 0; 104 pointer targets, 0 under 44 px.
+- UI-W146-Q2 Lobby tile frames at 1440 px: `tile-art --widths 1440` exit 0; 280 tiles, 0 faults.
+- UI-W146-Q3 Keyboard at 1280 px, Lucky Wheel and Blackjack: `audit keyboard --ids wheel,blackjack --widths 1280` exit 0 (2 screens).
+- UI-W146-Q4 Small text on Dice at 320 px: `small-text --below 11 --width 320 --ids dice` exit 0; 0 text under 11 px.
+- UI-W146-Q5 not triggered: no lobby change this cycle.
+- UI-W149-5 (taken here so the two sessions do not run the same check): Progress at 390 px, the achievements filter row ("Locked only", "Unlocked only") and the first cards: audit `--ids progress --widths 390` exit 0; screenshot read: the labels and card titles wrap cleanly; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W150: next queue, by looking (2026-12-03)
+
+1. Achievements filter checkboxes at 320 px: `tap-size --width 320 progress` exit 0 for the two filter labels.
+2. Lobby tile grid at 1024 px: `tile-art --widths 1024` exit 0.
+3. Chip history table on Progress at 360 px: `audit --ids progress --widths 360` exit 0 plus the scrollWidth measure (equals the width).
+4. Dialogs at 320 px: `dialog-widows` exit 0 (the Paytable and "Your numbers" dialogs).
+5. Whack-a-Gem start card at 390 px: `audit --ids whackagem --widths 390` exit 0 plus a screenshot read (only if main's UI-W149-2 has not already recorded it; check the notes first).
+
+- Next: UI-W150-1 (achievements filter tap sizes at 320 px).
