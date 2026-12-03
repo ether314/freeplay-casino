@@ -7692,7 +7692,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: L2 done: Top Die's (and Top Die Boost's) six picks were one to a row on a phone (316 px), pushing Roll to 877 px. `css/app.css`, a 560 px and narrower rule, puts them in two columns with balanced labels: Roll is in view. The fold list at 390 by 844 falls from 21 routes to 19. Audit clean on topdie, topdieboost and repeatroll. Note for the games lane: the pick labels break before the middle dot ("Highest 3" then "· 9.91 to 1"); a non-breaking space in `js/games/topdie.js` would keep the dot on the first line, not changed.
 - 2026-12-03: L3 measured clean: `dialog-widows.cjs` exits 0 (294 dialogs, 602 paragraphs, 0 one-word last lines).
 - 2026-12-03: L4 part done: the landscape bet chips are 40 px at 430 px high and less (`css/app.css`). On a fresh load at 844 by 390 the blackjack boost Deal ends at 391 px (it was 407), so it is 1 px below. The landscape check counts 526 main actions below the viewport (was 528). Open, recorded: the landscape check reads blackjackboost at 698 px, because it reuses one page across routes and the route before it leaves a tall element; a fresh load does not show it. The check's shared-page method is a tooling item, not a fix to the screen.
-- 2026-12-03: queue, next five (each with its check; L4 is still open for the blackjack Deal 1 px). K6 stays a Vision item (the 320 px wheel table, a recorded limit).
+- 2026-12-03: L5 done: `name-check.cjs` exits 0 (280 tiles, 0 mismatches) and `focus-return.cjs` exits 0 (294 dialogs closed by Escape, focus returned on each).
+- 2026-12-03: queue, next five (each with its check; M1 is next):
+  - M1: the blackjack boost Deal is 1 px below the fold on a fresh load at 844 by 390 (391 against 390). Shorten the bet line's margin in the landscape band (430 px high and less) in `css/app.css`. Check: a fresh-load measure gives the Deal bottom at 390 or less, and `audit.cjs --ids blackjack,blackjackboost` is clean.
+  - M2: the landscape check (`tools/ui/landscape-check.cjs`) reuses one page across routes, so blackjackboost reads 698 px. Give each route a fresh page (tooling; any lane may fix shared tools, and the commit says so). Check: the count is unchanged or lower, and blackjackboost reads 391 px or less.
+  - M3: picture gap (`node tools/ui/picture-gap.cjs --min 10`): measure at 390 px and fix the first route closer than 10 px. Check: the script exits 0.
+  - M4: arcade HUD (`node tools/ui/arcade-hud.cjs --widths 320,390`): the stat boxes of the nine mini-games. Fix any label or value outside its box. Check: exit 0, and `--control` still passes.
+  - M5: return text (`node tools/ui/return-text.cjs --lobby` and `--paytable`): every tile's and Paytable's return matches its note. Check: both exit 0 (any mismatch is a copy fix in the game's own file, named in the commit).
+ K6 stays a Vision item (the 320 px wheel table, a recorded limit).
   - L1 (closed, measured, see the log: only lobby titles, the recorded limit): text widows at 390, 1280 and 320 px (`node tools/ui/text-widows.cjs`). Pick the screen with the most one-word last lines and fix it in its own file. Check: the count drops, and `audit.cjs --ids <route>` is clean.
   - L2 (done, see the log): fold at 390 by 844 (`node tools/ui/fold-check.cjs`): the wheel's Spin ends at 1008 px, a recorded phone limit. Look for one screen where a small layout change brings its main button above 844 without a scroll. Check: `fold-check.cjs` lists one fewer route, and the audit is clean on it.
   - L3 (closed 2026-12-03, measured clean): dialog widows at 390 (`node tools/ui/dialog-widows.cjs`). Fix the first dialog that exits 1. Check: `dialog-widows.cjs` exits 0.
@@ -10905,3 +10912,18 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V42-1.
+- 2026-12-03: UI-V42-1 read (Jump back in at 1280 by 800): one row, four chips, names on one line, no clipping. No change.
+- 2026-12-03: UI-V42-2 read (at 1024 by 768): one row, equal chip heights, names intact; `audit.cjs --ids lobby --widths 768,1024` clean (exit 0). No change.
+- 2026-12-03: UI-V42-3 and 4 not needed (no CSS changed). UI-V42-5 notes-only ship. Section UI-V42 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V43 from the Vision list.
+
+## Section UI-V43: small phones, focus and a game header (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The lobby at 320 by 568 (the smallest phone height): screenshot the first screen. Check: a written reading of the first tile's visibility; a decision recorded if the first tile is below the fold (section 25 decided the order; do not reopen without a measurement).
+2. The focus outline on the filter chips at 1280 by 800: Tab to the second chip and screenshot it. Check: a visible outline with at least 3:1 contrast against the background (the contrast audit covers text, not the outline); a fix in app.css only if the outline is missing.
+3. The Dice game header at 1280 by 800 read by eye (screenshot). Check: a written reading; any header clash fixed by one rule.
+4. `audit.cjs keyboard --ids lobby,dice` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V43-1.
