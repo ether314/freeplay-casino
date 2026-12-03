@@ -130,12 +130,12 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 ### Vision (round forty-nine, 2026-12-03; round forty-eight is closed: items 1 to 5 pass)
 
 1. (DONE 2026-12-03, PASS, the test can fail) `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 390 1280` (the route is an environment variable, so the width arguments keep their meaning): exit 1 with both widths crossing, and the route is named in each line: slotsboost 390 px (rule rows 69 to 73 inside digits 31 to 81, 5 rows) and 1280 px (141 to 155 inside 60 to 184, 15 rows). Original item: extend the check with a route. Check: exit 1 names every width that crosses; the route appears in the output.
-2. (QUEUED) The SPIN sheen decision, reopened once with the numbers: measure its drawn width at 390 and 1280 by 2x, and read it against the SPIN face by eye. Check: the decision (keep, or a 2x copy) recorded with both widths and the reason.
+2. (DONE 2026-12-03, PASS, the decision reopened and changed) The SPIN sheen, measured: its drawn box is 81 device px wide at 1280 by 800 2x (the 512 px file was 6.3 times that) and 41 at 1x, and 253 at 390 by 844 2x (2.0 times). Changed: `css/scene.css` line 303 now draws `spin-sheen-256.webp` (phones), a media rule after the Boost rule draws `spin-sheen-96.webp` on desktop, and a 1x desktop rule draws `spin-sheen-48.webp`. The copies are made from the 512 px file with Lanczos and are 1 KB or less each. After the change, `picture-sizes.cjs slots` flags no sheen at 390 or 1280 px 2x, the Gem Rush fingerprints match, and the SPIN face reads clean in a still at 390 px 2x (the sweep itself is not in a still). The Boost sheen is unchanged. Logged in CHANGELOG.md and cross-lane.md. Original item: the decision with both widths. Check: the decision recorded with both widths and the reason.
 3. (QUEUED) The three-coin stack at 320 by 568, 1x: a crop read by eye (`coin/total-bet.cjs` pattern, 1x). Check: a read; the coin copy is not soft at the drawn size.
 4. (QUEUED) The `bigwin-rule.py` helper's negative control: feed it a PNG with no gold band (a flat test image) and check it reports no crossing. Check: a recorded count of zero gold rows on the flat image, so the check's zero means the band is absent, not a reader fault.
 5. (QUEUED) The lobby tile art after round forty-eight: `node tools/assets/fingerprint.cjs --check` (exit 0 or the changed routes named as intended). Check: the list is recorded; any route that moved is named and is either intended or queued.
 
-Round forty-nine: item 1 DONE (PASS). Queue open: items 2 to 5. Next: item 2.
+Round forty-nine: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
 
 ### Vision (round forty-eight, 2026-12-03; round forty-seven is closed: items 1 to 5 pass)
 
