@@ -5904,3 +5904,17 @@ Written when the seventy-second queue closed. Each item names its check.
 2. The sins' 288 rung at its drawn size on the 1x phone (the rung the browser should pick): PSNR at the device size of that cell (about 53 px per the probe). Check: one PSNR figure; if under 39 dB, a sin 64 copy (the halos' method) goes in the sin ladder as a cross-lane change.
 3. The star burst's 288 at 320 by 568, 1x (the star's cell is 22 to 65 device px across the zoom bands): one PSNR at 23 px and one at 65 px (65 already 46.6 dB). Check: both figures in these notes; under 39 dB at 23 px gets a 64 copy (the halos' method) and a srcset rung in slots.js (cross-lane).
 4. Item 4 of the seventy-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-third item 3 (DONE 2026-12-03, `ptpsnr.py` on the star burst's 288): 51.2 dB at 23 device px (the 320 by 568, 1x zoomed cell) and 46.6 dB at 65 px (the 390 by 844, 1x cell). Both pass; no 64 copy needed for the star. No change.
+
+Seventy-third item 2 (DONE 2026-12-03, `ptpsnr2.py` at 53 device px): envy-win-288 45.4 dB, pride-win-288 45.9. Pass.
+
+Seventy-third item 1 (DONE 2026-12-03, `sinwin2.cjs`, which logs the cell's `sizes` and srcset at a win): the sin cells have NO `sizes` attribute (`SIZES null`). Their reel cells are the sins' own SVG symbols (js/games/sins.js `assetDir`), built without `spriteImg`, so only the win block's srcset is set on them. Without `sizes` the browser takes the image as 100 vw wide: 320 CSS px on a 320 phone, which picks the 384 master (the logged `naturalWidth` 320 and `currentSrc` envy-win.webp at 53 to 55 device px). That explains the master choice: it is the 100 vw default, not a fault in the ladder. Cost: about 15 KB per sin win at 1x phones instead of 288's 14 KB... on this path the 288 is the smaller file, so the waste is about 4 KB per win. Quality passes (the master). Decision: keep the ladder; the fix would be a `sizes` on the sin cells (games lane, cross-lane), queued below as item 1.
+
+### Queue, seventy-fourth (2026-12-03)
+Written when the seventy-third queue closed. Each item names its check.
+
+1. Give the sin win cells a `sizes` (the logged `SIZES null` case): in the win block, set `sizes` to the reel band for a win picture that has no `sizes` (for example `(max-width: 600px) 57px, 146px`), as a cross-lane change in js/games/slots.js for the games lane. Check: the probe (`sinwin2.cjs`) shows a `sizes` on the sin cell and the 288 drawn at 53 device px on a 320 1x phone, with its PSNR (45.4 to 45.9 dB, from seventy-third item 2); exit 0 on the slots sprite sweep.
+2. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 2x once `sizes` is set: the file drawn and PSNR at each drawn size (the 288 at 114 px and the 384 at 293 px). Check: a line per width; any under 39 dB gets a 192 copy for the sin (the halos' method) or a parked line.
+3. The Gem Rush halo ladder's 384 rung: confirm the halos at 1920 by 1080, 2x still draw the 384 master after any `sizes` change, and at 1366 by 768, 2x the 192 is not drawn above 192 px. Check: one line per width with the file drawn.
+4. Item 4 of the seventy-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
