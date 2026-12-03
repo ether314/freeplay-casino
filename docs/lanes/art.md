@@ -6381,3 +6381,14 @@ Written when the one-hundred-seventh queue closed. Nothing is parked now.
 1. Win draws at 1280 by 800, 2x: `IDS=slots W=1280 H=800 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`, then `ptpsnr.py` on each win copy drawn at its px. Check: a line per file and px; any under 39 dB gets a fix or a watch line.
 2. Win draws at 768 by 1024, 2x (portrait tablet): the same run with `W=768 H=1024`. Check: a line per file and px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eighth, results (2026-12-03)
+1. Win draws at 1280 by 800, 2x: DONE, no change. SEEN after 2 spins: `star-burst-288.webp` at 206 device px (three times). `ptpsnr.py 206`: 40.3 dB, the same watch value as at 1366 by 768, 2x (the watch list is unchanged).
+2. Win draws at 768 by 1024, 2x: DONE, no change. No star in 115 spins. The wins drew the halo 384 masters at 250 device px (amethyst, ruby, crown, emerald); the master is 99 dB by construction.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-ninth (2026-12-03)
+Written when the one-hundred-eighth queue closed. Nothing is parked.
+1. Win draws at 390 by 844, 2x (the phone, the sins and the star together): `IDS=slots,lust W=390 H=844 DPR=2 TARGET='(star-burst|lust-win)' MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: a line per file and px; each 288 copy with `ptpsnr.py` or `ptpsnr2.py` at its px.
+2. Win draws at 1024 by 768, 1x (a 1x landscape tablet): `IDS=slots W=1024 H=768 DPR=1 TARGET=star-burst`. Check: a line per file and px; each 288 copy at its px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
