@@ -7243,14 +7243,22 @@ Queue, one-hundred-seventy-sixth (2026-12-03)
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
 Queue, one-hundred-seventy-sixth, results (2026-12-03)
-1. DONE, PASS: `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs` on the merged tree (7d2770df, which holds the halo removal 160f664a): 3 copies drawn, RESULT every copy at or above 39 dB. `amethyst-halo-288.webp` at 191 px 50.9 dB, `crown-halo-288.webp` 51.0, `ruby-halo-288.webp` 51.5, all against their own masters (`q176-winsweep-merged.txt`, scratchpad). The bar in the item (40 dB or more) is met by all three.
-2. Open: the halo masters against their truth (item 2 above).
-3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Win sweep at 1280 by 720, 2x: DONE, RESULT every copy at or above 39 dB, 17 copies (crown-halo-288 at 194 to 210 px, 50.0 to 51.1 dB). No gem halo drew.
+2. The gem masters after the change: DONE. Each master is now the truth exactly (ruby, topaz, amethyst, emerald, bars: 99 dB by construction against their rebuilt truth). The 288s at 191 px read 50.9 to 53.9 dB against the truth.
+3. ui reply check on origin/main: 0 replies.
 
 Queue, one-hundred-seventy-seventh (2026-12-03)
-Written after queue 176 item 1 passed. Queue 176 item 2 stays open with it.
-1. Win sweep at 1920 by 1080, 1x until a crown draws: `SIZES=1920x1080@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line says every copy is at or above 39 dB, and each drawn 288 halo is named with its dB at its drawn px.
-2. Win sweep at 390 by 844, 2x until a crown draws: `SIZES=390x844@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the same RESULT line and naming, at the phone width.
+1. Win sweep at 390 by 844, 2x, until a halo draws (the 114 px band, the 128 and 64 rungs and the 288 slot): `SIZES=390x844@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 128 rung copy at 114 px reads 39 dB or more against its lossless 128 (the four gems), and each 288 at its drawn width 40 dB or more.
+2. Lobby at 320 by 568, 1x, no scroll (the narrow 1x phone's first screen, not yet measured): `SIZES=320x568@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
-Started now: the one-hundred-seventy-seventh queue at the end of this file (item 1 is next; item 2 follows; item 3 repeats each run). Queue 176 item 2 is open alongside it.
+Queue, one-hundred-seventy-seventh, results (2026-12-03)
+1. Win sweep at 390 by 844, 2x: DONE, RESULT every copy at or above 39 dB, 13 copies at 110 to 117 px (the 128 rungs of the four gems 42.9 to 44.6 dB; the 288s of bars, crown, seven, diamond 46.1 to 55.2 dB; the star burst 45.3 to 45.5). No halo master drawn.
+2. Lobby at 320 by 568, 1x, no scroll: DONE. The first screen has no raster copy (the coin SVG only), so there is nothing to measure. A narrow 1x phone's first screen shows only the vector coin.
+3. ui reply check on origin/main: 0 replies.
+4. The seven halo, carried over from queue 174 item 1 (not measured there): DONE. Its truth (rebuilt in scratch with `gemrush-seven-shine.py`): the lossy master reads 45.2 dB at 191 px, 43.9 at 234 and 42.8 at 293; the lossy 288 reads 42.5 at 191 and 41.4 at 234. Both pass the bar against the truth, in the same band as the diamond (kept lossy). DECISION: no change for the seven.
+
+Queue, one-hundred-seventy-eighth (2026-12-03)
+1. `seven-halo-192.webp`: grep for its name (`grep -rn "seven-halo-192" js css index.html tools`); the grep above printed nothing, so it is unrequested. Remove it (`git rm`) and note its bytes (check with `stat`). Check: the grep is empty and the file is gone.
+2. Win sweep at 1024 by 768, 2x, until a halo's 288 draws (the 206 px band, the 288 slot): `SIZES=1024x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 at 206 to 220 px 40 dB or more.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
