@@ -22908,3 +22908,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Measure how the lobby tile grid fills the last row at 1024 and 1280 px. Check: probe as in UI-W372-2 (`a.tile` tops, last-row count).
 2. If the last row holds one tile, leave the grid as it is unless the fix is one CSS rule. Record the decision either way. Check: the same probe, then `node tools/ui/audit.cjs --ids lobby --widths 390,1280`.
 - Next: UI-W372-5 (search field focus ring in dark mode), then UI-W373.
+
+## UI-W372 item 5 and UI-W373 results (2026-12-03)
+- 5. Search field focus ring: `input.game-search` has a solid 2 px gold outline (#f8df9c), offset 2 px, in dark and light schemes. Pass.
+- UI-W373 decision: leave the lobby tile grid as it is. At 1024, 1280 and 1440 px it stays at 3 columns (94 rows, last row 1 tile) because the lobby's content width is fixed, so the lone tile is the same at every desktop width. Rejected: a column change at 1024 px alone. It would reshape the lobby at a width no one has reported, to fix a last-row gap that is normal for a 280-tile grid. Recorded, no code change.
+
+## Section UI-W374: five more Vision items, each with its check
+1. Lobby search: an empty query with no results shows one line of help, not a blank list. Check: type `zzzz` in `input.game-search` at 390 px and read the text of the empty-state element (it must be non-empty).
+2. Lobby jump chips: the active chip has `aria-current` or `aria-pressed` so screen-reader users hear which section they are in. Check: `aria-current` or `aria-pressed` on the chip after scrolling to a section, probed in Playwright.
+3. Game screens: the "Your numbers" button has a visible label at 320 px (not icon-only). Check: `.numbers-btn` text length > 0 at 320 px.
+4. Lobby hero: the hero coin keeps its drop shadow at 320 px without clipping. Check: `.hero-3d` bounding box inside the 320 px viewport with no horizontal scroll (audit `--ids lobby --widths 320`).
+5. Game headers: the "102% return" line has a `title` tooltip on hover at 390 px. Check: `node tools/ui/return-text.cjs` still passes after the change, plus a probe for the `title` attribute.
+- Next: UI-W374-1 (lobby search empty-state help).
