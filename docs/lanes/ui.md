@@ -13669,6 +13669,9 @@ Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 
 - UI-W102 (ui lane, a session that merged late): hero h1 is 30 px at 320 by 568 and 390 by 844 (floor met); `audit contrast --ids lobby` clean at 390 and 1280; `audit keyboard --ids lobby` clean. No change.
 - UI-W103 item 4 DONE: the arcade start card's Start button at 390 by 844 (`strike` and `whack`): 46 px tall, 92 px wide (at or above 44 px). No change.
 Next: UI-W103-5 (Vision item 5): the dice message's lines at 320 by 568 (`text-widows --widths 320 --ids dice`).
+- UI-W103 item 5 DONE: `text-widows --widths 320 --ids dice`: 573 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-W103 closed (items 1 to 5; item 1 is the lobby's claim link at 1280 by 800, reachable by Tab: the keyboard pass UI-W102 covers the lobby at 1280, clean).
+Next: write UI-W104 with five new items. The queue has no open measured faults; the parked items (progress card, Paytable Star row) wait on the features and art lanes.
 - UI-W103 item 3 DONE: `focus-return.cjs --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). The Escape path is the keyboard close; the Close button's reach at 320 is covered by the audit's clipped-dialog check (UI-W95 item 2, clean).
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
