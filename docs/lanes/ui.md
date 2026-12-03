@@ -11329,3 +11329,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 - UI-V60-1 and UI-V60-2: parked in the Blocked section with their measurements (three attempts and two attempts). Both need a layout decision at 1024 by 768 and 1280 by 800; the lane takes that decision in its next pass.
 - Next: write UI-V61 from the Vision list before starting its first item.
 
+## Section UI-V61: the desktop lobby and the Arcade at 1280 px, read as a player would (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's tile grid at 1280 px: the number of tiles per row and the gap between tile rows. Check: a measured column count and row gap; a fix only if the last row is a lone tile (a visible widow in the grid).
+2. Vision: the Arcade table's "Last five" column at 1280 px: the five scores sit on one line each with no wrap. Check: a measured line count per row; a fix only if a score wraps.
+3. Vision: the lobby's search input at 1280 px: its placeholder text is fully visible (not truncated). Check: a measured placeholder width against the input width.
+4. Vision: the Progress page's level card at 1280 px: the level number and the XP text share a baseline or sit in a clear column. Check: a reading from a screenshot.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1280` after any change. Check: exit 0.
+
+Next: UI-V61-1 (the lobby's last tile row at 1280 px).
