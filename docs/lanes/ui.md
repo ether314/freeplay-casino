@@ -13485,3 +13485,6 @@ Next: UI-W93-3 (Vision item 3): the Paytable dialog's Close button at 1280 by 80
 Next: UI-W93-4 (Vision item 4): `arcade-hud.cjs --widths 1280` (the arcade stat boxes on desktop).
 - UI-W93 item 4 DONE: `arcade-hud.cjs --widths 1280`: no overflow or null text on the 9 arcade routes (exit 0).
 Next: UI-W93-5 (Vision item 5): the lobby's progress card at 1280 by 800 against the tiles (the decision the owner has open; record the position numbers and the fold line, no change).
+- UI-W93 item 5 DONE (measured, no change): at 1024 by 768 and 1280 by 800 the hero runs 83 to 359 px, the progress card 385 to 700 px (315 px tall), and the first tile top is at 886 px, so on a 768 or 800 px tall desktop the games start below the fold. Scroll width equals the viewport (no sideways scroll). This is the same owner decision as UI-W37 item 1: the card sits above the tiles. Moving it below the tiles is the features lane's placement and changes the keyboard order, so it is not changed here.
+- Section UI-W93 closed (items 1 to 5).
+Next: UI-W94-1: write the next Vision list from the lane goal (the owner decision stays open and is listed in REVIEW.md), and start the first item.
