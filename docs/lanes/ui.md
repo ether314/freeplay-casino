@@ -11229,4 +11229,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 2026-12-03: UI-V57-2 reading, `fold-check.cjs --width 1024 --height 768` after UI-V56: 7 folds, down from 9 (sixsymbols and its boosted twin now fit). Remaining: diceduel and diceduelboost (Roll 772 px, 4 px over), keno and kenoboost (Play 788 px, 20 px over; the UI-V56-6 rule holds it here), lottery (Draw 789 px, 21 px over), roulette and rouletteboost (Blocked). Candidates for a small spacing rule: diceduel (4 px) and keno (20 px at 768 high, the 380 px board could lose a further 20 px). Decision: not changed in this item; each game is checked by its own screenshot before a rule, so one rule does not move another game's layout.
 
-Next: UI-V57-4 (the landscape check at 1280 by 720), then UI-V57-5 (the lobby's first PLAY at 1366 by 768).
+- 2026-12-03: UI-V57-4 reading (recorded limit): `landscape-check.cjs --viewports 1280x720`: 281 screens, sideways scroll 0, dialogs 295 with Close in reach 0; 17 main buttons below the 720 px viewport (the height limit, as at 1024 by 768).
+- 2026-12-03: UI-V57-5 reading: the lobby's first tile row starts at 886 px at 1366 by 768 (its PLAY bottom at 1133 px), the same as at 1024 and 1280 by 720. The hero sets it at every desktop height; section 33 is the recorded decision, no change.
+- Section UI-V57 closed (items 1 and 3 read, 2 read with candidates, 4 and 5 recorded). Next: write UI-V58 from the Vision list before starting its first item; the diceduel 4 px fold is the first candidate.
