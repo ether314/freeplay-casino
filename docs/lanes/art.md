@@ -6266,3 +6266,16 @@ Written when the one-hundredth queue closed. The 1x phone halo draw path stays p
 1. Watch list in one table: in these notes, add a table of every item marked WATCH (file, px, dB, date measured). Items so far: crown-64 and diamond-64 at 57 px (40.4, 40.3); diamond-96 and crown-96 at 88 px (39.6, 40.1); star-288 at 206 px (40.3). Check: the table has one line per item and each dB matches the line above it.
 2. Sins at 1920 by 1080, 2x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn for each sin; a 288 copy gets `ptpsnr2.py` at its px, a master is noted as by construction.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+## Watch list (one line per copy that passes only just; updated 2026-12-03)
+
+| Copy | Drawn at | PSNR (dB) | Measured | Decision |
+|---|---|---|---|---|
+| `diamond-64.webp` | 57 px (390 by 844, 1x) | 40.3 | 2026-12-03 | keep; the 96 copy is the one drawn at this width in the reels |
+| `crown-64.webp` | 57 px (390 by 844, 1x) | 40.4 | 2026-12-03 | keep (same as diamond) |
+| `diamond-96.webp` | 88 px (320 by 568, 2x) | 39.6 | 2026-12-03 | keep; a 128 copy measures 47.7 dB (proposal in cross-lane.md) |
+| `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
+| `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
+| `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
+
+Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
