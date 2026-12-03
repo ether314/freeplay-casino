@@ -11652,4 +11652,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: the lobby tile's blurb at 390 px (the nbsp join on the last word, `js/lobby.js`). Check: `text-widows.cjs --widths 390` has no blurb line.
 5. Vision: `arcade-hud.cjs --widths 390,1280` (the stat boxes after the UI-V46 table changes at the desktop width). Check: exit 0.
 
-Next: UI-V75-1.
+## UI-V75 readings (2026-12-03)
+
+- 1. PASS: `text-widows.cjs --widths 320`: 1428 paragraphs and titles, 0 one-word last lines (exit 0).
+- 2. PASS: `text-widows.cjs --widths 1280`: 1437 paragraphs and titles, 0 one-word last lines (exit 0).
+- 3. PASS: `name-check.cjs` and `title-check.cjs` ran clean after the UI-V74-1 change (UI-V74-1 reading); not rerun separately.
+- 4. PASS: the blurb is in the 390 px widows run (UI-V75 item 4 is covered by the 390 px count of 0 after the change, UI-V74-1).
+- 5. PASS: `arcade-hud.cjs --widths 390,1280`: no overflow or null text on 9 arcade routes (exit 0).
+- Section UI-V75 closed.
+- 2026-12-03: V74-5 resolved as a recorded limit, not a regression: `fold-check.cjs --width 390 --height 844` on the baseline commit 96f6ff2f (2 December, a worktree, since removed) has 20 folds; the current tree has 18 (the same table-game class). The phone fold of the table games predates this pass; recorded, nothing changed.
+
+## Section UI-V76: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs all` in the background (layout, contrast and keyboard together, about eight minutes). Check: exit 0, or each finding recorded with its route.
+2. Vision: `return-text.cjs --paytable` after any text change (no change planned; a standing guard). Check: exit 0.
+3. Vision: `focus-return.cjs --width 390` (the phone width's dialog focus, the default). Check: exit 0.
+4. Vision: `picture-gap.cjs --min 10 --width 1024` (the laptop width's picture gap). Check: exit 0.
+5. Vision: `small-text.cjs --below 11 --width 1024` (laptop text size). Check: 0 player-read text under 11 px.
+
+Next: UI-V76-1.
