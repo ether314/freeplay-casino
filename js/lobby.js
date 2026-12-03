@@ -304,6 +304,10 @@ export function mount(root, ctx) {
     placeholder: `Search ${games.length} games${matchMedia('(min-width: 1024px)').matches ? ' (press /)' : ''}`,
     'aria-label': 'Search games',
     'aria-controls': 'game-tiles',
+    // UI-V9z-2..4: the phone's action key reads Search; no browser suggestions of old queries; game names are not spell-checked
+    enterkeyhint: 'search',
+    autocomplete: 'off',
+    spellcheck: 'false',
     oninput: (e) => {
       queryShown = e.target.value.trim();
       query = queryShown.toLowerCase();
