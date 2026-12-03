@@ -103,6 +103,14 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round nineteen, 2026-12-03; round eighteen is closed: its queue is done, and item 4 is decided, no desktop pools)
+
+1. (DONE 2026-12-03, PASS) Sharpness at 1x on the phone: `check-sharpness.cjs --dpr=1 --width=390 slots` reads no soft raster image or canvas. Check: the run is clean.
+2. (DONE 2026-12-03, PASS) Broken images at 1x on the Gem Rush routes: `broken-images.cjs --dpr=1` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: none. Check: exit 0.
+3. (QUEUED) Contrast at tablet width: `check-contrast.cjs --width=768 slots slotsboost`. Check: 0 text elements under the threshold.
+4. (QUEUED) Weight at 320 px, 2x: `weight.cjs --width=320 --dpr=2 slots gemhd`, against the same budgets as at 390 px. Check: under budget (slots 770 KB, gemhd 1600 KB).
+5. (QUEUED) Layout audit on the other two Gem Rush routes: `audit.cjs --ids gemhd,gem3d`. Check: exit 0.
+
 ### Vision (round eighteen, 2026-12-03; round seventeen is closed except item 5, the desktop pools, which stays blocked)
 
 1. (DONE 2026-12-03, PASS) Sharpness at 3x on the phone: `check-sharpness.cjs --dpr=3 slots` reads 9 raster images at 390 px, none soft. Check: the run is clean.
