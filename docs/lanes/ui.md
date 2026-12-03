@@ -12958,3 +12958,4 @@ Started: item 1 (UI-W55-1).
 - Section UI-W55 closed (1024 px board screens).
 
 Next: UI-W56-1: write five new Vision items for the phone-width board screens (dice, roulette, slots at 390 px: `fold-check`, `tap-size`, `landscape-check` and `small-text` on those three), each with its check, and start the first.
+- UI-W36 item 3, DONE (2026-12-03): Vault Rush at 1280 by 720: the stage is 906 px tall; the cabinet inside it is 846 px (plaque 70, reel frame 534, win lines 30, the bet tools 66, the HUD 102), and the hint sits 1043 px down. The reel frame is the playing surface: shrinking it to fit 720 px would make the reels smaller than the cell floor the lane keeps for play. Decision: the vault scrolls on a 720-tall window, the same case as Keno and Roulette (UI-W34). No change.
