@@ -20238,6 +20238,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ca-5 (Vision): `node tools/ui/picture-gap.cjs` exit 0 (it is a measurement of the game picture; the blurb change should not move it). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ca-1.
 
+## UI-V9ca results (2026-12-03): all pass, no code
+- V9ca-1: `audit --ids lobby --widths 320` exit 0 after the blurb change. Pass.
+- V9ca-2: at 390 each row holds one tile (a vacuous equal-height check), so it was measured at 1280: the first row's three tiles are 317, 317 and 317 px. Pass.
+- V9ca-3: `audit contrast --ids lobby --widths 1280` exit 0. Pass.
+- V9ca-4: `title-sizes.cjs` exit 0 (at most two sizes per width). Pass.
+- V9ca-5: `picture-gap.cjs` exit 0. Pass.
+- Next: UI-V9cb (the UI-V9ca queue is done).
+
+## Section UI-V9cb: next queue (2026-12-03)
+1. UI-V9cb-1 (Vision): the "Your numbers" dialog's Close button is at least 44 px tall at 390. Check: open the dialog at 390, measure its Close button. Files: css/app.css only if it fails.
+2. UI-V9cb-2 (Vision): the "Your numbers" dialog text is readable at 390 (its body is at least 14 px). Check: computed `font-size` of `.modal-body` text. Files: css/app.css only if it fails.
+3. UI-V9cb-3 (Vision): the dialog's Escape and backdrop click both close it. Check: Escape closes (probe) and a click on the backdrop closes. Files: none unless it fails.
+4. UI-V9cb-4 (Vision): the dialog is announced as a dialog with a name (`aria-label` set to its title). Check: `role=dialog` has `aria-label`. Files: js/ui.js only if it fails (shared helper: note it in cross-lane.md if changed).
+5. UI-V9cb-5 (Vision): `node tools/ui/dialog-widows.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cb-1.
 ## UI-W297 results (2026-12-03)
 - W297-1 the win colour on the wheel result line at 390 px: "1.25×! You win ₿1.25." text rgb(47,201,138) (--green) on rgb(14,7,11), 9.34:1 median. Pass (4.5:1). The lose line is 10.11:1 (W296-2). Both pass.
 - W297-2 dice win and lose lines: Tried twice. A scripted loop (₿1 stake, then Roll, up to ten rolls, sampling each new result colour) closed the browser mid-run both times, after reading only the idle line "Set your stake and spin." (19.17:1). The cause is not known; the dice round needs a closer look. Blocked, parked in the Blocked list of the notes.
