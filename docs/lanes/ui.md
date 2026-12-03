@@ -14843,3 +14843,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
 5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
 - Next: UI-W152-1 (lobby search "slot" at 768 px).
+
+## Section UI-W152 result (2026-12-03): five audits clean, five screenshots read
+
+- UI-W152-1 lobby search "slot" at 768 px: audit exit 0; two results in a row, ENTER aligned; the gap above each blurb is the recorded two-line reserve for 481 to 849 px. No change.
+- UI-W152-2 Progress at 768 px: audit exit 0; the four cards in two columns, no overflow. Observation (no change): "Today's pick: Whack-a-Gem" breaks at its hyphen ("Whack-a-" / "Gem."). Cosmetic, not a one-word last line, so the widow tool does not count it.
+- UI-W152-3 Keno at 768 px: audit exit 0; board, pay pills (two rows, two pills on the last) and Play fit.
+- UI-W152-4 Hi-Lo at 390 px: audit exit 0. Decided (no change): Deal sits in the Lower / Deal / Higher call row above the bet panel. That row is the game's own layout after a deal too, so the order is intentional.
+- UI-W152-5 Crash at 1024 px: audit exit 0; multiplier, auto cash-out, chips and Bet fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W153: next queue, by looking (2026-12-03)
+
+1. Crash at 390 px: `audit --ids crash --widths 390` exit 0 plus a screenshot read.
+2. Keno at 320 px: `audit --ids keno --widths 320` exit 0 plus a screenshot read (the pay pills wrap; the lone-pill rule must hold).
+3. Lobby at 600 px: `audit --ids lobby --widths 600` exit 0 plus a screenshot read (the 481 to 849 px tile band).
+4. Progress at 1280 px, the arcade bests table: `audit --ids progress --widths 1280` exit 0 plus `text-widows --widths 1280 --ids progress` exit 0.
+5. The "Today's pick" hyphen break at 390 px on Progress: measure whether "Whack-a-Gem" breaks inside the name; if it does, set `white-space: nowrap` on that name span in `css/app.css` (text only the Progress card renders) and re-run item 1 of UI-W152's check.
+
+- Next: UI-W153-1 (Crash at 390 px).
