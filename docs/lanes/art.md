@@ -3694,10 +3694,10 @@ Items 1 to 5 are decided or done; the next session writes the sixth queue.
 ### Queue, sixth (2026-12-03)
 Written when the fifth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Boost "Your numbers" note at 320 px, 2x: whether the shared note's gold and its scroll under Close read at the narrowest phone. Check: a 2x capture of `slotsboost`'s dialog at 320 px, read by eye, and `focus-return.cjs` exits 0.
+1. DECIDED 2026-12-03, no change: the Boost "Your numbers" dialog at 320 px, 2x (`h1/h1-numbers-boost-320.png`, scratchpad). The rows wrap cleanly, the gold title and note read on the dark panel, and the note's last line scrolls under the floating Close bar, as in the other dialogs. `focus-return.cjs` exits 0: 294 dialogs, none loses focus. Item 2 is next.
 2. The base TOTAL BET stack at ₿5 (the default) at 320 px, 2x: whether the copper-free base stack reads at the narrowest phone. Check: a 2x capture of the bet cell at 320 px, read by eye, recorded as decided.
 3. The Boost MEGA WIN card at 320 px, 2x: whether the copper crest holds at the narrowest phone, with the two-line title. Check: `bigwin-shot.cjs <dir> 320 844 2 slotsboost`, read by eye, recorded against the 390 px read.
 4. The lobby's 3D tile at 1280 px, 2x: whether its ring matches the base tile's gold. Check: `tile-states.cjs --check=row --row-width=1280` exits 0 and a crop read by eye.
 5. The notes: the sixth queue's items are checked in order by the next session; this item is the check that the queue section is the last one in the file. Check: `tail -n 1 docs/lanes/art.md` is the sixth queue's last line.
 
-Item 1 is next; the next session starts it.
+Item 1 is decided; item 2 is next.
