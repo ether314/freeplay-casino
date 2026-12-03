@@ -247,6 +247,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - On a tablet between 561 and 700 px wide, the roulette table's numbers and outside-bet labels (1st 12, Red, Even and the rest) are a little larger, so they read at 13 px or more on screen.
 
+## UI lane: game titles on a tablet
+
+- Game titles between 561 and 700 px wide are a little smaller (23 px, down from 26 px), so the long ones no longer leave a single word on a second line. Other widths are not changed.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
