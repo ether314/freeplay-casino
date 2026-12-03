@@ -1,3 +1,7 @@
+## UI lane: the recently played strip fits its column on a small phone
+
+At 480 px and narrower, a long game name in "Jump back in" can no longer push its chip past the column.
+
 ## UI lane: a screen reader reads the game name, not "ENTER"
 
 Each game tile reads its name and description; the "ENTER" cue is hidden from screen readers.
@@ -141,6 +145,10 @@ The red ruby in the lobby hero comes a little nearer the camera. It now passes i
 ## Art lane: the lobby hero's diamond shows more facets on a desktop
 
 On a desktop the lobby hero's diamond has less of its own glow, so its facets show more contrast. A phone and a tablet look the same as before.
+
+## Art lane: the lobby hero's ruby glows a little more on a desktop
+
+On a desktop the ruby has a stronger red glow, so it stands out more from the card. A phone and a tablet are unchanged.
 
 ## Art lane: the big-win crest clears the title at every width
 

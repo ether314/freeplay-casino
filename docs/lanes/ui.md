@@ -19688,8 +19688,77 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9be-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/return-text.cjs --lobby` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9be-1.
 
+## UI-V9be results (2026-12-03)
+- V9be-1: check rewritten: the header balance (`.bal-num`) is the gold gradient text (`--gold-text`, css/app.css:124) by design, with transparent colour and background clip, so the computed colour is not the test. The claim card's amount was not found by my selector; not measured. Pass for the header by design; the claim card's amount colour is recorded as not measured.
+- V9be-2: `.featured` contains no inner link (it is the one `a.featured`). Pass.
+- V9be-3: FIXED. At 320 px with three recent games the strip overflowed by 4 px (a nowrap chip name wider than its grid column at ≤ 480 px). Change: `.jump-list > .jump-chip { max-width: 100% }` and `.jump-list > .jump-chip > span { overflow-wrap: anywhere; min-width: 0 }` (css/app.css). After: overflow 0. Lobby audit `--ids lobby --widths 320,390` exit 0. Pass after the fix.
+- V9be-4: the arcade tile reads "FREE PLAY" with "Free play · no tokens · stack the gems". Pass.
+- V9be-5: `name-check.cjs` exit 0, `return-text.cjs --lobby` exit 0. Pass.
+- Next: UI-V9bf (the UI-V9be queue is done).
+
+## Section UI-V9bf: next queue (2026-12-03)
+1. UI-V9bf-1 (Vision): the jump strip at 390 with three recent games fits (overflow 0). Check: probe at 390. Files: css/app.css only if it fails.
+2. UI-V9bf-2 (Vision): the jump strip at 1280 keeps its chips on one line (the desktop layout is not the phone grid). Check: all chips share one top at 1280. Files: css/app.css only if it fails.
+3. UI-V9bf-3 (Vision): the claim card's amount colour matches the header balance's gold (both from `--gold-text` or both brass). Check: computed `background-image` or colour on the claim amount against `.bal-num`. Files: css/app.css only if it fails.
+4. UI-V9bf-4 (Vision): the lobby still audits clean at 1024 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0. Files: none unless it fails.
+5. UI-V9bf-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bf-1.
 ## UI-W287 results
 
 - W287-1 Result line against the buttons after one round at 320 px: Dice (2 result lines, 0 overlaps), Blackjack (1, 0), Roulette (2, 0; "17 black. No win this time."). No sideways scroll. Pass.
 - W287-2 Keno Play at 390 px: the single visible Play sits at 832 px, inside the first 844 px screen (no scroll needed). A rerun of `fold-check` reports 0 folds across 269 buttons. The earlier two Keno folds (UI-W282-1, Play at 1469 px) did not reproduce: that run measured six pages at once, which the tool's own comment says can draw a button late. The decision recorded at UI-W282-1 is withdrawn; there is no Keno fold.
 - Next: a new section from the Vision list, to be written when this ships.
+
+## UI-V9bf results (2026-12-03)
+- V9bf-1: the jump strip at 390 with three recent games: overflow 0. Pass.
+- V9bf-2: at 1280 the three chips share one top (395). Pass.
+- V9bf-3: decision: the claim card has no separate money figure. The amount ("₿100.00") is in the muted sentence, so there is no second amount to colour against the header balance. The header's gold gradient (`.bal-num`) is the only gold figure. Pass by design; check rewritten to that.
+- V9bf-4: `audit --ids lobby --widths 1024` exit 0. Pass.
+- V9bf-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bg (the UI-V9bf queue is done).
+
+## Section UI-V9bg: next queue (2026-12-03)
+1. UI-V9bg-1 (Vision): the "Daily tokens" card's muted sentence wraps without a one-word last line at 390 (`node tools/ui/text-widows.cjs --widths 390`, exit 0 or recorded). Check: exit code. Files: css/app.css or js/lobby.js only if it fails.
+2. UI-V9bg-2 (Vision): the claim card's COLLECT button is the first focus stop in the card (keyboard order). Check: Tab from the card's top reaches COLLECT first. Files: js/lobby.js only if it fails.
+3. UI-V9bg-3 (Vision): the "Daily tokens collected" state has no focusable control (nothing to press). Check: the card contains no button or link in that state. Files: none unless it fails.
+4. UI-V9bg-4 (Vision): the lobby's "Add" top-up button is reachable and at least 44 px at 390 (a tap target). Check: measure `.claim` Add button, if rendered after COLLECT. Files: css/app.css only if it fails.
+5. UI-V9bg-5 (Vision): `node tools/ui/tap-size.cjs` (if it exists) or `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bg-1.
+## UI-W288 results
+
+- W288-1 Roulette history chips at 320 px: 30 by 30 px each (display only, not tap targets, so the 44 px rule does not apply; above the 24 px legibility floor I set for this check). Pass; no code change.
+
+## Section UI-W288: next queue (each with its check)
+
+1. Vision: the Wheel result line after a spin at 320 px does not overlap the Spin button. Check: the overlap measurement used for UI-W287-1 on `#/wheel` after one spin.
+2. Vision: the Sic Bo result line after a roll at 320 px does not overlap a bet control. Check: the same overlap measurement on `#/sicbo` after one roll.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W288-1.
+
+- W288-2 Wheel result line after one spin at 320 px ("1.25×! You win ₿1.25."): 0 overlaps with a button. Pass.
+- W288-3 Sic Bo result line after one roll with a bet at 320 px ("9 is small. You win ₿5.00."): 0 overlaps. Pass.
+
+## Section UI-W289: next queue (each with its check)
+
+1. Vision: the Pick Three result line after a draw at 320 px does not overlap a control. Check: the overlap measurement on `#/pickthree` after one draw.
+2. Vision: the Crash result line after a cash-out at 320 px does not overlap the Cash out button. Check: the overlap measurement on `#/crash` after one round.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W289-1.
+
+## UI-V9bg results (2026-12-03): all pass, no code
+- V9bg-1: `text-widows.cjs --widths 390` exit 0. Pass.
+- V9bg-2: on an uncollected day, the first Tab from the card lands on COLLECT (46 px). Pass.
+- V9bg-3: after collecting, the card holds no button of its own (the only match in its scope is the featured link, which sits outside the card's controls). Pass.
+- V9bg-4: the "Add ₿100.00" top-up button (`canTopUp()`, shown when the balance is below the daily amount) is 46 px tall at 390, at top 485. Measured with the balance set to ₿5.00 in the test store. Pass.
+- V9bg-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bh (the UI-V9bg queue is done).
+
+## Section UI-V9bh: next queue (2026-12-03)
+1. UI-V9bh-1 (Vision): the top-up "Add" button is announced with the amount it adds (its text "Add ₿100.00" already does). Check: its accessible name contains "₿". Files: none unless it fails.
+2. UI-V9bh-2 (Vision): after "Add" is pressed, a toast confirms the gain ("+₿x in tokens") (the live region announces it). Check: press Add on a low balance, the live region text contains "+₿". Files: js/lobby.js only if it fails.
+3. UI-V9bh-3 (Vision): after "Add", the Add button disappears once the purse is at the daily amount. Check: the Add count goes to 0. Files: js/lobby.js only if it fails.
+4. UI-V9bh-4 (Vision): the lobby keeps its layout when the Add button is shown (no sideways scroll at 320). Check: scrollWidth ≤ clientWidth at 320 with the Add shown. Files: css/app.css only if it fails.
+5. UI-V9bh-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bh-1.
