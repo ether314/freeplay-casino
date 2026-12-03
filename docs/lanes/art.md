@@ -130,12 +130,12 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 ### Vision (round forty-eight, 2026-12-03; round forty-seven is closed: items 1 to 5 pass)
 
 1. (DONE 2026-12-03, PASS, the test can fail) `tools/playtest/bigwin-rule.cjs` (with `bigwin-rule.py`, Pillow): drives the win, reads the screenshot, and reports the amount's digit rows against the ribbon's gold rule in device px. Today it exits 1 with all three widths crossing: 320 px (rule rows 47 to 54 inside digits 32 to 81, 8 rows), 390 px (69 to 73 inside 32 to 81, 5 rows), 1280 px (141 to 155 inside 60 to 184, 15 rows). The 390 px figures agree with the earlier by-hand measure (the rule 37 rows below the digits' top, as before). It is a test for the ui lane's fix, not a smoke gate. Original item: the check that exits 1 today with the widths named. Check: exit 1 today with the widths named; committed under tools/playtest/.
-2. (QUEUED) A road-test of the Boost big win on a 3x phone: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 3 slotsboost`. Check: the banner is in the DOM; the title and ribbon read clean at 3x; the figures recorded.
+2. (DONE 2026-12-03, PASS, read) The Boost big win at 390 by 844, 3x (`coin/bw48/mega-390-slotsboost.png`, scratchpad, banner in the DOM): the MEGA WIN title, the ribbon ends and the rays read sharp at 3x; the amount (₿145.00) crosses the lower rule, as `bigwin-rule.cjs` measures on the 2x captures. Not art: the "Achievement unlocked" toast is mid-fade over the header, so its text reads doubled for a moment (features lane, logged below). Original item: the Boost big win at 390 by 844, 3x. Check: the banner is in the DOM; the title and ribbon read clean at 3x; the figures recorded.
 3. (QUEUED) The blackjack lobby tile at 320 by 568, 2x: the card body and label read by eye, with the table filter selected. Check: a read; the label and the card body are not cut.
 4. (QUEUED) The Gem Rush reel symbols at 390 by 844, 2x against the games lane's `sizes` note (`docs/lanes/cross-lane.md`, round thirty-five item 7): measure the 1x and 2x copies' drawn size with `picture-sizes.cjs slots`. Check: the list recorded; any copy over 1.5 times named (the games lane's, not art's).
 5. (QUEUED) Shared-tooling pass: `tools/playtest/bigwin-shot.cjs` takes its arguments in a fixed order; add a usage line at the top naming all six (dir, width, height, density, route, and the WAIT_MS variable). Check: the header matches the code; `node tools/playtest/bigwin-shot.cjs` with no arguments prints its usage and exits 0 or 1 with the usage line.
 
-Round forty-eight: item 1 DONE (PASS). Queue open: items 2 to 5. Next: item 2.
+Round forty-eight: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
 
 ### Vision (round forty-seven, 2026-12-03; round forty-six is closed: items 1 to 5 pass)
 
