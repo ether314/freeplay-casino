@@ -21910,3 +21910,18 @@ Every check in UI-W334 passes. No code change was needed.
 1. Lobby tile titles (`.tile-title`) in hover at 1280 px. Check: lowest at least 4.5:1.
 2. Lobby tile titles (`.tile-title`) in hover at 390 px. Check: lowest at least 4.5:1.
 - Next: UI-W337-1.
+
+## UI-W335 results (2026-12-03)
+- 1. `audit all --report`: exit 0, "ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)". Pass.
+- 2. `picture-gap.cjs --min 10`: exit 0, 100 pictures, 0 closer than 10 px. Pass.
+- 3. `arcade-hud.cjs --widths 320,390`: exit 0, no overflow or null text on 9 arcade routes. Pass.
+- 4. `text-widows.cjs`: exit 0, 4298 paragraphs and titles at 320 px, 0 one-word last lines. Pass.
+- 5. `fold-check.cjs --width 390 --height 844`: exit 0, 276 action buttons measured, 0 below the fold. Pass.
+
+## Section UI-W336: a decision on the keno short-screen dock (a code item)
+The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet line covers the board's bottom row on first view. Decision: on short screens (`max-height: 760px`, phone widths) the keno bet line stops being sticky, so the board is not covered and Play is reached by scrolling. The roulette dock is not changed in this item (it is a different layout). Rejected: moving the line markup (games lane file, a larger change).
+
+1. The change: css/app.css, the keno rule for `.game.keno .bj-panel > .bet-line` (around line 1051), inside a `@media (max-height: 760px)` block set `position: static`. Check: `node tools/ui/fold-check.cjs --width 390 --height 844` still exit 0 (the 844 height is above 760, so unchanged), and a probe at 320 by 700 shows the bet line's top below the board's bottom (no coverage on first view). Record the before and after tops here.
+2. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` (keno added).
+3. Then re-run `audit --ids keno --widths 320`, recorded here.
+- Next: UI-W336-1.
