@@ -1033,3 +1033,8 @@ body .bac-zone-odds { text-wrap: balance; }
   .claim p { font-size: 16px; margin: 0 0 4px; }
   .featured { padding-top: 10px; }
 }
+/* UI-W37 second list, item 2: the lobby's tile grid has three columns from 1024 px up, and 280 tiles leave the last tile alone on the last
+   row (a widow). A lone last tile (the nth-child 3n+1 position) moves to the middle column, so it sits centred under the grid. Position-based:
+   it holds for any tile count and filter. */
+/* UI-W38: the lobby has three tile columns from about 845 px (measured: 840 px gives two, 850 px gives three; the grid needs 790 px). With 280 tiles the third column leaves the last tile alone; centre it in the middle column. Two columns hold an even count, so no rule there. */
+@media (min-width: 845px) { .tiles > a.tile:last-child:nth-child(3n+1) { grid-column: 2; } }

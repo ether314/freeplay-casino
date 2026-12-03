@@ -13198,6 +13198,14 @@ Next: UI-W76-1: write five new Vision items (the game headers' back link hover o
 
 Next: UI-W77-1: write five new Vision items (the ten colour-only hover rules: decide whether a sticky tap state matters on those controls at 390 px, with a probe on one, `.step`), and start the first.
 
+## Section UI-W38: the lobby's lone last tile (2026-12-03)
+
+- 1. MEASURED (`grid-widows.cjs --ids lobby`, 280 tiles): 768 px has two columns and an even last row (2); 850 to 1920 px have three columns and a lone last tile (1). 820 and 840 px measured two columns; 850 px measured three (container 790 px needed for three).
+- 2. DECIDED: centre a lone last tile in the middle column with `.tiles > a.tile:last-child:nth-child(3n+1) { grid-column: 2 }` under `@media (min-width: 845px)` (`css/app.css`). Rejected: a full-width last tile (it would stretch one game tile across three columns); a 1024 px breakpoint (it left 900 px with a widow). Two columns hold an even count, so the rule does not apply there.
+- 3. CHECK: `grid-widows.cjs --ids lobby --widths 768,820,850,900,1024,1280,1920 --height 800`: clean (the lone tile at 850 and up is centred, so it is not counted). `audit.cjs --ids lobby --widths 390,1280`: clean.
+- 4. TOOL: `grid-widows.cjs` now reports a centred lone cell as not a widow, takes `--height`, and counts a one-column grid as having no widow.
+- Section UI-W38 closed. UI-W37 second list item 2 is done.
+
 ## Section UI-W77: colour-only hover and keyboard focus (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
