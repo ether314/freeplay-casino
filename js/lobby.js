@@ -249,6 +249,7 @@ export function mount(root, ctx) {
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist' });
   let query = '';
+  let shownGames = []; // the games the tiles show now (UI-V9b-2)
   let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
   const search = h('input', {
     class: 'game-search',
@@ -260,6 +261,12 @@ export function mount(root, ctx) {
       queryShown = e.target.value.trim();
       query = queryShown.toLowerCase();
       renderTiles();
+    },
+    // UI-V9b-2: Enter opens the game when the search leaves exactly one; with more than one, Enter does nothing
+    onkeydown: (e) => {
+      if (e.key !== 'Enter' || !query || shownGames.length !== 1) return;
+      e.preventDefault();
+      location.hash = '#/' + shownGames[0].id;
     },
   });
   // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
@@ -331,6 +338,7 @@ export function mount(root, ctx) {
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
+    shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
     noMatchText.textContent = query ? `No games match “${queryShown}”. ` : 'No games match that search. ';

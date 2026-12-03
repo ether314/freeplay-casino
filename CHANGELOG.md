@@ -1,3 +1,7 @@
+## UI lane: Enter in the search opens the one game shown
+
+When a search leaves exactly one game, Enter opens it. With more than one game shown, Enter does nothing.
+
 ## UI lane: the "/" key moves to the lobby search
 
 Pressing "/" anywhere on the lobby moves the cursor to the game search. It does nothing while a field has focus or a dialog is open.

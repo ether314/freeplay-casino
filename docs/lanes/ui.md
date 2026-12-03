@@ -18306,3 +18306,13 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9b-5 (Vision): the lobby's "/" shortcut is named in the empty-search placeholder on desktop widths only (1024+). Check: placeholder text at 1280 px reads "Search 281 games (press /)" and phone widths keep the short placeholder; audit clean at 390.
 - Next: UI-V9b-1.
 
+## UI-V9b-1 result (2026-12-03): the search clears on return
+- Probe: "dice" typed, game opened (`#/dice`), history back: the field is empty and all 280 tiles show.
+- Decision: keep it. The lobby re-renders on return, so the search is not kept. Rejected: saving the query in sessionStorage (state that outlives the visit for a per-visit filter is more surprising than a fresh lobby). No code.
+
+## UI-V9b-2 result (2026-12-03): Enter opens the one game
+- Decision: Enter in the search opens the game when exactly one is shown (`shownGames`), and does nothing with more than one, so a stray Enter cannot pick the first tile. Rejected: Enter opens the first tile (it would pick an unseen game on a broad query).
+- Probe: "Pride" (one match) + Enter → `#/pride`; "keno", "dice", "roulette" (several matches) + Enter → no navigation; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9b-3.
+
