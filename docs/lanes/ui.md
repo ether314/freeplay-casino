@@ -7759,12 +7759,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Y1 clean: full audit (background, pid waited): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`.
 - 2026-12-03: Y2 clean on a sample: `audit.cjs --widths 667 --height 375` on 12 table routes (dice, diceduel, threecard, blackjack, blackjackboost, baccarat, roulette, rouletteboost, keno, wheel, marbles, crash): clean. The full 280-route run at that height is not yet done.
 - 2026-12-03: Y3 clean: arcade stat boxes at 390 (9 routes). Y4 clean: lobby return text (254 tiles stating a return, 0 mismatches; the informational lines are not failures).
-- 2026-12-03: queue, next five (each with its check; Y5 is next, the Vision item; Y2 full run open):
+- 2026-12-03: Y5 clean: `audit.cjs --ids dice,diceduel,threecard,boostdice --widths 1280 --height 720` is clean (the zoom band of S3).
+- 2026-12-03: queue, next five (Y2's full 280-route run at 667 by 375 still open; it is the next item to run):
   - Y1 (done, see the log): the full audit in the background (`node tools/ui/audit.cjs all --report FILE`, one pid wait). Check: `ALL: clean`, `DONE exit=0`.
   - Y2 (sample clean; full 280-route run still open): the audit at 667 by 375 for every table route (`audit.cjs --widths 667 --height 375`). Check: clean, or each finding fixed in its own file.
   - Y3 (done, see the log): the arcade stat boxes at 390 after the X changes (`arcade-hud.cjs --widths 390`). Check: exit 0.
   - Y4 (done, see the log): the return text on the lobby tiles after the layout changes (`return-text.cjs --lobby`). Check: exit 0.
-  - Y5 (Vision): the three-card and dice screens at 1280 by 720 in the zoom band (the S3 change): the audit at 1280 with `--height 720` on those routes. Check: clean.
+  - Y5 (clean, see the log): the three-card and dice screens at 1280 by 720 in the zoom band (the S3 change): the audit at 1280 with `--height 720` on those routes. Check: clean.
 
   - X1 (done, see the log): the audit at 667 by 375 (true sideways height). Add an optional `--height` to `audit.cjs` (shared tooling; default unchanged) and run it on dice and blackjack. Check: the option works and the audit is clean at 667 by 375.
   - X2 (done, see the log): the games lane's Edge Walk Boost title (cross-lane note, V1 and U4). Check: the note is still in cross-lane.md; no change here.
