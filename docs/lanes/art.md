@@ -107,7 +107,7 @@ Each has its check; take the first one with no block.
 
 1. (DONE 2026-12-03, PASS) Sharpness at 3x on the phone: `check-sharpness.cjs --dpr=3 slots` reads 9 raster images at 390 px, none soft. Check: the run is clean.
 2. (DONE 2026-12-03, PASS) Sharpness at 2x on the desktop: `check-sharpness.cjs --dpr=2 --width=1280 slots` reads 7 raster images, none soft. Check: the run is clean.
-3. (QUEUED) The broken-image check at 3x: extend `tools/playtest/broken-images.cjs` with a `--dpr` flag and run it at 320 px and 3x, where the reel copies change (the 144 px file). Check: no broken image on slots at 320 px, 3x.
+3. (DONE 2026-12-03, PASS) The broken-image check at 3x: `tools/playtest/broken-images.cjs` gained `--dpr=N` (default 2). Run at `--dpr=3` on slots and slotsboost at 320 and 390 px: no broken images. Original item: the broken-image check at 3x: extend `tools/playtest/broken-images.cjs` with a `--dpr` flag and run it at 320 px and 3x, where the reel copies change (the 144 px file). Check: no broken image on slots at 320 px, 3x.
 4. (BLOCKED, round seventeen item 5) The desktop floor pools. Tried: none new. The 2x source render (Blender, the desktop stage) is not in the repo, so the desktop chain cannot be re-run. Unblock: render the 2x source from `tools/assets/gemrush-stage.py`, then the chain.
 
 ### Vision (round sixteen, 2026-12-02; queue written from the phone pools, not started beyond item 1)
