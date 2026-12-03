@@ -12263,7 +12263,6 @@ Next: UI-W22-1.
 - Lottery Draw at 390 by 844: 32 px over after the one-row picks. Tried: label beside the picks (worse, 946 px). Unblock: the label's row removed or the picks' grid moved.
 - Baccarat Deal at 390 by 844: 113 px over after smaller cards and chips. Tried: the 64 by 92 cards. Unblock: the road row out of the play column, and a hand layout.
 - Dice Roll at 390 by 844: 180 px over after smaller chips and button. Tried: three-column readout (worse, 1053 px). Unblock: the bet line in one row, a layout choice.
-- Mines Start at 390 by 844: 38 px over after the 48 px cells. Unblock: the readout in one row.
 - Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane.
 - Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each.
 
@@ -12428,3 +12427,9 @@ Next: UI-W29-1.
 - Lottery (756 px at 1280 by 720, 36 over): the same block as the 390 case (the number grid's 44 px floor, the picks row). Tried: none at this width. Unblock: the picks beside the label, a layout choice.
 - Roulette and Roulette boost (1010 and 1000 px): far taller than this window. Unblock: a table layout the owner accepts.
 - Vault Rush and Vault Boost (982 and 976 px): the vault's stage height. Tried: none. Unblock: a measured layout for the vault at 720 px tall.
+
+## UI-W28 readings and the Mines fold (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 1024 --ids lobby,arcade,progress`: 0 elements under 11 px. The 281 badge hits in an earlier run were a stale checkout: the 11 px badge (4ece0b81) was already on main. The lane branch was fast-forwarded to main first.
+- DECIDED, Mines at 390 by 844 (was 38 px over, parked in Blocked): the grid's cells are aspect-ratio 1, so the grid height follows its width. The phone rule now sets the grid to 264 px wide with 8 px padding and 6 px gaps, which gives 44 px cells (the tap minimum) and a 264 px grid, 36 px shorter. The mines screen gap is 10 px (was 12) on phones, for the last 2 px. Start is in view (`fold-check --ids mines,minesboost`: 0 folds). Alternative rejected: 44 px cells at the old 300 px width (the grid would still be 300 px tall, so no saving); a single-row readout (a layout change for the 2 px that the gap change gives). Audit `audit.cjs --ids mines,minesboost --widths 320,390`: clean.
+- Next: UI-W29-1 (the remaining 390 by 844 folds: Lottery 32, Baccarat 113, Dice 180, Three Card boosted 20; Mines is no longer among them).
