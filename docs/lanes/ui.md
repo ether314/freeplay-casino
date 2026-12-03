@@ -22214,3 +22214,12 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W344-1.
+
+## UI-W345 results (2026-12-03)
+- 1. Desktop 1920 by 1080: no horizontal scroll (0), the tile grid has 3 columns across 1004 px. Pass.
+- 2. Hero coin at 390 by 844: the coin box (202 to 379 by 151 to 224) overlaps the title's box (38 to 352 by 203 to 266). Decision: this is the designed placement (`css/scene.css`, "behind the title", opacity 0.55), not a collision. Recorded; no change.
+
+## Section UI-W346: next queue (each with its check)
+1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W346-1.
