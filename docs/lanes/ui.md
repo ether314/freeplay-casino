@@ -1723,8 +1723,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1059 (2026-12-03: the laps run from `slots`; 1059 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1059 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `slots`.** NEXT. Check, as written: `node tools/ui/audit.cjs shots --after slots --count 6 --widths 390 --out <scratchpad>/lap1059`, every first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check`; `return-text`; the return, pill and cent checks against the simulators and math files. Record the cursor the shots output prints, for item 2.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1059d`, each first frame read; `audit --ids --widths 1280` exit 0; `fold-check`; the same return, pill and cent checks. Record the cursor for block 1060 (an audit block, mod 3 = 2).
+1. **Review lap at 390 px from `slots`.** DONE (2026-12-03). `shots --after slots --count 6 --widths 390 --out <scratchpad>/lap1059` covered gem3d, vaultrush, blackjack, blackjackboost, diceclimb and diceclimbboost; every first and scrolled frame read (twelve). `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds and 0 gaps; `return-text` 0 mismatches (three routes state a header return: blackjackboost, diceclimb and diceclimbboost). Returns against the simulators and math: Gem Rush 3D 101% (`simulate-slots-exact` 101.0000%; its keepLine copy "about ₿101", `js/games/gem3d.js`); Vault Rush 3D 99% (`simulate-slots-exact` 99.0000%; its Paytable copy "about 99%", `js/games/vault3d.js` line 36); Blackjack 99.10% (`simulate-blackjack` 99.0993%); Blackjack Boost 102% and its copy 101.99% (`simulate-blackjack` 101.9892%, naturals at 2.20); Dice Climb 96% (`simulate-diceclimb` 96.0000% for one to five safe rolls); Dice Climb Boost 102% (`simulate-diceclimb` 101.9259% to 102.2222%, the range its copy gives as "between 101.93% and 102.22%"). Pills against `js/games/diceclimb-math.js`: `MULTIPLES` 1.44, 2.16, 3.24, 4.86, 7.29 read as 0.44, 1.16, 2.24, 3.86, 6.29 profit; `BOOST_MULTIPLES` 1.53, 2.3, 3.44, 4.16, 7.75 read as 0.53, 1.3, 2.44, 4.16, 6.75. Each label is an exact cent at ₿5.00: Dice Climb ₿2.20, ₿5.80, ₿11.20, ₿19.30 and ₿31.45; Dice Climb Boost ₿2.65, ₿6.50, ₿12.20, ₿20.80 and ₿33.75; Blackjack's natural at 2.20 to 1 is ₿11.00. Layout: the fifth Dice Climb pill sits alone, centred, on the last row of both Dice Climb screens; the audit counts both clean (the pill class is not one its lone-pill rule covers), so the centred single pill is kept, not changed. Cursor for item 2: `diceclimbboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT, from `diceclimbboost`. Check, as written: `shots --after diceclimbboost --count 6 --widths 1280 --out <scratchpad>/lap1059d`, each first frame read; `audit --ids --widths 1280` exit 0; `fold-check`; the same return, pill and cent checks. Record the cursor for block 1060 (an audit block, mod 3 = 2).
 
 ## Audit backlog 1058 (2026-12-03: the laps run from `walk`; 1058 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1058 is complete when item 3 is recorded)
 
@@ -8439,6 +8439,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1059 item 1 done (390 px `slots` to `diceclimbboost`): twelve frames read across six routes; audit, fold-check and return-text clean (three header returns); Gem Rush 3D 101.0000%, Vault Rush 3D 99.0000%, Blackjack 99.0993% and its Boost 101.9892%, Dice Climb 96.0000% and its Boost 101.9259% to 102.2222%, each as its copy states; every pill matches its math file and every label is an exact cent at ₿5.00; the fifth Dice Climb pill sits centred alone (kept); no change. Cursor `diceclimbboost` for item 2.
 - 2026-12-03: Audit backlog 1058 item 3 done: full `audit all` ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9; `DONE exit=0`) and `audit gap` GAP clean (280 at 1280 px, 250 with a line under a stage, 30 with none; `DONE exit=0`), one background job with one wait; the diff since 3155891d changed 13 files. Block 1058 complete; laps block 1059 opened from `slots`; item 1 (390 px) is next.
 - 2026-12-03: Laps backlog 1058 item 2 done (1280 px `catch` to `slots`): six first frames read; audit, fold-check and return-text clean (no header return on these six); Gem Rush's Paytable return read from its copy ("about ₿101") and `simulate-slots-exact` (101.0000%), because return-text opens no dialog for it; the five mini-games state no return; no change. Block 1058 item 3 (the full audit) is next; cursor `slots` for block 1059 (a lap block).
 - 2026-12-03: Laps backlog 1058 item 1 done (390 px `walk` to `catch`): twelve frames read across six routes; audit, fold-check and return-text clean; Random Walk Boost matches its math file and simulator (102.0000%); the Lucky Wheel's table sums to 102.00% (no simulator, so the table is the check); every label an exact cent at ₿5.00; two observations, no change: the Random Walk Boost pills split the "-1 or +1" pair at 390 px (queued under block 1033), and the mini-games' back link is a filled pill (kept). Cursor `catch` for item 2.
@@ -22787,6 +22788,14 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 1. Add `--hover-wait MS` to tools/ui/text-contrast.cjs (waits after the hover before sampling; default 0, so existing runs are unchanged). Check: `--hover --hover-wait 1500 --route lobby --width 320 --sel ".tile-blurb"` runs and reports a lowest figure; if it is at least 7:1, the sweep is the cause, recorded in notes.
 - Next: UI-W368-1.
 
+## UI-W368-1 result (2026-12-03)
+- text-contrast.cjs: `--hover-wait MS` added (default 0, existing runs unchanged). Parses.
+- Confirmed: `--hover --hover-wait 1500` at 320 px, tile captions lowest 11.57:1 (was 6.08:1 without the wait). The shine sweep (css/app.css line 219, 0.9 s) was the cause. The lowest figure after the sweep ends is what a person reads, so the caption passes. Decision: no CSS change.
+- Note: a full caption run with the wait takes about seven minutes; run it in the background.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W369: queue (each with its check)
+1. Vision: record the hover-wait result for the tile titles at 320 px (`--hover --hover-wait 1500 --sel ".tile-title"`, in the background). Check: lowest at least 7:1, or the sweep cause is recorded for any caption that stays low.
 ## UI-W366 results (2026-12-03)
 - 1. Hi-lo calls after a deal at 320 px: 2 measured, lowest 17.63:1. Pass.
 - 2. Sic bo tiles in hover at 390 px: 8 measured, lowest 6.91:1. Pass.
@@ -22832,3 +22841,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Lobby `.tile-blurb` at 1280 px, not hover. Check: lowest recorded, at least 4.5:1.
 5. Lobby `.pg-card p` at 1280 px in hover. Check: lowest recorded, at least 4.5:1.
 - Next: UI-W369-1.
+
+## UI-W369 results (2026-12-03)
+- 1. Hero copy in hover at 320 px, unclaimed: 3 measured, lowest 13.57:1. Pass.
+- 2. Claim copy at 320 px, claimed: 1 measured, 14.56:1. Pass.
+- 3. Tile captions in hover at 320 px: 280 measured, lowest 11.53:1. Pass.
+- 4. Tile captions at 1280 px: 280 measured, lowest 12.18:1. Pass.
+- 5. Progress card copy in hover at 1280 px: 8 measured, lowest 11.98:1. Pass.
+
+## Section UI-W370: five more Vision items, each with its check
+1. Hero copy at 1280 px, claimed (not unclaimed). Check: `text-contrast.cjs --route lobby --sel ".hero p" --width 1280`, lowest recorded, at least 4.5:1.
+2. Filter chips (`button.filter`) in hover at 390 px. Check: `text-contrast.cjs --route lobby --sel "button.filter" --hover --width 390`, lowest recorded, at least 4.5:1.
+3. Lobby `.featured` at 320 px in hover. Check: `text-contrast.cjs --route lobby --sel ".featured" --hover --width 320`, lowest recorded, at least 4.5:1.
+4. Header controls in hover at 390 px. Check: `text-contrast.cjs --route lobby --sel "header button, header a" --hover --width 390`, lowest recorded, at least 4.5:1.
+5. Lobby `.no-match` in hover at 390 px after `--type zzzz` (the clear-search link). Check: `text-contrast.cjs --route lobby --type zzzz --sel ".no-match" --hover --width 390`, lowest recorded, at least 4.5:1.
+- Next: UI-W370-1.
