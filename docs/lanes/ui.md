@@ -13010,3 +13010,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W60 closed.
 
 Next: UI-W61-1: write five new Vision items for the lobby's search and filter row at 320 px (the filter pills' fit, `tap-size --width 320 lobby`, `text-widows --widths 320 --ids lobby`, `audit --ids lobby --widths 320`, `small-text --below 11 --width 320 --ids lobby`) and start the first.
+
+## Section UI-W61: the lobby's filter row at 320 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `tap-size --width 320 lobby`: 116 targets, 0 under 44 px (the filter pills included).
+- 2. DONE: `text-widows --widths 320 --ids lobby`: 1140 measured, 0 one-word last lines.
+- 3. DONE: `small-text --below 11 --width 320 --ids lobby`: 0 under 11 px.
+- 4. DONE: `audit --ids lobby --widths 320`: exit 0.
+- Section UI-W61 closed. The lobby's phone filter row is clean at 320 px.
+
+Next: UI-W62-1: write five new Vision items for the Progress page and arcade at 1366 px (the Progress weekly list, the arcade table, `text-widows`, `tap-size`, and `small-text`), and start the first.
