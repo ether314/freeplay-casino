@@ -15980,3 +15980,13 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Coin Flip copy under Flip at 320 px sits below the first screen. Check: measure the copy's top; if it is below 844, tighten the copy's spacing in css/app.css under the same 340 px rule.
 
 - Next: UI-W192-1 (Vault Rush at 390 px after one spin).
+
+## UI-W192 result (checks only, no CSS change)
+
+- W192-1 Vault Rush 390 after one spin: Spin bottom 795, no sideways scroll; "No win this spin." and the balance line read clearly. Pass.
+- W192-2 Lobby 390 filter bar: four pills in pairs plus full-width "All games", no lone pill, search below them at 469 px. Pass.
+- W192-3 Mines 320 after one reveal: Cash out bottom 818 (at or above 844). Pass.
+- W192-4 Keno 320 at scrollY 400: no sideways scroll; the board's last row sits on the screen edge after scrolling, as expected. Pass.
+- W192-5 Coin Flip copy at 320: Flip bottom 760; the copy runs from 776 to 874, so its last lines are below the fold. Decision: leave it. The copy is a hint, the action (Flip) is on the first screen, and the rule would otherwise need a copy cut. Rejected: shrinking the copy to 11 px (below the text floor).
+
+Next: write UI-W193's queue from a fresh look (the W193 items come from the lobby's tile grid at 320 and the Arcade page, which has no audit id).
