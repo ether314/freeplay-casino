@@ -9218,4 +9218,16 @@ Queue, three-hundred-and-forty-fifth (2026-12-03)
 2. The Boost plate's look, for the person-only item: `node tools/playtest/art-shot.cjs 390 844 2 slotsboost <out.png>` and `... slots <out.png>`, read the plate beside its base by eye, and write one line on the hue and the highlight (no decision: the owner decides, REVIEW.md). Check: the line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 5ce4c78c. Check: one line here.
 
-Next: queue 345 item 1.
+Queue, three-hundred-and-forty-fifth, results (2026-12-03)
+1. The lobby hero's banding at 1280 by 720, 1x (`q345-lobby-1280-1x.png`, scratchpad): DONE, no banding. The rows were picked from a scan of the dark left margin (x 20 to 120, channel range 6 to 9 levels): y 160 and y 500. The first count gave 10 and 8 steps of 6 levels, but a print of the row shows they are single-pixel specks (dust: 24, 25 and 26 against a background of 19 to 21) on a clean one-level staircase. `band-steps.py` now excludes them (see below); with that, both rows read 0 steps of 3 or more.
+2. The Boost plate beside the base at 390 by 844, 2x (`q345-plate-pair.png`, scratchpad): DONE, one line for the person-only item in REVIEW.md: the Boost ring is a copper with the same gems and the same layout, the text fits, and its top-left highlight is a diagonal streak where the base's is flatter.
+3. ui reply check: DONE. 0 replies to art items since 2e22ccfc. One ui note to the games lane was added (`js/games/reddog-math.js` line 1, a stale comment, "Same rank pays 11:1" where the game pays 5:1); not an art item.
+
+Tool change this queue (shared tooling, `tools/playtest/band-steps.py`): `band` now counts a step only when the level it leaves and the level it enters each hold for `--persist` px (default 3), within 1 level, and not within `--persist` px of a row's end. A one-pixel speck no longer counts. Re-checked: the lobby rows (0), the Vault backdrop (0, exit 0), the positive control (a ramp of 4 px plateaus with 4-level steps: 14 steps, exit 1), a one-pixel speck on a flat row (0, exit 0), and the 390 by 844 dark rows (0).
+
+Queue, three-hundred-and-forty-sixth (2026-12-03)
+1. The lobby hero's banding at 320 by 568, 1x (the narrowest phone at 1x): `node tools/playtest/art-shot.cjs 320 568 1 "" <out.png>`, rows picked from a scan of the dark margin (as queue 345 item 1 did), then `python3 tools/playtest/band-steps.py band <out.png> --row Y:X0:X1`. Check: the step counts per row; a run of 3 or more levels that is not a speck becomes an item.
+2. The Vault Rush Boost backdrop at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>`, rows from a scan of the dark margin, the same band check. Check: the counts; a run becomes an item.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 2e22ccfc. Check: one line here.
+
+Next: queue 346 item 1.
