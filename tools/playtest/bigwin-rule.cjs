@@ -1,0 +1,69 @@
+// The big-win amount against the ribbon's lower gold rule (art lane, round forty-eight item 1, 2026-12-03).
+// The rule is part of the ribbon picture: a gold band across the ribbon. When it runs through the amount's own digits, the amount
+// is cut across by the rule (recorded as a ui handoff in docs/lanes/cross-lane.md, four notes so far). This measures it in device pixels
+// at 2x and exits 1 while the rule crosses the amount, so it can be checked after a ui change.
+// Usage: node tools/playtest/bigwin-rule.cjs [width ...]     (default 320 390 1280; height 844; route slots; 2x)
+// It drives the same win as bigwin-shot.cjs (a 30 times payout), waits 1.2 s, then reads the screenshot's pixels in the browser.
+// Exit 0 when no rule row lies inside the amount's digits at any width; exit 1 and name each width that crosses.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const os = require('os');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html');
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+const WIDTHS = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [320, 390, 1280];
+const HEIGHT = 844, DPR = 2;
+
+// the pixel reader is Python (Pillow, as the asset tools use): the screenshot and the amount's device box go to it as files
+function measure(pngPath, box) {
+  const out = execFileSync('python3', [path.join(ROOT, 'tools', 'playtest', 'bigwin-rule.py'), pngPath, String(box.x), String(box.y), String(box.w), String(box.h)], { encoding: 'utf8' });
+  return JSON.parse(out);
+}
+
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const failed = [];
+  for (const VW of WIDTHS) {
+    const context = await browser.newContext({ viewport: { width: VW, height: HEIGHT }, deviceScaleFactor: DPR });
+    const page = await context.newPage();
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.evaluate(async () => {
+      const S = await import('/js/store.js');
+      S.placeBet(500); S.payout(500 * 30); S.finishRound();
+    });
+    await page.waitForTimeout(1200);
+    const box = await page.evaluate(() => {
+      const el = document.querySelector('.bw-amount');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
+    });
+    if (!box || box.w < 4) { failed.push(`${VW}px (no banner: the amount is not in the DOM)`); await context.close(); continue; }
+    const dev = { x: box.x * DPR, y: box.y * DPR, w: box.w * DPR, h: box.h * DPR };
+    const pngPath = path.join(os.tmpdir(), `bigwin-rule-${VW}.png`);
+    fs.writeFileSync(pngPath, await page.screenshot({ fullPage: false }));
+    const { gold, cream } = measure(pngPath, dev);
+    const creamRows = cream.map((c, y) => (c > dev.w * 0.02 ? y : -1)).filter(y => y >= 0);
+    const top = creamRows[0], bot = creamRows[creamRows.length - 1];
+    const rule = gold.map((f, y) => (f > 0.5 ? y : -1)).filter(y => y >= 0);
+    const inside = rule.filter(y => top !== undefined && y > top + 4 && y < bot - 4);
+    const line = `${VW}px: digits rows ${top}-${bot}, rule rows ${rule.length ? rule[0] + '-' + rule[rule.length - 1] : 'none'}, rule inside the digits: ${inside.length} rows`;
+    console.log(line);
+    if (inside.length) failed.push(line);
+    await context.close();
+  }
+  await browser.close(); server.close();
+  if (failed.length) { console.log(`CROSSES: ${failed.length} width(s), the ribbon's rule runs through the amount`); process.exit(1); }
+  console.log('ok: the rule does not cross the amount at any width');
+})().catch(e => { console.error(e); process.exit(1); });

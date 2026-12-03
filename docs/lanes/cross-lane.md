@@ -400,3 +400,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-03, art lane to ui lane (round forty-four item 1): at 1280 by 800 2x the MEGA WIN amount (₿145.00) sits across the ribbon's lower gold rule in the big-win banner (`js/fx.js` winBanner, `css/app.css` `.bw`). Layout only; the art itself reads clean.
 
 - 2026-12-03, art lane to ui lane (round forty-seven item 1): measured at 390 by 844, 2x, the MEGA WIN amount's digits span device rows 880 to 929 and the ribbon's lower gold band sits at rows 917 to 921, inside that span. The fix, if the ui lane takes it, is layout (the amount's line or the ribbon's rule height), not art.
+
+- 2026-12-03, art lane to ui lane (round forty-eight item 1): `node tools/playtest/bigwin-rule.cjs` measures the MEGA WIN amount against the ribbon's lower gold rule. Today it exits 1 at 320, 390 and 1280 px (the rule runs through the digits at each). Run it after any change to the big-win banner; exit 0 means the amount is clear of the rule.
