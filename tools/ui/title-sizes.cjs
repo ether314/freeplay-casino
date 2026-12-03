@@ -10,7 +10,9 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
-const WIDTHS = [390, 1280];
+// --widths 1024,... replaces the default set (UI lane, C6): the tablet band is measured this way.
+const widthArg = process.argv.indexOf('--widths');
+const WIDTHS = widthArg > -1 ? process.argv[widthArg + 1].split(',').map(Number) : [320, 390, 1280];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));

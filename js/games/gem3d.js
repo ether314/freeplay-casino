@@ -36,12 +36,17 @@ const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LAB
 // 288 px above that (204 on a desktop at 3x). It is not chosen by the image cache: a srcset with sizes picked different copies on different
 // runs, and the drum's own copies are not always still cached when the Paytable opens.
 export const spriteIcon = (base, alt) => {
-  const css = window.matchMedia('(max-width: 480px)').matches ? 52 : 68;
+  // css/scene.css draws these icons at 28 px at 360 px and under (the gem paytable keeps its picture column there), 52 px up to 480, 68 above
+  const css = window.matchMedia('(max-width: 360px)').matches ? 28 : window.matchMedia('(max-width: 480px)').matches ? 52 : 68;
   // 192 px serves up to 210 device px (0.9 times at 213): a sideways 3x icon draws 204 device px, where the 192 px copy is 0.94 times and the
   // 288 px set (288 KiB) was over the paytable's 200 KiB budget (art lane, round 197, item GP)
-  // round 209, item IU: below 140 device px the 144 px copy serves (2.1 times at a 1x desktop's 68 px, bytes only, against 2.8 times for 192; 1.06 times at 2x on a short window)
+  // round 209, item IU: below 140 device px the 144 px copy served (2.1 times at a 1x desktop's 68 px). Ninety-first queue, item 1 (art lane,
+  // 2026-12-03): the 96 px copy serves from 91 to 140 device px (1.41 times at 68 px, 1.85 at a 1x phone's 52 px), and the 144 px copy
+  // stays for the 2x phone (1.38 times at 104) and the 2x desktop (1.06 at 136). Lossless copies from the same 384 px master.
+  // Ninety-second queue, item 3: the 64 px copy serves a 1x phone's 52 device px (1.23 times; the 96 px copy was 1.85).
   const dev = css * (window.devicePixelRatio || 1);
-  const size = dev > 210 ? 288 : dev > 140 ? 192 : 144;
+  // ninety-third queue, item 1: the 28 px icons (320 and 360 wide) take the 32 px copy at 1x (1.14 times) and the 64 px copy at 2x (1.14)
+  const size = dev > 210 ? 288 : dev > 90 ? 192 : dev > 60 ? 96 : dev > 40 ? 64 : 32;
   return h('img', { class: 'pt-sprite', src: `${base}-${size}.webp`, alt, draggable: 'false' });
 };
 const paytableIcon = (name, sprites) =>
@@ -124,7 +129,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     // round one hundred and forty-nine, PH)
     const sizeFor = (stageCss) => {
       const reelDevicePx = (stageCss * (window.devicePixelRatio || 1)) / 5;
-      return reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
+      return reelDevicePx <= 150 ? 144 : reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
     };
     let texSize = sizeFor(sceneEl.getBoundingClientRect().width);
     const loadTextures = (size) => Promise.all(
@@ -605,13 +610,15 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     return { spun: true, bet, total, feature };
   }
 
+  // Paytable multipliers of 1000 and more show as whole numbers, so the five-of-a-kind column fits a 320 px dialog (UI-W101). Payouts are unchanged.
+  const payText = (v) => (v >= 1000 ? String(Math.round(v)) : String(v));
   function showPaytable() {
     if (cfg.paytable) return cfg.paytable();
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + (cfg.pay ?? PAYTABLE)[n][k] }))),
+      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + payText((cfg.pay ?? PAYTABLE)[n][k]) }))),
     );
     // The Star pays anywhere on the reels, so its row shows the scatter pays, labeled as such.
-    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + (cfg.scatterPay ?? SCATTER_PAY)[k] }))));
+    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + payText((cfg.scatterPay ?? SCATTER_PAY)[k]) }))));
     modal({
       title: `${cfg.paytableName ?? 'Gem Rush 3D'} paytable`,
       className: 'wide',

@@ -17,3 +17,5 @@
   .sb-bets { grid-template-columns: repeat(4, 1fr); }
   .sb-bet { min-height: 56px; font-size: 13px; }
 }
+/* UI-V79-6: on a phone the three Sic Bo dice wrapped into two rows (the third die at 365 px), and the Roll folded at 390 by 844 (bottom 902 px). Smaller dice on one row, this screen only */
+@media (max-width: 560px) { .sb-dice { gap: 10px; flex-wrap: nowrap; } .sb-dice .craps-die { width: 84px; height: 84px; border-radius: 19px; } }

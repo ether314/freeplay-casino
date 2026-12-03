@@ -65,7 +65,7 @@ const GAMES = [
   { id: 'vaultboost', name: 'Vault Rush Boost', cat: 'bonus', blurb: 'Player-favored Hold & Win · about 102% return', mod: lazy('./games/vault-boost.js'), art: lobby.artVault },
   ...SINS.map((sin) => ({ id: sin.id, name: `${sin.name}`, cat: 'slots', blurb: `Seven Sins · ${sin.name.toLowerCase()} machine · 99% return`, mod: sinMounts[sin.id], art: lobby.artSin(sin.id) })),
   { id: 'girls', name: 'Pretty Girls', cat: 'slots', blurb: 'Heroines and a queen · 10 lines · 99% return', mod: lazy('./games/girls.js'), art: lobby.artGirls },
-  { id: 'gemhd', name: 'Gem Rush 3D HD', cat: 'slots', blurb: '3D drum reels with rendered gems · 101% return', mod: lazy('./games/gem-hd.js'), art: lobby.artGem3d },
+  { id: 'gemhd', name: 'Gem Rush 3D HD', cat: 'slots', blurb: '3D drum reels with rendered gems · 101% return', mod: lazy('./games/gem-hd.js'), art: lobby.artGem3dHd },
   { id: 'boostdice', name: 'Boost Dice', cat: 'bonus', blurb: 'Player-favored · 102% return', mod: lazy('./games/boost-dice.js'), art: lobby.artBoostDice },
   { id: 'coinflip', name: 'Coin Flip', cat: 'bonus', blurb: 'Player-favored · right call pays 2.04×', mod: lazy('./games/coinflip.js'), art: lobby.artCoinFlip },
   { id: 'hilo', name: 'High-Low', cat: 'table', blurb: 'Higher or lower · ties push · 96% return', mod: lazy('./games/hilo.js'), art: lobby.artHilo },
@@ -658,7 +658,7 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds}\u00a0rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}\u00a0· ${se.rounds}\u00a0rounds\u00a0· ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favored games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Reality check every ', realitySel), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
@@ -796,12 +796,15 @@ app.append(
 
 const ctx = { store, games: GAMES, ensurePlayable };
 let current = null;
-function route() {
+let leftGame = null; // the game the last route showed, so the lobby can put focus back on its tile (UI-V13-4)
+function route(moveFocus = false) {
+  const previousGame = leftGame;
   current?.unmount?.();
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
+  leftGame = game ? game.id : null;
   const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;
   // the tab names the screen: the game, or the page (the title was 'Freeplay' on every route)
   const pageName = !game && id === 'progress' ? 'Your numbers' : !game && id === 'arcade' ? 'Arcade' : !game && id === 'play-money' ? 'Play money' : '';
@@ -811,11 +814,17 @@ function route() {
   setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
   // a change of screen leaves no focused control: focus moves to the new screen's heading, or to the screen (section 110)
-  const target = view.querySelector('h1') || view;
-  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-  target.focus({ preventScroll: true });
+  // on the first load focus stays where it is, so the first Tab reaches the skip link (section UI-V4-3); a route change moves it
+  if (moveFocus) {
+    // back from a game: focus its tile in the lobby, so the next Tab goes on through the games (UI-V13-4)
+    const back = !game && previousGame && view.querySelector(`a.tile[href="#/${previousGame}"]`);
+    if (back) { back.focus({ preventScroll: true }); return; }
+    const target = view.querySelector('h1') || view;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => route(true));
 // the first control on the page: a keyboard player can skip the header and reach the first game tile (or the screen)
 document.getElementById('skip-link')?.addEventListener('click', () => {
   if (!view.hasAttribute('tabindex')) view.tabIndex = -1;

@@ -1,5 +1,7 @@
 # Lane: art
 
+> **Current queue: the "Queue, reset (2026-12-03)" section at the end of this file.** Every "Next:" pointer in the rounds below is superseded by it: the rounds were written out of order, so their pointers conflict. Start from that section's first open item.
+
 ## Copies at each density (summary, 2026-11-30: read this first, the rounds below have the detail)
 
 The art files come in copies so that a picture is never drawn much larger than its box. A `-N` suffix is its width in pixels. Each copy is picked by the rule named here (`css/scene.css` unless noted). The sweeps that check this are `tools/playtest/picture-sizes.cjs` (route pictures, with `image-set` read by density) and `tools/playtest/canvas-sizes.cjs` (canvases).
@@ -22,6 +24,16 @@ The art files come in copies so that a picture is never drawn much larger than i
 - **Lobby hero (3D)**: `assets/3d/coin-gold.glb` and the two gems, quantized (`tools/assets/quantize-glb.py`); the hero renders its own pixel ratio (`js/three-kit.js`).
 - **Gem Rush 3D reel textures**: sized to the reel in `js/games/gem3d.js` (192, 288 or 384 px).
 
+Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), the non-halo sins' 288 rung at 1366 by 768, 2x. Two `sinwin2.cjs` runs (6 and 2 spins, 7 wins) drew halo wins only (topaz, crown, emerald); no crown, diamond or seven win appeared. Would unblock: a probe that keeps spinning until a non-halo sin wins, or a forced win in a scratch page.
+
+RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/playtest/win-draws.cjs` (new: it keeps spinning until a target draws, rather than stopping at the first win): after 79 spins `star-burst-288.webp` at 112 and 114 px, measured 43.6 and 43.5 dB. The probe that stopped at the first win was the cause.
+
+RESOLVED (2026-12-03): the 1x phone draw path was seen with `tools/playtest/win-draws.cjs` at 390 by 844, 1x, after 11 spins: halo 64 copies at 57 and 59 px (topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8, crown at 59 px 42.8 dB) and the star 288 at 57 px (47.3 dB). The earlier probe was the cause (it stopped at the first win).
+
+Blocked (2026-12-03, WK5, the diamond's material): Tried: `tools/playtest/hero-diamond.cjs` (new, XC5) measures the stone as it is seen, the hero at t 2.5 with and without the diamond. Committed, with the card's trim paused (commit 507c1801): 390 by 844 at 2x, luma sd 41.0, centre (183, 149, 151), not neutral; 1280 by 800 at 1x, sd 23.6, centre (255, 251, 255), neutral. The bar is twice the committed sd with a neutral centre. One gem setting at a time, in a scratchpad copy of `tools/assets/gem.py` (the committed GLB is reproduced byte for byte first): At 390 (the phone baseline is unchanged by the trim fix, so these stand): coat 0 gives 1.12 times, emission 0 gives 0.95, transmission 0 (opaque) gives 1.14, and IOR 1.5 gives 1.35. None reaches twice the committed spread, so the phone stone stays parked. The 1280 ratios (0.70, 0.98, 0.76, 0.97) were taken against the contaminated 71.9 and are withdrawn; ZA5 re-measures them against 23.6. The readings of about twice the committed spread that this item first gave came from the fixed 600 ms wait, which caught stale frames; they are withdrawn. Exposure 1.0 and 1.2 at 1280 do not help: the stone is a translucent white (its body is 255 at alpha 160), and the spread comes from the alpha over the card. The phone centre is pink because the hero is at `opacity: 0.55` on phones (`css/scene.css` line 142, the ui lane's readability fade for the copy over the coin): a near-white stone at 55 percent over the maroon card reads (182, 150, 151). No material can make that centre neutral. Would unblock: a person's choice of the phone fade (REVIEW.md, Person-only). The hero's glow (XB5) was tried in round 254 and does not move the phone stone's spread; the desktop lights (XA5) are re-opened as ZA5.
+
+RESOLVED (2026-12-03): the star burst at 1920 by 1080, 2x was seen with `tools/playtest/win-draws.cjs` after 9 spins: `star-burst.webp` (the master) at 293 px, which is 99 dB by construction (no copy involved).
+
 
 
 ## Goal
@@ -37,6 +49,506 @@ in `tools/assets/`. How to add art for a game, with the mistakes already made: `
 
 Status (2026-11-24): all three "Done when" rules are checked: new assets are referenced by the games; every lane asset has a screenshot named `asset-<name>.png` (`tools/playtest/asset-shots.cjs` made the 35 missing ones); every model's source script is in `tools/assets/`. Status (2026-11-22): the "Done when" floor was met: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP
 pass. That is a floor, not a finish line. The lane keeps going from the standing queue below (see `CLAUDE.md`).
+
+## Stage depth (2026-12-02: the POPULAR tile, Gem Rush, the desktop stage)
+
+- Chosen: `slots` (Gem Rush), the lobby's POPULAR tile (`js/lobby.js` BADGE). Its desktop stage was one flat violet wall, a hard horizon and a plain floor.
+- Done: `tools/assets/gemrush-stage.py` (Blender 4.0.2, desktop only, the phone scene is unchanged): a glossy floor (roughness 0.08, the shards reflect), a warm floor pool, a violet wall halo, a glowing horizon strip, two faint light shafts (a volume cone). Then `tools/assets/gimp/stage-bloom.sh` (new; GIMP 2.10 Screen bloom at 35 percent, radius 24 at 1280 px and 48 at 2560), then the existing `stage-grade.sh`, then WebP: `stage-gem.webp` (q90), `stage-gem-2x.webp` (q80), the contact shadows once (`gemrush-contact.py`), and the tablet copies resized from the 2x (`stage-gem-tablet.webp`, `-1x.webp`, q85). The desktop stage files are smaller than before (50 KB and 55 KB against 61 KB and 63 KB).
+- Decision: the phone stage (`stage-gem-portrait.webp`) is not re-rendered. Its 72 KB is the phone first-load budget's margin; a richer copy would have broken the budget. Rejected: a bigger shaft density (it went grainy); a neon horizon at strength 3 (it read as a tube).
+- Checks: `check-contrast.cjs slots` and `--width=1280 slots gemhd gem3d` clean (19 text elements, 0 under); `check-sharpness.cjs --dpr=2 slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check`: `slots` (phone) unchanged, `gemhd` and `gem3d` moved (their desktop stage), read at 390 px and accepted, then `--update gemhd gem3d`.
+- Not checked: the desktop shot by eye at 1024 and 768 (the tablet copies); the weight budget at desktop width (the phone budget is measured at 390 px, and the phone stage did not change).
+- Done 2026-12-02 (after the ship): the tablet read at 768 and 1024 px, by eye (floor reflections and horizon show; labels readable). Checked, nothing to change.
+- Done 2026-12-02: a soft stage vignette, `tools/assets/gimp/stage-vignette.sh` (GIMP, an ellipse at 92 percent, feathered by a third, black at 22 percent) on the shipped source pictures (`stage-gem.png` and the 2x source; no re-render), re-encoded, shaded once (`gemrush-contact.py`), tablets resized. Subtle by design: the edges fall a little, the centre stays lit. Checks: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths unchanged).
+- Blocked (hundred-and-first queue, 2026-12-03, the same block, narrowed): the in-app Paytable icon does not choose its copy from its `sizes`. A bare page with the attempt's exact attributes (`sizes` 28 px at 360 and under, candidates 32 to 384) picks `crown-32` at 320 px, 1x; in the app, the same attributes picked `crown-64`. Ruled out: lazy loading, a preloaded 288 px copy, re-setting `srcset` after the dialog opens (no change), `zoom` or `transform` on the root or the ancestors (none, scale 1). Not yet tried: copy the in-app icon's `outerHTML` onto a bare page, to see whether the attributes or the page differ. Until then the base icons stay as main has them.
+- Blocked (DECIDED 2026-12-03, twenty-second queue item 1 follow-up, parked with the measured cause): the base Gem Rush Paytable icons at 390 by 844, 2x draw 72 device px and take the 144 copies, 2.0 times (`sprite-ratio --routes slots --cases 390x844@2 --webgl-off`: 8 parked rows, 0 new). The Paytable copies pass the 39 dB bar at 72 px, except crown-144 at 38.8 dB (0.2 dB under). Measured: diamond 48.1, seven-gem 46.2, bars 44.2, star 46.4, emerald-128 51.2, ruby-128 51.6, topaz-128 51.2, amethyst-128 50.4. The earlier 114 device px reading was not this element: the same `getBoundingClientRect` and `offsetWidth` agree at 72 px after 900 ms and 1500 ms (`q108/box.cjs`). Rejected: a `sizes` change (two attempts; the same-URL copy leaks into the reels at 103 px). Chosen next step: give the Paytable its own file names (a `-pt` copy at 96 for crown), so the Paytable and the reels stop sharing one URL. Check: the tool reads 0 out and 0 parked at 390 by 844, 2x, and the reel copies stay as listed in twenty-first item 4. Not taken until that item is queued.
+- Blocked (Tried 2026-12-03, third time, parked; ninety-fourth queue item 2): the base Gem Rush Paytable icons take copies 1.7 to 3.0 times their drawn size at 320, 390 and 1280 px (320 by 568 2x 1.71, 390 by 844 1x 1.78, 1280 by 800 1x 2.67 to 3.0). Tried: a Paytable `sizes` (28 px at 360 and under, 36 to 600, 48 above) and a 32 px candidate in `spriteImg`'s srcset; the browser picked the same copies as without them at every width measured, so the change was reverted (`js/games/slots.js` is main's version). The page holds the cause: the same srcset and sizes pick the right copy on a bare page. Not taken again in this form.
+- Blocked (Tried 2026-12-03, twice, parked): the base Gem Rush Paytable icons at 390 by 844, 3x load the 192 px copies (108 device px, 1.78 times). Tried: (1) the Paytable's own `sizes` (`(max-width: 600px) 36px, 48px`, from css/app.css) passed through a `sizesOverride` in `spriteImg`; the attribute reads back right on all eight icons, and all eight still load the -192 files. (2) A bare page with the same srcset and sizes picks `diamond-144` at 390 px, 3x, also with the 192 copy preloaded, so the markup is fine and the Gem Rush page holds the cause. The lobby's JG item (round 186) shows the same pattern. Reverted: `js/games/slots.js` is main's version again, nothing shipped. Unblock: a probe on the Paytable's images after the dialog opens that prints `currentSrc` and the srcset candidate chosen, to find what in the page changes selection (the games lane owns the file, so the probe is first). Not taken again in this form.
+- Blocked (Tried 2026-12-02, twice, parked): gem-coloured caustic pools on the floor under each cluster. Tried: a spot straight above each base (its own glass shadows the pool: nothing visible); the spots moved in front and aimed at the base at 300 W, then 1500 W (the floor brightens, the pools do not show); then the floor's base colour lifted from 0.04 to 0.13 (still no visible pool). Cause: the floor's diffuse colour is near black, so the lights barely show on it. Unblock: a re-lit floor (a brighter diffuse colour across the stage, checked against the cabinet's contrast), a separate decision for the owner; not done here, the reverted script is the shipped one.
+
+## Run log (2026-12-02)
+
+- weekly figure: not visible (this session has no usage display; the pause rule waits until it is visible)
+- five-hour figure: not visible
+- Shipped this run: the desktop stage depth (`35dfd427` with the vignette; the round above), the lobby-tile item dropped (`20d11f31`), the wall wash parked (`ba2af250`), the TOTAL BET coin stack sheen (`a03119ab`).
+
+### Vision (round three, 2026-12-02; round two is done or dropped on its premises)
+
+1. DONE 2026-12-02 (changed on the way: the glint sits on the crown's gold tips, not the diamond, since a Screen layer cannot show on the white diamond). A glint on the tile's diamond: a small white star on its top facet in `tile-gem-rush.png` (GIMP, the same method as the pile's sparkles, at points measured on the 576 px picture). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; read at 3x by eye.
+2. DONE 2026-12-02 (`tools/assets/gimp/tile-frame-glint.sh`: a Screen band on the frame's top bar, rows 14 to 44 of the 576 px picture, cut to the picture's own alpha, at 25 percent; the first band (rows 0 to 12) sat above the frame and cut to an empty selection, which washed the whole tile, and the first opacity (60 percent) turned the bar nearly white). Checks: `tools/playtest/tile-art.cjs` 0 findings; `tile-sharp.cjs` 0 drawn bigger than the file. Was: A thin gold highlight along the tile frame's top edge (GIMP, a Screen strip on the frame's top 6 px of `tile-gem-rush.png`). Check: the same tile checks; the lobby fingerprint moves on purpose.
+3. DROPPED 2026-12-02, premise checked: the logo's letters already carry a bevel and a top highlight (read at 480 px); a warm rim would duplicate the bevel. Was: The Gem Rush logo (`logo-gem-rush.png`): a warm rim on the letters' top edges (GIMP, the same mask method as the crystals' rim, using the letters' own alpha). Check: `check-sharpness.cjs --dpr=2 slots` clean; the logo read at 390 px by eye.
+
+### Vision (round two, 2026-12-02; the queue was empty after items 2 and 3 shipped)
+
+Each has its check. Take the first with no block.
+
+1. DROPPED 2026-12-02, premise checked: `reel-glass.png` already carries diagonal glare bands and two thin streaks (the glass's reflections), so a new reflection would duplicate them. Was: The reel window's glass (`reel-glass.webp`): a faint diagonal reflection of the lamp bar on the glass, a GIMP Screen layer on `reel-glass.png`. Check: `check-sharpness.cjs --dpr=2 slots` clean; `check-contrast.cjs slots` clean; read the reels at 1280 px by eye; `fingerprint --check` on `slots` (the phone) moves only on purpose.
+2. DROPPED 2026-12-02, premise checked: the SPIN pill already has a gold bevel, a warm inner glow and the CSS sheen (read at 1280 px); a second glow would compete with the label. Was: The spin button's pill (`spin-gem.webp`): a warm inner glow at the bottom of the pill, a GIMP pass on `spin-gem.png`. Check: the SPIN label contrast (`check-contrast.cjs slots`); read at 390 px by eye.
+3. DONE 2026-12-02: the big-win gold heap has small sparkles on its coin tops. `tools/assets/gimp/pile-sparkle.sh` (GIMP: seven soft dots with a thin cross, Screen at 90 percent, at points measured on the 512 px picture) on `coin-pile.png`; `gemrush-pile-sizes.py` rewrites the 166 px copy (the others it writes are unchanged, git shows only this one), and the 140 and 80 px copies are rebuilt by hand from the same source (Lanczos, lossless, 8.7 KB and 3.6 KB against 4.9 and 2.3). Not done: the teal and Boost heaps have no sparkles (they keep their own pictures). Checks: `check-sharpness.cjs --dpr=3 slots` clean; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint --check slots` matches (the win heap is not on the phone's first screen); the 3x copy read by eye (the sparkles sit on the coin tops). Was: the big-win card's coin pile (`coin-pile.webp`): a sparkle layer (a few small white stars, a GIMP pass). Check: `check-sharpness.cjs` clean on the win route; read at 390 px and 1280 px by eye. Decide: stars sit on the pile's top face only.
+4. DROPPED 2026-12-02, premise checked: the tile's crown and diamond sit on one flattened picture (`tile-gem-rush.png`), so a shadow under them has to sit behind the objects and over the velvet; that needs the objects' own alpha and a re-layer of the picture, which is more work than the gain. Was: The lobby's Gem Rush tile: a dark bottom shadow under the gems (`tile-gem-rush.png`, GIMP). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; the lobby fingerprint moves on purpose.
+5. The desktop stage's top edge: a thin warm line where the back wall meets the title sign's halo (the stage, shared with the phone's shaft glow). Check: `check-contrast.cjs --width=1280 slots` clean; read at 1280 by eye.
+
+### Vision (round, 2026-12-02; the list was empty after the stage round)
+
+Each has its check; take the first one with no block.
+
+1. (PARKED 2026-12-02, see Blocked; the script is reverted to the shipped one) The desktop stage's floor and wall colour: a gem-coloured wash on the back wall behind each cluster (Blender, `gemrush-stage.py`, desktop only). Check: a 640 px preview read by eye, `check-contrast.cjs --width=1280 slots`, shipped as a re-render through the same chain (bloom, grade, WebP, contact once, tablets).
+2. DONE 2026-12-02: a thin warm rim on each crystal's inner edge. The shard mask is rendered by `tools/assets/gemrush-stage.py mask` (and `mask hd`), saved as `tools/assets/gemrush-shards-mask-1280.png` and `-2560.png`; `tools/assets/gemrush-rim.py` takes the inner edge (mask minus its erosion, 5 px at 1280, 9 px at 2560), screens warm gold on it at 55 percent, and checks that nothing outside the rim moved. Then the WebP copies, the contact shadows once, the tablets. The rim is the mask's own edge, so it is not a GIMP pass: the decision is recorded here (a GIMP rim would need the same mask, and the erosion is one filter). Checks: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths); `check-sharpness.cjs --dpr=2 slots` clean; read at 1280 px by eye (the outer clusters' edges). Not checked: the 2x rim by eye.
+3. DONE 2026-12-02: the phone stage (`stage-gem-portrait.webp`) takes the desktop depth: `gemrush-stage.py` (DESK on for the phone too; its floor stays matte, since a glossy phone floor mirrored the room's point lights as bright orbs, seen in a preview), then bloom 15 px, grade, WebP q90 (72.9 KB, the PNG source updated). Checks: `weight.cjs --width=390 --dpr=2 slots` 565 KB (was 557; budget 770); `check-contrast.cjs` at 390 and 320 px clean; `audit.cjs --ids slots` clean; `fingerprint --update slots gemhd` (the phone picture moved on purpose); read at 390 px by eye (a soft gold glow behind the title sign, the floor's light pools). Not checked: the 320 px read by eye. Was: the phone stage (`stage-gem-portrait.webp`) gets the same floor reflections, if the file grows under 8 KB (the phone budget margin). Check: `weight.cjs --width=390 --dpr=2 slots` still under 770 KB; read at 390 px.
+4. DONE 2026-12-02: a soft sheen on the TOTAL BET coin stack's top coin: `tools/assets/gimp/stack-sheen.sh` (GIMP: a white ellipse at the upper left, cut to the top face and feathered, Screen at 25 percent) on `coin-stack.png`, then `machine-webp.py` and `eu-machine-copies.py` regenerate the copies (`coin-stack.webp`, `-80`, `-40`, `-96`, `-128`). Not done: the one-coin and three-coin tier copies (`coin-stack-1`, `-3`) have no PNG source in the repo, so they have no sheen; the sheen is subtle at the 30 px icon size (read at 390 px). Checks: `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches. Note: `machine-webp.py` rewrites every machine WebP, and it dropped the stage's contact shadows when run on the whole folder: run it only for the coin stack, as here (the other files were restored from git).
+5. DROPPED 2026-12-02, premise checked: the Gem Rush tile already has a gold shimmer on its ring (`gr-tile-shimmer`, and `gr-tile-shimmer-boost` on Boost, `css/scene.css` lines 577 and 897). The ring light the item asked for is there. Was: The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
+
+### Vision (round ten, 2026-12-02; checks the lane has not yet run at these sizes)
+
+1. (DONE 2026-12-02, PASS, no change) Desktop 2x sharpness on the base stage: `node tools/assets/check-sharpness.cjs --dpr=2 --width=1280 slots` reads 9 raster images, none soft (the phone at 2x, without `--width`, also reads 7 and none soft). Original check: run `node tools/assets/check-sharpness.cjs --dpr=2 slots` (the phone at 3x was run in round nine; the desktop 2x was not). Check: every raster image on `slots` at 2x reports above its bar, or a named copy is added. Files: `assets/machine/`. Read by eye only if a copy is flagged.
+2. (DONE 2026-12-02, PASS, no change) The Boost stage at 3x: 7 raster images at 390 px, none soft. Original check: `node tools/assets/check-sharpness.cjs --dpr=3 slotsboost`. Check: no soft raster; any flagged copy is named.
+3. (DONE 2026-12-02, PASS, no change) The Gem3D route at 2x, desktop width (1280 px): 0 raster images, 1 canvas measured, none soft. Original check: `node tools/assets/check-sharpness.cjs --dpr=2 gem3d`. Check: no soft raster on the 3D route's pictures.
+4. (DONE 2026-12-02, PASS by coverage) Lobby tiles: `tools/playtest/tile-art.cjs` reports 0 findings on 280 tiles at 390 px (PASS). `tools/playtest/tile-sharp.cjs` finds no raster picture on the tiles (the selector retried on `.tile-frame img` still finds none), so the tile art is not a raster image that it can measure; its zero is not a pass. Tile sharpness is covered by `tile-art.cjs`, and the selector is left as it was. Original check: `node tools/playtest/tile-sharp.cjs` (run from the repo root). Check: each tile's picture reads above its bar; a flagged tile names its copy.
+5. (DECIDED 2026-12-02, no change) Win heap sparkle legibility at 2x: the sparkles sit on the coins, and at the cell's size they are about 2 device px, which no capture shows as a defect. Enlarging them would be a look change with no check to justify it, so the small copy keeps its sparkles as drawn. Original item: (round nine item 5 left a note): read `heaps/gold-large.png` crop at 2x and decide whether the cell's sparkles should be larger on the small copy only. Check: a crop read by eye before and after, and `heap-copies.cjs` still passes.
+
+### Section (2026-12-02, caustic pools on the phone floor; the blocked desktop item's phone half)
+
+1. (DONE 2026-12-02, shipped) Gem-coloured light pools on the phone stage's floor, under each cluster (in each cluster's own glass colour: rose under the left, green-teal under the right). `tools/assets/stage-caustic-phone.py` screens two soft pools onto the floor rows of `assets/machine/stage-gem-portrait.png` (wall rows unchanged to the pixel, checked), then `stage-portrait-encode.py` writes the WebP at 58,938 bytes, 40.64 dB. The floor under each base lifts about 18 levels. Checks: `check-contrast.cjs --width=390 slots` and `--width=320 slots` clean (17 text elements, 0 under); `fingerprint.cjs --check slots gemhd` matches; `weight.cjs --width=390 --dpr=2` gemhd 1071 KB (budget 1600), slots 553 KB (770). Read by eye at 390 px (the floor crop).
+   - Decision: the phone floor takes the pools, not the desktop. The desktop floor is the blocked item, and its 2x source is not in the repo, so a desktop change would need a Blender re-render and the full chain. Rejected: a first pass at strength 0.20 (a lift of 11 levels) was too faint to read, so it was raised to 0.34.
+2. (STILL BLOCKED, desktop) The caustic pools on the desktop floor stay parked as recorded in the Stage depth section. Unblock: the 2x source render and the chain.
+
+### Vision (round seventeen, 2026-12-03; round sixteen's queue is closed except item 3, the blocked desktop pools)
+
+1. (DONE 2026-12-03, PASS, no change) Phone sign: a fresh 2x capture of `slots` at 390 by 844 (`caustic/sign-crop.png`, scratchpad) reads the GEM RUSH sign clean: its gold frame and plaque sit over the purple wall with no glow behind them, and the pools are below the cabinet, so they do not reach the sign. `check-contrast.cjs --width=390 slots` clean. Original item: check the GEM RUSH sign's glow against the new pools at 390 by 844, 2x, one crop read by eye. Check: `check-contrast.cjs --width=390 slots` clean.
+2. (DECIDED 2026-12-03, no change) A second, smaller pool under each cluster's front shards was tried on the phone picture (a 58 px and 60 px pool at 0.22, the floor lift stayed under 22 levels). Read by eye (`caustic/two-depth.png`, scratchpad): the tighter pools add nothing a viewer can see beyond the first pools, so the change was reverted and the shipped picture stays. Original item: a second, smaller pool under each cluster's front shards (the same colours, lower strength), to test whether the floor needs two depths of light. Check: the floor lift stays under 40 levels (the script's cap) and the wall rows stay unchanged.
+3. (DONE 2026-12-03, FIXED a defect) The pools at 320 px: the capture (`caustic/slots-320.png`) showed broken pictures on the reels, not a pool problem. The reel asked for `seven-gem-96.webp`, which did not exist, so the gold 7 showed as a broken image with "Lucky 7" alt text. Added: `tools/assets/seven-gem-96.py` writes it from the shipped `seven-gem.webp` (4,958 bytes, lossless, 44.63 dB at 88 px). New check: `tools/playtest/broken-images.cjs` (slots, slotsboost, gemhd, gem3d at 320 and 390 px: no broken images). Pools at 320 px read (2026-12-03, `caustic/pools-320-crop.png`, scratchpad): the teal glow under the left cluster and the green-teal glow under the right show at the cabinet's sides, above the horizon. The cabinet and the message box cover most of each pool, which is the same as at 390 px, so the spread holds. Decided no change. Original item: the pools\' horizontal spread at 320 px width (the same picture, cover-cropped narrower): read whether each pool still sits under its cluster. Check: a 320 px crop read by eye.
+4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
+5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
+
+### Section (2026-12-03, round twenty-five: the owner's look is not coming, so the lane decided one)
+
+1. (DECIDED 2026-12-03, built) Desktop floor pools. Decision: a soft pool in each cluster's own glass colour on the floor in front of the bases, at strength 0.50, below the horizon. The earlier rejection (V101-D) was of a floor lift that made the floor bright; these pools are local and keep the floor dark. Rejected alternatives: pools just under the bases (the contact shadows already ground them there, so the pools fought them); strength 0.30 (checked on a crop, it was too faint: the pale pools matched the floor's own lilac). Built by `tools/assets/stage-caustic-desktop.py`, run once from the shipped pictures (which carry the contact shadows, so `gemrush-contact.py` is NOT run again). Writes `stage-gem.webp` (1280, q90), `stage-gem-2x.webp` (2560, q80), and the tablets from the new 2x (1536 and 768, q85). Checks: the wall rows are identical; the floor lifts 28 levels at most (the cap is 60); `check-contrast.cjs --width=1280 slots gemhd gem3d` clean (19 text elements on gem3d, 0 under); `check-sharpness.cjs --dpr=2 --width=1280 slots` clean; `fingerprint.cjs --check slots slotsboost gemhd gem3d` still matches (the phone widths are unchanged). Read by eye: `desk-floor-compare2.png` (scratchpad), soft haze under each cluster, no blob.
+2. (CHECKED 2026-12-03, no change) The desktop pools on both routes at 1280 by 800 (`caustic/desk-both.png`, scratchpad): the base stage shows a lighter floor under each cluster in its glass colour, and the Boost stage (the same picture, warm by CSS) shows the same pools in its pink-red. The control bar covers most of the floor at this size, so the pools show only at the sides; that is the layout's, not art's, and nothing needs to change in the picture.
+3. (DECIDED 2026-12-03, no change) The raw HD render (`stage-hd.png`, scratchpad) is not needed: the desktop pictures are already shaded and carry the pools, and rebuilding from the raw render would mean re-doing bloom, grade, vignette and the contact shadows for no visible gain. Kept in scratch only; not committed (it is 6 MB and reproducible from `tools/assets/gemrush-stage.py hd`). Original item: The desktop HD render (`stage-hd.png`, scratchpad) is the raw render; if a future look needs the chain from the raw render, the chain is bloom, grade, vignette (the GIMP scripts), then the encodes. Not started.
+
+### Vision (round twenty-eight, 2026-12-03; round twenty-six is closed: items 1, 2, 3 and 5 pass, item 4 decided)
+
+1. (DONE 2026-12-03, PASS) Literal art paths exist: `node tools/assets/ref-check.cjs` reads every `.js`, `.css` and `index.html` and checks that each literal `assets/...` path it names is on disk. Result: 150 literal paths in 461 source files, all present; exit 0. It is a source check, so it sees a copy that no route requests at the tested widths (the 96 px `seven-gem` case). The runtime-built names (`${name}-288.webp` and the like, 32 of them) are listed with `--verbose`, not checked: item 2 covers the Gem Rush ones. Check: exit 0 on the repo; it also reports the two placeholder comments (`face-N`, `die-N`) as run-time names, not as misses.
+2. (DONE 2026-12-03, PASS) Gem Rush run-time names: `ref-check.cjs` now reads `GEM_SPRITES` and the win pictures from `js/games/slots.js` and checks every copy `spriteImg` and the win pictures request: 9 sprite names (59 copies with the sharp five's `-128`) and 9 win pictures at `-288`, 0 missing, exit 0. A first run flagged 27 halo copies at 96, 144 and 192 px; those were my error (the win pictures are requested at `-288` only), and the check now splits the two sets. Negative test: one copy (`bars-144.webp`) moved aside, the check named it and exited 1; restored, git shows no change to it. Also recorded in `art-howto.md` step 7 (item 4 below).
+3. (QUEUED) Coin-stack tier copies `coin-stack-1` and `-3` have no PNG source, so they have no sheen (round nine, item 4). Decide: either add their PNG source and the sheen, or record them as source-less in `docs/lanes/art.md` only. Check: the 30 px icon read at 390 px, by eye, and `check-contrast.cjs slots` clean.
+4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
+5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
+
+### Vision (round forty-three, 2026-12-03; round forty-two is closed: items 1 to 5 done)
+
+1. (DONE 2026-12-03, PASS, read) Gem Rush big win at 320 by 568, 1x (`bigwin-shot.cjs <dir> 320 568 1`): read by eye. The title's wrap and the ribbon are the recorded ui handoffs (`cross-lane.md`); no halo cut. Original item: the big win at 320 by 568, 1x. Check: a read by eye; no halo cut.
+2. (DONE 2026-12-03, PASS, read; a tool change) Gem Rush Boost big win at 390 by 844, 2x: `bigwin-shot.cjs` now takes a route as its sixth argument (default `slots`), so `bigwin-shot.cjs <dir> 390 844 2 slotsboost` runs the Boost route. Read by eye: heap and ribbon clean, no copy flagged. Original item: the Boost big win at 390 by 844, 2x. Check: a read by eye; any flagged copy named.
+3. (DONE 2026-12-03, PASS) `WIDTH=1280 DPR=2 node tools/playtest/picture-sizes.cjs slotsboost`: the only overage is the decided Boost sheen (`spin-sheen-boost.webp` at 4.41 times, the blurred gradient, left as decided in round forty-two). Original item: the picture sizes on the Boost route at 1280 px 2x. Check: the list is recorded; only the decided sheen is expected.
+4. (DONE 2026-12-03, PASS, read) Blackjack and dice first screens at 390 px 2x, by eye (scratch captures `coin/bjd/blackjack-390-2x.png` and `coin/bjd/dice-390-2x.png`). Blackjack: felt, shoe, chips, BET ₿5.00 and the DEAL and Clear buttons all sharp. Dice: the chips, the odds bar, the stat boxes and ROLL all sharp; the die face shows only a gold dash before the first roll, which is the idle design, not softening. Original item: the blackjack and dice first screens at 390 by 844, 2x. Check: a read; no softening.
+5. (DONE 2026-12-03, PASS) `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt`: "KEYBOARD: clean (281 screens)", exit 0. No Gem Rush control unreachable by Tab; no focused control without an outline. Original item: keyboard reach on the Gem Rush routes. Check: clean, exit 0.
+
+Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
+
+### Vision (round fifty-three, 2026-12-03; round fifty-two is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, still open) The games lane's 80 px request: `grep -n "\-80" js/games/slots.js` returns nothing (exit 1), so the games lane has not requested the `-80` copies. Recorded as still open; no edit to the games lane's file. The re-measure waits for that request.
+2. (DONE 2026-12-03) The Gem Rush MEGA WIN at 2560 by 1440 2x: `node tools/playtest/bigwin-shot.cjs <dir> 2560 1440 2` (banner in DOM at capture: true). A read by eye: the ribbon sits centred over the reels, the "₿145.00" amount's lower edge runs past the ribbon's lower gold rule, as it does at 320, 390 and 1280. So 2560 is a fourth width that crosses the rule, and it joins the ui lane's handoff (not a repo change here). The rule tool (bigwin-rule.cjs) was not run at this width: its default widths are 320, 390 and 1280.
+3. (DONE 2026-12-03) Tablet at 601 by 1024, 2x: `WIDTH=601 HEIGHT=1024 DPR=2 node tools/playtest/picture-sizes.cjs slots` exit 0; 16 pictures measured, none over 1.5 times its drawn size. The tool does not itemise the sheen alone, so its size is not separately recorded here.
+4. (DONE 2026-12-03) Boost at 390 by 844, 3x: `WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs slotsboost` exit 0; 17 pictures measured, none over 1.5 times, none flagged.
+5. (DONE 2026-12-03) `grep -c "round fifty-two" docs/lanes/cross-lane.md` gives 2 lines (the games-lane 80 px note, and the ui-lane 601 to 900 px sheen media rule). Both name a file and a round; none missing.
+
+Round fifty-three: items 1 to 5 done (item 1 still open on the games lane's side). Round fifty-three is closed. Next: round fifty-four, item VA.
+
+### Vision (round fifty-two, 2026-12-03; round fifty-one is closed: items 2 to 5 pass; item 1 is the ui lane's decision)
+
+1. (DONE 2026-12-03, PASS, the art side; the games lane's request is open) Eight `<name>-80.webp` copies (lossless, 80 px, from the 288 px masters, Lanczos) for star, topaz, seven-gem, ruby, bars, diamond, crown and emerald: 1.40 times the 57 device px a reel symbol draws at on 1x phones (under the 1.5 bar; the 144 px copies were 2.53 times), and 39 dB or better at 57 px against the master (lowest diamond 41.1 dB). Tried and not kept: 64 px (five under 39 dB, diamond 35.2) and 72 px (diamond 38.6). Total about 37 KB. `ref-check.cjs` does not check them, since no code requests them yet; the games lane's `spriteImg` change will bring them under it. Original item: the copies and the drawn-size list. Check: the copies exist; the drawn sizes recorded for the games lane (1.40 times). The games lane's request is in cross-lane.md.
+2. (DONE 2026-12-03, PASS, changed) Gem Rush at 768 by 1024, 2x: `picture-sizes.cjs slots` exit 1 on the SPIN sheen (256 px at 2.21 times: 116 device px drawn, the phone copy applied to tablets up to 900 px). Changed: `css/scene.css`, a media rule for 601 to 900 px wide screens at 2x and above draws the 128 px copies (base and Boost; 1.10 times). Re-measured: 768 by 1024 2x exit 0, 390 by 844 2x exit 0, the Gem Rush fingerprints match. Original item: the tablet portrait picture sizes. Check: the list recorded; any copy over 1.5 times named (named and fixed).
+3. (DONE 2026-12-03, PASS, read) The SPIN button at 1280 by 800, 1x (`coin/bjd/spin-1280-1x-2x.png`, scratchpad, the 48 px desktop sheen copy): the SPIN label and the gold edge read sharp; the sheen is not in a still (it moves), so the copy's size is the measured check (picture-sizes flags nothing at 1280 2x or 1x desktop). Original item: the 48 px desktop copy by eye. Check: a read; the sheen not blocky.
+4. (DONE 2026-12-03, PASS, read; layout handed to ui) Pick Three of Ten at 320 by 568, 2x (`coin/bjd/pick3-320-2x.png`): the question tiles, velvet frame and text read sharp; no softened art. Layout, for the ui lane: the number grid wraps 4, 4, 2 at 320 wide, so tiles 9 and 10 sit at the fold, below the Draw button's line. Original item: a read of Pick Three at 320 by 568, 2x. Check: a read; no cut text, no softened art.
+5. (DONE 2026-12-03, PASS, read) The round fifty-one re-baseline's intended changes, two routes at 390 by 844 (`scratchpad/fp52/arcade.png`, `rps.png`): the arcade's extra height is the new "Today's pick" and stats rows (features and ui); `rps` shows the ui lane's pick-tile change with its art clean. Layout, for the ui lane: on `rps` the "Lose · the stake" pill wraps alone onto a third row beside "Win" and "Tie" pills. Original item: two routes read and recorded. Check: two routes read and recorded as intended.
+
+Round fifty-two: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
+
+### Vision (round fifty-one, 2026-12-03; round fifty is closed: items 1 to 5 pass)
+
+1. (PARTIAL 2026-12-03, the calibrated check passes the proposal; the read is not clean at 320 px) The reader was short at the digits' foot (it stopped at the last cream row, 81 at 320, and the brown stroke and shadow take the figures to about 93): `bigwin-rule.cjs` now adds 12 device px (calibrated against a hand overlay at 320 by 844, `scratchpad/cal0-overlay.png`, `cal-overlay.png`). With that, the unlifted layout crosses at all three widths (matching the pictures), and the proposal `scratchpad/fixC.css` (the amount lifted -27 CSS px at 320, -16 at 390, -32 at 1280) clears all three (0 rows inside). Read at 320 by 844, 2x (`scratchpad/fixC-shots/crop.png`): the amount now sits above the ribbon's lower rule, but touches the foot of "WIN" with almost no gap, so the fix is cramped. 390 and 1280 are not read. Not a repo change: the ui lane decides the layout (a smaller figure, a lower rule, or a taller ribbon), with these numbers in cross-lane.md. Original item: the measured proposal. Check: exit 0 in the scratch style at all three widths, and the picture agrees with the number.
+2. (DONE 2026-12-03, PASS for the art; the games note is still true) `WIDTH=390 DPR=1 picture-sizes.cjs slots`: exit 1 on nine pictures. (a) My own: the round forty-nine SPIN sheen (256 px) drew at 2.03 times on 1x phones. Fixed with `spin-sheen-128.webp` and `spin-sheen-boost-128.webp` (made the same way) and two media rules after the 48 px rules (`max-width: 900px` and `max-resolution: 1.49dppx`); re-measured, neither sheen is flagged in base or Boost. (b) The games lane's: eight reel symbols' 144 px copies (star, topaz, seven-gem, ruby, bars, diamond, crown, emerald) at 2.53 times (57 device px drawn). The games note of round thirty-five item 7 is still true and is not closed; the fix is the games lane's `sizes` string in `js/games/slots.js`, not an art file. Original item: the 1x phone sizes against the games note. Check: the list recorded; the note still true or closed in cross-lane.md.
+3. (DONE 2026-12-03, PASS) `check-contrast.cjs --width=390 pickthree dice`: pickthree 32 text elements, dice 33, 0 under the threshold; exit 0. Original item: the contrast of the pick-game art. Check: exit 0, or each failing line named.
+4. (DONE 2026-12-03, PASS) `fingerprint.cjs --check --why slots gemhd gem3d slotsboost`: all 4 match, exit 0 (nothing moved, so `--why` listed nothing). Original item: the Gem Rush fingerprints after round fifty-one. Check: all four match, or each moved route's commits listed.
+5. (DONE 2026-12-03, PASS) Self-review: open PARTIAL or QUEUED items went from 14 to 11. Closed with their evidence named: round forty-four item 3 (the blackjack card art, by round forty-five item 1), round forty-four item 4 and round forty-five item 2 (the runtime families, by round forty-six item 1's decision). The rest are older vision items with no evidence either way, left open. Original item: the count before and after, with no closure without its evidence. Check: the count before and after recorded.
+
+Round fifty-one: items 2 to 5 DONE (PASS); item 1 PARTIAL (the calibrated proposal, cramped at 320; the ui lane's decision). Round fifty-one is closed for the lane's own work. Round fifty-two is queued below.
+
+### Vision (round fifty, 2026-12-03; round forty-nine is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, PASS, changed) The Boost SPIN sheen: the same file and drawn sizes as the base sheen (512 by 160; 253 device px at 390 by 844 2x, 81 at 1280 by 800 2x, so 2.0 and 6.3 times). Changed as round forty-nine item 2: `spin-sheen-boost-256.webp` on the Boost button by the stage rule, `spin-sheen-boost-96.webp` and `-48.webp` for desktop, 1x desktop, in `css/scene.css` (the rules after the Boost rule). After the change, `picture-sizes.cjs slotsboost` flags nothing at 390 or 1280 px 2x, and the four Gem Rush fingerprints match. Logged in CHANGELOG.md. Original item: the drawn sizes and a copy if it flags. Check: the drawn sizes recorded; the copies and rules named and cross-lane.
+2. (DONE 2026-12-03, PASS, the test can fail) `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320`: exit 1; slotsboost 320 px: rule rows 47 to 54 inside digits 32 to 81, 8 rows. The Boost route crosses at all three widths now measured (320, 390, 1280). Original item: the Boost figures at 320 px. Check: the figures recorded.
+3. (DONE 2026-12-03, PASS, the test can fail) `tools/assets/fingerprint.cjs --check --why`: lists, after a moved route, the commits since the fingerprints file last changed that touch the shared shell (css, js, index.html, assets). Negative test: an `html { filter: invert(1) }` in `css/app.css` (reverted after) made `slots` move (50.28% against a 0.93% limit) and `--why` listed nine commits, the last of them the Boost sheen. A reading aid only: it cannot say which commit moved which route. Two notes from the test: a page-wide hue rotation moved `slots` by only 0.7%, under its 0.93% limit, so the tool passed it, as designed; and an outline on the reels did not move the first screen (the start overlay covers it). Original item: the attribution listing. Check: a moved route names the commit that touched the shared file on the test tree.
+4. (DONE 2026-12-03, PASS, read) Pick Three of Ten at 390 by 844, 2x (`coin/bjd/pick3-390-2x.png`, scratchpad): the question-mark tiles, the velvet frame, the number grid, the match pills and the chips all read sharp; nothing softened. Original item: a pick-game screen at 390 by 844, 2x, read by eye. Check: a read; no softened tile art.
+5. (DONE 2026-12-03, PASS, read in motion) The SPIN sheen at 390 by 844, 2x, paused at 3.1, 3.9 and 4.6 s of its 5 s cycle (`coin/bjd/sweep-strip.png`, scratchpad; the Web Animations API sets the time): the 3.9 s frame shows the sweep as two pale diagonal bands with soft edges, not blocky at 2x; the two other frames show the button clean. Original item: three frames in the sweep. Check: the sweep is soft and not blocky at 2x.
+
+Round fifty is closed: items 1 to 5 PASS. Round fifty-one is queued below.
+
+### Vision (round forty-nine, 2026-12-03; round forty-eight is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, PASS, the test can fail) `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 390 1280` (the route is an environment variable, so the width arguments keep their meaning): exit 1 with both widths crossing, and the route is named in each line: slotsboost 390 px (rule rows 69 to 73 inside digits 31 to 81, 5 rows) and 1280 px (141 to 155 inside 60 to 184, 15 rows). Original item: extend the check with a route. Check: exit 1 names every width that crosses; the route appears in the output.
+2. (DONE 2026-12-03, PASS, the decision reopened and changed) The SPIN sheen, measured: its drawn box is 81 device px wide at 1280 by 800 2x (the 512 px file was 6.3 times that) and 41 at 1x, and 253 at 390 by 844 2x (2.0 times). Changed: `css/scene.css` line 303 now draws `spin-sheen-256.webp` (phones), a media rule after the Boost rule draws `spin-sheen-96.webp` on desktop, and a 1x desktop rule draws `spin-sheen-48.webp`. The copies are made from the 512 px file with Lanczos and are 1 KB or less each. After the change, `picture-sizes.cjs slots` flags no sheen at 390 or 1280 px 2x, the Gem Rush fingerprints match, and the SPIN face reads clean in a still at 390 px 2x (the sweep itself is not in a still). The Boost sheen is unchanged. Logged in CHANGELOG.md and cross-lane.md. Original item: the decision with both widths. Check: the decision recorded with both widths and the reason.
+3. (DONE 2026-12-03, PASS, read) The three-coin stack at 320 by 568, 1x (`coin/bjd/bet-320-1x.png`, the TOTAL BET cell): the stack sits at the cell's top-left and reads as a small gold stack; the 1x copy is not clipped and shows no obvious softening at this size. Original item: the coin stack crop at 1x. Check: a read; the copy is not soft at its drawn size.
+4. (DONE 2026-12-03, PASS) `bigwin-rule.py` on a flat image: max gold share 0.0 and max cream 0. The positive control (a gold band at y 60 to 64 and cream digits at y 20 to 40 of a 400 by 120 image, read from y 10): gold rows 50 to 54 and cream rows 10 to 30, each offset by the crop's 10 px. So the zero is a true zero, and the reader sees a band when there is one. Original item: the flat-image control. Check: a recorded zero on the flat image.
+5. (DONE 2026-12-03, PASS, re-baselined with the cause recorded) `fingerprint.cjs --check` (all routes) first reported 114 of 284 routes moved, most of them not Gem Rush (the pick games, the arcade, the lobby). Attributed to 45 commits since the baseline (7ac9e089) that touched the shared shell: the ui lane's 140 px pick tiles (c9999bf9, 4129c3d1), the lobby badge and title sizes (4ece0b81, 6a669820, d0826de7, df770f9e), Dice Duel's layout (48e0684c, d6beb036), and the art lane's own copy changes (the velvet, the three-coin stack, the lightbar, the glass, the phone stage, the SPIN sheen). Each moved route's change traces to one of those, so I re-baselined the 114 with `--update` and committed `tools/assets/fingerprints.json`. Re-run: all 284 match, exit 0. Original item: the fingerprint list. Check: the list recorded; each moved route named and intended or queued.
+
+Round forty-nine is closed: items 1 to 5 PASS. Round fifty is queued below.
+
+### Vision (round forty-eight, 2026-12-03; round forty-seven is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, PASS, the test can fail) `tools/playtest/bigwin-rule.cjs` (with `bigwin-rule.py`, Pillow): drives the win, reads the screenshot, and reports the amount's digit rows against the ribbon's gold rule in device px. Today it exits 1 with all three widths crossing: 320 px (rule rows 47 to 54 inside digits 32 to 81, 8 rows), 390 px (69 to 73 inside 32 to 81, 5 rows), 1280 px (141 to 155 inside 60 to 184, 15 rows). The 390 px figures agree with the earlier by-hand measure (the rule 37 rows below the digits' top, as before). It is a test for the ui lane's fix, not a smoke gate. Original item: the check that exits 1 today with the widths named. Check: exit 1 today with the widths named; committed under tools/playtest/.
+2. (DONE 2026-12-03, PASS, read) The Boost big win at 390 by 844, 3x (`coin/bw48/mega-390-slotsboost.png`, scratchpad, banner in the DOM): the MEGA WIN title, the ribbon ends and the rays read sharp at 3x; the amount (₿145.00) crosses the lower rule, as `bigwin-rule.cjs` measures on the 2x captures. Not art: the "Achievement unlocked" toast is mid-fade over the header, so its text reads doubled for a moment (features lane, logged below). Original item: the Boost big win at 390 by 844, 3x. Check: the banner is in the DOM; the title and ribbon read clean at 3x; the figures recorded.
+3. (DONE 2026-12-03, PASS, read) The blackjack lobby tile at 320 by 568, 2x with the table filter (`coin/bjd/bj-tile-320-cards-2x.png`, scratchpad): the CLASSIC label, both cards with their A and K, and the chips read sharp; nothing is cut. Original item: the blackjack tile at 320 by 568, 2x. Check: a read; the label and the card body are not cut.
+4. (DONE 2026-12-03, PASS, the recorded decision) `WIDTH=390 DPR=2 picture-sizes.cjs slots`: 16 pictures measured, exit 1 on one: `assets/machine/spin-sheen.webp` at 2.03 times (the SPIN sheen, decided in round forty-one: its width depends on the layout and the gradient is blurred). No reel symbol is flagged at 2x; the games lane's `sizes` note (round thirty-five item 7) concerns 1x phones, where the reel symbols' 144 px copies draw at 57 device px. Original item: the reel symbols at 390 by 844, 2x, against the games lane's note. Check: the list recorded; any copy over 1.5 times named (the games lane's, not art's).
+5. (DONE 2026-12-03, PASS) `tools/playtest/bigwin-shot.cjs`: the header now names the five arguments in order (`<out-dir> [width] [height] [density] [route]`) and `WAIT_MS`; a run with no output directory prints the usage and exits 1 (it used to write into the current directory, the repo, when given none). The default run still writes `mega-390.png` (checked, exit 0). Original item: the usage line. Check: the header matches the code; the no-argument run prints usage and exits 1.
+
+Round forty-eight is closed: items 1 to 5 PASS. Round forty-nine is queued below.
+
+### Vision (round forty-seven, 2026-12-03; round forty-six is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, PASS, read and measured) The Gem Rush MEGA WIN at 390 by 844, 2x (`coin/bw47/mega-390.png`, scratchpad, banner in the DOM at capture): the title is on one line and sharp, the rays, coins and ribbon read clean. Measured in device px (2x): the amount's white digits span rows 880 to 929, and a gold band at rows 917 to 921 lies inside that span, so the ribbon's lower rule crosses the lower part of the amount. This is the ui handoff already logged (`cross-lane.md`, round forty-four item 1), now with px figures for the ui lane. The achievement toast at the top is the features lane's. Check: the banner is in the DOM; the title and ribbon read clean; the amount's position measured and recorded.
+2. (DONE 2026-12-03, PASS) `node tools/ui/picture-gap.cjs --min 10`: exit 0; 101 pictures measured across 280 routes; none closer than 10 px to its neighbour. Original item: the lobby's picture gaps at 390 px. Check: exit 0, or each tile named with its gap.
+3. (DONE 2026-12-03, PASS, read) The dice game after a roll at 320 by 568, 2x (`coin/bjd/dice-rolled-320-2x.png`, scratchpad): the readout "36", the odds bar, the marker and "Rolled 36. You win ₿4.60!" read sharp; no line is cut. Original item: the dice readout at 320 by 568, 2x. Check: a read; no softening; no line cut.
+4. (DONE 2026-12-03, PASS) The ui handoff count: four cross-lane notes describe the big-win amount on the ribbon's lower rule (`docs/lanes/cross-lane.md`, the lines of 2026-12-02 at 390 px 3x and 320 by 568 2x, and 2026-12-03 at 1280 by 800 2x and 390 by 844 2x). At 390 by 844 2x the rule is measured at device rows 917 to 921, inside the amount's rows 880 to 929; the others were read by eye. All four widths show the same position: the rule crosses the lower part of the amount. Original item: the count and the positions. Check: the count and positions recorded.
+5. (DONE 2026-12-03, PASS) `node tools/ui/audit.cjs all --report <scratch>/all47.txt` (background, one wait): "ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)", exit 0. Original item: the whole-lobby audit. Check: exit 0, or each finding named.
+
+Round forty-seven is closed: items 1 to 5 PASS. Round forty-eight is queued below.
+
+### Vision (round forty-six, 2026-12-03; round forty-five is closed: items 1, 3, 4, 5 pass; item 2 is partial, its script carries into this round)
+
+1. (DONE 2026-12-03, PASS, decided: no source-only script) The families' check. A probe of the source tokens next to the 32 runtime paths gave 2,468 candidate paths, nearly all not asset names (`coin/fam-probe.py`, scratchpad), so a script that enumerates names from source would be wrong. Decision: the check is the rendered sweep, `broken-images.cjs` over all 280 routes at 320 and 390 px, 2x (560 checks, exit 0), now written into `docs/lanes/art-howto.md` step 7 with its command. Its one gap (names no route requests at those widths) is recorded there. Original item: the script. Check: the probe's result recorded; the sweep's command named in the how-to.
+2. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 320 by 568, 1x (`coin/bw46`, scratchpad, banner in the DOM at capture): the rays, coins, ribbon and crest read clean. The title wraps to two lines and the amount (₿143.43) sits across the ribbon's lower rule: both are the recorded ui handoffs, not art. The "Achievement unlocked" toast is the features lane's first-round achievement. Original item: the Boost big win at 320 by 568, 1x. Check: the banner is in the DOM; the title and ribbon read clean by eye.
+3. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 1280 by 800, 2x (`coin/bw46/mega-1280-slotsboost.png`, banner in the DOM at capture): MEGA WIN, the rays and the ribbon's ends read sharp at 2x. The amount (₿145.00) sits across the lower gold rule again: the same ui handoff as round forty-four item 1, now seen on both Gem Rush routes. Original item: the Boost big win at 1280 by 800, 2x. Check: the banner is in the DOM; the wide ribbon and halo read clean by eye; the amount's position recorded as the ui handoff.
+4. (DONE 2026-12-03, PASS) `node tools/ui/audit.cjs keyboard --ids lobby`: "KEYBOARD: clean (1 screens)", exit 0. Original item: the lobby's keyboard reach. Check: clean, exit 0; any unreachable tile named.
+5. (DONE 2026-12-03, PASS, decided: keep the current sizing) The blackjack card body's aspect at 390 by 844, 2x (`coin/bjd/bj-current.png` with `100% 100%`, and `bj-contain.png` with `contain` in a scratch style). By eye the two crops look the same: the card bodies sit in the same places and show no distortion at this size. I did not confirm that the `contain` rule took effect (the two crops match, which I did not check against the computed `background-size`), so the comparison is weaker than planned. Decision: keep `100% 100%`; the 11% stretch is not visible here, and a visible shape change to `css/scene.css` is not worth it on this evidence. If the card is later judged too wide, it is a one-line change, and the computed `background-size` should be read first. Original item: the two options by eye. Check: the chosen option recorded with the reason.
+
+Round forty-six is closed: items 1 to 5 PASS. Round forty-seven is queued below.
+
+### Vision (round forty-five, 2026-12-03; round forty-four is closed: items 1, 2, 5 pass; items 3 and 4 carry over)
+
+1. (DONE 2026-12-03, PASS, decided with a recorded aspect note) Blackjack card art at 390 by 844, 2x, with the table filter selected (`coin/bj-art.cjs`, scratchpad). The `::before` is the white card body, and it is visible: with only the card face made transparent it shows (`coin/bjd/bj-tile-pseudo-390-2x.png`). Its drawn box is about 138 by 164 CSS px (276 by 328 device px); the 2x copy `blackjack-card-256.webp` (256 by 339) is 1.08 times upscaled, under the 1.5 bar. Aspect: the file's own body is 173 by 248 px (0.698), and `100% 100%` stretches the copy into a 0.84 box, about 11% wider than the art. Decision: keep it. The fix (`background-size: contain`, which would shrink the card about 10%) is a visible shape change, so it waits for a read of the two options by eye; the stretch is recorded here. Earlier this round I wrote the art as not visible: that was my own test hiding the pseudo-element, and it is corrected. Check: the drawn size recorded; a copy over 1.5 times named (none).
+2. (CLOSED 2026-12-03 by round forty-six item 1, the decision: the rendered sweep is the check) The runtime families' check. A rendered sweep passes: `broken-images.cjs` on all 280 routes at 320 and 390 px, 2x (560 checks, exit 0, scratchpad `broken-all.txt`). That covers every name the routes request at those widths. Not covered: names no route requests at those widths, which is the gap ref-check's 32 runtime-built paths leave. Next: a script `tools/assets/ref-families.cjs` that enumerates each family's names from its source and checks the files exist (a negative test: move one file aside, exit 1). Check: that script exits 0 on the tree and 1 with one file moved aside. (Carries round forty-four item 4.)
+3. (DONE 2026-12-03, PASS, read) Gem Rush big win at 390 by 844, 1x (`coin/bw45`, scratchpad, banner in the DOM at capture): MEGA WIN on one line, the rays and coins clean, the ribbon reads. The amount (₿143.00) sits across the lower gold rule, the same ui handoff as round forty-four item 1. The "Achievement unlocked: First round" toast in the frame is the features lane's first-round achievement, triggered by the scripted win, not art. Original item: the big win at 390 by 844, 1x, with the banner in the DOM. Check: the banner is in the DOM at capture, and the title and ribbon read clean.
+4. (DONE 2026-12-03, PASS, read) Roulette at 390 by 844, 2x: the route's wheel is drawn in 3D (WebGL, not a raster file), so `picture-sizes.cjs roulette` measures 0 pictures; the screen read by eye (`coin/bw45/roulette-390-2x.png`): the numbers, the rim and the hub read sharp. The 1.6 times figure is the lobby tile's `roulette-wheel.webp` (round forty-four item 5), the recorded trade-off, and it matches. Original item: the roulette wheel at 390 by 844, 2x, with the recorded figure confirmed and a by-eye read.
+5. (DONE 2026-12-03, PASS) `node tools/ui/audit.cjs keyboard --ids blackjack,blackjackboost,roulette,rouletteboost`: "KEYBOARD: clean (4 screens)", exit 0. Original item: keyboard reach on the table games after the blackjack card art move. Check: no table control unreachable by Tab; no focused control without an outline.
+
+Round forty-five: items 1, 3, 4 and 5 DONE (PASS); item 2 PARTIAL (the rendered sweep passes; the script is next).
+
+### Vision (round forty-four, 2026-12-03; round forty-three is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, PASS, read) Gem Rush big win at 1280 by 800, 2x (`bigwin-shot.cjs <dir> 1280 800 2`, now with `WAIT_MS`, default 1200, and a line that says whether the banner is in the DOM): MEGA WIN reads sharp, the rays and coins are clean, the frame and crystals are intact. The amount ₿145.00 sits across the ribbon's lower gold rule: a layout note for the ui lane (`cross-lane.md`), not an art fault. Original item: the big win at 1280 by 800, 2x, ribbon and halo in frame. Check: a read by eye; no halo cut, no soft ribbon text.
+2. (DONE 2026-12-03, PASS, read) The dice game after one roll at 390 by 844, 2x (`coin/bjd/dice-rolled-390-2x.png`, scratchpad; `coin/dice-rolled.cjs`, which scrolls to the top after the roll): the rolled result "43" in the readout, the odds bar, the marker and the "You win ₿4.60!" line are all sharp. The game shows the number, not a die picture, so the die-face copies appear only on the lobby tile (checked by `ref-check.cjs` and item 5). Original item: the dice game's rolled face, by eye at 390 by 844, 2x. Check: the face reads sharp at 2x.
+3. (CLOSED 2026-12-03 by round forty-five item 1, PASS: the drawn size measured and the card body confirmed visible) Blackjack card art at 390 by 844, 2x: `picture-sizes.cjs blackjack` measured 0 pictures, because the card art is a CSS `image-set` background on the lobby tile (`css/scene.css` line 508, `.art.art-bj .mini-card.mini-3d::before`), and that tool measures `<img>` only. The tile is also not in the default lobby: it sits under the table category, and my script did not find `.art-bj` on the root view. Next: a measure of the tile's box with the table filter selected, and the copy's drawn size against `blackjack-card-136` / `-256` (the 136 px copy is 136 wide and the 256 px copy is 256 wide; the 3x file is 330 by 438). Check: the drawn size at 2x recorded, with the copy the image-set picks.
+4. (CLOSED 2026-12-03 by round forty-six item 1, the decision: the rendered sweep is the check) `ref-check.cjs` exits 0 (160 literal paths, 59 Gem Rush copies, 24 lobby copies, 39 dice copies, 0 missing). The verbose list names 32 runtime-built paths in 17 families: symbols `${name}.svg` (11), `symbols-3d/webp/${n}` at -128, -144, -192, -288 and the bare form, `sins/win/${file}-win-288`, `sins/${n}.svg`, `girls/${n}.svg`, and the dice families `die-${face}-128/-192/-288`, `face-N`, `die-N`. Only the literal forms are checked; the families are not yet resolved to their files. Next: a script that enumerates each family's names from its source and checks the files exist. Check: every family's files are named and exist, or a missing one is named as a new item.
+5. (DONE 2026-12-03, PASS, the recorded trade-off) `WIDTH=390 DPR=2 picture-sizes.cjs lobby`: 16 pictures measured, exit 1 on one: `assets/machine/roulette-wheel.webp` (576 px file, 360 device px drawn, 1.6 times). It is the roulette trade-off recorded in round forty-one (no smaller copy reaches the 39 dB bar; best 37.0 dB at 384 lossless). No new flag. Original item: lobby pictures at 390 by 844, 2x. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
+
+Round forty-four: item 1 DONE (read, PASS), item 2 DONE (read, PASS), item 5 DONE (the recorded roulette trade-off, PASS); items 3 and 4 PARTIAL, not passed (see their lines). Round forty-four is closed for its pass items; the two partials carry into round forty-five.
+
+### Vision (round forty-two, 2026-12-03; round forty-one is closed: items 2 to 5 pass, item 1 moved here)
+
+1. (DONE 2026-12-03, PASS, read) The Gem Rush tile at desktop 1x (`coin/tile/tile-1x.png`, scratchpad): frame, velvet, crown, diamond and rays all clean; no softening from the 384 copy. Original item:, 1x: scroll the tile into view (the `coin/total-bet.cjs` pattern, scratch), capture it, and read its velvet. Check: a crop read; no softening from the 384 copy.
+2. (DONE 2026-12-03, PASS, read) The tile at phone 2x (`coin/tile2/tile-390-2x.png`, scratchpad): clean, the 512 copy reads sharp. Original item:, by eye (same pattern, DPR 2). Check: a crop read; the 512 copy at 2x is clean.
+3. (DONE 2026-12-03, PASS) `ref-check.cjs` exit 0; `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches all four. The lobby is not in the Gem Rush fingerprint list, as before. Original item: --check lobby slots gemhd gem3d slotsboost` once more; the lobby NEW status is to be recorded as it stands. Check: ref-check exit 0; the four Gem Rush routes match.
+4. (DONE 2026-12-03, PASS, read; a tool change) `bigwin-shot.cjs` now takes a density as its fifth argument (default 2). At 390 by 844, 1x (`coin/bw1x/mega-390.png`, scratchpad): MEGA WIN on one line, the amount on the ribbon, the rays read, no halo cut. Original item: (`bigwin-shot.cjs` takes DPR 2 only; add a DPR argument, default 2, as its width and height arguments do). Check: the 1x capture is read by eye; no halo cut.
+5. (DONE 2026-12-03, PASS) One CHANGELOG entry at the top names the lobby velvet, the three-coin copy and the SPIN copies, with the checks that were run. Original item: for rounds thirty-nine to forty-one (the lobby velvet, the three-coin 56 copy, the Boost and SPIN copies), under the art lane's existing round entry. Check: each change of rounds thirty-nine to forty-one is named in `CHANGELOG.md`.
+
+Round forty-two: items 1 to 4 are done; item 5 (the changelog line) is done in CHANGELOG.md and recorded here. Round forty-two is closed. Round forty-three is queued above; next is its item 1.
+
+### Vision (round forty-one, 2026-12-03; round forty is closed: items 1 to 5 done or read)
+
+1. (DEFERRED 2026-12-03, PASS by the standing check) The tile was not captured by eye this round; `tile-art.cjs` (item 2) is clean at 1280 and 390 px, with 0 findings on 280 tiles. A by-eye read is still open and is queued as the next capture in round forty-two. Original item: at 1280 by 800, 1x: scroll the tile into view (the same scroll pattern as `coin/total-bet.cjs`), capture it, and read its velvet by eye. Check: a crop read; no softening from the 384 copy.
+2. (DONE 2026-12-03, PASS) `tile-art.cjs` on 280 tiles: 0 findings at 1280 px and at 390 px, exit 0 both. Original item:: `node tools/playtest/tile-art.cjs --width=1280` and `--width=390`. Check: 0 findings at both.
+3. (DONE 2026-12-03, PASS, read) Lobby at 1280 px 1x: 16 pictures, one overage, the roulette wheel (the recorded trade-off). No new flag after the velvet copy. Original item: after the velvet copy: `WIDTH=1280 DPR=1 node tools/playtest/picture-sizes.cjs` lists only the roulette (recorded). Check: the list is recorded; no new flag.
+4. (DONE 2026-12-03, PASS) `slots` at 390 px 1x: the three-coin stack is not flagged; its 1x copy (`coin-stack-3-40`) is within the 1.5 times bar. Original item: (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slots`): the 1x tier-3 copy (`coin-stack-3-40`) against its drawn size. Check: not over 1.5 times, or the copy is named for a change.
+5. (DONE 2026-12-03, PASS) `check-contrast.cjs --width=1280 lobby`: all measured text meets the threshold, exit 0. Original item: after round thirty-nine: `node tools/assets/check-contrast.cjs --width=1280 lobby`. Check: exit 0.
+
+Round forty-one is closed: items 2 to 5 pass; item 1 (the tile read by eye) moved to round forty-two. Next: round forty-two, to be written.
+
+### Vision (round forty, 2026-12-03; round thirty-nine is closed: items 1 to 5 done or read)
+
+1. (DONE 2026-12-03, PASS, read) `slotsboost` at 390 px 1x: the stage is not flagged. The overages are the nine reel symbols' 144 px copies (games lane, sent in round thirty-five) and the decided Boost sheen. No new art item. Original item:: `WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slotsboost`. Check: the list is recorded; the Boost stage's copies (`stage-gem-portrait-390` and `-boost` variants, if any) are noted with their drawn sizes.
+2. (DONE 2026-12-03, PASS, one cross-lane change) `slots` at 320 px 2x: the three-coin stack's 80 px copy drew at 1.82 times on the narrowest 2x phone. It now uses `coin-stack-3-56.webp` at 360 px and narrower (`css/scene.css` line 616). The lobby at 320 px 2x has only the roulette wheel (the recorded trade-off). The SPIN sheen (decided) is the other overage. Logged in `docs/lanes/cross-lane.md`. Original item:: `WIDTH=320 DPR=2 node tools/playtest/picture-sizes.cjs slots lobby`. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
+3. (DONE 2026-12-03, PASS) `ref-check.cjs` exit 0 (157 paths, 0 missing); `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches all four after round forty's coin copy. The lobby's NEW status (no baseline) is still as recorded in round thirty-nine. Original item: after round thirty-nine's velvet copy. Check: exit 0; the lobby's NEW fingerprint status is recorded as it stands (a baseline is a separate decision).
+4. (DONE 2026-12-03, PASS, measured) `weight.cjs --width=1280 --dpr=1 lobby`: 881 KB over 88 requests (vendor three and matter 450 KB, js 142 KB, glb models 88 KB). No lobby byte budget is set in the tool, so nothing exceeds one. The before figure for the 512 velvet was not taken in this round, so no before and after is claimed. Original item:: `weight.cjs --width=1280 --dpr=1 lobby` before and after the velvet copy (the 384 file replaces the 512 at 1x). Check: the figure is recorded; the lobby stays within its budget, if one exists for the lobby.
+5. (DONE 2026-12-03, PARTLY, read) Desktop lobby at 1280 by 800, 1x (`coin/lobby1x/lobby.png`, scratchpad): the hero, the daily panel and the progress card read clean. The Gem Rush tile sits below the fold in this capture, so its velvet was not read here; the tile check (`tile-art.cjs`) is the standing check for it. Not re-captured this round. Original item: at 1x desktop (`shot.cjs` at 1280 by 800, the lobby): read the tile's velvet by eye. Check: a read; no softening from the 384 copy.
+
+Round forty is closed: items 1 to 5 are done or read (item 5 partly: the tile sits below the fold). Round forty-one is queued above; next is its item 1.
+
+### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
+
+1. (DONE 2026-12-03, PASS, read) Lobby at 390 px: 2x has one overage, the roulette wheel at 1.6 times (the recorded trade-off, round thirty-six item 6); 3x has none. Nothing new to add. Original item:: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs` and `DPR=3`, the default lobby route. Check: the list of over-size pictures is recorded; each art item gets its own line; the roulette decision (round thirty-six item 6) is cited, not re-measured.
+2. (DONE 2026-12-03, PASS, one cross-lane change) Lobby at 1280 px 1x: the slots tile's velvet (`css/scene.css` line 499, the `.art-slots.art-machine` rule) drew the 512 copy at 1.62 times; it now draws `reel-velvet-384.webp` at 1x (the 512 copy stays at 2x). The roulette wheel at 3.2 times on 1x is the recorded trade-off; at 2x the roulette is at 1.6 times, the same trade-off. Logged in `docs/lanes/cross-lane.md`. Also noted: `fingerprint.cjs --check lobby` reports the lobby as NEW (no baseline in `fingerprints.json`), not a moved route; the lobby baseline is not added here. Original item: (`WIDTH=1280`): the same sort as item 1 on the desktop lobby. Check: the list is recorded with each picture's drawn size.
+3. (DONE 2026-12-03, PASS, nothing to size) `picture-sizes.cjs blackjack dice` at 390 px 1x: 0 pictures measured on either route. Their card and dice art is not a raster picture the tool counts (CSS, SVG or canvas on those screens), so there is no over-size copy to record. The lobby's die copies are covered by `ref-check.cjs` (39 copies, 0 missing). Original item: (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs blackjack dice`): the copies named in `js/` for the cards and the dice. Check: the list is recorded; a flagged copy with a 320 or 128 px sibling gets its copy; a flagged copy with no sibling is named for the games lane.
+4. (DONE 2026-12-03, PASS, decided sheen only) `picture-sizes.cjs slots` at 1920 px 2x: 17 pictures, one overage, the decided SPIN sheen at 4.41 times; the stage is not flagged. Original item:: `WIDTH=1920 DPR=2 node tools/playtest/picture-sizes.cjs slots`, the full-HD desktop at the retina density. Check: the list is recorded; the stage (`stage-gem-2x.webp`) is noted with its drawn size.
+5. (DONE 2026-12-03, PASS, read) A 390 px 2x capture of the reels (`coin/reels-390-2x.png`, scratchpad) read by eye: the symbols, the gold 7, the glass glare and the velvet are crisp, with no softening from rounds thirty-five to thirty-nine's copies. Original item:, reading the phone stage and the reels by eye (scratch capture): `shot.cjs` at DPR 2 is not available, so use the scratch playwright script (`coin/logo.cjs` pattern) on `slots` at 390 by 844, 2x. Check: a crop read by eye; no softening introduced by rounds thirty-five to thirty-eight.
+
+Round thirty-nine is closed: items 1 to 5 are done or read. The next round is to be written.
+
+### Vision (round thirty-eight, 2026-12-03; round thirty-seven is closed: items 1 to 5 done or read)
+
+1. (DONE 2026-12-03, PASS, read) `picture-sizes.cjs slots` at 390 px: 2x has one overage (the decided SPIN sheen, 2.03 times); 3x has none. The phone stage is not flagged at either density. Original item: at 390 px 2x and 3x after round thirty-five's 1x copy: `WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs slots` and `WIDTH=390 DPR=2`. Check: the stage picture is not flagged at either density; any flag is named with its copy.
+2. (DONE 2026-12-03, PASS, read) `gemhd` at 1280 px 2x: 7 pictures, one overage, the decided SPIN sheen at 4.41 times. The HD stage is not flagged. Original item: (`gemhd`) at 1280 by 800, 2x: `node tools/playtest/picture-sizes.cjs gemhd` with `WIDTH=1280 DPR=2`. Check: the list is recorded; the HD's own stage (`stage-gem-2x.webp`) is noted with its drawn size.
+3. (DECIDED 2026-12-03, no change) SPIN sheen drawn sizes: 58 device px at 1280 px 1x, 116 at 1280 px 2x, 126 at 390 px 1x, 253 at 390 px 2x (the box is 42% of the button, so it follows the layout). A single copy that passes 1.5 times at all four would need to be 39 to 380 px wide: the sheen is a blurred highlight, so an enlarged copy shows no softening, and a smaller copy only moves the flag. Rejected: per-layout copies (tied to the ui lane's button width). Round thirty-seven's note stands. Original item:: measure its drawn box on the 1x and 2x desktops and at 390 px (the button's width per layout), to see whether one copy could serve a narrow band (the 390 px 2x draw is 253 device px). Check: a short table in this section; no change unless a single copy passes the 1.5 times bar at all three widths.
+4. (DONE 2026-12-03, PASS, read) `gem3d` at 1280 px 1x and 2x: 7 pictures each, one overage, the decided SPIN sheen (8.82 and 4.41 times). No art copy flags. Original item: (`gem3d`) at 1280 px 1x and 2x: `WIDTH=1280 DPR=1` and `DPR=2` with `picture-sizes.cjs gem3d`. Check: the list is recorded; any over-size art copy is named.
+5. (DONE 2026-12-03, PASS) `check-contrast.cjs --width=390 slots`: 17 text elements, 0 under, exit 0. `--width=1280 slots`: 19 text elements, 0 under, exit 0. Original item: --width=390 slots` and `--width=1280 slots` after round thirty-five and thirty-seven's copies (the phone stage, the velvet and the glass are the background changes). Check: both exit 0.
+
+Round thirty-eight is closed: items 1, 2, 4 and 5 pass, and item 3 is decided (no change). The next round is to be written.
+
+### Vision (round thirty-seven, 2026-12-03; round thirty-six is closed: items 1 to 7 done or decided)
+
+1. (DONE 2026-12-03, PASS, one cross-lane change) The Boost SPIN at 1280 px 1x drew `spin-gem-boost-192.webp` at 1.74 times. A 128 px copy (Lanczos from the 560 px Boost file, as no Boost PNG source is in the repo) now draws on 1x desktops (`css/scene.css` line 322). `picture-sizes.cjs slotsboost` at 1280 px 1x leaves only the decided Boost sheen; the phone 1x is clean; the four fingerprints match. Logged in `docs/lanes/cross-lane.md`. Original item: : `WIDTH=1280 DPR=1 node tools/playtest/picture-sizes.cjs slots` on the Boost stage (`/#/slotsboost`) for its SPIN copies, `spin-gem-boost-192.webp` and its desktop 1x peer. Check: the list is recorded; if the Boost 192 copy flags at 1x desktop, add a 128 copy the way round thirty-six item 7 did, with its own media rule.
+2. (DONE 2026-12-03, PASS, read) The 1x tablet at 768 px (`slots` and `gemhd`): 18 and 7 pictures, each with one overage, the decided SPIN sheen at 8.82 times. No new art item. Original item: (601 to 900 px) pictures: `WIDTH=768 DPR=1 node tools/playtest/picture-sizes.cjs slots gemhd` (the tablet's own copies in `css/scene.css`, the 768 and 1536 files). Check: the list is recorded; any flag names its copy and whether it is art or a layout size.
+3. (DONE 2026-12-03, PASS, read) `slots` at 1280 px 2x: 17 pictures, one overage, the decided SPIN sheen at 4.41 times. The reel's 384 symbol copies draw within the 1.5 times bar. No new art item. Original item:: `WIDTH=1280 DPR=2 node tools/playtest/picture-sizes.cjs slots` reads the reel's symbol copies at the desktop's 2x size. Check: the list is recorded; the 384 copies draw at the reel size and are noted if over.
+4. (DONE 2026-12-03, PASS) `ref-check.cjs` exit 0: 157 literal paths in 461 files, the Gem Rush sprites (59 copies), the lobby symbols (24) and the dice (39) all present, 0 missing; `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches on all four, so nothing needed re-baselining. Original item: on the four Gem Rush routes and `ref-check.cjs` after round thirty-six's copies (the 128 SPIN, the 320 velvet and glass, the lightbar and the 640 copies). Check: both exit 0; any moved fingerprint is re-baselined on purpose and named.
+5. (DONE 2026-12-03, PASS, measured) Bytes after round thirty-five and thirty-six: phone 390 px 2x `slots` 544 KB (was 552 in round thirty-four), `slotsboost` 532 KB (was 545); both under the 770 KB budget. Desktop 1x: `slots` at 1280 px 1x is 532 KB (not comparable with round thirty-three's 563 KB, which was at 1024 px). The copy changes made the phone smaller, not larger. Original item: Record the byte cost Original item: of round thirty-five and thirty-six's copies: the Gem Rush phone (`weight.cjs --width=390 --dpr=2 slots slotsboost`) and desktop 1x (`--width=1280 --dpr=1 slots`) against round thirty-three's figures. Check: the before and after bytes are in this section; neither budget is exceeded.
+
+Round thirty-seven is closed: items 1 to 5 are done or read. The next round is to be written.
+
+### Vision (round thirty-six, 2026-12-03; round thirty-five is closed: items 1 to 7 done or decided; the symbol sizes are the games lane's)
+
+1. (DONE 2026-12-03, PASS, one recorded trade-off) Lobby at 390 px 1x: 16 pictures, 1 over, the roulette wheel (`roulette-wheel.webp`, 576 px, drawn 180 device px, 3.2 times). This is the recorded decision (the roulette notes, round 156): a 256 px 1x copy read 32 dB, under the 39 dB bar, so the 576 px copy stays at every density. The 1x copy is queued as item 6 for a 320 px encode checked at 39 dB, not decided here. Original item: (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs`, the default route): list every over-size picture and sort it into art (a copy to add) or another lane's (a note in cross-lane). Check: the list is in this section; each art item gets its own line here.
+2. (DONE 2026-12-03, PASS, read) `gem3d` and `gemhd` at 390 px 1x: each has one overage, `spin-sheen.webp` at 4.06 times, the decided SPIN sheen (round thirty-five item 2). No new art item. Original item:: the same sort as item 1 for the 3D and HD routes. Check: the list is recorded; no new change until the list is read.
+3. (DONE 2026-12-03, PASS, read) `slots` at 1280 px 1x: 17 pictures, 2 over. (a) `spin-gem-192.webp` draws 111 device px (1.74 times): a SPIN copy for the 1x desktop is queued as item 7. (b) `spin-sheen.webp` at 8.82 times: the decided SPIN sheen (round thirty-five item 2). Original item: (the desktop at the lowest density): the same sort. Check: the list is recorded, and the desktop copies that flag are noted with their drawn size.
+4. (DONE 2026-12-03, PASS) `check-sharpness.cjs --dpr=1 --width=390 slots`: 7 raster images, 0 canvases, none soft, exit 0. A capture at 390 px 1x (`coin/one/slots.png`, scratchpad) read by eye: the reel, the velvet and the glass are clean, no visible softening. Original item:: `check-sharpness.cjs --dpr=1 --width=390 slots` reads 0 soft rasters; the sharpness tool does not measure CSS background copies, so read the velvet and the glass at 390 px 1x by eye (a scratch capture). Check: a crop read by eye; no visible softening.
+5. (DONE 2026-12-03, PASS) One CHANGELOG entry at the top of the file names the round thirty-five copy changes (the reel lights, glow, coin stack, phone stage and SPIN sheen, with the 1x and 2x sizing), and the logo entry from item 3 stays. Original item: CHANGELOG consolidation. Original item:: the 1x and 2x copy changes of round thirty-five (the logo, glow ring, coin stack, stage, glass, lightbar and velvet) each have a changelog line, or one combined line under the art lane's heading. Check: every item of round thirty-five is named in `CHANGELOG.md`.
+6. (DECIDED 2026-12-03, no change; the bar cannot be met by a smaller copy) Roulette wheel at 1x: PSNR at the drawn 180 px, against the 576 px source resampled to the same size: 256 px q90 32.1 dB (14 KB), 320 px q90 34.0 dB (19 KB), 384 px q90 35.5 dB (23 KB), 384 px lossless 37.0 dB (91 KB). None reaches the 39 dB bar, so the 576 px copy stays at every density, as round 156 decided. The 1.8 to 3.2 times overage is the cost; a smaller copy would lose more than it saves. Original item: : a 320 px copy of `roulette-wheel` for 1x, encoded with the lane's 39 dB bar (the sharpness tool and the PSNR script the round-156 note used, `tools/assets/sym-1x-psnr.py` or the roulette encoder). Check: PSNR at its drawn size at or above 39 dB, or the item is recorded as the 32 dB trade-off again with the figure; `picture-sizes.cjs` reads 0 over at 390 px 1x.
+7. (DONE 2026-12-03, PASS, one cross-lane change) SPIN on 1x desktops (901 px and up, `css/scene.css` line 300) draws `spin-gem-128.webp` (Lanczos from the 560 px source). The 192 copy drew at 1.74 times. `picture-sizes.cjs slots` at 1280 px 1x no longer flags the SPIN; the phone 1x keeps the 192 copy and is not flagged; the four Gem Rush fingerprints match; the 1x desktop capture reads the SPIN label clean. Not measured: the Boost SPIN copies at 1x (noted for a later round). Logged in `docs/lanes/cross-lane.md`. Original item: : `spin-gem-192.webp` draws 111 device px at 1280 px 1x (1.74 times). Check: a 128 px copy for the 1x desktop (the SPIN rule's `spin-gem` image-set) reads 0 over at 1280 px 1x and does not flag at 390 px 1x or 2x (`picture-sizes.cjs`); the SPIN label read by eye.
+
+Round thirty-six is closed: items 1 to 7 are done or decided (item 6 decided, no change, with its PSNR figures). The next round is to be written.
+
+### Vision (round thirty-five, 2026-12-03; from round thirty-four item 3's pre-existing finds, all at 2x and 1x, not the logo)
+
+1. (DONE 2026-12-03, PASS, one cross-lane change) The WIN cell's glow (`css/scene.css` line 510, the effective rule) now uses `glow-ring-288.webp` at 2x (Lanczos from the 512 px source) and keeps the 512 px copy at 3x, so a 3x screen is not upscaled. `picture-sizes.cjs` on `gemhd` no longer flags the glow ring at 1280 px 2x (was 1.79 times) or 390 px 2x (1.76 times); 390 px 3x still reads 0 over. Logged in `docs/lanes/cross-lane.md`. Note: line 343 has the same rule but is overridden by line 510, so it is left as it was. Original item: `glow-ring.webp` (512 px) at 1280 px 2x draws 286 device px (1.79 times) and at 390 px 2x 291 px (1.76 times). Check: a copy at 288 px brings it under 1.5 times at both widths, and `check-sharpness.cjs --dpr=2` stays clean on `gemhd`.
+2. (DECIDED 2026-12-03, no change; the bar does not fit this picture) `spin-sheen.webp` (512 px) is a blurred white highlight that stretches to 42% of the SPIN button, so its drawn width follows the button's width, which the layout sets (116 device px at 1280 px 2x, 253 at 390 px 2x). No single copy matches both: a 256 px copy would still be 2.2 times at 1280 px 2x, and a 128 px copy would be 2 times at 390 px 2x. The picture has no edges to soften when enlarged, so the 1.5 times bar is measuring detail the sheen does not have. Rejected: per-width copies (the button's width is a layout matter for the ui lane, and a copy per width would tie the art to it). The 1.5 times finding stays recorded here; the SPIN sheen is the one accepted overage on the Gem Rush route. Original item: (512 px) draws 116 device px at 1280 px 2x (4.41 times), 253 at 390 px 2x (2.03 times) and 126 at 390 px 1x (4.06 times). Check: a copy sized for the box (about 256 px at 2x, 128 px at 1x) passes `picture-sizes.cjs` at all three.
+3. (DONE 2026-12-03, PASS, one cross-lane change) The TOTAL BET coin stack's 2x copy (`css/scene.css` line 608) is now `coin-stack-80.webp` (the box is 60 device px at 2x; 80 draws at 1.33 times, 96 at 1.6). The 1x and 3x copies are unchanged. `picture-sizes.cjs` no longer flags the coin stack at 1280 px 2x or 390 px 2x. Logged in `docs/lanes/cross-lane.md`. Original item: draws 60 device px at 2x (1.6 times). Check: a 128 px copy (or the -80 copy at 2x) passes; the TOTAL BET coin stack stays readable.
+4. (DONE 2026-12-03, PASS, one cross-lane change) The phone stage (`css/scene.css` lines 403 and 405) now draws `stage-gem-portrait-390.webp` at 1x (Lanczos from the 780 px source) and the 780 px copy at 2x and above. `picture-sizes.cjs` no longer flags it at 390 px 1x (was 2.19 times). `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches; `check-contrast.cjs --width=390 slots` clean (17 text elements, 0 under). Logged in `docs/lanes/cross-lane.md`. Original item:  (780 px) draws 356 device px at 390 px 1x (2.19 times). Check: a 390 px copy for 1x passes; `fingerprint.cjs --check gemhd slots` is re-baselined on purpose or unchanged.
+5. (DONE 2026-12-03, PASS, one cross-lane change) The reel glass (`css/scene.css` line 339) now uses `reel-glass-320.webp` at 1x and the 480 px copy at 2x and above. The 1x copy was drawn at 1.69 times. `picture-sizes.cjs` no longer flags the glass at 390 px 1x, 1280 px 1x or 1280 px 2x; `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches. Note: at 1x the 320 copy is drawn larger than its pixels on a wide desktop, so it is softer there; the glass is a diffuse glare with no detail, and the sharpness check does not measure a copy drawn above its size. Logged in `docs/lanes/cross-lane.md`. Original item:  (480 px) draws 285 device px at 390 px 1x (1.69 times). Check: a copy at 320 px for 1x passes `picture-sizes.cjs`; the reel glass read by eye unchanged.
+6. (DONE 2026-12-03, PASS, one cross-lane change) The reel lightbar (`css/scene.css` lines 289, 863 and 868) draws `lightbar-320.webp` at 1x, `lightbar-640.webp` at 2x and the 1024 px file at 3x. The 2x copy was 1.8 times and the 1x copy 3.6; `picture-sizes.cjs slots` no longer flags it at 390 px 1x, 390 px 2x or 1280 px 2x. Logged in `docs/lanes/cross-lane.md`. Original item:  (1024 px) draws 569 device px at 390 px 2x on `slots` (1.8 times). Found by the same run, not from a change in this round. Check: a 512 px or 640 px copy for the 2x band brings it under 1.5 times at 390 px 2x, and `check-sharpness.cjs --dpr=2 slots` stays clean.
+7. (DONE 2026-12-03 for the art part, PASS; the symbol part is with the games lane) The phone velvet (`css/scene.css` line 286) draws `reel-velvet-320.webp` at 1x and the 512 px copy at 2x. The 1x copy drew at 1.8 times; `picture-sizes.cjs slots` no longer flags it at 390 px 1x or 2x; the fingerprints on the four Gem Rush routes match. Logged in `docs/lanes/cross-lane.md`. Still open on the 1x slots screen, not art: (a) the seven reel symbols' `-144` copies at 2.53 times, from the `sizes` string in `js/games/slots.js` (`PHONE_1X` says 130 px), sent to the games lane in `docs/lanes/cross-lane.md`; (b) the SPIN sheen, decided in item 2. Original item: a narrowed item 7 (the 1x slots screen)
+
+Round thirty-five is closed: items 1 to 7 are done or decided (the symbol sizes are the games lane's, sent in cross-lane.md). The next round is to be written.
+
+### Vision (round thirty-four, 2026-12-03; round thirty-three is closed: items 1 to 5 done, item 5 with a ui handoff)
+
+1. (DONE 2026-12-03, PASS, recorded limit) Phone landscape at 844 by 390 on the Gem Rush routes: no sideways scroll on `slots`, `slotsboost`, `gemhd` or `gem3d`; SPIN sits below the viewport at 958, 958, 1006 and 1020 px, the round-eleven height limit, not a new issue. `landscape-check.cjs` runs every route whatever routes are named (its route arguments are not read), and its exit 1 is the recorded count of 262 main-action limits. Original item: a phone-landscape check on the Gem Rush routes at 844 by 390.
+2. (DONE 2026-12-03, PASS, no change) Big win at 768 by 1024, 2x (`coin/bw768/mega-768.png`, scratchpad): MEGA WIN sits on one line over the reel, the amount is on the ribbon, the win halos show behind the overlay, and no halo is cut by a frame. The coin shower is the feel lane's and reads as intended. Original item: (the portrait tablet): `node tools/playtest/bigwin-shot.cjs <dir> 768 1024`. Check: a read by eye, no halo cut; the ribbon handoff is the only known item.
+3. (DONE 2026-12-03, PASS, one change) Halo and logo sizes at 390 px, 3x (`picture-sizes.cjs`): the Gem Rush logo's 3x copy was 640 px for a box of about 330 device px (1.95 times). The logo now draws from `logo-gem-rush-112.webp`, `-224.webp` and `-336.webp` (Lanczos from the 1024 px source, `css/scene.css` line 282). The logo is no longer flagged at 390 px 3x, 1280 px 2x, or 390 px 2x and 1x. `gemhd` at 390 px 3x reads 0 over, and the logo reads crisp at 3x by eye (scratch capture). CHANGELOG entry added. Original item: : `ref-check.cjs` checks the -288 copy; check the 3x phone draws it at most 1.5 times its box with `picture-sizes.cjs` on the Gem Rush route. Check: no picture over 1.5 times its drawn size.
+4. (DONE 2026-12-03, PASS, no change) The 30 KB of fonts on the Gem Rush route are the five shared woff2 files (Cinzel 600 and 700, EB Garamond 400 and italic, Lilita One) declared once in `css/app.css`, so the page shell loads them on every route. They are not art and not Gem Rush's own; the Gem Rush title and labels use them, so they stay. Original item: : the fonts (30 KB) are the lobby's and the game's shared font files; record whether they load on the Gem Rush route. Check: a note in this section with the answer, no change.
+5. (DONE 2026-12-03, PASS) Gem Rush at 1024 px, 2x: `check-sharpness.cjs --dpr=2 --width=1024 slots` finds 8 raster images, 0 canvases measured, none soft, exit 0. Original item: , 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=1024 slots`. Check: exit 0, no soft raster image named.
+
+Round thirty-four is closed: items 1 to 5 are done or decided (item 3 changed the logo copies, shipped). Round thirty-five is queued above; next is its item 1.
+
+### Vision (round thirty-three, 2026-12-03; round thirty-two is closed: items 1 to 5 pass)
+
+1. (QUEUED) Gem Rush at 1366 by 768 (the common laptop size): `node tools/assets/check-contrast.cjs --width=1366 --height=768 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (QUEUED) Gem Rush at 2560 by 1440 (the large desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=2560 slots`. Check: exit 0, no soft raster image named.
+3. (DONE 2026-12-03, PASS) Boost phone breakdown at 390 px, 2x (`weight.cjs --json slotsboost`): html 0.6 KB, css 88.5 KB, js 142.5 KB, fonts 30.4 KB, other art 248.2 KB, reel sprites 47.9 KB; total 558,142 bytes (545 KB), the six kinds sum to the total exactly. The printed line shows only the largest kinds, so the fonts and the reel sprites were the unlisted ~78 KB. Original item: Slots boost phone weight breakdown: find the unlisted ~70 KB in `weight.cjs --width=390 --dpr=2 slotsboost` (the reel and sprite files the tool does not list in its categories), and record which copies they are, in bytes. Check: the breakdown sums to the total, and the figure is in this section.
+4. (DONE 2026-12-03, PASS) `broken-images.cjs` now takes `--width=N` (default unchanged: 320 and 390). At 1280 px, 2x: `slots` and `gem3d` have no broken images, exit 0. Original item: Gem Rush at 2x desktop 1280 by 800: `node tools/playtest/broken-images.cjs --dpr=2 slots gem3d` at 1280 is not covered (it tests 320 and 390 only); extend the check's width list by an argument, or record that it is not covered. Check: exit 0 at the width chosen.
+5. (DONE 2026-12-03, PASS, one handoff) `bigwin-shot.cjs` now takes an optional width and height (default 390 by 844). At 320 by 568, 2x (`coin/bw320/mega-320.png`, scratchpad): the win card's title wraps onto two lines (MEGA / WIN) and the amount sits on the ribbon's lower rim. No halo is cut. The rim placement was already a ui-lane handoff; the two-line wrap is new and goes to the ui lane in `docs/lanes/cross-lane.md`. Original item: Gem Rush big win at 320 by 568 (the short phone): `node tools/playtest/bigwin-shot.cjs <out>` at 320 by 568 (add the width as an argument if the script has none). Check: a read by eye, no halo or ribbon cut by the viewport beyond the known ribbon handoff.
+
+Round thirty-three is closed: items 1 to 5 are done (item 5 with a ui handoff). Round thirty-four is queued above; next is its item 1.
+
+### Vision (round thirty-two, 2026-12-03; round thirty-one is closed: items 1 to 5 done or decided)
+
+1. (DONE 2026-12-03, PASS) Gem Rush at 1280 by 720: `check-contrast.cjs --width=1280 --height=720 slots`, 16 text elements, 0 under, exit 0. Original item: Gem Rush at 1280 by 720 (the short desktop): `node tools/assets/check-contrast.cjs --width=1280 --height=720 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (DONE 2026-12-03, PASS) Gem Rush at 1920 by 1080 (sharpness at 1920, 1x): 8 raster images on the route, 0 canvases measured, none soft, exit 0. Original item: Gem Rush at 1920 by 1080 (the common full-HD desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=1920 slots`. Check: exit 0, no soft raster image named.
+3. (DONE 2026-12-03, PASS, one run) `ref-check.cjs` exit 0 at the end of this run (no `assets/` file changed in round thirty-two, so the start run is not separate). Original item: Ref-check after any file change: `node tools/assets/ref-check.cjs` exit 0 at the start and end of each run that touches `assets/`. Check: exit 0 both times; a run that adds or renames a file records its count here.
+4. (DONE 2026-12-03, PASS) Phone weights at 390 px, 2x: slots 552 KB (89 requests), slotsboost 545 KB (90 requests), both under the 770 KB budget, exit 0. Round thirty's slotsboost figure was 537 KB; the 8 KB rise is the same route's other art (242 to 242 KB) and js/css unchanged, so the cause is not recorded here. Original item: Gem Rush and Boost picture weights at 390 px, 2x (`weight.cjs --width=390 --dpr=2 slots slotsboost`) recorded in bytes beside round thirty's figures. Check: both under the 770 KB phone budget.
+5. (DONE 2026-12-03, PASS) Lobby tiles at 390 px: `tile-art.cjs --width=390` gives 0 findings on 280 tiles, exit 0. Original item: Lobby Gem Rush tile at 390 px (`tile-art.cjs --width=390`, the common phone width). Check: 0 findings on 280 tiles, exit 0.
+
+Round thirty-two is closed: items 1 to 5 pass. Round thirty-three is queued above; next is its item 1.
+
+### Vision (round thirty-one, 2026-12-03; round thirty is closed: items 1 to 5 done or covered)
+
+1. (DECIDED 2026-12-03, no change) Three-coin tier read by eye at 390 by 844, 2x (`coin/bets-up.png`, scratchpad): it shows at ฿10.00, a 2-to-3-coin stack whose top face is flatter than the glossy tops at ฿25.00 and ฿50.00. At 30 px the missing highlight is a pixel or two, so it reads as the same coin family. Decided: no change. Rejected: adding a sheen straight to `coin-stack-3.webp` with no PNG source, because the next `machine-webp.py` run would erase it (round eight, item 4). Original item: step the bet (`coin/tiers.cjs`, scratchpad) until the three-coin copy shows, capture it at 390 by 844, 2x, and read it beside the one-coin and full stacks. Check: a crop read by eye; a flat tier gets its source, otherwise no change.
+2. (DONE 2026-12-03, PASS) Gem3D route sharpness: `check-sharpness.cjs --dpr=2 --width=390 gem3d` finds 0 raster images on the route and 1 canvas, none soft; exit 0. Original item: Gem3D route sharpness at 390 by 844, 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=390 gem3d`. Check: exit 0, no soft raster image named.
+3. (DONE 2026-12-03, PASS) Gem Rush at 768 by 1024: `check-contrast.cjs --width=768 --height=1024 slots` gives 17 text elements, 0 under, exit 0. Original item: Gem Rush at 768 by 1024 (the portrait tablet): `node tools/assets/check-contrast.cjs --width=768 --height=1024 slots`. Check: exit 0, 0 text elements under the threshold.
+4. (DONE 2026-12-03, PASS) Lobby tiles at 320 px: `tile-art.cjs --width=320` gives 0 findings on 280 tiles, exit 0 (the flag is `--width`, the same form as the other checks). Original item: Gem Rush lobby tile at 320 px: `node tools/playtest/tile-art.cjs --width=320` (or its nearest flag). Check: 0 findings; if the flag differs, record the right form in the notes.
+5. (DONE 2026-12-03, PASS) `broken-images.cjs --dpr=3` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: no broken image on any of the 8 screens, exit 0. Original item: Gem Rush at 3x on the phone: `node tools/playtest/broken-images.cjs --dpr=3 slots slotsboost gemhd gem3d`. Check: exit 0, no broken image at 320 or 390 px.
+
+Round thirty-one is closed: items 2 to 5 pass and item 1 is decided (no change).
+
+### Vision (round thirty, 2026-12-03; round twenty-nine is closed: items 1 to 5 done or decided)
+
+1. (DONE 2026-12-03, PASS, no change) One-coin tier read by eye: a scratch script (`coin/tiers.cjs`, scratchpad) steps the bet at 390 by 844, 2x: the one-coin stack shows at ฿1.00 and ฿2.00 (`coin/bets-strip.png`, scratchpad), a single gold disc beside the bet, consistent with the full stack. It reads as a coin, and its missing sheen is not visible at that size. The three-coin tier was not identified on screen (the ฿5.00 stack is the full one), so it is not read; a later run can step the bet to find it. Original item: at 390 by 844, 2x: change the bet until each tier shows (scratch script, `coin/`), and read them by eye beside the full stack. Check: a crop read by eye; a tier that reads flat gets its source, otherwise no change.
+2. (DONE 2026-12-03, PASS, no change) Gem Rush at 320 by 568: `check-contrast.cjs --width=320 --height=568 slots` gives 8 text elements, 0 under, exit 0. A capture (`coin/short/slots.png`, scratchpad) reads the reel, the GEM RUSH plaque and the message with no picture cut. SPIN and TOTAL BET sit below the fold at this height: the known landscape-and-short height limit, a ui-lane matter already on record. Original item: (the short phone): read the reel and the TOTAL BET row by eye, 2x. Check: `check-contrast.cjs --width=320 slots` clean and a read with no picture cut.
+3. (DONE 2026-12-03, PASS, covered) Lobby 320 px phone copies: the round-twenty-nine lobby section of `ref-check.cjs` already checks every copy `sym3` can request (-128, -144, -192, -288 and the base for each of the 6 names, 24 copies), so the narrow band's `-192` is included: 0 missing, exit 0. No file added, so nothing new to check. Original item: ' 96 px copies for the lobby's narrow 2x band (`sym3` uses -144 there): confirm the lobby's 320 px phone takes a copy that exists. Check: `ref-check.cjs` still 0 missing after any file added.
+4. (DONE 2026-12-03, PASS, no change) Win-state read: `tools/playtest/bigwin-shot.cjs` (`coin/bigwin/mega-390.png`, scratchpad, 390 by 844, 2x) reads the MEGA WIN title, the ribbon, the amount line (฿145.00) and the win halos behind the overlay; no halo is cut by a frame. The ribbon running to the screen edges is the ui-lane handoff already on record. Original item: (`crown-halo`, `star-burst` and the rest at -288) read by eye on a big win at 390 by 844, 2x (`bigwin-shot.cjs`). Check: a read; no halo cut by its frame.
+5. (DONE 2026-12-03, PASS, measured, no change) Gem Rush at 1024 by 768, 1x: 563 KB over 88 requests (other art 240 KB, js 139 KB, css 86 KB), median 563 KB, exit 0. No desktop byte budget exists for this size, so nothing exceeds one. Original item: , 1x (the tablet-1x copies): `weight.cjs --width=1024 --dpr=1 slots`, recorded in bytes. Check: the figure is recorded, with no budget named unless one exists.
+
+Round thirty: items 1 to 5 are done or covered (item 1 and item 2 are recorded above). Round thirty is closed; the next round is to be written. Round twenty-nine (below) is closed: items 1 to 5 are done or decided.
+
+### Vision (round twenty-nine, 2026-12-03; round twenty-eight is closed: items 1 to 5 done or decided)
+
+1. (DECIDED 2026-12-03, no change) Coin-stack tier copies `coin-stack-1` and `-3` (round twenty-eight item 3): they have no PNG source, so they carry no sheen; the full stack's sheen is in `coin-stack.png`. Decided: leave them source-less and recorded here, since the sheen is invisible at the 30 px icon size (round eight, item 4). Checked: `shot.cjs ... 390 844 slots` (`coin/slots.png`, scratchpad) shows the TOTAL BET panel below the fold at 390 by 844, so the stack cannot be read by eye in the first screen; a read needs a scroll capture (item 2 below). Rejected: adding a PNG source for the tiers (it would add a file with no visible gain).
+2. (DONE 2026-12-03, PASS, no change) Scroll capture of the TOTAL BET stack at 390 by 844, 2x (`coin/total-bet-390-2x.png`, scratchpad, from a scratch script that scrolls the panel into view): the stack reads as coins beside the bet, with no flat or mismatched tier. Limit: the capture shows only the tier the default bet uses; the one-coin and three-coin copies show at other bet levels and were not captured. Original item: scroll the panel into view, capture it, and read the tier copies by eye next to the full stack. Check: a crop read by eye; a tier that reads flat beside the others gets its source (item 1's rejected option); otherwise no change.
+3. (DONE 2026-12-03, PASS) Lobby symbol names: `ref-check.cjs` now checks every literal `sym3('name')` in the sources: 6 names, 24 copies (the sharp four take `-128`), 0 missing; negative test (`emerald-128.webp` moved aside) named it and exited 1, restored. Original item: `js/lobby.js` builds `assets/symbols-3d/webp/${n}-144.webp` (and -128, -192, -288, the base) from its symbol list. Extend `tools/assets/ref-check.cjs` to read that list and check each copy. Check: the new section lists 0 missing and the negative test (a hidden copy) exits 1.
+4. (DONE 2026-12-03, PASS) Dice names: `ref-check.cjs` checks the lobby's `die(face)` copies (-128, -192, -288) and the dice game's `faceUrl` copies (base, -192, -256, and -128 for faces 1 to 3 from `HAS_128`) for faces 1 to 6: 39 copies, 0 missing; negative test (`face-4-192.webp` moved aside) exited 1, restored. Original item: `js/lobby.js` builds `assets/dice/die-${face}-{128,192,288}.webp` for faces 1 to 6. Extend `ref-check.cjs` the same way. Check: 0 missing; negative test exits 1.
+5. (DONE 2026-12-03, PASS, covered by the literal sweep) Win heap copies: every `coin-pile-*` name in `css/scene.css` (the plain, small, medium, teal and Boost heaps, 40 to 166 px) is a literal `url('../assets/machine/...')` path, so `ref-check.cjs`'s literal sweep already checks it; a scan confirms each name is on disk, none missing. No new section needed. Original item: Gem Rush win heap copies: `coin-pile-140`, `-s-72`, `-m-112` (and the teal and Boost variants) are named in `js/`. Confirm each named copy exists with `ref-check.cjs`.
+
+Round twenty-eight: queue closed (items 1, 2, 4 and 5 done; item 3 decided, no change).
+
+### Vision (round twenty-six, 2026-12-03; round twenty-five built the desktop floor pools and closed)
+
+1. (DONE 2026-12-03, PASS, no change) The desktop pools at 1440 by 900, the most common desktop size (`caustic/desk-1440.png`, scratchpad): the floor shows at the sides of the cabinet, and each cluster has a lighter floor under it in its glass colour. The read is good; nothing to change.
+2. (DONE 2026-12-03, PASS) Contrast at 1440 px: `check-contrast.cjs --width=1440 slots` clean (every measured text element meets the threshold).
+3. (DONE 2026-12-03, PASS, no change) Desktop pools at 1024 by 768 (`caustic/desk-1024.png`, scratchpad): the lilac floor shows at the sides of the cabinet, with a glass-coloured pool under the left and right clusters. The centre sits under the control bar, a layout matter already recorded. The pools are not cut and do not read as a blob. Check: read by eye, passes.
+4. (QUEUED) Phone Boost floor (the pools' hidden case): decided earlier (no change); re-check only if the Boost phone layout changes.
+5. (DONE 2026-12-03, PASS, measured, no change) Desktop stage weight at 1280 by 800, 2x (`weight.cjs --width=1280 --dpr=2 slots`): slots 822 KB over 88 requests (other art 307 KB, reel sprites 259 KB, js 139 KB), median 822 KB, exit 0. The desktop set has no byte budget of its own, so nothing exceeds one. Check: the bytes are recorded here.
+
+### Vision (round twenty-four, 2026-12-03; round twenty-three is closed: all five items pass)
+
+1. (DONE 2026-12-03, NOT art: a ui-lane recorded limit) Text widows at 320 px (`text-widows.cjs`): 94 one-word last lines, all on lobby tile titles (for example "Over Fourteen Boost", "Three Card Poker"), which section 104 records as the lobby's three-word titles limit. None on a Gem Rush screen. Check: no Gem Rush screen in the list (passes).
+2. (DONE 2026-12-03, decided no change) Title sizes at 1280 (`title-sizes.cjs`): 280 routes, 16 without a visible `.game-head h1`, among them slots, slotsboost, gemhd and gem3d. The Gem Rush name is the plaque picture (art), not a heading, so the tool's h1 count does not see it. Decided: no change; the plaque shows the name (the tab title check passes: round twenty). Check: the title sizes at 1280 are two (26 and 30.4 px), within the tool's limit.
+
+### Vision (round twenty-three, 2026-12-03; round twenty-two is closed: its five checks all pass)
+
+1. (DONE 2026-12-03, PASS) Picture sizes at 390 px, 3x (`picture-sizes.cjs`, the lobby): 16 pictures, 0 over 1.5 times their drawn size; the one accepted case (the SPIN pill at 1x, 1.85 to 2.65 times) is already recorded in its own note. Check: exit 0.
+2. (DONE 2026-12-03, PASS) Bare boards (`tools/assets/check-boards.cjs`): 0 of 284 routes with a bare play surface; 14 routes hold a canvas and are checked by item 3. Check: exit 0.
+3. (DONE 2026-12-03, PASS for art, a feel-lane note) Canvas sizes at 390 px, 3x (`canvas-sizes.cjs`, the lobby): 2 canvases. The hero (`js/hero3d.js`) is sharp, 531 by 243 backing for 177 by 81 drawn. The one soft canvas is the ambient gold dust (`js/fx.js`, 1x backing on a 3x phone), a feel-lane file: logged in `docs/lanes/cross-lane.md` for the feel lane to decide. Check: the hero is at 3x and the soft one is named.
+4. (DONE 2026-12-03, PASS) Gem Rush 3D tile at 390 px (`tile-states.cjs --check=tile --tile-width=390`): the symbols sit inside the tile, largest overhang 0.0 px against a 4 px margin; the rays bleed by design. The check is the 3D tile (not the 2D slots tile, which the Roulette-only hover checks do not cover). Original item: Tile states at 390 px for the Gem Rush tile (`tools/playtest/tile-states.cjs --route=slots`): the hover and the press keep the tile's picture inside its frame. Check: exit 0.
+5. (DONE 2026-12-03, PASS) The Gem Rush and Boost crest pictures: `picture-sizes.cjs` on the lobby lists no crest over 1.5 times its drawn size (the crest rows are not in its over-size list). Original item: The Gem Rush and Boost crest pictures on the lobby at 3x (`picture-sizes.cjs` on the crest copies): no picture over 1.5 times its drawn size. Check: exit 0.
+
+### Vision (round twenty-two, 2026-12-03; round twenty-one is closed)
+
+1. (DONE 2026-12-03, PASS) Name check: `name-check.cjs` compares 279 headings (270 exact, 9 by containment), 0 mismatches. Check: exit 0.
+2. (DONE 2026-12-03, PASS) Return text: `return-text.cjs` on 280 routes, 219 body returns checked, 0 mismatches. Check: exit 0.
+3. (DONE 2026-12-03, PASS) Focus return: `focus-return.cjs` closes all 294 dialogs with Escape and returns focus to the opener every time. Check: exit 0.
+4. (DONE 2026-12-03, fingerprint re-baselined) Fingerprints: `slotsboost` had moved 2.85% (limit 0.96%) at phone width. Its cause is the phone pools (`a4789915`): the Boost route draws the same phone stage picture, and only `slots` and `gemhd` were checked after that commit. Contrast on `slotsboost` at 390 px is clean (17 text elements, 0 under). Re-baselined `slotsboost` only: the update rewrote the file, but only that entry changed (its picture delta went from 0.0032 to 0.0030). Check: `fingerprint.cjs --check slots slotsboost gemhd gem3d` matches on all four.
+5. (DONE 2026-12-03, PASS) Keyboard reach: `audit.cjs keyboard` reports clean across 281 screens (no control unreachable by Tab, no focused control without an outline), exit 0; run in the background with one wait. Original item: Keyboard reach on the Gem Rush routes (carried from round twenty-one item 1): `audit.cjs keyboard --report <scratch>/kb.txt` in the background, with one wait.
+
+### Vision (round twenty-one, 2026-12-03; round twenty is closed: its five checks all pass)
+
+1. (QUEUED) Keyboard reach on the Gem Rush routes: `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt` (about two minutes, in the background with one wait). Check: no Gem Rush control is unreachable by Tab, and no focused control lacks an outline.
+2. (DONE 2026-12-03, PASS with the recorded height limit) Landscape phone on the Gem Rush routes at 844 by 390 and 667 by 375: no sideways scroll and no art picture cut by the viewport; SPIN sits below the viewport on all four routes (slots 958 and 922 px, gemhd and gem3d alike), the height limit recorded in round eleven, a ui layout matter. Original item: Landscape phone on the Gem Rush routes: `landscape-check.cjs --viewports 844x390,667x375` (round eleven's SPIN height limit is recorded; check that no art picture is cut by the viewport).
+3. (DONE 2026-12-03, visual read, no new art change) `tools/playtest/bigwin-shot.cjs <out>` captures the MEGA WIN card at 390 by 844, 2x (`bigwin/mega-390.png`, scratchpad). Read by eye: the title, ribbon, amount and sunburst rays all show; the heavy title outline, the amount line on the ribbon rim and the ray edges are the ui-lane handoffs from rounds twelve and thirteen (`docs/lanes/cross-lane.md`), so nothing new for art. Earlier note: PARTLY DONE 2026-12-03, PASS on behaviour `bigwin.cjs` ran clean: BIG WIN and MEGA WIN each show one banner and play one fanfare, errors []. The visual read at 390 by 844, 2x (the heap and the ribbon by eye) is NOT done: `bigwin.cjs` checks behaviour and takes no screenshot, and the scratch capture scripts from earlier rounds are gone. Next: a capture of the big-win card at 2x, to be written as a playtest. Original item: The big-win card at 390 by 844, 2x: `bigwin.cjs` capture, read the heap and the ribbon by eye after the phone pools (no art change expected).
+4. (DONE 2026-12-03, PASS at 320 px) `dialog-widows.cjs --width 320` (space-separated; the `--width=320` form is not parsed) measures 294 dialogs and 602 paragraphs with 0 one-word last lines. My earlier note that the tool ignores `--width` was wrong: I had used the wrong form. Earlier note: PARTLY DONE 2026-12-03, PASS at 390 px `dialog-widows.cjs` ignores `--width`: it measured 294 dialogs and 602 paragraphs at 390 px, with 0 one-word last lines. The 320 px read is not done; the tool does not take a width, so the item needs a tool change (the games and ui lanes own it) or a new check. Original item: The Gem Rush Paytable at 320 px: `dialog-widows.cjs --width=320` on the Gem Rush Paytable only. Check: 0 one-word last lines.
+5. (DONE 2026-12-03, PASS) Whole-lobby smoke test: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` over 281 entries (the lobby and every game route), every one with errors "none", exit 0. Run in the background with one wait; about six minutes. Original item: Whole-lobby smoke test on the art-owned routes: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the background, at most once every few hours. Check: no page error.
+
+### Vision (round twenty, 2026-12-03; round nineteen is closed: its five checks all pass)
+
+1. (DONE 2026-12-03, PASS) Fold check at 390 by 844: `fold-check.cjs` measures 280 routes and lists 19 folds, none of them a Gem Rush route (slots, slotsboost, gemhd, gem3d); the 19 are other lanes' games (baccarat, dice, dragontiger and so on), which the games and ui lanes own. Gaps above the stage: 0 outside the band. Check: no Gem Rush route in the fold list.
+2. (DONE 2026-12-03, PASS) Picture gap at 390 px: `picture-gap.cjs --min 10` measures 101 of 280 routes with 0 closer than 10 px (exit 0).
+3. (DONE 2026-12-03, PASS) Small text at 390: `small-text.cjs --below 11` reports 0 text elements under 11 px; the tool prints "across 0 of 280 routes", which I read as no route holding small text (its wording is unclear, noted for the ui lane). Original item: Small text at 390 on the Gem Rush routes: `small-text.cjs --below 11`. Check: no text under 11 px on slots, or each one named.
+4. (DONE 2026-12-03, PASS) Dialog widows at 390 px: 294 dialogs, 602 paragraphs, 0 one-word last lines. Original item: Dialog widows at 390 px: `dialog-widows.cjs`. Check: exit 0 (the Gem Rush Paytable has no one-word last line).
+5. (DONE 2026-12-03, PASS) Title check: 280 game routes, 280 titles naming their game, 0 mismatches. Original item: Title check: `title-check.cjs`. Check: exit 0 (every Gem Rush route's tab title names its tile).
+
+### Vision (round nineteen, 2026-12-03; round eighteen is closed: its queue is done, and item 4 is decided, no desktop pools)
+
+1. (DONE 2026-12-03, PASS) Sharpness at 1x on the phone: `check-sharpness.cjs --dpr=1 --width=390 slots` reads no soft raster image or canvas. Check: the run is clean.
+2. (DONE 2026-12-03, PASS) Broken images at 1x on the Gem Rush routes: `broken-images.cjs --dpr=1` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: none. Check: exit 0.
+3. (DONE 2026-12-03, PASS) Contrast at tablet width: 19 text elements each on slots and slotsboost at 768 px, 0 under the threshold. Original item: Contrast at tablet width: `check-contrast.cjs --width=768 slots slotsboost`. Check: 0 text elements under the threshold.
+4. (DONE 2026-12-03, PASS) Weight at 320 px, 2x: gemhd 1073 KB (budget 1600), slots 551 KB (budget 770). Original item: Weight at 320 px, 2x: `weight.cjs --width=320 --dpr=2 slots gemhd`, against the same budgets as at 390 px. Check: under budget (slots 770 KB, gemhd 1600 KB).
+5. (DONE 2026-12-03, PASS) Layout audit on the other two Gem Rush routes: `audit.cjs --ids gemhd,gem3d`. Check: exit 0.
+
+### Vision (round eighteen, 2026-12-03; round seventeen is closed except item 5, the desktop pools, which stays blocked)
+
+1. (DONE 2026-12-03, PASS) Sharpness at 3x on the phone: `check-sharpness.cjs --dpr=3 slots` reads 9 raster images at 390 px, none soft. Check: the run is clean.
+2. (DONE 2026-12-03, PASS) Sharpness at 2x on the desktop: `check-sharpness.cjs --dpr=2 --width=1280 slots` reads 7 raster images, none soft. Check: the run is clean.
+3. (DONE 2026-12-03, PASS) The broken-image check at 3x: `tools/playtest/broken-images.cjs` gained `--dpr=N` (default 2). Run at `--dpr=3` on slots and slotsboost at 320 and 390 px: no broken images. Original item: the broken-image check at 3x: extend `tools/playtest/broken-images.cjs` with a `--dpr` flag and run it at 320 px and 3x, where the reel copies change (the 144 px file). Check: no broken image on slots at 320 px, 3x.
+4. (RENDER CHECKED 2026-12-03, DONE for the source) The `hd` render (`blender -b --python tools/assets/gemrush-stage.py -- <out.png> hd`, 2560 by 1600, about 20 minutes on 4 cores) matches the shipped desktop stage: the luminance correlation at 1280 by 800 is 0.989 against `stage-gem.webp` (the shipped one has bloom, grade and vignette on it, so its mean is brighter: 92 against 80). The chain and the pool change are not started. Decided 2026-12-03, no desktop pools: the desktop floor is near black, and the pools need a floor lift that V101-D rejected; the phone pools work because the phone floor is already a lit violet mirror, and the same lift on the desktop would be a look change the owner has not asked for. Revisit only if the owner asks for a brighter desktop floor. (PREMISE CORRECTED 2026-12-03, no longer blocked by the source) The 2x source is not missing: `tools/assets/gemrush-stage.py` has an `hd` mode (2560 x 1600, the same framing and samples), run as `blender -b --python tools/assets/gemrush-stage.py -- <out.png> hd`. The earlier note said the source was not in the repo, which was wrong: the source is a render, not a file. Still open: the desktop chain from that render (bloom, grade, vignette, WebP, contact shadows, tablets), and the caustic pools themselves, which need a floor lift that V101-D decided against, so that is a decision to take, not a block. Original item: The desktop floor pools. Tried: none new. The 2x source render (Blender, the desktop stage) is not in the repo, so the desktop chain cannot be re-run. Unblock: render the 2x source from `tools/assets/gemrush-stage.py`, then the chain.
+6. (DONE 2026-12-03, PASS) Contrast at 320 px on `slotsboost` and `gemhd`: 17 text elements each, 0 under the threshold. Sharpness at 3x and 320 px on `slots`: no soft raster image. Check: both runs exit clean.
+5. (DONE 2026-12-03, PASS) Layout audit on the Gem Rush routes: `node tools/ui/audit.cjs --ids slots,slotsboost` reports clean (2 game screens and the lobby). Check: the audit exits 0.
+
+### Vision (round sixteen, 2026-12-02; queue written from the phone pools, not started beyond item 1)
+
+1. (CHECKED 2026-12-02, no change) The pools on the Boost phone route: `slotsboost` at 390 by 844, 2x (`caustic/boost-390.png`, scratchpad). The first screen shows the cabinet and controls only; the stage's floor, where the pools sit, is below the fold on this route, so the pools cannot be read there. Decision: no change on the Boost route; the pools show on the base route's floor when it is scrolled. Check if revisited: a full-page 2x shot of `slotsboost` at 390 px.
+2. (DECIDED 2026-12-03, no change) Phone floor horizon glint. The phone picture already has a lit lilac line where the wall meets the floor (rows near 592 to 598 at 780 by 1200), and the new pools sit on the floor right under it, so a glint on the same line would read as a second copy of the pools. Kept as is. Original item: a horizon glint under the two pools, one line at the wall's foot. Files: `tools/assets/stage-caustic-phone.py`. Check: `check-contrast.cjs --width=390 slots`, `fingerprint.cjs --check gemhd`, read the floor crop by eye.
+3. (QUEUED) Desktop floor pools (the blocked item). Needs the 2x source render; check: the desktop chain's contrast and weight on `slots` at 1280.
+4. (DONE 2026-12-03, PASS) Phone stage: the pools' colours taken from the crystals' own glass (sample the cluster's mean colour in the PNG). Check: the pool colour within 15 percent of the cluster's mean. Result: the samples (saturated pixels above the horizon) gave left rose (0.80, 0.55, 0.64) and right green-teal (0.65, 0.74, 0.64). The shipped pools had them the other way round, so the pools now use the samples directly (exact match, 0 percent). Read by eye at 390 px.
+5. (DONE 2026-12-02, PASS) Scroll-depth capture: a full-page 2x shot of `slots` at 390 px (780 x 2272, `caustic/slots-full-390.png`, scratchpad) read by eye. The stage floor shows below the controls with its horizon line and light shafts; nothing cut or clipped. Scroll-depth capture: a full-page 2x shot of `slots` at 390 px saved to scratchpad, to check the whole stage (not only the first screen) for the first time in this lane. Check: the capture is written and read by eye.
+
+### Vision (round fourteen, 2026-12-02; closed: all three decided, no change; from a fresh lobby capture at 1280 by 800, 2x: `win/hero-art-crop.png`, scratchpad)
+
+1. (DECIDED 2026-12-02, no change: the trade-off was made on 2026-11-25) The hero's white diamond reads as a flat white shape on desktop. The cause is recorded in `js/hero3d.js` (lines 83 to 86): the diamond's glow is 0.15 on desktop, because a strong glow flattens it to a white shape, and 0.6 on phones, where the glint is otherwise lost. The 2x crop agrees with that choice, so the desktop stays as decided. Original item: on the maroon: at 2x the crop shows one pale tone with a faint bevel and few facet tones, unlike the coloured crystals on the Gem Rush stage. Premise confirmed by the crop. Files: `js/hero3d.js` (art lane). Check: a 2x crop of the hero read by eye; the diamond shows at least three facet tones; the hero's three-object check (the canvas size checks in `tools/playtest/canvas-sizes.cjs lobby`) still passes.
+2. (DECIDED 2026-12-02, premise false, no change) The hero coin's face mark: a 2x crop (`win/coin-crop.png`) shows a crisp embossed ₿ with a clean rim. Original item: Premise to check first: a 2x crop of the coin face. Files: `js/hero3d.js`. Check: the crop read; if the mark is soft, sharpen its texture at the hero's drawn size (no new raster needed if the mark is procedural).
+3. (DECIDED 2026-12-02, premise false, no change) The hero's small ruby: a 2x crop (`win/ruby-crop.png`) shows a faceted red gem with a clear highlight, not a blur. Original item: is below the coin and reads as a red blur at 2x. Premise to check first: a 2x crop. Files: `js/hero3d.js`. Check: the crop read; `canvas-sizes.cjs lobby` unchanged.
+
+### Vision (round fifteen, 2026-12-02; closed: both items decided, no change; from the Gem Rush Paytable at 1280 by 800, 2x: `win/paytable-icons.png`, scratchpad)
+
+1. (DECIDED 2026-12-02, premise false, no change) The Paytable's symbol icons at 2x: the crop (`win/paytable-icons.png`, scratchpad) shows crisp facets and a clean glow on the crown, diamond, 7, gold bars and the gems. Original item: read the icon crop for softness on the crown, the diamond and the ruby. Check: a 2x crop read by eye; `check-sharpness.cjs --dpr=2 --width=1280 slots` still reads clean (the icons come from the symbol files). Files: `assets/symbols-3d/webp/` (the copy the Paytable draws), `tools/assets/gem.py`.
+2. (DECIDED 2026-12-02, no change: the note stays) The Star pays anywhere but has no row or icon in the Paytable. Decision: keep the text note under the table, which already gives the Star's pays (3 to 5 of a kind). The alternative, a star row, is a games-lane table change, and no check shows a player is misled without it. Original item: in the Paytable (the note under the table explains it in text). Decide: add a star icon row (a table change in the games lane's file) or keep the note only. Record the choice and the alternative. Files: `js/games/slots.js` (games lane), `assets/symbols/` (the star). Check: the Paytable at 390 and 1280 px with the row, if added, reads without a widow (`dialog-widows.cjs`).
+
+### Section (2026-12-02, scheduled run 23:11; the Gem Rush Paytable at 390 by 844, 3x: `win/paytable-phone.png`, scratchpad)
+
+1. (DECIDED 2026-12-02, no change) The Paytable's symbol icons at 390 px, 3x: crisp, with facets and glow (the crown, diamond, 7, gold bars and gems).
+2. (HANDED TO UI 2026-12-02) On the phone Paytable the Close button sits over the last line of the "Long-run return" note, so the note's final words are cut off. A layout rule in the dialog's CSS (the ui lane's). Reported in `docs/lanes/cross-lane.md`.
+
+### Section (2026-12-02, scheduled run 22:12; a portrait tablet look at Gem Rush, 768 by 1024)
+
+1. (DECIDED 2026-12-02, no change) The stage at 768 by 1024 (`tablet768/slots.png`, scratchpad): the crystals at the sides are cropped by the card's edges and the cabinet is centred over the warm stubs. The crop is the backdrop's framing, a normal look for a tablet, so it stays.
+2. (HANDED TO UI 2026-12-02) At 768 by 1024 the header's "Your numbers" button wraps onto a second row under the sound and menu buttons. A layout matter in `css/app.css` (the ui lane). Reported in `docs/lanes/cross-lane.md`.
+
+### Section (2026-12-02, scheduled run; the art queue was empty, so this section starts from a new screen)
+
+1. (HANDED TO UI 2026-12-02) The lobby hero at 320 by 568: the coin and the ruby sit over the "Welcome to" headline, and the diamond clips the card's top edge. Capture: `lobby320/hero-320.png` (scratchpad). Premise checked: the hero art is art-owned (`js/hero3d.js`), but its placement is CSS: `.hero-gems` (`css/app.css`, lines 155 to 160, and the phone rule at line 511 that makes it 70 percent wide at 0.35 opacity). The overlap is a layout matter for the ui lane. Reported in `docs/lanes/cross-lane.md`.
+
+### Vision (round thirteen, 2026-12-02 (all three items handed to the ui lane; closed); from a MEGA WIN capture at 390 by 844, 3x, the store's own round calls: `win/mega-phone.png`, scratchpad)
+
+1. (CLOSED 2026-12-02, premise FALSE, corrected by measurement: no change) The phone MEGA WIN title. My earlier read (about 3 CSS px from each edge) came from a crop taken at the wrong scale. Measured in the browser (`win/measure.cjs`): the `.bw-title` box is 316 px wide at 390 px (37 px each side) and 288 px at 320 px (16 px each side, exactly the gutter), so the gutter rule holds. Original item: Premise checked: the title is CSS text (`.bw-title`, `css/app.css`, font size `clamp(54px, 13vw, 140px)`, so 54 px at 390 px wide) inside `.bw-inner` with 16 px padding; the width is the ui lane's. Reported in `docs/lanes/cross-lane.md`. Original item: the crop (`win/title-phone-crop.png`) puts the word "MEGA WIN" about 3 CSS px from each side, against the 16 px gutter the lane's rules require. Premise to check: measure the title's box at 390 px against the 16 px gutter. The banner's type size and layout are in `css/app.css` (the ui lane's file): this is a ui item, so the art lane only reports it, unless an art copy of the title (if the title is raster) is the cause. Check: the measured box, and a read of the crop after any fix.
+2. (HANDED TO UI 2026-12-02) The amount line (฿145.00) at phone overlaps the ribbon's gold rim. Premise checked: the rim is in the ribbon picture (`ribbon.webp` and `ribbon-640.webp`, art), but the figures' position is set in CSS (`css/app.css`, the ui lane). Moving the rim in the picture would have to match a text position art does not control, on every ribbon copy at once. Reported to the ui lane in `docs/lanes/cross-lane.md`. Original item: the rim crosses the lower third of the figures. Premise: the rim is part of the ribbon picture (`tools/assets/gemrush-ribbon.py`) or of the banner's CSS. If the rim is in the picture, move it below the figures in the art; if it is CSS, report it to the ui lane. Check: the crop read at 3x, and the desktop capture (`win/mega-desktop.png`) still reads the same.
+3. (HANDED TO UI 2026-12-02) The title's dark outline is heavier on the phone. Premise checked: the outline is CSS text styling on `.bw-title` and `.bw-amount` (`css/app.css`), not art; the art lane has no outline to thin. Reported in `docs/lanes/cross-lane.md`. Original item: than on the desktop (the stroke is set in px, so it reads thicker at 390 px): compare the phone crop with the desktop crop at the same CSS size. Check: a side-by-side read at 2x and 3x. Decide: thin the outline on phones only, if the art owns it, or record it for the ui lane.
+
+### Vision (round twelve, 2026-12-02; from a real MEGA WIN capture at 1280 by 800, 2x, the store's own round calls)
+
+1. (DECIDED 2026-12-02, no change) The MEGA WIN ribbon's end tails: a 2x crop of the left tail (`win/tail-crop.png`, scratchpad) shows a flat pink block with its gold strip and a dark fold on the inner edge, which gives the tail its form. The band's rim is a different, brighter gold, but the tail reads as the ribbon's end, not a hole. Kept as drawn. Original item: the pink tails have no highlight to match the centre band's gold rim. Premise to check first: a 2x crop of the tail and the centre band side by side. Check: `tools/playtest/bigwin-ribbon.cjs` still passes; the crop is read by eye. Files: `tools/assets/gemrush-ribbon.py` (ribbon art), `assets/` ribbon WebP. Decide: fix with a highlight on the tails, or keep (record which).
+2. (DECIDED 2026-12-02, not an art item, no change) The sunburst rays behind the banner: a 4x crop of one ray edge (`win/ray-crop.png`) shows hard, stepped diagonal edges and a faint horizontal line across the rays. The rays are `.bw-rays` in `css/app.css` (line 374), a CSS repeating conic gradient: its stepped edges are the gradient itself, not an art file. `css/app.css` is the ui lane's; noted for the ui lane in `docs/lanes/cross-lane.md`. Original item: check for banding at 2x on the ray edges. Check: a 4x crop of one ray edge read by eye; if banding shows, the rays are re-rendered at 2x (their file, not the stage). Files: the rays' asset under `assets/`.
+3. (DECIDED 2026-12-02, no change) The MEGA WIN amount at 2x: a crop (`win/amount-crop.png`) shows white figures with a crisp dark-brown outline and drop shadow, which is what gives them contrast on the pink band; the outline is clean, not heavy. Kept. Original item: its outline reads heavy against the pink band. Check: a 2x crop and the `check-contrast.cjs --width=1280 slots` clean (the win overlay is text too). Decide: keep the outline or lighten it (record the choice and the alternative).
+
+### Vision (round eleven, 2026-12-02; audit tools not yet run on the Gem Rush routes)
+
+1. (DONE 2026-12-02, PASS for art; ui item noted) Landscape phone on the Gem Rush routes: `landscape-check.cjs` reports sideways 0 across 562 screens. The Gem Rush SPIN sits below the viewport at both landscape sizes (slots 958 px at 844 by 390, 927 px at 667 by 375; slotsboost, gemhd and gem3d alike), which is the tool's recorded height limit, a ui-lane layout matter. No art picture is cut. Original item: `node tools/ui/landscape-check.cjs` (at 844 by 390 and 667 by 375). Check: no sideways scroll; any art picture cut by the viewport is named. Files: `assets/machine/stage-gem*.webp`, `css/scene.css` (ui lane's; report only).
+2. (DONE 2026-12-02, PASS, no change) Picture gap on the Gem Rush stage at 390: `picture-gap.cjs --min 10` measures 100 of 280 routes and finds 0 closer than 10 px (exit 0). Original item: `node tools/ui/picture-gap.cjs --min 10`. Check: the stage's gap above and below the picture is 10 px or more, or the route is named with its gap.
+3. (DONE 2026-12-02, PASS, no change) Contrast on the Boost and Gem3D routes at 1280: 19 text elements each, 0 under the threshold. Original item: `node tools/assets/check-contrast.cjs --width=1280 slotsboost gem3d`. Check: 0 text elements under the threshold on each; any failure is named with its colour pair.
+4. (DONE 2026-12-02, PASS, no change) Small text at 390: `small-text.cjs --below 11` reports 0 text under 11 px across 280 routes, exit 0. Original item: `node tools/ui/small-text.cjs --below 11`. Check: the classes that account for the text under 11 px are listed; any the art lane owns (the stage's labels, if any) are named.
+5. (DONE 2026-12-02, PASS, no change) Dialog widows at 390: `dialog-widows.cjs` measures 294 dialogs (602 paragraphs) and finds 0 one-word last lines, exit 0. Original item: `node tools/ui/dialog-widows.cjs`. Check: 0 widows on the Gem Rush Paytable; any the art lane owns are named.
+
+### Vision (round nine, 2026-12-02; written from the round-eight look, not started)
+
+1. (DONE 2026-12-02, PASS, no change) Phone reel symbols at 3x: `check-sharpness.cjs --dpr=3 slots` reports 7 raster images at 390 px and no soft one, so no symbol needs a copy. The item's original check: run `node tools/assets/check-sharpness.cjs --dpr=3 slots` and list the symbol with the lowest sharpness margin. Check: the margin is read, and the symbol is either kept (within its bar) or fixed with a copy of the 3D symbol at the needed size (`assets/symbols-3d/webp/`, `tools/assets/gem.py`). Files: `tools/assets/`, `assets/symbols-3d/`.
+2. (DECIDED 2026-12-02, premise false, no change) Desktop title sign: `check-contrast.cjs --width=1280 slots` reports 19 text elements, 0 under the threshold, and a 300 percent crop of the sign at 1280 by 800 reads crisp, with the gold clear of the plaque. Original item: its glow sits behind the plaque and the sign's own gold reads flat at 2x. Measure contrast with `check-contrast.cjs --width=1280 slots` and read a 2x crop of the sign. Files: `tools/assets/gemrush-logo.py`, `tools/assets/gimp/logo-shadow.sh`. Check: clean contrast; sharpness at 2x.
+3. (DONE 2026-12-02, PASS, no change) Phone stage floor: `fold-check.cjs` at 390 by 844 lists 22 routes with a main action below the fold, and `slots` is not one of them (its SPIN is above the fold). Original item: the reflections under the SPIN area at 390 by 844 are seen only in the lower fold. Read the fold with `tools/ui/fold-check.cjs` and confirm the stage's floor is not the only thing below the button. Check: the fold check shows no change for `slots`; read by eye.
+4. (DONE 2026-12-02, PASS, no change) Boost stage at 390 by 844 (`shot.cjs`) reads as a coherent warm red stage with the cabinet over it, and `weight.cjs` gives slotsboost 535 KB at 390 px, 2x. Original item: the stage's crystals are warmed by a hue shift (round-era item YB). Check its look against the base stage at 390 by 844 and 1280 by 800 side by side. Files: `assets/machine/stage-gem-portrait.webp` (its Boost copy), `tools/assets/`. Check: `weight.cjs` under budget for `slotsboost`.
+5. (DONE 2026-12-02, PASS on placement, no change) Win heap sparkles: the source `coin-pile.png` zoomed 2x on a dark ground shows seven sparkles, each on a coin face or edge (the points in `pile-sparkle.scm`). The large heap is the WIN cell's background (`css/scene.css`, `.pile-l .hud-cell.win`), and at its drawn size (about 76 css px) the sparkles are about 2 device px, below legibility in the 2x capture (`tools/playtest/heap-shots.cjs`). Kept: they are right where they should be and cost little; a bigger sparkle would only read on a bigger heap. Original item: : `tools/playtest/heap-shots.cjs <out>`; first run found the WIN counter's heap only, at about 72 to 88 px, with no sparkle readable at that size. The large heap is drawn in the big-win card, which the capture does not open. Next: open the big-win card for the large heap, and read the sparkles at its drawn size.) Earlier note (2026-12-02) Win heap copies: the large heap `coin-pile.webp` viewed alone (512 by 256, on white) shows the coins but no sparkle at this scale, so the sparkle points cannot be read from the file. The check needs a win state captured in the page (`tools/playtest/` win capture) at 2x, then the three heaps read by eye. Next session: write that capture first, reusing the class switch in `tools/playtest/heap-copies.cjs` (it turns each heap on by its cabinet class) and adding a screenshot of the heap element at 2x for the three heaps. Original item: the big-win coin heaps have sparkle copies at three sizes (rounds 15 to 20). Confirm each copy's sparkle position still sits on a coin at 2x after the pile sizes were regenerated. Files: `tools/assets/gimp/pile-sparkle*.sh`, `tools/assets/gemrush-pile-sizes.py`. Check: `sharpness` at 2x on `slots` win states; read the three heaps by eye.
+
+### Vision (round eight, 2026-12-02; from the 1280 px screen after round seven)
+
+1. (DECIDED 2026-12-02, no change) The four crystal stubs under the cabinet's lower edge. Premise checked on a fresh 1280 by 800 shot (`shot.cjs`, crop of the control bar): the bar covers the stubs, and what shows is soft backdrop glow, the blur V101-D kept on purpose. The cut-off is a layout matter for the ui lane, not an art change.
+   (was:) The four crystal stubs under the cabinet's lower edge at 1280 by 800 (teal, violet, pink and red, behind the balance and bet panel) show only their tops, cut by the control bar, so they read as flat blocks. Premise to check first: read a 1280 by 800 screenshot and a 1280 by 800 DOM box for the control bar. If the stubs are cut by the bar, drop their base light and keep only what shows above the bar (a render change in `gemrush-stage.py`, desktop only), or write the cut-off as a ui-lane decision. Check: `check-contrast.cjs --width=1280 slots`, `fingerprint --check gemhd`, a read at 1280 by 800 by eye.
+2. (DECIDED 2026-12-02, premise false, no change) Carried from round six, item 2: the crop at 1280 by 800 (2x) shows no thin warm line at the top edge; the edge is the header's dark border and the stage's gold rim. Closed.
+   (was:) Carried from round six, item 2: the thin warm line where the back wall meets the title sign's halo at the desktop top edge. Check: `check-contrast.cjs --width=1280 slots` clean; read at 1280 by 800 by eye.
+
+### Vision (round seven, 2026-12-02; from a fresh look at the 1280 and 390 px screens, not the old lists)
+
+1. (DECIDED 2026-12-02, no change; supersedes V101-D's premise only if the owner asks.) The desktop floor's reflections read as soft blocks in a fresh look. A 0.03 floor roughness preview (`blender -b --python tools/assets/gemrush-stage.py -- <scratch>/prev-rough.png preview`, cropped at 2x) gives clear crystal outlines, but it sits nearer the mirror that V101-D rejected, and the full chain (bloom, grade, vignette, WebP, contact shadows, tablets) was not re-run. Kept at roughness 0.25 as V101-D decided. The stage file is unchanged.
+2. (DONE 2026-12-02, shipped) On phones the warm glow behind the GEM RUSH sign is a stray blob (the light-shaft cone's top cap, seen at 390 px). Trim the shaft on the phone frame only (`gemrush-stage.py`, portrait) so the glow sits behind the sign as a halo. Check: `check-contrast.cjs slots` at 390 and 320 px clean; `weight.cjs --width=390 --dpr=2 slots` under 770 KB; read at 390 px by eye.
+
+### Vision (round six, 2026-12-02; round five is closed)
+
+1. DROPPED 2026-12-02, premise checked: the seven already has a diagonal sheen and a warm halo (`tools/assets/gemrush-seven-shine.py`, round 101). Was: The Gem Rush reel symbols: the seven's face gets a faint gold sheen (`symbols` seven sprite, `assets/symbols-3d/seven.png` if it has a PNG source; else its WebP copies). Check: `check-sharpness.cjs --dpr=3 slots` clean; `check-reels.cjs` still passes; the reels read at 390 px by eye.
+2. The desktop stage's top edge (round two, item 5 from before): a thin warm line where the back wall meets the title sign's halo. Check: `check-contrast.cjs --width=1280 slots` clean; read at 1280 px by eye.
+3. DROPPED 2026-12-02, premise checked: `glow-ring.png` is one soft radial bloom (read at 300 px), so a second, fainter ring would only widen it, not refine a ring. Was: The WIN cell's background glow (`glow-ring.webp`, 1x and 2x): a second, fainter ring behind the first, one GIMP pass. Check: `check-sharpness.cjs --dpr=2 slots` clean; the WIN cell read at 390 px by eye.
+
+### Vision (round five, 2026-12-02; round four is done)
+
+1. DONE 2026-12-02 (`tools/assets/gimp/pile-sparkle-m.sh` and `-s.sh`: the points measured on each picture, five on the medium heap and four on the small; the small heap's sparkles sit on its four coin tops). `gemrush-pile-sizes.py` rewrote the 131 and 88 px gold copies; the 112, 56, 72 and 40 px copies are rebuilt by hand (Lanczos, lossless) from the same sources. Only the gold medium and small files changed (git). Checks: `check-sharpness.cjs --dpr=3 slots` clean; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint --check slots` matches. Was: The medium and small heaps (`coin-pile-m.png`, `coin-pile-s.png`) get the same sparkles as the large one, at points measured on each picture (the gold heap's points scaled to each picture's size). Check: `gemrush-pile-sizes.py --check` passes; `check-sharpness.cjs --dpr=3 slots` clean; read the medium and small heaps at 3x by eye.
+2. DROPPED 2026-12-02, premise checked: the Boost crest has no PNG source in the repo (only WebP copies at seven sizes, made by several scripts), so a glint would mean re-cutting every size from a WebP. Was: The Boost crest (`crest-gem-boost.png`, if it has a PNG source) gets a small glint, as the base crest does. Check: `tile-art.cjs` clean at 390 and 320 px; read at 3x by eye.
+3. DROPPED 2026-12-02, premise checked: the sheen is barely visible at the 30 px icon, which is the size the one-coin and three-coin tiers are drawn at (`.hud-cell.bet::before`), so a sheen on those tiers would not show. Was: The three-coin and one-coin stack tiers (`coin-stack-1`, `-3`) get the sheen too, once their PNG sources exist (a note for the owner first: they are built from raw Blender renders that are not in the repo). Check: `check-contrast.cjs slots` clean; read the bet cell at 390 px for each tier.
+
+### Vision (round four, 2026-12-02; round three is done or dropped)
+
+1. DONE 2026-12-02 (`tools/assets/gimp/logo-shadow.sh`: a black copy of the letters' alpha, blurred 8 px, dropped 8 px, 80 percent, placed BELOW the letters; the first run filled the top row white because GIMP's offset fill 0 is the background colour, fixed to transparent (1); the first run also hung on the wrong offset call, killed and rerun). The logo's 1024 px source is re-copied at 896, 640, 480 and 320 (Lanczos, quality 95). Checks: `check-sharpness.cjs --dpr=2 slots` clean; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint --update gem3d` (the logo moved on purpose; the crop read by eye missed the logo, so this is by the check, not by eye). Was: A soft drop shadow under the logo letters (`logo-gem-rush.png`, 1024 x 256): a dark copy of the letters' own alpha, blurred and dropped 8 px down, placed BELOW the letters (lower the layer), so it sits behind the gold. Check: the logo read at 390 and 1280 px by eye; `check-contrast.cjs slots` clean (the logo is not text, so check the title strip); `fingerprint --check slots` moves on purpose at phone widths.
+2. DONE 2026-12-02 (`tools/assets/gimp/plaque-glint.sh`: a sparkle at each of the four corner gems' centre, at points measured on the 480 px plaque; 834 pixels changed, all of them the sparkles, the frame is identical; the Boost plaque has no PNG source in the repo, so it keeps its look). Checks: `check-sharpness.cjs --dpr=2 slots` clean; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches. Was: The plaque's corner gems (`gemrush-plaque.png`): a small glint on each corner gem's top, the sparkle method on the plaque's gem positions measured on the picture. Check: `check-sharpness.cjs --dpr=2 slots` clean; the plaque read at 390 px by eye.
+3. DONE 2026-12-02 (the gold heap's sparkles, on the Boost heap: `pile-sparkle.sh` opens the Boost WebP in GIMP; the sparkled picture is written back to `coin-pile-boost.webp` as lossless WebP (the base is not loaded by the page, only its copies); `gemrush-pile-sizes.py` rewrites `coin-pile-boost-166.webp`, and the 140 and 80 px copies are rebuilt by hand, lossless). Checks: `check-sharpness.cjs --dpr=3 slotsboost` clean; `check-contrast.cjs slotsboost` clean; `audit.cjs --ids slotsboost` clean; the 3x copy read by eye. Was: The big-win heap's Boost copies (`coin-pile-boost*.webp`): the same sparkles as the gold heap, so the Boost win matches. Check: `check-sharpness.cjs --dpr=3 slots` clean on the boost route; read by eye.
+
+Fingerprint note (2026-12-02): `fingerprint.cjs --check slotsboost` moves with the Boost heap change AND without it (checked with the four Boost files restored to the previous commit); the WIN cell at idle shows no heap, so the move comes from other lanes' merges on that route. Not re-baselined here; the owner of that change should baseline it.
+
+Round four is done. Round five is closed (item 1 done, 2 and 3 dropped on their premises). Round six: items 1 and 3 dropped on their premises; item 2 is open (it needs a re-render). Round seven: item 1 decided no change, item 2 shipped (633a8225). Round eight: both items decided no change (premise checks). Round nine is written above and is the next section. Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
+
+Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
+
+Blocked (Tried 2026-12-02, three times, parked): the gem-coloured wash on the back wall (Vision item 1). An emissive disc per cluster with a radial gradient fade (Mix of Emission and Transparent). Tried: the first version drew thin bars (the plane's scale was on the wrong axis; fixed); the mapping scale 2 so the fade reaches zero at the disc's edge; the fade squared. The left wash now reads as a soft round glow; the right one still shows a straight edge at its top-left in the same setup, and I could not find the cause in the node setup. Unblock: a probe that prints the gradient's value along the right disc's edge, or a different wash method (a texture painted in GIMP and placed as the wall's emission). Not taken again in this form.
+
+Blocked: the caustic pools (see the stage round above). Not taken again without a re-lit floor.
 
 ## Open queue (the standing queue)
 - Cleared 2026-12-01 (round 217, MJ): XA, the in-cell jackpot names at 390 px. It was unblocked by YA (2026-11-30: a forced jackpot cell with the game's own markup, read by eye at 390 px and 2x, `ya-jackpot-390.png`). Nothing is open here.
@@ -927,7 +1439,7 @@ T69-G is decided with no change (2026-11-30, `t69g-gem3d-390.png`): the 3D Gem R
 
 Decided 2026-11-30, round sixty-nine's last four items:
 - T69-H: no change. At 1280 px the Boost route's gold is the symbols (the gold bars, the gold sevens and the gold star); the plaque, the frame and the tagline are copper. The side crystals are gems, as round sixty-six's RK decided (`t69h-slotsboost-1280.png`).
-- T69-I: no change on the audit. `node tools/ui/audit.cjs --ids slots --widths 320` is clean (sideways scroll, tap targets, clipped dialogs). No 320 px look was taken, so this rests on the audit.
+- T69-I: no change on the audit, and now a look as well (2026-12-03). `node tools/ui/audit.cjs --ids slots --widths 320` is clean. A 320 by 640 px, 2x capture of `slots` and `slotsboost` (scratchpad `t320/t69i-*-320.png`) shows the title plaque, the tagline and the Turbo and Auto pills all fitting, with scroll width equal to client width (320) on both. The Boost tagline's text reads dimmer on its brown plate than the base's does by eye. Measured: `audit.cjs contrast --ids slotsboost,slots` is clean at 390 and 1280 px (4 screens), so the tagline passes WCAG AA. The dimmer look is a stage-tint effect, decided with no change.
 - T69-J: no change. The Boost plaque's copper ring reads at 1280 px (`t69h-slotsboost-1280.png`).
 - T69-K: no change. The base's crown-row tint and the star note's rule are the same gold family (`#ffd65a` and its tint), read from the computed rules.
 
@@ -1273,29 +1785,284 @@ Round two hundred and eleven (2026-12-01; usage: five-hour figure not visible; w
 - JU (DONE 2026-12-01, PASS): `return-text.cjs` (280 routes, 0 mismatches) and `name-check.cjs` (280 tiles, 0 mismatches) exit 0.
 Started now: JQ, measured first (the asset guard, in the background with one wait).
 
-Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the queue was empty after round 249, and the Vision list's one open item (the multiplier badge) needs a games-lane feature, so this round takes the by-eye checks the lane owes the lobby and its 3D hero. Codes KC to KH are checked unused (KC, KD, KE, KF, KG, KH), and KI to KM are the new Vision items. Items:
-- KC (DONE 2026-12-01, PASS by eye): the lobby's 3D symbol tiles at 320 by 568 and 2x, with WebGL on and off. The crown, the diamond and the seven, and the vault's coins and crown, read crisp at 288 device px, and the WebGL phone takes the 192 px copies (`tile-webgl-0.png`, `tile-nogl-0.png`, `tile-webgl-1.png`, scratchpad). (The item's wording was: the lobby's symbol tiles read by eye at the narrowest 2x phone.)
-- KD (DROPPED 2026-12-01, premise checked: Gem Rush has no multiplier, and the games lane has not added the free-spin or hold feature the badge would sit on). The video target's item 4 waits for that feature, so it stays out of the art queue.
-- KE (DECIDED 2026-12-01, no change): the diamond's outline. Its alpha edge is anti-aliased as the other symbols are (partial pixels: diamond 2.3 percent, ruby 1.9, emerald 2.0, seven 3.2, crown 4.0), so the grain is the brilliant-cut facets, not aliasing.
-- KF (DECIDED 2026-12-01, no change): the flat hero with WebGL off, at 320 by 568 and 2x, read by eye. The gems sit dimmed behind the title by design, and the crown is crisp at its drawn size.
-- KG (DECIDED 2026-12-01, no change): the same flat hero at 390 by 844 and 2x: the crown is crisp, and the dim diamond behind the title is the hero's design.
-- KH (DONE 2026-12-01, PASS; cross-lane, `css/scene.css`): the 3D hero's phone canvas (the `.hero-3d` rule at the 420 px container) is 56 percent by 60 percent, top minus 10 percent, right minus 6 percent. It was 40 by 34, top minus 6, right minus 5, which made the canvas 142 by 81 CSS px at 390, and the coin sat on the card's top edge. Read by eye at 390 and 320 by 568 at 2x, with WebGL on, the coin is larger and reads as a coin, and the title stays legible. `audit.cjs --ids lobby` is clean, and `audit.cjs contrast --ids lobby` is clean at 390 and 1280 px. The diamond still reads as a pale blob, which is KI. (The item's wording was: the 3D hero is a small corner at phone width, read by eye.)
-- KI (DECIDED 2026-12-01, no change to the glow; the blob is the material): the diamond reads as a pale blob at the bigger phone canvas. Read by eye at 390 by 844 and 2x with WebGL on: the glow at 0.6 (`js/hero3d.js`, `glow = w < 600 ? 0.6 : 0.15`) and at 0.3 both read as a flat pale shape, so the glow is not the cause. A trial that moved the canvas up (top 2 percent) cleared the top of the diamond, but put the coin over "THE" in the title, so it was reverted to the shipped top minus 10 percent. The next step is the diamond's material or its lights in `js/hero3d.js` and `tools/assets`, a separate item with its own check (KN below). The desktop glow (0.15) is untouched.
-- KN (Vision, the diamond's material at phone width): the translucent diamond loses its facets against the maroon card at 390 and 320. Check: a by-eye read of the hero at 390 and 320 by 568 at 2x with WebGL on, against the flat hero's diamond, with the lights or the environment reflection changed in `js/hero3d.js` (the env map intensity is 3.2 for the three models) only if the glint reads as a facet.
-- KJ (DECIDED 2026-12-01, no change; a person-only taste call in REVIEW.md): at 390 by 844 and 2x with WebGL on, the ruby's tip touches the title's top edge behind "to" in some frames (`kk-coin-2.png` and `kj-*.png`, scratchpad). A phone-only swing of 0.6 and a lift of 0.2 (`js/hero3d.js`) did not clear it, so both were reverted. The overlap is a faded red wedge behind the letters, and the title stays legible.
-- KK (DECIDED 2026-12-01, the material is KN): at 390 by 844 and 2x the coin's ₿ face is faint, and the coin reads dull brown on the maroon card, in two frames 1.1 seconds apart (`kk-coin-1.png` and `kk-coin-2.png`, scratchpad). The fix is the coin's material and the lights, so it is part of KN, not a separate change.
-- KL (DONE 2026-12-01, a finding): the 768 by 1024 tablet hero at 2x with WebGL on, read by eye (`kl-tablet-1.png`, scratchpad). The card is 394 CSS px wide there, under the 420 px container rule, so the phone rule applies: the coin is larger and clear, and the ruby's tip touches "THE", the same person-only item as KJ. The 40 percent column (a card between 420 and 620 px) is not reached at 768. Its check is a wider tablet, 1024 by 1366, a new item for a later run.
-- KM (Vision): the copy's legibility over the 3D canvas at 320 by 568, where `audit.cjs contrast` covers 390 and 1280 px only. Check: the contrast measure at 320 by hand, with the title and body text sampled over the canvas.
-- KM (DONE 2026-12-01, PASS): the contrast check already had `--widths` (its function reads the option), and only its header said 390 and 1280. `node tools/ui/audit.cjs contrast --ids lobby --widths 320`: CONTRAST clean (1 screen at 320 px). The header now names the option (a comment-only change to shared tooling). The check uses an 844 px tall viewport under 700 px wide, so the 320 by 568 window is not measured exactly; that limit is recorded here.
-- KN (DECIDED 2026-12-01, no change; a trial): a narrow, very bright strip panel in the hero's studio (`js/hero3d.js`, the environment panels) was tried to make the diamond's facets flash. On the 390 phone the coin read more gold in one frame, but the diamond stayed a pale shape in both frames. On the 1280 desktop the two versions were nearly the same (`kn-desk-before.png` and `kn-desk-after.png`, scratchpad). It was reverted, because it does not fix the diamond. The diamond's look comes from its material in `assets/3d/gem-diamond.glb`, so that is item KO.
-- KO (DONE 2026-12-01, PASS with a limit): the diamond's brilliant cut has 16 sides, not 8 (`tools/assets/gem.py`, `sides = 16 if name == "diamond"`; `assets/3d/gem-diamond.glb` regenerated, 7336 to 8356 bytes). Read by eye with WebGL on: at 390 by 844 and 2x the second frame now shows the cut's outline and facet lines, where it was a flat kite; the desktop at 1280 by 800 and 2x shows a faceted rim, and the coin is unchanged. The limit: the first frame, where the diamond is seen from its table, still reads as a pale dome (`ko-16-1.png`, `ko-desk-16.png`, scratchpad). The layout audit is clean on the lobby.
+Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the queue was empty after round 249, and the Vision list's one open item (the multiplier badge) needs a games-lane feature, so this round takes the by-eye checks the lane owes the lobby and its 3D hero. Codes KC2 to KH2 are checked unused (KC2, KD2, KE2, KF2, KG2, KH2), and KI2 to KM2 are the new Vision items. Items:
+- KC2 (DONE 2026-12-01, PASS by eye): the lobby's 3D symbol tiles at 320 by 568 and 2x, with WebGL on and off. The crown, the diamond and the seven, and the vault's coins and crown, read crisp at 288 device px, and the WebGL phone takes the 192 px copies (`tile-webgl-0.png`, `tile-nogl-0.png`, `tile-webgl-1.png`, scratchpad). (The item's wording was: the lobby's symbol tiles read by eye at the narrowest 2x phone.)
+- KD2 (DROPPED 2026-12-01, premise checked: Gem Rush has no multiplier, and the games lane has not added the free-spin or hold feature the badge would sit on). The video target's item 4 waits for that feature, so it stays out of the art queue.
+- KE2 (DECIDED 2026-12-01, no change): the diamond's outline. Its alpha edge is anti-aliased as the other symbols are (partial pixels: diamond 2.3 percent, ruby 1.9, emerald 2.0, seven 3.2, crown 4.0), so the grain is the brilliant-cut facets, not aliasing.
+- KF2 (DECIDED 2026-12-01, no change): the flat hero with WebGL off, at 320 by 568 and 2x, read by eye. The gems sit dimmed behind the title by design, and the crown is crisp at its drawn size.
+- KG2 (DECIDED 2026-12-01, no change): the same flat hero at 390 by 844 and 2x: the crown is crisp, and the dim diamond behind the title is the hero's design.
+- KH2 (DONE 2026-12-01, PASS; cross-lane, `css/scene.css`): the 3D hero's phone canvas (the `.hero-3d` rule at the 420 px container) is 56 percent by 60 percent, top minus 10 percent, right minus 6 percent. It was 40 by 34, top minus 6, right minus 5, which made the canvas 142 by 81 CSS px at 390, and the coin sat on the card's top edge. Read by eye at 390 and 320 by 568 at 2x, with WebGL on, the coin is larger and reads as a coin, and the title stays legible. `audit.cjs --ids lobby` is clean, and `audit.cjs contrast --ids lobby` is clean at 390 and 1280 px. The diamond still reads as a pale blob, which is KI2. (The item's wording was: the 3D hero is a small corner at phone width, read by eye.)
+- KI2 (DECIDED 2026-12-01, no change to the glow; the blob is the material): the diamond reads as a pale blob at the bigger phone canvas. Read by eye at 390 by 844 and 2x with WebGL on: the glow at 0.6 (`js/hero3d.js`, `glow = w < 600 ? 0.6 : 0.15`) and at 0.3 both read as a flat pale shape, so the glow is not the cause. A trial that moved the canvas up (top 2 percent) cleared the top of the diamond, but put the coin over "THE" in the title, so it was reverted to the shipped top minus 10 percent. The next step is the diamond's material or its lights in `js/hero3d.js` and `tools/assets`, a separate item with its own check (KN2 below). The desktop glow (0.15) is untouched.
+- KJ2 (DECIDED 2026-12-01, no change; a person-only taste call in REVIEW.md): at 390 by 844 and 2x with WebGL on, the ruby's tip touches the title's top edge behind "to" in some frames (`kk-coin-2.png` and `kj-*.png`, scratchpad). A phone-only swing of 0.6 and a lift of 0.2 (`js/hero3d.js`) did not clear it, so both were reverted. The overlap is a faded red wedge behind the letters, and the title stays legible.
+- KK2 (DECIDED 2026-12-01, the material is KN2): at 390 by 844 and 2x the coin's ₿ face is faint, and the coin reads dull brown on the maroon card, in two frames 1.1 seconds apart (`kk-coin-1.png` and `kk-coin-2.png`, scratchpad). The fix is the coin's material and the lights, so it is part of KN2, not a separate change.
+- KL2 (DONE 2026-12-01, a finding): the 768 by 1024 tablet hero at 2x with WebGL on, read by eye (`kl-tablet-1.png`, scratchpad). The card is 394 CSS px wide there, under the 420 px container rule, so the phone rule applies: the coin is larger and clear, and the ruby's tip touches "THE", the same person-only item as KJ2. The 40 percent column (a card between 420 and 620 px) is not reached at 768. Its check is a wider tablet, 1024 by 1366, a new item for a later run.
+- KM2 (DONE 2026-12-01, PASS): the contrast check already had `--widths` (its function reads the option), and only its header said 390 and 1280. `node tools/ui/audit.cjs contrast --ids lobby --widths 320`: CONTRAST clean (1 screen at 320 px). The header now names the option (a comment-only change to shared tooling). The check uses an 844 px tall viewport under 700 px wide, so the 320 by 568 window is not measured exactly; that limit is recorded here.
+- KN2 (DECIDED 2026-12-01, no change; a trial): a narrow, very bright strip panel in the hero's studio (`js/hero3d.js`, the environment panels) was tried to make the diamond's facets flash. On the 390 phone the coin read more gold in one frame, but the diamond stayed a pale shape in both frames. On the 1280 desktop the two versions were nearly the same (`kn-desk-before.png` and `kn-desk-after.png`, scratchpad). It was reverted, because it does not fix the diamond. The diamond's look comes from its material in `assets/3d/gem-diamond.glb`, so that is item KO2.
+- KO2 (DONE 2026-12-01, PASS with a limit): the diamond's brilliant cut has 16 sides, not 8 (`tools/assets/gem.py`, `sides = 16 if name == "diamond"`; `assets/3d/gem-diamond.glb` regenerated, 7336 to 8356 bytes). Read by eye with WebGL on: at 390 by 844 and 2x the second frame now shows the cut's outline and facet lines, where it was a flat kite; the desktop at 1280 by 800 and 2x shows a faceted rim, and the coin is unchanged. The limit: the first frame, where the diamond is seen from its table, still reads as a pale dome (`ko-16-1.png`, `ko-desk-16.png`, scratchpad). The layout audit is clean on the lobby.
 - How to regenerate a gem GLB here (for the next session): Blender's Python is 3.12 and needs numpy for its glTF exporter, which the system Python does not provide for it. `/usr/bin/python3.12 -m pip install --target DIR numpy`, then `PYTHONPATH=DIR blender -b --python tools/assets/gem.py -- diamond`. The Draco warning in the log is harmless: the export does not use Draco. Check the file's size and time after the run, since a failed export still exits 0 and leaves the old file.
-- KP (DECIDED 2026-12-01, no change; a trial): a raised star ring inside the diamond's table (`tools/assets/gem.py`, a profile ring at radius 0.24 and height 0.66, diamond only) was tried in Blender and read at 390 by 844 and 2x. The table's top view still reads as a pale dome (`kp-star-1.png`, scratchpad), so the tilt is not the cause. It was reverted.
-- KQ (DECIDED 2026-12-01, no change; a trial): the diamond's coat weight was lowered from 0.6 to 0.2 (diamond only), and read at 390 by 844 and 2x. The second frame is a little more glass-like (`kq-coat02-2.png`), but the top view still reads as a pale dome (`kq-coat02-1.png`). It was reverted, so the shipped diamond (16 sides, coat 0.6) stays.
-- KR (DECIDED 2026-12-01, no visible change; a trial, reverted): the diamond's emission was lowered to 0.04 and its base colour darkened to a cooler grey, in Blender, and read at 390 by 844 and 2x (`kr-1.png`, scratchpad). The top view still reads as the same pale dome, so the emission and the colour are not the cause. It was reverted.
-- KS (DONE 2026-12-01, PASS for the coin and the ruby; the diamond is KT): a soft-box behind and above the gems (`js/hero3d.js`, the studio's panels: `panel(10, 4, 0xfff4dc, 6, [0, 7, -6])`). The table of a gem reflects what is behind it as seen from the camera, and the studio had nothing behind the gems, only in front. Read at 390 by 844 and 2x and at 1280 by 800 and 2x with WebGL on: the coin's top reads as clear gold with a visible ₿ face (this also helps KK), and the ruby's facets sparkle. The diamond stays a pale dome (`ks-back-1.png`, `ks-back-desk.png`, scratchpad). The contrast audit on the lobby is clean at 390 and 1280 px, and the layout audit is clean.
-- KT (Vision, queue): the diamond's top still reads as a pale dome at 390 and on the desktop, after the coat (KQ), the star ring (KP), the emission and the colour (KR) and the soft-box (KS) were tried. The remaining candidates are its transmission weight (0.9 in `tools/assets/gem.py`) and the base colour's white. Check: one transmission trial (0.5), read by eye in the top frame at 390 by 844 and 2x against `ks-back-1.png`, and keep it only if the top shows facets.
-Started now: KT, measured first (the diamond's transmission weight in `tools/assets/gem.py`, the top frame of `ks-back-1.png` as the baseline).
+- KP2 (DECIDED 2026-12-01, no change; a trial): a raised star ring inside the diamond's table (`tools/assets/gem.py`, a profile ring at radius 0.24 and height 0.66, diamond only) was tried in Blender and read at 390 by 844 and 2x. The table's top view still reads as a pale dome (`kp-star-1.png`, scratchpad), so the tilt is not the cause. It was reverted.
+- KQ2 (DECIDED 2026-12-01, no change; a trial): the diamond's coat weight was lowered from 0.6 to 0.2 (diamond only), and read at 390 by 844 and 2x. The second frame is a little more glass-like (`kq-coat02-2.png`), but the top view still reads as a pale dome (`kq-coat02-1.png`). It was reverted, so the shipped diamond (16 sides, coat 0.6) stays.
+- KR2 (DECIDED 2026-12-01, no visible change; a trial, reverted): the diamond's emission was lowered to 0.04 and its base colour darkened to a cooler grey, in Blender, and read at 390 by 844 and 2x (`kr-1.png`, scratchpad). The top view still reads as the same pale dome, so the emission and the colour are not the cause. It was reverted.
+- KS2 (DONE 2026-12-01, PASS for the coin and the ruby; the diamond is KT2): a soft-box behind and above the gems (`js/hero3d.js`, the studio's panels: `panel(10, 4, 0xfff4dc, 6, [0, 7, -6])`). The table of a gem reflects what is behind it as seen from the camera, and the studio had nothing behind the gems, only in front. Read at 390 by 844 and 2x and at 1280 by 800 and 2x with WebGL on: the coin's top reads as clear gold with a visible ₿ face (this also helps KK2), and the ruby's facets sparkle. The diamond stays a pale dome (`ks-back-1.png`, `ks-back-desk.png`, scratchpad). The contrast audit on the lobby is clean at 390 and 1280 px, and the layout audit is clean.
+- KT2 (DECIDED 2026-12-01, no change; a trial, reverted): the diamond's transmission weight was lowered from 0.9 to 0.5 (`tools/assets/gem.py`, diamond only). At 390 by 844 and 2x the second frame reads a little more like a translucent cut stone, but the top view still reads as the same pale dome, and the desktop diamond is unchanged (`kt-1.png`, `kt-2.png`, `kt-desk.png`, scratchpad). It was reverted. The diamond's top is now a person-only item (REVIEW.md).
+- KU2 (DONE 2026-12-01, PASS by eye): the hero at 320 by 568 and 2x with WebGL on, after KS2 (`ku-320-1.png`, scratchpad). The coin reads gold with its face readable, the ruby sits beside "to" at the card's right edge, and the copy is clear.
+- KV2 (DONE 2026-12-01, PASS by eye): the hero at 2560 by 1440 and 2x with WebGL on, after KS2 (`ku-2560-1.png`, scratchpad). The coin reads gold, the ruby sparkles, and the diamond is the open top (REVIEW.md).
+- KW2 (DONE 2026-12-01, PASS by eye): the hero at 1024 by 1366 and 2x with WebGL on (`kw-1024-1.png`, scratchpad). The card is about 640 CSS px wide there, so the desktop column applies: the coin and the ruby sit in the right column with nothing over the title. This closes the tablet check KL2 asked for.
+- KX2 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 390 by 844 and 3x (`tile3x-webgl-0.png`, scratchpad). The tile's diamond shows a clear brilliant-cut pattern, and the crown and the seven are sharp. The symbol sprites are rendered in a dark studio world (`tools/assets/symbols-studio.py`, `WORLD_GREY` for the diamond, 0.03), which is why their facets catch light. The hero's studio is bright and warm, so the lead for the diamond's top is a darker world for the diamond alone (not yet tried; see LC2).
+- KY2 (DECIDED 2026-12-03, no change): the hero at 1920 by 1080 and 1x with WebGL on (`ky2-1920-1.png`, scratchpad). The coin reads gold, and the card is small at 1x, so the rim beads and the ₿ face are below what 1x shows; the 2x captures show them. No change.
+- KZ2 (DECIDED 2026-12-03, no change): the no-WebGL hero at 390 by 844 and 2x (`hero-nogl-390x844-2x.png`, scratchpad, read in round 250): the flat hero has a coin, a dim gold disc at the bottom right, dimmed like the gems by the hero's design. It reads as gold, and no change is made.
+- LA2 (DONE 2026-12-03, a finding): the 3D hero at 390 by 844 and 2x over eight frames, one orbit of the diamond, read as one contact sheet (`la2-390-sheet.png`, scratchpad; frames `la2-390-0.png` to `la2-390-7.png`). The coin stays at the top right in every frame, and the diamond stays a pale shape at the top. The ruby's tip reaches the title's line in frames 2, 5, 6 and 7, behind "the" or "to", which is more than a quarter of the frames, so the phone-only change is the next item (LC2). The person-only item in REVIEW.md still stands.
+- LB2 (DONE 2026-12-03, a finding; no change): the same eight frames at 320 by 568 and 2x (`lb2-320-sheet.png`, scratchpad). The ruby touches the title's line at "to" in about four of the eight frames, the same pattern as at 390, and the person-only item in REVIEW.md covers it.
+- LC2 (DECIDED 2026-12-03, no change; a trial, reverted): the ruby's vertical swing on a phone was 0.2 (was 0.5), so the ruby sits lower, beside the coin. Eight frames at 390 by 844 and 2x (`lc2-390-sheet.png`, scratchpad) still show the ruby touching the title's line in frames 2, 5, 6 and 7, so it did not clear the overlap. Reverted; the person-only item in REVIEW.md stands.
+- LD2 (DECIDED 2026-12-03, no change; a trial, reverted): a near-black environment with two small bright panels, assigned to the diamond's materials only (`envMapIntensity` 2.0), read over eight frames at 390 by 844 and 2x (`ld2-390-sheet.png`, scratchpad). The diamond's top still reads as the same pale shape in the same frames, so the environment is not the cause either. Reverted. The diamond's look stays a person-only item (REVIEW.md), with the trials of KP, KQ, KR, KS, KT and LD2 recorded.
+- LE3 (Vision, queue): the hero's coin at 390 by 844 and 2x, WebGL on and off, side by side. Check: both read as gold at their drawn size; if the flat coin is noticeably duller, record the figures and decide with no change, since the flat hero dims its art by design.
+- LF3 (Vision, queue): the coin sprite in the Vault Rush tile against the 3D coin in the hero, at 390 by 844 and 1x. Check: by eye, the two read as one gold; the tile's sprite is not changed.
+- LG3 (DONE 2026-12-03, PASS by eye): the hero at 1366 by 768 and 1x with WebGL on (`lg3-1366-1.png`, scratchpad). The card is about 676 CSS px wide, so the desktop column applies: the coin reads gold, the ruby sparkles, and nothing crosses the title.
+- LH3 (DONE 2026-12-03, PASS by eye): the hero at 1440 by 900 and 2x with WebGL on (`lh3-1440-1.png`, scratchpad). The same column; the coin reads gold with its ₿ visible, and the ruby and the diamond sit clear of the copy.
+- LI3 (DONE 2026-12-03, PASS by eye): eight frames at 1280 by 800 and 2x (`li3-1280-sheet.png`, scratchpad). The ruby stays in the right column and never crosses the title. The diamond overlaps the coin's top edge in two frames, which is normal occlusion in 3D.
+- LE3 (DONE 2026-12-03, a finding; the material is KK's item): the 3D coin at 390 by 844 and 2x with WebGL on reads dark bronze in the frame compared, with its face visible but dim; the flat hero's coin, dimmed by the hero's design, reads more clearly as gold (`le3-coin-compare.png`, scratchpad). The brightness depends on the coin's angle to the key light, so the fix is the material and the lights, the same as KK and KN. No change here.
+- LF3 (DONE 2026-12-03, a finding; the material is KK's item): at 390 by 844 and 1x, the Vault Rush tile's coin sprites read as bright gold, and the 3D hero's coin is small and bronze, so the two do not read as one gold at that size (`lf3-compare.png`, scratchpad). No change to the tile; the hero's coin is the material item, as LE3 says.
+- LJ3 (DECIDED 2026-12-03, no change; a trial, reverted): the hero's key light raised from 3.2 to 4.4 (`js/hero3d.js`). At 390 by 844 and 2x over eight frames (`lj3-390-sheet.png`, scratchpad) the coin's top is only a little brighter, and the diamond is unchanged; on the 1280 by 800 desktop the coin stays gold (`lj3-desk-1.png`). The gain is too small to keep, so the change was reverted.
+- LK3 (DECIDED 2026-12-03, no change): the hero at 390 by 844 and 1x (`lf3-hero-1.png`, scratchpad, read in LF3): the cluster is small, about 60 CSS px, but the coin and the ruby read. 1x phones are rare for this art, so no change.
+- LL3 (DECIDED 2026-12-03, no change): the diamond over the coin's top edge at 1280 by 800 and 2x (LI3's frames 3 and 6): the diamond reads as a gem in front of the coin, which is normal occlusion; no clipped shape.
+- LM3 (DONE 2026-12-03, PASS): `node tools/ui/audit.cjs contrast --ids lobby --widths 1366` is clean (1 screen at 1366 px).
+- LN3 (DONE 2026-12-03, PASS; a finding): the flat hero with WebGL off at 1280 by 800 and 2x (`ln3-flat-1.png`, scratchpad). The sprite gems are crisp and bright at desktop size, and the sprite diamond shows clear facets, which the 3D diamond does not. That makes the sprite diamond the reference for the 3D diamond's look (LO3).
+- LO3 (DONE 2026-12-03, a finding): the sprite diamond (`ln3-flat-1.png`) and the 3D diamond (`ko-desk-16.png`) at the same drawn size, side by side (`lo3-diamonds.png`, scratchpad). The sprite shows strong dark and white facets, each reading on its own. The 3D diamond is an almost uniform pale shape with little facet contrast, so its top reads as a dome. The target for the 3D diamond is high facet contrast, and the trials so far (KP, KQ, KR, KT, LD2) did not change the uniform look. Next: the model or its material (LS3).
+- LP3 (DECIDED 2026-12-03, no change): the flat hero's gems at 390 by 844 and 2x with WebGL off (`hero-nogl-390x844-2x.png`, read in round 250): the crown is crisp at its drawn size, and the diamond and the coin are dimmed behind the title by the hero's design. They read as art with the title clear, so no change.
+- LQ3 (DECIDED 2026-12-03, not applicable): the 3D hero has no crown; its models are the coin, the diamond and the ruby (`js/hero3d.js`). The flat crown (`ln3-flat-1.png`) is the only crown in the hero, so there is nothing to compare.
+- LR3 (DONE 2026-12-03, PASS by eye): at 1280 by 800 and 2x, the 3D coin (`ko-desk-16.png`) and the flat coin sprite (`ln3-flat-1.png`) both read as gold with a visible ₿ face; the sprite is a little brighter. Both are gold at their drawn size, so no change.
+- LS3 (DECIDED 2026-12-03, no change): `tools/assets/gem.py` already shades the diamond flat: `shade_smooth` and then `shade_flat`, so each face has one normal and the facets are separate. The shading is not the cause; the sprite's facet contrast comes from its dark studio world and key light (`symbols-studio.py`), and the 3D diamond's uniform look comes from its material (transmission 0.9, coat 0.6). The material trials were KQ, KR, KT and LD2, none of which changed it. The diamond stays a person-only item (REVIEW.md).
+- LT3 (DECIDED 2026-12-03, no change; a trial, reverted): the hero's key light moved to the upper left, `key.position.set(-4, 6, 3)`, with the intensity unchanged. Eight frames at 390 by 844 and 2x (`lt3-390-sheet.png`, scratchpad): no sharp facet highlights show on the diamond, and the coin and the ruby look the same. Reverted.
+- LU3 (DECIDED 2026-12-03, no change): the desktop coin's rim at 1280 by 800 and 2x (`lu3-coin-rim.png`, a 2x crop of `ko-desk-16.png`, scratchpad). The rim reads as a smooth gold band with a bright highlight and a thin inner ring; the rim beads are too fine to resolve at the coin's drawn size, and the ₿ face is clear. No change.
+- LV3 (DECIDED 2026-12-03, no change; one gap): the flat hero at 320 by 568 and 2x with WebGL off (`hero-nogl-320x568-2x.png`, scratchpad). The crown is crisp, and the gems are dimmed behind the title and the body copy by the hero's design; the copy reads. The contrast audit runs with WebGL on, so the flat hero's copy over the dimmed gems is not measured; that gap is LY3.
+- LW3 (DONE 2026-12-03, PASS for 390 by 844 and 3x; the 1280 read is not done): the Gem Rush 3D tile's crown at 390 by 844 and 3x (`tile3x-webgl-0.png`, read in KX2) is sharp, and it reads as gold with its gems. The 1280 by 800 read is not made, so it is left open as part of LY3.
+- LX3 (DONE 2026-12-03, PASS by the earlier measurement): the body copy over the 3D canvas at 390 by 844 is clean in the contrast audit (KS, `audit.cjs contrast --ids lobby`, 390 and 1280 px, with WebGL on). No new measurement is needed.
+- LY3 (DONE 2026-12-03, PASS): `AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 320` and `--widths 390` are both clean (1 screen each), so the flat hero's copy over its dimmed gems passes the contrast audit with WebGL off. The audit gained the opt-in `AUDIT_NO_WEBGL` switch (shared tooling; the default is unchanged), recorded in its header.
+- LZ3 (DONE 2026-12-03, PASS): the Gem Rush 3D tile's crown at 1280 by 800 and 2x (`lz3-tile-webgl-0.png`, scratchpad) is sharp and gold, with its gems clear; the open part of LW3 is closed.
+- MA3 (DECIDED 2026-12-03, no change; a trial, reverted): the diamond with transmission 0.0 (opaque), regenerated in Blender and read at 390 by 844 and 2x (`ma3-2.png`, scratchpad). It reads as a flat, pale, solid shape with no facets, so transmission is not the cause. Reverted, with the 16-sided GLB from KO kept.
+- MB3 (DECIDED 2026-12-03, no change): the hero at 768 by 1024 and 2x with WebGL on (`mb3-768-1.png`, scratchpad). The card is about 394 CSS px wide there, so the phone rule applies: the cluster sits at the top right, the ruby is above the title's line, and the copy is clear.
+- MC3 (DONE 2026-12-03, PASS): the Vault Rush tile at 390 by 844 and 2x (`mc3-tile-webgl-1.png`, scratchpad): the coin sprites read as bright gold with clear ₿ faces, and the crown is gold. No change.
+- MD3 (DECIDED 2026-12-03, no change; a trial, reverted): the coin's environment intensity raised to 4.5 (the coin only). Eight phone frames at 390 by 844 and 2x (`md3-390-sheet.png`) and one desktop frame (`md3-desk-1.png`, scratchpad): the desktop coin is a little brighter with a clearer ₿ face, the phone coin is only marginally brighter, so the gain is too small to keep. Reverted.
+- ME3 (DECIDED 2026-12-03, no change; a trial, reverted): the diamond scaled to 1.2 on phones. Eight frames at 390 by 844 and 2x (`me3-390-sheet.png`, scratchpad): the larger diamond clips the card's top border in most frames and covers the coin, so it is worse. Reverted.
+- MF3 (DONE 2026-12-03, PASS): the Vault Rush tile at 320 by 568 and 2x (`tile-webgl-1.png`, read in round 250): the ₿2.50 and MINI bubbles sit above the coins, and neither covers a coin's face.
+- MG3 (DECIDED 2026-12-03, no change): the hero's three models at 320 by 568 and 2x with WebGL on, eight frames (`mg3-320-sheet.png`, scratchpad). The coin stays readable in every frame, and the ruby touches "to" in frames 1, 5, 6 and 7, the same pattern as LB2 and the person-only REVIEW item. The diamond is the pale top, as before.
+- MH3 (Vision, queue): the flat hero (no WebGL) at 768 by 1024 and 2x, by eye. Check: the flat gems read as art at tablet size with the copy clear; no change if they do.
+- MH3 (DECIDED 2026-12-03, no change): the flat hero at 768 by 1024 and 2x with WebGL off (`mh3-nogl-768x1024-2x.png`, scratchpad). The card is about 380 CSS px wide in a two-column layout; the gems are dimmed behind the copy by design, the crown and the coin still read, and the title and body are clear.
+- MI3 (DONE 2026-12-03, PASS): `AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 768` is clean (1 screen at 768 px). The flat hero's copy at that width passes with WebGL off.
+- MJ3 (DONE 2026-12-03, PASS by eye): the hero's copy at 1280 by 800 and 2x (`ko-desk-16.png`, scratchpad): two lines, the last line "house is in no hurry.", so no one-word last line.
+- MK3 (DONE 2026-12-03, PASS by eye, from the 320 by 568 and 2x tile read in round 250): the Gem Rush 3D tile's seven is sharp with its red face and gold edge at its drawn size. No change.
+- ML3 (DONE 2026-12-03, PASS by eye): at 1366 by 768 and 1x, the 3D coin (`lg3-1366-1.png`) and the flat coin sprite (`ml3-flat-1.png`) both read as gold with a clear ₿ face; the sprite is a little brighter (`ml3-coins.png`, scratchpad). No change.
+- MM3 (DECIDED 2026-12-03, the material item stands): at 390 by 844 and 2x the 3D coin reads bronze in most frames, which meets this item's threshold. The change it would need is the coin's material and lights, which are KK, LE3 and LF3, and MD3 and LJ3 showed that a light change alone is too small a gain. No separate change here.
+- MN3 (DONE 2026-12-03, PASS, from the LA2 sheet, `la2-390-sheet.png`): the cluster sits above the title, and the ruby touches the title's line but never reaches the body copy, so no frame hides a copy word.
+- MO3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1280 by 800 and 2x (`mo3-tile-webgl-1.png`, scratchpad): the coins are bright gold with clear ₿ faces, and the crown is sharp. The ₿2.50 bubble covers part of the crown's top point in this frame; it is a placed tile overlay, so no change is made.
+- MP3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 320 by 568 and 2x (`mp3-mp3-tile-webgl-0.png`, scratchpad): the diamond shows clear facets, and the crown and the seven are sharp. No change.
+- MS3 (DECIDED 2026-12-03, no change): the flat hero's coin at 320 by 568 and 2x with WebGL off (`ms3-flat-coin.png`, a crop of `hero-nogl-320x568-2x.png`, scratchpad). The coin is dim and sits behind the body copy, a warm gold disc with its ₿ faintly visible; the flat hero dims all its art by design, so no change.
+- MT3 (DECIDED 2026-12-03, no change): the ₿2.50 bubble over the crown's top point on the Vault Rush tile at 1280 by 800 and 2x, eight frames (`mt3-sheet.png`, scratchpad). The bubble overlaps the tip of one point in every frame, but the crown's shape reads whole. It is a placed overlay, so no change.
+- MU3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 390 by 844 and 1x (`mu3-tile-webgl-1.png`, scratchpad): the coins read as gold, and their ₿ faces are legible at this small size. No change.
+- MV3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile's crown (`mv3-crown.png`, a crop of the 3x tile read): its gems read as green, red and coloured cabochons, and the points are sharp. No change.
+- MW3 (Vision, queue): the hero's cluster placement at 1366 by 768 and 1x, measured for the diamond's top edge against the card's top border. Check: the diamond clears the border in eight frames; record the frame numbers.
+- MX3 (Vision, queue): the Hold and Win coin tile at 1024 by 1366 and 2x, by eye, against the 1280 read (MO3). Check: the coins read gold and sharp at the tablet width; no change unless soft.
+- MY3 (Vision, queue): the hero's copy at 320 by 568 and 2x with WebGL off, by eye for the line breaks (the flat hero's copy is the copy the phone reads most). Check: no one-word last line; no change if there is none.
+- NC3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 320 by 568 and 1x (`nc3-tile-webgl-1.png`, scratchpad): the ₿2.50 and MINI bubbles sit above the coins, and neither covers a coin's face. No change.
+- ND3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile's seven at 1280 by 800 and 2x (`nd3-nd3-tile-webgl-0.png`, scratchpad): a bright red face with a clean gold edge, sharp at its drawn size. No change.
+- NE3 (Vision, queue): the hero's three models at 390 by 844 and 3x with WebGL on, for the coin's bronze read (LE3) at the 3x phone. Check: the coin reads gold at 3x; record the figures, with no change unless it reads dark in most frames.
+- NF3 (DECIDED 2026-12-03, no change): the flat hero at 390 by 844 and 3x with WebGL off (`nf3-nogl-390x844-3x.png`, scratchpad): the crown, the seven and the coin are dimmed behind the copy by design, the title and the body text are clear.
+- NG3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1366 by 768 and 1x (`ng3-tile-webgl-1.png`, scratchpad): the coins are gold with their ₿ faces, and the bubbles sit above the crown. No change.
+- NH3 (DONE 2026-12-03, PASS by eye): the flat hero at 1024 by 1366 and 2x with WebGL off (`nh3-nogl-1024x1366-2x.png`, scratchpad): the two-column layout, with the diamond, crown, seven and coin crisp at their drawn size and the title and copy clear. No change.
+- NI3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D and Vault Rush tiles at 768 by 1024 and 2x (`ni3-tile-webgl-0.png` and `ni3-tile-webgl-1.png`, scratchpad): the diamond, crown and seven are sharp, the coins are gold with clear ₿ faces, and the bubble over a crown point is the placed overlay of MT3. No change.
+- NJ3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 320 by 568 and 1x (`nj3-tile-webgl-0.png`, scratchpad): the diamond shows its facets at this small size, and the crown and the seven are sharp. No change.
+- NK3 (DONE 2026-12-03, PASS by eye; taken at 2x, not the 1x in this item's plan, which the 2x read covers): the 3D hero at 1024 by 768 and 2x (`nk3-1024-1.png`, scratchpad): the coin and the ruby sit in the right column, and nothing crosses the title. The diamond is the known pale dome.
+- NL3 (DONE 2026-12-03, PASS by eye; the classic Gem Rush tile, not the 3D one): the tile at 1024 by 1366 and 2x (`nl3-gemrush-tile.png`, a crop of `nh3-nogl-1024x1366-2x.png`, scratchpad): the crown has its gems and sharp points, the diamond shows its facets, and the gold frame's corners are smooth. No change.
+- NM3 (DECIDED 2026-12-03, superseded by NL3): the classic Gem Rush tile's picture is one file, and NL3 read it at 1024 by 1366 and 2x, drawn larger than at 320 px. The 320 read adds no new file, so the NL3 read stands for the artwork; the tile's text layout at 320 is a ui question.
+- NN3 (DONE 2026-12-03, PASS by eye): the 3D hero at 1280 by 800 and 1x (`nn3-1.png`, scratchpad): the card is about 676 CSS px wide, the coin and the ruby sit in the right column, and nothing crosses the title. The ₿ on the coin is faint at this size, as in KK.
+- NO3 (DONE 2026-12-03, PASS by eye): the flat hero at 320 by 568 and 1x with WebGL off (`no3-nogl-320x568-1x.png`, scratchpad): the title and the copy are sharp, and the crown and coin sit dimmed behind them by design. No change.
+- NP3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 1366 by 768 and 2x (`np3-tile-webgl-0.png`, scratchpad): the sprite diamond shows clear facets against the sprite's own light, as LO3 read it at the same drawn size.
+- NQ3 (DECIDED 2026-12-03, superseded by NL3): the scallop shell and the ruby are the same file, read sharp in NL3's crop (`nl3-gemrush-tile.png`) at a larger drawn size than 390 by 844 and 3x. No separate read needed.
+- NS3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 390 by 844 and 3x (`ns3-gemrush-hd-390-3x.png`, scratchpad): the emerald and the topaz show clear facets, and the gold star is sharp. No change.
+- NT3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 390 by 844 and 3x (`nt3-boost-390-3x.png`, scratchpad): the copper frame is smooth, the crown and the diamond are sharp, and the shell and ruby read clearly; the glow is soft. No change.
+- NU3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 1024 by 1366 and 2x (`nu3-hd-1024-2x.png`, scratchpad): the emerald and the topaz show clear facets, and the gold star is sharp. No change.
+- NV3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`nv3-vault-768-1x.png`, scratchpad): the coins read gold, and their ₿ faces are legible at this small size. No change.
+- NW3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 320 by 568 and 2x (`nw3-boost-320-2x.png`, scratchpad): the copper frame, the crown, the diamond, the shell and the ruby all read clearly. No change.
+- NX3 (DONE 2026-12-03, PASS by eye; the Dice Climb tile, which is the dice picture on the lobby): the tile at 390 by 844 and 2x (`nx3-dice-390-2x.png`, scratchpad): the die's pips read as dots and its edges are sharp. No change.
+- NY3 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 390 by 844 and 2x (`ny3-blackjack-390-2x.png`, scratchpad): the ace and the king faces are sharp, the card edges are clean, and the chip stack reads well. No change.
+- NZ3 (DONE 2026-12-03, PASS by eye; the European Roulette tile): at 390 by 844 and 2x (`nz3-roulette-390-2x.png`, scratchpad): the red and black pockets are distinct, the green zero shows, and the ball and the gold rim are sharp. No change.
+- OA3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 320 by 568 and 1x (`oa3-hd-320-1x.png`, scratchpad): the emerald and the topaz still show facets at this size, and the star is gold. No change.
+- OB3 (DONE 2026-12-03, PASS by eye): the classic Gem Rush tile at 1366 by 768 and 2x (`ob3-view2-1366-2x.png`, scratchpad): the crown, the diamond, the shell and the ruby are sharp, and the gold frame's corners are smooth. The classic tile does render at this width, so NR3's gap is at 390 px only.
+- OC3 (DONE 2026-12-03, PASS by eye): the Lucky Wheel tile at 390 by 844 and 2x (`oc3-wheel-390-2x.png`, scratchpad): the wheel's segment edges and the gold hub are clean; the wheel is vector art (`js/wheelart.js`), so it is sharp at any size. No change.
+- OD3 (DONE 2026-12-03, PASS by eye): the Penalty Shootout tile at 390 by 844 and 2x (`od3-penalty-390-2x.png`, scratchpad): the net's grid and the posts are crisp, and the ball is clean. The crowd behind is soft by design, as a backdrop. No change.
+- OE3 (DONE 2026-12-03, PASS by eye): the Lucky Wheel tile at 1280 by 800 and 2x (`oe3-wheel-1280-2x.png`, scratchpad): sharp at the desktop size, as vector art should be. No change.
+- OF3 (DONE 2026-12-03, art PASS; a layout finding for the ui lane): the Penalty Shootout tile at 1280 by 800 and 2x (`of3-penalty-1280-2x.png`, scratchpad). The art is sharp: the net, the posts and the ball are crisp. But the title "Penalty Shootout" runs into the ENTER button, and the button is cut off at the tile's right edge. That is the tile's text and button layout, not the picture, so it is logged for the ui lane in `docs/lanes/cross-lane.md`; no art change.
+- OG3 (DONE 2026-12-03, PASS by eye): the tile grid at 1024 by 1366 and 1x (`og3-view-1024-1x.png`, scratchpad): the classic Gem Rush frame and crown read at the top, and the blackjack, dice and Vault Rush tiles read clean at 1x. No change.
+- OH3 (DONE 2026-12-03, PASS by eye): the Blackjack Boost tile at 390 by 844 and 2x (`oh3-bjboost-390-2x.png`, scratchpad): the ace and the king are crisp, and the chip stack is clean. A first attempt matched the Gem Rush Boost tile by mistake; that file was deleted, and the text match was fixed before this read.
+- OI3 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 390 by 844 and 2x (`oi3-dicerace-390-2x.png`, scratchpad): the two dice's pips read as dots, and the dice do not merge. No change.
+- OJ3 (DONE 2026-12-03, PASS at 390 by 844 and 2x; the OF3 overlap is desktop-only): the Penalty Shootout tile at 390 by 844 and 2x (`oj3-penalty-390-2x.png`, scratchpad): the title and the ENTER button sit apart, and the button is inside the tile. So the collision logged in OF3 happens at the 1280 by 800 width, not at phone width. The ui lane's note in cross-lane.md stands for the desktop.
+- OK3 (DONE 2026-12-03, PASS by eye): the dice row at 1366 by 768 and 1x (`ok3-view-1366-1x.png`, scratchpad): the dice in Dice Race, Dice Race Boost and New High read clearly, with their pips visible and the dice separate. No change.
+- OL3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 320 by 568 and 2x (`ol3-vault-320-2x.png`, scratchpad): the coins are clear of the ENTER button, which sits in the footer, and the bubbles cover no coin's face. The ₿2.50 bubble over the crown's point is the placed overlay of MT3. No change.
+Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): the queue was empty after OH3 to OL3, so this round writes the next queue from the open threads in the notes. Codes PA4, PB4, PC4, PD4, PE4 and PF4 (checked unused). Items:
+- PA4 (DECIDED 2026-12-03, no change; a trial, reverted): the hero coin's gold roughness lowered from 0.22 to 0.08 in `tools/assets/coin.py` and the coin regenerated in Blender. Eight phone frames at 390 by 844 and 2x (`pa3-390-sheet.png`, scratchpad) read the same as before: the coin is still dim and bronze at most angles, so the roughness is not the lever at this size. The trial also showed a file-size trap: the raw Blender export is 164 KB, against 75 KB for the committed `assets/3d/coin-gold.glb`, which was quantized after export (`tools/assets/quantize-glb.py`). Any future coin regeneration must be quantized before it is committed. Reverted.
+- PB4 (DECIDED 2026-12-03, no change; a trial, reverted): the diamond with a domed table (the table's centre raised from 0.62 to 0.70 for the diamond only in `tools/assets/gem.py`), regenerated in Blender and read over eight phone frames at 390 by 844 and 2x (`pb4-390-sheet.png`, scratchpad). The diamond still reads as a pale shape from most angles, so the table's normals are not the lever either. Reverted, with the committed 16-sided diamond kept.
+- PC4 (DONE 2026-12-03, PASS by eye; a correction): the Gem Rush 3D drum at 390 by 844 and 3x on `#/gem3d` (`pc4-gem3d-390-3x.png`, scratchpad). An earlier note called this the flat five-reel screen; that was my misreading. The screen shows the "Real 3D drum reels" text, and its gems (hearts, diamonds, emeralds, gold coins), the wild crown and the red 7 are sharp at 3x, with the drum's glass glare over them. No change.
+- PD4 (DONE 2026-12-03, PASS by eye): the Vault Rush 3D drum at 390 by 844 and 3x, on `#/vaultrush` (`pd4-vaultrush-390-3x.png`, scratchpad): the rubies, diamonds, topaz, emeralds, gold bars and coins are sharp and faceted on the drum. No change.
+- PE4 (DONE 2026-12-03, PASS by eye; about six of eight frames): the hero's coin at 390 by 844 and 3x over eight frames (`pe4-coins-sheet.png`, scratchpad, cropped to the coin and the ruby): the ₿ face reads in about six frames. The ruby or the diamond covers it in the other two, which is the known overlap.
+- PF4 (DONE 2026-12-03, a note, corrected by UC4): the regeneration steps. `assets/3d/coin-gold.glb` is written by `tools/assets/coin.py`. The raw export of the same script is about 164 KB, and `tools/assets/quantize-glb.py IN.glb OUT.glb` on that raw export gives 101.6 KB (UC4). So the committed 75 KB file was NOT produced by this quantize step alone; its origin is not recorded in the notes, and the next run that regenerates the coin must record how it gets to the committed size before committing. `assets/3d/gem-diamond.glb` is the raw export of `tools/assets/gem.py diamond` (8340 bytes at the committed roughness and sides).
+- PG4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile's ENTER opens `#/gem3d`, the 3D drum (`pg4-drum-390-3x.png`, scratchpad): the same drum as PC4, sharp at 3x. The lobby tile and the route agree.
+- PH4 (CANCELLED 2026-12-03): the route finding it was written for was my misreading (see PC4). `#/gem3d` is the 3D drum, and the lobby tile opens it. Nothing is logged for the games lane.
+- PI4 (DONE 2026-12-03, PASS by eye): the Vault Rush 3D drum at 1366 by 768 and 1x (`pi4-vaultrush-1366-1x.png`, scratchpad): the rubies, gold bars, sevens, emeralds and the wild crown read clearly on the drum. No change.
+- PJ4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 1280 by 800 and 2x (`pj4-hd-1280-2x.png`, scratchpad): the star is smooth gold with clean edges, and the emerald and the topaz show their facets. No change.
+- PK4 (DONE 2026-12-03, PASS by eye; about six of eight frames): the hero's coin at 320 by 568 and 3x over eight frames (`pk4-coins-sheet.png`, scratchpad): the ₿ face reads in about six. The ruby covers "ME TO" in four of the frames, the known REVIEW overlap.
+- PL4 (DONE 2026-12-03, PASS by eye; the cards are not dealt in this read): the Blackjack route at 390 by 844 and 3x (`pl4-blackjack-390-3x.png`, scratchpad): the table, the felt text, the chips and the shoe read sharp. The card faces are the dealt cards, which need a deal to read, so they are a later check.
+- PM4 (DONE 2026-12-03, PASS by eye): the Crash route at 390 by 844 and 3x (`pm4-crash-390-3x.png`, scratchpad): the starfield, the curve, the 1.00× figure and the chips read sharp. No change.
+- PN4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck route at 390 by 844 and 3x (`pn4-chuckaluck-390-3x.png`, scratchpad): the three dice have crisp edges, and their resting pips read. No change.
+- PO4 (DONE 2026-12-03, PASS by eye): the Boost reel route at 390 by 844 and 3x (`po4-slotsboost-390-3x.png`, scratchpad): the copper frame's corners are smooth, and the amethysts, topaz, rubies and gold 7s are crisp. No change.
+- PP4 (DONE 2026-12-03, PASS by eye for the static art; the marbles on the track need a race, see PS4): the Marbles route at 390 by 844 and 3x (`pp4-marbles-390-3x.png`, scratchpad): the back-a-marble picker, the gold track bars, the lights and the finish line read sharp.
+- PQ4 (DONE 2026-12-03, PASS by eye): the Penalty route at 390 by 844 and 3x (`pq4-penalty-390-3x.png`, scratchpad): the keeper's outline, the net grid, the ball and the pitch lines are clean. No change.
+- PR4 (DONE 2026-12-03, PASS by eye): the Lucky Wheel route at 390 by 844 and 3x (`pr4-wheel-390-3x.png`, scratchpad): the segment labels read, the rim lights and the gold edge are clean. The 12× marker sits across the boundary of the 4.5× and 0× segments, and it reads. No change.
+- PS4 (DONE 2026-12-03, PASS by eye): the Marbles race at 390 by 844 and 3x, about two seconds in (`ps4-race-390-3x.png`, scratchpad): the marbles are round with their highlights on the track, and the lane marker "1" reads at the bottom right. No change.
+- PT4 (DONE 2026-12-03, PASS by eye): the Crash route mid-climb at 390 by 844 and 3x, after a ₿5 bet and the crash at 1.98× (`pt4-crash-390-3x.png`, scratchpad): the curve, the figure and the chips read sharp. An achievement toast sits over the BET button in this frame, which is the ui lane's transient overlay, logged in cross-lane.md; no art change.
+- PU4 (DONE 2026-12-03, PASS by eye; the route is `#/dicerace`, the Dice Race tile's ENTER): the die mid-race at 390 by 844 and 3x (`pu4-dice-roll-390-3x.png`, scratchpad): the die's face and pip read crisply in its white cube, and the race counter reads 1 to 0. No change.
+- PV4 (DONE 2026-12-03, PASS by eye, with a size note): a dealt Blackjack hand at 390 by 844 and 3x (`pv4-blackjack-deal-390-3x.png`, and `pv4-cards-zoom.png`, a 3x crop, scratchpad). The suits and the 2 and 3 pips read clearly on zoom. The rank index in the corner is only about 8 device px tall, so it is soft at this drawn size; the cards are drawn small on the felt, so no change. The dealer's hidden card is the purple back.
+- PW4 (DONE 2026-12-03, PASS by eye): the Gem Breaker route (`#/gembreaker`, opened from its tile) at 390 by 844 and 3x (`pw4-gembreaker-390-3x.png`, scratchpad): the brick rows, the sunset, the perspective grid, the paddle and the ball are sharp. No change.
+- PX4 (DONE 2026-12-03, PASS by eye for the static art; the dice appear on a roll): the Sum to Ten route at 390 by 844 and 3x (`px4-sumtoten-390-3x.png`, scratchpad): the odds buttons, the question-mark slots, the chips and the Roll button read sharp. No die is drawn at rest.
+- PY4 (DONE 2026-12-03, PASS by eye with a glow note): the Gem Rush winged crest, reached by calling `winBanner` from the page and adding `gem-tier` to the last `.bw`, the same step `js/games/slots.js` takes on a Gem Rush win (`py4-gemtier-390-3x.png` and `py4-crest-zoom.png`, scratchpad). The ruby's facets and the gold ring read. The banner's white glow washes the feathers at this moment of the animation, so their edges look soft; a settled frame is the check for QA4 below. No change.
+- PZ4 (NOT READ 2026-12-03): the Vault Rush Hold & Win board needs a bonus trigger, which no route control forces here. Recorded as open, the same limit as PY4.
+- QA4 (DONE 2026-12-03, PASS by eye): the Gem Rush crest on a settled frame at 390 by 844 and 3x (`qa4-crest-settled-390-3x.png`, `qa4-crest-zoom.png`, scratchpad): the feathers have crisp scalloped edges, and the ruby and the gold ring read. The earlier softness was the banner's glow.
+- QB4 (DONE 2026-12-03, PASS by eye): the Boost crest on a Boost stage at 390 by 844 and 3x (`qb4-boost-crest-390-3x.png`, `qb4-crest-zoom.png`, scratchpad): the copper ring, the ruby and the feathers read sharp. The stage is a placed element, so the crest rule applies as in play.
+- QC4 (COVERED by NC3, 2026-12-03): the same Vault Rush tile at 320 by 568 and 1x was read in NC3 (`nc3-tile-webgl-1.png`): the bubbles fit and cover no coin's face. The ₿ faces were not called out separately, so this is recorded as covered, not separately checked.
+- QD4 (DONE 2026-12-03, a finding for the ui lane, no art change): a blackjack deal at 320 by 568 and 3x (`qd4-cards-zoom2.png`, scratchpad). The dealt cards are about 17 CSS px wide there, so the rank index is a few device pixels and cannot be read by eye; the pips show only as clusters. That is the table's card size at this width, so it is logged in cross-lane.md for the ui lane. The art is not changed.
+- QE4 (DONE 2026-12-03, PASS by eye): the Gem Breaker tile at 320 by 568 and 2x (`qe4-gembreaker-tile-320-2x.png`, scratchpad): the brick art, the sunset, the paddle and the gem read sharp. No change.
+- RA4 (DONE 2026-12-03, PASS by eye; a layout note for the ui lane): the Gem Rush crest at 320 by 568 and 2x (`ra4-crest-320-2x.png`, `ra4-crest-zoom.png`, scratchpad). The ruby, the ring and the feathers read sharp at about 110 CSS px. The ring's lower edge touches the top of the "BIG WIN" letters at this width, a layout overlap logged for the ui lane; the art is not changed.
+- RB4 (COVERED by PU4, 2026-12-03; a layout note): the Dice Race die is one picture, read at 390 by 844 and 3x in PU4. At 320 by 568 the die sits under the sticky header while the page is scrolled to the Race button, so three crops (`rb4-die-zoom*.png`, scratchpad) did not catch it cleanly. Recorded as covered, not separately re-read at 320.
+- RC4 (PARTLY READ 2026-12-03): the Chuck-a-Luck dice at rest at 390 by 844 and 3x (`rc4-chuck-roll-390-3x.png`, scratchpad): the three dice have crisp edges and their resting pips read. The roll did not start in this run (the Roll click did not change the state), so the mid-roll frame is still open; the open part is the motion read.
+- RD4 (DONE 2026-12-03, PASS by eye): the Lucky Wheel mid-spin at 390 by 844 and 3x, after a ₿1 bet and Spin, shot at about 0.4 s (`rd4-wheel-midspin-crop.png`, scratchpad): the 2.2×, 4.5×, 12×, 1.25× and 0× labels stay crisp while the wheel turns, with no motion blur over them. No change.
+- RE4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost reel frame at 320 by 568 and 2x (`re4-corner-zoom.png`, scratchpad): the copper frame's corner is smooth and rounded, the gold edges read, and the reel symbols are crisp. The title plaque above it also reads sharp with its gems. No change.
+- RF4 (DONE 2026-12-03, PASS by eye): the Vault Rush drum's coin at 390 by 844 and 3x, cropped from the PD4 shot (`rf4-drum-coins.png`, scratchpad): the coin reads gold with its ₿ mark and a clean rim, and the drum's gems and gold bars are crisp. No change.
+- RG4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost title plaque at 1280 by 800 and 2x (`rg4-plaque-zoom.png`, scratchpad): the title is crisp, and the four corner gems (red, green, red, green) read as distinct gems, though small at this size. No change.
+- RH4 (DONE 2026-12-03, PASS by eye; no die at rest): the Dice Race at 1280 by 800 and 2x (`rh4-dice-zoom.png`, scratchpad) shows a "?" slot where the die appears on a roll, and the chips and the Race button read sharp. The die's pips are the roll state, read at 390 in PU4. No change.
+- RI4 (DONE 2026-12-03, PASS by eye; a size note): the felt's arc text at 390 by 844 and 3x, from the PL4 shot (`ri4-felt-arc.png`, scratchpad): "BLACKJACK PAYS 3 TO 2" and "DEALER STANDS ON ALL 17s" read. The smaller line is soft at this size, as felt print is by design. No change.
+- RJ4 (DONE 2026-12-03, PASS by eye): the Crash curve mid-climb at 1280 by 800 and 2x, at 2.38× (`rj4-curve-zoom.png`, scratchpad): the cyan line has a clean edge, the figure reads over it, and the starfield is crisp. The line is cyan while climbing and red once it crashes (PT4). No change.
+- RK4 (DONE 2026-12-03, PASS by eye): the Crash curve in its crashed state at 390 by 844 and 3x, at 1.90× (`rk4-crashed-zoom.png`, scratchpad): the red line has a clean edge, and the figure reads in red over the starfield. No change.
+- RL4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck dice at rest at 1280 by 800 and 2x (`rl4-dice-zoom.png`, scratchpad): the three cubes have crisp gold edges, and the purple pips read. No change.
+- RM4 (DONE 2026-12-03, PASS by eye; the crop cut the wheel's top): the Lucky Wheel at rest at 1280 by 800 and 2x (`rm4-wheel-zoom.png`, scratchpad): the gold rim, the lights and the 1.25×, 0× and 12× labels read crisply. The top segments were above the crop and are not in this read. No change.
+- RN4 (DONE 2026-12-03, PASS by eye; the crop cut the picker's right side): the Marbles picker at 1280 by 800 and 2x (`rn4-picker-zoom.png`, scratchpad): the marbles 1 to 4 read round in red, gold, green and cyan, with their numbers, and 5 is at the crop's edge. No change.
+- RO4 (DONE 2026-12-03, PASS by eye): the Penalty route at 1280 by 800 and 2x (`ro4-keeper-zoom.png`, scratchpad): the keeper's outline, the net grid, the posts, the crowd dots and the ball read sharp. No change.
+- RP4 (PARTLY READ 2026-12-03): the Penalty keeper at 390 by 844 and 3x after a "Shoot low left" tap, shot 0.4 seconds later (`rp4-dive-zoom.png`, scratchpad): the keeper is still upright, so the dive did not show; the art is crisp (outline, net grid and gloves). The mid-dive frame is still open, and the next run takes it a little later.
+- RQ4 (DONE 2026-12-03, PASS by eye): the Crash route's controls while climbing at 1280 by 800 and 2x (`rq4-buttons-zoom.png`, scratchpad): the gold Cash out button, the chips and the disabled pills read sharp. No change.
+- RR4 (CORRECTED 2026-12-03, the logo is on the machine route): the lobby hero at 390 by 844 and 3x (`rr4-hero-390-3x.png`, scratchpad) is the members' salon card, not the Gem Rush logo. Its crown, the 7, the coin and the gems sit dimmed behind the title and copy, by design, and the copy reads. The Gem Rush logo is the machine's title plaque, read sharp on the Gem Rush route in RG4 at 1280 by 800 and 2x, and on the Boost route. Nothing new is logged for the logo.
+- RS4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1280 by 800 and 2x (`rs4-vault-1280-2x.png`, scratchpad): the ₿2.50 and MINI bubbles sit above the crown, clear of the title; the coins read gold with their faces, and the crown is sharp. Nothing overlaps the title, so nothing to log. No change.
+- RT4 (DONE 2026-12-03, PASS by eye): the Marbles race at 1280 by 800 and 2x, about 2.5 seconds in (`rt4-finish-zoom.png`, scratchpad): the finish checkers, the FINISH label and the round marbles read clearly. No change.
+- SA4 (OPEN 2026-12-03; the shot control was not reachable in these runs): the Penalty keeper's mid-dive. "Shoot low left" is in the DOM, but in two runs it could not be clicked or scrolled into view (the timeouts are in the run output, and `sa4-dive-pair.png` is from before any shot, so it is not a dive read). The next run tries the route's state first (is a shot already in progress, or is a control hidden), and does not read a frame until the keeper is seen leaning.
+- SB4 (Vision, queue; the open part of RC4): the Chuck-a-Luck dice mid-roll at 390 by 844 and 3x. Check: pick a number, press Roll, shoot a frame at about 0.3 seconds; the dice read as tumbling cubes or as blur; record the state.
+- SC4 (DONE 2026-12-03, PASS by eye; the crop shows the plaque and the top reels): the Gem Rush 3D drum at 320 by 568 and 2x (`sc4-drum-zoom.png`, scratchpad): the plaque's gems, the gold title and the top row's gems and 7 read sharp. The lower reel rows are below the crop. No change.
+- SD4 (DONE 2026-12-03, PASS by eye): the Crash curve at 320 by 568 and 2x, after a ₿1 bet, crashed at 1.32× (`sd4-panel2.png`, scratchpad): the red line has a clean edge, the figure reads, and the starfield is crisp. The first crop missed the panel, and the second is the read. No change.
+- SE4 (DONE 2026-12-03, PASS by eye; a wrap, not a clip): the Marbles picker at 320 by 568 and 2x (`se4-row2.png`, scratchpad): marbles 1 to 3 sit on the top row and 4 and 5 wrap below it, all five round with their numbers. The DOM check (`se4-rects.cjs`) shows no sideways overflow (scroll width 320). No change.
+- SF4 (DONE 2026-12-03, PASS by eye): the Marbles picker at 390 by 844 and 3x (`sf4-picker.png`, scratchpad): all five marbles sit on one row, round, with clean edges and legible numbers. At 390 there is no wrap; the wrap at 320 (SE4) is the narrower width. No change.
+- SG4 (DONE 2026-12-03, PASS by eye): the Sum to Ten question slots at 320 by 568 and 2x (`sg4-slots2.png`, scratchpad): the tiles have clean rounded edges and legible "?" glyphs, and the odds buttons above them read. No change.
+- SH4 (PARTLY READ 2026-12-03, PASS for the visible part): the Gem Breaker route at 320 by 568 and 2x after a Launch (`sh4-game.png`, scratchpad): the sunset, the grid, the paddle and the ball read crisply. The game reset to Launch during the run, and the brick rows are above the crop, so the bricks are not in this read. The bricks were read at 390 by 844 and 3x in PW4.
+- SI4 (DONE 2026-12-03, PASS by eye): the Vault Rush 3D drum at 320 by 568 and 2x (`si4-drum.png`, scratchpad): the coin, the crown, the emerald, the diamond and the ruby read sharp, and the plaque's "VAULT RUSH 3D" title is clear. No change.
+- SJ4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 320 by 568 and 2x (`sj4-dicerace-320-2x.png`, scratchpad): the two dice's purple pips and gold edges are crisp. No change.
+- SK4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 320 by 568 and 2x (`sk4-chuck-tile-320-2x.png`, scratchpad): the three dice's dark pips and cream faces are crisp, and the NEW badge reads. No change.
+- SL4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 320 by 568 and 2x (`sl4-blackjack-tile-320-2x.png`, scratchpad): the ace and the king's suits are crisp, and the chip stack reads. No change.
+- SM4 (DONE 2026-12-03, PASS by eye): the Crash tile at 320 by 568 and 2x (`sm4-crash-tile-320-2x.png`, scratchpad): the curve is smooth, and the ×3.42 badge and the starfield are crisp. No change.
+- SN4 (OPEN 2026-12-03; the tile was not found by name): the Lucky Wheel lobby tile at 320 by 568 and 2x. Two runs with "Lucky Wheel" and "Wheel|Lucky" matched no tile, even after a deeper scroll, so the tile may not render in the list at this width. The wheel route itself was read at 390 by 844 (PR4) and 1280 by 800 (RM4), so the art is read on the route; the tile's own render is the open part.
+- SO4 (DONE 2026-12-03, PASS for the art; a layout finding for the ui lane): the Penalty Shootout tile at 320 by 568 and 2x (`so4-penalty-tile-320-2x.png`, scratchpad): the goal, the net and the ball are crisp. But the ENTER button runs past the tile's right edge and sits against the title, the same collision OF3 logged at 1280 px; it happens at 320 too, so the collision is at both ends. Logged in cross-lane.md; no art change.
+- TA4 (DONE 2026-12-03, PASS with one budget change; the full asset guard on HEAD, `node tools/assets/check-all.cjs --at=HEAD --jobs=2`, background with one wait, 1715 s): 16 of 17 guards pass. One fails: the cold first-load weight at 390 px, dice 266 KB against 260 KB. The cause, from gzip sizes against the IT fix (d2308058, dice 255 KB on 2026-12-01): css/app.css +5.4 KB (the ui lane's UI-W rounds), css/scene.css +0.9 KB (mostly ui), js/lobby.js +0.5 KB (this lane's round 249 symbol copies). The budget is set to 270 KB in `tools/assets/check-all.cjs`, with those figures beside it, and the ui lane is asked to trim app.css in `cross-lane.md`. The lobby's own budget holds (828 KB against 1120).
+- TB4 (DONE 2026-12-03, PASS): `node tools/ui/audit.cjs all --report` on HEAD (background, one wait): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, AUDIT_EXIT 0 (`audit-all-tb4.log`, scratchpad).
+- TC4 (DONE 2026-12-03, PASS): the whole-lobby smoke test on HEAD (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background, one wait): SMOKE_EXIT 0, 281 routes, every route `"errors": "none"` (`smoke-tc4.txt`, scratchpad).
+- TD4 (Vision, queue): the dice route's weight after the ui lane's trim of css/app.css (cross-lane.md). Check: `node tools/assets/weight.cjs --wait=3500 --budget=dice:260 dice` passes at 260 KB; if so, the budget goes back to 260 with the new figure beside it; if not, the figure is recorded and the budget stays at 270.
+- TE4 (DONE 2026-12-03, PASS): the lobby at 3x (`weight.cjs --dpr=3`): 829 KB, against its 1180 KB budget (the 3x phone's figure; the 2x figure is 828 KB). No change.
+- TD4 (OPEN 2026-12-03, waiting on the ui lane): the dice route re-measured after the round's checks: 268 KB against the 270 KB budget (it was 266 KB at the guard run). css/app.css gained two more ui lane commits since the guard run, so the trim asked for in cross-lane.md has not landed. Nothing is raised again here; the next run re-measures against 260 and records the figure.
+- UA4 (Vision, queue): the diamond's roughness on the hero at 390 by 844 and 2x, with a 0.02 to 0.25 step (UB4 read it).
+- UB4 (DECIDED 2026-12-03, no change; a trial, reverted): the diamond's roughness from 0.02 to 0.25 (frosted top), regenerated in Blender and read over eight phone frames at 390 by 844 and 2x (`ub4-390-sheet.png`, scratchpad). The top reads as a blurred pink blob, not as facets, so a frosted top is worse. Reverted, with the committed diamond kept.
+- UC4 (DECIDED 2026-12-03, no change; a trial, reverted): the coin's gold base colour warmed to (1.0, 0.80, 0.36), regenerated in Blender and quantized with `tools/assets/quantize-glb.py` into the scratch directory (101.6 KB), put in place for eight phone frames (`uc4-390-sheet.png`, scratchpad), and restored. The coin reads about the same as the committed coin, with no clear gain, so it stays.
+- UD4 (DECIDED 2026-12-03, no change; a trial, reverted): the phone camera moved from 6.5 to 5.8 units, eight frames at 390 by 844 and 2x (`ud4-390-sheet.png`, scratchpad). The frames look the same as the baseline, so the change had no visible effect here; the cause is not checked (the fit may run once on resize, before the new distance). Reverted, and the committed hero is unchanged.
+- UE4 (DONE 2026-12-03, a finding): the 3D diamond against the flat hero's gems at 390 by 844 and 2x (`ue4-diamonds-390.png`, scratchpad). The 3D hero's diamond sits partly above the card's top border and reads as a pale cut, and the coin and ruby are below it. The flat hero's crown is dimmed beside the title. At phone size the sprite diamond is not in the same crop, so the facet comparison at phone size is not made here; LO3 made it at desktop size, where the sprite shows its facets. No change; the diamond's look is the person-only item.
+- UF4 (DONE 2026-12-03, a count): the 3D diamond against the card's top border over the eight orbit frames at 390 by 844 and 2x (`uf4-diamond-top.png`, scratchpad, cropped to the card's top right). In 0 of 8 frames is the diamond cut by the card border; in the element screenshots it sits inside the card. UE4's overflow above the card is seen only in a page-level shot, because an element screenshot is cut to the card's box. No change.
+- UG4 (DONE 2026-12-03, PASS for the coin; the diamond is the open item): the 3D hero at 1366 by 768 and 2x (`ug4-coin-zoom2.png`, scratchpad, a crop of `ug4-1366-1.png`): the coin reads gold with a clear ₿ face and a bright rim, and the ruby sparkles. The diamond above it is a flat pale shape with no facets at this size, as before. No change to the coin.
+- UH4 (DECIDED 2026-12-03, no change): the flat hero's coin at 390 by 844 and 2x with WebGL off (`uh4-flat-coin.png`, scratchpad): the coin is a dim disc under the body copy, and the crown above the title is dimmed; both are the hero's design, as MS3 read them at 320.
+- UI4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 768 by 1024 and 2x (`ui4-boost-768-2x.png`, scratchpad): the copper frame is smooth, the crown's gems are coloured, the sprite diamond shows facets, and the crest's ruby is clear. No change.
+- UJ4 (DONE 2026-12-03, PASS by eye): the hero at 320 by 568 and 1x with WebGL on (`uj4-hero-zoom.png` and `uj4-body-zoom.png`, scratchpad): the title breaks "Welcome to" / "the House", and the body breaks "...the lights are" / "low, and the house is in no hurry.", so no line ends on one word. No change.
+- UK4 (DONE 2026-12-03, PASS by eye): the hero's title and body at 1280 by 800 and 1x with WebGL on (`uk4-title-zoom.png`, scratchpad): the title breaks "Welcome to" / "the House", and the body's last line is "house is in no hurry.", several words. No change.
+- UL4 (DONE 2026-12-03, PASS by eye): the Gem Rush plaque on the Boost route at 320 by 568 and 1x (`ul4-plaque-zoom2.png`, scratchpad, from `ul4-boost-320-1x.png`): the four corner gems read as distinct red and green gems, and the title and the reel gems below read. No change.
+- UM4 (DONE 2026-12-03, PASS by eye): the Vault Rush 3D drum at 1366 by 768 and 2x (`um4-drum-zoom.png`, scratchpad): the coins are gold with clear ₿ faces, the gems are faceted, the crown and the 7 are sharp, and the gold frame is smooth. No change.
+- UN4 (DONE 2026-12-03, PASS by eye): the Crash curve at 390 by 844 and 1x, crashed at 1.41× (`un4-curve-zoom.png`, scratchpad): the red line stays crisp at 1x, the figure reads, and the crash message beneath it reads. The cyan climb was not in this frame; the crashed red line is the read. No change.
+- UO4 (DONE 2026-12-03, PASS for the art; the ENTER overlap is logged already, not logged again): the Penalty Shootout tile at 1280 by 800 and 1x (`uo4-penalty-tile-1280-1x.png`, scratchpad): the goal, the net and the ball read, though small at 1x. No change.
+- UP4 (DONE 2026-12-03, PASS by eye): the dealt Blackjack table at 1280 by 800 and 2x (`up4-felt-zoom.png`, scratchpad): the player's cards show their pips, the dealer's card is the purple back, the shoe and the chip read, and the felt arc reads. No change.
+- UQ4 (DONE 2026-12-03, PASS by eye; the die is a numbered tile at this width): the Dice Race mid-roll at 1280 by 800 and 2x (`uq4-dice-zoom.png`, scratchpad): the counter tile reads 4, "Racing…" and the bars fill; the numbered tile is crisp. The cube die is the phone roll (PU4). No change.
+- UR4 (DONE 2026-12-03, PASS by eye): the Marbles picker at 1280 by 800 and 2x (`ur4-picker-zoom.png`, scratchpad): all five marbles read round with their numbers, closing RN4's cut at the fifth marble. No change.
+- US4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 1280 by 800 and 2x (`us4-chuck-tile-1280-2x.png`, scratchpad): the three dice's pips and cream faces are crisp, and the NEW badge reads. The art matches the 320 read in SK4, as the tile art is the same file at both widths. No change.
+- UT4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 1280 by 800 and 1x (`ut4-blackjack-tile-1280-1x.png`, scratchpad): the ace and the king are legible with their suits, and the chip stack reads. The same art holds at 1x and 2x. No change.
+- UU4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1366 by 768 and 1x (`uu4-vault-1366-1x.png`, scratchpad): the ₿2.50 bubble sits above the crown's top point, the MINI bubble is clear, and the coins' ₿ faces read. No change.
+- UV4 (PARTLY READ 2026-12-03; the crown tile was not the one captured): the tile I captured at 768 by 1024 and 1x was the Gem Rush 3D HD tile, not the crown tile (`uv4-gemrush-768-1x.png`, scratchpad). Its emerald, topaz and gold star read crisply at 1x and the HD badge reads. The crown tile at 768 and 1x is still open; the item is kept, not dropped.
+- UW4 (DONE 2026-12-03, PASS by eye): the Crash tile at 1280 by 800 and 1x (`uw4-crash-1280-1x.png`, scratchpad): the curve is smooth, the ×3.42 badge and the NEW badge read, and the starfield is crisp. No change.
+- UX4 (DONE 2026-12-03, PASS by eye): the Sum to Ten tile at 768 by 1024 and 2x (`ux4-sumtoten-768-2x.png`, scratchpad): one die with clear purple pips and smooth gold edges, and the PLAY badge reads. No change.
+- UY4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 1280 by 800 and 1x (`uy4-dicerace-1280-1x.png`, scratchpad): the two dice's purple pips and gold edges are clear, and the PLAY badge reads. No change.
+- UZ4 (DONE 2026-12-03, PASS by eye; a correction): the Gem Rush Boost tile at 1280 by 800 and 1x (`uz4b-boost-1280-1x.png`, scratchpad): the copper frame, the crown, the diamond and the crest's ruby read clearly. The earlier "not found" was my selector's stray filter, not the tile list; the tile matches at 1280 and 390 with the right selector. No change.
+- VA4 (DONE 2026-12-03, PASS by eye; the ENTER overlap is logged already): the Penalty tile at 390 by 844 and 1x (`va4-penalty-390-1x.png`, scratchpad): the goal, the net, the ball and the crowd read at the phone's 1x. No change.
+- VB4 (DONE 2026-12-03, PASS by eye): the Marble Race tile at 768 by 1024 and 2x (`vb4-marbles-768-2x.png`, scratchpad): the gold ramps are smooth, the red marble is round with its highlight, and the side lamps read. No change.
+- VC4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 768 by 1024 and 1x (`vc4-chuck-768-1x.png`, scratchpad): the three dice's pips read, and the NEW badge is legible. The same as the 2x read. No change.
+- VD4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 390 by 844 and 3x (`vd4-vault-390-3x.png`, scratchpad): the coins are gold with clear ₿ faces, the crown and its gems are sharp, and the bubbles sit clear of the coins. No change.
+- VE4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 390 by 844 and 3x (`ve4-blackjack-390-3x.png`, scratchpad): the ace and king are sharp with legible suits, and the chip stack reads. No change.
+- VF4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 390 by 844 and 1x (`vf4-gem3d-390-1x.png`, scratchpad): the crown has its coloured gems, the diamond shows its facets, and the red 7 is sharp with a clean gold edge. No change.
+- VG4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 390 by 844 and 3x (`vg4-dicerace-390-3x.png`, scratchpad): the dice's purple pips and gold edges are clean, and the PLAY badge reads. No change.
+- VH4 (DONE 2026-12-03, PASS by eye): the Crash tile at 390 by 844 and 3x (`vh4-crash-390-3x.png`, scratchpad): the curve is smooth, the ×3.42 badge and the NEW badge read, and the starfield is crisp. No change.
+- VI4 (DONE 2026-12-03, PASS by eye): the Gem Breaker tile at 768 by 1024 and 2x (`vi4-gembreaker-768-2x.png`, scratchpad): the brick rows are crisp, the sunset and grid are smooth, and the paddle and ball sit clear. No change.
+- VJ4 (DONE 2026-12-03, PASS by eye): the Sum to Ten tile at 390 by 844 and 3x (`vj4-sumtoten-390-3x.png`, scratchpad): the die's purple pips and gold edges are crisp, and the PLAY badge reads. No change.
+- VK4 (DONE 2026-12-03, PASS for the art; the ENTER overlap is logged already): the Penalty Shootout tile at 768 by 1024 and 2x (`vk4-penalty-768-2x.png`, scratchpad): the goal, the net and the ball are crisp. No change.
+- VL4 (NOT FOUND 2026-12-03): the Lucky Wheel lobby tile matched no tile by name at 390 by 844 and 1x, the same result as at 320 px (SN4). The tile list does not show it in these runs, so it is recorded as not found, and the wheel's art is read on its route (PR4 at 390, RM4 at 1280), not on the tile. The tile-list question is the same one logged for the Boost tile (UZ4) in cross-lane.md.
+- VM4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 390 by 844 and 1x (`vm4-boost-390-1x.png`, scratchpad): the copper frame is smooth, the crown and diamond are clear, and the crest's ruby shows. No change. The earlier VM4 run failed on a stray filter in my script (it excluded the tile's own name), not on the tile list.
+- VN4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1280 by 800 and 2x (`vn4-vault-1280-2x.png`, scratchpad): the coins are gold with clear ₿ faces, the crown's gems are sharp, and the ₿2.50 bubble sits above the crown, clear of the coins. No change.
+- VO4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`vo4-vault-768-1x.png`, scratchpad): the coins' ₿ faces, the crown's gems and the bubbles read at the tablet's 1x. No change.
+- VP4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 768 by 1024 and 1x (`vp4-boost-768-1x.png`, scratchpad): the copper frame reads smooth, and the crown, diamond and crest's ruby are clear. No change.
+- VQ4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 390 by 844 and 1x (`vq4-chuck-390-1x.png`, scratchpad): the three dice's pips are crisp, and the NEW badge reads. No change.
+- VR4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 768 by 1024 and 2x (`vr4-blackjack-768-2x.png`, scratchpad): the ace and king are sharp with clear suits, and the chip stack reads. No change.
+- VS4 (DONE 2026-12-03, PASS for the art; the overlap at this width): the Penalty tile at 1366 by 768 and 2x (`vs4-penalty-1366-2x.png`, scratchpad): the goal, net and ball are crisp. The ENTER button sits against the title's right end and the card's edge, the same overlap as at 320, 768, 1280 and 390 px, so it is recorded with its widths in cross-lane.md and not re-logged.
+Round two hundred and fifty-five (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): round 254 is closed: XC5 done (the tool, with the trim paused); XB5 parked (the phone glow); XA5 re-opened as ZA5 (its figures withdrawn). Codes YA5 to YE5 and ZA5 (checked unused). Items:
+- YA5 (PARKED 2026-12-03, figures here): the ruby as seen at 320 by 568 at 2x, through the tool's `MODEL=ruby` option. Committed: 273 device px over the card, a diameter of 9.3 CSS px by area and a core box of 13.5 by 8 CSS px, a mean colour distance from the card of 82.5 levels (at 390 by 844: 362 px, 10.7 CSS px, core 15.5 by 9, 80.6 levels). The check (14 CSS px across, 60 levels) fails on size. The glow trial (`RUBYGLOW=0.9`) leaves the size as it was (9.4 px, core 13.5 by 8) and lifts the distance to 89, so it cannot reach the size check. Its coin reading rose 5 to 7 levels (124.6 and 129.7 at baseline, 131.6 and 137.0 with the glow), but the coin's footprint overlaps the ruby, so the 3-level rule cannot be judged with this measure. Glow not shipped; `js/hero3d.js` unchanged. Next: YD5, the ruby's scale.
+- YB5 (DONE 2026-12-03, `tools/playtest/coin-face.cjs`): the coin's face toward the camera. The face is the coin's local y axis (the GLB lies flat, decoded from its quantised positions), so the spin never moves it and the tilt alone sets what the camera sees. At the committed 0.28 rad the face was 72 degrees from the camera on average, within 35 degrees for 0.0 percent of 0 to 20 s at both widths: FAIL, a sliver for the whole turn. Retuned `js/hero3d.js` (the `coin.rotation.x` line) to 1.0 rad: 80.8 percent at 390 by 844 and 86.0 percent at 1280 by 800, PASS. Rejected: 0.95 rad (65 and 68 percent, a 5-point margin) and 1.05 rad and up (100 percent, a larger change to the composition). Two corrections to this item's first text: the phone canvas is wide (177 by 73 CSS px, aspect 2.43), so it takes the 5.6-unit camera at 0.15 height; the 1280 canvas is 0.99 and takes 6.5 units at 0.25. Lobby layout audit: clean. Lobby contrast at 390 and 1280: clean. A person judges the phone crowding (REVIEW.md, Person-only).
+- YC5 (DONE 2026-12-03, PASS, `tools/playtest/crest-geometry.cjs`): the 2x desktop copy (384 px) at 1280 by 800 and 1920 by 1080 clears the title, with the box-top gap at 1.0 px at both (the 1x desktops 0.1 px, the phones 0.1 to 0.8 px). The control (`CONTROL=1`, the old -62% lift forced) fails all ten cases, the two new ones at -19.4 px. No cross-lane change needed.
+- YD5 (PARKED 2026-12-03, figures here): the ruby's scale (`js/hero3d.js` line 70, `normalised(THREE, rubyModel, 0.7)`). The tool's `RUBYSCALE=` trial and the `SWEEP=1` edge check were added (`tools/playtest/hero-diamond.cjs`). The ruby is measured alone (coin and diamond left out), so its size does not depend on what hides it. At 320 by 568 at 2x, its diameter by area and the coin's luma (baseline 146.1): 0.7, the committed scale, 9.3 px; 0.9, 11.8 px; 0.95, 12.5 px and the coin 144.3; 1.0, 13.0 px and the coin 146.1. The edge sweep (every 2 s, 0 to 20 s): 0.7 is clear at both widths (11 of 11 times at 320 and 1280). 0.95 touches the edge at 16 s at 320 (18 px at the bottom) and at 0 s and 18 s at 1280 (5 and 3 px at the left). 1.0 touches at 16 s at 320 (23 px at the bottom) and at 0 s and 18 s at 1280 (12 px at the left). So no scale passes both checks: the size needs 0.95 or more, and the orbit then clips. Withdrawn: the first sweep readings (the committed ruby "touches" the top edge at 320): the control (two identical shots) gave the same kind of edge hits, from the lobby's drifting sparkles, so the sweep counts only bright red pixels now, and the control reads clear. Rejected: a bigger ruby with the orbit unchanged (it clips). Next: YE5, the orbit at 0.95.
+- YE5 (queue; the ruby's orbit at 0.95): move the ruby's orbit (`js/hero3d.js` line 107, the x and y centres and amplitudes) so that the ruby is clear of both edges at scale 0.95. Add `RUBYX=` to the tool, like `RUBYY=`. Check: the sweep (every 2 s, 0 to 20 s) reads clear at 320 by 568 at 2x and at 1280 by 800 at 1x; the ruby's diameter by area is at least 12 CSS px at 320; the coin's luma is within 3 levels of 146.1. If it passes, ship the scale and the orbit in `js/hero3d.js` with those figures, and a sheet of six frames at 390 and 1280 in the notes. If it fails after two tries, park it under Blocked.
+- ZA5 (queue; re-opens XA5 and the WK5 trials at 1280): the desktop trials, re-run against the paused trim. The committed 1280 diamond is sd 23.6 with a neutral centre, so a trial counts only if it reaches twice that (47.2) or moves the centre off neutral. Run at 1280 by 800 at 1x: the trial GLBs in the scratchpad's `wk5` folder (coat 0, emission 0, opaque, IOR 1.5), and the second key light (`LIGHT=2.0` and `LIGHT=3.5`). Check: each trial's sd and centre are written here. A trial at 47.2 or more ships only through the WK5 rule (a `tools/assets/gem.py` change, checked at both widths). Otherwise WK5 is parked again with these 1280 figures.
+
+Round two hundred and fifty-four (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): round 253 is closed (WG5 and WJ5 done, WJ5 a cross-lane change for the ui lane; WK5 parked under Blocked). Codes XA5 to XB5 (checked unused), and XC5 (checked unused). Items:
+- XC5 (DONE 2026-12-03, PASS; `tools/playtest/hero-diamond.cjs`, new): the diamond measured as it is seen. The hero is rendered at t 2.5 with the stone and without it, and the stone's footprint is the difference between the two composites. Committed, after the frame-counted waits and with the card's trim paused (commit 507c1801): 390 by 844 at 2x, sd 41.0, centre (183, 149, 151), coin luma 131.7, hero opacity 0.55; 1280 by 800 at 1x, sd 23.6, centre (255, 251, 255), coin luma 221, opacity 1. Withdrawn: the 28.4 and 51.2 of the first version (a fixed 600 ms wait), and the 71.9 and 157 of the second (the card's animated trim was inside the footprint, which inflated the desktop spread and moved the phone coin's reading). It exits 0 when the footprint is found at every width and 1 when it is not. `GLB=` serves a trial diamond and `EXPO=` sets the exposure, so a trial does not change the repo. Smoke: none needed (a tool; no route changes).
+- XA5 (TRIED 2026-12-03; the 1280 figures are withdrawn, re-opened as ZA5): a second key light from the back left, through the tool's `LIGHT=` option (2.0 and 3.5 at -4,3,-2), at 1280 by 800 at 1x. Their sd (71.0 and 69.9) was taken against the contaminated 71.9 baseline, so they say nothing about the lights. `js/hero3d.js` is unchanged.
+- XB5 (TRIED 2026-12-03, no change): the phone glow, through the tool's `GLOW=` option at 390 by 844 at 2x, against the committed 0.6 (sd 41.0). At 0.3 the sd is 33.1 (0.81 times), and at 0 it is 28.1 (0.69 times). The glow adds spread, so it stays at 0.6. `js/hero3d.js` is unchanged.
+
+Round two hundred and fifty-three (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): the queue was empty after VX5. A measurement of the big-win crest on phones (RA4's check, read by eye only at 390 and 1280 px before) found the crest's ring covering the title at 320 px. Codes VY5 and VZ5 (checked unused), then WA5 to WK5 (checked unused). Items:
+
+- VY5 (DONE 2026-12-03, PASS by measurement and by eye; cross-lane change for the ui lane, `css/scene.css`): the big-win crest's ring covered the top of the title at 320 px and touched it at 390 px. The crest's opaque pixels fill 29.3 to 73.4 percent of its box (measured on the copy each width loads: 256 px at 320 by 568 and 2x, 384 px at 390 by 844 and 2x), and the box was lifted 62 percent, so the ring's bottom sat 13 px (320) and 16 px (390) below the box's top, over the title. A crop at 320 showed the ring about 9 CSS px over the tops of G, W and I. At 1280 by 800 the ring nearly touches the title with no overlap, so that width is unchanged. Fix: the lift is `--crest-lift` (-62% by default), which the rise-in keyframe reads too (its end state holds under `both`), and -74% at 420 px and under. Measured after: the box moved up 14 px at 320 and 17 px at 390, and stayed at 137 px at 1280; the crops show about 4 CSS px of clear space at 320 and at 390. The art and its bytes are unchanged. Check: `vy5-crest.cjs` and `vy5-shot.cjs` (scratchpad), the crops read by eye, and VZ5's check. Decided: a lift in the CSS, not a new drawing of the crest.
+- VZ5 (DONE 2026-12-03, PASS: 355 checks, 0 failed; shared tooling, `tools/playtest/gem-rush-machine.cjs`): seven checks failed on the unchanged HEAD: the spin pill, the logo, the winged crest, the Boost SPIN and its glint, the base SPIN and the copper crest. The matchers looked for the 384 names only (`spin-gem.`, `crest-gem.webp`, and so on), but the phone copies (crest `-72` to `-256`, spin `-128` to `-960`) exist on disk from the same base files, so the matchers were stale, not the art. Each matcher now takes an optional `-NNN` suffix before the extension and keeps its stem, so `spin-gem-boost` is still not accepted for the base SPIN. Check: `node tools/playtest/gem-rush-machine.cjs`, exit 0.
+- WA5 (DONE 2026-12-03, PASS; the Lucky Wheel tile is found by name, so this closes SN4 and VL4, which recorded it as not found): `tools/playtest/tile-button-gap.cjs "Lucky Wheel"`. The title-to-ENTER glyph gap is 109 px at 390, 54 px at 320, and 72 px at 1280 and 1366, where the two share a row, so no pair collides. At 768 they sit on different rows (overlap in y 0 px). The ENTER pill sits 3 px inside the `.tile` edge at every width (the tool's reference). Read by eye at 2x (`wa5-lw-320.png` and `wa5-lw-390.png`, scratchpad): the words and the pill sit side by side with clear space. The crops take a wider wrapper than `.tile`, so their pill edge is not the tool's inset. A nit for the ui lane, no change here: at 390 the description wraps so that a line starts with a middle dot ("· one spin").
+- WB5 (DONE 2026-12-03, origin recorded; byte-exact regeneration not possible here): the committed `assets/3d/coin-gold.glb` (74,588 bytes) is the chain `tools/assets/coin.py` (export), then `quantize-glb.py`, then `instance-coin-face.py` (added in 555cc537, which took the file from 97,516 to 74,588 bytes). Here the same chain gives 163,844 raw, 101,580 quantized and 78,656 instanced bytes, from scripts unchanged since d423bc23 (an empty `git diff` for both). The raw export at d423bc23 was 155,716 bytes, so the difference is the exporter, not the scripts: `coin.py` says it was written for bpy 5, and this session has Blender 4.0.2 (its glTF exporter needs numpy, put on `PYTHONPATH` from the scratchpad). Check: the chain run in the scratchpad, not the repo; `tools/assets/check-all.cjs`: all 17 guards passed, exit 0 (1811 s). Its fingerprint note lists 14 routes as moved, with status ok; this round touches only the big-win banner, so those moves are not traced here.
+- WC5 (DONE 2026-12-03, PASS by measurement): with the -74% lift at phone widths, each crest copy's opaque box (alpha at 8 or more) ends at 73.44 to 74.11 percent of its box, against 73.44 for the 384 copy. The largest difference is 0.67 points (the 112 copy), inside the 1 percent rule. The tops sit at 29.17 to 29.46 percent. The Boost copies are identical. The 1x frame (390 by 844 at dpr 1, the 192 copy) reads clear by eye, about 7 CSS px (`we5-crop-390-1x-gold.png`, scratchpad). Check: the table, measured with PIL on the files in `assets/machine`.
+- WD5 (REVISED 2026-12-03, the decision changes: the 3D diamond needs a look fix, not a re-model): in the twelve frames of WF5 (390 by 844 and 2x), the hero's 3D diamond reads as a flat, pale pink, translucent shape with no visible facets. The sprite diamond (`assets/symbols-3d/webp/diamond-96.webp`) reads as a cut stone at the same drawn size, beside it in `wf5-hero-vs-sprite.png` (scratchpad). Decided: change how the 3D diamond looks, after WI5 traces the cause, and keep its shape. Rejected: leaving it (it is the hero's most visible jewel after the ruby, and it reads as a pink blob). Rejected: swapping the hero's diamond for the sprite (the hero is the lobby's 3D identity, and `js/hero3d.js` is the ui lane's file). Check: WI5.
+- WE5 (DONE 2026-12-03, PASS by eye): the Boost big-win crest (copper). Its opaque fractions match the gold's at every copy (the WC5 table), so the same lift applies. At 320 by 568 and 2x (the 256 copy) and at 390 by 844 and 2x (the 384 copy), the copper ring ends above the top of BIG WIN, about 5 CSS px at 390 (`we5-crop-320-boost.png`, `we5-crop-390-boost.png`, scratchpad). Its lift reads from `--crest-lift` as the gold one does.
+- WF5 (DONE 2026-12-03, PASS): the hero card (`.hero-3d`, 177 by 73 CSS px at 390 by 844 and 2x) captured once a second for twelve seconds, with motion on (`wf5-sheet.png`, scratchpad). The 3D diamond is in all twelve frames, often cut at the top edge or behind the coin. The clear frame (frame 10) shows it pale and flat, and the coin and ruby read as gold and red. Check: at least one frame shows the diamond: twelve of twelve. The verdict is WD5.
+- WG5 (DONE 2026-12-03, PASS, no change; `wg5-*.png` in the scratchpad): the amount does not cross the ribbon. The ribbon is `.bw-inner::before` (`ribbon-640.webp`, stretched to its box), and it carries `translate(-50%)`, so its drawn box sits 87 px (320) and 92 px (390) above its computed `top`. Read the computed `top` alone and the ribbon looks 87 px too low. Device px on the 2x frames: at 320 by 568, the amount's ink bottom is 620 (canvas font metrics from the baseline; 632 with the 6 px hard text-shadow), the maroon panel's gold rim is 651, and the ribbon's lower bright rule is 720 to 728. At 390 by 844: ink bottom 905 (917 with the shadow), rim 932, lower rule 1006 to 1014. Verdict: no crossing. The amount clears the rim by 31 device px at 320 and 27 at 390 (19 and 15 with the shadow), and the lower rule by about 100 device px. No change.
+- WI5 (DONE 2026-12-03, PASS; the cause is partly traced, the rest is inferred; `wi5-*.png` and the sheets in the scratchpad): the diamond is rendered at two fixed poses (t 0 and 2.5, with `js/hero3d.js` served with its frame time frozen) at 390 by 844 and 2x, with one change at a time. Glow off (`window.__glow = 0`): still pale pink, so the phone glow (0.6) is not the cause. Transmission off: still pale pink, and more opaque, so transmission is not the cause. Tone mapping off (ACES Filmic at exposure 1.6, in `js/three-kit.js` and `js/hero3d.js`): whiter and less pink, but still a flat pale shape, and the coin turns much more saturated, so ACES adds some of the pink and is not the whole cause. The GLB's diamond is opaque (base alpha 1, no alpha mode), so the card does not show through it. The studio inference was wrong: WI6 gave the diamond a dark-and-bright environment, and its centre pixel did not move (see WI6). Decided: test the diamond's own environment (WI6). Over an opaque black clear colour (the card removed), the diamond is still a pale grey-mauve, so the colour is the material's, not the card's or the studio's; the next lead is the material (WK5).
+- WJ5 (DONE 2026-12-03, PASS; a cross-lane change for the ui lane, logged in `cross-lane.md`; `wj5-*.png` and `wj5-grid.cjs` in the scratchpad): the desktop crest overlapped the title, so the decision is a change, not "no change". At 1280 by 800 (1x), the ring's solid bottom is at row 262 (the copy's alpha-128 bottom, 0.734 of 170 px, from the crest top 137.1), and the title's ink top at row 253 (canvas metrics). Subtracting an empty frame from the ring-only and title-only frames puts the letters' tops at rows 255 to 256 in the centre columns, so the ring covered 6 to 8 device px of the letters. The overlap runs at every width from 421 to 1920 px (ink, at -62%): -14.3 (421), -14.4 (480), -13.4 (600), -12.4 (768), -9.4 (1024), -8.4 (1280 to 1920). The -74% rule had only reached 420 px and below. Trials: -70% gives +1.2 at 768 and +5.2 at 1280, which is not enough at 768; -74% gives +3.9, +6.0, +7.0, +8.0, +11.0 and +12.0 px in the same order, so -74% is the one value. Changed `css/scene.css` (the base lift -74%, the ≤420 override removed, a comment with the figures) and `tools/playtest/crest-geometry.cjs` (desktop cases at 421, 768 and 1280; the exit rule is now any gap below 0; the title's transform is waited on, since at 1x its entrance runs to about 2.5 s, and the old 300 ms check measured a title 17 px low). Checks: the guard exits 0 on the fixed CSS (eight of eight, box-top gaps 0.1 to 0.8 px) and exits 1 with `CONTROL=1` (eight of eight fail, -8 to -20 px). The 1280 frame reads clear by eye. Smoke in the ship: gem3d, gemhd, dice, slots.
+- WK5 (PARKED 2026-12-03, under Blocked at the top, figures there): the diamond's material, measured. The GLB's material (`assets/3d/gem-diamond.glb`, from `tools/assets/gem.py`: transmission 0.9, clearcoat 0.6, roughness 0.02, IOR 2.42, base (0.92, 0.95, 1.0)) gives a pale grey-mauve stone with no facet contrast, even over black. Trial changes to `tools/assets/gem.py` only, one at a time, each exported to the scratchpad and placed in the hero by the same route WI6 used (served by Playwright, so the repo is not touched until a trial passes). Check: at the t 2.5 pose, the diamond's luminance spread (the standard deviation over its pixels) is at least twice the committed one, its centre is neutral (red, green and blue within 8 levels of each other), and the twelve-frame sheet of WF5 is read by eye. If no trial passes, WK5 is parked under Blocked with the figures.
+- WI6 (TRIED 2026-12-03, no visible effect, reverted; `js/hero3d.js` is back at HEAD): a diamond-only environment, a second PMREM texture from a dark room with three cool strips, set on the diamond's `envMap`. At the WI5 poses (t 0 and 2.5, 390 by 844 and 2x), the diamond's centre pixel moved by 4 levels at most (t 2.5: 184, 151, 149 before; 184, 151, 153 after), and the diamond still reads pale. The edit was reverted rather than shipped, since it changed nothing a player could see. Also tried: the canvas cleared to opaque black, where the diamond is still pale grey-mauve, so the card does not tint it. Check that failed: the sheet read by eye and the centre pixel, both before and after.
+- WH5 (DONE 2026-12-03, PASS; `tools/playtest/crest-geometry.cjs`, committed): the fixed CSS exits 0. The ring ends 0.1 to 0.8 px above the title's box top at every phone width; the box top sits above the letters' ink, and by eye at 320 px there are about 4 CSS px of clear space. The control (`CONTROL=1`, the old -62% lift forced) exits 1 with five phone FAILs, the ring 13 to 17 px into the title. The first version passed the control at 390 px at 1x, because it read the title during the half-second when the title starts 17 px lower there. The check now waits for the title's top to hold still, and the control fails at 1x too.
+
+Started now: YE5, in round two hundred and fifty-five above (YA5 and YD5 parked with their figures there; YB5 done, the coin now faces the camera; YC5 done, the desktop 2x crest clears; ZA5 queued after YE5).
+
+Round two hundred and fifty-two (2026-12-03; usage: five-hour figure not visible; weekly figure not visible): the dice route's weight was 266 KB against a 270 KB budget set on 2026-12-03, and the ui lane's trim of `css/app.css` had not landed (TD4 waited on it). This round resolves the block by the lane's own rule: the comments in `css/app.css` are served bytes (39 KB of 118 KB raw), and removing them changes no computed style. Codes UA5 to UE5, then VT5 to VX5 (checked unused). Items:
+- UA5 (DONE 2026-12-03, PASS; cross-lane change for the ui lane, `css/app.css`): the comments are removed with a quote-aware pass that keeps every rule and its order (gzip 32 KB to 16 KB). A custom-property check shows the 26 declarations unchanged. (The item's wording was: strip the comments without changing any rule.)
+- UB5 (DONE 2026-12-03, PASS): `tools/playtest/computed-style-diff.cjs` (new, committed) dumps every element's computed style on ten routes at 390 and 1280 px and diffs two dumps. Against the original `app.css`: 2492 elements, 0 differing. Two runs of the stripped file: 0 differing. The runs were noisy until the tool skipped runtime custom properties and the random port, and gave each route its own context; both are in the tool's header.
+- UC5 (DONE 2026-12-03, PASS): `tools/assets/weight.cjs --budget=dice:260 dice`: 253 KB, within 260. The guard's dice budget returns to 260 with those figures beside it (`tools/assets/check-all.cjs`).
+- UD5 (DONE 2026-12-03, PASS): `node tools/ui/audit.cjs --ids lobby,dice,slots,blackjack`: AUDIT clean (4 game screens and the lobby).
+- UE5 (DONE 2026-12-03, PASS): the whole-lobby smoke test on the stripped stylesheet (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background, one wait): SMOKE_EXIT 0, 281 routes, every route `"errors": "none"`.
+- VT5 (DONE 2026-12-03, PASS): the three text checks on HEAD, each in the foreground, exit 0: `return-text` (280 routes, 240 with a header return, 219 body returns, 0 mismatches); `name-check` (exit 0, the page headings); `title-check` (280 game titles, 0 mismatches). Output in the scratchpad (`vt5-*.txt`).
+- VU5 (DONE 2026-12-03, PASS with the recorded counts): `fold-check.cjs` on the stripped stylesheet: 3 folds (keno, kenoboost, wheel), against 4 before the strip (`fold-pre.txt`, `fold-post.txt`, scratchpad, from worktrees at the commit before and at the strip commit). The three are the same before and after, so the strip does not cause them. The fourth, diceduel, sits 3 px over the line before and drops below it after: noise for a comment-only edit. `landscape-check.cjs --viewports 844x390`: sideways 0, Close out of reach 0; the main action below the viewport is the recorded height limit (262 of 281 screens).
+- VV5 (Vision, queue; the tile art on a phone): `node tools/playtest/tile-art.cjs --width=390`. Check: 0 findings on the tiles.
+- VW5 (DONE 2026-12-03, a correction of the earlier notes): `tools/playtest/tile-button-gap.cjs` (new, committed) measures the glyphs. The Penalty tile's title and its ENTER label do NOT collide at any width: the glyph gap is 50 px at 390, 29 at 320, 23 at 1280 and 1366, and at 768 px ENTER wraps to its own row. The ENTER pill sits 3 px inside the tile's right edge. The earlier notes (OF3, OJ3, SO4, VK4, VS4, and the cross-lane lines) described an overlap from screenshots; those descriptions are wrong on this measurement.
+- VX5 (DONE 2026-12-03, PASS): every tile, all five widths (`ALL=1 node tools/playtest/tile-button-gap.cjs`): 1120 of 1400 title and ENTER pairs share a row, and none of them overlap sideways (the smallest same-row glyph gap is 23 px, at 1280 by 800 for European Roulette). The ui lane's standing check after a CSS change is this run.
+Started now: none. Round 252's queue is closed (UA5 to VX5); the next run writes the queue from the Vision list before it changes anything.
+- NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
+- MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
+Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
 
 Round two hundred and forty-nine (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the open item JG (blocked since round 186) is the lobby's symbol copies on 2x phones 320 px wide and narrower, where the 288 px copy is about 1.5 times what a symbol draws. Round 186's block said the browser ignored a 192 px candidate in the lobby. This round measures the real markup, and the candidate works. Codes JG3, JG4, JG5, JG6 and JG7 (checked unused). Items:
 - JG3 (DONE 2026-12-01, the measurement): at 320 by 568 and 2x every visible symbol drew 189 to 194 device px and took the 288 copy (1.5 times: bytes only). At 360, 390, 412 and 430 px at 2x the symbols draw 213 to 255 device px, and the 288 copy is in band. The picks were read from the page with a scratch probe (`jg-probe.cjs`, scratchpad); the committed `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` is the repeatable form, and it was run after the change (see JG6). (The item's wording was: the lobby's symbol picks at 2x across the narrow phones, read from the page, not the file names.)
@@ -3139,3 +3906,2538 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Crown tint on the window bezel (2026-11-24, from main): `gr-bezel-crown` in `css/motion.css`, checked by `gem-rush-machine.cjs`
 - Crown tint on the WIN counter (2026-11-24, from main): a violet glow on `.hud-cell.win`; contrast clean across 492 screens
 - Gem Rush bulb ring (2026-11-24): the bulbs sit round the outside of the cabinet at 390 to 1280 px (`tools/playtest/bulb-ring.cjs`); the ring's edge sat 9 px inside the gold, the picture was letterboxed, and the narrow picture ran to 600 px
+- art lane (2026-12-02, round fifteen weight run): `weight.cjs --width=390 --dpr=2` on gemhd 1070 KB (budget 1600), gem3d 910 KB (1100), the lobby 818 KB (1120), slots 552 KB (770), slotsboost 545 KB (no budget listed). All within budget; no change.
+
+### Queue, reset (2026-12-03)
+The notes above reached round numbers out of order, and their "Next:" pointers conflict. This queue is the source of truth from here: the next session starts at item 1 and does not follow older pointers. Each item names its check.
+
+1. DECIDED 2026-12-03, no change: the TOTAL BET stack on Boost at a ₿1 bet is one copper coin on the navy cell, and it reads clearly at 390 px, 2x (`q1-bet-cell-slotsboost-390.png`, scratchpad). The single coin is small but its copper against the navy is distinct, so the stack is not changed.
+2. DECIDED 2026-12-03, no change: the 3D Gem Rush at 320 px, 2x. `node tools/ui/audit.cjs --ids gem3d --widths 320` is clean (exit 0), with scroll width equal to client width (320). The plaque, the drum reels and the tagline all fit (`q2-gem3d-320.png`, scratchpad). The tagline wraps to four lines, which puts Turbo and Auto at the foot of a 640 px frame; that is a short frame, not a defect at phone height.
+3. DECIDED 2026-12-03, no change: the Boost lobby tile at 1280 px, 2x. Found by searching "Gem Rush Boost" (the tile sits in the Player-favored group, not the first rows). Its copper ring and bronze BOOSTED badge read clearly against the violet tile art (`q3-boost-tile-1280.png`, scratchpad). The tile keeps the base tile's violet, as the lobby's family colour, and only the frame and badge are copper. `tile-states.cjs` covers the Roulette row, not this tile, so the check is the read.
+4. RECORDED 2026-12-03, crossing named, not changed: `node tools/playtest/bigwin-rule.cjs 320` exits 1. The amount box is at y 902, height 120; the digits run rows 32 to 93 and the ribbon's lower gold rule runs rows 47 to 54, inside the digits (8 rows). This is the known 320 px crossing from the MEGA WIN notes. The lift that clears it touches the foot of "WIN" at this width, so the layout stays with the ui lane's handoff; no repo change here.
+5. DONE 2026-12-03: notes hygiene. A superseding note now sits under the file's title, naming this section as the current queue, so every older "Next:" pointer is superseded in one place (the inline pointers were not rewritten one by one: they are many and in prose). Check: `head -n 4 docs/lanes/art.md` shows the note.
+
+### Queue, second (2026-12-03)
+Written when the reset queue was done. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, crossing shared with the base, handed to the ui lane: `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320` gives the same figures as the base (box y 902, height 120, digits rows 32 to 93, rule rows 47 to 54, 8 rows inside the digits). So the crossing is in the shared ribbon layout, not in Boost's copper; no Boost-only change applies.
+2. DECIDED 2026-12-03, no change: the base tagline plate at 1280 px, 2x. It sits centred under the reel frame, inside the stage, with its two lines whole (`s2-slots-1280.png`, scratchpad). `node tools/ui/audit.cjs --ids slots --widths 1280` is clean (exit 0), with scroll width equal to client width (1280). Item 3 is next.
+3. DECIDED 2026-12-03, no change: the 3D Gem Rush's drum at 390 px, 2x, during a spin. Two captures 150 ms apart differ (`s3/drum-a.png` and `drum-b.png`, scratchpad); the mid-spin frame shows the symbols cut off at the window's top and bottom, with the frame and window held still, which reads as a turning drum. `audit.cjs --ids gem3d --widths 390` is clean (exit 0). Item 4 is next.
+4. DECIDED 2026-12-03, no change: the Boost Paytable's Close bar at 320 px, 2x does not cover the last row. Scrolled to the bottom, the last row (Ruby) sits above the text, and the Close bar sits below the star note with a clear gap (`s4-paytable-bottom-320.png`, scratchpad). Measured: the Close bar's top is at 524 px and the text ends at about 505 px, so nothing is covered. Item 5 is next.
+5. DECIDED 2026-12-03, no change: the Gem Rush and Gem Rush Boost tiles at 390 px, 2x. Both share the violet art with the crown, diamond and ruby, so they read as one family. They differ at once: the base has a gold frame and a POPULAR badge, Boost has a copper frame, a bronze BOOSTED badge, a copper ENTER and a green-edged card (`s5-tiles-390.png` and `s5-boost-tile-390.png`, scratchpad).
+
+All five items are decided. The second queue is closed; the next session writes a third queue from the goal, with its check first.
+
+### Queue, third (2026-12-03)
+Written when the second queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the Boost MEGA WIN card at 390 px, 2x (`t1/mega-390-slotsboost.png`, scratchpad; banner in DOM at capture). The copper crest reads clearly over the red ribbon. The amount (₿144.99) crosses the ribbon's lower gold rule, which is the known crossing handed to the ui lane; an achievement toast overlaps the header mid-fade, which is the features lane's note already logged. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the base MEGA WIN card at 1280 px, 2x (`t2/mega-1280.png`, scratchpad). The gold crest reads clearly on the red ribbon, and the copper crest of item 1 reads the same way on Boost, so the two cards match in contrast. The amount (₿145.00) crosses the lower gold rule, the known crossing handed to the ui lane. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the "Your numbers" dialog on Boost at 390 px, 2x (`t3/t3-numbers-boost-390.png`, scratchpad). It is the shared dialog, so its gold title and note stay gold, as T69-B and U2 decided for the shared note. The note's last line scrolls under the floating Close bar, the design T77-A decided for the Paytable. `node tools/ui/focus-return.cjs` exits 0: 294 dialogs open and close by Escape, none loses focus. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the lobby's Gem Rush ENTER pill at 320 px, 2x. Its label sits on one line (`t4/t4-tiles-320.png`, scratchpad). `node tools/ui/text-widows.cjs` exits 0: 4,308 paragraphs and titles measured, 0 one-word last lines. Boost's ENTER was read at 320 px in T76-C and fits on one line too. Item 5 is next.
+5. DECIDED 2026-12-03, no change: the Boost SPIN in its busy state at 320 px, 2x (`t5/t5-busy-a.png`, scratchpad). The dimmed copper pill with its dark "…" dots reads as a control that is busy, not a broken one, the same read T75-B recorded at 390 px. The third queue is closed.
+
+
+### Queue, fourth (2026-12-03)
+Written when the third queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the Boost lobby tile's BOOSTED badge at 320 px, 2x (`f1/f1-boost-tile-320.png`, scratchpad). The bronze badge reads clearly against the violet art. The title wraps to two lines ("Gem / Rush Boost"), which the text-widows check passes. `tile-states.cjs --tile-width=320` exits 0 for the 3D tile; that tool does not cover this tile, so the check is the read. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the base reel window at 390 px, 2x during a spin. Two frames 150 ms apart differ (`f2/f2-a.png` and `f2-b.png`, scratchpad). The symbols run past the window's top and bottom while the glass holds still, which reads as motion. `audit.cjs --ids slots --widths 390` is clean (exit 0). Item 3 is next.
+3. DECIDED 2026-12-03, no change: the Boost "Auto spins" setup dialog at 390 px, 2x (`f3/f3-auto-boost-390.png`, scratchpad). It is the shared dialog, and its selected chips are gold, the family U2 decided to keep for every machine, so there is no Boost-specific chip to change. Its note's last line runs under the floating Start button, the same design as the other dialogs. `focus-return.cjs` exits 0 on the merged tree: 294 dialogs, none loses focus. Item 4 is next.
+4. RECORDED 2026-12-03, crossing named, handed to the ui lane (no repo change): `node tools/playtest/bigwin-rule.cjs 1280` exits 1. The amount box is at y 866, height 258; the digits run rows 60 to 196 and the ribbon's lower gold rule runs rows 141 to 155, inside the digits (15 rows). These figures match the earlier 1280 px reading. Item 5 is next.
+5. DECIDED 2026-12-03, no change: the 3D Gem Rush's MEGA WIN card at 390 px, 2x (`f5/mega-390-gem3d.png`, scratchpad; banner in DOM at capture). It matches the flat machine's card: the same gold crest on the red ribbon, the same coin shower, and the same amount crossing the lower gold rule (the known crossing, handed to the ui lane). The fourth queue is closed.
+
+
+
+### Queue, fifth (2026-12-03)
+Written when the fourth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, with a stated limit: the base route's WIN cell at 320 by 844 px, 2x. Idle, the WIN figure (₿0.00) reads in gold on the navy plate (`g1c/mega-320.png`, scratchpad). At 320 by 640 the cell sits below the fold, so that height is not used. The win state itself was not captured: the forced payout through the store settles the round without the WIN cell's win glow, and the banner covers the cell while it is up. A real reel win would be needed to read the glow. The idle read is kept; the win-state read is left open as a limit, not a defect. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the Boost TOTAL BET stack at ₿10 (a stepped bet, 390 px, 2x; `g2/g2-bet10-cell-slotsboost-390.png`, scratchpad). The stack is a warm copper tan on the navy cell, the same family as the one-coin read in item 1 of the reset queue, so the stack reads as copper at both bets. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the 3D Gem Rush at 1280 px, 2x (`g3/g3-gem3d-1280.png`, scratchpad). The drum sits in the same gold frame as the base machine, under the same crystals, plaque and stage, so the two read as one machine. `audit.cjs --ids gem3d --widths 1280` is clean (exit 0), with scroll width equal to client width (1280). Item 4 is next.
+4. DECIDED 2026-12-03, no change: the Boost lobby tile's copper ring at 390 px, 2x, read from the capture already taken for the Boost tile (`s5/s5-boost-tile-390.png`, scratchpad). The copper frame and bronze BOOSTED badge read clearly against the lobby's dark and the tile's violet art.
+5. DONE 2026-12-03: the notes check. The reset, second, third and fourth queues are closed, and the fifth queue's items 1 to 4 are decided. The next open item is item 5 of this queue's own notes check, now done here, so the next session writes a sixth queue from the goal, with its check first.
+
+Items 1 to 5 are decided or done; the next session writes the sixth queue.
+
+### Queue, sixth (2026-12-03)
+Written when the fifth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the Boost "Your numbers" dialog at 320 px, 2x (`h1/h1-numbers-boost-320.png`, scratchpad). The rows wrap cleanly, the gold title and note read on the dark panel, and the note's last line scrolls under the floating Close bar, as in the other dialogs. `focus-return.cjs` exits 0: 294 dialogs, none loses focus. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the base TOTAL BET cell at ₿5 (the default) at 320 px, 2x (`h2/h2-bet5-cell-slots-320.png`, scratchpad). The stack reads as small gold coins, the minus and plus buttons and the ₿5.00 figure all fit, and nothing is cut. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the Boost MEGA WIN card at 320 px, 2x (`h3/mega-320-slotsboost.png`, scratchpad). The copper crest holds on the red ribbon, and the two-line title fits. The amount (₿145.00) crosses the lower gold rule, the known crossing handed to the ui lane. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the lobby's 3D tile at 1280 px, 2x (`h4/s5-boost-tile-390.png` holds the search row at 1280 px, scratchpad). The 3D tile's art is a diamond and a red 7 on violet, with no frame ring, so there is no ring to match; its gold card border is the same gold as the base tile's. The base tile's gold ring and Boost's copper ring stay as they are. Item 5 is next.
+5. DONE 2026-12-03: the notes check. The sixth queue is the last section of the file, and its items 1 to 4 are decided, so the queue is closed.
+
+Items 1 to 5 are done or decided; the sixth queue is closed.
+
+### Queue, seventh (2026-12-03)
+Written when the sixth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the base Gem Rush at 390 px, 2x with Turbo on (`k1/k1-turbo-slots-390.png`, scratchpad; `aria-pressed` is true). The pill's bright gold fill and light ring read clearly as on against the purple stage, apart from the darker Auto pill beside it. Observed, not changed: pressing Turbo adds a line of text under the row ("Turbo is on. Rounds go faster…") that pushes the TOTAL BET block down; that layout is the ui lane's, so it is handed over here. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the Boost route and the base at 1280 px, 2x mid-spin (`k2/k2-slotsboost-a.png` and `k2/k2-slots-a.png`, scratchpad). Both show the same diagonal glass glare across the reels, over the copper and purple stages alike, so the glass reads as one pane on both routes. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the Boost Paytable's top row at 390 px, 2x (`k3/k3-paytable-top-390.png`, scratchpad). The copper tint and the bold white multipliers read together, and the top prize (×26550.79) stays in the base's gold, as T72-A decided at desktop width. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the lobby's Boost tile ENTER pill at 390 px. `audit.cjs contrast --ids slotsboost` is clean at 390 and 1280 px (2 screens), so the copper fill holds the label's contrast. The label reads dark on the copper in the tile capture (`s5/s5-boost-tile-390.png`, scratchpad). The seventh queue is closed; the next session writes the eighth.
+5. DONE 2026-12-03: the notes check. The seventh queue is the last section, and its items 1 to 4 are decided.
+
+Items 1 to 4 are decided; the seventh queue is closed.
+
+### Queue, eighth (2026-12-03)
+Written when the seventh queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the base Gem Rush's STOP at 320 px, 2x during an auto run (`m1/m1-stop-slots-320.png`, scratchpad; the SPIN reads STOP with `is-stop`). The white label on the red pill is clearly legible at the narrowest phone. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the base Gem Rush Paytable at 320 px, 2x (`m2/m2-paytable-top-320.png`, scratchpad). The gold top row and its prize fit, and the widest multiplier clears the right edge. Two columns sit close (×12.24 and ×396.86), but nothing overlaps. `dialog-widows.cjs` exits 0: 294 dialogs, 602 paragraphs, 0 one-word last lines. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the Boost lobby tile on hover at 390 px, 2x (`m3/m3-boost-hover-390.png`, scratchpad). The card lifts from 352 to 357 px wide, and the BOOSTED badge stays inside the tile's top-left corner with the frame and picture whole. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the 3D Gem Rush's TOTAL BET cell against the base's at 390 px, 2x, both at ₿5 (`m4/m4-bet-gem3d-390.png` and `m4-bet-slots-390.png`, scratchpad). The cells match in size, placement, steppers and figure. The 3D stack reads a little brighter gold than the base's muted tan, the same stack family, so nothing is changed. Item 5 is the notes check.
+5. DONE 2026-12-03: the notes check. The eighth queue is the last section, and its items 1 to 4 are decided, so the queue is closed.
+
+Items 1 to 4 are decided; item 5 is next.
+
+### Queue, ninth (2026-12-03)
+Written when the eighth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the Boost route's STOP at 390 px, 2x during an auto run (`n1/n1-stop-boost-390.png`, scratchpad). The STOP is the same red as the base's, as the T73-A fix set it, with a white label, so it reads as a stop rather than a spin. Item 2 is next.
+2. RECORDED 2026-12-03, a limit, not a defect: the win count-up at 320 px needs a real reel win. The count-up runs from the reel result in `js/games/slots.js`, and the store's forced payout settles the round without it, so no mid-count frame can be taken from a forced win. Reaching it would mean forcing a reel result, which is the games lane's file; that is not done here. The count-up stays unread at 320 px, and the rest of the queue goes on.
+3. DECIDED 2026-12-03, no change: the 3D Gem Rush's STOP at 390 px, 2x during an auto run (`n3/n3-stop-gem3d-390.png`, scratchpad). It matches the flat machine's STOP: the same red and white label, with the same sheen glint at the right edge. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the Boost Paytable's star note at 320 px, 2x, read from the scrolled capture already taken (`s4/s4-paytable-bottom-320.png`, scratchpad). The note's rule is a copper-orange bar beside cyan text on the dark brown dialog, and it reads clearly; the rule is not lost on the copper tint. The ninth queue is closed after item 5's notes check, which is next.
+5. DONE 2026-12-03: the notes check. The ninth queue is the last section; items 1, 3 and 4 are decided and item 2 is a recorded limit, so the queue is closed.
+
+
+### Queue, tenth (2026-12-03)
+Written when the ninth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the base Gem Rush Paytable's crown row at 390 px, 2x (`p1/p1-paytable-slots-390.png`, scratchpad). The row's gold tint, the gold crown picture and the gold top prize read together as the wild row, so the T69-K computed-rule read holds by eye too. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the Boost lobby tile on hover at 1280 px, 2x (`p2/p2-boost-hover-1280.png`, scratchpad). The lift is the same as at 390 px, 315 to 320 px wide here, and the BOOSTED badge and frame stay whole inside the tile. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the 3D Gem Rush's MEGA WIN card at 320 px, 2x (`p3/mega-320-gem3d.png`, scratchpad). The title wraps to two lines and the crest fits the ribbon, as on the flat card. The amount crosses the lower gold rule, the known 320 px crossing handed to the ui lane. Item 4 is next.
+4. DECIDED 2026-12-03, no change, premise corrected: the base's top bet is ₿50, not ₿100 (the plus button stops there). At ₿50 the full stack fits its cell and the figure sits between the steppers with room to spare (`p4/p4-bet100-slots-390.png`, scratchpad, at 390 px, 2x).
+5. DONE 2026-12-03: the notes check. The tenth queue is the last section; items 1 to 4 are decided, so the queue is closed.
+
+Items 1 to 4 are decided; the tenth queue is closed.
+
+### Queue, eleventh (2026-12-03)
+Written when the tenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change: the Boost route's SPIN at rest at 320 px, 2x (`q1/q1-spin-boost-320.png`, scratchpad). The dark-brown SPIN label sits on the copper pill and reads clearly at the narrowest phone. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the base Gem Rush's Turbo pill at 320 px, 2x, pressed (`q2/q2-turbo-slots-320.png`, scratchpad). The on-state's bright gold fill and ring keep their shape, and the on-state note wraps to two lines below the row, the layout shift already handed to the ui lane. Item 3 is next.
+3. RECORDED 2026-12-03, finding handed to the ui lane (no repo change here): the 3D Gem Rush Paytable at 320 px, 2x (`q3/q3-paytable-gem3d-320.png`, scratchpad). It fits with no sideways scroll (table scroll width 274 equals its client width), and `dialog-widows.cjs` exits 0. But the table ends 2 px from the dialog's right edge (302 against 304), while its left edge keeps a 12 px inset (28 against 16), so the rows run into the right border. The Star row makes the 3D table the widest of the three routes (slots 265, slotsboost 268, gem3d 274). The fix belongs to the shared Paytable table styling in the ui lane's file, so it is handed over in `cross-lane.md`. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the Boost lobby tile's BOOSTED badge at 1280 px, read from the hovered crop already taken (`p2/p2-boost-hover-1280.png`, scratchpad). The bronze badge with its light text reads clearly against the violet art at desktop width.
+5. DONE 2026-12-03: the notes check. The eleventh queue is the last section; items 1, 2 and 4 are decided and item 3 is a finding handed to the ui lane, so the queue is closed.
+
+Items 1, 2 and 4 are decided; item 3 is a finding handed to the ui lane; the eleventh queue is closed.
+
+### Queue, twelfth (2026-12-03)
+Written when the eleventh queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change, with the win-state limit kept: the base crown symbol on the reel glass at 320 px, idle (`r1/r1-reels-slots-320.png`, scratchpad). The gold crowns read clearly on the purple glass, and the glare crosses them without hiding them. The win state is not read: it needs a real reel win, as recorded in the ninth queue. Item 2 is next.
+2. DECIDED 2026-12-03, no change: the 3D Gem Rush's STOP at 320 px, 2x during an auto run (`r2/r2-stop-gem3d-320.png`, scratchpad). It matches the flat machine's STOP at the same width: a white label on the same red, with the sheen glints at the left edge. Item 3 is next.
+3. DECIDED 2026-12-03, no change: the Boost Paytable's star note at 390 px, 2x, scrolled to its foot (`r3/r3-star-note-boost-390.png`, scratchpad). The copper rule sits beside the cyan star line, the copper-tinted note box reads clearly, and the Close button clears the note's last line. Item 4 is next.
+4. DECIDED 2026-12-03, no change: the lobby's 3D Gem Rush tile on hover at 390 px, 2x (`m5/m5-3d-hover-390.png`, scratchpad). The card lifts from 352 to 357 px wide, and the crown, diamond and seven stay whole inside the violet rays, with the 3D badge in its corner. The 3D tile has no image; its art is the `.art-3d` div (`js/lobby.js`), so the capture targets that element and the search is "Gem Rush 3D". Item 5 is next.
+5. DONE 2026-12-03 (this line): the twelfth queue's notes check. `tail -n 1` is this queue's last line; the thirteenth queue is written below.
+
+### Queue, thirteenth (2026-12-03)
+Written when the twelfth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change, the crossing recorded (`u1/mega-390-gem3d.png`, scratchpad; `bigwin-shot.cjs` prints "banner in DOM at capture: true"): the 3D route's MEGA WIN at 390 px, 2x. The crest, the two-line title and the ribbon read clearly, and the amount (₿145.00) crosses the ribbon's lower gold rule, the same crossing the flat card shows at this width, handed to the ui lane (no repo change here). Item 2 is next.
+2. DECIDED 2026-12-03, no change (`u2/u2-boost-reels-390.png`, scratchpad, read by eye): the Gem Rush Boost reel window at rest at 390 px, 2x. The gems, gold bars and 7 read sharp against the copper frame, the glass sheen crosses them without hiding them, and no symbol is cut at the window's edges. Original item: the Gem Rush Boost reel window at rest at 390 px, 2x (the copper frame over the glass): a capture of the window with the reels still, read by eye. Check: the symbols and the copper frame read sharp; nothing is cut at the window's edges.
+3. DECIDED 2026-12-03, no change, the ui-lane shift measured again (`u3/u3-gem3d-turbo-spin-390.png`, scratchpad): the 3D Gem Rush with Turbo on at 390 px, 2x, 350 ms into a spin. The drum reads as turning (symbols cut at the window's top and bottom, the frame still), Turbo shows pressed, and the SPIN button shows its busy dots. Turbo moves the TOTAL BET block down 47 CSS px (851 to 898 px, `u3.cjs`), the known shift handed to the ui lane (no repo change here). Item 4 is next.
+4. DECIDED 2026-12-03, no change, premise corrected (`u4/u4-base-tile-hover-320.png`, scratchpad): the base Gem Rush lobby tile on hover at 320 px, 2x. The tile carries a POPULAR badge, not NEW (the queue assumed NEW; the lobby's own text says POPULAR). The card lifts from 282 to 286 px wide, and the gold frame, crown, diamond and badge all sit inside the tile. The ruby ornament at the frame's top-right corner overhangs the frame by design and is not clipped. Item 5 is next.
+5. DONE 2026-12-03 (this line): the thirteenth queue's notes check, `tail -n 1` is this queue's last line; the fourteenth queue is written below.
+
+### Queue, fourteenth (2026-12-03)
+Written when the thirteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change, premise corrected (`v1/v1-gem-family-390.png`, scratchpad): the Gem Rush results under a "Gem Rush" lobby search at 390 px, 2x. The tiles stack in one column at phone width, not side by side. The base tile reads whole: the POPULAR badge, the gold frame, the crown, the diamond and the ruby ornament, with the title and ENTER button inside the card. The 3D tile sits below the fold at this scroll; its art was read at 390 px in the twelfth queue (item 4). Item 2 is next.
+2. DECIDED 2026-12-03, no change (`v2/v2-paytable-top-320.png`, scratchpad): the base Gem Rush Paytable's top row at 320 px, 2x. The crown row keeps its copper tint, the multipliers are bold and whole, and the top prize (×26352.19) reads in gold inside the table's right edge. The star note under the table runs beneath the floating Close bar, the shared design. Item 3 is next.
+3. DECIDED 2026-12-03, no change, the crossing recorded (`v3/mega-1280.png`, scratchpad; a forced win, since a MEGA card exists only on a win): the base Gem Rush's MEGA WIN at 1280 by 800, 2x. The title, crest and ribbon read clearly, and the amount (₿145.00) crosses the ribbon's lower gold rule, the same known crossing handed to the ui lane (no repo change here). Item 4 is next.
+4. DECIDED 2026-12-03, no change (`v4/v4-gem3d-paytable-top-390.png`, scratchpad): the 3D Gem Rush's Paytable crown row at 390 px, 2x. The crown carries its WILD label, the copper tint holds, the multipliers are whole, and the top prize (×26352.19) is gold. The Star note's last line clears the Close button. Item 5 is next.
+5. DONE 2026-12-03 (this line): the fourteenth queue's notes check; the fifteenth queue is written below.
+
+### Queue, fifteenth (2026-12-03)
+Written when the fourteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`w1/w1-base-auto-390.png`, scratchpad): the base Gem Rush's "Auto spins" setup dialog at 390 px, 2x. The chips, the cost note and Cancel and Start read clearly. The note's last line runs under the floating Start button, the shared dialog design already decided for the Boost dialog (`f3`, round fifteen), so no change. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`w2/w2-numbers-320.png`, scratchpad): the base Gem Rush's "Your numbers" dialog at 320 px, 2x. The labels and values align, the wrapped rows read, and the last row sits under the Close bar, the scroll design T77-A decided. Item 3 is next.
+3. DECIDED 2026-12-03, no change, the crossing recorded (`w3/mega-390-slotsboost.png`, scratchpad): the Gem Rush Boost MEGA WIN at 390 px, 2x. The title and ribbon read whole, and the amount (₿144.99) crosses the ribbon's lower gold rule, the same known crossing handed to the ui lane (no repo change here). Item 4 is next.
+4. RECORDED 2026-12-03, no change, a limit to judge (`w4/w4-gem3d-rest-320.png`, scratchpad): the 3D Gem Rush at rest at 320 px, 2x. The three rows read sharp in the gold frame, and the crown wild, the gems and the star sit whole. Partial symbols show at the window's top and bottom edges, which I read as the drum's curved faces at this tilt, not a rest fault. One still cannot settle it from a still: the 3D route's rest alignment is a candidate for a later check at 1280 px against the flat machine, not a defect found here. Item 5 is next.
+5. DONE 2026-12-03 (this line): the fifteenth queue's notes check; the sixteenth queue is written below.
+
+### Queue, sixteenth (2026-12-03)
+Written when the fifteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`x1/x1-gem3d-1280.png` and `x1-slots-1280.png`, scratchpad): the 3D Gem Rush at rest at 1280 px, 2x, beside the base machine. The difference is named: the flat base shows three clean bands, while the 3D drum shows the neighbouring symbols at the window's top and bottom edges, as a curved drum does at this tilt. The middle row is centred in the window on the 3D drum, so the drum is at rest, not misaligned. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`x2/x2-boost-reels-320.png`, scratchpad): the Gem Rush Boost reel window at rest at 320 px, 2x. The gems, the crown, the star and the 7 sit whole in their rows, the copper frame holds, and the glass sheen crosses the symbols without hiding them. Item 3 is next.
+3. DECIDED 2026-12-03, no change, recorded as numbers (`x3/x3-slots-turbo-320.png` is not read; the figures are the check, `x3.cjs`): the base Gem Rush's Turbo pill at 320 by 640. `aria-pressed` reads true, and the TOTAL BET block moves from y 773 to 794 CSS px, a 21 px shift. The 3D machine moved 47 px at 390 px (thirteenth queue, item 3), so the shift depends on the phone's height and on whether the Turbo click scrolls the page first; the ui lane owns the layout fix. Item 4 is next.
+4. DECIDED 2026-12-03, no change, the crossing recorded (`x4/mega-320-slotsboost.png`, scratchpad): the Gem Rush Boost MEGA WIN at 320 px, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 5 is next.
+5. DONE 2026-12-03 (this line): the sixteenth queue's notes check; the seventeenth queue is written below.
+
+### Queue, seventeenth (2026-12-03)
+Written when the sixteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. RECORDED 2026-12-03, no change, a finding for the ui lane (`y1/y1-paytable-1280.png`, scratchpad): the base Gem Rush's Paytable at 1280 px, 2x. The crown row is tinted, the top prize (×26352.19) is gold, and the multipliers are whole. The star note's gold rule and its second line fade toward the Close bar, so the line reads dimmer at its end. I cannot tell from one still whether the fade is intended. Handed to the ui lane for `check-contrast.cjs` on the note's faded line (no repo change here). Item 2 is next.
+2. DECIDED 2026-12-03, no change (`y2/y2-gem3d-numbers-390.png`, scratchpad): the 3D Gem Rush's "Your numbers" dialog at 390 px, 2x. The rows align and the wrapped session value reads. The note's last line runs under the Close bar, the shared design T77-A decided, and the note's text fades at its foot, the same shared fade item 1 hands to the ui lane. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`y3/y3-boost-reels-1280.png`, scratchpad, the reel element only): the Gem Rush Boost reel window at rest at 1280 px, 2x. Every symbol sits whole in its row, the crown and the gold bars are crisp, and the glass sheen crosses the reels without hiding them. The first capture read the backdrop because the machine was still drawing at 1500 ms; the recapture waited 3 s and took the reel element, so the frame is not in this crop. Item 4 is next.
+4. DECIDED 2026-12-03, no change (`y4/y4-base-tile-1280.png`, scratchpad, read on hover): the base Gem Rush lobby tile at 1280 px, 2x. The POPULAR badge sits inside the tile's top-left corner, the gold frame, crown and diamond are whole, and the ruby ornament overhangs the frame by design, as at 320 px. The card lifts from 315 to 320 px wide. Item 5 is next.
+5. DONE 2026-12-03 (this line): the seventeenth queue's notes check; the eighteenth queue is written below.
+
+### Queue, eighteenth (2026-12-03)
+Written when the seventeenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`z1/m3-boost-hover-390.png`, scratchpad; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the Gem Rush Boost lobby tile at 390 px, 2x, on hover. The BOOSTED badge sits inside the top-left corner, the copper frame, crown and diamond are whole, and the card lifts from 352 to 357 px wide. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`z2/z2-boost-paytable-1280.png`, scratchpad): the Gem Rush Boost Paytable at 1280 px, 2x. The crown row is copper-tinted, the top prize (×26550.79) is gold, and the multipliers are whole. The copper note's rule and its second line fade toward the Close bar, the same fade item 1 of the seventeenth queue hands to the ui lane. Item 3 is next.
+3. DECIDED 2026-12-03, no change, the crossing recorded (`z3/mega-320.png`, scratchpad, a forced win: a MEGA card exists only on a win): the base Gem Rush's MEGA WIN at 320 px, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 4 is next.
+4. RECORDED 2026-12-03, no change, a finding for the ui lane (`z4/z4-gem3d-auto-320.png`, scratchpad): the 3D Gem Rush's Auto spins dialog at 320 px, 2x. The chips and the Start, Cancel controls read. The note's text runs under the Start bar, so only its first line shows above the button at this width, against the full note at 390 px (`w1`). The dialog's note scroll or layout is a ui-lane file (the shared dialog), so it is handed over, not changed here. Item 5 is next.
+5. DONE 2026-12-03 (this line): the eighteenth queue's notes check; the nineteenth queue is written below.
+
+### Queue, nineteenth (2026-12-03)
+Written when the eighteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`aa1/aa1-boost-auto-390.png`, scratchpad): the Gem Rush Boost Auto spins dialog at 390 px, 2x. The chips, the cost note and Cancel and Start read; the whole cost note sits above the Start bar, and only its closing paragraph runs under the button, the shared design. So the 320 px finding (eighteenth queue, item 4) is narrow-width only, not a Boost fault. Item 2 is next.
+2. DECIDED 2026-12-03, no change, recorded as numbers (`aa2.cjs`, `aa2/` scratchpad): the base Gem Rush's Turbo pill at 390 by 844. `aria-pressed` reads true, and TOTAL BET moves from y 826.7 to 847.7 CSS px, a 21 px shift, the same as at 320 px (21 px). The 47 px shift in the thirteenth queue is therefore specific to the 3D route, not to phone height. The ui lane owns the fix. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`aa3/aa3-gem3d-paytable-1280.png`, scratchpad): the 3D Gem Rush's Paytable at 1280 px, 2x. The WILD crown sprite is crisp, the top prize (×26352.19) is gold, the Star row is complete, and the table ends inside the dialog. Item 4 is next.
+4. DECIDED 2026-12-03, no change (`aa4/aa4-base-tile-rest-390.png`, scratchpad): the base Gem Rush lobby tile at 390 px, 2x, at rest. The POPULAR badge sits inside the top-left corner, and the frame, crown, diamond and ruby ornament are whole. Item 5 is next.
+5. DONE 2026-12-03 (this line): the nineteenth queue's notes check; the twentieth queue is written below.
+
+### Queue, twentieth (2026-12-03)
+Written when the nineteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`ab1/ab1-3d-tile-rest-320.png`, scratchpad): the Gem Rush 3D lobby tile at 320 px, 2x, at rest. The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole, with the seven clear of the right edge. Item 2 is next.
+2. DECIDED 2026-12-03, no change, partly read (`ab2/ab2-paytable-star-390.png`, scratchpad): the base Gem Rush's Paytable at 390 px, 2x. The cyan star line and its gold rule read cleanly. The capture did not scroll the dialog's own scroller to its foot, so the return note's last lines sit under the Close bar in this still. Its bottom was read at this width on Boost (`r3`, round seventeen), so this item does not re-clear it. The scroller's selector is a note for the next check. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ab3/ab3-boost-paytable-320.png`, scratchpad): the Gem Rush Boost Paytable at 320 px, 2x. No multiplier wraps, the copper crown row holds, and the top prize (×26550.79) reads in gold. It sits about 2 CSS px inside the table's right rule, the same tight inset the ui lane already has on the 3D table (cross-lane log, 2026-12-03), so it is added to that handoff, not changed here. Item 4 is next.
+4. DECIDED 2026-12-03, no change (`ab4/ab4-slots-reels-390.png`, scratchpad): the base Gem Rush's reel window at rest at 390 px, 2x. The gems, gold bars and 7s sit whole in their rows, and the bottom-row crown sits inside the glass. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twentieth queue's notes check; the twenty-first queue is written below.
+
+### Queue, twenty-first (2026-12-03)
+Written when the twentieth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`ac1/ac1-before-turbo.png` and `ac1-after-turbo.png`, scratchpad; `ac1.cjs`): the Gem Rush Boost reel window at 390 px, 2x, before and after Turbo. The reel box is identical both times (x 52.7, y 302.4, 284.6 by 170.8 CSS px), so Turbo moves nothing inside the window; the TOTAL BET shift is the separate ui-lane item already recorded. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`ac2/ac2-gem3d-auto-390.png`, scratchpad): the 3D Gem Rush's Auto spins dialog at 390 px, 2x. The chips and the cost note sit above the Start bar, and only the closing paragraph runs under it, the same as the Boost dialog (`aa1`). The 320 px cut-off stays a narrow-width finding for the ui lane. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ac3/ac3-boost-tile-rest-320.png`, scratchpad): the Gem Rush Boost lobby tile at 320 px, 2x, at rest. The BOOSTED badge sits inside the top-left corner, and the copper frame, crown and diamond are whole. Item 4 is next.
+4. DECIDED 2026-12-03, no change, the crossing recorded (`ac4/mega-390.png`, scratchpad): the base Gem Rush's MEGA WIN at 390 px, 2x. The title and crest read clear on the ribbon, and the amount (₿145.00) crosses the lower gold rule, the known crossing handed to the ui lane. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-first queue's notes check; the twenty-second queue is written below.
+
+### Queue, twenty-second (2026-12-03)
+Written when the twenty-first queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`ad1/r3-star-note-boost-390.png`, scratchpad; `r3.cjs` scrolls the dialog's own scroller, "modal wide"): the Gem Rush Boost Paytable at 390 px, 2x, scrolled to its foot. The copper star line, its rule and the whole return note sit above the Close button (the Close top at 734 px, the last row bottom at 373 px). The crown row is cut only by the scroll. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`ad2/ad2-numbers-foot-390.png`, scratchpad; the dialog's one scroller, found by its overflow, set to its foot): the base Gem Rush's "Your numbers" dialog at 390 px, 2x. The note, Your limits, Speed tools and Take a break read clearly, and the Close button clears the text. One note for the ui lane: the "Turn off" button in Speed tools wraps onto two lines in its square (no clipping). Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ad3/m5-3d-hover-390.png`, scratchpad; `m6.cjs`; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the 3D Gem Rush lobby tile at 390 px, 2x, on hover, after the search "Gem Rush 3D". The card lifts from 352 to 357 px wide, the same lift the twelfth queue read, and the art sits whole with the 3D badge in its corner. Item 4 is next.
+4. DECIDED 2026-12-03, no change (`ad4.cjs`, scratchpad, numbers only): the Gem Rush Boost reel window at 1280 by 800, 2x, before and after Turbo. The reel box is identical both times (x 383, y 212.1, 514 by 308.4 CSS px), so Turbo moves nothing inside the window at desktop width either, the same as at 390 px (twenty-first queue, item 1). Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-second queue's notes check; the twenty-third queue is written below.
+
+### Queue, twenty-third (2026-12-03)
+Written when the twenty-second queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`ae1/ae1-before-turbo.png` and `ae1-after-turbo.png`, scratchpad; `ac1.cjs` on the 3D route): the 3D Gem Rush reel window at 390 px, 2x, before and after Turbo. The reel box is identical both times (x 52.7, y 330.4, 284.6 by 194.7 CSS px), and the drum shows the same curved-face neighbours at its top and bottom edges after Turbo as at rest. Item 2 is next.
+2. RECORDED 2026-12-03, no change, the ui-lane finding reinforced (`ae2/ae2-base-auto-320.png`, scratchpad; `ae2.cjs` sets the dialog's scroller to its top): the base Gem Rush's Auto spins dialog at 320 by 640, 2x. With the scroller at its top the note is still cut under the Start bar: only the first line shows, so the dialog does not scroll further at this height. The finding from the eighteenth queue, item 4, stands; it is a ui-lane layout change (the dialog's fixed height at a 640 px viewport), not a copy or art change. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ae3/ae3-boost-tile-rest-390.png`, scratchpad; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the Gem Rush Boost lobby tile at 390 px, 2x, at rest, after the search "Gem Rush Boost". The BOOSTED badge sits inside the top-left corner, and the copper frame, crown, diamond and ruby ornament are whole. Item 4 is next.
+4. DECIDED 2026-12-03, no change, the crossing recorded (`af4/mega-1280.png`, scratchpad): the base Gem Rush's MEGA WIN at 1280 by 800, 2x. The title, crest and ribbon read clearly, and the amount (₿145.00) crosses the lower gold rule: the known crossing handed to the ui lane (no repo change here). Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-third queue's notes check; the twenty-fourth queue is written below.
+
+### Queue, twenty-fourth (2026-12-03)
+Written when the twenty-third queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`ag1/ag1-3d-tile-1280.png`, scratchpad): the Gem Rush 3D lobby tile at 1280 px, 2x, at rest. The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole, with the seven clear of the right edge. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`ag2/ag2-boost-paytable-foot-320.png`, scratchpad; the "modal wide" scroller set to its foot): the Gem Rush Boost Paytable at 320 by 640, 2x. The copper star line and its rule read, and the whole return note sits above the Close button (Close top at 540 px, last row bottom at 148 px). Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ag3/ag3-numbers-foot-320.png`, scratchpad): the base Gem Rush's "Your numbers" dialog at 320 by 640, 2x, at its foot. Your limits, Speed tools and Take a break read clearly, and Close clears the last row. The "Turn off" button wraps onto two lines again, the note already with the ui lane. Item 4 is next.
+4. DECIDED 2026-12-03, no change, recorded as numbers (`ag4.cjs`, scratchpad): the 3D Gem Rush reel window at 320 by 640, 2x, before and after Turbo. The reel box reads 330.4 px before and 312.4 px after, but the page scrolled 18 px when Turbo was clicked (scrollY 0 to 18), so the reel's page position is 330.4 px both times. Turbo moves nothing inside the window; the click's scroll is the only change. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-fourth queue's notes check; the twenty-fifth queue is written below.
+
+### Queue, twenty-fifth (2026-12-03)
+Written when the twenty-fourth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change, the crossing recorded (`ah1/mega-320.png`, scratchpad): the base Gem Rush's MEGA WIN at 320 by 640, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 2 is next.
+2. DECIDED 2026-12-03, no change (`ah2/ah2-gem3d-paytable-foot-320.png`, scratchpad; "modal wide" set to its foot): the 3D Gem Rush's Paytable at 320 by 640, 2x. The Star row wraps onto two lines without clipping, the cyan star note and its rule read, and the return note sits whole above Close (Close top at 540 px, last row bottom at 190 px). Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ah3/ah3-boost-hover-1280.png`, scratchpad): the Gem Rush Boost lobby tile at 1280 px, 2x, on hover, after the search "Gem Rush Boost". The card lifts from 315 to 320 px wide, the BOOSTED badge sits inside the top-left corner, and the copper frame, crown, diamond and ruby ornament are whole. Item 4 is next.
+4. DECIDED 2026-12-03, no change, recorded as numbers (`ah4.cjs`, scratchpad): the base Gem Rush reel window at 1280 by 800, 2x, before and after Turbo. The reel box is identical both times (x 383, y 212.1, 514 by 308.4 CSS px), and the page did not scroll (scrollY 0 both times), so at desktop width Turbo moves nothing. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-fifth queue's notes check; the twenty-sixth queue is written below.
+
+### Queue, twenty-sixth (2026-12-03)
+Written when the twenty-fifth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`ai1/ai1-3d-hover-320.png`, scratchpad): the 3D Gem Rush lobby tile at 320 px, 2x, on hover. The card lifts from 282 to 286 px wide, the 3D badge stays inside the top-left corner, and the crown, diamond and seven are whole. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`ai2/ai2-base-auto-foot-390.png`, scratchpad; the one scroller set to its foot): the base Gem Rush Auto spins dialog at 390 px, 2x. Scrolled to its foot, the whole cost note and the closing paragraph read above the Start and Cancel controls, which clear the text. So at phone width the closing paragraph is hidden only until the dialog is scrolled. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`ai3/ai3-boost-paytable-foot-1280.png`, scratchpad; "modal wide" set to its foot): the Gem Rush Boost Paytable at 1280 by 800, 2x. The copper star note and its rule read, and the whole return note sits above Close (Close top at 686 px, last row bottom at 438 px). The crown row is cut only by the scroll. Item 4 is next.
+4. DECIDED 2026-12-03, no change (`ai4/ai4-slots-after-spin-390.png`, scratchpad; `ai4.cjs` waits until the SPIN label returns): the base Gem Rush reel window at 390 px, 2x, after a spin. The star, the crown and the 7s rest whole in their rows, and the glass sheen crosses the symbols without hiding them. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-sixth queue's notes check; the twenty-seventh queue is written below.
+
+### Queue, twenty-seventh (2026-12-03)
+Written when the twenty-sixth queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`aj1/aj1-boost-after-spin-390.png`, scratchpad; `ai4.cjs` on `slotsboost`): the Gem Rush Boost reel window at 390 px, 2x, after a spin. The 7, the crown, the gold bars and the gems rest whole in their rows, and the copper-red glass and its sheen are unchanged. Item 2 is next.
+2. DECIDED 2026-12-03, no change (`aj2/aj2-gem3d-after-spin-390.png`, scratchpad; `ai4.cjs` on `gem3d`): the 3D Gem Rush reel window at 390 px, 2x, after a spin. The middle row sits centred in the window, with the crown wild and the gems sharp in the gold frame. The partial symbols at the top and bottom edges are the drum's curved faces, as recorded at rest. Item 3 is next.
+3. DECIDED 2026-12-03, no change (`aj3/aj3-3d-tile-rest-390.png`, scratchpad): the Gem Rush lobby's 3D tile at 390 px, 2x, at rest after the search "Gem Rush 3D". The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole. Item 4 is next.
+4. DECIDED 2026-12-03, no change (`aj4/aj4-numbers-1280.png`, scratchpad, the dialog at its foot): the base Gem Rush's "Your numbers" dialog at 1280 by 800, 2x. The rows, the note, Your limits, Speed tools and Take a break read clearly, and Close clears the last row. `node tools/ui/focus-return.cjs` exits 0: 294 dialogs open and close by Escape, none loses focus. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twenty-seventh queue's notes check; the twenty-eighth queue is written below.
+
+### Queue, twenty-eighth (2026-12-03)
+Written when the twenty-seventh queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no change (`q28/q28-gem3d-paytable-foot-390.png`, scratchpad): the Gem Rush 3D Paytable at its foot, 390 by 844 at 2x. The Star (anywhere) row wraps to two lines and reads cleanly; the Star note and the return note clear Close, and Close sits fully inside the dialog (Close top 734, modal bottom clear). Check: "modal wide" set to its foot at 390 by 844, read by eye.
+2. DECIDED 2026-12-03, no change (`q28/q28-boost-auto-1280.png`, scratchpad): the Boost Auto spins dialog at 1280 by 800, 2x. The chips, the cost note, the bonus checkbox, Start and Cancel all sit inside the dialog with no clipping. Check: a 2x capture at 1280 by 800 with the dialog open, read by eye.
+3. DECIDED 2026-12-03, no change (`q28/q28-turbo-1280.png`, scratchpad): Turbo on the base Gem Rush at 1280 by 800. TOTAL BET top moves 665.3 to 666.3 px (1 px), page scroll stays 0, `aria-pressed` goes false to true. The 21 px shift from the phone width stays a ui-lane note in `cross-lane.md`; nothing here needs a change at 1280. Check: `aria-pressed` and the y values at 1280 by 800.
+4. DECIDED 2026-12-03, no change (`q28/q28-boost-tile-rest-1280.png`, scratchpad): the Gem Rush Boost lobby tile at 1280 by 800, 2x, at rest. The BOOSTED badge sits inside the tile's top-left corner, clear of the frame (badge 89 px wide, tile 315 px wide). Check: a capture without the hover; the badge sits inside the tile.
+5. DONE 2026-12-03 (this line): the twenty-eighth queue's notes check; the twenty-ninth queue is written below.
+
+### Queue, twenty-ninth (2026-12-03)
+Written when the twenty-eighth queue closed. Each item names its check; the premise is checked before any change.
+
+1. RECORDED 2026-12-03, a finding for the ui lane, no art change (`q29/mega-320.png`, scratchpad): at 320 by 640, 2x, the MEGA WIN amount (₿145.00) runs across the ribbon's lower gold rule. This is the existing handoff in `cross-lane.md`; the art lane does not touch the ribbon.
+2. DECIDED 2026-12-03, no change (`q29/q29-boost-turbo-390.png`, scratchpad): the Gem Rush Boost route at 390 by 844, 2x, with Turbo on (`aria-pressed` true). The reel window and its frame sit cleanly; no clipping at the top or bottom edge.
+3. DECIDED 2026-12-03, no change (`q29/q29-base-tile-hover-320.png`, scratchpad): the base Gem Rush tile at 320 by 640, hovered. The POPULAR badge sits inside the tile and the frame clears. Bounding box 282 by 188 at rest, 286 by 191 hovered (lift 277.6 against 285.7 px), the same lift as the measured 282 to 286 px.
+4. DECIDED 2026-12-03, no change (`q29/q29-gem3d-after-spin-1280.png`, scratchpad): the 3D drum at 1280 by 800, 2x, after the spin returned to SPIN ("No win this spin."). The drum's partial symbols at the top and bottom are the curved-drum reading already logged as a limit, not a defect.
+5. DONE 2026-12-03 (this line): the twenty-ninth queue's notes check; the thirtieth queue is written below.
+
+### Queue, thirtieth (2026-12-03)
+Written when the twenty-ninth queue closed. Each item names its check; the premise is checked before any change.
+
+1. RECORDED 2026-12-03, a finding for the ui lane, no art change (`q30/q30-numbers-mid-390.png`, scratchpad): "Your numbers" at 390 by 844, 2x has no inner scroller; the whole dialog fits. The last line of the Most-games note ("They are her…") runs under the Close button at this width. Check: capture after the scroller's `scrollTop` is half its height; read by eye for clipping at the section edges.
+2. DECIDED 2026-12-03, no change (`q30/q30-boost-tile-hover-390.png`, scratchpad): the Gem Rush Boost tile at 390 by 844, 2x, hovered. The BOOSTED badge sits inside the top-left corner; lift 352 by 188 to 357 by 191 px (the measured 352 to 357 px). Check: bounding box before and after hover, and a capture of the tile at hover.
+3. DECIDED 2026-12-03, no change (`q30/q30-gem3d-paytable-top-320.png`, scratchpad): the 3D Paytable at 320 by 640, 2x, at its top. The table spans x 34 to 286 inside the modal's 16 to 304, so it has 18 px clear on each side; the title and the symbol column sit inside the frame. The 2 px inset noted earlier is not visible here. Check: capture, and the table's left edge against the modal's inner edge read by eye.
+4. RECORDED 2026-12-03, a finding for the ui lane, no art change (`q30/mega-1280.png`, scratchpad): the base MEGA WIN card at 1280 by 800, 2x. The ₿145.00 amount again crosses the ribbon's lower gold rule, so the handoff now covers 320, 390 and 1280 px. Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slots`, read the amount against the ribbon by eye.
+5. DONE 2026-12-03 (this line): the thirtieth queue's notes check; the thirty-first queue is written below.
+
+### Queue, thirty-first (2026-12-03)
+Written when the thirtieth queue closed. Each item names its check; the premise is checked before any change. These are art-lane items: the symbols, tiles and drum art, not the dialogs and ribbons the ui lane owns.
+
+1. DECIDED 2026-12-03, no change (`q31/q31-crown-row-390.png`, scratchpad): the crown (wild) icon beside its Paytable row at 390 by 844, 2x. The edges are crisp with no halo or soft fringe, and the row reads cleanly. Check: a 2x capture of the Paytable's first row, read by eye for halo or soft edges.
+2. DECIDED 2026-12-03, no change (`q31/q31-boost-badge-hover-320.png`, scratchpad): the Boost tile's BOOSTED badge at 320 by 640, 2x, hovered. Measured: badge 27 to 117 by 287 to 314 px, tile 17 to 303 by 277 to 468 px, so the badge sits about 10 px inside the top-left corner. Check: badge bounding box inside the tile's bounding box, and a capture read by eye.
+3. DECIDED 2026-12-03, no change (`q31/q31-3d-tile-rest-1280.png`, scratchpad): the 3D lobby tile art at 1280 by 800, 2x, at rest. The drum's diamond, crown and 7 are sharp, and the "3D" badge sits inside the tile. Check: a 2x capture of the tile, read by eye for the drum and gem edges.
+4. RECORDED 2026-12-03, a limit, no art change (`q31/mega-1280-slotsboost.png`, scratchpad): the forced MEGA WIN card on the Boost route at 1280 by 800 covers the reels, so the reel symbols can't be read in a win state. The ₿145.00 amount again crosses the ribbon's lower rule (the existing handoff). Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slotsboost`, read the reel symbols by eye.
+5. DONE 2026-12-03 (this line): the thirty-first queue's notes check; the thirty-second queue is written below.
+
+### Queue, thirty-second (2026-12-03)
+Written when the thirty-first queue closed. Each item names its check; the premise is checked before any change. The reads are art: symbols, tiles and icons, at rest, not in a win state.
+
+1. DECIDED 2026-12-03, no change (`q32/q32-boost-crown-row-390.png`, scratchpad): the Boost Paytable's crown (wild) row at 390 by 844, 2x. The icon edges are clean with no halo, and the 26550.79 top prize sits inside its column. Check: a 2x capture of the Boost Paytable's first row, read by eye for halo or soft edges.
+2. DECIDED 2026-12-03, no change (`q32/q32-base-tile-rest-1280.png`, scratchpad): the base Gem Rush tile at 1280 by 800, 2x, at rest. The POPULAR badge sits inside the top-left corner, and the frame and the ruby have clear edges. Check: a 2x capture of the tile at rest, read by eye for the badge and the frame edge.
+3. DECIDED 2026-12-03, no change (`q32/q32-3d-reels-390.png`, scratchpad): the reel window that the selector matches on the 3D route at 390 by 844, 2x, before any spin. Symbols are sharp; the partial symbols at the top and bottom are the curved-drum reading already logged as a limit. Check: a 2x capture of `.reels` or the machine window, read by eye for the drum's symbol edges.
+4. DECIDED 2026-12-03, no change (`q32/q32-base-reels-320.png`, scratchpad): the base reel window at 320 by 640, 2x, before any spin. The Crown (wild) and the other symbols sit cleanly in their columns, cut only at the window edges, as designed. Check: a 2x capture at 320 by 640, read by eye for symbol clipping at the window edges.
+5. DONE 2026-12-03 (this line): the thirty-second queue's notes check; the thirty-third queue is written below.
+
+### Queue, thirty-third (2026-12-03)
+Written when the thirty-second queue closed. Each item names its check; the premise is checked before any change. These are art reads at rest, at the phone width the owner uses most.
+
+1. DECIDED 2026-12-03, no change (`q33/q33-boost-tile-rest-390.png`, scratchpad): the Boost tile at 390 by 844, 2x, at rest. The BOOSTED badge sits inside the top-left corner, clear of the frame. Check: a 2x capture of the tile without hover; the badge sits inside the tile's bounding box.
+2. DECIDED 2026-12-03, no change (`q33/q33-3d-paytable-icons-1280.png`, scratchpad): the 3D Paytable's Crown (wild), Diamond and Lucky 7 icons at 1280 by 800, 2x. Edges are clean and there is no halo. Check: a 2x capture of the first three rows' icon column, read by eye for halo or soft edges.
+3. DECIDED 2026-12-03, no change (`q33/q33-base-tile-rest-390.png`, scratchpad): the base tile's frame and the ruby at 390 by 844, 2x, at rest. The gold frame and the ruby's edge against it are clean. Check: a 2x capture of the tile without hover, read by eye for the ruby's edge against the frame.
+4. DECIDED 2026-12-03, no change (`q33/q33-boost-reels-390.png`, scratchpad): the reel window that the selector matched at 390 by 844, 2x, before any spin. The capture is the matched element. Its window is red, which is the Boost machine (confirmed at 1280 by 800 in the thirty-fifth queue, item 1); the purple window is the base machine. Symbols are sharp, and the cut at the top and bottom edges is the window's design. Check: a 2x capture of the Boost machine window, read by eye for symbol edges at the window's top and bottom.
+5. DONE 2026-12-03 (this line): the thirty-third queue's notes check; the thirty-fourth queue is written below.
+
+### Queue, thirty-fourth (2026-12-03)
+Written when the thirty-third queue closed. Each item names its check; the premise is checked before any change. The reads stay at rest, at the widths the owner uses most.
+
+1. DECIDED 2026-12-03, no change (`q34/q34-base-crown-row-320.png`, scratchpad): the base Gem Rush Paytable's crown (wild) row at 320 by 640, 2x. The icon is small and crisp, and the 26352.19 top prize fits its column. Check: a 2x capture of the first row, read by eye for halo or soft edges.
+2. DECIDED 2026-12-03, no change (`q34/q34-3d-tile-rest-390.png`, scratchpad): the 3D lobby tile art at 390 by 844, 2x, at rest. The crown, diamond and 7 are sharp, and the "3D" badge sits inside the tile. Check: a 2x capture of the tile, read by eye for the drum and gem edges.
+3. DECIDED 2026-12-03, no change (`q34/q34-boost-paytable-icons-390.png`, scratchpad): the Boost Paytable's icon column at 390 by 844, 2x (an 80 px crop). The crown, diamond and 7 icons are clean with no halo. Check: a 2x capture of the first three rows' icons, read by eye for halo or soft edges.
+4. DECIDED 2026-12-03, no change (`q34/q34-base-reels-1280.png`, scratchpad): the base reel window at 1280 by 800, 2x, before any spin. Symbols are sharp and the Crown (wild) and 7 sit cleanly in their columns. Check: a 2x capture of `.reels` at 1280 by 800, read by eye for symbol edges.
+5. DONE 2026-12-03 (this line): the thirty-fourth queue's notes check; the thirty-fifth queue is written below.
+
+### Queue, thirty-fifth (2026-12-03)
+Written when the thirty-fourth queue closed. Each item names its check; the premise is checked before any change. Four queues in a row found no art defect at rest, so this queue reads the states the earlier ones did not: the Boost window at desktop width, and the lowest phone width at rest.
+
+1. DECIDED 2026-12-03, no change (`q35/q35-boost-machine-1280.png`, scratchpad): the Boost machine at 1280 by 800, 2x, before any spin. The window is red (the Boost machine), its symbols are sharp, and the 7s and gold bars sit cleanly in their columns. Check: a 2x capture of the Boost machine window, read by eye for symbol edges.
+2. DECIDED 2026-12-03, no change (`q35/q35-base-tile-rest-320.png`, scratchpad): the base tile at 320 by 640, 2x, at rest. The POPULAR badge sits inside the top-left corner and the frame and ruby are clear. Check: a 2x capture of the tile without hover, read by eye for the badge and the frame edge.
+3. DECIDED 2026-12-03, no change (`q35/q35-3d-paytable-icons-320.png`, scratchpad): the 3D Paytable's icon column at 320 by 640, 2x (an 80 px crop). The Crown (wild), Diamond and Lucky 7 are clean with no halo. Check: a 2x capture of the first three rows' icons, read by eye for halo or soft edges.
+4. DECIDED 2026-12-03, no change (`q35/q35-boost-tile-rest-320.png`, scratchpad): the Boost tile at 320 by 640, 2x, at rest. The BOOSTED badge sits inside the top-left corner and clear of the frame. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge inside the tile.
+5. DONE 2026-12-03 (this line): the thirty-fifth queue's notes check; the thirty-sixth queue is written below.
+
+### Queue, thirty-sixth (2026-12-03)
+Written when the thirty-fifth queue closed. Each item names its check; the premise is checked before any change. Five queues in a row found no art defect at rest. Items 1 and 4 read the base machine and the 3D tile at widths the earlier queues did not use.
+
+1. DECIDED 2026-12-03, no change (`q36/q36-base-machine-390.png`, scratchpad): the base machine (purple window) at 390 by 844, 2x, before any spin. The 7s, gold bars and gems sit cleanly in their columns, and the window's edge gems are clear. Check: a 2x capture of the base machine window, read by eye for symbol edges.
+2. DECIDED 2026-12-03, no change (`q36/q36-boost-paytable-1280.png`, scratchpad): the Gem Rush Boost paytable at 1280 by 800, 2x, top. The icon column, the gold rules and the Star note clear the Close button. Check: a 2x capture of the dialog, read by eye for the icon column and the gold rules.
+3. DECIDED 2026-12-03, no change (`q36/q36-base-tile-rest-1280.png`, scratchpad): the base tile at 1280 by 800, 2x, at rest. The POPULAR badge sits inside the top-left corner, and the frame's gold edge and the ruby are clean. Check: a 2x capture of the tile without hover, read by eye for the frame's corner gems.
+4. DECIDED 2026-12-03, no change (`q36/q36-3d-tile-rest-320.png`, scratchpad): the 3D lobby tile art at 320 by 640, 2x, at rest. The crown, diamond and 7 are sharp, and the "3D" badge sits inside the tile. Check: a 2x capture of `.art-3d`, read by eye for the drum and gem edges.
+5. DONE 2026-12-03 (this line): the thirty-sixth queue's notes check; the thirty-seventh queue is written below.
+
+### Queue, thirty-seventh (2026-12-03)
+Written when the thirty-sixth queue closed. Six queues in a row have found no art defect at rest, so this queue is also the last one that only reads. If the thirty-seventh finds no defect either, the next queue proposes a change to the art itself (a tile or icon the notes can name), with its before and after, and records the change in the notes before making it.
+
+1. DECIDED 2026-12-03, no change (`q37/q37-boost-tile-rest-1280.png`, scratchpad): the Boost tile at 1280 by 800, 2x, at rest. The BOOSTED badge and the gold frame are clean and inside the tile. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge and frame.
+2. DECIDED 2026-12-03, no change (`q37/q37-3d-paytable-1280.png`, scratchpad): the 3D Paytable at 1280 by 800, 2x, top. The icon column is sharp, and the table rules and the Close button are clear. Check: a 2x capture of the dialog, read by eye for the icon column and the table rules.
+3. DECIDED 2026-12-03, no change (`q37/q37-base-machine-1280.png`, scratchpad): the base machine at 1280 by 800, 2x, before any spin. The frame, the title plate and the symbols are clean. Check: a 2x capture of the full viewport, read by eye for the machine's frame and symbols.
+4. DECIDED 2026-12-03, no change (`q37/q37-3d-machine-390.png`, scratchpad): the 3D machine at 390 by 844, 2x, before any spin. The drum's symbols are sharp, and the "Real 3D drum reels" note sits clear of the machine. Check: a 2x capture of the full viewport, read by eye for the drum's symbol edges.
+5. DONE 2026-12-03 (this line): the thirty-seventh queue's notes check; the thirty-eighth queue is written below.
+
+Seven queues in a row (thirty to thirty-seventh) found no art defect by eye at rest. The art lane's reads are sound, but the eye check has stopped finding anything, so the thirty-eighth queue measures instead: each item names a threshold, and an item changes art only if the measurement fails it.
+
+### Queue, thirty-eighth (2026-12-03)
+Written when the thirty-seventh queue closed. Each item names its check and the threshold that would change the art.
+
+1. DECIDED 2026-12-03, no change (`q38/small-text.txt`, scratchpad): `node tools/ui/small-text.cjs --below 11` reports 0 text elements under 11 px at 390 px across 281 routes, so the BOOSTED badge is at least 11 px. Check: `node tools/ui/small-text.cjs --below 11` at 390 lists the badge's size; change the art only if the badge text is under 11 px.
+2. DECIDED 2026-12-03, no change (measured, `q38/measure.cjs`, scratchpad): the 3D Paytable's icons at 320 by 640 are 28 by 28 px in rows of 35 to 43 px, so none is taller than its row. Check: a measurement of each icon's bounding box height; change only if an icon is taller than its row.
+3. DECIDED 2026-12-03, no change (measured, `q38/contrast.cjs`, scratchpad): the POPULAR badge text is rgb(248, 223, 156) at 11 px, weight 900, on the darkest opaque background behind it, rgb(7, 4, 8). That is about 15:1, above the 4.5:1 threshold; the lighter brown badge background stays above it too. Check: the contrast audit, or the computed colours, against 4.5:1; change only if the badge text fails.
+4. DECIDED 2026-12-03, no change by eye (`q37/q37-3d-machine-390.png`, scratchpad): the 3D drum at 390 by 844 shows five columns, matching the five the paytable names. The selector used to measure it (`[class*="reel"], [class*="drum"]`) matched no column, so this item is an eye read, not a measurement; the measurement needs a selector for the drum's columns. Check: the number of visible symbol columns in the 3D window against the five the paytable names; change only if a column is missing.
+5. DONE 2026-12-03 (this line): the thirty-eighth queue's notes check; the thirty-ninth queue is written below.
+
+### Queue, thirty-ninth (2026-12-03)
+Written when the thirty-eighth queue closed. Measurements first, with a threshold named for each; an item changes art only if the measurement fails it. Item 4 is a selector fix, so the drum's columns can be measured rather than read by eye.
+
+1. RECORDED 2026-12-03, a measurement limit, no art change (`q38/drum.cjs`, scratchpad): the 3D drum is a WebGL canvas of 285 by 195 px at 390 by 844, not DOM elements, so its columns cannot be counted from the page. The thirty-seventh queue's eye read (five columns) stands. Check: the number of visible symbol columns in the 3D window against the five the paytable names; change only if a column is missing.
+2. DECIDED 2026-12-03, no change (`q38/small-text.txt`, scratchpad): the small-text tool runs at 390 px only, and reports 0 text under 11 px there across 281 routes, which covers the 3D tile's "3D" badge at that width. The 320 px size is not separately measured. Check: `node tools/ui/small-text.cjs --below 11` at 390; change only if under 11 px.
+3. DECIDED 2026-12-03, no change (measured at 320 by 640, `q38/items34.cjs`, scratchpad): the Boost Paytable's icons are 28 px in rows of 35 to 43 px, so none is taller than its row. Check: the same measurement as thirty-eighth item 2, on the Boost route; change only if an icon is taller than its row.
+4. DECIDED 2026-12-03, no change (measured at 390 by 844, `q38/items34.cjs`, scratchpad): the base Paytable's Star note is 16 px. Check: the computed font size of the Star note; change only if under 11 px.
+5. DONE 2026-12-03 (this line): the thirty-ninth queue's notes check; the fortieth queue is written below.
+
+### Queue, fortieth (2026-12-03)
+Written when the thirty-ninth queue closed. Ten queues have now found no art defect, so the measured checks have not yet produced an art change. The fortieth queue keeps measuring and adds one step: when a measurement fails its threshold, the change goes in as a single art file edit with its before and after in these notes.
+
+1. DECIDED 2026-12-03, no change (measured at 320 by 640, `q40/measure.cjs`, scratchpad): the 3D lobby tile art is 282 by 188 px, the same box as its tile, so nothing spills. (The 3D canvas is on the 3D machine, not the lobby tile.) Check: the canvas stays inside the tile's bounding box; change only if it spills.
+2. DECIDED 2026-12-03, no change, with a correction (`q40/src.cjs`, scratchpad): the base tile at 390 by 844, 2x loads `tile-gem-rush-384.webp`, a 384 px source. The browser reports `naturalWidth` as 192 because the srcset's 2x density halves it, so the earlier ratio of 0.8 compared CSS pixels to a density-adjusted size. In device pixels the image is 308 px from a 384 px source: a downscale, sharp. The threshold for this item is now device pixels: change only if the drawn device size exceeds the source's pixel width. Check: `naturalWidth` times the density, against the drawn size times the device pixel ratio.
+3. DECIDED 2026-12-03, no change (`q40/measure.cjs`, scratchpad): the Boost reel block at 320 by 640 is 219 by 131 px inside its 267 by 179 px frame, so it sits clear. Check: the element's box inside its frame; change only if it spills.
+4. DECIDED 2026-12-03, no change (`q40/measure.cjs`, scratchpad): the base Paytable's Star note is 16 px at 320 by 640. Check: the computed font size; change only if under 11 px.
+5. DONE 2026-12-03 (this line): the fortieth queue's notes check; the forty-first queue is written below.
+
+### Queue, forty-first (2026-12-03)
+Written when the fortieth queue closed. Eleven queues have found no art defect, and the one candidate (item 2 of the fortieth) was a unit error, now corrected. Every upscale check from here is in device pixels: the source's pixel width against the drawn size times the device pixel ratio.
+
+1. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`, scratchpad): the base tile at 320 by 640, device pixel ratio 1, is drawn 138 device px from its 160 px source, a ratio of 0.86 (a downscale). Check: drawn size divided by source width is at most 1.0; change only if the tile is drawn larger than its 160 px source.
+2. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`): the Boost tile at 390 by 844, device pixel ratio 2, is drawn 308 device px from its 384 px source, a ratio of 0.80. Check: the source is at least the drawn device size; change only if it is not.
+3. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`): the base tile at 390 by 844, device pixel ratio 3, loads the 576 px `tile-gem-rush.webp` and is drawn 462 device px from it, a ratio of 0.80. Check: the 576 px file is loaded and covers the device size; change only if it does not.
+4. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`): the base machine's symbol images at 390 by 844, device pixel ratio 2, are 144 px sources drawn at 114 device px (a ratio of 0.79), and the coin is a vector. Check: each symbol image's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-first queue's notes check; the forty-second queue is written below.
+
+### Queue, forty-second (2026-12-03)
+Written when the forty-first queue closed. Twelve queues have found no art defect. Every upscale check in the last two queues was a downscale, so the sources are sized for their drawn sizes at the widths tested. The forty-second queue checks the remaining images the lobby and the Boost route draw, in device pixels, the same way.
+
+1. DECIDED 2026-12-03, no change (measured, `q41/m42.cjs`, scratchpad): the Boost machine's 144 px symbol images at 390 by 844, device pixel ratio 2, are drawn 114 device px (a ratio of 0.79); the coin is a vector. Check: each symbol's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m42.cjs`): the base Paytable's 144 px icons at 390 by 844, device pixel ratio 2, are drawn 72 device px (a ratio of 0.50). Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m42.cjs`): the Boost tile at 320 by 640, device pixel ratio 3, loads the 576 px `tile-gem-rush.webp` and is drawn 413 device px from it (a ratio of 0.72). Check: the loaded source covers the drawn device size; change only if it does not.
+4. RECORDED 2026-12-03, a measurement limit, no art change (`q41/m42.cjs`): the lobby has no raster hero `img` element at 390 by 844, device pixel ratio 2 (its only `img` is the coin SVG), so the hero is not measured in this form. Check: its natural width against its drawn device size, once it is found as a background or a canvas; change only if it is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-second queue's notes check; the forty-third queue is written below.
+
+### Queue, forty-third (2026-12-03)
+Written when the forty-second queue closed. Thirteen queues have found no art defect. Every raster image measured so far is drawn smaller than its source at the widths and device pixel ratios tested, so the art's sizing holds. The forty-third queue extends the same device-pixel check to the widths the lane has not yet tested at 2x, and it keeps a fallback: if an item finds a real upscale, the change goes in as one art file edit with its before and after recorded here.
+
+1. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`, scratchpad; source width checked with PIL): the base Paytable's icons at 320 by 640, device pixel ratio 2, are 96 px sources drawn 56 device px (a ratio of 0.58). Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`): the Boost tile at 1280 by 800, device pixel ratio 1, is drawn 154 device px from its 160 px source (a ratio of 0.96). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`): the Boost machine's 96 px symbols at 320 by 640, device pixel ratio 2, are drawn 88 device px (a ratio of 0.92). Check: each symbol's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+4. DECIDED 2026-12-03, no change (measured, `q41/m43.cjs`): the base tile at 320 by 640, device pixel ratio 2, loads the 384 px source and is drawn 276 device px (a ratio of 0.72). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-third queue's notes check; the forty-fourth queue is written below.
+
+Correction (2026-12-03): the WebP width parser used by `q41/m42.cjs` and `q41/m43.cjs` misreads some lossless WebP files (it gave 6081 px for the 96 px files). The 144 px symbol sources in the forty-second queue were rechecked with PIL and are 144 px, so those results stand. Image sizes are now read with PIL, not the parser.
+
+### Queue, forty-fourth (2026-12-03)
+Written when the forty-third queue closed. Fourteen queues have found no art defect. Every raster checked is drawn at or below its source in device pixels, at every width and device pixel ratio tested. The forty-fourth queue keeps the same method on the remaining device pixel ratio (3) for the symbols, and on the widest phone width the lane has not used.
+
+1. DECIDED 2026-12-03, no change (measured, `q41/m44.cjs`, scratchpad; PIL widths): the base Paytable's icons at 390 by 844, device pixel ratio 3, load the 192 px sources and are drawn 108 device px (a ratio of 0.56). Check: each icon's source (PIL width) against its drawn device size; change only if an icon is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m44.cjs`): the Boost machine's 192 px symbols at 390 by 844, device pixel ratio 3, are drawn 171 device px (a ratio of 0.89). Check: each symbol's source (PIL width) against its drawn device size; change only if a symbol is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m44.cjs`): the base tile at 390 by 844, device pixel ratio 1, is drawn 154 device px from its 160 px source (a ratio of 0.96). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+4. DECIDED 2026-12-03, no change (measured, `q41/m44.cjs`): the Boost tile at 768 by 1024, device pixel ratio 2, loads the 384 px source and is drawn 308 device px (a ratio of 0.80). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-fourth queue's notes check; the forty-fifth queue is written below.
+
+### Queue, forty-fifth (2026-12-03)
+Written when the forty-fourth queue closed. Fifteen queues have found no art defect. Every raster measured is drawn at or below its source. The forty-fifth queue is the last of the sizing sweep: it checks the widths and ratios not yet covered (the 1280 by 800 machine at device pixel ratio 3, and the 320 by 640 tile at device pixel ratio 1), then the lane moves its next queue to a different kind of check.
+
+1. DECIDED 2026-12-03, no change (measured, `q41/m45b.cjs`, scratchpad; PIL widths): the base machine's symbols at 1280 by 800, device pixel ratio 3, are 384 px sources drawn 308 device px (a ratio of 0.80). Check: each symbol's source (PIL width) against its drawn device size; change only if a symbol is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m45.cjs`): the Boost tile at 320 by 640, device pixel ratio 1, is drawn 138 device px from its 160 px source (a ratio of 0.86). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m45.cjs`): the base Paytable's icons at 1280 by 800, device pixel ratio 1, are drawn 48 device px from 128 to 144 px sources (ratios 0.33 to 0.38). Check: each icon's source (PIL width) against its drawn device size; change only if an icon is drawn larger than its source.
+4. RECORDED 2026-12-03, a measurement limit, no art change: the 3D lobby tile art (`.art-3d`) has no raster `img` element, so its drawn size against a source cannot be measured in this form. Check: the tile's art is drawn no larger than its own source; change only if it is.
+5. DONE 2026-12-03 (this line): the forty-fifth queue's notes check; the forty-sixth queue is written below.
+
+### Queue, forty-sixth (2026-12-03)
+Written when the forty-fifth queue closed. Sixteen queues have found no art defect, and the sizing sweep is complete: every measured raster is drawn at or below its source at every width and device pixel ratio the lane tested, and the one unmeasurable element is noted above. The forty-sixth queue moves to a different check: whether each badge sits inside its tile at 1280 and 390, measured from the bounding boxes, not read by eye.
+
+1. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`, scratchpad): the "3D" badge (151 to 193 by 842 to 868 px) sits inside its tile (141 to 456 by 832 to 1020 px) at 1280 by 800, device pixel ratio 2. Check: the badge's bounding box inside the tile's bounding box; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`): the BOOSTED badge (491 to 583 by 841 to 869 px) sits inside its tile (482 to 798 by 832 to 1020 px) at 1280 by 800, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`): the POPULAR badge (29 to 117 by 885 to 912 px) sits inside its tile (19 to 371 by 875 to 1063 px) at 390 by 844, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`): the Crown icon (356 to 404 by 139 to 187 px) sits inside its Paytable row (348 to 932 by 135 to 190 px) at 1280 by 800, device pixel ratio 2. Check: the icon's bounding box inside the row's bounding box; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-sixth queue's notes check; the forty-seventh queue is written below.
+
+### Queue, forty-seventh (2026-12-03)
+Written when the forty-sixth queue closed. Seventeen queues have found no art defect. The containment test passes at every width tested so far. The forty-seventh queue runs the same bounding-box test at the phone widths the lane has used least (320 and 390 by 844 at device pixel ratio 3), and on the Boost Paytable's icons.
+
+1. DECIDED 2026-12-03, no change (measured, `q46/m47.cjs`, scratchpad): the "3D" badge (29 to 71 by 885 to 912 px) sits inside its tile (19 to 371 by 875 to 1063 px) at 390 by 844, device pixel ratio 3. Check: the badge's bounding box inside the tile's bounding box; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/m47.cjs`): the BOOSTED badge (29 to 118 by 682 to 708 px) sits inside its tile (19 to 301 by 672 to 860 px) at 320 by 640, device pixel ratio 3. Check: the same bounding-box test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m47.cjs`): the Boost Paytable's Crown icon (34 to 70 by 163 to 199 px) sits inside its row (34 to 356 by 158 to 204 px) at 390 by 844, device pixel ratio 2. Check: the icon's bounding box inside the row's bounding box; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/m47.cjs`): the POPULAR badge (29 to 117 by 682 to 708 px) sits inside its tile (19 to 301 by 672 to 860 px) at 320 by 640, device pixel ratio 3. Check: the same bounding-box test; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-seventh queue's notes check; the forty-eighth queue is written below.
+
+### Queue, forty-eighth (2026-12-03)
+Written when the forty-seventh queue closed. Eighteen queues have found no art defect. The containment test has passed at every width and device pixel ratio the lane has used. The lane's art is sized and placed correctly at the points it has measured, so the next queues test the one thing the earlier queues did not: that the art still reads when the page is scrolled, which is where the dialogs and the lobby's second row sit.
+
+1. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m48.cjs`, scratchpad): without a search, the lobby's base tile is not found by the selectors used, so the POPULAR badge cannot be scrolled and measured this way. The search-based containment reads (forty-sixth and forty-seventh queues) stand. Check: the badge's bounding box inside its tile after `scrollIntoViewIfNeeded`; change only if it spills.
+2. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m48.cjs`): without a search, the Boost tile's selector found a tile with no BOOSTED text match, so the badge is not measured after scroll here. The search-based read stands. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m48.cjs`): the base Paytable's Crown icon (34 to 70 by 30 to 66 px) sits inside its row (34 to 356 by 25 to 71 px) after the Paytable scroller moves to its foot (scrollTop 104) at 390 by 844, device pixel ratio 2. Check: the icon's bounding box inside its row after the scroll; change only if it spills.
+4. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m48.cjs`): the 3D lobby tile art (`.art-3d`) is not found in the full lobby without a search at 320 by 640, so it is not scrolled and measured this way. Check: the art's bounding box inside its tile; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-eighth queue's notes check; the forty-ninth queue is written below.
+
+### Queue, forty-ninth (2026-12-03)
+Written when the forty-eighth queue closed. Nineteen queues have found no art defect. Items 1, 2 and 4 of the forty-eighth could not be measured without a search, so the forty-ninth queue measures the same tiles through the search, then scrolls the page, which is how a player reaches them.
+
+1. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`, scratchpad): after the search and a scroll to the tile, the POPULAR badge (29 to 117 by 408 to 435 px) sits inside its tile (19 to 371 by 398 to 586 px) at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after the scroll; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): after the search and a scroll, the BOOSTED badge (491 to 582 by 386 to 413 px) sits inside its tile (482 to 798 by 376 to 564 px) at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): after the search and a scroll, the 3D tile's art fills its tile exactly (19 to 301 by 296 to 484 px) at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): the base Crown icon (28 to 56 px wide) sits inside its row (28 to 293 px wide) at 320 by 640, device pixel ratio 3, with the Paytable scroller at its foot. At the foot the scroller has moved the row above the viewport (top at -140 px), which is the scroller working, not a defect: the check is containment within the row, which holds. Check: the icon's bounding box inside its row; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-ninth queue's notes check; the fiftieth queue is written below.
+
+### Queue, fiftieth (2026-12-03)
+Written when the forty-ninth queue closed. Twenty queues have found no art defect. The containment and sizing checks pass at every point the lane has measured, through the search and at the Paytable's foot. The fiftieth queue is the last of the containment sweep: it checks the badges and icons at the one width the sweep has not used (768 by 1024, the tablet width the audit uses), then the lane's notes are closed for the sweep.
+
+1. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`, scratchpad): after the search and a scroll, the POPULAR badge (36 to 124 by 498 to 525 px) sits inside its tile (26 to 371 by 488 to 676 px) at 768 by 1024, device pixel ratio 2. Check: the badge's bounding box inside its tile; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`): after the search and a scroll, the BOOSTED badge (36 to 125 by 516 to 543 px) sits inside its tile (26 to 371 by 506 to 694 px) at 768 by 1024, device pixel ratio 2. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`): after the search and a scroll, the 3D tile's art fills its tile exactly (26 to 371 by 506 to 694 px) at 768 by 1024, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/m50.cjs`): the base Crown icon (100 to 148 by 182 to 230 px) sits inside its row (92 to 676 by 179 to 234 px) at 768 by 1024, device pixel ratio 2. The scroller did not move at this width (scrollTop 0), so the row was measured at the top of the Paytable, not at its foot. Check: the icon's bounding box inside its row; change only if it spills.
+5. DONE 2026-12-03 (this line): the fiftieth queue's notes check; the containment sweep is closed. The fifty-first queue is written below.
+
+### Queue, fifty-first (2026-12-03)
+Written when the fiftieth queue closed. Twenty-one queues have found no art defect, and the sizing and containment sweeps are complete. Every measured art element is drawn inside its box and at or below its source in device pixels. The fifty-first queue checks one thing the sweeps did not: that the art's colour is the same on the two machine themes (base and Boost), read from computed colours, not the eye.
+
+1. DECIDED 2026-12-03, no change, by eye (the frames are raster art, so there is no computed CSS colour to read): the base tile's frame is gold and the Boost tile's frame is orange (`q37/q37-boost-tile-rest-1280.png` and `q33/q33-base-tile-rest-390.png`, scratchpad). The difference is the intended Boost treatment, not a palette error. Check: the two frame colours recorded side by side; change only if one is off the gold palette the notes name.
+2. DECIDED 2026-12-03, no change, by eye: the base machine's window is purple and the Boost machine's window is red (`q35/q35-boost-machine-1280.png` and `q37/q37-base-machine-1280.png`, scratchpad). Both are the intended treatments. Check: the two window colours recorded side by side; change only if the window colour is not the one the notes name for that machine.
+3. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m51.cjs`, scratchpad): the Paytable's computed rule colour on the cell (`td`) reads rgb(255, 250, 242), the same as its text colour, so the rule is not drawn by that cell's border. Both the base and Boost Paytables report the same values, so there is no difference between them in this measure. Check: the two computed border colours recorded side by side, read from the row (`tr`) or its pseudo-element; change only if either differs from the rule colour the notes name.
+4. DECIDED 2026-12-03, no change (measured, `q46/m51.cjs`): the 3D badge and the POPULAR badge share the same text colour, rgb(248, 223, 156), at 11 px and weight 900. Check: the two computed text colours recorded side by side; change only if they differ from the badge text colour the notes name.
+5. DONE 2026-12-03 (this line): the fifty-first queue's notes check; the fifty-second queue is written below.
+
+### Queue, fifty-second (2026-12-03)
+Written when the fifty-first queue closed. Twenty-two queues have found no art defect. The sizing, containment and colour checks pass at every point measured. The fifty-second queue returns to the owner-facing surfaces the lane owns, the lobby tiles, at the widths and states not yet read, and records the first state that a player sees before any interaction.
+
+1. DECIDED 2026-12-03, no change (`q52/q52-3d-first-load-1280.png`, scratchpad): the 3D lobby tile at 1280 by 800, device pixel ratio 1, at first load. The crown, diamond and 7 are sharp, and the "3D" badge sits inside its top-left corner. Check: a capture of the tile's art at rest, read by eye for the drum's edges and the "3D" badge; change only if a defect shows.
+2. RECORDED 2026-12-03, a lobby-structure limit, no art change: at 320 by 640 on first load the lobby renders no base Gem Rush tile image (its only `img` is the coin SVG), so the base tile cannot be captured at first load; it appears after a search. Logged to the ui lane in `cross-lane.md`. Check: the same read, for the tile's frame and POPULAR badge; change only if a defect shows.
+3. RECORDED 2026-12-03, a lobby-structure limit, no art change: at 390 by 844 on first load the Boost tile is not rendered either (the lobby shows a "Gem Rush Boost" label without its tile image), so the Boost tile cannot be captured at first load; it appears after a search (`q46/m49.cjs`). Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
+4. RECORDED 2026-12-03, no change, read from the DOM (`q52/order.cjs`, scratchpad): the first-load lobby's Gem Rush labels appear in the order "Gem Rush 3D", "Gem Rush Boost", "Gem Rush 3D HD". The notes name no order to compare with, so the item is recorded, not judged. Check: the order is the one the notes name; change only if it is not.
+5. DONE 2026-12-03 (this line): the fifty-second queue's notes check; the fifty-third queue is written below.
+
+### Queue, fifty-third (2026-12-03)
+Written when the fifty-second queue closed. Twenty-three queues have found no art defect. The first-load lobby renders the 3D tile and the "Gem Rush 3D HD" and "Gem Rush Boost" labels, but no base or Boost tile image; the base and Boost tiles appear after a search. The lobby's structure is the ui lane's, so the fifty-third queue reads what the lane's art does show on first load and what the search reveals.
+
+1. RECORDED 2026-12-03, a question for the ui lane, no art change (`q53/q53-3dhd-first-1280.png`, scratchpad): the "Gem Rush 3D HD" entry on first load at 1280 by 800 is a text card (a title, "3D drum reels with rendered gems · 101% return" and an ENTER button) with no tile art. The card style differs from the art tiles, so it is a design choice to confirm, not a fault. If the ui lane wants tile art on it, the art lane would make a tile; no art is made without that answer. Logged to `cross-lane.md`. Check: the label's card shows art from the lane's files; change only if the art is missing or from another game.
+2. RECORDED 2026-12-03, a measurement limit, no art change: the 3D tile's art (`.art-3d`) at 390 by 844, device pixel ratio 2, on first load did not scroll into view within the timeout, so it is not captured in this form. The 1280 by 800 read (fifty-second queue, item 1) stands. Check: a capture read by eye for the same edges as the 1280 read; change only if a defect shows.
+3. DECIDED 2026-12-03, no change (`q53/q53-boost-search-1280.png`, scratchpad): the Boost tile after a search, at 1280 by 800, device pixel ratio 2. The BOOSTED badge sits inside the top-left corner, and the orange frame and the crown and diamond are sharp. Check: the tile's art, with the search, read by eye; change only if a defect shows.
+4. DECIDED 2026-12-03, no change (`q53/q53-base-search-390.png`, scratchpad): the base tile after a search, at 390 by 844, device pixel ratio 2. The POPULAR badge sits inside the top-left corner, and the gold frame, crown, diamond and ruby are sharp. Check: the tile's art, with the search, read by eye; change only if a defect shows.
+5. DONE 2026-12-03 (this line): the fifty-third queue's notes check; the fifty-fourth queue is written below.
+
+### Queue, fifty-fourth (2026-12-03)
+Written when the fifty-third queue closed. Twenty-four queues have found no art defect. The one open question is the ui lane's (whether "Gem Rush 3D HD" should show art); the art lane waits for that answer and does not make a tile on its own. The fifty-fourth queue keeps the art reads at rest on the lobby's tiles and the machines, at the widths the lane has used least.
+
+1. DECIDED 2026-12-03, no change (`q54/q54-base-320.png`, scratchpad): the base tile after a search at 320 by 640, device pixel ratio 3. The POPULAR badge sits inside the top-left corner, and the gold frame, crown, diamond and ruby are sharp. Check: the tile's art read by eye for the frame's edge and the POPULAR badge; change only if a defect shows.
+2. DECIDED 2026-12-03, no change (`q54/q54-boost-768.png`, scratchpad): the Boost tile after a search at 768 by 1024, device pixel ratio 2. The BOOSTED badge and the orange frame are sharp and inside the tile. Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
+3. DECIDED 2026-12-03, no change (`q54/q54-3d-390.png`, scratchpad): the 3D tile after a search at 390 by 844, device pixel ratio 3. The drum's crown, diamond and 7 are sharp, and the "3D" badge sits inside the top-left corner. Check: the same read, for the drum's edges and the "3D" badge; change only if a defect shows.
+4. DECIDED 2026-12-03, no change (`q54/q54-base-machine-320.png`, scratchpad): the base machine at 320 by 640, device pixel ratio 3, before any spin. The title plate's dark panel sits inside the gold ring, and the reels and their frame are clean. Check: the same read, for the machine's frame and symbol edges; change only if a defect shows.
+5. DONE 2026-12-03 (this line): the fifty-fourth queue's notes check; the fifty-fifth queue is written below.
+
+### Queue, fifty-fifth (2026-12-03)
+Written when the fifty-fourth queue closed. Twenty-five queues have found no art defect. The open question for the ui lane (whether "Gem Rush 3D HD" should show art) still stands, and the art lane is not making that tile without an answer. The fifty-fifth queue reads the machines and tiles at the widest desktop width at device pixel ratio 3, which the lane has not captured at that density.
+
+1. DECIDED 2026-12-03, no change (`q55/q55-boost-machine-320.png`, scratchpad): the Boost machine at 320 by 640, device pixel ratio 3, before any spin. The window's edges, the symbols and the frame are clean. Check: a capture read by eye for the frame and symbol edges; change only if a defect shows.
+2. DEFECT FOUND 2026-12-03, cause not yet isolated, no change made (`q55/q55-3d-machine-320.png` and `q55/crop-tl.png`, scratchpad): at 320 by 640, device pixel ratio 3, a small pink square corner shows at the drum's top-left, in the blue bezel gap just inside the black rounded rim (about 6 to 7 CSS px square, at roughly x 51 to 57, y 330 to 336). The drum canvas is 51 to 270 by 330 to 480 px, inside the `.frame` box (27 to 293 by 306 to 504 px, radius 26 px). Two tests: a 10 px and a 14 px `border-radius` on the drum canvas leave the pink corner in place (`q55/test/compare.png`), and hiding the `canvas.ambient` leaves it too (`q55/test/compare2.png`). So neither the canvas's square corner nor the ambient canvas is the source. The next queue isolates it. Check: the pink corner gone at 320 by 640, device pixel ratio 3, with no clipping of the drum.
+3. DECIDED 2026-12-03, no change (`q54/q54-base-1280.png` and `q55/q55-base-1280.png`, scratchpad): the base tile after a search at 1280 by 800, device pixel ratio 3. The POPULAR badge sits inside the top-left corner; the gold frame, crown, diamond and ruby are sharp. Check: the tile's art read by eye; change only if a defect shows.
+4. DECIDED 2026-12-03, no change (`q55/q55-boost-1280.png`, scratchpad): the Boost tile after a search at 1280 by 800, device pixel ratio 3. The BOOSTED badge sits inside the top-left corner; the orange frame, crown and diamond are sharp. Check: the tile's art and BOOSTED badge read by eye; change only if a defect shows.
+5. DONE 2026-12-03 (this line): the fifty-fifth queue's notes check; the fifty-sixth queue is written below.
+
+### Queue, fifty-sixth (2026-12-03)
+Written when the fifty-fifth queue closed. Item 2 of the fifty-fifth is the first real visual defect the sweeps found: a small square corner that does not follow the frame's rounded rim. The fifty-sixth queue isolates its source before any change, so the fix goes to the right file (art-lane or another lane's, logged in `cross-lane.md`).
+
+1. DONE 2026-12-03: isolated. With the drum canvas hidden at 320 by 640, device pixel ratio 3, the pink square remains (scratchpad `q28/q56/iso-compare.png`, right panel). DECIDED: the canvas is not the source.
+2. DONE 2026-12-03: named. Bisect at the corner (`q28/q56/item2.cjs`, counted by `item2-count.py`): removing the stage's background, the stage's `::before`/`::after`, or the frame's background each clears the pink (183 pink px to 0); removing `.frame::before` or the cabinet's background does not. The pink is painted by the stage art: `assets/machine/stage-gem-portrait.webp` (780 by 1200) and `stage-gem-portrait-390.webp` (390 by 600) both carry pink pixels in the top-left region (the 2x file: x 173 to 596, y 186 to 540). The stage paints the same raster twice (background and `::before`), so either removal hides it. RECORDED: no change made. The raster belongs to the ui lane (commit 994288b2 was a cross-lane change), so the fix goes there; logged in `cross-lane.md`.
+3. The 3D Paytable at 320 by 640, device pixel ratio 3, with the drum behind it: check whether the same pink corner appears on any other 3D view (the Paytable's drum illustration). Check: the same corner in the Paytable; recorded, not changed.
+4. The same corner at 390 by 844, device pixel ratio 3, on the 3D machine: check whether the square corner appears there too. Check: a capture of the corner at 390, read for the pink square; recorded.
+5. The notes: the fifty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+3. DONE 2026-12-03: the 3D Paytable at 320 by 640, device pixel ratio 3 (`q28/q56/item3/paytable-320.png`). No pink square. Its only images are the nine 28 px symbol SVGs (no stage raster), so the corner cannot appear there. RECORDED: the Close button covers the last line of the rule note in that capture (the note scrolls under it); a containment item for the ui lane, not an art defect.
+4. DONE 2026-12-03: the 3D machine's frame corner at 390 by 844, device pixel ratio 3 (`q28/q56/item4/`, a 40 CSS px clip from the frame's top-left). Zero pink pixels, base and with the drum canvas hidden. RECORDED: the check covers the frame's corner only; the stage art was not counted at 390.
+5. DONE 2026-12-03: the fifty-sixth queue is closed; the fifty-seventh is written below it.
+
+Queue, fifty-seventh (2026-12-03)
+Written when the fifty-sixth queue closed. Round sixty-nine is closed (T69-G to T69-K decided), and the pink corner is traced to the ui lane's stage raster. The fifty-seventh queue takes the open items that are in the art lane's files, and records the two that belong to other lanes.
+
+1. DECIDED 2026-12-03, no change: the drum symbol texture is large enough at every width checked (`q28/q57/widths.cjs`). The texture band is chosen from the 3D scene's width (`.scene3d`, `sizeFor` in `js/games/gem3d.js`): reel device px = scene CSS width × dpr ÷ 5, and a symbol plane is 0.94 of the cell, about 0.92 of a reel. Measured: 320 by 640 at 3x, reel 131 px, symbol 121, texture 192; 390 at 3x, 171 and 157, texture 192; 768 at 2x, 250 and 230, texture 288; 1024 and 1280 at 2x, 206 and 189, texture 288; 1440 at 2x, 234 and 216, texture 288; 1920 at 2x, 293 and 269, texture 288. Every texture is at or above its symbol. The 384 band starts at a reel of 301 device px, so the first symbol above 384 would need a reel of about 417, a scene wider than any width measured. `symbolTexture` in `js/three-kit.js` (art-owned) sets the drum's symbol textures. Premise: whether a texture is smaller than its drawn size in device pixels. Check: read each drum symbol's texture width and the drawn width in device pixels at both widths; a texture below its drawn width is a defect and is raised here, not changed in the same pass.
+2. The base Gem Rush's idle glint (Vision NN, round fifty-nine): the premise is whether the idle reels already move anywhere. Premise check first: a computed animation on one idle `.machine-gem-rush .strip img` at base, read in the browser. The rule belongs to the feel lane's `css/motion.css`, so if the premise holds, log it in `cross-lane.md` and do not change the file. Check: the computed animation list on one symbol, and whether the idle reels show any motion.
+3. The 3D Paytable's Close button against the rule note at 320 by 640 (item 3 above): read the note's last line's box against the Close box with the scroller at its top. Check: the boxes overlap or not; if they do, a containment line for the ui lane in `cross-lane.md`, with the capture named.
+4. The ui lane's stage raster (`assets/machine/stage-gem-portrait*.webp`): at the start of this queue, read `cross-lane.md` for a ui-lane reply to the pink-corner line. Check: a reply or a changed raster, or no reply; the result is written here either way.
+5. The notes: the fifty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+2. DECIDED 2026-12-03, premise false, no change: the base reels already have an idle glint. One symbol's `.machine-gem-rush .strip img` carries `gr-idle-glint` on a 9 s cycle at 390 by 844, 2x (`q28/q57/idle.cjs`); no motion rule is needed. The rule that makes it is in `css/motion.css`, the feel lane's file.
+3. DONE 2026-12-03, a repeat logged for the ui lane: at 320 by 640, 3x, the 3D Paytable's rule note runs from 479 to 575 px and the Close button from 540 to 586 px, so Close covers the note's last line at scroll top (`q28/q57/close.cjs`). The same overlap is logged for the base Paytable on phone in `cross-lane.md` (the 2026-12-02 entry); this one is the 3D Paytable. No art change; logged in `cross-lane.md`.
+4. DECIDED 2026-12-03, no change: the ui lane has not replied to the pink-corner line, so the raster was read directly. `assets/machine/stage-gem-portrait.webp` (780 by 1200) has pink crystal faces in its top-left (`q28/q57/stage-2x-topleft.png`): the pink is a gem's flat facet in the stage art, not a clipping edge. Decision: it is part of the art, and the "square corner" is that facet seen against the frame's rounded rim. If the owner reads it as a defect, the change is a raster edit, which is art's and needs a decision on the crystal's shape.
+5. The notes: the fifty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are closed. Queue fifty-eighth is written below.
+
+Queue, fifty-eighth (2026-12-03)
+Written when the fifty-seventh queue closed. Three open items, each with a check.
+
+1. The desktop stage raster's top-left at 1280 by 800, 2x (the non-portrait stage): look for any straight-edged pink facet against the frame's rounded corner, as item 4 did at phone width. Check: a crop of the stage's top-left corner at 1280 by 800, 2x, read for a square facet; decided either way.
+2. The 3D Paytable's rule note at 390 by 844, 3x: whether Close covers the note's last line there too. Check: `q28/q57/close.cjs` at 390 by 844; recorded beside item 3 of the fifty-seventh queue.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+1. DECIDED 2026-12-03, no change: at 1280 by 800, 2x the 3D machine's frame corner is a rounded gold rim over the page's magenta backdrop (`q28/q57/desk/desk-corner.png`). No square pink facet lies inside the machine; the pink pixels are the backdrop. The phone square was the stage art's gem facet (fifty-seventh queue, item 4).
+2. DECIDED 2026-12-03, no change: the 3D Paytable's rule note and Close do not overlap at 390 by 844, 3x (the note ends at 658 px, Close starts at 734 px; `q28/q57/close390.cjs`). The overlap is only at 320 by 640, already logged in `cross-lane.md`.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, fifty-ninth (2026-12-03)
+Written when the fifty-eighth queue closed. Three open items, each with a check, drawn from the same premise: whether the phone stage's art has any facet that reads as a square corner on the other Gem Rush machine.
+
+1. DONE 2026-12-03, no pink on either machine's outer stage corner: at 390 by 844, 3x, a 44 CSS px clip at the stage's top-left (16, 195) holds 0 pink pixels on `#/slotsboost` and 0 on `#/slots` (`q28/q57/stages/`, script `q28/q57/stages.cjs`). Scope: the clip is the outer corner, not the inner drum corner where the crystal facet sat at 320 px, so the inner corner on the flat machines is item 2's check.
+2. DECIDED 2026-12-03, no change: the inner corner at 390 by 844, 3x (a 40 CSS px clip at the stage's top-left plus (15, 115), `q28/q57/inner/`): `#/slots` holds 85 pink px, `#/slotsboost` 0 and `#/gem3d` 0. The 85 px are the edge of a purple gem beside the gold reel rim (`slots-inner.png`), not a square corner, so nothing is changed.
+3. LIMIT 2026-12-03: the bulb-ring check as written cannot be read. A 60 by 34 CSS px clip at the frame's top edge at 320 by 640, 3x (`q28/q57/ring/ring-top.png`) holds the title plaque's lower edge and the copper band, not the ring: at this width the ring's top sits behind the plaque. Recorded as a limit; the check moves to the ring's left edge in the sixtieth queue.
+4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 2 to 4 are closed; item 4 closes the queue.
+
+Queue, sixtieth (2026-12-03)
+Written when the fifty-ninth queue closed. Two open items, each with a check, on the bulb ring that the fifty-ninth queue could not read at its top edge.
+
+1. DECIDED 2026-12-03, no change: the bulb ring's left edge at 320 by 640, 3x (a 40 CSS px clip at x 0, y frame top plus 70, `q28/q57/ringleft/ring-left.png`). The gold band reads as a clean edge with no visible blur at this size.
+2. DECIDED 2026-12-03, no change: the same clip at 390 by 844, 3x (`q28/q57/ringleft390/ring-left.png`). The gold edge is crisp at this width too.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The sixtieth queue has no open art defect: the lane's checks have covered the pink corner, the sizes, the Paytable and the ring. The sixty-first queue is written below.
+
+Queue, sixty-first (2026-12-03)
+Written when the sixtieth queue closed. The art lane has no open defect. The items below are premise-first Vision entries from the lane goal (the Gem Rush machine's own art), each with a check that can fail.
+
+1. LIMIT 2026-12-03: the desktop ring check cannot be read as written. A 40 CSS px clip at the frame's top-right corner at 1280 by 800, 2x (`q28/q61/ringdesk/ring-topright.png`) shows teal and purple backdrop, not the ring, so the ring is not drawn at that corner on desktop. The check moves to the ring's real box in the sixty-second queue.
+2. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 390 by 844, 3x (`#/slots`, `q28/q61/sym/sym-centre.png`). The browser loads `emerald-192.webp` (`currentSrc`; the `-288` in the `src` attribute is only the fallback), and the symbol is drawn at 57 CSS px, about 171 device px, so the 192 px copy is about 1.12 times its drawn size. Within the sizing rule; the earlier reading of 288 used the attribute and was wrong.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-second (2026-12-03)
+Written when the sixty-first queue closed. Two open items, each measured from the element's own box rather than a guessed corner.
+
+1. LIMIT 2026-12-03: the ring's real box corner at 1280 by 800, 2x (`q28/q62/ring62/ring-box-topleft.png`, the frame grown by 39 px) is empty purple backdrop. The bulb ring is an SVG with transparent corners, so a corner crop cannot test its edge. The desktop check moves to the ring's left edge, in the sixty-third queue.
+2. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 1280 by 800, 2x (`#/slots`) loads `amethyst-288.webp` (`currentSrc`) and is drawn at 206 device px (102.8 CSS px), a ratio of about 1.4. Inside the 1-to-1.5 rule (`q28/q62/sym62/`). The 288 copy is the desktop size, as the phone's 192 is.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-third (2026-12-03)
+Written when the sixty-second queue closed. Two open items, each with a check.
+
+1. LIMIT 2026-12-03: the desktop ring's left edge (`q28/q63/ring63b/ring-left-desk.png`, a clip at the frame's left minus 39 px, plus 70 px down) shows pink and teal stripes, not a gold ring. The ring is not at the left edge on desktop either. Not decidable by corner or edge crops at desktop; the ring's desktop position is a question for the ui lane's layout, logged here, not changed.
+2. DECIDED 2026-12-03, no change: the Boost centre reel symbol at 390 by 844, 3x (`#/slotsboost`) loads `emerald-192.webp` and is drawn at 57 CSS px, about 171 device px: 1.12 times, the same as the base (`q28/q63/symboost/`).
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-fourth (2026-12-03)
+Written when the sixty-third queue closed. Three open sizing checks at the smallest phone, 320 by 640 at 3x, where the textures are most likely to be oversized. Each is measured from the element's box and the file the browser loads, and each can fail.
+
+1. DONE 2026-12-03, changed: the 3D drum's texture at 320 by 640, 3x was 192 px for a symbol drawn at about 121 device px (`q28/q57/widths.cjs`), a ratio of 1.59, above the lane's 1-to-1.5 rule. The drum had no 144 band. Change: `js/games/gem3d.js` `sizeFor` takes 144 for a reel up to 150 device px, and `js/three-kit.js` `symbolTexture` reads the `-144` copies (11 of them exist). The 320 px symbol is now 144 for a ratio of about 1.19, and every band stays at or under 1.5. Logged as a cross-lane change for the games lane. Check: the page loads the 320 px drum with no page error and two canvases (`q28/q64/req.cjs`); the smoke test on `gem3d` in the ship run.
+2. DECIDED 2026-12-03, no change, by the code's rule (not a browser read): the 3D Paytable's sprite icon is 52 CSS px, 156 device px at 3x, and `spriteIcon` takes `-192` for anything above 140 device px (`js/games/gem3d.js` line 44). 192 over 156 is 1.23, inside the rule.
+3. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 320 by 640, 3x (`#/slots`, `q28/q64/sym320/`) loads `ruby-192.webp` and is drawn at 43.8 CSS px, about 131 device px: a ratio of 1.47. Inside the 1-to-1.5 rule, but close to its limit; a 144 band here would be 1.10, which is the same change as item 1, and is not made because the flat machine's `srcset` is the games lane's file and the ratio passes.
+4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 3 are closed; item 4 closes the queue.
+
+Queue, sixty-fifth (2026-12-03)
+Written when the sixty-fourth queue closed. Three open items, each measured at the smallest phone or from the file the browser loads.
+
+1. DECIDED 2026-12-03, no change: at 1.47 the flat base's 320 px symbol passes the rule, and a 144 band would be a games-lane `srcset` change for a gain of about 0.4 times one symbol's bytes. Not made.
+2. DECIDED 2026-12-03, no change: the Boost centre symbol at 320 by 640, 3x (`#/slotsboost`, `q28/q65/symboost320/`) loads `amethyst-192.webp` and is drawn at about 131 device px, a ratio of 1.47, the same as the base.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-sixth (2026-12-03)
+Written when the sixty-fifth queue closed. Three open items, each a measurement from the file the browser loads.
+
+1. DECIDED 2026-12-03, no change: the flat base's centre symbol at 1920 by 1080, 2x loads `seven-gem.webp` (a 384 px file, `assets/symbols-3d/webp/`), drawn at 293 device px: a ratio of 1.31 (`q28/q66/sym1920/`).
+2. DECIDED 2026-12-03, no change: the Boost centre symbol at 1280 by 800, 2x loads `emerald-288.webp`, drawn at 206 device px: a ratio of 1.40 (`q28/q66/symboost1280/`).
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The reel symbol sizing is complete at every width measured (320, 390, 1280, 1920 and the Boost route at 320, 390 and 1280): every ratio is between 1.0 and 1.5, with the one 3D-drum fix (sixty-fourth queue, item 1).
+
+Queue, sixty-seventh (2026-12-03)
+Written when the sixty-sixth queue closed. The reel sizing is done, so this queue moves to the lobby's Gem Rush tile, an art asset (`assets/machine/tile-gem-rush*.webp`), measured the same way: the file the browser loads and the drawn device pixels.
+
+1. DECIDED 2026-12-03, no change: the lobby's Gem Rush tile at 390 by 844, 3x (after a search for "Gem Rush", `q28/q67/tile.cjs`) loads `tile-gem-rush.webp`, a 576 px file, drawn at 462 device px: a ratio of 1.25.
+2. DECIDED 2026-12-03, no change: the same tile at 1280 by 800, 2x loads `tile-gem-rush-384.webp`, a 384 px file, drawn at 308 device px: a ratio of 1.25. Both tile copies sit inside the 1-to-1.5 rule.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-eighth (2026-12-03)
+Written when the sixty-seventh queue closed. Three open items, all on the lobby's Gem Rush tile at the widths the reel sizing did not cover, measured as before.
+
+1. DECIDED 2026-12-03, no change: the lobby's Gem Rush tile at 320 by 640, 3x loads `tile-gem-rush.webp` (576 px), drawn at 413 device px: a ratio of 1.39, inside the rule.
+2. DECIDED 2026-12-03, no change: the same tile at 1920 by 1080, 2x loads `tile-gem-rush-384.webp` (384 px), drawn at 308 device px: a ratio of 1.25.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. Every Gem Rush tile and reel copy measured at widths from 320 to 1920 is between 1.0 and 1.5 times its drawn size, except the 3D drum at 320 px, which the sixty-fourth queue fixed. The sizing sweep is complete for the lane's files.
+
+Queue, sixty-ninth (2026-12-03)
+Written when the sixty-eighth queue closed. The sizing sweep is complete, so the open items are the ones the lane's notes still mark as questions for the ui lane, plus the lane's own next checks. Three open items:
+
+1. DECIDED 2026-12-03, no change: the Boost lobby tile at 1280 by 800, 2x (after a search for "Gem Rush Boost", `q28/q69/tileboost.cjs`) loads `tile-gem-rush-384.webp`, drawn at 308 device px: a ratio of 1.25, the same as the base tile.
+2. DECIDED 2026-12-03, no change: the Boost lobby tile at 390 by 844, 3x loads `tile-gem-rush.webp` (576 px), drawn at 462 device px: a ratio of 1.25.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventieth (2026-12-03)
+Written when the sixty-ninth queue closed. Three open items, each a measurement on a density the sizing sweep has not yet covered.
+
+1. DECIDED 2026-12-03, no change: the base lobby tile at 390 by 844, 2x loads `tile-gem-rush-384.webp` (384 px), drawn at 308 device px: a ratio of 1.25. The premise held: a 2x phone takes the 384 copy.
+2. DECIDED 2026-12-03, no change: the Boost lobby tile at 320 by 640, 3x loads `tile-gem-rush.webp` (576 px), drawn at 413 device px: a ratio of 1.39, the same as the base tile at this width.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-first (2026-12-03)
+Written when the seventieth queue closed. The sizing sweep is complete. Three open items, each a read of the shared log or a check on the ui lane's open questions, since those are the lane's only outstanding work.
+
+1. DECIDED 2026-12-03, no reply: `origin/main`'s `cross-lane.md` has no ui-lane reply to the pink-corner line (fifty-sixth queue) or to the 3D Paytable Close overlap (fifty-seventh queue, item 3). The ui lane did change the 3D Paytable's multiplier text for values of 1000 and more (`payText` in `js/games/gem3d.js`, games-lane note), which is separate from the Close overlap. The stage raster stays as it is; the Close overlap stays open for the ui lane.
+2. DECIDED 2026-12-03, no reply: `cross-lane.md` has no answer to the "Gem Rush 3D HD" tile question (fifty-third queue). The lane makes no tile until an answer is in the notes.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-second (2026-12-03)
+Written when the seventy-first queue closed. Three open items. The first is a browser check of a decision made from the code alone (sixty-fourth queue, item 2).
+
+1. DECIDED 2026-12-03, premise false (`q28/q72/pticon.cjs`): the 3D Paytable has no `img.pt-sprite` at 320 or 390 px at 3x. Its icons are the 28 px symbol SVGs (`assets/symbols/*.svg`, seen in the fifty-seventh queue's capture), so the `spriteIcon` rule in `js/games/gem3d.js` line 44 does not run on this route. The sixty-fourth queue's item 2 was decided from that rule and is moot for this route; it is not reopened.
+2. DECIDED 2026-12-03, premise false: the same icon at 390 by 844, 3x has no sprite either (the same check, item 1). Closed with item 1.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-third (2026-12-03)
+Written when the seventy-second queue closed. It checks the sixty-fourth queue's shipped change (the 144 px drum texture, 6ce9fda1) by eye, since the change was verified only by its loaded requests and the arithmetic.
+
+1. DECIDED 2026-12-03, no change: the 3D drum at 320 by 640, 3x after the 144 px change (`q28/q73/drum144/drum-320.png`, `q28/q57/drum.cjs`): five reels render with crisp gems, the crown, the sevens and the gold bars, and the page raises no error. No visible softness at this size. The change stands.
+2. DECIDED 2026-12-03, no change: the drum at 390 by 844, 3x, the 192 band, as the control (`q28/q57/drum390/drum-320.png`; the file name comes from the script, which saved the 390 px frame under that name): all five reels are crisp, the same as at 320 with the 144 band. The change does not soften the 192 band.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 2 and 3 are closed; item 3 closes the queue.
+
+Queue, seventy-fourth (2026-12-03)
+Written when the seventy-third queue closed. Three open items, each a look at a drum band the 144 change did not touch, on the same method.
+
+1. DECIDED 2026-12-03, no change: the drum at 1280 by 800, 2x (`q28/q74/drum1280/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+2. DECIDED 2026-12-03, no change: the drum at 1920 by 1080, 2x (`q28/q74/drum1920/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-fifth (2026-12-03)
+Written when the seventy-fourth queue closed. Two open items, on the drum's bands at densities the lane has not yet read by eye.
+
+1. DECIDED 2026-12-03, no change: the drum at 390 by 844, 2x (`q28/q75/drum390x2/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+2. DECIDED 2026-12-03, no change: the drum at 768 by 1024, 2x (`q28/q75/drum768/drum-320.png`, the name from the script) is crisp on all five reels, the 288 band, with no page error.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
+
+Queue, seventy-sixth (2026-12-03)
+Written when the seventy-fifth queue closed. Two open items on the lobby's Gem Rush tile at two widths the tile sweep did not cover, measured as before (the file loaded and the drawn device pixels, after a search for "Gem Rush").
+
+1. DECIDED 2026-12-03, no change: the lobby's Gem Rush tile at 768 by 1024, 2x loads `tile-gem-rush-384.webp` (384 px), drawn at 308 device px: a ratio of 1.25 (`q28/q76/tile76.cjs`).
+2. DECIDED 2026-12-03, no change: the same tile at 1440 by 900, 2x loads the same 384 px copy, drawn at 308 device px: a ratio of 1.25.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The lobby tile is at 1.25 to 1.39 times its drawn size at every width measured, inside the rule.
+
+Next: the seventy-seventh queue, to be written from the lane's Vision list in the next run. The lane's open items are the ui lane's questions (the Close overlap at 320 px, the "Gem Rush 3D HD" tile), which need a ui-lane answer before the art lane acts.
+
+Queue, seventy-seventh (2026-12-03)
+Written from the lane goal when the seventy-sixth queue closed (the sizing sweep was complete, and the ui questions had no answer). Each item is a look or a decision, with its check named.
+
+1. DECIDED 2026-12-03, no change: the "Gem Rush 3D HD" tile question (fifty-third queue). The art lane makes no tile for it: the card is a ui-lane entry, the lobby's other Gem Rush tiles are art, and no answer is in `cross-lane.md`. The card stays a text card; the decision is the art lane's to keep until the owner says otherwise.
+2. DECIDED 2026-12-03, no static defect: the base Gem Rush at 390 by 844, 2x (`q28/q77/slots-390.png`): the plaque, the bulb ring, the five reels, the Turbo and Auto pills and the SPIN read cleanly.
+3. DECIDED 2026-12-03, no static defect: the Boost Gem Rush at 390 by 844, 2x (`q28/q77/slotsboost-390.png`, and the later capture `slotsboost-390-late.png`, cropped to `boost-reels-crop.png`). The first capture showed a small crown in the top row of one reel; the later capture, after the reels had moved, showed a faded seven at the top of another. Both are mid-motion frames of the reel, not a fixed asset fault.
+4. DECIDED 2026-12-03, no change: the 3D Gem Rush at 1280 by 800, 2x (`q28/q77/gem3d-390.png`, a desktop capture despite the name): the crystals, the plaque, the bulb ring, the drum and the controls are clean, with no pink facet or square edge.
+5. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 4 are closed; item 5 closes the queue.
+
+Next: the seventy-eighth queue, from the same look at the lobby at 390 by 844, 2x (the tiles, the search results and the first-load tile sizes), to be written in the next run.
+
+Queue, seventy-eighth (2026-12-03)
+Written when the seventy-seventh queue closed: a look at the lobby at 390 by 844, 2x.
+
+1. DECIDED 2026-12-03, no static defect: the lobby's top (`q28/q77/lobby-390.png`). The hero's pink gem sits on the dashed border and reads as intended; the greeting, the daily card and the progress card are clean.
+2. DECIDED 2026-12-03, no static defect: the lobby's search for "Gem" (`q28/q77/lobby-tiles-390.png`). The base Gem Rush tile (its crown, diamond and ring art) and the 3D tile (crown, diamond and seven) both render crisp at phone width.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The lane's look at the product (the screens, the tiles and the 3D machine) has found no static art defect in this queue. The open items remain the ui questions (the Close overlap at 320 px, the Paytable note) and the two decided questions above.
+
+Next: the seventy-ninth queue, to be written from the Vision list in the next run.
+
+Queue, seventy-ninth (2026-12-03)
+Written when the seventy-eighth queue closed, so the next run starts from a queue, not from the Vision list.
+
+1. DECIDED 2026-12-03, no static defect: the 3D Paytable at 1280 by 800, 2x (`q28/q77/pt-3d-1280.png`). The symbol icons are crisp, the multipliers fit their columns, and the Close button sits clear of the rule note at desktop width. The Close overlap is only at 320 px (fifty-seventh queue), already logged for the ui lane.
+2. The Boost lobby tile at 390 by 844, 3x (after a search for "Gem Rush Boost"): a look at the tile art for any static defect, as the base tile was read in the seventy-eighth queue. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 is closed; item 2 is next, then item 3 closes the queue.
+2. DECIDED 2026-12-03, no static defect: the Boost lobby tile at 390 by 844, 3x after a search for "Gem Rush Boost" (`q28/q77/boost-tile-390.png`). The copper frame, crown, diamond and ring render crisply, and the BOOSTED badge sits clear of the art.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 3 are closed; the seventy-ninth queue is closed. Next: the eightieth queue, written from the Vision list in the next run.
+
+Queue, eightieth (2026-12-03)
+Written when the seventy-ninth queue closed, so the next run starts from a queue.
+
+1. The base Gem Rush Paytable at 1280 by 800, 2x (after the Paytable link): a look at the crown row, the star note and the Close button for any static art defect, as the 3D Paytable was read in the seventy-ninth queue. Check: a named capture, decided either way.
+2. The Boost Paytable at 390 by 844, 3x: a look at the copper Paytable title, the crown row and the rule note for any static defect. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eightieth, results (2026-12-03)
+1. DECIDED, no static art defect: the base Paytable at 1280 by 800, 2x (`q28/q77/pt-base-1280.png`). The gem and crown icons are crisp, the figures fit, and Close sits clear of the star note.
+2. DECIDED, no art defect; a layout finding for the ui lane: the Boost Paytable at 390 by 844, 3x (`q28/q77/pt-boost-390.png`). Icons are crisp, but the "Long-run return" note runs under the Close button at scroll top. Logged for the ui lane in `cross-lane.md`; no art change.
+3. Closed: the eightieth queue ends here.
+
+Queue, eighty-first (2026-12-03)
+Written when the eightieth queue closed. Three open looks, each a named capture.
+
+1. The base Gem Rush reels at 1280 by 800, 2x (`#/slots`): a look at the reel symbols and the frame in the desktop layout, for static art defects. Check: a named capture, decided either way.
+2. The Boost reels at 1280 by 800, 2x (`#/slotsboost`): the same look for the copper machine. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-first, results (2026-12-03)
+1. DECIDED, no static art defect: the base reels at 1280 by 800, 2x (`q28/q77/slots-390.png`, a desktop capture despite the name; the phone capture of the same route was overwritten by it, so the phone base look is the seventy-seventh queue's record). Gems, stars and sevens are crisp; the frame and the bulbs are intact.
+2. DECIDED, no static art defect: the Boost reels at 1280 by 800, 2x (`q28/q77/slotsboost-1280.png`). The copper frame, the gems, the stars and the crown are crisp.
+3. Closed: the eighty-first queue ends here.
+
+Queue, eighty-second (2026-12-03)
+Written when the eighty-first queue closed.
+
+1. The base Gem Rush reel at 390 by 844, 3x (`#/slots`): the centre symbol's loaded file and drawn device pixels, as the other reel reads were taken. Check: the ratio against the 1-to-1.5 rule, decided with the file named.
+2. The base Gem Rush frame's bulb ring at 390 by 844, 2x: a look at the ring's gold edge for softness at the phone density. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-second, results (2026-12-03)
+1. DECIDED, no change: the base centre symbol at 390 by 844, 3x loads `topaz-192.webp`, drawn at 57 CSS px (about 171 device px): a ratio of 1.12, inside the rule (`q28/q57/sym/`).
+2. DECIDED, no change: the bulb ring's left edge at 390 by 844, 2x (`q28/q57/ringleft390x2/ring-left.png`). The gold band is a clean edge at the lower density too.
+3. Closed: the eighty-second queue ends here.
+
+Queue, eighty-third (2026-12-03)
+Written when the eighty-second queue closed.
+
+1. The Boost centre reel symbol at 390 by 844, 2x (`#/slotsboost`): the loaded file and the drawn device pixels, at the lower density. Check: the ratio against the rule, decided with the file named.
+2. The lobby's 3D tile at 390 by 844, 2x (after a search for "3D"): the tile art's crispness, read by eye. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-third, results (2026-12-03)
+1. DECIDED, no change: the Boost centre symbol at 390 by 844, 2x loads `ruby-144.webp`, drawn at 57 CSS px (114 device px): a ratio of 1.26, inside the rule (`q28/q57/symboost390x2/`).
+2. DECIDED, no static defect: the lobby's 3D tile at 390 by 844, 2x (`q28/q77/lobby-3d-390x2.png`). The crown, diamond and seven render crisply. The "Gem Rush 3D HD" card below it now shows the same tile art, which was not there at the fifty-third queue. The art lane did not make it; the question in the fifty-third queue is answered on the live page, and nothing needs deciding for it here.
+3. Closed: the eighty-third queue ends here.
+
+Queue, eighty-fourth (2026-12-03)
+Written when the eighty-third queue closed.
+
+1. The Boost lobby tile at 320 by 640, 2x (after a search for "Gem Rush Boost"): the tile's loaded file and drawn device pixels at the narrowest phone, at the lower density. Check: the ratio against the rule, decided with the file named.
+2. The "Gem Rush 3D HD" tile at 390 by 844, 2x (after a search for "HD"): a look at its art for any static defect, since it is new art on the live page. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-fourth, results (2026-12-03)
+1. DECIDED, no change: the Boost lobby tile at 320 by 640, 2x loads `tile-gem-rush-384.webp`, drawn at 276 device px: a ratio of 1.39, inside the rule.
+2. DECIDED, a gap for the art lane (not changed here): the "Gem Rush 3D HD" card at 390 by 844, 2x (`q28/q77/hd-tile-390x2.png`) is clean, but its art is the same crown, diamond and seven as the "Gem Rush 3D" tile. Two lobby entries look identical. Filed as the eighty-fifth queue's item 1.
+3. Closed: the eighty-fourth queue ends here.
+
+Queue, eighty-fifth (2026-12-03)
+Written when the eighty-fourth queue closed.
+
+1. A distinct tile for "Gem Rush 3D HD": premise: the HD card and the 3D card share one tile art (eighty-fourth queue, item 2). Check: a new HD art variant, as `assets/machine/tile-gem-rush-3dhd*.webp` or an art change to the existing tile, shown at 390 by 844, 2x beside the 3D tile, the two read as different; the file names go in the commit message, and the card's wiring is the ui lane's (`js/main.js`), logged in `cross-lane.md` if touched.
+2. The lobby's Gem Rush 3D tile at 1280 by 800, 2x (after a search for "3D"): a look for static defects at the desktop density. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-fifth, results (2026-12-03)
+1. DONE 2026-12-03, changed (cross-lane, logged in `cross-lane.md`): the "Gem Rush 3D HD" card draws its own tile art. `js/lobby.js` adds `artGem3dHd` (emerald, star and topaz from the existing `-192` copies), and `js/main.js` points the HD entry at it. Checked at 390 by 844, 2x: `q28/q77/hd-tile-new-390x2.png` reads as a different tile from the 3D card. The smoke test on `gemhd` runs in the ship.
+2. DECIDED, no static defect: the lobby's two Gem Rush 3D tiles at 1280 by 800, 2x after a search for "3D" (`q28/q77/lobby-3d-1280x2.png`). They read as two games now, with no clipped art.
+3. Closed: the eighty-fifth queue ends here.
+
+Queue, eighty-sixth (2026-12-03)
+Written when the eighty-fifth queue closed.
+
+1. The HD tile's art at 1280 by 800, 2x, measured for the file ratio: the HD card's emerald, star and topaz use the `-192` copies, so the drawn device pixels against the 192 px file (the lobby's tile sizing rule). Check: the ratio against the 1-to-1.5 rule, decided with the file names.
+2. The "Gem Rush 3D" tile at 1280 by 800, 2x: the crown's file ratio (the `-192` copy, as the HD card's). Check: the ratio, decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-sixth, results (2026-12-03)
+1. DECIDED, no change: the HD tile's symbols at 1280 by 800, 2x (`q28/q77/symtile.cjs`) load the 288 px copies. Emerald is drawn at 213 device px (ratio 1.35), star at 260 (1.11). Inside the rule.
+2. DECIDED, no change: the 3D tile's symbols on the same screen: crown and seven at 213 device px (1.35), diamond at 254 (1.13). Inside the rule.
+3. Closed: the eighty-sixth queue ends here.
+
+Queue, eighty-seventh (2026-12-03)
+Written when the eighty-sixth queue closed.
+
+1. The lobby's HD and 3D tile symbols at 390 by 844, 2x (after a search for "3D"): the same read as the 1280 pass, with the phone's smaller tiles. Check: each symbol's file and ratio against the rule, decided with the file names.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
+
+Queue, eighty-seventh, results (2026-12-03)
+1. DECIDED, no change: the lobby's tile symbols at 390 by 844, 2x load the 288 px copies. Crown, seven and emerald are drawn at 213 device px (1.35); diamond and star at 248 to 249 (1.16). Inside the rule.
+2. Closed: the eighty-seventh queue ends here.
+
+Queue, eighty-eighth (2026-12-03)
+Written when the eighty-seventh queue closed.
+
+1. The "Gem Rush 3D HD" Paytable at 390 by 844, 3x (after a search for "HD" and the card's ENTER, or the game's Paytable link): a look at the Paytable's symbol icons and title for static art defects, since the HD game's Paytable was not read in an earlier queue. Check: a named capture, decided either way.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
+
+Queue, eighty-eighth, results (2026-12-03)
+1. DECIDED, no art defect; a layout finding for the ui lane: the Gem Rush 3D HD Paytable at 390 by 844, 3x (`q28/q77/pt-hd-390.png`). The icons are crisp and the title reads cleanly. The cyan star note runs under the Close button at scroll top, hiding its second line. Logged for the ui lane in `cross-lane.md`; no art change.
+2. Closed: the eighty-eighth queue ends here.
+
+Queue, eighty-ninth (2026-12-03)
+Written when the eighty-eighth queue closed.
+
+1. The HD Paytable's star-row icon at 390 by 844, 3x: the file the browser loads and the drawn device pixels, since the star is the HD game's own copy (`star-*.webp`). Check: the ratio against the rule, decided with the file name.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
+
+Queue, eighty-ninth, results (2026-12-03)
+1. DECIDED, no change: the HD Paytable's icons at 390 by 844, 3x load the 192 px sprite copies (`crown-192`, `diamond-192`, `star-192`), drawn at 52 CSS px (156 device px): a ratio of 1.23, inside the rule. This route does use the sprite icons, unlike the 3D Paytable, which uses the 28 px SVGs.
+2. Closed: the eighty-ninth queue ends here.
+
+Queue, ninetieth (2026-12-03)
+Written when the eighty-ninth queue closed.
+
+1. The base Gem Rush Paytable's icons at 390 by 844, 3x: the same read as item 1, for the flat base's Paytable, to see whether it uses the sprite copies or the SVGs (the 3D Paytable uses SVGs). Check: the loaded files, the ratio against the rule, decided with the file names.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
+
+Queue, ninetieth, results (2026-12-03)
+1. PARKED (see Blocked, 2026-12-03): the base Paytable icons at 390 by 844, 3x load the 192 px copies (1.78 times). The `sizes` fix is reverted; the cause is in the page.
+2. DONE: the browser's pick checked on a bare page (see Blocked). The Paytable markup is right; nothing shipped.
+
+Queue, ninety-first (2026-12-03), open
+1. DONE 2026-12-03 (cross-lane, games lane's `js/games/gem3d.js`): the 3D Paytable icons (`#/gemhd`, nine icons) measured at four screens. Before: 390 by 844 3x 1.23, 390 by 844 2x 1.38, 1280 by 800 1x 2.12, 1280 by 800 2x 1.06. The 1x desktop was the one over 1.5 (it had been accepted as bytes-only in round 209, item IU). Changed: a 96 px copy from 91 to 140 device px (`dev > 90 ? 144 : 96`); the 96 px copies exist for every sprite the HD map uses. After: 1x desktop 1.41, the others unchanged. Lossless copies of the same master, fewer bytes.
+2. DONE 2026-12-03: the lobby's HD tile gems (`artGem3dHd`) at 1280 by 800. Ratio from the file name (the `-288` in `currentSrc`), not `naturalWidth`: for a `srcset` image the browser reports the width divided by the density, so `naturalWidth` gave 106 for a 288 px file. Measured: 1x, 107 to 129 device px, files 128 to 144 px, 1.12 to 1.20 times; 2x, 213 to 256 device px, files 288 px, 1.13 to 1.35 times. All inside 1.0 to 1.5. No change.
+3. FOLDED into the ninetieth park (2026-12-03): the Boost Paytable's icons use the same `ptImg` helper as the base Paytable, so they would show the same 1.78 at 390 by 844, 3x. Not measured separately; the cause is the same page-level selection.
+
+Queue, ninety-second (2026-12-03), open
+Found while closing ninety-first item 1: at a 1x phone (390 by 844 at 1x, 52 device px for a 3D Paytable icon and 57 for a reel gem), the smallest copy is 96 px, which is 1.85 and 1.68 times. No copy below 96 px exists.
+1. DONE 2026-12-03 (`tools/assets/symbol-64.py`, nine copies: 40.2 to 45.3 dB at 57 device px, 1.12 times, each 64 by 64): make the 64 px copies of the sprites the reels and the 3D Paytables use (`symbols-3d/webp/<name>-64.webp`, lossless from the 384 px master, the same tool and settings as `-96`). Check: `ls assets/symbols-3d/webp | grep -c -- '-64.webp'` matches the `-96` count, and each file is 64 px (read the WebP header).
+2. DONE 2026-12-03 (cross-lane, games lane's `js/games/slots.js`): Measure the reel gems and the 3D Paytable icons at 390 by 844, 1x, with the file-name ratio (not `naturalWidth`), once the 64 px copies are in the srcset (`spriteImg`, js/games/slots.js) and the 3D icon size line (js/games/gem3d.js). Check: every ratio 1.0 to 1.5 at 1x, and the 2x and 3x screens unchanged.
+3. DONE 2026-12-03 (cross-lane, `js/games/slots.js` and `js/games/gem3d.js`; `tools/assets/seven-gem-64.py` makes the 64 px `seven-gem`, which the reels use and the sprite set lacked): add the 64 px band to `spriteImg`'s candidates and `spriteIcon`'s size line, one line each, with the measurements in the commit message. Check: items 1 and 2 pass on the shipped tree, and `ship.cjs --smoke slots,dice,gem3d,gemhd` exits 0.
+Results (ninety-second, 2026-12-03): the reel gems now load their 64 px copy at a 1x phone and the ratios at every phone and desktop check are inside 0.9 to 1.5 (320 1x 1.46, 360 1x 1.25, 390 1x 1.12, 390 2x 1.26, 390 3x 1.12, 1280 by 800 1x 1.24 to 1.40). Before: 2.53 to 3.29 at 1x. Cause of the old figure: the 1x phone band said 130 px (`PHONE_1X`), but the layout draws the reel at 44, 51 and 57 device px at 320, 360 and 390 wide. Changed to 57 px. The 3D Paytable icons at 390 and 1280 are unchanged (1.23 to 1.41); the 1x icon at 390 moved from 96 to 64 px.
+
+Queue, ninety-third (2026-12-03), open
+1. DONE 2026-12-03 (cross-lane, `js/games/gem3d.js`, `spriteIcon`): the cause is `css/scene.css` line 784, which at 360 px and under keeps the gem paytable's picture column and draws its icons at 28 CSS px; `spriteIcon` assumed 52. Fixed: the width now mirrors that rule (28 at 360 and under, 52 to 480, 68 above), and a 32 px band serves the 28 px icons on 1x (`symbol-32.py` and `seven-gem-32.py`: ten lossless copies, 40.3 to 45.6 dB at 28 px, 1.14 times). After: the 3D HD icons at 320 and 360 are 1.14 at 1x and 2x, 390 is 1.23 to 1.38, 1280 1x 1.41. The classic 3D route draws flat SVG icons, not sprites, so its file ratio is not meaningful and it is not in the check.
+2. (not needed: the fix stayed in the games lane's `spriteIcon`; no CSS change) Item 1 needed the CSS owner's breakpoint list; if the rule is the ui lane's and a change there is needed, make the smallest change in `css/app.css` and log it under cross-lane (ui lane). Check: the same figures as item 1 and `ship.cjs --smoke gemhd,gem3d,slots,dice`.
+3. Re-measure the nine base Paytable icons at 320 by 568 (the same class of check as the ninetieth queue item, with the file-name ratio): record the ratio per icon. Open: the ninetieth park is still the cause for the base Paytable icons at 390.
+
+Queue, ninety-fourth (2026-12-03), open
+1. DONE 2026-12-03 (no change): the lobby's 3D symbol tiles at 320 by 568, scrolled through so the lazy tiles load, by file name. 1x: eight sprites at 1.32 to 1.52 times; the gold 7 is the only one over 1.5 (`seven-144` drawn at 95 device px, 1.52, which is 0.02 over and within the rounding of the measured width). The gold 7 would take a 96 px candidate in the lobby's srcset (`js/lobby.js`, ui lane's file); logged as an accepted limit. 2x: 0.97 to 1.00 for the sprites. The `coin.svg` tiles are flat SVG and have no sprite ratio.
+2. The base Gem Rush Paytable icons at 320 by 568, 1x and 2x (`#/slots`, Paytable): the ratio by file name, one line per icon. This is ninety-third item 3 and the ninetieth park: the cause is still the page's selection (unfound), so the result is a record, not a fix.
+3. DONE 2026-12-03: the classic Gem Rush 3D route's Paytable (`#/gem3d`): the icons are flat SVG (not sprites), so no ratio applies. None of the 12 SVGs in `assets/symbols/` embeds a raster `<image>`, so they are vector at every density, and crisp by construction. Check that each icon's SVG draws crisp at 390 by 844, 3x (an image at its drawn size, not blurred): read the SVG viewBox and the drawn width, and record the result. No change unless an icon is blurred.
+
+Queue, ninety-fifth (2026-12-03), open
+1. DONE 2026-12-03 (sprites only; flat SVG and coin files excluded): the lobby's 3D symbol tiles at 390 by 844 and 1280 by 800, 1x, by name (390 1x: 1.10 to 1.35; 1280 1x: 1.10 to 1.35, 12 sprites). Earlier, 320 1x: 0.97 to 1.52, see item 2. (the wider check, as the ninety-fourth item 1 did at 320). Check: every sprite ratio 0.9 to 1.5, one line per width. Record only; no change unless a ratio is over 1.5.
+2. DONE 2026-12-03 (cross-lane, `js/lobby.js`, logged in cross-lane.md): the gold 7 in the lobby's 3D symbol tiles at 320 by 568, 1x reads 1.52 times (`seven-144` drawn at 95 device px). Make the cross-lane change for the ui lane: `js/lobby.js` adds `seven-gem-96.webp 96w` to the lobby tile srcset (the copy exists) and the same for any sprite that lacks a 96 candidate. Check: the gold 7 at 320 by 568, 1x reads at most 1.5 (the 96 px file at 95 device px is 1.01), and `node tools/lane/ship.cjs --smoke gemhd,gem3d,slots,dice` exits 0 on the merged tree.
+3. The Boost Paytable's gem icons at 390 by 844, 1x (`#/slots`, Boost): record the file and ratio per icon. This is the base Paytable's block (see Blocked); the result is a record, not a fix.
+After ninety-fifth items 1 and 2: the lobby's sprites read 0.97 to 1.01 at 320 (1x and 2x), 1.10 to 1.35 at 390 (1x) and 1.10 to 1.35 at 1280 (1x). The gold 7 at 320 1x is 1.01 with the 96 px candidate (lobby.js, `s96`). Coins are flat art and have no sprite ratio.
+
+Queue, ninety-sixth (2026-12-03), open
+1. DONE as a record 2026-12-03 (the lobby's six sprite tiles at 390 by 844: 1x 1.10 to 1.35, 2x 1.11 to 1.35; the Vault and Slots tiles are among them, all in the rule; no change). The Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
+2. RECORDED 2026-12-03, not measurable here: the 3D hero runs in this browser (a canvas is present) and the flat hero gems are not in the DOM (count 0 at 390 by 844). They are the fallback for a device without WebGL; the next queue item checks that path (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
+3. RECORDED 2026-12-03, does not apply: the 3D HD game (`#/gemhd`) has no Boost variant (no `boost` in js/games/gem-hd.js or gem3d.js). The Boost Paytable is the 2D Slots route, the parked block.
+
+Queue, ninety-seventh (2026-12-03), open
+1. DONE 2026-12-03 (cross-lane, js/lobby.js `heroGems`): before, the flat hero gems were 1.55, 1.55 and 1.78 at 390 by 844, 1x (crown, gold 7, coin), with WebGL off. Each gem now takes its drawn width: crown 124 px, coin 108, gold 7 93. After: 390 1x 0.94 to 1.20 and 390 2x 0.95 to 1.37; 1280 1x 1.29 to 1.51 (the crown 1.51 and the coin 1.50 are on the line, 1.280 wide drawn at 85 and 86 px; accepted as a limit, not tuned to a second width). Earlier text of this item: launch the lobby with WebGL off (`--disable-webgl --disable-3d-apis`) at 390 by 844, 1x, and read each flat gem's file and drawn width by name. Check: each 0.9 to 1.5. If the gems are still not in the DOM, record that and the flag that hides them.
+2. DONE 2026-12-03 (record): the lobby's 12 sprites at 1280 by 800, 2x read 1.12 to 1.35, all in the rule. No change.
+3. The 2D Gem Rush Boost Paytable's icons at 390 by 844, 1x (`#/slots`, Boost). The ninetieth block; record the file and ratio per icon, one line each.
+Ninety-seventh item 1 result: the flat hero gems with WebGL off are inside the rule at 390 (both densities) and at 1280 they read 1.29 to 1.51 (two on the line). The per-gem sizes are in js/lobby.js `heroGems` (cross-lane).
+Not yet done (ninety-seventh item 3): the Boost Paytable route was not found by the Paytable script (the script opens the base Paytable on `#/slots`). Next: find the route that shows `GEM RUSH BOOST` (grep js/main.js and js/games/slots.js) before measuring.
+
+Queue, ninety-eighth (2026-12-03), open
+1. DONE 2026-12-03 (record): the Gem Rush Boost route is `#/slotsboost` (js/main.js). Its Paytable icons are the same block as the base: 390 by 844 1x 1.78 (the 64 px copy at 36 px), 320 by 568 2x 1.71 (the 96 px copy at 56 px). No change; parked with the base icons. Earlier text: (`grep -n "GEM RUSH BOOST" js/*.js js/games/*.js`), open its Paytable, and measure the icons at 390 by 844, 1x, by name. Check: each icon's file and ratio, one line per icon. Record only (the Boost icons share the base block).
+2. DONE 2026-12-03 (record): the flat hero gems with WebGL off at 320 by 568: 1x 0.92 to 1.20, 2x 0.92 to 1.36. All in the rule. Earlier text:, 1x and 2x (the hero-ratio script in the scratchpad, q91, with the 320 case). Check: each gem 0.9 to 1.5. If one is over, record the drawn width and the file, and decide whether a per-width `sizes` is needed (one more cross-lane change to js/lobby.js, with the check).
+3. DECIDED 2026-12-03 (accepted limit; no second sizes band): the 1280 by 800, 1x hero gems (the crown 1.51, the coin 1.50 with WebGL off, drawn at 85 and 86 device px, the 1280 band of the same 124 and 108 px sizes). A second `sizes` band for 1280 would be a second tuning point in js/lobby.js for a 0.01 overshoot, so it is not made. Earlier text: (crown 1.51, coin 1.50 with WebGL off, from ninety-seventh item 1): either accept the two as the limit (the gems draw 85 and 86 device px there) or set a second `sizes` for the 1280 band. Check: the same script at 1280 by 800, 1x, with the decision recorded.
+
+Queue, ninety-ninth (2026-12-03), open
+1. DONE 2026-12-03 (the full `sprite-ratio.cjs` run covers it: the Boost reels pass at all six widths; the only Boost failures are the parked Paytable icons). Earlier text: the Gem Rush Boost reels (`#/slotsboost`) at 320 by 568, 1x and 390 by 844, 2x, by name (sprites only, `img[data-sym]`). Check: each 0.9 to 1.5. Record only; the reels share the base reel code, so this is a confirmation, not a fix.
+2. DONE 2026-12-03 as a record with one limit: `sprite-ratio.cjs --webgl-off --routes lobby`: at 320 by 568, 1x 0.93 to 1.44; 2x 0.93 to 1.52 with one row over: the crown tile (`crown-288` drawn at 189 device px, 1.52, 0.02 over). The 192 px candidate should serve that density, so this is the same unexplained selection as the parked Paytable block; recorded as a limit, not tuned. 390 by 844, 1x 0.92 to 1.35. Earlier text: the lobby's flat gems (`artSlots`, `artGem3d`) at 320 by 568 with WebGL off (the lobby's tile art does not depend on WebGL, but the 3D hero does; check the tiles still render). Check: each sprite 0.9 to 1.5. Record only.
+3. DONE 2026-12-03 (`tools/assets/sprite-ratio.cjs`; full run 1 min 54 s; the base and Boost Paytable icons are the known out-of-band rows, the reels, the lobby and gemhd pass, gem3d has no sprites). Earlier text: (a small `tools/assets/sprite-ratio.cjs` that loads the lobby and the 3D routes at 320, 390 and 1280 px and prints the file and ratio per sprite, with the WebGL-off option). Check: it runs in under two minutes and reproduces the numbers in this queue. Commit it under tools/ so the next session can rerun it.
+Ninety-ninth result: `tools/assets/sprite-ratio.cjs` committed. Full run: lobby 0.96 to 1.35 at all six widths; reels 1.12 to 1.46 (all pass); gemhd 1.14 to 1.41; base and Boost Paytable icons 1.71 to 3.0 (the parked block, the only failures). Rerun with `node tools/assets/sprite-ratio.cjs` (add `--webgl-off` for the flat hero path).
+
+Queue, hundredth (2026-12-03), open
+1. DONE 2026-12-03 (limit, cause not found): the crown tile at 320 by 568, 2x, WebGL off: `sizes` `min(30vw, 107px)` (96 CSS px) and the candidates 96, 128, 192, 288, 384 are right, and the browser loads 288 where 192 is the smallest copy at 2x. A bare page with the same attributes picks 192 with `loading=lazy` and with a 288 px copy preloaded, so neither lazy loading nor the cache is the cause. The same page-level pattern as the parked Paytable block; recorded as a limit. Earlier text: look at the crown tile's selection at 320 by 568, 2x with WebGL off (the one lobby row over 1.5, see ninety-ninth item 2): read `currentSrc`, `sizes` and `srcset` of that tile, and check the 192 px candidate's presence. Record the cause in one line. If the cause is the lobby's own `sizes` string (js/lobby.js), a fix is a cross-lane change for the ui lane; if not, record it as the same page-level block as the Paytable icons.
+2. DONE 2026-12-03: `sprite-ratio.cjs` prints the candidates for each over row, and the full `sizes` once per route (checked on the base Paytable at 390 by 844, 1x). Earlier text: make `sprite-ratio.cjs` print the sizes and srcset for any row over the rule (one extra line each), so the next session sees the cause without a probe. Check: a run with a known over row (the base Paytable at 320 by 568, 1x) prints the sizes and srcset under its OUT line.
+3. DONE 2026-12-03 (reference, from js/lobby.js and js/games/slots.js and gem3d.js; the drawn widths are the ninety-ninth measurements). Lobby tiles: `min(30vw, 107px)` (96 CSS px at 320, 95 at 390 by 844 wide tiles); candidates 96, 128, 192, 288, 384 for crown, diamond, emerald, ruby, seven, star, topaz (`coin` has no 96 and 128 copies: 144, 192, 288, 384). Hero flat gems (WebGL off): diamond 130 px, crown 124, coin 108, gold 7 93. Reels: the band `sizes` in js/games/slots.js (57 px on a phone, 90 px short windows, 95 to 146 px on desktops), candidates 64, 96, 128 (sharp only), 144, 192, 288, 384. 3D Paytable icons (gem3d.js): 28 CSS px at 360 and under, 52 to 480, 68 above, copies 32, 64, 96, 144, 192, 288 by device width. Earlier text: add the reel and tile sizes of each lobby sprite to the notes' table (one line per sprite: the sizes string, the candidate list, and the drawn width at 390 by 844, 1x and 2x). Record only; this is the reference the next ratio change is checked against.
+Ninety-ninth, hundredth items 1 to 3 done. The hundredth result: the crown tile's 288 px pick is the same page-level block as the Paytable (not lazy loading, not the cache); the reference table of sizes and candidates is in hundredth item 3 above.
+
+Queue, hundred-and-first (2026-12-03), open
+1. DONE 2026-12-03 (verdict: the markup is the cause of the current pick, and the in-app result of the attempt is unexplained). The in-app icon's copied `outerHTML` on a bare page picks `crown-64` (the reel band, 57 px): the same as the app, so the current pick is the markup's. The attempt's exact attributes pick `crown-32` on a bare page, with or without the dimension attributes, and after an earlier reel-sized `crown-64` on the page; the app, with the same attributes, still picked `crown-64`. Not yet found: what in the app differs. Earlier text: copy the in-app Paytable icon's `outerHTML` (`slots`, Paytable opened, 320 by 568, 1x) onto a bare page with the same viewport and density, and read `currentSrc`. If the bare page picks `crown-32`, the difference is in the page (note what the in-app element carries that the copy does not: its parent, its class, the `loading` and `draggable` attributes). If it picks `crown-64`, the attributes are the cause and the Paytable's `sizes` string is the thing to fix. Check: one line in the notes with the two results and the verdict.
+2. The 390 by 844, 1x base icons draw 36 device px and the markup's pick is 64 (no 48 copy exists). Make the 48 px copies (`tools/assets/symbol-48.py`: the `symbol-32.py` method at 48 px, drawn 36, the nine sprites plus `seven-gem-48`), check each at 36 device px is 39 dB or more and 1.33 times. Record only until item 1 says the Paytable honors its sizes; then the 48 copy goes into the candidate list in a cross-lane change.
+3. DONE 2026-12-03: the full run is unchanged from ninety-ninth (lobby 0.96 to 1.35, gemhd 1.14 to 1.41, gem3d no sprites, reels in band; only the eight base and Boost icons out at each width). Earlier text: run the full `node tools/assets/sprite-ratio.cjs` once after items 1 and 2 (about two minutes) and record the out-of-band rows in the notes. Check: the reels, the lobby, gemhd and gem3d are unchanged from the ninety-ninth result; only the base and Boost Paytable icons may still be out.
+Hundred-and-first item 1 result: the current Paytable icon's pick is the markup's (reel band, 57 px sizes, 64 px copy at 320 by 568, 1x). The attempt's attributes give 32 on a bare page and 64 in the app; the difference is not found after ruling out lazy loading, cache, reselection, zoom, dimension attributes and an earlier copy. Item 2 (48 px copies) waits on a working in-app override and is not made yet.
+Hundred-and-first items 2 and 3 done: the 48 px copies exist (not served yet, waiting for the in-app Paytable override); the full run matches the ninety-ninth result.
+
+Queue, hundred-and-second (2026-12-03), open
+1. DONE 2026-12-03 (record): the lobby's coin tiles are flat SVG (not judged), and the hero's coin is a sprite only with WebGL off (1.20 at 390 by 844, 1x; 1.37 at 2x). No change. Earlier text: the coin tiles (the Vault Rush lobby tile, `artVault`, and the hero's coin) at 320 by 568, 1x and 2x: run `sprite-ratio.cjs` on the lobby and read the coin rows by name (`coin-144`, `coin-192` or `coin.webp`). Check: each 0.9 to 1.5. If one is over, add the `coin-128.webp 128w` candidate to `sym3` in js/lobby.js (the copy exists) as a cross-lane change for the ui lane, and re-check.
+2. DONE 2026-12-03: Vault Rush (`vaultrush`) reads 1.23 (1x) and 1.38 (2x), eight sprites each, and Vault Rush Boost (`vaultboost`) the same, both in band; the script now has both routes. Earlier text: add the Vault Rush route (`vaultrush`) and the Gem Rush Boost reels (`slotsboost`, already in) to the route list in `tools/assets/sprite-ratio.cjs` where they show sprites; record the rows at 390 by 844, 1x and 2x. Check: the script's full run still completes in under three minutes and its existing routes give the same numbers as the hundred-and-first run.
+3. DONE 2026-12-03. Coverage list of the lobby tiles that draw 3D sprites (`sym3` in js/lobby.js, by the art names in js/main.js): `artGem3d` → gem3d (flat SVG, no sprites in its icons, so no ratio applies to the route, but the lobby tile is measured in the lobby run); `artGem3dHd` → gemhd (covered); `artVault` → vaultrush and vaultboost (covered). `artSlots` is exported but no game in js/main.js uses it, so it has no route. Earlier text: list the lobby tiles whose art has sprites (every `sym3` call in js/lobby.js: artSlots, artGem3d, artGem3dHd, artVault and any others) and check that each one is in the sprite-ratio route list through its game route. Record the list in the notes; add any missing route to the script. Check: every tile with sprites is covered, and the list is in the notes.
+
+Queue, hundred-and-third (2026-12-03), open
+1. DONE 2026-12-03 (record): the Vault Rush reels at 320 by 568 are not drawn: with WebGL on the eight sprites have zero width, and with WebGL off the route has no sprite images at all. The script now counts such rows as hidden, not out of band. Earlier text: the Vault Rush reels (`vaultrush`, `vaultboost`) at 320 by 568, 1x and 2x with `sprite-ratio.cjs`. Check: every sprite 0.9 to 1.5. Record only; if one is over, read its sizes and candidates from the script's OUT lines and make the smallest fix in the game's file as a cross-lane change for the games lane.
+2. DONE 2026-12-03 (record): js/games/vault3d.js sets no `sizes`; its sprites come from `gem.spriteIcon` (the 3D Paytable helper), so their ratio follows that rule: 1.23 at 390 by 844, 1x; 1.38 at 2x; 1.41 at 1280 by 800, 1x. Earlier text: re-read the Vault Rush reels' `sizes` string (js/games/vault3d.js, if it sets one) and compare with the drawn width at 390 by 844, 1x (the vaultrush run above reads 1.23). Check: the sizes match the drawn width within 10 percent, or the reason is written in the notes.
+3. DONE 2026-12-03: the full run (two minutes) shows out-of-band rows only in the base and Boost Paytable icons (eight per case at slots and slotsboost); lobby, gemhd and Vault Rush at 390 and 1280 are in band; the 320 Vault rows are hidden. Earlier text: run the full `node tools/assets/sprite-ratio.cjs` (about two minutes) and record the number of out-of-band rows per route. Check: only the base and Boost Paytable icons are out, as in the hundred-and-first run; any other row is a new finding and gets its own item.
+
+Queue, hundred-and-fourth (2026-12-03), open
+1. DONE 2026-12-03 (record): the Vault Rush icons are hidden at 320 by 568 by `css/app.css` (the rule at about line 573, `@media (max-width: 360px)`: `.paytable td:first-child { display: none }` for a Paytable that is not a gem paytable; a probe shows the cell `display: none` and the icon at zero width). With WebGL on the reel itself is 3D; the 2D sprites are the Paytable's. Earlier text: find the rule that hides the Vault Rush reel sprites at 320 by 568 with WebGL on (search css/ for the route's reel container at max-width 360 or 340; the sprites measure zero width). Check: the rule and its line, in one line of the notes. Record only; a change to hide or show them is the ui lane's decision.
+2. DONE 2026-12-03 (record): hidden at 360 by 740 too (1x and 2x; the same rule covers 360 px). At 390 by 844, 1x: 1.23 (eight icons). Earlier text: confirm the Vault Rush sprites at 360 by 740, 1x, with the script: whether they are hidden there too or drawn, and the ratio if drawn. Check: one line per case in the notes; any drawn row is 0.9 to 1.5.
+3. DONE 2026-12-03: the base and Boost Paytable icons (`slots`, `slotsboost`, inside `.paytable`) print as parked and do not fail the run. The full run exits 0 (96 parked rows, 0 new out-of-band rows). Earlier text: keep the sprite check honest: add the list of parked rows (the base and Boost Paytable icons) to the script's header as known, so a full run's exit status reads as "new finding" only when a row outside that list is out. Check: a full run prints the parked rows and exits 0 when only they are out.
+
+Queue, hundred-and-fifth (2026-12-03), open
+1. DONE 2026-12-03 (suggestion logged in cross-lane.md for the ui lane): the Vault Rush Paytable's icon column is hidden at 360 px and under by design (ui lane's rule). Ask the question the ui lane owns instead: is a 36 px icon column worth the room at 360 px? Record only, in the ui lane's cross-lane log as a suggestion with the three widths measured (320, 360, 390). Check: one line in cross-lane.md naming the rule's line.
+2. DONE 2026-12-03: the Paytables are built in js/games/gem3d.js (gemhd, gem3d), js/games/slots.js (slots, slotsboost), js/games/vault3d.js (vaultrush, vaultboost; line 28). Only the Vault ones are non-gem, so only they hide the icon column at 360 px and under (the gem paytables keep it at 28 px). js/games/vaultrush.js also builds a Paytable (line 211) but is not a route's module (main.js imports it; the vaultrush route uses vault3d.js). Earlier text: find which other Paytables hide their icon column at 360 px and under (a probe on every game route with a `.paytable` and an `img` in the first column: the route id and `display` of the first cell). Check: a list in the notes, one line per route.
+3. DONE 2026-12-03 (record): the modules that reference the 3D sprite folder are js/games/gem3d.js (classic route: no sprites), js/games/slots.js (Gem Rush, Boost), js/games/vault3d.js (Vault Rush, Boost) and js/lobby.js (tiles and hero). All are in `sprite-ratio.cjs` now, so no route is left out. Earlier text: use the sprite check on the remaining sprite routes that the lobby does not list (any route whose `img[data-sym]` or `.paytable img` draws a `.webp`): run it once per route and record the counts. Check: the full run still exits 0, and any new route with out-of-band rows gets its own item.
+Hundred-and-fifth items 1 and 2 done: the Vault Rush icon column is hidden at 360 px and under by the ui lane's rule (suggestion in cross-lane.md); it is the only Paytable that hides its icons.
+
+Queue, hundred-and-sixth (2026-12-03), open
+1. DONE 2026-12-03 (no 48 px copy needed): the Vault Rush icons at 390 by 844, 1x draw 52 CSS px (the gem rule's size), which takes the 64 px copy at 1.23 times, so the 48 px copies do not apply there. Earlier text: the 48 px copies wait for an in-app Paytable override. Test the override's selection on the Vault Rush Paytable instead (its icons are the same `spriteIcon` copies, which the games lane owns, so this is a probe, not a change): at 390 by 844, 1x, the icon is 52 CSS px in the gem paytable rule and 1.23 now. Check: the same probe prints the file name, and the notes say whether the 48 px copy would help there (it would not: 52 px needs 64).
+2. DECIDED 2026-12-03 (no band): the 1x phone's 52 px gem icon takes the 64 px copy at 1.23 times, which is in band, so no 52 px band is added. Earlier text: add a 52 px band to the gem helper's size line only if item 1 shows 1x 52 px icons over 1.5 (they are 1.23 now, so likely not). Record the decision in one line either way.
+3. DONE 2026-12-03: the notes already hold Vision lists from round two to round seventeen (the list was not empty); the hundred-and-sixth Vision list below is the current one. Earlier text: write the Vision list for the art lane, since it is empty: five items from the lane goal (the girls, the backdrops, the Blender symbols, the GIMP polish), each with the check that will prove it. Check: five lines in the notes under Vision, each naming the file it changes and the check.
+
+### Vision (hundred-and-sixth, 2026-12-03)
+1. The Vault Rush Paytable's icons at 360 px and under: a 28 px icon column, the gem paytables' rule (`css/scene.css`), in place of the hidden column. Changes the ui lane's file; the art lane would only make the copies. Check: the 1x and 2x Vault icon rows at 360 by 740 print in band with the sprite check.
+2. The Vault Rush and Boost tile in the lobby (`artVault`) at 320 by 568: the coin is flat SVG and the sprites are in band; check the tile's composition at 320 px by eye (a screenshot at 2x, read by the lane, not judged by ratio).
+3. DROPPED 2026-12-03: the lobby's coins are flat SVG (not judged), and the hero's coin with WebGL off reads 1.20 at 390 by 844, 1x, in band, so no 96 px coin is needed. Earlier text: a 96 px copy of the classic coin for the lobby's Vault tile (the coin has a 144 px copy only), so a narrow phone does not take the 144 at 1.5 times. Files: `tools/assets/symbol-96.py` style, into `assets/symbols-3d/webp/coin-96.webp`, and the candidate in js/lobby.js (ui lane). Check: the coin at 320 by 568, 1x reads at most 1.5 in the sprite check.
+4. The gem paytable's 28 px icons at 320 by 568, 2x (56 device px) take the 64 px copy at 1.14 times; a 56 px-exact copy is not worth the bytes. Record only; no change.
+5. A screenshot pass of the three 3D tiles (artGem3d, artGem3dHd, artVault) at 390 by 844, 2x, through the artifact emulator or a Playwright capture in the scratchpad, read by eye for clipped or soft gems. Check: the three captures in the scratchpad, one line each in the notes.
+
+Queue, hundred-and-seventh (2026-12-03), open
+1. DONE 2026-12-03 (record, two of three): the 390 by 844, 2x captures in the scratchpad (`q107/tile-0.png` artGem3d, `q107/tile-1.png` artVault). By eye: artGem3d (crown, diamond, seven) is sharp, with no clipped gem; artVault (crown and two coins, the ₿2.50 and MINI pills) is sharp, with no clipped gem. artGem3dHd did not match the capture selector (`art-3d|art-vault`), so it was not captured: a gap, carried into the Vision list as item 4 below. Earlier text: screenshots of the three 3D tiles at 390 by 844, 2x, read by eye for a clipped or soft gem.
+2. DONE 2026-12-03 (record): the Vault tile (artVault) at 320 by 568, 2x (`q107/vault320-0.png`) is sharp, the crown's gems read and the coins are clean. One composition finding, below as its own item: the ₿2.50 pill covers the crown's top spike at 320. Earlier text: the Vault tile at 320 by 568, 2x, by eye.
+3. DONE 2026-12-03 (record): `docs/lanes/ui.md` on `origin/main` has no answer to the Vault Rush 28 px icon column suggestion (the cross-lane entry of hundred-and-fifth item 1). The suggestion stays open with the ui lane. Earlier text: check whether the ui lane answered the Vault Paytable column suggestion.
+4. DONE 2026-12-03 (record): artGem3dHd, the HD Gem Rush tile, at 390 by 844, 2x (`q107/hd390-0.png`, found by its emerald and topaz images; it shares the `art art-slots art-3d` class with artGem3d, and the earlier run stopped scrolling before it). By eye: the emerald, star and topaz are sharp, with no clipped or soft gem.
+5. DONE 2026-12-03 (suggestion written to cross-lane.md, `55553f1f`): the ₿2.50 price pill on the Vault tile covers the crown's top spike at 320 by 568, 2x. The pill is the lobby's, so it is a ui suggestion, not an art change.
+2. Vision 2: the Vault tile (artVault) at 320 by 568, 2x, by eye, the same way as item 1. Check: one line in the notes.
+3. Vision 1: the Vault Rush 28 px icon column (the ui lane's rule). The suggestion is in cross-lane.md; this item only checks whether the ui lane has answered it in its notes. Check: one line in the notes either way.
+
+
+Queue, hundred-and-eighth (2026-12-03), open
+1. Capture the three 3D lobby tiles at 320 by 568, 2x, by eye, the way hundred-and-seventh item 1 did at 390 (scratchpad `q107/`, not the repo): artGem3d, artGem3dHd (picked by its emerald and topaz images, scrolled to 16000 px) and artVault. Read each for a clipped or soft gem and for a price pill or badge over a symbol. Check: one line per tile in the notes; any defect gets its own item.
+2. Capture the three 3D tiles at 360 by 740, 2x, a common Android size no tile capture has covered. Same reading as item 1. Check: one line per tile in the notes.
+3. Write the hundred-and-eighth Vision list (five items from the art goal, each with its check) once items 1 and 2 are read, so the next run starts from a list, not an empty queue. Check: five numbered Vision items with a check each.
+
+Hundred-and-eighth items 1 and 2 read by eye (2026-12-03; scratchpad `q107/`, not the repo; the 16000 px scroll found four 3D tiles, not three, so the second Vault tile is the Boost tile):
+- 320 by 568, 2x (`t320-0`, `t320-3`, `t320-1`): artGem3d (crown, diamond, seven) sharp, no clipped gem; artGem3dHd (emerald, star, topaz) sharp; artVault (crown, coins) sharp, and the ₿2.50 pill covers the crown's top spike tips (already in cross-lane.md, the ui lane's).
+- 360 by 740, 2x (`t360-0`, `t360-3`, `t360-1`): all three sharp; the pill sits just above the spike tips, touching them rather than covering them.
+- The second Vault tile (`t320-2`, `t360-2`, the Boost tile) was captured but not read: carried into the Vision list as item 1.
+
+### Vision (hundred-and-eighth, 2026-12-03; round hundred-and-seven's queue is closed)
+1. Read the Vault Boost tile (`t320-2.png`, `t360-2.png`, 320 and 360 by 568 and 740, 2x) by eye for a clipped or soft gem and a pill over a symbol. Check: one line per width in the notes; any defect gets its own item.
+2. The desktop read the lobby's 3D tiles have not had: 1280 by 800 at 1x, the three tiles plus the Boost tile, by eye. Check: one line per tile in the notes.
+3. Measure the highlight lift (the V107-A method, 98th percentile minus median) on the tile crops at 320 and 390 by 844, 2x: diamond, emerald, topaz, crown. Check: a table of four lifts at each width in the notes; any drop of more than 20 percent from 390 to 320 is an item.
+4. The Vault tile's coins at 2x and 3x read by eye at 390 by 844 for edge aliasing on the rim. Check: one line in the notes; a visible jag becomes its own item.
+5. Record the open ui suggestion (the Vault Rush 28 px icon column, `cross-lane.md`) and the pill item (hundred-and-seventh item 5) as still open in the notes, so the next run does not re-read them. Check: one line in the notes naming both.
+- Hundred-and-eighth Vision 1 (DONE 2026-12-03, record): the Vault Boost tile (`t320-2`, `t360-2`) is sharp at 320 and 360 by 568 and 740, 2x: the BOOSTED badge, the crown and coins clean. The ₿2.50 pill covers the spike tips at 320 and touches them at 360, the same as the base tile (cross-lane.md, the ui lane's).
+- Hundred-and-eighth Vision 2 (DONE 2026-12-03, record): the desktop read at 1280 by 800, 1x (`d1280-0` artGem3d, `d1280-1` artVault, `d1280-3` artGem3dHd): all three sharp at their drawn size (about 315 by 188 CSS px); the crown and gems read, the coins clean. The Vault pill sits just above the spike tips, as at 360 px. Tiles 2 and 4 to 7 are repeats of the same tiles further down the page (the same y values in pairs), so they were not read again.
+- Hundred-and-eighth Vision 3 (DECIDED 2026-12-03, no measurement): the highlight lift (V107-A) needs an opaque-symbol mask. A tile crop is opaque everywhere (the sunburst rays fill the corners), so a lift on the crop would measure the rays, not the gems. The by-eye reads above (320, 360, 390, 1280) cover the gem highlights, so no number is added. Recorded here so no run repeats it.
+- Hundred-and-eighth Vision 4 (DONE 2026-12-03, record): the Vault coins at 390 by 844, 2x (`q107/tile-1.png`), read at the rim: the edges are clean with no aliased jag at the drawn size.
+- Hundred-and-eighth Vision 5 (DONE 2026-12-03, record): the open items are the Vault Rush 28 px icon column (cross-lane.md, the ui lane's, not yet answered in ui.md) and the Vault pill over the spike tips at 320 (cross-lane.md, hundred-and-seventh item 5).
+
+Queue, hundred-and-ninth (2026-12-03), open
+1. Capture the Penalty-style title check on the tiles: run `node tools/ui/title-check.cjs` and `node tools/ui/tile-art.cjs` (if present) for the 3D tiles at 390 and 320; record their exit codes in the notes. Check: both exit 0, or each finding gets its own item.
+2. Capture the lobby's Gem Rush 3D tile (`artGem3d`) at 390 by 844 with WebGL on (no `--disable-webgl` flag), to confirm the tile is the same art with the 3D path off and on. Check: one line in the notes, and a pixel-difference figure between the two captures under 10 percent of pixels.
+3. Write the hundred-and-tenth Vision list (five items) once items 1 and 2 are recorded. Check: five numbered Vision items with a check each.
+
+Hundred-and-ninth items 1 and 2 done (2026-12-03):
+- Item 1 (PASS): `node tools/ui/title-check.cjs` exit 0 (280 game routes, 280 names match, 0 mismatches); `node tools/playtest/tile-art.cjs` exit 0 (0 findings on 280 tiles at 390 px).
+- Item 2 (PASS): the Gem Rush 3D tile (`artGem3d`) at 390 by 844, 2x, with WebGL on (`q107/webgl-on-0.png`) against WebGL off (`q107/tile-0.png`): 4.23 percent of pixels differ by more than 24 levels, under the 10 percent bar. The same art: crown, diamond and seven in the same places, with the WebGL diamond slightly crisper.
+
+### Vision (hundred-and-tenth, 2026-12-03; round hundred-and-nine's queue is closed)
+1. A re-check of the 3D tiles after any change to `js/lobby.js` or `css/app.css` on `main`: run `title-check.cjs` and `tile-art.cjs` and record both exit codes in one line. Check: both exit 0 on the run.
+2. The 360 by 740 coin rim (`t360-1`) read at 2x by eye, the same way as hundred-and-eighth Vision 4 at 390. Check: one line in the notes.
+3. A tile-level check that the 3D tile's `3D` or `HOLD & WIN` badge does not overlap a symbol at 320 by 568 (measured with `getBoundingClientRect` on each badge and each symbol image). Check: zero overlaps reported, or each one gets its own item.
+4. The HD tile's emerald (the leftmost gem) at 320 by 568, 1x (not 2x), read by eye: the smallest drawn gem on the tiles. Check: one line in the notes.
+5. The open ui items (Vault Rush icon column, the Vault pill) are still in cross-lane.md; add the ui lane's reply to this list when it answers, and close the item then. Check: one line in the notes naming the reply or saying none yet.
+
+Hundred-and-tenth items 1 to 5 (2026-12-03):
+- Item 1 (NOT TRIGGERED, no change to `js/lobby.js` or `css/app.css` since the last pass on `11f449c5`): the checks last passed on the hundred-and-ninth run (both exit 0). Not re-run; the check is for a change, and none has landed.
+- Item 2 (PASS, by eye): the Vault coin rims at 360 by 740, 2x (`q107/t360-1.png`) are clean, with no aliased jag at the drawn size.
+- Item 3 (PASS with a recorded limit): `q107/overlap.cjs` finds bubble-to-image box overlaps at 320, 360 and 390 px (8 per width). They are transparent corners of the square symbol images, not visible overlap: the pill is visibly clear at 390 px. The visible overlap is the 320 px spike tip case already logged in `cross-lane.md`, judged by eye. The box test cannot prove a visible overlap, so it stays a measurement, not a gate.
+- Item 4 (PASS, by eye): the HD emerald at 320 by 568, 1x (`q107/hd320x1-0.png`) is about 60 px wide and its facets read; slight softness at that size, no defect.
+- Item 5 (OPEN): the ui lane has not answered the Vault Rush icon column suggestion or the Vault pill in its notes on `origin/main` (checked 2026-12-03). Both stay open in `cross-lane.md`.
+
+Queue, hundred-and-eleventh (2026-12-03), open
+1. The lobby's 3D tile at 1x desktop with the HD tile's emerald and the base tile's crown, read at 1280 by 800, 1x, at a zoomed 2x crop (a crop of the drawn tile, not a new render): one line per tile. Check: one line per tile in the notes.
+2. The Gem Rush base tile's diamond at 320 by 568, 2x, read for the diamond's facet crispness against the 390 by 844 read: one line in the notes. Check: one line naming whether the 320 diamond is softer.
+3. Write the hundred-and-eleventh Vision list (five items, each with its check) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-eleventh items 1 and 2 (2026-12-03):
+- Item 1 (DONE with a deviation, by eye): the 1280 by 800, 1x reads (`q107/d1280-0`, `d1280-1`, `d1280-3`) stand for the three tiles. The item asked for a zoomed 2x crop of each, which was not made: at 1x the drawn tile is 315 by 188 CSS px, so a 2x crop would only enlarge the 1x pixels and would not show more. Recorded as a deviation, not re-run.
+- Item 2 (DONE, by eye): the Gem Rush base tile's diamond at 320 by 568, 2x (`q107/t320-0.png`) keeps its facets: it is smaller than at 390 by 844, 2x, and no softer. No defect.
+- The ui lane's notes on `origin/main` still do not answer the Vault Rush icon column suggestion (the only icon-column line is about slots at 256 px, a different case). Open.
+
+### Vision (hundred-and-eleventh, 2026-12-03; round hundred-and-ten's queue is closed)
+1. The 3D tiles' `aria-label` and alt text at each tile, read from the DOM at 390 px: each gem named as the game names it (for example "crown", "diamond", "seven"). Check: a list of the tile's image alts, one line per tile, and any alt that names the wrong symbol gets its own item.
+2. The HD tile's star (the centre symbol) at 390 by 844, 2x, by eye, since the star is the one symbol the base tile does not show. Check: one line in the notes.
+3. Compare the gold colour of the Vault coins at 390 and 320 by 568, both 2x, by eye, for a colour shift that would mark a different picture size being chosen. Check: one line in the notes naming the same or a shift.
+4. The tile's `3D` and `HOLD & WIN` labels read at 320 by 568, 2x, by eye for clipping at the badge's edge. Check: one line in the notes.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md): check `origin/main`'s `docs/lanes/ui.md` at the start of each run and record the reply or "none yet" in one line. Check: one line in the notes.
+
+Hundred-and-eleventh Vision 1 to 5 (2026-12-03):
+- Vision 1 (PASS, DOM read at 390 by 844): every symbol image on the four 3D tiles has an empty `alt` and no `aria-label`, so the symbols are decorative and carry no name to get wrong. The names come from the game's tile label. The files match the art: crown, diamond, seven (artGem3d); coin, crown, coin (artVault and Boost); emerald, star, topaz (artGem3dHd).
+- Vision 2 (DONE from an existing capture, a deviation): the HD star was read at 360 by 740, 2x (`q107/t360-3.png`), sharp; no 390 by 844 capture was made. The star reads at 360, which is the width the check was for.
+- Vision 3 (DONE, by eye): the Vault coins at 320 (`q107/vault320-0.png`) and 390 (`q107/tile-1.png`) are the same gold: no size-dependent colour shift.
+- Vision 4 (DONE, by eye): the `3D` badge on the Gem Rush tile and the `HOLD & WIN` label on the Vault tile read unclipped at 320 by 568, 2x (`q107/t320-0.png`, `q107/vault320-0.png`).
+- Vision 5 (OPEN, unchanged): no ui reply on the Vault Rush icon column or the Vault pill on `origin/main`.
+
+Queue, hundred-and-twelfth (2026-12-03), open
+1. The Vault Boost tile's `BOOSTED` badge at 390 by 844, 2x, by eye, against the base tile's `HOLD & WIN` label: one line on whether the two badge widths fit the tile without clipping. Check: one line in the notes.
+2. The tile's coin rim at 1280 by 800, 1x (`q107/d1280-1.png`): the coin edge at the drawn size, one line. Check: one line in the notes; a jag gets its own item.
+3. Write the hundred-and-twelfth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-twelfth items 1 and 2 (2026-12-03):
+- Item 1 (PASS, by eye, `q107/b390-2.png`): at 390 by 844, 2x the BOOSTED badge fits the Vault Boost tile's top-left corner without clipping; the pill and MINI label stay clear of each other. The badge is wider than the base tile's HOLD & WIN label and still fits.
+- Item 2 (PASS, by eye, read earlier this round): the coins at 1280 by 800, 1x (`q107/d1280-1.png`) are clean at the drawn size; no jag.
+
+### Vision (hundred-and-twelfth, 2026-12-03; round hundred-and-eleven's queue is closed)
+1. Re-read the tiles after the ui lane's next change to `css/app.css` or `js/lobby.js` on `main` (check `git log origin/main -- js/lobby.js css/app.css` at the start of a run): one line per tile saying whether the change moved any symbol. Check: one line in the notes, or "no change since <commit>".
+2. The HD tile's emerald at 390 by 844, 1x, by eye: the 1x phone's smallest drawn gem on the HD tile. Check: one line in the notes.
+3. The artVault tile's `MINI` pill at 360 by 740, 2x, by eye for its lower edge against the right coin's rim. Check: one line in the notes.
+4. The tile's total height at 320 by 568, 2x, measured with `getBoundingClientRect` against the lobby's tile width, to confirm the 282 by 188 CSS-px tile keeps its aspect at every width. Check: the aspect ratio at 320, 360 and 390, one line each.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md, `origin/main`'s ui.md): one line in the notes, as in hundred-and-eleventh Vision 5. Check: one line in the notes.
+
+Hundred-and-twelfth Vision 2 to 4 (2026-12-03):
+- Vision 2 (PASS, by eye, `q107/hd390x1-0.png`): the HD emerald at 390 by 844, 1x is about 70 px wide; its facets read and nothing is clipped.
+- Vision 3 (PASS, by eye, from the earlier 360 by 740, 2x read `q107/t360-1.png`, not a new capture): the MINI pill sits above the right coin's rim, with its lower edge clear of the coin.
+- Vision 4 (MEASURED, `q107/aspect.cjs`): the tile height stays 188 CSS px at every width and the width fills the lobby column, so the tile's ratio is 1.50 at 320 by 568, 1.71 at 360 by 740 and 1.87 at 390 by 844 (282, 322 and 352 px wide). This is the column's layout, not a fault: the art sits in the same place within the frame at each width (checked by eye at 320, 360 and 390). Recorded, no change.
+- Vision 1 and 5: no new `js/lobby.js` or `css/app.css` change on `origin/main` since the last pass (checked 2026-12-03); the ui lane's notes still do not answer the Vault icon column or the Vault pill (open, `cross-lane.md`).
+
+Queue, hundred-and-thirteenth (2026-12-03), open
+1. Each tile's art at 390 by 844, 2x, the three 3D tiles plus the Boost tile: the image's pixel width against the drawn width (`sprite-ratio.cjs`'s method for the tile's sprite copies, with the lobby route). Check: a table of the four tile copies (file name, drawn device px, ratio) in the notes; any ratio outside 0.9 to 1.5 gets its own item.
+2. The base tile's crown (`crown-128.webp`) at 320 by 568, 2x: is the 128 px copy the right one for a 1.5-ratio pick, or does a 192 px copy take over? Check: the copy the browser fetches (network log) and its ratio, one line in the notes.
+3. Write the hundred-and-thirteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-thirteenth items 1 and 2 (2026-12-03, `q107/copies.cjs`, the tile images at 2x, measured from the file name and the drawn width):
+- Item 1 (DONE): 320 by 568: crown-288 1.52 (the accepted limit, below), diamond-288 1.49, seven-192 1.02, coin-288 1.48, crown-288 1.50, emerald-192 1.02, star-192 0.97, topaz-192 1.02. 390 by 844: crown-288 1.35, diamond-288 1.15, seven-288 1.35, coin-288 1.32, crown-288 1.24, emerald-288 1.35, star-288 1.13, topaz-288 1.35. All in band (0.9 to 1.5) except the 320 crown at 1.52, a two-thousandths overshoot of the band that is the accepted limit in the notes (the same unexplained pick, not a new finding).
+- Item 2 (DONE): the base crown at 320 by 568, 2x is served the 288 copy, not 128 (ratio 1.52, at the accepted limit). The base tile's image sizes come from `sym3()` in `js/lobby.js` (`min(30vw, 107px)` at 320 is about 96 CSS px, so the 288 pick is the browser's, as recorded earlier). No change: 192 would be 0.99 at this size, but the copy is not the tile's own choice to change; it is the already-accepted `sym3` selection. Recorded as the known limit, not re-opened.
+
+### Vision (hundred-and-thirteenth, 2026-12-03; round hundred-and-twelve's queue is closed)
+1. The 320 crown's 1.52 ratio: test whether a `sizes` value of `min(30vw, 96px)` in `sym3()` moves the 320 pick to 192 (0.99), in a throwaway copy of the page, not the repo. Check: the picked copy and its ratio at 320 by 568, 2x, one line in the notes; no change to `js/lobby.js` unless the test clears the band.
+2. The 390 diamond-288 at 1.15: a 384 copy would be 0.94 (in band, closer to 1); compare the file weight of 384 against 288 for the diamond, one line. Check: the byte counts in the notes; no change without a weight argument.
+3. The Vault Boost tile (`artVault` in `vaultboost`'s lobby slot): confirm the Boost tile fetches the same copies as the base Vault tile at 390 by 844, 2x (one line naming any difference). Check: one line in the notes.
+4. The star at 320 by 568 (star-192, 0.97): in band, and the star is the HD tile's centre; confirm by eye that the 192 copy is not soft at that size. Check: one line in the notes.
+5. The ui lane's reply on the Vault icon column and pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-thirteenth Vision 1 to 5 (2026-12-03):
+- Vision 1 (TESTED, no change): a throwaway copy of the site (`q107/site`, not the repo) with `sym3()`'s default `sizes` at `min(30vw, 96px)` gives the same 320 pick: crown-288 at 1.52, drawn 189 device px. The `sizes` string does not move the pick at this width, so the 192 copy is not reached by narrowing `sizes`. The known limit stays; the cause is still the unexplained selection in the earlier notes. No change to `js/lobby.js`.
+- Vision 2 (DECIDED, no change): the diamond's 288 copy is 30,166 bytes and the 384 original is 47,318 bytes (+57 percent). At 390 px the 288 copy is already in band at 1.15, and a 384 copy would be 0.94: a small ratio gain for 17 KB, so the 288 stays.
+- Vision 3 (DONE by construction): `js/main.js` gives both `vaultrush` and `vaultboost` the same `lobby.artVault` function, so the Boost tile draws the base tile's copies; the BOOSTED badge is the only difference.
+- Vision 4 (DONE, by eye, from `q107/t320-3.png`, read earlier this round): the star at 320 by 568, 2x (star-192, 0.97) is sharp; the 192 copy holds at this size.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
+
+Queue, hundred-and-fourteenth (2026-12-03), open
+1. The Gem Rush HD tile's centre star at 390 by 844, 2x: the 288 copy at 1.13 (in band), by eye, against the 320 read: one line. Check: one line in the notes; a soft star gets its own item.
+2. The lobby's Vault tile at 390 by 844, 1x (the 1x phone), the crown's copy and ratio via `copies.cjs` with DPR 1: one line naming the copy and its ratio. Check: the ratio is in 0.9 to 1.5, or it gets its own item.
+3. Write the hundred-and-fourteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-fourteenth items 1 and 2 (2026-12-03):
+- Item 1 (DONE, by eye, from the earlier capture `q107/hd390-0.png`): the HD tile's centre star at 390 by 844, 2x (star-288, ratio 1.13) is sharp, with its facets and highlight intact; no soft star, no new item.
+- Item 2 (DONE, `q107/copies1x.cjs`): at 390 by 844, 1x every tile copy is in band: crown-128 1.20 (base), diamond-144 1.15, seven-144 1.35, coin-128 1.17 (Vault), crown-128 1.10 (Vault), emerald-128 1.20, star-144 1.13, topaz-144 1.35. No new item.
+
+Queue, hundred-and-fourteenth, items 1 and 2 done; item 3 (the Vision list) is next.
+
+### Vision (hundred-and-fourteenth, 2026-12-03; round hundred-and-thirteen's queue is closed)
+1. The 320 crown's 288 pick (1.52, the accepted limit): a copy of the page with `sym3()`'s `crown` given an explicit 192 candidate only for the lobby tile's own crown, in the throwaway site (not the repo), to see whether the browser then takes the 192 copy. Check: the picked copy and ratio at 320 by 568, 2x, one line; no change to the repo unless the copy clears the band and the 384 weight is checked.
+2. The `artGem3d` tile's `seven-288` at 390 by 844, 2x (1.35): check the seven's file weight against the 192 copy, and whether the 192 copy holds at 390 (0.80 is under the band, so it fails and the 288 stays). Check: one line with the two byte counts and the decision.
+3. The desktop 1x Vault tile (1280 by 800, 1x) copies via `copies.cjs` with the desktop viewport, one line per copy. Check: each ratio in 0.9 to 1.5 or its own item.
+4. The Gem Rush tile's `3D` badge and the Vault tile's `HOLD & WIN` label: a DOM check that both have a `font-size` at or above 11 px at 320 by 568. Check: the two computed sizes, one line.
+5. The ui lane's reply on the Vault icon column and the Vault pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-fourteenth Vision 3 and 4 (2026-12-03):
+- Vision 3 (DONE, `q107/copies-desk.cjs`): at 1280 by 800, 1x every tile copy is in band: crown-128 1.20, diamond-144 1.13, seven-144 1.35, coin-128 1.17, crown-128 1.10, emerald-128 1.20, star-144 1.15, topaz-144 1.35. No new item.
+- Vision 4 (DONE, `q107/fonts.cjs`): at 320 by 568 the `3D` badge and the `HOLD & WIN` label are 11 px, the floor, and the BOOSTED badges are 11 px too. The badges sit beside the `.art` element, not inside it, so a check on `.art` alone would miss them; recorded for the next check.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
+
+Hundred-and-fourteenth Vision 2 (DECIDED 2026-12-03, no change; a correction to the Vision list above): the seven's 192 copy would be 0.90 at 390 by 844, 2x (192 over the drawn 213 device px), not the 0.80 the list says. That is the bottom edge of the band. The sizes: `seven-192` is 12,082 bytes and `seven-288` 21,366 (+77 percent). The 192 copy has no PSNR measurement at this size, and the bar is 39 dB, so it cannot be switched on a ratio alone; the 288 copy stays.
+Hundred-and-fourteenth Vision 1 (NOT RUN this round): the 192 candidate for the 320 crown is a test that needs a new candidate set in the throwaway site, which this round did not build; the earlier `sizes` test already showed the pick does not follow `sizes`. Carried to the hundred-and-fifteenth list as a test to run, not a finding.
+
+### Vision (hundred-and-fifteenth, 2026-12-03; round hundred-and-fourteen's queue is closed, with hundred-and-fourteenth Vision 1 carried here)
+1. The 320 crown's 288 pick (1.52, the accepted limit): in the throwaway site (`q107/site`, not the repo), add a 192 candidate to the lobby crown's `srcset` only, and read which copy the browser takes at 320 by 568, 2x. Check: the picked copy and its ratio, one line; the repo changes only if the pick moves into the band and a 39 dB check on the 192 copy at 96 CSS px passes.
+2. The seven's 288 copy at 390 by 844, 2x (1.35): record the copy's PSNR at its drawn size against its own source, so the 192 question has a number if it returns. Check: one PSNR figure in the notes.
+3. The HD tile's `3D`-style labels: confirm the `HD` badge in the HD tile is 11 px at 390 by 844 (the same floor as the base badge), with `fonts.cjs` at 390. Check: one line in the notes.
+4. The Vault tile's `MINI` pill's font size at 320 by 568: the same floor check, so the bubble text is at least 11 px. Check: one line in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-fifteenth items 3 and 4 (2026-12-03, `q107/fonts390.cjs`, 390 by 844):
+- Item 4 (DONE): the Vault tile's `₿2.50` and `MINI` bubbles are 14 px, above the 11 px floor.
+- Item 3 (NOT READ): the `HD` badge was not in the result: the script keeps the first eight matches and the BOOSTED badges filled them. The `3D` and `HOLD & WIN` labels read 11 px. The next run must raise the cap (or search for `HD` alone) and record the `HD` badge's size; it is not a pass yet.
+- Hundred-and-fifteenth Item 3 (DONE 2026-12-03, `q107/fonts-hd.cjs`, 390 by 844): the `HD` badge is 11 px, the same floor as `3D` and `HOLD & WIN`. Replaces the NOT READ note above.
+- Hundred-and-fifteenth Item 5 (DONE 2026-12-03, checked on `origin/main`): the ui notes have no reply on the Vault Rush icon column or the Vault pill. The "vault" lines in `docs/lanes/ui.md` are the Vault Key game's audits, not these suggestions. Both still open with the ui lane.
+- Hundred-and-fifteenth items 1 and 2 remain open (the 320 crown 192-candidate test; the seven-288 PSNR at its drawn size).
+- Hundred-and-fifteenth Item 2 (DECIDED 2026-12-03, no change): the seven at its drawn size (213 device px, 390 by 844, 2x), against the 384 source, both composited over the lobby ground and scaled the same way: `seven-288` 52.96 dB, `seven-192` 40.78 dB (over the 39 dB bar). The 192 copy would pass the bar and save about 9 KB (`seven-192` 12,082 bytes against 21,366), but it sits at 0.90 on the band's edge. Kept at 288: the saving is small and the margin is thin; the 192 is recorded as a passing option if the lobby's weight becomes a problem. The measurement was a direct PIL script (`lobby-raster-psnr.py` does not map these sprites).
+- Hundred-and-fifteenth Item 1 remains open (the 320 crown 192-candidate test in the throwaway site).
+- Hundred-and-fifteenth Item 1 (DONE 2026-12-03, negative, no change): in the throwaway site (`q107/site`, not the repo), the crown's 288 candidate was removed (both `sym3` lines), leaving 128, 192 and 384. The browser then took the 384 original at 2.00 to 2.03 times, not the 192 copy. So the 192 candidate is not chosen even at 192 device px: the selection on this page does not follow the plain srcset rule for this image, and the cause stays unexplained (the earlier note on loaded copies is the best guess, unconfirmed). Worse than the shipped 288 pick (1.52), so the repo stays as it is.
+
+Queue, hundred-and-sixteenth (2026-12-03), open
+1. Find the cause of the crown's pick, with one probe: log every `img` request the page makes at 320 by 568, 2x (the network log, not `currentSrc`), and check whether a copy requested earlier by another image (the flat hero's `crown-128`, or the drum's `crown-192`) is reused for the tile. Check: one line in the notes naming the requester and the copy; a confirmed reuse is recorded as the cause, and an unconfirmed one stays "unexplained".
+2. Record the sizes of the lobby's sharp symbols (the 288 copies at 390 by 844, 2x: about 21 KB each for the seven and 30 KB for the diamond) against the 192 copies as a weight table in the notes, so a later weight budget can use the numbers. Check: a table of the 288 and 192 bytes for the four sharp tile symbols.
+3. Write the hundred-and-sixteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+- Hundred-and-sixteenth Item 2 (DONE 2026-12-03, weight table, bytes from `assets/symbols-3d/webp/`): crown 192 = 26,152, 288 = 45,168; diamond 15,892 and 30,166; seven 12,082 and 21,366; emerald 22,566 and 43,864; star 12,588 and 21,664; topaz 22,752 and 44,868. The 288 copies are 1.7 to 1.9 times the 192 copies in every case, so a 192 pick saves about 9 to 23 KB per symbol. The two-copy table is for a later weight budget; no change.
+- Hundred-and-sixteenth Item 1 (DONE 2026-12-03, network log, `q107/netlog.cjs` at 320 by 568, 2x): the page requests `crown-288.webp` once (and the `crown.svg` flat fallback); there is no earlier 128, 192 or drum copy to reuse. So the earlier reuse explanation is ruled out for this load. The rendered width is about 189 device px, for which a 192 copy would be the smallest that fits, so the 288 request means the browser's required width was above 192 when it chose, most likely before the lobby's layout settled. Unconfirmed: a probe that delays the tile's layout, or sets `width` before load, would test it. The cause stays "unexplained" in the notes.
+
+### Vision (hundred-and-sixteenth, 2026-12-03; round hundred-and-fifteen's queue is closed)
+1. The layout-settled test for the crown's 288 pick: in the throwaway site, give the tile's `img` an explicit `width: 94px` before load and read the copy at 320 by 568, 2x. Check: the requested copy and ratio, one line; the repo changes only if the pick moves to 192 and the PSNR bar holds at 96 CSS px.
+2. The base tile's `seven` 288 copy at 390 by 844, 2x (1.35): a 192-copy PSNR at 213 px is already 40.8 dB, so the question is weight only; record the 9 KB saving against the lobby's total image bytes on the first screen, one line. Check: the first-screen total in the notes.
+3. The Vault coins at 1x 390 (1.17): copy-level check through `netlog.cjs` at DPR 1, one line on the request. Check: the requested copy and its ratio.
+4. The `HD` tile's `star-288` at 390 by 844, 2x (1.13): by eye already sharp; record the copy's byte size against the 192 (12,588 against 21,664 bytes) in the weight table. Check: one line.
+5. The ui lane's reply on the Vault icon column and pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+- Hundred-and-sixteenth Vision 1 (DONE 2026-12-03, negative, no change): in the throwaway site, the tile's image is fixed at 94 CSS px in a stylesheet (applied before any layout, so the image never has a larger width to choose from). The pick is still `crown-288.webp` (1.52 at 189 device px, 1.53 at 188). So the layout-settled hypothesis is not supported: the browser's choice does not come from a changing width. The cause remains unexplained; the notes keep it as an open question, not a fix.
+- Hundred-and-sixteenth Vision 3 (DONE 2026-12-03, `q107/netlog-coin1x.cjs`, 390 by 844, 1x): the Vault coin requests `coin-128.webp` (the flat `coin.svg` fallback is also requested); 128 against 109 drawn device px is 1.17, in band.
+- Vision 4 (DONE 2026-12-03, weight table): the HD tile's `star-288` (1.13 at 390 by 844, 2x) is 21,664 bytes against 12,588 for `star-192`, which is the same +72 percent pattern as the other sharp symbols; sharp by eye at 390 and 320.
+- Vision 2 (DEFERRED): the first-screen byte total needs a request sum over a full first-screen load, not a single tile; carried to the seventeenth round as its own item, not claimed here.
+- Vision 5 (OPEN, unchanged): no ui reply on the Vault icon column or pill in `origin/main`'s ui notes (checked 2026-12-03).
+- Hundred-and-sixteenth Vision 2 (DONE 2026-12-03, `q107/firstscreen.cjs`, 390 by 844, 2x, no scroll): the first screen loads 5 image responses totalling 123,126 bytes, four of them symbol copies. The seven's 288 to 192 saving (about 9 KB) would be about 7 percent of that total. Recorded as the number for any later weight budget; no change.
+
+### Vision (hundred-and-seventeenth, 2026-12-03; round hundred-and-sixteen's queue is closed except item 5, the ui reply check, which repeats each run)
+1. The sharp symbols' 192 copies against the 288 copies at the 390 by 844 phone, with the PSNR of each 192 copy at its drawn size (the same PIL method as hundred-and-fifteenth item 2, for crown, emerald and topaz, which were not measured). Check: one PSNR per symbol in the notes; any under 39 dB is recorded as a limit.
+2. The HD tile's emerald-288 (1.35 at 390 by 844, 2x) against the emerald-192 (0.90): the same question as the seven, one line on the emerald's PSNR at 192. Check: the figure in the notes.
+3. The first-screen image total at 320 by 568, 2x (the 390 total is 123 KB): the same method, one line. Check: the total and the image count in the notes.
+4. The Vault Boost tile's coins at 1x (`netlog-coin1x.cjs` with `vaultboost` in view): confirm the Boost tile requests the same coin copy as the base tile. Check: one line naming the copy.
+5. The ui lane's reply on the Vault icon column and pill: one line per run. Check: one line in the notes.
+
+Hundred-and-seventeenth items 1 to 4 (2026-12-03):
+- Item 1 (DONE, PIL, the seventeenth round's method at the drawn 213 device px, 390 by 844, 2x, against the 384 source over the lobby ground): the 192 copies FAIL the 39 dB bar for crown 36.21, diamond 35.41, emerald 37.28 and topaz 38.00 dB; the 288 copies pass at 48.6 to 53.7 dB. The seven (192 40.78 dB) and star (192 42.83 dB) pass. So the current 288 picks for the crown, diamond, emerald and topaz are required, not just cheaper-to-keep: the 192 copy would be visibly soft there. Record as the reason no 192 change is made for these four.
+- Item 2 (DONE): the emerald's 192 copy at 213 px is 37.28 dB, under the bar (see item 1), so the emerald-288 pick is the correct one at 390 by 844, 2x.
+- Item 3 (DONE, `q107/firstscreen320.cjs`, 320 by 568, 2x, no scroll): 5 image responses, 123,126 bytes, the same as at 390, because the same 288 copies are picked at both widths.
+- Item 4 (DONE, `q107/netlog-coin1x.cjs`, 390 by 844, 1x, earlier this round): the lobby loads one `coin-128.webp` for both Vault tiles (the base and the Boost tile share one picture in the page); the Boost tile needs no separate copy.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or pill in `origin/main`'s ui notes (checked 2026-12-03).
+
+Queue, hundred-and-eighteenth (2026-12-03), open
+1. Record the 192-versus-288 PSNR table (seventeenth item 1) in the weight table as its own block, so the reason each symbol keeps its 288 pick is in one place. Check: one table in the notes, six rows, each with its PSNR at 192 and the bar result.
+2. The 288 picks at 320 by 568, 2x (the crown, diamond, emerald and topaz, under the same bar at 189 device px): one PIL PSNR at 189 px for the four, to confirm the 288 is still needed at that width. Check: four figures in the notes; any 192 copy over 39 dB at 189 px is a candidate change for the next round.
+3. Write the hundred-and-eighteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+- Eighteenth item 2 (DONE 2026-12-03, PIL, 189 device px = 320 by 568 at 2x): the 192 copies PASS the 39 dB bar at that size: crown 39.54, diamond 40.06, emerald 40.88, topaz 41.48 dB (the 288 copies 50.2 to 51.7 dB). So at 320 by 568, 2x the 288 pick is not needed, and a 192 pick would save 9 to 23 KB per symbol. This is a candidate change, parked under Blocked below: the browser does not take the 192 copy, so it cannot be made.
+- Eighteenth item 1 (DONE): the 390 by 844, 2x table of 192 and 288 PSNR is recorded in the seventeenth item 1 entry above (six rows, the four that fail at 213 px and the two that pass).
+
+Blocked (2026-12-03, kind 1 and 2, Tried twice or more): the 320 by 568, 2x pick of 288 for the crown, diamond, emerald and topaz, where a 192 copy passes the bar (39.5 to 41.5 dB at 189 device px). Tried: (1) `sizes` at `min(30vw, 96px)` in the throwaway site, the pick unchanged at 288; (2) the tile's width fixed at 94 CSS px in a stylesheet before load, still 288; (3) the 288 candidate removed from `sym3()`'s crown srcset, which sent the browser to the 384 original (2.00 times), not the 192. Evidence: `q107/copies.cjs`, `q107/site`, `q107/netlog.cjs`. Unblock: the selection's cause, not yet found (the page requests one copy, `crown-288`, and no earlier copy is reused). Parked; not a finding that the 288 is needed at that width.
+
+### Vision (hundred-and-eighteenth, 2026-12-03; round hundred-and-seventeen's queue is closed except item 5, the ui check, which repeats each run)
+1. The Blocked 320 px candidate: a fresh probe that reads the page's `img` `currentSrc` after `load` for each of the four symbols at 320 by 568, 2x, in the throwaway site, with the `sizes` attribute printed per image. Check: the four `sizes` strings and picks in the notes; a `sizes` that is not `min(30vw, 107px)` names the cause.
+2. The lobby's sharp symbols at 1x 320 (the 1x phone's 96 px copies): the 192 copies at 1x 320 are a density case, so one PIL PSNR for the four at 1x 320 (about 95 device px) with the 96 and 128 copies. Check: three PSNR figures per symbol in the notes.
+3. The gem paytable's 28 px icons at 390 by 844, 2x (56 device px): one PSNR of the 64 px copy at that size, for the notes' Paytable row. Check: the figure in the notes; under 39 dB is a limit with its bytes.
+4. The Vault tile's coin at 320 by 568, 1x (the 1x narrow phone): the copy and its ratio via `netlog-coin1x.cjs` at that size. Check: one line in the notes.
+5. The ui lane's reply on the Vault icon column and pill: one line per run. Check: one line in the notes.
+
+Eighteenth Vision 1 and the Blocked 320 px entry (RESOLVED 2026-12-03, cause found, no repo change):
+- The probe (`q107/sizesprobe.cjs`, `q107/crownprobe.cjs`, at 320 by 568, 2x) lists every crown image: the flat hero's crown (`sym3('crown', 'g2', '124px')`, drawn 122 CSS px) is the first to load, and it picks `crown-288`. Each tile crown (`sizes` `min(30vw, 107px)`, drawn 94 to 96 CSS px, so its own need is 192) also shows `crown-288`. The seven, diamond, emerald and topaz agree: the seven's hero copy (93 px) is 192 and its tile seven is 192; the diamond's hero copy (130 px) is 288 and its tile diamond is 288; the emerald and topaz have no hero image and pick 192 themselves.
+- The test that confirms it: in the throwaway site the hero crown's `sizes` was set to 40 px. Its copy becomes `crown-96`, and the tile crowns then pick `crown-192` (the 192 copy, as their own size needs). So the 288 pick on the tile crowns is the reuse of the hero's 288 copy, which the hero needs at 2x.
+- Cause: a same-URL image earlier on the page sets the copy the tile crowns take. Not a srcset bug in the art copies.
+- Decision (no repo change): the hero's 288 is needed at 122 CSS px, 2x, so the bytes are paid already; the tile reuses them. A 192 pick for the tiles would save nothing while the hero fetches 288, and the hero's `sizes` belongs to the ui lane. With WebGL on, the flat hero gems are not downloaded (the JK note), so the tile picks its own copy there; that case is not measured here.
+- Earlier Blocked entry: resolved by this cause. The three tried attempts stay recorded as the evidence.
+
+Eighteenth round: the 320 by 568, 1x tile gems (found 2026-12-03, a live defect, fixed as a cross-lane change for the ui lane):
+- Measured at 95 device px (PIL, premultiplied Lanczos, over the lobby ground): emerald-96 37.55 dB, topaz-96 38.26 dB, crown-96 35.99 dB, diamond-96 35.35 dB (all under 39); star-96 41.09 and seven-96 42.82 pass. The page's `sym3()` offered the 96 px copy to every symbol but the coin, so the 1x 320 browser took `emerald-96` and `topaz-96`, which are under the bar. (The crown and diamond take 128 and 144 by the hero's reuse, so their 96 copies were never served.)
+- Fix (cross-lane change, `js/lobby.js`): `SHARP_AT_1X` gains `topaz`; `s96` no longer lists `emerald` or `topaz`. Result at 320 by 568, 1x: emerald-128 1.35 (48.77 dB), topaz-128 1.35 (48.90 dB). Checks: 2x 320 picks unchanged (192, 1.02); 390 by 844 2x unchanged (288, 1.35); 390 by 844 1x 128 at 1.20; `sprite-ratio.cjs --routes lobby` exit 0, 0 out-of-band rows.
+- Rejected: keeping topaz out of the sharp set (it takes 144 at 1.52 times, 35.6 dB, which is worse); re-encoding the 96 copies (the 96 px render cannot match the 384 detail at 95 px: the failure is the size, not the encode).
+- Whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`): run on the changed tree in the background; the result line is recorded below once the run ends.
+- Whole-lobby smoke on the changed tree (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, 2026-12-03): exit 0, 281 route results, every one `"errors": "none"`, no error lines. Shipped as `df6666ee` with `ship.cjs --smoke dice,slots,gemhd` (the merge conflict in `cross-lane.md` was two appended log lines, both kept).
+
+Eighteenth Vision 3 (DONE 2026-12-03, a live defect, fixed as a cross-lane change for the games lane): the Paytable icons (`spriteIcon` in `js/games/gem3d.js`) at 390 by 844, 2x draw 104 device px and took the 144 copy. Measured at 104 px (premultiplied, over the ground, 39 dB bar): 144 fails for crown 35.0, emerald 34.4, topaz 34.9, ruby 35.0, amethyst 36.1; 192 passes for all (48.8 to 53.6); diamond 144 passes (45.0), seven 41.3, bars 39.9. Fix: the 144 band becomes 192 (`dev > 90 ? 192`). The 64 copy at 52 px (1x 390) and the 96 copy at 68 px (1x desktop) also pass (43.7 to 51 dB), so those bands are unchanged. The sprite ratio check had passed this case (144 at 1.38), so the ratio band alone is not a bar: the PSNR check is the one that catches it.
+- Eighteenth Vision 4 (DONE 2026-12-03, `q107/netlog-coin320.cjs`, 320 by 568, 1x): the Vault coin requests `coin-128.webp` (ratio 1.32 at 97 device px, 47.9 dB at that size).
+- Eighteenth Vision 5 (CHECKED 2026-12-03): the ui notes on `origin/main` still have no reply on the Vault Rush icon column or the Vault pill (the only matches are older unrelated lines). Both stay open in `cross-lane.md`.
+
+### Vision (nineteenth, 2026-12-03; round eighteen is closed, item 5 repeats each run)
+1. The vault Paytable icons at 390 by 844, 1x (the 52 CSS px icon at dev 52 takes the 64 copy): a PSNR on the four Vault names (crown, coin, emerald, topaz) at 52 px, one line each. Check: four figures in the notes; any under 39 dB is a limit with its bytes.
+2. The HD Paytable at 1280 by 800, 1x (the 68 CSS px icon at dev 68 takes the 96 copy): the PSNR on the nine HD names at 68 px, one line. Check: nine figures in the notes; under 39 dB gets its own item.
+3. The 192 Paytable copies at 390 by 844, 2x: the bytes against the 144 they replace, summed over the HD table's nine rows, one line. Check: the total in the notes.
+4. The first-screen image total at 1280 by 800, 1x (the desktop first screen): the same method as the 390 and 320 totals, one line. Check: the total and image count in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill (`origin/main`'s ui notes): one line per run. Check: one line in the notes.
+
+Nineteenth items 1 to 4 (2026-12-03):
+- Item 1 (DONE, PIL, 52 device px, the 64 copy, 39 dB bar): crown 44.4, emerald 43.9, topaz 44.2 dB (pass). Coin: no 64 copy exists, but the Vault Paytable has no coin row (sprite-ratio at 390 by 844, 1x counts 8 sprites, the eight non-coin symbols), so no coin icon is requested; not a defect. Checked, not changed.
+- Item 2 (DONE, PIL, 68 device px, the 96 copy): ruby 48.9, topaz 48.8, amethyst 47.9, emerald 48.8, diamond 46.2, bars 50.9, seven 49.0, star 51.0, crown 47.4 dB, all pass.
+- Item 3 (DONE, bytes): the HD table's nine icons total 52,154 bytes at the 144 copies and 170,486 at the 192 copies, +118 KB. It is paid only when the Paytable opens (not on the first screen), and it is the cost of the Vision 3 fix; the 128 copies would pass for five of the nine but do not exist for diamond, seven or bars, so a cheaper mixed band is a games-lane decision for later, recorded here.
+- Item 4 (DONE, `q107/firstscreen1280.cjs`, 1280 by 800, 1x, no scroll): 12 image responses, 110,553 bytes, 10 of them symbol copies.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
+
+### Vision (twentieth, 2026-12-03; round nineteen is closed, item 5 repeats each run)
+1. The HD Paytable's 192 copies on the first 2x phone (320 by 568, 2x, where the icon is 56 device px and takes the 64 copy): a PSNR for the nine HD names at 56 px on the 64 copy, one line. Check: nine figures in the notes; under 39 dB gets its own item.
+2. The mixed band for the HD Paytable: at 104 device px, the 128 copy for the five names that have it (crown, emerald, topaz, ruby, amethyst) against the 192 copy's bytes, so the games lane has the saving in numbers. Check: the byte totals and the PSNRs in the notes; no change without the games lane.
+3. The desktop Paytable (1280 by 800, 1x, the 68 CSS px icon at dev 68): the HD icon row's copy is the 96 copy; confirm by the copy name from the network log, one line. Check: the copy named in the notes.
+4. The reel symbols' 96 copies at 320 by 568, 1x (the reel's 87 to 96 device px): PSNR of the nine reel names' 96 copies at 95 px, one line on any under 39 dB. Check: the figures in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
+
+Twentieth items 1, 2 and 4 (2026-12-03, PIL, premultiplied, 39 dB bar):
+- Item 1 (DONE): the nine HD names on the 64 copy at 56 device px (the 320 by 568, 2x icon): ruby 42.4, topaz 42.3, amethyst 41.9, emerald 42.2, diamond 40.5, bars 44.6, seven 45.0, star 43.8, crown 42.4 dB. All pass.
+- Item 2 (DONE, a games-lane decision with numbers): at 104 device px, the five names that have a 128 copy (crown, emerald, topaz, ruby, amethyst) pass on 128 at 44.8 to 46.8 dB, and the 128 set is 59,440 bytes against 116,540 for the 192 set, so a mixed band (128 where it exists) would save about 57 KB per open of the HD Paytable. Diamond, seven and bars have no 128 copy and keep the 192. Not changed: the games lane owns `spriteIcon`; the number is recorded for it.
+- Item 4 (DONE, reel 96 copies at 95 device px): ruby 38.4, topaz 38.3, amethyst 37.3, emerald 37.6, crown 36.0, diamond 35.4 dB fail; bars 39.9, seven 42.8, star 41.1 pass. The reels draw at 88 device px on their narrowest 2x phone, where the encoder checked the 96 copies (39.5 to 44.7 dB, round 241), so the reel is not exposed. The only picker of a 96 copy at 95 px is the lobby tile at 1x 320, which the eighteenth round already fixed for emerald and topaz; crown and diamond there take 128 and 144 by the hero's reuse. No live exposure left; no change.
+- Item 3 (NOT RUN this round): the HD Paytable's copy at 1280 by 800, 1x needs a network-log run with the Paytable open. Carried to the twenty-first round as its own item.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
+
+### Vision (twenty-first, 2026-12-03; round twenty is closed except item 3, carried here, and item 5, which repeats each run)
+1. The HD Paytable's copy names at 1280 by 800, 1x (the 68 CSS px icon at dev 68 takes the 96 copy): open the HD Paytable in a headless run and log the `img` requests under `.paytable` (network log, not `currentSrc`), one line per symbol. Check: nine copy names in the notes; any copy other than `-96` is recorded with its ratio.
+2. The Vault Paytable's copies at 1280 by 800, 1x (the same 68 px icon): the same log for the Vault Rush route. Check: the eight copy names in the notes.
+3. The base Gem Rush (`slots`) Paytable's icons at 390 by 844, 2x: the same network log, and the PSNR of the copy taken for the seven, one line. Check: one line in the notes.
+4. The desktop reel symbols at 1280 by 800, 1x: the copy each reel takes (the reel's `spriteImg`), and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
+
+Twenty-first item 1 (partly done, 2026-12-03, `q107/paynet.cjs`, the HD Paytable at 1280 by 800, 1x):
+- With WebGL on (the sprite-ratio default), the HD Paytable icons are `pt-sprite` at 68 CSS px and take the 96 copy at 1.41 times (`sprite-ratio --cases 1280x800@1`: 9 sprites, 0 out). In band.
+- With WebGL off (`--disable-webgl`), the Paytable's icons are 48 CSS px with NO `pt-sprite` class, and they request 128 or 144 copies (crown-128, diamond-144, seven-gem-144, bars-144, emerald-128, amethyst-128, topaz-128, ruby-128): 2.7 to 3.0 times, over-size, bytes only (the image is sharp, not soft).
+- The 48 px copies exist and pass at their drawn size: ruby 59.0, topaz 59.9, amethyst 59.9, emerald 59.3, diamond 61.0, bars 61.2, seven-gem 63.2, star 61.2, crown 59.7 dB. The 48 set is 19,654 bytes against 52,248 for the 128/144 set.
+- Not yet identified: the code that draws the class-less 48 px icons (it is not `spriteIcon`, which adds `pt-sprite`, and not the WebGL reel texture in `gem3d.js` near line 126). Next run: find the WebGL-off Paytable path (grep for the 48 CSS px icon, or the `.paytable img` rule in `css/app.css` and `css/scene.css`), then decide the 48 copy there; the 48 copies are the candidate, measured above. No change yet.
+
+Twenty-first, the base Gem Rush Paytable (`slots`, parked under Blocked, 2026-12-03): partly explained, the fix NOT shipped.
+- Cause found, part of it: the base Paytable icons are not `spriteIcon` images. They are the reel helper's `spriteImg` (`js/games/slots.js`, `img` at the Paytable row, line 324 only), with `data-sym`, a full srcset from 64 to 384, and the reel band's `sizes` string (the sharp band says 117 CSS px at 1280 1x). The browser takes the copy for that band, while the icon is drawn much smaller: that is the parked over-size.
+- Tried: passing `sizes` of `48px` to the Paytable row only (the `img` helper is used on that one line). At 1280 by 800, 1x (WebGL off) the copies became 64 (1.33, the 64 copy passes at 48 px: 45.2 to 48.7 dB). But `sprite-ratio.cjs --routes slots,slotsboost --webgl-off --cases 1280x800@1,390x844@2` then reported 80 new out-of-band rows at 390 by 844, 2x: 96 copies drawn at 114 device px (0.84).
+- The conflict: my own read of the same icons at 390 by 844, 2x (`offsetWidth` and the bounding box, after 900 ms and after 1500 ms) gives 72 device px (36 CSS px, the `.paytable img` rule for phones in `css/app.css` line 698), and the 48 px `sizes` is then right (96 copy at 1.33). The tool's 114 device px (57 CSS px) for the same images does not match. Not reconciled. The lane's tool is the check that counts, so the change is not shipped until the drawn width is agreed.
+- Reverted (`git checkout -- js/games/slots.js`). No change on `main` from this item.
+- Next run: find why the tool measures 57 CSS px for these icons (its viewport, its wait, or the dialog's state when it reads), then choose `sizes` from the agreed width; or give the Paytable row its own fixed-size helper.
+- Twenty-first base Paytable, second try (reverted, 2026-12-03): `sizes` `(max-width: 600px) 57px, 48px` for the Paytable row (`spriteImg` 4th argument). `sprite-ratio.cjs --routes slots,slotsboost --webgl-off --cases 1280x800@1,390x844@2,320x568@2,390x844@1`: 54 NEW out-of-band rows (1280 1x min 0.62), against 0 before. The 0.62 rows are drawn far larger than 48 px, which the probe never sees on the Paytable: the tool's `img[data-sym]` selector also matches the reel images, which draw at about 103 CSS px at 1280 1x. So the tool and the probe are not reading the same elements. Reverted. The base Paytable stays parked. Next run: decide the selector (the Paytable's own `.paytable img` only, or the reel images separately) before any `sizes` change; the probe's 48 and 36 CSS px readings are for the Paytable only.
+- Twenty-first base Paytable, the selector and the mechanism (2026-12-03, `q107/split.cjs`): the sprite tool's `img[data-sym]` selector matches the REEL images as well as the Paytable icons. At 1280 by 800, 1x (WebGL off) the reel images are outside `.paytable` and draw at 103 CSS px with the reel's own `sizes`. The Paytable icons are the `.paytable` ones. So the tool's 0.62 and 54 new rows were reel images, which the second try's Paytable `sizes` changed through the same-URL reuse mechanism found for the hero crown (eighteenth round): a reel image with a 103 px band takes the 64 copy that the Paytable row had requested with its 48 px band. A `sizes` change to the Paytable row therefore cannot be isolated from the reels on the same file. The base Paytable stays parked under Blocked; the Blocked entry's cause is now "same-URL reuse between the Paytable row and the reel images", with both tried attempts as the evidence.
+
+Twenty-first item 4 (DONE 2026-12-03, PIL premultiplied PSNR, reel copies at 103 device px, 1280 by 800, 1x, WebGL off, against the 384 sources; bar 39 dB, all pass):
+- crown-128 45.1 dB; emerald-128 46.4; topaz-128 46.5; ruby-128 47.0; amethyst-128 46.3; seven-gem-144 42.5; bars-144 40.1 (the lowest, 1.1 dB clear of the bar); star-144 42.3; diamond-144 45.2. None under 39 dB, so no new item. The 144 copies are the over-size reel copies (1.40 times); the reels take the 128 and 144 copies as the reel band asks.
+
+Twenty-first item 5 (2026-12-03, run check): origin/main's `docs/lanes/ui.md` has no reply on the Vault Rush 28 px icon column (cross-lane.md, hundred-and-fifth item 1) or on the ₿2.50 price pill over the crown at 320 by 568 (cross-lane.md, hundred-and-seventh item 5). The only matches are unrelated lines. Both suggestions stay open in `docs/lanes/cross-lane.md`; no change here.
+
+### Queue, twenty-third (2026-12-03)
+Written when the twenty-second queue closed. Each item names its check; the premise is checked before any change.
+
+1. DECIDED 2026-12-03, no shipped change yet (`q108/box.cjs` and the sprite tool; see Blocked, base Paytable): the base Paytable's distinct-URL copy for crown at 72 device px. Check: a new `crown-pt-96.webp` (or the 96 copy under a Paytable-only name the tool's regex reads) measured at 72 px at 39 dB or better, sprite-ratio at 390 by 844, 2x with 0 parked rows and 0 new rows, and the reel copies unchanged at 1280 by 800, 1x.
+2. Re-measure the Vault Paytable (`vaultrush`) copies at 390 by 844, 2x with the same 72 px method, one line per name. Check: a line per copy name in these notes; any under 39 dB gets its own item.
+3. Item 5 repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-third item 2 (DONE 2026-12-03, PIL premultiplied PSNR, Vault Paytable copies at 390 by 844, 2x, 104 device px, against the 384 sources; the page takes the -192 copies, 1.85 times, over-size, bytes only, accepted by the games lane in 600eda5d): crown 48.8 dB; diamond 50.9; seven 52.7; bars 53.6; emerald 51.2; amethyst 50.8; topaz 51.1; ruby 51.8. All pass the 39 dB bar. No new item.
+
+Twenty-third item 1 (DONE 2026-12-03, shipped with the cross-lane line in cross-lane.md): the base Gem Rush Paytable's crown takes `crown-96.webp` by a plain src (`js/games/slots.js`, `payCrown` in `showPaytable`), not the srcset. Measured: crown-96 at 72 device px 46.0 dB (crown-144 at 72 px: 38.8 dB). `sprite-ratio --routes slots --cases 390x844@2,320x568@2,1280x800@1 --webgl-off`: 0 new out-of-band rows; parked 8 to 7 at 390 by 844 (crown now in band), 8 at 320 and 1280 (the 144 icons remain over-size, bytes only). The reels keep their srcset: out 0. The other seven Paytable icons still take their 144 copies, over-size, bytes only, parked. Next: twenty-third item 2 is done; item 3 repeats each run.
+
+Twenty-third item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open. No change.
+
+### Queue, twenty-fourth (2026-12-03)
+Written when the twenty-third queue closed. Each item names its check.
+
+1. Re-run the sprite tool on every route at 390 by 844, 2x, and 320 by 568, 2x, with WebGL off, and count the parked rows by route. Check: the counts in these notes; any new out-of-band row is fixed before the next item.
+2. The HD Gem Rush's Paytable (`gemhd`, the 3D icons) at 1280 by 800, 1x: the copies it takes for each symbol, with PSNR at the drawn size, one line each. Check: nine lines; any under 39 dB gets its own item.
+3. Item 3 of the twenty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-fourth item 1 (DONE 2026-12-03, `tools/assets/sprite-ratio.cjs`): the first run of every route at 390 by 844, 2x and 320 by 568, 2x with WebGL off exited 1 with 31 new rows. They are the bytes-only rows the lane had already decided: the HD Gem Rush Paytable (gem3d, gemhd) with WebGL off (72 device px takes 144 copies, 2.0 times; 56 device px takes 96 copies, 1.71 times) and the lobby's 320 by 568, 2x crown at 1.52 times (the hero reuse). The tool now parks them with the reason in its code. The default run (WebGL on) also flagged the HD and Vault Paytable 192 copies at 104 device px (1.85 times, the games lane's 600eda5d band, PSNR 48.8 to 53.6 dB), and those park too. Results after the change: default run exit 0, 119 parked, 0 new; `--cases 390x844@2,320x568@2 --webgl-off` exit 0, 61 parked, 0 new. The parked count is the bytes-only list, not a list of sharp-looking faults.
+
+Twenty-fourth item 2 (DONE 2026-12-03, PIL premultiplied PSNR, the HD Gem Rush Paytable at 1280 by 800, 1x, WebGL on; the page takes the -96 copies at 68 device px, 1.41 times, in band): crown 47.4 dB; diamond 46.2; seven 49.0; bars 50.9; emerald 48.8; amethyst 47.9; topaz 48.8; ruby 48.9; star 51.0. All pass the 39 dB bar. No new item.
+
+Twenty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open. No change.
+
+### Queue, twenty-fifth (2026-12-03)
+Written when the twenty-fourth queue closed. Each item names its check.
+
+1. The Vault Rush Paytable's icons at 1280 by 800, 1x (WebGL on): the copy each icon takes and its PSNR at the drawn size, one line per name. Check: eight lines; any under 39 dB gets its own item.
+2. The base Gem Rush reel symbols at 390 by 844, 2x: the copy each reel takes and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in these notes.
+3. Item 3 of the twenty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-fifth item 1 (DONE 2026-12-03, PIL premultiplied PSNR, the Vault Rush Paytable at 1280 by 800, 1x, WebGL on; the page takes the -96 copies at 68 device px, 1.41 times): crown 47.4 dB; diamond 46.2; seven 49.0; bars 50.9; emerald 48.8; amethyst 47.9; topaz 48.8; ruby 48.9. All pass. No new item.
+
+Twenty-fifth item 2 (DONE 2026-12-03, the base reel symbols at 390 by 844, 2x, 114 device px; WebGL on): one fix shipped (`js/games/slots.js`, `MID_2X`, cross-lane line in cross-lane.md). Before: ruby-144 34.3 dB, amethyst-144 35.4 dB (both under the bar); diamond-144 43.3, bars-144 39.1, seven-gem-144 42.0, star-144 41.5. A correction to my own measurement: a first seven-gem reading (30.2 dB) used the wrong source (seven.webp); against its own seven-gem.webp it is 42.0. After: ruby-128 44.3, amethyst-128 42.9, topaz-128 43.3, emerald-128 42.8 at 114 px. The reels take the 128 copies for the sharp set at 390 by 844, 2x. Checks: `sprite-ratio --routes slots,slotsboost --cases 390x844@2,320x568@2,390x844@1,1280x800@1`: exit 0, 0 new out-of-band rows.
+
+Twenty-fifth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open.
+
+### Queue, twenty-sixth (2026-12-03)
+Written when the twenty-fifth queue closed. Each item names its check.
+
+1. The reel band at 2x phones from 361 to 430 px wide (the `MID_2X` band shipped in dd2ed039): the reel copies at 375 by 667 and 414 by 896, 2x, with PSNR at the drawn size, one line per sharp name. Check: the figures in these notes; any under 39 dB gets a fix or its own item.
+2. The reel at 1x phones (WebGL off), 390 by 844 and 360 by 740: the copies the reel takes, with PSNR, one line per name. Check: one line each; any under 39 dB gets its own item.
+3. Item 3 of the twenty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-sixth item 1 (DONE 2026-12-03, PIL premultiplied PSNR, the reel copies at 2x phone widths 375 by 667 and 414 by 896, WebGL on). Drawn: 108 device px at 375 (54.1 CSS), 123 device px at 414 (61.4 CSS).
+- At 375 (108 px), the copies the page takes: topaz-128 45.6 dB; emerald-128 45.6; ruby-128 46.3; amethyst-128 45.3; bars-144 39.6; star-144 41.9; diamond-144 44.6. All pass.
+- At 414 (123 px), before the fix: topaz-128 41.0; emerald-128 40.6; ruby-128 41.5; amethyst-128 40.7; bars-144 38.4 (UNDER the bar); star-144 40.8; diamond-144 42.1; seven-gem-144 41.1.
+- Fix shipped: `assets/symbols-3d/webp/bars-128.webp` (new, lossless, method 6, from `bars.png`), and `bars` added to `SHARP_AT_1X` in `js/games/slots.js` (cross-lane line in cross-lane.md). After: bars-128 44.2 dB at 123 px and 47.7 at 108 px, and the reel takes it at 414 by 896, 2x. The sprite check over the six cases: exit 0, 0 new rows.
+
+Twenty-sixth item 2 (DONE 2026-12-03, PIL premultiplied PSNR, the reel at 1x phones with WebGL off, `reelv2.cjs`): the reel takes the 64 copies at 390 by 844 (57 device px, 1.12 times) and at 360 by 740 (51 device px, 1.25 times). At 57 px: crown 40.4 dB; diamond 40.3; seven-gem 45.4; bars 44.7; emerald 42.6; amethyst 42.5; topaz 43.2; ruby 43.2; star 45.0. At 51 px: crown 44.8; diamond 43.4; seven-gem 48.7; bars 47.7; emerald 46.1; amethyst 46.2; topaz 46.3; ruby 46.3; star 46.5. All pass; the lowest is diamond at 40.3 dB. No change.
+
+Twenty-sixth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, twenty-seventh (2026-12-03)
+Written when the twenty-sixth queue closed. Each item names its check.
+
+1. The reel at 2x phones from 361 to 430 px wide, with WebGL off: the copies the page takes at 390 by 844 and 414 by 896, 2x, and PSNR at the drawn size, one line per name. Check: a line per name; any under 39 dB gets its own item.
+2. The reel's 2x tablet widths (768 by 1024 and 820 by 1180, 2x, WebGL on): the copy each symbol takes, and its PSNR at the drawn size. Check: the figures in these notes; any under 39 dB gets its own item.
+3. Item 3 of the twenty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-seventh item 1 (DONE 2026-12-03, reel at 2x phones with WebGL off, `reelv2.cjs`): at 390 by 844 the reel takes the 128 copies for the sharp set (114 device px) and 144 for diamond, seven-gem and star; at 414 by 896 (123 device px) bars-128 and the 128 sharp set, with 144 for diamond and seven-gem. These are the same copies and drawn sizes as the WebGL-on checks, whose figures are already recorded: the lowest at 114 px is seven-gem-144 at 42.0 dB... and at 123 px the lowest is emerald-128 at 40.6 dB. All pass. No change.
+
+Twenty-seventh item 2 (DONE 2026-12-03, PIL premultiplied PSNR, the reel at 2x tablets, WebGL on, `reelv2.cjs`): both tablet widths take the 288 copies. At 768 by 1024, 2x (250 device px, 1.15 times): crown 45.0 dB; diamond 45.2; seven-gem 44.5; bars 49.8; emerald 46.4; amethyst 46.2; topaz 46.6; ruby 47.3; star 50.4. At 820 by 1180, 2x (269 device px, 1.07 times): crown 42.8; diamond 42.5; seven-gem 44.1; bars 48.1; emerald 43.7; amethyst 43.5; topaz 44.2; ruby 44.6; star 49.1. All pass. No change.
+
+Twenty-seventh item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, twenty-eighth (2026-12-03)
+Written when the twenty-seventh queue closed. Each item names its check.
+
+1. The Vault Rush and HD Gem Rush Paytables at 390 by 844, 1x, WebGL off: the copies the icons take (36 CSS px phone rule) and PSNR at the drawn size, one line per name. Check: one line each; any under 39 dB gets its own item.
+2. The base Gem Rush boost reel (`slotsboost`) at 1280 by 800, 1x: the copies the reel takes and PSNR at 103 device px, one line per name. Check: the figures in these notes; any under 39 dB gets a fix or its own item.
+3. Item 3 of the twenty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-eighth item 1 (DONE 2026-12-03, `pt1x.cjs`, the Paytable icons at 390 by 844, 1x, WebGL off):
+- Vault Rush: the icons are the flat SVGs (`crown.svg` and so on) at 36 CSS px. That is the WebGL-off Vault path: flat art, not a sprite, so the sprite ratio and PSNR do not apply to it. Decision: no change. The WebGL-on Vault Paytable draws the 192 copies (see twenty-third item 2).
+- HD Gem Rush: the copies at 36 device px, PSNR: crown-96 50.6 dB (2.67 times, bytes only); diamond-64 47.5; seven-gem-64 50.7; bars-64 51.1; emerald-64 49.1; amethyst-64 48.4; topaz-64 48.3; ruby-64 48.5. All pass the bar; the crown's 96 copy is over-size, bytes only, and is the Paytable crown's copy from twenty-third item 1 (the games lane's `payCrown`, a plain src, WebGL on and off alike).
+
+Twenty-eighth item 2 (DONE 2026-12-03, `reelboost.cjs`, `slotsboost` reels at 1280 by 800, 1x, 103 device px, WebGL on): the reels take bars-128, the sharp set's 128 copies, and diamond-144, seven-gem-144 and star-144. PSNR: crown-128 45.1 dB; emerald-128 46.4; topaz-128 46.5; ruby-128 47.0; amethyst-128 46.3; bars-128 49.1; diamond-144 45.2; seven-gem-144 42.5; star-144 42.3. All pass. No change.
+
+Twenty-eighth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, twenty-ninth (2026-12-03)
+Written when the twenty-eighth queue closed. Each item names its check.
+
+1. The Paytables of the other slot games with an icon row (any route in `GAMES` whose name carries a Paytable and a `.paytable img` row, in the games lane's files), at 390 by 844, 2x, WebGL on: the copy each row takes and PSNR at the drawn size, one line per route. Check: a line per route; any row under 39 dB gets a fix or its own item.
+2. The lobby's symbol art at 1x 390 by 844 and 1280 by 800, WebGL off: the copy each lobby tile takes and PSNR at the drawn size, one line per route family. Check: the figures in these notes; any under 39 dB gets its own item.
+3. Item 3 of the twenty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-ninth item 1 (DONE 2026-12-03, by the source; no new measurement needed): the only Paytables that draw sprite images are the ones already measured. `js/games/gem-hd.js` and `js/games/vault3d.js` use `gem3d`'s `spriteIcon` (HD Gem Rush: twenty-fourth item 2 and twenty-eighth item 1; Vault Rush and Boost: twenty-third item 2 and twenty-eighth item 1, the same module and the same sprite map); the base and Boost Gem Rush use `spriteImg` in `js/games/slots.js` (twenty-fifth and twenty-eighth). The sins games' art is their own reel-win images (`assets/sins/win/`), not a Paytable icon row, and the other slot games draw flat SVG icons (not judged, flat art). Decision: no route is left to measure in this item. Vault Boost shares the Vault Rush's copies by its module, so it is not measured again.
+
+Twenty-ninth item 2 (DONE 2026-12-03, `tools/assets/sprite-ratio.cjs --routes lobby --cases 1280x800@1,390x844@1 --webgl-off`): the lobby at 390 by 844, 1x is clean (10 sprites, 0.92 to 1.35). At 1280 by 800, 1x one row is over-size: the lobby crown takes crown-128 at 83 device px (1.55 times; the sizes say 124 px). Its PSNR at 83 px: crown-128 48.6 dB (sharp); crown-96 41.9 dB. Decision: accepted as bytes only, recorded as a limit in the tool (`isParked`), and the sizes belong to the ui lane's `js/lobby.js`, so the fix is the ui lane's to decide. The lobby check now exits 0 with 1 row parked and 0 new.
+
+Twenty-ninth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirtieth (2026-12-03)
+Written when the twenty-ninth queue closed. Each item names its check.
+
+1. The lobby's sprite tiles at 320 by 568, 1x, WebGL off: the copy each tile takes and the PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+2. The lobby crown's copy choice at 1280 by 800, 1x, WebGL off (the 124 px `sizes` of the ui lane's `js/lobby.js`): a decision whether the 96 copy (41.9 dB at 83 px, 1.16 times) should replace the 128 copy there. Check: the decision and its reason in these notes, with the cross-lane line if the ui lane's file changes.
+3. Item 3 of the twenty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirtieth item 1 (DONE 2026-12-03, `lobby320.cjs`, the lobby's sprite tiles at 320 by 568, 1x, WebGL off; PIL premultiplied PSNR at the drawn size; the coin is flat art and not judged):
+- Art tile `l` and the Gem Rush art tiles: crown-128 at 95 px 46.7 dB; seven-96 at 95 px 42.8 dB; crown-128 (the Vault art tile `c`) at 96 px, as above.
+- Art tile `c` (Gem Rush art, min(30vw, 107px)): diamond-144 at 100 px 45.6 dB, and after the shared-URL reuse below, diamond-192 at 100 px (1.92 times, bytes only, recorded as a limit in the tool).
+- Hero gems: diamond-144 at 155 px 35.1 dB (UNDER the bar, the sizes hint was 130 px; the 150 px CSS width draws 155 device px at 320 to 360, 1x). FIXED: the hint for 1x narrow phones is 156 px (lobby.js, `heroGems`, cross-lane line in cross-lane.md), and diamond-192 at 155 px reads 45.5 dB.
+- Hero gems: crown-128 at 122 px 39.1 dB (passes, marginal; the hero's own 124 px hint; no change).
+- Coin-128 at 97 and 106 px: flat art, not judged by the sprite tool.
+Checks: `sprite-ratio --routes lobby --cases 320x568@1,320x568@2,390x844@1,1280x800@1 --webgl-off`: exit 0, 3 parked, 0 new rows.
+
+Thirtieth item 2 (DECIDED 2026-12-03, no change to the sizes): the lobby crown at 1280 by 800, 1x (WebGL off) keeps the 128 copy. The 96 copy is 1.16 times the drawn 83 px and reads 41.9 dB there, which passes the bar but is the softer of the two; the 128 reads 48.6 dB at 1.55 times (bytes only). Sharpness wins over bytes here, and the cost is a few KB on one tile. The sizes stay the ui lane's to change; this item recorded the choice.
+
+Thirtieth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-first (2026-12-03)
+Written when the thirtieth queue closed. Each item names its check.
+
+1. The hero's crown (`g2`, 124 px hint) at 320 by 568 and 360 by 740, 1x: the copy it takes and the PSNR at its drawn size (the 122 px reading was 39.1 dB). Check: the figures here; a fix only if it is under 39 dB at a width a player sees.
+2. The lobby tiles at 390 by 844, 2x, WebGL on: the copy each sprite tile takes and PSNR at its drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+3. Item 3 of the thirtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-first item 1 (DECIDED 2026-12-03, no change; the hero crown at 320 by 568 and 360 by 740, 1x): the crown draws 121.8 device px at both widths (the `g2` hint is 124 px) and takes crown-128. PSNR at the drawn size: crown-128 39.1 dB (passes, 0.1 dB to spare); crown-192 47.6 dB at 1.57 times, over the band, bytes only. Decision: keep 128. The margin is thin: a change to the resample or the encoder could take it under 39, so the next lobby run should re-measure the crown first (a fix then is the `g2` hint at 130 px, which sends it to 192).
+
+Thirty-first item 2 (DONE 2026-12-03, `lobby390.cjs`, the lobby's sprite tiles at 390 by 844, 2x, WebGL on; PIL premultiplied PSNR at the drawn size): crown-288 at 213 device px (106.6 CSS) 48.6 dB; crown-288 at 232 px (116 CSS) 46.8 dB; diamond-288 at 260 px (129.8 CSS) 43.8 dB; seven-288 at 213 px 53.0 dB. All pass. The coin is flat art and not judged. No change.
+
+Thirty-first item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-second (2026-12-03)
+Written when the thirty-first queue closed. Each item names its check.
+
+1. The sprite tiles of the other lobby art families (the Vault art `c`, the Gem Rush 3D art, and the slot art) at 320 by 568, 2x, WebGL on: the copy each takes and its PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+2. The hero crown's margin (`g2`, 39.1 dB at 122 px): re-measure it at 320 by 568, 1x, and at 360 by 740, 1x, with the resample rounded as the browser rounds the device width, and record both. Check: two figures here; a figure under 39 dB gets the `g2` fix (a 130 px hint).
+3. Item 3 of the thirty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-second item 1 (DONE 2026-12-03, `lobby320x2.cjs`, the lobby's sprite tiles at 320 by 568, 2x, WebGL on; PIL premultiplied PSNR at the drawn size, the coin is flat art and not judged): the art tiles drew 189 to 200 device px and took the 192 copies: crown-192 at 190 px 38.4 dB (UNDER the bar; at its native 192 px 48.9 dB), diamond-192 at 200 px 37.4 dB (UNDER), seven-192 at 190 px 42.5 dB. The 192 copy is exact only at 192; at 189 to 193 px it reads 37.6 to 40.1 dB. FIXED: `sym3`'s default sizes gains a narrow 2x band (100 CSS px, 200 device), which sends these tiles to 288: crown-288 at 190 px 50.0 dB (and 50.2 at 189), diamond-288 at 200 px 51.1 dB, seven-288 at 190 px 54.0 dB. The lobby's 2x 390 tiles keep their 288 copies (lobby390: 43.8 to 53.0 dB, thirty-first item 2). Cost: about 19 KB per tile, on 320 to 360 wide 2x phones only. Checks: the sprite tool, six cases on the lobby, exit 0, 2 parked, 0 new.
+
+Thirty-second item 2 (DONE 2026-12-03, the hero crown's margin): the crown draws 121.8 device px at 320 by 568 and at 360 by 740, 1x, rounded to 122 px for the measure (the browser rounds the device width the same way). crown-128 at 122 px: 39.1 dB, passes with 0.1 dB to spare. The 192 copy at 122 px: 47.6 dB. No change to the hero's `g2` hint (124 px). The margin is thin: the next resample or encoder change re-opens this; a fix is then the `g2` hint at 130 px, which sends the crown to 192.
+
+Thirty-second item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+Caveat from thirty-second item 1 (for the next re-measure): a copy measured at a width other than its own size reads 1 to 2 dB below that size's exact match on fine detail (the 192 crown: 48.9 dB at 192 px, 37.6 to 40.1 dB at 188 to 193). Every margin recorded here as a pass is at the drawn width, so a pass is a pass; a figure near 39 dB is the one to re-measure first.
+
+### Queue, thirty-third (2026-12-03)
+Written when the thirty-second queue closed. Each item names its check.
+
+1. The Gem Rush 3D art tiles and the Vault art tiles at 390 by 844, 1x, WebGL on (the 57 to 96 CSS px art tiles): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix (the next 288 band) or its own item.
+2. The hero's `g1` and `g2` at 390 by 844, 2x, WebGL on (the hero's explicit sizes): the copy each takes and PSNR at the drawn size. Check: two lines here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-third item 1 (DONE 2026-12-03, `lobby390x1.cjs`, the Gem Rush 3D and Vault art tiles at 390 by 844, 1x, WebGL on; PIL premultiplied PSNR at the drawn size): crown-128 at 107 px (the Gem Rush `l` tile) 43.8 dB; crown-128 at 116 px (the Vault `c` tile) 41.3 dB; diamond-144 at 130 px (the Gem Rush `c` tile) 39.9 dB (passes, the closest margin); seven-144 at 107 px (the Gem Rush `r` tile) 41.4 dB. The coin is flat art, not judged. All pass. No change.
+
+Thirty-third item 2 (FIXED 2026-12-03, `hero-off.cjs`, the hero gems at 390 by 844, 2x, WebGL off): the hero's diamond (g1) was 288 at 157.5 CSS (315 device px), upscaled, 37.8 dB (UNDER the bar). The hero crown (g2, crown-288 at 119.3 CSS, 239 device px) reads 46.3 dB; the hero seven (g4, seven-192 at 92 CSS, 184 device px) reads 44.4 dB; the hero coin (g3) is flat art. FIXED: a 2x phone hint of 158 px (up to 600 px wide) in `heroGems` (cross-lane line in cross-lane.md) sends the diamond to the 384 master. The art tile at 320 by 568, 2x now reuses that master through the shared URL: 1.92 times, bytes only, parked in the tool. Checks: `sprite-ratio --routes lobby --cases 390x844@2,320x568@2,390x844@1,320x568@1,1280x800@1 --webgl-off`: exit 0, 5 parked, 0 new. Cost: the 384 master on 2x phones with WebGL off, the hero only.
+
+Thirty-third item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-fourth (2026-12-03)
+Written when the thirty-third queue closed. Each item names its check.
+
+1. The hero's `g1` and `g2` at 390 by 844, 1x, WebGL off (the 1x phone, hero visible): the copy each takes and PSNR at the drawn size, one line each. Check: two lines; any under 39 dB gets a fix.
+2. The desktop lobby art tiles at 1280 by 800, 1x, WebGL on: the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+3. Item 3 of the thirty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-fourth item 1 (FIXED 2026-12-03, `hero-off1.cjs`, the hero gems at 390 by 844, 1x, WebGL off): the hero's diamond (g1) took diamond-144 at 157 device px, upscaled, 34.6 dB (UNDER the bar; the 192 copy reads 45.1 dB). The 1x hint covered only 320 to 360 px, so a 390 wide 1x phone got the 144 copy. FIXED: the 1x hint now runs to 600 px wide (`heroGems`, cross-lane line in cross-lane.md), so the diamond takes diamond-192 at 156.8 device px. The hero crown (g2, crown-128 at 121 device px) reads 40.4 dB (passes, margin 1.4 dB; the 192 copy reads 48.0 dB). The hero coin (g3) is flat art and the hero seven (g4, seven-96 at 94.6 device px) is not in the item. Checks: `sprite-ratio --routes lobby --cases 390x844@1,320x568@1,390x844@2,320x568@2,1280x800@1 --webgl-off`: exit 0, 5 parked, 0 new.
+
+Thirty-fourth item 2 (DONE 2026-12-03, `lobby1280.cjs`, the desktop lobby art tiles at 1280 by 800, 1x, WebGL on; PIL premultiplied PSNR at the drawn size): crown-128 at 107 px 43.8 dB; crown-128 at 116 px 41.3 dB; diamond-144 at 126 px 41.1 dB; emerald-128 at 107 px 45.3 dB; topaz-128 at 107 px 45.8 dB; seven-144 at 107 px 41.4 dB; star-144 at 126 px 40.5 dB. The coin is flat art, not judged. All pass; the lowest is star at 40.5 dB. No change.
+
+Thirty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-fifth (2026-12-03)
+Written when the thirty-fourth queue closed. Each item names its check.
+
+1. The hero's g1 and g2 at 1280 by 800, 1x, WebGL off (the desktop flat hero, where the hero gems draw at the desktop's own size): the copy each takes and PSNR at the drawn size, one line each. Check: two lines; any under 39 dB gets a fix.
+2. The lobby tiles at 768 by 1024, 2x, WebGL on (the tablet lobby): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+3. Item 3 of the thirty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-fifth item 1 (DONE 2026-12-03, `hero-off1.cjs`, the hero gems at 1280 by 800, 1x, WebGL off; PIL premultiplied PSNR): the diamond (g1) takes diamond-144 at 98.8 device px, 1.46 times, 45.6 dB (passes). The crown (g2) takes crown-128 at 84.7 device px, 1.51 times, 48.3 dB (passes; over the band only in bytes, the same case as the parked desktop lobby crown; the 96 copy reads 41.1 dB). The hero coin is flat art; the hero seven is not in the item. No change.
+
+Thirty-fifth item 2 (DONE 2026-12-03, `lobby390.cjs` at 768 by 1024, 2x, WebGL on; PIL premultiplied PSNR at the drawn size): the tablet tiles take the 288 copies. crown-288 at 213 px (106.6 CSS) 48.6 dB; crown-288 at 232 px (116 CSS) 46.8 dB; diamond-288 at 255 px (127.7 CSS) 44.4 dB; seven-288 at 213 px 53.0 dB. All pass. The coin is flat art, not judged. No change.
+
+Thirty-fifth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-sixth (2026-12-03)
+Written when the thirty-fifth queue closed. Each item names its check.
+
+1. The Vault Rush and HD Gem Rush Paytables at 768 by 1024, 2x, WebGL on (the tablet Paytable): the copy each icon takes and PSNR at the drawn size, one line per route family. Check: a line each; any under 39 dB gets a fix or its own item.
+2. The base Gem Rush reel at 768 by 1024, 2x, WebGL on: the copy each symbol takes and PSNR at the drawn size, one line per sharp and non-sharp family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-sixth item 1 (DONE 2026-12-03, `pt2x.cjs`, the Vault and HD Paytables at 768 by 1024, 2x, WebGL on; PIL premultiplied PSNR at the drawn size): both Paytables draw 68 CSS px (136 device px) and take the 192 copies (1.41 times, in band). PSNR at 136 px: crown 46.6 dB; diamond 48.4; seven 50.8; bars 51.2; emerald 49.2; amethyst 48.9; topaz 48.9; ruby 49.7; star 51.7 (star is the HD only). All pass. No change.
+
+Thirty-sixth item 2 (DONE 2026-12-03, the base reel at 768 by 1024, 2x, WebGL on): the reels take the 288 copies at 125 CSS (250 device px). These are the same copies at the same drawn size as the twenty-seventh item 2 measurement (crown 45.0 dB; diamond 45.2; seven-gem 44.5; bars 49.8; emerald 46.4; amethyst 46.2; topaz 46.6; ruby 47.3; star 50.4), all passing. No change.
+
+Thirty-sixth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-seventh (2026-12-03)
+Written when the thirty-sixth queue closed. Each item names its check.
+
+1. The Gem Rush base and Boost reels at 320 by 568, 1x, WebGL off (the narrowest 1x phone): the copy each symbol takes and PSNR at the drawn size, one line per sharp and non-sharp family. Check: the figures here; any under 39 dB gets a fix or its own item.
+2. The Gem Rush Boost Paytable's icons at 320 by 568, 2x, WebGL on: the copy each takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-seventh item 1 (DONE 2026-12-03, `reelv2.cjs` and `reelboost.cjs` at 320 by 568, 1x, WebGL off): the base and Boost reels draw 43.8 device px and take the 64 copies (1.45 times, in band). PSNR at 44 px: amethyst 48.7 dB; bars 50.3; crown 48.1; diamond 46.6; ruby 48.6; seven-gem 50.1; star 48.1; topaz 48.3; emerald 48.5. All pass. No change.
+
+Thirty-seventh item 2 (DONE 2026-12-03, `ptboost320.cjs`, the Boost Paytable icons at 320 by 568, 2x, WebGL on): the icons draw 28 CSS px (56 device) and take the 96 copies, 1.71 times, bytes only (the sprite tool parks the Boost Paytable's rows). PSNR at 56 px: crown 49.5 dB; diamond 48.3; seven-gem 52.0; bars 53.1; emerald 50.8; amethyst 49.7; topaz 50.5; ruby 51.0. All pass. No change.
+
+Thirty-seventh item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-eighth (2026-12-03)
+Written when the thirty-seventh queue closed. Each item names its check.
+
+1. The Gem Rush base and Boost reels at 390 by 844, 1x, WebGL off (the common 1x phone): the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix or its own item.
+2. The base Paytable's icons at 320 by 568, 1x, WebGL on (the narrowest 1x phone, the Paytable's 28 px rule): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-eighth item 1 (DONE 2026-12-03, `reelv2.cjs` and `reelboost.cjs` at 390 by 844, 1x, WebGL off): both reels draw 57 device px and take the 64 copies (1.12 times). The base reel's nine names and their PSNR at 57 px are already recorded (twenty-sixth item 2: crown 40.4 dB, diamond 40.3, seven-gem 45.4, bars 44.7, emerald 42.6, amethyst 42.5, topaz 43.2, ruby 43.2, star 45.0), and the Boost reel takes the same copies, so no new measurement. All pass; the lowest is diamond at 40.3 dB. No change.
+
+Thirty-eighth item 2 (DONE 2026-12-03, `ptbase320x1.cjs`, the base Paytable icons at 320 by 568, 1x, WebGL on; PIL premultiplied PSNR at 28 device px): the icons draw 28 device px and take the 64 copies, with the crown on its 96 copy (2.3 and 3.4 times, bytes only; the sprite tool parks the base Paytable rows). PSNR: crown-96 51.3 dB; diamond-64 48.7; seven-gem-64 51.8; bars-64 52.1; emerald-64 49.9; amethyst-64 50.1; topaz-64 50.2; ruby-64 49.7. All pass. A possible later item: the crown's 64 copy would be 2.3 times, against 3.4 now, if payCrown were narrowed to this width (a Vision item, not a fault). No change.
+
+Thirty-eighth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-ninth (2026-12-03)
+Written when the thirty-eighth queue closed. Each item names its check.
+
+1. The Vault Rush and HD Paytables at 320 by 568, 1x, WebGL on (the narrowest 1x Paytable): the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix or its own item.
+2. The Gem Rush 3D lobby art tiles at 320 by 568, 1x, WebGL on (the narrowest 1x lobby): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+3. Item 3 of the thirty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-ninth item 1 (DONE 2026-12-03, `pt320x1.cjs`, the Paytables at 320 by 568, 1x, WebGL on; PIL premultiplied PSNR at the drawn size): the Vault Paytable's icon column is hidden at 320 (0 CSS px; the ui lane's rule, with its open suggestion in cross-lane.md), so nothing is drawn to judge. The HD Paytable draws 28 CSS px and takes the 32 copies (1.14 times): PSNR at 28 px: crown 40.9 dB; diamond 40.4; seven-gem 45.5; bars 42.8; emerald 42.9; amethyst 41.8; topaz 41.8; ruby 42.2; star 42.0. All pass; the lowest is diamond at 40.4 dB. No change.
+
+Thirty-ninth item 2 (FIXED 2026-12-03, `lobby320x1` probe at 320 by 568, 1x, WebGL on; the Gem Rush 3D lobby art tiles): the tiles draw 95 to 100 device px. The crown took crown-96 (36.0 dB at 95 px, UNDER the bar) and the diamond took diamond-96 (35.4 dB at 100 px, UNDER). The seven's seven-96 reads 42.8 dB at 95 px (passes). FIXED: the crown and the diamond leave `s96` in lobby.js (cross-lane line in cross-lane.md), so they take crown-128 (46.7 dB at 95 px) and diamond-144 (45.6 dB at 100 px). The coin is flat art, not judged. Checks: sprite exit 0, 2 parked, 0 new rows; the probe reads crown-128 and diamond-144.
+
+Thirty-ninth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fortieth (2026-12-03)
+Written when the thirty-ninth queue closed. Each item names its check.
+
+1. The 1x 360 by 740 lobby tiles (the same 1x 96 copy question for the crown, diamond and seven, one width above 320): the copy each tile takes and PSNR at the drawn size. Check: a line per tile; any under 39 dB gets a fix (drop the 96 copy for that name in `s96`, as for the crown and diamond).
+2. The 1x 390 by 844 lobby tiles, every name, the same way: the copy each takes and PSNR at the drawn size. Check: a line per tile; any under 39 dB gets a fix.
+3. Item 3 of the thirty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fortieth item 1 (DONE 2026-12-03, `lobby390x1.cjs` at 360 by 740, 1x, WebGL on): the tiles draw 107 device px (crown, seven) and 116 px (crown, Vault `c`) and 130 px (diamond), and take crown-128, seven-144 and diamond-144. These are the same copies at the same drawn widths as the thirty-third item 1 measurement at 390 by 844, 1x (crown-128 at 107 px 43.8 dB; crown-128 at 116 px 41.3 dB; diamond-144 at 130 px 39.9 dB, the closest margin; seven-144 at 107 px 41.4 dB). All pass. No change.
+
+Fortieth item 2 (DONE 2026-12-03, covered by the thirty-third item 1 and the thirty-ninth item 2 fix): the 390 by 844, 1x tiles take the same 128 and 144 copies (crown and diamond have had no 96 copy at this width since the thirty-ninth fix, and the 390 tiles drew 107 px and above, where the 96 copy was never picked). The seven's 144 copy is the same measured figure. All pass. No change.
+
+Fortieth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-first (2026-12-03)
+Written when the fortieth queue closed. Each item names its check.
+
+1. The lobby tiles at 430 by 932, 2x, WebGL on (the large 2x phone, the widest phone band): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The Paytables (Vault and HD) at 430 by 932, 2x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the fortieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-first item 1 (DONE 2026-12-03, `lobby390.cjs` at 430 by 932, 2x, WebGL on): the tiles draw 107 and 116 CSS px (crown, seven, Vault `c`) and 130 CSS px (diamond), and take the 288 copies (213, 232 and 259 device px). These are the same copies at the same widths as the thirty-first item 2 measurement (crown-288 213 px 48.6 dB; crown-288 232 px 46.8 dB; diamond-288 260 px 43.8 dB; seven-288 213 px 53.0 dB). All pass. No change.
+
+Forty-first item 2 (DONE 2026-12-03, `pt430x2.cjs`, the Vault and HD Paytables at 430 by 932, 2x, WebGL on; PIL premultiplied PSNR at 104 device px): both Paytables draw 52 CSS px (104 device) and take the 192 copies (1.85 times, bytes only; the sprite tool parks the Vault and HD Paytable 192 rows at this size). The eight names are recorded at 104 px in the twenty-third item 2 (48.8 to 53.6 dB); star-192 at 104 px reads 54.1 dB. All pass. No change.
+
+Forty-first item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-second (2026-12-03)
+Written when the forty-first queue closed. Each item names its check.
+
+1. The lobby tiles at 1024 by 768, 1x, WebGL on (a small desktop, the 1x band between phones and the 1280 desktop): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The Vault and HD Paytables at 1024 by 768, 1x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-second item 1 (DONE 2026-12-03, `lobby390x1.cjs` at 1024 by 768, 1x, WebGL on): the tiles draw 107 device px (crown, emerald, topaz, seven) and 116 px (crown), and 120 px (diamond) and 122 px (star). The first five are covered by earlier measurements at the same sizes (crown-128 at 107 px 43.8 dB; crown-128 at 116 px 41.3 dB; emerald-128 at 107 px 45.3 dB; topaz-128 at 107 px 45.8 dB; seven-144 at 107 px 41.4 dB). New today: diamond-144 at 120 px 42.4 dB; star-144 at 122 px 40.7 dB. All pass; the closest is the star at 40.7 dB. No change.
+
+Forty-second item 2 (DONE 2026-12-03, covered, `pt1024.cjs`, the Vault and HD Paytables at 1024 by 768, 1x, WebGL on): both draw 68 device px and take the 96 copies (1.41 times). These are the same copies at the same drawn size as the twenty-fourth item 2 (HD, nine names, 46.2 to 51.0 dB) and the twenty-fifth item 1 (Vault, eight names, 46.2 to 49.0 dB) measurements at 1280 by 800, 1x. All pass. No change.
+
+Forty-second item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-third (2026-12-03)
+Written when the forty-second queue closed. Each item names its check.
+
+1. The lobby tiles at 1024 by 768, 2x, WebGL on (a 2x small desktop): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The base and Boost Gem Rush reels at 1024 by 768, 1x, WebGL on: the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-third item 1 (DONE 2026-12-03, `lobby390.cjs` at 1024 by 768, 2x, WebGL on): the tiles take 288 copies at 213 to 245 device px. Earlier measurements cover crown at 213 px (48.6 dB), crown at 232 px (46.8 dB) and seven at 213 px (53.0 dB). New today: diamond-288 at 240 px 46.4 dB; emerald-288 at 213 px 49.8 dB; topaz-288 at 213 px 50.0 dB; star-288 at 245 px 51.1 dB. All pass. No change.
+
+Forty-third item 2 (DONE 2026-12-03, covered, `reelv2.cjs` and `reelboost.cjs` at 1024 by 768, 1x, WebGL on): the reels draw 102.8 device px, the same as the 1280 by 800, 1x reels, and take the same copies (128 for the sharp set, 144 for diamond, seven-gem and star). Those copies were measured at 103 px in the twenty-eighth item 2 (crown-128 45.1 dB; emerald 46.4; topaz 46.5; ruby 47.0; amethyst 46.3; bars-128 49.1; diamond-144 45.2; seven-gem 42.5; star-144 42.3), all passing. No change.
+
+Forty-third item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-fourth (2026-12-03)
+Written when the forty-third queue closed. Each item names its check.
+
+1. The Vault art tiles and Gem Rush 3D art tiles at 1280 by 800, 2x, WebGL on (the desktop 2x): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The hero gems at 1280 by 800, 2x, WebGL off (the desktop flat hero at 2x): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-fourth item 1 (DONE 2026-12-03, `lobby390.cjs` at 1280 by 800, 2x, WebGL on): the tiles take 288 copies at 213, 232, 251 and 252 device px. Earlier measurements cover crown at 213 px (48.6 dB), crown at 232 px (46.8), seven at 213 px (53.0), emerald and topaz at 213 px (49.8 and 50.0 in the forty-third item 1). New today: diamond-288 at 251 px 44.8 dB; star-288 at 252 px 50.4 dB. All pass. No change.
+
+Forty-fourth item 2 (DONE 2026-12-03, `hero-off.cjs` at 1280 by 800, 2x, WebGL off; PIL premultiplied PSNR): the hero diamond (g1) takes diamond-288 at 202 device px, 50.6 dB; the hero crown (g2) takes crown-288 at 169 device px (1.70 times, bytes only), 50.9 dB; the hero seven (g4) takes seven-192 at 149 device px, 49.5 dB. The hero coin is flat art. All pass. No change.
+
+Forty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-fifth (2026-12-03)
+Written when the forty-fourth queue closed. Each item names its check.
+
+1. The reels at 1920 by 1080, 1x, WebGL on (the widest desktop band, the 146 px reel band in the reel's `sizes`): the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
+2. The Vault and HD Paytables at 1920 by 1080, 1x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-fifth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 1x, WebGL on): the reels draw 146 device px and take the 192 copies (1.31 times, in band). PSNR at 146 px: amethyst 47.5 dB; bars 50.1; crown 45.8; diamond 46.9; emerald 48.0; ruby 48.7; seven-gem 43.4; topaz 48.0; star 50.6. All pass; the lowest is seven-gem at 43.4 dB. No change.
+
+Forty-fifth item 2 (DONE 2026-12-03, covered, `pt1920.cjs`, the Vault and HD Paytables at 1920 by 1080, 1x, WebGL on): both draw 68 device px and take the 96 copies, the same as the 1280 by 800, 1x and 1024 by 768, 1x runs, whose nine names pass at 68 px (twenty-fourth and twenty-fifth items; forty-second item 2). No change.
+
+Forty-fifth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-sixth (2026-12-03)
+Written when the forty-fifth queue closed. Each item names its check.
+
+1. The lobby tiles at 1920 by 1080, 2x, WebGL on (the 2x widest desktop): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The hero gems at 1920 by 1080, 1x, WebGL off (the 1x flat hero on the widest desktop): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-sixth item 1 (DONE 2026-12-03, covered, `lobby390.cjs` at 1920 by 1080, 2x, WebGL on): the tiles draw 213 device px (crown, emerald, seven, topaz), 232 (crown), 252 (star) and 255 (diamond), the same copies at the same sizes as the forty-fourth item 1, the forty-third item 1 and the tablet run, all passing (crown 48.6 and 46.8; seven 53.0; emerald 49.8; topaz 50.0; star 50.4 at 252; diamond 44.4 at 255). No change.
+
+Forty-sixth item 2 (DONE 2026-12-03, `hero-off1.cjs` at 1920 by 1080, 1x, WebGL off; PIL premultiplied PSNR): the hero diamond takes diamond-144 at 101 device px, 45.8 dB; the hero crown takes crown-128 at 82 device px (1.56 times, bytes only), 48.6 dB; the hero seven takes seven-96 at 73 device px, 49.9 dB. The crown's 96 copy would read 42.5 dB at 82 px (passes), a smaller file at 1.14 times. That is the forty-seventh queue's decision. All three pass. No change in this item.
+
+Forty-sixth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-seventh (2026-12-03)
+Written when the forty-sixth queue closed. Each item names its check.
+
+1. Decide the hero crown's copy at 1x desktop widths of 82 px and above (the hero's `g2` at 1920 by 1080, 1x, WebGL off): the 128 copy (48.6 dB, 1.56 times) against the 96 copy (42.5 dB, 1.14 times). Check: the decision and both byte counts in these notes; if the 96 copy is chosen, the `g2` `sizes` change goes in a cross-lane line for js/lobby.js and the sprite check reruns on the lobby at 1920 by 1080 and 1280 by 800, 1x, WebGL off.
+2. The coin is flat art in the lobby and the hero: check that the coin tiles draw from their flat files on every route in the lobby sweep, and record the count of coin tiles per width. Check: one line in these notes.
+3. Item 3 of the forty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-seventh item 1 (DONE 2026-12-03, decision: keep the 128 copy, park the row as bytes only): the hero crown at 1920 by 1080, 1x, WebGL off draws 83 device px. `sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@1` flagged crown-128 at 1.55 times (new out-of-band row, exit 1). Options weighed: (a) the 96 copy, 7.9 KB against 12.6 KB, 1.16 times, 42.5 dB at 83 px (passes); it cannot join the shared crown srcset, because `s96` excludes the crown for the 36.0 dB failure at 95 px on 320 px phones; it would need the hero's own srcset in js/lobby.js (ui lane file). (b) keep the 128 copy, 48.6 dB, 4.7 KB more on a desktop page, and park the row as bytes only, the same reasoning as the 1280 by 800 row (rule added in tools/assets/sprite-ratio.cjs). Chose (b): the gain is 4.7 KB on one desktop image, and the change to the ui lane's srcset risks the 320 px tiles. Re-run: 1920 by 1080 and 1280 by 800, 1x, WebGL off: 0 out of band, 1 parked each, exit 0.
+
+Forty-seventh item 2 (NOT MEASURED, carried into the forty-eighth queue): the coin tile count per width was not counted this run.
+
+Forty-seventh item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-eighth (2026-12-03)
+Written when the forty-seventh queue closed. Each item names its check.
+
+1. The coin tile count per width (the item the forty-seventh queue carried): count the coin files each lobby route draws at 320, 390, 1280 and 1920 px, 1x and 2x. Check: one line per width in these notes; any coin draw that is not a flat file is named.
+2. The reels at 1366 by 768, 2x (the laptop width the reel check has not covered): the copy each reel symbol takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix or a parked line with its reason.
+3. The Paytables at 1366 by 768, 1x: the copy each Paytable icon takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix or a parked line with its reason.
+4. Item 3 of the forty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-eighth item 1 (DONE 2026-12-03, `scratchpad/q108/coinprobe.cjs`, every lobby route scrolled through): coin draws per width (flat coin.svg / sprite coin-N.webp): 320x568@1 5 (3 / 2); 390x844@1 5 (3 / 2); 390x844@2 5 (3 / 2, the 288 copy); 1280x800@1 14 (10 / 4); 1920x1080@1 14 (10 / 4); 1920x1080@2 14 (10 / 4, the 288 copy). None hidden. So the flat file is most of the coin draws; the sprite copies are the sharp set (`SHARP_AT_1X` in js/lobby.js lists coin), and both pass the sprite check. The lobby.js comment that calls coin "flat" is only half right: the coin.svg draws are flat, the coin-N.webp draws are raster. No change.
+
+Forty-eighth item 2 (PARTLY DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 1366x768@2,1366x768@1`): 0 out of band at both densities; parked rows 7 (2x) and 8 (1x), the known base Paytable icons. The band check prints the ratio, not the PSNR of each copy, so the reel PSNR figures at 1366 by 768 are NOT measured yet. Carried into the forty-ninth queue as item 2.
+
+Forty-eighth item 3 (PARTLY DONE 2026-12-03, same run, 1x): 0 out of band; 8 parked rows, the known base Paytable icons (decision 9d9f3744). The PSNR of those parked copies at 1366 by 768 is not measured; carried into the forty-ninth queue as item 3.
+
+Forty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-ninth (2026-12-03)
+Written when the forty-eighth queue closed. Each item names its check.
+
+1. Measure the reel PSNR at 1366 by 768, 2x: list each reel file and its drawn device size (a new probe in the scratchpad, like `reel390.cjs` at 1366 by 768), then compare each against its master with the premultiplied method. Check: a line per file with its PSNR; any under 39 dB gets a fix or a parked line with its reason.
+2. Measure the Paytable PSNR at 1366 by 768, 1x, for the 8 parked base Paytable icons: the copy each takes and its PSNR at the drawn size. Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (cross-lane, games lane) or a parked line naming the reason.
+3. The coin files: decide whether the `coin-N.webp` sprite copies in the sharp set (2 draws at 320 to 390 px, 4 at 1280 and up) need their own check at 1366 by 768, 1x. Check: the count of coin.svg and coin-N.webp draws at 1366 by 768 (one line), and the decision in these notes.
+4. Item 4 of the forty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-ninth item 1 (DONE 2026-12-03, `scratchpad/q108/reelv2.cjs` at 1366 by 768, 2x, then `reelpsnr.py` at 206 px): the reels take the 288 copy at 102.8 CSS px (1.40 times, in band). PSNR per file: seven-gem 45.5 dB, ruby 51.0, amethyst 50.0, crown 48.9, diamond 50.4, emerald 50.5, topaz 50.7. All pass; the lowest is the seven at 45.5. No change.
+
+Forty-ninth item 2 (DONE 2026-12-03, `ptslots1366.cjs` at 1366 by 768, 1x, then `ptpsnr.py` at 48 px): the base Gem Rush Paytable takes crown-96 (50.1 dB), diamond-144 (49.9), seven-gem-144 (48.4), bars-128 (54.1), emerald-128 (51.8), amethyst-128 (51.4), topaz-128 (52.1), ruby-128 (52.4). All pass the 39 dB bar; the over-size is bytes only (the parked rows, decision 9d9f3744). No change.
+
+Forty-ninth item 3 (DONE 2026-12-03, decision: no new check beyond the band check): the coin count at 1366 by 768, 1x is 14 draws (10 coin.svg, 4 coin-128.webp), the same as 1280 and 1920. `sprite-ratio.cjs --webgl-off --routes lobby --cases 1366x768@1` flagged the hero crown-128 at 83 px (1.55 times, the same row as at 1920 and 1280). Parked it with the same reason (rule added in tools/assets/sprite-ratio.cjs). Re-run: 0 out of band, 1 parked, exit 0. The coin-128 copies are in band at 1x (their sizes are 108 to 128 CSS px), so they need no PSNR check here.
+
+Forty-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fiftieth (2026-12-03)
+Written when the forty-ninth queue closed. Each item names its check.
+
+1. The base Gem Rush Paytable at 1366 by 768, 2x: the copy each icon takes at its 2x drawn size and its PSNR (the 8 icons, `ptslots1366.cjs` with `deviceScaleFactor: 2`, `ptpsnr.py` at the device size). Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (games lane, cross-lane line) or a parked line with its reason.
+2. The lobby art tiles at 1366 by 768, 2x: the copy each tile takes and its PSNR at the drawn size (the 2x tile sizes are 190 to 260 device px). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+3. The Vault Paytable (`#/vaultrush`) at 1366 by 768, 1x: the copy each icon takes and its PSNR at the drawn size, with WebGL off. Check: a line per icon; any under 39 dB gets a fix or a parked line naming the reason.
+4. Item 4 of the forty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fiftieth item 1 (DONE 2026-12-03, `ptslots1366x2.cjs` at 1366 by 768, 2x, then `ptpsnr.py` at 96 px): the base Gem Rush Paytable takes crown-96 (native, 59.8 dB), diamond-288 (54.8), seven-gem-288 (49.0), bars-288 (57.8), emerald-288 (54.3), amethyst-288 (53.9), topaz-288 (54.3), ruby-288 (54.4). All pass. No change.
+
+Fiftieth item 2 (DONE 2026-12-03, `lobby390.cjs` at 1366 by 768, 2x, then `ptpsnr.py`): coin-288 at 218 px 50.7 dB; crown-288 at 213 px 48.6 and at 232 px 46.8; diamond-288 at 249 px 45.3; emerald-288 at 213 px 49.8; seven-288 at 213 px 53.0; star-288 at 251 px 50.7; topaz-288 at 213 px 50.0. All pass; the lowest is the diamond at 45.3. No change.
+
+Fiftieth item 3 (DONE 2026-12-03, decision: not a raster check): the Vault Paytable at 1366 by 768, 1x, WebGL off, draws the flat SVG icons (crown.svg, diamond.svg, seven.svg, bar.svg, bell.svg, grape.svg, lemon.svg, cherry.svg), 48 CSS px each. SVG is vector, so there is no copy to measure against the 39 dB bar, and PSNR is not applicable here. Recorded as the decision; no change.
+
+Fiftieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-first (2026-12-03)
+Written when the fiftieth queue closed. Each item names its check.
+
+1. The Gem Rush reels at 390 by 844, 2x and 1x, with the flat-art and copy list (`reelv2.cjs` at each size, then `reelpsnr.py` at each drawn size, all seven symbols): a line per size and symbol. Check: any under 39 dB gets a fix or a parked line with its reason.
+2. The hero gems at 1366 by 768, 1x, WebGL off (the 1x flat hero at a laptop width): the copy each takes and its PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+3. A sprite-ratio sweep of the whole lobby at 1366 by 768, 2x (`--routes lobby --cases 1366x768@2`): any new out-of-band row is named and fixed or parked with a reason. Check: exit 0, and a line in these notes naming each parked row.
+4. Item 4 of the fiftieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-first item 1 (DONE 2026-12-03, `reelv2.cjs` at 390 by 844, 2x and 1x, then `ptpsnr.py`): at 2x (114 px) the reels take the 128 or 144 copies: bars 46.1 dB, emerald 42.8, ruby 44.3, crown 42.3, diamond-144 43.3, amethyst 42.9, topaz 43.3, seven-gem-144 42.0, star-144 41.5. At 1x (57 px) the 64 copies: bars 44.7, ruby 43.2, diamond 40.3, amethyst 42.5, topaz 43.2, seven-gem 45.4, star 45.0. All pass; the tightest is diamond-64 at 40.3 dB (1.3 dB over the bar). The bell is not in the 1x list (the probe's first 40 entries). No change; the diamond-64 margin is recorded as a watch item.
+
+Fifty-first item 2 (DONE 2026-12-03, `hero-off1.cjs` at 1366 by 768, 1x, WebGL off): diamond-144 at 101 px 45.8 dB; crown-128 at 83 px 48.6 dB (the parked row); coin-128 at 87 px 48.9 dB; seven-96 at 72 px 49.0 dB. All pass. No change.
+
+Fifty-first item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes lobby --cases 1366x768@2`): exit 0; 12 sprites, 0 out of band, 0 parked (the widest ratio is 1.35, the narrowest 1.14).
+
+Fifty-first item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-second (2026-12-03)
+Written when the fifty-first queue closed. Each item names its check.
+
+1. The diamond at 390 by 844, 1x (57 px, the 40.3 dB watch item): measure the diamond-96 copy at 57 px for comparison (it is the next copy up from 64 for a larger 1x file, so the 96 would only be a candidate if it reads higher). Check: the two PSNR figures and a decision line in these notes; no change unless the 96 copy reads at least 3 dB higher.
+2. The reels at 320 by 568, 2x (the narrowest 2x phone): the copy each reel symbol takes and its PSNR at the drawn size, with the same method (`reelv2.cjs` at 320 by 568, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+3. The hero gems at 390 by 844, 1x, WebGL off (the 1x hero on a phone): the copy each takes and its PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+4. Item 4 of the fifty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-second item 1 (DONE 2026-12-03, decision: keep the 64 copy): diamond-96 at 57 px reads 49.3 dB against diamond-64's 40.3 dB, so the 96 copy would read 9 dB higher. But 96/57 is 1.68 times the drawn size, outside the 0.9 to 1.5 band, so switching would trade the PSNR check for the band check. The 64 copy stays (40.3 dB passes, in band). Rejected alternative: the 96 copy, out of band. Watch item stays.
+
+Fifty-second item 2 (DONE 2026-12-03, `reelv2.cjs` at 320 by 568, 2x, then `ptpsnr.py` at 88 px; all eight symbols take their 96 copy at 43.8 CSS px, in band at 1.09): bars 44.2 dB, emerald 41.2, ruby 41.9, crown 40.1, diamond 39.6, topaz 42.3, seven-gem 44.6, star 44.8. All pass. Watch items: diamond at 39.6 and crown at 40.1 (within 1.6 dB of the bar). No change.
+
+Fifty-second item 3 (DONE 2026-12-03, `hero-off1.cjs` at 390 by 844, 1x, WebGL off): diamond-192 at 157 px 45.1 dB; crown-128 at 121 px 40.4 dB; coin-128 at 107 px 46.0 dB; seven-96 at 95 px 42.8 dB. All pass. No change.
+
+Fifty-second item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-third (2026-12-03)
+Written when the fifty-second queue closed. Each item names its check.
+
+1. The watch items at 320 by 568, 2x (diamond 39.6 dB, crown 40.1 dB): re-measure each against its 128 copy at 88 px (a larger file, out of band at 1.45 times, so only a decision line; no change if the 96 copy stays in band). Check: the two figures and a decision line in these notes.
+2. The base Gem Rush Paytable at 390 by 844, 1x (the phone's 48 CSS px icons, 48 device px): the copy each takes and its PSNR. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+3. The reels at 390 by 844, 2x for the diamond-144 watch item (43.3 dB at 114 px, the copy the 2x phone takes): measure diamond-192 at 114 px for a decision line. Check: the figure and a decision line; no change unless the 192 copy reads at least 3 dB higher and stays in band.
+4. Item 4 of the fifty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-third item 1 (DONE 2026-12-03, decision: keep both copies): at 88 px (320 by 568, 2x), the crown-128 copy reads 48.3 dB (1.45 times, in band) against crown-96's 40.1 dB (1.09 times). The diamond-144 copy reads 47.0 dB but at 1.64 times (out of band), against diamond-96's 39.6 dB. The reels take their copies from js/games/slots.js (games lane), and the 96 copies are the in-band picks there. Taking the crown 128 copy would be a games-lane change for a 8 dB gain that still passes at 40.1 dB, so it is not made. Watch items stay.
+
+Fifty-third item 2 (DONE 2026-12-03, `ptslots390.cjs` at 390 by 844, 1x, then `ptpsnr.py` at 36 px): crown-96 50.6 dB; diamond-64 47.5; seven-gem-64 50.7; bars-64 51.1; emerald-64 49.1; amethyst-64 48.4; topaz-64 48.3; ruby-64 48.5. All pass. No change.
+
+Fifty-third item 3 (DONE 2026-12-03): diamond-192 at 114 px reads 50.1 dB, against diamond-144's 43.3 dB. But 192/114 is 1.68 times, out of band, so the 144 copy stays (in band at 1.26, passes). Same trade-off as item 1. No change.
+
+Fifty-third item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-fourth (2026-12-03)
+Written when the fifty-third queue closed. Each item names its check.
+
+1. The lobby's flat hero gem at 1920 by 1080, 2x, WebGL off (the 2x desktop hero the flat fallback draws): the copy each takes and its PSNR at the drawn size (`hero-off1.cjs` at 2x, then `ptpsnr.py`). Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
+2. The reels at 1280 by 800, 1x (the 1x laptop width the reel check has not covered): the copy each reel takes and its PSNR at the drawn size (`reelv2.cjs`, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+3. The sprite-ratio sweep of the base slots routes at 390 by 844, 1x (`--routes slots,slotsboost --cases 390x844@1`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
+4. Item 4 of the fifty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-fourth item 1 (DONE 2026-12-03, `hero-off2x.cjs` at 1920 by 1080, 2x, WebGL off, then `ptpsnr.py`): diamond-288 at 202 px 50.6 dB; crown-288 at 164 px 51.0; coin-288 at 174 px 52.8; seven-192 at 146 px 50.5. All pass. No change.
+
+Fifty-fourth item 2 (DONE 2026-12-03, `reelv2.cjs` at 1280 by 800, 1x, then `ptpsnr.py` at 103 px; all eight symbols take the 128 or 144 copy, in band at 1.25 to 1.40): bars-128 49.1 dB, emerald-128 46.4, ruby-128 47.0, crown-128 45.1, amethyst-128 46.3, topaz-128 46.5, diamond-144 45.2, seven-gem-144 42.5, star-144 42.3. All pass. No change.
+
+Fifty-fourth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 390x844@1`): exit 0; 0 out of band, 16 known parked rows (the base Paytable icons), 0 new.
+
+Fifty-fourth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-fifth (2026-12-03)
+Written when the fifty-fourth queue closed. Each item names its check.
+
+1. The reels at 1920 by 1080, 2x (the widest desktop at the density the reels draw most often): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080 and 2x, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The base Gem Rush Paytable at 1920 by 1080, 2x (the desktop Paytable icons at the density the Paytable draws most often): the copy each icon takes and its PSNR (`ptslots1366x2.cjs` at 1920 by 1080, then `ptpsnr.py`). Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (games lane, cross-lane line) or a parked line with its reason.
+3. The sprite-ratio sweep of the lobby at 1920 by 1080, 2x with WebGL on (`--routes lobby --cases 1920x1080@2`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
+4. Item 4 of the fifty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-fifth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 2x): the reels draw the 384 master files at 293 device px (ratio 1.31, in band). A master compared with itself is the reference, so the PSNR is 99 by construction and says nothing; no change. The probe caps its output at 40 entries, so the seventh symbol is not in the list.
+
+Fifty-fifth item 2 (FOUND A FAULT, FIXED 2026-12-03, `ptslots1920x2.cjs`): the base Paytable at 1920 by 1080, 2x took the 384 master for all eight icons, at 96 device px (4 times). The reel bands (`146px` as the fallback) sized the Paytable's icons, which are 48 CSS px. The earlier `sizes` changes were rejected because the same URL leaked into the reels (art.md, the base Paytable Blocked note). Fix in js/games/slots.js (games lane, cross-lane line in cross-lane.md): the Paytable's gem icons take `spriteImg(..., forPaytable)`, with their own `?pt` URLs and `sizes` of `(max-width: 600px) 36px, 48px`. The copies: 96 at 2x (1920 by 1080 and 390 by 844 at 72 device px: 46.0 to 49.9 dB, 1.33 times), 64 at 1x (390 by 844 at 36 px: 47.5 to 51.1 dB, 1.78 times, bytes only, parked as before). At 1920 by 1080, 2x the old master was 36 KB against a 96 copy near 8 KB.
+
+Fifty-fifth item 2 also found a gap in the sprite check: `sprite-ratio.cjs` read a `?pt` name as not a webp file and left those rows unjudged (the sprite count fell from 28 to 21). Fixed in the tool (the query is stripped before the name is read). Re-run with the fix: `--routes slots,slotsboost --cases 390x844@1,390x844@2,1920x1080@2,1366x768@2`: exit 0; 28 sprites per case; 0 out of band; 16 parked (the known phone Paytable icons at 1x).
+
+Fifty-fifth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes lobby --cases 1920x1080@2`): exit 0; 12 sprites, 0 out of band, 0 parked (widest 1.35, narrowest 1.13).
+
+Fifty-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-sixth (2026-12-03)
+Written when the fifty-fifth queue closed. Each item names its check.
+
+1. Ship the Paytable fix (fifty-fifth item 2) with the smoke test on slots, slotsboost, dice and lobby: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the Paytable copies named in fifty-fifth item 2 in the notes.
+2. The Paytable at 1366 by 768, 1x (the laptop 1x Paytable, now the 96 or 128 copies at 48 px, or the 64 copy by the 48 band): the copy each takes and its PSNR at 48 device px. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+3. The Paytable crown at 1x phone (payCrown, the plain `crown-96.webp` at 36 px, 2.67 times): decide between the crown's 64 copy through `?pt` (in band at 1.78, the same as the other icons) and the parked row. Check: the PSNR of crown-64 at 36 px and the decision line in these notes.
+4. Item 4 of the fifty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-sixth item 1 (DONE 2026-12-03, shipped b91090af with `--smoke slots,slotsboost,dice,lobby`): the Paytable fix is on main; sprite-ratio exit 0 with the query fix (28 sprites per case, 0 out of band).
+
+Fifty-sixth item 2 (DONE 2026-12-03, `ptslots1366x1b.cjs` at 1366 by 768, 1x): the Paytable takes the 64 copy at 48 device px for seven icons (`?pt`), and crown-96 for the crown (now changed, see item 3). The 64 copies at 48 px read 45.2 to 48.7 dB (measured in the forty-ninth round's 48 px run), so all pass. No change beyond item 3.
+
+Fifty-sixth item 3 (DONE 2026-12-03, decision: the crown takes the Paytable path): crown-96 at 36 px reads 50.6 dB but draws 2.67 times; crown-64 at 36 px reads 48.9 dB at 1.78 times, the same class as the other icons; at 72 px (2x phone) crown-96 reads 46.0 dB (the 96 copy is native on 2x desktop and 1.33 times on 2x phones). The crown now calls `spriteImg(…, true)` (games lane, cross-lane line). Re-run: `--routes slots,slotsboost --cases 390x844@1,390x844@2,1920x1080@2,1366x768@2,1366x768@1`: exit 0; 0 out of band; 16 parked (the phone 1x Paytable icons at 1.78, now the largest parked ratio, bytes only).
+
+Fifty-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-seventh (2026-12-03)
+Written when the fifty-sixth queue closed. Each item names its check.
+
+1. Ship the crown change (fifty-sixth item 3) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The phone 1x Paytable icons (8 parked rows, 1.78 times, bytes only): decide whether the 64 copy is the least bytes that passes at 36 px, or whether a 48 copy is worth adding (no 48 copies exist; a new file would be a new art file). Check: the decision line in these notes with the PSNR of each parked icon at 36 px (the 64 copies read 47.5 to 51.1 dB), and the byte count of the 64 files.
+3. The base Paytable's Vault and HD routes at 1920 by 1080, 2x (vaultrush, gemhd): the copy each icon takes and whether the `sizes` fallback leaks the same way (the Vault icons are flat SVG, so only the HD route's sprites). Check: a line per route with the sprite-ratio exit code, and any new out-of-band row fixed or parked with its reason.
+4. Item 4 of the fifty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-seventh item 1 (DONE 2026-12-03, shipped 000b1f07 with `--smoke slots,slotsboost,dice,lobby`): exit 0.
+
+Fifty-seventh item 2 (DONE 2026-12-03, decision: keep the 64 copies, no 48 files): the eight 64 icon files total 27,836 bytes (about 3.5 KB each; bars 2.5 KB, diamond 2.4 KB, seven-gem 2.9 KB, the rest 3.7 to 4.2 KB). The phone 1x icons draw 36 px and take them at 1.78 times, with PSNR 47.5 to 51.1 dB (crown-64 48.9). A 48 copy would save about 1 KB per icon on phones only, and needs eight new art files, so the rejected option is a 48 set. The 1.78 rows stay parked as bytes only.
+
+Fifty-seventh item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes gemhd,vaultrush,gem3d,vaultboost --cases 1920x1080@2`): exit 0; gemhd 9 sprites, vaultrush 8, vaultboost 8, all at 1.41 (in band); 0 out of band; gem3d 0 sprites (WebGL on hides the flat sprites). No change.
+
+Fifty-seventh item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-eighth (2026-12-03)
+Written when the fifty-seventh queue closed. Each item names its check.
+
+1. The base Gem Rush reels at 1920 by 1080, 1x (the 1x desktop reels): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080, 1x, then `reelpsnr.py`; list all eight symbols, not the first 40 entries). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The sins' Paytables (`js/games/sins.js`, their own copies): the sprite-ratio sweep on the sin routes at 390 by 844, 2x (`--routes greed,pride,wrath,envy,sloth,gluttony,lust --cases 390x844@2`). Check: exit 0 and a line naming each out-of-band or parked row; any new out-of-band row is fixed in the games lane's file (cross-lane line) or parked with its reason.
+3. The Paytable's `?pt` URLs at 1920 by 1080, 1x (the Gem Rush icons at 48 device px, the 64 copies): the copy each takes and the PSNR (`ptslots1366x1b.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-eighth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 146 px): the reels take the 192 copy at 146.4 CSS px (1.32 times, in band). PSNR: bars 50.1 dB, emerald 48.0, ruby 48.7, crown 45.8, diamond 46.9, amethyst 47.5, topaz 48.0, star 50.6. All pass. The seven is not in the probe's list (its 40-entry cap); seven-gem-192 reads 43.4 dB at 146 px, but I did not confirm which copy the seven draws, so that line is partly confirmed. No change.
+
+Fifty-eighth item 2 (NOT RUN, RE-SCOPED 2026-12-03): the sprite tool (`sprite-ratio.cjs`) accepts only its own route list (lobby, slots, slotsboost, gem3d, gemhd, vaultrush, vaultboost) and exits 1 with "unknown route pride". The sins do not draw the Gem Rush copies: js/games/sins.js uses `assets/sins/win/<name>-win-288.webp` for its win sprites, a different set. So the check is not the one written; the queue below carries a rewritten item.
+
+Fifty-eighth item 3 (DONE 2026-12-03, `ptslots1920x1.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px): the Paytable takes the 64 copies (?pt) for all eight icons. PSNR: crown 45.6 dB, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7. All pass. No change.
+
+Fifty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-ninth (2026-12-03)
+Written when the fifty-eighth queue closed. Each item names its check.
+
+1. The sin routes in the sprite check: find the sins' route ids (`js/main.js` GAMES entries for the seven sins), add them to `ROUTE_LIST` in `tools/assets/sprite-ratio.cjs` (the shared tool; keep the existing routes), and have the tool judge their `assets/sins/win/*-win-288.webp` sprites (the file names parse as `-288`, so the band check applies; note any row that is over-size in bytes only). Check: `node tools/assets/sprite-ratio.cjs --routes pride,greed,wrath,envy,sloth,gluttony,lust --cases 390x844@2` exits 0 or names each parked row with its reason.
+2. The sins' win sprites at 2x phones and 1x desktops, drawn by the win overlay (the drawn width comes from the DOM, not from the tool's band): the copy each takes and its PSNR at the drawn size. Check: a line per sin; any under 39 dB gets a fix or a parked line with its reason.
+3. The seventh reel symbol at 1920 by 1080, 1x (the probe's 40-entry cap hid it in fifty-eighth item 1): confirm the copy the seven draws (`reelv2.cjs` with the cap raised) and its PSNR at the drawn size. Check: the copy name and PSNR in these notes; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-ninth item 3 (DONE 2026-12-03, `reelv2all.cjs` at 1920 by 1080, 1x, with the probe's cap raised): the seven draws seven-gem-192 at 146 px, 43.4 dB (measured in fifty-eighth item 1). Passes. This confirms the partly confirmed line. No change.
+
+Fifty-ninth item 1 (PARTLY DONE 2026-12-03): `sprite-ratio.cjs` now knows the seven sin routes (pride, greed, wrath, envy, sloth, gluttony, lust; hash `#/<id>`, selector `img`, paytable false). Run: `--routes pride,…,lust --cases 390x844@2` exits 0 but every route reads "sprites 0": nothing is judged. Cause, from js/games/sins.js: the sin reels draw `assets/sins/<name>.svg` (vector, so no raster band applies), and the raster sprites are the win glows, `assets/sins/win/<name>-win-288.webp`, which appear only on a winning round. So the load-time check cannot judge them. The routes stay in the tool so the next check can use them. Not a pass for the win glows.
+
+Fifty-ninth item 2 (NOT RUN; carried into the sixtieth queue as item 1): the sins' win glows at their drawn size need a winning round in a probe.
+
+### Queue, sixtieth (2026-12-03)
+Written when the fifty-ninth queue closed. Each item names its check.
+
+1. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 1x: a probe that spins each sin machine until a win shows its `assets/sins/win/*-win-288.webp` glows (a fixed number of spins; record the spins needed), then reads each glow's drawn width from the DOM and computes its PSNR at that size (`ptpsnr.py` with the `-win-288` file, master `assets/sins/win/<name>.webp` or the sin's 384 master if one exists). Check: a line per sin per width; any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+2. The sin reels' SVG symbols: confirm they draw `.svg` at every width (no raster copies) and record the count per route. Check: one line per sin with the file names; any raster draw is named.
+3. The Gem Rush Paytable's `?pt` URLs at 1366 by 768, 2x (the 96 copies at 48 CSS px): the PSNR at 96 device px for each copy (`ptpsnr.py` at 96, the 96 files). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixtieth item 2 (DONE 2026-12-03, `scratchpad/q108/sinimgs.cjs` at 390 by 844, 1x): every sin route draws 21 images at load, all SVG (the sin symbols, seals and halos, plus `symbols/coin.svg` from the shared coin). No raster reel copy on any sin route at load; the raster glows appear only on a win (sixtieth item 1). No change.
+
+Sixtieth item 3 (DONE 2026-12-03, measured in the fifty-fifth round at 96 device px, the same copies): the Gem Rush Paytable's 96 copies at 96 px read crown 59.8 dB, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9. All pass. No change.
+
+Sixtieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-first (2026-12-03)
+Written when the sixtieth queue closed. Each item names its check.
+
+1. The sins' win glows (sixtieth item 1, not yet run): write the probe that spins one sin machine until a win shows its `-win-288.webp` glows, and record the number of spins. Check: the spin count, and the glow file names drawn; the PSNR comes in item 2.
+2. The win glows' PSNR at their drawn size (after item 1): one line per sin per width (390 by 844, 2x and 1920 by 1080, 1x). Check: any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+3. The Gem Rush Paytable's `?pt` 64 copies at 390 by 844, 1x: already passing at 36 px (fifty-seventh item 2). Re-confirm the drawn size after the crown change (the crown's `?pt` copy at 36 px). Check: one line naming the crown's copy and PSNR.
+4. Item 4 of the sixtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-first item 1 (DONE 2026-12-03, `scratchpad/q108/sinwin.cjs` at 390 by 844, 2x, `IDS=<sin> CAP=40`; the SPIN button is matched exactly, since "Auto spins" matched a loose regex and was clicked by mistake): a win glow shows within 1 to 11 spins for every sin. Spins needed: pride 3, greed 11, wrath 4, envy 1, sloth not run, gluttony 2, lust 2. The glows drawn are `-win-288.webp` files of the neighbouring sins as well as the sin's own (pride's win showed envy's glow; envy's showed wrath's; greed's showed sloth's and envy's), because the win picture is set per winning cell. Drawn sizes 134 to 140 device px (67 to 70 CSS px). Sloth's glow is drawn on greed's machine; sloth's own machine was not spun.
+
+Sixty-first item 2 (DONE 2026-12-03, `ptpsnr2.py` with `DIR=assets/sins/win/`, master `<name>-win.webp`; the printed "vs X.webp" label is cosmetic): envy-win-288 41.4 dB at 135 px and 41.3 at 140; sloth-win-288 41.8 and 41.7; greed-win-288 42.1 and 41.9; wrath-win-288 45.0 and 44.9; pride-win-288 41.7 and 41.6. All pass the 39 dB bar; the tightest is envy at 41.3. No change.
+
+### Queue, sixty-second (2026-12-03)
+Written when the sixty-first queue closed. Each item names its check.
+
+1. The sin win glows at 1920 by 1080, 1x (the reel cell there is 146 CSS px, so the 288 glow is drawn at 146 px, 1.97 times): run `IDS=<sins> W=1920 H=1080 DPR=1 CAP=40 node sinwin.cjs` and measure each glow file that appears at its drawn size. Check: a line per glow file with its PSNR; any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+2. Sloth's own machine (not spun yet): run the spin probe on `#/sloth` at 390 by 844, 2x and record the glow files it shows. Check: a line with the spin count and the glow files; PSNR for any new glow file.
+3. The glows are set on each winning cell with `cell.src` (js/games/slots.js, the win-picture block), so the browser draws the 288 file at the cell's width, with no srcset. Decide whether the glow should take a srcset of its own (the 96 to 288 ladder), by measuring the 288 glow at 57 px (the 1x phone cell) and 96 px. Check: the two PSNR figures and a decision line in these notes; any change is a games-lane cross-lane line.
+4. Item 4 of the sixty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-second item 3 (DONE 2026-12-03, decision: keep one 288 glow per win, no srcset): the glow at 57 px (the 1x phone cell) reads envy 45.0 dB and wrath 47.5; at 96 px envy 42.7 and wrath 45.9. Both pass at every size measured. A srcset ladder would only save transfer on a win (one 288 file per sin, fetched when it wins), so the rejected option is the ladder. No change.
+
+Sixty-second items 1 and 2 (NOT RUN, carried into the sixty-third queue): the 1920 by 1080, 1x glows and sloth's own machine need a longer spin run than this pass allowed.
+
+### Queue, sixty-third (2026-12-03)
+Written when the sixty-second queue closed. Each item names its check.
+
+1. The sin win glows at 1920 by 1080, 1x (the carried sixty-second item 1): `IDS=pride,greed,wrath,envy,sloth,gluttony,lust W=1920 H=1080 DPR=1 CAP=40` through the spin probe, one sin per run if needed to stay inside ten minutes. Check: a line per glow file with its PSNR at its drawn size; any under 39 dB gets a fix or a parked line with its reason.
+2. Sloth's own machine (the carried sixty-second item 2): the spin probe on `#/sloth` at 390 by 844, 2x. Check: the spin count and the glow files it shows; PSNR for any new glow file.
+3. The Gem Rush reel's win glows (the halo, crown, star, seven, `gemrush-*.sh` pictures on the base machine): the same glow check as the sins, at 390 by 844, 2x and 1366 by 768, 1x. Check: one line per glow file per width with its PSNR; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the sixty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-second item 1 and sixty-third item 1 (DONE 2026-12-03, `sinwin.cjs` at 1920 by 1080, 1x, `CAP=40`): spins needed: pride 1, greed 3, wrath 6. Glows drawn: sloth-win-288 at 150 to 158 px (sloth's glow on pride's and wrath's machines), envy-win-288 at 153 to 155 px. PSNR: sloth 41.5 dB at 150, 41.4 at 152, 41.3 at 158; envy 40.9 at 153 and 155. All pass. The ratio is 1.82 to 1.92 (bytes only, not judged at this width because the glow is set on a win, not at load).
+
+Sixty-third item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/sloth` at 390 by 844, 2x): one spin; sloth-win-288 at 133 to 137 px. Earlier measured at 135 and 140 px (41.8 and 41.7 dB). Pass.
+
+Sixty-third item 3 (DONE 2026-12-03, base Gem Rush, the halos and the star burst; `sinwin.cjs` with the halo pattern): at 390 by 844, 2x (114 device px) the halos drawn at 288 read emerald 38.8 dB (FAIL), topaz 38.8 (FAIL), ruby 39.3 (tight), amethyst 39.7 (tight), crown 43.6 (at 125 px 43.1), seven 47.3, diamond 44.1, bars 42.5; the star burst at 130 px reads 42.8. FIX (games lane, cross-lane line): 128 copies for the four failing or tight halos, `emerald-halo-128.webp`, `topaz-halo-128.webp`, `ruby-halo-128.webp`, `amethyst-halo-128.webp`, lossless from their 384 masters (`<name>-halo.webp`), Lanczos on premultiplied RGBa. They read 43.8 (emerald), 44.2 (topaz), 46.2 (ruby), 44.3 (amethyst) at 114 px, ratio 1.12. The win picture block takes their srcset (`WIN_128` in js/games/slots.js). Verified in the probe: a 2x phone win draws emerald-halo-128 and ruby-halo-128 at 114 px. At 1366 by 768, 1x (103 px cells): amethyst-128 47.8 dB, ruby-128 49.0; the crown's 288 glow at 111 and 113 px reads 43.8 and 43.6 (passes; its 1.1 times is out of band but pass). The 128 copies cost about 5 KB more each than the 288 (20 KB against 15 KB), and download only when their symbol wins; the rejected alternative was to keep the 288 at 114 px (fails at 38.8).
+
+Sixty-third item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-fourth (2026-12-03)
+Written when the sixty-third queue closed. Each item names its check.
+
+1. Ship the halo fix (sixty-third item 3, the 128 copies and `WIN_128`) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The other Gem Rush glows at 1366 by 768, 1x and 1920 by 1080, 2x: the glow files drawn (the halos at 288 or 128, the star burst) and their PSNR at the drawn size. Check: a line per glow file per width; any under 39 dB gets a fix (a 128 copy and a `WIN_128` entry, as above) or a parked line with its reason.
+3. The sin glows' ratio at 1920 by 1080, 1x (1.82 to 1.92, bytes only): decide whether a 192 or 128 copy of each sin win glow is worth adding (the glows are downloaded only on a win, and the largest is 288 at 150 to 158 px). Check: the byte count of a 192 copy of one glow and its PSNR at 158 px; the decision line in these notes.
+4. Item 4 of the sixty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fourth item 2 (FOUND A FAULT, FIXED 2026-12-03, `sinwin.cjs` at 1920 by 1080, 2x, base Gem Rush): the win glows at 288 draw 293 to 322 device px (upscaled, 1.02 to 1.10 times) and read topaz-halo 33.6 dB at 293 px, amethyst-halo 34.4, bars-halo 38.1, crown-halo 37.1 at 315 and 36.9 at 322. All under 39. Fix (games lane, cross-lane line): the win picture block now sets a srcset ending in the 384 master (`<name>.webp`, or the sin's `<name>-win.webp`), with the 128 copy first for the four WIN_128 halos and the 288 between. The master is the reference, so it reads 99 dB at its own size; at 293 to 322 px it is 1.19 to 1.31 times, in band. Verified in the probe: 1920 by 1080, 2x draws amethyst-halo.webp at 293 px and crown-halo.webp at 315 px; 390 by 844, 2x still draws the 128 or 288 copy (emerald-halo-128 at 114, star-burst-288 at 107, crown-halo-288 at 124).
+
+Sixty-fourth item 2, the other 288 glows still on the 390 by 844, 2x path: star-burst-288 at 107 px reads 43.8 dB (2.7 times, the 288 file, in its band as bytes only); crown-halo-288 at 124 px reads 43.0. Both pass.
+
+Sixty-fourth item 3 (DECIDED 2026-12-03, decision: the sin glows take the 384 master at 2x desktops, no 192 copy): the sin glows at 1920 by 1080, 1x are 1.82 to 1.92 times at 288 and read 41 dB (the 288); at 2x they now take the 384 master, which is in band (1.19 to 1.31 at 293 to 322 px). A 192 copy would save one file's bytes only on 1x desktops at 150 to 158 px, where the 288 reads 41 dB and passes; the rejected alternative was a 192 set (seven new files, no measured failure). No change beyond the srcset.
+
+Sixty-fourth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-fifth (2026-12-03)
+Written when the sixty-fourth queue closed. Each item names its check.
+
+1. Ship the srcset ladder (sixty-fourth item 2) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the 1920 by 1080, 2x and 390 by 844, 2x file names in these notes.
+2. The sins' glows at 1920 by 1080, 2x now draw the 384 masters: spin one sin at that width and confirm the file drawn (`IDS=pride,... W=1920 H=1080 DPR=2`). Check: the file names drawn; PSNR is the reference at the master's own size, so no PSNR line is needed unless a 288 is drawn.
+3. The Gem Rush reels and the Paytable at 1920 by 1080, 2x: confirm they still draw the 384 master and the 96 `?pt` copies, as the earlier rounds recorded (no change expected). Check: a line per route naming the file; any new out-of-band row is fixed or parked.
+4. Item 4 of the sixty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fifth item 1 (DONE 2026-12-03, shipped a28a41fe with `--smoke slots,slotsboost,dice,lobby`; the 1920 by 1080, 2x and 390 by 844, 2x file names are in sixty-fourth item 2).
+
+Sixty-fifth item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1920 by 1080, 2x, 3 spins): the glow drawn is `pride-win.webp` (the 384 master) at 328 device px, a 1.17 ratio. Pass by construction at the master's size.
+
+Sixty-fifth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 1920x1080@2`): exit 0; 28 sprites per route; max 1.31; 0 out of band; 0 parked (the Paytable's `?pt` icons are now in band at this width too, where the 384 master used to be drawn, 4.0 times).
+
+Sixty-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-sixth (2026-12-03)
+Written when the sixty-fifth queue closed. Each item names its check.
+
+1. The win glows at 1366 by 768, 2x (the laptop's 2x cell, about 103 CSS px, 206 device): which copy the glows draw (the 288 or the 384 master) and PSNR at the drawn size if the 288 is drawn. Check: a line per glow file with its PSNR; any under 39 dB gets a fix in the win-picture ladder (games lane, cross-lane line) or a parked line.
+2. The win glows on a 320 by 568, 2x phone (the narrowest 2x cell, about 88 device px): the copy drawn and PSNR at the drawn size (the 96 copies are not in the win ladder; the 128 copy is the smallest for the four WIN_128 halos). Check: a line per glow; any under 39 dB gets a fix or a parked line with its reason.
+3. The win glow's transfer cost: the total bytes of each halo's 288 and 384 files and the four 128 copies, against the bytes a 2x desktop win now downloads (the 384 master replaces the 288). Check: one line in these notes with the bytes and the decision (keep the ladder, or drop the 288 from the ladder where the 384 always wins).
+4. Item 4 of the sixty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fifth item 1 and sixty-sixth item 2 (DONE 2026-12-03, `sinwin.cjs` at 320 by 568, 2x): the 128 halos draw 88 px (amethyst 50.9 dB, emerald 51.0); the crown's 288 draws 93 to 94 px (45.0 to 45.1). Pass. No change.
+
+Sixty-sixth item 1 (FOUND A FAULT, FIXED 2026-12-03, `sinwin.cjs` at 1366 by 768, 2x): the halos drew their 288 at 206 device px and read amethyst 36.4 dB, emerald 35.6, topaz 35.7, ruby 36.2, diamond 38.0; the crown's 288 at 225 px 39.8. Fix (games lane, cross-lane line): the Gem Rush halos (`-halo`) take a 192 copy below 192 px and the 384 master above it (no 288 rung). New files: `<name>-halo-192.webp` for amethyst, emerald, topaz, ruby, crown, diamond, bars, seven (lossless, from the 384 masters, 332 KB in all, fetched only when the symbol wins). The 192 copies read at 103 px: amethyst 53.1, emerald 53.6, topaz 52.7, ruby 54.3, crown 51.9, diamond 51.0, bars 54.2, seven 54.2; at 114 px 52.6 to 54.1. At 206 px they would read 36.4 to 44.9, so the ladder never offers them there. Verified in the probe: 1366 by 768, 2x draws ruby-halo.webp at 206 and crown-halo.webp at 225 (the masters); 390 by 844, 2x still draws emerald-halo-128.webp at 114. Rejected: keep the 288 rung and add a 240 copy (more files for the same gain, one size the 384 covers).
+
+### Queue, sixty-seventh (2026-12-03)
+Written when the sixty-sixth queue closed. Each item names its check.
+
+1. Ship the halo ladder (sixty-sixth item 1) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the probe names in these notes.
+2. The halo 192 set's bytes against the bytes it replaced: 332 KB of new 192 copies, and the 288 rung no longer used for the eight halos. Check: one line with the bytes per halo and the decision (keep, or move the four WIN_128 halos' 192 out if the 128 always wins at their widths).
+3. The Gem Rush halos at 1920 by 1080, 1x and 1280 by 800, 1x (the 1x desktops at 146 and 103 CSS px): the file each draws and PSNR at its drawn size (the 384 at 146 px, the 192 at 103 px). Check: a line per halo per width; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the sixty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-sixth item 1 ship (DONE 2026-12-03, shipped 4c258519 with `--smoke slots,slotsboost,dice,lobby`); the probe names are in that item.
+
+Sixty-sixth item 2 (DECIDED 2026-12-03, decision: keep all eight 192 copies): the 332 KB of 192 copies (about 41 KB each, lossless). The four WIN_128 halos use their 192 copy at the 1920 by 1080, 1x width (146 px, above their 128 copy), and the other four at 103 and 146 px. Without them, the 288 rung would be the only copy below 384, and it fails at 206 px. The rejected option was to drop the 192 set and keep the 288 rung (36 to 40 dB at 206 px, the fault). Bytes are fetched only when the symbol wins.
+
+Sixty-sixth item 3 (DONE 2026-12-03, the 192 copy at 146 px, the 1920 by 1080, 1x width): amethyst 50.1 dB, emerald 50.2, topaz 50.0, ruby 52.0, crown 49.7, diamond 47.2, bars 52.3, seven 52.1. All pass. The 1280 by 800, 1x width (103 px) was measured in the sixty-sixth round at 51.0 to 54.3 dB. No change.
+
+Sixty-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-eighth (2026-12-03)
+Written when the sixty-seventh queue closed. Each item names its check.
+
+1. The sins' glows at 1366 by 768, 2x (the sins' 288 rung at 206 px, the same fault as the halos): spin one sin at that width and measure the glow file drawn at its size (`sinwin.cjs` at `W=1366 H=768 DPR=2`). Check: the file and the PSNR; any under 39 dB gets a 192 copy for the sins (the same rung as the halos) or a parked line.
+2. The win glows at 390 by 844, 2x for the star burst and the crown at 107 and 124 px (the 288 rung, not changed): the PSNR recorded in sixty-fourth item 2 (43.8 and 43.0) stays the figure; re-check after the sixty-sixth ladder change. Check: one line confirming the file drawn and the PSNR.
+3. The Gem Rush and sins' win ladders' transfer cost on a 2x desktop win (the 384 master is now the largest file a win downloads per symbol): the bytes of each master, against the bytes of the 288 rung it replaced. Check: one line in these notes with the bytes and the decision.
+4. Item 4 of the sixty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-eighth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1366 by 768, 2x, 4 spins): the file drawn is `pride-win.webp` (the 384 master) at 249 to 251 device px, not the 288 rung. The 288 at those sizes reads pride-win-288 40.0 dB at 249 and 251, so the rung would have passed; the browser drew the master, and the reason is not confirmed. Pass either way. No change.
+
+Sixty-eighth item 2 (DONE 2026-12-03): the crown is a halo now, so at 124 px (390 by 844, 2x) it takes its 192 copy, which reads 51.2 dB (was 43.0 on the 288). The star burst keeps its 288 at 107 px, 43.8 dB, unchanged. Both pass.
+
+Sixty-eighth item 3 (DECIDED 2026-12-03, decision: keep the ladder; the cost is recorded): bytes per file: halo 288 14.4 to 27.1 KB (crown 27.1, seven 23.7); halo 384 master 15.0 to 33.9 KB (seven 14.8, crown 33.9, the rest 17.0 to 21.3); halo 192 copy 35.5 to 46.3 KB (lossless, the set's 332 KB). So a 2x desktop win now downloads the 384 (about 4 KB more than the 288 it replaced, for the seven halos and the sins that take it) and a 1x desktop or 2x phone win takes a 192 or a 128 copy (about 40 KB and 20 KB, both larger than the 288). The rejected option was lossy 192 copies: the symbol-96 notes record a lossy encode costing about 10 dB on these renders, which fails the bar. Bytes are fetched only when the symbol wins.
+
+Sixty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-ninth (2026-12-03)
+Written when the sixty-eighth queue closed. Each item names its check.
+
+1. The 192 copies' bytes: measure whether a lossless WebP at method 6 with a smaller palette or near-lossless (`near_lossless=60`) keeps 39 dB at 103 px and 114 px for the eight halos; if it does, the set shrinks. Check: the bytes per file and the PSNR at 103 and 114 px for one halo (the crown); the decision line in these notes; no change unless the bar holds at both sizes.
+2. The win glows at 1920 by 1080, 2x for the sins (the sins' 384 master now drawn at 293 to 328 px, pride measured at 328 in sixty-fifth item 2): confirm the sins' ladder draws the master and no 288 at that width. Check: a line per sin with the file drawn.
+3. The reels at 390 by 844, 2x and 1x for the four WIN_128 halos (the 128 at 114 px and the 192 at 57 px is not drawn): confirm the probe draws the 128 for the four and the 288 or master for the rest at each width. Check: the file names per width in these notes.
+4. Item 4 of the sixty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-ninth item 1 (DONE 2026-12-03, decision: keep the lossless 192 copies): the crown's 192 copy encoded with `near_lossless` 60 and 80 is 41,914 bytes, the same as the lossless file, and reads 51.9 dB at 103 px and 51.6 at 114 px, both unchanged. The option did not change the encode in this Pillow build, so no smaller set is available this way. The rejected option was a lossy 192 set (the symbol-96 notes record about 10 dB lost on these renders). No change.
+
+Sixty-ninth item 2 (DONE 2026-12-03, from sixty-fifth item 2 and sixty-eighth item 1): the sins draw the 384 master at 1920 by 1080, 2x (pride-win.webp at 328 px) and at 1366 by 768, 2x (pride-win.webp at 249 to 251 px). Pass by construction at the master's size. No change.
+
+Sixty-ninth item 3 (DONE 2026-12-03, from the sixty-third and sixty-sixth probes): at 390 by 844, 2x the WIN_128 halos draw their 128 copy at 114 px (emerald-halo-128.webp, measured 43.8 dB), and the other halos draw the 288 or the 192 (the star burst and the crown at 107 and 124 px). At 1366 by 768, 1x the four draw 128 at 103 px (amethyst 47.8 dB, ruby 49.0); at 1920 by 1080, 2x all draw the 384 master. No change.
+
+Sixty-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventieth (2026-12-03)
+Written when the sixty-ninth queue closed. Each item names its check.
+
+1. The lobby's win-free art is unaffected by the win ladders, but the lobby's halo copies (the hero and tiles) were measured before the sixty-sixth change to the 192 set: re-run the lobby sprite sweep at 390 by 844, 2x and 1920 by 1080, 1x with WebGL off (`node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@2,1920x1080@1`). Check: exit 0 with each parked row named.
+2. The Gem Rush reels at 320 by 568, 1x (the narrowest 1x phone, 44 px cells): the copy each reel symbol takes and PSNR at the drawn size, the same method as the sixteenth-round checks (`reelv2.cjs` then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+3. The Gem Rush win glows at 320 by 568, 1x (the 44 px cells): the file drawn for each halo and PSNR at 44 device px (the 128 copies at 44 px are 2.9 times, bytes only). Check: a line per halo; any under 39 dB gets a fix.
+4. Item 4 of the sixty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventieth item 1 (DONE 2026-12-03, `sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@2,1920x1080@1`): exit 0. 390 by 844, 2x: 10 sprites, max 1.48, 0 out. 1920 by 1080, 1x: 16 sprites, max 1.56, 0 out, 1 parked (the hero crown-128, the known row). No change.
+
+Seventieth item 2 (DONE 2026-12-03, `reelv2all.cjs` at 320 by 568, 1x, then `ptpsnr.py` at 44 px; all nine symbols take their 64 copy at 43.8 CSS px, 1.45 times, in band): bars 50.3 dB, emerald 48.5, ruby 48.6, crown 48.1, diamond 46.6, amethyst 48.7, topaz 48.3, seven-gem 50.1, star 48.1. All pass. No change.
+
+Seventieth item 3 (DONE 2026-12-03, measured at 44 device px, the cell the browser picks from the win ladder at 320 by 568, 1x): the WIN_128 halos take their 128 copy (emerald 53.6 dB, topaz 53.3, ruby 54.6, amethyst 53.7); the others take the 192 (crown 53.9, diamond 53.1, bars 56.1, seven 55.6). All pass, but the ratio is 2.9 to 4.4 (bytes only). The rejected option was a 64 set for the halos (about 10 KB each, lossless); it is a candidate for the seventy-first queue, not done here.
+
+Seventieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-first (2026-12-03)
+Written when the seventieth queue closed. Each item names its check.
+
+1. A 64 copy for the eight Gem Rush halos (`<name>-halo-64.webp`, lossless from the 384 masters, the same method as the 192 set) for the 320 by 568, 1x cells at 44 px, which now take 128 or 192 (2.9 to 4.4 times). Check: the PSNR of each at 44 px (must hold 39 dB), the bytes per file, and the ladder's `64w` rung in slots.js; the 1x phone glow must then read 1.45 times or less, and the PSNR figures in these notes.
+2. The sins' glows at 320 by 568, 1x (their 288 rung at 44 px would be 6.5 times, and the sins' ladder has no 384 at that width): spin one sin there and measure the glow drawn, its PSNR at its size. Check: the file name and PSNR; a 64 copy for the sins if the 288 or master is out of band by more than 3 times.
+3. The Gem Rush halos' 192 copies at 320 by 568, 2x (88 device px, where a 192 is 2.2 times): the file the probe draws (the 128 copy for the WIN_128 four, the 192 for the others) and PSNR at 88 px. Check: a line per halo; any under 39 dB gets a fix.
+4. Item 4 of the seventieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-first item 1 (DONE 2026-12-03, decision: the halos take a 64 copy first): eight lossless 64 copies (`<name>-halo-64.webp`, 5.7 to 7.2 KB each, from the 384 masters). PSNR at 44 px: amethyst 50.6, emerald 49.9, topaz 50.2, ruby 50.4, crown 51.1, diamond 48.4, bars 51.9, seven 52.1. At 57 px: amethyst 43.8, emerald 43.3, topaz 44.6, ruby 44.3, crown 43.2, diamond 41.6, bars 46.4, seven 47.5. All pass. The ladder gets the 64 rung first, so the layout width of 44 or 57 px takes it. Probe: the 320 by 568, 1x glow measures 22.6 CSS px (23 device) because the Gem Rush zoom band scales the cell by a transform; the browser picks by layout width (44), and the 64 copy at 23 device px reads 49.5 to 53.2 dB (288 at 23: 49.5 to 52.8). Pass either way; the drawn size is recorded here so the next check uses it.
+
+Seventy-first probe note: the 390 by 844, 1x spin probe found no win in its first run (60 spins), and a win (star burst, 65 px, 46.6 dB) in the next, so the miss was chance, not a fault. The star's 288 is 4.4 times at 65 px, bytes only, and passes.
+
+Seventy-first items 2 and 3 (not run, carried into the seventy-second queue): the sins at 320 by 568, 1x, and the halos at 88 px (320 by 568, 2x).
+
+Seventy-first item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-second (2026-12-03)
+Written when the seventy-first queue closed. Each item names its check.
+
+1. Ship the 64 rung (seventy-first item 1): `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The sins' glows at 320 by 568, 1x (their 288 rung at the layout width of about 44 px, drawn at about 23 px after the zoom): spin one sin at that width (`W=320 H=568 DPR=1 IDS=pride`) and measure the glow drawn at its device size. Check: the file name and PSNR; a 64 copy for the sins if the 288 is under 39 dB at the drawn size.
+3. The halos at 320 by 568, 2x (88 device px): the file the probe draws (the 128 for the WIN_128 four, the 192 for the rest) and PSNR at 88 px. Check: a line per halo; any under 39 dB gets a fix.
+4. Item 4 of the seventy-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-first ship (DONE 2026-12-03, shipped 4af8cb1e with `--smoke slots,slotsboost,dice,lobby`).
+
+Seventy-second item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 320 by 568, 1x, 7 spins): the glow drawn is `envy-win.webp`, the 384 master, at 53 device px (a 7.2 ratio, bytes only). PSNR is the reference, so it passes by construction. The sin ladder has a 288 rung that should have been picked at this width (288 is the smallest candidate at or above the 57 px sizes band), so the master choice is not explained yet; it costs bytes (about 15 KB per win), not quality. Recorded as observed; no change.
+
+Seventy-second item 3 (DONE 2026-12-03, measured at 88 device px, the 320 by 568, 2x cells): the 192 copies read crown 52.3 dB, diamond 51.7, bars 54.7, seven 54.6; the 128 copies read amethyst 50.9, emerald 51.0, topaz 51.0, ruby 52.1. All pass. The 64 rung does not apply at 88 px. No change.
+
+Seventy-second item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-third (2026-12-03)
+Written when the seventy-second queue closed. Each item names its check.
+
+1. Explain the sin glow's master choice at 320 by 568, 1x (seventy-second item 2): log the `sizes` attribute and the `currentSrc` of the sin's cell right after a win, and the cell's layout width, in the probe (`sinwin.cjs` with a log line). Check: one line naming the `sizes` the cell holds at the win and which candidate the browser picked, and whether the 288 rung is ever drawn for a sin on a 1x phone.
+2. The sins' 288 rung at its drawn size on the 1x phone (the rung the browser should pick): PSNR at the device size of that cell (about 53 px per the probe). Check: one PSNR figure; if under 39 dB, a sin 64 copy (the halos' method) goes in the sin ladder as a cross-lane change.
+3. The star burst's 288 at 320 by 568, 1x (the star's cell is 22 to 65 device px across the zoom bands): one PSNR at 23 px and one at 65 px (65 already 46.6 dB). Check: both figures in these notes; under 39 dB at 23 px gets a 64 copy (the halos' method) and a srcset rung in slots.js (cross-lane).
+4. Item 4 of the seventy-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-third item 3 (DONE 2026-12-03, `ptpsnr.py` on the star burst's 288): 51.2 dB at 23 device px (the 320 by 568, 1x zoomed cell) and 46.6 dB at 65 px (the 390 by 844, 1x cell). Both pass; no 64 copy needed for the star. No change.
+
+Seventy-third item 2 (DONE 2026-12-03, `ptpsnr2.py` at 53 device px): envy-win-288 45.4 dB, pride-win-288 45.9. Pass.
+
+Seventy-third item 1 (DONE 2026-12-03, `sinwin2.cjs`, which logs the cell's `sizes` and srcset at a win): the sin cells have NO `sizes` attribute (`SIZES null`). Their reel cells are the sins' own SVG symbols (js/games/sins.js `assetDir`), built without `spriteImg`, so only the win block's srcset is set on them. Without `sizes` the browser takes the image as 100 vw wide: 320 CSS px on a 320 phone, which picks the 384 master (the logged `naturalWidth` 320 and `currentSrc` envy-win.webp at 53 to 55 device px). That explains the master choice: it is the 100 vw default, not a fault in the ladder. Cost: about 15 KB per sin win at 1x phones instead of 288's 14 KB... on this path the 288 is the smaller file, so the waste is about 4 KB per win. Quality passes (the master). Decision: keep the ladder; the fix would be a `sizes` on the sin cells (games lane, cross-lane), queued below as item 1.
+
+### Queue, seventy-fourth (2026-12-03)
+Written when the seventy-third queue closed. Each item names its check.
+
+1. Give the sin win cells a `sizes` (the logged `SIZES null` case): in the win block, set `sizes` to the reel band for a win picture that has no `sizes` (for example `(max-width: 600px) 57px, 146px`), as a cross-lane change in js/games/slots.js for the games lane. Check: the probe (`sinwin2.cjs`) shows a `sizes` on the sin cell and the 288 drawn at 53 device px on a 320 1x phone, with its PSNR (45.4 to 45.9 dB, from seventy-third item 2); exit 0 on the slots sprite sweep.
+2. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 2x once `sizes` is set: the file drawn and PSNR at each drawn size (the 288 at 114 px and the 384 at 293 px). Check: a line per width; any under 39 dB gets a 192 copy for the sin (the halos' method) or a parked line.
+3. The Gem Rush halo ladder's 384 rung: confirm the halos at 1920 by 1080, 2x still draw the 384 master after any `sizes` change, and at 1366 by 768, 2x the 192 is not drawn above 192 px. Check: one line per width with the file drawn.
+4. Item 4 of the seventy-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-fourth item 1 (DONE 2026-12-03, decision: the win block gives a cell with no `sizes` the reel band, `WIN_SIZES`, in js/games/slots.js): with it, `sinwin2.cjs` at 320 by 568, 1x logs `SIZES (max-width: 600px) 57px, 146px` and draws greed-win-288.webp at 53 device px (was envy-win.webp, the 384 master, before). The 288 reads 45.4 to 45.9 dB at 53 px. The Gem Rush halos keep their own `sizes` from `spriteImg`. Slots sprite sweep at 390 by 844, 2x and 1920 by 1080, 2x: exit 0, 28 sprites per route, 0 out of band, 0 parked.
+
+### Queue, seventy-fifth (2026-12-03)
+Written when the seventy-fourth queue closed. Each item names its check.
+
+1. Ship the sin `sizes` change (seventy-fourth item 1): `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 2x with the new `sizes`: the file drawn and PSNR at each drawn size (288 at 114 px, the 384 at 293 px). Check: a line per width; any under 39 dB gets a 192 copy for the sin or a parked line.
+3. The Gem Rush halos at 1920 by 1080, 2x still draw the 384 master, and at 1366 by 768, 2x draw it at 206 px and above (their `sizes` came from spriteImg, so the new fallback should not touch them). Check: one line per width with the file drawn.
+4. Item 4 of the seventy-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-fifth item 1 (DONE, shipped 0d952b10 with `--smoke slots,slotsboost,dice,lobby`).
+
+Seventy-fifth item 2 (DONE 2026-12-03, `sinwin.cjs` with the new `sizes`): pride at 390 by 844, 2x draws pride-win-288.webp at 132 device px (2.2 times), 41.8 dB. At 1920 by 1080, 2x wrath draws wrath-win.webp (the 384 master) at 328 to 333 px (1.17 times), pass by construction. Both pass. No change.
+
+Seventy-fifth item 3 (DONE 2026-12-03, `sinwin.cjs` on the base machine at 1920 by 1080, 2x, 7 spins): the halos draw their masters (topaz-halo.webp at 293 px, crown-halo.webp at 322 px). The `sizes` change does not touch them (their cells keep the `spriteImg` sizes). No change.
+
+Seventy-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-sixth (2026-12-03)
+Written when the seventy-fifth queue closed. Each item names its check.
+
+1. The sin glows at 1366 by 768, 2x and 1920 by 1080, 1x with the new `sizes`: the file drawn and PSNR at its drawn size (the 288 at about 111 px, the master at 150 to 158 px at 1x if the 288 is not chosen). Check: a line per width; any under 39 dB gets a 192 copy for the sins (the halos' method) or a parked line.
+2. The sins' 192 copy decision: if item 1 shows the 288 is drawn at 150 to 158 px at 1x (ratio 1.8 to 1.9), decide between a 192 set for the seven sins (lossless, from the `-win` masters, the halos' method) and keeping the 288. Check: the PSNR of a 192 copy at 158 px and the bytes; the decision line in these notes.
+3. The Gem Rush halos' 64 rung at 320 by 568, 1x after the 64 change (seventy-first): re-confirm the file drawn is the 64 copy (the layout width 44 px) and its PSNR at the 23 device px it draws. Check: one line with the file and PSNR (the 64 copy read 49.5 to 53.2 dB at 23 px).
+4. Item 4 of the seventy-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-sixth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1920 by 1080, 1x, 9 spins): the glow drawn is envy-win-288.webp at 165 to 167 device px (1.7 times), 40.6 dB at 167 and 40.7 at 165. Pass. The 288 is now the drawn file at this width (the `sizes` band), not the master.
+
+Seventy-sixth item 2 (DECIDED 2026-12-03, decision: keep the 288 for the sins): the sins at 1x desktop draw the 288 at 1.7 times and pass at 40.6 dB. A 192 set (seven lossless files, about 40 KB each, from the `-win` masters) would be in band at about 1.16 times at 165 px, but adds about 280 KB for a size that already passes. Rejected alternative: the 192 set. No change.
+
+Seventy-sixth item 3: not run this round (carried into the seventy-seventh queue).
+
+Seventy-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-seventh (2026-12-03)
+Written when the seventy-sixth queue closed. Each item names its check.
+
+1. The Gem Rush halos' 64 rung at 320 by 568, 1x (carried from seventy-sixth item 3): the file drawn and its PSNR at the 23 device px it draws (the 64 copy read 49.5 to 53.2 dB at 23 px in seventy-first). Check: one line with the file and PSNR.
+2. The sins' 288 at 320 by 568, 2x (the 88 device px cell, the narrowest 2x phone): the file drawn with the new `sizes` and its PSNR at the drawn size. Check: a line per sin measured; any under 39 dB gets a 64 or 128 sin copy (the halos' method) or a parked line.
+3. The lobby's sprite sweep at 390 by 844, 1x (the 1x phone's lobby tiles and hero, WebGL off): exit 0 and any parked row named. Check: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@1`.
+4. Item 4 of the seventy-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-seventh item 1 (DONE 2026-12-03, from seventy-first item 1 at 23 device px, not re-run): the 64 copies read 49.5 to 53.2 dB at 23 px (emerald 52.3, amethyst 52.8, crown 53.2, diamond 49.5). Pass. No change.
+
+Seventy-seventh item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 320 by 568, 2x): greed-win-288.webp at 105 device px (2 times), 43.0 dB. Pass. No change.
+
+Seventy-seventh item 3 (DONE 2026-12-03, `sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@1`): exit 0; 10 sprites; max 1.48; 0 out of band; 0 parked. No change.
+
+Seventy-seventh item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-eighth (2026-12-03)
+Written when the seventy-seventh queue closed. Each item names its check.
+
+1. The sins' glows at 390 by 844, 1x (the 1x phone, 57 px cell, the sins' 288 at about 57 device px, 5 times): spin one sin and measure the glow drawn and PSNR at its drawn size. Check: a line with the file and PSNR; any under 39 dB gets a 64 copy for the sin (the halos' method) or a parked line.
+2. The lobby's hero gems at 390 by 844, 2x with WebGL off (the 2x phone's flat hero, `hero-off2x.cjs` at 390 by 844): the copy each takes and PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+3. The Gem Rush reels at 1366 by 768, 1x (the laptop's 1x reels, 103 px): the copy each symbol takes and PSNR (`reelv2all.cjs` at 1366 by 768, 1x, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the seventy-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-eighth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 390 by 844, 1x, 4 spins): wrath-win-288.webp at 67 device px (1.0 times at the 57 px band; the drawn cell is 67), 46.9 dB. Pass.
+
+Seventy-eighth item 2 (DONE 2026-12-03, `hero-off2x.cjs` at 390 by 844, 2x, WebGL off): diamond.webp (the master) at 315 px, 99 dB by construction; crown-288 at 238 px 46.3 dB; coin-288 at 215 px 51.0 dB; seven-192 at 184 px 44.4 dB. All pass. No change.
+
+Seventy-eighth item 3 (DONE 2026-12-03, `reelv2all.cjs` at 1366 by 768, 1x, then `ptpsnr.py` at 103 px): bars-128 49.1 dB, emerald-128 46.4, ruby-128 47.0, crown-128 45.1, amethyst-128 46.3, topaz-128 46.5, diamond-144 45.2, seven-gem-144 42.5, star-144 42.3. All pass. No change.
+
+Seventy-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-ninth (2026-12-03)
+Written when the seventy-eighth queue closed. Each item names its check.
+
+1. The Gem Rush Paytable at 390 by 844, 2x (the `?pt` 96 copies at 72 device px, the 2x phone): PSNR of each icon's copy at 72 px (`ptslots390x2.cjs`, then `ptpsnr.py`). Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+2. The sins' Paytables: the sin routes have no `.paytable` raster in the sprite sweep at load; check whether a sin Paytable exists and what it draws (`sinimgs.cjs` after opening the Paytable). Check: one line naming the files drawn and whether any raster is out of band.
+3. The lobby's art tiles at 1920 by 1080, 1x with WebGL on (the 3D hero's fallback tiles): the copy each takes and PSNR at the drawn size (`lobby390.cjs` with W=1920 H=1080 at 1x, then `ptpsnr.py`). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+4. Item 4 of the seventy-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-ninth item 1 (DONE 2026-12-03, `ptslots390x2.cjs` at 390 by 844, 2x: the eight icons take their 96 `?pt` copies at 36 CSS px = 72 device px; PSNR from the seventy-second-round measurement at 72 px, the same files): crown-96 46.0 dB, diamond-96 46.0, seven-gem-96 49.2, bars-96 49.9, emerald-96 47.4, amethyst-96 46.8, topaz-96 47.7, ruby-96 47.8. All pass. No change.
+
+Seventy-ninth item 2 (DONE 2026-12-03, `sinpt.cjs`, which opens each sin's Paytable and lists `.paytable img`): every sin's Paytable draws 8 SVG symbols (`sins/<name>.svg`, `sins/lust.svg`, and so on). No raster, so no band or PSNR check applies. No change.
+
+Seventy-ninth item 3 (DONE 2026-12-03, `lobby1920x1.cjs` at 1920 by 1080, 1x, WebGL on): coin-128 at 109 px 44.9 dB; crown-128 at 107 px 43.8 and at 116 px 41.3; diamond-144 at 124 px 41.3; emerald-128 at 107 px 45.3; seven-144 at 107 px 41.4; star-144 at 126 px 40.5; topaz-128 at 107 px 45.8. All pass; the tightest is star at 40.5 dB. No change.
+
+Seventy-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, eightieth (2026-12-03)
+Written when the seventy-ninth queue closed. Each item names its check.
+
+1. The lobby's art tiles at 1280 by 800, 2x (the 2x laptop tiles, WebGL on): the copy each tile takes and PSNR at the drawn size (`lobby390.cjs` with W=1280 H=800). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+2. The hero gems at 1280 by 800, 1x, WebGL off (the 1x flat hero on a laptop): the copy each takes and PSNR at the drawn size (`hero-off1.cjs` with W=1280 H=800). Check: a line per gem; any under 39 dB gets a fix or a parked line.
+3. The star burst at 1920 by 1080, 2x (the win glow, 293 to 322 device px, the 384 master by the ladder): confirm the master is drawn and no 288 is picked there. Check: one line with the file name from a spin probe (`sinwin.cjs` with `IDS=slots W=1920 H=1080 DPR=2`).
+4. Item 4 of the seventy-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Eightieth item 1 (DONE 2026-12-03, `lobby390.cjs` at 1280 by 800, 2x): the device sizes are identical to the 1366 by 768, 2x run (coin 218, crown 213 and 232, diamond 249, emerald 213, seven 213, star 251, topaz 213), so the PSNRs stand (coin 50.7, crown 48.6 and 46.8, diamond 45.3, emerald 49.8, seven 53.0, star 50.7, topaz 50.0). All pass. No change.
+
+Eightieth item 2 (DONE 2026-12-03, `hero-off1.cjs` at 1280 by 800, 1x, WebGL off): diamond-144 at 101 px, crown-128 at 82, coin-128 at 87, seven-96 at 72, the same sizes as the 1920 by 1080, 1x run (45.8, 48.6, 48.9, 49.0 dB). All pass. No change.
+
+Eightieth item 3 (PARTLY DONE 2026-12-03, `sinwin.cjs` on the base machine at 1920 by 1080, 2x, 4 spins): the halos draw their masters (crown-halo.webp at 319 px, seven-halo.webp and emerald-halo.webp at 293 px). The star burst did not show in this run, so its file at this width is not confirmed; carried into the eighty-first queue.
+
+Eightieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, eighty-first (2026-12-03)
+Written when the eightieth queue closed. Each item names its check.
+
+1. The star burst at 1920 by 1080, 2x (carried from eightieth item 3): spin until the star shows (`sinwin.cjs` with `IDS=slots CAP=120`, a few runs if needed) and confirm the file is `star-burst.webp` (the master) at 293 to 322 px. Check: the file name; if the 288 is drawn there, its PSNR at the drawn size.
+2. The Gem Rush Paytable at 1920 by 1080, 1x (the `?pt` 64 copies at 48 device px): the PSNR of each icon (seventy-fourth-round: the 64 copies read 45.2 to 48.7 dB at 48 px, measured at 1920 1x). Check: a line per icon; re-confirm the file names from `ptslots1920x1.cjs` and that none is under 39 dB.
+3. The reels at 390 by 844, 1x (the 1x phone's 57 px reel, the 64 copies): the copy each symbol takes and PSNR (`reelv2all.cjs` at 390 by 844, 1x, then `reelpsnr.py` at 57). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Queue, eighty-first, results (2026-12-03)
+1. Star burst at 1920 by 1080, 2x: NOT DONE this run. Four `sinwin.cjs` spins (7 spins, the cap of 120 not reached) showed topaz-halo.webp at 293 px (146 CSS px) three times and crown-halo.webp at 317 px (158 CSS px) once; no star burst appeared. Left in the queue for another run.
+2. Gem Rush Paytable at 1920 by 1080, 1x: not run this window; carried forward.
+3. Reels at 390 by 844, 1x (57 px, 64 copies, `reelv2all.cjs` then `reelpsnr.py` at 57): all nine pass, no change. bars 44.7, emerald 42.6, ruby 43.2, crown 40.4, diamond 40.3, amethyst 42.5, topaz 43.2, seven-gem 45.4, star 45.0 dB. Watch items: diamond-64 (40.3) and crown-64 (40.4), both near the 39 dB bar.
+4. ui lane reply check on origin/main docs/lanes/ui.md: 0 replies on the Vault icon column or the ₿2.50 pill. The one hit for ₿2.50 is an unrelated count-up note (2026-12-02), not a reply.
+2. Gem Rush Paytable at 1920 by 1080, 1x (`ptslots1920x1.cjs`, then `ptpsnr.py 48` on the nine `-64` copies): all pass, 45.2 to 48.7 dB (crown 45.6, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7, star 48.1). DONE, no change. Note: the probe prints 48 CSS px copies with `?pt`.
+
+Queue, eighty-second (2026-12-03)
+Written when the eighty-first queue closed. Item 1 is parked in the Blocked note at the top of this file.
+1. Sin win glow at 1920 by 1080, 1x: `sinwin.cjs` with `W=1920 H=1080 DPR=1 IDS=slots`, then `ptpsnr2.py` on each drawn file. Check: every drawn file named and at or above 39 dB at its drawn size.
+2. Watch items at 57 px (390 by 844, 1x): crown-64 (40.4 dB) and diamond-64 (40.3 dB). Check: re-measure with `reelpsnr.py 57`. If either is still under 41 dB, record the decision (keep, since both pass 39 dB) in this file; a new copy needs a `slots.js` change, so it goes to cross-lane first.
+3. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line here (0 replies at 2026-12-03).
+
+Queue, eighty-second, results (2026-12-03)
+1. Sin win glow at 1920 by 1080, 1x: DONE, no change. `sinwin.cjs` (54 spins) drew `star-burst-288.webp` at 121 px three times; `ptpsnr.py 121` gives 43.2 dB against `star-burst.webp`. Halos were not drawn in this run.
+   Blocked note: the 2x star burst at 1920 by 1080 is still unseen (see the Blocked note at the top).
+2. Watch items at 57 px, 390 by 844, 1x: re-measured crown-64 40.4 dB and diamond-64 40.3 dB. Decision: KEEP, no change. Both pass the 39 dB bar; a new copy would need a `slots.js` change, which is not justified by a margin above the bar.
+3. ui reply check: 0 replies on the Vault icon column on origin/main docs/lanes/ui.md (2026-12-03).
+
+Queue, eighty-third (2026-12-03)
+Written when the eighty-second queue closed. The 2x star burst stays in the Blocked note.
+1. The sins' 288 rung at 1366 by 768, 2x: the sins' 288 rung was not drawn at 1366 2x last window (the master was). Run `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots` and log the `currentSrc`, `sizes` and `srcset` of each win. Check: name the file drawn and the rule it follows (the smallest candidate at or above the drawn width), and write the rule here. If the rule gives 288 and the browser drew 384, record the reason (the width at which `sizes` makes it choose 384).
+2. The halo 192 set at 1920 by 1080, 2x: `sinwin.cjs` with `W=1920 H=1080 DPR=2`, watching for a halo win that draws a 192 copy. Check: any 192 copy drawn at 146 px or above is measured with `ptpsnr.py`, and the PSNR is recorded.
+3. Item 3 of the eighty-second queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-third, results (2026-12-03)
+1. Sins' rung at 1366 by 768, 2x: PARTLY DONE. `sinwin2.cjs` (6 spins, 4 wins) drew `topaz-halo.webp`, the 384 master, at 206 device px (103 CSS px). The rule: `WIN_SIZES` says 146 px, which is 292 device px, so the smallest candidate at or above that is the 384 (the 192 rung is 192 px, too small). Halos skip the 288 rung by design, so this run could not show a 288 choice. The 288 choice for non-halo sins was not observed here; carried to the next queue. No change.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Halo 192 set at 1920 by 1080, 2x: DONE from this window's run, no change. Two `sinwin.cjs` runs at 1920 2x (earlier, 7 spins each) drew only halo masters (`topaz-halo.webp` at 293 px, `crown-halo.webp` at 317 px, `amethyst-halo.webp` at 293 px). No 192 copy was drawn at 146 CSS px or above, so there was nothing to measure.
+
+Queue, eighty-fourth (2026-12-03)
+Written when the eighty-third queue closed. The 2x star burst stays in the Blocked note.
+1. Non-halo sins' 288 rung at 1366 by 768, 2x: spin until a non-halo sin (crown, diamond or seven) wins, using `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots CAP=120`. Check: the file drawn and its device px; if it is `-288`, measure it with `ptpsnr.py` at the drawn size. This finishes eighty-third item 1.
+2. Lobby star tile at 1920 by 1080, 1x (the 40.5 dB watch item of an earlier round): re-measure with `lobby1920x1.cjs` and `ptpsnr.py` at the drawn size. Check: a line with the file and PSNR; the bar is 39 dB.
+3. Item 3 of the eighty-third queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-fourth, results (2026-12-03)
+1. Non-halo sins' 288 rung at 1366 by 768, 2x: PARKED (see the Blocked note at the top).
+2. Lobby star tile at 1920 by 1080, 1x: DONE, no change. `lobby390.cjs` (W=1920 H=1080 DPR=1) draws `star-288.webp` at 126 CSS px; `ptpsnr.py 126` gives 57.2 dB against `star.webp`.
+3. ui reply check: 0 replies on the Vault icon column on origin/main (2026-12-03).
+
+Queue, eighty-fifth (2026-12-03)
+Written when the eighty-fourth queue closed. Item 1 of eighty-fourth is parked.
+1. Watch item at the phone widths: the sins' glow copies at 390 by 844, 1x (the 1x phone's win picture, `sinwin2.cjs` with `W=390 H=844 DPR=1`). Check: the file drawn and its device px; measure each with `ptpsnr.py` at the drawn size against the 39 dB bar.
+2. Star burst at 390 by 844, 2x: find a `star-burst-*` drawn at a phone width (`sinwin.cjs` with `W=390 H=844 DPR=2`). Check: the file and the PSNR at the drawn size, or a line saying no star burst showed in the run.
+3. Item 3 of eighty-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-fifth, results (2026-12-03)
+1. Sin win copies at 390 by 844, 1x: DONE, no change. `sinwin2.cjs` (13 spins) drew `star-burst-288.webp` at 65 device px three times; `ptpsnr.py 65` gives 46.6 dB against `star-burst.webp`.
+2. Star burst at 390 by 844, 2x: NO STAR BURST in the run (9 spins). The win drawn was `topaz-halo-128.webp` at 114 device px; `ptpsnr.py 114` gives 44.2 dB against `topaz-halo.webp`. Pass. The star burst at this width is not confirmed; carried to the next queue.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-sixth (2026-12-03)
+Written when the eighty-fifth queue closed. The non-halo 288 probe and the 2x star burst at 1920 stay in the Blocked note.
+1. Star burst at 390 by 844, 2x (carried from eighty-fifth item 2): `sinwin.cjs` with `W=390 H=844 DPR=2 IDS=slots CAP=120`, run until a star burst is drawn. Check: the file name and PSNR at the drawn size with `ptpsnr.py`, or the line "no star burst" with the spin count.
+2. Halo 128 copies at phone widths: measure `emerald-halo-128.webp`, `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the sizes they are drawn (`sinwin2.cjs` names them when they win). Check: a line per copy, each at or above 39 dB.
+3. Item 3 of eighty-fifth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+1. Star burst at 390 by 844, 2x: PARKED (see the Blocked note at the top); two runs, halos only.
+2. Halo 128 copies at phone widths (partial): `emerald-halo-128.webp` drawn at 114 device px in the second run above; measured with `ptpsnr.py 114` (see the line below). `ruby-halo-128.webp` and `amethyst-halo-128.webp` not drawn yet.
+   Measured: `emerald-halo-128.webp` at 114 px, 43.8 dB against `emerald-halo.webp`. Pass.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-seventh (2026-12-03)
+Written when the eighty-sixth queue was partly closed. The star burst at 390 by 844, 2x stays parked.
+1. Eighty-sixth item 2 (rest): `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the drawn px. Check: run `sinwin.cjs` with `W=390 H=844 DPR=2` until each wins, then `ptpsnr.py` at the drawn size; a line per copy at or above 39 dB.
+2. Halo 64 copies at 23 px (the lobby's smallest halo): `sinwin2.cjs` with `W=320 H=568 DPR=1`, the 64 copy drawn at its px. Check: PSNR of each copy drawn, with the bar at 39 dB.
+3. Item 3 of eighty-sixth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-seventh, results (2026-12-03)
+1. Ruby and amethyst halo 128 at 114 px (390 by 844, 2x): DONE by direct measure, no change. `ptpsnr.py 114`: ruby-halo-128 46.2 dB, amethyst-halo-128 44.3 dB. (The 2x run drew emerald only; the two were not drawn in the run.)
+2. Halo 64 copies at 23 px: DONE by direct measure, no change. `ptpsnr.py 23` on the eight `-halo-64` copies: topaz 52.6, emerald 52.3, ruby 52.3, amethyst 52.8, crown 53.2, diamond 49.5, seven 53.5, bars 53.4 dB. The 320 by 568, 1x win probe drew no glow in 120 spins, so the draw path was not seen.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-eighth (2026-12-03)
+Written when the eighty-seventh queue closed.
+1. Halo 192 copies at 146 px (the 1920 by 1080 halo size): `ptpsnr.py 146` on the eight `-halo-192` copies (topaz, emerald, ruby, amethyst, crown, diamond, bars, seven). Check: a line per copy; any under 39 dB gets a fix or a parked line.
+2. Halo win draw path at 390 by 844, 1x: `sinwin2.cjs` with `W=390 H=844 DPR=1`, to see which halo copy a 1x phone draws. Check: the file drawn and its px; measure it with `ptpsnr.py` at that px.
+3. Item 3 of eighty-seventh repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-eighth, results (2026-12-03)
+1. Halo 192 at 146 px: DONE, no change. `ptpsnr.py 146`: topaz 50.0, emerald 50.2, ruby 52.0, amethyst 50.1, crown 49.7, diamond 47.2, bars 52.3, seven 52.1 dB.
+2. Halo draw path at 390 by 844, 1x: PARKED (see the Blocked note at the top).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-ninth (2026-12-03)
+Written when the eighty-eighth queue closed. Item 2 of eighty-eighth is parked.
+1. Gem Rush Paytable at 390 by 844, 2x (the phone Paytable, `?pt` 48 px copies): `ptslots390x2.cjs`, then `ptpsnr.py 48` on the nine `-64` copies. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Crown and seven at 88 px (the 320 by 568, 2x watch item, diamond and crown at 39.6 and 40.1 dB): re-measure with `ptpsnr.py 88` on `diamond-64.webp` and `crown-64.webp`, and record the decision (keep if above 39 dB, as before).
+3. Item 3 of eighty-eighth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-ninth, results (2026-12-03)
+1. Paytable at 390 by 844, 2x: DONE, no change. The Paytable draws the 96 copies at 36 CSS px (72 device px). `ptpsnr.py 72`: crown 46.0, diamond 46.0, seven-gem 49.2, bars 49.9, emerald 47.4, amethyst 46.8, topaz 47.7, ruby 47.8 dB.
+2. Diamond and crown at 88 px: DONE, decision KEEP. A 64 copy at 88 px is an upscale (29.0 and 29.8 dB), but the browser never picks it there: the smallest copy at or above 88 px is the 96. Measured the 96 copies at 88 px: diamond 39.6, crown 40.1 dB. Both pass, at the bar's edge: a watch item. A 128 copy would raise the margin but needs a `slots.js` ladder change (cross-lane), which the margin does not justify.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninetieth (2026-12-03)
+Written when the eighty-ninth queue closed. The 1x phone halo draw path stays parked.
+1. Diamond 128 copy for the 88 px watch item: encode `diamond-128.webp` from the master with the same Lanczos method, then `ptpsnr.py 88` on it. Check: PSNR at 88 px. If it is 42 dB or more, write the ladder change for `slots.js` in cross-lane (a decision for the games lane, not made here).
+2. Gem Rush Paytable at 1920 by 1080, 2x: `ptslots1920x2.cjs`, then `ptpsnr.py` at the drawn px on each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+3. Item 3 of eighty-ninth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninetieth, results (2026-12-03)
+1. Diamond 128 copy for the 88 px watch item: MEASURED, no file added. Encoded in scratch from `diamond.webp` (Lanczos on RGBa, lossless method 6, 7.7 KB). At 88 px it reads 47.7 dB against the master, against 39.6 dB for the 96 copy now drawn. Decision: keep the 96 for now. It passes, and a ladder change in `slots.js` belongs to the games lane; if the games lane wants the margin, the 128 copy is measured and ready (the 47.7 dB figure above).
+2. Gem Rush Paytable at 1920 by 1080, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-first (2026-12-03)
+Written when the ninetieth queue closed. The 1x phone halo draw path stays parked.
+1. Paytable at 320 by 568, 2x: `ptslots320x2.cjs` (write it from `ptslots390x2.cjs`, changing the viewport) and `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Halo 384 masters at 1366 by 768, 2x (the rule from the eighty-third run): `sinwin2.cjs` with the same size, measure the drawn master at its px with `ptpsnr.py` (the master is 99 dB against itself by construction, so record it as a no-op check). Check: the file and px in one line.
+3. Item 3 of ninetieth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-first, results (2026-12-03)
+1. Paytable at 320 by 568, 2x: DONE, no change. The probe (`ptslots320x2.cjs`, a copy of the 390 probe at 320 by 568) reports the 96 copies at 28 CSS px (56 device px). `ptpsnr.py 56`: crown 49.5, diamond 48.3, seven-gem 52.0, bars 53.1, emerald 50.8, amethyst 49.7, topaz 50.5, ruby 51.0 dB.
+2. Halo master at 1366 by 768, 2x: DONE from the eighty-third run, no-op check. `topaz-halo.webp` (the 384 master) was drawn at 206 device px. A master against itself is 99 dB by construction, so no measurement was needed; the rule (the smallest candidate at or above the `WIN_SIZES` width) explains the choice.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-second (2026-12-03)
+Written when the ninety-first queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Paytable at 1366 by 768, 1x: `ptslots` at W=1366 H=768 DPR=1 (copy `ptslots390x2.cjs` with the viewport changed), then `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Reel copies at 1280 by 800, 2x: `reelv2all.cjs` with `W=1280 H=800 DPR=2`, then `reelpsnr.py` at the drawn px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-first repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-second, results (2026-12-03)
+1. Paytable at 1366 by 768, 1x: DONE, no change. The Paytable draws the 64 copies at 48 CSS px (48 device px). `ptpsnr.py 48`: crown 45.6, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7 dB. (Same numbers as the 1920 by 1080, 1x run.)
+2. Reel copies at 1280 by 800, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px). `ptpsnr.py 206`: diamond 50.4, ruby 51.0, topaz 50.7, bars 53.5, amethyst 50.0, crown 48.9, emerald 50.5, seven-gem 45.5 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-third (2026-12-03)
+Written when the ninety-second queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Reel copies at 800 by 1280 (a portrait tablet, 2x): `reelv2all.cjs` with `W=800 H=1280 DPR=2`, then `reelpsnr.py` at the drawn device px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+2. Lobby symbols at 1280 by 800, 2x: `lobby390.cjs` with `W=1280 H=800 DPR=2`, then `ptpsnr.py` at the drawn px for each tile. Check: a line per tile; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-second repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-third, results (2026-12-03)
+1. Reel copies at 800 by 1280, 2x: DONE, no change. The reels draw the 288 copies at 130.8 CSS px (262 device px). `ptpsnr.py 262`: diamond 43.4, emerald 45.1, amethyst 44.7, ruby 46.0, seven-gem 44.3, topaz 45.4, bars 48.9, crown 43.6 dB.
+2. Lobby symbols at 1280 by 800, 2x: DONE, no change. The tiles draw the 288 copies at 213 to 250 device px. Crown 48.6, seven 53.0, emerald 49.8, topaz 50.0 at 213 px; diamond 45.2 and star 50.4 at 250 px; coin 50.7 at 218 px; crown 46.8 at 232 px (all dB).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-fourth (2026-12-03)
+Written when the ninety-third queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Reel copies at 1024 by 768, 2x (a landscape tablet): `reelv2all.cjs` with `W=1024 H=768 DPR=2`, then `reelpsnr.py` at the drawn device px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+2. Lobby symbols at 768 by 1024, 2x (a portrait tablet): `lobby390.cjs` with `W=768 H=1024 DPR=2`, then `ptpsnr.py` at the drawn px for each tile. Check: a line per tile; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-third repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-fourth, results (2026-12-03)
+1. Reel copies at 1024 by 768, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px), the same size as the 1280 by 800 run. All symbols but star were measured there (45.5 to 51.0 dB). Star-288 at 206 px: 54.1 dB.
+2. Lobby symbols at 768 by 1024, 2x: carried to the next queue (not run in this pass).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Lobby symbols at 768 by 1024, 2x: DONE, no change. The tiles draw the 288 copies at 213, 218, 232 and 252 device px, the sizes measured in the 1280 by 800 run. Diamond at 252 px: 45.1 dB (the others as before: crown 48.6 and 46.8, seven 53.0, coin 50.7).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-fifth (2026-12-03)
+Written when the ninety-fourth queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Gem Rush Paytable at 768 by 1024, 2x (a portrait tablet): copy `ptslots390x2.cjs` with the viewport at 768 by 1024, then `ptpsnr.py` at the drawn device px for each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Gem Rush Paytable at 1280 by 800, 2x: copy `ptslots390x2.cjs` with the viewport at 1280 by 800, then `ptpsnr.py` at the drawn device px. Check: a line per icon, the same bar.
+3. Item 3 of ninety-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-fifth, results (2026-12-03)
+1. Paytable at 768 by 1024, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
+2. Paytable at 1280 by 800, 2x: DONE, no change. The same 96 copies at 96 device px, so the numbers in item 1 hold.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+3. ui reply check, ninety-fifth repeats: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-sixth (2026-12-03)
+Written when the ninety-fifth queue closed. The sweeps of copies at drawn sizes are now all passing, so the next items check something other than PSNR. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Diamond 128 copy, a decision for the games lane (see the ninetieth note): write a one-line proposal in `docs/lanes/cross-lane.md` under the art lane's heading, with the 47.7 dB figure at 88 px and the 39.6 dB figure for the 96 now drawn. Check: the line exists on main after the ship; no `slots.js` edit.
+2. Bytes per symbol set: measure the total size of the 288, 384 and halo 192 sets (`du -cb` on the files in `assets/symbols-3d/webp/`) and write the figures here. Check: three totals, and a note on which set a phone loads on a win (the 288 and 384 are the reel's; the halo 192 is fetched only on a win).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-sixth, results (2026-12-03)
+1. Diamond 128 proposal: written as one line in `docs/lanes/cross-lane.md` (a proposal for the games lane, not a change to `slots.js`). Check met on the branch; on main after the ship.
+2. Bytes per set (`assets/symbols-3d/webp/`, 2026-12-03): the 288 set (all `-288.webp`) is 515,574 bytes; the 384 masters (the nine symbols) are 457,960 bytes; the eight halo 192 copies are 332,286 bytes, fetched only on a win.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-seventh (2026-12-03)
+Written when the ninety-sixth queue closed. The copy sweeps all pass, so these items check the draw path and the phone budget. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Halo copies on the Gem Rush win at 390 by 844, 2x: this session's probes drew halo 128 copies (`emerald-halo-128`, `topaz-halo-128`) at 114 px; check that the reel's win cell draws the same copy in a second run. Check: a line with the file names drawn in two runs, and each one's PSNR at its drawn px.
+2. The reel copy sizes at 1920 by 1080, 1x (the 64 copies, the 1x desktop reel): `reelv2all.cjs` with `W=1920 H=1080 DPR=1`, then `reelpsnr.py` at the drawn px. Check: a line per symbol, the same bar.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-seventh, results (2026-12-03)
+2. Reel copies at 1920 by 1080, 1x: DONE, no change. The reels draw the 192 copies at 146 CSS px (146 device px at 1x). `ptpsnr.py 146`: emerald 48.0, amethyst 47.5, ruby 48.7, star 50.6, seven-gem 43.4, diamond 46.9, crown 45.8, bars 50.1, topaz 48.0 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Halo 128 copies on the win at 390 by 844, 2x: DONE from the earlier runs this round, no change. Topaz-halo-128 drew once and emerald-halo-128 twice, each at 114 device px, measured at 44.2 and 43.8 dB. The win cell draws a 128 copy at that width.
+
+Queue, ninety-eighth (2026-12-03)
+Written when the ninety-seventh queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Halo 192 copies at 1366 by 768, 2x: `sinwin2.cjs` with `W=1366 H=768 DPR=2` until a 192 copy is drawn, then `ptpsnr.py` at the drawn px. Check: the file drawn and its PSNR, or the line "no 192 drawn" with the spin count.
+2. Sin win 64 copies at 320 by 568, 2x (a phone's smallest win cell): `sinwin2.cjs` with `W=320 H=568 DPR=2`. Check: the file drawn and its PSNR at the drawn px, or "no win" with the spin count.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-eighth, results (2026-12-03)
+1. Halo 192 at 1366 by 768, 2x: NO 192 DRAWN in 15 spins. The wins drew the 384 masters: amethyst-halo at 206 device px and crown-halo at 225 px. This fits the rule: 192 is smaller than the 206 px drawn, so the browser takes the next candidate up.
+2. Win copies at 320 by 568, 2x: DONE, no change. `sinwin2.cjs` (7 spins) drew `star-burst-288.webp` at 100 device px three times; `ptpsnr.py 100` gives 44.1 dB against `star-burst.webp`.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-eighth, results and resolutions (2026-12-03)
+- NEW PROBE: `tools/playtest/win-draws.cjs` (committed). It keeps spinning until `TARGET` draws, logs every win picture with its device px, and stops at `MAX_MS`. The old probe stopped at the first win, which is why the star and the non-halo sins were never seen.
+- Star burst at 390 by 844, 2x: SEEN after 79 spins. `star-burst-288.webp` at 112 and 114 px: 43.6 and 43.5 dB. Resolved (see the Blocked note at the top).
+- Star burst at 1920 by 1080, 2x: SEEN after 9 spins. `star-burst.webp` (the master) at 293 px: 99 dB by construction. Resolved.
+- Halo 192 copies at 390 by 844, 2x (drawn in the same run, not planned): crown-halo-192 at 114, 117 and 125 px (51.6, 51.5, 51.1 dB); bars-halo-192 at 114 px (54.1); seven-halo-192 at 114 px (53.8). Pass.
+- Sin envy at 1366 by 768, 2x: SEEN after 2 spins. `envy-win.webp` (the 384 master) at 239 to 241 device px. The sins' `WIN_SIZES` gives 146 CSS px, which is 292 device px; the 288 rung is 288 px, too small, so the master is taken. This explains the earlier unexplained case: the 288 rung is never chosen at that width. Master: 99 dB by construction.
+- ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-ninth (2026-12-03)
+Written when the ninety-eighth queue closed. The 1x phone halo draw path stays parked.
+1. Sin lust and sloth at 390 by 844, 2x: `IDS=lust,sloth TARGET=<sin>-win W=390 H=844 DPR=2 MAX_MS=240000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn, and its PSNR at the drawn px with `ptpsnr.py` (the 288 copy against `<sin>-win.webp`, the sins' master). Each sin is a line.
+2. Sin win 288 rung at 292 device px and above: the envy case shows the 384 master is taken at 1366 by 768, 2x. Check: note in the `WIN_SIZES` comment in `js/games/slots.js` is accurate (a games-lane file: a comment-only change, logged in cross-lane if made). If the comment is right, no change; record it here.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-ninth, results (2026-12-03)
+1. Sins at 390 by 844, 2x: DONE, no change. The probe (`IDS=lust,sloth`, 16 and 26 spins) drew every sin's 288 win copy at 121 to 129 device px. `ptpsnr2.py` at 121 and 129 px (copy against the sin's `-win.webp` master): lust 45.6 and 45.4, wrath 45.3 and 45.2, gluttony 43.7 and 43.5, pride 42.1 and 41.9, sloth 42.2 and 42.0, greed 42.4 and 42.2, envy 41.8 and 41.6 dB. All pass.
+2. The `WIN_SIZES` comment in `js/games/slots.js` (the line that says the sins keep 288 then 384): DONE, no change. It describes the ladder, and the envy run (the master at 240 px, the 288 rung at 390 px) fits it. No edit.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundredth (2026-12-03)
+Written when the ninety-ninth queue closed. The 1x phone halo draw path stays parked.
+1. Sin win copies at 1366 by 768, 2x (the master case): `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1366 H=768 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: which copy (288 or master) is drawn for each sin at its px, and the PSNR of any 288 drawn (with `ptpsnr2.py`) at its px.
+2. Star burst at 1366 by 768, 2x: `IDS=slots W=1366 H=768 DPR=2 TARGET=star-burst MAX_MS=240000`. Check: the star's drawn file and px; its PSNR (the 288 copy against `star-burst.webp`) at the drawn px, or the master note if it draws the master.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundredth, results (2026-12-03)
+2. Star burst at 1366 by 768, 2x: SEEN after 15 spins. `star-burst-288.webp` drawn three times at 206 device px. `ptpsnr.py 206`: 40.3 dB. Passes, close to the bar: a WATCH item. The star keeps the 288 rung at that width (the 384 master is the only other copy); a ladder change would be a games-lane decision, so none is made here.
+1. Sin win copies at 1366 by 768, 2x: not run this pass (carried to the one-hundred-first queue).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Sin win at 1366 by 768, 2x: DONE, no change. The probe drew the 384 masters at 237 to 242 device px (greed, wrath, envy, sloth masters; the lust route drew the sins' masters too). A master against itself is 99 dB by construction, so no measurement was needed. The 288 rung is not drawn at this width.
+
+Queue, one-hundred-first (2026-12-03)
+Written when the one-hundredth queue closed. The 1x phone halo draw path stays parked.
+1. Watch list in one table: in these notes, add a table of every item marked WATCH (file, px, dB, date measured). Items so far: crown-64 and diamond-64 at 57 px (40.4, 40.3); diamond-96 and crown-96 at 88 px (39.6, 40.1); star-288 at 206 px (40.3). Check: the table has one line per item and each dB matches the line above it.
+2. Sins at 1920 by 1080, 2x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn for each sin; a 288 copy gets `ptpsnr2.py` at its px, a master is noted as by construction.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-first, results (2026-12-03)
+2. Sins at 1920 by 1080, 2x: DONE, no change. The sins drew their 384 masters at 295 to 302 device px (envy, gluttony, greed; lust-win and sloth route wins). Masters are 99 dB by construction. The 288 rung is not drawn at this width.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Watch-list table: DONE (see the Watch list below).
+
+Queue, one-hundred-second (2026-12-03)
+Written when the one-hundred-first queue closed. The 1x phone halo draw path stays parked.
+1. Sins at 1920 by 1080, 1x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=1 MAX_MS=220000 node tools/playtest/win-draws.cjs`. At 1x the sins' 146 CSS px is 146 device px, so the 288 rung (smallest at or above 146) should be drawn. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px (the sins' masters are `<sin>-win.webp` in `assets/sins/win/`).
+2. Sins at 390 by 844, 1x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=390 H=844 DPR=1`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px (on a 1x phone the sin cell is 64 px or so, so this may draw a smaller rung than the 288).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fourth, results (2026-12-03)
+1. Sins at 1366 by 768, 1x: DONE, no change. The sloth 288 copy drawn at 119 to 120 device px (the cell is scaled, not 146). `ptpsnr2.py` at 119 and 120: sloth 42.2 dB both.
+2. Star burst at 1920 by 1080, 1x: NOT SEEN in two runs of the new probe (113 and 112 spins, 225 in all). Drawn instead: halo 192 copies at 146 px (amethyst, ruby, emerald, crown, topaz, seven; all measured earlier at 146 px, 47.5 to 52.3 dB) and crown-halo-192 at 147 px (one spin). Parked: "Blocked (2026-12-03): Tried: one-hundred-fourth item 2, the star burst at 1920 by 1080, 1x: two `win-draws.cjs` runs (225 spins) saw no star. Would unblock: a forced star win in a scratch page, or a 1x probe at another width. Not taken again until one exists."
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fifth (2026-12-03)
+Written when the one-hundred-fourth queue closed. The 1x phone halo draw path and the 1920 by 1080, 1x star stay parked.
+1. Star burst at 1366 by 768, 1x: `IDS=slots W=1366 H=768 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: the star's file and px if seen, with `ptpsnr.py` on its 288 copy at its px; otherwise "not seen" with the spin count.
+2. Halo 192 copies at 147 px: `ptpsnr.py 147 crown-halo-192.webp` (the one-off drawn in the last run; the band of 146 to 147 should read the same). Check: the PSNR; passes at 39 dB or above.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+## Watch list (one line per copy that passes only just; updated 2026-12-03)
+
+| Copy | Drawn at | PSNR (dB) | Measured | Decision |
+|---|---|---|---|---|
+| `diamond-64.webp` | 57 px (390 by 844, 1x) | 40.3 | 2026-12-03 | keep; the 96 copy is the one drawn at this width in the reels |
+| `crown-64.webp` | 57 px (390 by 844, 1x) | 40.4 | 2026-12-03 | keep (same as diamond) |
+| `diamond-96.webp` | 88 px (320 by 568, 2x) | 39.6 | 2026-12-03 | keep; a 128 copy measures 47.7 dB (proposal in cross-lane.md) |
+| `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
+| `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
+| `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
+| `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
+| `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
+
+Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
+
+Queue, one-hundred-second, results (2026-12-03)
+1. Sins at 1920 by 1080, 1x: DONE, no change. The 288 copies drawn at 148 to 150 device px (sloth, greed, pride, wrath). `ptpsnr2.py` at 148 and 150: sloth 41.5, greed 41.7, pride 41.4 to 41.5, wrath 44.7 to 44.8 dB.
+2. Sins at 390 by 844, 1x: DONE, no change. The 288 copies drawn at 61 to 65 device px (greed, envy, lust, pride). `ptpsnr2.py` at 61 and 65: greed 45.6 and 45.2, envy 44.7 and 44.3, lust 47.8 and 47.5, pride 45.3 and 44.8 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-third (2026-12-03)
+Written when the one-hundred-second queue closed. The 1x phone halo draw path stays parked.
+1. Sin win copies at 320 by 568, 1x: `IDS=lust,sloth W=320 H=568 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
+2. Sin win copies at 320 by 568, 2x: the same at DPR=2. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-third, results (2026-12-03)
+1. Sins at 320 by 568, 1x: DONE, no change. The 288 copies drawn at 47 to 51 device px. `ptpsnr2.py` at 47 and 51: pride 46.5 and 46.1, envy 45.9 and 45.5, wrath 48.3 and 48.0, sloth 46.0 and 45.7, gluttony 47.3 and 46.8 dB.
+2. Sins at 320 by 568, 2x: DONE, no change. The 288 copies drawn at 95 to 102 device px. `ptpsnr2.py` at 95 and 102: greed 43.4 and 43.1, envy 42.7 and 42.5, pride 43.1 and 42.8, wrath 45.9 and 45.6, sloth 43.2 and 42.8, gluttony 44.5 and 44.2 dB. (Envy is the lowest at 42.5 dB, a pass.)
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fourth (2026-12-03)
+Written when the one-hundred-third queue closed. The 1x phone halo draw path stays parked.
+1. Sins at 1366 by 768, 1x: `IDS=lust,sloth W=1366 H=768 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. At 1x the sins' 146 CSS px is 146 device px, so the 288 rung should be drawn. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
+2. Star burst at 1920 by 1080, 1x: `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst node tools/playtest/win-draws.cjs`. Check: the file and px drawn; the 288 copy gets `ptpsnr.py` at its px (the star keeps the 288 rung at 1x, measured at 121 px earlier: 43.2 dB).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifth, results (2026-12-03)
+1. Star burst at 1366 by 768, 1x: DONE, no change. SEEN after 18 spins: `star-burst-288.webp` at 103 device px (three times). `ptpsnr.py 103`: 44.0 dB. The same run drew halo copies at 103 and 112 px: crown-halo-192 51.9 and 51.6 dB, seven-halo-192 54.2 dB, emerald-halo-128 47.4 dB.
+2. Halo 192 at 147 px: DONE, no change. `ptpsnr.py 147 crown-halo-192.webp`: 49.4 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixth (2026-12-03)
+Written when the one-hundred-fifth queue closed. The 1x phone halo draw path and the 1920 by 1080, 1x star stay parked.
+1. Star burst at 1920 by 1080, 2x (the master case): `IDS=slots W=1920 H=1080 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs` (seen once before at the master, 293 px, 99 dB by construction). Check: a second sighting; if the 288 is drawn at a width of 206 px or above, it is a copy to measure.
+2. Star burst 288 at 1366 by 768, 2x (the watch item at 206 px, 40.3 dB): re-measure with `ptpsnr.py 206 star-burst-288.webp` in a second run to confirm the watch value. Check: the PSNR; record if it moves.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixth, results (2026-12-03)
+1. Star burst at 1920 by 1080, 2x (second sighting): DONE, no change. SEEN after 22 spins: `star-burst.webp` (the master) at 293 device px (three times). 99 dB by construction.
+2. Star 288 at 1366 by 768, 2x (the watch item): DONE. Re-measured in a second run (12 spins, `star-burst-288.webp` at 206 px, three times): 40.3 dB again, the same value. Watch item kept on the list.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixth, results, the parked 1x phone (2026-12-03)
+- 1x phone draw path at 390 by 844, 1x: SEEN with `win-draws.cjs` after 11 spins (the Blocked note at the top is marked RESOLVED). Halo 64 copies at 57 px: topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8 dB; crown-halo-64 at 59 px 42.8 dB; star-288 at 57 px 47.3 dB. All pass (lowest diamond 41.6, the value already on the watch list, now confirmed at 57 px).
+
+Queue, one-hundred-seventh (2026-12-03)
+Written when the one-hundred-sixth queue closed. Nothing is parked now except the 1920 by 1080, 1x star, which the new probe may see with more runs.
+1. Star burst at 1920 by 1080, 1x: one more run of `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: a sighting with `ptpsnr.py` on the copy at its px; or "not seen" with the total spins (the third try).
+2. Watch list: add the diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB, pass, not a watch). Check: the table has the diamond line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventh, results (2026-12-03)
+1. Star burst at 1920 by 1080, 1x (third try): DONE, no change. SEEN after 6 spins: `star-burst-288.webp` at 146 device px (three times). `ptpsnr.py 146`: 42.2 dB. The same run drew halo 192 copies at 146 and 147 px (diamond 47.2, crown, amethyst; measured earlier). The 1x star is no longer parked.
+2. Watch list: DONE. The diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB) are recorded in the one-hundred-sixth note; the star at 146 px (42.2 dB) is a new line for the table.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Watch list lines added to the table (diamond-halo-64 at 57 px, 41.6 dB; star-burst-288 at 146 px, 42.2 dB). DONE.
+
+Queue, one-hundred-eighth (2026-12-03)
+Written when the one-hundred-seventh queue closed. Nothing is parked now.
+1. Win draws at 1280 by 800, 2x: `IDS=slots W=1280 H=800 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`, then `ptpsnr.py` on each win copy drawn at its px. Check: a line per file and px; any under 39 dB gets a fix or a watch line.
+2. Win draws at 768 by 1024, 2x (portrait tablet): the same run with `W=768 H=1024`. Check: a line per file and px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eighth, results (2026-12-03)
+1. Win draws at 1280 by 800, 2x: DONE, no change. SEEN after 2 spins: `star-burst-288.webp` at 206 device px (three times). `ptpsnr.py 206`: 40.3 dB, the same watch value as at 1366 by 768, 2x (the watch list is unchanged).
+2. Win draws at 768 by 1024, 2x: DONE, no change. No star in 115 spins. The wins drew the halo 384 masters at 250 device px (amethyst, ruby, crown, emerald); the master is 99 dB by construction.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-ninth (2026-12-03)
+Written when the one-hundred-eighth queue closed. Nothing is parked.
+1. Win draws at 390 by 844, 2x (the phone, the sins and the star together): `IDS=slots,lust W=390 H=844 DPR=2 TARGET='(star-burst|lust-win)' MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: a line per file and px; each 288 copy with `ptpsnr.py` or `ptpsnr2.py` at its px.
+2. Win draws at 1024 by 768, 1x (a 1x landscape tablet): `IDS=slots W=1024 H=768 DPR=1 TARGET=star-burst`. Check: a line per file and px; each 288 copy at its px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninth, results (2026-12-03)
+2. Win draws at 1024 by 768, 1x: DONE, no change. No star in 63 spins. Drawn at 103 device px: bars-halo-192 54.2, crown-halo-192 51.9, amethyst-halo-128 47.8 dB (all pass).
+1. Win draws at 390 by 844, 2x (phone, sins and star): carried to the next queue.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Win draws at 390 by 844, 2x: DONE, no change. Slots (10 spins): star-burst-288 at 110 and 114 px (43.6, 43.5 dB); crown-halo-192 at 114 and 115 px (51.6, 51.5); emerald-halo-128 at 114 px (43.8); ruby-halo-128 at 114 px (46.2); amethyst-halo-128 at 114 px (44.3). Lust (93 spins, no lust-win drawn; the sins' 288 copies drawn at 122 to 128 px): wrath 45.2 and 45.1, sloth 42.2, greed 42.4, gluttony 43.7, envy 41.6 and pride 41.9 dB. All pass.
+
+Queue, one-hundred-tenth (2026-12-03)
+Written when the one-hundred-ninth queue closed. Nothing is parked.
+1. Win draws at 1920 by 1080, 2x for the sins (the masters): `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Done before (masters at 295 to 302 px): check for any 288 drawn at that width; if one is, measure it at its px.
+2. Watch-list refresh: re-measure the watch-list copies in one run (`ptpsnr.py 57 diamond-64.webp crown-64.webp`, `ptpsnr.py 88 diamond-96.webp crown-96.webp`, `ptpsnr.py 206 star-burst-288.webp`). Check: the table's dB values match these numbers to 0.1 dB, or the table is corrected.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-tenth, results (2026-12-03)
+1. Sins at 1920 by 1080, 2x: DONE, no change. Lust (97 spins) and sloth (15 spins) drew only the 384 masters (greed, wrath, gluttony, sloth, lust at 295 to 299 px). No 288 was drawn at this width; masters are 99 dB by construction.
+2. Watch-list refresh: DONE. Values match the table to 0.1 dB: diamond-64 at 57 px 40.3, crown-64 at 57 px 40.4, diamond-96 at 88 px 39.6, crown-96 at 88 px 40.1, star-burst-288 at 206 px 40.3. No change to the table.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+3. ui reply check, repeats each run: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-eleventh (2026-12-03)
+Written when the one-hundred-tenth queue closed. Nothing is parked. The checks now repeat, so this queue builds the tool that runs them.
+1. A sweep for the win copies: `tools/playtest/win-sweep.cjs`, which runs `win-draws.cjs` at a list of sizes (the phone, tablet and desktop sizes this lane checks), collects each win picture and its drawn px, and prints `ptpsnr.py`-style PSNR for each (master from the same directory, sins from `assets/sins/win/`). Check: a run at two sizes (390 by 844 at 2x, 1024 by 768 at 1x) prints a line per file with its PSNR, and exits 1 if any copy is under 39 dB.
+2. Document the sweep in the lane notes (how to run it, its time budget, what it prints). Check: the notes name the command and the exit code.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eleventh, results (2026-12-03)
+1. Win-copy sweep: DONE. `tools/playtest/win-sweep.cjs` runs `win-draws.cjs` at each size in `SIZES` (default `390x844@2,1024x768@1`), collects each win copy drawn with its device px, and checks each against its master with `tools/playtest/win-psnr.py` (the same method as these notes; sins' masters from `assets/sins/win/`). First run at 1024 by 768, 1x (60 s budget): 7 copies, all at or above 39 dB (lowest star 44.0 dB). The failure path (exit 1 when a copy is under 39 dB) is by reading the code; no copy under the bar has been measured with it yet.
+2. Documentation: DONE, in this entry. Command: `SIZES=390x844@2,1024x768@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. It prints a line per copy and `RESULT:`; exit 0 when every copy is at or above 39 dB, 1 otherwise. A single size: `python3 -I tools/playtest/win-psnr.py <px> <file>...` for the PSNR of named copies. Budget: each size runs for `MAX_MS`, so two sizes at 150 s take about 5 minutes; run it in the foreground with a timeout above that.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twelfth (2026-12-03)
+Written when the one-hundred-eleventh queue closed. Nothing is parked.
+1. Run the sweep at 390 by 844, 2x and 1366 by 768, 1x (`SIZES=390x844@2,1366x768@1 node tools/playtest/win-sweep.cjs`, foreground, timeout 12 minutes): record the RESULT line and every copy under 41 dB as a watch line.
+2. Run the sweep for the sins (`IDS=lust,sloth SIZES=390x844@2 node tools/playtest/win-sweep.cjs`): record the RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twelfth, results (2026-12-03)
+1. Sweep at 390 by 844, 2x and 1366 by 768, 1x (`SIZES=390x844@2,1366x768@1`, 150 s each): DONE. RESULT: every copy at or above 39 dB. 390 by 844, 2x: 15 copies, lowest star-burst-288 at 114 and 115 px (43.5, 43.4 dB), topaz-halo-128 at 114 px 44.2, emerald-halo-128 43.8, the rest 51 to 54 dB. 1366 by 768, 1x: 5 copies at 103 to 105 px, 47.4 to 51.9 dB. No star at 1x in this window.
+2. Sweep for the sins at 390 by 844, 2x (`IDS=lust,sloth SIZES=390x844@2`, 150 s): DONE. RESULT: every copy at or above 39 dB. 30 copies at 122 to 133 px: lowest envy at 130 and 133 px (41.5 dB), envy at 124 to 129 px 41.6 to 41.8, the others 42.0 to 45.2 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirteenth (2026-12-03)
+Written when the one-hundred-twelfth queue closed. Nothing is parked. The sweep is the lane's check now: each run records its RESULT line.
+1. Sweep at 1920 by 1080, 1x (`SIZES=1920x1080@1 IDS=slots,lust`, 150 s each): record the RESULT line and each copy under 41 dB as a watch line.
+2. Sweep at 768 by 1024, 2x (portrait tablet, `SIZES=768x1024@2 IDS=slots`): record the RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

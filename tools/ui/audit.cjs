@@ -10,7 +10,8 @@
 //   node tools/ui/audit.cjs check --control --ids penalty   a red child placed 7px past the gutter must be flagged on each screen (exit 0 only if it is)
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
 //   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min); --widths 320 checks other widths (viewport 844 px tall under 700 px wide)
-//   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min)
+//   AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 320   the same check with WebGL off (the flat hero of a 3D hero)
+//   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min); --widths 390 checks other widths (default 1280)
 //   node tools/ui/audit.cjs all --report FILE       check, contrast and keyboard in turn (about eight minutes; run it in the background)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
 //   node tools/ui/audit.cjs source --report FILE  money wording in the strings of js/ ("dollar" anywhere; "play money" only in the disclosure); no browser
@@ -331,7 +332,9 @@ async function check(browser, base) {
   await probe.close();
   if (opt.ids) ids = list(opt.ids);
 
-  const sizes = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
+  const sizes0 = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
+  // --height H sets the game screens' height for every width (X1: a phone held sideways is 375 to 390 px high); the default is unchanged
+  const sizes = opt.height ? sizes0.map(([w]) => [w, Number(opt.height)]) : sizes0;
   // two widths at a time: four at once (32 pages) overloaded the machine and timed out the page loads
   for (let i = 0; i < sizes.length; i += 2) await Promise.all(sizes.slice(i, i + 2).map(async ([w, h]) => {
     await workers(ids, WORKERS, async () => {
@@ -441,6 +444,16 @@ const readTextLines = () => {
   const bar = document.querySelector('.topbar');
   const top = bar ? bar.getBoundingClientRect().bottom : 0;
   const covers = [...document.querySelectorAll('.mg-overlay:not([hidden]), .modal-backdrop, .bw')];
+  // an opaque sticky bar (a flat background at 0.9 alpha or more: the Roulette bet panel at phone widths, UI-W196-1) covers the text
+  // beneath it as an overlay does; a gradient background does not count, so the topbar and the modal's action row are unchanged
+  const bars = [...document.querySelectorAll('*')].filter((b) => {
+    const cs = getComputedStyle(b);
+    if (cs.position !== 'sticky') return false;
+    const m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
+    if (!m) return false;
+    const parts = m[1].split(',');
+    return parts.length < 4 || parseFloat(parts[3]) >= 0.9;
+  }).map((b) => ({ el: b, box: b.getBoundingClientRect() }));
   const out = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -466,6 +479,10 @@ const readTextLines = () => {
     range.selectNodeContents(n);
     const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2);
     if (!rects.length || rects.some((r) => r.top < top || r.bottom > innerHeight)) continue;
+    // text fully inside an opaque sticky bar is covered: the bar's own chips and Spin are sampled instead of the text, and the text
+    // cannot be seen (laps 953: board numbers 22 to 26 and 32 at 390 px sat under the Roulette bet panel). Text that shows past the
+    // bar's edge is still judged.
+    if (bars.some((b) => !b.el.contains(el) && rects.every((r) => r.left >= b.box.left - 0.5 && r.right <= b.box.right + 0.5 && r.top >= b.box.top - 0.5 && r.bottom <= b.box.bottom + 0.5))) continue;
     out.push({
       text: text.slice(0, 48), cls: String(el.getAttribute('class') || el.tagName).split(' ')[0], fg: cs.color,
       size: parseFloat(cs.fontSize), weight: parseInt(cs.fontWeight, 10) || 400, abs: Math.round(rects[0].top + scrollY),
@@ -643,7 +660,7 @@ const markControls = () => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
     const n = found.length;
     el.setAttribute('data-kbd', String(n));
-    found.push({ n, tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || el.id || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
+    found.push({ n, tab: el.getAttribute('role') === 'tab' && !!el.closest('[role="tablist"]'), tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || el.id || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
   }
   return found;
 };
@@ -666,6 +683,33 @@ async function keyboardOf(page, where) {
     if (!reached.has(k)) reached.set(k, f.ring);
     else if (f.ring) reached.set(k, true);
     if (reached.size === controls.length && i > controls.length) break;
+  }
+  // A roving tablist is one Tab stop (the tabs pattern: the selected tab has tabindex 0 and the others are reached with the
+  // arrow keys), so a Tab pass cannot reach its other tabs. From the stop, ArrowRight is pressed once per tab, which visits
+  // every tab of that tablist in turn; a tab reached that way counts as reached, with its own focus style check. A control no
+  // key reaches is still reported.
+  const tabs = controls.filter((c) => c.tab);
+  const order = tabs.some((c) => !reached.has(c.n)) ? await page.evaluate(() => {
+    const stop = document.querySelector('[role="tablist"] [role="tab"][tabindex="0"]');
+    if (!stop) return null;
+    stop.focus();
+    return [...stop.closest('[role="tablist"]').querySelectorAll('[role="tab"]')].map((x) => x.getAttribute('data-kbd'));
+  }) : null;
+  if (order) {
+    for (let i = 0; i < order.length; i++) {
+      await page.keyboard.press('ArrowRight');
+      const look = await page.evaluate(() => {
+        const a = document.activeElement;
+        const list = a.closest('[role="tablist"]');
+        const cs = getComputedStyle(a);
+        return { idx: list ? [...list.querySelectorAll('[role="tab"]')].indexOf(a) : -1, ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
+      });
+      const raw = look.idx >= 0 ? order[look.idx] : null; // the tab's control number, as marked before the arrow keys re-rendered it
+      if (raw === null || raw === undefined) continue;
+      const k = Number(raw);
+      if (!reached.has(k)) reached.set(k, look.ring);
+      else if (look.ring) reached.set(k, true);
+    }
   }
   const tag = (c) => `${c.tag} "${c.text}"`;
   const unreached = controls.filter((c) => !reached.has(c.n));
@@ -867,7 +911,8 @@ server.listen(0, '127.0.0.1', async () => {
   let code = 0;
   let browser;
   try {
-    browser = await chromium.launch({ args: ['--no-sandbox'] });
+    // AUDIT_NO_WEBGL=1 turns WebGL off, so the flat fallback of a 3D hero is what gets measured (art lane, round 250, LY3)
+    browser = await chromium.launch({ args: ['--no-sandbox', ...(process.env.AUDIT_NO_WEBGL ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
     if (mode === 'list') {
       const page = await browser.newPage();
       console.log((await gameIds(page, base)).join('\n'));

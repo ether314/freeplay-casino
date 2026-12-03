@@ -39,11 +39,11 @@ export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [
-    `Three crowns · ${pays.crown}:1`,
-    `Three sevens · ${pays.seven}:1`,
-    `Three bars · ${pays.bar}:1`,
-    `Three bells · ${pays.bell}:1`,
-    `Three cherries · ${pays.cherry}:1`,
+    `Three crowns\u00a0· ${pays.crown}:1`,
+    `Three sevens\u00a0· ${pays.seven}:1`,
+    `Three bars\u00a0· ${pays.bar}:1`,
+    `Three bells\u00a0· ${pays.bell}:1`,
+    `Three cherries\u00a0· ${pays.cherry}:1`,
     'Crowns stand in for any symbol',
   ].map((text) => h('span', { class: 'ck-pay', text }));
 

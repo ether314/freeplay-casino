@@ -13,5 +13,5 @@
 @media (max-width: 760px) {
   .felt.is3d { aspect-ratio: 4 / 3; }
   .felt.is3d .bj-message { font-size: 19px; }
-  .felt.is3d .hand-label { font-size: 12px; padding: 3px 9px; }
+  .felt.is3d .hand-label { font-size: 13px; padding: 3px 9px; }
 }

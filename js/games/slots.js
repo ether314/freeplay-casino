@@ -17,13 +17,18 @@ const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 // Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
 const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' };
 // the sprites that are under the 39 dB bar at 144 px on a 1x desktop (art lane, round 191, item EL); see spriteImg
-const SHARP_AT_1X = new Set(['ruby', 'topaz', 'amethyst', 'emerald', 'crown']);
+const SHARP_AT_1X = new Set(['ruby', 'topaz', 'amethyst', 'emerald', 'crown', 'bars']);
 // The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
 const GEM_WIN_PICTURES = Object.fromEntries(
   Object.entries({ crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' }).map(
     ([sym, name]) => [sym, `assets/symbols-3d/webp/${name}-288.webp`],
   ),
 );
+
+// the halos that also have a 128 px copy (`<name>-128.webp`), for the 114 device px cell of a 2x phone (sixty-third queue, item 1)
+const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo']);
+// the `sizes` a win picture takes when its cell has none (the sins' SVG cells): a 57 px phone reel and the 146 px desktop reel
+const WIN_SIZES = '(max-width: 600px) 57px, 146px';
 
 // the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
 export const WIN_WASH = { crown: '200, 150, 255', star: '120, 240, 255', /* a star win is teal, as its tag and its stars are (round-forty-four OD, OH) */ seven: '190, 40, 80', cherry: '255, 80, 110', lemon: '255, 150, 60', grape: '160, 100, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
@@ -81,8 +86,15 @@ function flyCoins(rl, wins, target) {
 }
 
 // data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
-const spriteImg = (file, alt, sym) => {
+const spriteImg = (file, alt, sym, forPaytable = false) => {
   const base = `assets/symbols-3d/webp/${file}`;
+  // fifty-sixth queue, item 1 (art lane, 2026-12-03): the Paytable's icons are 48 CSS px, but the reel bands above sent them to the 384 master at
+  // 1920 by 1080, 2x (4 times). They take their own `sizes` and their own URLs (`?pt`), so the browser's copy of a file is not shared with a reel
+  // (the two rejected `sizes` changes leaked into the reels through one shared URL). The static server ignores the query.
+  if (forPaytable) {
+    const c = (s, w) => `${base}${s}.webp?pt ${w}w`;
+    return h('img', { src: `${base}-96.webp?pt`, srcset: [c('-64', 64), c('-96', 96), c('-144', 144), c('-192', 192), c('-288', 288), c('', 384)].join(', '), sizes: '(max-width: 600px) 36px, 48px', alt, draggable: 'false', 'data-sym': sym });
+  }
   // the reel cell's drawn width, by band, so the browser picks the smallest copy that is not upscaled at 2x (art lane, round one hundred and
   // forty-seven SI). The zoom bands of Gem Rush (css/scene.css, 0.65 to 0.8 at 901 px and wider) shrink the cell, which the browser cannot see:
   // at 1280 by 800 the cell is 103 CSS px, and the old 160 px sizes picked the 384 px file (1.9 times). Measured: 57 px on a phone,
@@ -96,18 +108,26 @@ const spriteImg = (file, alt, sym) => {
   // desktops and the 1x tablet (the 117 and 125 px bands, 1.02 to 1.42 times). The phone bands keep the 144 px copy: a 1x phone is 130 px so
   // the 128 px copy is not picked, and a 2x phone is 72 px, which is 144 device px.
   const SHORT = '(min-width: 500px) and (max-width: 600px) and (max-height: 500px) 90px';
-  const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 130px';
+  // ninety-second queue, item 2 (art lane, 2026-12-03): the 1x phones draw the reel at 44 (320 wide), 51 (360) and 57 (390) device px, not 130,
+  // so the 130 px band sent them to the 144 px copy (2.5 to 3.3 times). 57 px sends them to the 64 px copy (1.1 to 1.45 times).
+  const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 57px';
   const PHONE_2X = '(max-resolution: 2.49dppx) and (max-width: 600px) 72px';
+  // twenty-fifth queue, item 2 (art lane, 2026-12-03): a 2x phone from 361 to 430 wide draws the reel at about 57 to 63 CSS px (56.9 at 390). The
+  // 72 px band above sent it to the 144 copies, and at 114 device px the sharp symbols' 144 copies measure 34.3 dB (ruby) and 35.4 dB (amethyst).
+  // Their 128 copies measure 42.8 to 44.3 dB at 114 px (ruby 44.3, amethyst 42.9, topaz 43.3, emerald 42.8), so this band sends them to 128.
+  // The other symbols have no 128 copy and keep the 144 (diamond 43.3, bars 39.1, seven-gem 42.0, star 41.5 at 114 px).
+  const MID_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 361px) and (max-width: 430px) 57px';
   // round 241, item XG (art lane): a 320 CSS px phone at 2x draws the symbols at 43.75 px (87.5 device px), so the 144 px copy was 1.65 times
   // that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
   // 2x phone band, so the narrow 2x phones take the 96 px copy and wider 2x phones keep the 144 px copy.
   const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 44px';
   const sizes = SHARP_AT_1X.has(file)
-    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
-    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, ${bands}`;
+    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
+    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
+  // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   const srcset = SHARP_AT_1X.has(file)
-    ? `${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
-    : `${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
+    ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
+    : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
@@ -260,6 +280,28 @@ export function mount(root, ctx) {
             if (picture) {
               cell.removeAttribute('srcset');
               cell.src = picture;
+              // sixty-third queue, item 1 (art lane): a win picture takes a srcset of its own. The 128 copy only for the four halos that have one
+              // (WIN_128: at 390 by 844, 2x the halo draws 114 device px, where their 288 reads 38.8 to 39.7 dB; the 128 copy reads 43.8 to 46.2).
+              // Every picture ends in its 384 master: at 1920 by 1080, 2x the 288 draws 293 to 322 px and reads 33.6 to 38.1 dB, while the master
+              // is in band there (1.19 to 1.31 times). The master is `<name>.webp` or the sin's `<name>-win.webp`, the 288 name with its size dropped.
+              const name = picture.split('/').pop().replace('-288.webp', '');
+              const master = picture.replace('-288.webp', '.webp');
+              // sixty-sixth queue, item 1 (art lane): at 1366 by 768, 2x a halo draws 206 device px, where its 288 reads 35.6 to 40.2 dB (diamond 38.0).
+              // The Gem Rush halos (`-halo`) therefore skip the 288: their 192 copy (51 to 54 dB at 103 and 114 px) covers the sizes below 192,
+              // and anything 206 px or above takes the 384 master, which is the reference. The star burst and the sins keep the 288 rung.
+              const isHalo = name.endsWith('-halo');
+              // seventy-first queue, item 1 (art lane): the halos' 64 copy serves the 320 and 390 1x cells (44 and 57 device px, 41.6 to 52.1 dB),
+              // where the 128 and 192 copies were 2.2 to 4.4 times; each 64 copy is 5.7 to 7.2 KB against 20 to 40 KB for those.
+              const ladder = [
+                isHalo ? `${picture.replace('-288.webp', '-64.webp')} 64w` : null,
+                WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null,
+                isHalo ? `${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
+                `${master} 384w`,
+              ];
+              cell.srcset = ladder.filter(Boolean).join(', ');
+              // seventy-fourth queue, item 1 (art lane): the sins' cells are SVG symbols with no `sizes`, so the browser took the glow as 100 vw
+              // wide and drew the 384 master on a 320 px phone (a 7 times ratio). A cell without `sizes` takes the reel's band here.
+              if (!cell.hasAttribute('sizes')) cell.setAttribute('sizes', WIN_SIZES);
             }
           }
         }
@@ -316,9 +358,16 @@ export function mount(root, ctx) {
     return { spun: true, bet, total: result.total, feature: false };
   }
 
+  // twenty-third queue, item 1 (art lane, 2026-12-03): the Paytable's crown is drawn at 72 device px on a 390 by 844, 2x phone, and its 144 copy
+  // measures 38.8 dB there (the bar is 39); the 96 copy measures 46.0 dB. A plain src, with no srcset, keeps the 96 file for this one icon, so
+  // the reels' srcset (and its shared copies) is unchanged. Two `sizes` changes to the whole Paytable row leaked into the reels (art lane, Blocked).
+  // fifty-sixth queue, item 3 (art lane): the crown takes the Paytable path like the other gem icons (its own `?pt` URLs and sizes). The plain
+  // crown-96 src it had drew 2.67 times at a 1x phone's 36 px (crown-96 50.6 dB there); the 64 copy reads 48.9 dB at 36 px (1.78 times).
+  const payCrown = () => spriteImg('crown', labels.crown || 'Crown', 'crown', true);
+
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
+      h('tr', {}, h('td', {}, gemRush && n === 'crown' ? payCrown() : gemRush ? spriteImg(GEM_SPRITES[n] ?? n, labels[n] || n, n, true) : img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
       title: `${heading} paytable`,

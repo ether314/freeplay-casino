@@ -12,8 +12,8 @@ const variety = (st) => Object.values(st.games || {}).filter((g) => g.rounds > 0
 export const ACHIEVEMENTS = [
   { id: 'first-round', name: 'First round', text: 'Play your first round.', xp: 10, test: (st) => st.stats.rounds >= 1 },
   { id: 'first-win', name: 'Winner', text: 'Win a round for the first time.', xp: 10, test: (st) => st.stats.won > 0 },
-  { id: 'big-hit', name: 'Big hit', text: 'Win $50.00 or more in one round.', xp: 30, test: (st) => st.stats.biggestWin >= 5000 },
-  { id: 'high-roller', name: 'High roller', text: 'Wager $1,000.00 in total.', xp: 50, test: (st) => st.stats.wagered >= 100000 },
+  { id: 'big-hit', name: 'Big hit', text: 'Win ₿50.00 or more in one round.', xp: 30, test: (st) => st.stats.biggestWin >= 5000 },
+  { id: 'high-roller', name: 'High roller', text: 'Wager ₿1,000.00 in total.', xp: 50, test: (st) => st.stats.wagered >= 100000 },
   { id: 'rounds-100', name: 'Regular', text: 'Play 100 rounds.', xp: 25, test: (st) => st.stats.rounds >= 100 },
   { id: 'rounds-1000', name: 'Old hand', text: 'Play 1,000 rounds.', xp: 100, test: (st) => st.stats.rounds >= 1000 },
   { id: 'time-1h', name: 'An hour on the floor', text: 'Play for one hour in total.', xp: 25, test: (st) => st.stats.seconds >= 3600 },

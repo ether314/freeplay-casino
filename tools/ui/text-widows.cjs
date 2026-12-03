@@ -19,16 +19,23 @@ const srv = http.createServer((q, r) => {
     r.end(d);
   });
 });
-const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
-const JOBS = [{ w: 390, routes: true }, { w: 1280, routes: true }, { w: 320, routes: true, titles: true }];
+// --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
+const idsFilter = process.argv.includes('--ids') ? new Set(process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim())) : null;
+if (idsFilter) ids = [...idsFilter].map((x) => (x === 'lobby' ? '' : x)); // the named routes, page routes included
+// --widths 1024 (a comma list) replaces the default set with routes at those widths, for the tablet band (UI lane, U2).
+const widthArg = process.argv.indexOf('--widths');
+const JOBS = widthArg > -1
+  ? process.argv[widthArg + 1].split(',').map((w) => ({ w: Number(w), routes: true }))
+  : [{ w: 390, routes: true }, { w: 1280, routes: true }, { w: 320, routes: true, titles: true }];
 
 // Page code: the widows in the screen's own text (not a dialog).
 const WIDOWS = `(() => {
   const root = document.querySelector('main') || document.body;
   const out = [];
   let paragraphs = 0;
-  for (const p of root.querySelectorAll('p, .hint, .honest, .muted, .tile-blurb, .tile-title, .game-head h1, .mg-head h2, .mg-rules')) {
+  for (const p of root.querySelectorAll('p, .hint, .honest, .muted, .tile-blurb, .tile-title, .game-head h1, .mg-head h2, .mg-rules, .rl-msg, .pm-status, .pm-note, .lp-status, .hs-status, .ge-status, .gd-status')) {
     if (p.closest('[role="dialog"]')) continue;
     const tops = [];
     const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);

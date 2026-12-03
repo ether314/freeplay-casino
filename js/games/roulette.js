@@ -29,7 +29,7 @@ function buildWheel() {
     const [ix0, iy0] = polar(62, a0);
     const fill = n === 0 ? '#0e8a4a' : REDS.has(n) ? '#c1202f' : '#14121c';
     svg.append(s('path', { d: `M${ox0} ${oy0} A93 93 0 0 1 ${ox1} ${oy1} L${ix1} ${iy1} A62 62 0 0 0 ${ix0} ${iy0} Z`, fill, stroke: '#d9b25a', 'stroke-width': 0.6 }));
-    const t = s('text', { x: 100, y: 100 - 80, 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, fill: '#fff', transform: `rotate(${i * STEP} 100 100)`, 'font-family': 'system-ui, sans-serif' });
+    const t = s('text', { x: 100, y: 100 - 80, 'text-anchor': 'middle', 'font-size': 9.2, 'font-weight': 700, fill: '#fff', transform: `rotate(${i * STEP} 100 100)`, 'font-family': 'system-ui, sans-serif' });
     t.textContent = String(n);
     svg.append(t);
   });

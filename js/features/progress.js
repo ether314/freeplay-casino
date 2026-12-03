@@ -135,7 +135,7 @@ function weeklySection() {
       },
     });
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
-      h('strong', { text: c.text }),
+      h('strong', { text: c.text.replace(/ (\S+)$/, '\u00a0$1') }),
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
@@ -265,7 +265,7 @@ export function progressCard() {
     latestLine.textContent = newestDef ? `Latest: ${newestDef.name}.` : '';
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     const nextFraction = next ? achievementProgress(next.id, st) : null;
-    nextLine.textContent = next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.';
+    nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
     const pickId = dailyPickId(store.today());
     pickLink.href = '#/' + pickId;
     pickLink.textContent = `Today's pick: ${GAME_NAMES[pickId]}, ${st.pickDay === store.today() ? 'bonus claimed' : `+${PICK_XP} XP once`}`;
@@ -340,7 +340,7 @@ export function mount(root, ctx) {
         'li',
         { class: 'pg-ach' + (when ? ' on' : '') },
         h('strong', { text: a.name }),
-        h('span', { class: 'muted small', text: a.text }),
+        h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
         h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
       );
     });
@@ -479,7 +479,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
-      dayTable(days),
+      dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
@@ -500,7 +500,7 @@ export function mount(root, ctx) {
     return h(
       'p',
       { class: 'pg-next muted small' },
-      a ? `Next: ${a.name}. ${a.text} +${a.xp} XP.` : 'Every achievement is unlocked.',
+      (a ? `Next: ${a.name}. ${a.text} +${a.xp} XP.` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1'),
     );
   }
 

@@ -14,16 +14,33 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 // On a 1x screen these four draw at 107 to 129 device px, and their 144 px copies measure 33 to 37 dB against the source (the bar is 39 dB).
 // Their 192 px copies measure 48 to 52 dB, so at 1x they take the 192 px copy (art lane, round 189, item KO; tools/assets/sym-1x-psnr.py).
 // Their 1x candidate is a 128 px copy (round 201, item HV: 1.10 to 1.35 times on every 1x lobby screen, 95 to 116 device px); their 2x and 3x candidates are the copies they had before. Diamond and seven measure 40 dB or more at 144 px, so they keep the srcset.
-const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald']);
-const sym3 = (n, cls = '', sizes = 'min(30vw, 107px)') => SHARP_AT_1X.has(n)
-  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
-  : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
+const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald', 'topaz']);
+// ninety-fifth queue, item 2 (art lane, cross-lane change for the ui lane): the 96 px copy leads the srcset, so a 320 px 1x phone's gold 7 (95 device px)
+// takes it at 1.01 times, not the 144 px copy at 1.52. `coin` is a flat SVG-style file with no 96 px copy, so it keeps its list.
+// thirty-ninth queue, item 2 (art lane, 2026-12-03): the 96 copies of the crown and the diamond fail the 39 dB bar at the 1x 320 tile widths they
+// are picked for: crown-96 36.0 dB at 95 device px, diamond-96 35.4 dB at 100 px. Their 128 and 144 copies read 46.7 dB (crown at 95) and 45.6 dB
+// (diamond at 100), so the 96 copies leave the list for them. The seven keeps its 96 copy (42.8 dB at 95 px).
+const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n) ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
+// thirty-second queue, item 1 (art lane, 2026-12-03): on a 2x phone from 320 to 360 wide the art tiles draw 189 to 200 device px, and the 192 copy
+// sits just off that size: crown 38.4 dB at 190, diamond 37.4 dB at 200, seven 42.5 dB at 190 (the bar is 39). The 288 copies read 50 to 54 dB at
+// the same sizes. The narrow 2x band (100 CSS px, 200 device) sends these tiles to 288. Wider screens keep the 96 CSS px default.
+const sym3 = (n, cls = '', sizes = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)') => SHARP_AT_1X.has(n)
+  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
+  : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
 // the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
 const threeDPlanned = () => webglAvailable() && canAffordHero3D();
 // The fallback gems keep the 130 px sizes they had: the first is 150 CSS px wide, so a 192 px copy at 320 px would be soft on it (art lane, round 249, item JG2).
-const heroGems = () => [sym3('diamond', 'g1', '130px'), sym3('crown', 'g2', '130px'), sym3('coin', 'g3', '130px'), sym3('seven', 'g4', '130px')];
+// ninety-seventh queue, item 1 (art lane, cross-lane for the ui lane): the flat hero gems are drawn at their own widths (124, 108 and 93 CSS px
+// at 390 by 844, 1x, with WebGL off), so each takes its own sizes: the crown 128 px copy (1.03 times), the coin 144 px copy (1.33), the gold 7 96 px (1.03).
+// thirtieth queue, item 1 (art lane, 2026-12-03): on a 1x phone at 320 to 360 wide the diamond draws 155 device px (its CSS width is 150 px), and the
+// 130 px hint sent it to the 144 copy, 35.1 dB there, upscaled. The 1x narrow-phone hint is 156 px, which sends it to 192 (45.5 dB at 155 px).
+// Other screens keep the 130 px hint, so the 2x copy does not grow.
+// thirty-third queue, item 2 (art lane, 2026-12-03): the hero diamond is drawn at 155 to 158 CSS px on every phone width (its CSS width is 150 px),
+// so a 2x phone draws 315 device px, and the 288 copy there reads 37.8 dB (upscaled; the bar is 39). The 2x phone hint (158 px) sends it to the
+// 384 master. The 1x narrow-phone hint (156 px) sends a 1x phone to 192 (45.5 dB at 155 px). Wider screens keep the 130 px hint.
+const heroGems = () => [sym3('diamond', 'g1', '(min-resolution: 1.5dppx) and (max-width: 600px) 158px, (max-resolution: 1.49dppx) and (max-width: 600px) 156px, 130px'), sym3('crown', 'g2', '124px'), sym3('coin', 'g3', '108px'), sym3('seven', 'g4', '93px')];
 // the cards in the hero art are decoration: hidden from screen readers, and exempt from the contrast audit like any art
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED', doubleaceboost: 'BOOSTED', twinboost: 'BOOSTED', samesuitboost: 'BOOSTED', bothblackboost: 'BOOSTED', over14boost: 'BOOSTED', luckysevenboost: 'BOOSTED', thirteenboost: 'BOOSTED', pairparityboost: 'BOOSTED', twinorsuitboost: 'BOOSTED', samecolorboost: 'BOOSTED', oddthreeboost: 'BOOSTED', flushthreeboost: 'BOOSTED', alldiffboost: 'BOOSTED', risingboost: 'BOOSTED', diceduelboost: 'BOOSTED', sixcountboost: 'BOOSTED', facesboost: 'BOOSTED', aces5boost: 'BOOSTED', fivecardboost: 'BOOSTED', dragontigerboost: 'BOOSTED', hiloboost: 'BOOSTED', scratchboost: 'BOOSTED', plinkoboost: 'BOOSTED', kenoboost: 'BOOSTED', minesboost: 'BOOSTED', crashboost: 'BOOSTED', rouletteboost: 'BOOSTED', crapsboost: 'BOOSTED', baccaratboost: 'BOOSTED', sicboboost: 'BOOSTED', threecardboost: 'BOOSTED', repeatrollboost: 'BOOSTED', topdieboost: 'BOOSTED', blackjackboost: 'BOOSTED', diceclimbboost: 'BOOSTED', sumtotenboost: 'BOOSTED', diceraceboost: 'BOOSTED', newhighboost: 'BOOSTED' };
@@ -36,6 +53,8 @@ const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + e
 export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
+// the HD tile: its own three gems (art lane, eighty-fifth queue), so it does not read as the same tile as Gem Rush 3D
+export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c'), sym3('topaz', 'r'));
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
@@ -226,21 +245,107 @@ export function mount(root, ctx) {
   const { store, games } = ctx;
   let filter = 'all';
 
-  const tiles = h('div', { class: 'tiles' });
+  // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
+  // UI-V9g-5: the search names the grid it filters (aria-controls)
+  const tiles = h('div', {
+    class: 'tiles',
+    id: 'game-tiles',
+    onkeydown: (e) => {
+      // UI-V9d-5: ArrowUp from the first tile returns to the search field, with its query intact
+      // UI-V9e-1: Up and Down move to the tile in the same column of the row above or below
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const list = [...tiles.querySelectorAll('.tile')];
+        const cur = e.target.closest?.('.tile');
+        if (!cur || !list.includes(cur)) return;
+        e.preventDefault();
+        if (e.key === 'ArrowUp' && cur === list[0]) return search.focus();
+        const up = e.key === 'ArrowUp';
+        const rows = list.filter((t) => (up ? t.offsetTop < cur.offsetTop : t.offsetTop > cur.offsetTop));
+        if (!rows.length) return;
+        const target = up ? Math.max(...rows.map((t) => t.offsetTop)) : Math.min(...rows.map((t) => t.offsetTop));
+        const row = rows.filter((t) => t.offsetTop === target);
+        const best = row.reduce((a, b) => (Math.abs(b.offsetLeft - cur.offsetLeft) < Math.abs(a.offsetLeft - cur.offsetLeft) ? b : a));
+        best.focus();
+        return;
+      }
+      // UI-V9f-3: Escape on a tile returns to the search field, with its text kept
+      if (e.key === 'Escape' && e.target.closest?.('.tile')) {
+        e.preventDefault();
+        search.focus();
+        return;
+      }
+      // UI-V9f-1: Home and End go to the first and last game shown
+      if (e.key === 'Home' || e.key === 'End') {
+        const list = tiles.querySelectorAll('.tile');
+        if (!e.target.closest?.('.tile') || !list.length) return;
+        e.preventDefault();
+        (e.key === 'Home' ? list[0] : list[list.length - 1]).focus();
+        return;
+      }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const cur = e.target.closest?.('.tile');
+      if (!cur || !tiles.contains(cur)) return;
+      const sibling = e.key === 'ArrowLeft' ? cur.previousElementSibling : cur.nextElementSibling;
+      if (!sibling || !sibling.classList.contains('tile')) return;
+      e.preventDefault();
+      sibling.focus();
+    },
+  });
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist' });
   let query = '';
+  let shownGames = []; // the games the tiles show now (UI-V9b-2)
+  let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
   const search = h('input', {
     class: 'game-search',
     type: 'search',
-    placeholder: 'Search games',
+    // UI-W191b-1: the placeholder names the scope (the catalogue size)
+    // UI-V9b-5: on desktop widths the placeholder names the "/" key (a phone has no such key)
+    placeholder: `Search ${games.length} games${matchMedia('(min-width: 1024px)').matches ? ' (press /)' : ''}`,
     'aria-label': 'Search games',
+    'aria-controls': 'game-tiles',
     oninput: (e) => {
-      query = e.target.value.trim().toLowerCase();
+      queryShown = e.target.value.trim();
+      query = queryShown.toLowerCase();
       renderTiles();
     },
+    // UI-V9b-2: Enter opens the game when the search leaves exactly one; with more than one, Enter does nothing
+    onkeydown: (e) => {
+      // UI-V9c-3: Escape clears a typed search; in an empty field it leaves the field (so the lobby keys work again)
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (search.value) { search.value = ''; query = ''; queryShown = ''; renderTiles(); }
+        else search.blur();
+        return;
+      }
+      // UI-V9c-1: ArrowDown moves from the field to the first tile shown
+      if (e.key === 'ArrowDown') {
+        const first = tiles.querySelector('.tile');
+        if (first) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      if (e.key !== 'Enter' || !query || shownGames.length !== 1) return;
+      e.preventDefault();
+      location.hash = '#/' + shownGames[0].id;
+    },
   });
-  const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
+  // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
+  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; queryShown = ''; renderTiles(); search.focus(); } });
+  // UI-W184b-2: the line names the search it found nothing for
+  const noMatchText = h('span', { text: 'No games match that search. ' });
+  const noMatch = h('p', { class: 'muted no-match', hidden: true, 'aria-live': 'polite' }, noMatchText, clearSearch);
+  // UI-V9-1: "/" moves to the search from anywhere on the lobby, the common shortcut. Not while a field has focus or a dialog is open,
+  // and the listener removes itself once the lobby has been replaced.
+  const slashKey = (e) => {
+    if (!search.isConnected) return document.removeEventListener('keydown', slashKey);
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target?.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('.modal-backdrop')) return;
+    e.preventDefault();
+    search.focus();
+  };
+  document.addEventListener('keydown', slashKey);
+  // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
+  const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
 
   // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
   // The pick pill says what the pick is worth today: "+10 XP" until its bonus is claimed, then "claimed".
@@ -278,15 +383,30 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
   };
+
+  // UI-W222b-1: the query's first match in a name is wrapped in <mark> (the name's own text is unchanged)
+  function markQuery(text) {
+    if (!query) return text;
+    const i = text.toLowerCase().indexOf(query);
+    if (i < 0) return text;
+    return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
+  }
 
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
+    shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
+    // UI-V9b-4: with a category chip on, the line names the category too ("in Slots")
+    const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];
+    noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
+    // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
+    countLine.hidden = !query || shown.length === 0;
+    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”` : '';
   }
 
   function renderFilters() {
@@ -307,6 +427,8 @@ export function mount(root, ctx) {
             filter = id;
             renderFilters();
             renderTiles();
+            // UI-V9d-1: the chip is rebuilt on each click, so focus goes back to the chip that was pressed
+            filterBar.querySelector(`.filter:nth-child(${['all', 'slots', 'table', 'bonus', 'arcade'].indexOf(id) + 1})`)?.focus({ preventScroll: true });
           },
           // the tabs pattern: Left and Right move to the neighbour and select it; Home and End go to the ends
           onkeydown: (e) => {
@@ -407,10 +529,18 @@ export function mount(root, ctx) {
         ),
         claim,
       ),
+      h('button', {
+        class: 'btn btn-ghost jump-floor',
+        type: 'button',
+        text: 'Jump to the games',
+        // UI-W208-5: a short phone sees the games only after the hero and the progress cards; this scrolls to the floor (no route change)
+        onclick: () => document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      }),
       jump,
       progress.el,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),
       h('div', { class: 'search-row' }, search),
+      countLine,
       noMatch,
       tiles,
     ),
@@ -466,7 +596,7 @@ export const playMoney = {
           'ul',
           { class: 'pm-list' },
           h('li', { text: 'No store, no way to buy tokens, no cash‑out and no prizes.' }),
-          h('li', { text: 'The daily allowance tops your purse up once a day. There is no other top‑up.' }),
+          h('li', { text: 'The daily allowance tops your purse up once a day. The Add button under your balance is the only other top‑up.' }),
           h('li', { text: 'Free play games hold no tokens and pay nothing.' }),
           h('li', { text: 'Balances and history stay in this browser. Nothing leaves your machine.' }),
           h('li', { text: 'For adults (18+).' }),
