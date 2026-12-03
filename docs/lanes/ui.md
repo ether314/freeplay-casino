@@ -11635,4 +11635,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 1. DONE (change): `js/lobby.js` joins the last two words of each tile title with a non-breaking space, as the blurb already did. `text-widows.cjs --widths 390`: 3 lobby lines fixed, 0 one-word last lines of 1430 paragraphs and titles (exit 0). Measured before the change: `text-wrap: balance` alone (already in `css/app.css`) left the same 3. `name-check` (280 tiles, 0 mismatches) and `title-check` (280 tabs, 0 mismatches) exit 0; `audit.cjs --ids lobby --widths 390,320` clean. Recorded decision: the nbsp joins only the final two words, so a two-word title is unchanged.
 
-Next: UI-V74-2.
+- 2. PASS: `dialog-widows.cjs --width 390`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 3. READ (recorded phone-height condition, not a regression): `landscape-check.cjs --ids lobby,arcade`: sideways 0, Close out of reach 0; main action below the viewport 526 of 562 screens at 844 by 390 and 667 by 375. REVIEW.md (the phone-width item, 2026-11-24) records that the main action sits below the edge on most game screens, because the phone is short. Exit 1 is that height count, unchanged by this pass.
+- 4. PASS: `tap-size.cjs lobby` at 390 px: 117 pointer targets checked, 0 under 44 px.
+- 5. READ (recorded phone-height condition): `fold-check.cjs` at 390 by 844: 20 folds (baccarat, dice, roulette, keno, wheel and others), each a game whose main action sits below the fold on a tall stage; the same REVIEW.md item. Not a regression: this pass changed only the lobby's tile titles. No fix; the phone fold is a recorded decision, and a change to a game's stage is a game-lane file.
+- Section UI-V74 closed.
+
+## Section UI-V75: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby tile titles at 320 px (the nbsp join from UI-V74-1 at the narrowest width). Check: `text-widows.cjs --widths 320` lobby lines, and `audit.cjs --ids lobby --widths 320` clean.
+2. Vision: `text-widows.cjs --widths 1280` after the tile change (the desktop width). Check: exit 0, or the one-word lines recorded.
+3. Vision: `name-check.cjs` and `title-check.cjs` after UI-V74-1 (already clean; rerun before the next lobby change). Check: both exit 0.
+4. Vision: the lobby tile's blurb at 390 px (the nbsp join on the last word, `js/lobby.js`). Check: `text-widows.cjs --widths 390` has no blurb line.
+5. Vision: `arcade-hud.cjs --widths 390,1280` (the stat boxes after the UI-V46 table changes at the desktop width). Check: exit 0.
+
+Next: UI-V75-1.
