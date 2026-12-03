@@ -21509,3 +21509,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the pressed state (`:active`) of the gold controls at 390 px, sampled while held. Check: each at least 4.5:1, or recorded with the fix.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W321-1.
+
+## UI-W321 results (2026-12-03)
+- W321-1 active (`.on`) and free-square controls at rest, 390 px: dice "Roll under" 5.86:1, sicbo "Small 4–10" 6.91:1, bingo "FREE" 8.18:1, horses "1" 5.98:1, baccarat "Player" 5.69:1. Pass. Roulette, keno, lottery and blackjack have no `.on` or `.free` control.
+- W321-2 pressed state: no `:active` rule in css/ changes a background or colour (only transform, in app.css, and the shadows in play.css and scene.css). A pressed control keeps its rest contrast, so the rest values above cover it. Not sampled while held (the tool cannot hold a press).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W322: next queue (each with its check)
+
+1. Vision: the keyboard focus ring (`:focus-visible`) on the gold controls at 390 px: the ring's colour against the page background, at least 3:1 (non-text UI contrast). Check: ratio recorded here.
+2. Vision: the lobby's filter chip focus ring at 390 px, the same 3:1 test. Check: ratio recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W322-1.
