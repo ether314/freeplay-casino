@@ -20597,3 +20597,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 =======
 - UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
 >>>>>>> origin/main
+
+## UI-W299-2 results (2026-12-03)
+- mines (₿1 stake, start, up to four cells): "A mine! You lose ₿6.00." #ff9ea8 on rgb(11,6,9) 10.25:1, pass. Neutral line "Find safe cells. 3 mines hidden." 19.35:1, pass. A cash-out win line was not reached.
+- horses (back a horse, ₿1, race): "Horse 6 wins. Not this time." 10.24:1 pass; "Horse 1 wins! You win ₿28.56." --green 9.41:1 pass. Both outcomes pass. Took 20 tries (about 16 s each), so the winning horse is a matter of chance.
+- bingo: only the neutral call line "O70 is on your card." 19.49:1, pass. Bingo's win or lose line appears only at the end of a card, which one call does not reach; not checked.
+- Next: UI-W299-3 (chuckaluck, twodice, pickcard, penalty).
+
+## Section UI-W299-3: next queue (each with its check)
+
+1. Vision: add chuckaluck, twodice, pickcard and penalty rounds to `result-contrast.cjs` (from result-overlap ROUNDS, with their result-line selectors). Check: each game's outcome colours recorded here at 4.5:1 or better, or the reason it could not be reached.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W299-3 item 1.
