@@ -19973,3 +19973,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bp-4 (Vision): the lobby's `.pg-open` links have the same height at 390 (both 70 px). Check: heights equal. Files: css/app.css only if it fails.
 5. UI-V9bp-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bp-1.
+
+## UI-V9bp results (2026-12-03): all pass, no code
+- V9bp-1: on `#/progress`, the second Tab stop is the brand link (`#/`) and the sixth is "← Lobby" (`#/`). A link to the lobby is reached by keyboard. Pass. (The achievements page belongs to the features lane; observed only, nothing edited.)
+- V9bp-2: on `#/arcade`, the first Tab stop is "← Lobby" (`#/`). Pass. (Features lane page; observed only.)
+- V9bp-3: the pick reads "Today's pick: Whack-a-Gem, +10 XP once" and `#/whack` is a route. Pass.
+- V9bp-4: both `.pg-open` links are 70 px tall. Pass.
+- V9bp-5: `name-check.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9bq (the UI-V9bp queue is done).
+
+## Section UI-V9bq: next queue (2026-12-03)
+1. UI-V9bq-1 (Vision): the lobby's "← Lobby" back links on the achievements and arcade pages are at least 44 px tall at 390. Check: measure the link. Files: css/app.css only if it fails (the back link is styled by the shared stylesheet).
+2. UI-V9bq-2 (Vision): the lobby brand link ("Freeplay") on the game pages leads back to the lobby. Check: from `#/dice`, the brand link's href is `#/`. Files: none unless it fails.
+3. UI-V9bq-3 (Vision): the `#/progress` page's sound and "Your numbers" controls are reachable on phone width. Check: both are on screen at 390. Files: css/app.css only if it fails.
+4. UI-V9bq-4 (Vision): the lobby's first tile is named by its title (no empty accessible name on any tile). Check: every `a.tile` has non-empty text. Files: js/lobby.js only if it fails.
+5. UI-V9bq-5 (Vision): `node tools/ui/audit.cjs --ids lobby,progress,arcade --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bq-1.
