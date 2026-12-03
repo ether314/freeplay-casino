@@ -19368,3 +19368,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9aq-4 (Vision): the lobby page has one `h1` at 1280 and 390. Check: `document.querySelectorAll('h1').length === 1` at both widths. Files: index.html or js/lobby.js only if it fails.
 5. UI-V9aq-5 (Vision): `node tools/ui/title-check.cjs` exit 0 and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9aq-1.
+
+## UI-V9aq results (2026-12-03): all pass, no code
+- V9aq-1: placeholder "280" = 280 tiles at the full filter. Pass.
+- V9aq-2: with "Slots" and "zzzqqq", the message reads "No games match “zzzqqq” in Slots. Clear search". Pass.
+- V9aq-3: "Your numbers" button focus outline is solid 3px at 390. Pass.
+- V9aq-4: one `h1` at 1280 and at 390. Pass.
+- V9aq-5: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ar (the UI-V9aq queue is done).
+
+## Section UI-V9ar: next queue (2026-12-03)
+1. UI-V9ar-1 (Vision): the lobby's `.search-count` line, when the list is filtered by a chip and the query matches, names the chip ("12 games match “gem” in Slots"). Check: choose "Slots", type "gem", the count text contains "in Slots". Files: js/lobby.js only if it fails.
+2. UI-V9ar-2 (Vision): a tile's name and its category are both reachable by a screen reader (the tile's accessible name includes the category). Check: the first `a.tile` accessible name (its text) contains the game name and a category word. Files: js/lobby.js only if it fails.
+3. UI-V9ar-3 (Vision): the search field's `aria-describedby` points at the count line, so the count is read when focus enters the field. Check: `aria-describedby` on `input.game-search` resolves to an element with text. Files: js/lobby.js only if it fails.
+4. UI-V9ar-4 (Vision): the lobby's "Clear search" button is reachable by Tab after a no-match result. Check: press Tab from the field, focus lands on `.no-match-clear`. Files: js/lobby.js only if it fails.
+5. UI-V9ar-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 and `node tools/ui/small-text.cjs --below 11` exits 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9ar-1.
