@@ -17259,3 +17259,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W234-1.
 
+## UI-W234 results
+
+- W234-1 Keyboard focus on a lobby tile (Tab to #/slots): settled transform matrix(1.015, 0, 0, 1.015, 0, -6), the focus lift. The `:active` rule does not change focus. Pass. (A read at 350 ms caught the transition mid-way; the check waits 1.2 s.)
+- W234-2 Wheel at 320: the stage ends at 460 and the pays table starts at 496, a 36 px gap that holds the "Set your stake and spin." line. Decision: keep; the gap is the status line plus its spacing, not an empty band. Recorded.
+- W234-3 Slots audit at 533 px: exit 0. Pass.
+- W234-4 Disabled buttons: the global `button:disabled` rule sets opacity 0.5 and cursor default, and `.btn-spin:disabled` desaturates. The Blackjack Deal is enabled at rest, so the check was on the rule, not on a state. Pass.
+- W234-5 Roulette total bet: `font-variant-numeric: tabular-nums`. Pass.
+
+## Section UI-W235: next queue (each with its check)
+
+1. Wheel status line at 320: "Set your stake and spin." fits on one line (measured). Check: `text-widows.cjs` shows no new widow on the wheel at 320.
+2. Lobby hero title at 1280 by 720: the title and the first tile do not overlap (measured). Check: `node tools/ui/landscape-check.cjs` is not needed here; use a measurement, overlap 0 px.
+3. Keno board cell hover at desktop (hover: hover): the lift stays inside the board's padding (no clipped cell edge). Check: the cell's transform bounds fit inside `.kn-board` at 1280.
+4. Vision: the Mines grid's cells keep equal widths at 390 (max minus min width under 2 px). Check: a measurement of the cell widths.
+5. Vision: the lobby's Jump button label on desktop is hidden (it is phone-only). Check: `display: none` computed at 1280 by 800.
+
+- Next: UI-W235-1.
+
