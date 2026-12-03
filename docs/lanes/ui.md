@@ -22677,3 +22677,14 @@ Lowest across the measured routes: 12.48:1. No change.
 3. Vision: the game routes' Paytable button text (`button.link`, "Paytable") contrast at 320 px on slots and gem3d. Check: lowest recorded, at least 4.5:1.
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W361-1.
+
+## UI-W361 results (2026-12-03), all at 320 px
+- 1. `.no-match` 12.01:1; `.search-count` 12.49:1. Pass.
+- 2. `.pg-card p` 8 measured, lowest 11.85:1. Pass.
+- 3. Paytable button (`button.link`, "Paytable"): slots 14.75:1, gem3d 14.85:1. Pass.
+
+## Section UI-W362: next queue (each with its check)
+1. Vision: a final whole-lobby confirmation: `node tools/ui/audit.cjs contrast --ids lobby` after the day's changes (no page colour changed; this is the confirmation). Check: exit 0, recorded here.
+2. Vision: the lobby's `.hero-card` text and button at 1280 px in hover (`--route lobby --sel ".hero p" --hover --width 1280`). Check: lowest recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W362-1.
