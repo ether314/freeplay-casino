@@ -1696,8 +1696,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1046 (2026-12-03: the laps run from `neighbourboost`; 1046 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1046 is complete when item 3 is recorded)
 
-1. **Review lap at 390 px from `neighbourboost`.** NEXT. Check, as written: `shots --after neighbourboost --count 6 --widths 390 --out <scratchpad>/lap1046`, every first and scrolled frame read; `audit --ids` exit 0 and `fold-check` 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator; each label checked against the cent it pays at the ₿5.00 stake. Any stage that looks off-centre is measured before a rule is written. Record the cursor the shots print for item 2.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1046d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `neighbourboost`.** DONE (2026-12-03). `shots --after neighbourboost --count 6 --widths 390 --out <scratchpad>/lap1046` covered alldiff, alldiffboost, redfive, redfiveboost, faces and facesboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: All Different 96% (`simulate-alldiff` 96.1111%; copy 96.11%) and its Boost 102% (102.2222%; copy 102.22%); Red Five 96% (`simulate-redfive` 96.0404%; copy 96.04%) and its Boost 102% (102.0228%; copy "about 102%"); Face Cards 96% (`simulate-faces` 96.0633%; copy 96.06%) and its Boost 102% (101.9964%; copy 102.00%). Pills against the math files: All Different 0.73 and 0.84 to 1; Red Five 4 and 7.4 (`PAY`) and 4.4 and 7.4 (`BOOST_PAY`); Face Cards 6 and 11.5 (`PAY`) and 6.43 and 12.3 (`BOOST_PAY`). At a ₿5.00 stake every label is an exact cent (₿3.65 and ₿4.20 for All Different; ₿20, ₿22 and ₿37 for Red Five; ₿30, ₿57.50, ₿32.15 and ₿61.50 for Face Cards). Two notes, with no change to the screens. (1) The All Different Boost header wraps its title beneath the Lobby link at 390 px, because the title is wider than the row beside the link; the other Boost headers keep the link and title on one row. It reads cleanly, so it is recorded here and left as is. (2) The Player-favored comment in `alldiff-math.js` and `faces-math.js` sits above `PAY`, one line out, as in `rising-math.js`; the values are right, so it is logged in `cross-lane.md` for the games lane. Cursor for item 2: `redfiveboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`redfiveboost`).** NEXT. Check, as written: `shots --after redfiveboost --count 6 --widths 1280 --out <scratchpad>/lap1046d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
 3. **Full audit in the background.** NEXT (after items 1 and 2). Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1046.txt`, started in the background with its pid written to `$(git rev-parse --absolute-git-dir)/lane-waiting` in the same shell (not inside a `&` subshell, which put the file at the root in block 1043), and one wait for its exit (never polled). The report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1046.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
 
 ## Laps backlog 1045 (2026-12-03: the laps run from `wildtripleboost`; 1045 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1045 is complete when items 1 and 2 are done)
@@ -8369,6 +8369,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1046 item 1 done (390 px `neighbourboost` to `redfiveboost`): six frames and six scrolled frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; the All Different Boost title wraps under its Lobby link (recorded, no change); one comment finding for the games lane (cross-lane.md); no change to a screen.
 - 2026-12-03: Laps backlog 1045 item 2 done (1280 px `risingboost` to `neighbourboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; one comment finding for the games lane (cross-lane.md); no change. Block 1045 complete; block 1046 (an audit block, laps from `neighbourboost`, then the full audit) is next.
 - 2026-12-03: Laps backlog 1045 item 1 done (390 px `wildtripleboost` to `risingboost`): six frames and six scrolled frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; one comment finding for the games lane (cross-lane.md); no change.
 - 2026-12-03: Laps backlog 1044 item 2 done (1280 px `pickthree` to `wildtripleboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; no change. Block 1044 complete; block 1045 (laps from `wildtripleboost`) is next.
@@ -22122,6 +22123,20 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 =======
 >>>>>>> origin/main
 
+## UI-W341 results and a correction (2026-12-03)
+- CORRECTION: UI-W340-3 ("claim button 89 px") and UI-W341-2 measured the wrong element. `.claim a` matched the "Today's feature" link (`a.featured`), not the claim button. In a profile that has already collected, no claim button renders. The earlier "claim card" fold finding is withdrawn.
+- A tightening rule for the claim card at 320 by 568 was written on that mismeasurement and reverted before commit. `css/app.css` has no change from this section.
+- Real check, with the store seeded unclaimed (`freeplay.v1` with `claimedDay` in the past): the "Collect" button is at 457 to 503 px at 320 by 568 and 485 to 531 px at 390 by 844. Both above the fold. Pass; no change.
+- Featured card title at 320 by 568: not fully in view (the card's bottom sits below the fold). Recorded as a scroll detail; no change.
+- Strip order: the jump strip comes before the progress card at both widths (design order). Pass.
+
+Lesson for the next section: seed the store before measuring any claim-state element, and check the element's text before reading its rect.
+
+## Section UI-W342: next queue (each with its check)
+1. Re-run the UI-W338-1 lobby probe with the store seeded (unclaimed), so the claim button, not the featured link, is what is measured at 320 by 568. Check: rect recorded here.
+2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W342-1.
 ## UI-W344 results (2026-12-03)
 - W344-1 "Clear search" (`.no-match-clear`) in hover at 390 px after a no-match search: 1 measured, 10.56:1 on rgb(37,31,27). Pass.
 - W344-2 "Clear search" at rest at 1280 px: 1 measured, 11.70:1 on rgb(26,21,24). Pass.
@@ -22131,3 +22146,19 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 1. Run `node tools/ui/focus-return.cjs` at 390 px (exit 1 on any). Check: exit 0; if not, fix the control named in its output and record it.
 2. Run `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` (each exits 1 on a mismatch). Check: both exit 0.
 - Next: UI-W345-1.
+=======
+## UI-W341 results and a correction (2026-12-03)
+- CORRECTION: UI-W340-3 ("claim button 89 px") and UI-W341-2 measured the wrong element. `.claim a` matched the "Today's feature" link (`a.featured`), not the claim button. In a profile that has already collected, no claim button renders. The earlier "claim card" fold finding is withdrawn.
+- A tightening rule for the claim card at 320 by 568 was written on that mismeasurement and reverted before commit. `css/app.css` has no change from this section.
+- Real check, with the store seeded unclaimed (`freeplay.v1` with `claimedDay` in the past): the "Collect" button is at 457 to 503 px at 320 by 568 and 485 to 531 px at 390 by 844. Both above the fold. Pass; no change.
+- Featured card title at 320 by 568: not fully in view (the card's bottom sits below the fold). Recorded as a scroll detail; no change.
+- Strip order: the jump strip comes before the progress card at both widths (design order). Pass.
+
+Lesson for the next section: seed the store before measuring any claim-state element, and check the element's text before reading its rect.
+
+## Section UI-W342: next queue (each with its check)
+1. Re-run the UI-W338-1 lobby probe with the store seeded (unclaimed), so the claim button, not the featured link, is what is measured at 320 by 568. Check: rect recorded here.
+2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W342-1.
+>>>>>>> origin/main
