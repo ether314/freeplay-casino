@@ -15299,3 +15299,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby search "dice" at 768 px: `audit --ids lobby --widths 768` exit 0 plus a read of the results.
 5. Standing after the `lottery` change: `audit --ids lottery --widths 1280` exit 0.
 - Next: UI-W160-1 (Gem Stack at 390 px; check the id first).
+
+## UI-W172 result (2026-12-03)
+
+- Lobby search at 390 px (item 1): decided to keep the order. The search sits below the progress card and the filters (top at 1395 px at 390, 1462 at 320, 824 at 1280), which REVIEW.md already holds as a person's call ("Whether that is easy to find needs a person"). Audit clean, hscroll 0. Top of the lobby read at scrollY 0: hero, Daily tokens, Today's feature and the progress card fill the first screen.
+- Keno at 1024 px after ten picks (item 2): audit clean, hscroll 0; board, "10 of 10 picked", Quick pick and Clear, the pay table and the Play row fit; one header row.
+- Dice Roll at 320 px after one roll (item 3): audit clean, hscroll 0. "Rolled 48. You win ₿4.60!" fits. The achievement toast covers the Roll button and the bet row for about 2.7 s (the same temporary overlap as UI-W165-1; kept, pointer-events none).
+- Lucky Wheel at 1024 px (item 4, static, no spin): audit clean, hscroll 0; wheel, the segment table, the bet row and Spin fit. The spin state is not read (carried into W173).
+- Mines at 390 px (item 5, static, no reveal): audit clean, hscroll 0; the stat boxes, the board, the mine-count choices and Start fit. The reveal state is not read (carried into W173).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W173: next queue, by looking
+
+1. Mines at 390 px after one reveal: read the board, the Multiplier and Profit boxes and the cash-out control. Check: `audit --ids mines --widths 390` exit 0 plus the viewport read after one reveal.
+2. Lucky Wheel at 1024 px after one spin: read the spin state and the result line. Check: `audit --ids wheel --widths 1024` exit 0 plus the viewport read after the spin.
+3. Dice Roll at 390 px after one roll: measure how much of the Roll button the achievement toast covers (rectangles, in px). Record the number, and keep the decision unless it covers more than half. Check: `audit --ids dice --widths 390` exit 0 plus the measurement.
+4. Lobby filter bar at 390 px: scroll to the filter chips and read them. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+5. Progress page at 390 px, scrolled to the achievements list: read the cards at phone width. Check: `audit --ids progress --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W173-1 (Mines at 390 px after one reveal).
