@@ -13578,3 +13578,5 @@ Next: UI-W99-2 (the search row and filters at 320 px).
 Next: UI-W99-3 (the arcade table's tap sizes at 390 px).
 - UI-W99 item 3 DONE: `tap-size.cjs --width 390 progress`: 7 pointer targets, 0 under 44 px (exit 0).
 Next: UI-W99-4 (landscape phone on the lobby at 844 by 390).
+- UI-W99 item 4 DONE: `landscape-check --ids lobby`: sideways scroll 0, Close out of reach 0. Exit 1 is the lobby line only: the first tile is at 1154 px on 844 by 390 and 1381 px on 667 by 375, below the progress card (the same open placement as UI-W37 item 1 and UI-W92). No change.
+Next: UI-W99-5 (Gem Swap at 390 by 844, the board above the fold).
