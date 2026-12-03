@@ -13483,3 +13483,5 @@ Vision (each with its check):
 Next: UI-W93-3 (Vision item 3): the Paytable dialog's Close button at 1280 by 800 on the 11 games with a Paytable (`return-text --paytable` names them).
 - UI-W93 item 3 DONE: `landscape-check --viewports 1280x800` on all 281 routes: sideways scroll 0; dialogs opened 295, Close out of reach 0 (every Paytable's Close is reachable at 1280 by 800). Exit 1 on two lines, neither new: `rouletteboost` Spin at 1000 px (the roulette family, UI-W83 scroll-by-decision) and the lobby's first tile at 886 px (the progress card above the games, the owner's open decision, UI-W37 item 1). No change.
 Next: UI-W93-4 (Vision item 4): `arcade-hud.cjs --widths 1280` (the arcade stat boxes on desktop).
+- UI-W93 item 4 DONE: `arcade-hud.cjs --widths 1280`: no overflow or null text on the 9 arcade routes (exit 0).
+Next: UI-W93-5 (Vision item 5): the lobby's progress card at 1280 by 800 against the tiles (the decision the owner has open; record the position numbers and the fold line, no change).
