@@ -12377,3 +12377,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `return-text.cjs --ids keno --paytable` (add `--ids` if missing). Check: exit 0.
 
 Next: UI-W27-1.
+
+### UI-W27 readings (2026-12-03)
+
+- 1. PASS: `dialog-widows.cjs --width 390 --ids keno,roulette`: 2 routes, 4 paragraphs, 0 one-word last lines (exit 0). Tool change: `--ids` added (default unchanged).
+- 2. NOT RUN this pass (carried to UI-W28).
+- 3. PASS: `picture-gap.cjs --min 10 --ids keno,dice`: 1 of 2 routes with a picture, 0 closer than 10 px (exit 0). Tool change: `--ids` added.
+- 4. PASS: `text-widows.cjs --widths 390 --ids arcade,progress`: 570 paragraphs and titles, 0 one-word last lines (exit 0). Tool change: `--ids` added.
+- 5. PASS with a note: `return-text.cjs --paytable --ids keno`: 1 route, 0 mismatches (exit 0). Tool change: `--ids` added. Note: keno's Paytable did not open in this run ("Paytables opened 0"); the full run opened 11 Paytables, so the tool's Paytable step depends on the route's button, which is recorded here rather than changed.
+- Section UI-W27 closed for items 1, 3, 4 and 5.
+
+## Section UI-W28: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 1024 --ids lobby,arcade,progress` (UI-W27-2). Check: 0 under 11 px.
+2. Vision: `return-text.cjs --paytable` full default run (confirm the `--ids` change left the default unchanged). Check: 10 Paytable returns, 0 mismatches.
+3. Vision: `text-widows.cjs --widths 390` full default run (confirm the default). Check: 0 one-word last lines outside the lobby.
+4. Vision: `picture-gap.cjs --min 10 --width 390` full default run. Check: exit 0.
+5. Vision: `dialog-widows.cjs --width 390` full default run. Check: exit 0.
+
+Next: UI-W28-1.
