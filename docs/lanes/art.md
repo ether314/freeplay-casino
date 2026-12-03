@@ -3727,10 +3727,10 @@ Items 1 to 4 are decided; item 5 is next.
 ### Queue, ninth (2026-12-03)
 Written when the eighth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Boost route's STOP at 390 px during an auto run: whether the copper STOP reads as a stop, not a spin. Premise: T73-A fixed the Boost STOP's red; this item reads it again by eye after that fix. Check: a 2x capture of `slotsboost` in the auto run's STOP state, read by eye.
+1. DECIDED 2026-12-03, no change: the Boost route's STOP at 390 px, 2x during an auto run (`n1/n1-stop-boost-390.png`, scratchpad). The STOP is the same red as the base's, as the T73-A fix set it, with a white label, so it reads as a stop rather than a spin. Item 2 is next.
 2. The base Gem Rush's win count-up at 320 px: whether the WIN figure's count reads while it counts. Premise: a real reel win is needed for the count-up; a forced payout does not run it. Check: a 2x capture mid-count from a real win, read by eye, or recorded as not reachable without a real win.
 3. The 3D Gem Rush's STOP at 390 px during an auto run: whether it matches the flat machine's STOP. Check: a 2x capture on `gem3d` in the STOP state, read by eye against `m1/m1-stop-slots-320.png`.
 4. The Boost Paytable's star note at 320 px, 2x: whether its copper rule reads against the copper-tinted dialog. Premise: T77-A read the rule at 320 px below the fold. Check: a scroll to the star note and a 2x capture, read by eye.
 5. The notes: the ninth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the ninth queue's last line.
 
-Item 1 is next; the next session starts it.
+Item 1 is decided; item 2 is next.
