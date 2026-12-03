@@ -20560,3 +20560,29 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9co-4 (Vision): the search clear ("Clear search") is ≥ 44 px at 320 on a no-match. Check: height. Files: css/app.css only if it fails.
 5. UI-V9co-5 (Vision): `node tools/ui/tap-size.cjs` exit 0 after the hover change. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9co-1.
+## UI-W298-3 item 2 results (2026-12-03)
+- `result-contrast.cjs` on dice, wheel and crash: each shows 2 outcome colours, all at least 4.5:1. Pass.
+- Section UI-W298 done. Shipped in 596ca318 and bbfddf05.
+
+## Section UI-W299: next queue (each with its check)
+
+1. Vision: add the sicbo, pickthree and keno rounds to `tools/ui/result-contrast.cjs` (taken from `result-overlap.cjs` ROUNDS, each with its result-line selector). Check: `result-contrast.cjs --ids sicbo` exits 0 or 2 with the outcome colours recorded here.
+2. Vision: the same for mines, horses and bingo. Check: as item 1.
+3. Vision: the same for chuckaluck, twodice, pickcard and penalty. Check: as item 1.
+4. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W299-1.
+## UI-V9cm results (2026-12-03)
+- V9cm-1: the unguarded hover rules left are underline-only (css/app.css:164 and :269) or reduced-motion resets (:560, :561, :878). All lifts, scales and brightness changes are inside `(hover: hover)`. Pass.
+- V9cm-2: `.game-head a.back:hover` changes only the text decoration, which does not move the box. Pass by the rule (no layout change).
+- V9cm-3: NOT a real test. A tap on a jump chip navigates to the game, so the lobby reloads and the state is reset; the probe read `transform: none` on the fresh lobby. The guard is verified by the rule (inside `(hover: hover)`), not by the probe. Pass by rule; a sticky-hover probe would need a tap that does not navigate, not available on the lobby.
+- V9cm-4: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- V9cm-5: `audit --ids lobby --widths 390,320` exit 0. Pass.
+- Next: UI-V9cn (the UI-V9cm queue is done).
+
+## Section UI-V9cn: next queue (2026-12-03)
+1. UI-V9cn-1 (Vision): the lobby's `.jump-chip` tap target at 320 is ≥ 44 px (rechecked after the hover change). Check: height at 320. Files: css/app.css only if it fails.
+2. UI-V9cn-2 (Vision): the `.tile` link's tap target has no hover-only affordance that a touch user cannot reach (the PLAY cue is visible without hover: UI-V9ci-1). Check: the cue visible. Files: none unless it fails.
+3. UI-V9cn-3 (Vision): the "Your numbers" button's tap target is ≥ 44 px at 320. Check: height. Files: css/app.css only if it fails.
+4. UI-V9cn-4 (Vision): the search field's tap target is ≥ 44 px at 320. Check: height. Files: css/app.css only if it fails.
+5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cn-1.
