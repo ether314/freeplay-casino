@@ -11464,3 +11464,13 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `title-check.cjs` and `name-check.cjs` (the names do not depend on width; a rerun after the UI-V65 tool edits confirms they still parse and pass). Check: both exit 0.
 
 Next: UI-V66-1.
+
+## UI-V66 readings (2026-12-03)
+
+- 1. PASS: `dialog-widows.cjs --width 768`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 2. PASS: `focus-return.cjs --width 1024`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `sr-names.cjs --width 1024`: 281 routes at 1024 px, every visible control named (exit 0).
+- 4. PASS: `audit.cjs contrast --ids lobby --widths 768`: clean (exit 0).
+- 5. PASS: `title-check.cjs` and `name-check.cjs` exit 0 after the UI-V65 tool edits.
+- Section UI-V66 closed. Next: write UI-V67 from the Vision list before starting its first item.
+
