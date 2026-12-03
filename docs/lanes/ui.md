@@ -19331,3 +19331,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W281-1 Landscape check, 562 screens at 667×375 and 844×390: sideways scroll 0; dialogs opened 590, Close out of reach 0. Main action below the viewport: 526, the recorded height limit (phone landscape is 375 to 390 px tall, and a game's stage plus its main button does not fit). Decision: accepted, not changed; the action is reachable by scrolling, and a fix would shrink every game's stage. Pass on the two checks that can fail.
 - Next: a new section. Vision items with checks: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background); (2) the fold check at 390 (`fold-check.cjs`) on the chance games only; (3) the small-text scan (`small-text.cjs --below 11`) at 390 on the lobby, to confirm nothing dropped below 11 px.
+
+## UI-W282 results
+
+- W282-1 Fold check at 390 px: 264 action buttons measured, 2 below the fold (Keno and Keno boost, Play at 1469 px). Decision: accepted, as recorded for Keno at 320 px: the 80-cell pick grid sits above Play by design. Gaps above the stage outside the 8 to 24 px band: 0. Pass.
+- W282-2 Small text at 390 px, all 281 routes: 0 text elements under 11 px; 0 CSS sizes under 11 px. Pass.
+- Next: a new section, from the Vision list: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background, one wait); (2) the picture-gap measurement (`picture-gap.cjs --min 10`) on the games with a picture.
