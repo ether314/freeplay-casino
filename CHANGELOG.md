@@ -1,3 +1,7 @@
+## UI lane: Lucky Numbers' Draws and Best match counts stay on one line from 361 px
+
+The "Best match 0" count no longer drops its number onto a line of its own at phone widths from 361 px up. At 320 px the header is too narrow for it, so it keeps the wrap.
+
 ## UI lane: "Clear search" sits on its own line when no game matches
 
 The "No games match that search." message keeps its text on one line, and the Clear search button is centred below it, instead of sitting in the middle of the sentence.
