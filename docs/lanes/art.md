@@ -100,7 +100,7 @@ Each has its check; take the first one with no block.
 1. (QUEUED) Phone sign: check the GEM RUSH sign's glow against the new pools at 390 by 844, 2x, one crop read by eye. Check: `check-contrast.cjs --width=390 slots` clean.
 2. (QUEUED) Phone stage: a second, smaller pool under each cluster's front shards (the same colours, lower strength), to test whether the floor needs two depths of light. Check: the floor lift stays under 40 levels (the script's cap) and the wall rows stay unchanged.
 3. (QUEUED) Phone stage: the pools' horizontal spread at 320 px width (the same picture, cover-cropped narrower): read whether each pool still sits under its cluster. Check: a 320 px crop read by eye.
-4. (QUEUED) Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
+4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
 ### Vision (round sixteen, 2026-12-02; queue written from the phone pools, not started beyond item 1)
