@@ -13874,3 +13874,13 @@ Five new Vision items, each with its check:
   5. Lobby keyboard at 320 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 320`, exit 0.
 Next: UI-W114-1 (the lobby art-panel border at 1280 px).
 - UI-W113 item 1 REPLACED: the vacuous `picture-gap` result is replaced by a lobby-specific check, `tools/ui/tile-art.cjs` (new, shared with the ui lane's tools). It measures each lobby tile's picture frame (`.tile-frame`) against its tile on all four sides. Run: 560 tiles at 390 and 1280 px, every frame inside its tile, 0 faults (exit 0). The frame rests 3 px inside the tile on every side, which is the tile's own border: the default `--min 0` proves inside-and-not-clipped. A `--min 4` run at 320 px fails all 280 tiles for that reason, so the 3 px is the measured rest position, not a defect. The tile's art is lazy-loaded; the check reads the frame, not the art inside it.
+
+## Section UI-W114: the next Vision list (2026-12-03)
+
+UI-W113 is closed (item 1 replaced by `tools/ui/tile-art.cjs`). Five new Vision items, each with its check:
+  1. The lobby's tile frames at 768 px (tablet, two columns): `node tools/ui/tile-art.cjs --widths 768`, exit 0.
+  2. The lobby's tile frames at 1024 px: `node tools/ui/tile-art.cjs --widths 1024`, exit 0.
+  3. The lobby's tile frames at 320 px with the 3 px border allowed: `node tools/ui/tile-art.cjs --widths 320 --min 0`, exit 0.
+  4. The lobby's tile titles at 768 px: `node tools/ui/text-widows.cjs --widths 768 --ids lobby`, 0 one-word last lines.
+  5. The lobby's tile blurbs at 1024 px: `node tools/ui/small-text.cjs --below 11 --width 1024 --ids lobby`, 0.
+Next: UI-W114-1 (tile frames at 768 px).
