@@ -23498,3 +23498,37 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header back link's name is "← Lobby" (arrow read as a direction, accepted in UI-W395). Re-check with `aria-hidden` only if the arrow is a separate span. Check: probe the back link's innerHTML.
 5. Lobby: the filter tabs' `aria-selected` follows a click (not only the rendered class). Check: click the second tab and probe its `aria-selected`.
 - Next: UI-W405-2 (count chip rows without a group role).
+
+## UI-W405 result (2026-12-03)
+- 2. Chip rows without a group role: 123 of the games' chip rows. Decision: do not edit 123 games files from the ui lane. The minimal-change rule covers one or two files, not a sweep. Recorded in `docs/lanes/cross-lane.md` for the games lane. Roulette and blackjack are the two named so far.
+- Items 1, 3, 4, 5 are queued below, not yet probed.
+
+## Section UI-W406: next items
+1. Lobby: the jump chips' names are unchanged after the group role (UI-W398 names). Check: probe `.jump-chip` text on dice and slots visits.
+2. Lobby: the tile grid name is read before its first tile (group label, then tiles). Check: probe the first tile's ancestor chain for the labelled group.
+3. Lobby: the filter tabs' `aria-selected` follows a click. Check: click the second tab and read `aria-selected`.
+- Next: UI-W406-3.
+
+## UI-W406 results (2026-12-03)
+- 1. Jump chip names: "Gem Rush Slots", "Dice Roll Table". Pass.
+- 2. Tile group: the first tile sits inside a `role="group"` labelled "Games". Pass.
+- 3. Filter `aria-selected` after a click: Slots is "true", the others "false". Pass.
+
+## Section UI-W407: five more Vision items, each with its check
+1. Lobby: the "Clear search" button sits inside the no-match group so it is read with its message. Check: probe the `.no-match-clear` ancestor chain for a shared container with `.no-match`.
+2. Game screens: the header's game title is an H1 that screen readers reach first on each game. Check: the first heading on dice is the H1 "Dice Roll" (UI-W390-4 says yes; re-check on roulette).
+3. Lobby: the hero's H1 and H2 are the first two headings in document order. Check: `h1, h2` order on the lobby.
+4. Game screens: the bet input-free bet line total updates announce nothing noisy (no live region) — confirmed in UI-W398. Check: no `aria-live` on `.bet-line` value (regression guard).
+5. Lobby: the search field's count line is read after the field (describedby order). Check: the count element's DOM position is after the field.
+- Next: UI-W407-2 (roulette H1).
+## UI-W376 results (2026-12-03): second Vision set, items 2 and 3
+- Item 2, dialog widows at 390 px (`dialog-widows.cjs`): 294 dialogs, 602 paragraphs, 0 one-word last lines. Exit 0. Pass.
+- Item 3, text widows at 320, 390 and 1280 px (`text-widows.cjs`): 4308 paragraphs and titles measured across 281 screens and the lobby, 0 one-word last lines. Exit 0. Pass; the 11.5 px filter pills create no new widow.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 4 (focus-return at 844 by 390; add a width option if needed).
+
+## UI-W377 results (2026-12-03): second Vision set, item 4
+- focus-return.cjs gained `--height N` (default 844; shared tooling, UI lane). Parses.
+- `--width 844 --height 390`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 5 (picture gap, `picture-gap.cjs --min 10`).
