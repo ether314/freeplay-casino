@@ -303,6 +303,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - On a phone (560 px wide or less, 900 px tall or less) the Three Card's cards are 62 by 90 px and its chips 48 px, so the plain screen's Deal button ends at 844 px, in view at 390 by 844. Its boosted twin still needs its title shortened (recorded in the lane notes).
 
+## UI lane: Sic Bo's three dice on one row on a phone
+
+- On a phone (560 px wide or less) the three Sic Bo dice sit on one row, 84 px each, instead of wrapping to two rows, so the Roll button is in view at 390 by 844 (it ended at 902 px).
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
