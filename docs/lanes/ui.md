@@ -19207,10 +19207,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9aj-3 (Vision): the `.tile` link height at 390 is ≥ 44 px (it is large, so this is expected; record). Check: measure one tile. Files: none unless it fails.
 4. UI-V9aj-4 (Vision): the lobby's "Your numbers" dialog text uses American spelling. Check: open the dialog, grep its text for the same British list. Files: js/main.js only if it fails (shared file: merge main first).
 5. UI-V9aj-5 (Vision): the search placeholder and messages use "matches" (not "matche"s). Check: the count line text for "gem" reads "games match". Files: none unless it fails.
-- Next: UI-V9aj-1.
 
 
 ## UI-W278 results
 
 - W278-1 Contrast audit at 390 px, 282 screens: clean. Pass; no code change.
 - Next: UI-W279-1, the contrast audit at 1280 px (`node tools/ui/audit.cjs contrast --widths 1280 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each is fixed or recorded as an accepted exception.
+
+## UI-V9aj results (2026-12-03): all pass, no code
+- V9aj-1: a grep of js/lobby.js and index.html for British spellings → only `colour` as a JavaScript parameter name (code, not visible text). Pass.
+- V9aj-2: no visible `.jump-chip`, `.featured`, `.filter`, `.btn` or `a.tile` under 44 px at 390 px. Pass.
+- V9aj-3: a tile at 390 px is 284 px tall. Pass.
+- V9aj-4: the "Your numbers" dialog text (1086 characters) has no British spellings in the list checked. Pass.
+- V9aj-5: "gem" → "12 games match “gem”". Pass.
+- Next: write UI-V9ak (the UI-V9aj queue is done).
+
