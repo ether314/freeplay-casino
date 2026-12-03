@@ -7723,10 +7723,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: R5 clean: `dialog-widows.cjs --width 600` exits 0 (294 dialogs, 602 paragraphs, 0 one-word last lines).
 - 2026-12-03: queue empty after R1 to R5 (R2 a recorded limit); five new items (S1 to S5) written below. S1 is next.
 - 2026-12-03: S1 done: game-title widows at 600 px were 12 non-lobby. `css/app.css`, 561 to 700 px band: the game title h1 goes from 26 px to 23 px. Non-lobby widows at 600: 1 ("Edge Walk Boost", which still wraps alone at 22 and 23 px). Title sizes at 600: two sizes (23 and 24), as the rule allows; at 320 and 390 unchanged. Audit clean on edgewalkboost and diceraceboost. A 22 px try was reverted; the 360 px rule was briefly changed by a sed and restored (diff checked).
-- 2026-12-03: queue, next five (each with its check; S2 is next):
+- 2026-12-03: S2 clean: under-13 px text at 1280 by 720 is 0.
+- 2026-12-03: S3 done: at 1280 by 720 the main action was below the window on 15 routes; the closest were dice, boost dice, dice duel and three card poker (Roll and Deal at 763 to 772 px). `css/app.css`: in the 760-high-and-less band, those four screens are zoomed to 0.8, and their labels, odds pills, bet buttons, chips and muted text go to 16.4 px CSS (13.1 px on screen). Main actions below 720: 15 to 9. Under-13 px at 1280 by 720: 0. Audit clean on dice, diceduel, threecard and boostdice.
+- 2026-12-03: queue, next five (each with its check; S4 is next):
   - S1 (done, see the log): the game-title widows at 600 px (12 titles, R4): measure the title font sizes at 600 (`title-sizes.cjs --widths 600`) and try a 561 to 700 px title size that keeps two sizes per width. Check: the widow count drops, and `title-sizes.cjs --widths 600` still shows at most two sizes.
-  - S2: small text at a short desktop window (`small-text.cjs --below 13 --width 1280 --height 720`) was 0 after K2. Re-run it after the R changes. Check: 0.
-  - S3: fold at the short desktop window (`fold-check.cjs` cannot take 1280 wide, so measure the main buttons with `landscape-check.cjs --viewports 1280x720`). Check: the count is recorded and any route that moves under 720 with no new rule is fixed.
+  - S2 (clean, see the log): small text at a short desktop window (`small-text.cjs --below 13 --width 1280 --height 720`) was 0 after K2. Re-run it after the R changes. Check: 0.
+  - S3 (done, see the log): fold at the short desktop window (`fold-check.cjs` cannot take 1280 wide, so measure the main buttons with `landscape-check.cjs --viewports 1280x720`). Check: the count is recorded and any route that moves under 720 with no new rule is fixed.
   - S4: background contrast audit after the Q and R colour and size changes (`node tools/ui/audit.cjs contrast --report FILE`, one pid wait). Check: `CONTRAST: clean`, `DONE exit=0`.
   - S5 (Vision): picture gaps at 600 px (`picture-gap.cjs --min 10 --width 600`). Check: exit 0.
 
