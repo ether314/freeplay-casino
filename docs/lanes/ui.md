@@ -18148,6 +18148,20 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W216b-1.
 
+## UI-W270 results
+
+- W270-2 Horses horse picks press at 320: no change before the fix (a gap). Fixed (UI-W270-2 in css/app.css): `body .hr-pick:active:not(:disabled)` sinks 2 px (matrix 0, 2). `audit --ids horses --widths 320` exit 0. Pass.
+- Horses bet chips at 320: sink 2 px already (matrix 0, 2). Pass.
+- Blackjack chip at 320: sinks 2 px already (matrix 0, 2). Pass.
+- W270-1 (skip control to Spin on Roulette) is a games-lane file change: parked as a Vision item, not shipped in this cycle.
+
+## Section UI-W271: next queue (each with its check)
+
+1. Vision: Horses and Blackjack bet controls at 390 px press check (Clear, ½, 2×). Check: a press measurement on each.
+2. Standing: `node tools/lane/ship.cjs --smoke horses,baccarat,roulette,dice,lobby` after each section.
+
+- Next: UI-W271-1.
+
 ## UI-W216b result (2026-12-03): lucky and whack at 390, sloth group at 1024 clean
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `audit --ids lucky5boost,luckyseven,whack --widths 390`: exit 0.

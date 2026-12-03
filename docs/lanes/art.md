@@ -6254,3 +6254,8 @@ Written when the ninety-ninth queue closed. The 1x phone halo draw path stays pa
 1. Sin win copies at 1366 by 768, 2x (the master case): `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1366 H=768 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: which copy (288 or master) is drawn for each sin at its px, and the PSNR of any 288 drawn (with `ptpsnr2.py`) at its px.
 2. Star burst at 1366 by 768, 2x: `IDS=slots W=1366 H=768 DPR=2 TARGET=star-burst MAX_MS=240000`. Check: the star's drawn file and px; its PSNR (the 288 copy against `star-burst.webp`) at the drawn px, or the master note if it draws the master.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundredth, results (2026-12-03)
+2. Star burst at 1366 by 768, 2x: SEEN after 15 spins. `star-burst-288.webp` drawn three times at 206 device px. `ptpsnr.py 206`: 40.3 dB. Passes, close to the bar: a WATCH item. The star keeps the 288 rung at that width (the 384 master is the only other copy); a ladder change would be a games-lane decision, so none is made here.
+1. Sin win copies at 1366 by 768, 2x: not run this pass (carried to the one-hundred-first queue).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
