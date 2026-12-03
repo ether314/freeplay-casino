@@ -5024,3 +5024,10 @@ Blocked (2026-12-03, kind 1 and 2, Tried twice or more): the 320 by 568, 2x pick
 3. The gem paytable's 28 px icons at 390 by 844, 2x (56 device px): one PSNR of the 64 px copy at that size, for the notes' Paytable row. Check: the figure in the notes; under 39 dB is a limit with its bytes.
 4. The Vault tile's coin at 320 by 568, 1x (the 1x narrow phone): the copy and its ratio via `netlog-coin1x.cjs` at that size. Check: one line in the notes.
 5. The ui lane's reply on the Vault icon column and pill: one line per run. Check: one line in the notes.
+
+Eighteenth Vision 1 and the Blocked 320 px entry (RESOLVED 2026-12-03, cause found, no repo change):
+- The probe (`q107/sizesprobe.cjs`, `q107/crownprobe.cjs`, at 320 by 568, 2x) lists every crown image: the flat hero's crown (`sym3('crown', 'g2', '124px')`, drawn 122 CSS px) is the first to load, and it picks `crown-288`. Each tile crown (`sizes` `min(30vw, 107px)`, drawn 94 to 96 CSS px, so its own need is 192) also shows `crown-288`. The seven, diamond, emerald and topaz agree: the seven's hero copy (93 px) is 192 and its tile seven is 192; the diamond's hero copy (130 px) is 288 and its tile diamond is 288; the emerald and topaz have no hero image and pick 192 themselves.
+- The test that confirms it: in the throwaway site the hero crown's `sizes` was set to 40 px. Its copy becomes `crown-96`, and the tile crowns then pick `crown-192` (the 192 copy, as their own size needs). So the 288 pick on the tile crowns is the reuse of the hero's 288 copy, which the hero needs at 2x.
+- Cause: a same-URL image earlier on the page sets the copy the tile crowns take. Not a srcset bug in the art copies.
+- Decision (no repo change): the hero's 288 is needed at 122 CSS px, 2x, so the bytes are paid already; the tile reuses them. A 192 pick for the tiles would save nothing while the hero fetches 288, and the hero's `sizes` belongs to the ui lane. With WebGL on, the flat hero gems are not downloaded (the JK note), so the tile picks its own copy there; that case is not measured here.
+- Earlier Blocked entry: resolved by this cause. The three tried attempts stay recorded as the evidence.

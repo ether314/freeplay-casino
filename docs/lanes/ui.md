@@ -15781,17 +15781,34 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W172-1.
 
-## UI-W172 result (2026-12-03): audits clean; one decision on tap sizes at 1024
+## UI-W172b result (2026-12-03): audits clean; one decision on tap sizes at 1024
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `audit --ids dice,slots,roulette --widths 1024`: exit 0.
 - 2. `text-widows --widths 1024 --ids dice,slots,roulette`: exit 0.
 - 3. `tap-size` at 1024 px: 11 of 126 targets under 44 px (slots 6, dice 4, roulette 1): three `a.back` (68x24), two `button.step` (27x27), and one each of a link, two `pm-btn`, and three `btn` at 40 to 68 px wide by 42 px tall. At 390 px the same three routes have 0 under 44 px. Decision: no change at 1024 px. The 44 px target rule is a phone rule (touch), and a desktop pointer at 1024 px is served by these controls at their current size. Rejected: enlarging them at 1024 px (would change the desktop game-head layout on every game for no touch gain). Recorded as a decision, not a limit.
 - 4. `audit --ids lobby --widths 768`: exit 0.
 
-## Section UI-W173: next queue, by looking (2026-12-03)
+## Section UI-W173b: next queue, by looking (2026-12-03)
 1. Roulette at 768 px: `audit --ids roulette --widths 768` exit 0 (the header second row noted in UI-W170's read, now as this section's check).
 2. Slots at 1024 px: `fold-check` over slots; record whether the spin button is below the fold at 1024 by 768. Check: the count is recorded; no change unless a button is cut off.
 3. Dice at 1024 px: read the screenshot of the dice header and the first bet row. Check: viewport read; no clipped control.
 4. Lobby at 1024 px: `picture-gap --min 10 --width 1024` on the lobby if the tool supports it, else record "not supported".
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W173-1.
+
+## UI-W185 result (2026-12-03)
+
+- Lobby hero at 414 px (item 1): fixed. The 3D hero's red gem touched the top of "the" (about 0 to 2 css px). Measured: the layer rises 4 px inside its card on phones up to 420 px (css/app.css, `@container (max-width: 420px)`), which puts the gem about 10 css px above "the". A rise of 10 px was tried first: it cleared the title but clipped the pink diamond at the card's top edge, so it was reduced to 4 px. The gem is 3D (the art lane's render), so the layer's position is the only change. Audit clean at 320, 360, 390 and 414 px.
+- Progress page gutter at 320, 360 and 390 px (item 2): fixed. The page's own 16 px padding stacked on the view's 16 px gutter, so the cards sat 32 px in. Now both edges read 16 px at 320, 360 and 390 px, and 17 px at 560 px. Desktop unchanged (40 px at 800 px). Css rule: `body .pg-page` under 560 px (css/app.css). Audit clean at 320, 360 and 390 px. The Arcade page uses the same container; it is not in the audit's route list, so it is not checked here (recorded for the next cycle).
+- Keno at 360 px after ten picks (item 3), Roulette at 360 px after one red chip (item 4), Dice at 360 px after a roll (item 5): not read in this cycle; carried into W186.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W186: next queue, by looking
+
+1. Arcade page at 360 px: the same container as Progress (UI-W185-2); read the arcade cards and the sort row at 360 px with the 16 px gutter. Check: `audit --ids progress --widths 360` exit 0 plus the viewport read of the arcade section (the page's arcade tab or scroll).
+2. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+3. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+4. Dice at 360 px after a roll: the result line and the Roll row on the first screen with the tighter layout. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+5. Lobby hero at 360 px: the gem's clearance after the 4 px rise. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+
+- Next: UI-W186-1 (Arcade page at 360 px, the 16 px gutter).
