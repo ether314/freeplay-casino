@@ -5239,3 +5239,16 @@ Written when the twenty-eighth queue closed. Each item names its check.
 1. The Paytables of the other slot games with an icon row (any route in `GAMES` whose name carries a Paytable and a `.paytable img` row, in the games lane's files), at 390 by 844, 2x, WebGL on: the copy each row takes and PSNR at the drawn size, one line per route. Check: a line per route; any row under 39 dB gets a fix or its own item.
 2. The lobby's symbol art at 1x 390 by 844 and 1280 by 800, WebGL off: the copy each lobby tile takes and PSNR at the drawn size, one line per route family. Check: the figures in these notes; any under 39 dB gets its own item.
 3. Item 3 of the twenty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-ninth item 1 (DONE 2026-12-03, by the source; no new measurement needed): the only Paytables that draw sprite images are the ones already measured. `js/games/gem-hd.js` and `js/games/vault3d.js` use `gem3d`'s `spriteIcon` (HD Gem Rush: twenty-fourth item 2 and twenty-eighth item 1; Vault Rush and Boost: twenty-third item 2 and twenty-eighth item 1, the same module and the same sprite map); the base and Boost Gem Rush use `spriteImg` in `js/games/slots.js` (twenty-fifth and twenty-eighth). The sins games' art is their own reel-win images (`assets/sins/win/`), not a Paytable icon row, and the other slot games draw flat SVG icons (not judged, flat art). Decision: no route is left to measure in this item. Vault Boost shares the Vault Rush's copies by its module, so it is not measured again.
+
+Twenty-ninth item 2 (DONE 2026-12-03, `tools/assets/sprite-ratio.cjs --routes lobby --cases 1280x800@1,390x844@1 --webgl-off`): the lobby at 390 by 844, 1x is clean (10 sprites, 0.92 to 1.35). At 1280 by 800, 1x one row is over-size: the lobby crown takes crown-128 at 83 device px (1.55 times; the sizes say 124 px). Its PSNR at 83 px: crown-128 48.6 dB (sharp); crown-96 41.9 dB. Decision: accepted as bytes only, recorded as a limit in the tool (`isParked`), and the sizes belong to the ui lane's `js/lobby.js`, so the fix is the ui lane's to decide. The lobby check now exits 0 with 1 row parked and 0 new.
+
+Twenty-ninth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirtieth (2026-12-03)
+Written when the twenty-ninth queue closed. Each item names its check.
+
+1. The lobby's sprite tiles at 320 by 568, 1x, WebGL off: the copy each tile takes and the PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+2. The lobby crown's copy choice at 1280 by 800, 1x, WebGL off (the 124 px `sizes` of the ui lane's `js/lobby.js`): a decision whether the 96 copy (41.9 dB at 83 px, 1.16 times) should replace the 128 copy there. Check: the decision and its reason in these notes, with the cross-lane line if the ui lane's file changes.
+3. Item 3 of the twenty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
