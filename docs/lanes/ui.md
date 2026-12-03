@@ -14226,3 +14226,17 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The progress card's claim row at 320 px: screenshot. Check: `audit --ids progress --widths 320` exit 0 plus the screenshot read.
   5. The Gem Swap screen at 390 px: screenshot the board and hint. Check: `audit --ids gemswap --widths 390` exit 0 plus the screenshot read.
 - Next: UI-W133-1 (the lobby tile grid at 390 px, screenshot).
+- UI-W133 item 1 LOOKED (lobby tile grid at 390 px, scrolled): clean. Art, names and ENTER labels read clearly; a badge partly under the sticky header is the scroll position, not a fault.
+- UI-W133 item 2 DONE: the hero canvas at 320 by 568 is inside the frame (canvas 151 to 224 px, card 139 to 358), `audit --ids lobby --widths 320`: clean (exit 0).
+- UI-W133 item 3 PARTLY: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0). The Paytable screenshot is NOT yet read; carried to UI-W134 item 1.
+- UI-W133 item 4 DONE: `audit --ids progress --widths 320`: clean (exit 0). Screenshot not read yet.
+- UI-W133 item 5 LOOKED (Gem Swap at 390 px): clean. The full board fits and the hint wraps cleanly; `audit --ids gemswap --widths 390`: clean (exit 0).
+
+## Section UI-W134: the queue, by looking (2026-12-03)
+
+  1. The Paytable dialog at 390 px (carried over from UI-W133 item 3): open it from dice, screenshot. Check: `focus-return --width 390` exit 0 plus the screenshot read.
+  2. Mines at 390 px: screenshot the first screen. Check: `audit --ids mines --widths 390` exit 0 plus the screenshot read.
+  3. Baccarat at 390 px: screenshot the first screen. Check: `audit --ids baccarat --widths 390` exit 0 plus the screenshot read.
+  4. The progress route at 320 px: screenshot the top two cards. Check: `audit --ids progress --widths 320` exit 0 (done) plus the screenshot read.
+  5. The arcade at 1280 px: screenshot the top block. Check: `audit --ids arcade --widths 1280` exit 0 plus the screenshot read.
+- Next: UI-W134-1 (the Paytable dialog at 390 px).
