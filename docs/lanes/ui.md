@@ -1689,10 +1689,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 1043 (2026-12-03: the laps run from `reddog`; 1043 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1043 is complete when item 3 is recorded)
+
+1. **Review lap at 390 px from `reddog`.** NEXT. Check, as written: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap1043`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1043d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+3. **Full audit in the background.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1043.txt`, started in the background with its pid written to `.git/lane-waiting` and one wait for its exit (never polled); the report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1043.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
+
 ## Laps backlog 1042 (2026-12-03: the laps run from `pachinko`; 1042 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1042 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `pachinko`.** NEXT. Check, as written: `shots --after pachinko --count 6 --widths 390 --out <scratchpad>/lap1042`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1042d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `pachinko`.** DONE (2026-12-03). `shots --after pachinko --count 6 --widths 390` covered coinpusher, fivecard, fivecardboost, triple, pickbox and pickboxboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps, `audit pills` clean. Returns against the simulators: Five Card 96.18% (`simulate-fivecard` 96.1768%) and its Boost 102.00%; Triple Seven 96.11% (96.1125%); Pick a Box 96% (96.0000%) and its Boost 102% (102.0000%). Pays against the math files: Five Card 2 to 500 (`PAY`) and 2.18 to 530.36 (`BOOST_PAY`); Triple Seven 200, 25, 15, 10 and 3 (`PAY`); Pick a Box 2.88, 1.92 and 0.96 (`PRIZES`), and 3.06, 2.04 and 1.02 (`BOOST_PRIZES`). Coin Pusher is free play with no return on screen. The fifth pill of Triple Seven sits alone on its row by design: a two-column odds box whose odd last pill spans both columns is exempt from the widow rule. One comment in the games lane's `fivecard-math.js` swaps the two Five Card tables (logged in `cross-lane.md`). No change. Cursor for item 2: `pickboxboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`pickboxboost`).** DONE (2026-12-03). `shots --after pickboxboost --count 6 --widths 1280` covered twodice, lucky5, tripleboost, nudge, nudgeboost and reddog; each first frame read; `audit --ids --widths 1280` clean. Returns against the simulators: Two Dice "about 96%" (per total 95.97% to 96.00%, `simulate-twodice`), Lucky Five 96.19% (96.1906%), Triple Seven Boost 102% with 102.05% in its copy (102.0500%), Nudge Reels 96% (96.0000%), Nudge Reels Boost 102% (102.0000%), Red Dog 96% (96.0014%). Rungs against the cent at a ₿5.00 stake: all exact except Two Dice totals 6 and 8. They read ₿6.91 for a ₿1 stake, which is ₿34.55 at ₿5, but the pay is ₿34.56: the whole-unit floor in `twodice-math.js`, one cent in the player's favour, documented there. No change. Two Dice 7 reads ₿5.76 for ₿1, which is ₿28.80 at ₿5, exact. Red Dog 3.5, 1.95 and 1.17 pay ₿22.50, ₿14.75 and ₿10.85 back at ₿5.00; Nudge 13, 5 and 2 to 1 and Triple Seven Boost 16 and 17 to 1 are whole cents. Lucky Five's Paytable was not opened here; every rung in `lucky5-math.js` is a whole number, so each is a whole cent at ₿5.00. No stage looked off-centre. Cursor for block 1043: `reddog`.
 
 ## Laps backlog 1041 (2026-12-03: the laps run from `repeatrollboost`; 1041 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1041 is complete when items 1 and 2 are done)
 
@@ -8345,6 +8351,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1042 item 2 done (1280 px `pickboxboost` to `reddog`): six first frames read, audit clean; every return matches its simulator; rungs checked at ₿5.00, with one cent of floor on Two Dice totals 6 and 8 (in the player's favour, by design); no change. Block 1042 complete; block 1043 (laps from `reddog`, then the full audit) is next.
+- 2026-12-03: Laps backlog 1042 item 1 done (390 px `pachinko` to `pickboxboost`): six frames read; audit, fold-check and pills clean; returns match the simulators; the games lane's `fivecard-math.js` comments swap the two Five Card tables (logged in `cross-lane.md`); no change.
 - 2026-12-03: Laps backlog 1041 item 2 done (1280 px `gembreaker` to `pachinko`): six first frames read; all six are free play; the Lucky Numbers odds table and the Penalty Shootout save rates match `check-lottery` and `check-penalty`; no change. Block 1041 complete; block 1042 (laps from `pachinko`) is next.
 - 2026-12-03: Laps backlog 1041 item 1 done (390 px `repeatrollboost` to `gembreaker`): twelve frames read; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; Top Die, Top Die Boost, Craps and Craps Boost returns, ranges and pills match `simulate-topdie` and `simulate-craps`; Gem Stack and Gem Breaker are free play. Cursor `gembreaker`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1040 item 3 done: full `audit all` (pid 28951, one wait) ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9); `DONE exit=0`. The diff since 3155891d changed, so `audit gap` ran: GAP clean (280 screens at 1280 px; 249 with a line, 31 with none), exit 0. Block 1040 complete; block 1041 (laps from `repeatrollboost`) is next.
@@ -21827,6 +21835,22 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W332-2 (Paytable Close button and dialog text in hover at 390 px).
 
+## UI-W334 results (2026-12-03)
+- 1. `return-text.cjs`: exit 0. 280 routes, 240 with a header return, 220 body returns checked, 0 mismatches. Pass.
+- 2. `name-check.cjs`: exit 0 (two page headings, "Arcade" and "Your progress", name their routes). `title-check.cjs`: exit 0, 280 of 280 game titles name the game, 0 mismatches. Pass.
+- 3. `dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
+- 4. `focus-return.cjs --width 390`: exit 0. 294 dialogs opened and closed by Escape, focus returned to the opener in all 294. Pass.
+- 5. `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across 281 routes. Pass.
+
+Every check in UI-W334 passes. No code change was needed.
+
+## Section UI-W335: next queue (each with its check)
+1. Run the whole audit in the background (`node tools/ui/audit.cjs all --report <scratch>/all.txt`, about eight minutes), with a `.git/lane-waiting` pid wait as the README describes. Check: exit 0, and the report's last line recorded here.
+2. `node tools/ui/picture-gap.cjs --min 10` at 390 px: the gap above and below each game's picture. Check: exit 0, or each gap under 10 px recorded with the fix.
+3. `node tools/ui/arcade-hud.cjs --widths 320,390`: the nine arcade stat boxes at both widths. Check: exit 0, recorded here.
+4. `node tools/ui/text-widows.cjs` (390, 1280, 320 px): one-word last lines. Check: the count recorded here; the lobby's three-word titles are a recorded limit (section 104).
+5. `node tools/ui/fold-check.cjs` at 390 by 844: the game action buttons below the fold. Check: the count recorded here (lane standard: zero).
+- Next: UI-W335-1.
 ## UI-W332-2 result (2026-12-03)
 - Paytable Close button of slots in hover at 390 px: 1 measured, 11.32:1 on rgb(250,203,117). Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -21835,3 +21859,37 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 1. Paytable Close button in hover at 390 px for vaultrush and gem3d (`--hover --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
 2. Paytable dialog body text at 390 px in hover (`--hover --open Paytable --sel "[role=dialog] p, [role=dialog] li"`) for slots. Check: lowest at least 4.5:1.
 - Next: UI-W333-1.
+
+## UI-W333-1 result (2026-12-03)
+- Paytable Close button in hover at 390 px: vaultrush 11.88:1, gem3d 11.88:1 (both rgb(255,208,121)). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W333-2 (slots Paytable body text in hover at 390 px).
+
+## UI-W333-2 result (2026-12-03)
+- Slots Paytable body text (p, li, span) in hover at 390 px: 3 measured, lowest 12.03:1, highest 14.09:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W334: queue (each with its check)
+1. Lobby filter chips in hover at 1280 px (`--route lobby --width 1280 --hover --sel <filter chip selector>`). Check: lowest at least 4.5:1. Files: none unless a fix is needed (css/app.css).
+2. Disabled controls at 1280 px on slots (`--route slots --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or a recorded measurement with the reason.
+- Next: UI-W334-1.
+
+## UI-W334 results (2026-12-03)
+- W334-1 lobby filter chips (`.filters .filter`) in hover at 1280 px: 5 measured, lowest 9.30:1 (rgb(226,185,110), "All games · 280"), highest 16.98:1. Pass.
+- W334-2 disabled buttons at 1280 px: slots has none at rest (NOMATCH, not a pass). pickthree `button:disabled`: 1 measured, Draw 5.35:1 on rgb(171,139,83). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W335: queue (each with its check)
+1. Lobby filter chips in hover at 390 px (`--route lobby --width 390 --hover --sel ".filters .filter"`). Check: lowest at least 4.5:1.
+2. Disabled buttons at 1280 px on blackjack, where a rest state exists (`--route blackjack --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or NOMATCH recorded as no rest-state control.
+- Next: UI-W335-1.
+
+## UI-W335 results (2026-12-03)
+- W335-1 lobby filter chips in hover at 390 px: 5 measured, lowest 9.47:1 (rgb(227,187,112)), highest 16.98:1. Pass.
+- W335-2 blackjack `button:disabled` at 1280 px: NOMATCH, so no disabled control at rest on that route. Recorded, not a pass or a fail.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W336: queue (each with its check)
+1. Paytable body text for vaultrush in hover at 390 px (`--route vaultrush --width 390 --hover --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"`). Check: lowest at least 4.5:1.
+2. Paytable body text for gem3d in hover at 390 px (same selector, `--route gem3d`). Check: lowest at least 4.5:1.
+- Next: UI-W336-1.
