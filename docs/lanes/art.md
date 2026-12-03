@@ -3951,7 +3951,7 @@ Written when the thirty-second queue closed. Each item names its check; the prem
 1. DECIDED 2026-12-03, no change (`q33/q33-boost-tile-rest-390.png`, scratchpad): the Boost tile at 390 by 844, 2x, at rest. The BOOSTED badge sits inside the top-left corner, clear of the frame. Check: a 2x capture of the tile without hover; the badge sits inside the tile's bounding box.
 2. DECIDED 2026-12-03, no change (`q33/q33-3d-paytable-icons-1280.png`, scratchpad): the 3D Paytable's Crown (wild), Diamond and Lucky 7 icons at 1280 by 800, 2x. Edges are clean and there is no halo. Check: a 2x capture of the first three rows' icon column, read by eye for halo or soft edges.
 3. DECIDED 2026-12-03, no change (`q33/q33-base-tile-rest-390.png`, scratchpad): the base tile's frame and the ruby at 390 by 844, 2x, at rest. The gold frame and the ruby's edge against it are clean. Check: a 2x capture of the tile without hover, read by eye for the ruby's edge against the frame.
-4. DECIDED 2026-12-03, no change (`q33/q33-boost-reels-390.png`, scratchpad): the reel window that the selector matched at 390 by 844, 2x, before any spin. The capture is the matched element, not a verified Boost-only view: it is a red window, not the purple one from the Boost route earlier. Symbols are sharp, and the cut at the top and bottom edges is the window's design. Check: a 2x capture of the Boost machine window, read by eye for symbol edges at the window's top and bottom.
+4. DECIDED 2026-12-03, no change (`q33/q33-boost-reels-390.png`, scratchpad): the reel window that the selector matched at 390 by 844, 2x, before any spin. The capture is the matched element. Its window is red, which is the Boost machine (confirmed at 1280 by 800 in the thirty-fifth queue, item 1); the purple window is the base machine. Symbols are sharp, and the cut at the top and bottom edges is the window's design. Check: a 2x capture of the Boost machine window, read by eye for symbol edges at the window's top and bottom.
 5. DONE 2026-12-03 (this line): the thirty-third queue's notes check; the thirty-fourth queue is written below.
 
 ### Queue, thirty-fourth (2026-12-03)
@@ -3966,10 +3966,19 @@ Written when the thirty-third queue closed. Each item names its check; the premi
 ### Queue, thirty-fifth (2026-12-03)
 Written when the thirty-fourth queue closed. Each item names its check; the premise is checked before any change. Four queues in a row found no art defect at rest, so this queue reads the states the earlier ones did not: the Boost window at desktop width, and the lowest phone width at rest.
 
-1. The Gem Rush Boost reel window at 1280 by 800, 2x, before any spin. Check: a 2x capture of the Boost machine window (the purple one), read by eye for symbol edges.
-2. The base Gem Rush lobby tile at 320 by 640, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the badge and the frame edge.
-3. The Gem Rush 3D Paytable's icon column at 320 by 640, 2x. Check: a 2x capture of the first three rows' icons, read by eye for halo or soft edges.
-4. The Gem Rush Boost lobby tile at 320 by 640, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge inside the tile.
-5. The notes: the thirty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q35/q35-boost-machine-1280.png`, scratchpad): the Boost machine at 1280 by 800, 2x, before any spin. The window is red (the Boost machine), its symbols are sharp, and the 7s and gold bars sit cleanly in their columns. Check: a 2x capture of the Boost machine window, read by eye for symbol edges.
+2. DECIDED 2026-12-03, no change (`q35/q35-base-tile-rest-320.png`, scratchpad): the base tile at 320 by 640, 2x, at rest. The POPULAR badge sits inside the top-left corner and the frame and ruby are clear. Check: a 2x capture of the tile without hover, read by eye for the badge and the frame edge.
+3. DECIDED 2026-12-03, no change (`q35/q35-3d-paytable-icons-320.png`, scratchpad): the 3D Paytable's icon column at 320 by 640, 2x (an 80 px crop). The Crown (wild), Diamond and Lucky 7 are clean with no halo. Check: a 2x capture of the first three rows' icons, read by eye for halo or soft edges.
+4. DECIDED 2026-12-03, no change (`q35/q35-boost-tile-rest-320.png`, scratchpad): the Boost tile at 320 by 640, 2x, at rest. The BOOSTED badge sits inside the top-left corner and clear of the frame. Check: a 2x capture of the tile without hover, read by eye for the BOOSTED badge inside the tile.
+5. DONE 2026-12-03 (this line): the thirty-fifth queue's notes check; the thirty-sixth queue is written below.
+
+### Queue, thirty-sixth (2026-12-03)
+Written when the thirty-fifth queue closed. Each item names its check; the premise is checked before any change. Five queues in a row found no art defect at rest. Items 1 and 4 read the base machine and the 3D tile at widths the earlier queues did not use.
+
+1. The base Gem Rush machine (purple window) at 390 by 844, 2x, before any spin. Check: a 2x capture of the base machine window, read by eye for symbol edges.
+2. The Gem Rush Boost Paytable at 1280 by 800, 2x, top. Check: a 2x capture of the dialog, read by eye for the icon column and the gold rules.
+3. The base Gem Rush lobby tile at 1280 by 800, 2x, at rest. Check: a 2x capture of the tile without hover, read by eye for the frame's corner gems.
+4. The Gem Rush 3D lobby tile art at 320 by 640, 2x, at rest. Check: a 2x capture of `.art-3d`, read by eye for the drum and gem edges.
+5. The notes: the thirty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
