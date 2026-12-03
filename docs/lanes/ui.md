@@ -17159,3 +17159,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W230-3 Keno Play at 390 after ten picks: top 1409, bottom 1469, enabled. Below the fold at scroll 0, as recorded in UI-W228 (Play sits under the board by design; one scroll reaches it). Decision: keep; no one-line change moves it up without shrinking the board. Recorded.
 - Next: UI-W230-4 (Lucky Numbers first Quick pick at 320 by 844, via fold-check).
+
+## UI-W201b result (2026-12-03): decision, no change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. ENTER inside a tile: the tile is one `<a>` with no inner focusable element; ENTER is a `<span>` with tabindex -1 (probe). There is no separate focus target, so the tile's focus ring is the only focus indicator, and it is already shown (UI-W200b). Decision: no change.
+
+## Section UI-W202b: next queue (2026-12-03)
+1. Vision: a tile's accessible name (the link text) reads the game name and blurb, not the decorative badges. Check: probe the first tile's accessible name (`aria-label` or text content); if it includes "POPULAR" or other badge text without need, record a decision.
+2. Vision: the tile focus ring keeps showing under reduced motion (the transform is removed, the ring must stay). Check: probe with `prefers-reduced-motion: reduce` emulation: focus-visible true and outline width 3px on the focused tile.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W202b-1.
