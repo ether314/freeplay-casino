@@ -7723,3 +7723,13 @@ Queue, two-hundred-and-nineteenth (2026-12-03)
 1. Lobby at 390 by 844, 3x (the 3x phone's lobby first screen, not yet run for the tile's 3x copy): `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the tile's 3x copy is the one to watch).
 2. Sins at 390 by 844, 3x, direct check of the seven 288s at 190 px (the 3x phone's band, where the sweep has not drawn the sins): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-nineteenth, results (2026-12-03)
+1. Lobby at 390 by 844, 3x: DONE, nothing to measure (RESULT: no raster icons on these routes, 1 vector skipped). The phone lobby shows no dice here, so the tile's 3x copy is not drawn at this route's first screen.
+2. The seven sins' 288s at 190 px (direct, the 3x phone's band): DONE, all at or above 39 dB. Lowest sloth 40.5 dB (watch row); greed 41.0.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-twentieth (2026-12-03)
+1. Paytable at 390 by 844, 3x (the phone's Paytable at 3x, where the 144 copies draw at 108 px; the queue 46 family was measured once, not on this run): `SIZES=390x844@3 IDS= CLICK=1 SELECTOR=.paytable-open node tools/playtest/paytable-sweep.cjs`. If `.paytable-open` is not the right selector, record the attempt and use the selector the paytable-sweep script's own default takes. Check: RESULT line; any 144 copy under 39 dB named.
+2. Sins at 1024 by 768, 1x, direct check of the seven 288s at 150 px (the tablet's 1x band, not yet recorded at this width): `python3 -I tools/playtest/win-psnr.py 150 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
