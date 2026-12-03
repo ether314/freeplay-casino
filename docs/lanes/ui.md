@@ -21381,3 +21381,16 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 1. Vision: measure the green "₿10" chip in its hover state at 1280 px: hover it with Playwright before sampling (`locator.hover()`), then sample. Check: at least 4.5:1, recorded here.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W318-1.
+
+## UI-W318 results (2026-12-03)
+- `text-contrast.cjs` gained `--hover` (hovers each measured element before sampling) and `LIST_LOW=1` (lists every line below 4.5:1).
+- W318-1 roulette buttons in hover at 1280 px, before the change: lowest 4.08:1 on "2nd 12₿0" (rgb(77,137,117)). The `.spot:hover` overlay (rgba(255,255,255,.24), css/app.css line 475) lightened the spot under its white text.
+- Decision: overlay .24 to .14. After it: roulette hover at 1280 px lowest 5.02:1 (₿10); at 390 px lowest 5.00:1 ("2nd 12₿0"). Both pass. Rejected: a darker text or per-spot colours; the overlay is one shared line and keeps the lift.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W319: next queue (each with its check)
+
+1. Vision: run every game's enabled buttons in hover at 1280 px (the same loop as W316-1, with `--hover`), and list any below 4.5:1 with `LIST_LOW=1`. Check: no line below 4.5:1, or each one recorded here with its fix.
+2. Vision: the lobby's tiles and chips in hover at 1280 px. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W319-1.
