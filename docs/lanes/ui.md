@@ -10853,3 +10853,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,progress,arcade` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V39-1.
+- 2026-12-03: UI-V39-1 measured and fixed: on the Progress page at 1280 px the Daily bonus card was 637 px tall (stretched to the Daily chest card) for about 247 px of content. Its rule lives in css/minigames.css (features lane); the layout fix is in app.css: `.pg-page .pg-daily:not(.pg-chest) { align-self: start }` at 700 px and wider (in its own top-level media block; a first attempt landed inside the phone block and was caught by the probe). Now 247 px. Audit `progress,arcade` at 320, 390, 1280 clean (exit 0).
+- 2026-12-03: UI-V39-2 and 3 (Arcade read at 390 and 1280) remain in the queue for the next section.

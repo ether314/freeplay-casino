@@ -968,5 +968,7 @@ body .bac-zone-odds { text-wrap: balance; }
   .pg-page .arcade-sort { min-width: 44px; } /* UI-V37-5: the sort headers were 36 and 42 px wide at 390 px, under the 44 px tap target */
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
 }
+/* UI-V39-1: on the Progress page's two columns the Daily bonus card was stretched to the Daily chest card's height (637 px for about 200 px of content). Top-aligned at 700 px and wider; the chest card keeps its height. */
+@media (min-width: 700px) { .pg-page .pg-daily:not(.pg-chest) { align-self: start; } }
 /* UI-V16-1: on the Arcade page the two action buttons, "Clear recent scores" and "Default order", sat flush with no gap at 1280 px: an 8 px gap between them */
 .pg-page .arcade-clear { margin-right: 8px; }

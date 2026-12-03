@@ -80,6 +80,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the Progress page's daily bonus card is no taller than its content
+
+On a desktop, the Daily bonus card was stretched to the height of the Daily chest card beside it, leaving an empty band. It now ends where its content does.
+
 ## UI lane: achievement and weekly copy shows ₿, not $
 
 Four achievement and weekly-challenge lines named amounts in dollars. They now use the ₿ the rest of the casino uses. On the Arcade page, the sort headers are at least 44 px wide on phones.
