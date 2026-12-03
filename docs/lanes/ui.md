@@ -16252,3 +16252,16 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs` exit 0 or the list of findings recorded with their reasons.
 
 - Next: UI-W200-1 (Roulette and Keno tap sizes at 320).
+
+## UI-W181b result (2026-12-03): search count shipped; contrast clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search count (shipped, `js/lobby.js` and `css/app.css`, CHANGELOG entry): "68 games match “dice”" under the field while typed; hidden when empty; "0 games match" with the no-match line on zero results. Probe: count equals the visible tiles (68), no page errors. Lobby audit at 390 and 1280 exit 0; contrast lobby exit 0. Read: the line sits just under the field, above the first tile.
+- Decision: the count is `aria-live="polite"` and muted (existing `--muted` token); the native search clear (x) is kept and enlarged to 32px (UI-W180b-2).
+- 2. Blackjack after-deal read: still carried; not read this section.
+
+## Section UI-W182b: next queue (2026-12-03)
+1. Blackjack after-deal read at 390 px (carried from UI-W178b-4). Check: the read; fix only a clipped action.
+2. Vision: the search count's pluralisation with a single match: probe `"lucky"` or any query with one match (expect "1 game match"), fix the verb to "matches" for one. Files: `js/lobby.js`. Check: probe for a one-match query reads "1 game matches".
+3. Vision: the search field's native clear on desktop (1280): probe that the × is not too large next to the field border. Files: `css/app.css`. Check: `audit --ids lobby --widths 1280` exit 0 and a read.
+4. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W182b-2.
