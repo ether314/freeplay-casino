@@ -117,6 +117,16 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-six, 2026-12-03; round thirty-five is closed: items 1 to 7 done or decided; the symbol sizes are the games lane's)
+
+1. (QUEUED) Picture sizes on the lobby at 390 px, 1x (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs`, the default route): list every over-size picture and sort it into art (a copy to add) or another lane's (a note in cross-lane). Check: the list is in this section; each art item gets its own line here.
+2. (QUEUED) Picture sizes on `gem3d` and `gemhd` at 390 px, 1x: the same sort as item 1 for the 3D and HD routes. Check: the list is recorded; no new change until the list is read.
+3. (QUEUED) Picture sizes on `slots` at 1280 px, 1x (the desktop at the lowest density): the same sort. Check: the list is recorded, and the desktop copies that flag are noted with their drawn size.
+4. (QUEUED) Sharpness of the new 1x copies: `check-sharpness.cjs --dpr=1 --width=390 slots` reads 0 soft rasters; the sharpness tool does not measure CSS background copies, so read the velvet and the glass at 390 px 1x by eye (a scratch capture). Check: a crop read by eye; no visible softening.
+5. (QUEUED) CHANGELOG consolidation: the 1x and 2x copy changes of round thirty-five (the logo, glow ring, coin stack, stage, glass, lightbar and velvet) each have a changelog line, or one combined line under the art lane's heading. Check: every item of round thirty-five is named in `CHANGELOG.md`.
+
+Round thirty-six: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round thirty-five, 2026-12-03; from round thirty-four item 3's pre-existing finds, all at 2x and 1x, not the logo)
 
 1. (DONE 2026-12-03, PASS, one cross-lane change) The WIN cell's glow (`css/scene.css` line 510, the effective rule) now uses `glow-ring-288.webp` at 2x (Lanczos from the 512 px source) and keeps the 512 px copy at 3x, so a 3x screen is not upscaled. `picture-sizes.cjs` on `gemhd` no longer flags the glow ring at 1280 px 2x (was 1.79 times) or 390 px 2x (1.76 times); 390 px 3x still reads 0 over. Logged in `docs/lanes/cross-lane.md`. Note: line 343 has the same rule but is overridden by line 510, so it is left as it was. Original item: `glow-ring.webp` (512 px) at 1280 px 2x draws 286 device px (1.79 times) and at 390 px 2x 291 px (1.76 times). Check: a copy at 288 px brings it under 1.5 times at both widths, and `check-sharpness.cjs --dpr=2` stays clean on `gemhd`.
