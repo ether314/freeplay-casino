@@ -250,9 +250,20 @@ export function mount(root, ctx) {
     class: 'tiles',
     onkeydown: (e) => {
       // UI-V9d-5: ArrowUp from the first tile returns to the search field, with its query intact
-      if (e.key === 'ArrowUp') {
-        const list = tiles.querySelectorAll('.tile');
-        if (e.target === list[0]) { e.preventDefault(); search.focus(); }
+      // UI-V9e-1: Up and Down move to the tile in the same column of the row above or below
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const list = [...tiles.querySelectorAll('.tile')];
+        const cur = e.target.closest?.('.tile');
+        if (!cur || !list.includes(cur)) return;
+        e.preventDefault();
+        if (e.key === 'ArrowUp' && cur === list[0]) return search.focus();
+        const up = e.key === 'ArrowUp';
+        const rows = list.filter((t) => (up ? t.offsetTop < cur.offsetTop : t.offsetTop > cur.offsetTop));
+        if (!rows.length) return;
+        const target = up ? Math.max(...rows.map((t) => t.offsetTop)) : Math.min(...rows.map((t) => t.offsetTop));
+        const row = rows.filter((t) => t.offsetTop === target);
+        const best = row.reduce((a, b) => (Math.abs(b.offsetLeft - cur.offsetLeft) < Math.abs(a.offsetLeft - cur.offsetLeft) ? b : a));
+        best.focus();
         return;
       }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;

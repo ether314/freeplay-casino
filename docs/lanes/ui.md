@@ -18427,7 +18427,6 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9e-3 (Vision): the featured "TODAY'S FEATURE" link is reachable by Tab before the filter chips. Check: Tab order from the field starts with the featured link's place in the DOM; record the order. Files: none unless it is wrong.
 4. UI-V9e-4 (Vision): the search field keeps its typed query when a game opened by Enter is closed with Back on a phone. Decision already recorded as "clear on return" (UI-V9b-1); check it still matches the probe. Files: none.
 5. UI-V9e-5 (Vision): the tile grid at 320 px keeps one column with the arrow moves (no tile skipped). Check: at 320 px Right from tile 1 goes to tile 2 and the tiles are all reachable. Files: none unless a tile is hidden.
-- Next: UI-V9e-1.
 
 
 
@@ -18438,3 +18437,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
 - Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
 - Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.
+
+## UI-V9e-1 result (2026-12-03): Up and Down in the grid
+- Decision: Up and Down move to the tile in the same column of the row above or below (nearest column when the rows differ in width). Up from the first tile still goes to the search (UI-V9d-5). Rejected: reading-order steps for Up and Down (that is what Left and Right do).
+- Probe: 390 px (one column) Down, Down → tiles 1, 2; 1280 px (three columns) Down from 0 → 3, Down → 6, Up from 7 → 4; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9e-2.
+
