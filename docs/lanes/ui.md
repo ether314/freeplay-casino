@@ -22476,3 +22476,19 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W357: queue (each with its check)
 1. Sample the blackjack lose line on screen: play one busting hand (Hit until over 21), then measure `.bj-message` with a sampling script. Check: at least 4.5:1, or the reason it cannot be reached is recorded.
 - Next: UI-W357-1.
+
+## UI-W353 results (2026-12-03): result lines at 1280 px for the four games not yet covered
+- Crash: 2 outcomes, lowest 9.34:1 ("Cashed out at 1.50×. You win"). Pass.
+- Sic bo: 2 outcomes, lowest 7.89:1 ("11 is big, so small 4–10 loses"). Pass.
+- Craps: 2 outcomes, lowest 6.75:1 (the win-colour sample is the "Rolling…" message on the green felt; the lose message 8.39:1). Pass.
+- Hi-lo: 2 outcomes, lowest 7.42:1 ("4! You win"). Pass.
+- Shared tooling (`tools/ui/result-contrast.cjs`), two changes:
+  1. Round recipes for `hilo` (deal, then call Lower: Higher is disabled when the card is K) and `craps` (bet ₿1, roll). Both were skipped before ("no round defined").
+  2. A trailing `*` in a click label makes it a prefix match (`lower*` for "Lower ▼0.96×"). Existing labels (exact match) are unchanged.
+- Note: the earlier hi-lo attempt timed out because the recipe clicked Higher, which is disabled on a K. The result of the fix is the Lower call above.
+
+## Section UI-W354: next queue (each with its check)
+1. Vision: the Paytable close ring and text in hover at 390 px for the remaining Paytable games (`text-contrast.cjs --route <game> --open Paytable --sel "[role=dialog] button" --hover`), one run per game with a Paytable button (UI-W331 found slots and gem3d). Check: lowest recorded, at least 4.5:1.
+2. Vision: the hi-lo and craps result colours at 390 px (the phone width; UI-W353 measured 1280). Check: lowest per game recorded.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W354-1.
