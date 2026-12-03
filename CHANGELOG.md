@@ -1,3 +1,7 @@
+## UI lane: a keyboard-focused tile holds still for reduced motion
+
+Players who ask the system for less motion no longer see the keyboard focus lift on game tiles. The white focus ring stays.
+
 ## UI lane: the Lucky Wheel's pays header is one line at 320 px too
 
 At 320 px the "Pays on your stake" header wrapped to two lines. Below 341 px it is now 11 px on one line, so the pays table is 20 px shorter and still ends above the bet panel.
