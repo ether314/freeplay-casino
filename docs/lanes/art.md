@@ -1951,10 +1951,10 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - SJ4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 320 by 568 and 2x (`sj4-dicerace-320-2x.png`, scratchpad): the two dice's purple pips and gold edges are crisp. No change.
 - SK4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 320 by 568 and 2x (`sk4-chuck-tile-320-2x.png`, scratchpad): the three dice's dark pips and cream faces are crisp, and the NEW badge reads. No change.
 - SL4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 320 by 568 and 2x (`sl4-blackjack-tile-320-2x.png`, scratchpad): the ace and the king's suits are crisp, and the chip stack reads. No change.
-- SM4 (Vision, queue): the Crash tile at 320 by 568 and 2x, by eye for the tile's climbing curve art. Check: the curve reads; no change unless soft.
+- SM4 (DONE 2026-12-03, PASS by eye): the Crash tile at 320 by 568 and 2x (`sm4-crash-tile-320-2x.png`, scratchpad): the curve is smooth, and the ×3.42 badge and the starfield are crisp. No change.
 - SN4 (Vision, queue): the Lucky Wheel tile at 320 by 568 and 2x, by eye for the wheel art on the tile. Check: the labels read at the narrowest 2x phone; no change unless soft.
 - SO4 (Vision, queue): the Penalty Shootout tile at 320 by 568 and 2x, by eye for the keeper art and the goal on the tile. Check: the keeper and the net read; no change unless soft.
-Started now: SM4, measured first (the Crash tile at 320 by 568 and 2x, by eye for the curve art).
+Started now: SN4, measured first (the Lucky Wheel tile at 320 by 568 and 2x, by eye for the wheel art).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
