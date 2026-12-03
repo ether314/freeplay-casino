@@ -9,7 +9,7 @@
 // Route notes: `slots` and `slotsboost` open the Paytable first, then read the reels (img[data-sym]) and the Paytable icons.
 // The lobby is read after a scroll, so its lazy tiles are loaded.
 // Parked: the base and Boost Paytable icons (slots, slotsboost) are out of band at every width (docs/lanes/art.md, Blocked, 2026-12-03).
-// They print as `parked` and do not fail the run; any other out-of-band row exits 1. Hidden rows (zero width) are not judged.
+// They print as `parked` and do not fail the run (the base Paytable icons; with --webgl-off the HD Paytable icons; the lobby crown at 320 by 568 2x); any other out-of-band row exits 1. Hidden rows (zero width) are not judged.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -78,7 +78,15 @@ server.listen(0, '127.0.0.1', async () => {
         const sprites = rows.filter((x) => x.ratio !== null);
         // parked: the base and Boost Gem Rush Paytable icons (art lane, Blocked, 2026-12-03); they print but do not fail the run
         const parkedRoute = routeId === 'slots' || routeId === 'slotsboost';
-        const isParked = (x) => parkedRoute && x.inPaytable;
+        // twenty-fourth queue item 1 (art lane, 2026-12-03): with WebGL off, the HD Gem Rush Paytable (gem3d, gemhd) draws its icons at 56 to 72
+        // device px and takes the 96 or 144 copies, 1.7 to 2.0 times (the games lane's bytes-only decision for the WebGL-off Paytable); the lobby's
+        // 320 by 568 2x crown takes the 288 copy from the hero (1.52 times, the accepted limit in docs/lanes/art.md). All three park, bytes only.
+        const isParked = (x) => (parkedRoute && x.inPaytable)
+          || (WEBGL_OFF && (routeId === 'gem3d' || routeId === 'gemhd') && x.inPaytable)
+          || (routeId === 'lobby' && c.label === '320x568@2' && x.name === 'crown-288.webp')
+          // the HD and Vault Paytable icons at 390 by 844, 2x: the 192 copy at 104 device px, 1.85 times (games lane, 600eda5d; art notes,
+          // twenty-third item 2, measured 48.8 to 53.6 dB at 104 px). Bytes only, accepted.
+          || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104);
         const outAll = sprites.filter((x) => x.ratio < 0.9 || x.ratio > 1.5);
         const out = outAll.filter((x) => !isParked(x));
         const parked = outAll.filter(isParked);
