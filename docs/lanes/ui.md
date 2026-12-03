@@ -7746,8 +7746,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: V5 clean: `text-widows.cjs --widths 1024` has 0 one-word last lines (1427 paragraphs and titles). No change.
 - 2026-12-03: queue empty after V1 to V5; the next five (W1 to W5) are written below. W1 is next.
 - 2026-12-03: W4 clean: under-13 px text at 1280 by 844 is 0.
-- 2026-12-03: queue, next five (each with its check; W1 is next, then W2, W3 and W5):
-  - W1: the 561 to 700 px band's game-head controls ("Your numbers" and the back link) at 600 px: a 44 px tap target and no overlap with the title. Measure with the audit (`audit.cjs --ids dice --widths 600`). Check: the audit is clean.
+- 2026-12-03: W1 clean: `audit.cjs --ids dice --widths 600` is clean (the game-head controls and the lobby at 600 px).
+- 2026-12-03: queue, next five (each with its check; W2 is next, then W3 and W5):
+  - W1 (clean, see the log): the 561 to 700 px band's game-head controls ("Your numbers" and the back link) at 600 px: a 44 px tap target and no overlap with the title. Measure with the audit (`audit.cjs --ids dice --widths 600`). Check: the audit is clean.
   - W2: the Paytable dialog's sticky Close bar at 600 px by 900 px (the intended design): confirm Close is reachable with `focus-return.cjs` and the audit at 600. Check: both exit 0.
   - W3: landscape check at 844 by 390 (the phone sideways): the count of main actions below the viewport is recorded (526 at last run). Look for one more route whose action sits within a few pixels of the window. Check: the count drops and `landscape-check.cjs` stays at sideways 0.
   - W4 (clean, see the log): small text at 1280 by 844 (the tool's default) after the S, T and U changes. Check: 0.
