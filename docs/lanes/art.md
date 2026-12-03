@@ -8952,3 +8952,13 @@ Written when the three-hundred-and-twenty-sixth queue closed. Each item names it
 1. The Boost plaque on a sideways phone at 844 by 390, 2x: the 2x copy (512, the 2.5x media rule does not apply at 2x) is drawn at 493 by 123 device px, the box `logo-psnr.py` already checks at 43.8 dB. Read the plaque by eye at that size for BOOST and for the edges. Check: one line; a soft edge gets its own item.
 2. The base plaque on a tablet held upright, 768 by 1024, 2x: the box is 232 CSS px, 464 device px, drawn from the 512 copy (46.0 dB in `logo-psnr.py`). Read GEM RUSH by eye at that size. Check: one line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
+
+Queue, three-hundred-and-twenty-third, results (2026-12-03)
+1. Lobby at 390 by 844, DPR 3: DONE, nothing measured. RESULT no raster icons on these routes (only the coin SVG is found by the selector at this width), so the phone lobby's raster copies are NOT covered by this check. Limit recorded; the 1x and 2x lobby sweeps above cover the lobby's raster copies at other widths. A phone-lobby selector is a backlog item (queue 324 item 3 names the tablet instead).
+2. Paytable (slots) at 390 by 844, DPR 3: DONE. RESULT every icon at or above 39 dB (8 raster; lowest seven-gem-144 at 108 px, 42.4 dB).
+3. Sins win sweep at 390 by 844, DPR 3 (IDS=lust): DONE. RESULT every copy at or above 39 dB (the 288 drew at 182 to 195 px, lowest sloth-win-288 at 185 to 192 px, 47.6 to 48.2 dB; envy-win-288 at 195 px, 46.7 dB).
+
+Queue, three-hundred-and-twenty-fourth (2026-12-03)
+1. Lobby at 768 by 1024 (tablet portrait), DPR 2: `SIZES=768x1024@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named, or the "no raster icons" line named as a limit.
+2. Paytable (slots) at 768 by 1024, DPR 2: `SIZES=768x1024@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Sins win sweep at 768 by 1024, DPR 2 (IDS=lust): `IDS=lust SIZES=768x1024@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
