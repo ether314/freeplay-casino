@@ -20716,3 +20716,12 @@ Each item names its files and its check. Measure first; change CSS only where th
 - V9cr-4: `text-widows.cjs` one-word last lines 0 at 320, 390 and 1280 (from UI-V9cq-1). Pass.
 - V9cr-5: `audit --ids lobby --widths 320,390` clean, exit 0. Pass.
 - Section UI-V9cr done with no code change. Next: UI-V9cs (to be written next).
+
+## Section UI-V9cs: next queue (2026-12-03)
+Each item names its files and its check. Measure first; change CSS only where the check fails.
+1. UI-V9cs-1 (done, no change): the hero headline "Welcome to the House" is 2 lines at 320 with line widths 213 and 180 px. `text-wrap` is already balanced by Chromium, so a `text-wrap: balance` rule changed nothing and was reverted. Pass.
+2. UI-V9cs-2: the `.hero-eyebrow` ("MEMBERS’ SALON") stays on one line at 320 and 390. Check: its height equals one line (about 25 px at 11 px font). Files: css/app.css only if it fails.
+3. UI-V9cs-3: the hero's three-word title ("Welcome to the House") keeps its size at 320 and 390 within one step, the lobby's title rule. Check: `title-sizes.cjs`. Files: none unless it fails.
+4. UI-V9cs-4: the hero text stays inside the hero card at 320 with no overflow. Check: each `.hero-text` child's right edge is at most the card's right edge. Files: css/app.css only if it fails.
+5. UI-V9cs-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cs-2.
