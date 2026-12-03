@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 934 (2026-12-03: the laps continue from `pickcardboost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `pickcardboost`.** Open. Check: `shots --after pickcardboost --count 6 --widths 390 --out <scratchpad>/lap934`; the six routes after `pickcardboost` in lobby order are `facepick`, `facepickboost`, `fivefaces`, `fourfaces`, `threefaces` and `twofaces`. Each first screen is read; `check --ids` on the same six exits 0. The printed cursor is where item 2 starts. Item 2 is next.
+1. **Review lap at 390 px from `pickcardboost`.** DONE 2026-12-03 (facepick, facepickboost, fivefaces, fourfaces, threefaces, twofaces): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Face Pick routes in blocks 45, 115, 139, 163, 210, 280, 350, 397, 467, 537, 724, 747, 794, 817, 864 and 887; the Face Pick Boost routes in blocks 22, 92, 139, 187, 210, 257, 327, 444, 514, 584, 701, 724, 771, 794, 841, 864 and 911; the Five Faces routes in blocks 22, 92, 139, 187, 210, 257, 327, 374, 444, 514, 584, 701, 724, 771, 794, 841, 864 and 911; the Four Faces and Three Faces routes in blocks 45, 92, 115, 139, 210, 257, 280, 327, 350, 397, 444, 467, 514, 537, 584, 724, 794 and 864; and the Two Faces route in blocks 45, 115, 139, 163, 210, 280, 350, 397, 467, 537, 724, 747, 794, 817, 864 and 887. Each first screen was read: the Face Pick and Face Pick Boost frames with six face chips, the first lit, the stage, the Roll button, and their Your face comes up and Any other face pills stacked one per row (the two-pill layout recorded as built); the Five Faces frame with five face chips lit, its One of your five and The one you left out pills stacked, and Roll; the Four Faces and Three Faces frames with their two pills side by side in one row, and Roll; and the Two Faces frame with two chips lit, its Either face comes up and Other faces pills stacked, and Roll. The title of each sits on one line, and each return line sits under it. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `fivefaces`. Item 2 (the 1280 px lap from `fivefaces`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same bar at desktop width, with `audit centre` on the six (the 2026-12-02 pass of this block read `aceorking`, `bothhigh`, `bothlow`, `headshigh`, `headsred` and `tailseven` after `fivefaces`). Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`3f90ccf3`, set by laps 933 item 2), measured with `git diff --stat 3f90ccf3 origin/main -- css js index.html`.
 3. **No full audit in this block.** Laps 934 is 1 mod 3 (934 = 3 × 311 + 1). The next full run is laps 935 (935 = 3 × 311 + 2).
 
@@ -7647,6 +7647,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 934 item 1 done: 390 px lap from `pickcardboost` (six first screens, `facepick` to `twofaces`) read; `check --ids` clean, exit 0; no change. Cursor: `fivefaces`.
 - 2026-12-03: Laps backlog 933 item 3 done: no full audit (laps 933 is 0 mod 3); none run.
 - 2026-12-03: Laps backlog 933 item 2 done: 1280 px lap from `dicethirteenboost` (six screens, `bothblack` to `pickcardboost`) read; `audit centre` clean, exit 0; `audit gap` ran because `js/lobby.js` and `js/main.js` changed on `main` (`10749bbf`, the Gem Rush 3D HD tile's art): `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`; the count moved from 250 and 30 at `6d7955a8` and is not yet explained (`gem3d` and `gemhd` were no-line at both baselines). No change. Sweep baseline now `3f90ccf3`. Cursor: `pickcardboost`. Laps backlog 934 is written from it and is next.
 - 2026-12-03: Laps backlog 933 item 1 done: 390 px lap from `flushthree` (six first screens, `flushthreeboost` to `dicethirteenboost`) read; `check --ids` clean, exit 0; no change. Cursor: `dicethirteenboost`.
@@ -14851,3 +14852,20 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
 5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
 - Next: UI-W152-1 (lobby search "slot" at 768 px).
+
+## UI-W157 result (2026-12-03)
+
+- Progress at 390 px, Chip history: audit clean; filter buttons, empty-state line and Settings fit. No stray "null".
+- Found: at 320 and 390 px each Settings checkbox sat on its own line, 28 px above its label (measured, `w158-measure.cjs` in the scratchpad). At 1280 px they were already on one line.
+- Fix (UI-W158-1): `css/app.css`, `body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }`. After: every checkbox shares its label's line at 320, 390 and 1280 px; audit clean at 390 and 1280 px; viewport read clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W158: next queue, by looking
+
+1. Lobby at 320 px: viewport read of the hero and first tiles. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+2. Mines at 1024 px: viewport read. Check: `audit --ids mines --widths 1024` exit 0 plus the viewport read.
+3. Dice at 768 px: viewport read. Check: `audit --ids dice --widths 768` exit 0 plus the viewport read.
+4. Settings checkboxes at 320 px: measure the checkbox and label line for all Settings rows, including Reset progress. Check: `w158-measure.cjs` shows sameLine true at 320 and 390 px.
+5. Achievements at 320 px: viewport read of the badge list. Check: `audit --ids achievements --widths 320` exit 0 plus the viewport read (record a route gap if the id is not in `audit.cjs list`).
+
+- Next: UI-W158-1 is shipped; next is UI-W158-2 (Lobby at 320 px).
