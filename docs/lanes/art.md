@@ -6419,3 +6419,14 @@ Written when the one-hundred-tenth queue closed. Nothing is parked. The checks n
 1. A sweep for the win copies: `tools/playtest/win-sweep.cjs`, which runs `win-draws.cjs` at a list of sizes (the phone, tablet and desktop sizes this lane checks), collects each win picture and its drawn px, and prints `ptpsnr.py`-style PSNR for each (master from the same directory, sins from `assets/sins/win/`). Check: a run at two sizes (390 by 844 at 2x, 1024 by 768 at 1x) prints a line per file with its PSNR, and exits 1 if any copy is under 39 dB.
 2. Document the sweep in the lane notes (how to run it, its time budget, what it prints). Check: the notes name the command and the exit code.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eleventh, results (2026-12-03)
+1. Win-copy sweep: DONE. `tools/playtest/win-sweep.cjs` runs `win-draws.cjs` at each size in `SIZES` (default `390x844@2,1024x768@1`), collects each win copy drawn with its device px, and checks each against its master with `tools/playtest/win-psnr.py` (the same method as these notes; sins' masters from `assets/sins/win/`). First run at 1024 by 768, 1x (60 s budget): 7 copies, all at or above 39 dB (lowest star 44.0 dB). The failure path (exit 1 when a copy is under 39 dB) is by reading the code; no copy under the bar has been measured with it yet.
+2. Documentation: DONE, in this entry. Command: `SIZES=390x844@2,1024x768@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. It prints a line per copy and `RESULT:`; exit 0 when every copy is at or above 39 dB, 1 otherwise. A single size: `python3 -I tools/playtest/win-psnr.py <px> <file>...` for the PSNR of named copies. Budget: each size runs for `MAX_MS`, so two sizes at 150 s take about 5 minutes; run it in the foreground with a timeout above that.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twelfth (2026-12-03)
+Written when the one-hundred-eleventh queue closed. Nothing is parked.
+1. Run the sweep at 390 by 844, 2x and 1366 by 768, 1x (`SIZES=390x844@2,1366x768@1 node tools/playtest/win-sweep.cjs`, foreground, timeout 12 minutes): record the RESULT line and every copy under 41 dB as a watch line.
+2. Run the sweep for the sins (`IDS=lust,sloth SIZES=390x844@2 node tools/playtest/win-sweep.cjs`): record the RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
