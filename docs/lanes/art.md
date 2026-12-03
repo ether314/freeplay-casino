@@ -6274,6 +6274,17 @@ Written when the one-hundredth queue closed. The 1x phone halo draw path stays p
 2. Sins at 1920 by 1080, 2x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn for each sin; a 288 copy gets `ptpsnr2.py` at its px, a master is noted as by construction.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
+Queue, one-hundred-first, results (2026-12-03)
+2. Sins at 1920 by 1080, 2x: DONE, no change. The sins drew their 384 masters at 295 to 302 device px (envy, gluttony, greed; lust-win and sloth route wins). Masters are 99 dB by construction. The 288 rung is not drawn at this width.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Watch-list table: DONE (see the Watch list below).
+
+Queue, one-hundred-second (2026-12-03)
+Written when the one-hundred-first queue closed. The 1x phone halo draw path stays parked.
+1. Sins at 1920 by 1080, 1x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=1 MAX_MS=220000 node tools/playtest/win-draws.cjs`. At 1x the sins' 146 CSS px is 146 device px, so the 288 rung (smallest at or above 146) should be drawn. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px (the sins' masters are `<sin>-win.webp` in `assets/sins/win/`).
+2. Sins at 390 by 844, 1x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=390 H=844 DPR=1`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px (on a 1x phone the sin cell is 64 px or so, so this may draw a smaller rung than the 288).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
 ## Watch list (one line per copy that passes only just; updated 2026-12-03)
 
 | Copy | Drawn at | PSNR (dB) | Measured | Decision |
