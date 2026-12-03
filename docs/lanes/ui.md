@@ -12588,10 +12588,25 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `dialog-widows.cjs --width 390 --ids arcade,progress` (the page routes' dialog paragraphs, if any). Check: exit 0.
 5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 320` standing guard. Check: clean.
 
-Next: UI-W35-1.
+### UI-W35 readings (2026-12-03)
 
+- 1-2: the page-route focus check and the default run were already recorded as PASS (UI-W34-1 and the focus-return fix in 61bea477).
+- 3. DONE (tool): `sr-names.cjs --ids arcade,progress` was clean only because `--ids` intersected with the game list, so it checked 0 routes. It now runs the named routes (`lobby` maps to the lobby). Result: 2 routes at 390 px, every visible control named, exit 0.
+- 4. DONE (tool): `dialog-widows.cjs --width 390 --ids arcade,progress`: 2 dialogs, 4 paragraphs, 0 one-word last lines, exit 0. The same intersection fix as sr-names.
+- Correction: UI-W27-4's "570" was the lobby count only, and the earlier "0 routes" readings were this same filter bug. `text-widows.cjs --widths 390 --ids arcade,progress` now measures 683 paragraphs and titles with 7 one-word last lines (below).
+- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 320` was clean (earlier run).
+
+Section UI-W35 closed.
+
+## Section UI-W36: the 7 one-word lines on Arcade and Progress at 390 px
+
+- Measured: `text-widows.cjs --widths 390 --ids arcade,progress` lists Arcade "Tap the moment the light turns green", "Repeat the gems, one more each round", "Crack the three-digit code in ten guesses"; Progress "This week so far: 0 table rounds, ₿0.00 wagered, 0 payouts.", "Score 500 or more in Quick Draw (about 100 ms average).", "Score 120 in Gem Pairs (eight attempts, no misses).", "Score 80 or more in Lockpick (three guesses or fewer)."
+- Decision: the fix is a non-breaking space joining the last two words of each line, the same rule as the lobby tile titles (js/lobby.js line 283). It is a copy-rendering change, so it goes where the Arcade and Progress text is rendered (the features lane owns those files, so the change must be a cross-lane change, logged in docs/lanes/cross-lane.md, or be made in the shared text helper if one exists). Rejected: rewording the copy, since the copy is the features lane's choice.
+- Check: `text-widows.cjs --widths 390 --ids arcade,progress` prints 0 one-word last lines, and `text-widows.cjs --widths 390 --ids lobby` still 0.
+- Next: UI-W36-1: find where the Arcade and Progress lines render, apply the join, run the check above, then ship with `node tools/lane/ship.cjs --smoke arcade,progress,dice,slots`.
+
+Next: UI-W36-1.
 ## UI-W31-1 (2026-12-03): the bet line on one row (Dice and Baccarat), a decision made by the lane
-
 - Decision: the bet line on phones is one row, not two. Its children at 390 px are the bet label (32 px), the amount (67), the tool buttons (156) and the main button (84 to 116). They fit one 358 px row once the gap is 6 px, the tool buttons have 8 px side padding and the main button has 12 px. The alternative I rejected: hiding the bet label on phones (it is the only word for the amount, and removing copy is not a layout fix).
 - Measured: Dice bet line 112 px (two rows) to 56 px (one row); Dice's Roll at 390 by 844 now 0 folds (was 890 after UI-W30-2). Baccarat's bet line 112 px to 56 px; Baccarat's Deal now 0 folds (was 895).
 - Audit `--ids dice,boostdice,baccarat,baccaratboost --widths 320,360,390`: clean.
