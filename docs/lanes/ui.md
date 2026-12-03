@@ -22512,3 +22512,14 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## UI-W353 incident (2026-12-03): conflict markers reached main, fixed
 - A ship retry committed `tools/ui/result-contrast.cjs` with conflict markers (the file on main did not parse for one ship, 02bdaca4). Cause: the retry loop committed while a merge conflict was still open in that file. Fixed in the next commit: both game lists kept (the union, with `hilo`, `craps` and `bothblack`), no markers left anywhere in the repo (scanned).
 - Rule added to the retry loop: refuse to commit if any tracked file still has conflict markers.
+
+## UI-W354 results (2026-12-03)
+- 2. Result colours at 390 px: hi-lo 8.05:1 or better (lose "Q. Not this time." 8.75:1); craps 7.02:1 or better ("Point 4 made. You win" 7.02:1). Pass.
+- 1. Paytable hover, gem3d at 390 px (`--route gem3d --open Paytable --hover`): 4 measured, lowest 11.88:1 (the "Close" button). Pass. (Slots was UI-W348, 10.09:1.) No other game in the Paytable inventory (UI-W331) remains to measure.
+
+## Section UI-W355: next queue (each with its check)
+1. Vision: the result colours at 390 px for roulette, dice and crash (UI-W349 and UI-W353 measured at 1280; the phone width is not yet measured). Check: lowest per game recorded, at least 4.5:1.
+2. Vision: the lobby selector table at 320 px for `.tile-title`, `.hero p` and `.claim p` (the table in UI-W351 was at 390). Check: lowest per selector recorded, at least 4.5:1.
+3. Vision: the lobby filter chips (`button.filter`) at 320 px. Check: lowest recorded (UI-W351 had 9.47:1 at 390).
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; any shared-tool change gets a marker scan before commit.
+- Next: UI-W355-1.
