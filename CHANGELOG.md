@@ -104,6 +104,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On phones 560 px wide and shorter than 900 px, Baccarat and Baccarat Boost use smaller cards (60 by 84 px), tighter hand and felt spacing, and a shorter Deal button. Deal moves from 957 px to 895 px from the top at 390 by 844 px, still 51 px below the fold. The audit at 320 and 390 px is clean.
 
+## UI lane: Dice's Roll is 134 px nearer the fold on phones
+
+- On phones 560 px wide and shorter than 900 px, Dice and Dice Boost show their three readout tiles in one row, with tighter spacing and a shorter Roll button. Roll moves from 1024 px to 890 px from the top at 390 by 844 px, still 46 px below the fold. The audit at 320 and 390 px is clean.
+
 ## UI lane: Mines' Start button is in view on phones
 
 - On phones 560 px wide and shorter than 900 px, the Mines and Mines Boost grid is 264 px wide, so its cells are 44 px (the tap minimum) and the Start button is in view at 390 by 844 px (it was 38 px below the fold). Phone screens use a 10 px gap between the screen's blocks.

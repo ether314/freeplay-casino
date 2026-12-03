@@ -12513,3 +12513,11 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
 
 Next: UI-W32-1.
+
+## UI-W30-2 (2026-12-03): Dice's Roll at 390 by 844, partial
+
+- Before: Roll bottom 1024 px (180 over). Measured blocks: felt 217 to 488 (roll 70, track 52, target 21); message 24; panel 498 to 830 (modes 46, slider 99, readout 159 in two rows with a lone third tile); bet panel 178 (chips 48, bet line 116).
+- DECIDED, `css/dice.css` phone rule: the readout is one row of three tiles (the lone-tile rule from app.css line 825 is overridden for the Dice screens), tile padding 4 px and value 20 px, slider padding 8 by 12 and gap 6, the screen, panel and bet panel gaps 10, felt padding 14 by 12 and gap 10, the Roll button padding 12 px top and bottom, the Roll number 52 px (was 56 minimum). Result: Roll bottom 890 px (46 over). Audit `--ids dice,boostdice --widths 320,390`: clean.
+- Remaining 46 px, not made: the bet line (label, amount, Clear and x2 tools, Roll, four rows) and the chips row. Removing a row needs a layout choice: the amount beside the label, or the tools beside the amount. Recorded as the owner's choice; no copy or control removed.
+- Status: Dice stays in Blocked at 46 px over (from 180). Shipped as a partial improvement.
+- Next: UI-W30-3: the Three Card boosted title (20 px over). It is a copy tie to the lobby tile (name-check), so it stays parked; take Vision items after it. Measure first with `fold-check --ids threecardboost --width 390 --height 844`.
