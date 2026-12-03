@@ -17654,3 +17654,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: `audit --ids newhigh,sixagain,lucky5boost --widths 1024` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W210b-1.
+
+## UI-W249 results
+
+- W249-1 Blackjack Deal at 320 after a round: after the deal finishes (about 3 s) and one Stand, Deal is visible, enabled, bottom 612. Pass. The earlier misses were the Stand clicked during "Dealing…".
+- W249-2 Mines Start at 320: bottom was 844 (on the fold, no margin). Fixed (UI-W249-2 in css/app.css): the bet panel gap is 8 px at 340 px and under. Start bottom 838. Audit `--ids mines --widths 320,390` exit 0.
+- W249-3 Keno Play at 320 after ten picks: not run this cycle; carried to W250-1.
+- W249-4 Lottery number grid: not run; carried to W250-4.
+- W249-5 Lobby filter chip "Table games · 115" at 390: not run; carried to W250-5.
+
+## Section UI-W250: next queue (each with its check)
+
+1. Keno Play at 320 after ten picks: enabled and bottom under 1600 (reachable with one scroll). Check: measurement after ten picks at 320.
+2. Mines Start at 390 after the change: bottom at or under 840. Check: measurement on #/mines at 390 (must not regress).
+3. Vision: the Blackjack Deal at 320 stays in view with a bet of ₿100 (chips wrap check). Check: the chips' tops are equal at 320 with the largest chip.
+4. Vision: the Lottery number grid cells at 320 at 46 px (6 px gap) to shorten the page above Draw. Check: cell heights and the Draw still one row with Quick pick.
+5. Vision: the lobby filter chip "Table games · 115" is one line at 390. Check: its chip height is 44 px or less.
+
+- Next: UI-W250-1.
+

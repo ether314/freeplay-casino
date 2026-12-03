@@ -1008,6 +1008,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
 @media (max-width: 340px) { body .game.lottery .gs-actions .btn { padding-left: 12px; padding-right: 12px; } }
+/* UI-W249-2: at 320 Mines' Start sat exactly on the fold (bottom 844 of 844), with no margin. The chips and the bet line are 14 px apart; 8 px at this width gives Start 6 px of room. */
+@media (max-width: 340px) { body .game.mines .bj-panel { gap: 8px; } }
 
 @media (max-width: 560px) { body .wheel-stage { width: min(252px, 76vw); } }
 
