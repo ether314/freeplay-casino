@@ -13062,3 +13062,16 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W64 closed.
 
 Next: UI-W65-1: write five new Vision items (the phone game screens at 1100 are not a width any player uses, so use the common tablet widths the audit lacks: 700 and 900 for the game headers and boards: `audit --ids dice,slots,progress --widths 700,900`, `text-widows --widths 700,900 --ids dice,slots,progress`, `tap-size --width 900 dice slots`, `fold-check --width 900 --ids dice`, `small-text --below 11 --width 700 --ids dice,slots`) and start the first.
+
+## Section UI-W65: tablet widths 700 and 900 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit --ids dice,slots,progress --widths 700,900`: exit 0.
+- 2. DONE: `text-widows --widths 700,900 --ids dice,slots,progress`: 1308 measured, 0 one-word last lines.
+- 3. MEASURED: `tap-size --width 900 dice slots`: 22 targets, 8 under 44 px (dice `a.back` 68x24, `button.btn` 40x42, 47x42, 68x42; slots `button.link` 81x26, `button.pm-btn` 104x40 and 139x40). These are above 768 px, the edge of the tablet rule, so the UI-W53-3 desktop decision applies: recorded, not changed.
+- 4. RECORDED: `fold-check --width 900 --ids dice`: dice Roll is the one action below the fold (the known dice case, UI-W54-1).
+- 5. DONE: `small-text --below 11 --width 700 --ids dice,slots`: 0 under 11 px.
+- Section UI-W65 closed.
+
+Next: UI-W66-1: write five new Vision items (the sound toggle and the lobby's topbar at 700 px, `tap-size --width 700 lobby`, `text-widows --widths 700 --ids lobby`, `audit --ids lobby --widths 700`, `small-text --below 11 --width 700 --ids lobby`, `contrast --ids lobby` at 700 if the tool allows) and start the first.
