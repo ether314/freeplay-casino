@@ -22293,3 +22293,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 - Next: UI-W349-1.
 =======
 >>>>>>> origin/main
+
+## UI-W349 results (2026-12-03)
+- The remaining UI-lane REVIEW items are decided or belong to other lanes (keno bulbs, Chuck-a-luck Boost title and crash cash-out row are games-lane items).
+- Lobby audit at 320, 360, 390 and 430 px: clean.
+- Full audit (`node tools/ui/audit.cjs`, 280 game screens and the lobby): clean, exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W350: queue (each with its check)
+1. Full contrast audit (`node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt`, about four minutes; foreground with timeout 590000). Check: exit 0, or each failing line recorded with its fix.
+- Next: UI-W350-1.
