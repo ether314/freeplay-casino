@@ -5001,3 +5001,10 @@ Queue, hundred-and-sixteenth (2026-12-03), open
 3. The first-screen image total at 320 by 568, 2x (the 390 total is 123 KB): the same method, one line. Check: the total and the image count in the notes.
 4. The Vault Boost tile's coins at 1x (`netlog-coin1x.cjs` with `vaultboost` in view): confirm the Boost tile requests the same coin copy as the base tile. Check: one line naming the copy.
 5. The ui lane's reply on the Vault icon column and pill: one line per run. Check: one line in the notes.
+
+Hundred-and-seventeenth items 1 to 4 (2026-12-03):
+- Item 1 (DONE, PIL, the seventeenth round's method at the drawn 213 device px, 390 by 844, 2x, against the 384 source over the lobby ground): the 192 copies FAIL the 39 dB bar for crown 36.21, diamond 35.41, emerald 37.28 and topaz 38.00 dB; the 288 copies pass at 48.6 to 53.7 dB. The seven (192 40.78 dB) and star (192 42.83 dB) pass. So the current 288 picks for the crown, diamond, emerald and topaz are required, not just cheaper-to-keep: the 192 copy would be visibly soft there. Record as the reason no 192 change is made for these four.
+- Item 2 (DONE): the emerald's 192 copy at 213 px is 37.28 dB, under the bar (see item 1), so the emerald-288 pick is the correct one at 390 by 844, 2x.
+- Item 3 (DONE, `q107/firstscreen320.cjs`, 320 by 568, 2x, no scroll): 5 image responses, 123,126 bytes, the same as at 390, because the same 288 copies are picked at both widths.
+- Item 4 (DONE, `q107/netlog-coin1x.cjs`, 390 by 844, 1x, earlier this round): the lobby loads one `coin-128.webp` for both Vault tiles (the base and the Boost tile share one picture in the page); the Boost tile needs no separate copy.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or pill in `origin/main`'s ui notes (checked 2026-12-03).
