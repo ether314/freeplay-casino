@@ -5668,3 +5668,19 @@ Written when the fifty-seventh queue closed. Each item names its check.
 2. The sins' Paytables (`js/games/sins.js`, their own copies): the sprite-ratio sweep on the sin routes at 390 by 844, 2x (`--routes greed,pride,wrath,envy,sloth,gluttony,lust --cases 390x844@2`). Check: exit 0 and a line naming each out-of-band or parked row; any new out-of-band row is fixed in the games lane's file (cross-lane line) or parked with its reason.
 3. The Paytable's `?pt` URLs at 1920 by 1080, 1x (the Gem Rush icons at 48 device px, the 64 copies): the copy each takes and the PSNR (`ptslots1366x1b.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px). Check: a line per icon; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the fifty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-eighth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 146 px): the reels take the 192 copy at 146.4 CSS px (1.32 times, in band). PSNR: bars 50.1 dB, emerald 48.0, ruby 48.7, crown 45.8, diamond 46.9, amethyst 47.5, topaz 48.0, star 50.6. All pass. The seven is not in the probe's list (its 40-entry cap); seven-gem-192 reads 43.4 dB at 146 px, but I did not confirm which copy the seven draws, so that line is partly confirmed. No change.
+
+Fifty-eighth item 2 (NOT RUN, RE-SCOPED 2026-12-03): the sprite tool (`sprite-ratio.cjs`) accepts only its own route list (lobby, slots, slotsboost, gem3d, gemhd, vaultrush, vaultboost) and exits 1 with "unknown route pride". The sins do not draw the Gem Rush copies: js/games/sins.js uses `assets/sins/win/<name>-win-288.webp` for its win sprites, a different set. So the check is not the one written; the queue below carries a rewritten item.
+
+Fifty-eighth item 3 (DONE 2026-12-03, `ptslots1920x1.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px): the Paytable takes the 64 copies (?pt) for all eight icons. PSNR: crown 45.6 dB, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7. All pass. No change.
+
+Fifty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-ninth (2026-12-03)
+Written when the fifty-eighth queue closed. Each item names its check.
+
+1. The sin routes in the sprite check: find the sins' route ids (`js/main.js` GAMES entries for the seven sins), add them to `ROUTE_LIST` in `tools/assets/sprite-ratio.cjs` (the shared tool; keep the existing routes), and have the tool judge their `assets/sins/win/*-win-288.webp` sprites (the file names parse as `-288`, so the band check applies; note any row that is over-size in bytes only). Check: `node tools/assets/sprite-ratio.cjs --routes pride,greed,wrath,envy,sloth,gluttony,lust --cases 390x844@2` exits 0 or names each parked row with its reason.
+2. The sins' win sprites at 2x phones and 1x desktops, drawn by the win overlay (the drawn width comes from the DOM, not from the tool's band): the copy each takes and its PSNR at the drawn size. Check: a line per sin; any under 39 dB gets a fix or a parked line with its reason.
+3. The seventh reel symbol at 1920 by 1080, 1x (the probe's 40-entry cap hid it in fifty-eighth item 1): confirm the copy the seven draws (`reelv2.cjs` with the cap raised) and its PSNR at the drawn size. Check: the copy name and PSNR in these notes; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
