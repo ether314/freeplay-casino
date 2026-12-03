@@ -1,3 +1,7 @@
+## UI lane: the search field's clear button is a 44 px tap target
+
+The clear (×) button in the game search is 44 px across, up from 32 px, so it is easier to hit on a phone. Its glyph is the same size.
+
 ## UI lane: a pressed filter chip stays still when motion is reduced
 
 With reduced motion on, a filter chip no longer drops 2 px when pressed. Its colour change still shows the press.
