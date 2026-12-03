@@ -13692,3 +13692,4 @@ Next: UI-W104-3 (the desktop filter pills, decision in UI-W93, record only) and 
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
 - UI-W104 tablet checks (ui lane, the session that wrote the first UI-W104 section did not record these): `text-widows --widths 768,1024 --ids lobby`: 2280 measured, 0 one-word last lines (exit 0). `small-text --below 11 --width 768 --ids lobby`: 0 (exit 0). No change.
+- UI-W104 item 3 (ui lane, measured): `tap-size --width 390` on the ten most used games: 332 pointer targets checked, 0 a tap lands on under 44 px (exit 0). The 320 px roulette label (UI-W103 item 2) does not appear at 390. No change.
