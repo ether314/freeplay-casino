@@ -17498,3 +17498,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 4. Lobby: the search keeps focus after the Clear search button is pressed (focus goes to the field). Check: probe: click Clear search, `document.activeElement` is the field.
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W207b-1.
+
+## UI-W207b result (2026-12-03): three checks clean, one decision
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Field label: `aria-label` "Search games" is set; the placeholder "Search 280 games" is extra. Clean.
+- 2. Zero result (five keystrokes ending "zzzz"): the no-match line changes each step (announced via its polite region); the count stays hidden (its text updates while hidden, so nothing is read). Decision: no change; the hidden text is harmless.
+- 3. Free play count (18): covered by UI-W177b; not re-run.
+- 4. Clear search: focus returns to the field (probe). Clean.
