@@ -14394,3 +14394,13 @@ The header balance can reach ₿9,999,999,999.99 (the save caps it at 1e12 cents
 - Lesson kept from UI-W120: setting the state after load is overwritten by the page's own save. The check sets it before the first script runs (`addInitScript`).
 - Section UI-W121 closed (one check, clean).
 Next: UI-W122 (the Vision list, written when the section is merged).
+
+## Section UI-W122: the next Vision list (2026-12-03)
+
+The states the audits never saw (UI-W120, UI-W121) are the gap. Five new Vision items, each with a check that sets the state first (before the page loads, with `addInitScript`):
+  1. The chip history with a full ledger (the save keeps a long `history`) at 320 px: no sideways scroll, rows inside the gutter (`tools/ui/max-balance.cjs` pattern, on the history route).
+  2. The progress page with every weekly challenge complete at 320 px: widows and gutter (the `full-achievements` pattern, `--widows`, for the challenge rows).
+  3. The arcade page with every game's best score set at 390 px: name and value boxes do not clip (`arcade-hud --widths 390`, extended to the full-score state).
+  4. The lobby with the daily claim already taken and every tile's "Best" pill set at 390 px: the pills stay inside their tiles (`tile-art --widths 390` after the state is set).
+  5. The lobby search with a 30-character query at 320 px: the field does not push the filters off the screen (`fold-check --width 320 --ids lobby`).
+Next: UI-W122-1 (the chip history with a full ledger at 320 px).
