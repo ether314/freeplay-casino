@@ -1,3 +1,19 @@
+## UI lane: Roulette's Spin stays on the phone's first screen
+
+On phones the bet panel (chips, total and Spin) sits under the 3-by-12 board, so Spin was 1181 px down at 320 px and 1795 px at 390 px. The panel now stays on the bottom edge of the screen while the board is read, so Spin is in view. Phones 560 px wide and under only; the board is still scrollable behind it.
+
+## UI lane: every checkbox label on the phone has a 44 px tap area
+
+The Progress page's "Locked only" and "Unlocked only" filters were 24 px tall, and the Arcade's filter was too. Each checkbox label is now at least 44 px tall, with the box on its first line. The settings rows keep their own layout.
+
+## UI lane: the Arcade's "Only games I have not played yet" has a 44 px tap area
+
+The filter's label was 24 px tall, under the 44 px tap rule on phones. The whole label is now a 44 px target, and the box still sits on its first line.
+
+## UI lane: Coin Flip's bet line sits on one row at 320 px
+
+At 320 px the bet line wrapped and pushed Flip about 45 px below the bottom edge. On screens 340 px wide and under, the chips, the bet line and the Flip button take a step tighter, so Flip is on the first screen. Phones 360 px and wider are unchanged.
+
 ## UI lane: the Lucky Wheel's table header fits two lines at 320 px
 
 "Pays on your stake" wrapped to three lines on the narrowest phones. The header's letter-spacing eases on screens 340 px wide and under, so it sits on two lines, as it does at 360 px.
