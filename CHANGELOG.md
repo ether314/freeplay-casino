@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo is sized to each screen density
+
+The logo is drawn from copies sized for its box at each density (112, 224 and 336 px, from the 1024 px source). The 3x copy was 640 px for a box that draws at about 330 device px. The logo looks the same and loads less on a 3x phone. Checked: the logo reads crisp at 3x by eye, and no logo picture is over 1.5 times its box at 390 px (3x), 1280 px (2x) or 390 px (2x and 1x).
+
 ## Art lane: the Gem Rush desktop stage has soft light pools on its floor
 
 The Gem Rush desktop stage now shows a soft pool of light on the floor in front of each crystal cluster, in that cluster's own glass colour, as the crystals' light would fall. The wall, the horizon and the crystals are unchanged.
