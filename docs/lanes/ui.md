@@ -11288,3 +11288,15 @@ Next: UI-V58-2 (lottery).
 - Section UI-V58 closed. Open in the fold work: keno's Play at 1024 by 768 (parked, UI-V58-3), roulette (Blocked, UI-V56-6).
 
 Next: write UI-V59 from the Vision list before starting its first item.
+
+## Section UI-V59: a full verification after the fold and tile changes (UI-V56 to V58)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. DONE: `audit.cjs all` clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0.
+2. DONE: the whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`), exit 0, 281 routes with `"errors": "none"`. It ran in the background for about 15 minutes; the output prints only at the end.
+3. Vision: `return-text.cjs --paytable` (each game's Paytable return against its note). Check: exit 0.
+4. Vision: `focus-return.cjs` after the UI-V58 changes (the dialogs are unchanged, so a rerun confirms it). Check: exit 0.
+5. Vision: `fold-check.cjs --width 1280 --height 800` and `--width 1024 --height 768`, and record the counts beside the UI-V56 to V58 numbers (keno and roulette, recorded). Check: a count per size and no new route.
+
+Next: UI-V59-3.
