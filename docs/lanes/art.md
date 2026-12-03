@@ -4614,3 +4614,15 @@ Written when the eighty-eighth queue closed.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
+
+Queue, eighty-ninth, results (2026-12-03)
+1. DECIDED, no change: the HD Paytable's icons at 390 by 844, 3x load the 192 px sprite copies (`crown-192`, `diamond-192`, `star-192`), drawn at 52 CSS px (156 device px): a ratio of 1.23, inside the rule. This route does use the sprite icons, unlike the 3D Paytable, which uses the 28 px SVGs.
+2. Closed: the eighty-ninth queue ends here.
+
+Queue, ninetieth (2026-12-03)
+Written when the eighty-ninth queue closed.
+
+1. The base Gem Rush Paytable's icons at 390 by 844, 3x: the same read as item 1, for the flat base's Paytable, to see whether it uses the sprite copies or the SVGs (the 3D Paytable uses SVGs). Check: the loaded files, the ratio against the rule, decided with the file names.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
