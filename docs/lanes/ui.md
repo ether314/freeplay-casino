@@ -13756,3 +13756,4 @@ The UI-W106 list is closed. The lane's measured faults are fixed or recorded as 
   4. Lone words on the arcade and progress text: `node tools/ui/text-widows.cjs --widths 390 --ids arcade,progress`, 0 one-word last lines.
   5. Dialog widows: `node tools/ui/dialog-widows.cjs`, exit 0 (rerun after any copy change).
 Next: UI-W107-1 (the lobby's keyboard focus at 390 px).
+- UI-W107 (ui lane, measured): `audit keyboard --widths 390` across all 281 screens: clean (exit 0). Every visible control is reached by Tab at phone width and shows a focus style. This is the first full keyboard pass at 390 px; the earlier full pass was at 1280 px.
