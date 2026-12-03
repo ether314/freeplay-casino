@@ -12486,6 +12486,13 @@ Next: UI-W31-1.
 - DECIDED, Lottery at 390 by 844 (32 px over, still in Blocked): measured floor. The number grid is 7 columns of 45 px cells (a 358 px panel, 3 px gaps, 338 px tall); 44 px cells cannot shrink it, and 9 columns would put cells under 35 px. Below the grid, the draw strip (balls 52 px, 56 px minimum) and the hint line hold the Draw button 32 px low. The one change that would save height on the draw strip (balls at 44 px, the strip at 44 px) saves about 12 px and still leaves Draw 20 px below the fold, so it is not made: the hint line or the strip is a copy or layout choice for the owner. Recorded, not changed.
 - Section UI-W29 closed. Next: UI-W30-1 (Baccarat's road row: the measured Deal at 390 by 844 is 113 px over, and the road row is the largest block below the bet panel; measure it first and decide before changing `css/baccarat.css`). Check: `fold-check --ids baccarat,baccaratboost --width 390 --height 844` lists no folds, or the recorded limit is written with its measurement.
 
+## UI-W30-1 (2026-12-03): Baccarat's Deal at 390 by 844, partial
+
+- Before: Deal bottom 957 px (113 over). Measured blocks: felt 217 to 651 (two hands stacked at 160 px each, since two hands cannot sit side by side at 358 px); road row 26 px; zones 86 px; bet panel 178 px (chips 48, bet line 116 with its rows: label, amount, Clear, Deal).
+- DECIDED, `css/baccarat.css` phone rule: cards 60 by 84 (was 64 by 92), card row min-height 88 (was 96), hand padding 8 and gap 6, felt padding 12 by 12 and gap 10, bet-line Deal padding 12 px top and bottom (the button was 60 px tall from its padding, not a min-height), bac-head gap 4, bet panel gap 10. Result: Deal bottom 895 px (51 over). Audit `--ids baccarat,baccaratboost --widths 320,390`: clean.
+- Remaining 51 px, not made: the hands (148 px each: header 34, card row 88, padding and gaps). Cutting cards further (to 56 by 76) saves about 24 px and makes the ranks too small to read, so it is rejected. The bet line's four rows (label, amount, Clear, Deal) are the rest. Unblock: an owner layout choice (the amount and label on one row, or the Clear button moved beside Deal).
+- Status: Baccarat stays in Blocked at 51 px over. The 113 to 51 change is shipped as a partial improvement.
+- Next: UI-W30-2: Dice's Roll (180 px over). Measure its blocks first (`dicemeasure.js` in the scratchpad), decide, then change `css/dice.css` only if the fold moves.
 ### UI-W31 readings (2026-12-03)
 
 - 1. COVERED: the UI-W30-1 scan read every entry of `document.styleSheets` (the runtime-added sheets included), and found no font rule for the eyebrow beyond the 12 px base. The 10 px source remains unnamed; recorded.
@@ -12527,3 +12534,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `name-check.cjs --ids keno,roulette` (the parked items' names). Check: exit 0.
 
 Next: UI-W33-1.
+## UI-W30-2 (2026-12-03): Dice's Roll at 390 by 844, partial
+- Before: Roll bottom 1024 px (180 over). Measured blocks: felt 217 to 488 (roll 70, track 52, target 21); message 24; panel 498 to 830 (modes 46, slider 99, readout 159 in two rows with a lone third tile); bet panel 178 (chips 48, bet line 116).
+- DECIDED, `css/dice.css` phone rule: the readout is one row of three tiles (the lone-tile rule from app.css line 825 is overridden for the Dice screens), tile padding 4 px and value 20 px, slider padding 8 by 12 and gap 6, the screen, panel and bet panel gaps 10, felt padding 14 by 12 and gap 10, the Roll button padding 12 px top and bottom, the Roll number 52 px (was 56 minimum). Result: Roll bottom 890 px (46 over). Audit `--ids dice,boostdice --widths 320,390`: clean.
+- Remaining 46 px, not made: the bet line (label, amount, Clear and x2 tools, Roll, four rows) and the chips row. Removing a row needs a layout choice: the amount beside the label, or the tools beside the amount. Recorded as the owner's choice; no copy or control removed.
+- Status: Dice stays in Blocked at 46 px over (from 180). Shipped as a partial improvement.
+- Next: UI-W30-3: the Three Card boosted title (20 px over). It is a copy tie to the lobby tile (name-check), so it stays parked; take Vision items after it. Measure first with `fold-check --ids threecardboost --width 390 --height 844`.
