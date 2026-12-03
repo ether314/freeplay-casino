@@ -16286,3 +16286,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: the search field's count line at 320 px: the probe at 320 (line fits, no wrap beyond two lines). Check: `countprobe` at 320 shows the line on one row; audit lobby 320 exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W183b-1.
+
+## UI-W183b result (2026-12-03): blackjack after a deal clean; count line at 320 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Blackjack after a deal at 390 px (probe: click Deal, wait 2.2 s): Hit (right edge 137 px), Stand (219) and Double (312) sit inside the 390 px width and above the fold (bottom 599 px). No sideways scroll, no page errors. Clean. Read by geometry, not by eye.
+- 2. Search count at 320 px (probe, read): "68 games match “dice”" fits one row under the field; zero-result and empty states correct; `audit --ids lobby --widths 320` exit 0. Clean.
+
+## Section UI-W184b: next queue (2026-12-03)
+1. Vision: Escape in the lobby search clears the field and the count (Chromium's native search clear on Escape; probe whether the grid returns to 280 and the count hides). Files: `js/lobby.js` only if the probe fails. Check: probe 68 to 280 on Escape; `audit --ids lobby --widths 390` exit 0.
+2. Vision: the no-match line quotes the query ("No games match “zzzz”"), so the player sees what they searched. Files: `js/lobby.js`. Check: probe for "zzzz" reads the quoted text; `audit --ids lobby --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W184b-1.
