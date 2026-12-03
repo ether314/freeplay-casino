@@ -7040,3 +7040,13 @@ Queue, one-hundred-fifty-ninth (2026-12-03)
 1. Lobby at 1366 by 768, 1x, no scroll (the 1x laptop's first screen, not yet measured): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
 2. Paytable at 1024 by 768, 1x (slots): `SIZES=1024x768@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-ninth, results (2026-12-03)
+1. Lobby at 1366 by 768, 1x, no scroll: DONE, RESULT every icon at or above 39 dB, with one accepted limit: the Gem Rush tile at 154 px reads 31.8 dB (KU, 2026-11-30). This is a visible soft tile on a 1x laptop's first screen, so the accepted limit is not a fix. Queue 160 item 1 measures a 192 rung for it. Other icons: die-4-128 at 95 px 41.7, crown-128 at 107 and 116 px 43.8 and 41.3, seven-144 at 107 px 51.2, diamond-144 at 129 px 41.7, coin-128 at 109 px 44.9.
+2. Paytable at 1024 by 768, 1x (slots): DONE. 8 icons at 48 px, all at 45.2 dB or higher, the same values as the other 1x runs.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixtieth (2026-12-03)
+1. The Gem Rush tile at 154 px (1366 by 768, 1x, the lobby's first screen): `assets/machine/tile-gem-rush-160.webp` (the 1x copy, lossy, 31.8 dB) is the only copy the lobby's 1x source names. Measure a lossless 192 copy for it (encoded in scratch from the master `assets/machine/tile-gem-rush.webp` at 576, Lanczos, then lossless WebP method 6) against the master at 154 px, with its bytes. Check: the dB value and bytes. If it reads 41 dB or more, record the cross-lane proposal in `docs/lanes/cross-lane.md` (one line: the ui lane's `js/lobby.js` srcset for the 1x tile takes the 192 copy), since `js/lobby.js` is the ui lane's file. Do not change `js/lobby.js`.
+2. Lobby at 1920 by 1080, 1x, no scroll (the full-HD 1x first screen, not yet measured): `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
