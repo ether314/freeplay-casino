@@ -12932,3 +12932,13 @@ Started: UI-W53-1.
 Next: UI-W54-1: write five new Vision items for the game screens at 1024 px (the Paytable and "Your numbers" dialogs' Close target size, the game header at 1024, the Lobby link on game screens, the boost screen's Deal button fold, the balance pill at 1024), each with its check, and start the first.
 - UI-W36 item 4, DONE (2026-12-03): the Three Card Boost header at 390 by 844: the header is 358 px wide, the Lobby link 68 px, so 276 px are free beside it. The title's natural one-line width is 369 px, which does not fit beside the link, so it sits on its own row under the link (the header is 96 px tall). Two balanced lines would fit beside the link (each about 185 px), but the fold is already solved by UI-W33 (Deal in view), so the header stays as it is. `title-sizes` unchanged (no new size). No change.
 - UI-W36 items still open: 2 (the Wheel's diameter and the bet panel below it) and 3 (the Vault stage height at 1280 by 720), both measurements; the next session starts there.
+
+## Section UI-W54: game screens at 1024 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED: `fold-check --width 1024` (height 844): 261 action buttons, 4 below the fold: dice Roll bottom 851 px (7 over), boostdice Roll 861 px (17 over), roulette Spin 1010 px and rouletteboost Spin 1010 px (166 over; the parked roulette item, UI-W-blocked). The stage gaps are all in the 8 to 24 px band (0 outside it).
+- DECISION: the fold check's target is the phone (390 by 844). At 1024 by 844 the desktop has room for the same layouts in a wider column, so these four are recorded, not changed. The dice 7 px case is the closest; if the owner wants it, the fix belongs to the games lane's dice.css (a smaller board gap), recorded in cross-lane terms only if it is taken up.
+- 2. DONE: `return-text --lobby`: exit 0 (every lobby tile's "N% return" matches its note).
+
+Next: UI-W54-3: write five new Vision items for the game screens at 1024 px and start the first (the dice Roll 7 px case is item 1: measure the dice board's gap at 1024 by 844 with `fold-check --width 1024 --ids dice` to confirm the figure before deciding).
