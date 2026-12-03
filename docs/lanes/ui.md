@@ -21521,3 +21521,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the lobby's filter chip focus ring at 390 px, the same 3:1 test. Check: ratio recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W322-1.
+
+## Section UI-V9dw: whole-catalogue checks after this session's CSS (2026-12-03)
+- V9dw-1: full `audit` (layout, every route, six widths): exit 0, "clean (280 game screens and the lobby)". This covers the hilo, crash, sic bo and roulette rules added this session. Pass.
+- V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
+- No code change. These checks found nothing new after the changes of this session.
+- Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
