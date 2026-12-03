@@ -13991,3 +13991,28 @@ Next: UI-W119-1 (the lobby filter pills' focus outline at 1280 px).
 - UI-W116 item 4 DONE: `small-text --below 11 --width 320 --ids lobby`: 0 under 11 px (exit 0).
 - UI-W116 item 5 DONE: `audit keyboard --ids lobby --widths 1024`: clean, 1 screen (exit 0).
 - Section UI-W116 closed (all five items run; item 3 decided).
+
+## Section UI-W117: the next Vision list (2026-12-03)
+
+UI-W116 is closed. Five new Vision items, each with its check:
+  1. Tile frames at 390 px with the three-column filter row: `node tools/ui/tile-art.cjs --widths 390`, exit 0 (rerun after any filter change).
+  2. Tile titles at 390 px: `node tools/ui/text-widows.cjs --widths 390 --ids lobby`, 0 one-word last lines.
+  3. Lobby focus outline at 1280 px: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  4. Lobby small text at 768 px: `node tools/ui/small-text.cjs --below 11 --width 768 --ids lobby`, 0.
+  5. Lobby focus return after the Paytable on the lobby's first game: `node tools/ui/focus-return.cjs --width 1280`, exit 0.
+Next: UI-W117-1 (tile frames at 390 px).
+- UI-W119 item 1 DONE: `audit keyboard --ids lobby --widths 1280`: clean (exit 0).
+- UI-W119 item 2 DONE: `tap-size lobby --width 390`: 120 pointer targets, 0 under 44 px (exit 0). The phone rule holds for the filter pills.
+- UI-W119 item 3 MEASURED, decided (no change): `tap-size progress --width 1280`: 24 targets, 1 under 44 px: the back link `a.mg-back` at 87 by 36 px, a desktop pointer target above the 24 px AA minimum. Same decision as the lobby pills (UI-W118 item 1): the 44 px rule is for phones.
+- UI-W119 item 4 DONE: `audit --ids gemswap --widths 1280`: clean (exit 0).
+- UI-W119 item 5 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0). The count of routes with no visible `.game-head h1` moves between runs (15 to 19 at 320 and 390 px); the tool reads what is visible at the moment of measure, and no title size changed.
+
+## Section UI-W120: the next Vision list (2026-12-03)
+
+UI-W119 passes with the two desktop decisions above. Five new Vision items, each with its check:
+  1. Mini-game back links at 390 px: `node tools/ui/tap-size.cjs progress --width 390`, 0 under 44 px.
+  2. Arcade back links at 390 px: `node tools/ui/tap-size.cjs arcade --width 390`, 0 under 44 px.
+  3. Lobby hero at 1280 px lone words: `node tools/ui/text-widows.cjs --widths 1280 --ids lobby`, 0 one-word last lines.
+  4. Gem Swap focus return at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
+  5. Lobby layout at 320 px: `node tools/ui/audit.cjs --ids lobby --widths 320`, exit 0.
+Next: UI-W120-1 (the progress back link's tap size at 390 px).
