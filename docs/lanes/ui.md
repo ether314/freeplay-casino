@@ -13730,3 +13730,4 @@ The queue has no open measured fault, and the one open figure (the progress card
   4. Reduced-motion lobby: the tile lift is off under `prefers-reduced-motion: reduce`; check by grep of css/app.css and css/motion.css for the media query on `.tile:hover`, and a computed-transform read.
   5. Page title and heading agree on the arcade and progress routes: `name-check` PAGE_ROUTES block, exit 0 (already in the tool; rerun after any heading change).
 Next: UI-W106-1 (the tile PLAY contrast at 390).
+- UI-W106 item 1 DONE: `audit contrast --ids lobby --widths 390`: clean, 1 screen at 390 px (exit 0). The PLAY labels pass. Next: UI-W106-2 (the hero gem spacing).
