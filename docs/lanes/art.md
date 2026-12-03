@@ -9261,3 +9261,25 @@ Queue, three-hundred-and-forty-ninth (2026-12-03)
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since b7498528. Check: one line here.
 
 Next: queue 349 item 1.
+
+Queue, three-hundred-and-twenty-ninth, results (2026-12-03; run through `tools/playtest/art-bands.sh`)
+1. Band check at 1280 by 720, DPR 1.5: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 8 copies drawn).
+2. Band check at 1920 by 1080, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 31 copies drawn; the crown-64 watch row at 60 px is in this run and passes).
+3. Band check at 390 by 844, DPR 3, lobby only: DONE, exit 0, 5 raster icons. LIMIT (queue 325): all five are drawn from the masters, so each reads 99 dB against itself; the copies are not measured at this size. The script reports them as passing, and that pass is not a copy measurement.
+
+Queue, three-hundred-and-thirtieth (2026-12-03)
+1. Band check at 1366 by 768, DPR 1.25: `SIZES=1366x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Band check at 1280 by 800, DPR 2: `SIZES=1280x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1. Sins at 2x may draw only masters (queue 319); say so in the line if the sins part reports no 288.
+3. Band check at 320 by 568, DPR 2 (the smallest phone, the lobby's real 288 copies): `SIZES=320x568@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby part must show raster 288 copies, not masters (the count is recorded here).
+
+Queue, three-hundred-and-forty-ninth, results (2026-12-03)
+1. The lobby hero's banding at 1366 by 768, 1x (`q348-lobby-1366-1x.png`, scratchpad): DONE, no banding. Dark rows y 240 and y 480 (x 20 to 120) each have 0 steps of 3 or more; the raw spikes of 6 levels are specks, as the tool's rule shows.
+2. The lobby hero at 390 by 844, 1x (`q349-hero-390-crop.png`, scratchpad): DONE. The faded coin (55 percent, REVIEW.md item 268) reads as a pale smudge beside the copy, on record. One detail is new: the coin sits across the card's dotted top border at the top right, where it overlaps the dotted line. Logged for the ui lane in `docs/lanes/cross-lane.md` (art not changed).
+3. ui reply check: DONE. 0 new replies since 19b2bd41: `git diff 19b2bd41..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-fiftieth (2026-12-03)
+1. The hero coin's drawn size against the sprite-ratio check: `node tools/assets/sprite-ratio.cjs --routes lobby`, exit code and the hero coin's line (at 390 by 844, 1x and 2x). Check: the exit code is 0 with no out-of-band row, or the out-of-band row is named.
+2. The Welcome card at 320 by 568, 2x (the narrowest phone): `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png>`, read the coin's overlap with the dotted border by eye. Check: one line saying whether the overlap is the same as at 390 (cross-lane note) or worse (say how much).
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 19b2bd41. Check: one line here.
+
+Next: queue 350 item 1.
