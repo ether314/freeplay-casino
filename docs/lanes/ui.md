@@ -21462,3 +21462,10 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
 - Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
 - Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
+
+## Section UI-V9dv: the desktop review, the remaining games (2026-12-03)
+- V9dv-1 blackjack at 1280x800: the table, the shoe, the DEALER and YOU labels, the chips, Clear and Deal: clean. The YOU label sits by the bet line, away from the table, which reads as the player's seat. Decision: keep.
+- V9dv-2 baccarat at 1280x800: the two hands, the three bet choices with equal widths, the chips, Deal and the rules text: clean.
+- V9dv-3 sic bo at 1280x800: the three dice centred on the felt, the pick grid, the stake and the rules: clean.
+- Desktop review status: dice, roulette, keno, blackjack, baccarat and sic bo reviewed at 1280x800. Sideways scroll 0 on all.
+- Next: the lane has no open item from the desktop review. The next Vision section (UI-V9dw) comes from a new check.
