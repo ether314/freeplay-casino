@@ -19477,3 +19477,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9aw-4 (Vision): ArrowUp from the first tile moves focus to the search field (documented as the way back). Check: press ArrowUp on `a.tile` index 0, focus is `game-search`. Files: js/lobby.js only if it fails.
 5. UI-V9aw-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/landscape-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9aw-1.
+
+## UI-W283 results
+
+- W283-1 Press sweep at 1280 px, all 280 routes: 1559 controls pressed, 836 covered (skipped), 0 gaps. Pass; no code change.
+- Next: UI-W284-1, the picture-gap measurement (`node tools/ui/picture-gap.cjs --min 10`, background, one wait on its pid). Check: exit 0, or each closer gap fixed by a spacing rule in the game's own stylesheet owned by the UI lane, or recorded with its reason.
