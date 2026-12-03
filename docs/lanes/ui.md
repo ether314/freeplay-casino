@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1035 (2026-12-03: the laps run from `stack`; 1035 is not an audit block (mod 3 = 0), so there is no item 3; block 1035 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `stack`.** NEXT. Check, as written: `shots --after stack --count 6 --widths 390 --out <scratchpad>/lap1035`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+1. **Review lap at 390 px from `stack`.** DONE. Cursor `dig`. Twelve frames read (first and scrolled, six routes), clean: each route fits 390 px, and its action button sits above the fold. `audit --ids` exit 0 (`AUDIT: clean (6 game screens and the lobby)`); `fold-check` 0 folds and 0 gaps. The six are arcade mini-games (Quick Draw, Gem Catch, Gem Echo, High Striker, Lockpick and Gem Dig). Their headers and pills print no return and no multiplier, so there was no return or pill to check against a math file. Their stat boxes (score, round, lives, best and digs left) sit inside their boxes and read whole in the frames. Item 2 starts from `dig`.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1035d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
 
 The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
@@ -8298,6 +8298,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1035 item 1 done (390 px `stack` to `dig`): twelve frames read on six arcade mini-games, clean; no return or pill to check; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Cursor `dig`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1034 item 3 done: full audit `ALL: clean` (exit 0); the diff under `js`, `css` and `index.html` showed a change, so `audit gap` ran: `GAP: clean` (exit 0). Block 1034 complete; block 1035 (laps from `stack`) is next.
 - 2026-12-03: Laps backlog 1034 item 2 done (1280 px `coinpattern` to `stack`): six first frames read, clean; returns and pills match math and simulators (`simulate-walk`); Random Walk and its boost read `×` for profit, fixed to `:1` in `walk.js` (cross-lane commit, named in its subject). Cursor `stack`; item 3 (full audit) is next.
 - 2026-12-03: Laps backlog 1034 item 1 done (390 px `plus3` to `coinpattern`): eleven frames read, `audit --ids` exit 0, `fold-check` 0 folds and 0 gaps; returns match math and simulators. Three games' profit pills read `×` where the pay is profit (threecolor, firsttail, coinpattern): fixed to `:1` as a cross-lane copy change (commit 1d1110d9); other `×` pills queued. Cursor `coinpattern`; item 2 (1280 px) is next.
@@ -21389,3 +21390,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 1. Vision: measure the green "₿10" chip in its hover state at 1280 px: hover it with Playwright before sampling (`locator.hover()`), then sample. Check: at least 4.5:1, recorded here.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W318-1.
+
+## Section UI-V9dq: dice and High-Low at 320 px (2026-12-03)
+- V9dq-0: dice at 320x700 by eye: clean.
+- UI-V9dq-1: High-Low at 320x700: the two card slots (124 px + 18 px gap = 266 px) wrapped one above the other, so the Deal button started at 697 px, below the 700 px fold. Fixed with a 340 px rule (`css/app.css`): slots 112 px, cards 104 px, gap 10 px, and the felt's padding and gap tightened. Deal now sits at 469 to 529 px at 320x700; at 390x844 it is unchanged (503 to 563 px). Sideways scroll 0. `audit --ids hilo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
+- Lesson recorded: `css/hilo.css` loads after `css/app.css`, so a rule with equal specificity in app.css loses to it. The fix uses `body .hilo .hl-felt` for that reason.
+- Section UI-V9dq done. The 320 review of every game screen is now complete (roulette's wheel is the recorded limit in UI-V9dn).
