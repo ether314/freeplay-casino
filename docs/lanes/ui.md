@@ -21835,3 +21835,8 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 1. Paytable Close button in hover at 390 px for vaultrush and gem3d (`--hover --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
 2. Paytable dialog body text at 390 px in hover (`--hover --open Paytable --sel "[role=dialog] p, [role=dialog] li"`) for slots. Check: lowest at least 4.5:1.
 - Next: UI-W333-1.
+
+## UI-W333-1 result (2026-12-03)
+- Paytable Close button in hover at 390 px: vaultrush 11.88:1, gem3d 11.88:1 (both rgb(255,208,121)). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W333-2 (slots Paytable body text in hover at 390 px).
