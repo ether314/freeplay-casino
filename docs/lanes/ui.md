@@ -22214,3 +22214,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W344-1.
+
+## UI-W346 results (2026-12-03)
+- W346-1 fold-check.cjs at 390 by 844 px: 280 routes, 275 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band. Exit 0.
+- W346-2 small-text.cjs --below 11 at 390 px: 0 text elements under 11 px across 281 routes. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- The routine audits in the queue now pass. Next section finds a real UI change from REVIEW.md.
+
+## Section UI-W347: queue (each with its check)
+1. Read REVIEW.md for open UI items in the ui lane. Pick the first one with a file and a check, record it here, and do it. Check: the item's own check passes and is recorded.
+- Next: UI-W347-1.
