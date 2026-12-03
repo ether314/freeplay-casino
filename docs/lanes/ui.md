@@ -18836,3 +18836,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9q-5 (Vision): a very long query (80 characters) does not change the layout at 390 px (no sideways scroll). Check: `document.documentElement.scrollWidth ≤ innerWidth`. Files: none unless it fails.
 - Next: UI-V9q-1.
 
+## UI-V9q results (2026-12-03)
+- V9q-1: the native cancel-button rule (`::-webkit-search-cancel-button`, 32 px) is in the loaded stylesheets. Pass.
+- V9q-2: "  dice  " → "68 games match “dice”" (trimmed). Pass.
+- V9q-3: "DICE" → "68 games match “DICE”" (as typed). Pass.
+- V9q-4: "Dice’s" with a curly quote → no page error; the no-match line names it. Pass.
+- V9q-5: FAIL at first: an 80-character query made the page scroll sideways at 390 px (`span` in the no-match line, right edge 732 px). Fix: `overflow-wrap: anywhere` on `.no-match` and `.search-count` (css/app.css). After: no sideways scroll. The `hero-rays` element is decorative and clipped by the page (the baseline audit is clean); not changed.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+
+## Section UI-V9r: next queue (2026-12-03)
+1. UI-V9r-1 (Vision): the long-query fix also holds at 320 px (the no-match line). Check: the same 80-character query at 320 px → no sideways scroll. Files: none unless it fails.
+2. UI-V9r-2 (Vision): the "hero-rays" decorative overflow is clipped on the lobby (a real overflow would scroll at 390). Check: the hero's container has overflow hidden (or the page has no sideways scroll with an empty query). Files: css/app.css only if it fails.
+3. UI-V9r-3 (Vision): a long unbroken query in the field itself keeps the field text inside (scrollWidth ≤ clientWidth at 320). Check: 80 characters at 320. Files: none unless it fails.
+4. UI-V9r-4 (Vision): the count line for a long matching query wraps (a query that matches with many words). Check: "a b c" style query at 390 with matches → count line within the width. Files: none unless it fails.
+5. UI-V9r-5 (Vision): the arcade and lobby pages have no sideways scroll after the search change (the full audit, background). Check: `node tools/ui/audit.cjs --report FILE` exit 0 (background, one exit wait). Files: none unless it fails.
+- Next: UI-V9r-1.
+
