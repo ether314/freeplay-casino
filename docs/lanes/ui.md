@@ -21762,3 +21762,55 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. The keno bet line's tap targets at 320 by 700. Check: count under 44 px recorded here.
 5. The contrast audit on the lobby only: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit code recorded here.
 - Next: UI-W333-1.
+
+## UI-W329 results (2026-12-03)
+- W329-1 lobby at 1280 px: `.hero p` lowest 14.15:1; `.hero-eyebrow` 15.12:1; `button.filter` lowest 9.30:1 (the active gold "All games · 280"); `.featured-blurb` 12.36:1; `p.muted` lowest 11.98:1. Pass.
+- W329-2 "Your numbers" dialog at 1280 px (dice; `text-contrast.cjs --open "Your numbers"`): 12 measured lines, lowest 8.94:1 (Close, dark on gold), highest 18.07:1. Pass.
+- `text-contrast.cjs` gained `--open "Label"` (clicks the button whose text contains the label before measuring). An earlier attempt at this edit broke the file; it was restored from git and the option re-added with a single clean edit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W330: next queue (each with its check)
+
+1. Vision: the "Your numbers" dialog at 390 px with `--open` (the same method as W329-2 at the phone width). Check: lowest recorded, at least 4.5:1.
+2. Vision: the slots Paytable's dialog via `--open "Paytable"` (the Paytable is not a dialog with `[role=dialog]` on every game, so probe first). Check: the lowest recorded, cross-checked against paytable-contrast.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W330-1.
+
+## UI-W330 results (2026-12-03)
+- W330-1 "Your numbers" dialog at 390 px (`--open "Your numbers"`): 12 measured lines, lowest 8.94:1 (Close), highest 17.84:1. Pass. Same lowest as at 1280 px.
+- W330-2 slots Paytable via `--open "Paytable"` at 390 px: 4 measured lines (1 exempt, the gradient heading), lowest 8.94:1 (Close). Agrees with `paytable-contrast.cjs` (UI-W303-1). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W331: next queue (each with its check)
+
+1. Vision: the lobby's header controls in hover at 1280 px (`--hover --sel "header button, header a"`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the lobby's tile captions (`.tile-blurb`) at 1280 px. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W331-1.
+
+## UI-W331 results (2026-12-03)
+- W331-1 lobby header controls in hover at 1280 px: 4 measured, lowest 10.98:1 ("Sound on"), highest 18.11:1 ("Freeplay"). Pass.
+- W331-2 lobby tile captions (`.tile-blurb`) at 1280 px: 280 measured, lowest 12.18:1, highest 12.34:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W332: next queue (each with its check)
+
+1. Vision: the lobby's tile captions in hover at 1280 px (`--hover --sel .tile-blurb`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the Paytable close ring and the dialog text at 390 px in hover (the Close button, `--hover --open Paytable --sel "[role=dialog] button"`). Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W332-1.
+
+## UI-W333 results (2026-12-03)
+- 1. Keyboard audit (`audit keyboard`, 281 screens at 1280): exit 0, "clean". Pass.
+- 2. Layout audit (`audit --widths 320,390`): exit 0, "clean (280 game screens and the lobby)". Pass.
+- 3. Landscape check (`landscape-check.cjs`): exit 1 by design (rows print), 526 "below" and 2 lobby rows, the same recorded limits as before. Not grown. Pass.
+- 4. Keno bet line at 320 by 700: 3 controls, 0 under 44 px, line 75 px tall. Pass.
+- 5. Lobby contrast (`audit contrast --ids lobby`): exit 0, "clean (2 screens at 390, 1280 px)". Pass.
+
+## Section UI-W334: next queue (each with its check)
+1. `node tools/ui/return-text.cjs`: each game's header return ("102% return") against its note. Check: exit 0, or each mismatch recorded with the copy fix (a copy change in the game's file, named in the commit).
+2. `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`: heading and browser-tab names against the lobby tile names. Check: both exit 0, or each mismatch recorded.
+3. `node tools/ui/dialog-widows.cjs` at 390 px: paragraphs in "Your numbers" and each Paytable whose last line is one word. Check: exit 0, or each widow recorded with its fix.
+4. `node tools/ui/focus-return.cjs --width 390`: focus back on the opener after Escape at 390 px. Check: exit 0, recorded here.
+5. `node tools/ui/small-text.cjs --below 11`: visible text under 11px at 390 px on every route. Check: the count recorded here (a measurement, exit 0).
+- Next: UI-W334-1.

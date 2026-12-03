@@ -7450,3 +7450,13 @@ Vision (hundred-and-nineteenth), results (2026-12-03)
 
 Vision (hundred-and-nineteenth), item 4 (DONE, a change, cross-lane for the games lane): the HD and Vault Paytables at 390 by 844, 2x took the 192 copies (104 device px, 1.85 times). The 144 copies are lossless now (commit 0d4518ea, after the 18th Vision 3 band was set when they were lossy at 34 to 36 dB), and they read 47.6 to 52.2 dB at 104 px in the browser (`v119-after-144-390x844x2.txt`, scratchpad), against 48.8 to 53.6 on the 192. Change: `js/games/gem3d.js` `spriteIcon`, `dev > 120 ? 192`, `dev > 90 ? 144` (was `dev > 90 ? 192`). Saves about 64 KB on opening the Paytable at a 2x phone. Other bands unchanged (`paytable-sprites.cjs`: 14 Paytables, 0 failing). Smoke: `ship.cjs --smoke gemhd,gem3d,vaultrush,dice,blackjack` passed. CHANGELOG entry under the art lane.
 Open question for the record: the 18th Vision 3 figures (144 at 34 to 36 dB) came from the lossy copies, so they do not contradict the lossless 144s now.
+
+Queue, one-hundred-ninety-second, results (2026-12-03)
+1. Sins at 390 by 844, 1x: DONE. RESULT every copy at or above 39 dB; 18 copy lines, all 288s at 61 to 63 px (lowest 44.5 dB; lust 47.8, gluttony 46.0, greed 45.6, sloth 44.8, envy 46.8, wrath 47.2 at 62 px). No 192 or 384 copy drew.
+2. Lobby at 1440 by 900, 2x, no scroll: DONE. RESULT every icon at or above 39 dB (7 raster icons, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the same watch row as 1366 by 768 2x); die-4-192 at 190 px 41.4; diamond-288 at 255 px 44.4.
+3. ui reply check on origin/main: 0 replies (the only art-lane lines in cross-lane.md are ours).
+
+Queue, one-hundred-ninety-third (2026-12-03)
+1. Lobby at 2560 by 1440, 2x, no scroll (the largest 2x first screen, not yet measured): `SIZES=2560x1440@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the tile's 384 copy at 308 px is the one to watch).
+2. Win sweep at 1280 by 720, 2x, sins only (the 288 sins at a common 2x size, not yet run for the sins at this width): `IDS=lust SIZES=1280x720@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 copy line at 190 to 240 px reads 39 dB or more, or a line saying no 288 drew.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
