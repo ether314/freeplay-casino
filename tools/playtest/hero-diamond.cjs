@@ -22,6 +22,7 @@
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
+//   DSTEP=1                     with DSWEEP=1, sample every 1 s from 8 to 12 s instead of every 2 s over the turn (ZT5)
 //   DSWEEP=1                    the diamond's sd and the coin's luma at each time, every 2 s from 0 to 20 s, with their mean, minimum
 //                               and maximum over the turn (ZI5). Each time is measured as the default run is, at that pose.
 //   MODEL=ruby                  measure the ruby instead (art lane, round 255, item YA5): its diameter in CSS px (from its area, and the
@@ -281,7 +282,9 @@ server.listen(0, '127.0.0.1', async () => {
     if (process.env.DSWEEP === '1') {
       // the diamond's sd and the coin's luma at each time from 0 to 20 s, each time measured as the default run is at that pose (ZI5)
       const rows = [];
-      for (let t = 0; t <= 20; t += 2) {
+      // DSTEP=1 (ZT5) samples every 1 s from 8 to 12 s instead, to time a spike that a 2 s step may miss
+      const T0 = process.env.DSTEP === '1' ? 8 : 0, T1 = process.env.DSTEP === '1' ? 12 : 20, DT = process.env.DSTEP === '1' ? 1 : 2;
+      for (let t = T0; t <= T1; t += DT) {
         await page.evaluate((s) => { window.__heroT = s; }, t);
         const f1 = await shot(''), d1 = await shot('diamond'), c1 = await shot('coin'), r1 = await shot('ruby');
         const f2 = await shot(''), d2 = await shot('diamond'), c2 = await shot('coin'), r2 = await shot('ruby');
