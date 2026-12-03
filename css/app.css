@@ -681,6 +681,10 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .filters { display: grid; grid-template-columns: 1fr 1fr; }
   .filters > .filter:first-child { grid-column: 1 / -1; }
   .filter { text-wrap: balance; }
+  /* UI-W139 item 4: "Player-favored · 127" broke at its hyphen at 390 px and stretched its grid row to 53 px. One line at 12 px, 0.04em
+     tracking at 361 px and up: every chip is 44 px tall at 390 px and none overflows; at 320 px the label still breaks at its hyphen (recorded limit, UI-W139) */
+  /* after text-wrap above: that shorthand resets the wrap mode and would undo nowrap */
+  @media (min-width: 361px) { .filter { white-space: nowrap; font-size: 12px; letter-spacing: 0.04em; } } /* 361 px and up only: two one-line labels need 2 x 164 px, which does not fit the 288 px row at 320 px */
   /* the lobby's ENTER buttons: 42px at 320 px (the audit measures tap targets at 390 px only), so 44px on every phone */
   .tile-play { min-height: 44px; display: flex; align-items: center; justify-content: center; }
   /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */
