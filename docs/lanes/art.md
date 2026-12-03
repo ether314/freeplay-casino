@@ -4132,10 +4132,19 @@ Written when the fifty-first queue closed. Twenty-two queues have found no art d
 ### Queue, fifty-third (2026-12-03)
 Written when the fifty-second queue closed. Twenty-three queues have found no art defect. The first-load lobby renders the 3D tile and the "Gem Rush 3D HD" and "Gem Rush Boost" labels, but no base or Boost tile image; the base and Boost tiles appear after a search. The lobby's structure is the ui lane's, so the fifty-third queue reads what the lane's art does show on first load and what the search reveals.
 
-1. The "Gem Rush 3D HD" label's tile on first load, at 1280 by 800, device pixel ratio 1. Check: the label's tile exists and shows art from the lane's files; read by eye; change only if its art is missing or from another game.
-2. The 3D tile's art at 390 by 844, device pixel ratio 2, on first load. Check: a capture read by eye for the same edges as the 1280 read; change only if a defect shows.
-3. The Boost tile's art after a search, at 1280 by 800, device pixel ratio 2. Check: the tile's art, with the search, read by eye; change only if a defect shows.
-4. The base tile's art after a search, at 390 by 844, device pixel ratio 2. Check: the tile's art, with the search, read by eye; change only if a defect shows.
-5. The notes: the fifty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. RECORDED 2026-12-03, a question for the ui lane, no art change (`q53/q53-3dhd-first-1280.png`, scratchpad): the "Gem Rush 3D HD" entry on first load at 1280 by 800 is a text card (a title, "3D drum reels with rendered gems · 101% return" and an ENTER button) with no tile art. The card style differs from the art tiles, so it is a design choice to confirm, not a fault. If the ui lane wants tile art on it, the art lane would make a tile; no art is made without that answer. Logged to `cross-lane.md`. Check: the label's card shows art from the lane's files; change only if the art is missing or from another game.
+2. RECORDED 2026-12-03, a measurement limit, no art change: the 3D tile's art (`.art-3d`) at 390 by 844, device pixel ratio 2, on first load did not scroll into view within the timeout, so it is not captured in this form. The 1280 by 800 read (fifty-second queue, item 1) stands. Check: a capture read by eye for the same edges as the 1280 read; change only if a defect shows.
+3. DECIDED 2026-12-03, no change (`q53/q53-boost-search-1280.png`, scratchpad): the Boost tile after a search, at 1280 by 800, device pixel ratio 2. The BOOSTED badge sits inside the top-left corner, and the orange frame and the crown and diamond are sharp. Check: the tile's art, with the search, read by eye; change only if a defect shows.
+4. DECIDED 2026-12-03, no change (`q53/q53-base-search-390.png`, scratchpad): the base tile after a search, at 390 by 844, device pixel ratio 2. The POPULAR badge sits inside the top-left corner, and the gold frame, crown, diamond and ruby are sharp. Check: the tile's art, with the search, read by eye; change only if a defect shows.
+5. DONE 2026-12-03 (this line): the fifty-third queue's notes check; the fifty-fourth queue is written below.
+
+### Queue, fifty-fourth (2026-12-03)
+Written when the fifty-third queue closed. Twenty-four queues have found no art defect. The one open question is the ui lane's (whether "Gem Rush 3D HD" should show art); the art lane waits for that answer and does not make a tile on its own. The fifty-fourth queue keeps the art reads at rest on the lobby's tiles and the machines, at the widths the lane has used least.
+
+1. The base tile after a search at 320 by 640, device pixel ratio 3, at rest. Check: the tile's art read by eye for the frame's edge and the POPULAR badge; change only if a defect shows.
+2. The Boost tile after a search at 768 by 1024, device pixel ratio 2, at rest. Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
+3. The 3D tile after a search at 390 by 844, device pixel ratio 3, at rest. Check: the same read, for the drum's edges and the "3D" badge; change only if a defect shows.
+4. The base machine at 320 by 640, device pixel ratio 3, before any spin. Check: the same read, for the machine's frame and symbol edges; change only if a defect shows.
+5. The notes: the fifty-fourth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
