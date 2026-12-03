@@ -17128,4 +17128,5 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 4. Vision: the Lucky Numbers screen at 320 by 844: the first Quick pick button's bottom. Check: `fold-check.cjs` lists no Lucky Numbers entry.
 5. Vision: the Dice felt's last row against Roll at 320 by 844 (overlap in px). Check: overlap 0 or recorded.
 
-- Next: UI-W230-1.
+- W230-1 Roulette sticky panel at 390: 272 px tall. Controls: chips 60 px, Undo, Clear and Repeat last 46 px, Spin 60 px, total line 36 px. Reaching 240 px needs chips 44 px (saves 16) and the tool row at 40 px, which breaks the 44 px tap rule. Decision: keep 272 px; the panel is the first-screen Spin. Recorded; no change.
+- Next: UI-W230-2.
