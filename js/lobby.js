@@ -393,6 +393,8 @@ export function mount(root, ctx) {
             filter = id;
             renderFilters();
             renderTiles();
+            // UI-V9d-1: the chip is rebuilt on each click, so focus goes back to the chip that was pressed
+            filterBar.querySelector(`.filter:nth-child(${['all', 'slots', 'table', 'bonus', 'arcade'].indexOf(id) + 1})`)?.focus({ preventScroll: true });
           },
           // the tabs pattern: Left and Right move to the neighbour and select it; Home and End go to the ends
           onkeydown: (e) => {
