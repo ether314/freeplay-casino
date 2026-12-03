@@ -4386,8 +4386,10 @@ Items 1 and 2 are closed; item 3 closes the queue. The ui lane's Close overlap a
 Queue, seventy-sixth (2026-12-03)
 Written when the seventy-fifth queue closed. Two open items on the lobby's Gem Rush tile at two widths the tile sweep did not cover, measured as before (the file loaded and the drawn device pixels, after a search for "Gem Rush").
 
-1. The lobby's Gem Rush tile at 768 by 1024, 2x. Check: the ratio against the 1-to-1.5 rule, decided with the file named.
-2. The lobby's Gem Rush tile at 1440 by 900, 2x. Check: the same ratio, decided the same way.
+1. DECIDED 2026-12-03, no change: the lobby's Gem Rush tile at 768 by 1024, 2x loads `tile-gem-rush-384.webp` (384 px), drawn at 308 device px: a ratio of 1.25 (`q28/q76/tile76.cjs`).
+2. DECIDED 2026-12-03, no change: the same tile at 1440 by 900, 2x loads the same 384 px copy, drawn at 308 device px: a ratio of 1.25.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are open; item 1 is next.
+Items 1 and 2 are closed; item 3 closes the queue. The lobby tile is at 1.25 to 1.39 times its drawn size at every width measured, inside the rule.
+
+Next: the seventy-seventh queue, to be written from the lane's Vision list in the next run. The lane's open items are the ui lane's questions (the Close overlap at 320 px, the "Gem Rush 3D HD" tile), which need a ui-lane answer before the art lane acts.
