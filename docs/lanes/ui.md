@@ -22718,3 +22718,13 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the keyboard audit (`node tools/ui/audit.cjs keyboard`) after the day's changes. Check: exit 0, recorded here.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W363-1.
+
+## UI-W363 results (2026-12-03)
+- 1. `audit --widths 320,390`: exit 0, "clean (280 game screens and the lobby)". Pass.
+- 2. `audit keyboard`: exit 0, "clean (281 screens)". Pass.
+
+## Section UI-W364: next queue
+The day's Vision list is complete: every contrast, return-line, Paytable, and layout item written in the notes has a recorded result. The remaining open decisions are the sticky docks (roulette at 320 by 700, keno at 390 by 844), which need the owner's call. The next run needs either a new check area written into the queue, or that decision.
+1. Vision: write five new items from the lane goal that have checks (for example, the hero coin's legibility at 320 px, the claim button's hover contrast, and the crash cash-out button at 390 px in hover). Check: the list is in this section with checks, and the first one is started in the next run.
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W364-1.
