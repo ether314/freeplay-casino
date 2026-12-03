@@ -20288,3 +20288,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: run `tools/ui/result-contrast.cjs --ids wheel,dice` as a shared check and record it: the two games' outcome colours pass 4.5:1. Check: exit 0.
 2. Vision: add a roulette and a crash round to the same tool (a setup per game from `tools/ui/result-overlap.cjs` ROUNDS). Check: each game's outcome colours recorded here, at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-V9cc results (2026-12-03): all pass, no code
+- V9cc-1: on opening "Your numbers", focus is inside the dialog. Pass.
+- V9cc-2: Tab from the last button ("Close") wraps to the first button, still inside the dialog (the focus trap). Pass.
+- V9cc-3: Escape returns focus to "Your numbers" (`focus-return.cjs` exit 0). Pass.
+- V9cc-4: `audit --ids lobby --widths 390` exit 0 after the dialog probes. Pass.
+- V9cc-5: `focus-return.cjs` exit 0 (repeat). Pass.
+- Next: UI-V9cd (the UI-V9cc queue is done).
+
+## Section UI-V9cd: next queue (2026-12-03)
+1. UI-V9cd-1 (Vision): the lobby's `.no-match` line is the only live message when the list is empty (the count line hidden). Check: `.search-count` hidden and `.no-match` visible on a no-match (repeat of UI-V9am-2 after the count change). Files: js/lobby.js only if it fails.
+2. UI-V9cd-2 (Vision): the count line's new " in <category>" suffix does not break the no-match case at a chip (no "in undefined"). Check: pick "Table games", type "zzzqqq", the no-match text has no "undefined". Files: js/lobby.js only if it fails.
+3. UI-V9cd-3 (Vision): "All games" with a query has no category suffix ("N games match “gem”"). Check: count text with the All filter. Files: js/lobby.js only if it fails.
+4. UI-V9cd-4 (Vision): the "Free play" chip's category suffix reads "in Free play". Check: count text. Files: js/lobby.js only if it fails.
+5. UI-V9cd-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cd-1.
