@@ -3768,10 +3768,10 @@ Written when the eleventh queue closed. Each item names its check; the premise i
 ### Queue, thirteenth (2026-12-03)
 Written when the twelfth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The base Gem Rush MEGA WIN at 390 px, 2x on the 3D route: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 2 gem3d`, read by eye. Check: the card, ribbon and amount are read; the crossing is named if the amount crosses the lower gold rule.
-2. The Gem Rush Boost reel window at rest at 390 px, 2x (the copper frame over the glass): a capture of the window with the reels still, read by eye. Check: the symbols and the copper frame read sharp; nothing is cut at the window's edges.
+1. DECIDED 2026-12-03, no change, the crossing recorded (`u1/mega-390-gem3d.png`, scratchpad; `bigwin-shot.cjs` prints "banner in DOM at capture: true"): the 3D route's MEGA WIN at 390 px, 2x. The crest, the two-line title and the ribbon read clearly, and the amount (₿145.00) crosses the ribbon's lower gold rule, the same crossing the flat card shows at this width, handed to the ui lane (no repo change here). Item 2 is next.
+2. DECIDED 2026-12-03, no change (`u2/u2-boost-reels-390.png`, scratchpad, read by eye): the Gem Rush Boost reel window at rest at 390 px, 2x. The gems, gold bars and 7 read sharp against the copper frame, the glass sheen crosses them without hiding them, and no symbol is cut at the window's edges. Original item: the Gem Rush Boost reel window at rest at 390 px, 2x (the copper frame over the glass): a capture of the window with the reels still, read by eye. Check: the symbols and the copper frame read sharp; nothing is cut at the window's edges.
 3. The 3D Gem Rush with Turbo on at 390 px, 2x during a spin: a mid-spin capture, read by eye, and whether the TOTAL BET block moves (the known ui-lane shift, recorded again only if it changes). Check: the drum reads as turning; the layout matches the Turbo-off capture.
 4. The base Gem Rush at 320 px, 2x, lobby hover: the lifted base tile's art and badge, read by eye. Check: the picture and the NEW badge stay inside the tile at the hover size.
 5. The notes: the thirteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 4 are open; item 1 is next.
+Items 1 and 2 are decided; item 3 is next.
