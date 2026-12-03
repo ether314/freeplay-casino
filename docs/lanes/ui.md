@@ -20947,3 +20947,8 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - V9cz-3: `title-sizes.cjs` exit 0. Pass.
 - V9cz-4: `text-widows.cjs` exit 0, 0 one-word last lines across 4302. Pass.
 - V9cz-5: all four are pass or recorded; no new Vision section needed for them. Next: the lane's next Vision list (to be written from fresh audit output).
+
+## Section UI-V9da: landscape phone (2026-12-03)
+- UI-V9da-1 (tried, reverted): at 844x390 the first game tile starts at 1154 px. Blocks: topbar 105, hero 276 (the hero text column and the claim column, both 276 px tall), progress and recent about 500 px, section head 177, then the tiles. A landscape-only rule that tightened the hero and claim padding moved the tiles up only 12 px (1154 to 1142). The hero height comes from its text content, not its padding. Reverted; the 100 px bar was not met.
+- Decision: the landscape lobby needs a layout decision (a compact hero, or the games before the progress cards), not padding. That is a layout choice a person should judge on a real phone, so it goes to REVIEW.md as a person-only item and is not built here.
+- Next: a fresh Vision section, UI-V9db, from checks that do not depend on the landscape hero.
