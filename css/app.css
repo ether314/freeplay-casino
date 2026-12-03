@@ -171,7 +171,7 @@ html { scroll-padding-top: 140px; }
 .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 96px; height: 1px; background: linear-gradient(90deg, #e3b45e, rgba(227, 180, 94, 0)); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filter { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.08), rgba(255, 240, 220, 0.02)); border-radius: 99px; padding: 7px 18px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
-.filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); }
+.filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); font-weight: 800; }
 /* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
 body .filter:active:not(:disabled) { transform: translateY(2px); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }

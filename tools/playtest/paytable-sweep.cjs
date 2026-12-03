@@ -1,7 +1,7 @@
 // Paytable icon sweep: opens each route's Paytable at each size, reads every icon's file and drawn device px
 // (the `?pt` copies, see slots.js spriteImg), and checks each against its master with win-psnr.py.
 // Exits 1 if any icon is under 39 dB or missing. Art lane notes: docs/lanes/art.md.
-// Env: SCROLL (1 to scroll the page down before reading, for lazy images), SIZES (WxH@DPR list, default '390x844@2,1920x1080@1'), IDS (route ids, default 'slots'),
+// Env: SCROLL (1 to scroll the page down before reading, for lazy images), SCROLL_PX (one fixed scroll instead), SIZES (WxH@DPR list, default '390x844@2,1920x1080@1'), IDS (route ids, default 'slots'),
 //      SELECTOR (images to read, default '.paytable img'), CLICK (0 to skip opening the Paytable, e.g. for the lobby tiles).
 // Example: SIZES=390x844@2 IDS=slots node tools/playtest/paytable-sweep.cjs
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -24,6 +24,7 @@ const IDS = (process.env.IDS ?? 'slots').split(',');
 const SELECTOR = process.env.SELECTOR || '.paytable img';
 const CLICK = process.env.CLICK !== '0';
 const SCROLL = process.env.SCROLL === '1';
+const SCROLL_PX = +(process.env.SCROLL_PX || 0);
 let failed = false;
 let checked = 0, vector = 0;
 srv.listen(0, '127.0.0.1', async () => {
@@ -35,7 +36,10 @@ srv.listen(0, '127.0.0.1', async () => {
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
     if (CLICK) { await pg.getByText('Paytable', { exact: true }).first().click().catch(() => {}); await pg.waitForTimeout(1500); }
-    if (SCROLL) {
+    if (SCROLL_PX) {
+      // one fixed scroll (e.g. 400 px): the first screen after a known scroll, for the lazy tiles
+      await pg.mouse.wheel(0, SCROLL_PX); await pg.waitForTimeout(1200);
+    } else if (SCROLL) {
       // lazy tiles load as the page scrolls: go down in steps, then wait for the images
       for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
       await pg.waitForTimeout(800);

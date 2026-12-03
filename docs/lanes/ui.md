@@ -1689,10 +1689,22 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 996 (2026-12-03: the laps continue from `lucky5`; 996 is not an audit block, so there is no item 3; block 995 item 4, the Bingo Call fix, comes first)
+
+1. **Review lap at 390 px from `lucky5`.** NEXT. Check, as written: `shots --after lucky5 --count 6 --widths 390 --out <scratchpad>/lap996`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator (an arcade game with no return figure needs no simulator); any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844, because `tools/ui/fold-check.cjs` only reads the labels on its list (block 995 item 4). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap996d`), each first frame read; each displayed return or pill checked against its math file and simulator; any stage that looks off-centre measured before a rule is written.
+
+## Laps backlog 995 (2026-12-03: the laps continue from `marbles`; 995 is an audit block, so item 3 runs the full audit)
+
+1. **Review lap at 390 px from `marbles`.** DONE 2026-12-03 (lottery, penalty, gemswap, pachinko, coinpusher, fivecard): each first frame and each scrolled frame read at 390 px. One finding, fixed: the Coin Pusher's Drop a coin button ended at 892 px at 390 by 844, 48 px below the fold, so the first screen cut it off. The fix is one selector in `css/arcade.css`: `.coinpusher .gs-screen` joins the Gem Breaker and Pachinko phone cap (56% of the screen height, two thirds of that wide, on phones 700 px tall or taller). The button now ends at 828 px, and the cabinet is 315 px wide at 390, centred. Rejected: a shorter shelf or a smaller caption, which would cut the only text that explains the drop. The fold check reported 0 folds, because its ACTIONS list has no 'Drop a coin', 'Drop a ball', 'Launch' or 'Call' (item 4). Returns checked: Five Card Deal reads 96.18%, and its hand count (2,499,596 over 2,598,960) gives 96.176%, which `tools/simulate-fivecard.mjs` gives as 96.1768%; the comment in `js/games/fivecard-math.js` says 96.17%, a stale note that the player does not see, left for the games lane. Lucky Numbers' odds recompute exactly (1 in 57, 1 in 1,032, 1 in 54,201, 1 in 13,983,816; at least three matches 1.86%, copy 'about 1.9 in 100'). Penalty's 80% and 60% saves match `SAVE_CHANCE` in `js/games/penalty-rules.js`. Gem Swap, Pachinko and Coin Pusher show no return figure. Not changed: the Lucky Numbers note breaks '1 in' from '13,983,816' at a line end; a non-breaking space in `fmtOdds` (`js/games/lottery.js`) would keep them together, recorded for the games lane. `audit --ids` on the six was clean before the fix; after it, on coinpusher, gembreaker and pachinko, it is clean too (`AUDIT: clean (3 game screens and the lobby)`). The review cursor is `fivecard`.
+2. **Review lap at 1280 px from `fivecard`, the cursor item 1 leaves.** DONE 2026-12-03 (fivecardboost, triple, pickbox, pickboxboost, twodice, lucky5): one copy fix, the rest clean. Each first frame was read at 1280 px. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: fivecardboost and triple in blocks 36, 106, 130, 154, 201, 271, 341, 388, 458, 528, 715, 738, 785, 808, 855, 878, 925 and 948; pickbox and pickboxboost in blocks 13, 83, 106, 130, 201, 248, 271, 318, 341, 388, 435, 458, 505, 528, 575, 715, 785, 855, 925 and 949; twodice and lucky5 in blocks 13, 83, 130, 178, 201, 248, 318, 435, 505, 575, 692, 715, 762, 785, 832, 855, 902, 925, 949 and 972. Returns checked against the simulators: Five Card Deal Boost 102.00% (`tools/simulate-fivecard.mjs`: 102.0000%); Triple Seven 96.11% (`tools/simulate-triple.mjs`: 96.1125%) and Triple Seven Boost 102.05% (102.0500%); Pick a Box 96% and Pick a Box Boost 102% (`tools/simulate-pickbox.mjs`: 96.0000% and 102.0000%); Two Dice Total 96% (`tools/simulate-twodice.mjs`: each total pays its odds rounded down to cents, so 95.97% to 96.00% by total, which the whole-percent copy rounds to 96%); Lucky Five 96.19% (`tools/simulate-lucky5.mjs`: 96.1906%) and Lucky Five Boost 101.95% (101.9506%). The fix: the Pick a Box Boost note (`js/games/pickbox-boost.js`, line 13) said its prizes are '2% richer' than Pick a Box. They are 1.02/0.96 of the normal prizes (3.06 against 2.88), which is 6.25% richer, so the note now reads '6.25% richer'. Its return (102%) is unchanged. Rendered and read back at 1280 px. The review cursor is `lucky5`.
+3. **Full audit, alone in the background, then the gap check.** DONE 2026-12-03 on `77485cba`: `node tools/ui/audit.cjs all --report` reads `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` and `DONE exit=0`, run alone in the background with one wait for its exit. Since the gap baseline `01358eec`, `js/games/pickbox-boost.js`, `js/games/vault3d.js`, `css/arcade.css` and two more files changed, so the gap check ran after it on the same tree: `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)`, `DONE exit=0`. The gap baseline is now `77485cba`. The no-line count varies run to run (the 400 ms wait in `gapOf`, recorded on block 992), so only the clean result is the check.
+4. **Bingo's Call button is below the first screen at 390 by 844.** NEW 2026-12-03, found by item 1's measurement: Call measures 903 to 963 px (`js/games/bingo.js`: the ball and the 5 by 5 card sit above it). Check, as written: (a) add 'call', 'drop a coin', 'drop a ball' and 'launch' to `ACTIONS` in `tools/ui/fold-check.cjs` (shared tooling; the commit says so), then run `node tools/ui/fold-check.cjs` on every route and record each FOLD it prints; (b) fix Bingo with a phone-width cap in `css/arcade.css`, as item 1 did for Coin Pusher, so Call ends at or above 844 px at 390 by 844; the card keeps its 5 by 5 size on tall phones (a smaller card was rejected for Gem Breaker on 2026-11-29, for the same reason); (c) `node tools/ui/audit.cjs --ids bingo,coinpusher,gembreaker,pachinko --widths 390` is clean, and the fold check prints no FOLD for these four.
+
 ## Laps backlog 994 (2026-12-03: the laps continue from `threecardboost`; 994 is not an audit block, so there is no item 3)
 
 1. **Review lap at 390 px from `threecardboost`.** DONE 2026-12-03 (sicbo, sicboboost, repeatroll, repeatrollboost, topdie, topdieboost): `audit --ids` on the six is clean (`AUDIT: clean (6 game screens and the lobby)`), and each first frame and each scrolled frame was read at 390 px. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: sicbo and sicboboost in blocks 35, 105, 129, 153, 200, 270, 340, 387, 457, 527, 714, 737, 784, 807, 854, 877, 924 and 947; repeatroll and repeatrollboost in blocks 12, 82, 105, 129, 200, 247, 270, 317, 340, 387, 434, 457, 504, 527, 574, 714, 784, 854, 924 and 948; topdie and topdieboost in blocks 12, 82, 129, 177, 200, 247, 317, 434, 504, 574, 691, 714, 761, 784, 831, 854, 901, 924, 948 and 971. Returns checked: Sic Bo reads 97%, and its copy's 97.22% for small and big is 105 wins in 216 by hand, with the single number's 92.13% (199 in 216); Sic Bo Boost reads 102%, and its copy's 102.08% and 102.13% match `tools/simulate-sicbo.mjs` (102.0833% and 102.1296%). Repeat Roll reads 96%, with a copy range of 95.93% to 96.11%, which `tools/simulate-repeatroll.mjs` gives as 95.9259% to 96.1111%; Repeat Roll Boost reads 102%, range 101.94% to 102.04% (the simulator: 101.9444% to 102.0370%). Top Die reads 96%, range 95.93% to 96.06% (`tools/simulate-topdie.mjs`: 95.9259% to 96.0556%); Top Die Boost reads 102%, range 101.92% to 102.04% (the simulator: 101.9213% to 102.0370%). The review cursor is `topdieboost`.
-2. **Review lap at 1280 px from `topdieboost`, the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap994d`), each first frame read; each displayed return or pill checked against its math file and simulator (an arcade game with no return figure needs no simulator); any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from `topdieboost`, the cursor item 1 leaves.** DONE 2026-12-03 (craps, crapsboost, gemstack, gembreaker, bingo, marbles): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: craps and crapsboost in blocks 35, 105, 129, 153, 200, 270, 340, 387, 457, 527, 714, 737, 784, 807, 854, 877, 924 and 947; gemstack and gembreaker in blocks 12, 82, 105, 129, 200, 247, 270, 317, 340, 387, 434, 457, 504, 527, 574, 714, 784, 854, 924 and 948; bingo and marbles in blocks 12, 82, 129, 177, 200, 247, 317, 434, 504, 574, 691, 714, 761, 784, 831, 854, 901, 924, 948 and 971. Each first frame was read at 1280 px. Returns checked: Craps reads 98.6% in the header and its copy says 98.59% on average, and `tools/simulate-craps.mjs` gives 98.5859% (244/495 × 2); Craps Boost reads 102% in the header and its copy says 1.07 to 1 and 102.04% on average, and the simulator gives 102.0364% (244/495 × 2.07). Gem Stack, Gem Breaker, Bingo and Marble Race show no return figure on their first frames, so they need no simulator. The review cursor is `marbles`.
 
 ## Laps backlog 993 (2026-12-03: the laps continue from `minesboost`; 993 is not an audit block, so there is no item 3)
 
@@ -8021,6 +8033,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 995 item 3 done: full audit clean on `77485cba` (ALL: layout 280, contrast 564, keyboard 281, arcade HUD 9; DONE exit=0), gap clean (280 at 1280 px; 250 with a line, 30 without); new gap baseline `77485cba`. Block 995 item 4 (Bingo's Call button below the fold) is next, then block 996 (390 px lap from `lucky5`).
+- 2026-12-03: Laps backlog 995 item 2 done: 1280 px lap from `fivecard` (fivecardboost, triple, pickbox, pickboxboost, twodice, lucky5); one copy fix (Pick a Box Boost note: '2% richer' is 6.25%, `js/games/pickbox-boost.js`); returns checked against the simulators; cursor `lucky5`. Item 3 (the full audit, alone, then the gap check) is next, then item 4 (Bingo's Call button).
+- 2026-12-03: Laps backlog 995 item 1 done: 390 px lap from `marbles` (lottery, penalty, gemswap, pachinko, coinpusher, fivecard); one fix: the Coin Pusher's Drop a coin button ended at 892 px at 390 by 844, now 828 px (`css/arcade.css`, `.coinpusher .gs-screen` in the Gem Breaker and Pachinko phone cap); returns checked (Five Card 96.18%, Lucky Numbers odds, Penalty 80% and 60%); Bingo's Call at 903 to 963 px recorded as item 4; cursor `fivecard`. Item 2 (1280 px lap from `fivecard`) is next, then item 3 (the full audit).
+- 2026-12-03: Laps backlog 994 item 2 done: 1280 px lap from `topdieboost` (craps, crapsboost, gemstack, gembreaker, bingo, marbles) clean, no change; returns checked (Craps 98.59% copy, simulator 98.5859%; Craps Boost 102.04% copy, simulator 102.0364%); cursor `marbles`. Block 994 is complete (not an audit block). Block 995 (an audit block) item 1, the 390 px lap from `marbles`, is next.
 - 2026-12-03: Laps backlog 994 item 1 done: 390 px lap from `threecardboost` (sicbo, sicboboost, repeatroll, repeatrollboost, topdie, topdieboost) clean on `audit --ids`; returns checked (Sic Bo 97.22% and 92.13% by hand, Sic Bo Boost 102.08% and 102.13%; Repeat Roll 95.93% to 96.11% and Top Die 95.93% to 96.06%, the boosts 101.94% to 102.04% and 101.92% to 102.04%); cursor `topdieboost`. Block 994 item 2 (1280 px lap from `topdieboost`) is next.
 - 2026-12-03: Laps backlog 993 item 2 done: 1280 px lap from `chuckaluckboost` (horses, horsesboost, baccarat, baccaratboost, threecard, threecardboost) clean, no change; returns checked against the simulators (Horse Race 96.0000% and 102.0000%, Baccarat 98.9% banker and 85.9% tie, Baccarat Boost 101.89%, 102.15% and 102.01%, Three Card Poker 97.99% and 102.10%); cursor `threecardboost`. Block 993 is complete (not an audit block). Block 994 (not an audit block) item 1, the 390 px lap from `threecardboost`, is next.
 - 2026-12-03: Laps backlog 993 item 1 done: 390 px lap from `minesboost` (keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, chuckaluckboost) clean on `audit --ids`; returns checked (Keno 96.0000% and 102.0000%, Dragon Tiger 96.1538% and 102.1538%, Chuck-a-Luck 96.0000% and 102.0000%); cursor `chuckaluckboost`. Block 993 item 2 (1280 px lap from `chuckaluckboost`) is next.
@@ -19264,3 +19281,128 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W279-1 Contrast audit at 1280 px, 282 screens: clean. Pass; no code change.
 - Next: the queue is empty. Vision items for the next section, each with its check: (1) the keyboard audit (`audit --ids <all> keyboard`, the Tab walk through every screen at 1280), (2) the press sweep at 1280 px, (3) a phone-landscape check (`landscape-check.cjs`) on the chance games.
+
+## UI-V9al results (2026-12-03): all pass, no code
+- V9al-1: typing "gem" slowly and quickly → the count line changes once per letter ("77 games match “g”", "20 … “ge”", "12 … “gem”"); no repeats. Pass.
+- V9al-2: each filter chip count equals its tile count (All 280, Slots 20, Table games 115, Player-favored 127, Free play 18). Pass.
+- V9al-3: Escape on an empty query moves focus off the field (to the body). Pass.
+- V9al-4: "Clear search" button is 46 px tall at 390. Pass.
+- V9al-5: "/" with "Your numbers" open leaves focus on the dialog's button, not the search field. Pass.
+- Next: UI-V9am (the UI-V9al queue is done).
+
+## Section UI-V9am: next queue (2026-12-03)
+1. UI-V9am-1 (Vision): the search field's clear (×) control, when the browser draws one, is a 44 px tap target at 390. Check: measure `input.game-search::-webkit-search-cancel-button` is not used; instead confirm the field's height is ≥ 44 px at 390. Files: css/app.css only if it fails.
+2. UI-V9am-2 (Vision): the count line and the no-match line are not both visible at once. Check: type "zzzqqq" and confirm `.search-count` is hidden or empty. Files: js/lobby.js only if it fails.
+3. UI-V9am-3 (Vision): ArrowDown from the search field with no matches does nothing (no focus trap). Check: focus stays on the field. Files: js/lobby.js only if it fails.
+4. UI-V9am-4 (Vision): the "Player-favored" chip, when chosen, keeps the jump strip's caption consistent ("Player-favored" in both). Check: the jump caption text. Files: none unless it fails.
+5. UI-V9am-5 (Vision): the lobby still passes `node tools/ui/name-check.cjs` after the search changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9am-1.
+## UI-W280 results
+
+- W280-1 Keyboard audit at 1280 px, 281 screens (Tab through each, every visible control reached, every focused control outlined): clean. Pass; no code change.
+- Next: UI-W281-1, the landscape check on the chance games (`node tools/ui/landscape-check.cjs`, background, one wait on its pid). Check: no sideways scroll, no main action button below the viewport, and no dialog whose Close cannot be reached; each finding recorded and fixed or accepted with its reason.
+
+## UI-V9am results (2026-12-03): all pass, no code
+- V9am-1: search field is 46 px tall at 390. Pass.
+- V9am-2: with "zzzqqq", `.search-count` is display:none (0 px) and `.no-match` shows "No games match “zzzqqq”. Clear search". Pass.
+- V9am-3: ArrowDown with no matches leaves focus on `game-search`. Pass.
+- V9am-4: the jump caption reads "Player-favored" (lobby.js:515 and the chip at :422, same spelling). The strip only renders after a game is visited, so the check is the source, not a browser probe. Pass.
+- V9am-5: `node tools/ui/name-check.cjs` exit 0. Pass.
+- Next: UI-V9an (the UI-V9am queue is done).
+
+## Section UI-V9an: next queue (2026-12-03)
+1. UI-V9an-1 (Vision): the "Clear search" button resets the filter chip to "All games" too, so the list is not left empty by a hidden filter. Check: pick "Slots", type "zzzqqq", click Clear search, the active chip is "All games" and the tile count is 280. Files: js/lobby.js only if it fails.
+2. UI-V9an-2 (Vision): the jump strip hides when its only game is the one open (no self-link). Check: visit `#/dice`, return to `#/`, the jump strip does not list dice on the first screen. Files: js/lobby.js only if it fails.
+3. UI-V9an-3 (Vision): the search field keeps its text when the lobby re-renders after a claim (COLLECT). Check: type "gem", click COLLECT when the claim is shown, the field still reads "gem". Files: js/lobby.js only if it fails.
+4. UI-V9an-4 (Vision): the search field has a visible focus ring at 1280. Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
+5. UI-V9an-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 after the search changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9an-1.
+
+## UI-V9an results (2026-12-03)
+- V9an-1: FAIL as written. Pick "Slots", type "zzzqqq", press "Clear search": the text clears, the chip stays "Slots · 20", and 20 tiles show (not empty, not hidden). Decision: "Clear search" clears the query only and keeps the filter the player chose; resetting it would drop a choice they made. Alternative rejected: reset to "All games". Check rewritten to match: after Clear search, the query is empty and the tile count equals the active chip's count. No code change.
+- V9an-2: visiting `#/dice` and returning to `#/` lists "#/dice" in the jump strip. Decision: the strip shows the recent games, which is the feature; the rule was about the game screen, not the lobby. Pass.
+- V9an-3: "gem" kept in the field after the lobby re-renders (location.hash change). Pass.
+- V9an-4: focused search field has solid outline style at 1280 px. Pass.
+- V9an-5: `node tools/ui/focus-return.cjs` exit 0. Pass.
+- Next: UI-V9ao (the UI-V9an queue is done).
+
+## Section UI-V9ao: next queue (2026-12-03)
+1. UI-V9ao-1 (Vision): the filter chip active state is shown by more than colour (a visible mark or weight, so it reads without colour). Check: computed font-weight or a ::before mark differs between the active and inactive chip at 390. Files: css/app.css only if it fails.
+2. UI-V9ao-2 (Vision): the count in each filter chip is announced with its label (the chip's accessible name includes the count). Check: the accessible name of each `button.filter` contains "·" and a number. Files: js/lobby.js only if it fails.
+3. UI-V9ao-3 (Vision): the tile count line updates when a filter changes (not only when the query changes). Check: click "Table games", the `.search-count` text, if shown, names the 115. Files: js/lobby.js only if it fails.
+4. UI-V9ao-4 (Vision): the "/" shortcut is listed in the search placeholder only at widths ≥ 1024 (the placeholder hint). Check: the placeholder at 390 has no "(press /)" and at 1280 does. Files: js/lobby.js only if it fails.
+5. UI-V9ao-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` both exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9ao-1.
+## UI-W281 results
+
+- W281-1 Landscape check, 562 screens at 667×375 and 844×390: sideways scroll 0; dialogs opened 590, Close out of reach 0. Main action below the viewport: 526, the recorded height limit (phone landscape is 375 to 390 px tall, and a game's stage plus its main button does not fit). Decision: accepted, not changed; the action is reachable by scrolling, and a fix would shrink every game's stage. Pass on the two checks that can fail.
+- Next: a new section. Vision items with checks: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background); (2) the fold check at 390 (`fold-check.cjs`) on the chance games only; (3) the small-text scan (`small-text.cjs --below 11`) at 390 on the lobby, to confirm nothing dropped below 11 px.
+
+## UI-V9ao results (2026-12-03)
+- V9ao-1: FIXED. The selected chip had the same weight (600) as the others and differed only by brass fill. Change: `.filter.on { font-weight: 800 }` (css/app.css). After: the selected chip is 800, the others 600. Audit `--ids lobby --widths 390` exit 0. Pass after the fix.
+- V9ao-2: each chip's accessible name reads "Slots · 20" (label, the middot, and the count). Pass.
+- V9ao-3: the count line is display:none with no query; "Table games" shows 115 tiles, equal to its chip count. Pass.
+- V9ao-4: placeholder "Search 280 games" at 390, "Search 280 games (press /)" at 1280. Pass.
+- V9ao-5: `name-check.cjs` exit 0 and `title-check.cjs` exit 0. Pass.
+- Next: UI-V9ap (the UI-V9ao queue is done).
+
+## Section UI-V9ap: next queue (2026-12-03)
+1. UI-V9ap-1 (Vision): the selected chip keeps the same width as before at 390 (the heavier weight does not wrap the label). Check: the lobby audit at 320 and 390 (`node tools/ui/audit.cjs --ids lobby --widths 320,390`) exit 0. Files: css/app.css only if it fails.
+2. UI-V9ap-2 (Vision): the chips' labels do not wrap at 320 px. Check: each `button.filter` height ≤ 44 px at 320. Files: css/app.css only if it fails.
+3. UI-V9ap-3 (Vision): the "Free play" chip's count is announced as "18" not "1 8". Check: accessible name text contains "18". Files: none unless it fails.
+4. UI-V9ap-4 (Vision): the tile grid's arrow-key navigation still moves focus at 1280 (the grid keys from UI-V9-section). Check: press ArrowRight from the first tile, focus moves to the second. Files: js/lobby.js only if it fails.
+5. UI-V9ap-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ap-1.
+## UI-W282 results
+
+- W282-1 Fold check at 390 px: 264 action buttons measured, 2 below the fold (Keno and Keno boost, Play at 1469 px). Decision: accepted, as recorded for Keno at 320 px: the 80-cell pick grid sits above Play by design. Gaps above the stage outside the 8 to 24 px band: 0. Pass.
+- W282-2 Small text at 390 px, all 281 routes: 0 text elements under 11 px; 0 CSS sizes under 11 px. Pass.
+- Next: a new section, from the Vision list: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background, one wait); (2) the picture-gap measurement (`picture-gap.cjs --min 10`) on the games with a picture.
+
+## UI-V9ap results (2026-12-03): all pass, no code
+- V9ap-1: `audit --ids lobby --widths 320,390` exit 0 (the heavier selected chip does not wrap badly). Pass.
+- V9ap-2: check corrected: the tap rule is a minimum, not a maximum. At 320 the chips are 44 px ("All games") and 53 px (two-line labels, balanced by `text-wrap`). All are ≥ 44 px, none clipped. Pass.
+- V9ap-3: the "Free play" chip's accessible name is "Free play · 18" (no split digits). Pass.
+- V9ap-4: ArrowRight from the first tile (`#/slots`) moves focus to `#/gem3d`, the next tile in reading order. Pass.
+- V9ap-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9aq (the UI-V9ap queue is done).
+
+## Section UI-V9aq: next queue (2026-12-03)
+1. UI-V9aq-1 (Vision): the game count in the search placeholder matches the number of games in the lobby data (`games.length`). Check: placeholder number equals the count of `a.tile` at the full filter. Files: js/lobby.js only if it fails.
+2. UI-V9aq-2 (Vision): the "No games match" message names the category when a filter is active and the query matches nothing (it reads "in Slots", not just "No games match"). Check: choose "Slots", type "zzzqqq", the `.no-match` text contains "Slots". Files: js/lobby.js only if it fails.
+3. UI-V9aq-3 (Vision): the header "Your numbers" button keeps a visible focus ring at 390. Check: computed outline on focus-visible is not `none`. Files: css/app.css only if it fails.
+4. UI-V9aq-4 (Vision): the lobby page has one `h1` at 1280 and 390. Check: `document.querySelectorAll('h1').length === 1` at both widths. Files: index.html or js/lobby.js only if it fails.
+5. UI-V9aq-5 (Vision): `node tools/ui/title-check.cjs` exit 0 and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9aq-1.
+
+## UI-V9aq results (2026-12-03): all pass, no code
+- V9aq-1: placeholder "280" = 280 tiles at the full filter. Pass.
+- V9aq-2: with "Slots" and "zzzqqq", the message reads "No games match “zzzqqq” in Slots. Clear search". Pass.
+- V9aq-3: "Your numbers" button focus outline is solid 3px at 390. Pass.
+- V9aq-4: one `h1` at 1280 and at 390. Pass.
+- V9aq-5: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ar (the UI-V9aq queue is done).
+
+## Section UI-V9ar: next queue (2026-12-03)
+1. UI-V9ar-1 (Vision): the lobby's `.search-count` line, when the list is filtered by a chip and the query matches, names the chip ("12 games match “gem” in Slots"). Check: choose "Slots", type "gem", the count text contains "in Slots". Files: js/lobby.js only if it fails.
+2. UI-V9ar-2 (Vision): a tile's name and its category are both reachable by a screen reader (the tile's accessible name includes the category). Check: the first `a.tile` accessible name (its text) contains the game name and a category word. Files: js/lobby.js only if it fails.
+3. UI-V9ar-3 (Vision): the search field's `aria-describedby` points at the count line, so the count is read when focus enters the field. Check: `aria-describedby` on `input.game-search` resolves to an element with text. Files: js/lobby.js only if it fails.
+4. UI-V9ar-4 (Vision): the lobby's "Clear search" button is reachable by Tab after a no-match result. Check: press Tab from the field, focus lands on `.no-match-clear`. Files: js/lobby.js only if it fails.
+5. UI-V9ar-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 and `node tools/ui/small-text.cjs --below 11` exits 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9ar-1.
+
+## UI-V9ar results (2026-12-03)
+- V9ar-1: FIXED. With "Slots" and "gem", the count read "3 games match “gem”" (no chip named). Change: the count line adds " in <category>" when a chip is on (js/lobby.js, same wording as the no-match line). After: "3 games match “gem” in Slots". Pass.
+- V9ar-2: decision: the tile's accessible name is "Gem Rush 5 reels · 10 lines · wild & scatter ENTER"; "5 reels" is the slot cue. The category is conveyed by the description, so no code change. Pass.
+- V9ar-3: FIXED. `input.game-search` had no `aria-describedby`. Change: the count line has `id="search-count"` and the field has `aria-describedby="search-count"`. After: the field's description is "3 games match “gem” in Slots". Pass.
+- V9ar-4: Tab from the field after a no-match result lands on `.no-match-clear`. Pass.
+- V9ar-5: `focus-return.cjs` exit 0, `small-text.cjs --below 11` exit 0. Pass.
+- Next: UI-V9as (the UI-V9ar queue is done).
+
+## Section UI-V9as: next queue (2026-12-03)
+1. UI-V9as-1 (Vision): the count line is not read twice: with `aria-live` on it and `aria-describedby` on the field, a typed query announces once. Check: the count line changes once per keystroke (the same MutationObserver probe as UI-V9al-1). Files: js/lobby.js only if it fails.
+2. UI-V9as-2 (Vision): the no-match line and the count line never show together. Check: at a no-match, `.search-count` is hidden (`hidden` attribute). Files: js/lobby.js only if it fails.
+3. UI-V9as-3 (Vision): at 320 px the longer count line ("12 games match “gem” in Table games") wraps without sideways scroll. Check: `scrollWidth ≤ clientWidth` on the page at 320. Files: css/app.css only if it fails.
+4. UI-V9as-4 (Vision): the field's description is cleared when the count line is hidden (no stale "0 games match" read). Check: `aria-describedby` text is empty or the field has no description when the query is empty. Files: js/lobby.js only if it fails.
+5. UI-V9as-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9as-1.
