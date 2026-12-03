@@ -15570,3 +15570,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lucky Numbers at 1280 px: `audit --ids lottery --widths 1280` exit 0 (passed in UI-W160) plus a read of the header stats (the "Best match" line on one line).
 5. Standing: `text-widows --widths 1280 --ids lobby` exit 0.
 - Next: UI-W167-1 (Vault Rush at 390 px read).
+
+## Section UI-W167 result (2026-12-03): audits clean; two screenshot reads done, two still owed
+
+- UI-W167-1 Vault Rush at 390 px: audit exit 0; screenshot read: plaque, reel frame, tagline, Turbo / Auto spins, balance row and Spin fit. No change.
+- UI-W167-2 lobby at 1280 px: audit exit 0; `text-widows --widths 1280 --ids lobby` exit 0. The search "dice" screenshot read is NOT yet done (carried to UI-W168-1).
+- UI-W167-3 Hi-Lo at 1280 px: audit exit 0. The screenshot read is NOT yet done (carried to UI-W168-2).
+- UI-W167-4 Lucky Numbers at 1280 px: audit exit 0; screenshot read: "Draws 0" and "Best match 0" each on one line, the draw grid and the actions fit. No change.
+- UI-W167-5 standing `text-widows --widths 1280 --ids lobby` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W168: next queue, by looking (2026-12-03)
+
+1. Lobby search "dice" at 1280 px: screenshot read of the results (carried from UI-W167-2). Check: `audit --ids lobby --widths 1280` exit 0 plus the read.
+2. Hi-Lo at 1280 px: screenshot read (carried from UI-W167-3). Check: `audit --ids hilo --widths 1280` exit 0 plus the read.
+3. Lobby at 320 px with "gem": the results read at the narrowest width (UI-W162-1 covered 320 px; re-run only if the lobby changed: `git log --oneline -2 -- js/lobby.js css/app.css`).
+4. Keyboard on the lobby at 390 px: `audit keyboard --ids lobby --widths 390` exit 0.
+5. Standing: `tile-art --widths 1280` exit 0.
+
+- Next: UI-W168-1 (lobby "dice" search read at 1280 px).
