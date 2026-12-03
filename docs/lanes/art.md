@@ -6429,3 +6429,14 @@ Written when the one-hundred-eleventh queue closed. Nothing is parked.
 1. Run the sweep at 390 by 844, 2x and 1366 by 768, 1x (`SIZES=390x844@2,1366x768@1 node tools/playtest/win-sweep.cjs`, foreground, timeout 12 minutes): record the RESULT line and every copy under 41 dB as a watch line.
 2. Run the sweep for the sins (`IDS=lust,sloth SIZES=390x844@2 node tools/playtest/win-sweep.cjs`): record the RESULT line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twelfth, results (2026-12-03)
+1. Sweep at 390 by 844, 2x and 1366 by 768, 1x (`SIZES=390x844@2,1366x768@1`, 150 s each): DONE. RESULT: every copy at or above 39 dB. 390 by 844, 2x: 15 copies, lowest star-burst-288 at 114 and 115 px (43.5, 43.4 dB), topaz-halo-128 at 114 px 44.2, emerald-halo-128 43.8, the rest 51 to 54 dB. 1366 by 768, 1x: 5 copies at 103 to 105 px, 47.4 to 51.9 dB. No star at 1x in this window.
+2. Sweep for the sins at 390 by 844, 2x (`IDS=lust,sloth SIZES=390x844@2`, 150 s): DONE. RESULT: every copy at or above 39 dB. 30 copies at 122 to 133 px: lowest envy at 130 and 133 px (41.5 dB), envy at 124 to 129 px 41.6 to 41.8, the others 42.0 to 45.2 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirteenth (2026-12-03)
+Written when the one-hundred-twelfth queue closed. Nothing is parked. The sweep is the lane's check now: each run records its RESULT line.
+1. Sweep at 1920 by 1080, 1x (`SIZES=1920x1080@1 IDS=slots,lust`, 150 s each): record the RESULT line and each copy under 41 dB as a watch line.
+2. Sweep at 768 by 1024, 2x (portrait tablet, `SIZES=768x1024@2 IDS=slots`): record the RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
