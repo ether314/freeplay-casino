@@ -22433,3 +22433,15 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W354: queue (each with its check)
 1. Vision: the lane notes' duplicate headings are reconciled into one block per section, keeping every distinct line. Check: `grep -c "^## UI-W3" docs/lanes/ui.md` shows no heading repeated with the same text.
 - Next: UI-W354-1.
+
+## UI-W354 decision (2026-12-03)
+- Reconciling the duplicate headings (86 repeated `## ` headings in this log) is parked as a decision, not done: the log is append-only, some duplicated blocks may be another session's record, and a rewrite of 22,000 lines could drop content. New blocks from now on use unique headings (`UI-Wnnn-k result`). The duplicates stay, and a later cycle can add a short index instead.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W355 results (2026-12-03)
+- Lobby tile hover at 1280 px (tile 2): no sideways scroll (1280 = 1280), tile at x 476.9, width 326. Pass.
+- result-overlap.cjs at 320 px: clean, 15 of 15 games pass, 0 overlaps. Blackjack reports 0 result lines (its outcome is not in the checked class), so it is not a pass on its result line; recorded, not counted.
+
+## Section UI-W356: queue (each with its check)
+1. Blackjack result line at 390 px: find the element that shows the outcome (`grep -n "class" js/games/blackjack*.js | head`), then measure its contrast with `text-contrast.cjs --route blackjack --width 390 --sel "<that class>"`. Check: lowest at least 4.5:1, or NOMATCH recorded with the correct selector.
+- Next: UI-W356-1.
