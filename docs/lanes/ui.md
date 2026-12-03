@@ -18603,14 +18603,6 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Next: UI-V9l-1.
 
 
-## UI-W272 sweep result (full run, 390 px, all 280 routes)
-
-- First full sweep: 280 routes, 1610 controls pressed, 785 covered (skipped), 160 gaps. Every gap was a chance-game control with no press state: pick numbers (`.ck-num`, incl. `.on`), Sic Bo bets (`.sb-bet`), Bingo cells (`.bg-cell`), Crash auto-cash-out (`.crash-auto`), Pick Three/cards/coins (`.pk-card`, `.pc-coin`) and penalty zones (`.pen-zone`). Routes: bingo, chuckaluck, crash, facepick, fivefaces, fourfaces, penalty, pickcard, pickcoin, pickthree, sicbo, sixsymbols, threefaces, twodice, twofaces, plus the boost variants.
-- W272-3 fix (css/app.css, one rule): all seven classes sink 2 px while pressed, `:not(:disabled)` only.
-- Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
-- Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
-- Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.
-
 ## UI-V9e-1 result (2026-12-03): Up and Down in the grid
 - Decision: Up and Down move to the tile in the same column of the row above or below (nearest column when the rows differ in width). Up from the first tile still goes to the search (UI-V9d-5). Rejected: reading-order steps for Up and Down (that is what Left and Right do).
 - Probe: 390 px (one column) Down, Down → tiles 1, 2; 1280 px (three columns) Down from 0 → 3, Down → 6, Up from 7 → 4; no page errors.
