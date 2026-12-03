@@ -13409,3 +13409,7 @@ Next: UI-W93-1: the standing set again after the next merge that changes a game 
 - Section UI-W93 closed.
 
 Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that changes a game file.
+
+- UI-W88 item 4 DONE: `return-text.cjs --paytable`: 280 routes, 256 with a header return, 11 Paytables opened, 10 returns checked, 0 mismatches (exit 0).
+- UI-W88 item 5 DECIDED (2026-12-03): the 12 screens with no return on the screen (envy, gemhd, girls, gluttony, greed, lust, pride, rouletteboost, sloth, slotsboost, vaultboost, wrath) keep their copy this pass. The tile states the return (99% to 102%), and no header figure disagrees with it, so `return-text` is clean. Adding a header line to 12 games is a copy change in the games lane's files, so it is taken as its own section with its own check (`return-text --lobby` must then count these 12 as compared), not folded in here.
+- Section UI-W88 items 1 to 4 closed. Next: UI-W89-1: the header return on the 12 screens above, as a section (the games lane's files named in the commit; check `return-text.cjs --lobby` exit 0 and the 12 compared).
