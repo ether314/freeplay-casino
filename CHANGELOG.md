@@ -1,6 +1,9 @@
 ## UI lane: Dice's Roll is 36 px higher on short 390 px phones
 
 On a 390 px phone up to 760 px tall, Dice's felt, slider, stat boxes and Roll button take the same tighter spacing that 320 and 360 px phones already had. Roll sits at 791 px (was 827); it is still below a 700 px screen, and that is recorded.
+## UI lane: the search placeholder names the number of games
+
+The lobby's search field reads "Search 280 games", so the player sees how many games it covers.
 
 ## UI lane: a "Jump to the games" button on short phones
 
