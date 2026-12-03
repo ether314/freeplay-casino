@@ -11653,3 +11653,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `arcade-hud.cjs --widths 390,1280` (the stat boxes after the UI-V46 table changes at the desktop width). Check: exit 0.
 
 Next: UI-V75-1.
+- 2026-12-03: V74-5 resolved as a recorded limit, not a regression: `fold-check.cjs --width 390 --height 844` on the baseline commit 96f6ff2f (2 December, a worktree, since removed) has 20 folds; the current tree has 18 (the same table-game class). The phone fold of the table games predates this pass; recorded, nothing changed.
