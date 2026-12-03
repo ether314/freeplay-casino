@@ -16692,3 +16692,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Arcade page's "Try next" line at 320 (the wrap count). Check: text-widows 0 and the line count recorded.
 
 - Next: UI-W214-1.
+
+## UI-W214 results
+
+- W214-1 "The Gaming Floor" title at 320: one line (34 px tall, 249 px wide). Pass.
+- W214-2 Daily tokens card at 390 by 700: the measurement selector found no heading, so no figure was taken this cycle. Not met (not measured); carried to UI-W215-2.
+- W214-3 Lobby tap sizes at 390: 120 targets, 0 under 44 px. Pass.
+- W214-4 and W214-5 (Vision: the search placeholder at 320, the Arcade "Try next" line): not started; queued below.
+- text-widows at 320, 390, 1280: 4308 paragraphs and titles, 0 one-word last lines. Pass.
+
+## Section UI-W215: next queue, by looking
+
+1. Daily tokens card at 390 by 700: measure the card by its text ("Daily tokens collected" is a heading in the card; take the nearest container) and record its height and top. Check: recorded figures; a copy change only if the card is over 200 px.
+2. Search placeholder at 320: the input's text fits in one line (measured, the input's scrollWidth against clientWidth). Check: no clipped placeholder; record.
+3. Arcade page "Try next" line at 320: the line count (text-widows 0 already; the count recorded). Check: `text-widows.cjs` 0 and the line count recorded.
+4. Vision: the lobby's hero copy at 320 by 640 (the italic line on three lines or fewer). Check: the italic line's line count recorded; a copy change only if it runs past the card.
+5. Vision: the progress card's header and first line at 390 by 700 kept above the fold (a collapsed "Your progress" heading). Check: the header's top under 660 at 390 by 700.
+
+- Next: UI-W215-1.
