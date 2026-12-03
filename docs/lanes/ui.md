@@ -19801,3 +19801,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bj-4 (Vision): the claim card's heading "Daily tokens" is an element a screen reader reads as a heading or label near its button. Check: the card's title is a `div.claim-title` (a label). Decision: record; add `role="heading" aria-level="2"` only if the lobby has no other h2 for sections. Files: js/lobby.js only if it fails.
 5. UI-V9bj-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bj-1.
+
+## UI-V9bj results (2026-12-03): all pass, no code
+- V9bj-1: both claim buttons are 324 px wide at 390. Pass.
+- V9bj-2: COLLECT is `btn btn-primary`, Add is `btn btn-ghost`. Pass.
+- V9bj-3: at 320×700 the buttons' bottoms are 503 and 555 (inside 700). Pass.
+- V9bj-4: decision: the claim title stays a `div.claim-title` (a label), not a heading. The lobby has one `h1`, the buttons are named by their visible text, and a heading would add an entry to the outline for a card. No change. Pass.
+- V9bj-5: `name-check.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9bk (the UI-V9bj queue is done).
+
+## Section UI-V9bk: next queue (2026-12-03)
+1. UI-V9bk-1 (Vision): the lobby's first load shows no layout shift after the claim card renders (its top stays put). Check: the first tile's top before and after the claim card's text is set (a 300 ms wait). Files: none unless it fails.
+2. UI-V9bk-2 (Vision): the featured card's image or art (if any) has a `alt` or is `aria-hidden`. Check: each `img` in `.featured` has `alt` or `aria-hidden`. Files: js/lobby.js only if it fails.
+3. UI-V9bk-3 (Vision): the lobby's tiles have images with `alt=""` or `aria-hidden` (decorative). Check: every `img` in `a.tile` has `alt` or `aria-hidden`. Files: js/lobby.js only if it fails.
+4. UI-V9bk-4 (Vision): the lobby has no `img` without `alt` anywhere in the lobby. Check: `document.querySelectorAll('img:not([alt]):not([aria-hidden])').length === 0`. Files: js/lobby.js or index.html only if it fails.
+5. UI-V9bk-5 (Vision): `node tools/ui/audit.cjs keyboard --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bk-1.
