@@ -20391,3 +20391,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ci-4 (Vision): the featured link's hover lift is guarded by `(hover: hover)` too. Check: the rule is inside the guard. Files: css/app.css only if it fails.
 5. UI-V9ci-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ci-1.
+
+## UI-W298-3 results (2026-12-03)
+- Roulette win: "9 red. You win ₿10.00." in cream (--text) on rgb(16,8,12), 19.03:1. Pass. Roulette's win and lose lines share one colour, so the win is no longer a colour change: the lose line "33 black. No win this time." is also 19.03:1.
+- The result-contrast tool now keys its sample on outcome and colour, so a win and a lose that share a colour are both measured. Before this change, the dedupe on colour alone hid the roulette win.
+- Next: UI-W298-3 item 2 (dice, wheel, crash as one check).
