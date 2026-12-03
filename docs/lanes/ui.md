@@ -12668,3 +12668,5 @@ Next: UI-W39-1: `node tools/ui/text-widows.cjs --widths 1280` on all routes; rec
 - Remaining Vision: 3 (`tap-size --width 1280` on lobby, arcade, progress) and 4 (headings, three runs).
 
 Next: UI-W39-3: `node tools/ui/tap-size.cjs --width 1280 lobby arcade progress` (route ids; lobby is ''), record the count, fix any lane-owned control under 44 px, then ship.
+- UI-W32 Vision 5, MEASURED, parked with the bet-panel class (2026-12-03): Dice Duel at 360 by 740: Roll bottom 849 px (109 over). Blocks: pays row 614 to 663, chips 679 to 727, a two-row bet line (BET, amount, ½, 2×, Clear at 741 to 785; Roll at 797 to 849), hint below. At 328 px the bet line needs 32 + 67 + 156 + 116 + gaps, so it cannot fit one row (the 390 px one-row fix needs 358 px). Same unblock as Mines: the bet panel redesigned for short and narrow phones (an owner layout choice). Not changed here.
+- UI-W32 Vision: the bet-panel class at 360 by 740 (Mines, Dice Duel, and the bet-line screens of the same shape) is the next owner decision. Lucky Numbers (1050 px) and Keno (1455 px) at 360 by 740 remain as Vision items 2 and 3.
