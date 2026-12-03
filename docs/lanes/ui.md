@@ -16783,3 +16783,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a single "Your numbers" line on phones under 360 wide. Check: header height measured at 320 (the header's two rows versus one).
 
 - Next: UI-W217-1.
+
+## UI-W194b result (2026-12-03): both clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. "dice" then the Slots chip at 390 px: 0 tiles and no count line (the zero result shows the one no-match message, UI-W191b-2). Agrees. Clean.
+- 2. A 60-character query at 320 px: page width 320 = 320; the no-match line scrolls 288 = 288 (no overflow, wraps). Clean. Count line hidden on no match.
+
+## Section UI-W195b: next queue (2026-12-03)
+1. Vision: the search matches the tile blurb as well as the name (the existing filter does `name blurb`). Check: probe "bonus" (a word in blurbs, not names) returns more than zero tiles, and the count matches the tiles.
+2. Vision: a tile whose name matches the query shows the name first in the lobby (no change in order; decision to record). Check: decision recorded only, no code.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W195b-1.
