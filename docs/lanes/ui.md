@@ -14556,3 +14556,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W145-4 Lucky Wheel at 1280 px: audit clean. Measured: the wheel stage is 289 px wide at 1280 by 800 (Spin bottom at 750) and 340 px at 1280 by 1000 (Spin bottom at 852). The stage is sized by window height, so a larger wheel would push Spin below the fold on common desktop windows. Decision: no change. Recorded so the size is not raised without a height rule. Art note for the art lane: the thin top segments (4.5x, 12x) crowd their labels at some rotations; not changed here (wheel art is the art lane's).
 - UI-W145-5 Blackjack at 1280 px: audit clean; table, bet row and Deal fit above the fold. No change.
 - Next: UI-W146 (Vision: the lobby's "The Gaming Floor" heading at 1024 by 768 sits below the fold; decide whether the hero should shrink at short desktop heights; measure first).
+
+
+## UI-W147 items 2 to 5 result (2026-12-03): all clean
+
+- Lobby tile grid at 1280 px: audit clean; three even columns, aligned tiles, badges and buttons in line (a real 1280 px viewport was read).
+- Keno at 1280 px: audit clean; 10-by-8 board, pay pills in two even rows, chips and Play fit.
+- Roulette at 1280 px: audit clean; wheel, full betting table, chips and action row fit.
+- Gem Rush at 390 px: audit clean; reel frame, win-line caption, Turbo and Auto, balance/bet/Spin panel fit.
+
+## Section UI-W148: next queue, by looking
+
+1. Mines at 390 px: screenshot the grid and mine-count row. Check: `audit --ids mines --widths 390` exit 0 plus the screenshot read.
+2. Dice at 320 px: screenshot the readout (three stat boxes now share a line) and the Roll row. Check: `audit --ids dice --widths 320` exit 0 plus the screenshot read and the value-top measure (equal within 2 px).
+3. Lobby tile grid at 320 px: capture one grid viewport. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+4. Progress page at 1280 px: screenshot the progress cards. Check: `audit --ids progress --widths 1280` exit 0 plus the screenshot read.
+5. Baccarat at 390 px: screenshot the hands, zones and Deal (games lane file, read only). Check: `audit --ids baccarat --widths 390` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W148-1 (mines at 390 px).
