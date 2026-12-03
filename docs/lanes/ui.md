@@ -13165,3 +13165,12 @@ Next: UI-W73-2: the hero copy's contrast at 390 px (`audit contrast --ids lobby`
 - Section UI-W73 closed.
 
 Next: UI-W74-1: write five new Vision items and start the first: the lobby's first paint (no blank tiles for the first 300 ms after load, a probe that samples `.tile` opacity at 100 ms intervals), at 390 px.
+
+## UI-W37 Vision list (2026-12-03, second list): five items with checks
+
+1. DONE (2026-12-03): the Daily tokens claim on phones (`css/app.css`, 560 px and under: padding 16, gap 6, paragraph 16 px, the featured link's top padding 10): the lobby's first tile row moves from 1518 to 1490 px at 390 by 844 (from 1566 to 1539 at 360 by 740). Audit `--ids lobby --widths 320,390`: clean. `text-widows --ids lobby --widths 390`: 0 one-word last lines of 1140 paragraphs and titles. The rest of the 1490 px is the progress card (owner decision, UI-W37 item 1 above).
+2. Vision: the lobby's `.tiles` grid at 390 and 320 px: count the lone tiles on the last row (`grid-widows.cjs` takes a selector; add a lobby entry with `.tile`). Check: the count per width, and any lone tile recorded or fixed.
+3. Vision: the hero card at 320 by 568: its height and the first tile row's top. Check: the two numbers written here; no change unless the hero's text is clipped (the audit covers that).
+4. Vision: the lobby's skip link order after any change to the lobby's DOM (none in this pass). Check: `audit.cjs keyboard --ids lobby` exits 0.
+5. Vision: the progress card on phones (owner decision, recorded above): if the owner has not decided, write the two options and their keyboard cost once more, measured. Check: the note holds both options with a measured figure each.
+- Next: item 2 (the lobby's tile widows at 390 and 320 px).

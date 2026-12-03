@@ -1026,3 +1026,10 @@ body .bac-zone-odds { text-wrap: balance; }
 
 /* UI-W49: the Lobby back link on the mini-game and progress screens is 36 px tall at 561 to 768 px (tablet), under the 44 px target; the phone rule above stops at 560 px */
 @media (min-width: 561px) and (max-width: 768px) { body .mg-back { min-height: 44px; display: inline-flex; align-items: center; } }
+/* UI-W37 Vision 1: on phones the Daily tokens claim is 242 px under the hero, and the games start at 1518 px. Its padding, gaps and the
+   paragraph size are tightened on phones only (the claim keeps its copy, its link and its 13 px-plus text). */
+@media (max-width: 560px) {
+  .claim { padding: 16px; gap: 6px; }
+  .claim p { font-size: 16px; margin: 0 0 4px; }
+  .featured { padding-top: 10px; }
+}
