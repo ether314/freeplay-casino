@@ -17791,6 +17791,42 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W255-1.
 
+## UI-W255 results
+
+- W255-1 Progress XP bar at 320: 10 px tall, no sideways scroll. Pass.
+- W255-2 Keno board at 320: board bottom 1194, pay row top 1296, clear. Pass.
+- W255-3 Lobby filters at 1280: one row. Pass.
+- W255-4 Blackjack Hit, Stand and Double at 390: all at top 546. Pass.
+- W255-5 Roulette total bet at 390: the amount is 24 px; the "TOTAL BET" label is 13 px, which is a label, not the total. Pass for the amount.
+
+## Section UI-W256: next queue (each with its check)
+
+1. Roulette "TOTAL BET" label at 390 is 11 px or more (it is the smallest text on the bet line). Check: computed font size at 390 on #/roulette.
+2. Coin Flip button labels at 320 are 14 px or more. Check: computed font size of the Heads and Tails buttons at 320.
+3. Vision: the Keno "Play" button label is 16 px or more at 390. Check: computed font size.
+4. Vision: the Baccarat "Deal" label is 16 px or more at 320. Check: computed font size.
+5. Vision: the lobby tile "ENTER" label at 320 is 12 px or more. Check: computed font size of `.tile-play` at 320.
+
+- Next: UI-W256-1.
+
+## UI-W256 results
+
+- W256-1 Roulette "TOTAL BET" label at 390: 13 px (limit 11). Pass.
+- W256-2 Coin Flip Heads and Tails at 320: 16 px both. Pass.
+- W256-3 Keno Play at 390: 20 px. Pass.
+- W256-4 Baccarat Deal at 320: 20 px. Pass.
+- W256-5 Lobby ENTER at 320: 16 px. Pass.
+
+## Section UI-W257: next queue (each with its check)
+
+1. Lobby tile blurb at 320 is 13 px or more. Check: computed font size of `.tile-blurb` at 320.
+2. Blackjack bet amount at 320 is 16 px or more. Check: computed font size of `.bet-amount` on #/blackjack at 320.
+3. Vision: the Lottery Quick pick label at 320 is 14 px or more. Check: computed font size.
+4. Vision: the Mines "Cash out" label at 390 is 16 px or more once a round has started (carry if no round). Check: computed font size.
+5. Vision: the progress card title at 390 is 16 px or more. Check: computed font size of `.pg-title` (or the first heading in the progress card).
+
+- Next: UI-W257-1.
+
 ## UI-W211b result (2026-12-03): crash, edgewalk, twobag, letitride, sumtoten clean
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `audit --ids crash,crashboost,edgewalk --widths 390`: exit 0.
