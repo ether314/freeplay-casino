@@ -20940,3 +20940,14 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - `result-contrast.cjs --ids all --tries 10 --report` (13 games, bingo left out): every reached outcome at least 4.5:1. Lowest: sicbo's win 5.11:1, sicbo's lose 5.59:1, dice's win 5.64:1. Other pairs run 8.25:1 to 19.35:1. One game reached a single outcome in ten tries: twodice (its lose line 9.80:1; its win line 9.01:1 was measured in W299-3).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W302-2 (the "Your numbers" dialog text).
+
+## UI-W302-2 results (2026-12-03)
+- "Your numbers" dialog at 390 px (dice): 37 text elements, each pixel-sampled as in result-contrast. Lowest 8.94:1 (the Close button, dark text on gold). The heading "Your numbers" measures 1.21:1 only because its colour is transparent: it is gradient-filled text (background-clip), which the audit exempts. Pass for every solid-colour line; the gradient heading is recorded as exempt, not as a fail.
+- Next: UI-W302-3 (the Paytable dialog, same method).
+
+## Section UI-W303: next queue (each with its check)
+
+1. Vision: the Paytable dialog at 390 px for dice, pixel-sampled as in W302-2: each solid-colour line at least 4.5:1. Check: lowest ratio recorded here.
+2. Vision: the same for the Paytable of roulette and crash. Check: lowest ratio per game recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W303-1.
