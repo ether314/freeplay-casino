@@ -17045,3 +17045,11 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: Mines at 1280 by 800: Start's bottom (measured). Check: at or under 800.
 
 - Next: UI-W228-1.
+
+## UI-W228 results (partial)
+
+- W228-4 Lucky Numbers Draw at 1280 by 800 after a Quick pick: bottom 789 (on screen). Pass.
+- W228-5 Mines Start at 1280 by 800: bottom 789 (on screen). Pass.
+- W228-1, -2, -3: queued for the next cycle as written above.
+
+- Next: UI-W228-1 (progress grid at 1280, selector from the `.pg-card-top` parent).
