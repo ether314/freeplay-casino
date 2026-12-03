@@ -18234,3 +18234,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids rollflip,letitride,edgewalk --widths 1024` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W221b-1.
+
+## UI-W221b result (2026-12-03): three routes at 768 and three at 1024 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids diceclimb,newhigh,twobag --widths 768`: exit 0.
+- 2. `audit --ids rollflip,letitride,edgewalk --widths 1024`: exit 0.
+- Note: the audit sweeps across routes at widths are now clean at every width the notes cover. Further sweeps add little; the lane's next gains are feature items.
+
+## Section UI-W222b: next queue, one feature item (2026-12-03)
+1. Vision: highlight the matched text in a tile's name during a search (a `<mark>` around the query in `tile-title`). Files: `js/lobby.js`, `css/app.css`. Check: probe "dice" finds a `<mark>` in a matching tile whose text is "Dice Climb"; `audit --ids lobby --widths 390` exit 0; `contrast --ids lobby` exit 0 (the mark colour is checked).
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W222b-1.
