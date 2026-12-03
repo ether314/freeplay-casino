@@ -13836,3 +13836,18 @@ UI-W111 passes with no new fault. Five new Vision items, each with its check:
   4. Lobby focus outline on the search field at 1280 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 1280`, exit 0.
   5. Progress and lobby small text at 320 px: `node tools/ui/small-text.cjs --below 11 --ids lobby,progress --widths 320`, 0 visible hits.
 Next: UI-W112-1 (the lobby tiles at 1024 px).
+- UI-W112 item 1 DONE: `grid-widows --widths 1024 --ids lobby`: clean; the last row's one cell is the centred lone tile of UI-W38, exempt by the rule (exit 0).
+- UI-W112 item 2 DONE: `audit --ids arcade --widths 1280`: clean (exit 0).
+- UI-W112 item 3 DONE: `tap-size --ids gemswap`: 196 pointer targets, 0 under 44 px (exit 0).
+- UI-W112 item 4 DONE: `audit keyboard --ids lobby --widths 1280`: clean (exit 0).
+- UI-W112 item 5 DONE: `small-text --below 11 --width 320 --ids lobby,progress`: 0 text elements under 11 px (exit 0). Note: this tool's width flag is `--width` (singular); the first run used `--widths` and measured 390 px by default, so it was rerun.
+
+## Section UI-W113: the next Vision list (2026-12-03)
+
+UI-W112 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tile art at 390 px: `node tools/ui/picture-gap.cjs --min 10 --ids lobby`, exit 0.
+  2. Paytable Close reach at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0 (rerun after the Paytable copy changes).
+  3. Lobby first-tile PLAY button tap size at 320 px: `node tools/ui/tap-size.cjs --ids lobby`, 0 under 44 px.
+  4. Progress card button labels at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids progress`, 0 one-word last lines.
+  5. Lobby search field focus visibility at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
+Next: UI-W113-1 (the lobby tile art gap at 390 px).
