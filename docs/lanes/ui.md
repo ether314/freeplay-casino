@@ -13083,6 +13083,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W65 closed.
 
 Next: UI-W66-1: write five new Vision items (the sound toggle and the lobby's topbar at 700 px, `tap-size --width 700 lobby`, `text-widows --widths 700 --ids lobby`, `audit --ids lobby --widths 700`, `small-text --below 11 --width 700 --ids lobby`, `contrast --ids lobby` at 700 if the tool allows) and start the first.
+- UI-W37 item 4, DONE (2026-12-03): `small-text.cjs --below 11 --width 360` on all 281 routes: 0 text elements under 11 px (exit 0).
+- Next: item 2 (`title-sizes.cjs --widths 360`), then items 1, 3 and 5.
 
 ## Section UI-W66: the lobby at 700 px (2026-12-03)
 
@@ -13095,3 +13097,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W66 closed. The contrast item is not run at 700 px (the contrast tool measures 390 and 1280 px by design).
 
 Next: UI-W67-1: write five new Vision items (the lobby at 1280 px in the game-tile grid: `tap-size --width 1280 lobby` was covered in UI-W39-3; the next honest items are the hero copy and the tile grid's tap targets at 1024 px, `text-widows --widths 1024 --ids lobby`, `audit --ids lobby --widths 1024`, `small-text --below 11 --width 1024 --ids lobby`) and start the first.
+
+## Section UI-W67: the lobby at 1024 px (2026-12-03)
+
+- DONE: `audit --ids lobby --widths 1024`: exit 0. `text-widows --widths 1024 --ids lobby`: 1140 measured, 0 one-word last lines. `small-text --below 11 --width 1024 --ids lobby`: 0 under 11 px.
+- Section UI-W67 closed. The lobby is clean at every width the audit and small-text tools cover (320 to 1366 px).
+
+Next: UI-W68-1: the remaining open items are all decisions recorded in this file (the desktop tap sizes, the dice and roulette folds, the phone-height question in REVIEW.md). Write five new Vision items for work that is not a re-measure: (1) a copy-free check that every `.muted` text has at least 4.5:1 at 1024 px (`contrast` tool at 1024 is not run: add it as an option if the tool lacks it), (2) the focus-visible outline on the game header back link (`keyboard` mode on arcade), (3) `keyboard` audit on lobby, (4) the `reduced-motion` check on the lobby hero (css/motion.css is feel's; read only), (5) the lobby's tile hover state on desktop (`tap-size` covers taps, not hover). Start (3).
+- UI-W68-3 DONE: `audit keyboard --ids lobby`: exit 0 (Tab reaches every visible lobby control, and every focused control has an outline).
+- Items 1, 2, 4 and 5 of UI-W68 are not started: they need tool options that do not yet exist (a `--bg 1024` contrast, a back-link focus check on the game header) or a motion read that belongs to the feel lane. Recorded as Vision items, to be sized next.
+
+Next: UI-W68-2: `audit keyboard --ids arcade,progress` (the page routes' focus outline), record, then ship.
