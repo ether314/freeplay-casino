@@ -3885,10 +3885,10 @@ Written when the twenty-fourth queue closed. Each item names its check; the prem
 ### Queue, twenty-sixth (2026-12-03)
 Written when the twenty-fifth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The 3D Gem Rush lobby tile at 320 px, 2x, on hover: the lift and the 3D badge. Check: `ab1.cjs`-style capture with the hover kept; the card's width before and after recorded; the badge inside the tile.
+1. DECIDED 2026-12-03, no change (`ai1/ai1-3d-hover-320.png`, scratchpad): the 3D Gem Rush lobby tile at 320 px, 2x, on hover. The card lifts from 282 to 286 px wide, the 3D badge stays inside the top-left corner, and the crown, diamond and seven are whole. Item 2 is next.
 2. The base Gem Rush Auto spins dialog at 390 px, 2x, with the scroller at its foot: the closing paragraph above Start. Check: a 2x capture after the scroller is set to its foot, read by eye.
 3. The Gem Rush Boost Paytable at 1280 px, 2x, scrolled to its foot: the return note above the Close button. Check: `r3.cjs`-style scroll at 1280 by 800, read by eye.
 4. The base Gem Rush reel window at 390 px, 2x, after a spin completes (the symbols at rest after the reels stop). Check: wait for the spin to end (the SPIN label returns), then a 2x capture of the reel element; read by eye.
 5. The notes: the twenty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is decided; items 2 to 5 are open, item 2 is next.
