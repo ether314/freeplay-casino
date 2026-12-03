@@ -6207,3 +6207,9 @@ Queue, ninety-sixth, results (2026-12-03)
 1. Diamond 128 proposal: written as one line in `docs/lanes/cross-lane.md` (a proposal for the games lane, not a change to `slots.js`). Check met on the branch; on main after the ship.
 2. Bytes per set (`assets/symbols-3d/webp/`, 2026-12-03): the 288 set (all `-288.webp`) is 515,574 bytes; the 384 masters (the nine symbols) are 457,960 bytes; the eight halo 192 copies are 332,286 bytes, fetched only on a win.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-seventh (2026-12-03)
+Written when the ninety-sixth queue closed. The copy sweeps all pass, so these items check the draw path and the phone budget. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Halo copies on the Gem Rush win at 390 by 844, 2x: this session's probes drew halo 128 copies (`emerald-halo-128`, `topaz-halo-128`) at 114 px; check that the reel's win cell draws the same copy in a second run. Check: a line with the file names drawn in two runs, and each one's PSNR at its drawn px.
+2. The reel copy sizes at 1920 by 1080, 1x (the 64 copies, the 1x desktop reel): `reelv2all.cjs` with `W=1920 H=1080 DPR=1`, then `reelpsnr.py` at the drawn px. Check: a line per symbol, the same bar.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
