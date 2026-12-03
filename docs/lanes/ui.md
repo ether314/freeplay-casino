@@ -11640,6 +11640,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 4. PASS: `tap-size.cjs lobby` at 390 px: 117 pointer targets checked, 0 under 44 px.
 - 5. READ (recorded phone-height condition): `fold-check.cjs` at 390 by 844: 20 folds (baccarat, dice, roulette, keno, wheel and others), each a game whose main action sits below the fold on a tall stage; the same REVIEW.md item. Not a regression: this pass changed only the lobby's tile titles. No fix; the phone fold is a recorded decision, and a change to a game's stage is a game-lane file.
 - Section UI-V74 closed.
+- Also measured on main by the other session the same day (kept, not duplicated): landscape at 844 by 390: 262 folds, sideways 0, Close out of reach 0 (its recorded phone-height limit); `fold-check.cjs --width 390 --height 844`: 18 folds, all table games, the same list as item 5 above. Its open question (are these new?) is answered by REVIEW.md's phone-height item, dated 2026-11-24, and by this pass changing only the lobby. No fix.
 
 ## Section UI-V75: lane backlog from the Vision list (Vision)
 
