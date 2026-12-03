@@ -21704,3 +21704,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. Roulette's `.rl-top` heading at 390: one `h1` or `h2` per route. Check: count recorded here.
 5. The `.game-head a.back` link's accessible name on every game route. Check: each name is non-empty, recorded here.
 - Next: UI-W331-1.
+## UI-W327 results (2026-12-03)
+- W327-1 result line at 1280 px: crash (lose 10.16:1, win 9.34:1), sicbo (lose 7.89:1, win 7.18:1), roulette (win and lose 18.91:1). Pass.
+- W327-2 result line at 1280 px: pickthree (lose 9.23:1, win 8.28:1), chuckaluck (lose 9.12:1, win 8.43:1), keno (lose 10.28:1, win 19.20:1, the cream "Returned" line). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W328: next queue (each with its check)
+
+1. Vision: the result line at 1280 px for mines and horses (each outcome at least 4.5:1). Check: recorded here; band any failure as in UI-W326.
+2. Vision: the result line at 1280 px for wheel and dice again after the band (re-measure both, as the band changed their backdrop). Check: both outcomes at least 4.5:1, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W328-1.
