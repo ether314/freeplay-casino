@@ -22257,3 +22257,16 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
 2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W346-1.
+## UI-W347-1 result (2026-12-03)
+- Read REVIEW.md. First UI-lane item with a file and a check: the lobby filter pills wrap at 320 px ("Player-" / "favored · 127", three lines).
+- Fix: css/app.css `@media (max-width: 360px) { .filter { white-space: nowrap; font-size: 11.5px; letter-spacing: 0.03em; padding: 6px 9px; } }`. Rejected: 11 px (too small for the pill); 12 px nowrap (the Player-favored pill overflows its 132 px cell at 320 px).
+- Check: all pills 44 px tall at 320 and 390 px; `node tools/ui/audit.cjs --ids lobby --widths 320,390` clean; filter contrast at 320 px lowest 9.47:1 (pass).
+- Logged in CHANGELOG.md and REVIEW.md (the item is marked fixed, not ticked).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W348: queue (each with its check)
+1. Lobby hero picture at 390 px (REVIEW.md item): the 3D canvas is 142 x 81 px. Decide whether the hero gives the picture more height on phones. Check: the canvas area is measured before and after; the welcome text does not move up off the screen at 390 px.
+2. Pachinko and Gem Breaker: the title scrolls under the top bar after Launch (REVIEW.md item). Check: `node tools/playtest/gembreaker-hit.cjs` or an equivalent measurement shows the title inside the viewport after Launch.
+- Next: UI-W348-1.
+=======
+>>>>>>> origin/main

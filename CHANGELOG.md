@@ -1,3 +1,7 @@
+## UI lane: the lobby's filter pills stay on one line at 320 px
+
+At 320 px the category pills ("Player-favored · 127") wrapped to three lines, with the name broken at its hyphen. They now sit on one line at 11.5 px, and every pill is the same height. Phones 361 px and wider keep their 12 px pills.
+
 ## UI lane: the keno bet line no longer covers the board on short phones
 
 On a phone screen up to 760 px tall (for example 320 by 700), the keno bet line no longer sticks to the bottom. Before, it covered the bottom row of the number board on first view. Now the board shows in full, and Play is one scroll away. Taller phones keep the sticky line.
