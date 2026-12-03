@@ -6749,3 +6749,14 @@ Written when the one-hundred-thirty-sixth queue closed. Nothing is parked.
 1. Watch table: remove nothing; add a row for `amethyst-halo-128.webp` only if a later run reads under 41 dB at 125 px. Check: the run's RESULT line, and a row only if the value is under 41.
 2. Sweep at 1366 by 768, 2x (slots and lust, the last laptop density not yet swept this round): `IDS=slots,lust SIZES=1366x768@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-seventh, results (2026-12-03)
+2. Sweep at 1366 by 768, 2x (slots and lust): DONE. RESULT every copy at or above 39 dB, 6 copies (the 384 masters at about 206 to 240 px and the star 288 at 206 px, 40.3 dB, the watch row). Nothing added.
+1. Watch table: no row added (no later amethyst-halo-128 run under 41 dB at 125 px).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-eighth (2026-12-03)
+Written when the one-hundred-thirty-seventh queue closed. Nothing is parked.
+1. Sweep at 390 by 844, 1x (slots and lust, the phone's win copies): `IDS=slots,lust SIZES=390x844@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest copy.
+2. Lobby at 390 by 844, 1x, after a scroll (the phone at 1x): `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img SCROLL=1 node tools/playtest/paytable-sweep.cjs`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
