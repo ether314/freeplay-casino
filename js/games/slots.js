@@ -81,7 +81,7 @@ function flyCoins(rl, wins, target) {
 }
 
 // data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
-const spriteImg = (file, alt, sym, sizesOverride) => {
+const spriteImg = (file, alt, sym) => {
   const base = `assets/symbols-3d/webp/${file}`;
   // the reel cell's drawn width, by band, so the browser picks the smallest copy that is not upscaled at 2x (art lane, round one hundred and
   // forty-seven SI). The zoom bands of Gem Rush (css/scene.css, 0.65 to 0.8 at 901 px and wider) shrink the cell, which the browser cannot see:
@@ -102,10 +102,9 @@ const spriteImg = (file, alt, sym, sizesOverride) => {
   // that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
   // 2x phone band, so the narrow 2x phones take the 96 px copy and wider 2x phones keep the 144 px copy.
   const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 44px';
-  // a Paytable icon (art lane, ninetieth queue): css/app.css draws it at 36 px on a phone and 48 px wider, not at the reel band, so it takes those sizes
-  const sizes = sizesOverride ?? (SHARP_AT_1X.has(file)
+  const sizes = SHARP_AT_1X.has(file)
     ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
-    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, ${bands}`);
+    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, ${bands}`;
   const srcset = SHARP_AT_1X.has(file)
     ? `${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
     : `${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
@@ -132,9 +131,6 @@ export function mount(root, ctx) {
   const img = gemRush
     ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
     : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false', 'data-sym': name });
-  const ptImg = gemRush
-    ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name, '(max-width: 600px) 36px, 48px')
-    : img;
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
@@ -322,7 +318,7 @@ export function mount(root, ctx) {
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, ptImg(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
+      h('tr', {}, h('td', {}, img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
       title: `${heading} paytable`,
