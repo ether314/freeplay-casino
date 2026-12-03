@@ -94,6 +94,10 @@ At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On sc
 
 At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
 
+## Art lane: the lobby hero's gold coin turns to face you
+
+The coin in the lobby hero used to sit almost edge-on, so its ₿ face showed as a thin sliver for the whole turn. It now tilts up toward the camera: the face is in view for about 80 percent of the time, and the ₿ reads clearly on a desktop. On a phone the coin is small, at the top right of the card, and it stays clear of the title. The diamond and the ruby are unchanged.
+
 ## Art lane: the big-win crest clears the title at every width
 
 On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). On tablets and desktops, 421 px and wider, the same ring covered the top of the letters by 8 to 14 px; it now sits 4 to 12 px clear. The rest of the card is unchanged.

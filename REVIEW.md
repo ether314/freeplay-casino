@@ -263,6 +263,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Person-only (art lane, 2026-12-03, WK5): on a real phone, the lobby hero's coin and diamond are faded to 55 percent (`css/scene.css` line 142, the 420 px container rule: the UI lane's readability fade for the copy over the coin). The diamond reads pale pink-white there; at desktop width it reads as a flat white stone. Decide whether the phone fade can rise to about 0.7 or 0.85: check the title and body copy at 390 by 844 with the coin behind them, and run `node tools/ui/audit.cjs contrast`. The art lane did not change the fade.
 
+- [ ] Person-only (art lane, 2026-12-03, YB5): does the lobby hero's gold coin read as a coin now? It tilts toward the camera (`js/hero3d.js`, the `coin.rotation.x` line, base 1.0 rad; it was 0.28, which showed a sliver), so its ₿ face is in view for about 80 percent of the time. Check on a real phone at 390 by 844 that the coin does not crowd "Welcome to the House", and on a desktop that the ₿ reads at a glance. If it crowds the copy, the base can go back to 0.95 rad (the check's 65 percent, still passing) in the same line. The art lane made the change; the person judges it.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
