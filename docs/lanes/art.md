@@ -7198,3 +7198,13 @@ Queue, one-hundred-seventy-second (2026-12-03)
 1. Delete decision for `crown-halo-192.webp` and `diamond-halo-192.webp`: confirm nothing requests them with `grep -rn "crown-halo-192\|diamond-halo-192" js css index.html tools` (the chooser builds names by replacing `-288`, so a grep for the literal names finds nothing for these two). If nothing does, remove both files and note the bytes saved (77 KB), since no route loads them. Check: the grep output and the two files gone.
 2. Win sweep at 1600 by 900, 2x (slots): `SIZES=1600x900@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventy-second, results (2026-12-03)
+1. Delete decision: the grep finds no code request for `crown-halo-192` or `diamond-halo-192` (the only mention is a documentation example in `tools/playtest/win-psnr.py`); the chooser's halo ladder (`js/games/slots.js`) builds the 192 name only for the other halos. DONE: both files removed (crown 41,914 B, diamond 35,532 B; 77,446 B in all). No route loads them.
+2. Win sweep at 1600 by 900, 2x: not yet run; see the next queue.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-seventy-third (2026-12-03)
+1. Win sweep at 1600 by 900, 2x (slots): `SIZES=1600x900@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table. (Carried over from queue 172 item 2.)
+2. Paytable at 1600 by 900, 2x (slots): `SIZES=1600x900@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
