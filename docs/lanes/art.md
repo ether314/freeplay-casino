@@ -1869,7 +1869,6 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NU3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 1024 by 1366 and 2x (`nu3-hd-1024-2x.png`, scratchpad): the emerald and the topaz show clear facets, and the gold star is sharp. No change.
 - NV3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`nv3-vault-768-1x.png`, scratchpad): the coins read gold, and their ₿ faces are legible at this small size. No change.
 - NW3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 320 by 568 and 2x (`nw3-boost-320-2x.png`, scratchpad): the copper frame, the crown, the diamond, the shell and the ruby all read clearly. No change.
-- NW3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 320 by 568 and 2x (`nw3-boost-320-2x.png`, scratchpad): the copper frame, the crown, the diamond, the shell and the ruby all read clearly. No change.
 - NX3 (Vision, queue): the dice tile at 390 by 844 and 2x, by eye for the die faces' pips and the die's edges. Check: the pips read as dots and the edges are sharp; no change unless soft.
 - NY3 (Vision, queue): the blackjack tile at 390 by 844 and 2x, by eye for the card faces and the 3D card bodies behind them (round 190's blackjack picture). Check: the faces read and the card edges are sharp; no change unless soft.
 - NZ3 (Vision, queue): the roulette tile at 390 by 844 and 2x, by eye for the wheel's pockets and the 576 px wheel's sharpness at its drawn size. Check: the pockets' numbers or colours read; no change unless soft.
