@@ -12122,3 +12122,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `text-widows.cjs --widths 320` standing guard. Check: no game-screen one-word line.
 
 Next: UI-W16-1.
+
+### UI-W16 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs contrast --ids arcade,progress --widths 320`: clean (exit 0).
+- 2. PASS: `dialog-widows.cjs --width 1280`: 294 dialogs, 0 one-word last lines (exit 0).
+- 3. PASS: `focus-return.cjs --width 1280`: 294 dialogs, 0 focus failures (exit 0).
+- 4. PASS: `title-sizes.cjs --widths 320`: 2 sizes (22px on 255 routes, 22.4px on 9); 16 routes without a visible game head, as recorded (exit 0).
+- 5. PASS: `text-widows.cjs --widths 320`: 1434 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-W16 closed.
+
+## Section UI-W17: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids lobby,arcade,progress --widths 390` standing guard. Check: clean.
+2. Vision: `arcfilter.cjs` standing guard (the unplayed filter). Check: exit 0.
+3. Vision: `return-text.cjs --lobby` standing guard. Check: exit 0.
+4. Vision: `name-check.cjs` standing guard. Check: exit 0 with 0 without a heading.
+5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
+
+Next: UI-W17-1.
