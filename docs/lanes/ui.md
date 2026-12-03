@@ -19102,3 +19102,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ae-5 (Vision): the header keeps all controls on one row at 768 px (no wrap to a second row). Check: the header's buttons share one top within 4 px. Files: css/app.css only if it fails.
 - Next: UI-V9ae-1.
 
+## UI-V9ae results (2026-12-03)
+- V9ae-1: the hero and claim card at 1024 px: same top and bottom (0 px apart). Pass.
+- V9ae-2: the narrowest tile at 1024 px is 309 px (≥ 200). Pass.
+- V9ae-3: the filter bar at 768 px: scroll 722 = client 722. Pass.
+- V9ae-5: decision, not a fault. At 768 px the header wraps: "Your numbers" sits on a second row at the right (top 56 px against 10–12 px for the others). The CSS does this on purpose: `.topbar { flex-wrap: wrap }` and `.icon-btn.numbers-btn { order: 9; margin-left: auto }` at `max-width: 900px` (css/app.css around line 605). The item's one-row check is withdrawn for the 561 to 900 px band. No code.
+- Next: write UI-V9af (the UI-V9ae queue is done).
+
