@@ -5928,3 +5928,19 @@ Written when the seventy-fourth queue closed. Each item names its check.
 2. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 2x with the new `sizes`: the file drawn and PSNR at each drawn size (288 at 114 px, the 384 at 293 px). Check: a line per width; any under 39 dB gets a 192 copy for the sin or a parked line.
 3. The Gem Rush halos at 1920 by 1080, 2x still draw the 384 master, and at 1366 by 768, 2x draw it at 206 px and above (their `sizes` came from spriteImg, so the new fallback should not touch them). Check: one line per width with the file drawn.
 4. Item 4 of the seventy-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-fifth item 1 (DONE, shipped 0d952b10 with `--smoke slots,slotsboost,dice,lobby`).
+
+Seventy-fifth item 2 (DONE 2026-12-03, `sinwin.cjs` with the new `sizes`): pride at 390 by 844, 2x draws pride-win-288.webp at 132 device px (2.2 times), 41.8 dB. At 1920 by 1080, 2x wrath draws wrath-win.webp (the 384 master) at 328 to 333 px (1.17 times), pass by construction. Both pass. No change.
+
+Seventy-fifth item 3 (DONE 2026-12-03, `sinwin.cjs` on the base machine at 1920 by 1080, 2x, 7 spins): the halos draw their masters (topaz-halo.webp at 293 px, crown-halo.webp at 322 px). The `sizes` change does not touch them (their cells keep the `spriteImg` sizes). No change.
+
+Seventy-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-sixth (2026-12-03)
+Written when the seventy-fifth queue closed. Each item names its check.
+
+1. The sin glows at 1366 by 768, 2x and 1920 by 1080, 1x with the new `sizes`: the file drawn and PSNR at its drawn size (the 288 at about 111 px, the master at 150 to 158 px at 1x if the 288 is not chosen). Check: a line per width; any under 39 dB gets a 192 copy for the sins (the halos' method) or a parked line.
+2. The sins' 192 copy decision: if item 1 shows the 288 is drawn at 150 to 158 px at 1x (ratio 1.8 to 1.9), decide between a 192 set for the seven sins (lossless, from the `-win` masters, the halos' method) and keeping the 288. Check: the PSNR of a 192 copy at 158 px and the bytes; the decision line in these notes.
+3. The Gem Rush halos' 64 rung at 320 by 568, 1x after the 64 change (seventy-first): re-confirm the file drawn is the 64 copy (the layout width 44 px) and its PSNR at the 23 device px it draws. Check: one line with the file and PSNR (the 64 copy read 49.5 to 53.2 dB at 23 px).
+4. Item 4 of the seventy-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
