@@ -2,7 +2,9 @@
 """Art lane: two measurements the art notes used to repeat by hand (queues 334 and 341).
 
   band: banding in a gradient. Along each row given, count the neighbouring pixel pairs whose
-        largest channel step is N levels or more, and the runs of them. Exit 1 if any row has one.
+        largest channel step is N levels or more, and the runs of them. A step counts only when the level
+        it leaves and the level it enters each hold for --persist px (default 3), so a one-pixel speck does
+        not count. Exit 1 if any row has one.
           python3 tools/playtest/band-steps.py band IMAGE --row Y:X0:X1 [--row ...] [--levels 3]
   edge: the colour profile of a picture's outer edge, from its boundary inward, on one side (a frame's rim).
           python3 tools/playtest/band-steps.py edge IMAGE --side right|left|top|bottom [--depth 12] [--step 2]
@@ -34,11 +36,22 @@ def load(path):
 def band(args):
     rgb, _ = load(args.image)
     found = False
+    n = args.persist
     for spec in args.row:
         y, x0, x1 = (int(v) for v in spec.split(':'))
         row = rgb[y, x0:x1 + 1]
         d = np.abs(np.diff(row, axis=0)).max(axis=1)
         m = d >= args.levels
+        # A step counts only when the level it leaves and the level it enters each hold for n px (within 1 level),
+        # so a one-pixel speck (dust, a bright dot) does not count as banding
+        for i in np.nonzero(m)[0]:
+            if i - n + 1 < 0 or i + 1 + n > len(row):
+                m[i] = False          # too close to the row's end to hold both levels for n px
+                continue
+            before = row[i - n + 1:i + 1]
+            after = row[i + 1:i + 1 + n]
+            if np.abs(before - before[-1]).max() > 1 or np.abs(after - after[0]).max() > 1:
+                m[i] = False
         prev = np.concatenate(([False], m[:-1]))
         runs = int(np.sum(m & ~prev))
         steps = int(m.sum())
@@ -79,6 +92,8 @@ def main():
     b.add_argument('image')
     b.add_argument('--row', action='append', required=True, metavar='Y:X0:X1')
     b.add_argument('--levels', type=int, default=3)
+    b.add_argument('--persist', type=int, default=3,
+                   help='px that the level a step leaves and the level it enters must each hold (default 3; a speck does not count)')
     e = sub.add_parser('edge', help='colour profile from an outer edge inward')
     e.add_argument('image')
     e.add_argument('--side', required=True, choices=['left', 'right', 'top', 'bottom'])
