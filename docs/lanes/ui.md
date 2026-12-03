@@ -19242,3 +19242,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W279-1 Contrast audit at 1280 px, 282 screens: clean. Pass; no code change.
 - Next: the queue is empty. Vision items for the next section, each with its check: (1) the keyboard audit (`audit --ids <all> keyboard`, the Tab walk through every screen at 1280), (2) the press sweep at 1280 px, (3) a phone-landscape check (`landscape-check.cjs`) on the chance games.
+
+## UI-W280 results
+
+- W280-1 Keyboard audit at 1280 px, 281 screens (Tab through each, every visible control reached, every focused control outlined): clean. Pass; no code change.
+- Next: UI-W281-1, the landscape check on the chance games (`node tools/ui/landscape-check.cjs`, background, one wait on its pid). Check: no sideways scroll, no main action button below the viewport, and no dialog whose Close cannot be reached; each finding recorded and fixed or accepted with its reason.
