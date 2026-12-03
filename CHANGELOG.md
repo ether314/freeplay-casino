@@ -110,7 +110,7 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
 ## UI lane: lobby tiles lift only on devices that can hover
 
-A tapped lobby tile on a phone kept its lift and glow until the next tap, because the hover rules applied to touch screens too. The lift and glow now apply only where the device can hover (a mouse or a trackpad), so a tap leaves the tile flat. Desktop hover is unchanged.
+A tapped lobby tile on a phone kept its lift and glow until the next tap, because the hover rules applied to touch screens too. The lift and glow now apply only where the device can hover (a mouse or a trackpad), so a tap leaves the tile flat. Desktop hover is unchanged. The same applies to the lifting buttons, chips and board spots, which also stay flat after a tap on a phone.
 
 ## UI lane: the Lobby back link is 44 px tall on tablets too
 

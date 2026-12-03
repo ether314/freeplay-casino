@@ -13166,6 +13166,14 @@ Next: UI-W73-2: the hero copy's contrast at 390 px (`audit contrast --ids lobby`
 
 Next: UI-W74-1: write five new Vision items and start the first: the lobby's first paint (no blank tiles for the first 300 ms after load, a probe that samples `.tile` opacity at 100 ms intervals), at 390 px.
 
+## UI-W37 Vision list (2026-12-03, second list): five items with checks
+
+1. DONE (2026-12-03): the Daily tokens claim on phones (`css/app.css`, 560 px and under: padding 16, gap 6, paragraph 16 px, the featured link's top padding 10): the lobby's first tile row moves from 1518 to 1490 px at 390 by 844 (from 1566 to 1539 at 360 by 740). Audit `--ids lobby --widths 320,390`: clean. `text-widows --ids lobby --widths 390`: 0 one-word last lines of 1140 paragraphs and titles. The rest of the 1490 px is the progress card (owner decision, UI-W37 item 1 above).
+2. Vision: the lobby's `.tiles` grid at 390 and 320 px: count the lone tiles on the last row (`grid-widows.cjs` takes a selector; add a lobby entry with `.tile`). Check: the count per width, and any lone tile recorded or fixed.
+3. Vision: the hero card at 320 by 568: its height and the first tile row's top. Check: the two numbers written here; no change unless the hero's text is clipped (the audit covers that).
+4. Vision: the lobby's skip link order after any change to the lobby's DOM (none in this pass). Check: `audit.cjs keyboard --ids lobby` exits 0.
+5. Vision: the progress card on phones (owner decision, recorded above): if the owner has not decided, write the two options and their keyboard cost once more, measured. Check: the note holds both options with a measured figure each.
+- Next: item 2 (the lobby's tile widows at 390 and 320 px).
 ## Section UI-W74: first paint of the lobby at 390 px (2026-12-03)
 
 - 1. DONE (probe `paint.cjs`, read only): sampling every 100 ms for 800 ms after the DOM loads, all 280 tiles are present and visible at each sample. No blank tile period.
@@ -13181,3 +13189,11 @@ Next: UI-W74-2: the lobby tile's touch behaviour (hover should not stick after a
 - Section UI-W75 closed.
 
 Next: UI-W76-1: write five new Vision items (the game headers' back link hover on touch, the Paytable button's hover on touch, the progress and arcade table rows' hover, the keno and roulette cell hover, and the `@media (hover: hover)` coverage of every `:hover` rule in app.css, counted by a grep), and start the last (the coverage count).
+
+## Section UI-W76: the other hover rules that lift on touch (2026-12-03)
+
+- 1. COUNTED: 14 `:hover` rules in css/app.css were not limited to hover devices. Four of them move the element (`.btn:hover` lift, `.chip:hover` lift, `.spot:hover` lift, and `.rt-grid .spot` rotate), so a tap left them lifted: now wrapped in `@media (hover: hover)`. The other ten change colour, brightness or underline only; a sticky tap there is a small, harmless state, recorded and left.
+- 2. DONE: `audit --ids lobby,dice,keno --widths 390`: exit 0.
+- Section UI-W76 closed for the four lift rules.
+
+Next: UI-W77-1: write five new Vision items (the ten colour-only hover rules: decide whether a sticky tap state matters on those controls at 390 px, with a probe on one, `.step`), and start the first.
