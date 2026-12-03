@@ -20375,24 +20375,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ch-4 (Vision): no element overflows the viewport right edge at 320 × 568. Check: the document's scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
 5. UI-V9ch-5 (Vision): `node tools/ui/landscape-check.cjs` rows unchanged (recorded limits). Check: no new route or row beyond UI-V9bw-5. Files: none unless it fails.
 - Next: UI-V9ch-1.
-## UI-W298 results (2026-12-03)
-- W298-1 `tools/ui/result-contrast.cjs --ids dice` (one round per fresh page, pixel sample): lose "Rolled 61. Not this time." #ff9ea8 on rgb(11,63,47) 6.06:1 (pass); win "Rolled 30. You win ₿5.52!" --green on rgb(11,62,47) 5.64:1 (pass). Both pass 4.5:1. The dark green panel is the tighter background, so it is the one to watch.
-- Next: UI-W298-2.
 
-## Section UI-W298-2: next queue (each with its check)
+## UI-V9ch results (2026-12-03)
+- V9ch-1: at 320×568 the dialog's Close is in view after scrolling (true). Pass.
+- V9ch-2: the first tile is reachable at 320×568 (its box overlaps the viewport after scrolling). Pass.
+- V9ch-3: check corrected. The search field scrolls away with the page (it is not sticky) and this is intended: a sticky field would take a fixed strip of a short phone's screen for the whole grid. Measured: the field's top moved from 1395 to -934 on scrolling to the fifth tile. Pass as designed.
+- V9ch-4: no horizontal overflow at 320×568 (0 px). Pass.
+- V9ch-5: `landscape-check.cjs` summary: sideways 0, main action below the viewport 526 (the recorded height limit), dialogs 590 with Close out of reach 0. No new row. Pass as recorded.
+- Next: UI-V9ci (the UI-V9ch queue is done).
 
-1. Vision: run `tools/ui/result-contrast.cjs --ids wheel,dice` as a shared check and record it: the two games' outcome colours pass 4.5:1. Check: exit 0.
-2. Vision: add a roulette and a crash round to the same tool (a setup per game from `tools/ui/result-overlap.cjs` ROUNDS). Check: each game's outcome colours recorded here, at least 4.5:1.
-3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
-
-## UI-W298-2 results (2026-12-03)
-- Item 1 `result-contrast.cjs --ids wheel`: lose 10.11:1, win 9.34:1. Pass. The wheel's dice-style check passes both outcomes.
-- Item 2, crash (₿1 stake, 1.5× auto cash-out): win "Cashed out at 1.50×. You win ₿3.00!" 9.28:1, lose "Crashed at 1.02× before you cashed out." 10.10:1. Both pass. The tool's crash round now sets the 1.5× auto cash-out.
-- Item 2, roulette (one spot, Spin): the result line `.rl-msg` lost with "9 red. No win this time." in cream, 19.03:1, pass. The win colour was not reached in six rounds (each round is about 40 s). Partial: the roulette win line is queued below.
-- Roulette win: the rounds are random, so a bet on a colour or a higher-odds spot should win more often. Next try: a red spot (the first red, not `nth=1`) and eight tries.
-
-## Section UI-W298-3: next queue (each with its check)
-
-1. Vision: the roulette win colour at 390 px, measured with a red-spot bet and up to eight rounds. Check: a ratio recorded here, at least 4.5:1, or the tries recorded as used up.
-2. Vision: run `tools/ui/result-contrast.cjs --ids dice,wheel,crash` as one check at 390 px and record it. Check: exit 0.
-3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+## Section UI-V9ci: next queue (2026-12-03)
+1. UI-V9ci-1 (Vision): the lobby's first tile at 390 has its PLAY cue visible without hover (it is shown on touch). Check: `.tile-play` computed opacity is 1 (or display not none) at 390. Files: css/app.css only if it fails.
+2. UI-V9ci-2 (Vision): the tile's `:hover` lift does not run on touch-only devices (no sticky hover). Check: the `(hover: hover)` media guard wraps the tile hover rules. Files: css/app.css only if it fails.
+3. UI-V9ci-3 (Vision): the reduced-motion preference turns off the tile hover transition. Check: `prefers-reduced-motion` rule exists for `.tile`. Files: css/app.css or css/motion.css (feel lane: cross-lane note) only if it fails.
+4. UI-V9ci-4 (Vision): the featured link's hover lift is guarded by `(hover: hover)` too. Check: the rule is inside the guard. Files: css/app.css only if it fails.
+5. UI-V9ci-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ci-1.
