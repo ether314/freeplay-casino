@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round forty-two, 2026-12-03; round forty-one is closed: items 2 to 5 pass, item 1 moved here)
 
-1. (QUEUED) The lobby's Gem Rush tile read by eye at 1280 by 800, 1x: scroll the tile into view (the `coin/total-bet.cjs` pattern, scratch), capture it, and read its velvet. Check: a crop read; no softening from the 384 copy.
-2. (QUEUED) The lobby's Gem Rush tile at 390 px, 2x, by eye (same pattern, DPR 2). Check: a crop read; the 512 copy at 2x is clean.
-3. (QUEUED) Re-run `ref-check.cjs` and `fingerprint.cjs --check lobby slots gemhd gem3d slotsboost` once more; the lobby NEW status is to be recorded as it stands. Check: ref-check exit 0; the four Gem Rush routes match.
-4. (QUEUED) Gem Rush big-win overlay at 390 px 1x (`bigwin-shot.cjs` takes DPR 2 only; add a DPR argument, default 2, as its width and height arguments do). Check: the 1x capture is read by eye; no halo cut.
-5. (QUEUED) Summary CHANGELOG line for rounds thirty-nine to forty-one (the lobby velvet, the three-coin 56 copy, the Boost and SPIN copies), under the art lane's existing round entry. Check: each change of rounds thirty-nine to forty-one is named in `CHANGELOG.md`.
+1. (DONE 2026-12-03, PASS, read) The Gem Rush tile at desktop 1x (`coin/tile/tile-1x.png`, scratchpad): frame, velvet, crown, diamond and rays all clean; no softening from the 384 copy. Original item:, 1x: scroll the tile into view (the `coin/total-bet.cjs` pattern, scratch), capture it, and read its velvet. Check: a crop read; no softening from the 384 copy.
+2. (DONE 2026-12-03, PASS, read) The tile at phone 2x (`coin/tile2/tile-390-2x.png`, scratchpad): clean, the 512 copy reads sharp. Original item:, by eye (same pattern, DPR 2). Check: a crop read; the 512 copy at 2x is clean.
+3. (DONE 2026-12-03, PASS) `ref-check.cjs` exit 0; `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches all four. The lobby is not in the Gem Rush fingerprint list, as before. Original item: --check lobby slots gemhd gem3d slotsboost` once more; the lobby NEW status is to be recorded as it stands. Check: ref-check exit 0; the four Gem Rush routes match.
+4. (DONE 2026-12-03, PASS, read; a tool change) `bigwin-shot.cjs` now takes a density as its fifth argument (default 2). At 390 by 844, 1x (`coin/bw1x/mega-390.png`, scratchpad): MEGA WIN on one line, the amount on the ribbon, the rays read, no halo cut. Original item: (`bigwin-shot.cjs` takes DPR 2 only; add a DPR argument, default 2, as its width and height arguments do). Check: the 1x capture is read by eye; no halo cut.
+5. (DONE 2026-12-03, PASS) One CHANGELOG entry at the top names the lobby velvet, the three-coin copy and the SPIN copies, with the checks that were run. Original item: for rounds thirty-nine to forty-one (the lobby velvet, the three-coin 56 copy, the Boost and SPIN copies), under the art lane's existing round entry. Check: each change of rounds thirty-nine to forty-one is named in `CHANGELOG.md`.
 
-Round forty-two: queue open (items 1 to 5). Next: item 1.
+Round forty-two: items 1 to 4 are done; item 5 (the changelog line) is done in CHANGELOG.md and recorded here. Round forty-two is closed. The next round is to be written.
 
 ### Vision (round forty-one, 2026-12-03; round forty is closed: items 1 to 5 done or read)
 

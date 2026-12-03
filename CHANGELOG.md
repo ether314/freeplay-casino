@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush lobby velvet, the three-coin stack and the SPIN sheen copies fit their boxes
+
+The lobby's slots tile at desktop 1x, the three-coin stack on the narrowest 2x phones, and the SPIN on 1x desktops (base and Boost) now draw copies sized for their boxes, so less is loaded for the same picture. Checked: the tiles read clean by eye at desktop 1x and phone 2x, and the big win card at phone 1x shows no cut halo.
+
 ## Art lane: the Gem Rush lights, glass and glow are sized to each screen density
 
 The reel's lightbar, velvet and glass, the WIN glow, the TOTAL BET coin stack, the phone stage and the SPIN sheen now draw from copies sized for their boxes at 1x and 2x, not the largest file at every density. The 1x and 2x copies for the reel lights are smaller, so a phone loads less and the lights stay the same. Checked by eye at 390 px 1x: the reel, the velvet and the glass are clean.

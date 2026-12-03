@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const OUT = path.resolve(process.argv[2] || '.');
-const VW = Number(process.argv[3] || 390), VH = Number(process.argv[4] || 844);   // a width and height may be given (round thirty-three item 5)
+const VW = Number(process.argv[3] || 390), VH = Number(process.argv[4] || 844), DPR = Number(process.argv[5] || 2);   // a width, height and density may be given (round forty-two item 4)   // a width and height may be given (round thirty-three item 5)
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -21,7 +21,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   try {
     fs.mkdirSync(OUT, { recursive: true });
-    const context = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 2 });
+    const context = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR });
     const page = await context.newPage();
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.waitForTimeout(900);
