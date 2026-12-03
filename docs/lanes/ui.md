@@ -14240,3 +14240,9 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The progress route at 320 px: screenshot the top two cards. Check: `audit --ids progress --widths 320` exit 0 (done) plus the screenshot read.
   5. The arcade at 1280 px: screenshot the top block. Check: `audit --ids arcade --widths 1280` exit 0 plus the screenshot read.
 - Next: UI-W134-1 (the Paytable dialog at 390 px).
+- UI-W134 item 1 LOOKED (the Paytable at 390 px, on slots: dice has no Paytable): clean; the table and the rules read well. The fade over the last note line is `.modal-actions` (sticky, with a gradient, app.css line 495): a deliberate scroll cue, and the dialog scrolls 104 px further to reach the rest. Decision: no change.
+- UI-W134 item 2 LOOKED (mines at 390 px): clean; the board, the mine-count choices, the stake chips and Start all fit.
+- UI-W134 item 3 LOOKED (baccarat at 390 px): the Banker zone's odds wrap to two lines ("pays / 0.95 to 1") while Player and Tie fit on one, so the Banker name sits higher than the other two. The zone CSS is `css/baccarat.css` (games lane); passed on in `docs/lanes/cross-lane.md`.
+- UI-W134 item 4: the progress card's screenshot at 320 px is not read yet; the audit passes (UI-W133 item 4).
+- UI-W134 item 5: the arcade at 1280 px was captured (`arcade-1280.png`) but not yet read; carried to UI-W135 item 1.
+- Next: UI-W135-1 (read the arcade at 1280 px screenshot).
