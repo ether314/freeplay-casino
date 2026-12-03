@@ -165,6 +165,10 @@ At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On sc
 
 At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
 
+## Art lane: the lobby hero's diamond stays in the card at a phone and a tablet
+
+At a phone or a tablet width, the lobby hero's diamond rose above the card's top edge at two moments in its turn, so its top was cut off flat. It now lifts only near the top of its turn, so its top stays inside the card. It stays visible through the turn, and it is unchanged on a desktop.
+
 ## Art lane: the lobby hero's ruby is a little larger and stays on the card
 
 The red ruby in the lobby hero is about 45 percent bigger, so it reads at a phone width. Its turn is re-centred on the coin, so it stays inside the hero's edges through a full turn. It now passes in front of the coin for about as much of the turn as before, and behind it for the rest.

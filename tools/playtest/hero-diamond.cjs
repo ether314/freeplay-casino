@@ -29,7 +29,7 @@
 //                               canvas: the top edge there is read with TOPROWS=8 instead (ZBG5). From ZAY5 the diamond and the coin are checked the same way
 //                               (their own pixels, steady across the repeated shots), and exit 1 when either touches the edge too.
 //   HEROBG=1                    paint the hero element black behind the canvas for this run (a trial: separates the card's pixels from the canvas's) (ZBE5)
-//   DDROP=0.2                   set the diamond's drop at a phone or tablet width (under 230 px) for this run (a trial; the committed value is 0.35) (ZBG5)
+//   DDROP=0.2                   set the diamond's lift near the top of its swing at a phone or tablet width (under 230 px) for this run (a trial; the committed amount is 0.45, lifting from a height of 0.7 to 1.1) (ZBG5, ZBL5)
 //   DNOTRANS=1                  set the diamond's transmission to 0 for this run (a trial: the diamond is transmissive, KHR_materials_transmission 0.9, IOR 2.42) (ZBD5)
 //   SWEEPSAVE=dir               with SWEEP=1: save the four composites (full, full again, without the diamond, without the coin) at each time that
 //                               a model reaches the rim, to look at them (ZBC5)
@@ -99,7 +99,7 @@ if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
   const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : Number(orbitFound[2]);
   served = served.replace(orbitLine, `ruby.position.set(${xExpr}, Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
-if (process.env.DDROP) served = once(served, 'diamondDrop = w < 230 ? 0.35 : 0;', `diamondDrop = w < 230 ? ${Number(process.env.DDROP)} : 0;`);
+if (process.env.DDROP) served = once(served, 'diamondDrop = w < 230 ? 0.45 : 0;', `diamondDrop = w < 230 ? ${Number(process.env.DDROP)} : 0;`);
 if (process.env.DNOTRANS) served = once(served, 'scene.add(diamond, ruby);', 'diamond.traverse((o) => { if (o.material && "transmission" in o.material) o.material.transmission = 0; }); scene.add(diamond, ruby);');
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.9;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
@@ -111,8 +111,12 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
 // 1024 and 1920 were added on 2026-12-03 (ZBA5), so every desktop width the hero is drawn at has a guard.
-// The phone and tablet figures were re-recorded on 2026-12-03 (ZBG5): the diamond's drop under 230 px moved its pose at t 2.5 (before: 320 sd 15.91 luma 146.1; 390 sd 14.49 luma 148.4; 768 sd 13.62 luma 149). The drop keeps the diamond's top inside the card at 2 s and 18 s; the coin's luma moved by under one level.
-const BASELINES = { '320x568x2': { sd: 16.55, luma: 145.3 }, '390x844x2': { sd: 16.62, luma: 147.6 }, '768x1024x2': { sd: 14.78, luma: 148.2 }, '1280x800x1': { sd: 25.54, luma: 236.6 }, '1024x768x1': { sd: 25.89, luma: 236.5 }, '1920x1080x2': { sd: 22.27, luma: 234.4 } };
+// The phone and tablet figures were re-recorded on 2026-12-03 (ZBG5, then ZBL5), each measured in its own tree at the fixed pose t = 2.5 s.
+// ZBG5's uniform drop of 0.35 under 230 px gave 320 sd 16.55 luma 145.3, 390 sd 16.62 luma 147.6 and 768 sd 14.78 luma 148.2; these reproduce from git archive HEAD.
+// ZBL5 replaced the drop with a lift that acts only near the top of the swing (a drop of about 0.007 units at t 2.5), so the pose there is almost the no-drop pose:
+// the coin's luma matches the no-drop run (146.1, 148.4, 149 with DDROP=0), and the diamond's sd is 15.28, 14.52 and 13.31, against 15.91, 14.49 and 13.62 with no drop.
+// The change from ZBG5 is the intended move of the diamond at t 2.5. The cause of the remaining 4 percent at 320 (2 at 768, 0.2 at 390) is not established.
+const BASELINES = { '320x568x2': { sd: 15.28, luma: 146.1 }, '390x844x2': { sd: 14.52, luma: 148.4 }, '768x1024x2': { sd: 13.31, luma: 149 }, '1280x800x1': { sd: 25.54, luma: 236.6 }, '1024x768x1': { sd: 25.89, luma: 236.5 }, '1920x1080x2': { sd: 22.27, luma: 234.4 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {

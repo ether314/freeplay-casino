@@ -25,7 +25,7 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
-  let next = 0; let checked = 0;
+  let next = 0; let checked = 0; let cancelChecked = 0;
   async function worker() {
     const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
@@ -56,9 +56,22 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
           n++;
           if (tr.width < 44 || tr.height < 44) out.push(`${target.tagName.toLowerCase()}.${String(target.getAttribute('class') || '').split(' ')[0].slice(0, 18)} ${Math.round(tr.width)}x${Math.round(tr.height)} "${(target.textContent || '').trim().slice(0, 10)}"`);
         }
-        return { n, small: [...new Set(out)] };
+        // UI-V9cw-1: the search field's clear button is a pseudo-element (::-webkit-search-cancel-button). getComputedStyle does not
+        // return its size, so the declared width and height are read from the stylesheet rules (the last one wins, as in the cascade).
+        const declared = {};
+        const walk = (rules) => { for (const r of rules) { if (r.selectorText) { if (r.selectorText.includes('search-cancel-button')) { if (r.style.width) declared.w = r.style.width; if (r.style.height) declared.h = r.style.height; } } else if (r.cssRules) walk(r.cssRules); } };
+        for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) { /* a sheet from another origin cannot be read */ } }
+        let cancel = 0;
+        const cw = parseFloat(declared.w), ch = parseFloat(declared.h);
+        for (const s of document.querySelectorAll('input[type=search]')) {
+          if (s.closest('[aria-hidden="true"]') || s.getBoundingClientRect().width === 0) continue;
+          if (!cw || !ch) continue;
+          cancel++;
+          if (cw < 44 || ch < 44) out.push(`input.${String(s.getAttribute('class') || '').split(' ')[0].slice(0, 18)} cancel-button ${Math.round(cw)}x${Math.round(ch)} ""`);
+        }
+        return { n, cancel, small: [...new Set(out)] };
       });
-      checked += r.n;
+      checked += r.n; cancelChecked += r.cancel;
       for (const s of r.small) rows.push(`${id || 'lobby'} ${s}`);
     }
     await pg.close();
@@ -67,7 +80,7 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
   await b.close(); srv.close();
   const byRoute = {}; for (const r of rows) { const id = r.split(' ')[0]; byRoute[id] = (byRoute[id] || 0) + 1; }
   const byKind = {}; for (const r of rows) { const k = r.split(' ').slice(1).join(' ').replace(/"[^"]*"/, '').trim(); byKind[k] = (byKind[k] || 0) + 1; }
-  console.log(`pointer targets checked ${checked}; a tap lands on a target under 44 px: ${rows.length}`);
+  console.log(`pointer targets checked ${checked}; search clear buttons checked ${cancelChecked}; a tap lands on a target under 44 px: ${rows.length}`);
   console.log('by size and kind: ' + Object.entries(byKind).sort((a, c) => c[1] - a[1]).slice(0, 12).map(([k, v]) => `${v} x ${k}`).join('; '));
   console.log('by route: ' + Object.entries(byRoute).sort((a, c) => c[1] - a[1]).slice(0, 30).map(([k, v]) => `${k} ${v}`).join(', '));
   process.exit(0);
