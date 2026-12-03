@@ -5712,3 +5712,27 @@ Written when the sixtieth queue closed. Each item names its check.
 2. The win glows' PSNR at their drawn size (after item 1): one line per sin per width (390 by 844, 2x and 1920 by 1080, 1x). Check: any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
 3. The Gem Rush Paytable's `?pt` 64 copies at 390 by 844, 1x: already passing at 36 px (fifty-seventh item 2). Re-confirm the drawn size after the crown change (the crown's `?pt` copy at 36 px). Check: one line naming the crown's copy and PSNR.
 4. Item 4 of the sixtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-first item 1 (DONE 2026-12-03, `scratchpad/q108/sinwin.cjs` at 390 by 844, 2x, `IDS=<sin> CAP=40`; the SPIN button is matched exactly, since "Auto spins" matched a loose regex and was clicked by mistake): a win glow shows within 1 to 11 spins for every sin. Spins needed: pride 3, greed 11, wrath 4, envy 1, sloth not run, gluttony 2, lust 2. The glows drawn are `-win-288.webp` files of the neighbouring sins as well as the sin's own (pride's win showed envy's glow; envy's showed wrath's; greed's showed sloth's and envy's), because the win picture is set per winning cell. Drawn sizes 134 to 140 device px (67 to 70 CSS px). Sloth's glow is drawn on greed's machine; sloth's own machine was not spun.
+
+Sixty-first item 2 (DONE 2026-12-03, `ptpsnr2.py` with `DIR=assets/sins/win/`, master `<name>-win.webp`; the printed "vs X.webp" label is cosmetic): envy-win-288 41.4 dB at 135 px and 41.3 at 140; sloth-win-288 41.8 and 41.7; greed-win-288 42.1 and 41.9; wrath-win-288 45.0 and 44.9; pride-win-288 41.7 and 41.6. All pass the 39 dB bar; the tightest is envy at 41.3. No change.
+
+### Queue, sixty-second (2026-12-03)
+Written when the sixty-first queue closed. Each item names its check.
+
+1. The sin win glows at 1920 by 1080, 1x (the reel cell there is 146 CSS px, so the 288 glow is drawn at 146 px, 1.97 times): run `IDS=<sins> W=1920 H=1080 DPR=1 CAP=40 node sinwin.cjs` and measure each glow file that appears at its drawn size. Check: a line per glow file with its PSNR; any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+2. Sloth's own machine (not spun yet): run the spin probe on `#/sloth` at 390 by 844, 2x and record the glow files it shows. Check: a line with the spin count and the glow files; PSNR for any new glow file.
+3. The glows are set on each winning cell with `cell.src` (js/games/slots.js, the win-picture block), so the browser draws the 288 file at the cell's width, with no srcset. Decide whether the glow should take a srcset of its own (the 96 to 288 ladder), by measuring the 288 glow at 57 px (the 1x phone cell) and 96 px. Check: the two PSNR figures and a decision line in these notes; any change is a games-lane cross-lane line.
+4. Item 4 of the sixty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-second item 3 (DONE 2026-12-03, decision: keep one 288 glow per win, no srcset): the glow at 57 px (the 1x phone cell) reads envy 45.0 dB and wrath 47.5; at 96 px envy 42.7 and wrath 45.9. Both pass at every size measured. A srcset ladder would only save transfer on a win (one 288 file per sin, fetched when it wins), so the rejected option is the ladder. No change.
+
+Sixty-second items 1 and 2 (NOT RUN, carried into the sixty-third queue): the 1920 by 1080, 1x glows and sloth's own machine need a longer spin run than this pass allowed.
+
+### Queue, sixty-third (2026-12-03)
+Written when the sixty-second queue closed. Each item names its check.
+
+1. The sin win glows at 1920 by 1080, 1x (the carried sixty-second item 1): `IDS=pride,greed,wrath,envy,sloth,gluttony,lust W=1920 H=1080 DPR=1 CAP=40` through the spin probe, one sin per run if needed to stay inside ten minutes. Check: a line per glow file with its PSNR at its drawn size; any under 39 dB gets a fix or a parked line with its reason.
+2. Sloth's own machine (the carried sixty-second item 2): the spin probe on `#/sloth` at 390 by 844, 2x. Check: the spin count and the glow files it shows; PSNR for any new glow file.
+3. The Gem Rush reel's win glows (the halo, crown, star, seven, `gemrush-*.sh` pictures on the base machine): the same glow check as the sins, at 390 by 844, 2x and 1366 by 768, 1x. Check: one line per glow file per width with its PSNR; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the sixty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
