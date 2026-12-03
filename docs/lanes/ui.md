@@ -11214,3 +11214,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V56-6 roulette parked (Blocked): roulette's Spin is at 1000 px (table row 156 to 506, table 320 px, panel 134 px). Tried: spacing only (`.rl-top` margin 12 px top and bottom, `.rt-wrap` padding 0): Spin 938 px. Tried: spacing plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. Still about 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Two attempts used. Would unblock it: a decision on how tall the roulette table may be at 1280 by 800 (a smaller table cell), which the lane will record in a later pass.
 - Next (UI-V56-6, the open fold): keno and roulette at 1280 by 800 px. Keno's screen (`.kn-screen`, 563 px) must lose about 112 px; roulette's table and wheel (`.rl-top` 350 px, `.rt-wrap` 320 px) must lose about 210 px. Check: `fold-check.cjs --width 1280 --height 800` shows no keno or roulette fold, and the layout audit is clean on both at 320, 390 and 1280 px. Attempt 1: measure the grid of keno cells and the roulette wheel's size inside a 1024 to 1439 px window and try a smaller stage there only; park under Blocked after two failed tries.
 
+## Section UI-V57: the laptop fold on the other games at 1280 by 800 px (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `fold-check.cjs --width 1280 --height 800` after UI-V56-6: the remaining folds are roulette and rouletteboost only (Blocked). Check: the count is 2 and both are in Blocked.
+2. Vision: `fold-check.cjs --width 1024 --height 768` (UI-V55-4's nine folds). Check: a count, and for each fold, whether its pick-tile or board rule from UI-V56 would reach it. Record only; a fix only where the rule is one line in app.css and the audit stays clean.
+3. Vision: `fold-check.cjs --width 1366 --height 768` (a common laptop size). Check: a count; the routes listed are recorded with their bottoms.
+4. Vision: `landscape-check.cjs --viewports 1280x720` (a 720 px laptop). Check: no sideways scroll; a count of main buttons below the viewport.
+5. Vision: the lobby at 1366 by 768: the first tile's PLAY button position. Check: a measured bottom edge; a reading.
+
+Next: UI-V57-1 (already known: roulette only; recorded, so take item 3 next).
