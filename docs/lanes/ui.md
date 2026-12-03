@@ -15257,3 +15257,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 390 px, the tile titles after `df770f9e`: `text-widows --widths 390 --ids lobby` exit 0.
 5. Standing: `tile-art --widths 320` exit 0 after the lobby title change.
 - Next: UI-W159-1 (Lucky Five at 768 px, screenshot read).
+
+## UI-W171 result (2026-12-03)
+
+- Header wrap at 768 px (decided: keep). "Your numbers" drops to a second row only when the bar is too wide for one row (`flex-wrap` in css/app.css, with the 900 px rule). Measured on Roulette: one row at 900, 901 and 1024 px; a second row at 560 to 768 px. Audit clean at 768 px.
+- Keno at 390 px, lower rows (scrolled 400 px): audit clean, hscroll 0. Rows 19 to 80 read; the last row holds 79 and 80, two cells, left-aligned (not a lone widow). The sticky header takes about 235 px of the screen while the board scrolls under it.
+- Vault Rush 3D at 320 px after one spin (exact name /^spin$/i): audit clean, hscroll 0. "No win this spin." fits, the reels, Balance ₿95.00 and Win ₿0.00 fit, the Achievement toast covers the bet row and part of Spin while it is up (temporary, pointer-events none, UI-W165-1).
+- Sloth at 390 px after one spin: audit clean, hscroll 0. "No win this spin." fits; the toast covers the bottom of the bet panel while it is up (same temporary overlap).
+- Lobby search "rush" at 390 px: audit clean, hscroll 0. Six cards from Gem Rush down, ENTER buttons and badges fit. The search box sits above the first screen in this capture (the capture was taken at the results).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W172: next queue, by looking
+
+1. Lobby at 390 px, search box on the first screen: read the top of the lobby with the search box visible at scrollY 0. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at scrollY 0.
+2. Keno at 1024 px after ten picks: read the board and the header at this width. Check: `audit --ids keno --widths 1024` exit 0 plus the viewport read.
+3. Dice at 320 px after one roll: read the result state on the smallest phone. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read after the roll.
+4. Mines at 390 px after one reveal: read the board and the stat row. Check: `audit --ids mines --widths 390` exit 0 plus the viewport read after the reveal.
+5. Wheel at 1024 px after one spin: read the spin state. Check: `audit --ids wheel --widths 1024` exit 0 plus the viewport read after the spin.
+
+- Next: UI-W172-1 (lobby search box on the first screen at 390 px).
