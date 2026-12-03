@@ -12874,3 +12874,23 @@ Next: UI-W50-3: `node tools/ui/audit.cjs --ids lobby --widths 561,600` (the hero
 - Section UI-W50 closed.
 
 Next: UI-W51-1: write five new Vision items (phone and desktop) and start the first.
+
+## Section UI-W51: five new Vision items (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. Vision: `landscape-check --viewports 667x375 --ids arcade,progress`: check sideways 0 and Close reachable (the row for the page routes, not the lobby).
+- 2. Vision: `focus-return --width 390 --ids arcade,progress,lobby`: check exit 0 (the phone-width counterpart of UI-W43-4).
+- 3. Vision: `arcfilter` (the arcade filter proof): check exit 0 at 1280 and 390 px.
+- 4. Vision: `text-widows --widths 360,600,768 --ids arcade,progress,lobby`: check 0 one-word last lines at the in-between widths.
+- 5. Vision: `audit --ids arcade,progress,lobby --widths 561`: check exit 0 at the tablet's narrow edge.
+
+Started: UI-W51-1.
+- UI-W51-1 DONE: `landscape-check --viewports 667x375 --ids arcade,progress`: 2 screens, sideways 0, main action below the viewport 0, dialogs 2, Close out of reach 0 (exit 0).
+- UI-W51-2 DONE: `focus-return --width 390 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures (exit 0).
+- UI-W51-3 DONE: `arcfilter`: exit 0 (the unplayed-games filter at 1280 and 390 px).
+- UI-W51-4 DONE: `text-widows --widths 360,600,768 --ids arcade,progress,lobby`: 3759 measured, 0 one-word last lines.
+- UI-W51-5 DONE: `audit --ids arcade,progress,lobby --widths 561`: exit 0.
+- Section UI-W51 closed. Vision list is empty again.
+
+Next: UI-W52-1: write five new Vision items for the game screens (not the page routes) at 561 px and 1024 px, each with its check, and start the first.
