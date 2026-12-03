@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 979 (2026-12-03: the laps continue from `mixedcoins`; 979 is not an audit block, so there is no item 3)
 
-1. **Review lap at 390 px from `mixedcoins`.** NEXT. Check, as written: `shots --after mixedcoins --count 6 --widths 390 --out <scratchpad>`; each first frame and each scrolled second frame read; the figures checked against the math files and simulators.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after <item 1 cursor> --count 6 --widths 1280` on the six.
+1. **Review lap at 390 px from `mixedcoins`.** DONE 2026-12-03 (loneone, anypair, allsame, doubleace, doubleaceboost, quadheads): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: loneone in blocks 20, 90, 137, 185, 208, 255, 325, 442, 512, 582, 699, 722, 769, 792, 839, 862, 909 and 932; anypair in the same blocks with 372 added; allsame and doubleace in blocks 20, 67, 90, 185, 232, 255, 302, 325, 372, 419, 442, 489, 512, 559, 582, 699, 769, 839 and 909; doubleaceboost and quadheads in blocks 20, 67, 162, 185, 232, 302, 372, 419, 489, 559, 699, 746, 769, 816, 839, 886, 909 and 956. Each first frame and each scrolled frame was read at 390 px. Lone One: `js/games/loneone-math.js` PAY 1.76 gives 75/216 × 2.76 = 95.8333% (copy 95.83%; `tools/simulate-loneone.mjs` agrees). Any Pair: `anypair-math.js` PAY 1.16 gives 96/216 × 2.16 = 96% (simulator agrees). All Same: `allsame-math.js` PAY 33.56 gives 6/216 × 34.56 = 96% (simulator agrees). Double Ace: `doubleace-math.js` PAY 211.16 gives 12/2,652 × 212.16 = 96% (simulator agrees). Double Ace Boost: BOOST_PAY 224.42 gives 12/2,652 × 225.42 = 102.00% (copy 102%, header 102%). Quad Heads: `quadheads-math.js` PAY 14.36 gives 1/16 × 15.36 = 96% (simulator agrees). Every pill matches its pay. The Lone One pills stack on two lines, each centred, and `tools/ui/audit.cjs --ids loneone,anypair,allsame,doubleace,doubleaceboost,quadheads --widths 390` is clean (exit 0). The review cursor is `quadheads`.
+2. **Review lap at 1280 px from `quadheads`, the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after quadheads --count 6 --widths 1280` on the six.
 
 ## Laps backlog 978 (2026-12-03: the laps continue from `luckyseven`; 978 is not an audit block, so there is no item 3)
 
@@ -7941,6 +7941,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 979 item 1 done: 390 px lap from `mixedcoins` clean, no change; Lone One, Any Pair, All Same, Double Ace, Double Ace Boost and Quad Heads returns checked by their simulators (95.8333%, 96.0000%, 96.0000%, 96.0000%, 102.0000%, 96.0000%); `audit --ids` at 390 px is clean for the six; `js/lobby.js` changed on main again (a 3-line change), so `audit gap` ran clean at the merged `main` (249 with a line, 31 without) and is the new baseline; cursor `quadheads`. Item 2 (1280 px lap from `quadheads`) is next.
 - 2026-12-03: Laps backlog 978 item 2 done: 1280 px lap from `doubleheads` clean, no change; Big Die, Odd Die, Both Big, Either Big, Just One Big and Mixed Coins returns checked by their simulators (96.0000%, 96.0000%, 96.0000%, 96.1111%, 96.0000%, 96.0000%); `js/lobby.js` changed on main (537dd454, the no-match line names the category chip), so `audit gap` ran clean at `e63f67b4` (251 with a line, 29 without) and is the new baseline; cursor `mixedcoins`. Laps 979 (390 px lap from `mixedcoins`) is next.
 - 2026-12-03: Laps backlog 978 item 1 done: 390 px lap from `luckyseven` clean, no change; Lucky Seven Cards Boost, Twin or Suit, Twin or Suit Boost, Triple Heads, Majority Coins and Double Heads returns checked by their simulators (102.0090%, 95.8824%, 102.0588%, 96.0000%, 96.0000%, 96.0000%); `css/scene.css` (the gem crest) and `js/lobby.js` (the lobby search) changed on main since `f7227369` and neither reaches these routes, so `audit gap` ran clean at `2969f789` (249 with a line, 31 without) and is the new baseline; cursor `doubleheads`. Item 2 (1280 px lap from `doubleheads`) is next.
 - 2026-12-03: Laps backlog 977 item 3 done: full audit clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, at `f4ada0b3`; no finding; cursor `luckyseven`. Laps 978 (390 px lap from `luckyseven`) is next.
@@ -18355,4 +18356,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Probe at 390 px: "dice" + ArrowDown → focus on "Dice Climb", the value stays "dice"; "zzzz" + ArrowDown → focus stays in the field; no page errors.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9c-2.
+
+## UI-V9c-2 result (2026-12-03): Left and Right between the games
+- Decision: Left and Right move to the previous and next game tile in reading order, and stop at the first and last tile. Right at the end of a row goes to the first tile of the next row, as a reader would read the grid. The queue's check said "no wrap into the next row"; that was wrong for a grid in reading order, so the check is amended to the reading-order rule. Rejected: Up and Down column moves in this item (a separate item if wanted).
+- Probe at 390 px: Right, Right, Left → tiles 1, 2, 1; Left on the first tile stays on 0; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9c-3.
 

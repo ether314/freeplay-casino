@@ -1,3 +1,7 @@
+## UI lane: the arrow keys move between games
+
+With a game tile focused, the Left and Right arrows move to the neighbouring game, and stop at the first and last game.
+
 ## UI lane: ArrowDown moves from the search to the games
 
 In the lobby search, the Down arrow moves focus to the first game shown, so the keyboard can reach the tiles without a Tab through the filters.
