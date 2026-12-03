@@ -14037,3 +14037,18 @@ Next: UI-W121-1 (the lobby's tap sizes at 320 px).
 - UI-W117 item 4 DONE: `small-text --below 11 --width 768 --ids lobby`: 0 under 11 px (exit 0).
 - UI-W117 item 5 DONE: `focus-return --width 1280`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus lost (exit 0).
 - Section UI-W117 closed (all five items clean, no change).
+- UI-W121 item 1 DONE: `tap-size lobby --width 320`: 116 pointer targets, 0 under 44 px (exit 0).
+- UI-W121 item 2 DONE: `audit --ids progress --widths 320`: clean (exit 0).
+- UI-W121 item 3 DONE: `audit keyboard --ids gemswap --widths 1280`: clean (exit 0).
+- UI-W121 item 4 DONE: `audit keyboard --ids arcade --widths 1280`: clean (exit 0).
+- UI-W121 item 5 DONE: `audit contrast --ids lobby --widths 390`: clean (exit 0).
+
+## Section UI-W122: the next Vision list (2026-12-03)
+
+UI-W121 passes with no new fault. Five new Vision items, each with its check:
+  1. Progress keyboard focus at 1280 px: `node tools/ui/audit.cjs keyboard --ids progress --widths 1280`, exit 0.
+  2. Lobby hero lone words at 390 px: `node tools/ui/text-widows.cjs --widths 390 --ids lobby`, 0 one-word last lines.
+  3. Arcade layout at 1280 px: `node tools/ui/audit.cjs --ids arcade --widths 1280`, exit 0.
+  4. Dialog focus return at 1280 px: `node tools/ui/focus-return.cjs --width 1280`, exit 0.
+  5. Gem Swap tap sizes at 1280 px: `node tools/ui/tap-size.cjs gemswap --width 1280`, 0 under 44 px (desktop decisions in UI-W118 apply to any pill or back link that falls short).
+Next: UI-W122-1 (the progress route's keyboard focus at 1280 px).
