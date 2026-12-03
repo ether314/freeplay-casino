@@ -6597,3 +6597,14 @@ Written when the one-hundred-twenty-third queue closed. Nothing is parked. The w
 1. Re-measure the watch table in one run (the six closest copies at their drawn px): `ptpsnr.py` (or `win-psnr.py`) on `diamond-64.webp` at 57, `crown-64.webp` at 57, `diamond-96.webp` at 88, `crown-96.webp` at 88, `star-burst-288.webp` at 206, `diamond-144.webp` at 130. Check: each value matches its table line to 0.1 dB, or the table is corrected.
 2. Lobby at 1920 by 1080, 2x, after a scroll: `SIZES=1920x1080@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-fourth, results (2026-12-03)
+1. Watch table re-measured in one run: DONE. Every value matches its table line to 0.1 dB: diamond-64 at 57 px 40.3, crown-64 at 57 px 40.4, diamond-96 at 88 px 39.6, crown-96 at 88 px 40.1, star-burst-288 at 206 px 40.3, diamond-144 at 130 px 39.9. No change.
+2. Lobby at 1920 by 1080, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB (20 raster, 56 vector). Lowest die-2-192 at 218 px, 41.1 dB; no watch line.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-fifth (2026-12-03)
+Written when the one-hundred-twenty-fourth queue closed. Nothing is parked.
+1. Lobby at 768 by 1024, 1x, after a scroll (the portrait tablet at 1x): `SIZES=768x1024@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+2. Win sweep at 1920 by 1080, 2x for the sins (`IDS=lust,sloth SIZES=1920x1080@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`): masters expected by construction. Check: the RESULT line and any 288 copy measured at its px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
