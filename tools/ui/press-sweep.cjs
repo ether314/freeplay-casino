@@ -35,6 +35,40 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+
+  async function recheck(route, index) {
+    await page.goto('http://127.0.0.1:8765/#/' + route, { waitUntil: 'load' });
+    await page.waitForTimeout(700);
+    const tagged = await page.evaluate(idx => {
+      const scope = document.querySelector('.game') || document.querySelector('main') || document.body;
+      const els = [...scope.querySelectorAll('button, [role="button"]')].filter(el => {
+        const r = el.getBoundingClientRect(); const st = getComputedStyle(el);
+        if (r.width < 8 || r.height < 8 || st.visibility === 'hidden' || st.display === 'none') return false;
+        if (el.disabled || el.closest('[hidden], [aria-hidden="true"]')) return false;
+        if (/(^|\s)link(\s|$)/.test(String(el.className))) return false;
+        return !(r.bottom < 0 || r.top > window.innerHeight * 4);
+      });
+      const el = els[idx];
+      if (!el) return false;
+      el.setAttribute('data-press-probe', 'recheck');
+      return true;
+    }, index);
+    if (!tagged) return false;
+    const loc = page.locator('[data-press-probe="recheck"]');
+    await loc.scrollIntoViewIfNeeded().catch(() => {});
+    const box = await loc.boundingBox().catch(() => null);
+    if (!box) return false;
+    const read = () => loc.evaluate(e => { const s = getComputedStyle(e); return s.transform + '|' + s.boxShadow; });
+    const rest = await read();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(200);
+    const pressed = await read();
+    await page.mouse.move(2, 2);
+    await page.mouse.up();
+    await page.waitForTimeout(350);
+    return rest !== pressed;
+  }
   const gaps = [];
   let tested = 0;
   let covered = 0;
@@ -79,7 +113,12 @@ const { chromium } = require('playwright');
         await page.mouse.up();
         await page.waitForTimeout(350); // let the release transition finish before the next control's rest read
         tested++;
-        if (rest === pressed) gaps.push({ route: id, cls: c.cls, text: c.text, rest, pressed });
+        if (rest === pressed) {
+          // Re-check once on a freshly loaded page: a control measured right after another control's
+          // release can read a transition still in progress. Only a gap that fails twice is reported.
+          if (await recheck(id, c.i)) continue;
+          gaps.push({ route: id, cls: c.cls, text: c.text, rest, pressed });
+        }
       }
     } catch (err) {
       gaps.push({ route: id, cls: 'ERROR', text: String(err.message).slice(0, 80) });

@@ -18586,3 +18586,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9k-5 (Vision): the no-match line at 1024 px is one line (no widow on the second line). Check: `node tools/ui/text-widows.cjs --widths 1024` has no lone word in the no-match line. Files: none unless it fails.
 - Next: UI-V9k-1.
 
+
+## UI-W273 results
+
+- Usage figures: weekly figure: not visible; five-hour figure: not visible (this session has no usage display, so no pause was taken).
+- W273-1 Press sweep at 320 px, all 280 routes: 1642 controls pressed, 753 covered (skipped), 1 gap. The gap, the Add ₿50.00 chip on bothhigh, passes on a fresh read (matrix 0, 2) and was a measurement artifact.
+- W273-2 Fix to the sweep (tools/ui/press-sweep.cjs): a gap is re-checked once on a freshly loaded page, and reported only if it fails twice. Check: `press-sweep --ids bothhigh,roulette --width 320` reports 0 gaps.
+- Next: W274, the 390 px press sweep rerun on the full lobby to confirm the chance-game fix holds at phone width (`press-sweep --width 390`, background, wait on its pid).
