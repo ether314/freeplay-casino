@@ -454,6 +454,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .hn.black { background: #14121c; border: 1px solid var(--line); }
 .hn.green { background: #0e8a4a; }
 .rt-wrap { max-width: 880px; margin: 0 auto; overflow-x: auto; padding: 6px 2px 12px; }
+/* Q1 (UI lane): on a tablet held upright (481 to 899 px wide, 921 px high and taller) the roulette wheel is 350 px and its Spin ends at 1053 px, below
+   the 1024 px window. A 300 px wheel with a 24 px top margin ends the Spin at about 980 px. Phones and shorter tablets are not changed. */
+@media (min-width: 481px) and (max-width: 899px) and (min-height: 921px) { .rl-top { margin-top: 24px; grid-template-columns: 300px 1fr; } }
 .rt-grid { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); display: grid; grid-template-columns: 56px repeat(12, minmax(42px, 1fr)) 64px; grid-template-rows: repeat(3, 54px) 44px 44px; gap: 3px; min-width: 660px; padding: 12px; border-radius: 18px; border: 8px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 70%) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.35); }
 .spot { position: relative; border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, 0.7); background: rgba(0, 0, 0, 0.12); color: #fff; font-family: var(--display); font-size: 17px; display: grid; place-items: center; padding: 0; transition: background 0.1s, box-shadow 0.15s, transform 0.1s; }
 .spot:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }

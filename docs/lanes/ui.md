@@ -7708,8 +7708,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: P4 recorded: `landscape-check.cjs --viewports 568x320` reports 263 main actions below 320 px high (the closest is Deal at 528 px on acefirst). A 320 px window is shorter than any table game's controls, so no single-route change clears it; recorded as a height limit. The 844 by 390 and 667 by 375 checks are unchanged.
 - 2026-12-03: P5 clean: `text-widows.cjs --widths 768` reports 0 one-word last lines outside the lobby (1434 paragraphs and titles).
 - 2026-12-03: queue empty after P1 to P5; five new items (Q1 to Q5) written below. Q1 is next.
-- 2026-12-03: queue, next five (each with its check; Q1 is next):
-  - Q1: fold at tablet portrait 768 by 1024 (`fold-check.cjs --width 768 --height 1024`). Check: the count is recorded, and any route whose main button is under 1024 px is fixed in its own file, else recorded as a limit.
+- 2026-12-03: Q1 done: tablet portrait fold at 768 by 1024 was 2 folds (roulette and rouletteboost, Spin at 1053 px). `css/app.css`: in the 481 to 899 px band at 921 px high and taller, the roulette wheel column is 300 px with a 24 px top margin. Spin now ends at 973 px; folds at 768 by 1024 are 0. Audit clean on roulette and rouletteboost.
+- 2026-12-03: queue, next five (each with its check; Q2 is next):
+  - Q1 (done, see the log): fold at tablet portrait 768 by 1024 (`fold-check.cjs --width 768 --height 1024`). Check: the count is recorded, and any route whose main button is under 1024 px is fixed in its own file, else recorded as a limit.
   - Q2: picture gap at 320 px (`picture-gap.cjs --min 10` with the 320 width if it takes one, else a note). Check: exit 0.
   - Q3: title sizes at 320 (`title-sizes.cjs --widths 320`). Check: at most two sizes per width.
   - Q4: dialog widows at 320 (`dialog-widows.cjs` at 320 if it takes a width, else a note). Check: exit 0.

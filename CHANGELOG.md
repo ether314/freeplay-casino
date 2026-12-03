@@ -235,6 +235,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - The numbers around the European Roulette wheel are a little larger, so they read at 13 px or more on a 320 px phone. The wheel is otherwise unchanged.
 
+## UI lane: the roulette wheel on a tall tablet
+
+- On a tablet held upright (481 to 899 px wide and 921 px high or taller), the roulette wheel is a little smaller, so its Spin button is in view at 768 by 1024 without a scroll.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
