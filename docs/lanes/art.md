@@ -5684,3 +5684,17 @@ Written when the fifty-eighth queue closed. Each item names its check.
 2. The sins' win sprites at 2x phones and 1x desktops, drawn by the win overlay (the drawn width comes from the DOM, not from the tool's band): the copy each takes and its PSNR at the drawn size. Check: a line per sin; any under 39 dB gets a fix or a parked line with its reason.
 3. The seventh reel symbol at 1920 by 1080, 1x (the probe's 40-entry cap hid it in fifty-eighth item 1): confirm the copy the seven draws (`reelv2.cjs` with the cap raised) and its PSNR at the drawn size. Check: the copy name and PSNR in these notes; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the fifty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-ninth item 3 (DONE 2026-12-03, `reelv2all.cjs` at 1920 by 1080, 1x, with the probe's cap raised): the seven draws seven-gem-192 at 146 px, 43.4 dB (measured in fifty-eighth item 1). Passes. This confirms the partly confirmed line. No change.
+
+Fifty-ninth item 1 (PARTLY DONE 2026-12-03): `sprite-ratio.cjs` now knows the seven sin routes (pride, greed, wrath, envy, sloth, gluttony, lust; hash `#/<id>`, selector `img`, paytable false). Run: `--routes pride,…,lust --cases 390x844@2` exits 0 but every route reads "sprites 0": nothing is judged. Cause, from js/games/sins.js: the sin reels draw `assets/sins/<name>.svg` (vector, so no raster band applies), and the raster sprites are the win glows, `assets/sins/win/<name>-win-288.webp`, which appear only on a winning round. So the load-time check cannot judge them. The routes stay in the tool so the next check can use them. Not a pass for the win glows.
+
+Fifty-ninth item 2 (NOT RUN; carried into the sixtieth queue as item 1): the sins' win glows at their drawn size need a winning round in a probe.
+
+### Queue, sixtieth (2026-12-03)
+Written when the fifty-ninth queue closed. Each item names its check.
+
+1. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 1x: a probe that spins each sin machine until a win shows its `assets/sins/win/*-win-288.webp` glows (a fixed number of spins; record the spins needed), then reads each glow's drawn width from the DOM and computes its PSNR at that size (`ptpsnr.py` with the `-win-288` file, master `assets/sins/win/<name>.webp` or the sin's 384 master if one exists). Check: a line per sin per width; any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+2. The sin reels' SVG symbols: confirm they draw `.svg` at every width (no raster copies) and record the count per route. Check: one line per sin with the file names; any raster draw is named.
+3. The Gem Rush Paytable's `?pt` URLs at 1366 by 768, 2x (the 96 copies at 48 CSS px): the PSNR at 96 device px for each copy (`ptpsnr.py` at 96, the 96 files). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.

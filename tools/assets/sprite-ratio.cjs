@@ -34,6 +34,15 @@ const ROUTES = {
   gemhd: { hash: '#/gemhd', selector: '.paytable img', paytable: true },
   vaultrush: { hash: '#/vaultrush', selector: 'img[data-sym], .paytable img', paytable: true },
   vaultboost: { hash: '#/vaultboost', selector: 'img[data-sym], .paytable img', paytable: true },
+  // fifty-ninth queue, item 1 (art lane, 2026-12-03): the seven sin machines (js/games/sins.js SINS) draw their win sprites from
+  // assets/sins/win/<name>-win-288.webp, which the file-name rule judges like the others (an SVG or unnamed file is not judged).
+  pride: { hash: '#/pride', selector: 'img', paytable: false },
+  greed: { hash: '#/greed', selector: 'img', paytable: false },
+  wrath: { hash: '#/wrath', selector: 'img', paytable: false },
+  envy: { hash: '#/envy', selector: 'img', paytable: false },
+  sloth: { hash: '#/sloth', selector: 'img', paytable: false },
+  gluttony: { hash: '#/gluttony', selector: 'img', paytable: false },
+  lust: { hash: '#/lust', selector: 'img', paytable: false },
 };
 
 const server = http.createServer((req, res) => {
