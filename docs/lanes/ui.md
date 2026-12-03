@@ -17191,3 +17191,9 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W232-1.
 
+## UI-W232 results
+
+- W232-1 Wheel contrast at 390 and 1280: `audit.cjs contrast --ids wheel` clean (2 screens). Pass.
+- W232-2 Lobby tile press: the transform at rest is none, and while the mouse is down it is matrix(0.985, 0, 0, 0.985, 0, -1). Added `.tile:active` in css/app.css. Lobby audit at 390 exit 0. Pass.
+- Next: UI-W232-3 (Blackjack bet panel measurement at 390).
+
