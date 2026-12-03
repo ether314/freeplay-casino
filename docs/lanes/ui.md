@@ -14812,3 +14812,20 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W151-1 title sizes (`title-sizes`, background run): exit 0; 2 title sizes at 390 px (26px on 253 routes, 22.4px on 9) and 2 at 1280 px (26px on 254, 30.4px on 9). 18 and 17 routes have no visible `.game-head h1` (arcade and 3D routes using their own heads, recorded in the tool's output); no change.
 - UI-W151-2 lobby "no match" at 320 px: FIXED. "Clear search" sat inline in the sentence, leaving "search." beside it. Now `.no-match .no-match-clear { display: block; margin: 12px auto 0 }` (css/app.css): the message is one line and the button is centred beneath it. Checks: `audit --ids lobby` exit 0 at 320, 390 and 1280 px; `keyboard --ids lobby --widths 390` exit 0; `text-widows --widths 320,390 --ids lobby` exit 0. CHANGELOG line added.
 - Next: UI-W151-3 (lobby search "slot" at 1280 px, screenshot).
+
+## Section UI-W151 queue complete (2026-12-03): items 3 and 4 clean
+
+- UI-W151-3 lobby search "slot" at 1280 px: audit `--ids lobby --widths 1280` exit 0; two results, filters and search field fit; screenshot read.
+- UI-W151-4 contrast on the roulette status line: `audit contrast --ids roulette` exit 0 (390 and 1280 px).
+- UI-W151-5 (covered by the dialog check run in UI-W150-4): `dialog-widows` exit 0.
+
+## Section UI-W152: next queue, by looking (2026-12-03)
+
+1. Lobby search "slot" at 768 px: `audit --ids lobby --widths 768` exit 0 plus a screenshot read.
+2. Progress at 768 px: `audit --ids progress --widths 768` exit 0 plus a screenshot read.
+3. Keno at 768 px: `audit --ids keno --widths 768` exit 0 plus a screenshot read.
+4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
+5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W152-1 (lobby search "slot" at 768 px).
