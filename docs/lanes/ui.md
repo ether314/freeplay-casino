@@ -12958,3 +12958,15 @@ Started: item 1 (UI-W55-1).
 - Section UI-W55 closed (1024 px board screens).
 
 Next: UI-W56-1: write five new Vision items for the phone-width board screens (dice, roulette, slots at 390 px: `fold-check`, `tap-size`, `landscape-check` and `small-text` on those three), each with its check, and start the first.
+
+## Section UI-W56: phone-width board screens (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED: `fold-check --width 390 --ids dice,roulette,slots`: 3 action buttons, 1 below the fold: roulette Spin bottom 1795 px (951 px over). Dice and slots are inside the fold. The roulette board is a long table; its Spin sits below the table, so a phone must scroll about two screens to spin. This is the same kind of phone fold item as the parked keno and roulette entries (blocked, UI-W-notes). DECISION: not changed here (a board-order layout change belongs to the games lane's roulette layout and the owner's choice). Recorded as a known phone fold item.
+- 2. DONE: `tap-size --width 390 dice roulette slots`: 126 targets, 0 under 44 px (exit 0).
+- 3. RECORDED: `landscape-check --ids dice,roulette,slots`: 6 screens at 2 phone sizes, sideways 0, dialogs 8, Close out of reach 0; main action below the viewport 6 (the height count the tool records by design: board screens are taller than 375 px in landscape). Exit 1 is the height-count line, as UI-W34-2 decided.
+- 4. DONE: `small-text --below 11 --width 390 --ids dice,roulette,slots`: 0 under 11 px.
+- Section UI-W56 closed. The roulette fold is the one open phone item; it is recorded, not a new blocker.
+
+Next: UI-W57-1: write five new Vision items (the phone board screens: slots' Spin at 320 px via fold-check, dice's Roll at 320 by 568 via landscape, keno and mines picture gaps at 320, the arcade's Gem Dig and Lockpick boards at 390 via arcfilter-style screenshots, and text-widows at 320 on the three board screens) and start the first.
