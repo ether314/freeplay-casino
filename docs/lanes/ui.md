@@ -21420,3 +21420,31 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
 - The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
 - Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
+
+## Section UI-V9ds: the 320 px review, the next families (2026-12-03)
+- Screenshots at 320x700, sideways scroll 0 on keno, bingo, craps, sic bo and three-card. Looked at by eye: keno, craps, sic bo.
+- UI-V9ds-1: sic bo at 320: the three 84 px dice ran past the felt (16 to 304 px) to 314 px and sat off-centre. At 340 px and below the dice are 72 px with an 8 px gap (`css/app.css`, with `body .sb-dice` for specificity: sicbo.css loads after app.css). Measured: dice 44 to 276 px, centred on the felt. 390 unchanged. `audit --ids sicbo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
+- Keno at 320 (recorded, not changed): the sticky bet bar covers the bottom row (26 to 30) on first view; the board scrolls into view. Same class as the roulette limit in UI-V9dn.
+- Not looked at by eye: bingo and three-card (sideways scroll 0 only). Next: UI-V9dt.
+## UI-W318 results (2026-12-03)
+- `text-contrast.cjs` gained `--hover` (hovers each measured element before sampling) and `LIST_LOW=1` (lists every line below 4.5:1).
+- W318-1 roulette buttons in hover at 1280 px, before the change: lowest 4.08:1 on "2nd 12₿0" (rgb(77,137,117)). The `.spot:hover` overlay (rgba(255,255,255,.24), css/app.css line 475) lightened the spot under its white text.
+- Decision: overlay .24 to .14. After it: roulette hover at 1280 px lowest 5.02:1 (₿10); at 390 px lowest 5.00:1 ("2nd 12₿0"). Both pass. Rejected: a darker text or per-spot colours; the overlay is one shared line and keeps the lift.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W319: next queue (each with its check)
+
+1. Vision: run every game's enabled buttons in hover at 1280 px (the same loop as W316-1, with `--hover`), and list any below 4.5:1 with `LIST_LOW=1`. Check: no line below 4.5:1, or each one recorded here with its fix.
+2. Vision: the lobby's tiles and chips in hover at 1280 px. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W319-1.
+## Section UI-V9dq: dice and High-Low at 320 px (2026-12-03)
+- V9dq-0: dice at 320x700 by eye: clean.
+- UI-V9dq-1: High-Low at 320x700: the two card slots (124 px + 18 px gap = 266 px) wrapped one above the other, so the Deal button started at 697 px, below the 700 px fold. Fixed with a 340 px rule (`css/app.css`): slots 112 px, cards 104 px, gap 10 px, and the felt's padding and gap tightened. Deal now sits at 469 to 529 px at 320x700; at 390x844 it is unchanged (503 to 563 px). Sideways scroll 0. `audit --ids hilo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
+- Lesson recorded: `css/hilo.css` loads after `css/app.css`, so a rule with equal specificity in app.css loses to it. The fix uses `body .hilo .hl-felt` for that reason.
+- Section UI-V9dq done. The 320 review of every game screen is now complete (roulette's wheel is the recorded limit in UI-V9dn).
+
+## Section UI-V9dr: the fold at 320 by 700 px (2026-12-03), a recorded limit
+- `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
+- The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
+- Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.

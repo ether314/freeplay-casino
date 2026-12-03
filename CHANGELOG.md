@@ -1,3 +1,7 @@
+## UI lane: the Sic Bo dice stay on the felt at 320 px
+
+At 320 px the three dice are a little smaller, so they sit inside the green table and centred.
+
 ## UI lane: High-Low's Deal button is above the fold at 320 px
 
 At 320 px the two cards sit side by side again, slightly smaller, so the Deal button is visible on a short phone without scrolling.
