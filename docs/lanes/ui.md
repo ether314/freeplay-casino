@@ -22251,3 +22251,9 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
 2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W346-1.
+
+## UI-W347 results (2026-12-03)
+- 1. `audit --widths 320,390` after this session's CSS: exit 0, "clean (280 game screens and the lobby)". Pass.
+- 2. Keno at 390 by 700: bet line static (top 1401), board bottom 1125, cover 0, Play in the document and reachable by scrolling. Pass.
+
+- Next: the lane's queue has no item that a measurement can change. The next real step needs an owner decision on the sticky docks (roulette at 320 by 700 covers 56% of the wheel; keno at 390 by 844 covers 75 px of the board), or a new lane area. Recorded here so the next session starts from the files.
