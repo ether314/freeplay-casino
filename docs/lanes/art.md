@@ -4822,3 +4822,15 @@ Queue, hundred-and-eighth (2026-12-03), open
 1. Capture the three 3D lobby tiles at 320 by 568, 2x, by eye, the way hundred-and-seventh item 1 did at 390 (scratchpad `q107/`, not the repo): artGem3d, artGem3dHd (picked by its emerald and topaz images, scrolled to 16000 px) and artVault. Read each for a clipped or soft gem and for a price pill or badge over a symbol. Check: one line per tile in the notes; any defect gets its own item.
 2. Capture the three 3D tiles at 360 by 740, 2x, a common Android size no tile capture has covered. Same reading as item 1. Check: one line per tile in the notes.
 3. Write the hundred-and-eighth Vision list (five items from the art goal, each with its check) once items 1 and 2 are read, so the next run starts from a list, not an empty queue. Check: five numbered Vision items with a check each.
+
+Hundred-and-eighth items 1 and 2 read by eye (2026-12-03; scratchpad `q107/`, not the repo; the 16000 px scroll found four 3D tiles, not three, so the second Vault tile is the Boost tile):
+- 320 by 568, 2x (`t320-0`, `t320-3`, `t320-1`): artGem3d (crown, diamond, seven) sharp, no clipped gem; artGem3dHd (emerald, star, topaz) sharp; artVault (crown, coins) sharp, and the ₿2.50 pill covers the crown's top spike tips (already in cross-lane.md, the ui lane's).
+- 360 by 740, 2x (`t360-0`, `t360-3`, `t360-1`): all three sharp; the pill sits just above the spike tips, touching them rather than covering them.
+- The second Vault tile (`t320-2`, `t360-2`, the Boost tile) was captured but not read: carried into the Vision list as item 1.
+
+### Vision (hundred-and-eighth, 2026-12-03; round hundred-and-seven's queue is closed)
+1. Read the Vault Boost tile (`t320-2.png`, `t360-2.png`, 320 and 360 by 568 and 740, 2x) by eye for a clipped or soft gem and a pill over a symbol. Check: one line per width in the notes; any defect gets its own item.
+2. The desktop read the lobby's 3D tiles have not had: 1280 by 800 at 1x, the three tiles plus the Boost tile, by eye. Check: one line per tile in the notes.
+3. Measure the highlight lift (the V107-A method, 98th percentile minus median) on the tile crops at 320 and 390 by 844, 2x: diamond, emerald, topaz, crown. Check: a table of four lifts at each width in the notes; any drop of more than 20 percent from 390 to 320 is an item.
+4. The Vault tile's coins at 2x and 3x read by eye at 390 by 844 for edge aliasing on the rim. Check: one line in the notes; a visible jag becomes its own item.
+5. Record the open ui suggestion (the Vault Rush 28 px icon column, `cross-lane.md`) and the pill item (hundred-and-seventh item 5) as still open in the notes, so the next run does not re-read them. Check: one line in the notes naming both.
