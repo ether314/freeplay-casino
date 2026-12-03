@@ -21843,3 +21843,11 @@ Every check in UI-W334 passes. No code change was needed.
 4. `node tools/ui/text-widows.cjs` (390, 1280, 320 px): one-word last lines. Check: the count recorded here; the lobby's three-word titles are a recorded limit (section 104).
 5. `node tools/ui/fold-check.cjs` at 390 by 844: the game action buttons below the fold. Check: the count recorded here (lane standard: zero).
 - Next: UI-W335-1.
+## UI-W332-2 result (2026-12-03)
+- Paytable Close button of slots in hover at 390 px: 1 measured, 11.32:1 on rgb(250,203,117). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W333: queue (each with its check)
+1. Paytable Close button in hover at 390 px for vaultrush and gem3d (`--hover --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
+2. Paytable dialog body text at 390 px in hover (`--hover --open Paytable --sel "[role=dialog] p, [role=dialog] li"`) for slots. Check: lowest at least 4.5:1.
+- Next: UI-W333-1.
