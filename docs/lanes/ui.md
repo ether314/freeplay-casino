@@ -15222,6 +15222,25 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W170-1 (Sloth spin state at 768 px).
 
+## UI-W170 result (2026-12-03)
+
+- Sloth at 768 px after one spin (exact name /^spin$/i): audit clean; the MEGA WIN banner (₿184.35) fits the reel frame, and the achievement toast sits over the bottom bet bar while it is up (the same temporary overlap as UI-W165-1, pointer-events none).
+- Lobby search "rush" at 1280 px, at the results: audit clean; six cards in three columns (Gem Rush, Gem Rush 3D, Vault Rush, Gem Rush Boost, Vault Rush Boost, Gem Rush 3D HD), no widow, badges and ENTER buttons fit.
+- Keno at 390 px after ten picks: audit clean; "10 of 10 picked", Quick pick and Clear fit; the lower rows of the board are below the first screen (scroll, not a fault).
+- Roulette at 768 px after one red chip: audit clean; the ₿1 chip sits on Red, Total bet ₿1.00, Undo, Clear, Repeat last (disabled) and Spin fit in one row. At this width "Your numbers" drops to a second header row, right-aligned (noted for W171).
+- Vault Rush 3D at 320 px: audit clean; title, reels, description, Turbo and Auto spins, and the Balance and Win stats fit; Spin is at the fold.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W171: next queue, by looking
+
+1. Header wrap at 768 px: "Your numbers" drops to its own row on Roulette. Read the header at 768 and 1024, decide whether the wrap is intended, and record the decision. Check: `audit --ids roulette --widths 768` exit 0 plus the viewport read of the header.
+2. Keno at 390 px, lower rows: scroll the board and read rows 6 to 8. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read at scrollY 400.
+3. Vault Rush at 320 px after one spin (exact name /^spin$/i): read the spin state and the Spin row. Check: `audit --ids vaultrush --widths 320` exit 0 plus the viewport read after the spin.
+4. Sloth at 390 px after one spin: read the win state on a phone. Check: `audit --ids sloth --widths 390` exit 0 plus the viewport read after the spin.
+5. Lobby search "rush" at 390 px: read the results cards. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the results.
+
+- Next: UI-W171-1 (header wrap at 768 px on Roulette).
+
 ## Section UI-W157 correction (2026-12-03)
 - UI-W157-4 said `js/lobby.js` had not changed since UI-W146-Q2. That was wrong: `df770f9e` ("keep the last two words of each lobby tile title together") changed it. Re-run: `tile-art --widths 1440,390` exit 0 (560 tiles, 0 faults). Recorded here; the earlier note stands corrected.
 ## Section UI-W158 result (2026-12-03): items 1, 2, 3, 5 clean; item 4 clean; one fix
