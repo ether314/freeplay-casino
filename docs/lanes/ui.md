@@ -20269,3 +20269,12 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cc-4 (Vision): the lobby audit at 390 stays clean after the dialog probes (no leftover modal). Check: `audit --ids lobby --widths 390` exit 0. Files: none unless it fails.
 5. UI-V9cc-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 (repeat of 3 after the lobby changes). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cc-1.
+## UI-W297 results (2026-12-03)
+- W297-1 the win colour on the wheel result line at 390 px: "1.25×! You win ₿1.25." text rgb(47,201,138) (--green) on rgb(14,7,11), 9.34:1 median. Pass (4.5:1). The lose line is 10.11:1 (W296-2). Both pass.
+- W297-2 dice win and lose lines: Tried twice. A scripted loop (₿1 stake, then Roll, up to ten rolls, sampling each new result colour) closed the browser mid-run both times, after reading only the idle line "Set your stake and spin." (19.17:1). The cause is not known; the dice round needs a closer look. Blocked, parked in the Blocked list of the notes.
+- Next: UI-W298-1.
+
+## Section UI-W298: next queue (each with its check)
+
+1. Vision: the dice result line after a win and after a lose at 390 px, measured with one round per call (no loop in one page): `node tools/ui/...` is not yet written, so write the sample as a short script under tools/ui/ that rolls once and samples the result line. Check: a ratio per outcome recorded here, at least 4.5:1.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
