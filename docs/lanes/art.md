@@ -7087,3 +7087,13 @@ Queue, one-hundred-sixty-third (2026-12-03)
 1. Paytable at 2560 by 1440, 1x (slots, a QHD desktop not yet in the sweep set): `SIZES=2560x1440@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
 2. Win sweep at 2560 by 1440, 1x (slots): `SIZES=2560x1440@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-third, results (2026-12-03)
+1. Paytable at 2560 by 1440, 1x: DONE. 8 icons at 48 px, all at 45.2 dB or higher (the same values as the other 1x desktops).
+2. Win sweep at 2560 by 1440, 1x: DONE. 5 halo-192 copies at 146 px, RESULT every copy at or above 39 dB; lowest crown-halo-192 at 49.7 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-fourth (2026-12-03)
+1. Paytable at 1280 by 720, 1x (slots, a 720p laptop): `SIZES=1280x720@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
+2. Win sweep at 1280 by 720, 2x (slots): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
