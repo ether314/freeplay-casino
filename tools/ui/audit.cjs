@@ -10,6 +10,7 @@
 //   node tools/ui/audit.cjs check --control --ids penalty   a red child placed 7px past the gutter must be flagged on each screen (exit 0 only if it is)
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
 //   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min); --widths 320 checks other widths (viewport 844 px tall under 700 px wide)
+//   AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 320   the same check with WebGL off (the flat hero of a 3D hero)
 //   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min); --widths 390 checks other widths (default 1280)
 //   node tools/ui/audit.cjs all --report FILE       check, contrast and keyboard in turn (about eight minutes; run it in the background)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
@@ -869,7 +870,8 @@ server.listen(0, '127.0.0.1', async () => {
   let code = 0;
   let browser;
   try {
-    browser = await chromium.launch({ args: ['--no-sandbox'] });
+    // AUDIT_NO_WEBGL=1 turns WebGL off, so the flat fallback of a 3D hero is what gets measured (art lane, round 250, LY3)
+    browser = await chromium.launch({ args: ['--no-sandbox', ...(process.env.AUDIT_NO_WEBGL ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
     if (mode === 'list') {
       const page = await browser.newPage();
       console.log((await gameIds(page, base)).join('\n'));
