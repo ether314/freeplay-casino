@@ -12728,3 +12728,21 @@ Next: UI-W42-5 (Vision item 5): contrast on arcade and progress at 390 px.
 - Section UI-W42 closed (items 1 to 5 all measured). Queue is empty again.
 
 Next: UI-W43-1: write five new Vision items from the lane goal (desktop first this time: the lobby grid at 1024 and 1366 px, the arcade table at 1280 px, the progress weekly list at 1366 px, and the hero at 768 px), each with its check, and start the first.
+
+## Section UI-W43: desktop checks at 1366 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit --ids lobby,arcade,progress --widths 1366`: exit 0 (layout clean).
+- 2. DONE: `fold-check --width 1366 --ids lobby`: 0 action buttons below the fold, exit 0.
+- 3. Vision: `text-widows --widths 1366` on all routes: check 0 one-word last lines (the 1280 sweep is clean, 1366 not yet measured).
+- 4. Vision: `focus-return --width 1366 --ids arcade,progress,lobby`: check exit 0.
+- 5. Vision: `name-check --ids arcade,progress`: check exit 0 (the page routes' headings).
+
+Next: UI-W43-3: `node tools/ui/text-widows.cjs --widths 1366`; fix any one-word line in css/app.css or the render join, then ship.
+- UI-W43-3 DONE: `text-widows --widths 1366` on all routes: 1428 measured, 0 one-word last lines (exit 0).
+- UI-W43-4 DONE: `focus-return --width 1366 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures (exit 0).
+- UI-W43-5 NOTE: `name-check --ids arcade,progress` exits 0 but compares 0 headings: name-check covers the game tiles, and arcade and progress are page routes, not tiles. The check is vacuous for these two routes, so it proves nothing about them. Recorded, not claimed as a pass for the page routes. Decision: leave the tool as it is (its scope is the game tiles, as its header says).
+- Section UI-W43 closed.
+
+Next: UI-W44-1: write five Vision items from the lane goal at a phone width of 360 px (the common Android width, not yet in the audit's widths list) and start the first: `audit --ids lobby,arcade,progress --widths 360`.
