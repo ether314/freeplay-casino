@@ -15990,3 +15990,13 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - W192-5 Coin Flip copy at 320: Flip bottom 760; the copy runs from 776 to 874, so its last lines are below the fold. Decision: leave it. The copy is a hint, the action (Flip) is on the first screen, and the rule would otherwise need a copy cut. Rejected: shrinking the copy to 11 px (below the text floor).
 
 Next: write UI-W193's queue from a fresh look (the W193 items come from the lobby's tile grid at 320 and the Arcade page, which has no audit id).
+
+## Section UI-W193: next queue, by looking
+
+1. Arcade page at 320 and 390 px: no audit id, so measure sideways scroll and the first mini-game card's tap sizes by script. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0 plus a viewport read of the top of the page.
+2. Lobby tile grid at 320 px: the last row of tiles (`node tools/ui/grid-widows.cjs --ids lobby --widths 320`) and the viewport read of that row. Check: exit 0, or a recorded widow with its reason.
+3. Coin Flip at 320 px, the hint copy: decide between a line-break rule and leaving it (UI-W192-5 recorded the decision to leave it). Check: no change unless the copy's last line is a single word (`node tools/ui/text-widows.cjs`).
+4. Keno at 360 px after a pick: the chip row above the board. Check: `audit --ids keno --widths 360` exit 0 plus a viewport read.
+5. Blackjack at 320 px after Deal: the action row with the Double button. Check: `audit --ids blackjack --widths 320` exit 0 plus the measurement that Stand's bottom is at or above 844.
+
+- Next: UI-W193-1 (Arcade page at 320 and 390 px).
