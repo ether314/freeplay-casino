@@ -24,6 +24,9 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
   // --open "Label": click the button whose text contains the label first (for example, a dialog)
   const openLabel = opt('--open', '');
   if (openLabel) { await p.locator('button').filter({ hasText: openLabel }).first().click({ timeout: 8000 }); await p.waitForTimeout(700); }
+  // --type "text": fill the lobby search (.game-search) before measuring, for states that only show while a query is typed
+  const typeText = opt('--type', '');
+  if (typeText) { await p.locator('.game-search').first().fill(typeText, { timeout: 8000 }); await p.waitForTimeout(500); }
   const n = await p.evaluate(s => { const els = [...document.querySelectorAll(s)].filter(e => e.offsetParent && e.textContent.trim()); els.forEach((e, i) => e.setAttribute('data-tc', String(i))); return els.length; }, sel);
   if (!n) { console.log(`NOMATCH ${route} ${sel}`); await browser.close(); process.exit(2); }
   const rows = [];

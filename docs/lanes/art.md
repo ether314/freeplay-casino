@@ -7510,3 +7510,13 @@ Queue, one-hundred-ninety-eighth (2026-12-03)
 1. Sins at 1280 by 1024, 1x (the 4:3 desktop at 1x, not yet run for the sins): `IDS=lust SIZES=1280x1024@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
 2. Lobby at 1280 by 1024, 2x (the 4:3 desktop at 2x; the Paytable at this size is done, the lobby is not): `SIZES=1280x1024@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-eighth, results (2026-12-03)
+1. Sins at 1280 by 1024, 1x: DONE. RESULT every copy at or above 39 dB; 31 measured lines, all 288s. Lowest 41.4 dB (sloth at 148 px is 41.5; the lowest line is 41.4); wrath 44.8 and envy 42.7 at 148 px.
+2. Lobby at 1280 by 1024, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-4-192 at 190 px 41.4; diamond-288 at 256 px 44.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-ninety-ninth (2026-12-03)
+1. Sins at 1366 by 768, 2x (the common laptop at 2x, not yet run for the sins): `IDS=lust SIZES=1366x768@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+2. Lobby at 1600 by 900, 2x (the 16:9 laptop at 2x; the Paytable at this size is done, the lobby is not): `SIZES=1600x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
