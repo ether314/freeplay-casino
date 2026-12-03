@@ -7030,3 +7030,13 @@ Queue, one-hundred-fifty-eighth (2026-12-03)
 1. Lobby at 1280 by 800, 2x, no scroll (the lobby's first screen at a 2x laptop, not yet measured): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
 2. Win sweep at 1024 by 768, 1x (slots, the tablet's landscape 1x, a size the sweep has run before but not with the lossless star burst): `SIZES=1024x768@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-eighth, results (2026-12-03)
+1. Lobby at 1280 by 800, 2x, no scroll: DONE. 9 images; 7 raster checked, RESULT every icon at or above 39 dB. Lowest the Gem Rush tile at 308 px (39.8 dB, on the watch list); die-4-192 at 190 px reads 41.4 dB, crown-288 at 213 and 232 px 46.8 to 48.6 dB, diamond-288 at 259 px 43.9 dB.
+2. Win sweep at 1024 by 768, 1x (slots): DONE. 4 copies at 103 px, RESULT every copy at or above 39 dB; lowest the crown and emerald at 47.4 dB or more.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-ninth (2026-12-03)
+1. Lobby at 1366 by 768, 1x, no scroll (the 1x laptop's first screen, not yet measured): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
+2. Paytable at 1024 by 768, 1x (slots): `SIZES=1024x768@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
