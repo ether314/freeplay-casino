@@ -10859,3 +10859,15 @@ Next: UI-V39-1.
 - 2026-12-03: UI-V39-3 read (Arcade at 1280 px): the table and the sort buttons read in order; the callout, button and the status lines now have the same rhythm as the Progress page. No further change.
 - 2026-12-03: UI-V39-4 PASS: `audit.cjs --ids arcade,progress --widths 320,390,1280` clean (exit 0); keyboard audit on arcade clean (exit 0).
 - 2026-12-03: UI-V39-5: ship with the smoke test (see the ship line). Section UI-V39 closed.
+
+## Section UI-V40: spacing rhythm across the info pages (Vision, from the UI-V39 reads)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Measure the vertical gaps between the status lines on the Arcade page's top block at 1280 px (the lines under "Try next" and "0 of 35 achievements"). Check: a written list of gaps; if the spread is more than 8 px, one rule in app.css on the block's lines, with the same gap at 390 px.
+2. The same measurement on the Progress page's card lines at 390 px. Check: the spread recorded; no change if within 8 px.
+3. `audit.cjs --ids arcade,progress --widths 320,390,1280` after any change. Check: exit 0.
+4. Keyboard audit on arcade and progress after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke arcade,progress,dice,slots` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V40-1.
