@@ -12308,7 +12308,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W24-1.
 
-## UI-V83 readings (2026-12-03: the Vision list's desktop checks)
+### UI-W24 readings (2026-12-03)
 
-- 1. READ: `fold-check.cjs --width 1280 --height 720`: 263 buttons measured, 10 folds: keno and kenoboost (788 px), lottery (749), pickthree and pickthreeboost (763), roulette and rouletteboost (1010), twodice and twodiceboost (737), vaultrush (982). No baseline at this size in these notes, so the list is recorded as the reading, not called a regression. Next: name the ones that moved, from a baseline commit (the same method as UI-V74-5).
-- 2. PASS: `small-text.cjs --below 13 --width 1280`: 0 text elements under 13 px on 280 routes.
+- 1. PASS: `fold-check.cjs --ids arcade,progress --width 390 --height 844`: 2 routes, the filter works on page routes (0 action buttons on either, exit 0).
+- 2. PASS: `small-text.cjs --below 11 --ids arcade,progress`: 2 routes, 0 text under 11 px.
+- 3. PASS: `tap-size.cjs` header usage line matches its options (`[--width N] [route ids...]`). No change.
+- 4. DONE (tool): `name-check.cjs --ids` added (route ids as the tiles' links name them); `--ids keno`: 1 tile, exit 0. The default run is unchanged: 280 tiles, 0 mismatches, exit 0.
+- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 390`: clean (exit 0).
+- Section UI-W24 closed.
+
+## Section UI-W25: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `name-check.cjs --ids` on the nine arcade routes (`arcade`-family names as the tiles give them). Check: 9 tiles, exit 0 (the route ids are the arcade's, confirm before running).
+2. Vision: `title-check.cjs --ids` (the same option, same pattern) if its tile list is a plain route list. Check: a one-route run exits 0; default unchanged.
+3. Vision: `sr-names.cjs --ids` (same). Check: one route exits 0.
+4. Vision: `focus-return.cjs --ids` (the dialogs' focus, same). Check: one route exits 0.
+5. Vision: `audit.cjs --ids lobby --widths 390` standing guard. Check: clean.
+
+Next: UI-W25-1.
+- 2026-12-03: UI-V83-1 READ: `fold-check.cjs --width 1280 --height 720`: 10 folds (keno and kenoboost 788, lottery 749, pickthree and pickthreeboost 763, roulette and rouletteboost 1010, twodice and twodiceboost 737, vaultrush 982). No baseline at this size in these notes; recorded as a reading, not a regression. UI-V83-2 PASS: `small-text.cjs --below 13 --width 1280`: 0 elements under 13 px.

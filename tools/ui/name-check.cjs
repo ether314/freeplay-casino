@@ -28,11 +28,16 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   const lp = await b.newPage({ viewport: { width: 390, height: 844 } });
   await lp.goto(`http://localhost:${port}/`, { waitUntil: 'load' });
   await lp.waitForTimeout(500);
-  const tiles = await lp.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => ({
+  let tiles = await lp.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => ({
     id: (t.getAttribute('href') || '').replace(/^#\//, ''),
     name: (t.querySelector('.tile-title') || {}).textContent ? t.querySelector('.tile-title').textContent.trim() : '',
   })));
   await lp.close();
+  // --ids a,b checks only those tiles (route ids, as the lobby's tile links name them); without it, every tile
+  if (process.argv.includes('--ids')) {
+    const want = new Set(process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => s.trim()));
+    tiles = tiles.filter((t) => want.has(t.id));
+  }
 
   const rows = [];
   let next = 0;
