@@ -14883,3 +14883,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Progress at 1280 px, the arcade bests table: `audit --ids progress --widths 1280` exit 0 plus `text-widows --widths 1280 --ids progress` exit 0.
 5. The "Today's pick" hyphen break at 390 px on Progress: measure whether "Whack-a-Gem" breaks inside the name; if it does, set `white-space: nowrap` on that name span in `css/app.css` (text only the Progress card renders) and re-run item 1 of UI-W152's check.
 - Next: UI-W153-1 (Crash at 390 px).
+
+## UI-W158 result (2026-12-03): all clean
+
+- Lobby at 320 px: audit clean; hero, daily tokens card and progress card fit.
+- Mines at 1024 px: audit clean; multiplier and profit, grid, mine-count buttons, chips and Start fit.
+- Dice at 768 px: audit clean; roll display, odds slider, Roll under/over and the three stat boxes fit. The chip row and the bet row sit at the fold at this height.
+- Settings checkboxes at 320 px: UI-W158-1 measured (see the UI-W157 result); label and checkbox share a line.
+- Achievements route: no id in `audit.cjs list` (no achievements or arcade hub id). Route gap recorded; reads go through the Progress route's Achievements button from now on.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W159: next queue, by looking
+
+1. Achievements list at 320 px, opened from the Progress route's Achievements button: viewport read. Check: `audit --ids progress --widths 320` exit 0 plus the viewport read of the opened list.
+2. Settings checkbox rows at 320 px: run `w158-measure.cjs` at 320 and confirm sameLine on every row. Check: script output shows sameLine true at 320 px.
+3. Blackjack at 320 px: viewport read of the table and bet row. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read.
+4. Keno at 320 px: viewport read of the board. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read.
+5. Lobby at 1280 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W159-1 (Achievements list at 320 px).
