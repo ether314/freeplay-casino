@@ -1,3 +1,7 @@
+## UI lane: the Horses picks answer a press
+
+The six horse picks sink 2 px while they are pressed, like the other picks.
+
 ## UI lane: the Baccarat zones answer a press
 
 The Player, Banker and Tie zones sink 2 px while they are pressed, like the other picks.
