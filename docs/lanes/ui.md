@@ -23460,3 +23460,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Result: first tile at 651 px. `landscape-check.cjs`: sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 (same as before). `audit.cjs --ids lobby --widths 390`: clean. Logged in CHANGELOG.md.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 4 (small-text check of the filter pills at 320 px), then the rest of the Vision list.
+
+## UI-W375-4 and UI-W375-1 results (2026-12-03)
+- Vision 4, small text at 320 px (`small-text.cjs --below 12 --width 320 --ids lobby`): 288 elements under 12 px. They are the 280 tile badges (11 px), five filter pills (11.5 px), a hero eyebrow (11 px), a page eyebrow (11.5 px) and a tile pick (11 px). The pills are not the only small text, so the 11.5 px rule stays as it is. Decision recorded; no change.
+- Vision 1, shine sweep under reduced motion: at 150 ms into a hover the shine sits at -268.95 px without reduced motion (sweeping) and at -422.4 px with `reducedMotion: 'reduce'` (parked, no sweep). Pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (second set, 2026-12-03), each with its check
+1. Tile title sizes at 320 px: `node tools/ui/title-sizes.cjs` counts title font sizes per width (at most two per width). Check: the count is at most two at 320 px; record the figures.
+2. Dialog widows at 390 px: `node tools/ui/dialog-widows.cjs` exits 1 on any single-word last line. Check: exit 0, or each widow fixed in its file and recorded.
+3. Text widows on the lobby at 320 px: `node tools/ui/text-widows.cjs` counts one-word last lines. Check: the lobby's count recorded; any new widow from the filter change (11.5 px pills) recorded.
+4. Focus rings on the new landscape rule: `node tools/ui/focus-return.cjs` at 844 by 390 is not in the tool, so add a `--width` option or record that focus-return runs at 390 only. Check: the option exists and focus-return exits 0 at 844 by 390.
+5. Picture gap on phone game screens: `node tools/ui/picture-gap.cjs --min 10` exits 1 when a game's picture is closer than 10 px to its neighbours. Check: exit 0, or each closer game recorded with its figure.
+- Next: second-set item 1.
