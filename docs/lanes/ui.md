@@ -15493,3 +15493,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Progress at 768 px, achievements: `audit --ids progress --widths 768` exit 0 plus a read of the achievements grid.
 5. Standing: `tile-art --widths 390` exit 0 after the recent lobby title change (df770f9e).
 - Next: UI-W165-1 (lobby "Free play" filter at 1024 px).
+
+## Section UI-W165 result (2026-12-03): five items clean; four screenshots read
+
+- UI-W165-1 lobby "Free play" filter at 1024 px: chip tapped and selected; audit exit 0; screenshot read: the 3-column tiles and the filter row fit. The Bingo tile was caught mid-fade in the shot (its title and blurb still animating in); a transient, not a layout fault.
+- UI-W165-2 Roulette at 768 px: audit exit 0; screenshot read: wheel, status line, table, chips and Spin fit. No change.
+- UI-W165-3 Lucky Wheel at 320 px: audit exit 0; screenshot read: wheel, prompt and the segments table fit; "Pays on your stake" wraps over three lines (correct). No change.
+- UI-W165-4 Progress at 768 px: audit exit 0; screenshot read: the four cards in two columns, no overflow. The "(mini-" / "games" hyphen break is the recorded copy issue (UI-W160-3). No change.
+- UI-W165-5 `tile-art --widths 390` exit 0 (280 tiles, 0 faults) after the lobby title change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W166: next queue, by looking (2026-12-03)
+
+1. Gem Rush 3D at 390 px: `audit --ids gem3d --widths 390` exit 0 plus a screenshot read.
+2. Vault Rush at 390 px: `audit --ids vaultrush --widths 390` exit 0 plus a screenshot read.
+3. Keno Boost at 1024 px: `audit --ids kenoboost --widths 1024` exit 0 plus a screenshot read.
+4. Lobby at 390 px with the search "zzz" (no match): `audit --ids lobby --widths 390` exit 0 after typing, plus a read of the message and the Clear button (the no-match change from UI-W151-2).
+5. Standing: `dialog-widows` exit 0 after the Lucky Numbers change.
+
+- Next: UI-W166-1 (Gem Rush 3D at 390 px).

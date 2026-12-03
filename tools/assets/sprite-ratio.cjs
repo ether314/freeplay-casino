@@ -48,7 +48,7 @@ const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) =
   const m = name.match(/-(\d+)\.webp$/);
   const file = name.endsWith('.webp') ? (m ? +m[1] : 384) : null;
   const drawn = e.getBoundingClientRect().width * dpr;
-  return { name, file, drawn: Math.round(drawn), ratio: file ? +(file / drawn).toFixed(2) : null, sizes: e.getAttribute('sizes'), srcset: (e.getAttribute('srcset') || '').split(',').map((x) => x.trim().split(' ')[1]).join(' ') };
+  return { name, file, drawn: Math.round(drawn), ratio: file && drawn > 0 ? +(file / drawn).toFixed(2) : null, sizes: e.getAttribute('sizes'), srcset: (e.getAttribute('srcset') || '').split(',').map((x) => x.trim().split(' ')[1]).join(' ') };
 });
 
 server.listen(0, '127.0.0.1', async () => {
@@ -73,11 +73,12 @@ server.listen(0, '127.0.0.1', async () => {
           await page.waitForTimeout(900);
         }
         const rows = await page.evaluate(readRows, { sel: r.selector, dpr: c.dpr });
+        const hidden = rows.filter((x) => x.file && x.drawn === 0).length;
         const sprites = rows.filter((x) => x.ratio !== null);
         const out = sprites.filter((x) => x.ratio < 0.9 || x.ratio > 1.5);
         outCount += out.length;
         const ratios = sprites.map((x) => x.ratio);
-        console.log(`${routeId} ${c.label}${WEBGL_OFF ? ' webgl-off' : ''}: sprites ${sprites.length}, min ${ratios.length ? Math.min(...ratios) : '-'}, max ${ratios.length ? Math.max(...ratios) : '-'}, out ${out.length}`);
+        console.log(`${routeId} ${c.label}${WEBGL_OFF ? ' webgl-off' : ''}: sprites ${sprites.length}, min ${ratios.length ? Math.min(...ratios) : '-'}, max ${ratios.length ? Math.max(...ratios) : '-'}, out ${out.length}` + (hidden ? `, hidden (not drawn) ${hidden}` : ''));
         out.forEach((x, i) => console.log(`   OUT ${x.name} file ${x.file} drawn ${x.drawn} ratio ${x.ratio}` + (i === 0 ? `\n     sizes "${x.sizes}"\n     candidates ${x.srcset || '(none)'}` : '')));
         await context.close();
       }
