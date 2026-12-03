@@ -129,13 +129,13 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 
 ### Vision (round fifty, 2026-12-03; round forty-nine is closed: items 1 to 5 pass)
 
-1. (QUEUED) The Boost SPIN sheen, the same measure as round forty-nine item 2: `picture-sizes.cjs slotsboost` at 390 and 1280 px 2x, and the Boost sheen's file size. Check: the drawn sizes recorded; a 256 px and 96 px copy made the same way if it flags, with the `css/scene.css` rules named and cross-lane.md updated.
+1. (DONE 2026-12-03, PASS, changed) The Boost SPIN sheen: the same file and drawn sizes as the base sheen (512 by 160; 253 device px at 390 by 844 2x, 81 at 1280 by 800 2x, so 2.0 and 6.3 times). Changed as round forty-nine item 2: `spin-sheen-boost-256.webp` on the Boost button by the stage rule, `spin-sheen-boost-96.webp` and `-48.webp` for desktop, 1x desktop, in `css/scene.css` (the rules after the Boost rule). After the change, `picture-sizes.cjs slotsboost` flags nothing at 390 or 1280 px 2x, and the four Gem Rush fingerprints match. Logged in CHANGELOG.md. Original item: the drawn sizes and a copy if it flags. Check: the drawn sizes recorded; the copies and rules named and cross-lane.
 2. (QUEUED) The Boost big-win amount rule, `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320`: record the 320 px figures (the crossing is known at 390 and 1280). Check: the figures recorded in the notes.
 3. (QUEUED) A fingerprint attribution script: `tools/assets/fingerprint.cjs --check` could print, for each moved route, the commits since its baseline that touched its own shared files. Write it as a flag (`--why`) that lists commits. Check: running `--check --why` on a tree with one changed shared file names that commit.
 4. (QUEUED) Pick-game tile art at 390 by 844, 2x: read the pick-game tiles (`coin/` capture of the arcade route) by eye. Check: a read; no softened tile art.
 5. (QUEUED) Round forty-nine's sheen change, read in motion: capture 3 frames of the SPIN sweep at 390 by 844, 2x (waiting into the 55 to 100 percent of the keyframe) and read them. Check: the sweep is soft and not blocky at 2x.
 
-Round fifty: queue open (items 1 to 5). Next: item 1.
+Round fifty: item 1 DONE (PASS). Queue open: items 2 to 5. Next: item 2.
 
 ### Vision (round forty-nine, 2026-12-03; round forty-eight is closed: items 1 to 5 pass)
 

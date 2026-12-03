@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush Boost SPIN sheen is drawn from copies sized to its button
+
+The Boost version of the SPIN sheen now uses the same 256, 96 and 48 px copies as the base sheen (it was the 512 px file, at 2 to 6 times its drawn size). Checked: `picture-sizes.cjs slotsboost` at 390 and 1280 px, 2x, flags nothing; the four Gem Rush fingerprints match.
+
 ## Art lane: the Gem Rush SPIN sheen is drawn from a copy sized to its button
 
 The light sweep across the SPIN button now uses a 256 px copy on phones and a 96 px copy on desktop (a 48 px copy on 1x desktop screens), in place of the 512 px file it was drawing at 2 to 12 times its size. The sweep is a blurred gradient, so the picture is the same to the eye. Checked: `picture-sizes.cjs slots` at 390 and 1280 px, 2x, flags nothing for the sheen; the Gem Rush fingerprints match; the SPIN button reads clean in a still at 390 px, 2x (the sweep itself moves, and a still does not show it). The Boost sheen is unchanged and is the next item.
