@@ -261,6 +261,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Dice Duel felt rule under the prompt at 390 px (ui lane, found by the art lane's read `tools/ui/audit.cjs shots --ids diceduel`, 2026-11-25): the felt's bottom rule runs through the prompt "roll against the house." and touches its second line. Move the rule below the prompt, or the prompt above it. The pay pills wrap unevenly here too, as on Red Dog and Five Card. The art lane did not change the styles.
 
+- [ ] Person-only (art lane, 2026-12-03, WK5): on a real phone, the lobby hero's coin and diamond are faded to 55 percent (`css/scene.css` line 142, the 420 px container rule: the UI lane's readability fade for the copy over the coin). The diamond reads pale pink-white there; at desktop width it reads as a flat white stone. Decide whether the phone fade can rise to about 0.7 or 0.85: check the title and body copy at 390 by 844 with the coin behind them, and run `node tools/ui/audit.cjs contrast`. The art lane did not change the fade.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
