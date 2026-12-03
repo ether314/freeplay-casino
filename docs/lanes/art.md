@@ -117,15 +117,25 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round forty-one, 2026-12-03; round forty is closed: items 1 to 5 done or read)
+
+1. (QUEUED) The lobby's Gem Rush tile read at 1280 by 800, 1x: scroll the tile into view (the same scroll pattern as `coin/total-bet.cjs`), capture it, and read its velvet by eye. Check: a crop read; no softening from the 384 copy.
+2. (QUEUED) Tile check after round thirty-nine's velvet: `node tools/playtest/tile-art.cjs --width=1280` and `--width=390`. Check: 0 findings at both.
+3. (QUEUED) Lobby picture overages at 1280 px 1x after the velvet copy: `WIDTH=1280 DPR=1 node tools/playtest/picture-sizes.cjs` lists only the roulette (recorded). Check: the list is recorded; no new flag.
+4. (QUEUED) The three-coin stack at 390 px 1x (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slots`): the 1x tier-3 copy (`coin-stack-3-40`) against its drawn size. Check: not over 1.5 times, or the copy is named for a change.
+5. (QUEUED) Contrast on the lobby after round thirty-nine: `node tools/assets/check-contrast.cjs --width=1280 lobby`. Check: exit 0.
+
+Round forty-one: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round forty, 2026-12-03; round thirty-nine is closed: items 1 to 5 done or read)
 
 1. (DONE 2026-12-03, PASS, read) `slotsboost` at 390 px 1x: the stage is not flagged. The overages are the nine reel symbols' 144 px copies (games lane, sent in round thirty-five) and the decided Boost sheen. No new art item. Original item:: `WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs slotsboost`. Check: the list is recorded; the Boost stage's copies (`stage-gem-portrait-390` and `-boost` variants, if any) are noted with their drawn sizes.
 2. (DONE 2026-12-03, PASS, one cross-lane change) `slots` at 320 px 2x: the three-coin stack's 80 px copy drew at 1.82 times on the narrowest 2x phone. It now uses `coin-stack-3-56.webp` at 360 px and narrower (`css/scene.css` line 616). The lobby at 320 px 2x has only the roulette wheel (the recorded trade-off). The SPIN sheen (decided) is the other overage. Logged in `docs/lanes/cross-lane.md`. Original item:: `WIDTH=320 DPR=2 node tools/playtest/picture-sizes.cjs slots lobby`. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
 3. (DONE 2026-12-03, PASS) `ref-check.cjs` exit 0 (157 paths, 0 missing); `fingerprint.cjs --check slots gemhd gem3d slotsboost` matches all four after round forty's coin copy. The lobby's NEW status (no baseline) is still as recorded in round thirty-nine. Original item: after round thirty-nine's velvet copy. Check: exit 0; the lobby's NEW fingerprint status is recorded as it stands (a baseline is a separate decision).
-4. (QUEUED) Byte cost of round thirty-nine's copy: `weight.cjs --width=1280 --dpr=1 lobby` before and after the velvet copy (the 384 file replaces the 512 at 1x). Check: the figure is recorded; the lobby stays within its budget, if one exists for the lobby.
-5. (QUEUED) A short look at the lobby's Gem Rush tile at 1x desktop (`shot.cjs` at 1280 by 800, the lobby): read the tile's velvet by eye. Check: a read; no softening from the 384 copy.
+4. (DONE 2026-12-03, PASS, measured) `weight.cjs --width=1280 --dpr=1 lobby`: 881 KB over 88 requests (vendor three and matter 450 KB, js 142 KB, glb models 88 KB). No lobby byte budget is set in the tool, so nothing exceeds one. The before figure for the 512 velvet was not taken in this round, so no before and after is claimed. Original item:: `weight.cjs --width=1280 --dpr=1 lobby` before and after the velvet copy (the 384 file replaces the 512 at 1x). Check: the figure is recorded; the lobby stays within its budget, if one exists for the lobby.
+5. (DONE 2026-12-03, PARTLY, read) Desktop lobby at 1280 by 800, 1x (`coin/lobby1x/lobby.png`, scratchpad): the hero, the daily panel and the progress card read clean. The Gem Rush tile sits below the fold in this capture, so its velvet was not read here; the tile check (`tile-art.cjs`) is the standing check for it. Not re-captured this round. Original item: at 1x desktop (`shot.cjs` at 1280 by 800, the lobby): read the tile's velvet by eye. Check: a read; no softening from the 384 copy.
 
-Round forty: items 1 to 3 are done; items 4 and 5 are queued. Next: item 4.
+Round forty is closed: items 1 to 5 are done or read (item 5 partly: the tile sits below the fold). Round forty-one is queued above; next is its item 1.
 
 ### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
 
