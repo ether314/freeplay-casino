@@ -7331,3 +7331,5 @@ Queue, one-hundred-eighty-fourth (2026-12-03)
 1. Win sweep at 1280 by 1024, 2x (slots, a 5:4 monitor at 2x, not yet in the sweep set): `SIZES=1280x1024@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 2. Paytable at 1280 by 1024, 2x (slots): `SIZES=1280x1024@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 184 items 1 and 2, running now (results follow in the next ship).
