@@ -16729,3 +16729,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W215-3 to W215-5 (the Arcade "Try next" line, the hero italic line at 320 by 640, the progress header above 660): not started; queued.
 
 - Next: UI-W215-3.
+
+## UI-W215-3 result
+
+- W215-3 Arcade "Try next" line at 320 by 844: two lines (48 px). `text-widows.cjs` at 320 is 0 one-word last lines. Pass; no change.
+- W215-4 (the hero italic line at 320 by 640) and W215-5 (the progress header above 660 at 390 by 700; measured at 678 in UI-W211-1, so not met): W215-5 needs a rule to lift the progress header 18 px; not started, queued.
+
+- Next: UI-W215-5.
