@@ -13595,3 +13595,6 @@ Queue, each with the figure it must move and its check:
 Next: UI-W100-2 (the filter block at 320 px).
 - UI-W100 item 2 MEASURED, REJECTED (no change): at 320 by 568 the filters as three columns give 2 rows (151 px, not 162) and the first tile moves from 1524 to 1513 px, 11 px. The pills narrow from 141 to 92 px, and the labels risk wrapping. Eleven pixels does not justify narrower tap targets at the smallest phone. Recorded; the `All` full-width layout stays.
 Next: UI-W100-3 (the tile grid's columns at 390 and 320).
+- UI-W100 item 3 DECIDED (no change, by arithmetic): the tile grid is `minmax(min(250px, 100%), 1fr)` with a 20 px gap, so two columns need 520 px of grid width. A 390 px phone has 358 px of content, so every phone is one column at 320, 360 and 390 px. A two-column phone grid would need tiles under 250 px, which the 44 px tap and the tile art do not allow. Not changed.
+- UI-W100 item 4 DONE: the Gem Swap readout at 1280 by 800: all five messages are one line (exit 0).
+Next: UI-W100-5 (the keyboard pass after the lobby's CSS changes; none made in this queue, so the pass is `audit keyboard --ids lobby` once more).
