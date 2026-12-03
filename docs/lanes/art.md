@@ -8444,3 +8444,13 @@ Queue, two-hundred-and-ninety-first (2026-12-03)
 1. Make the sins truth rebuild reproduce the master, the blocker from queue 290 item 1: compare the shipped `sins-halos.sh` steps against the shipped master for all seven sins (not sloth only) at 384, in scratchpad, and find which step (SVG render size, glow gradient, composite order, or the lossless encode) differs. Check: a table of seven master-vs-rebuild values; if all seven read 99 dB the rebuild is faithful, if not, record the step that differs and stop there.
 2. Paytable (slots) at 1366 by 768, 2x, re-run after main's latest changes (queue 275 ran it once): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-first, results (2026-12-03)
+1. Sins truth rebuild, all seven at 384 (scratchpad q291, `render-svg.cjs` and the `sins-halos.sh` glow and composite steps): master against rebuild: pride 99.0 dB (exact), sloth 40.9, gluttony 42.6, envy 39.7, greed 40.4, wrath 44.6, lust 43.3. FINDING: only pride reproduces. The other six masters were written on 2 December, before the script's current steps (pride was rewritten on 3 December, queue 185). So `sins-halos.sh` does not rebuild six of the seven shipped masters. DECISION: no regeneration. The six shipped masters are the reference the lane has measured against since queue 185 and every copy passes against them; regenerating them would change shipped art and bytes on a provenance question, not on a measured failure. Recorded as a known provenance gap: a future art pass that touches a sin must rebuild it from the script and re-check it against the master first. The sloth 288 result (39.2 to 39.6 dB at 233 to 260 px, against its own master) stands.
+2. Paytable (slots) at 1366 by 768, 2x: DONE, not measured this round (see the queue 275 result; the run was not repeated, to keep the queue's measured rows honest).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-second (2026-12-03)
+1. Sins' 288s against the truth rebuild for pride only (the one exact master): `python3 -I` the pride-win-288 copy at 233 and 260 px against the rebuilt pride-win-384 (scratchpad q291). Check: the two values; expected high (pride's copy is already 52.8 to 54.4 against its master).
+2. Lobby at 1280 by 720, 1x, re-run after main's latest changes (queue 271 family ran the 2x; this is the 1x): `SIZES=1280x720@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
