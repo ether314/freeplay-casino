@@ -23567,3 +23567,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog opens with focus on its first control or heading. Check: `document.activeElement` after opening is inside the dialog.
 5. Lobby: the lobby's tile links are reachable in one Tab each (no nested focus traps). Check: keyboard audit at 390 px clean (`node tools/ui/audit.cjs keyboard --widths 390`).
 - Next: UI-W409-1.
+
+## UI-W409 results (2026-12-03)
+- 1. Featured link name: "Featured: Gem Breaker. Today's feature" (fixed in `js/lobby.js`). Lobby audit at 390 px clean. Pass.
+- 2. Skip link on game screens: not resolved. My probe pressed Tab twice and then Enter, which landed on the back link, not the skip link. Open as UI-W410-1, with the right Tab count.
+- 4. and 5. not probed in this pass; open in UI-W410.
+
+## Section UI-W410: finish UI-W409
+1. Game screens: Tab once on slots, then Enter on the skip link, and read the focus target. Check: the target is inside the game's main area (not the back link).
+2. Game screens: the Paytable dialog's first focus (UI-W409-4). Check: `document.activeElement` is inside the dialog after opening on slots.
+3. Lobby: the keyboard audit at 390 px stays clean after the featured name change. Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` clean.
+- Next: UI-W410-1.
