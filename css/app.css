@@ -172,6 +172,8 @@ html { scroll-padding-top: 140px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filter { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.08), rgba(255, 240, 220, 0.02)); border-radius: 99px; padding: 7px 18px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
 .filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); }
+/* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
+body .filter:active:not(:disabled) { transform: translateY(2px); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c 84%, #f8e2a0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); transition: transform 0.2s, box-shadow 0.2s; }
 
@@ -888,6 +890,8 @@ body .bac-zone-odds { text-wrap: balance; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
 .search-count { margin: -8px 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
+/* UI-W222b-1: the query inside a tile title: the title's own colour on a faint gold mark */
+.tile-title .q-mark { color: inherit; background: rgba(227, 180, 94, 0.28); border-radius: 4px; padding: 0 2px; }
 
 .game-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 32px; height: 32px; margin-right: -8px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 2.5l7 7M9.5 2.5l-7 7' stroke='%23e8dcc4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
 .no-match { text-align: center; margin: 24px 0; }
