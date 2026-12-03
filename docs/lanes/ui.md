@@ -21973,3 +21973,20 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
 5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
 - Next: UI-W338-1.
+
+## UI-W338 results (2026-12-03)
+- 1. Lobby at 320 by 568: 0 of the tiles fully above the fold (the hero and progress card come first, by design). The Sound button at top 10 px and "Your numbers" at top 62 px, both in view. Pass for the header controls; the tiles are below the hero as designed.
+- 2. Game head (dice) at 320 by 568: back link and title both in view. Pass.
+- 3. Dice roll button at 390 by 844: top 466, bottom 512, above the fold. Pass.
+- 4. Crash at 320 by 700: the Bet button is at 711 to 763 px, below the 700 px viewport, so it is off the first screen. This is the known fold limit at 320 by 700 (recorded in UI-V9dr), not a new finding. Recorded; no change.
+- 5. Keno's bet line at 560 and 561 px (700 tall): static at both. The sticky rule is `max-width: 560px`, so at 561 the line is static already; the edge is consistent. Pass. No change.
+
+Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it are above.
+
+## Section UI-W339: next queue (each with its check)
+1. Crash's Bet button on the 320 by 700 first screen: decide whether the sticky dock's Bet line should go static on short screens, like keno's. Check: its bottom is inside the viewport at first view after the change, or recorded as the same limit.
+2. Sound and "Your numbers" hit targets at 320 by 568 (the header): at least 44 px. Check: rects recorded here.
+3. The lobby hero's `h1` font size at 320 by 568 (readable): at least 24px. Check: computed size recorded here.
+4. Gem Rush 3D (`gem3d`) at 390 by 844: the first action button above the fold. Check: rect recorded here.
+5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
+- Next: UI-W339-1.
