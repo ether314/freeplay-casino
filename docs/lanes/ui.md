@@ -12561,3 +12561,10 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `small-text.cjs --below 11 --width 390` standing guard (lobby included). Check: 0.
 
 Next: UI-W34-1.
+
+## UI-W30-3 (2026-12-03): Three Card boosted at 390 by 844, parked with evidence
+
+- Measured: Deal bottom 863 px (19 over). The header is two rows: the Lobby link (44 px) and the title (26 px) below it, because "Three Card Poker Boost" does not fit beside the link. The subtitle is one line (19 px).
+- Tried (1 attempt): the title at 22.4 px (a size the lobby already uses, so no third title size). The title's box is 301 px wide and still wraps below the link; Deal went to 859 px (15 over). Reverted, not shipped, because it does not fold-fix the screen.
+- Blocked: the fold needs either a smaller title (a new size, which `title-sizes` counts) or a shorter header. Unblock: an owner choice on the header of the boost screens (a title below the link is the design today on every game with a long name). Not decided here; the copy and name-check tie are unchanged.
+- Next: take the Vision list (write five new items from the lane goal first, since the queue is parked: Dice's bet line, Baccarat's bet line, and Lottery's draw strip are the three owner choices, all recorded).
