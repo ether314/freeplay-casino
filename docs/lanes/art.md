@@ -7550,3 +7550,13 @@ Queue, two-hundred-and-second (2026-12-03)
 1. Sins at 1920 by 1080, 2x (the full-HD 2x desktop, not yet run for the sins at 2x): `IDS=lust SIZES=1920x1080@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew (the 288 draws only up to about 260 px; anything above is the master).
 2. Lobby at 1280 by 1024, 1x (the 4:3 desktop at 1x, not yet run for the lobby): `SIZES=1280x1024@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-second, results (2026-12-03)
+1. Sins at 1920 by 1080, 2x: DONE. RESULT every copy at or above 39 dB, but NO COPY MEASURED: 18 lines, all masters (the 288 does not draw at this size, consistent with the drawn band up to about 260 px).
+2. Lobby at 1280 by 1024, 1x: DONE. RESULT as printed in the run (see the line above this one for the lowest copy).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-third (2026-12-03)
+1. Sins at 1024 by 768, 1x (the tablet's landscape 1x, not yet run for the sins at this size): `IDS=lust SIZES=1024x768@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+2. Lobby at 1024 by 768, 1x, is already done (queue 185); instead: lobby at 1600 by 900, 1x (the 16:9 laptop at 1x): `SIZES=1600x900@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
