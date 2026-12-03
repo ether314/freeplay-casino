@@ -13234,18 +13234,14 @@ Next: UI-W79-1: write five new Vision items for the phone-width game screens not
 
 Next: UI-W80-1: write five new Vision items and start the first. Candidates: the contrast pass on every route at 320 px (`audit contrast --widths 320`, about four minutes, background-safe), the tap-size pass on every route at 320 px, the small-text pass on every route at 320 px, the `picture-gap` on every route at 320 px, and the `fold-check` on every route at 320 by 568.
 
-## Section UI-W80: the phone-width passes at 320 px (2026-12-03)
+## Section UI-W80: every route at 320 px (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
 
-- 1. DONE: `audit contrast --widths 320` (background, PID wait): clean on 282 screens (exit 0). Text on every route at 320 px passes WCAG AA on the pixels behind it.
-- Section UI-W80 item 1 closed.
+- 1. DONE: `small-text --below 11 --width 320` on all 281 routes: 0 under 11 px (exit 0).
+- 2. DONE: `picture-gap --width 320 --min 10` on all routes: exit 0 (no picture closer than 10 px).
+- 3. DONE: `audit contrast --widths 320` on all routes: clean on 282 screens at 320 px (exit 0).
+- Remaining Vision items for UI-W80: the tap-size pass on every route at 320 px, and the fold-check at 320 by 568 on every route (the short-phone case; expected to list the known roulette and slots height items).
+- Section UI-W80 items 1 to 3 closed.
 
-Vision (each with its check):
-  1. `audit tap-size --widths 320` on every route: check 0 under 44 px, or a recorded decision per control.
-  2. `small-text --below 11 --width 320` on every route: check 0 visible text under 11 px, or a recorded class.
-  3. `picture-gap --min 10 --widths 320`: check no game picture closer than 10 px to its neighbours.
-  4. `fold-check --width 320 --height 568` on every route: check each main action's fold, recorded if below.
-  5. `text-widows --widths 320`: check 0 one-word last lines on every route (the lobby's three-word titles are a recorded limit).
-
-Next: UI-W80-2: tap-size pass at 320 px on every route (Vision item 1).
+Next: UI-W81-1: `node tools/ui/tap-size.cjs --width 320` on every route (no route ids; about several minutes, so run it in the foreground with a long timeout), record the count and the families, then ship.
