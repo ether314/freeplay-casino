@@ -16156,3 +16156,11 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Roulette sticky panel's height at 320 (about 260 px). Check: panel height under 220 px at 320, the chips and Spin still at 44 px or more.
 
 - Next: UI-W197-1 (Lucky Numbers at 320).
+
+## UI-W197 results
+
+- W197-1 Lucky Numbers at 320: `audit --ids lottery` clean at 320 and 390; after one Quick pick, Draw's bottom is 559 (on the first screen). Pass.
+- W197-2 Mines at 390 after one reveal: `audit --ids mines` clean at 320 and 390; Cash out's bottom is 842 (at or above 844, 2 px to spare). Pass; tight, so a larger Mines row would fail it.
+- Items 3 to 5 are Vision items; they stay queued for the next cycle.
+
+- Next: UI-W197-3 (the Keno pay row at phone widths).
