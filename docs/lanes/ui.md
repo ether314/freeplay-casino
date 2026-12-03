@@ -13505,3 +13505,15 @@ Next: UI-W94-5 (Vision item 5): the ownership check (UI-owned CSS files must not
 - UI-W94 item 5 DONE (checked, no change): 94 lines in the UI-owned stylesheets (`css/app.css`, which holds them all; `css/play.css` and `css/scene.css` have none) name another lane's class prefix (`.kn-`, `.dice-`, `.lt-`, `.bac-`, `.mg-`, `.mn-`, `.crash-`, and others). They are the phone and desktop layout fixes the UI lane has made for those screens (UI-W28 to UI-W76), kept in the UI lane's own file, as REVIEW.md assigns phone-width layout to this lane. None is in another lane's stylesheet, so no ownership breach. Recorded.
 - Section UI-W94 closed (items 1 to 5 of the list: item 1 is the next to measure, see below).
 Next: UI-W94-1 (Vision item 1): the header return at 390 for every game: record the count of headers that wrap to three lines (a probe on `.game-head` sub line height against the font size; check: the list).
+- UI-W94 item 1 DONE: the game headers' subtitle at 390 px, every route (`.game-head span.muted`, lines from height over line height): 0 subtitles of three lines or more (280 routes, exit 0).
+- Section UI-W94 closed (items 1 to 5).
+
+## Section UI-W95: the next Vision list (2026-12-03)
+
+Vision (each with its check):
+  1. The lobby's tile titles at 390 px: `text-widows` reports the titles (the three-word titles are a recorded limit, section 104); check: a list of the titles that wrap to two lines, and any one-word second line (none expected).
+  2. The Paytable dialog's width at 320 px: check the dialog's right edge is inside the viewport on all 11 Paytables (`return-text --paytable` names them); check: 0 clipped.
+  3. The phone bottom bar of the game screens (the Back button and the chips): check the chip row is one line at 320 px on the 10 most used games; record any that wrap.
+  4. Focus order on the lobby's search field at 390 px: `audit keyboard --ids lobby` after any search-field change; check exit 0 (no change yet).
+  5. The Gem Swap win text at 320 px (its readout after a match): check the readout is one line; record it if it wraps.
+Next: UI-W95-1 (Vision item 1).
