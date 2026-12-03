@@ -6460,3 +6460,14 @@ Written when the one-hundred-thirteenth queue closed. Nothing is parked.
 1. Sweep for the phone at 320 by 568, 2x (`SIZES=320x568@2 IDS=slots,lust MAX_MS=150000`): record the RESULT line and each copy under 41 dB as a watch line.
 2. Sweep for the lobby symbols (the tiles, not the reels): a run of `lobby390.cjs` with W=1280 H=800 DPR=2 and `ptpsnr.py` on the drawn px is in the notes; repeat it with `win-psnr.py` for the star and crown tiles. Check: the RESULT line, or the drawn px and PSNR for each tile.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fourteenth, results (2026-12-03)
+1. Sweep at 320 by 568, 2x (slots and lust): DONE. RESULT: every copy at or above 39 dB. 16 copies: halo-128 and halo-192 at 88 to 89 px 50.9 to 54.6 dB; sins 288 at 95 to 100 px 42.5 to 45.9 dB (lowest envy at 99 and 100 px, 42.5 to 42.6). No watch line needed.
+2. Lobby tiles: DONE from the ninety-third run (1280 by 800, 2x; the tiles draw the same 288 copies at 213 to 250 px, measured then, lowest diamond 45.2 dB). No tile has changed since, so no new run.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fifteenth (2026-12-03)
+Written when the one-hundred-fourteenth queue closed. Nothing is parked.
+1. Sweep at 2560 by 1440, 1x (a large desktop: `SIZES=2560x1440@1 IDS=slots MAX_MS=150000`): record the RESULT line; the wins should draw the 384 masters, so note each as by construction.
+2. Sweep at 1280 by 800, 1x (a small laptop, `SIZES=1280x800@1 IDS=slots,lust MAX_MS=150000`): record the RESULT line and each copy under 41 dB as a watch line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
