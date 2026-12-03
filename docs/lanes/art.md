@@ -106,7 +106,7 @@ Each has its check; take the first one with no block.
 ### Vision (round twenty-one, 2026-12-03; round twenty is closed: its five checks all pass)
 
 1. (QUEUED) Keyboard reach on the Gem Rush routes: `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt` (about two minutes, in the background with one wait). Check: no Gem Rush control is unreachable by Tab, and no focused control lacks an outline.
-2. (QUEUED) Landscape phone on the Gem Rush routes: `landscape-check.cjs --viewports 844x390,667x375` (round eleven's SPIN height limit is recorded; check that no art picture is cut by the viewport).
+2. (DONE 2026-12-03, PASS with the recorded height limit) Landscape phone on the Gem Rush routes at 844 by 390 and 667 by 375: no sideways scroll and no art picture cut by the viewport; SPIN sits below the viewport on all four routes (slots 958 and 922 px, gemhd and gem3d alike), the height limit recorded in round eleven, a ui layout matter. Original item: Landscape phone on the Gem Rush routes: `landscape-check.cjs --viewports 844x390,667x375` (round eleven's SPIN height limit is recorded; check that no art picture is cut by the viewport).
 3. (QUEUED) The big-win card at 390 by 844, 2x: `bigwin.cjs` capture, read the heap and the ribbon by eye after the phone pools (no art change expected).
 4. (QUEUED) The Gem Rush Paytable at 320 px: `dialog-widows.cjs --width=320` on the Gem Rush Paytable only. Check: 0 one-word last lines.
 5. (QUEUED) Whole-lobby smoke test on the art-owned routes: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the background, at most once every few hours. Check: no page error.
