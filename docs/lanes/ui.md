@@ -22581,6 +22581,16 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W357-1.
 
+## UI-W357 results (2026-12-03)
+- 1. `.tile-blurb` at 320 px: 280 measured, lowest 12.08:1. Pass.
+- 2. Paytable dialogs at 320 px in hover: slots 4 measured, lowest 11.32:1 ("Close"); gem3d 4 measured, lowest 11.79:1. Pass.
+- 3. Header return line at 390 px (`span.muted.small`, the "96% return" on dice): 12.73:1. Pass. (Found by probing the dice header for the element whose text reads "% return"; the tag is a span with the classes `muted small`.)
+
+## Section UI-W358: next queue (each with its check)
+1. Vision: the header return line at 390 px for every game route that has one (`span.muted.small` on each game route, one run per game, `--route <id> --sel "span.muted.small"`). Check: the lowest per game recorded, at least 4.5:1; a route whose return line is not that element is recorded with its selector.
+2. Vision: the header return line at 320 px for dice and roulette. Check: lowest recorded.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W358-1.
 ## UI-W360 decision (2026-12-03)
 - The mines ERROR lines in the full run are the round ending early: a hit mine leaves no enabled cell, so the next click times out. That try is expected to end, and the other tries reach both colours (mines: two outcome colours, all at least 4.5:1). Decision: no change to the tool; the ERROR lines stay as they are, and the pass/fail rule is unchanged.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
