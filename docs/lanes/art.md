@@ -6306,6 +6306,8 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
 | `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
+| `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
+| `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
 
@@ -6360,3 +6362,10 @@ Queue, one-hundred-seventh, results (2026-12-03)
 1. Star burst at 1920 by 1080, 1x (third try): DONE, no change. SEEN after 6 spins: `star-burst-288.webp` at 146 device px (three times). `ptpsnr.py 146`: 42.2 dB. The same run drew halo 192 copies at 146 and 147 px (diamond 47.2, crown, amethyst; measured earlier). The 1x star is no longer parked.
 2. Watch list: DONE. The diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB) are recorded in the one-hundred-sixth note; the star at 146 px (42.2 dB) is a new line for the table.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Watch list lines added to the table (diamond-halo-64 at 57 px, 41.6 dB; star-burst-288 at 146 px, 42.2 dB). DONE.
+
+Queue, one-hundred-eighth (2026-12-03)
+Written when the one-hundred-seventh queue closed. Nothing is parked now.
+1. Win draws at 1280 by 800, 2x: `IDS=slots W=1280 H=800 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`, then `ptpsnr.py` on each win copy drawn at its px. Check: a line per file and px; any under 39 dB gets a fix or a watch line.
+2. Win draws at 768 by 1024, 2x (portrait tablet): the same run with `W=768 H=1024`. Check: a line per file and px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
