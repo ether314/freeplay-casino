@@ -1,3 +1,6 @@
+## UI lane: the Roulette bet panel has a solid background on phones
+
+The bet panel's top edge was see-through, so board numbers showed between the chips as the board scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
 ## UI lane: the Lucky Wheel's stage is smaller on phones up to 560 px
 
 The wheel is capped at 300 px wide (or 76% of the screen) on phones, from 340 px. Its round shape is unchanged. Spin moved up from 1008 to 977 px at 390 px; the Wheel's pays table and bet panel still hold Spin below the first screen at 390 px, and that is recorded in the lane notes.
