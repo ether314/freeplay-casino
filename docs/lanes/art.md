@@ -7402,3 +7402,5 @@ Queue, one-hundred-ninetieth (2026-12-03)
 1. Lobby at 1920 by 1080, 2x, no scroll (a full-HD 2x first screen, not yet measured): `SIZES=1920x1080@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the tile's 384 copy at 2x is the one to watch).
 2. Win sweep at 1920 by 1080, 1x, slots and lust (the sins at full HD 1x, a size not yet run for the sins): `IDS=slots,lust SIZES=1920x1080@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, in the background with one wait for exit. Check: RESULT line; any copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 190 items 1 and 2, running now (results follow in the next ship).
