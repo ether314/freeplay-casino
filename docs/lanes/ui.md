@@ -1689,6 +1689,10 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 970 (2026-12-03: the laps continue from `dragontigerboost`; 970 is not an audit block, so there is no item 3)
+
+1. **Review lap at 390 px from `dragontigerboost`.** DONE 2026-12-03 (chuckaluck, chuckaluckboost, horses, horsesboost, baccarat, baccaratboost): clean, no change. The earlier 390 px reviews are the chuckaluck and chuckaluckboost routes in blocks 11, 81, 128, 176, 199, 246, 316, 433, 503, 573, 690, 713, 760, 783, 830, 853, 900, 923 and 947; the horses and horsesboost routes in blocks 11, 58, 59, 81, 176, 223, 246, 293, 316, 363, 410, 433, 480, 503, 550, 573, 690, 760, 830, 900 and 947; and the baccarat and baccaratboost routes in blocks 35, 58, 59, 153, 176, 223, 293, 363, 410, 480, 550, 690, 737, 760, 807, 830, 877, 900 and 947. Each first frame and each scrolled second frame was read at 390 px. Chuck-a-luck: the 96% header and the 1:1, 2:1 and 11.36:1 pills match the copy; by the three-dice odds, (75 × 2 + 15 × 3 + 1 × 12.36) / 216 = 0.96. Chuck-a-luck Boost: the 102% header and the 2.88:1 and 11.12:1 pills match its copy, (75 × 2 + 15 × 3.88 + 1 × 12.12) / 216 = 1.02. Horse Race and Horse Race Boost: the 96% and 102% headers match the one-in-six copy and the 5.76× and 6.12× returns. Baccarat: the 98.9% best-bet header is the Banker's 98.94%, and the copy's Tie 85.9% is 85.88% in `js/games/baccarat.js`; the pay pills (Player 1 to 1, Tie 8 to 1, Banker 0.95 to 1) match the copy. Baccarat Boost: the pills (Player 1.07, Tie 9.69, Banker 1.02) match the copy's 101.89%, 102.01% and 102.15%. The printed cursor is `baccaratboost`.
+
 ## Laps backlog 969 (2026-12-03: the laps continue from `coinflip`; 969 is not an audit block, so there is no item 3)
 
 1. **Review lap at 390 px from `coinflip`.** DONE 2026-12-03 (hilo, hiloboost, scratch, scratchboost, plinko, plinkoboost): clean, no change. The earlier 390 px reviews are the hilo and hiloboost routes in blocks 10, 80, 127, 175, 198, 245, 315, 432, 502, 572, 689, 712, 759, 782, 829, 852, 899, 922 and 946; the scratch and scratchboost routes in blocks 10, 57, 58, 80, 175, 222, 245, 292, 315, 362, 409, 432, 479, 502, 549, 572, 689, 759, 829, 899 and 946; and the plinko and plinkoboost routes in blocks 34, 57, 58, 152, 175, 222, 292, 362, 409, 479, 549, 689, 736, 759, 806, 829, 876, 899 and 946. Each first frame and each scrolled second frame was read at 390 px. High-Low and High-Low Boost: the headers (96% and 102%, ties push) match the paragraphs' every-call returns. Scratch Card and Scratch Card Boost: the 3×3 foil grid and Buy card read clean; the Boost pays 1.58×, 3.21×, 10.65× and 53.1×, which match `js/games/scratch-math.js` and its exact 102%. Plinko and Plinko Boost: the 9 bins read clean; the Boost bins (6.43×, 2.12×, 1.15×, 1.07×, 0.43×) match `js/games/plinko-math.js`, and the base bins match their paragraphs. `node tools/ui/return-text.cjs` reports 0 mismatches over 280 routes. The printed cursor is `plinkoboost`.
@@ -7880,6 +7884,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
 - 2026-12-03: Laps backlog 969 item 1 done: 390 px lap from `coinflip` clean, no change; return-text 0 mismatches; cursor `plinkoboost`.
+- 2026-12-03: Laps backlog 970 item 1 done: 390 px lap from `dragontigerboost` clean, no change; pays checked against the pay tables and `baccarat.js`; cursor `baccaratboost`.
 - 2026-12-03: Laps backlog 969 item 2 done: 1280 px lap from `plinkoboost` clean, no change; gap clean on `ffbcefe3` (247 with a line, 33 without; a rerun on the same tree gave 249 and 31, so the count drifts run to run); gap baseline now `ffbcefe3`; cursor `dragontigerboost`.
 - 2026-12-03: Laps backlog 968 item 3 done: full audit clean on `0339d024` (layout 280, contrast 564, keyboard 281, arcade HUD 9); next audit block 971; next: block 969 item 1 from cursor `coinflip`.
 - 2026-12-03: Laps backlog 968 item 2 done: 1280 px lap from `sloth` clean, no change; gap clean on `f5a225ff` (249 with a line, 31 with none; was 250 and 30 on `4646c8dd`); gap baseline now `f5a225ff`; cursor `coinflip`.
@@ -17735,6 +17740,56 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W252-1 Lottery grid at 320: baseline grid top 365 to Draw bottom 1144 (grid to Draw 780 px), 54 px squares. Fixed (UI-W252-1 in css/app.css): 46 px squares at 340 px and under, centred in the columns. Grid to Draw now 697 px (83 px shorter); Draw bottom 1061; the action row is still one row (tops 1005). Audit `--ids lottery --widths 320,390` exit 0.
 - Next: UI-W252-2 (Progress page at 320: no sideways overflow).
+- W252-2 Progress at 320: no sideways overflow (scroll 0). Pass.
+- W252-3 Wheel stage and pays table at 1280 by 800: stage bottom 406, table top 437, overlap 0. Pass.
+- W252-4 Blackjack felt at 1280 by 800: 500 px, 0.62 of the viewport height. Over my 0.6 guess. Decision: keep; the felt is sized so the cards and the chip row fit at this height, and 480 px would cut the hand. Recorded.
+- W252-5 Hero gradient under reduced motion: the existing reduced-motion rule in css/app.css sets `.hero-card::before` to no animation. Pass.
+
+## Section UI-W253: next queue (each with its check)
+
+1. Lottery Draw at 390 after the 320 change (no regression): the Draw bottom stays under 844. Check: a measurement on #/lottery at 390.
+2. Keno pick grid at 320 after the W252 style (not changed; confirm cells are still 44 px or more). Check: `tap-size.cjs --width 320 --ids keno` shows 0 under 44.
+3. Vision: the Mines grid cells at 320 are 44 px or more with the bet panel gap change. Check: a measurement of `.mn-cell` at 320.
+4. Vision: the Roulette spot labels at 320 do not clip (scrollWidth equals clientWidth on each `.spot`). Check: a measurement on #/roulette at 320.
+5. Vision: the lobby tile titles at 320 are on one or two lines (no three-line title). Check: a measurement of `.tile-title` heights at 320: at most two lines.
+
+- Next: UI-W253-1.
+
+## UI-W253 results
+
+- W253-1 Lottery Draw at 390 after the 320 change: bottom 824. Pass.
+- W253-2 Keno tap targets at 320: 89 checked, 0 under 44 px. Pass.
+- W253-3 Mines cells at 320: 25 cells, minimum 44 by 44. Pass.
+- W253-4 Roulette spots at 320: 49 spots, none clipped (scrollWidth within clientWidth). Pass.
+- W253-5 Lobby tile titles at 320: 280 titles, at most two lines. Pass.
+
+## Section UI-W254: next queue (each with its check)
+
+1. Dice felt bottom sits above the Roll button's top at 320 by 844 (no overlap). Check: a measurement on #/dice at 320.
+2. Coin Flip coin at 320: at least 120 px and in view at scroll 0. Check: the coin's rect at 320 on #/coinflip.
+3. Lobby "The Gaming Floor" heading one line at 320. Check: its height at 320 is under 44 px.
+4. Baccarat bet zones at 390: each zone 44 px or more tall. Check: `.bac-zone` heights at 390.
+5. Progress XP bar at 390 at least 10 px tall. Check: `.pg-bar` height at 390.
+
+- Next: UI-W254-1.
+
+## UI-W254 results
+
+- W254-1 Dice felt at 320: felt bottom 434, Roll top 789, clear. Pass.
+- W254-2 Coin Flip coin at 320: 170 by 170, top 227, bottom 397, in view. Pass.
+- W254-3 "The Gaming Floor" heading at 320: 34 px, one line. Pass.
+- W254-4 Baccarat bet zones at 390: 3 zones, minimum 87 px. Pass.
+- W254-5 Progress XP bar at 390: 10 px tall. Pass (at the 10 px limit).
+
+## Section UI-W255: next queue (each with its check)
+
+1. Progress XP bar at 320: at least 10 px tall and its label not clipped. Check: `.pg-bar` height and scrollWidth at 320 on #/progress.
+2. Keno board at 390 after the W252-style checks: the board's bottom is above the pay row's top. Check: measurement on #/keno at 390.
+3. Vision: the Lobby filter bar at 1280 keeps one row. Check: the filter tops are equal at 1280 on the lobby.
+4. Vision: the Blackjack Hit, Stand and Double buttons at 390 share one row. Check: their tops are equal at 390 on #/blackjack after the deal.
+5. Vision: the Roulette total-bet text at 390 is 16 px or more. Check: its computed font size on #/roulette at 390.
+
+- Next: UI-W255-1.
 
 ## UI-W211b result (2026-12-03): crash, edgewalk, twobag, letitride, sumtoten clean
 - Weekly figure: not visible; five-hour figure: not visible.
