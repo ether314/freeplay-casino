@@ -3738,9 +3738,9 @@ Written when the eighth queue closed. Each item names its check; the premise is 
 Written when the ninth queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change: the base Gem Rush Paytable's crown row at 390 px, 2x (`p1/p1-paytable-slots-390.png`, scratchpad). The row's gold tint, the gold crown picture and the gold top prize read together as the wild row, so the T69-K computed-rule read holds by eye too. Item 2 is next.
-2. The Boost lobby tile at 1280 px, 2x, when hovered: whether the lift keeps the ring inside the lobby's row. Premise: the hover lift is the same as at 390 px. Check: a 2x capture of the hovered tile at 1280 px, read by eye.
+2. DECIDED 2026-12-03, no change: the Boost lobby tile on hover at 1280 px, 2x (`p2/p2-boost-hover-1280.png`, scratchpad). The lift is the same as at 390 px, 315 to 320 px wide here, and the BOOSTED badge and frame stay whole inside the tile. Item 3 is next.
 3. The 3D Gem Rush's win picture at 320 px, 2x: whether the crest and ribbon fit at the narrowest phone. Check: `bigwin-shot.cjs <dir> 320 844 2 gem3d`, read by eye against `h3/mega-320-slotsboost.png`.
 4. The base Gem Rush's TOTAL BET cell at ₿100 (the top bet) at 390 px, 2x: whether the widest stack and figure fit the cell. Premise: the bet cell's width is fixed. Check: a 2x capture of the cell at ₿100, stepped with the plus button, read by eye.
 5. The notes: the tenth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the tenth queue's last line.
 
-Item 1 is decided; item 2 is next.
+Items 1 and 2 are decided; item 3 is next.
