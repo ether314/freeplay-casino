@@ -3636,3 +3636,12 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Crown tint on the WIN counter (2026-11-24, from main): a violet glow on `.hud-cell.win`; contrast clean across 492 screens
 - Gem Rush bulb ring (2026-11-24): the bulbs sit round the outside of the cabinet at 390 to 1280 px (`tools/playtest/bulb-ring.cjs`); the ring's edge sat 9 px inside the gold, the picture was letterboxed, and the narrow picture ran to 600 px
 - art lane (2026-12-02, round fifteen weight run): `weight.cjs --width=390 --dpr=2` on gemhd 1070 KB (budget 1600), gem3d 910 KB (1100), the lobby 818 KB (1120), slots 552 KB (770), slotsboost 545 KB (no budget listed). All within budget; no change.
+
+### Queue, reset (2026-12-03)
+The notes above reached round numbers out of order, and their "Next:" pointers conflict. This queue is the source of truth from here: the next session starts at item 1 and does not follow older pointers. Each item names its check.
+
+1. Gem Rush base at 390 px, 2x, the TOTAL BET stack on a Boost bet of ₿1 (`t76b-bet1.png` shows one coin copper). Premise: whether the one-coin stack reads at phone size. Check: a 2x capture at 390 px and a read by eye, recorded as decided or as a change.
+2. The 3D Gem Rush (`#/gem3d`) at 320 px, 2x: the title plaque and the tagline fit, with no sideways scroll. Check: `node tools/ui/audit.cjs --ids gem3d --widths 320` exit 0 and a capture read by eye.
+3. The Boost lobby tile at 1280 px, 2x: its ring and badge read against the lobby's dark. Check: `node tools/playtest/tile-states.cjs` exit 0 and a crop read by eye.
+4. The Gem Rush big-win card at 320 px, 2x: the amount's rule (bigwin-rule.cjs at 320) and the card's fit. Check: `node tools/playtest/bigwin-rule.cjs` at 320, exit 0 or the crossing named with its figures.
+5. Notes hygiene: `docs/lanes/art.md` has conflicting "Next:" pointers. Check: `grep -n "^Next" docs/lanes/art.md` returns one current pointer, and the older pointers are marked superseded.
