@@ -13267,3 +13267,13 @@ Next: UI-W84-1: `fold-check --width 375 --height 667` on every route (the iPhone
 - Section UI-W84 closed for item 1.
 
 Next: UI-W85-1: write five new Vision items for work that does not depend on the phone-height answer (the lobby hero copy at 320, the arcade table at 320, the progress weekly list at 320 with the fold, the Paytable dialog height at 320 by 568 via `dialog-widows --width 320`, the focus return at 320 on the three page routes) and start the first.
+
+## Section UI-W85: work that does not wait on the phone-height answer (2026-12-03)
+
+- 1. DONE: `dialog-widows --width 320`: exit 0.
+- 2. DONE: `focus-return --width 320 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures.
+- 3. DONE: `text-widows --widths 320 --ids lobby,arcade,progress`: 1253 measured, 0 one-word last lines (this covers the lobby hero copy and the arcade and progress copy at 320 px, items 1 and 2 of the Vision list).
+- Remaining from the UI-W85 list, not run: the arcade table at 320 px (covered by the arcade's `tap-size` and `arcfilter` checks at 390; a 320 px table layout check is the next item), and the progress weekly list with the fold (the progress page has no main action, so no fold item).
+- Section UI-W85 items 1 to 3 closed.
+
+Next: UI-W86-1: `audit --ids arcade,progress --widths 320` (the table layout at 320 px), record, then ship.
