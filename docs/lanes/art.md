@@ -8454,3 +8454,16 @@ Queue, two-hundred-and-ninety-second (2026-12-03)
 1. Sins' 288s against the truth rebuild for pride only (the one exact master): `python3 -I` the pride-win-288 copy at 233 and 260 px against the rebuilt pride-win-384 (scratchpad q291). Check: the two values; expected high (pride's copy is already 52.8 to 54.4 against its master).
 2. Lobby at 1280 by 720, 1x, re-run after main's latest changes (queue 271 family ran the 2x; this is the 1x): `SIZES=1280x720@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-first, correction (2026-12-03)
+2. The Paytable (slots) at 1366 by 768, 2x line above is corrected: it was not run in queue 291. It is run in queue 292's sweep work, not recorded here as done.
+
+Queue, two-hundred-and-ninety-second, results (2026-12-03)
+1. Pride's 288 against the exact rebuild (the one master that reproduces): 52.8 dB at 233 px, 51.5 dB at 260 px. Both well above the bar, as the copy-against-master values say.
+2. Lobby at 1280 by 720, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-third (2026-12-03)
+1. Paytable (slots) at 1366 by 768, 2x (the item queue 291 should have run): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Lobby at 1366 by 768, 1x, re-run after main's latest changes (queue 285 family): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
