@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush SPIN sheen is drawn from a copy sized to its button
+
+The light sweep across the SPIN button now uses a 256 px copy on phones and a 96 px copy on desktop (a 48 px copy on 1x desktop screens), in place of the 512 px file it was drawing at 2 to 12 times its size. The sweep is a blurred gradient, so the picture is the same to the eye. Checked: `picture-sizes.cjs slots` at 390 and 1280 px, 2x, flags nothing for the sheen; the Gem Rush fingerprints match; the SPIN button reads clean in a still at 390 px, 2x (the sweep itself moves, and a still does not show it). The Boost sheen is unchanged and is the next item.
+
 ## Art lane: the Gem Rush lobby velvet, the three-coin stack and the SPIN sheen copies fit their boxes
 
 The lobby's slots tile at desktop 1x, the three-coin stack on the narrowest 2x phones, and the SPIN on 1x desktops (base and Boost) now draw copies sized for their boxes, so less is loaded for the same picture. Checked: the tiles read clean by eye at desktop 1x and phone 2x, and the big win card at phone 1x shows no cut halo.
@@ -115,6 +119,10 @@ At phone width the Arcade's mini-game blurbs and the Progress page's weekly line
 ## UI lane: Dice's and Baccarat's bet lines fit one row on phones, so Roll and Deal are in view
 
 - On phones 560 px wide and shorter than 900 px, the bet line on Dice, Dice Boost, Baccarat and Baccarat Boost sits on one row (the bet label, the amount, the tool buttons and the main button). Roll and Deal are in view at 390 by 844 px (Dice folded at 1024 px before the earlier changes and 890 px after them; Baccarat at 895 px before this change). The audit at 320, 360 and 390 px is clean.
+
+## UI lane: Lucky Numbers' Draw button is in view on phones
+
+- On phones 560 px wide and shorter than 900 px, Lucky Numbers has smaller draw balls, a shorter draw strip, shorter action buttons and a tighter gap between its blocks. Draw moves from 876 px to 0 px below the fold at 390 by 844 px (it was 32 px below). The number grid keeps its 44 px cells. The audit at 320, 360 and 390 px is clean.
 
 ## UI lane: Mines' Start button is in view on phones
 

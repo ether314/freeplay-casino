@@ -12616,3 +12616,10 @@ Next: UI-W37-1: find why `balance` leaves those two lines alone (the Arcade blur
 - Audit `--ids dice,boostdice,baccarat,baccaratboost --widths 320,360,390`: clean.
 - The same pattern is the owner choice recorded for Lottery's draw strip only; Lottery is not changed here.
 - Next: UI-W31-2: the Lottery draw strip (32 px over). Decide and measure as UI-W30 did.
+
+## UI-W31-2 (2026-12-03): Lucky Numbers' Draw in view at 390 by 844
+
+- Correction: the UI-W29 note called Lottery's 32 px a measured floor. That was wrong: it counted the grid and the draw strip but not the action buttons' padding (60 px tall, from 14 px padding) or the screen's 12 px gaps. The floor is not a floor.
+- DECIDED, `css/lottery.css` phone rule: draw balls 46 px (was 52), draw strip 46 px minimum (was 56), the draw wrap's gap 6 (was 8), the Quick pick, Clear and Draw buttons' padding 12 px top and bottom (`.game.lottery .gs-actions .btn`, scoped to this screen because `gs-actions` is shared by eight arcade games), and the screen's gap 8 px (`.game.lottery`). The number grid's cells stay at 44 px and above.
+- Result: Draw bottom 876 px before (32 over), 0 folds after (`fold-check --ids lottery`). Audit `--ids lottery --widths 320,360,390`: clean.
+- Next: the lane's parked items are all measured at 0 folds now at 390 by 844 except Keno, Roulette, Wheel (very tall) and Vault. The next item is UI-W32-1: the same measure at 360 by 740, a common Android size, which no check has covered yet.
