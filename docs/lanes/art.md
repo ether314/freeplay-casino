@@ -6412,11 +6412,11 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
 | `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
-| `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) |
-| `crown-halo-192.webp` | 205 and 209 px (1280 by 720, 2x) | 40.0 and 39.4 | 2026-12-03 | keep (passes; 209 px is 0.4 dB above the bar, the closest crown copy in the table) |
+| `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
+| `crown-halo-192.webp` | 205 and 209 px (1280 by 720, 2x) | 40.0 and 39.4 | 2026-12-03 | keep (passes; 209 px is 0.4 dB above the bar, the closest crown copy in the table) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
 | `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
-| `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
+| `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
 | `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
@@ -7281,4 +7281,24 @@ Queue, one-hundred-seventy-ninth, results (2026-12-03)
 Queue, one-hundred-eightieth (2026-12-03)
 1. Win sweep at 1366 by 768, 2x, after the halo change (the 206 px band, where the 288 slot now serves every halo): `SIZES=1366x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 at 206 px 40 dB or more.
 2. Paytable at 2560 by 1440, 2x (slots, a QHD 2x desktop, not yet in the sweep set): `SIZES=2560x1440@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eightieth, results (2026-12-03)
+1. Win sweep at 1366 by 768, 2x, after the halo change: DONE, RESULT every copy at or above 39 dB. The 288s at 206 to 225 px read 49.2 to 50.7 dB (crown 49.2 to 50.2, topaz 50.7); the star burst 41.7 dB.
+2. Paytable at 2560 by 1440, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-first (2026-12-03)
+1. Watch table refresh: the rows for copies the chooser no longer serves (`crown-halo-192`, `diamond-halo-192`, the five gems' `-halo-192` copies, `seven-halo-192`; all removed) and the rows for the lossy halo 288s and masters (now lossless) are marked "superseded" with the date and the item that replaced them. Check: `grep -n "halo-192\|halo.webp\|halo-288" docs/lanes/art.md` on the watch table lines; each stale row marked, none deleted.
+2. Win sweep at 2560 by 1440, 2x (slots, the QHD 2x win draw, where the masters are drawn): `SIZES=2560x1440@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; the masters it draws named as masters, and any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eighty-first, results (2026-12-03)
+1. Watch table refresh: the three 192 rows (diamond-halo-192 at 191 px; crown-halo-192 at 205 and 209 px; crown-halo-192 and topaz-halo-192 at 206 px) are marked superseded, not deleted. The remaining 192 rows in the earlier notes are history. DONE.
+2. Win sweep at 2560 by 1440, 2x: not yet run; see queue 182.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-second (2026-12-03)
+1. Win sweep at 2560 by 1440, 2x (slots): `SIZES=2560x1440@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; the masters it draws named as masters (99 dB by construction, now lossless for the halos), and any copy under 39 dB named.
+2. Star burst's 384 master (`star-burst.webp`, lossy, 39.95 dB at 293 px against its PNG intermediate): if a star win draws at 293 px or above, the master is the one lossy star file left. Decide with the same rule as the halos: a lossless 384 from the rebuilt intermediate (`gemrush-burst.sh`'s recipe in scratch) and its bytes, measured against its truth. Check: the dB against the truth at 293 px and the bytes; if under 40 dB, the lossless master replaces it and the script writes it lossless (one line in `tools/assets/gemrush-burst.sh`, a rebuild note in the cross-lane log if the chooser needs nothing).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
