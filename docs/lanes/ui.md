@@ -10931,3 +10931,17 @@ Next: UI-V43-1.
 - 2026-12-03: UI-V43-2 PASS: the focused filter chip has a solid 2 px white outline at 1280 px, far above 3:1 on the dark background. No change.
 - 2026-12-03: UI-V43-3 read (Dice at 1280 by 800): the header, the return line and the controls read in order, nothing clashes. No change.
 - 2026-12-03: UI-V43-4 and 5 not needed (no CSS changed). Section UI-V43 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V44 from the Vision list.
+
+## Section UI-V44: a full verification after the CSS changes of UI-V39 to V43
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+Why: the progress card, the pick button, the jump chips and the arcade sort headers changed CSS after the last full layout audit (UI-V38). Each change was checked on its own routes; this section checks the whole set.
+
+1. Full default layout audit (`audit.cjs --report <scratchpad>/v44-full.txt`, background, lane-waiting). Check: exit 0 and DONE.
+2. Full keyboard audit (`audit.cjs keyboard --report <scratchpad>/v44-kb.txt`, background). Check: exit 0.
+3. Contrast audit (`audit.cjs contrast --report <scratchpad>/v44-contrast.txt`, background). Check: exit 0.
+4. Whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, background, PROGRESS file). Check: 281 routes "errors": "none".
+5. Notes-only ship (no code change expected); any finding is fixed in its own section. Check: exit 0.
+
+Next: UI-V44-1.
