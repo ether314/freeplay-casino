@@ -6285,6 +6285,17 @@ Written when the one-hundred-first queue closed. The 1x phone halo draw path sta
 2. Sins at 390 by 844, 1x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=390 H=844 DPR=1`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px (on a 1x phone the sin cell is 64 px or so, so this may draw a smaller rung than the 288).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
+Queue, one-hundred-fourth, results (2026-12-03)
+1. Sins at 1366 by 768, 1x: DONE, no change. The sloth 288 copy drawn at 119 to 120 device px (the cell is scaled, not 146). `ptpsnr2.py` at 119 and 120: sloth 42.2 dB both.
+2. Star burst at 1920 by 1080, 1x: NOT SEEN in two runs of the new probe (113 and 112 spins, 225 in all). Drawn instead: halo 192 copies at 146 px (amethyst, ruby, emerald, crown, topaz, seven; all measured earlier at 146 px, 47.5 to 52.3 dB) and crown-halo-192 at 147 px (one spin). Parked: "Blocked (2026-12-03): Tried: one-hundred-fourth item 2, the star burst at 1920 by 1080, 1x: two `win-draws.cjs` runs (225 spins) saw no star. Would unblock: a forced star win in a scratch page, or a 1x probe at another width. Not taken again until one exists."
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fifth (2026-12-03)
+Written when the one-hundred-fourth queue closed. The 1x phone halo draw path and the 1920 by 1080, 1x star stay parked.
+1. Star burst at 1366 by 768, 1x: `IDS=slots W=1366 H=768 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: the star's file and px if seen, with `ptpsnr.py` on its 288 copy at its px; otherwise "not seen" with the spin count.
+2. Halo 192 copies at 147 px: `ptpsnr.py 147 crown-halo-192.webp` (the one-off drawn in the last run; the band of 146 to 147 should read the same). Check: the PSNR; passes at 39 dB or above.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
 ## Watch list (one line per copy that passes only just; updated 2026-12-03)
 
 | Copy | Drawn at | PSNR (dB) | Measured | Decision |
