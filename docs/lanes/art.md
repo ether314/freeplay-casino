@@ -5252,3 +5252,11 @@ Written when the twenty-ninth queue closed. Each item names its check.
 1. The lobby's sprite tiles at 320 by 568, 1x, WebGL off: the copy each tile takes and the PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
 2. The lobby crown's copy choice at 1280 by 800, 1x, WebGL off (the 124 px `sizes` of the ui lane's `js/lobby.js`): a decision whether the 96 copy (41.9 dB at 83 px, 1.16 times) should replace the 128 copy there. Check: the decision and its reason in these notes, with the cross-lane line if the ui lane's file changes.
 3. Item 3 of the twenty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirtieth item 1 (DONE 2026-12-03, `lobby320.cjs`, the lobby's sprite tiles at 320 by 568, 1x, WebGL off; PIL premultiplied PSNR at the drawn size; the coin is flat art and not judged):
+- Art tile `l` and the Gem Rush art tiles: crown-128 at 95 px 46.7 dB; seven-96 at 95 px 42.8 dB; crown-128 (the Vault art tile `c`) at 96 px, as above.
+- Art tile `c` (Gem Rush art, min(30vw, 107px)): diamond-144 at 100 px 45.6 dB, and after the shared-URL reuse below, diamond-192 at 100 px (1.92 times, bytes only, recorded as a limit in the tool).
+- Hero gems: diamond-144 at 155 px 35.1 dB (UNDER the bar, the sizes hint was 130 px; the 150 px CSS width draws 155 device px at 320 to 360, 1x). FIXED: the hint for 1x narrow phones is 156 px (lobby.js, `heroGems`, cross-lane line in cross-lane.md), and diamond-192 at 155 px reads 45.5 dB.
+- Hero gems: crown-128 at 122 px 39.1 dB (passes, marginal; the hero's own 124 px hint; no change).
+- Coin-128 at 97 and 106 px: flat art, not judged by the sprite tool.
+Checks: `sprite-ratio --routes lobby --cases 320x568@1,320x568@2,390x844@1,1280x800@1 --webgl-off`: exit 0, 3 parked, 0 new rows.
