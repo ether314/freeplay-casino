@@ -12670,3 +12670,17 @@ Next: UI-W39-1: `node tools/ui/text-widows.cjs --widths 1280` on all routes; rec
 Next: UI-W39-3: `node tools/ui/tap-size.cjs --width 1280 lobby arcade progress` (route ids; lobby is ''), record the count, fix any lane-owned control under 44 px, then ship.
 - UI-W32 Vision 5, MEASURED, parked with the bet-panel class (2026-12-03): Dice Duel at 360 by 740: Roll bottom 849 px (109 over). Blocks: pays row 614 to 663, chips 679 to 727, a two-row bet line (BET, amount, ½, 2×, Clear at 741 to 785; Roll at 797 to 849), hint below. At 328 px the bet line needs 32 + 67 + 156 + 116 + gaps, so it cannot fit one row (the 390 px one-row fix needs 358 px). Same unblock as Mines: the bet panel redesigned for short and narrow phones (an owner layout choice). Not changed here.
 - UI-W32 Vision: the bet-panel class at 360 by 740 (Mines, Dice Duel, and the bet-line screens of the same shape) is the next owner decision. Lucky Numbers (1050 px) and Keno (1455 px) at 360 by 740 remain as Vision items 2 and 3.
+
+- UI-W39-3 MEASURED (2026-12-03): `tap-size --width 1280 lobby arcade progress`: 431 pointer targets, 10 under 44 px: lobby 5, arcade 4 (2 x `a.mg-back` 87x36, 1 x `a.` lines), progress 1 (`button.filter` x5 at 36 px high). DECISION: the 44 px rule is the phone-width rule (REVIEW.md, the phone-width item), so these desktop sizes are recorded, not fixed here; a desktop fix would widen targets that the phone layout sets on purpose. Blocked only if the owner asks for desktop targets too (person-only, not written to REVIEW.md: the phone rule is the measured one).
+
+Next: UI-W39-4: `node tools/ui/headings.cjs` three runs in a row; record the three results, then ship.
+- UI-W39-4 DONE: `headings.cjs` three runs in a row: exit 0 each (the render-wait fix holds).
+- UI-W39-5 DONE (above): focus-return at 1024 px, 3 dialogs, 0 failures.
+- Section UI-W39 closed. New Vision items, each with its check:
+  1. Desktop tap targets: the 10 targets under 44 px at 1280 px (UI-W39-3) get a written decision in REVIEW.md as a person-only question, checked by `tap-size --width 1280 lobby arcade progress` (the list is the evidence).
+  2. The Progress filter pills at phone width: check `tap-size --width 390 --ids progress` shows 0 under 44 px on `button.filter`.
+  3. The `text-widows` sweep (320, 390, 1280) runs on every ship as a standing guard: check 0 one-word lines at each width.
+  4. `landscape-check --ids arcade,progress` (sideways rows on the page routes): check exit 0 or a recorded line for each.
+  5. `dialog-widows --width 390 --ids arcade,progress` standing guard: check 0 one-word last lines (currently 0).
+
+Next: UI-W40-1: item 2 above: `node tools/ui/tap-size.cjs --width 390 progress arcade`; if any `button.filter` is under 44 px, raise its height in css/app.css (`.filter` min-height 44 px at phone widths already exists at line ~678; confirm it applies to the Progress pills), then ship.
