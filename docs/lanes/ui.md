@@ -11183,4 +11183,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `landscape-check.cjs --viewports 1024x768` (a laptop-sized window). Check: no sideways scroll on any route.
 5. Vision: `fold-check.cjs` at 1024 by 768 px for the game screens. Check: a count and the routes whose main button is below the fold.
 
-Next: UI-V55-1.
+- 2026-12-03: UI-V55-4 reading (recorded limit): `landscape-check.cjs --viewports 1024x768`: 281 screens, sideways scroll 0, dialogs 295 opened with Close in reach 0. Nine game screens need a scroll to reach the main action in a 1024 by 768 window (diceduel and diceduelboost, keno and kenoboost, lottery, roulette and rouletteboost, sixsymbols and sixsymbolsboost; the action sits 4 to 244 px below the fold). The lobby's first tile row starts at 886 px. Decision: a recorded limit, not a fix: the stage is tall by design on 4:3 landscape, the action is reachable by scrolling, and a shorter stage would change the game screens for every width.
+- 2026-12-03: UI-V55-5 not run: `fold-check.cjs` checks 390 by 844 px only (its header names that size); a 1024 by 768 check would need a new option in the tool. Recorded; not started.
+- 2026-12-03: UI-V55-1 and UI-V55-2 and UI-V55-3 are the next items.
+
+Next: UI-V55-1 (the lobby's first tile row at 1024 by 768 px: measured as 886 px top above; a reading only), then UI-V55-2 and UI-V55-3.
