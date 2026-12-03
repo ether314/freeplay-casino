@@ -15150,21 +15150,35 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Text widows on every route at 390 px: `text-widows --widths 390` exit 0 (standing, after the no-match change).
 - Next: UI-W157-1 (Coin Pusher at 390 px, after checking the route id).
 
-## Section UI-W157 result (2026-12-03): items 1, 2, 3 and 5 clean; item 4 skipped by its own condition
+## UI-W167 result (2026-12-03)
 
+- Roulette at 390 px after a ₿1 chip on Red: audit clean (W166); the placed chip shows on the Red cell and the table fits the width.
+- Vault Key at 320 px after Add ₿5, Deal and one card pick: audit clean (W166); the reveal shows LOCK and KEY with the verdict line. The "Achievement unlocked" toast (first round) covers the bottom of the action row while it is up, the same temporary overlap as UI-W165-1 (pointer-events none, so taps still land).
+- Lobby at 390 px, scrolled to the tile grid: audit clean (W166); the first tiles (Gem Rush, Gem Rush 3D, Hold & Win) fill the column and their ENTER buttons fit.
+- Dice Roll at 1024 px: audit clean; the Roll button sits at the bottom edge of an 844 px viewport, which is expected.
+- Progress at 1280 px: audit clean; the viewport shows the page top only. The Achievements control is a link, not a button, so the step to open the list did not run and the opened-list read is still open (carried into W168).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W168: next queue, by looking
+
+1. Progress at 1280 px with the Achievements list open (click the link by its text): viewport read. Check: `audit --ids progress --widths 1280` exit 0 plus the viewport read after the click.
+2. Stack Tower at 1024 px after Start and two drops: viewport read of the tower. Check: `audit --ids stack --widths 1024` exit 0 plus the viewport read after the drops.
+3. Whack-a-Gem at 768 px after Start: viewport read of the playfield. Check: `audit --ids whack --widths 768` exit 0 plus the viewport read after Start.
+4. Sloth at 768 px after one spin: viewport read of the win state. Check: `audit --ids sloth --widths 768` exit 0 plus the viewport read after one spin.
+5. Gem Swap at 768 px: viewport read of the board. Check: `audit --ids gemswap --widths 768` exit 0 plus the viewport read.
+
+- Next: UI-W168-1 (Progress achievements list at 1280 px).
+
+## Section UI-W157 result (2026-12-03): items 1, 2, 3 and 5 clean; item 4 skipped by its own condition
 - UI-W157-1 Coin Pusher at 390 px: audit exit 0; screenshot read: scoreboard, shelf, drop prompt fit. No change.
 - UI-W157-2 Marble Race at 768 px (route id `marbles`, checked with `audit list`): audit exit 0; screenshot read: five marble chips, the track, Start race and rules fit. No change.
 - UI-W157-3 Penalty Shootout at 320 px: audit exit 0; screenshot read: goal, pitch, prompt and the rules text run down with no sideways scroll. No change.
 - UI-W157-4 not re-run: the lobby's tile code (`js/lobby.js`) has not changed since UI-W146-Q2 (its last commit is older), so the 1440 px tile-frame check stands.
 - UI-W157-5 `text-widows --widths 390` exit 0: 1430 paragraphs and titles, 0 one-word last lines.
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-
 ## Section UI-W158: next queue, by looking (2026-12-03)
-
 1. Ring Toss (or the closest route in `audit list`) at 390 px: `audit --ids <id> --widths 390` exit 0 plus a screenshot read.
 2. Lucky Numbers at 768 px: `audit --ids luckynumbers --widths 768` exit 0 plus a screenshot read (check the id with `audit list` first).
 3. Quick Draw at 320 px: `audit --ids quickdraw --widths 320` exit 0 plus a screenshot read (check the id first).
 4. Achievements list on Progress at 320 px, the locked and unlocked filters: tap "Unlocked only" and screenshot. Check: `audit --ids progress --widths 320` exit 0 plus the read.
 5. Keyboard at 320 px for Marble Race and Penalty Shootout: `audit keyboard --ids marbles,penalty --widths 320` exit 0.
-
 - Next: UI-W158-1 (check the route id first).
