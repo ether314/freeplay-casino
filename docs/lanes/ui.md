@@ -12823,3 +12823,25 @@ Next: UI-W48-1: write five new Vision items from the lane goal, each with its ch
 - UI-W35 Vision 1, DONE (2026-12-03): tablet portrait, `fold-check --width 768 --height 1024` (full run): 0 folds of 262 action buttons. No change needed.
 - UI-W35 Vision 2, DONE (2026-12-03): `audit.cjs keyboard --ids dice,boostdice,baccarat,baccaratboost` (the bet-line screens changed in UI-W31-1): clean, 4 screens, exit 0.
 - Next: Vision 3 (the contrast run after the spacing changes, in the background with one wait), then Vision 4 (landscape phones) and Vision 5 (the widow scan).
+
+## Section UI-W48: five new Vision items (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. Vision: `picture-gap --width 1024 --min 10`: the game pictures at the laptop width (the phone check is UI-W45-3). Check: exit 0.
+- 2. Vision: `dialog-widows --width 1024`: the Paytable and "Your numbers" paragraphs at 1024 px. Check: exit 0.
+- 3. Vision: `text-widows --widths 1024` on all routes: check 0 one-word last lines.
+- 4. Vision: `small-text --below 11 --width 768` on all routes: check exit 0.
+- 5. Vision: `tap-size --width 768 lobby arcade progress`: check 0 under 44 px, or each named and recorded.
+
+Started: UI-W48-1.
+- UI-W48-1 DONE: `picture-gap --width 1024 --min 10`: 101 pictures, 0 closer than 10 px (exit 0).
+- UI-W48-2 DONE: `dialog-widows --width 1024`: exit 0.
+
+Next: UI-W48-3: `node tools/ui/text-widows.cjs --widths 1024` on all routes; fix any one-word line, then ship.
+- UI-W48-3 DONE: `text-widows --widths 1024` on all routes: 1431 measured, 0 one-word last lines.
+- UI-W48-4 DONE: `small-text --below 11 --width 768` on all routes: 0 under 11 px.
+- UI-W48-5 FOUND AND FIXED (UI-W49): `tap-size --width 768 lobby arcade progress`: 2 targets under 44 px, both the "Lobby" back link (`a.mg-back`, 87x36) on arcade and progress. The phone rule that sets it to 44 px stops at 560 px, so at 561 to 768 px it stayed 36 px. Fix: a rule in css/app.css for 561 to 768 px setting `body .mg-back` to min-height 44 px (the phone rule's own value). Check after the fix: `tap-size --width 768 arcade progress`: 0 under 44 px (45 targets); `audit --ids arcade,progress,lobby --widths 768`: exit 0; `audit --ids arcade,progress --widths 390`: exit 0.
+- Section UI-W48 closed.
+
+Next: UI-W50-1: write five new Vision items (the tablet width 561 to 768 px is now measured for taps; next: the Paytable Close and dialog controls at 768 px, the hero at 561 px, the tile grid at 600 px, the balance pill at 600 px, and `fold-check --width 768`), each with its check, and start the first.
