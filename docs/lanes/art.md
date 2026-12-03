@@ -9174,4 +9174,14 @@ Queue, three-hundred-and-forty-first (2026-12-03)
 2. The Pretty Girls screen at the narrowest phone: `node tools/playtest/art-shot.cjs 320 568 2 girls <out.png>`, read by eye (the portraits at the reel size). Check: one line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0bddc75c. Check: one line here.
 
-Next: queue 341 item 1.
+Queue, three-hundred-and-forty-first, results (2026-12-03)
+1. The banding check on the Vault Rush Boost backdrop at 1280 by 720, 1x (`q340-vaultboost-1280-1x.png`, scratchpad): DONE, no banding. Along x 150 to 240, y 300: the largest step between neighbouring pixels is 2 levels, with 0 steps of 3 or more; the levels run from (68, 38, 8) to (82, 46, 12). At y 600: the largest step is 2, 0 steps of 3 or more; the levels run from (49, 24, 5) to (70, 41, 16).
+2. The Pretty Girls screen at 320 by 568, 2x (`q341-girls-320-2x.png`, crop `q341-girls-320-crop.png`): DONE, sharp. The portraits at reel size read clearly, with the faces and hats distinct. The plaque's title wraps to two lines (PRETTY / GIRLS) and fits; not an art fault.
+3. ui reply check: DONE. 0 new replies since 0bddc75c: `git diff 0bddc75c..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-second (2026-12-03)
+1. The Pretty Girls lobby tile at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png> "a.tile[href=\"#/girls\"]"`, read by eye. Check: one line (the portrait and the tile's picture, sharp or soft).
+2. The banding check on the slots backdrop at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 slots <out.png>`): read two rows of the brown backdrop (x 20 to 60 at y 300, and at y 700) and count the neighbour steps of 3 or more levels, as queue 341 item 1 did. Check: the step counts per row; a run of 3 or more levels becomes an item that names the backdrop's file.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since d797fc32. Check: one line here.
+
+Next: queue 342 item 1.
