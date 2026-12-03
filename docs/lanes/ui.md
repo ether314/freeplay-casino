@@ -11811,3 +11811,4 @@ Weekly figure: not visible; five-hour figure: not visible (the session's usage d
 5. Vision: the 320 by 568 phone folds, the count against the recorded 258 of 262. Check: the count is recorded; not higher.
 
 Next: UI-V81-1.
+- 2026-12-03: UI-V81-1 PARTIAL (Mines, and its boosted twin): `css/mines.css` phone rule (560 px wide and 900 tall or less): grid 300 px (cells 48 px), readout padding 6 px, chips 48 px. Start bottom 961 to 882 px at 390 by 844; still 38 over (my estimate of 27 was low: the readout's two rows are the rest). Audit clean on `mines`, `minesboost` at 320 and 390. Left: 38 px, the readout in one row (a layout choice, not made here).
