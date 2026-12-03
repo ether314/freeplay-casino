@@ -6202,3 +6202,8 @@ Written when the ninety-fifth queue closed. The sweeps of copies at drawn sizes 
 1. Diamond 128 copy, a decision for the games lane (see the ninetieth note): write a one-line proposal in `docs/lanes/cross-lane.md` under the art lane's heading, with the 47.7 dB figure at 88 px and the 39.6 dB figure for the 96 now drawn. Check: the line exists on main after the ship; no `slots.js` edit.
 2. Bytes per symbol set: measure the total size of the 288, 384 and halo 192 sets (`du -cb` on the files in `assets/symbols-3d/webp/`) and write the figures here. Check: three totals, and a note on which set a phone loads on a win (the 288 and 384 are the reel's; the halo 192 is fetched only on a win).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-sixth, results (2026-12-03)
+1. Diamond 128 proposal: written as one line in `docs/lanes/cross-lane.md` (a proposal for the games lane, not a change to `slots.js`). Check met on the branch; on main after the ship.
+2. Bytes per set (`assets/symbols-3d/webp/`, 2026-12-03): the 288 set (all `-288.webp`) is 515,574 bytes; the 384 masters (the nine symbols) are 457,960 bytes; the eight halo 192 copies are 332,286 bytes, fetched only on a win.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
