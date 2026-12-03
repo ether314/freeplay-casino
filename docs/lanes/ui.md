@@ -19928,6 +19928,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W293-1.
 
+## UI-V9bn results (2026-12-03): all pass, no code
+- V9bn-1: the search count line comes before `#game-tiles` in the DOM (it is hidden with no query, so it is read only when shown). Pass.
+- V9bn-2: the featured card's top border is solid at 390. Pass.
+- V9bn-3: the "Today's pick" line is 13 px at 390. Pass.
+- V9bn-4: both "Achievements" and "Arcade" open links are 70 px tall at 390. Pass.
+- V9bn-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bo (the UI-V9bn queue is done).
+
+## Section UI-V9bo: next queue (2026-12-03)
+1. UI-V9bo-1 (Vision): the "Today's pick" card's game link is reachable by keyboard and has a focus ring at 390. Check: focus the pick's link, computed outline is not `none`. Files: css/app.css only if it fails.
+2. UI-V9bo-2 (Vision): the "Achievements" open link goes to the achievements dialog or page and back returns focus to it. Check: activate, then Escape, focus is back on the link. Files: js/lobby.js only if it fails.
+3. UI-V9bo-3 (Vision): the "Arcade" open link goes to the arcade view and the lobby's search is still reachable by "/" after. Check: activate Arcade, press "/", focus is in the search field. Files: js/lobby.js only if it fails.
+4. UI-V9bo-4 (Vision): the lobby's `.pg-pick` text names a real game (the pick's name is in the lobby catalogue). Check: the pick's name appears in `games`. Files: js/lobby.js only if it fails.
+5. UI-V9bo-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bo-1.
 ## UI-W293 results
 
 - W293-1 `result-overlap.cjs --width 1280`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
