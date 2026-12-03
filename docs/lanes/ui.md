@@ -1692,7 +1692,14 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Laps backlog 1044 (2026-12-03: the laps run from `sixcount`; 1044 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1044 is complete when items 1 and 2 are done)
 
 1. **Review lap at 390 px from `sixcount`.** DONE (2026-12-03). `shots --after sixcount --count 6 --widths 390` covered sixcountboost, coinstreak, coinstreakboost, diceduel, diceduelboost and pickthree; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Six Count Boost 102% (`simulate-sixcount` 102.0000%); Coin Streak 96% (`simulate-coinstreak` 96.0000% at each cash-out point) and its Boost 102% (102.0000%); Dice Duel 96% (copy 96.01%, `simulate-diceduel` 96.0069%) and its Boost 102% (copy 102.22%, 102.2184%); Pick Three of Ten 96% (`simulate-pickthree` 96.0000%). Pills and rungs against the math files: Six Count Boost 0.28, 1.77, 9.61 and 53.22 to 1; Coin Streak 1.92 to 30.72 (Boost 2.04 to 32.64); Dice Duel 0.91 and 1.05 to 1; Pick Three 4 and 9.2 to 1. Every one of these is an exact cent at ₿5.00. The YOU plaque in Dice Duel sits on the table's top rim, centred and not clipped; no change. Cursor for item 2: `pickthree`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1044d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`pickthree`).** DONE (2026-12-03). `shots --after pickthree --count 6 --widths 1280` covered pickthreeboost, doubles, acehunt, suithunt, wildtriple and wildtripleboost; each first frame read; `audit --ids --widths 1280` exit 0 (clean) and `fold-check` 0 folds and 0 gaps. Returns against the simulators: Pick Three of Ten Boost 102% (`simulate-pickthree` 102.0000%); Lucky Doubles 96% (`simulate-doubles` 96.0000%); Ace Hunt 96% in its header and 96.15% in its copy (96.1538%); Suit Hunt 96% (96.0000%); Crown Wild Triple 95.90% (`simulate-wildtriple` 95.9000%) and its Boost 102% in the header with 102.01% in its copy (102.0070%). Labels at a ₿5.00 stake, against the cent: Pick Three Boost 4.25 and 11.15 to 1 (₿21.25 and ₿55.75 of profit); Lucky Doubles 4.76 (₿23.80); Ace Hunt 11.5 (₿57.50); Suit Hunt 2.84 (₿14.20); Crown Wild Triple 720, 270, 54, 27 and 14 to 1 (₿3,600, ₿1,350, ₿270, ₿135 and ₿70); Crown Wild Triple Boost's cherries 17.94 to 1 (₿89.70). All exact, and each pay is the one its math file states (`pickthree-math.js`, `doubles-math.js`, `acehunt-math.js`, `suithunt-math.js`, `wildtriple-math.js`). No stage looked off-centre in the frames, so nothing was measured and no change was made. Cursor for block 1045 (a lap block): `wildtripleboost`.
+
+## Laps backlog 1045 (2026-12-03: the laps run from `wildtripleboost`; 1045 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1045 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `wildtripleboost`.** DONE (2026-12-03). `shots --after wildtripleboost --count 6 --widths 390 --out <scratchpad>/lap1045` covered bellbonus, bellbonusboost, stardouble, stardoubleboost, rising and risingboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Bell Bonus 96.03% (`simulate-bellbonus` 96.0275%) and its Boost 102% (copy 102.00%; 101.9996% with the free spin); Star Double 96.18% (`simulate-stardouble` 96.1750%, an exact half that the copy rounds up) and its Boost 102% (102.0000%); Rising Three 95.94% (`simulate-rising` 95.9373%) and its Boost 102% with 102.01% in its copy (102.0110%). Pills against the math files: Bell Bonus 200, 25 and 10 to 1 (`PAY`) and the first-reel cherry 3.26 (3.57 in the Boost); Star Double 345, 173, 35, 17 and 9 to 1 (`PAY`) and 355, 190, 36, 18 and 9.5 (`BOOST_PAY`), with "a win with a star pays 2×" as a multiplier on the win, not a profit pill; Rising Three 5.95 to 1 (`PAY`) and 6.39 (`BOOST_PAY`). At a ₿5.00 stake every label is an exact cent (for example ₿1,000 of profit at 200 to 1, ₿17.85 at 3.57, ₿47.50 at 9.5, ₿31.95 at 6.39). No stage looked off-centre at 390 px, so nothing was measured and no rule was written. One finding for the games lane, logged in `cross-lane.md`: `rising-math.js` lines 4 to 6 put the Player-favored comment above `PAY`; the values are right. No change by the ui lane. Cursor for item 2: `risingboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`risingboost`).** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1045d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+
+## Laps backlog 1044 (2026-12-03: the laps run from `sixcount`; 1044 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1044 is complete when items 1 and 2 are done)
 
 ## Laps backlog 1043 (2026-12-03: the laps run from `reddog`; 1043 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1043 is complete when item 3 is recorded)
 
@@ -8356,6 +8363,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1045 item 1 done (390 px `wildtripleboost` to `risingboost`): six frames and six scrolled frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; one comment finding for the games lane (cross-lane.md); no change.
+- 2026-12-03: Laps backlog 1044 item 2 done (1280 px `pickthree` to `wildtripleboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; no change. Block 1044 complete; block 1045 (laps from `wildtripleboost`) is next.
 - 2026-12-03: Laps backlog 1044 item 1 done (390 px `sixcount` to `pickthree`): six frames read, audit and fold-check clean; every return matches its simulator; pills and rungs are exact cents at ₿5.00; no change.
 - 2026-12-03: Laps backlog 1043 item 3 done: full `audit all` clean (layout 280, contrast 564, keyboard 281, arcade HUD 9) and `audit gap` clean (280 screens at 1280 px, after 12 changed files on main); block 1043 complete; block 1044 (laps from `sixcount`) is next.
 - 2026-12-03: Laps backlog 1043 item 2 done (1280 px `ladderboost` to `sixcount`): six first frames read, audit clean; every return matches its simulator; every label is an exact cent at ₿5.00 apart from the Ladder rung finding already logged; no change.
@@ -21974,3 +21983,113 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
 5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
 - Next: UI-W338-1.
+
+## UI-W338 results (2026-12-03)
+- 1. Lobby at 320 by 568: 0 of the tiles fully above the fold (the hero and progress card come first, by design). The Sound button at top 10 px and "Your numbers" at top 62 px, both in view. Pass for the header controls; the tiles are below the hero as designed.
+- 2. Game head (dice) at 320 by 568: back link and title both in view. Pass.
+- 3. Dice roll button at 390 by 844: top 466, bottom 512, above the fold. Pass.
+- 4. Crash at 320 by 700: the Bet button is at 711 to 763 px, below the 700 px viewport, so it is off the first screen. This is the known fold limit at 320 by 700 (recorded in UI-V9dr), not a new finding. Recorded; no change.
+- 5. Keno's bet line at 560 and 561 px (700 tall): static at both. The sticky rule is `max-width: 560px`, so at 561 the line is static already; the edge is consistent. Pass. No change.
+
+Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it are above.
+
+## Section UI-W339: next queue (each with its check)
+1. Crash's Bet button on the 320 by 700 first screen: decide whether the sticky dock's Bet line should go static on short screens, like keno's. Check: its bottom is inside the viewport at first view after the change, or recorded as the same limit.
+2. Sound and "Your numbers" hit targets at 320 by 568 (the header): at least 44 px. Check: rects recorded here.
+3. The lobby hero's `h1` font size at 320 by 568 (readable): at least 24px. Check: computed size recorded here.
+4. Gem Rush 3D (`gem3d`) at 390 by 844: the first action button above the fold. Check: rect recorded here.
+5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
+- Next: UI-W339-1.
+## UI-W339 results (2026-12-03)
+- W339-1 lobby filter chips at rest at 320 px: 5 measured, lowest 9.47:1, highest 16.98:1. Pass.
+- W339-2 lobby tile titles at rest at 320 px: 280 measured, lowest 13.43:1, highest 13.72:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W340: queue (each with its check)
+1. Lobby hero text (`.hero h1, .hero p`) at rest at 390 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+2. Lobby hero text (`.hero h1, .hero p`) at rest at 1280 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+- Next: UI-W340-1.
+## UI-W336 result (2026-12-03), decision shipped
+- Change: css/app.css, new rule `@media (max-width: 560px) and (max-height: 760px) { .game.keno .bj-panel > .bet-line { position: static; } }` after the keno dock block.
+- Before (320 by 700): bet line sticky at top 625, covering 75 px of the board's bottom row on first view.
+- After (320 by 700): bet line static at top 1504, board bottom 1194, cover 0. Play in the document and reachable by scrolling. Pass.
+- 390 by 844 (height above 760, rule not applied): unchanged, sticky at top 769, 75 px cover. Recorded; that is the decision's scope, not a fix.
+- `audit --ids keno --widths 320,390`: exit 0, clean. `fold-check --width 390 --height 844`: exit 0.
+- Rejected: moving the line markup (a games-lane file, larger change).
+- CHANGELOG entry added under the ui heading.
+
+## Section UI-W337: next queue (each with its check)
+1. Roulette at 320 by 700: decide whether the same static rule suits its dock (the wheel is still half under the dock on first view, recorded limit). Check: probe the wheel's coverage before and after, recorded here; ship only if the cover drops to 0 and the Spin control stays reachable.
+2. Keno at 390 by 844: the 75 px cover is a recorded limit at heights above 760. Check: a probe at 390 by 844 with the sticky line measuring the board's visible rows, recorded here as a decision (keep sticky, or make static).
+3. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` after each change.
+- Next: UI-W337-1.
+
+## UI-W337 results (2026-12-03), decisions, no code change
+- 1. Roulette at 320 by 700: the sticky dock (top 444) covers 161 px of the wheel (`.wheel-wrap`, 317 to 605), 56% of it. Decision: keep the dock sticky. Making it static would put Spin below the number board, off the first screen. Shrinking the wheel cannot clear it: the sticky dock sits about 127 px below the wheel's top, so the wheel would need to be under 127 px tall, too small to play. Recorded limit; the wheel is 44% visible and Spin is visible at all times. Owner may choose a different trade-off; not queued.
+- 2. Keno at 390 by 844 (height above 760, so the static rule does not apply): sticky, covers 75 px of the board's bottom row on first view. Decision: keep sticky at this height. The rule covers only the screens that are short; taller phones have room for the board above the dock.
+- 3. Smoke after the keno change: `ship.cjs --smoke keno,roulette,dice,slots,crash` exit 0 (shipped 5809db69).
+
+## Section UI-W338: next queue (each with its check)
+1. Lobby at 320 by 568 (the shortest common phone): tiles above the fold and the Sound/Your numbers buttons still reachable. Check: `fold-check`-style probe, count recorded here.
+2. Game head at 320 by 568: the back link and title visible without scrolling. Check: both rects inside the viewport, recorded here.
+3. Dice at 390 by 844: the roll button above the fold (lane standard). Check: fold-check, recorded here (it should already pass; a fail is a finding).
+4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
+5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
+- Next: UI-W338-1.
+
+## UI-W340 results (2026-12-03)
+- W340-1 lobby hero text at rest at 390 px: 2 measured, 1 exempt (gradient-filled title), lowest 13.77:1, highest 14.38:1. Pass.
+- W340-2 lobby hero text at rest at 1280 px: 2 measured, 1 exempt, lowest 14.15:1, highest 14.56:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W341: queue (each with its check)
+1. Lobby "Recent" row or search box text (`.search input, .search`) at rest at 390 px, if present (`--sel ".search input, .search"`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+2. Lobby tokens card text (`.tokens, .tokens *` with leaf filter) at 390 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+- Next: UI-W341-1.
+
+## UI-W341 results (2026-12-03)
+- W341-1 `.search-count, .search-row` at rest at 390 px: NOMATCH. The search count renders only while a query is typed, so the rest state has none. Selector corrected in the next section.
+- W341-2 lobby claim card (`.claim p, .claim span, .claim-title, .claim button`) at 390 px: 4 measured, 1 exempt, lowest 12.36:1, highest 14.38:1. Pass. (The tokens card in the lobby is `.claim`; there is no `.tokens` class.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W342: queue (each with its check)
+1. Add a `--type "<text>"` option to tools/ui/text-contrast.cjs that fills the first matching input (`.game-search`) before measuring. Check: `--route lobby --width 390 --type blackjack --sel ".search-count"` prints PASS with at least one measured line.
+2. Measure `.search-count` while a query is typed, at 390 and 1280 px. Check: lowest at least 4.5:1.
+- Next: UI-W342-1.
+
+## UI-W339 results (2026-12-03)
+- 1. Crash's Bet button at 320 by 700: not in a sticky dock (the dock's position is not sticky on crash), so it is ordinary content below the first screen. Recorded as the known 320 by 700 fold limit (UI-V9dr). Decision: no change; a static dock would move the button down, not up.
+- 2. Header hit targets at 320 by 568: "Sound on" 44 by 44 px, "Your numbers" 288 by 44 px. Pass.
+- 3. Lobby `h1` at 320 by 568: 28px. Pass (24px or more).
+- 4. gem3d at 390 by 844: "Auto spins" 637 to 681 px, SPIN 775 to 841 px, above the 844 px fold. Pass.
+
+## Section UI-W340: next queue (each with its check)
+1. Read the lobby's `.featured` card at 320 by 568 (the short phone): its title and the Play text are in view without scrolling. Check: rects recorded here.
+2. The jump strip (`.jump-floor`) at 320 by 568: its chips at least 44 px tall. Check: heights recorded here (the strip shows only at widths up to 560 and heights up to 760).
+3. The claim button's hit target at 320 by 568: at least 44 px tall. Check: rect recorded here.
+4. Roulette's Spin button at 320 by 568 (a shorter phone than the usual 700): in view or recorded as the same limit. Check: rect recorded here.
+5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
+- Next: UI-W340-1.
+## UI-W342 results (2026-12-03)
+- W342-1 `text-contrast.cjs --type "<text>"` added: fills `.game-search` before measuring. Parses; `--type blackjack --sel .search-count` PASS at 390 and 1280 px.
+- W342-2 `.search-count` with "blackjack" typed: 390 px lowest 13.05:1 (rgb(11,6,10), "2 games match"); 1280 px lowest 12.97:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W343: queue (each with its check)
+1. Empty-search message at 390 px: `--type zzzzqq` with the message's selector (check the lobby's no-result text first with `grep -n "no game" js/lobby.js`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+- Next: UI-W343-1.
+=======
+## UI-W339 results (2026-12-03)
+- 1. Crash's Bet button at 320 by 700: not in a sticky dock (the dock's position is not sticky on crash), so it is ordinary content below the first screen. Recorded as the known 320 by 700 fold limit (UI-V9dr). Decision: no change; a static dock would move the button down, not up.
+- 2. Header hit targets at 320 by 568: "Sound on" 44 by 44 px, "Your numbers" 288 by 44 px. Pass.
+- 3. Lobby `h1` at 320 by 568: 28px. Pass (24px or more).
+- 4. gem3d at 390 by 844: "Auto spins" 637 to 681 px, SPIN 775 to 841 px, above the 844 px fold. Pass.
+
+## Section UI-W340: next queue (each with its check)
+1. Read the lobby's `.featured` card at 320 by 568 (the short phone): its title and the Play text are in view without scrolling. Check: rects recorded here.
+2. The jump strip (`.jump-floor`) at 320 by 568: its chips at least 44 px tall. Check: heights recorded here (the strip shows only at widths up to 560 and heights up to 760).
+3. The claim button's hit target at 320 by 568: at least 44 px tall. Check: rect recorded here.
+4. Roulette's Spin button at 320 by 568 (a shorter phone than the usual 700): in view or recorded as the same limit. Check: rect recorded here.
+5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
+- Next: UI-W340-1.
+>>>>>>> origin/main
