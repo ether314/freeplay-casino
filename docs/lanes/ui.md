@@ -18820,3 +18820,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9p-5 (Vision): the tile grid restores all 280 tiles after a Backspace clear. Check: tile count 280 after clearing. Files: none unless it fails.
 - Next: UI-V9p-1.
 
+## UI-V9p results (2026-12-03): all pass, no code
+- V9p-1: after a game round trip the placeholder reads "Search 280 games". Pass.
+- V9p-2: Escape with "Your numbers" open closes only the dialog; focus returns to the "Your numbers" button; the field is empty. Pass.
+- V9p-3: Backspace ×4 from "dice" → count hidden, value "". Pass.
+- V9p-4: Backspace ×4 from "zzzz" → no-match hidden. Pass.
+- V9p-5: 280 tiles after the clear. Pass.
+
+## Section UI-V9q: next queue (2026-12-03)
+1. UI-V9q-1 (Vision): the search field's clear (×) control (the native cancel button) at 390 px is a 32 px target with its own name (`::-webkit-search-cancel-button`, UI-W180b-2). Check: the rule exists in css/app.css and the native button box is 32 px. Files: css/app.css only if it fails.
+2. UI-V9q-2 (Vision): a query with a leading and trailing space is trimmed for the count line ("  dice  " → "dice"). Check: count reads "68 games match “dice”". Files: none unless it fails.
+3. UI-V9q-3 (Vision): the query's case in the count line follows what was typed ("DICE" → "DICE"). Check: UI-W224b probe. Files: none unless it fails.
+4. UI-V9q-4 (Vision): a query containing a curly quote does not break the count line. Check: type `Dice’s` → the count reads with the quote shown and no page error. Files: none unless it fails.
+5. UI-V9q-5 (Vision): a very long query (80 characters) does not change the layout at 390 px (no sideways scroll). Check: `document.documentElement.scrollWidth ≤ innerWidth`. Files: none unless it fails.
+- Next: UI-V9q-1.
+
