@@ -19617,3 +19617,20 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bb-4 (Vision): the featured card's "TODAY'S FEATURE" label is at least 11 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
 5. UI-V9bb-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bb-1.
+
+## UI-V9bb results (2026-12-03)
+- V9bb-1: the second tile's document position is the same before and after hovering the first (138, 886) and (479, 886); shift 0. (A first measurement compared viewport positions and read a 301 px shift; that was the hover scrolling the tile into view, not a layout shift.) Pass.
+- V9bb-2: "Clear search" font is 16 px at 390. Pass.
+- V9bb-3: NOT MEASURED. The daily claim was already collected in the test store, so the card shows "Daily tokens collected" with no COLLECT button. To measure the button, set the store to an uncollected day with the init-script trick (UI-V9v-1) and re-probe. Recorded as an open probe, carried into UI-V9bc-3.
+- V9bb-4: the featured label is 13 px at 390 (≥ 11). Pass.
+- V9bb-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bc (the UI-V9bb queue is done).
+
+## Section UI-V9bc: next queue (2026-12-03)
+1. UI-V9bc-1 (Vision): the search field's `type="search"` clear control is removed from the layout at 390 if the browser draws it, or is at least 44 px. Check: the field's height ≥ 44 at 390 (measured 46 at UI-V9am). Files: none unless it fails.
+2. UI-V9bc-2 (Vision): the lobby has a visible "Your numbers" button at 390 (the header keeps it on screen). Check: the button is in the viewport at 390. Files: css/app.css only if it fails.
+3. UI-V9bc-3 (Vision): the daily claim's COLLECT button is ≥ 44 px tall at 390 on an uncollected day (carried from UI-V9bb-3). Check: init script sets `claimedDay` to yesterday; measure `.claim .btn-primary`. Files: none unless it fails.
+4. UI-V9bc-4 (Vision): the claim card's COLLECT click shows a toast and the button turns into "Daily tokens collected". Check: click, then the card text reads "Daily tokens collected". Files: js/lobby.js only if it fails.
+5. UI-V9bc-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bc-3.
+
