@@ -15115,3 +15115,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Vault Key at 320 px after Deal: viewport read of the card reveal. Check: `audit --ids vaultkey --widths 320` exit 0 plus the viewport read after Deal.
 
 - Next: UI-W166-1 (Lobby tile grid at 390 px).
+
+## UI-W166 result (2026-12-03)
+
+- Lobby tile grid at 390 px: audit clean. The first screen is the hero, daily tokens and progress cards; the tile grid starts below the fold, so the viewport read covers the hero only. The hero coin sits just above "the" at this width (not touching it).
+- Progress at 1024 px: audit clean; level, challenge, chest and bonus cards fit in two columns.
+- Keno at 768 px after three picks: audit clean; "3 of 10 picked" shows, the three picked numbers are lit, the board and odds rows fit.
+- Roulette at 390 px after the Red bet tap: audit clean. The tap did not place a visible chip (the Red button sits below the fold at this height), so the placed-bet state is not yet read (carried into W167).
+- Vault Key at 320 px after Deal: audit clean. Deal without a card pick keeps the pick prompt, so the card-reveal state is not yet read (carried into W167).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W167: next queue, by looking
+
+1. Roulette at 390 px after one chip placed on Red (scroll the table into view first): viewport read of the placed chip. Check: `audit --ids roulette --widths 390` exit 0 plus the viewport read after the bet.
+2. Vault Key at 320 px after picking a card and Deal: viewport read of the reveal. Check: `audit --ids vaultkey --widths 320` exit 0 plus the viewport read after one card pick and Deal.
+3. Lobby tile grid at 390 px (scroll to the tiles): viewport read. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the tile grid.
+4. Dice at 1024 px: viewport read. Check: `audit --ids dice --widths 1024` exit 0 plus the viewport read.
+5. Achievements list at 1280 px: viewport read of the badges. Check: `audit --ids progress --widths 1280` exit 0 plus the viewport read after opening the Achievements button.
+
+- Next: UI-W167-1 (Roulette placed bet at 390 px).
