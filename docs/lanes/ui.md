@@ -13218,3 +13218,10 @@ Started: item 1 (UI-W78-1).
 - Section UI-W78 closed.
 
 Next: UI-W79-1: write five new Vision items for the phone-width game screens not yet checked in a keyboard or contrast pass (the remaining 280-route set), choosing the families with the most controls, and start the first.
+
+## Section UI-W79: keyboard audit on every route (2026-12-03)
+
+- DONE: `audit keyboard` (no route list): clean on 281 screens (exit 0). Tab reaches every visible control on every route at 1280 px, and every focused control has an outline. This closes the keyboard pass that UI-W68 to UI-W70 did in parts.
+- Section UI-W79 closed.
+
+Next: UI-W80-1: write five new Vision items and start the first. Candidates: the contrast pass on every route at 320 px (`audit contrast --widths 320`, about four minutes, background-safe), the tap-size pass on every route at 320 px, the small-text pass on every route at 320 px, the `picture-gap` on every route at 320 px, and the `fold-check` on every route at 320 by 568.
