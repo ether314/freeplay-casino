@@ -21769,3 +21769,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the slots Paytable's dialog via `--open "Paytable"` (the Paytable is not a dialog with `[role=dialog]` on every game, so probe first). Check: the lowest recorded, cross-checked against paytable-contrast.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W330-1.
+
+## UI-W330 results (2026-12-03)
+- W330-1 "Your numbers" dialog at 390 px (`--open "Your numbers"`): 12 measured lines, lowest 8.94:1 (Close), highest 17.84:1. Pass. Same lowest as at 1280 px.
+- W330-2 slots Paytable via `--open "Paytable"` at 390 px: 4 measured lines (1 exempt, the gradient heading), lowest 8.94:1 (Close). Agrees with `paytable-contrast.cjs` (UI-W303-1). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W331: next queue (each with its check)
+
+1. Vision: the lobby's header controls in hover at 1280 px (`--hover --sel "header button, header a"`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the lobby's tile captions (`.tile-blurb`) at 1280 px. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W331-1.
