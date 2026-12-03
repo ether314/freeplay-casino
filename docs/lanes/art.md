@@ -1872,9 +1872,9 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NX3 (DONE 2026-12-03, PASS by eye; the Dice Climb tile, which is the dice picture on the lobby): the tile at 390 by 844 and 2x (`nx3-dice-390-2x.png`, scratchpad): the die's pips read as dots and its edges are sharp. No change.
 - NY3 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 390 by 844 and 2x (`ny3-blackjack-390-2x.png`, scratchpad): the ace and the king faces are sharp, the card edges are clean, and the chip stack reads well. No change.
 - NZ3 (DONE 2026-12-03, PASS by eye; the European Roulette tile): at 390 by 844 and 2x (`nz3-roulette-390-2x.png`, scratchpad): the red and black pockets are distinct, the green zero shows, and the ball and the gold rim are sharp. No change.
-- OA3 (Vision, queue): the Gem Rush 3D HD tile at 320 by 568 and 1x, by eye for the gems' facets at the narrowest 1x phone. Check: the facets read at 1x; no change unless the gems are lost.
+- OA3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 320 by 568 and 1x (`oa3-hd-320-1x.png`, scratchpad): the emerald and the topaz still show facets at this size, and the star is gold. No change.
 - OB3 (Vision, queue): the classic Gem Rush tile at 1366 by 768 and 2x, by eye (the desktop read; NL3 read it at 1024 by 1366). Check: the crown, the diamond and the frame are sharp at the desktop size; no change unless soft.
-Started now: OA3, measured first (the Gem Rush 3D HD tile at 320 by 568 and 1x, by eye, for the facets).
+Started now: OB3, measured first (the classic Gem Rush tile at 1366 by 768 and 2x, read from a viewport shot scrolled to the tile section).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -4611,6 +4611,18 @@ Queue, eighty-ninth (2026-12-03)
 Written when the eighty-eighth queue closed.
 
 1. The HD Paytable's star-row icon at 390 by 844, 3x: the file the browser loads and the drawn device pixels, since the star is the HD game's own copy (`star-*.webp`). Check: the ratio against the rule, decided with the file name.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
+
+Queue, eighty-ninth, results (2026-12-03)
+1. DECIDED, no change: the HD Paytable's icons at 390 by 844, 3x load the 192 px sprite copies (`crown-192`, `diamond-192`, `star-192`), drawn at 52 CSS px (156 device px): a ratio of 1.23, inside the rule. This route does use the sprite icons, unlike the 3D Paytable, which uses the 28 px SVGs.
+2. Closed: the eighty-ninth queue ends here.
+
+Queue, ninetieth (2026-12-03)
+Written when the eighty-ninth queue closed.
+
+1. The base Gem Rush Paytable's icons at 390 by 844, 3x: the same read as item 1, for the flat base's Paytable, to see whether it uses the sprite copies or the SVGs (the 3D Paytable uses SVGs). Check: the loaded files, the ratio against the rule, decided with the file names.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
