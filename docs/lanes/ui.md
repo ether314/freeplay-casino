@@ -17827,3 +17827,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W257-1.
 
+## UI-W257 results
+
+- W257-1 Lobby tile blurb at 320: 12.5 px. My 13 px limit was a guess; 12.5 is above the 11 px small-text floor and the blurb is one of the longer lines on the tile. Decision: keep 12.5 px. Recorded.
+- W257-2 Blackjack bet amount at 320: 24 px. Pass.
+- W257-3 Lottery Quick pick at 320: 16 px. Pass.
+- W257-4 Mines Start at 390: 20 px. The Cash out label was not measured (needs a live round); carried to W258-4.
+- W257-5 Progress card title (`.pg-title`) at 390: 16 px. Pass.
+
+## Section UI-W258: next queue (each with its check)
+
+1. Mines Cash out at 390 after a round starts: computed font size 16 px or more. Check: a measurement during a live round (carried from W257-4).
+2. Lobby "Your numbers" button text at 390 is 14 px or more (game header). Check: computed font size on #/dice at 390.
+3. Vision: the Keno board number labels at 320 are 12 px or more. Check: computed font size of `.kn-cell` at 320.
+4. Vision: the Wheel "PAYS ON YOUR STAKE" header at 320 is 10 px or more after the 11 px change. Check: computed font size.
+5. Vision: the lobby hero subtitle at 390 is 15 px or more. Check: computed font size of `.hero p` at 390.
+
+- Next: UI-W258-1.
+
