@@ -4248,8 +4248,17 @@ Queue, sixty-fourth (2026-12-03)
 Written when the sixty-third queue closed. Three open sizing checks at the smallest phone, 320 by 640 at 3x, where the textures are most likely to be oversized. Each is measured from the element's box and the file the browser loads, and each can fail.
 
 1. DONE 2026-12-03, changed: the 3D drum's texture at 320 by 640, 3x was 192 px for a symbol drawn at about 121 device px (`q28/q57/widths.cjs`), a ratio of 1.59, above the lane's 1-to-1.5 rule. The drum had no 144 band. Change: `js/games/gem3d.js` `sizeFor` takes 144 for a reel up to 150 device px, and `js/three-kit.js` `symbolTexture` reads the `-144` copies (11 of them exist). The 320 px symbol is now 144 for a ratio of about 1.19, and every band stays at or under 1.5. Logged as a cross-lane change for the games lane. Check: the page loads the 320 px drum with no page error and two canvases (`q28/q64/req.cjs`); the smoke test on `gem3d` in the ship run.
-2. The 3D Paytable's sprite icons at 320 by 640, 3x: the icon is 52 CSS px (156 device px) on a phone, and `spriteIcon` picks `-192` by its rule (`js/games/gem3d.js` line 44). Check: the file loaded and the ratio, against the 1.5 limit.
-3. The base machine's centre reel symbol at 320 by 640, 3x (`#/slots`): the loaded file and the drawn device pixels. Check: the ratio against the 1-to-1.5 rule, with the file named in the note.
+2. DECIDED 2026-12-03, no change, by the code's rule (not a browser read): the 3D Paytable's sprite icon is 52 CSS px, 156 device px at 3x, and `spriteIcon` takes `-192` for anything above 140 device px (`js/games/gem3d.js` line 44). 192 over 156 is 1.23, inside the rule.
+3. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 320 by 640, 3x (`#/slots`, `q28/q64/sym320/`) loads `ruby-192.webp` and is drawn at 43.8 CSS px, about 131 device px: a ratio of 1.47. Inside the 1-to-1.5 rule, but close to its limit; a 144 band here would be 1.10, which is the same change as item 1, and is not made because the flat machine's `srcset` is the games lane's file and the ratio passes.
 4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 3 are open; item 1 is next.
+Items 1 to 3 are closed; item 4 closes the queue.
+
+Queue, sixty-fifth (2026-12-03)
+Written when the sixty-fourth queue closed. Three open items, each measured at the smallest phone or from the file the browser loads.
+
+1. The flat base's centre symbol at 320 by 640, 3x: the 1.47 ratio from item 3 is close to the limit. Premise: the flat machine's `srcset` (`js/games/slots.js` lines 109 to 111) chooses 192 for this width. Check: at 1.47, decide whether the 144 band is worth the games lane's change; decided either way, with the reason in the note.
+2. The Boost centre symbol at 320 by 640, 3x (`#/slotsboost`): the same read as item 1 for the Boost machine. Check: the loaded file and the ratio, decided against the rule.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
