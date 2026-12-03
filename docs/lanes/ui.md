@@ -14171,3 +14171,7 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
 - Next: UI-W129-2, the same `--ids` check on `small-text.cjs` (its width flag is `--width`; confirm it also reads the ids it is given).
 - UI-W129 item 2 DONE (no change): `small-text.cjs` reads `--ids` correctly (`lobby` maps to the empty route), so its earlier runs measured the routes they named (2 routes for `lobby,progress`).
 - UI-W129 item 3 (next): the lobby's tile PLAY text at 1280 px, the widest desktop tile, through `audit contrast --ids lobby --widths 1280` (exit 0).
+- UI-W129 item 3 DONE: `audit contrast --ids lobby --widths 1280`: clean (exit 0).
+- Next (UI-W129 item 4): the arcade's Start buttons at 320 px through `tap-size arcade --width 320` (0 under 44 px expected, 21 targets measured earlier at 320 px in UI-W118).
+- UI-W129 item 4 DONE: `tap-size arcade --width 320`: 21 pointer targets, 0 under 44 px (exit 0).
+- UI-W129 is closed: one shipped fix (tap-size takes --ids, 6959b58b), four checks passing. Next: UI-W130, a new list to be written from the lane goal in the next cycle (the sweeps are repeating; the next list must ship something a player can see or fix a measured fault).
