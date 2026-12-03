@@ -20867,3 +20867,11 @@ Each item names its files and its check.
 4. UI-V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Check: exit 0.
 5. UI-V9cx-5: `keyboard` audit exit 0. Check: exit 0.
 - Next: UI-V9cx-1.
+
+## UI-V9cx results (2026-12-03)
+- V9cx-1: the tool's loop already visits every `input[type=search]` on each route, so a route with two fields is counted twice. No change needed; no route in the list has two (the lobby has one). Pass by reading the code.
+- V9cx-2: `--json FILE` writes the findings; the file parses (checked 21, clear buttons 1, under 44: 0 on the lobby). Pass.
+- V9cx-3: full `tap-size.cjs` exit 0 (3450 targets, 1 clear button, 0 under 44 px). Pass.
+- V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Pass.
+- V9cx-5: `audit keyboard` exit 0 (281 screens). Pass.
+- Section UI-V9cx done. Next section needed.

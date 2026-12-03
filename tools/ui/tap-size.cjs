@@ -17,7 +17,9 @@ const srv = http.createServer((q, r) => {
 // --width N sets the viewport (default 390); the other arguments are route ids
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
 // --ids a,b is accepted as well as positional ids (an earlier run took '--ids' for a route name and measured nothing extra)
-const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--ids' && all[i - 1] !== '--ids')
+// --json FILE writes the findings as JSON (UI-V9cx-2); its value is not a route id
+const JSON_OUT = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
+const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--ids' && all[i - 1] !== '--ids' && a !== '--json' && all[i - 1] !== '--json')
   .concat(process.argv.includes('--ids') ? [process.argv[process.argv.indexOf('--ids') + 1]] : []);
 const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
 (async () => {
@@ -83,5 +85,6 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
   console.log(`pointer targets checked ${checked}; search clear buttons checked ${cancelChecked}; a tap lands on a target under 44 px: ${rows.length}`);
   console.log('by size and kind: ' + Object.entries(byKind).sort((a, c) => c[1] - a[1]).slice(0, 12).map(([k, v]) => `${v} x ${k}`).join('; '));
   console.log('by route: ' + Object.entries(byRoute).sort((a, c) => c[1] - a[1]).slice(0, 30).map(([k, v]) => `${k} ${v}`).join(', '));
+  if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify({ width: WIDTH, checked, searchClearButtons: cancelChecked, under44: rows.length, findings: rows }, null, 1) + '\n');
   process.exit(0);
 })();
