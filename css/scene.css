@@ -319,6 +319,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
 
 @media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
+@media (max-resolution: 1.49dppx) and (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-128.webp'); } }
 
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 
