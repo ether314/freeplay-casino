@@ -14,7 +14,12 @@
 //   EXPO=1.2                     set the hero's tone-mapping exposure for this run (a trial)
 //   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
 //   GLOW=0.3                    set the diamond's glow under 600 px for this run (a trial; the committed value is 0.6)
+//   RUBYGLOW=0.9                set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
+//   MODEL=ruby                  measure the ruby instead (art lane, round 255, item YA5): its diameter in CSS px (from its area, and the
+//                               box of its core), and its mean colour distance from the card, over the card alone (the coin and the
+//                               diamond left out of the frame that counts it).
 //   WIDTHS=390x844x2,1280x800x1  the viewports to measure (width x height x device pixel ratio)
+//   SAVE=/path/to/dir            with MODEL=ruby, also save the three composites there as PNG (for a look at the footprint)
 // Exits 0 when the diamond's and the coin's footprints are found at every width, 1 when they are not.
 const http = require('http');
 const fs = require('fs');
@@ -46,7 +51,8 @@ if (process.env.LIGHT) {
   served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
 }
 if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
-served = once(served, 'renderer.render(scene, camera);', 'if (window.__hide === "diamond") diamond.visible = false; if (window.__hide === "coin") coin.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
+if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
+served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all") diamond.visible = false; if (hd === "coin" || hd === "all") coin.visible = false; if (hd === "ruby" || hd === "all") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 
@@ -85,6 +91,36 @@ function measure({ full, nod, noc }) {
   });
 }
 
+// Runs in the page for MODEL=ruby: the ruby's footprint over the card alone (the pixels the ruby changes and the other models do not),
+// its width and height in CSS px, and its mean colour distance from the card.
+function measureRuby({ full, nor, card, dpr }) {
+  return new Promise((resolve, reject) => {
+    const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
+    Promise.all([load(full), load(nor), load(card)]).then(([a, b, c]) => {
+      const w = a.naturalWidth, h = a.naturalHeight;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
+      const A = read(a), B = read(b), C = read(c);
+      const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
+      const idx = [];
+      for (let i = 0; i < w * h; i++) if (differs(A, B, i * 4) && !differs(B, C, i * 4)) idx.push(i);
+      const n = idx.length;
+      if (!n) return resolve({ n: 0 });
+      let dist = 0;
+      for (const i of idx) { const k = i * 4; dist += Math.sqrt((A[k] - C[k]) ** 2 + (A[k + 1] - C[k + 1]) ** 2 + (A[k + 2] - C[k + 2]) ** 2); }
+      let cx = 0, cy = 0; for (const i of idx) { cx += i % w; cy += Math.floor(i / w); } cx /= n; cy /= n;
+      // the diameter of a disc with the same area, and the box of the core (pixels within two such radii of the centre), so that a
+      // few stray pixels far from the ruby do not stretch the width
+      const r = Math.sqrt(n / Math.PI);
+      const core = idx.filter((i) => (i % w - cx) ** 2 + (Math.floor(i / w) - cy) ** 2 <= (2 * r) ** 2);
+      let x0 = w, x1 = -1, y0 = h, y1 = -1;
+      for (const i of core) { const x = i % w, y = Math.floor(i / w); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      resolve({ n, strays: n - core.length, diamCss: +((2 * r) / dpr).toFixed(1), coreW: +((x1 - x0 + 1) / dpr).toFixed(1), coreH: +((y1 - y0 + 1) / dpr).toFixed(1), dist: +(dist / n).toFixed(1) });
+    }).catch(reject);
+  });
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
@@ -99,6 +135,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.addInitScript(() => { window.__heroT = 2.5; });
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(2500);
+    // the card's dotted trim and the copy behind the hero run CSS animations that never end; a composite taken a moment later shows
+    // them at another phase, which reads as a footprint. Pause them where they are, so every composite shows the same frame.
+    await page.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
     const hero = page.locator('.hero-3d');
     // Sets what is left out, then waits for two frames rendered after the change, and returns the composite.
     const shot = async (hide) => {
@@ -107,6 +146,21 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForFunction((b) => (window.__rendered || 0) >= b + 2, before, { timeout: 30000 });
       return 'data:image/png;base64,' + (await hero.screenshot()).toString('base64');
     };
+    if (process.env.MODEL === 'ruby') {
+      const rf = await shot('');
+      const rn = await shot('ruby');
+      const rc = await shot('all');
+      if (process.env.SAVE) for (const [name, d] of [['full', rf], ['nor', rn], ['card', rc]]) fs.writeFileSync(path.join(process.env.SAVE, `${w}x${h}-${name}.png`), Buffer.from(d.split(',')[1], 'base64'));
+      await page.evaluate(() => { window.__hide = ''; });
+      const q = await page.evaluate(measureRuby, { full: rf, nor: rn, card: rc, dpr });
+      const op = await page.evaluate(() => getComputedStyle(document.querySelector('.hero-3d')).opacity);
+      const lab = `${w}x${h} ${dpr}x`;
+      if (!q.n) { missing++; console.log(`${lab}: the ruby's footprint over the card was not found`); }
+      else console.log(`${lab}: ruby px ${q.n} over the card (${q.strays} stray px left out of the core), diameter from its area ${q.diamCss} CSS px, core width ${q.coreW} by height ${q.coreH} CSS px, mean distance from the card ${q.dist} levels, hero opacity ${op}`);
+      if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
+      await ctx.close();
+      continue;
+    }
     const full = await shot('');
     const nod = await shot('diamond');
     const noc = await shot('coin');
