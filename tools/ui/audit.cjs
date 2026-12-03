@@ -331,7 +331,9 @@ async function check(browser, base) {
   await probe.close();
   if (opt.ids) ids = list(opt.ids);
 
-  const sizes = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
+  const sizes0 = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
+  // --height H sets the game screens' height for every width (X1: a phone held sideways is 375 to 390 px high); the default is unchanged
+  const sizes = opt.height ? sizes0.map(([w]) => [w, Number(opt.height)]) : sizes0;
   // two widths at a time: four at once (32 pages) overloaded the machine and timed out the page loads
   for (let i = 0; i < sizes.length; i += 2) await Promise.all(sizes.slice(i, i + 2).map(async ([w, h]) => {
     await workers(ids, WORKERS, async () => {

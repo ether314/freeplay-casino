@@ -7751,11 +7751,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: W3 recorded as a limit: `landscape-check.cjs` at 844 by 390 has 526 main actions below the window (unchanged). The nearest now are new-high and roll-flip (Roll and Draw at 441 px, 51 px over) and longest run at 447 px. None is within a few pixels, so there is no small change; the gap is the card and dice layouts' height, a layout item beyond this round.
 - 2026-12-03: W5 clean: `audit.cjs --ids dice,blackjack --widths 667` is clean (tap targets and layout). Note: the audit runs at its default height, not 375 px, so the 375 px tap check is approximate.
 - 2026-12-03: queue empty after W1 to W5 (W3 a recorded limit); five new items (X1 to X5) are written below. X1 is next.
-- 2026-12-03: queue, next five (each with its check; X1 is next):
-  - X1: the audit at 667 by 375 (true sideways height). Add an optional `--height` to `audit.cjs` (shared tooling; default unchanged) and run it on dice and blackjack. Check: the option works and the audit is clean at 667 by 375.
-  - X2: the games lane's Edge Walk Boost title (cross-lane note, V1 and U4). Check: the note is still in cross-lane.md; no change here.
+- 2026-12-03: X1 done: `tools/ui/audit.cjs` (shared tooling) takes `--height` for the game screens (default unchanged). `audit.cjs --ids dice,blackjack --widths 667 --height 375` is clean: the sideways phone's tap targets and layout.
+- 2026-12-03: X2 confirmed: the Edge Walk Boost note is in docs/lanes/cross-lane.md for the games lane; no change here.
+- 2026-12-03: X4 clean: under-13 px text at 1024 by 768 and at 390 by 844 is 0 on both.
+- 2026-12-03: queue, next five (each with its check; X3 is next, the keyboard audit in the background):
+  - X1 (done, see the log): the audit at 667 by 375 (true sideways height). Add an optional `--height` to `audit.cjs` (shared tooling; default unchanged) and run it on dice and blackjack. Check: the option works and the audit is clean at 667 by 375.
+  - X2 (done, see the log): the games lane's Edge Walk Boost title (cross-lane note, V1 and U4). Check: the note is still in cross-lane.md; no change here.
   - X3: keyboard audit after the W and X changes (`node tools/ui/audit.cjs keyboard --report FILE`, one pid wait). Check: `KEYBOARD: clean`, `DONE exit=0`.
-  - X4: small text at 1024 by 768 and 390 by 844 after the W changes. Check: 0 at both.
+  - X4 (done, see the log): small text at 1024 by 768 and 390 by 844 after the W changes. Check: 0 at both.
   - X5 (Vision): the game-head back link tap target at 320 px (the audit's 44 px rule). Check: the audit is clean on the lobby and dice at 320.
 
   - W1 (clean, see the log): the 561 to 700 px band's game-head controls ("Your numbers" and the back link) at 600 px: a 44 px tap target and no overlap with the title. Measure with the audit (`audit.cjs --ids dice --widths 600`). Check: the audit is clean.
