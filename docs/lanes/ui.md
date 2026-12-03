@@ -15893,6 +15893,21 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W189-1 (Coin Flip at 320 px after one flip).
 
+## UI-W174b result (2026-12-03): three audits clean, one screenshot read; item 3 carried
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids dice --widths 320`: exit 0. Screenshot read at 320 by 568: Roll row not visible at the first screen (below the odds card, reachable by scroll); "Your numbers" on its own header row is the recorded UI-W135 layout. No clipped control. Clean.
+- 2. `audit --ids slots --widths 390`: exit 0.
+- 3. Roulette header at 1024 px: carried to the next queue (not read in this section).
+- 4. `audit --ids lobby --widths 1280`: exit 0. The first-screen read is carried with item 3.
+
+## Section UI-W175b: next queue, by looking (2026-12-03)
+1. Roulette at 1024 px: read where "Your numbers" sits in the header (carried from UI-W174b-3). Check: the decision recorded; no change unless it overlaps.
+2. Lobby at 1280 by 720: screenshot read of the first screen (carried from UI-W174b-4). Check: the read; any tile cut at the fold is recorded, not fixed.
+3. Vision: the Keno screen at 390 px after one pick: `audit --ids keno --widths 390` exit 0 and a read of the picks row. Check: exit 0 plus the read.
+4. Vision: the Lucky Wheel at 390 px at its Spin row: `audit --ids wheel --widths 390` exit 0 (the recorded fold stays; the check is the layout).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W175b-1.
+
 ## UI-W189 result (2026-12-03)
 
 - Wheel's table header at 320 px (item 2): fixed. "Pays on your stake" took three lines (a 71 px header row; 52 px at 360 px). Up to 340 px the header's letter-spacing eases to 0.06em and its side padding to 6 px (css/app.css, Wheel only). Now 52 px at 320 px (two lines), the same as 360 px. Audit clean at 320 px.
