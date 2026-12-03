@@ -22920,3 +22920,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby hero: the hero coin keeps its drop shadow at 320 px without clipping. Check: `.hero-3d` bounding box inside the 320 px viewport with no horizontal scroll (audit `--ids lobby --widths 320`).
 5. Game headers: the "102% return" line has a `title` tooltip on hover at 390 px. Check: `node tools/ui/return-text.cjs` still passes after the change, plus a probe for the `title` attribute.
 - Next: UI-W374-1 (lobby search empty-state help).
+
+## UI-W369-1 result (2026-12-03)
+- Tile titles in hover with a 1500 ms wait at 320 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154)), highest 14.32:1. Pass, and the figure is the same as without the wait: this tile's purple is a static background, not the sweep. Nothing to change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W370: queue (each with its check)
+1. Vision: check the lobby tile captions in hover with the wait at 390 px in the background (`--width 390 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1, recorded with the lowest tile.
+- Next: UI-W370-1.
