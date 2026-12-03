@@ -1689,10 +1689,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
-## Laps backlog 999 (2026-12-03: the laps continue from `twinboost`; 999 is not an audit block, so there is no item 3; block 998 is complete)
+## Laps backlog 1000 (2026-12-03: the laps continue from `aces5boost`; 1000 is not an audit block, so there is no item 3; block 999 is complete)
 
-1. **Review lap at 390 px from `twinboost`.** NEXT. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>/lap999`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator; each rung or multiplier label checked against the cent it pays; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap999d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `aces5boost`.** NEXT. Check, as written: `shots --after aces5boost --count 6 --widths 390 --out <scratchpad>/lap1000`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; `fold-check --ids` on the six shows no folds and no gaps; each displayed return or pill checked against its math file and simulator; each rung or multiplier label checked against the cent it pays; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1000d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+
+## Laps backlog 999 (2026-12-03: the laps ran from `twinboost` to `aces5boost`; 999 is not an audit block, so there is no item 3; block 999 is complete)
+
+1. **Review lap at 390 px from `twinboost`.** DONE 2026-12-03 (tworeel, tworeelboost, neighbour, neighbourboost, alldiff, alldiffboost): clean, no change. Every first and scrolled frame was read: no clipped control, misplaced button, lone pill, wrapped copy or value past its tile. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds (every main action button ends above 844 px) and 0 gaps. Every return matches its math file and simulator: Twin Reels 96.0000% and Boost 102.0000% (pays 36/16/5/1, and 38/18/5.5/1 boosted); Neighbor Dice 96.1111% and Boost 101.9444% (2.46 and 2.67 to 1); All Different 96.1111% and Boost 102.2222% (0.73 and 0.84 to 1). The whole-percent headers (96%, 102%) round the two-decimal bodies, as the convention allows. No rung labels on these six. The printed cursor is `alldiffboost`. Item 2 is next.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (redfive, faces, facesboost, redfiveboost, aces5, aces5boost): clean, no change. Each first frame was read; no stage is off-centre, and no pill or button is clipped or lone. Every return matches its math file and simulator: `simulate-redfive` 96.0404% and 102.0228% (the Boost copy says "about 102%"); `simulate-faces` 96.0633% and 101.9964% (the Boost body says 102.00%, which rounds it); `simulate-aces5` 96.1732% and 102.0008% (the Boost body says 102.00%, which rounds it). No rung labels on these six. The printed cursor is `aces5boost`. Block 1000 is next. Nit, not fixed (a games-lane file): the Five Card Aces pills read `1500:1` and `1590.91:1` where the body reads `1,500 to 1` and `1,590.91 to 1`.
 
 ## Laps backlog 998 (2026-12-03: the laps ran from `doubles` to `twinboost`; 998 is an audit block, and item 3 ran the full audit; block 998 is complete)
 
@@ -8052,6 +8057,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 999 item 2 done (1280 px, `redfive` to `aces5boost`): clean, no change; the six routes match their simulators (Red Five 96.0404% and Boost 102.0228%, Face Cards 96.0633% and Boost 101.9964%, Five Card Aces 96.1732% and Boost 102.0008%). Block 999 is complete; block 1000 is next (390 px lap from `aces5boost`). Nit recorded, not fixed: the Five Card Aces pills read `1500:1` and `1590.91:1`, where the body reads `1,500 to 1` and `1,590.91 to 1`.
+- 2026-12-03: Laps backlog 999 item 1 done (390 px, `tworeel` to `alldiffboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on the six; every return matches its simulator (Twin Reels 96.0000% and Boost 102.0000%, Neighbor Dice 96.1111% and Boost 101.9444%, All Different 96.1111% and Boost 102.2222%). Item 2 is next (1280 px from `alldiffboost`).
 - 2026-12-03: Laps backlog 998 item 3 done (full audit and gap, on `09002788`): `ALL: clean` (layout 280, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0; `GAP: clean` (280 screens at 1280 px; 249 with a line under a stage, 31 with none), exit 0. The gap baseline is now `09002788`. Block 998 is complete; block 999 is next (390 px lap from `twinboost`).
 - 2026-12-03: Laps backlog 998 item 2 done (1280 px, `stardouble` to `twinboost`): clean, no change; the six routes match their simulators (Star Double 96.1750% and Boost 102.0000%, Rising Three 95.9373% and Boost 102.0110%, Twin Cards 96.0000% and Boost 102.0000%). Item 3 is next (the full audit, alone in the background, then the gap check).
 - 2026-12-03: Laps backlog 998 item 1 done (390 px, `doubles` to `bellbonusboost`): clean, no change; the six routes match their simulators (Ace Hunt 96.1538%, Suit Hunt 96.0000%, Crown Wild Triple 95.9000% and Boost 102.0070%, Bell Bonus 96.0275% and Boost 101.9996%). Item 2 is next (1280 px from `bellbonusboost`).
@@ -19633,14 +19640,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bc-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bc-3.
 
+## UI-V9bc results (2026-12-03)
+- V9bc-1: the search field is 46 px tall at 390. Pass.
+- V9bc-2: "Your numbers" is inside the viewport at 390 (box 16, 62, 358 × 44). Pass.
+- V9bc-3: on an uncollected day (init script sets `claimedDay` once per session), COLLECT is 46 px tall at 390. Pass. This closes UI-V9bb-3.
+- V9bc-4: clicking COLLECT changes the card to "Daily tokens collected". Pass.
+- V9bc-5: `focus-return.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9bd (the UI-V9bc queue is done).
 
-- W286-2 resolved (pass). Cause: the earlier runs used forced clicks on the bet, which did not register. A plain click on a spot enables Spin (checked: no page errors). Spin stays disabled after a spin because the bets are cleared, which is by design (`spinBtn.disabled = busy || total() === 0`). Measured after one spin at 320 px, with the strip scrolled into view: strip 375 to 405 px, Spin 576 to 628 px, no overlap; one result in the history; no sideways scroll. Pass.
-- Lesson for the next check: use plain clicks on the bet controls; `force: true` is for the animated spot only.
+## Section UI-V9bd: next queue (2026-12-03)
+1. UI-V9bd-1 (Vision): the claim card's "Daily tokens" heading and its body text are both at least 13 px at 390. Check: computed font-size of the heading and the body. Files: css/app.css only if it fails.
+2. UI-V9bd-2 (Vision): the claim card has a visible border or background distinct from the page at 390 (it reads as a card). Check: computed background or border differs from the body. Files: css/app.css only if it fails.
+3. UI-V9bd-3 (Vision): the claim button's text is readable on its brass fill (contrast ≥ 4.5:1 on the computed colours). Check: compute the contrast of `.claim .btn-primary` text and background. Files: css/app.css only if it fails.
+4. UI-V9bd-4 (Vision): the `.claim` card does not push the featured card below the fold at 390 on an uncollected day. Check: `featured` top ≤ 844 at 390 with the claim visible. Files: none unless it fails (record as a limit if it fails, the lobby decision).
+5. UI-V9bd-5 (Vision): `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bd-1.
 
-## Section UI-W287: next queue (each with its check)
-
-1. Vision: Roulette, Dice and Blackjack at 320 px after one round: the result text does not overlap a control. Check: a bounding-box overlap measurement on each result line against the nearest button.
-2. Vision: the Keno pick grid at 390 px has the Play button reachable in one scroll. Check: fold-check already records Play at 1469 px; measure the scroll count to Play and record it as the decision.
-3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
-
-- Next: UI-W287-1.
