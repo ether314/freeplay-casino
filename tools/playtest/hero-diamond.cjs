@@ -54,10 +54,19 @@ if (process.env.LIGHT) {
   served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
 }
 if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
+if (process.env.RUBYX) {
+  // the ruby's horizontal orbit: centre and amplitude, as "centre,amplitude" (the committed values are -0.2 and 1.0; YE5)
+  const [c, a] = process.env.RUBYX.split(',').map(Number);
+  served = once(served, 'Math.cos(t * 0.7 + 3) * 1.0 - 0.2', `Math.cos(t * 0.7 + 3) * ${a} + (${c})`);
+}
 if (process.env.RUBYY) {
   // the ruby's vertical orbit: centre and amplitude, as "centre,amplitude" (the committed values are -0.6 and 0.5; YE5)
   const [c, a] = process.env.RUBYY.split(',').map(Number);
   served = once(served, 'Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);', `Math.sin(t * 0.9 + 2) * ${a} + (${c}), Math.sin(t * 0.7 + 3) * 0.8);`);
+}
+if (process.env.RUBYZ) {
+  // the ruby's depth offset toward the camera (the committed orbit has none; YE5 trial 2)
+  served = once(served, 'Math.sin(t * 0.7 + 3) * 0.8);', `Math.sin(t * 0.7 + 3) * 0.8 + (${Number(process.env.RUBYZ)}));`);
 }
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.7);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
@@ -160,6 +169,25 @@ function edgeHit({ full, nor }) {
   });
 }
 
+// Runs in the page for SWEEP=1: the share of the ruby's footprint (the ruby alone against the card) in front of the other models, that is
+// the pixels where the full hero differs from the hero without the ruby.
+function seenShare({ alone, card, full, nor }) {
+  return new Promise((resolve, reject) => {
+    const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
+    Promise.all([load(alone), load(card), load(full), load(nor)]).then(([a, c, f, b]) => {
+      const w = a.naturalWidth, h = a.naturalHeight;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
+      const A = read(a), C = read(c), F = read(f), B = read(b);
+      const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
+      let n = 0, seen = 0;
+      for (let i = 0; i < w * h; i++) { const k = i * 4; if (!differs(A, C, k)) continue; n++; if (differs(F, B, k)) seen++; }
+      resolve({ n, seen: n ? seen / n : 0 });
+    }).catch(reject);
+  });
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
@@ -194,7 +222,11 @@ server.listen(0, '127.0.0.1', async () => {
         // SWEEPCTRL=1 compares the full hero with itself: any edge hit then is layout noise, not the ruby
         const n = process.env.SWEEPCTRL === '1' ? await shot('') : await shot('ruby');
         const e = await page.evaluate(edgeHit, { full: f, nor: n });
-        at.push({ t, hits: e.hits, side: e.side });
+        // the share of the ruby's footprint in front of the other models at this time (YE5: the orbit must not hide it more)
+        const al = await shot('others');
+        const cd = await shot('all');
+        const sv = await page.evaluate(seenShare, { alone: al, card: cd, full: f, nor: n });
+        at.push({ t, hits: e.hits, side: e.side, seen: sv.seen });
       }
       await page.evaluate(() => { window.__hide = ''; window.__heroT = 2.5; });
       const bad = at.filter((a) => a.hits > 0);
@@ -202,6 +234,8 @@ server.listen(0, '127.0.0.1', async () => {
       const sides = (s) => Object.entries(s).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ');
       if (bad.length) { missing++; console.log(`${lab}: the ruby touches the hero's edge at ${bad.map((b) => `${b.t} s (${b.hits} px: ${sides(b.side)})`).join(', ')}`); }
       else console.log(`${lab}: the ruby stays clear of the hero's edge at every 2 s from 0 to 20 s (${at.length} times)`);
+      const seenMean = at.reduce((q, a) => q + a.seen, 0) / at.length, seenMin = Math.min(...at.map((a) => a.seen));
+      console.log(`  the ruby is in front of the other models for ${(seenMean * 100).toFixed(0)} percent of its footprint on average over the times (lowest ${(seenMin * 100).toFixed(0)} percent)`);
       if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
       await ctx.close();
       continue;
