@@ -6355,3 +6355,8 @@ Written when the one-hundred-sixth queue closed. Nothing is parked now except th
 1. Star burst at 1920 by 1080, 1x: one more run of `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: a sighting with `ptpsnr.py` on the copy at its px; or "not seen" with the total spins (the third try).
 2. Watch list: add the diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB, pass, not a watch). Check: the table has the diamond line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventh, results (2026-12-03)
+1. Star burst at 1920 by 1080, 1x (third try): DONE, no change. SEEN after 6 spins: `star-burst-288.webp` at 146 device px (three times). `ptpsnr.py 146`: 42.2 dB. The same run drew halo 192 copies at 146 and 147 px (diamond 47.2, crown, amethyst; measured earlier). The 1x star is no longer parked.
+2. Watch list: DONE. The diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB) are recorded in the one-hundred-sixth note; the star at 146 px (42.2 dB) is a new line for the table.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
