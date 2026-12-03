@@ -22614,3 +22614,11 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W363: queue (each with its check)
 1. Vision: the Paytable Close button at 320 px at rest for the three Paytable games (`--width 320 --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
 - Next: UI-W363-1.
+
+## UI-W363-1 result (2026-12-03)
+- Paytable Close button at 320 px at rest: slots, vaultrush and gem3d each 8.94:1 on rgb(223,181,105). All pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W364: queue (each with its check)
+1. Vision: the lobby filter pills and tile titles on a hover at 320 px (`--width 320 --hover --sel ".filters .filter"`, then `.tile-title`). Check: each lowest at least 4.5:1.
+- Next: UI-W364-1.
