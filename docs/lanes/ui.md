@@ -11065,3 +11065,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V49-2 PASS, no change: at 1280 px the chest card's only button, "Open the chest", sits at 568 px; the card runs to 1060 px because the chest list follows the button (about 490 px of list), so the button does not float.
 - 2026-12-03: UI-V49-3 PASS, no change: the subtitle at 1280 px is 63 characters on one line (under 70).
 - Section UI-V49 items 1 to 5 checked. The next section is for the next pass: write UI-V50 from the Vision list.
+
+## Section UI-V50: the Progress page's Daily chest list at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the chest list under "Open the chest" at 390 px: each line's date and XP sit on one line, with no one-word last line. Check: `text-widows.cjs` lists no Progress line at 390; a reading of the list rows.
+2. Vision: the Progress page's "Claim 30 XP" button in the challenge card at 320 px: the label stays on one line and the button stays inside the 16 px gutter. Check: a measured label line count and left edge at 320 px.
+3. Vision: the Arcade "Last five" column's "No scores yet" cell at 390 px: a reading only; a fix only if the table overflows its wrapper (UI-V46-2 found it does not).
+4. Vision: `landscape-check.cjs` on the Arcade and Progress routes at 844 by 390. Check: no sideways scroll and no main button below the viewport on these two routes.
+5. Vision: `name-check.cjs` and `title-check.cjs` on the Arcade and Progress routes. Check: exit 0.
+
+Next: UI-V50-1.
