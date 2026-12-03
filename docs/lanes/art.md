@@ -3834,7 +3834,16 @@ Written when the nineteenth queue closed. Each item names its check; the premise
 1. DECIDED 2026-12-03, no change (`ab1/ab1-3d-tile-rest-320.png`, scratchpad): the Gem Rush 3D lobby tile at 320 px, 2x, at rest. The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole, with the seven clear of the right edge. Item 2 is next.
 2. DECIDED 2026-12-03, no change, partly read (`ab2/ab2-paytable-star-390.png`, scratchpad): the base Gem Rush's Paytable at 390 px, 2x. The cyan star line and its gold rule read cleanly. The capture did not scroll the dialog's own scroller to its foot, so the return note's last lines sit under the Close bar in this still. Its bottom was read at this width on Boost (`r3`, round seventeen), so this item does not re-clear it. The scroller's selector is a note for the next check. Item 3 is next.
 3. DECIDED 2026-12-03, no change (`ab3/ab3-boost-paytable-320.png`, scratchpad): the Gem Rush Boost Paytable at 320 px, 2x. No multiplier wraps, the copper crown row holds, and the top prize (×26550.79) reads in gold. It sits about 2 CSS px inside the table's right rule, the same tight inset the ui lane already has on the 3D table (cross-lane log, 2026-12-03), so it is added to that handoff, not changed here. Item 4 is next.
-4. The base Gem Rush at 390 px, 2x, idle: the reel glass and the crown symbols at rest. Check: a 2x capture of the reel window, read by eye; no symbol cut.
-5. The notes: the twentieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+4. DECIDED 2026-12-03, no change (`ab4/ab4-slots-reels-390.png`, scratchpad): the base Gem Rush's reel window at rest at 390 px, 2x. The gems, gold bars and 7s sit whole in their rows, and the bottom-row crown sits inside the glass. Item 5 is next.
+5. DONE 2026-12-03 (this line): the twentieth queue's notes check; the twenty-first queue is written below.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+### Queue, twenty-first (2026-12-03)
+Written when the twentieth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush Boost reel window at 390 px, 2x, at rest, read again after the Turbo pill is pressed (the glass and the symbols stay whole, and nothing moves in the window). Check: a 2x capture before and after Turbo, read by eye; the reel element's box is the same both times.
+2. The 3D Gem Rush's Auto spins dialog at 390 px, 2x: the chips and the note above the Start bar. Check: a 2x capture, read by eye; the note's lines are above the bar, with only its closing paragraph under it (the shared design).
+3. The Gem Rush lobby's Boost tile at 320 px, 2x, at rest: the BOOSTED badge and the copper frame. Check: a 2x capture of the card, read by eye; the badge sits inside the tile.
+4. The base Gem Rush's MEGA WIN at 390 px, 2x, the title and crest only (the amount's crossing is already handed to the ui lane). Check: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 2 slots`, read by eye; the title and crest read clear.
+5. The notes: the twenty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
