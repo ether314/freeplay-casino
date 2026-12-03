@@ -21331,3 +21331,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the game screens' main action buttons at 390 px (`.game .btn-primary`), pixel-sampled: each label at least 4.5:1. Check: lowest per game recorded here, with the route list used.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W315-1.
+
+## UI-W315 results (2026-12-03)
+- W315-1 claim and banner: no claim button is visible at rest (the day's allowance is already claimed); the claim title is gradient text (exempt). Recorded as none to measure.
+- W315-2 enabled `.game .btn-primary` at 390 px: 13 games pass (dice 9.01, wheel 9.07, crash 9.07, sicbo 9.10, mines 9.10, horses 9.07, bingo 9.10, chuckaluck 9.10, twodice 9.10, pickcard 9.07, blackjack 8.94, baccarat 9.01); the lowest is 8.94:1 (blackjack Deal). 9 games use other classes for their main action and are not measured (roulette, pickthree, keno, penalty, slots, vaultrush, gem3d, lottery; plus any not listed).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W316: next queue (each with its check)
+
+1. Vision: find the main action button class on roulette, pickthree, keno, penalty, slots, vaultrush, gem3d and lottery (probe each page for the enabled button whose text matches the action), then measure it. Check: a ratio per game recorded here, at least 4.5:1.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W316-1.
