@@ -22297,9 +22297,19 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 ## Section UI-W349: queue (each with its check)
 1. Read the remaining UI-lane REVIEW.md items (Keno board bulbs, Lobby hero, Chuck-a-luck Boost title, Crash auto cash-out row) for ui-owned work. Pick the first one that is a UI file and has a check, and do it. Check: the item's measurement before and after, plus the lobby audit.
 - Next: UI-W349-1.
-=======
->>>>>>> origin/main
 
+## UI-W347a results (2026-12-03): the hover contrast items from the Vision list
+- Method: the text-contrast tools expect a static server on 127.0.0.1:8765. Start it for the run only: `python3 -m http.server 8765 --bind 127.0.0.1 &`, run the tool, then stop it. Without it every route fails with "navigating to ... failed".
+- Lobby header controls in hover at 1280 px (`--sel "header button, header a" --hover`): 4 measured; lowest 10.98:1 ("Sound on" on rgb(67,56,44)). Pass.
+- Lobby tile captions in hover at 1280 px (`--sel ".tile-blurb" --hover`): 280 measured; lowest 12.22:1. Pass.
+- Not yet run: the Paytable close ring and dialog text in hover (`--open Paytable`); the "Your numbers" dialog at 390 px with `--open`. Carried to the next queue.
+
+## Section UI-W348: next queue (each with its check)
+1. Vision: the "Your numbers" dialog at 390 px with `--open "Your numbers"` (the W329-2 method at the phone width). Check: lowest ratio recorded here, at least 4.5:1.
+2. Vision: the Paytable close button and dialog text in hover at 390 px (`--open Paytable --sel "[role=dialog] button" --hover`), probing the opener first (slots and gem3d have the "Paytable" button, see UI-W331). Check: lowest recorded, at least 4.5:1.
+3. Vision: the lobby's `.jump-chip` text at 390 px (dice and slots seeded as recently played). Check: lowest recorded, at least 4.5:1.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W348-1.
 ## UI-W349 results (2026-12-03)
 - The remaining UI-lane REVIEW items are decided or belong to other lanes (keno bulbs, Chuck-a-luck Boost title and crash cash-out row are games-lane items).
 - Lobby audit at 320, 360, 390 and 430 px: clean.
