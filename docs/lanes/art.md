@@ -7623,3 +7623,13 @@ Queue, two-hundred-and-ninth (2026-12-03)
 1. Sloth's 288 at the one size it is nearest the bar, a direct check at 245 px (between the 233 and 260 px lines already on record, to see whether the dip is real or only a grid effect): `python3 -I tools/playtest/win-psnr.py 245 sloth-win-288.webp`. Check: a value at or above 39 dB; the three values (233, 245, 260) recorded as one line in the watch table.
 2. Lobby at 1366 by 768, 1x, re-run after main's latest lobby changes (the laptop's 1x first screen): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninth, results (2026-12-03)
+1. Sloth's 288 at 245 px (direct): 39.5 dB, passes. The three sloth values are now 39.6 (233 px), 39.5 (245 px) and 39.2 (260 px): a slow fall with width, not a single dip. WATCH row kept (sloth-win-288, 39.2 to 39.6 dB at 233 to 260 px). No file change: the 288 is lossless, so the loss is the 288 resample itself against the 384 master. Rejected: a new sloth 288 or a 384 srcset change for the sins (a games-lane edit for a 0.4 dB margin that still passes).
+2. Lobby at 1366 by 768, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: crown-128 at 116 px 41.3 (the detail is in the run's output file).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-tenth (2026-12-03)
+1. Sins at 1440 by 900, 2x, direct check at 233 px for the six sins other than sloth (the sloth line is already on record): `python3 -I tools/playtest/win-psnr.py 233 envy-win-288.webp greed-win-288.webp wrath-win-288.webp pride-win-288.webp lust-win-288.webp gluttony-win-288.webp`. Check: all six at or above 39 dB; the lowest recorded.
+2. Lobby at 1280 by 1024, 2x, is done (queue 198 was 1x; 2x in queue 198 item 2). Replaced by the lobby at 2560 by 1440, 2x (the largest 2x desktop, not yet run for the lobby): `SIZES=2560x1440@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs` — the same run as queue 193 item 1, re-run after main's changes. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
