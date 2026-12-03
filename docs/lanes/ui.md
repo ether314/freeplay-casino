@@ -18094,3 +18094,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids edgewalkboost,crashboost,blackjackboost --widths 320` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W214b-1.
+
+## UI-W214b result (2026-12-03): boosts at 1280 and 320 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids sumtotenboost,twobagboost,letitrideboost --widths 1280`: exit 0.
+- 2. `audit --ids edgewalkboost,crashboost,blackjackboost --widths 320`: exit 0.
+
+## Section UI-W215b: next queue (2026-12-03)
+1. Vision: `audit --ids gemswap,gemhd,gemstack --widths 1280` exit 0.
+2. Vision: `audit --ids diceraceboost,diceclimbboost,rouletteboost --widths 1280` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W215b-1.
