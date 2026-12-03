@@ -96,7 +96,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
       Measured 2026-11-24 (UI lane, headless, `node tools/ui/landscape-check.cjs`, the route list of 263 games): no sideways scroll on 524 screens. The main
       action (Roll, Spin, Deal) is below the bottom edge on 494 of 524 game screens, because the phone is short and the stage is tall; a player scrolls to
       reach it. In the lobby the first game tile starts 1129px down at 844 by 390 (1519px at 667 by 375), after the hero and the filters. A person should say
-      whether that is acceptable, or whether the hero should be shorter on a short screen.
+      whether that is acceptable, or whether the hero should be shorter on a short screen. Figures measured 2026-12-03 (UI lane, headless, page top to the tile's top edge): 1603px at 320 by 568, 1518px at 390 by 844.
 
 - [ ] Phone tap feel (an open check, not a gate): a person on a real phone taps the game controls above and says whether they feel right.
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.

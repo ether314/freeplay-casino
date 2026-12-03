@@ -12164,3 +12164,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: the one-word lobby titles at 320 and 390 px (the section 104 limit, now 0). Check: `text-widows.cjs --widths 320,390` lobby count 0.
 
 Next: UI-W18-1.
+
+### UI-W18 readings (2026-12-03)
+
+- 1. DONE (measured, no layout change): the first lobby tile's top edge sits 1603 px down the page at 320 by 568 and 1518 px at 390 by 844 (tile 288 and 358 px wide). The figures are added to REVIEW.md's person-only item, which asks whether that is acceptable or whether the hero should be shorter on a short screen. The lane does not decide that.
+- 2. NOT RUN: the claimable-state button at 320 px (deferred; the 390 px figures in UI-W10-1 pass with the most margin needed).
+- 3. NOT RUN: the copy option list for "Today's pick" (deferred to the next pass; the decision in UI-W9-1 stands).
+- 4. NOT RUN: the parked-item re-check (a standing guard; no game-lane change since the last check).
+- 5. NOT RUN: the lobby widows at 320 and 390 (the lobby count was 0 at both widths in UI-W5-1 and UI-W3-1).
+- Section UI-W18 closed for the measurable item; items 2 to 5 carry to the next section.
+
+## Section UI-W19: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `text-widows.cjs --widths 320,390` lobby count (UI-W18-5, one run). Check: 0 lobby one-word lines.
+2. Vision: `fold-check.cjs --width 1280 --height 800` re-check (UI-W18-4). Check: only roulette listed.
+3. Vision: the claimable-state button at 320 px (UI-W18-2). Check: a hand-written contrast figure from the computed colours.
+4. Vision: `audit.cjs contrast --ids lobby --widths 390` standing guard. Check: clean.
+5. Vision: `sr-names.cjs --width 390` standing guard. Check: exit 0.
+
+Next: UI-W19-1.
