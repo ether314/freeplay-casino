@@ -16900,3 +16900,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the desktop filter pills at 36 px raised to 40 px. Check: height measured; the filter row still fits one line at 1280.
 
 - Next: UI-W223-1.
+
+## UI-W223 results
+
+- W223-1 Keno at 1280 by 800: the pay row is 61 px tall with its seven pills; Play's bottom is 788 (on the 800 px screen). `audit --ids keno --widths 1280` clean. Pass.
+- W223-2 Wheel at 1280 by 800: stage 289 by 289; Spin's bottom 750 (on screen). `audit --ids wheel --widths 1280` clean. Pass.
+- W223-3 Desktop tap targets under 44 px: the nine from UI-W204-4 (the lobby's back link 20 px tall, the desktop filter pills at 36 px, a few 35 to 40 px buttons). Recorded by name; no change, since the 44 px floor is the phone rule.
+- W223-4 and W223-5 (Vision: the back link and the filter pills at 1280): not started; they stay queued.
+
+- Next: UI-W223-4.
