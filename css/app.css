@@ -1070,3 +1070,5 @@ body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }
 body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
 /* UI-W176-1: at 320 px Blackjack's Hit, Stand and Double wrapped, so Double sat alone on a second row. At 420 px and under the three big buttons share one row (390 px wrapped too) (their padding and font drop a step, this screen only). */
 @media (max-width: 420px) { .game.blackjack .bj-panel > .bet-line { flex-wrap: nowrap; gap: 8px; } .game.blackjack .bj-panel > .bet-line > .btn.big { padding: 12px 10px; font-size: 18px; } }
+/* UI-W178-1: at 320 px Mines' bet line took three rows (BET and the stake, then ½ 2× Clear, then Start) and Start sat 70 px below the fold. Up to 340 px the stake and the three tools share one row, and Start takes the row below at full width. Mines only. */
+@media (max-width: 340px) { .game.mines .chips .chip { width: 42px; height: 42px; font-size: 12px; } .game.mines .bet-line { gap: 6px; } .game.mines .dice-bet-tools { gap: 4px; } .game.mines .dice-bet-tools .btn { padding: 8px 6px; } .game.mines .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }

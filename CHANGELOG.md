@@ -1,3 +1,7 @@
+## UI lane: Mines' Start and Cash out sit on the first screen at 320 px
+
+At 320 px the bet line took three rows and pushed Start 70 px below the screen edge. Now the stake and the ½, 2× and Clear buttons share one row, and Start / Cash out takes the row below at full width. Phones 341 px and wider are unchanged.
+
 ## UI lane: Baccarat's Deal button fits the screen at 320 px, and Lobby Add is measured
 
 On a 320 px phone the Deal button sat 45 px below the screen edge. The felt is a step tighter on screens 340 px wide and under, so Deal sits on the first screen. Phones at 390 px and wider are unchanged.
