@@ -11812,3 +11812,4 @@ Weekly figure: not visible; five-hour figure: not visible (the session's usage d
 
 Next: UI-V81-1.
 - 2026-12-03: UI-V81-1 PARTIAL (Mines, and its boosted twin): `css/mines.css` phone rule (560 px wide and 900 tall or less): grid 300 px (cells 48 px), readout padding 6 px, chips 48 px. Start bottom 961 to 882 px at 390 by 844; still 38 over (my estimate of 27 was low: the readout's two rows are the rest). Audit clean on `mines`, `minesboost` at 320 and 390. Left: 38 px, the readout in one row (a layout choice, not made here).
+- 2026-12-03: UI-V81-2 tried and REVERTED (Dice, 390 by 844): a three-column readout with 48 px chips made the Roll worse (1046 to 1053 px) because the stat labels wrap taller in a narrower column. The file is restored; Dice stays at 1046 px. Decision: keep the readout at two columns (the lone-tile fix) and record Dice as a known limit; the next option is the bet line in one row, a layout choice for the owner.
