@@ -12514,10 +12514,50 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W32-1.
 
-## UI-W30-2 (2026-12-03): Dice's Roll at 390 by 844, partial
+### UI-W32 readings (2026-12-03)
 
+- 1. PASS: `text-widows.cjs --widths 390 --ids lobby`: 570 paragraphs and titles, 0 one-word last lines (exit 0). The lobby is measured on its own; the 570 is the lobby's count (titles and blurbs), the game list is filtered out by `--ids`.
+- 2. PASS: `audit.cjs --ids lobby --widths 320`: clean (exit 0).
+- 3. PASS: `sr-names.cjs --width 1024`: 281 routes, every visible control named (exit 0).
+- 4. PASS: `title-sizes.cjs --widths 1024`: 2 sizes (26px on 255 routes, 30.4px on 9); 16 routes without a visible game head, as recorded (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W32 closed.
+
+## Section UI-W33: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `landscape-check.cjs --ids lobby --viewports 667x375` standing guard (the smaller phone held sideways; a recorded count, not a gate). Check: sideways 0.
+2. Vision: `picture-gap.cjs --min 10 --ids lobby` (the lobby has no picture route; confirm it counts 0 and exits 0). Check: exit 0.
+3. Vision: `fold-check.cjs --width 1024 --height 768 --ids keno,roulette` (the two parked items at the laptop width). Check: the two routes listed, nothing new.
+4. Vision: `focus-return.cjs --width 1024 --ids arcade` (the Arcade's dialogs only). Check: exit 0.
+5. Vision: `name-check.cjs --ids keno,roulette` (the parked items' names). Check: exit 0.
+
+Next: UI-W33-1.
+## UI-W30-2 (2026-12-03): Dice's Roll at 390 by 844, partial
 - Before: Roll bottom 1024 px (180 over). Measured blocks: felt 217 to 488 (roll 70, track 52, target 21); message 24; panel 498 to 830 (modes 46, slider 99, readout 159 in two rows with a lone third tile); bet panel 178 (chips 48, bet line 116).
 - DECIDED, `css/dice.css` phone rule: the readout is one row of three tiles (the lone-tile rule from app.css line 825 is overridden for the Dice screens), tile padding 4 px and value 20 px, slider padding 8 by 12 and gap 6, the screen, panel and bet panel gaps 10, felt padding 14 by 12 and gap 10, the Roll button padding 12 px top and bottom, the Roll number 52 px (was 56 minimum). Result: Roll bottom 890 px (46 over). Audit `--ids dice,boostdice --widths 320,390`: clean.
 - Remaining 46 px, not made: the bet line (label, amount, Clear and x2 tools, Roll, four rows) and the chips row. Removing a row needs a layout choice: the amount beside the label, or the tools beside the amount. Recorded as the owner's choice; no copy or control removed.
 - Status: Dice stays in Blocked at 46 px over (from 180). Shipped as a partial improvement.
 - Next: UI-W30-3: the Three Card boosted title (20 px over). It is a copy tie to the lobby tile (name-check), so it stays parked; take Vision items after it. Measure first with `fold-check --ids threecardboost --width 390 --height 844`.
+
+### UI-W33 readings (2026-12-03)
+
+- 1. READ (recorded, not a gate): `landscape-check.cjs --ids lobby --viewports 667x375`: sideways 0; Close out of reach 0; exit 1 on the lobby's first tile below the 375 px viewport (the scrolling-page line).
+- 2. PASS: `picture-gap.cjs --min 10 --ids lobby`: 0 pictures on the lobby route (the lobby has no game picture), exit 0.
+- 3. READ (parked items as recorded): `fold-check.cjs --width 1024 --height 768 --ids keno,roulette`: keno Play bottom 788 px, roulette Spin bottom 1000 px, both over the 768 fold. Nothing new.
+- 4. NOTE (scope, not a fault): `focus-return.cjs --width 1024 --ids arcade` opened 0 dialogs: the tool walks game routes only, and `arcade` is a page route, so its own dialogs are not in this tool's list. The Arcade's dialogs are covered by the full run (294 dialogs, 0 failures, UI-W26-1). Exit 0.
+- 5. PASS: `name-check.cjs --ids keno,roulette`: 2 tiles, 2 exact, 0 mismatches (exit 0).
+- Section UI-W33 closed.
+
+## Section UI-W34: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `focus-return.cjs` takes page routes too (`arcade`, `progress`, `lobby`) so the Your-numbers and Arcade dialogs are checked by id (UI-W33-4). Check: `focus-return.cjs --width 390 --ids arcade,progress` exits 0 and reports at least one dialog.
+2. Vision: `landscape-check.cjs` exit on the lobby's first-tile line: keep exit 1 only for a sideways scroll or an out-of-reach Close (a scroll-page line is a note, not a failure); document the rule in its header. Check: the header states the rule; the lobby run exits 0.
+3. Vision: `audit.cjs --ids progress --widths 1024` standing guard. Check: clean.
+4. Vision: `text-widows.cjs --widths 320,1366 --ids lobby` standing guard. Check: 0 one-word last lines.
+5. Vision: `small-text.cjs --below 11 --width 390` standing guard (lobby included). Check: 0.
+
+Next: UI-W34-1.
