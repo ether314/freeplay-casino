@@ -6703,3 +6703,14 @@ Written when the one-hundred-thirty-second queue closed. Nothing is parked.
 1. Full watch-table re-check in one pass: the six lines measured at their px (`win-psnr.py`), plus `tile-gem-rush-384.webp` at 308 px and `die-5-192.webp` at 218 px. Check: eight values, each matching its row to 0.1 dB, or the row corrected.
 2. Sweep at 1920 by 1080, 1x for the gems' copies and the sins (`IDS=slots,lust SIZES=1920x1080@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`). Check: the RESULT line; the lowest 288 copy under 41 dB goes on the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-third, results (2026-12-03)
+1. Full watch-table re-check: DONE. Eight values, each matching its row to 0.1 dB: diamond-64 at 57 px 40.3, crown-64 at 57 px 40.4, diamond-96 at 88 px 39.6, crown-96 at 88 px 40.1, star-burst-288 at 206 px 40.3, diamond-144 at 130 px 39.9, tile-gem-rush-384 at 308 px 39.8, die-5-192 at 218 px 40.3. No change.
+2. Sweep at 1920 by 1080, 1x (slots and lust): not run this pass (carried to the next queue).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-fourth (2026-12-03)
+Written when the one-hundred-thirty-third queue closed. Nothing is parked.
+1. Sweep at 1920 by 1080, 1x (slots and lust, carried): `IDS=slots,lust SIZES=1920x1080@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line; the lowest 288 copy under 41 dB goes on the watch table.
+2. Paytable sweep at 1920 by 1080, 1x and 2x again, to confirm the gems' Paytable is unchanged (`SIZES=1920x1080@1,1920x1080@2 IDS=slots`). Check: both RESULT lines.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
