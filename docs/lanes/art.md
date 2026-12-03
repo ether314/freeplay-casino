@@ -3798,7 +3798,16 @@ Written when the fifteenth queue closed. Each item names its check; the premise 
 1. DECIDED 2026-12-03, no change (`x1/x1-gem3d-1280.png` and `x1-slots-1280.png`, scratchpad): the 3D Gem Rush at rest at 1280 px, 2x, beside the base machine. The difference is named: the flat base shows three clean bands, while the 3D drum shows the neighbouring symbols at the window's top and bottom edges, as a curved drum does at this tilt. The middle row is centred in the window on the 3D drum, so the drum is at rest, not misaligned. Item 2 is next.
 2. DECIDED 2026-12-03, no change (`x2/x2-boost-reels-320.png`, scratchpad): the Gem Rush Boost reel window at rest at 320 px, 2x. The gems, the crown, the star and the 7 sit whole in their rows, the copper frame holds, and the glass sheen crosses the symbols without hiding them. Item 3 is next.
 3. DECIDED 2026-12-03, no change, recorded as numbers (`x3/x3-slots-turbo-320.png` is not read; the figures are the check, `x3.cjs`): the base Gem Rush's Turbo pill at 320 by 640. `aria-pressed` reads true, and the TOTAL BET block moves from y 773 to 794 CSS px, a 21 px shift. The 3D machine moved 47 px at 390 px (thirteenth queue, item 3), so the shift depends on the phone's height and on whether the Turbo click scrolls the page first; the ui lane owns the layout fix. Item 4 is next.
-4. The Gem Rush Boost MEGA WIN at 320 px, 2x: the copper crest and the crossing at the narrowest width. Check: `node tools/playtest/bigwin-shot.cjs <dir> 320 640 2 slotsboost`, read by eye; the crossing named if the amount crosses the lower gold rule.
-5. The notes: the sixteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+4. DECIDED 2026-12-03, no change, the crossing recorded (`x4/mega-320-slotsboost.png`, scratchpad): the Gem Rush Boost MEGA WIN at 320 px, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 5 is next.
+5. DONE 2026-12-03 (this line): the sixteenth queue's notes check; the seventeenth queue is written below.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+### Queue, seventeenth (2026-12-03)
+Written when the sixteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush's Paytable at 1280 px, 2x: the crown row and the star note at desktop width. Check: a 2x capture of the dialog, read by eye; the top prize stays gold and the note's copper or gold rule reads.
+2. The 3D Gem Rush's "Your numbers" dialog at 390 px, 2x: the title, the note and the Close bar. Check: a 2x capture, read by eye; focus-return stays clean (`node tools/ui/focus-return.cjs` exit 0 on the merged tree).
+3. The Gem Rush Boost reel window at 1280 px, 2x, at rest: the copper frame and the glass at desktop width. Check: a 2x capture, read by eye; no symbol cut at the window's edges.
+4. The Gem Rush lobby tile for the base game at 1280 px, 2x: the POPULAR badge and the frame. Check: a 2x capture of the tile, read by eye; the badge and title sit inside the tile.
+5. The notes: the seventeenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
