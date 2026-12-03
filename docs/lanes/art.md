@@ -9164,4 +9164,14 @@ Queue, three-hundred-and-fortieth (2026-12-03)
 2. The Vault Rush Boost screen at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 vaultboost <out.png>`, read the backdrop for banding in its gradients. Check: one line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since c1fe165e. Check: one line here.
 
-Next: queue 340 item 1.
+Queue, three-hundred-and-fortieth, results (2026-12-03)
+1. The Sins (`lust`) screen: DONE, the premise was wrong. That screen has symbol pictures (eyes, snails, money bags, a rose, a mirror, apples, a flame), not girl illustrations, and all read sharp at 390 by 844, 2x (`q340-lust-390-2x.png`, scratchpad). The girl illustrations (`assets/girls/*.svg`, vector) are on the Pretty Girls screen (route `girls`), read at 390 by 844, 2x (`q340-girls-390-2x.png`): sharp; the seven heroines and the queen read cleanly, with faces, hats, headphones and the crown.
+2. The Vault Rush Boost screen at 1280 by 720, 1x (`q340-vaultboost-1280-1x.png`): DONE. No banding visible in the brown backdrop or the purple cabinet's lattice at this size; the gems, coins, bars, the 7 and the frame read sharp.
+3. ui reply check: DONE. 0 replies to art items: `git diff c1fe165e..origin/main -- docs/lanes/cross-lane.md` adds one ui line, a note to the games lane about a comment in `js/games/fivecard-math.js` line 23 (no change for art).
+
+Queue, three-hundred-and-forty-first (2026-12-03)
+1. A banding check on the Vault Rush Boost backdrop at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 vaultboost <out.png>`, then, in the scratchpad, read a horizontal line of the brown backdrop (x 150 to 240 at y 300, and the same at y 600) and count the steps between neighbouring pixels that are 3 or more levels. Check: the step count per line; if any line has steps of 3 or more levels in a run, it becomes an item that names the file (the backdrop's source in `css/` or `assets/`).
+2. The Pretty Girls screen at the narrowest phone: `node tools/playtest/art-shot.cjs 320 568 2 girls <out.png>`, read by eye (the portraits at the reel size). Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0bddc75c. Check: one line here.
+
+Next: queue 341 item 1.
