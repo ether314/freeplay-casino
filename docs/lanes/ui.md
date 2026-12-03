@@ -21638,3 +21638,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - 3. Landscape 844 by 390: `.jump-floor` is `display: none` at this width by design (shown only at widths up to 560 px), so there is no strip to overlap the first tile. Not applicable as written. Recorded; the check should run at 390 by 844 landscape-narrow if it is wanted (not queued).
 
 - Next: UI-W327-4 (the `.no-match` colour, 4.5:1) and UI-W327-5 (filter chip overflow at 320).
+
+## UI-W327 results, items 4 and 5 (2026-12-03)
+- 4. `.no-match` ("No games match ... Clear search") at 390 px, 16px: text `rgb(217, 207, 191)` on `rgb(7, 4, 8)`, 13.23:1. Pass.
+- 5. `button.filter` at 320 by 700: 5 chips, none with horizontal overflow (scrollWidth minus clientWidth is 0 on each). Pass.
+
+## Section UI-W328: next queue (each with its check)
+1. Lobby tile focus ring (`a.tile:focus-visible`) at 390 px: outline colour against the tile's background, at least 3:1. Check: ratio recorded here (computed-colour method, as UI-W323-1).
+2. Game head back link (`.game-head a.back`) at 320 px: its tap target is at least 44 by 44 px. Check: `tap-size.cjs` or a direct rect check, recorded here. Files if it fails: css/app.css.
+3. Dialog close buttons (`.dlg .close`, the Paytable and "Your numbers") at 320 px: at least 44 by 44 px. Check: rect measured on both dialogs, recorded here.
+4. Roulette spin/bet line: the number of visible controls in the sticky dock at 390 px that are under 44 px tall. Check: count recorded here; fix only a control the lane owns (css/app.css).
+5. Lobby hero (`.hero`) at 1280 by 800: the claim card and the hero title do not overlap (no intersecting rects). Check: intersection test, recorded here.
+- Next: UI-W328-1.
