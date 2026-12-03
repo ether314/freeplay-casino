@@ -17473,3 +17473,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W243-1.
 
+## UI-W205b result (2026-12-03): three lobby measures; landscape exit 1 is the recorded limit
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `landscape-check --ids lobby` (844 by 390 and 667 by 375): exit 1. The reason is the first tile's top at 1154 px (PLAY bottom 1512 px), below the 390 px viewport. That is the recorded V2 decision (no compact hero; REVIEW item at the 390 by 700 Vision entry). Other counts clean: sideways 0, main action below the viewport 0, dialogs with Close out of reach 0. Recorded, not a new fault.
+- 2. `small-text --below 11 --width 320 --ids lobby`: exit 0, 0 CSS-size under 11 px.
+- 3. `picture-gap --min 10 --width 390` (all routes with pictures): exit 0, 101 pictures, 0 closer than 10 px.
+
+## Section UI-W206b: next queue (2026-12-03)
+1. Vision: the compact hero at phones shorter than 760 px is the one open lobby item in the notes (Vision 4 at line 16615). Decide with the owner's recorded limit; the check there is the first tile's top at or under 900 px at 390 by 700. Only start it if that check is measurable without changing the first screen on tall phones (the media query must be `max-height: 760px`).
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W206b-1 (read the notes' Vision 4 before starting).
