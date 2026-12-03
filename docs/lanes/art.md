@@ -4724,7 +4724,7 @@ Queue, ninety-sixth (2026-12-03), open
 3. RECORDED 2026-12-03, does not apply: the 3D HD game (`#/gemhd`) has no Boost variant (no `boost` in js/games/gem-hd.js or gem3d.js). The Boost Paytable is the 2D Slots route, the parked block.
 
 Queue, ninety-seventh (2026-12-03), open
-1. The flat hero gems (`heroGems`, 130 px sizes) on the path without WebGL: launch the lobby with WebGL off (`--disable-webgl --disable-3d-apis`) at 390 by 844, 1x, and read each flat gem's file and drawn width by name. Check: each 0.9 to 1.5. If the gems are still not in the DOM, record that and the flag that hides them.
+1. DONE 2026-12-03 (cross-lane, js/lobby.js `heroGems`): before, the flat hero gems were 1.55, 1.55 and 1.78 at 390 by 844, 1x (crown, gold 7, coin), with WebGL off. Each gem now takes its drawn width: crown 124 px, coin 108, gold 7 93. After: 390 1x 0.94 to 1.20 and 390 2x 0.95 to 1.37; 1280 1x 1.29 to 1.51 (the crown 1.51 and the coin 1.50 are on the line, 1.280 wide drawn at 85 and 86 px; accepted as a limit, not tuned to a second width). Earlier text of this item: launch the lobby with WebGL off (`--disable-webgl --disable-3d-apis`) at 390 by 844, 1x, and read each flat gem's file and drawn width by name. Check: each 0.9 to 1.5. If the gems are still not in the DOM, record that and the flag that hides them.
 2. The lobby's sprite tiles at 1280 by 800, 2x, by name (the ninety-sixth item 1 covered 390). Check: every sprite 0.9 to 1.5. Record only.
 3. The 2D Gem Rush Boost Paytable's icons at 390 by 844, 1x (`#/slots`, Boost). The ninetieth block; record the file and ratio per icon, one line each.
-
+Ninety-seventh item 1 result: the flat hero gems with WebGL off are inside the rule at 390 (both densities) and at 1280 they read 1.29 to 1.51 (two on the line). The per-gem sizes are in js/lobby.js `heroGems` (cross-lane).
