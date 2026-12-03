@@ -11549,4 +11549,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `headings.cjs` (one h1 per screen, no skipped levels). Check: exit 0.
 5. Vision: `audit.cjs keyboard --report FILE` (in the background). Check: no finding on the lobby and Arcade.
 
-Next: UI-V70-1.
+## UI-V70 readings (2026-12-03)
+
+- 1. PASS: `tap-size.cjs arcade progress` at 390 px: 28 pointer targets checked, 0 under 44 px.
+- 2. PASS: `small-text.cjs --below 11 --width 768`: 0 text elements under 11 px on 280 routes.
+- 3. PASS: `arcfilter.cjs`: the played row hides when ticked and returns when unticked, at 1280 and 390 px; the checkbox does not survive a reload (per-visit decision, UI-V22-2).
+- 4. PASS: `headings.cjs`: clean on 281 routes at 390 px, one title heading each.
+- 5. PASS: `audit.cjs keyboard --ids lobby,arcade`: clean.
+- Section UI-V70 closed.
+
+## Section UI-V71: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `return-text.cjs --paytable` (each game's Paytable return against its note, every route). Check: exit 0.
+2. Vision: `return-text.cjs --lobby` (each lobby tile's "N% return"). Check: exit 0.
+3. Vision: `name-check.cjs` and `title-check.cjs` (the names after the UI-V70 pass). Check: both exit 0.
+4. Vision: `focus-return.cjs --width 768` (the dialogs' focus at the tablet width). Check: exit 0.
+5. Vision: `sr-names.cjs --width 768`. Check: exit 0.
+
+Next: UI-V71-1.
