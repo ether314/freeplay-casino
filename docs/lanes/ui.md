@@ -16197,3 +16197,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Tap sizes on the lobby at 320: every visible tile link at least 44 px tall. Check: `node tools/ui/tap-size.cjs` (or the lobby's tap measurement) exit 0 at 320.
 
 - Next: UI-W198-1 (Blackjack's result line at 390).
+
+## UI-W198 results
+
+- W198-1 Blackjack at 390 after Stand: `audit --ids blackjack` clean at 390. After the hand the Deal button is on screen (bottom 673). The result line itself was not measured in this cycle; carried into UI-W199-1.
+- W198-2 Baccarat at 390: Deal's bottom 839 (at or above 844). Audit clean at 390. Pass.
+- W198-3 Dice at 390: Roll's bottom 827. `audit --ids dice` clean at 320 and 390. Pass.
+- W198-4 Slots at 320: Spin's bottom 763. `audit --ids slots` clean at 320 and 390. Pass.
+- W198-5 Lobby tap sizes at 320: `tap-size.cjs --width 320 --ids lobby`: 116 pointer targets, 0 under 44 px. Pass.
+
+## Section UI-W199: next queue, by looking
+
+1. Blackjack at 390 after a hand resolves: the result line's bottom at or above 844 (the W198-1 carry). Check: measurement after Stand, plus `audit --ids blackjack --widths 390` exit 0.
+2. Tap sizes at 320 for every route (not only the lobby): `node tools/ui/tap-size.cjs --width 320` exit 0 or the list of each small target with its route.
+3. Dice at 320 after Roll: the result line's bottom at or above 844. Check: measurement after one Roll plus `audit --ids dice --widths 320` exit 0.
+4. Slots at 390 after one Spin: the win line's bottom at or above 844. Check: measurement after one Spin plus `audit --ids slots --widths 390` exit 0.
+5. Baccarat at 320: the Deal button (UI-W176-3 already tightened it, 841 at 320 when recorded). Check: measurement at 320 at or above 844 plus `audit --ids baccarat --widths 320` exit 0.
+
+- Next: UI-W199-1 (Blackjack's result line at 390).
