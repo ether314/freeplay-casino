@@ -14521,3 +14521,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W146-1 (blackjack at 768 px).
+
+
+## Section UI-W146 result (2026-12-03): queue done, all clean
+
+- Blackjack at 768 px: audit clean; table, chips, bet line and Deal fit. Header wraps "Your numbers" (decided limit). No change.
+- Baccarat at 768 px: audit clean; hands, zones, chips and Deal fit side by side. Games lane file, read only.
+- Vault Key at 320 px: audit clean; cards, odds pills, chips, bet line and Deal fit. No change.
+- Lobby tile grid at 390 px: audit clean; one full-width column, gutter fine. Captured as one viewport of the grid (the full grid is 86,000 px tall, so a full-page shot is unreadable; use the grid viewport).
+- Dice at 390 px, Roll under: audit clean; table, stat boxes, chips and Roll fit. Nit: "Payout on win" and "Profit on win" wrap to two lines, so their values sit a few px lower than "Multiplier". Recorded as UI-W147 item 1.
+
+## Section UI-W147: next queue, by looking
+
+1. Dice stat boxes at 390 px: align the three values on one baseline when a label wraps (a box-level grid or fixed label height in the dice styles, games lane file: cross-lane note). Check: `audit --ids dice --widths 390` exit 0 plus the screenshot read, and the three value tops measured equal within 2 px.
+2. Lobby tile grid at 1280 px: capture one viewport of the grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
+3. Keno at 1280 px: screenshot the board and pays. Check: `audit --ids keno --widths 1280` exit 0 plus the screenshot read.
+4. Roulette at 1280 px: screenshot the layout and bet row. Check: `audit --ids roulette --widths 1280` exit 0 plus the screenshot read.
+5. Slots (Gem Rush) at 390 px: screenshot the reels and controls. Check: `audit --ids slots --widths 390` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W147-1 (dice stat boxes at 390 px).
