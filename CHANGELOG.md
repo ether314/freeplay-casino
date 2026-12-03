@@ -307,6 +307,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - On a phone (560 px wide or less) the three Sic Bo dice sit on one row, 84 px each, instead of wrapping to two rows, so the Roll button is in view at 390 by 844 (it ended at 902 px).
 
+## UI lane: the Dice Duel's payouts on one line
+
+- On a phone the Dice Duel's three payout pills sit on one line ("Higher · 0.91:1", "Equal · push", "Lower · lose"), so the Roll button is in view at 390 by 844 (it ended at 875 px).
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.

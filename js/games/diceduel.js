@@ -126,7 +126,7 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
         h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'HOUSE' }), houseTotal),
         h('div', { class: 'ck-dice' }, houseDice),
         message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Higher total · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Equal · push' }), h('span', { class: 'ck-pay', text: 'Lower · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Higher · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Equal · push' }), h('span', { class: 'ck-pay', text: 'Lower · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
       h('p', { class: 'hint', text: note }),
     ),
