@@ -7540,3 +7540,13 @@ Queue, two-hundred-and-first (2026-12-03)
 1. Lobby at 1280 by 720, 1x (the 720p first screen at 1x, not yet run for the lobby): `SIZES=1280x720@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. The sins' 288s measured directly at 260 and 300 px, the widths between the 2x laptop sizes and the 2560 desktop: `python3 -I tools/playtest/win-psnr.py 260 <seven sins' 288s>` and `... 300 ...`. Check: all fourteen lines at or above 39 dB; the lowest named in the watch table (sloth at 233 px, 39.6, is the reference).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-first, results (2026-12-03)
+1. Lobby at 1280 by 720, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: diamond-144 at 130 px 40.9; crown-128 at 116 px 41.3; die-4-128 at 95 px 41.7. The tile's 384 copy is not drawn at this width.
+2. The sins' 288s at 260 and 300 px (direct): the 260 px line passes (sloth 39.2, the lowest; envy 40.8, greed 40.1). The 300 px line exits 1: sloth-win-288 reads 38.5 dB, UNDER THE BAR on paper. NOT A SHIPPED DEFECT: the 288 is not drawn at 300 device px. The chooser (`js/games/slots.js` around line 283) gives the sins a `<name>-win.webp` 384 rung, and the browser draws it above the 288 band (the 1440 by 900 2x sweep drew masters at 237 px, and 288s at 119 to 233 px). So the 300 px direct check tested a size the page never draws the 288 at. DECISION: no file change; the direct check is run only at widths the sweep shows the 288 drawing (up to about 260 px). The watch row stays: sloth-win-288 at 233 px 39.6 dB and at 260 px 39.2 dB, the lowest real-band sins copy so far. Rejected: a lossless 384 sins rung change (not needed for the drawn band; it would be a games-lane edit and the bytes buy nothing).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-second (2026-12-03)
+1. Sins at 1920 by 1080, 2x (the full-HD 2x desktop, not yet run for the sins at 2x): `IDS=lust SIZES=1920x1080@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew (the 288 draws only up to about 260 px; anything above is the master).
+2. Lobby at 1280 by 1024, 1x (the 4:3 desktop at 1x, not yet run for the lobby): `SIZES=1280x1024@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

@@ -22177,6 +22177,15 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W342-1.
 
+## UI-W343 results (2026-12-03)
+- 1 and 2. Gradient-filled gold controls and the jump chips and tile play text: covered by the pixel-based `audit contrast` (564 screens, clean, UI-W335). The gradient stops are read from rendered pixels there, so no separate colour probe is needed. Pass.
+- 3. Hero, claim and progress cards at 1280 by 800 with the store seeded: hero 138 to 814 by 83 to 496, claim 832 to 1142 by 83 to 496, progress 138 to 1142 by 522 to 837. Overlaps: none. Pass.
+
+## Section UI-W344: next queue (each with its check)
+1. Tablet width 768 by 1024 with the store seeded: the lobby's claim card and tiles grid. Check: no overlaps and no horizontal scroll (`scrollWidth` equals `clientWidth`), recorded here.
+2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W344-1.
 ## UI-W345 results (2026-12-03)
 - W345-1 focus-return.cjs: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0.
 - W345-2 name-check.cjs: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches. Exit 0. title-check.cjs: 280 game routes, 0 mismatches. Exit 0.
@@ -22186,3 +22195,14 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Run `node tools/ui/fold-check.cjs` at 390 by 844 px. Check: exit 0, or each game named in its output is recorded with the reason in the notes.
 2. Run `node tools/ui/small-text.cjs --below 11` at 390 px. Check: it exits 0 (a measurement); record the classes and sizes it names.
 - Next: UI-W346-1.
+=======
+## UI-W343 results (2026-12-03)
+- 1 and 2. Gradient-filled gold controls and the jump chips and tile play text: covered by the pixel-based `audit contrast` (564 screens, clean, UI-W335). The gradient stops are read from rendered pixels there, so no separate colour probe is needed. Pass.
+- 3. Hero, claim and progress cards at 1280 by 800 with the store seeded: hero 138 to 814 by 83 to 496, claim 832 to 1142 by 83 to 496, progress 138 to 1142 by 522 to 837. Overlaps: none. Pass.
+
+## Section UI-W344: next queue (each with its check)
+1. Tablet width 768 by 1024 with the store seeded: the lobby's claim card and tiles grid. Check: no overlaps and no horizontal scroll (`scrollWidth` equals `clientWidth`), recorded here.
+2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W344-1.
+>>>>>>> origin/main
