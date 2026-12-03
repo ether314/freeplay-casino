@@ -13791,3 +13791,4 @@ The UI-W108 list passes with no change. Five new Vision items, each with its che
   4. Landscape phone (568 by 320) on the lobby and progress: `node tools/ui/landscape-check.cjs --viewports 568x320`, no sideways scroll on those routes.
   5. Phone fold on the arcade and progress: `node tools/ui/fold-check.cjs`, no new main action below the fold on those routes beyond the recorded limits.
 Next: UI-W109-1 (the arcade HUD at 320 and 390 px).
+- UI-W109 item 1 DONE: `arcade-hud --widths 320,390`: no overflow or null text on 9 arcade routes (exit 0). Next: UI-W109-2 (`return-text --lobby`).
