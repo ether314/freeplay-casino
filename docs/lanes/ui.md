@@ -1692,7 +1692,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Laps backlog 1040 (2026-12-03: the laps run from `dragontigerboost`; 1040 is an audit block (mod 3 = 2), so it has item 3; block 1040 is complete when items 1, 2 and 3 are done)
 
 1. **Review lap at 390 px from `dragontigerboost`.** DONE (2026-12-03). Shots: `shots --after dragontigerboost --count 6 --widths 390` for chuckaluck, chuckaluckboost, horses, horsesboost, baccarat and baccaratboost; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. Chuck-a-Luck: the pills 1:1, 2:1 and 11.36:1 match `chuck-rules.js` (`PROFIT`) and the 96% matches `simulate-chuck` (96.0000%); the Boost's 2.88:1, 11.12:1 and 102% match `BOOST_PROFIT` and the simulator (102.0000%). Horse Race: 96% and 102% match `horses-math.js` (5.76 and 6.12 times the stake) and `simulate-horses`. Baccarat: the header's "98.9% best bet" is the Banker's 98.9360% (`simulate-baccarat`); the base tie's "85.9%" is 85.8830%; the Boost's Player 1.07 to 1 (101.89%), Banker 1.02 to 1 (102.15%) and Tie 9.69 to 1 (102.01%) match the simulator's 101.8949%, 102.1450% and 102.0099%. Layout note, measured by eye at 390 px and not changed here: the three Baccarat zone buttons do not line up, because the Banker's label takes three lines in both variants and the Player's takes two, so the odds lines sit at different heights. It is an open item below. Cursor for item 2: `baccaratboost`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1040d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from `baccaratboost`.** DONE (2026-12-03). Shots: `shots --after baccaratboost --count 6 --widths 1280` for threecard, threecardboost, sicbo, sicboboost, repeatroll and repeatrollboost; each first frame read. Three Card Poker: the headers read 98% and 102%, matching `simulate-tcp` (97.9853% and 102.0958%); the Boost's 1.10 to 1 is `BOOST_PAY` in `tcp-rules.js`, so a win pays ₿5.50 at ₿5.00. Sic Bo: small and big 97.22% and single number 92.13%, and the Boost's 102.08% and 102.13%, match `simulate-sicbo` (97.2222%, 92.1296%, 102.0833% and 102.1296%); the Boost's 1.20 to 1 per die pays ₿6.00, ₿12.00 and ₿18.00 at ₿5.00. Repeat Roll: each pick's pay matches its chance (2 rolls at 1/6 pays 4.76 to 1; 7 rolls at 5/324 pays 61.21 to 1), and the copy's ranges, 95.93% to 96.11% and 101.94% to 102.04%, match `simulate-repeatroll`; at ₿5.00 each pill is a whole cent (the profit on 7 rolls is ₿306.05, and the Boost's 65.1 to 1 is ₿325.50). No stage looked off-centre, so nothing was measured or changed. Cursor for item 3: `repeatrollboost`.
 3. **The full `audit all`, and `audit gap` when the diff calls for it.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1040.txt` run in the background, with its pid in `.git/lane-waiting` and one wait for its exit (never polled), and the report read once: `ALL: clean` and `DONE exit=0`. Then `git diff --stat 3155891d..origin/main -- js css index.html`; if it shows a change, `node tools/ui/audit.cjs gap --report <scratchpad>/gap1040.txt` must exit 0 with `GAP: clean`; if it shows nothing, write that it was skipped.
 
 The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 to 3 here, the lane keeps at least three open items. One more is open from item 1 of this block: the Baccarat zone odds lines, which sit at different heights. Measure first (`shots` at 390 and 1280 px of `baccarat` and `baccaratboost`, the zone row), then align the zone labels in the lane's own stylesheet; no rule before the measurement.
@@ -8335,6 +8335,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1040 item 2 done (1280 px `baccaratboost` to `repeatrollboost`): six first frames read; Three Card Poker, Sic Bo and Repeat Roll headers, copy and pills match `simulate-tcp`, `simulate-sicbo` and `simulate-repeatroll` at ₿5.00; no change. Cursor `repeatrollboost`; item 3 (the full audit) is next.
 - 2026-12-03: Laps backlog 1040 item 1 done (390 px `dragontigerboost` to `baccaratboost`): twelve frames read; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return and pill matches its math and simulator (Chuck-a-Luck, Horse Race, Baccarat). One layout note is recorded as an open item (the Baccarat zone odds lines sit at different heights). Cursor `baccaratboost`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1039 item 2 done (1280 px `plinkoboost` to `dragontigerboost`): six first frames read; the base Mines header now states its 96% return, as its note and the Boost's header do (cross-lane, `js/games/mines.js`, one line); Keno, Keno Boost, Dragon Tiger and Dragon Tiger Boost match their math and simulators. Block 1039 complete; block 1040 (laps from `dragontigerboost`, with the full audit as item 3) is next.
 - 2026-12-03: Laps backlog 1039 item 1 done (390 px `coinflip` to `plinkoboost`): twelve frames read; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Plinko and Scratch pills, pays and headers match their math and simulators. Hi-Lo's headers match `simulate-hilo`, but the shipped payout floors each win to the cent and lands 0.04 to 0.23 points under the figure shown at ₿1 and ₿5; the games-lane question is in cross-lane.md, and nothing is changed here. Cursor `plinkoboost`; item 2 (1280 px) is next.
@@ -21755,3 +21756,28 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. The keno bet line's tap targets at 320 by 700. Check: count under 44 px recorded here.
 5. The contrast audit on the lobby only: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit code recorded here.
 - Next: UI-W333-1.
+
+## UI-W329 results (2026-12-03)
+- W329-1 lobby at 1280 px: `.hero p` lowest 14.15:1; `.hero-eyebrow` 15.12:1; `button.filter` lowest 9.30:1 (the active gold "All games · 280"); `.featured-blurb` 12.36:1; `p.muted` lowest 11.98:1. Pass.
+- W329-2 "Your numbers" dialog at 1280 px (dice; `text-contrast.cjs --open "Your numbers"`): 12 measured lines, lowest 8.94:1 (Close, dark on gold), highest 18.07:1. Pass.
+- `text-contrast.cjs` gained `--open "Label"` (clicks the button whose text contains the label before measuring). An earlier attempt at this edit broke the file; it was restored from git and the option re-added with a single clean edit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W330: next queue (each with its check)
+
+1. Vision: the "Your numbers" dialog at 390 px with `--open` (the same method as W329-2 at the phone width). Check: lowest recorded, at least 4.5:1.
+2. Vision: the slots Paytable's dialog via `--open "Paytable"` (the Paytable is not a dialog with `[role=dialog]` on every game, so probe first). Check: the lowest recorded, cross-checked against paytable-contrast.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W330-1.
+
+## UI-W330 results (2026-12-03)
+- W330-1 "Your numbers" dialog at 390 px (`--open "Your numbers"`): 12 measured lines, lowest 8.94:1 (Close), highest 17.84:1. Pass. Same lowest as at 1280 px.
+- W330-2 slots Paytable via `--open "Paytable"` at 390 px: 4 measured lines (1 exempt, the gradient heading), lowest 8.94:1 (Close). Agrees with `paytable-contrast.cjs` (UI-W303-1). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W331: next queue (each with its check)
+
+1. Vision: the lobby's header controls in hover at 1280 px (`--hover --sel "header button, header a"`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the lobby's tile captions (`.tile-blurb`) at 1280 px. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W331-1.
