@@ -18555,3 +18555,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9i-5 (Vision): the "Clear search" button's name is the visible text (no separate aria-label that differs). Check: the button's accessible name equals "Clear search". Files: js/lobby.js only if it differs.
 - Next: UI-V9i-1.
 
+## UI-V9i results (2026-12-03): all pass, no code
+- V9i-1: the field at 320 px: client 254 = scroll 254. Pass (closes the UI-V9h-3 open measure).
+- V9i-2: a 30-character query at 320 px with zero matches: the count line is hidden and the no-match line does not overflow; the page does not scroll sideways. Measured on a zero-match query only (a match count line at 320 is not measured here).
+- V9i-3: `node tools/ui/text-widows.cjs --widths 320` → "one-word last lines 0" over 1435 paragraphs and titles, exit 0.
+- V9i-4: "dice" kept through a 1280 → 390 resize. Pass.
+- V9i-5: the Clear button has no aria-label; its accessible name is its visible text "Clear search". Pass, no code.
+- Next: write UI-V9j (the queue is empty after this).
+
