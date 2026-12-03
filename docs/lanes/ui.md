@@ -14210,3 +14210,7 @@ The measurement sweeps have no open fault. UI-W131 came from looking at a screen
   4. Gem Swap at 1280 px: screenshot the board. Check: `audit --ids gemswap --widths 1280` exit 0 plus the screenshot read.
   5. Lobby at 1366 by 768: screenshot the first screen. Check: `audit --ids lobby --widths 1366` exit 0 plus the screenshot read.
 Next: UI-W132-1 (the progress route at 390 px, screenshot).
+- UI-W132 item 1 LOOKED (progress at 390 px, `$S/progress-390.png`): clean. The level, challenge and chest cards are evenly spaced; the disabled claim is clearly dimmed; no fault.
+- UI-W132 item 2 LOOKED (arcade at 390 px): the top stat block stacks about eight short lines with uneven gaps, and "9 mini-games" sits alone above the pick card. The arcade hub is the features lane's file (`js/minigames/`, `css/minigames.css`), so this is passed on in `docs/lanes/cross-lane.md`, not restyled here.
+- UI-W132 item 4 LOOKED (Gem Swap at 1280 px): clean; the board, score and hint read clearly.
+- Next: UI-W132-3 (the dice table at 390 px, screenshot with a bet placed).
