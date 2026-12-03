@@ -21447,3 +21447,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
 - The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
 - Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
+
+## Section UI-V9dt: bingo and three-card at 320 px, by eye (2026-12-03)
+- V9dt-1: bingo at 320x700: the card, the stats (the quickest bingo wraps neatly on the right), the call button below: clean. Pass.
+- V9dt-2: three-card at 320x700: the dealer and player rows, the chips and the ante message: clean. Pass.
+- Families reviewed by eye at 320 px so far: lobby, dice, roulette (recorded limit), slots, crash, wheel (recorded limit), blackjack, baccarat, plinko, mines, hilo (fixed), keno (recorded), craps, sic bo (fixed), bingo, three-card. The rest of the catalogue (about 260 routes, mostly variants and boosted versions of these families) is checked by the sideways-scroll and fold measurements.
+- Next: the lane has no open item from the 320 review. The next Vision section (UI-V9du) comes from a new check.
