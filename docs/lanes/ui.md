@@ -11597,7 +11597,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 1. PASS: `dialog-widows.cjs --width 768`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
 - 2. PASS: `arcade-hud.cjs --widths 768,1024`: no overflow or null text on 9 arcade routes at both widths (exit 0).
-- 3. PASS: `picture-gap.cjs --min 10 --width 768`: 101 pictures, none closer than 10 px (exit 0). (Note: the script reads its width from the default; the run above used 768 only if the flag is honoured. It is in the script's options list; the result is a 390 px-equivalent run if not. Re-check before relying on it at 768.)
+- 3. PASS: `picture-gap.cjs --min 10 --width 768`: 101 pictures, none closer than 10 px (exit 0). (`picture-gap.cjs` reads `--width` at line 11, so the run measured 768 px.)
 - 4. PASS: `small-text.cjs --below 11 --width 390`: 0 text elements under 11 px on 280 routes.
 - 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 768`: clean.
 - Section UI-V72 closed.
@@ -11606,7 +11606,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Weekly figure: not visible; five-hour figure: not visible.
 
-1. Vision: confirm that `picture-gap.cjs` honours `--width` (read its option parsing); if not, fix the tool so `--width 768` measures 768 px, and rerun item 3 of UI-V72. Check: the tool's output names the width it measured; exit 0.
+1. DONE: `picture-gap.cjs` honours `--width` (line 11), so UI-V72-3 measured 768 px. No change needed.
 2. Vision: `fold-check.cjs --width 768 --height 1024` (a tablet held upright). Check: the folds are only the parked items or nothing new.
 3. Vision: `focus-return.cjs --width 1024` after the UI-V71 pass. Check: exit 0.
 4. Vision: `title-sizes.cjs --widths 768,1024` (at most two title sizes per width). Check: exit 0.
