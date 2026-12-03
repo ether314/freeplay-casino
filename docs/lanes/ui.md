@@ -12714,3 +12714,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 5. Vision: `contrast` on the arcade and progress screens at 390 px (the audit's contrast mode, background run): check exit 0 for those two routes.
 
 Next: UI-W42-2 (item 2 above): `node tools/ui/tap-size.cjs --width 320 progress`, then `node tools/ui/text-widows.cjs --widths 320 --ids progress`; fix in css/app.css if needed, then ship.
+- UI-W42-2 DONE: `tap-size --width 320 progress`: 7 pointer targets, 0 under 44 px. `text-widows --widths 320 --ids progress`: 649 measured, 0 one-word last lines. No change needed.
+
+Next: UI-W42-3 (Vision item 3): `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby`; if any text is under 11 px, raise it in css/app.css, then ship.
+- UI-W42-3 DONE: `small-text --below 11 --width 320 --ids lobby`: 0 text elements under 11 px on the lobby (1 route measured), exit 0.
+
+Next: UI-W42-4 (Vision item 4): `node tools/ui/landscape-check.cjs --viewports 568x320 --ids lobby,arcade,progress`; record each row, then ship.
