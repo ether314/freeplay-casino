@@ -14016,3 +14016,18 @@ UI-W119 passes with the two desktop decisions above. Five new Vision items, each
   4. Gem Swap focus return at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
   5. Lobby layout at 320 px: `node tools/ui/audit.cjs --ids lobby --widths 320`, exit 0.
 Next: UI-W120-1 (the progress back link's tap size at 390 px).
+- UI-W120 item 1 DONE: `tap-size progress --width 390`: 7 pointer targets, 0 under 44 px (exit 0).
+- UI-W120 item 2 DONE: `tap-size arcade --width 390`: 21 pointer targets, 0 under 44 px (exit 0).
+- UI-W120 item 3 DONE: `text-widows --widths 1280 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W120 item 4 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
+- UI-W120 item 5 DONE: `audit --ids lobby --widths 320`: clean (exit 0).
+
+## Section UI-W121: the next Vision list (2026-12-03)
+
+UI-W120 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tap sizes at 320 px: `node tools/ui/tap-size.cjs lobby --width 320`, 0 under 44 px.
+  2. Progress layout at 320 px: `node tools/ui/audit.cjs --ids progress --widths 320`, exit 0.
+  3. Gem Swap keyboard focus at 1280 px: `node tools/ui/audit.cjs keyboard --ids gemswap --widths 1280`, exit 0.
+  4. Arcade keyboard focus at 1280 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 1280`, exit 0.
+  5. Lobby contrast at 390 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 390`, exit 0.
+Next: UI-W121-1 (the lobby's tap sizes at 320 px).
