@@ -4631,3 +4631,8 @@ Written when the eighty-ninth queue closed.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
+
+Queue, ninetieth, results (2026-12-03)
+1. CHANGED, cross-lane (logged in `cross-lane.md`): the base Gem Rush Paytable's icons at 390 by 844, 3x were drawn at 36 CSS px (108 device px) but their `sizes` attribute was the reel band (57 px), so the browser loaded the 192 px copies (1.78 times). `js/games/slots.js` now gives Paytable icons their own `sizes` (`(max-width: 600px) 36px, 48px`, the css/app.css sizes), through a `ptImg` helper and an optional `sizes` argument on `spriteImg`. Reels are unchanged. `node --check` passes on the file.
+2. LIMIT: after the change every icon carries the Paytable sizes, but the browser loaded `diamond-144` once and `diamond-192` on the next run. The likely cause is the browser reusing the cached copy the reels already loaded, which is outside the markup. Recorded; the ratio is 1.33 to 1.78 depending on the run, and the markup is now right.
+3. Closed: the ninetieth queue ends here, and the 1.78 finding is the one this lane changed.
