@@ -18266,3 +18266,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W272-1 Press sweep: `tools/ui/press-sweep.cjs` presses each visible enabled control on each route at 390 px, releases off the control (no click, no state change), and reports any control whose transform and shadow do not change. Covered controls and text links styled as links are skipped and counted. A full run over all routes is in progress; its gaps go in the next results block.
 - W272-2 Lobby category filters: no press state (sweep gap). Fixed in css/app.css: `body .filter:active:not(:disabled)` sinks 2 px. Sweep on roulette, slots, lobby: 0 gaps.
 - Next: read the full sweep report and fix each real gap as its own item (W272-3 onward).
+
+## UI-W222b result (2026-12-03): search highlights the matched name
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Shipped: `js/lobby.js` wraps the first match of the query in a tile name in a `<mark class="q-mark">`; `css/app.css` gives it the title colour on a faint gold. Probe "dice": 20 marks, each reading "Dice"; the title text is unchanged ("Dice Climb"); no page errors. Screenshot read at 390: the mark is visible and readable.
+- Checks: `audit --ids lobby --widths 390` exit 0; `audit contrast --ids lobby` clean (390 and 1280).
+- Decision: only the first match per name is marked, and only in the name (blurb matches are not marked), to keep the title calm.
+
+## Section UI-W223b: next queue (2026-12-03)
+1. Vision: mark the blurb match too (the blurb is the second line; same helper). Check: probe "bonus" marks the blurb text in a tile; `contrast --ids lobby` exit 0. Decide after the probe whether it reads calmly; record either way.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W223b-1.
