@@ -14387,3 +14387,20 @@ Next: UI-W120-1.
 - Next: UI-W142-1 (keno at 320 px).
 - UI-W120 item 4 DONE (after the tool gained a widow count): `full-achievements --widths 320,390,1280 --widows` before the fix: 19 of 105 text blocks had a one-word last line at 320 px, 3 at 390 px, 0 at 1280 px. The fix is `text-wrap: balance` on the achievement rows (`css/app.css`, end of file, UI-W120): 0 at all three widths. `text-wrap: pretty` was tried first and left 1 at 320 px. Default-state checks: `text-widows --widths 320,390 --ids progress` 0 (exit 0); `audit --ids progress,lobby --widths 320,390` clean (exit 0).
 - Section UI-W120 closed (five items run; item 4 fixed, not just recorded).
+
+## Section UI-W121: the largest balance in the header (2026-12-03)
+
+The header balance can reach ₿9,999,999,999.99 (the save caps it at 1e12 cents). Checked on the lobby and a game screen at 320 and 390 px, with the balance set before the page loads (`tools/ui/max-balance.cjs`): every figure stays on one line, ends inside the 16 px gutter (291 px at 320, 361 px at 390 on the game screen), and the page does not scroll sideways. Clean; no change.
+- Lesson kept from UI-W120: setting the state after load is overwritten by the page's own save. The check sets it before the first script runs (`addInitScript`).
+- Section UI-W121 closed (one check, clean).
+Next: UI-W122 (the Vision list, written when the section is merged).
+
+## Section UI-W122: the next Vision list (2026-12-03)
+
+The states the audits never saw (UI-W120, UI-W121) are the gap. Five new Vision items, each with a check that sets the state first (before the page loads, with `addInitScript`):
+  1. The chip history with a full ledger (the save keeps a long `history`) at 320 px: no sideways scroll, rows inside the gutter (`tools/ui/max-balance.cjs` pattern, on the history route).
+  2. The progress page with every weekly challenge complete at 320 px: widows and gutter (the `full-achievements` pattern, `--widows`, for the challenge rows).
+  3. The arcade page with every game's best score set at 390 px: name and value boxes do not clip (`arcade-hud --widths 390`, extended to the full-score state).
+  4. The lobby with the daily claim already taken and every tile's "Best" pill set at 390 px: the pills stay inside their tiles (`tile-art --widths 390` after the state is set).
+  5. The lobby search with a 30-character query at 320 px: the field does not push the filters off the screen (`fold-check --width 320 --ids lobby`).
+Next: UI-W122-1 (the chip history with a full ledger at 320 px).
