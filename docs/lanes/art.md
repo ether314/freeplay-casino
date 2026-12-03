@@ -3641,7 +3641,7 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 The notes above reached round numbers out of order, and their "Next:" pointers conflict. This queue is the source of truth from here: the next session starts at item 1 and does not follow older pointers. Each item names its check.
 
 1. DECIDED 2026-12-03, no change: the TOTAL BET stack on Boost at a ₿1 bet is one copper coin on the navy cell, and it reads clearly at 390 px, 2x (`q1-bet-cell-slotsboost-390.png`, scratchpad). The single coin is small but its copper against the navy is distinct, so the stack is not changed.
-2. The 3D Gem Rush (`#/gem3d`) at 320 px, 2x: the title plaque and the tagline fit, with no sideways scroll. Check: `node tools/ui/audit.cjs --ids gem3d --widths 320` exit 0 and a capture read by eye.
+2. DECIDED 2026-12-03, no change: the 3D Gem Rush at 320 px, 2x. `node tools/ui/audit.cjs --ids gem3d --widths 320` is clean (exit 0), with scroll width equal to client width (320). The plaque, the drum reels and the tagline all fit (`q2-gem3d-320.png`, scratchpad). The tagline wraps to four lines, which puts Turbo and Auto at the foot of a 640 px frame; that is a short frame, not a defect at phone height.
 3. The Boost lobby tile at 1280 px, 2x: its ring and badge read against the lobby's dark. Check: `node tools/playtest/tile-states.cjs` exit 0 and a crop read by eye.
 4. The Gem Rush big-win card at 320 px, 2x: the amount's rule (bigwin-rule.cjs at 320) and the card's fit. Check: `node tools/playtest/bigwin-rule.cjs` at 320, exit 0 or the crossing named with its figures.
 5. Notes hygiene: `docs/lanes/art.md` has conflicting "Next:" pointers. Check: `grep -n "^Next" docs/lanes/art.md` returns one current pointer, and the older pointers are marked superseded.
