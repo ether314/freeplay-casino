@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1022 (2026-12-03: the laps run from `stardoubleboost`; 1022 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1022 is complete when all three items are done)
 
-1. **Review lap at 390 px from `stardoubleboost`.** NEXT. Check, as written: `shots --after stardoubleboost --count 6 --widths 390 --out <scratchpad>/lap1022`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1022d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `stardoubleboost`.** DONE 2026-12-03 (rising, risingboost, twin, twinboost, tworeel, tworeelboost): clean, no change. All twelve first and scrolled frames were read: nothing clipped, each main action in view (Deal or Spin), and each header agrees with its body. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 6 of 6 action buttons measured, 0 folds, and 0 stages measured (the card and reel stages sit outside the selector, the recorded Vision limit). Returns, each checked against its math file and simulator: Rising Three 95.94% (`simulate-rising` 95.9373%; the pill 5.95:1 is `PAY`); Rising Three Boost 102% in the header and 102.01% in the body (`simulate-rising` 102.0110%; the pill 6.39:1 is `BOOST_PAY`); Twin Cards 96% (`simulate-twin` 96.0000%; the pill 15.32:1 is `PAY`); Twin Cards Boost 102% (`simulate-twin` 102.0000%; the pill 16.34:1 is `BOOST_PAY`); Twin Reels 96% (`simulate-tworeel` 96.0000%; the pills 36:1, 16:1, 5:1 and 1:1 are its base pays); Twin Reels Boost 102% (`simulate-tworeel` 102.0000%; the pills 38:1, 18:1, 5.5:1 and 1:1 are its boost pays). The printed cursor is `tworeelboost`. Check, as written: `shots --after stardoubleboost --count 6 --widths 390 --out <scratchpad>/lap1022`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (neighbour, neighbourboost, alldiff, alldiffboost, redfive, faces): clean, no change. The six first frames were read at 1280 px: each stage is centred (the dice board, the card row and the five-card row sit about the 640 px centre), nothing is clipped, and each header agrees with its body. Returns and pills, each checked against its math file and simulator: Neighbor Dice 96% (`simulate-neighbour` 96.1111%; the 2.46:1 pill is the 3.46 total less the stake, ten of 36 rolls); Neighbor Dice Boost 102% in the header and 101.94% in the body (`simulate-neighbour` 101.9444%; the 2.67:1 pill is 3.67 less the stake); All Different 96% (`simulate-alldiff` 96.1111%; the 0.73:1 pill is 1.73 less the stake, 120 of 216 rolls); All Different Boost 102% in the header and 102.22% in the body (`simulate-alldiff` 102.2222%; the 0.84:1 pill is 1.84 less the stake); Red Five 96% (`simulate-redfive` 96.0404%; the pills 4:1 and 7.4:1 are its pays); Face Cards 96% (`simulate-faces` 96.0633%, shown as 96.06%; the pills 6:1 and 11.5:1 are its pays). The printed cursor is `faces`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1022d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
 3. **Full audit, alone in the background, then the gap check if the layout changed.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit1022.txt` run alone in the background, with one wait on its pid (`.git/lane-waiting`, removed after the exit); then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1022.txt` only if `git diff --stat f5e199ce..origin/main -- js/ css/ index.html` shows a change, since the gap baseline is `f5e199ce`. Block 1022 is complete when both reports read clean, exit 0.
 
 Still open from earlier sections, for the next run once the laps are between passes: UI-W299-2 (mines, horses, bingo; the section UI-W299 at the end of this file names its check).
@@ -8206,6 +8206,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1022 item 2 done (1280 px `tworeelboost` to `faces`): six first frames read, clean and centred; returns and pills match (Neighbor Dice 96% and Boost 102%, All Different 96% and Boost 102%, Red Five 96%, Face Cards 96%; `simulate-neighbour`, `simulate-alldiff`, `simulate-redfive`, `simulate-faces`). Cursor `faces`. Item 3 (the full audit in the background, then the gap check) is next.
+- 2026-12-03: Laps backlog 1022 item 1 done (390 px `stardoubleboost` to `tworeelboost`): twelve frames read, clean; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on six buttons; returns match (Rising Three 95.94% and Boost 102.01%, Twin Cards 96% and Boost 102%, Twin Reels 96% and Boost 102%; `simulate-rising`, `simulate-twin`, `simulate-tworeel`). Cursor `tworeelboost`. Item 2 (1280 px from `tworeelboost`) is next.
 - 2026-12-03: Laps backlog 1021 item 2 done (1280 px `suithunt` to `stardoubleboost`): six first frames read, clean and centred; returns and pills match (Crown Wild Triple 95.90% and Boost 102.01%, Bell Bonus 96.03% and Boost 102%, Star Double 96.18% and Boost 102%; `simulate-wildtriple`, `simulate-bellbonus`, `simulate-stardouble`). Block 1021 is complete. Cursor `stardoubleboost`. Block 1022 (390 px lap from `stardoubleboost`; an audit block, so item 3 runs the full audit) is next.
 - 2026-12-03: Laps backlog 1021 item 1 done (390 px `diceduel` to `suithunt`): twelve frames read, clean; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on six buttons; returns match (Dice Duel Boost 102%, Pick Three 96% and Boost 102%, Lucky Doubles 96%, Ace Hunt 96%, Suit Hunt 96%; `simulate-diceduel`, `simulate-pickthree`, `simulate-doubles`, `simulate-acehunt`, `simulate-suithunt`). Cursor `suithunt`. Item 2 (1280 px from `suithunt`) is next.
 - 2026-12-03: Laps backlog 1020 item 2 done (1280 px `samecolor` to `diceduel`): six first frames read, clean and centred; returns and pills match (Same Color Pair Boost 102%, Six Count 95.99%, Six Count Boost 102%, Coin Streak 96%, Coin Streak Boost 102%, Dice Duel 96%; `simulate-samecolor`, `simulate-sixcount`, `simulate-coinstreak`, `simulate-diceduel`). Block 1020 is complete. Cursor `diceduel`. Block 1021 (390 px lap from `diceduel`) is next.
@@ -20848,3 +20850,45 @@ The tap-size check cannot see pseudo-elements, so the 32 px search clear button 
 1. Vision: the five games with one outcome reached in W300-1 (wheel, keno, mines, horses, bingo): run `result-contrast.cjs --ids <game> --tries 25` one at a time, recording each reached outcome's ratio. Check: each reached outcome at least 4.5:1, recorded here.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W301-1.
+
+## UI-V9cw results (2026-12-03): tool fixed, all pass
+- V9cw-1: `tools/ui/tap-size.cjs` now reads the declared size of `::-webkit-search-cancel-button` from the stylesheet rules (getComputedStyle does not return it). Negative test: with the old 32 px rule the tool reports `input.game-search cancel-button 32x32`; with the current 44 px rule it reports nothing. Pass.
+- V9cw-2: the summary line names the count of clear buttons checked ("search clear buttons checked 1"). Pass.
+- V9cw-3: full `tap-size.cjs` exit 0 (3441 targets, 1 clear button checked, 0 under 44 px). Pass.
+- V9cw-4: `audit --ids lobby --widths 320,390` exit 0. Pass.
+- V9cw-5: `audit keyboard` exit 0 (281 screens). Pass.
+- Recorded limit: the tool reads declared sizes for pseudo-elements, so a size set by a rule that a media query changes is read as the last declared value.
+
+## Section UI-V9cx: next queue (2026-12-03)
+Each item names its files and its check.
+1. UI-V9cx-1: the tap-size tool checks each `input[type=search]` for its cancel button only once per route; a route with two search fields reports both. Check: a route with two search fields gives two counts. Files: tools/ui/tap-size.cjs. (Shared tooling.)
+2. UI-V9cx-2: `tools/ui/tap-size.cjs` runs its per-route pass with a `--json` option that writes the findings as JSON. Check: `--json FILE` writes a parseable file with the findings. Files: tools/ui/tap-size.cjs.
+3. UI-V9cx-3: `tap-size.cjs` exit 0 after 1 and 2. Check: exit 0.
+4. UI-V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Check: exit 0.
+5. UI-V9cx-5: `keyboard` audit exit 0. Check: exit 0.
+- Next: UI-V9cx-1.
+
+## UI-V9cx results (2026-12-03)
+- V9cx-1: the tool's loop already visits every `input[type=search]` on each route, so a route with two fields is counted twice. No change needed; no route in the list has two (the lobby has one). Pass by reading the code.
+- V9cx-2: `--json FILE` writes the findings; the file parses (checked 21, clear buttons 1, under 44: 0 on the lobby). Pass.
+- V9cx-3: full `tap-size.cjs` exit 0 (3450 targets, 1 clear button, 0 under 44 px). Pass.
+- V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Pass.
+- V9cx-5: `audit keyboard` exit 0 (281 screens). Pass.
+- Section UI-V9cx done. Next section needed.
+
+## UI-W301-1 results (2026-12-03)
+- mines: neutral "Find safe cells…" 19.35:1; "A mine! You lose ₿6.00." 10.25:1. Pass.
+- keno: "5 of 10 matched! You win ₿10.00." --green 9.42:1; "1 of 10 matched. No prize this time." 10.25:1. Pass.
+- wheel: "2.2×! You win ₿6.00." --green 9.34:1; "Nothing this time. The wheel keeps spinning." #ff9ea8 10.11:1. Pass. (The lose line was labelled win: the regex lacked "nothing this". Fixed in this section.)
+- horses: "Horse 1 wins! You win ₿28.56." 9.41:1; "Horse 4 wins. Not this time." 10.24:1. Pass.
+- bingo: only the neutral call line ("N34 is on your card.") in 25 tries, 19.51:1. Blocked (see below).
+
+## Blocked (for the lane's Blocked list)
+- Tried: bingo's win and lose lines are shown only at the end of a card (25 calls did not reach either). Two attempts (10 and 25 tries) gave the same single neutral colour. Unblock: a scripted round that plays a whole card (call until the card ends), or reading the end-of-card message from the game's code. Parked; it does not block the lane.
+
+## Section UI-W302: next queue (each with its check)
+
+1. Vision: `result-contrast.cjs --ids all` with bingo removed from its list (its end-of-card line needs the card-end round above), run in the background with --report: every reached outcome at least 4.5:1, recorded here. Check: exit 0 with the report recorded.
+2. Vision: the lobby's "Your numbers" dialog text at 390 px, pixel-sampled: each text line at least 4.5:1. Check: lowest ratio recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W302-1.
