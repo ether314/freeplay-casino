@@ -14683,3 +14683,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Vault Boost at 1280 px: viewport read of the machine and controls. Check: `audit --ids vaultboost --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W151-1 (Stack Tower at 390 px).
+
+
+## UI-W151 result (2026-12-03): all clean
+
+- Stack Tower at 390 px: audit clean; start card and three stat boxes fit, no sideways scroll.
+- Sloth at 1280 px: audit clean; machine, caption, Turbo/Auto and the bet bar fit.
+- Keno Boost at 320 px: audit clean; five columns, pick counter, Quick pick and Clear fit. The corner bulbs sit on the frame edge, as on the 390 px layout.
+- Mines at 320 px: audit clean; mine count, chips and bet tools fit. Observation: at 320 by 844 px the Start button sits below the first screen. fold-check measures 390 by 844 only, so this is recorded, not changed.
+- Vault Rush Boost at 1280 px: audit clean; machine, bet bar and coin stacks clear of the controls.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W152: next queue, by looking
+
+1. Stack Tower at 1280 px: viewport read. Check: `audit --ids stack --widths 1280` exit 0 plus the viewport read.
+2. Dice at 1280 px: viewport read of the table and stats. Check: `audit --ids dice --widths 1280` exit 0 plus the viewport read.
+3. Vault Key at 1280 px: viewport read of the cards and bet row. Check: `audit --ids vaultkey --widths 1280` exit 0 plus the viewport read.
+4. Lobby at 768 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 768` exit 0 plus the viewport read.
+5. Mines at 1280 px: viewport read of the grid and controls. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W152-1 (Stack Tower at 1280 px).
