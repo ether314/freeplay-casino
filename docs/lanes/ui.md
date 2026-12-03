@@ -22747,3 +22747,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. The lobby's `.jump-chip` in hover at 1280 px after `--visit dice,slots`. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 1280`, lowest recorded, at least 4.5:1.
 5. Roulette's spin button (`button.btn-primary`) in hover at 390 px. Check: `text-contrast.cjs --route roulette --sel "button.btn-primary" --hover --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W365-1 (start in the next run; the tool needs the static server on 8765 during the run).
+
+## UI-W365 results (2026-12-03)
+- 1. Hi-lo call buttons (`.hl-call`) at 390 px: not visible before a deal (the tool finds none, NOMATCH, as the buttons are hidden until the card is dealt). After `--open Deal`: 2 measured, lowest 17.97:1. Pass.
+- 2. Sic bo bet tiles (`.sb-bet`) at 390 px: 8 measured, lowest 6.91:1 ("Small 4–10", on the gold tile). Pass.
+- 3. Craps Roll in hover at 390 px: 9.34:1. Pass.
+- 4. Lobby `.jump-chip` in hover at 1280 px (after `--visit dice,slots`): 13.02:1. Pass.
+- 5. Roulette Spin (`button.btn-primary`) in hover at 390 px: 5.42:1 (on the gold gradient, sampled colour). Pass (4.5:1 for text).
+
+## Section UI-W366: five more Vision items, each with its check
+1. Hi-lo's Higher/Lower after a deal at 320 px (the narrower phone). Check: `text-contrast.cjs --route hilo --open Deal --sel ".hl-call" --width 320`, lowest recorded, at least 4.5:1.
+2. Sic bo's bet tiles in hover at 390 px. Check: `text-contrast.cjs --route sicbo --sel ".sb-bet" --hover --width 390`, lowest recorded, at least 4.5:1.
+3. Roulette's Spin in hover at 320 px (the phone width of the dock). Check: `text-contrast.cjs --route roulette --sel "button.btn-primary" --hover --width 320`, lowest recorded, at least 4.5:1.
+4. Craps' Roll at 320 px (not hover). Check: `text-contrast.cjs --route craps --sel "button.btn-primary" --width 320`, lowest recorded, at least 4.5:1.
+5. The lobby's `.jump-chip` at 320 px in hover. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 320`, lowest recorded, at least 4.5:1.
+- Next: UI-W366-1.
