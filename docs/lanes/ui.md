@@ -18517,3 +18517,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Keyboard audit on the lobby at 1280: clean (exit 0) with the chips as Tab stops again.
 - Next: UI-V9g-2.
 
+## UI-V9g-2 result (2026-12-03): dropped
+- It depended on the roving chip tab stop, which was reverted (UI-V9f-5). Dropped; no code.
+
+## UI-V9g-3 result (2026-12-03): no ring on a chip tap
+- Probe (earlier, UI-V9d-1): a mouse click on "Slots" leaves `:focus-visible` false. No code.
+
+## UI-V9g-4 result (2026-12-03): Home and End on the chips
+- Probe: End on "All games" → "Free play · 18"; Home → "All games · 280". The chip handler already does this. No code.
+
+## UI-V9g-5 result (2026-12-03): the search names the grid
+- Decision: the grid has id `game-tiles` and the field carries `aria-controls="game-tiles"`. Rejected: a visible hint (the screen-reader link needs no visible text).
+- Probe: aria-controls `game-tiles`, the tiles element has that id.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: the next Vision section. The UI-V9g queue is done; write UI-V9h before the next item.
+
