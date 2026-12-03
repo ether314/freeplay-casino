@@ -92,6 +92,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 "Clear recent scores" and "Default order" stacked on the left edge with no space between them at 320 and 390 px. There is now an 8 px gap below the first button at phone and tablet widths, the same as the desktop gap. The layout and keyboard audits are clean on the Arcade and Progress pages at 320, 390 and 768 px.
 
+## UI lane: Dice Duel's Roll is in view on a 1024 by 768 window
+
+On a 1024 by 768 window Dice Duel's Roll sat 4 px below the fold. At 1024 px and wider, 800 px tall or less, its 84 px dice are 80 px, and Roll ends at 764 px. Other games' dice (Pick Three's 72 px dice, for example) are not changed. The layout audit is clean on Dice Duel, Dice Duel Boost, Pick Three and Dice at 320, 390 and 1024 px.
+
 ## UI lane: Keno's Play button is in view on a laptop window
 
 On a 1280 by 800 window Keno's Play button sat 112 px below the fold. At 1024 px and wider, in a window 860 px tall or less, the Keno board is 380 px wide with an 8 px gap, and Play ends at 788 px. Phone widths are unchanged. Roulette still folds at that size and is recorded. The layout audit is clean on Keno and Keno Boost at 320, 390 and 1280 px.

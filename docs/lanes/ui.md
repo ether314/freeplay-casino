@@ -11234,3 +11234,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V57-4 reading (recorded limit): `landscape-check.cjs --viewports 1280x720`: 281 screens, sideways scroll 0, dialogs 295 with Close in reach 0; 17 main buttons below the 720 px viewport (the height limit, as at 1024 by 768).
 - 2026-12-03: UI-V57-5 reading: the lobby's first tile row starts at 886 px at 1366 by 768 (its PLAY bottom at 1133 px), the same as at 1024 and 1280 by 720. The hero sets it at every desktop height; section 33 is the recorded decision, no change.
 - Section UI-V57 closed (items 1 and 3 read, 2 read with candidates, 4 and 5 recorded). Next: write UI-V58 from the Vision list before starting its first item; the diceduel 4 px fold is the first candidate.
+
+## Section UI-V58: the remaining 1024 by 768 folds (from UI-V57-2)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. DONE: Dice Duel (and its boosted twin) Roll at 1024 by 768 px: 772 to 764 px. `css/app.css`: `@media (min-width: 1024px) and (max-height: 800px) { body .game .ck-die[style*="width:84px"] { 80 px } }`. The selector is scoped to the 84 px dice: a first version scoped to every `.ck-die` made Pick Three's 72 px dice grow and folded it (771 px); the scoped rule leaves Pick Three alone. fold-check at 1024 by 768: 5 folds (keno, kenoboost, lottery, roulette, rouletteboost; the keno and roulette ones are recorded; lottery is item 2). Audit clean on diceduel, diceduelboost, pickthree, dice at 320, 390 and 1024 px.
+2. Vision: lottery's Draw at 1024 by 768 (789 px, 21 px over). Check: a measured candidate, one rule, the audit clean on lottery at 320, 390 and 1024. Start with the lottery ball size (measure first, as with the dice).
+3. Vision: keno's Play at 1024 by 768 (788 px, 20 px over). Check: as item 2; the keno board is 380 px at this window (UI-V56-6); a smaller board only if the audit stays clean.
+4. Vision: threecardboost's Deal at 1366 by 768 (777 px, 9 px over, UI-V57-3). Check: a measured candidate, one rule.
+5. Vision: the roulette folds stay in Blocked; nothing to do here until its table decision is made.
+
+Next: UI-V58-2 (lottery).
