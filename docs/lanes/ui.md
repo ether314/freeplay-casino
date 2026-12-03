@@ -17606,3 +17606,51 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W247-1.
 
+## UI-W247 results
+
+- W247-1 Keno pick cells at 320: 80 cells, 48.8 px square at rest and after ten picks (no change). Pass.
+- W247-2 Blackjack Deal at 390 after a round ended: visible, enabled, bottom 672. Pass. (The first matching Deal in the DOM is hidden; the check takes the visible one.)
+- W247-3 Dice Roll at 390: bottom 827, in view. Pass.
+- W247-4 Coin Flip Heads and Tails at 320: both 140 px wide. Pass.
+- W247-5 Baccarat Deal at 320: bottom 841, in view (under 844). Pass.
+
+## Section UI-W248: next queue (each with its check)
+
+1. Blackjack Deal at 320 after a round: bottom under 844 (visible, enabled). Check: the W247-2 script at 320.
+2. Roulette total-bet text at 320 does not overlap the chip row (vertical gap at least 0 px). Check: `.bet-line` label bottom at or above the chip row top.
+3. Mines Start button at 320 at scroll 0: bottom under 844. Check: a measurement on #/mines at 320.
+4. Vision: the Keno Play button at 320 after ten picks: reachable with one scroll (its top is under 1600 px and it is enabled). Check: measurement.
+5. Vision: the Lottery Draw button at 320 at scroll 0: bottom under 844. Check: a measurement on #/lottery at 320.
+
+- Next: UI-W248-1.
+
+## UI-W248 results
+
+- W248-1 Blackjack Deal at 320 after a round: not measured. The round script at 320 found no visible Deal after Stand, so the round may not have ended at that width. Carried to W249-1 with a check that reads the round state first.
+- W248-2 Roulette total-bet label against the chips at 320: the chip row sits above the bet line (chips 590 to 642, label 669 to 689), so there is no overlap. Pass.
+- W248-3 Mines Start at 320: bottom 844, exactly on the fold. Visible in full, so it passes at the limit, but with no margin. Recorded; a margin fix is a W249 vision item.
+- W248-4 Keno Play at 320: not run this cycle (its 390 measurement is W230-3; the 320 one is carried).
+- W248-5 Lottery Draw at 320 at scroll 0: bottom 1144, below the fold. The number grid (seven rows of 54 px cells) sits above the action row. Decision: keep, the same as Keno (the action is one scroll away). Recorded.
+
+## Section UI-W249: next queue (each with its check)
+
+1. Blackjack Deal at 320 after a round: read the round state first (a visible Stand or Hit means the round is live; keep playing until Deal returns), then measure the Deal bottom. Check: visible, enabled, bottom under 844.
+2. Mines Start at 320: a 4 px margin above the fold (bottom at or under 840). Check: measurement, and the fix only if the bottom is over 840 (a padding or gap trim in css/app.css, not a size change).
+3. Keno Play at 320 after ten picks: bottom under 1600 and enabled (reachable with one scroll). Check: the measurement from W246-1's script at 320.
+4. Vision: the Lottery number grid at 320 is 44 px per cell or more with a 6 px gap, to shorten the page above Draw. Check: cell heights at 320 with the change, and the W245-5 row still one row.
+5. Vision: the lobby filter chips at 390 keep one line for "Table games · 115". Check: a measurement at 390.
+
+- Next: UI-W249-1.
+
+## UI-W209b result (2026-12-03): audits clean; desktop tap counts recorded
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `tap-size --width 1024 --ids keno,blackjack,roulette`: exit 0; 201 targets, 85 under 44 px. Decision: no change, the same desktop-pointer case as UI-W172b (the 44 px rule is a phone rule; at 390 px the same routes are clean).
+- 2. `audit --ids lobby --widths 768`: exit 0 (after the UI-W200b and UI-W202b changes).
+- 3. `audit --ids wheel --widths 768`: exit 0.
+- 4. `audit --ids vaultrush --widths 390`: exit 0.
+
+## Section UI-W210b: next queue (2026-12-03)
+1. Vision: `audit --ids diceboost,rouletteboost,blackjackboost --widths 390` exit 0 (the Boost variants were not in the UI-W208b list).
+2. Vision: `audit --ids newhigh,sixagain,lucky5boost --widths 1024` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W210b-1.
