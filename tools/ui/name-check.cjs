@@ -41,7 +41,9 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
     while (next < tiles.length) {
       const t = tiles[next++];
       await pg.goto(`http://localhost:${port}/#/${t.id}`, { waitUntil: 'load' });
-      await pg.waitForTimeout(400);
+      // a heading can render after load: wait (up to 3 s) for it, then read it; a fixed wait read some of them too early
+      await pg.waitForFunction(() => !!(document.querySelector('.game-head h1') || document.querySelector('.mg-head h2')), null, { timeout: 3000 }).catch(() => {});
+      await pg.waitForTimeout(150);
       const heading = await pg.evaluate(() => {
         const h = document.querySelector('.game-head h1') || document.querySelector('.mg-head h2');
         return h ? h.textContent.trim() : null;
