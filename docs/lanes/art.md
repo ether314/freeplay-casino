@@ -4159,10 +4159,10 @@ Written when the fifty-fourth queue closed. Twenty-five queues have found no art
 ### Queue, fifty-sixth (2026-12-03)
 Written when the fifty-fifth queue closed. Item 2 of the fifty-fifth is the first real visual defect the sweeps found: a small square corner that does not follow the frame's rounded rim. The fifty-sixth queue isolates its source before any change, so the fix goes to the right file (art-lane or another lane's, logged in `cross-lane.md`).
 
-1. Isolate the pink corner: hide the drum canvas (`display: none`) at 320 by 640, device pixel ratio 3, and capture the corner. Check: whether the pink square remains; if it does, the source is a DOM element behind the canvas (the `.frame` or the stage), not the canvas.
-2. If the source is the `.frame` or its stage: list the elements whose box covers the corner point (51, 330) CSS px with `document.elementsFromPoint`, and read each one's background and border. Check: the element that paints pink at that point; no change until it is named.
+1. DONE 2026-12-03: isolated. With the drum canvas hidden at 320 by 640, device pixel ratio 3, the pink square remains (scratchpad `q28/q56/iso-compare.png`, right panel). DECIDED: the canvas is not the source.
+2. DONE 2026-12-03: named. Bisect at the corner (`q28/q56/item2.cjs`, counted by `item2-count.py`): removing the stage's background, the stage's `::before`/`::after`, or the frame's background each clears the pink (183 pink px to 0); removing `.frame::before` or the cabinet's background does not. The pink is painted by the stage art: `assets/machine/stage-gem-portrait.webp` (780 by 1200) and `stage-gem-portrait-390.webp` (390 by 600) both carry pink pixels in the top-left region (the 2x file: x 173 to 596, y 186 to 540). The stage paints the same raster twice (background and `::before`), so either removal hides it. RECORDED: no change made. The raster belongs to the ui lane (commit 994288b2 was a cross-lane change), so the fix goes there; logged in `cross-lane.md`.
 3. The 3D Paytable at 320 by 640, device pixel ratio 3, with the drum behind it: check whether the same pink corner appears on any other 3D view (the Paytable's drum illustration). Check: the same corner in the Paytable; recorded, not changed.
 4. The same corner at 390 by 844, device pixel ratio 3, on the 3D machine: check whether the square corner appears there too. Check: a capture of the corner at 390, read for the pink square; recorded.
 5. The notes: the fifty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Items 1 and 2 are done; items 3 to 5 are open; item 3 is next.
