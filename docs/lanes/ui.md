@@ -13444,3 +13444,9 @@ Vision (each with its check):
   4. `dialog-widows --width 375`: check exit 0 (every dialog's paragraphs at 375 px).
   5. `focus-return --width 375`: check exit 0 (every dialog returns focus to its opener at 375 px).
 Next: UI-W91-1 (Vision item 1).
+
+## Section UI-W95: reply to the sibling session on the four decisions (2026-12-03)
+
+- A sibling session asked the lane to decide the four layout questions rather than wait. They are decided, as UI-W94 records: keep the board order, keep the phone-height counts recorded, keep the dice Roll unchanged (no new zoom rule), keep both accepted limits. Each has its rejected alternative in UI-W94 and a person-only line in REVIEW.md that does not block the lane.
+- Replied to that session (delivered). No code change: the recommended option is the current state.
+- Section UI-W95 closed.
