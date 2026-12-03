@@ -319,9 +319,14 @@ export function mount(root, ctx) {
     return { spun: true, bet, total: result.total, feature: false };
   }
 
+  // twenty-third queue, item 1 (art lane, 2026-12-03): the Paytable's crown is drawn at 72 device px on a 390 by 844, 2x phone, and its 144 copy
+  // measures 38.8 dB there (the bar is 39); the 96 copy measures 46.0 dB. A plain src, with no srcset, keeps the 96 file for this one icon, so
+  // the reels' srcset (and its shared copies) is unchanged. Two `sizes` changes to the whole Paytable row leaked into the reels (art lane, Blocked).
+  const payCrown = () => h('img', { src: 'assets/symbols-3d/webp/crown-96.webp', alt: labels.crown || 'Crown', draggable: 'false', 'data-sym': 'crown' });
+
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
+      h('tr', {}, h('td', {}, gemRush && n === 'crown' ? payCrown() : img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
       title: `${heading} paytable`,
