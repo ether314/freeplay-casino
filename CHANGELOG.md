@@ -2,6 +2,33 @@
 
 On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). The desktop card is unchanged.
 
+## UI lane: the lobby's jump chips stay still for reduced motion
+
+The jump chips no longer lift on hover for players who ask for less motion.
+
+## UI lane: a keyboard-focused tile holds still for reduced motion
+
+Players who ask the system for less motion no longer see the keyboard focus lift on game tiles. The white focus ring stays.
+
+## UI lane: lobby tiles answer a touch press
+
+A game tile now sinks slightly and its shadow tightens while it is pressed, so a tap on a phone shows a reply before the game opens. Hover is unchanged.
+
+## UI lane: the Lucky Wheel's pays header is one line at 320 px too
+
+At 320 px the "Pays on your stake" header wrapped to two lines. Below 341 px it is now 11 px on one line, so the pays table is 20 px shorter and still ends above the bet panel.
+
+## UI lane: the Lucky Wheel's pays header fits one line on phones
+
+The "Pays on your stake" header wrapped to two lines at 390 px, making the pays table taller. On phones from 341 to 560 px the header is one line now (tighter tracking, nowrap). At 320 px it still wraps, because the table cannot fit the longer header there; the table still ends above the bet panel.
+## UI lane: a keyboard-focused game tile lifts like a hovered one
+
+Tabbing to a game tile now lifts it the same way a mouse hover does, so keyboard players see the same focus as mouse players. The white focus ring is unchanged.
+
+## UI lane: the Lucky Wheel's last pays row shows above its bet panel on phones
+
+On phones the Wheel's bet panel sticks to the bottom edge, and at the top of the page it covered the table's last row (the 12x segment). The wheel is now at most 252 px wide on phones up to 560 px, so the whole table sits above the panel at 320 and 390 px. The wheel stays round.
+
 ## UI lane: the lobby's progress card starts higher on short phones
 
 On phones up to 560 px wide and 760 px tall the gap under the hero and under the Jump button is smaller, so the "Your progress" card starts 20 px higher (its header is at 658 px at 390 by 700, was 678).

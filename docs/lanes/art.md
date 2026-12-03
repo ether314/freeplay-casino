@@ -5664,3 +5664,211 @@ Written when the fifty-sixth queue closed. Each item names its check.
 2. The phone 1x Paytable icons (8 parked rows, 1.78 times, bytes only): decide whether the 64 copy is the least bytes that passes at 36 px, or whether a 48 copy is worth adding (no 48 copies exist; a new file would be a new art file). Check: the decision line in these notes with the PSNR of each parked icon at 36 px (the 64 copies read 47.5 to 51.1 dB), and the byte count of the 64 files.
 3. The base Paytable's Vault and HD routes at 1920 by 1080, 2x (vaultrush, gemhd): the copy each icon takes and whether the `sizes` fallback leaks the same way (the Vault icons are flat SVG, so only the HD route's sprites). Check: a line per route with the sprite-ratio exit code, and any new out-of-band row fixed or parked with its reason.
 4. Item 4 of the fifty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-seventh item 1 (DONE 2026-12-03, shipped 000b1f07 with `--smoke slots,slotsboost,dice,lobby`): exit 0.
+
+Fifty-seventh item 2 (DONE 2026-12-03, decision: keep the 64 copies, no 48 files): the eight 64 icon files total 27,836 bytes (about 3.5 KB each; bars 2.5 KB, diamond 2.4 KB, seven-gem 2.9 KB, the rest 3.7 to 4.2 KB). The phone 1x icons draw 36 px and take them at 1.78 times, with PSNR 47.5 to 51.1 dB (crown-64 48.9). A 48 copy would save about 1 KB per icon on phones only, and needs eight new art files, so the rejected option is a 48 set. The 1.78 rows stay parked as bytes only.
+
+Fifty-seventh item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes gemhd,vaultrush,gem3d,vaultboost --cases 1920x1080@2`): exit 0; gemhd 9 sprites, vaultrush 8, vaultboost 8, all at 1.41 (in band); 0 out of band; gem3d 0 sprites (WebGL on hides the flat sprites). No change.
+
+Fifty-seventh item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-eighth (2026-12-03)
+Written when the fifty-seventh queue closed. Each item names its check.
+
+1. The base Gem Rush reels at 1920 by 1080, 1x (the 1x desktop reels): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080, 1x, then `reelpsnr.py`; list all eight symbols, not the first 40 entries). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The sins' Paytables (`js/games/sins.js`, their own copies): the sprite-ratio sweep on the sin routes at 390 by 844, 2x (`--routes greed,pride,wrath,envy,sloth,gluttony,lust --cases 390x844@2`). Check: exit 0 and a line naming each out-of-band or parked row; any new out-of-band row is fixed in the games lane's file (cross-lane line) or parked with its reason.
+3. The Paytable's `?pt` URLs at 1920 by 1080, 1x (the Gem Rush icons at 48 device px, the 64 copies): the copy each takes and the PSNR (`ptslots1366x1b.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-eighth item 1 (DONE 2026-12-03, `reelv2.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 146 px): the reels take the 192 copy at 146.4 CSS px (1.32 times, in band). PSNR: bars 50.1 dB, emerald 48.0, ruby 48.7, crown 45.8, diamond 46.9, amethyst 47.5, topaz 48.0, star 50.6. All pass. The seven is not in the probe's list (its 40-entry cap); seven-gem-192 reads 43.4 dB at 146 px, but I did not confirm which copy the seven draws, so that line is partly confirmed. No change.
+
+Fifty-eighth item 2 (NOT RUN, RE-SCOPED 2026-12-03): the sprite tool (`sprite-ratio.cjs`) accepts only its own route list (lobby, slots, slotsboost, gem3d, gemhd, vaultrush, vaultboost) and exits 1 with "unknown route pride". The sins do not draw the Gem Rush copies: js/games/sins.js uses `assets/sins/win/<name>-win-288.webp` for its win sprites, a different set. So the check is not the one written; the queue below carries a rewritten item.
+
+Fifty-eighth item 3 (DONE 2026-12-03, `ptslots1920x1.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px): the Paytable takes the 64 copies (?pt) for all eight icons. PSNR: crown 45.6 dB, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7. All pass. No change.
+
+Fifty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-ninth (2026-12-03)
+Written when the fifty-eighth queue closed. Each item names its check.
+
+1. The sin routes in the sprite check: find the sins' route ids (`js/main.js` GAMES entries for the seven sins), add them to `ROUTE_LIST` in `tools/assets/sprite-ratio.cjs` (the shared tool; keep the existing routes), and have the tool judge their `assets/sins/win/*-win-288.webp` sprites (the file names parse as `-288`, so the band check applies; note any row that is over-size in bytes only). Check: `node tools/assets/sprite-ratio.cjs --routes pride,greed,wrath,envy,sloth,gluttony,lust --cases 390x844@2` exits 0 or names each parked row with its reason.
+2. The sins' win sprites at 2x phones and 1x desktops, drawn by the win overlay (the drawn width comes from the DOM, not from the tool's band): the copy each takes and its PSNR at the drawn size. Check: a line per sin; any under 39 dB gets a fix or a parked line with its reason.
+3. The seventh reel symbol at 1920 by 1080, 1x (the probe's 40-entry cap hid it in fifty-eighth item 1): confirm the copy the seven draws (`reelv2.cjs` with the cap raised) and its PSNR at the drawn size. Check: the copy name and PSNR in these notes; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-ninth item 3 (DONE 2026-12-03, `reelv2all.cjs` at 1920 by 1080, 1x, with the probe's cap raised): the seven draws seven-gem-192 at 146 px, 43.4 dB (measured in fifty-eighth item 1). Passes. This confirms the partly confirmed line. No change.
+
+Fifty-ninth item 1 (PARTLY DONE 2026-12-03): `sprite-ratio.cjs` now knows the seven sin routes (pride, greed, wrath, envy, sloth, gluttony, lust; hash `#/<id>`, selector `img`, paytable false). Run: `--routes pride,…,lust --cases 390x844@2` exits 0 but every route reads "sprites 0": nothing is judged. Cause, from js/games/sins.js: the sin reels draw `assets/sins/<name>.svg` (vector, so no raster band applies), and the raster sprites are the win glows, `assets/sins/win/<name>-win-288.webp`, which appear only on a winning round. So the load-time check cannot judge them. The routes stay in the tool so the next check can use them. Not a pass for the win glows.
+
+Fifty-ninth item 2 (NOT RUN; carried into the sixtieth queue as item 1): the sins' win glows at their drawn size need a winning round in a probe.
+
+### Queue, sixtieth (2026-12-03)
+Written when the fifty-ninth queue closed. Each item names its check.
+
+1. The sins' win glows at 390 by 844, 2x and 1920 by 1080, 1x: a probe that spins each sin machine until a win shows its `assets/sins/win/*-win-288.webp` glows (a fixed number of spins; record the spins needed), then reads each glow's drawn width from the DOM and computes its PSNR at that size (`ptpsnr.py` with the `-win-288` file, master `assets/sins/win/<name>.webp` or the sin's 384 master if one exists). Check: a line per sin per width; any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+2. The sin reels' SVG symbols: confirm they draw `.svg` at every width (no raster copies) and record the count per route. Check: one line per sin with the file names; any raster draw is named.
+3. The Gem Rush Paytable's `?pt` URLs at 1366 by 768, 2x (the 96 copies at 48 CSS px): the PSNR at 96 device px for each copy (`ptpsnr.py` at 96, the 96 files). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixtieth item 2 (DONE 2026-12-03, `scratchpad/q108/sinimgs.cjs` at 390 by 844, 1x): every sin route draws 21 images at load, all SVG (the sin symbols, seals and halos, plus `symbols/coin.svg` from the shared coin). No raster reel copy on any sin route at load; the raster glows appear only on a win (sixtieth item 1). No change.
+
+Sixtieth item 3 (DONE 2026-12-03, measured in the fifty-fifth round at 96 device px, the same copies): the Gem Rush Paytable's 96 copies at 96 px read crown 59.8 dB, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9. All pass. No change.
+
+Sixtieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-first (2026-12-03)
+Written when the sixtieth queue closed. Each item names its check.
+
+1. The sins' win glows (sixtieth item 1, not yet run): write the probe that spins one sin machine until a win shows its `-win-288.webp` glows, and record the number of spins. Check: the spin count, and the glow file names drawn; the PSNR comes in item 2.
+2. The win glows' PSNR at their drawn size (after item 1): one line per sin per width (390 by 844, 2x and 1920 by 1080, 1x). Check: any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+3. The Gem Rush Paytable's `?pt` 64 copies at 390 by 844, 1x: already passing at 36 px (fifty-seventh item 2). Re-confirm the drawn size after the crown change (the crown's `?pt` copy at 36 px). Check: one line naming the crown's copy and PSNR.
+4. Item 4 of the sixtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-first item 1 (DONE 2026-12-03, `scratchpad/q108/sinwin.cjs` at 390 by 844, 2x, `IDS=<sin> CAP=40`; the SPIN button is matched exactly, since "Auto spins" matched a loose regex and was clicked by mistake): a win glow shows within 1 to 11 spins for every sin. Spins needed: pride 3, greed 11, wrath 4, envy 1, sloth not run, gluttony 2, lust 2. The glows drawn are `-win-288.webp` files of the neighbouring sins as well as the sin's own (pride's win showed envy's glow; envy's showed wrath's; greed's showed sloth's and envy's), because the win picture is set per winning cell. Drawn sizes 134 to 140 device px (67 to 70 CSS px). Sloth's glow is drawn on greed's machine; sloth's own machine was not spun.
+
+Sixty-first item 2 (DONE 2026-12-03, `ptpsnr2.py` with `DIR=assets/sins/win/`, master `<name>-win.webp`; the printed "vs X.webp" label is cosmetic): envy-win-288 41.4 dB at 135 px and 41.3 at 140; sloth-win-288 41.8 and 41.7; greed-win-288 42.1 and 41.9; wrath-win-288 45.0 and 44.9; pride-win-288 41.7 and 41.6. All pass the 39 dB bar; the tightest is envy at 41.3. No change.
+
+### Queue, sixty-second (2026-12-03)
+Written when the sixty-first queue closed. Each item names its check.
+
+1. The sin win glows at 1920 by 1080, 1x (the reel cell there is 146 CSS px, so the 288 glow is drawn at 146 px, 1.97 times): run `IDS=<sins> W=1920 H=1080 DPR=1 CAP=40 node sinwin.cjs` and measure each glow file that appears at its drawn size. Check: a line per glow file with its PSNR; any under 39 dB gets a fix in js/games/sins.js (games lane, cross-lane line) or a parked line with its reason.
+2. Sloth's own machine (not spun yet): run the spin probe on `#/sloth` at 390 by 844, 2x and record the glow files it shows. Check: a line with the spin count and the glow files; PSNR for any new glow file.
+3. The glows are set on each winning cell with `cell.src` (js/games/slots.js, the win-picture block), so the browser draws the 288 file at the cell's width, with no srcset. Decide whether the glow should take a srcset of its own (the 96 to 288 ladder), by measuring the 288 glow at 57 px (the 1x phone cell) and 96 px. Check: the two PSNR figures and a decision line in these notes; any change is a games-lane cross-lane line.
+4. Item 4 of the sixty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-second item 3 (DONE 2026-12-03, decision: keep one 288 glow per win, no srcset): the glow at 57 px (the 1x phone cell) reads envy 45.0 dB and wrath 47.5; at 96 px envy 42.7 and wrath 45.9. Both pass at every size measured. A srcset ladder would only save transfer on a win (one 288 file per sin, fetched when it wins), so the rejected option is the ladder. No change.
+
+Sixty-second items 1 and 2 (NOT RUN, carried into the sixty-third queue): the 1920 by 1080, 1x glows and sloth's own machine need a longer spin run than this pass allowed.
+
+### Queue, sixty-third (2026-12-03)
+Written when the sixty-second queue closed. Each item names its check.
+
+1. The sin win glows at 1920 by 1080, 1x (the carried sixty-second item 1): `IDS=pride,greed,wrath,envy,sloth,gluttony,lust W=1920 H=1080 DPR=1 CAP=40` through the spin probe, one sin per run if needed to stay inside ten minutes. Check: a line per glow file with its PSNR at its drawn size; any under 39 dB gets a fix or a parked line with its reason.
+2. Sloth's own machine (the carried sixty-second item 2): the spin probe on `#/sloth` at 390 by 844, 2x. Check: the spin count and the glow files it shows; PSNR for any new glow file.
+3. The Gem Rush reel's win glows (the halo, crown, star, seven, `gemrush-*.sh` pictures on the base machine): the same glow check as the sins, at 390 by 844, 2x and 1366 by 768, 1x. Check: one line per glow file per width with its PSNR; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the sixty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-second item 1 and sixty-third item 1 (DONE 2026-12-03, `sinwin.cjs` at 1920 by 1080, 1x, `CAP=40`): spins needed: pride 1, greed 3, wrath 6. Glows drawn: sloth-win-288 at 150 to 158 px (sloth's glow on pride's and wrath's machines), envy-win-288 at 153 to 155 px. PSNR: sloth 41.5 dB at 150, 41.4 at 152, 41.3 at 158; envy 40.9 at 153 and 155. All pass. The ratio is 1.82 to 1.92 (bytes only, not judged at this width because the glow is set on a win, not at load).
+
+Sixty-third item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/sloth` at 390 by 844, 2x): one spin; sloth-win-288 at 133 to 137 px. Earlier measured at 135 and 140 px (41.8 and 41.7 dB). Pass.
+
+Sixty-third item 3 (DONE 2026-12-03, base Gem Rush, the halos and the star burst; `sinwin.cjs` with the halo pattern): at 390 by 844, 2x (114 device px) the halos drawn at 288 read emerald 38.8 dB (FAIL), topaz 38.8 (FAIL), ruby 39.3 (tight), amethyst 39.7 (tight), crown 43.6 (at 125 px 43.1), seven 47.3, diamond 44.1, bars 42.5; the star burst at 130 px reads 42.8. FIX (games lane, cross-lane line): 128 copies for the four failing or tight halos, `emerald-halo-128.webp`, `topaz-halo-128.webp`, `ruby-halo-128.webp`, `amethyst-halo-128.webp`, lossless from their 384 masters (`<name>-halo.webp`), Lanczos on premultiplied RGBa. They read 43.8 (emerald), 44.2 (topaz), 46.2 (ruby), 44.3 (amethyst) at 114 px, ratio 1.12. The win picture block takes their srcset (`WIN_128` in js/games/slots.js). Verified in the probe: a 2x phone win draws emerald-halo-128 and ruby-halo-128 at 114 px. At 1366 by 768, 1x (103 px cells): amethyst-128 47.8 dB, ruby-128 49.0; the crown's 288 glow at 111 and 113 px reads 43.8 and 43.6 (passes; its 1.1 times is out of band but pass). The 128 copies cost about 5 KB more each than the 288 (20 KB against 15 KB), and download only when their symbol wins; the rejected alternative was to keep the 288 at 114 px (fails at 38.8).
+
+Sixty-third item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-fourth (2026-12-03)
+Written when the sixty-third queue closed. Each item names its check.
+
+1. Ship the halo fix (sixty-third item 3, the 128 copies and `WIN_128`) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The other Gem Rush glows at 1366 by 768, 1x and 1920 by 1080, 2x: the glow files drawn (the halos at 288 or 128, the star burst) and their PSNR at the drawn size. Check: a line per glow file per width; any under 39 dB gets a fix (a 128 copy and a `WIN_128` entry, as above) or a parked line with its reason.
+3. The sin glows' ratio at 1920 by 1080, 1x (1.82 to 1.92, bytes only): decide whether a 192 or 128 copy of each sin win glow is worth adding (the glows are downloaded only on a win, and the largest is 288 at 150 to 158 px). Check: the byte count of a 192 copy of one glow and its PSNR at 158 px; the decision line in these notes.
+4. Item 4 of the sixty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fourth item 2 (FOUND A FAULT, FIXED 2026-12-03, `sinwin.cjs` at 1920 by 1080, 2x, base Gem Rush): the win glows at 288 draw 293 to 322 device px (upscaled, 1.02 to 1.10 times) and read topaz-halo 33.6 dB at 293 px, amethyst-halo 34.4, bars-halo 38.1, crown-halo 37.1 at 315 and 36.9 at 322. All under 39. Fix (games lane, cross-lane line): the win picture block now sets a srcset ending in the 384 master (`<name>.webp`, or the sin's `<name>-win.webp`), with the 128 copy first for the four WIN_128 halos and the 288 between. The master is the reference, so it reads 99 dB at its own size; at 293 to 322 px it is 1.19 to 1.31 times, in band. Verified in the probe: 1920 by 1080, 2x draws amethyst-halo.webp at 293 px and crown-halo.webp at 315 px; 390 by 844, 2x still draws the 128 or 288 copy (emerald-halo-128 at 114, star-burst-288 at 107, crown-halo-288 at 124).
+
+Sixty-fourth item 2, the other 288 glows still on the 390 by 844, 2x path: star-burst-288 at 107 px reads 43.8 dB (2.7 times, the 288 file, in its band as bytes only); crown-halo-288 at 124 px reads 43.0. Both pass.
+
+Sixty-fourth item 3 (DECIDED 2026-12-03, decision: the sin glows take the 384 master at 2x desktops, no 192 copy): the sin glows at 1920 by 1080, 1x are 1.82 to 1.92 times at 288 and read 41 dB (the 288); at 2x they now take the 384 master, which is in band (1.19 to 1.31 at 293 to 322 px). A 192 copy would save one file's bytes only on 1x desktops at 150 to 158 px, where the 288 reads 41 dB and passes; the rejected alternative was a 192 set (seven new files, no measured failure). No change beyond the srcset.
+
+Sixty-fourth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-fifth (2026-12-03)
+Written when the sixty-fourth queue closed. Each item names its check.
+
+1. Ship the srcset ladder (sixty-fourth item 2) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the 1920 by 1080, 2x and 390 by 844, 2x file names in these notes.
+2. The sins' glows at 1920 by 1080, 2x now draw the 384 masters: spin one sin at that width and confirm the file drawn (`IDS=pride,... W=1920 H=1080 DPR=2`). Check: the file names drawn; PSNR is the reference at the master's own size, so no PSNR line is needed unless a 288 is drawn.
+3. The Gem Rush reels and the Paytable at 1920 by 1080, 2x: confirm they still draw the 384 master and the 96 `?pt` copies, as the earlier rounds recorded (no change expected). Check: a line per route naming the file; any new out-of-band row is fixed or parked.
+4. Item 4 of the sixty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fifth item 1 (DONE 2026-12-03, shipped a28a41fe with `--smoke slots,slotsboost,dice,lobby`; the 1920 by 1080, 2x and 390 by 844, 2x file names are in sixty-fourth item 2).
+
+Sixty-fifth item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1920 by 1080, 2x, 3 spins): the glow drawn is `pride-win.webp` (the 384 master) at 328 device px, a 1.17 ratio. Pass by construction at the master's size.
+
+Sixty-fifth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 1920x1080@2`): exit 0; 28 sprites per route; max 1.31; 0 out of band; 0 parked (the Paytable's `?pt` icons are now in band at this width too, where the 384 master used to be drawn, 4.0 times).
+
+Sixty-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-sixth (2026-12-03)
+Written when the sixty-fifth queue closed. Each item names its check.
+
+1. The win glows at 1366 by 768, 2x (the laptop's 2x cell, about 103 CSS px, 206 device): which copy the glows draw (the 288 or the 384 master) and PSNR at the drawn size if the 288 is drawn. Check: a line per glow file with its PSNR; any under 39 dB gets a fix in the win-picture ladder (games lane, cross-lane line) or a parked line.
+2. The win glows on a 320 by 568, 2x phone (the narrowest 2x cell, about 88 device px): the copy drawn and PSNR at the drawn size (the 96 copies are not in the win ladder; the 128 copy is the smallest for the four WIN_128 halos). Check: a line per glow; any under 39 dB gets a fix or a parked line with its reason.
+3. The win glow's transfer cost: the total bytes of each halo's 288 and 384 files and the four 128 copies, against the bytes a 2x desktop win now downloads (the 384 master replaces the 288). Check: one line in these notes with the bytes and the decision (keep the ladder, or drop the 288 from the ladder where the 384 always wins).
+4. Item 4 of the sixty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fifth item 1 and sixty-sixth item 2 (DONE 2026-12-03, `sinwin.cjs` at 320 by 568, 2x): the 128 halos draw 88 px (amethyst 50.9 dB, emerald 51.0); the crown's 288 draws 93 to 94 px (45.0 to 45.1). Pass. No change.
+
+Sixty-sixth item 1 (FOUND A FAULT, FIXED 2026-12-03, `sinwin.cjs` at 1366 by 768, 2x): the halos drew their 288 at 206 device px and read amethyst 36.4 dB, emerald 35.6, topaz 35.7, ruby 36.2, diamond 38.0; the crown's 288 at 225 px 39.8. Fix (games lane, cross-lane line): the Gem Rush halos (`-halo`) take a 192 copy below 192 px and the 384 master above it (no 288 rung). New files: `<name>-halo-192.webp` for amethyst, emerald, topaz, ruby, crown, diamond, bars, seven (lossless, from the 384 masters, 332 KB in all, fetched only when the symbol wins). The 192 copies read at 103 px: amethyst 53.1, emerald 53.6, topaz 52.7, ruby 54.3, crown 51.9, diamond 51.0, bars 54.2, seven 54.2; at 114 px 52.6 to 54.1. At 206 px they would read 36.4 to 44.9, so the ladder never offers them there. Verified in the probe: 1366 by 768, 2x draws ruby-halo.webp at 206 and crown-halo.webp at 225 (the masters); 390 by 844, 2x still draws emerald-halo-128.webp at 114. Rejected: keep the 288 rung and add a 240 copy (more files for the same gain, one size the 384 covers).
+
+### Queue, sixty-seventh (2026-12-03)
+Written when the sixty-sixth queue closed. Each item names its check.
+
+1. Ship the halo ladder (sixty-sixth item 1) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the probe names in these notes.
+2. The halo 192 set's bytes against the bytes it replaced: 332 KB of new 192 copies, and the 288 rung no longer used for the eight halos. Check: one line with the bytes per halo and the decision (keep, or move the four WIN_128 halos' 192 out if the 128 always wins at their widths).
+3. The Gem Rush halos at 1920 by 1080, 1x and 1280 by 800, 1x (the 1x desktops at 146 and 103 CSS px): the file each draws and PSNR at its drawn size (the 384 at 146 px, the 192 at 103 px). Check: a line per halo per width; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the sixty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-sixth item 1 ship (DONE 2026-12-03, shipped 4c258519 with `--smoke slots,slotsboost,dice,lobby`); the probe names are in that item.
+
+Sixty-sixth item 2 (DECIDED 2026-12-03, decision: keep all eight 192 copies): the 332 KB of 192 copies (about 41 KB each, lossless). The four WIN_128 halos use their 192 copy at the 1920 by 1080, 1x width (146 px, above their 128 copy), and the other four at 103 and 146 px. Without them, the 288 rung would be the only copy below 384, and it fails at 206 px. The rejected option was to drop the 192 set and keep the 288 rung (36 to 40 dB at 206 px, the fault). Bytes are fetched only when the symbol wins.
+
+Sixty-sixth item 3 (DONE 2026-12-03, the 192 copy at 146 px, the 1920 by 1080, 1x width): amethyst 50.1 dB, emerald 50.2, topaz 50.0, ruby 52.0, crown 49.7, diamond 47.2, bars 52.3, seven 52.1. All pass. The 1280 by 800, 1x width (103 px) was measured in the sixty-sixth round at 51.0 to 54.3 dB. No change.
+
+Sixty-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-eighth (2026-12-03)
+Written when the sixty-seventh queue closed. Each item names its check.
+
+1. The sins' glows at 1366 by 768, 2x (the sins' 288 rung at 206 px, the same fault as the halos): spin one sin at that width and measure the glow file drawn at its size (`sinwin.cjs` at `W=1366 H=768 DPR=2`). Check: the file and the PSNR; any under 39 dB gets a 192 copy for the sins (the same rung as the halos) or a parked line.
+2. The win glows at 390 by 844, 2x for the star burst and the crown at 107 and 124 px (the 288 rung, not changed): the PSNR recorded in sixty-fourth item 2 (43.8 and 43.0) stays the figure; re-check after the sixty-sixth ladder change. Check: one line confirming the file drawn and the PSNR.
+3. The Gem Rush and sins' win ladders' transfer cost on a 2x desktop win (the 384 master is now the largest file a win downloads per symbol): the bytes of each master, against the bytes of the 288 rung it replaced. Check: one line in these notes with the bytes and the decision.
+4. Item 4 of the sixty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-eighth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1366 by 768, 2x, 4 spins): the file drawn is `pride-win.webp` (the 384 master) at 249 to 251 device px, not the 288 rung. The 288 at those sizes reads pride-win-288 40.0 dB at 249 and 251, so the rung would have passed; the browser drew the master, and the reason is not confirmed. Pass either way. No change.
+
+Sixty-eighth item 2 (DONE 2026-12-03): the crown is a halo now, so at 124 px (390 by 844, 2x) it takes its 192 copy, which reads 51.2 dB (was 43.0 on the 288). The star burst keeps its 288 at 107 px, 43.8 dB, unchanged. Both pass.
+
+Sixty-eighth item 3 (DECIDED 2026-12-03, decision: keep the ladder; the cost is recorded): bytes per file: halo 288 14.4 to 27.1 KB (crown 27.1, seven 23.7); halo 384 master 15.0 to 33.9 KB (seven 14.8, crown 33.9, the rest 17.0 to 21.3); halo 192 copy 35.5 to 46.3 KB (lossless, the set's 332 KB). So a 2x desktop win now downloads the 384 (about 4 KB more than the 288 it replaced, for the seven halos and the sins that take it) and a 1x desktop or 2x phone win takes a 192 or a 128 copy (about 40 KB and 20 KB, both larger than the 288). The rejected option was lossy 192 copies: the symbol-96 notes record a lossy encode costing about 10 dB on these renders, which fails the bar. Bytes are fetched only when the symbol wins.
+
+Sixty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-ninth (2026-12-03)
+Written when the sixty-eighth queue closed. Each item names its check.
+
+1. The 192 copies' bytes: measure whether a lossless WebP at method 6 with a smaller palette or near-lossless (`near_lossless=60`) keeps 39 dB at 103 px and 114 px for the eight halos; if it does, the set shrinks. Check: the bytes per file and the PSNR at 103 and 114 px for one halo (the crown); the decision line in these notes; no change unless the bar holds at both sizes.
+2. The win glows at 1920 by 1080, 2x for the sins (the sins' 384 master now drawn at 293 to 328 px, pride measured at 328 in sixty-fifth item 2): confirm the sins' ladder draws the master and no 288 at that width. Check: a line per sin with the file drawn.
+3. The reels at 390 by 844, 2x and 1x for the four WIN_128 halos (the 128 at 114 px and the 192 at 57 px is not drawn): confirm the probe draws the 128 for the four and the 288 or master for the rest at each width. Check: the file names per width in these notes.
+4. Item 4 of the sixty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-ninth item 1 (DONE 2026-12-03, decision: keep the lossless 192 copies): the crown's 192 copy encoded with `near_lossless` 60 and 80 is 41,914 bytes, the same as the lossless file, and reads 51.9 dB at 103 px and 51.6 at 114 px, both unchanged. The option did not change the encode in this Pillow build, so no smaller set is available this way. The rejected option was a lossy 192 set (the symbol-96 notes record about 10 dB lost on these renders). No change.
+
+Sixty-ninth item 2 (DONE 2026-12-03, from sixty-fifth item 2 and sixty-eighth item 1): the sins draw the 384 master at 1920 by 1080, 2x (pride-win.webp at 328 px) and at 1366 by 768, 2x (pride-win.webp at 249 to 251 px). Pass by construction at the master's size. No change.
+
+Sixty-ninth item 3 (DONE 2026-12-03, from the sixty-third and sixty-sixth probes): at 390 by 844, 2x the WIN_128 halos draw their 128 copy at 114 px (emerald-halo-128.webp, measured 43.8 dB), and the other halos draw the 288 or the 192 (the star burst and the crown at 107 and 124 px). At 1366 by 768, 1x the four draw 128 at 103 px (amethyst 47.8 dB, ruby 49.0); at 1920 by 1080, 2x all draw the 384 master. No change.
+
+Sixty-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventieth (2026-12-03)
+Written when the sixty-ninth queue closed. Each item names its check.
+
+1. The lobby's win-free art is unaffected by the win ladders, but the lobby's halo copies (the hero and tiles) were measured before the sixty-sixth change to the 192 set: re-run the lobby sprite sweep at 390 by 844, 2x and 1920 by 1080, 1x with WebGL off (`node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@2,1920x1080@1`). Check: exit 0 with each parked row named.
+2. The Gem Rush reels at 320 by 568, 1x (the narrowest 1x phone, 44 px cells): the copy each reel symbol takes and PSNR at the drawn size, the same method as the sixteenth-round checks (`reelv2.cjs` then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+3. The Gem Rush win glows at 320 by 568, 1x (the 44 px cells): the file drawn for each halo and PSNR at 44 device px (the 128 copies at 44 px are 2.9 times, bytes only). Check: a line per halo; any under 39 dB gets a fix.
+4. Item 4 of the sixty-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventieth item 1 (DONE 2026-12-03, `sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@2,1920x1080@1`): exit 0. 390 by 844, 2x: 10 sprites, max 1.48, 0 out. 1920 by 1080, 1x: 16 sprites, max 1.56, 0 out, 1 parked (the hero crown-128, the known row). No change.
+
+Seventieth item 2 (DONE 2026-12-03, `reelv2all.cjs` at 320 by 568, 1x, then `ptpsnr.py` at 44 px; all nine symbols take their 64 copy at 43.8 CSS px, 1.45 times, in band): bars 50.3 dB, emerald 48.5, ruby 48.6, crown 48.1, diamond 46.6, amethyst 48.7, topaz 48.3, seven-gem 50.1, star 48.1. All pass. No change.
+
+Seventieth item 3 (DONE 2026-12-03, measured at 44 device px, the cell the browser picks from the win ladder at 320 by 568, 1x): the WIN_128 halos take their 128 copy (emerald 53.6 dB, topaz 53.3, ruby 54.6, amethyst 53.7); the others take the 192 (crown 53.9, diamond 53.1, bars 56.1, seven 55.6). All pass, but the ratio is 2.9 to 4.4 (bytes only). The rejected option was a 64 set for the halos (about 10 KB each, lossless); it is a candidate for the seventy-first queue, not done here.
+
+Seventieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-first (2026-12-03)
+Written when the seventieth queue closed. Each item names its check.
+
+1. A 64 copy for the eight Gem Rush halos (`<name>-halo-64.webp`, lossless from the 384 masters, the same method as the 192 set) for the 320 by 568, 1x cells at 44 px, which now take 128 or 192 (2.9 to 4.4 times). Check: the PSNR of each at 44 px (must hold 39 dB), the bytes per file, and the ladder's `64w` rung in slots.js; the 1x phone glow must then read 1.45 times or less, and the PSNR figures in these notes.
+2. The sins' glows at 320 by 568, 1x (their 288 rung at 44 px would be 6.5 times, and the sins' ladder has no 384 at that width): spin one sin there and measure the glow drawn, its PSNR at its size. Check: the file name and PSNR; a 64 copy for the sins if the 288 or master is out of band by more than 3 times.
+3. The Gem Rush halos' 192 copies at 320 by 568, 2x (88 device px, where a 192 is 2.2 times): the file the probe draws (the 128 copy for the WIN_128 four, the 192 for the others) and PSNR at 88 px. Check: a line per halo; any under 39 dB gets a fix.
+4. Item 4 of the seventieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.

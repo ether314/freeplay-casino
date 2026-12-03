@@ -25,6 +25,9 @@ const GEM_WIN_PICTURES = Object.fromEntries(
   ),
 );
 
+// the halos that also have a 128 px copy (`<name>-128.webp`), for the 114 device px cell of a 2x phone (sixty-third queue, item 1)
+const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo']);
+
 // the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
 export const WIN_WASH = { crown: '200, 150, 255', star: '120, 240, 255', /* a star win is teal, as its tag and its stars are (round-forty-four OD, OH) */ seven: '190, 40, 80', cherry: '255, 80, 110', lemon: '255, 150, 60', grape: '160, 100, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
 let washTimer = 0;
@@ -275,6 +278,22 @@ export function mount(root, ctx) {
             if (picture) {
               cell.removeAttribute('srcset');
               cell.src = picture;
+              // sixty-third queue, item 1 (art lane): a win picture takes a srcset of its own. The 128 copy only for the four halos that have one
+              // (WIN_128: at 390 by 844, 2x the halo draws 114 device px, where their 288 reads 38.8 to 39.7 dB; the 128 copy reads 43.8 to 46.2).
+              // Every picture ends in its 384 master: at 1920 by 1080, 2x the 288 draws 293 to 322 px and reads 33.6 to 38.1 dB, while the master
+              // is in band there (1.19 to 1.31 times). The master is `<name>.webp` or the sin's `<name>-win.webp`, the 288 name with its size dropped.
+              const name = picture.split('/').pop().replace('-288.webp', '');
+              const master = picture.replace('-288.webp', '.webp');
+              // sixty-sixth queue, item 1 (art lane): at 1366 by 768, 2x a halo draws 206 device px, where its 288 reads 35.6 to 40.2 dB (diamond 38.0).
+              // The Gem Rush halos (`-halo`) therefore skip the 288: their 192 copy (51 to 54 dB at 103 and 114 px) covers the sizes below 192,
+              // and anything 206 px or above takes the 384 master, which is the reference. The star burst and the sins keep the 288 rung.
+              const isHalo = name.endsWith('-halo');
+              const ladder = [
+                WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null,
+                isHalo ? `${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
+                `${master} 384w`,
+              ];
+              cell.srcset = ladder.filter(Boolean).join(', ');
             }
           }
         }

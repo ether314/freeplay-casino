@@ -175,8 +175,9 @@ html { scroll-padding-top: 140px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c 84%, #f8e2a0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); transition: transform 0.2s, box-shadow 0.2s; }
 
-.tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); }
+.tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); transform: translateY(-6px) scale(1.015); } /* UI-W200b-2: the keyboard focus lifts the tile as the hover does */
 @media (hover: hover) { .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(227, 180, 94, 0.28); } }
+.tile:active { transform: translateY(-1px) scale(0.985); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); transition-duration: 0.08s; } /* UI-W232-2: a touch press gives a visible answer before the route changes */
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
 
 .tile { display: flex; flex-direction: column; }
@@ -540,7 +541,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile:hover { transform: none; }
+  .tile:hover, .tile:focus-visible { transform: none; } /* UI-W202b-2: the keyboard focus lift (UI-W200b) is motion too; the ring stays */
   .tile:hover .shine { transform: translateX(-120%); }
 }
 
@@ -858,6 +859,7 @@ body .bac-zone-odds { text-wrap: balance; }
 .jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
 .jump-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
 .jump-chip:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .jump-chip:hover { transform: none; } } /* UI-W203b-1: the 1px lift is motion too */
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em;  white-space: nowrap; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -1003,9 +1005,12 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
 
-@media (max-width: 560px) { body .wheel-stage { width: min(300px, 76vw); } }
+@media (max-width: 560px) { body .wheel-stage { width: min(252px, 76vw); } }
 
 @media (max-width: 560px) { body .wheel-table th, body .wheel-table td { padding-top: 4px; padding-bottom: 4px; } }
+/* UI-W230-2: the last pays header wrapped to two lines at 390 and 320 (48 px high). Tighter tracking on that one header keeps it on one line. */
+@media (min-width: 341px) and (max-width: 560px) { body .wheel-table th:last-child { letter-spacing: 0.04em; white-space: nowrap; } }
+@media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 11px; white-space: nowrap; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */
 @media (max-width: 560px) { .game.wheel-game .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
 @media (min-width: 341px) and (max-width: 560px) { .game.wheel-game .bet-line { flex-wrap: nowrap; gap: 4px; } .game.wheel-game .bet-line > .btn-primary { padding-left: 12px; padding-right: 12px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 6px; } }
