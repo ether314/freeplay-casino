@@ -249,6 +249,12 @@ export function mount(root, ctx) {
   const tiles = h('div', {
     class: 'tiles',
     onkeydown: (e) => {
+      // UI-V9d-5: ArrowUp from the first tile returns to the search field, with its query intact
+      if (e.key === 'ArrowUp') {
+        const list = tiles.querySelectorAll('.tile');
+        if (e.target === list[0]) { e.preventDefault(); search.focus(); }
+        return;
+      }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       const cur = e.target.closest?.('.tile');
       if (!cur || !tiles.contains(cur)) return;

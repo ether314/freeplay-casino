@@ -1,3 +1,8 @@
+## UI lane: ArrowUp from the first game returns to the search
+
+With the first game focused, the Up arrow moves focus back to the lobby search, with its text kept.
+
+
 ## UI lane: the chance-game picks answer a press
 
 The number, card and coin picks, the Sic Bo bets, the Bingo cells, the Crash auto-cash-out and the penalty zones sink 2 px while they are pressed, like the other picks.
