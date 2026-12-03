@@ -12702,6 +12702,7 @@ Next: UI-W41-1: write five new Vision items (phone width first) with their check
 - UI-W41-1 DONE: the arcade blurb cell at 320 px after the join: `text-widows --widths 320 --ids arcade` shows 0 one-word last lines, so the UI-W37-0 item is closed.
 
 Next: UI-W41-2: write five new Vision items from the lane goal (phone width first), each with its check, and start the first in the same turn.
+- UI-W33 (2026-12-03): Three Card Boost's Deal in view at 390 by 844 (was 863 px, 19 over). `css/threecard.css` phone rule (this screen's rule, the title and header unchanged): felt gap 10 and padding 14 by 12, hand gap 6, the bet line gap 6 and its Deal padding 12 px top and bottom. `fold-check --ids threecard,threecardboost`: 0 folds. Audit `--ids threecard,threecardboost --widths 320,360,390`: clean. The header-layout question is no longer needed for the fold; it stays an owner choice for the title's wrap only if the owner wants it changed.
 
 ## Section UI-W42: five new Vision items and the first started (2026-12-03)
 
