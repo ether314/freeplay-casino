@@ -18791,3 +18791,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9o-5 (Vision): the lobby's first paint of the search placeholder has no layout shift at 1024 (placeholder set at mount). Check: placeholder set before the first `load`. Files: none unless it fails.
 - Next: UI-V9o-1.
 
+## UI-V9o results (2026-12-03)
+- V9o-1: a 30-character query at 390 px: input scroll 324 = client 324 (no clipped text). Pass.
+- V9o-2: "pride" → "1 game matches “pride”". Pass.
+- V9o-3: the Clear button at 390 px, scrolled into view: top 630 px, header bottom 117 px (the header does not cover it). Pass.
+- V9o-4: decision: "/" moves focus to the search even when a header button has focus. The shortcut is meant to work "from anywhere on the lobby" (UI-V9-1), so the item's expectation (focus stays on the button) is withdrawn. Only an open dialog and a text field stop it. No code.
+- V9o-5: the placeholder is written when the lobby is built, before the first paint, so there is no shift. Pass by construction (no measurement).
+
+## Section UI-V9p: next queue (2026-12-03)
+1. UI-V9p-1 (Vision): the lobby's "/" shortcut is also shown in the Paytable-free help? No: instead, check the placeholder reads the same count after a game is opened and closed (count stays 280). Check: open a game and return; placeholder "Search 280 games" at 390. Files: none unless it fails.
+2. UI-V9p-2 (Vision): Escape on the lobby with the field empty and a dialog open closes only the dialog (the dialog's own Escape). Check: open "Your numbers", Escape closes it, the search stays empty and unfocused. Files: none unless it fails.
+3. UI-V9p-3 (Vision): the search count line hides when a query is cleared with Backspace (not only Clear search). Check: type "dice", Backspace ×4, `.search-count` hidden. Files: none unless it fails.
+4. UI-V9p-4 (Vision): the no-match line hides when the query is cleared with Backspace. Check: type "zzzz", Backspace ×4, `.no-match` hidden. Files: none unless it fails.
+5. UI-V9p-5 (Vision): the tile grid restores all 280 tiles after a Backspace clear. Check: tile count 280 after clearing. Files: none unless it fails.
+- Next: UI-V9p-1.
+
