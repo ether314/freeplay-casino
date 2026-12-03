@@ -17884,3 +17884,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W260-1.
 
+## UI-W260 results
+
+- W260-1 Roulette history numbers at 390 after one spin: 13 px. Pass.
+- W260-2 Keno cells at 390: minimum 52 px. Pass.
+- W260-3 Lobby hero title at 320: 30 px. Pass.
+- W260-4 Baccarat zone name at 320: 17 px. Pass.
+- W260-5 Dice message at 320: 16 px. Pass.
+
+## Section UI-W261: next queue (each with its check)
+
+1. Lobby tile name (`.tile-title`) at 320 is 16 px or more. Check: computed font size.
+2. Roulette "Spin" label at 320 is 16 px or more. Check: computed font size of the Spin button.
+3. Vision: the Lottery "Draw" label at 320 is 16 px or more. Check: computed font size.
+4. Vision: the Keno "Play" label at 320 is 16 px or more. Check: computed font size.
+5. Vision: the Blackjack "Deal" label at 390 is 16 px or more. Check: computed font size.
+
+- Next: UI-W261-1.
+
