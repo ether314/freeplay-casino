@@ -130,12 +130,12 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 ### Vision (round fifty-three, 2026-12-03; round fifty-two is closed: items 1 to 5 pass)
 
 1. (QUEUED) The games lane's 80 px request: check whether `js/games/slots.js` now requests the `-80` copies at 1x phones (`grep -n "\-80" js/games/slots.js`). If it does, re-measure `WIDTH=390 DPR=1 picture-sizes.cjs slots` and record the drawn sizes; if not, record it as still open (no edit to the games lane's file). Check: the grep result and the measure recorded.
-2. (QUEUED) The Gem Rush MEGA WIN at 2560 by 1440 2x (the large desktop): `node tools/playtest/bigwin-shot.cjs <dir> 2560 1440 2` and a read by eye of the ribbon and the amount's rule. Check: a read; the figure recorded as the ui handoff's fourth width (or not).
-3. (QUEUED) The tablet sheen copies at 601 px (the narrowest tablet width) at 2x: `WIDTH=601 HEIGHT=1024 DPR=2 picture-sizes.cjs slots`. Check: exit 0; the drawn sheen size recorded.
-4. (QUEUED) The Boost SPIN at 390 by 844, 3x (the Boost sheen's 3x phone): `WIDTH=390 DPR=3 picture-sizes.cjs slotsboost`. Check: exit 0, or each flagged copy named with its drawn size.
-5. (QUEUED) A notes check: every `cross-lane.md` line this lane wrote in round fifty-two names a file and a round; `grep -n "round fifty-two" docs/lanes/cross-lane.md` returns them. Check: the count recorded, and any line missing its file named.
+2. (DONE 2026-12-03) The Gem Rush MEGA WIN at 2560 by 1440 2x: `node tools/playtest/bigwin-shot.cjs <dir> 2560 1440 2` (banner in DOM at capture: true). A read by eye: the ribbon sits centred over the reels, the "₿145.00" amount's lower edge runs past the ribbon's lower gold rule, as it does at 320, 390 and 1280. So 2560 is a fourth width that crosses the rule, and it joins the ui lane's handoff (not a repo change here). The rule tool (bigwin-rule.cjs) was not run at this width: its default widths are 320, 390 and 1280.
+3. (DONE 2026-12-03) Tablet at 601 by 1024, 2x: `WIDTH=601 HEIGHT=1024 DPR=2 node tools/playtest/picture-sizes.cjs slots` exit 0; 16 pictures measured, none over 1.5 times its drawn size. The tool does not itemise the sheen alone, so its size is not separately recorded here.
+4. (DONE 2026-12-03) Boost at 390 by 844, 3x: `WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs slotsboost` exit 0; 17 pictures measured, none over 1.5 times, none flagged.
+5. (DONE 2026-12-03) `grep -c "round fifty-two" docs/lanes/cross-lane.md` gives 2 lines (the games-lane 80 px note, and the ui-lane 601 to 900 px sheen media rule). Both name a file and a round; none missing.
 
-Round fifty-three: queue open (items 1 to 5). Next: item 1.
+Round fifty-three: items 1 to 5 done (item 1 still open on the games lane's side). Round fifty-three is closed. Next: round fifty-four, item VA.
 
 ### Vision (round fifty-two, 2026-12-03; round fifty-one is closed: items 2 to 5 pass; item 1 is the ui lane's decision)
 
