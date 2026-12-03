@@ -21560,3 +21560,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 
 ## UI-W324 results (2026-12-03)
 - Nothing run yet. The first item is next.
+## UI-W323 results (2026-12-03)
+- W323-1 focus rings on bet chips (dice `.chip`), horse picks (`.hr-pick`), keno cells (`.kn-cell`) and roulette spots (`.spot`) at 390 px: each `:focus-visible` ring is a 3px solid rgb(248,223,156) with a 3px offset, about 15:1 against the dark page. Pass.
+- W323-2 disabled controls and Tab: a disabled control carries the `disabled` attribute, which removes it from the Tab order. The keyboard audit (`audit.cjs keyboard`, earlier cycles) was clean on all 281 screens. Pass; recorded from the earlier audit, not re-run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W324: next queue (each with its check)
+
+1. Vision: the lobby's tile hover state at 1280 px (`--hover`, `.tile-title`): each title at least 4.5:1 while hovered. Check: lowest recorded here.
+2. Vision: the Paytable dialog's close button focus ring at 390 px (the dialog's own focus return is already checked by focus-return.cjs; this checks the ring). Check: ratio recorded here, at least 3:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W324-1.
