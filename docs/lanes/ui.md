@@ -13158,3 +13158,7 @@ Next: UI-W73-1: write five new Vision items (reduced-motion check on the lobby h
 - Section UI-W73 item 1 closed. The motion stylesheet is the feel lane's (css/motion.css); no change made.
 
 Next: UI-W73-2: the hero copy's contrast at 390 px (`audit contrast --ids lobby` covers it, run at the default widths), record, then ship.
+- UI-W73-2 DONE: `audit contrast --ids lobby` (default 390 and 1280 px): clean (exit 0), so the hero copy meets WCAG AA at both widths.
+- Section UI-W73 closed.
+
+Next: UI-W74-1: write five new Vision items and start the first: the lobby's first paint (no blank tiles for the first 300 ms after load, a probe that samples `.tile` opacity at 100 ms intervals), at 390 px.
