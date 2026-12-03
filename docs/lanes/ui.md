@@ -19406,3 +19406,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9as-4 (Vision): the field's description is cleared when the count line is hidden (no stale "0 games match" read). Check: `aria-describedby` text is empty or the field has no description when the query is empty. Files: js/lobby.js only if it fails.
 5. UI-V9as-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9as-1.
+
+## UI-V9as results (2026-12-03): all pass, no code
+- V9as-1: typing "gem" slowly → the count changes once per letter (77, 20, 12). No repeats. Pass.
+- V9as-2: at a no-match, `.search-count` has the `hidden` attribute. Pass.
+- V9as-3: at 320 px, "gem" in Table games: no sideways scroll (0 px). Pass.
+- V9as-4: with an empty query the field's description text is empty. Pass.
+- V9as-5: `name-check.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9at (the UI-V9as queue is done).
+
+## Section UI-V9at: next queue (2026-12-03)
+1. UI-V9at-1 (Vision): the filter chips are reachable with the arrow keys as one tab group (role=tab), as their markup says. Check: focus "All games", press ArrowRight, focus moves to "Slots". Files: js/lobby.js only if it fails (the earlier roving tabindex was reverted, see UI-V9f-5, so this is a check of arrow keys only).
+2. UI-V9at-2 (Vision): Escape in the search field with a query clears the query and leaves focus in the field. Check: type "gem", Escape, the field is empty and focused. Files: js/lobby.js only if it fails.
+3. UI-V9at-3 (Vision): the "Clear search" control returns focus to the search field. Check: after clicking "Clear search", `document.activeElement` is `input.game-search`. Files: js/lobby.js only if it fails.
+4. UI-V9at-4 (Vision): the no-match line has `role` or `aria-live` so the "No games match" message is announced. Check: `.no-match` has aria-live polite. Files: js/lobby.js only if it fails.
+5. UI-V9at-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9at-1.
