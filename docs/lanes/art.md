@@ -3871,6 +3871,15 @@ Written when the twenty-third queue closed. Each item names its check; the premi
 2. DECIDED 2026-12-03, no change (`ag2/ag2-boost-paytable-foot-320.png`, scratchpad; the "modal wide" scroller set to its foot): the Gem Rush Boost Paytable at 320 by 640, 2x. The copper star line and its rule read, and the whole return note sits above the Close button (Close top at 540 px, last row bottom at 148 px). Item 3 is next.
 3. DECIDED 2026-12-03, no change (`ag3/ag3-numbers-foot-320.png`, scratchpad): the base Gem Rush's "Your numbers" dialog at 320 by 640, 2x, at its foot. Your limits, Speed tools and Take a break read clearly, and Close clears the last row. The "Turn off" button wraps onto two lines again, the note already with the ui lane. Item 4 is next.
 4. DECIDED 2026-12-03, no change, recorded as numbers (`ag4.cjs`, scratchpad): the 3D Gem Rush reel window at 320 by 640, 2x, before and after Turbo. The reel box reads 330.4 px before and 312.4 px after, but the page scrolled 18 px when Turbo was clicked (scrollY 0 to 18), so the reel's page position is 330.4 px both times. Turbo moves nothing inside the window; the click's scroll is the only change. Item 5 is next.
-5. The notes: the twenty-fourth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+5. DONE 2026-12-03 (this line): the twenty-fourth queue's notes check; the twenty-fifth queue is written below.
 
-Items 1 to 4 are decided; item 5 (the notes check) is open and next.
+### Queue, twenty-fifth (2026-12-03)
+Written when the twenty-fourth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush's MEGA WIN at 320 px, 2x, on the flat route: the title, crest and ribbon at the narrowest width (the amount's crossing is already handed to the ui lane). Check: `node tools/playtest/bigwin-shot.cjs <dir> 320 640 2 slots`, read by eye.
+2. The 3D Gem Rush's Paytable at 320 px, 2x, scrolled to its foot: the star note and the return note above the Close bar. Check: the "modal wide" scroller set to its foot, read by eye.
+3. The Gem Rush Boost lobby tile at 1280 px, 2x, on hover: the BOOSTED badge and the copper frame at desktop width. Check: a 2x capture after the search "Gem Rush Boost", read by eye; the badge sits inside the tile.
+4. The base Gem Rush reel window at 1280 px, 2x, after Turbo is pressed: the reel box before and after, as numbers. Check: `ac1.cjs`-style reel box at 1280 by 800; the page scrollY recorded beside it (the Turbo click may scroll the page, as at 320 px).
+5. The notes: the twenty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
