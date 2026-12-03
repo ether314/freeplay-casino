@@ -7728,11 +7728,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: S4 clean: background contrast audit (pid waited): `CONTRAST: clean (564 screens at 390, 1280 px)`, `DONE exit=0`.
 - 2026-12-03: S5 clean: `picture-gap.cjs --min 10 --width 600` exits 0 (101 pictures, 0 closer than 10 px).
 - 2026-12-03: queue empty after S1 to S5; five new items written below. T1 is next.
+- 2026-12-03: T4 clean: under-13 px text at 768 by 1024 is 0.
+- 2026-12-03: T3 decided, not changed: "Edge Walk Boost" leaves "Boost" alone at 600 px at 22, 23 and 24 px. The fix is a non-breaking space between "Walk" and "Boost" in the game's title text (games lane, `js/games/edgewalk*.js`); recorded as a note for the games lane in this log rather than a cross-lane change, because a title's wording is the games lane's call.
 - 2026-12-03: queue, next five (each with its check; T1 is next):
   - T1: the remaining 600 by 900 folds (`fold-check.cjs --width 600 --height 900`, 14 at last run; R2 is a recorded limit). Look at the slots and slotsboost HUD height again, this time measuring each change over three runs because the reading moves with the boost state. Check: the slots routes are in view in all three runs, or the limit is re-recorded with the three readings.
   - T2: the three lobby tile titles at 600 px (`text-widows.cjs --widths 600`: lobby entries). Check: the lobby count is recorded and unchanged or lower.
-  - T3: Edge Walk Boost's lone-word title at 600 (S1 left one). Check: `text-widows.cjs --widths 600` shows no non-lobby entry.
-  - T4: small text at 768 by 1024 after the R and S changes (`small-text.cjs --below 13 --width 768 --height 1024`). Check: 0.
+  - T3 (decided, see the log; games-lane note): Edge Walk Boost's lone-word title at 600 (S1 left one). Check: `text-widows.cjs --widths 600` shows no non-lobby entry.
+  - T4 (clean, see the log): small text at 768 by 1024 after the R and S changes (`small-text.cjs --below 13 --width 768 --height 1024`). Check: 0.
   - T5 (Vision): the dice screens at 390 by 844 and 1280 by 800 (the zoom band at 761 to 920 px high) for the same text sizes as S3. Check: `small-text.cjs --below 13 --width 1280 --height 800` is 0 on those routes.
 
   - S1 (done, see the log): the game-title widows at 600 px (12 titles, R4): measure the title font sizes at 600 (`title-sizes.cjs --widths 600`) and try a 561 to 700 px title size that keeps two sizes per width. Check: the widow count drops, and `title-sizes.cjs --widths 600` still shows at most two sizes.
