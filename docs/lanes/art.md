@@ -1876,10 +1876,10 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - OB3 (DONE 2026-12-03, PASS by eye): the classic Gem Rush tile at 1366 by 768 and 2x (`ob3-view2-1366-2x.png`, scratchpad): the crown, the diamond, the shell and the ruby are sharp, and the gold frame's corners are smooth. The classic tile does render at this width, so NR3's gap is at 390 px only.
 - OC3 (DONE 2026-12-03, PASS by eye): the Lucky Wheel tile at 390 by 844 and 2x (`oc3-wheel-390-2x.png`, scratchpad): the wheel's segment edges and the gold hub are clean; the wheel is vector art (`js/wheelart.js`), so it is sharp at any size. No change.
 - OD3 (DONE 2026-12-03, PASS by eye): the Penalty Shootout tile at 390 by 844 and 2x (`od3-penalty-390-2x.png`, scratchpad): the net's grid and the posts are crisp, and the ball is clean. The crowd behind is soft by design, as a backdrop. No change.
-- OE3 (Vision, queue): the Lucky Wheel tile at 1280 by 800 and 2x, by eye (the desktop read of OC3). Check: the wheel is sharp at the desktop size; no change unless soft.
+- OE3 (DONE 2026-12-03, PASS by eye): the Lucky Wheel tile at 1280 by 800 and 2x (`oe3-wheel-1280-2x.png`, scratchpad): sharp at the desktop size, as vector art should be. No change.
 - OF3 (Vision, queue): the Penalty tile at 1280 by 800 and 2x, by eye (the desktop read of OD3). Check: the keeper and the pitch read sharp; no change unless soft.
 - OG3 (Vision, queue): the classic Gem Rush tile at 1024 by 1366 and 1x, by eye, for the frame and the crown at 1x (NL3 read it at 2x). Check: the crown and the frame read at 1x; no change unless soft.
-Started now: OE3, measured first (the Lucky Wheel tile at 1280 by 800 and 2x, by eye, the desktop read of OC3).
+Started now: OF3, measured first (the Penalty Shootout tile at 1280 by 800 and 2x, by eye, the desktop read of OD3).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
