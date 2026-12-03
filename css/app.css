@@ -1104,3 +1104,5 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
 /* UI-W202-1: at 390 px the Lucky Wheel stage was 327 px tall (min(340px, 84vw)), pushing Spin to 1008 px. On phones up to 560 px the stage is capped at 300 px, or 76vw, so the Spin row moves up. The wheel keeps its round shape (aspect-ratio 1). */
 @media (max-width: 560px) { body .wheel-stage { width: min(300px, 76vw); } }
+/* UI-W202-2: the Lucky Wheel's pays table was 222 px tall at 390 px (six rows at 6 px padding). On phones up to 560 px the rows take 4 px, so the table is shorter and Spin moves up with it. */
+@media (max-width: 560px) { body .wheel-table th, body .wheel-table td { padding-top: 4px; padding-bottom: 4px; } }
