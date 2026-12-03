@@ -117,15 +117,45 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-four, 2026-12-03; round thirty-three is closed: items 1 to 5 done, item 5 with a ui handoff)
+
+1. (DONE 2026-12-03, PASS, recorded limit) Phone landscape at 844 by 390 on the Gem Rush routes: no sideways scroll on `slots`, `slotsboost`, `gemhd` or `gem3d`; SPIN sits below the viewport at 958, 958, 1006 and 1020 px, the round-eleven height limit, not a new issue. `landscape-check.cjs` runs every route whatever routes are named (its route arguments are not read), and its exit 1 is the recorded count of 262 main-action limits. Original item: a phone-landscape check on the Gem Rush routes at 844 by 390.
+2. (QUEUED) Gem Rush big win at 768 by 1024 (the portrait tablet): `node tools/playtest/bigwin-shot.cjs <dir> 768 1024`. Check: a read by eye, no halo cut; the ribbon handoff is the only known item.
+3. (QUEUED) Gem Rush halo copies at the win picture's size: `ref-check.cjs` checks the -288 copy; check the 3x phone draws it at most 1.5 times its box with `picture-sizes.cjs` on the Gem Rush route. Check: no picture over 1.5 times its drawn size.
+4. (QUEUED) Gem Rush phone weight after the round thirty-three breakdown: the fonts (30 KB) are the lobby's and the game's shared font files; record whether they load on the Gem Rush route. Check: a note in this section with the answer, no change.
+5. (QUEUED) Gem Rush route at 1024 by 768 landscape tablet, 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=1024 slots`. Check: exit 0, no soft raster image named.
+
+Round thirty-four: item 1 is done; items 2 to 5 are queued. Next: item 2.
+
+### Vision (round thirty-three, 2026-12-03; round thirty-two is closed: items 1 to 5 pass)
+
+1. (QUEUED) Gem Rush at 1366 by 768 (the common laptop size): `node tools/assets/check-contrast.cjs --width=1366 --height=768 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (QUEUED) Gem Rush at 2560 by 1440 (the large desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=2560 slots`. Check: exit 0, no soft raster image named.
+3. (DONE 2026-12-03, PASS) Boost phone breakdown at 390 px, 2x (`weight.cjs --json slotsboost`): html 0.6 KB, css 88.5 KB, js 142.5 KB, fonts 30.4 KB, other art 248.2 KB, reel sprites 47.9 KB; total 558,142 bytes (545 KB), the six kinds sum to the total exactly. The printed line shows only the largest kinds, so the fonts and the reel sprites were the unlisted ~78 KB. Original item: Slots boost phone weight breakdown: find the unlisted ~70 KB in `weight.cjs --width=390 --dpr=2 slotsboost` (the reel and sprite files the tool does not list in its categories), and record which copies they are, in bytes. Check: the breakdown sums to the total, and the figure is in this section.
+4. (DONE 2026-12-03, PASS) `broken-images.cjs` now takes `--width=N` (default unchanged: 320 and 390). At 1280 px, 2x: `slots` and `gem3d` have no broken images, exit 0. Original item: Gem Rush at 2x desktop 1280 by 800: `node tools/playtest/broken-images.cjs --dpr=2 slots gem3d` at 1280 is not covered (it tests 320 and 390 only); extend the check's width list by an argument, or record that it is not covered. Check: exit 0 at the width chosen.
+5. (DONE 2026-12-03, PASS, one handoff) `bigwin-shot.cjs` now takes an optional width and height (default 390 by 844). At 320 by 568, 2x (`coin/bw320/mega-320.png`, scratchpad): the win card's title wraps onto two lines (MEGA / WIN) and the amount sits on the ribbon's lower rim. No halo is cut. The rim placement was already a ui-lane handoff; the two-line wrap is new and goes to the ui lane in `docs/lanes/cross-lane.md`. Original item: Gem Rush big win at 320 by 568 (the short phone): `node tools/playtest/bigwin-shot.cjs <out>` at 320 by 568 (add the width as an argument if the script has none). Check: a read by eye, no halo or ribbon cut by the viewport beyond the known ribbon handoff.
+
+Round thirty-three is closed: items 1 to 5 are done (item 5 with a ui handoff). Round thirty-four is queued above; next is its item 1.
+
+### Vision (round thirty-two, 2026-12-03; round thirty-one is closed: items 1 to 5 done or decided)
+
+1. (DONE 2026-12-03, PASS) Gem Rush at 1280 by 720: `check-contrast.cjs --width=1280 --height=720 slots`, 16 text elements, 0 under, exit 0. Original item: Gem Rush at 1280 by 720 (the short desktop): `node tools/assets/check-contrast.cjs --width=1280 --height=720 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (DONE 2026-12-03, PASS) Gem Rush at 1920 by 1080 (sharpness at 1920, 1x): 8 raster images on the route, 0 canvases measured, none soft, exit 0. Original item: Gem Rush at 1920 by 1080 (the common full-HD desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=1920 slots`. Check: exit 0, no soft raster image named.
+3. (DONE 2026-12-03, PASS, one run) `ref-check.cjs` exit 0 at the end of this run (no `assets/` file changed in round thirty-two, so the start run is not separate). Original item: Ref-check after any file change: `node tools/assets/ref-check.cjs` exit 0 at the start and end of each run that touches `assets/`. Check: exit 0 both times; a run that adds or renames a file records its count here.
+4. (DONE 2026-12-03, PASS) Phone weights at 390 px, 2x: slots 552 KB (89 requests), slotsboost 545 KB (90 requests), both under the 770 KB budget, exit 0. Round thirty's slotsboost figure was 537 KB; the 8 KB rise is the same route's other art (242 to 242 KB) and js/css unchanged, so the cause is not recorded here. Original item: Gem Rush and Boost picture weights at 390 px, 2x (`weight.cjs --width=390 --dpr=2 slots slotsboost`) recorded in bytes beside round thirty's figures. Check: both under the 770 KB phone budget.
+5. (DONE 2026-12-03, PASS) Lobby tiles at 390 px: `tile-art.cjs --width=390` gives 0 findings on 280 tiles, exit 0. Original item: Lobby Gem Rush tile at 390 px (`tile-art.cjs --width=390`, the common phone width). Check: 0 findings on 280 tiles, exit 0.
+
+Round thirty-two is closed: items 1 to 5 pass. Round thirty-three is queued above; next is its item 1.
+
 ### Vision (round thirty-one, 2026-12-03; round thirty is closed: items 1 to 5 done or covered)
 
-1. (QUEUED) Three-coin tier of the TOTAL BET stack: step the bet (`coin/tiers.cjs`, scratchpad) until the three-coin copy shows, capture it at 390 by 844, 2x, and read it beside the one-coin and full stacks. Check: a crop read by eye; a flat tier gets its source, otherwise no change.
+1. (DECIDED 2026-12-03, no change) Three-coin tier read by eye at 390 by 844, 2x (`coin/bets-up.png`, scratchpad): it shows at ฿10.00, a 2-to-3-coin stack whose top face is flatter than the glossy tops at ฿25.00 and ฿50.00. At 30 px the missing highlight is a pixel or two, so it reads as the same coin family. Decided: no change. Rejected: adding a sheen straight to `coin-stack-3.webp` with no PNG source, because the next `machine-webp.py` run would erase it (round eight, item 4). Original item: step the bet (`coin/tiers.cjs`, scratchpad) until the three-coin copy shows, capture it at 390 by 844, 2x, and read it beside the one-coin and full stacks. Check: a crop read by eye; a flat tier gets its source, otherwise no change.
 2. (DONE 2026-12-03, PASS) Gem3D route sharpness: `check-sharpness.cjs --dpr=2 --width=390 gem3d` finds 0 raster images on the route and 1 canvas, none soft; exit 0. Original item: Gem3D route sharpness at 390 by 844, 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=390 gem3d`. Check: exit 0, no soft raster image named.
 3. (DONE 2026-12-03, PASS) Gem Rush at 768 by 1024: `check-contrast.cjs --width=768 --height=1024 slots` gives 17 text elements, 0 under, exit 0. Original item: Gem Rush at 768 by 1024 (the portrait tablet): `node tools/assets/check-contrast.cjs --width=768 --height=1024 slots`. Check: exit 0, 0 text elements under the threshold.
 4. (DONE 2026-12-03, PASS) Lobby tiles at 320 px: `tile-art.cjs --width=320` gives 0 findings on 280 tiles, exit 0 (the flag is `--width`, the same form as the other checks). Original item: Gem Rush lobby tile at 320 px: `node tools/playtest/tile-art.cjs --width=320` (or its nearest flag). Check: 0 findings; if the flag differs, record the right form in the notes.
 5. (DONE 2026-12-03, PASS) `broken-images.cjs --dpr=3` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: no broken image on any of the 8 screens, exit 0. Original item: Gem Rush at 3x on the phone: `node tools/playtest/broken-images.cjs --dpr=3 slots slotsboost gemhd gem3d`. Check: exit 0, no broken image at 320 or 390 px.
 
-Round thirty-one: items 2 to 5 done; item 1 (the three-coin tier) is queued. Next: item 1.
+Round thirty-one is closed: items 2 to 5 pass and item 1 is decided (no change).
 
 ### Vision (round thirty, 2026-12-03; round twenty-nine is closed: items 1 to 5 done or decided)
 

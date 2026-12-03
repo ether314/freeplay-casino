@@ -287,6 +287,14 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - The layout audit (shared tooling) accepts `--height` for the game screens, so a phone held sideways can be checked at its true height (for example 667 by 375). The default heights are unchanged.
 
+## UI lane: the Dice Duel fits more of its phone screen
+
+- On a phone (560 px wide or less, 900 px tall or less) the Dice Duel's chips are 48 px, its dice 52 px and its stat boxes tighter, so the Roll button ends at 875 px instead of 923 px. It still sits 31 px below a 390 by 844 phone's fold; the rest needs a layout change, recorded in the lane notes.
+
+## UI lane: the Dragon Tiger's Deal fits a phone
+
+- On a phone (560 px wide or less, 900 px tall or less) the Dragon Tiger's cards are 88 by 126 px and its chips 48 px, so the Deal button now ends at 723 px instead of 991 px, and it is in view at 390 by 844.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
