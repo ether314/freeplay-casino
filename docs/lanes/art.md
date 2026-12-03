@@ -6714,3 +6714,14 @@ Written when the one-hundred-thirty-third queue closed. Nothing is parked.
 1. Sweep at 1920 by 1080, 1x (slots and lust, carried): `IDS=slots,lust SIZES=1920x1080@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line; the lowest 288 copy under 41 dB goes on the watch table.
 2. Paytable sweep at 1920 by 1080, 1x and 2x again, to confirm the gems' Paytable is unchanged (`SIZES=1920x1080@1,1920x1080@2 IDS=slots`). Check: both RESULT lines.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-fourth, results (2026-12-03)
+1. Sweep at 1920 by 1080, 1x (slots and lust): DONE. RESULT every copy at or above 39 dB, 11 copies. The lowest sin 288 is envy at 148 to 150 px (41.0 to 41.1 dB), not under 41, so no watch line. The halo-192 copies at 146 px read 49.7 to 50.2 dB.
+2. Gems' Paytable at 1920 by 1080, 1x and 2x: DONE. RESULT every icon at or above 39 dB (16 raster, 0 vector). The same values as before (1x 45.2 to 48.7 dB, 2x 59.8 to 66.0 dB).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-fifth (2026-12-03)
+Written when the one-hundred-thirty-fourth queue closed. Nothing is parked.
+1. Sweep at 1024 by 768, 1x (slots and lust): `IDS=slots,lust SIZES=1024x768@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
+2. Sweep at 1280 by 800, 2x (slots and lust): `IDS=slots,lust SIZES=1280x800@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
