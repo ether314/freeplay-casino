@@ -1,5 +1,5 @@
 // Screenshot one screen at a size and density, as a person would see it (art lane). Prints the page errors.
-// Usage: node tools/playtest/art-shot.cjs <width> <height> <dpr> <route or ""> <out.png> [scrollY in CSS px]
+// Usage: node tools/playtest/art-shot.cjs <width> <height> <dpr> <route or ""> <out.png> [scrollY in CSS px, or a CSS selector to bring into view]
 //   route "" is the lobby; a route id such as "slots" or "lust" opens that screen. Serves the repo itself, on a free port.
 // Measurement only: it writes the one PNG named, and nothing in the repo.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -20,7 +20,8 @@ srv.listen(0, '127.0.0.1', async () => {
   const errs = []; pg.on('pageerror', e => errs.push(String(e)));
   await pg.goto(`http://127.0.0.1:${srv.address().port}/#/${ROUTE}`, { waitUntil: 'load' });
   await pg.waitForTimeout(3500);
-  if (SCROLL) { await pg.evaluate(y => window.scrollTo(0, y), +SCROLL); await pg.waitForTimeout(800); }
+  if (SCROLL && !isNaN(+SCROLL)) { await pg.evaluate(y => window.scrollTo(0, y), +SCROLL); await pg.waitForTimeout(800); }
+  else if (SCROLL) { await pg.evaluate(sel => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'center' }); }, SCROLL); await pg.waitForTimeout(800); }
   await pg.screenshot({ path: OUT });
   console.log('page errors:', errs.length ? errs.join(' | ') : 'none');
   await b.close(); srv.close();

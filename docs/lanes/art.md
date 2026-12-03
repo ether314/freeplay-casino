@@ -8778,3 +8778,19 @@ Vision (hundred-and-twenty-first, 2026-12-03). The 120th list is closed. Each it
 3. Vault Rush's Hold and Win picture (the coins' edges and the crown) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultrush <out.png>`. Check: one line per coin and the crown: sharp or soft by eye.
 4. The dice tiles' art and badges at 320 by 568, 1x, scrolled to the dice row (`node tools/playtest/art-shot.cjs 320 568 1 "" <out.png> <scrollY>`, the scroll offset found from the page). Check: one line per dice tile.
 5. The lobby's Gem Rush tile at 1366 by 768, 2x, read by eye (the crest, the title and the picture). Check: one line; a crest or picture fault gets its own item.
+
+Vision (hundred-and-twenty-first), results, closed (2026-12-03, this session). Pictures in the scratchpad (`sins/contact.png`, `gem3d-390x844-2x.png`, `vaultrush-390x844-2x.png`, `vault-coins-zoom.png`, `lobby-320x568-1x-dice.png`, `lobby-1366x768-2x-gemrush.png`).
+1. The seven sins' screens at 390 by 844, 2x, read together on one contact sheet: DONE, no art fault. Each reel shows its sin's symbols and seal (the pride sun, the wrath lightning badge, the gluttony pink halo, the sloth crescents); none is clipped or soft. Pride's copy wraps to two lines, so its controls sit higher: copy length, not art.
+2. The 3D Gem Rush reels (`gem3d`) at 390 by 844, 2x: DONE, no fault. The gems, the 7, the bars, the wild crown and the stars are crisp; the partly seen symbols at the window's top and bottom are the drum.
+3. Vault Rush (`vaultrush`) at 390 by 844, 2x: DONE, no fault. The gems, bars and crowns are crisp at 2x (zoom checked). The coins' ₿ engraving is faint by eye; it is already on record in REVIEW.md (the coin's ₿ and rim, line 244), so no new item.
+4. The lobby's dice tile at 320 by 568, 1x (Dice Roll, route `dice`, scrolled into view by selector): DONE, no fault. The dice are sharp, the NEW badge is clear, the two-line caption leaves ENTER on its own line. Dice Climb and Dice Duel were not read at this width.
+5. The Gem Rush tile at 1366 by 768, 2x: DONE, no fault. The crest sits on the frame's top-right corner by design; the title, caption and ENTER are clear.
+
+Tool change (this session): `tools/playtest/art-shot.cjs` takes a CSS selector as its sixth argument as well as a pixel offset, so a tile can be brought into view by its `a.tile[href="#/<route>"]`.
+
+Vision (hundred-and-twenty-second, 2026-12-03). The 121st list is closed. Take them in order; each names its check.
+1. The Gem Rush tile's crest (`crest-gem-224.webp`) at 390 by 844, 2x, scrolled to the tile by selector: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png> 'a.tile[href="#/slots"]'`. Check: one line; a crest that clips the frame gets its own item.
+2. The Gem Rush Boost reels (route `slotsboost`) at 390 by 844, 2x: the plaque. Premise to check first: `docs/lanes/cross-lane.md` (line 484) records that the Boost plaque picture reads 'GEM RUSH', not 'GEM RUSH BOOST'. Check: read the plaque by eye; if it still reads 'GEM RUSH', record the premise true and make the decision (a change to `tools/assets/gemrush-logo.py` is the art lane's own).
+3. The Vault Rush Boost coins (route `vaultboost`) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>`. Check: one line for the coins and the crown; faint or soft gets its own item.
+4. The arcade tiles' pictures (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x, scrolled to the arcade row by selector (find the row's tile selectors first in `js/main.js`). Check: one line per tile.
+5. The lobby hero's coin at 1366 by 768, 2x, read by eye (the translucent diamond and the ruby, the known person-only items at REVIEW.md lines 207 and 268): check: one line saying whether they read as on record, with no new item unless something is new.
