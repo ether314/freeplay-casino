@@ -25,6 +25,7 @@ const SELECTOR = process.env.SELECTOR || '.paytable img';
 const CLICK = process.env.CLICK !== '0';
 const SCROLL = process.env.SCROLL === '1';
 let failed = false;
+let checked = 0, vector = 0;
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
@@ -46,9 +47,11 @@ srv.listen(0, '127.0.0.1', async () => {
     await ctx.close();
     console.log(`== ${id || "lobby"} ${CLICK ? "Paytable" : "page"} at ${W}x${H} at ${DPR}x: ${icons.length} icons`);
     if (!icons.length) { console.log('   no Paytable icons found'); failed = true; continue; }
+    vector += icons.filter((i) => i.f.endsWith('.svg')).length;
     const byPx = new Map();
     for (const i of icons) { if (!byPx.has(i.dev)) byPx.set(i.dev, new Set()); byPx.get(i.dev).add(i.f); }
     for (const [px, names] of [...byPx].sort((a, b) => a[0] - b[0])) {
+      checked += [...names].filter((n) => !n.endsWith('.svg')).length;
       const r = spawnSync('python3', ['-I', path.join(__dirname, 'win-psnr.py'), String(px), ...names], { encoding: 'utf8' });
       process.stdout.write(r.stdout.split('\n').map((l) => (l ? '   ' + l : l)).join('\n'));
       if (r.status !== 0) failed = true;
@@ -56,6 +59,8 @@ srv.listen(0, '127.0.0.1', async () => {
   }
   await b.close();
   srv.close();
-  console.log(failed ? 'RESULT: an icon is under 39 dB or missing' : 'RESULT: every icon at or above 39 dB');
+  const note = `${checked} raster icons checked, ${vector} vector (SVG) icons skipped`;
+  if (!checked && !failed) console.log(`RESULT: no raster icons on these routes (${vector} vector icons, nothing to measure)`);
+  else console.log(failed ? `RESULT: an icon is under 39 dB or missing (${note})` : `RESULT: every icon at or above 39 dB (${note})`);
   process.exit(failed ? 1 : 0);
 });

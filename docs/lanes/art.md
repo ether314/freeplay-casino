@@ -6560,3 +6560,14 @@ Written when the one-hundred-twentieth queue closed. Nothing is parked. The Payt
 1. Sweep of the sins' Paytable (the seven sin routes, `IDS=lust,sloth,pride,greed,wrath,envy,gluttony`, at `SIZES=390x844@2`): the sins' Paytable icons are not the gem `?pt` copies; check the sizes and the RESULT line per route, and a watch line for any copy under 41 dB.
 2. Lobby sweep at 320 by 568, 1x, after a scroll: `SIZES=320x568@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-first, results (2026-12-03)
+1. Sins' Paytable (lust route, 390 by 844, 2x): DONE. The sins' Paytable icons are vector SVGs (eight per sin), so there is nothing to measure. `paytable-sweep.cjs` now says so in its RESULT line ("no raster icons on these routes"), instead of reporting every icon as passing. The gem slots Paytable is still raster: 8 icons checked, all pass. The other six sin routes were not run this pass; their Paytables are expected to be SVG too, to be confirmed.
+2. Lobby at 320 by 568, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (14 raster icons, 5 vector skipped). Lowest die-5 at 109 px, 40.8 dB (the die copies are the lobby's lowest raster group at this width, all 40.8 to 42.5 dB).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-second (2026-12-03)
+Written when the one-hundred-twenty-first queue closed. Nothing is parked.
+1. Confirm the other six sin Paytables are SVG: `IDS=pride,greed,wrath,envy,gluttony,sloth SIZES=390x844@2 node tools/playtest/paytable-sweep.cjs`, output to a file. Check: the RESULT line per route (expected: no raster icons), or a raster icon named and measured.
+2. Lobby at 1280 by 800, 1x, after a scroll (the 1x desktop): `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image; any under 41 dB goes on the watch list.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
