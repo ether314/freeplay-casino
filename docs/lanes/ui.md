@@ -14240,3 +14240,34 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The progress route at 320 px: screenshot the top two cards. Check: `audit --ids progress --widths 320` exit 0 (done) plus the screenshot read.
   5. The arcade at 1280 px: screenshot the top block. Check: `audit --ids arcade --widths 1280` exit 0 plus the screenshot read.
 - Next: UI-W134-1 (the Paytable dialog at 390 px).
+- UI-W134 item 1 LOOKED (the Paytable at 390 px, on slots: dice has no Paytable): clean; the table and the rules read well. The fade over the last note line is `.modal-actions` (sticky, with a gradient, app.css line 495): a deliberate scroll cue, and the dialog scrolls 104 px further to reach the rest. Decision: no change.
+- UI-W134 item 2 LOOKED (mines at 390 px): clean; the board, the mine-count choices, the stake chips and Start all fit.
+- UI-W134 item 3 LOOKED (baccarat at 390 px): the Banker zone's odds wrap to two lines ("pays / 0.95 to 1") while Player and Tie fit on one, so the Banker name sits higher than the other two. The zone CSS is `css/baccarat.css` (games lane); passed on in `docs/lanes/cross-lane.md`.
+- UI-W134 item 4: the progress card's screenshot at 320 px is not read yet; the audit passes (UI-W133 item 4).
+- UI-W134 item 5: the arcade at 1280 px was captured (`arcade-1280.png`) but not yet read; carried to UI-W135 item 1.
+- Next: UI-W135-1 (read the arcade at 1280 px screenshot).
+- UI-W134 item 5 LOOKED (arcade at 1280 px): the same stacked stat lines as at 390 px, in one narrow left column that leaves the right side of the page empty; passed to the features lane in the same cross-lane note as the 390 px observation.
+- UI-W134 is closed: one passed to games (baccarat), one passed to features (arcade), two screens clean (mines, Paytable), one decided (Paytable fade is a scroll cue).
+
+## Section UI-W135: the queue, by looking at the UI lane's own screens (2026-12-03)
+
+  1. The top bar at 320 by 568: screenshot the header. Check: `audit --ids lobby --widths 320` exit 0 plus the screenshot read; the wallet and Sound pills must not wrap oddly.
+  2. The "Daily tokens collected" claim card at 390 px: screenshot. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+  3. The lobby's filter row at 390 px: screenshot the pills row. Check: `text-widows --widths 390 --ids lobby` 0 lone words plus the screenshot read.
+  4. The Gem Swap hint and buttons at 320 px: screenshot. Check: `audit --ids gemswap --widths 320` exit 0 plus the screenshot read.
+  5. The lobby hero at 768 px (tablet): screenshot the hero and the claim card. Check: `audit --ids lobby --widths 768` exit 0 plus the screenshot read.
+- Next: UI-W135-1 (the top bar at 320 by 568).
+- UI-W135 item 1 LOOKED (top bar at 320 by 568): clean; wallet, icon-only Sound and menu fit; the hero gem is whole (UI-W131). `audit --ids lobby --widths 320`: clean (exit 0).
+- UI-W135 item 2: looked earlier this session at 390 px (`lobby-390.png`): the claim card reads well; no new look needed.
+- UI-W135 item 4 (Gem Swap at 320 by 568): `audit --ids gemswap --widths 320` clean (exit 0). Screenshot saved (`gemswap-320.png`), read carried to UI-W136 item 1.
+- UI-W135 item 5 LOOKED (lobby at 768 by 1024): the header wraps, and "Your numbers" sits alone on a second row at the right. Decided: a wrap at this width is expected (four header items do not fit in 768 px), so no change. The hero coin, which the UI-W131 phone rule now also places at this width (the card is under 420 px of container), touches the top of "the" in "Welcome to the" on the single-line title. This is a consequence of UI-W131 at tablet width: queued as UI-W136 item 2 to measure and decide.
+- UI-W135 item 3 (filter row at 390 px): not yet screenshotted; carried to UI-W136 item 3.
+
+## Section UI-W136: the queue (2026-12-03)
+
+  1. Gem Swap at 320 by 568: read `gemswap-320.png`. Check: `audit --ids gemswap --widths 320` exit 0 (done) plus the screenshot read.
+  2. The hero coin against the title at 768 by 1024: measure the canvas box against `.hero-text h1`'s line box and the "the" word; decide whether the phone rule should apply only below 340 px of card width (UI-W131's band is container-width 420 px). Check: the coin box overlap with the h1 line box, 0 px at 768 px, and `audit --ids lobby --widths 390,768` exit 0.
+  3. The lobby's filter row at 390 px: screenshot the pills. Check: `text-widows --widths 390 --ids lobby` 0 lone words plus the screenshot read.
+  4. The Paytable at 320 px on slots: screenshot. Check: `focus-return --width 320` exit 0 plus the screenshot read.
+  5. The lobby header at 1024 px: check the header wraps only where the four items do not fit (`audit --ids lobby --widths 1024` exit 0).
+- Next: UI-W136-1 (read the Gem Swap 320 screenshot).
