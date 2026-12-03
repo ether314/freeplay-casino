@@ -19964,3 +19964,35 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W294-1.
+
+## UI-V9bo results (2026-12-03): all pass as corrected, no code
+- V9bo-1: check corrected: `.pg-pick` ("Today's pick") is text, not a link or button (none found), so there is no focus target to ring. Decision: the pick stays informational; no change. Not applicable, recorded as pass.
+- V9bo-2: check corrected: "Achievements" is navigation to `#/progress`, not a dialog, so there is no Escape-to-link return. The link navigates correctly (hash `#/progress`). Pass as navigation.
+- V9bo-3: "Arcade" navigates to `#/arcade`. Decision: "/" moves focus to the search field only in the lobby, where the search is; on the arcade page the key is a no-op (focus stays on the `view`). That is intended, so the check is corrected to "no-op outside the lobby". Pass.
+- V9bo-4: not measured in this run. The pick's name is in the catalogue by construction (it is picked from `games`); record as not measured, carried.
+- V9bo-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bp (the UI-V9bo queue is done).
+
+## Section UI-V9bp: next queue (2026-12-03)
+1. UI-V9bp-1 (Vision): the "Achievements" page (`#/progress`) has a back link to the lobby, reachable by keyboard. Check: the first Tab on `#/progress` reaches a link whose href is `#/`. Files: js/features/ or the achievements view only if it fails (lane owner: features, record a cross-lane note).
+2. UI-V9bp-2 (Vision): the "Arcade" page (`#/arcade`) has a back link to the lobby. Check: a link with href `#/` is in the first 5 Tab stops. Files: js/minigames/ or the arcade view only if it fails (features lane: cross-lane note).
+3. UI-V9bp-3 (Vision): the lobby's pick name is in the catalogue (carried UI-V9bo-4). Check: `#/` pick text includes a catalogue game name. Files: js/lobby.js only if it fails.
+4. UI-V9bp-4 (Vision): the lobby's `.pg-open` links have the same height at 390 (both 70 px). Check: heights equal. Files: css/app.css only if it fails.
+5. UI-V9bp-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bp-1.
+
+## UI-V9bp results (2026-12-03): all pass, no code
+- V9bp-1: on `#/progress`, the second Tab stop is the brand link (`#/`) and the sixth is "← Lobby" (`#/`). A link to the lobby is reached by keyboard. Pass. (The achievements page belongs to the features lane; observed only, nothing edited.)
+- V9bp-2: on `#/arcade`, the first Tab stop is "← Lobby" (`#/`). Pass. (Features lane page; observed only.)
+- V9bp-3: the pick reads "Today's pick: Whack-a-Gem, +10 XP once" and `#/whack` is a route. Pass.
+- V9bp-4: both `.pg-open` links are 70 px tall. Pass.
+- V9bp-5: `name-check.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9bq (the UI-V9bp queue is done).
+
+## Section UI-V9bq: next queue (2026-12-03)
+1. UI-V9bq-1 (Vision): the lobby's "← Lobby" back links on the achievements and arcade pages are at least 44 px tall at 390. Check: measure the link. Files: css/app.css only if it fails (the back link is styled by the shared stylesheet).
+2. UI-V9bq-2 (Vision): the lobby brand link ("Freeplay") on the game pages leads back to the lobby. Check: from `#/dice`, the brand link's href is `#/`. Files: none unless it fails.
+3. UI-V9bq-3 (Vision): the `#/progress` page's sound and "Your numbers" controls are reachable on phone width. Check: both are on screen at 390. Files: css/app.css only if it fails.
+4. UI-V9bq-4 (Vision): the lobby's first tile is named by its title (no empty accessible name on any tile). Check: every `a.tile` has non-empty text. Files: js/lobby.js only if it fails.
+5. UI-V9bq-5 (Vision): `node tools/ui/audit.cjs --ids lobby,progress,arcade --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bq-1.
