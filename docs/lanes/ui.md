@@ -16664,3 +16664,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Daily tokens card's copy on phones shorter than 700 px (the feature line) collapsed to one line. Check: the card's height measured before and after at 390 by 700.
 
 - Next: UI-W213-1.
+
+## UI-W213 results
+
+- W213-1 Jump button at 320 by 640 after a 40 px scroll: bottom 628, on screen. Pass.
+- W213-2 Lobby at 390 by 844 at rest: hero 219 px tall, the Jump button hidden (display none), the first game tile at 1457. Audit `lobby` at 390 clean. Recorded.
+- W213-3 Lobby at 1280 by 800: the Jump button is display none (the phone rule), no sideways scroll; `audit --ids lobby --widths 1280,390` clean. Pass.
+- W213-4 and W213-5 (Vision: the section title at 320, the daily card's feature line at 390 by 700): not started; they stay queued below.
+
+## Section UI-W214: next queue, by looking
+
+1. Lobby "The Gaming Floor" section title at 320: the heading's line count at rest (measured) and text-widows 0. Check: the title on one line or a clean two-line break; `text-widows.cjs` 0.
+2. Daily tokens card at 390 by 700: its height measured now (the feature line and the tokens line). Check: recorded; a copy change only if the card is over 200 px and the feature line wraps to one word.
+3. Lobby filter pills at 390 by 844 after one scroll to the floor: the pills' tap sizes (tap-size --width 390 --ids lobby, 0 under 44). Check: exit 0.
+4. Vision: the search field's placeholder at 320 fits one line (measured). Check: the input's text width versus the field's width.
+5. Vision: the Arcade page's "Try next" line at 320 (the wrap count). Check: text-widows 0 and the line count recorded.
+
+- Next: UI-W214-1.
