@@ -4377,8 +4377,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, seventy-fifth (2026-12-03)
 Written when the seventy-fourth queue closed. Two open items, on the drum's bands at densities the lane has not yet read by eye.
 
-1. The drum at 390 by 844, 2x (a lower-density phone, the 192 band): the capture read by eye for crispness, as the 3x read was. Check: a named capture, decided either way.
-2. The drum at 768 by 1024, 2x (a tablet, the 288 band at a narrow stage): the same read. Check: decided the same way.
+1. DECIDED 2026-12-03, no change: the drum at 390 by 844, 2x (`q28/q75/drum390x2/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+2. DECIDED 2026-12-03, no change: the drum at 768 by 1024, 2x (`q28/q75/drum768/drum-320.png`, the name from the script) is crisp on all five reels, the 288 band, with no page error.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are open; item 1 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
+Items 1 and 2 are closed; item 3 closes the queue. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
+
+Queue, seventy-sixth (2026-12-03)
+Written when the seventy-fifth queue closed. Two open items on the lobby's Gem Rush tile at two widths the tile sweep did not cover, measured as before (the file loaded and the drawn device pixels, after a search for "Gem Rush").
+
+1. The lobby's Gem Rush tile at 768 by 1024, 2x. Check: the ratio against the 1-to-1.5 rule, decided with the file named.
+2. The lobby's Gem Rush tile at 1440 by 900, 2x. Check: the same ratio, decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
