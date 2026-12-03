@@ -14883,3 +14883,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Progress at 1280 px, the arcade bests table: `audit --ids progress --widths 1280` exit 0 plus `text-widows --widths 1280 --ids progress` exit 0.
 5. The "Today's pick" hyphen break at 390 px on Progress: measure whether "Whack-a-Gem" breaks inside the name; if it does, set `white-space: nowrap` on that name span in `css/app.css` (text only the Progress card renders) and re-run item 1 of UI-W152's check.
 - Next: UI-W153-1 (Crash at 390 px).
+
+## Section UI-W153 result (2026-12-03): items 1 to 5 done, no change
+
+- UI-W153-1 Crash at 390 px: audit exit 0; screenshot read: auto cash-out pills wrap 3 and 2; Bet and the stats fit.
+- UI-W153-2 Keno at 320 px: audit exit 0. Observation (decided, no change): the board's dotted frame (`.frame::before`, css/app.css line 301) draws a partial bulb at its top corners where the dash pattern does not divide the edge. It is how a dotted border draws, part of the frame's design, cosmetic.
+- UI-W153-3 Lobby at 600 px: audit exit 0; screenshot read: hero, daily tokens and progress stack cleanly; the header's "Your numbers" second row is the decided wrap (UI-W135).
+- UI-W153-4 Progress at 1280 px: audit exit 0; `text-widows --widths 1280 --ids progress` exit 0.
+- UI-W153-5 "Whack-a-Gem" hyphen break on Progress: DECIDED (no change). The pick line is a plain string in `js/features/progress.js` (features lane) with no class on the name, so CSS cannot keep the name together, and a non-breaking hyphen would change the game's name everywhere. Cosmetic.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W154: next queue, by looking (2026-12-03)
+
+1. Bingo at 390 px: `audit --ids bingo --widths 390` exit 0 plus a screenshot read.
+2. Scratch Card at 320 px: `audit --ids scratch --widths 320` exit 0 plus a screenshot read.
+3. Plinko at 768 px: `audit --ids plinko --widths 768` exit 0 plus a screenshot read.
+4. Wheel at 390 px: `audit --ids wheel --widths 390` exit 0 plus `fold-check --ids wheel` (recorded limit: Spin below the fold, UI-W109 item 5; check no new fold appears).
+5. Hi-Lo Boost at 1280 px: `audit --ids hiloboost --widths 1280` exit 0 plus a screenshot read.
+
+- Next: UI-W154-1 (Bingo at 390 px).
