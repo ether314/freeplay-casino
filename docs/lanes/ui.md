@@ -17809,3 +17809,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W256-1.
 
+## UI-W256 results
+
+- W256-1 Roulette "TOTAL BET" label at 390: 13 px (limit 11). Pass.
+- W256-2 Coin Flip Heads and Tails at 320: 16 px both. Pass.
+- W256-3 Keno Play at 390: 20 px. Pass.
+- W256-4 Baccarat Deal at 320: 20 px. Pass.
+- W256-5 Lobby ENTER at 320: 16 px. Pass.
+
+## Section UI-W257: next queue (each with its check)
+
+1. Lobby tile blurb at 320 is 13 px or more. Check: computed font size of `.tile-blurb` at 320.
+2. Blackjack bet amount at 320 is 16 px or more. Check: computed font size of `.bet-amount` on #/blackjack at 320.
+3. Vision: the Lottery Quick pick label at 320 is 14 px or more. Check: computed font size.
+4. Vision: the Mines "Cash out" label at 390 is 16 px or more once a round has started (carry if no round). Check: computed font size.
+5. Vision: the progress card title at 390 is 16 px or more. Check: computed font size of `.pg-title` (or the first heading in the progress card).
+
+- Next: UI-W257-1.
+
