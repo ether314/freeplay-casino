@@ -15422,3 +15422,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `text-widows --widths 320 --ids lobby` exit 0.
 
 - Next: UI-W163-1 (Dice stat row at 390 px).
+
+## Section UI-W163 result (2026-12-03): all five items clean
+
+- UI-W163-1 Dice stat row at 390 px: the three `.dice-stat` values start at the same top (662 px, all three), so the readout is level; `audit --ids dice --widths 390` exit 0; screenshot read. No change.
+- UI-W163-2 Keno at 1280 px: audit exit 0; screenshot read: board, pay pills in two rows, bet row and Play fit. No change.
+- UI-W163-3 Plinko at 390 px: audit exit 0; screenshot read: board, bins, Drop and the rules text fit. No change.
+- UI-W163-4 lobby "Table games" filter at 768 px: the chip tapped and selected; audit exit 0; screenshot read: two-column tiles, filter row and search fit. No change.
+- UI-W163-5 `text-widows --widths 320 --ids lobby` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W164: next queue, by looking (2026-12-03)
+
+1. Coin Streak Boost at 390 px: `audit --ids coinstreakboost --widths 390` exit 0 plus a screenshot read.
+2. Sum to Ten at 320 px: `audit --ids sumtoten --widths 320` exit 0 plus a screenshot read (check the id with `audit list`).
+3. Blackjack at 320 px: `audit --ids blackjack --widths 320` exit 0 plus a screenshot read.
+4. Lobby "Free play" filter at 1024 px: tap and check results: `audit --ids lobby --widths 1024` exit 0 plus a read.
+5. Keyboard at 390 px, Plinko and Keno: `audit keyboard --ids plinko,keno --widths 390` exit 0.
+
+- Next: UI-W164-1 (Coin Streak Boost at 390 px).
