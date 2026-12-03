@@ -3849,10 +3849,10 @@ Written when the twentieth queue closed. Each item names its check; the premise 
 ### Queue, twenty-second (2026-12-03)
 Written when the twenty-first queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Gem Rush Boost Paytable at 390 px, 2x, scrolled to its foot (the return note's last lines above the Close bar). Check: a 2x capture after scrolling the dialog's own scroller (the selector is found from the dialog's DOM first, as the twentieth queue's item 2 note asks); read by eye.
+1. DECIDED 2026-12-03, no change (`ad1/r3-star-note-boost-390.png`, scratchpad; `r3.cjs` scrolls the dialog's own scroller, "modal wide"): the Gem Rush Boost Paytable at 390 px, 2x, scrolled to its foot. The copper star line, its rule and the whole return note sit above the Close button (the Close top at 734 px, the last row bottom at 373 px). The crown row is cut only by the scroll. Item 2 is next.
 2. The base Gem Rush's "Your numbers" dialog at 390 px, 2x, the note at its foot. Check: a 2x capture after the dialog's scroller reaches the bottom; read by eye.
 3. The 3D Gem Rush lobby tile at 390 px, 2x, on hover, again after the search "Gem Rush 3D". Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0, plus a 2x capture read by eye.
 4. The Gem Rush Boost reel window at 1280 px, 2x, after Turbo is pressed. Check: the reel box before and after (the same numbers as twenty-first queue item 1 at 390 px).
 5. The notes: the twenty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is decided; items 2 to 5 are open, item 2 is next.
