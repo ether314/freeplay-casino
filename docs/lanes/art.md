@@ -3896,8 +3896,8 @@ Written when the twenty-sixth queue closed. Each item names its check; the premi
 
 1. DECIDED 2026-12-03, no change (`aj1/aj1-boost-after-spin-390.png`, scratchpad; `ai4.cjs` on `slotsboost`): the Gem Rush Boost reel window at 390 px, 2x, after a spin. The 7, the crown, the gold bars and the gems rest whole in their rows, and the copper-red glass and its sheen are unchanged. Item 2 is next.
 2. DECIDED 2026-12-03, no change (`aj2/aj2-gem3d-after-spin-390.png`, scratchpad; `ai4.cjs` on `gem3d`): the 3D Gem Rush reel window at 390 px, 2x, after a spin. The middle row sits centred in the window, with the crown wild and the gems sharp in the gold frame. The partial symbols at the top and bottom edges are the drum's curved faces, as recorded at rest. Item 3 is next.
-3. The Gem Rush lobby's 3D tile at 390 px, 2x, at rest after a search for "Gem Rush 3D": the badge and the art. Check: `ai1`-style capture at rest; the badge sits inside the tile.
+3. DECIDED 2026-12-03, no change (`aj3/aj3-3d-tile-rest-390.png`, scratchpad): the Gem Rush lobby's 3D tile at 390 px, 2x, at rest after the search "Gem Rush 3D". The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole. Item 4 is next.
 4. The base Gem Rush's "Your numbers" dialog at 1280 px, 2x: the title, the rows and the note. Check: a 2x capture with the dialog open; read by eye; focus returns to the opener on Escape (`node tools/ui/focus-return.cjs` exit 0 on the merged tree).
 5. The notes: the twenty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
