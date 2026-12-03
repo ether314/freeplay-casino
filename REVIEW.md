@@ -203,6 +203,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [ ] Coin Pusher: a coin dropped right on the plate or on a pile does not stick in the pile or pass through the plate.
 
 ## Art (open)
+- [ ] The desktop ruby at the new glow (Person-only; art lane, 2026-12-03, round 255, item ZU5): on a desktop (1024 px and up) the lobby hero's ruby has a stronger red glow (0.9, it was 0.6), so it reads about 10 percent more against the card. Does it still look like a ruby (a jewel with a glint), or does it look like a red blob? If it looks like a blob, the value goes back to 0.6 in `js/hero3d.js` (the resize callback, `rubyGlow`). The phone and the tablet are unchanged.
 - [ ] The desktop diamond at the new glow (Person-only; art lane, 2026-12-03, round 255, item ZR5): on a desktop (1024 px and up) the lobby hero's diamond now has less of its own glow (0.05, it was 0.6), so its facets show more contrast by the measure, but whether it reads well is a judgment. Does the diamond still read as a bright gem at a glance on a desktop, or is it too dull? If it is too dull, the value goes back toward 0.15 (the trial that misses the bar, in `docs/lanes/art.md`, ZR5). The phone and the tablet are unchanged.
 - Person-only (art, 2026-12-01, round 250, item KJ): on a 390 by 844 phone with WebGL on, the 3D ruby's tip touches the top of the title behind "to" in some frames of its turn. It is a faded red wedge behind the letters, and the title stays legible. Keep it, or move the ruby's orbit on phones (the notes say what was tried).
 
