@@ -15942,3 +15942,18 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Keno at 320 px: the board's last rows at the narrowest phone, after scrolling. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read at scrollY 400.
 
 - Next: UI-W191-1 (Coin Flip at 320 px, the bet line on one row).
+
+## UI-W175b result (2026-12-03): four checks clean, two screenshot reads
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Roulette at 1024 by 768 (read): "Your numbers" stays on the header row; the wrap is only at 768 px (UI-W170). Decision: no change.
+- 2. Lobby at 1280 by 720 (read): the first screen holds the hero, the daily card and the progress panel; no tile is cut. The game grid starts below the fold, the existing first-screen decision (UI-V29). Decision: no change.
+- 3. `audit --ids keno --widths 390`: exit 0. Read at 390 by 844: board, Quick pick and Clear fit. Clean.
+- 4. `audit --ids wheel --widths 390`: exit 0.
+
+## Section UI-W176b: next queue, by looking (2026-12-03)
+1. Mini-games at 390 px: `audit --ids` for the first three arcade routes in `list` (stat boxes), exit 0. Check: exit 0; `arcade-hud --widths 390` exit 0.
+2. Lucky Numbers at 320 px: `audit --ids lucky5 --widths 320` exit 0 (the Best-match line wrap noted in UI-W150).
+3. Dice Race at 1024 px: `audit --ids` on the Dice Race route at 1024, exit 0, and a read of the header. Check: exit 0 plus the read.
+4. Lobby at 390 px after a "Free play" filter: `audit --ids lobby --widths 390` exit 0 (filter state is not covered by the default audit; record the click path).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W176b-1.
