@@ -11077,4 +11077,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `landscape-check.cjs` on the Arcade and Progress routes at 844 by 390. Check: no sideways scroll and no main button below the viewport on these two routes.
 5. Vision: `name-check.cjs` and `title-check.cjs` on the Arcade and Progress routes. Check: exit 0.
 
-Next: UI-V50-1.
+- 2026-12-03: UI-V50-1 PASS (via the widow check run earlier this pass): no Progress line listed at 390 px.
+- 2026-12-03: UI-V50-4: `landscape-check.cjs` exit 1 is the recorded height limit (526 main buttons below the viewport on game screens, and the lobby's first tile); sideways scroll 0; neither the Arcade nor the Progress route is listed. Dialogs: 590 opened, Close out of reach 0.
+- 2026-12-03: UI-V50-5 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game titles name their game, 0 mismatches).
+- UI-V50-2 and UI-V50-3 still open: next, UI-V50-2 (the Claim 30 XP label and its left edge at 320 px).
