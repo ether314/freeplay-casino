@@ -13544,3 +13544,6 @@ Next: UI-W96-3 (Vision item 3): `focus-return.cjs --width 1280`.
 Next: UI-W96-4 (Vision item 4): `text-spacing.cjs` on the lobby and five game screens.
 - UI-W96 item 4 DONE: `text-spacing.cjs --ids lobby,dice,baccarat,keno,roulette,mines` at 390 px (WCAG 1.4.12 spacing): clean on 6 routes, no clipped or overflowing text (exit 0).
 Next: UI-W96-5 (Vision item 5): `sr-names.cjs` on the lobby and the five busiest games.
+- UI-W96 item 5 DONE: `sr-names.cjs --ids lobby,dice,baccarat,keno,roulette,mines` at 390 px: every visible button and link has an accessible name (exit 0).
+- Section UI-W96 closed (items 1 to 5).
+Next: write the UI-W97 Vision list. The remaining open items are owner decisions (progress card above the games, REVIEW.md); the lane's measured faults are all fixed or recorded as limits.
