@@ -4324,8 +4324,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, seventy-first (2026-12-03)
 Written when the seventieth queue closed. The sizing sweep is complete. Three open items, each a read of the shared log or a check on the ui lane's open questions, since those are the lane's only outstanding work.
 
-1. Read `docs/lanes/cross-lane.md` on `origin/main` for a ui-lane reply to the pink-corner line (fifty-sixth queue) and to the 3D Paytable Close overlap (fifty-seventh queue, item 3). Check: a reply, a change, or none; each result written here, decided either way.
-2. Read `docs/lanes/cross-lane.md` for a reply to the "Gem Rush 3D HD" tile question (fifty-third queue). Check: an answer or none; the lane makes no tile until the answer is in the notes.
+1. DECIDED 2026-12-03, no reply: `origin/main`'s `cross-lane.md` has no ui-lane reply to the pink-corner line (fifty-sixth queue) or to the 3D Paytable Close overlap (fifty-seventh queue, item 3). The ui lane did change the 3D Paytable's multiplier text for values of 1000 and more (`payText` in `js/games/gem3d.js`, games-lane note), which is separate from the Close overlap. The stage raster stays as it is; the Close overlap stays open for the ui lane.
+2. DECIDED 2026-12-03, no reply: `cross-lane.md` has no answer to the "Gem Rush 3D HD" tile question (fifty-third queue). The lane makes no tile until an answer is in the notes.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-second (2026-12-03)
+Written when the seventy-first queue closed. Three open items. The first is a browser check of a decision made from the code alone (sixty-fourth queue, item 2).
+
+1. The 3D Paytable's sprite icon at 320 by 640, 3x: the file the browser loads (`currentSrc`) and the drawn device pixels, read in the browser rather than from the rule. Premise: `spriteIcon` takes `-192` for 156 device px (`js/games/gem3d.js` line 44), a ratio of 1.23. Check: the loaded file and the ratio against the rule, decided with the file named.
+2. The same icon at 390 by 844, 3x, read in the browser. Check: the loaded file and the ratio, decided the same way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
