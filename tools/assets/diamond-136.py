@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""The diamond's 136 px copy for 1x screens (art lane, queue 350 item 1).
+"""A symbol's lossless copy for the lobby's tiles (art lane, queue 350 item 1; queue 353 item 1 for the crown).
+
+Usage: python3 tools/assets/diamond-136.py [NAME SIZE DRAWN...]    (run from the repo root; needs Pillow)
+With no arguments it writes the diamond's 136 px copy for 1x screens, as it was shipped. `crown 256 189 190 200 214 248` writes the crown's
+256 px copy for 2x phones, measured at the device widths the crown draws there (queue 353 item 1: 49.3 dB at 189 px, 41.5 dB at 248).
 
 On a 1x lobby screen the diamond draws at 100 to 130 device px, where its 288 px copy was 2.2 to 2.9 times that (tools/assets/sprite-ratio.cjs).
 This writes `diamond-136.webp` from the 384 px PNG (assets/symbols-3d/diamond.png): premultiplied Lanczos, then lossless WebP (method 6), the same
@@ -10,7 +14,6 @@ writes the copy only when every size reads 0.9 to 1.5 times and holds 39 dB. Res
 js/lobby.js offers the copy to `(max-resolution: 1dppx)` screens only, as the source of a `picture`. A srcset candidate would also serve 1.25x:
 a 107 px tile draws 134 px there, and this copy reads 37.5 dB at 134 px (ratio 1.01), so 134 px is not in the list and is not a size the copy serves.
 
-Usage: python3 tools/assets/diamond-136.py     (run from the repo root; needs Pillow)
 """
 import io
 import math
@@ -19,11 +22,16 @@ import os
 from PIL import Image
 
 GROUND = (30, 20, 40)  # the lobby's dark ground behind the pictures
-SIZE = 136
+import sys
+
+ARGS = sys.argv[1:]
+NAME = ARGS[0] if ARGS else "diamond"
+SIZE = int(ARGS[1]) if len(ARGS) > 1 else 136
 BAR = 39.0
-DRAWN = [100, 107, 116, 128, 130]  # the device widths a 1x lobby tile draws (95 to 130 with the tile's animation at rest)
-SRC = "assets/symbols-3d/diamond.png"
-OUT = "assets/symbols-3d/webp/diamond-136.webp"
+# the device widths the copy is drawn at: a 1x lobby tile draws 95 to 130 (the tile's animation at rest), so the diamond's default is that range
+DRAWN = [int(v) for v in ARGS[2:]] or [100, 107, 116, 128, 130]
+SRC = f"assets/symbols-3d/{NAME}.png"
+OUT = f"assets/symbols-3d/webp/{NAME}-{SIZE}.webp"
 
 
 def over(im):
@@ -52,7 +60,7 @@ for w in DRAWN:
     ratio = SIZE / w
     good = 0.9 <= ratio <= 1.5 and p >= BAR
     ok = ok and good
-    print(f"diamond-136 at {w} px: ratio {ratio:.2f}, {p:.2f} dB, {'ok' if good else 'FAIL'}")
+    print(f"{NAME}-{SIZE} at {w} px: ratio {ratio:.2f}, {p:.2f} dB, {'ok' if good else 'FAIL'}")
 print(f"{len(buf.getvalue())} B; {'all sizes pass' if ok else 'NOT written'}")
 if not ok:
     raise SystemExit(1)
