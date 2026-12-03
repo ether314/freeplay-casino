@@ -7520,3 +7520,13 @@ Queue, one-hundred-ninety-ninth (2026-12-03)
 1. Sins at 1366 by 768, 2x (the common laptop at 2x, not yet run for the sins): `IDS=lust SIZES=1366x768@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
 2. Lobby at 1600 by 900, 2x (the 16:9 laptop at 2x; the Paytable at this size is done, the lobby is not): `SIZES=1600x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-ninth, results (2026-12-03)
+1. Sins at 1366 by 768, 2x: DONE. RESULT every copy at or above 39 dB, but NO COPY MEASURED: 23 lines, all masters. The 288s did not draw in the window (the same gap as queues 191, 193 and 197 at 2x).
+2. Lobby at 1600 by 900, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-4-192 at 190 px 41.4; diamond-288 at 260 px 43.8.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundredth (2026-12-03)
+1. The sins' 288s at the common 2x widths, measured directly (the sweep draws them rarely at 2x, so the 2x gap is filled by the direct check, as in queue 194 item 1): `python3 -I tools/playtest/win-psnr.py 190 <sin>-win-288.webp` and the same at 233 px, for envy, greed, wrath, pride, lust, gluttony and sloth. Check: all fourteen lines at or above 39 dB; the lowest named in the watch table.
+2. Lobby at 1536 by 864, 2x (the Windows laptop at 2x, not yet run): `SIZES=1536x864@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
