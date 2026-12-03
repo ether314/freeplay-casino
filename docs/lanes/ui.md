@@ -17486,3 +17486,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: the compact hero at phones shorter than 760 px is the one open lobby item in the notes (Vision 4 at line 16615). Decide with the owner's recorded limit; the check there is the first tile's top at or under 900 px at 390 by 700. Only start it if that check is measurable without changing the first screen on tall phones (the media query must be `max-height: 760px`).
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W206b-1 (read the notes' Vision 4 before starting).
+
+## UI-W206b decision (2026-12-03): compact hero stays with the owner
+- Weekly figure: not visible; five-hour figure: not visible.
+- UI-W206b-1 (the compact hero below 760 px tall): not started. REVIEW.md already holds it as the owner's call (it changes the first screen on every short phone, and the owner has not decided). Per the lane rules, a person-only decision is written in REVIEW.md and does not block; the lane moves on. Recorded here; REVIEW.md untouched.
+
+## Section UI-W207b: next queue, five Vision items written 2026-12-03
+1. Lobby: the search field's placeholder ("Search 280 games") is read by screen readers as the field's name only when there is no aria-label; it has an aria-label already. Check: probe `aria-label` equals "Search games" and the placeholder is not used as the only label.
+2. Lobby: the count line's text is set before the no-match line is shown, so a zero result announces once. Check: MutationObserver over five keystrokes that end in a zero result: the no-match line changes, the count line stays hidden.
+3. Lobby: the lobby's `Free play` chip count matches the arcade routes (18). Check: `tile` count under Free play is 18 (already probed in UI-W177b); re-run after any filter change.
+4. Lobby: the search keeps focus after the Clear search button is pressed (focus goes to the field). Check: probe: click Clear search, `document.activeElement` is the field.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W207b-1.
