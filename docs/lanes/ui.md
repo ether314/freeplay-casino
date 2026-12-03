@@ -13572,3 +13572,5 @@ Queue, each with its check:
   4. Landscape phone (844 by 390) on the lobby: `landscape-check --ids lobby --viewports 844x390`: record the first tile's top; no change unless a tile is unreachable.
   5. Gem Swap readout at 390 (the 2-line messages from UI-W95): check the board still fits above the fold at 390 by 844 (`fold-check --ids gemswap`).
 Next: UI-W99-1.
+- UI-W99 item 1 DONE: `title-sizes.cjs --widths 320`: 280 routes, 2 title sizes (22 px on 253 routes, 22.4 px on 9): within the limit of two (exit 0). The hero's own heading is a single clamp size (30 px minimum) and is not counted by this probe.
+Next: UI-W99-2 (the search row and filters at 320 px).
