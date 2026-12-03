@@ -21740,3 +21740,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. Tab order on the lobby from the search field to the first tile: no control skipped. Check: the sequence of focusable element labels for the first 8 Tab presses recorded here.
 5. Contrast of `.search-count` text at 390 px. Check: ratio recorded here.
 - Next: UI-W332-1.
+
+## UI-W328 results (2026-12-03)
+- W328-1 result line at 1280 px: mines (lose "A mine! You lose ₿6.00." 10.32:1, plus the neutral line, pass); horses (lose 10.28:1, win 9.45:1). Pass. Mines timed out once in 12 tries (a click on a cell that was already revealed); the outcomes measured were both passing.
+- W328-2 dice and wheel after the dark band, 1280 px: dice win 7.42:1, lose 8.07:1; wheel win 9.43:1, lose 10.26:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W329: next queue (each with its check)
+
+1. Vision: the lobby hero, the claim title and the filter chips at 1280 px via `text-contrast.cjs --width 1280` (probe the selectors as before). Check: lowest per element recorded here, at least 4.5:1.
+2. Vision: the "Your numbers" dialog text at 1280 px (open the dialog, sample with the dialog method used in UI-W302-2). Check: lowest solid-colour line recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W329-1.
