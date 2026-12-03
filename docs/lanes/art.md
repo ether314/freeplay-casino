@@ -6986,3 +6986,13 @@ Queue, one-hundred-fifty-fourth (2026-12-03)
 1. Paytable at 1024 by 768, 2x (slots, a tablet at 2x, not yet in the sweep set): `SIZES=1024x768@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the copy drawn (64 at 48 px, or 96 at 96 px).
 2. Win sweep at 1024 by 768, 2x (slots): `SIZES=1024x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-fourth, results (2026-12-03)
+1. Paytable at 1024 by 768, 2x: DONE. 8 icons at 96 px, all at or above 39 dB (lowest ruby-96 at 59.9 dB; highest seven-gem-96 at 66.0).
+2. Win sweep at 1024 by 768, 2x: DONE. 8 copies at 206 to 220 px; RESULT every copy at or above 39 dB. The star burst at 206 px reads 41.7 dB (the lossless copy). The halos draw their masters (99 dB by construction).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-fifth (2026-12-03)
+1. Win sweep at 390 by 844, 1x (the narrow phone's 1x path, the halo 64 and 128 rungs; the watch rows for diamond-halo-64 at 57 px (41.6) and the 64 copies are the reference): `SIZES=390x844@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each halo copy's value against its watch row (0.1 dB), and any copy under 39 dB named in the watch table.
+2. Paytable at 1280 by 800, 1x (slots): `SIZES=1280x800@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 48 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
