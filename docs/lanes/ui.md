@@ -19127,3 +19127,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9af-5: the arcade button at 1280 px is 46 px tall (one line). Pass.
 - Next: write UI-V9ag (the UI-V9af queue is done).
 
+## Section UI-V9ag: next queue (2026-12-03)
+1. UI-V9ag-1 (Vision): the lobby at 390 px has no element wider than the viewport other than decorative art (`hero-rays`, clipped). Check: list elements with right > innerWidth + 1 and confirm each is inside an overflow-hidden ancestor. Files: css/app.css only if it fails.
+2. UI-V9ag-2 (Vision): the "Your numbers" button in the 390 px header is a full-width row below the balance (order 9), and its height is ≥ 44 px. Check: its height at 390. Files: css/app.css only if it fails.
+3. UI-V9ag-3 (Vision): the Sound toggle's label changes ("Sound on" / "Sound off") and its visible text matches its accessible name. Check: name equals text after a click. Files: js/lobby.js only if it fails.
+4. UI-V9ag-4 (Vision): the lobby header's "⋯" menu button has an accessible name ("More" or similar, not just the glyph). Check: its aria-label or text is a word. Files: js/main.js or js/lobby.js only if it fails (shared file: merge main first).
+5. UI-V9ag-5 (Vision): the lobby's category chips at 1280 keep the same height (no chip taller than its neighbours by > 2 px). Check: chip heights at 1280. Files: css/app.css only if it fails.
+- Next: UI-V9ag-1.
+
