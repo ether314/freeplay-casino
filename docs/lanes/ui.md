@@ -13108,3 +13108,7 @@ Next: UI-W68-1: the remaining open items are all decisions recorded in this file
 - Items 1, 2, 4 and 5 of UI-W68 are not started: they need tool options that do not yet exist (a `--bg 1024` contrast, a back-link focus check on the game header) or a motion read that belongs to the feel lane. Recorded as Vision items, to be sized next.
 
 Next: UI-W68-2: `audit keyboard --ids arcade,progress` (the page routes' focus outline), record, then ship.
+- UI-W68-2 DONE: `audit keyboard --ids arcade,progress`: clean on 2 screens (exit 0).
+- Section UI-W68 items 2 and 3 closed. Items 1, 4 and 5 stay as Vision items (they need a tool option or a read in the feel lane).
+
+Next: UI-W69-1: a keyboard pass on the game screens with the most controls: `audit keyboard --ids dice,slots,keno` (background if it runs long; it takes about two minutes), record, then ship.
