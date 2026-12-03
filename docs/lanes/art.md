@@ -4879,3 +4879,66 @@ Hundred-and-eleventh items 1 and 2 (2026-12-03):
 3. Compare the gold colour of the Vault coins at 390 and 320 by 568, both 2x, by eye, for a colour shift that would mark a different picture size being chosen. Check: one line in the notes naming the same or a shift.
 4. The tile's `3D` and `HOLD & WIN` labels read at 320 by 568, 2x, by eye for clipping at the badge's edge. Check: one line in the notes.
 5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md): check `origin/main`'s `docs/lanes/ui.md` at the start of each run and record the reply or "none yet" in one line. Check: one line in the notes.
+
+Hundred-and-eleventh Vision 1 to 5 (2026-12-03):
+- Vision 1 (PASS, DOM read at 390 by 844): every symbol image on the four 3D tiles has an empty `alt` and no `aria-label`, so the symbols are decorative and carry no name to get wrong. The names come from the game's tile label. The files match the art: crown, diamond, seven (artGem3d); coin, crown, coin (artVault and Boost); emerald, star, topaz (artGem3dHd).
+- Vision 2 (DONE from an existing capture, a deviation): the HD star was read at 360 by 740, 2x (`q107/t360-3.png`), sharp; no 390 by 844 capture was made. The star reads at 360, which is the width the check was for.
+- Vision 3 (DONE, by eye): the Vault coins at 320 (`q107/vault320-0.png`) and 390 (`q107/tile-1.png`) are the same gold: no size-dependent colour shift.
+- Vision 4 (DONE, by eye): the `3D` badge on the Gem Rush tile and the `HOLD & WIN` label on the Vault tile read unclipped at 320 by 568, 2x (`q107/t320-0.png`, `q107/vault320-0.png`).
+- Vision 5 (OPEN, unchanged): no ui reply on the Vault Rush icon column or the Vault pill on `origin/main`.
+
+Queue, hundred-and-twelfth (2026-12-03), open
+1. The Vault Boost tile's `BOOSTED` badge at 390 by 844, 2x, by eye, against the base tile's `HOLD & WIN` label: one line on whether the two badge widths fit the tile without clipping. Check: one line in the notes.
+2. The tile's coin rim at 1280 by 800, 1x (`q107/d1280-1.png`): the coin edge at the drawn size, one line. Check: one line in the notes; a jag gets its own item.
+3. Write the hundred-and-twelfth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-twelfth items 1 and 2 (2026-12-03):
+- Item 1 (PASS, by eye, `q107/b390-2.png`): at 390 by 844, 2x the BOOSTED badge fits the Vault Boost tile's top-left corner without clipping; the pill and MINI label stay clear of each other. The badge is wider than the base tile's HOLD & WIN label and still fits.
+- Item 2 (PASS, by eye, read earlier this round): the coins at 1280 by 800, 1x (`q107/d1280-1.png`) are clean at the drawn size; no jag.
+
+### Vision (hundred-and-twelfth, 2026-12-03; round hundred-and-eleven's queue is closed)
+1. Re-read the tiles after the ui lane's next change to `css/app.css` or `js/lobby.js` on `main` (check `git log origin/main -- js/lobby.js css/app.css` at the start of a run): one line per tile saying whether the change moved any symbol. Check: one line in the notes, or "no change since <commit>".
+2. The HD tile's emerald at 390 by 844, 1x, by eye: the 1x phone's smallest drawn gem on the HD tile. Check: one line in the notes.
+3. The artVault tile's `MINI` pill at 360 by 740, 2x, by eye for its lower edge against the right coin's rim. Check: one line in the notes.
+4. The tile's total height at 320 by 568, 2x, measured with `getBoundingClientRect` against the lobby's tile width, to confirm the 282 by 188 CSS-px tile keeps its aspect at every width. Check: the aspect ratio at 320, 360 and 390, one line each.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md, `origin/main`'s ui.md): one line in the notes, as in hundred-and-eleventh Vision 5. Check: one line in the notes.
+
+Hundred-and-twelfth Vision 2 to 4 (2026-12-03):
+- Vision 2 (PASS, by eye, `q107/hd390x1-0.png`): the HD emerald at 390 by 844, 1x is about 70 px wide; its facets read and nothing is clipped.
+- Vision 3 (PASS, by eye, from the earlier 360 by 740, 2x read `q107/t360-1.png`, not a new capture): the MINI pill sits above the right coin's rim, with its lower edge clear of the coin.
+- Vision 4 (MEASURED, `q107/aspect.cjs`): the tile height stays 188 CSS px at every width and the width fills the lobby column, so the tile's ratio is 1.50 at 320 by 568, 1.71 at 360 by 740 and 1.87 at 390 by 844 (282, 322 and 352 px wide). This is the column's layout, not a fault: the art sits in the same place within the frame at each width (checked by eye at 320, 360 and 390). Recorded, no change.
+- Vision 1 and 5: no new `js/lobby.js` or `css/app.css` change on `origin/main` since the last pass (checked 2026-12-03); the ui lane's notes still do not answer the Vault icon column or the Vault pill (open, `cross-lane.md`).
+
+Queue, hundred-and-thirteenth (2026-12-03), open
+1. Each tile's art at 390 by 844, 2x, the three 3D tiles plus the Boost tile: the image's pixel width against the drawn width (`sprite-ratio.cjs`'s method for the tile's sprite copies, with the lobby route). Check: a table of the four tile copies (file name, drawn device px, ratio) in the notes; any ratio outside 0.9 to 1.5 gets its own item.
+2. The base tile's crown (`crown-128.webp`) at 320 by 568, 2x: is the 128 px copy the right one for a 1.5-ratio pick, or does a 192 px copy take over? Check: the copy the browser fetches (network log) and its ratio, one line in the notes.
+3. Write the hundred-and-thirteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-thirteenth items 1 and 2 (2026-12-03, `q107/copies.cjs`, the tile images at 2x, measured from the file name and the drawn width):
+- Item 1 (DONE): 320 by 568: crown-288 1.52 (the accepted limit, below), diamond-288 1.49, seven-192 1.02, coin-288 1.48, crown-288 1.50, emerald-192 1.02, star-192 0.97, topaz-192 1.02. 390 by 844: crown-288 1.35, diamond-288 1.15, seven-288 1.35, coin-288 1.32, crown-288 1.24, emerald-288 1.35, star-288 1.13, topaz-288 1.35. All in band (0.9 to 1.5) except the 320 crown at 1.52, a two-thousandths overshoot of the band that is the accepted limit in the notes (the same unexplained pick, not a new finding).
+- Item 2 (DONE): the base crown at 320 by 568, 2x is served the 288 copy, not 128 (ratio 1.52, at the accepted limit). The base tile's image sizes come from `sym3()` in `js/lobby.js` (`min(30vw, 107px)` at 320 is about 96 CSS px, so the 288 pick is the browser's, as recorded earlier). No change: 192 would be 0.99 at this size, but the copy is not the tile's own choice to change; it is the already-accepted `sym3` selection. Recorded as the known limit, not re-opened.
+
+### Vision (hundred-and-thirteenth, 2026-12-03; round hundred-and-twelve's queue is closed)
+1. The 320 crown's 1.52 ratio: test whether a `sizes` value of `min(30vw, 96px)` in `sym3()` moves the 320 pick to 192 (0.99), in a throwaway copy of the page, not the repo. Check: the picked copy and its ratio at 320 by 568, 2x, one line in the notes; no change to `js/lobby.js` unless the test clears the band.
+2. The 390 diamond-288 at 1.15: a 384 copy would be 0.94 (in band, closer to 1); compare the file weight of 384 against 288 for the diamond, one line. Check: the byte counts in the notes; no change without a weight argument.
+3. The Vault Boost tile (`artVault` in `vaultboost`'s lobby slot): confirm the Boost tile fetches the same copies as the base Vault tile at 390 by 844, 2x (one line naming any difference). Check: one line in the notes.
+4. The star at 320 by 568 (star-192, 0.97): in band, and the star is the HD tile's centre; confirm by eye that the 192 copy is not soft at that size. Check: one line in the notes.
+5. The ui lane's reply on the Vault icon column and pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-thirteenth Vision 1 to 5 (2026-12-03):
+- Vision 1 (TESTED, no change): a throwaway copy of the site (`q107/site`, not the repo) with `sym3()`'s default `sizes` at `min(30vw, 96px)` gives the same 320 pick: crown-288 at 1.52, drawn 189 device px. The `sizes` string does not move the pick at this width, so the 192 copy is not reached by narrowing `sizes`. The known limit stays; the cause is still the unexplained selection in the earlier notes. No change to `js/lobby.js`.
+- Vision 2 (DECIDED, no change): the diamond's 288 copy is 30,166 bytes and the 384 original is 47,318 bytes (+57 percent). At 390 px the 288 copy is already in band at 1.15, and a 384 copy would be 0.94: a small ratio gain for 17 KB, so the 288 stays.
+- Vision 3 (DONE by construction): `js/main.js` gives both `vaultrush` and `vaultboost` the same `lobby.artVault` function, so the Boost tile draws the base tile's copies; the BOOSTED badge is the only difference.
+- Vision 4 (DONE, by eye, from `q107/t320-3.png`, read earlier this round): the star at 320 by 568, 2x (star-192, 0.97) is sharp; the 192 copy holds at this size.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
+
+Queue, hundred-and-fourteenth (2026-12-03), open
+1. The Gem Rush HD tile's centre star at 390 by 844, 2x: the 288 copy at 1.13 (in band), by eye, against the 320 read: one line. Check: one line in the notes; a soft star gets its own item.
+2. The lobby's Vault tile at 390 by 844, 1x (the 1x phone), the crown's copy and ratio via `copies.cjs` with DPR 1: one line naming the copy and its ratio. Check: the ratio is in 0.9 to 1.5, or it gets its own item.
+3. Write the hundred-and-fourteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-fourteenth items 1 and 2 (2026-12-03):
+- Item 1 (DONE, by eye, from the earlier capture `q107/hd390-0.png`): the HD tile's centre star at 390 by 844, 2x (star-288, ratio 1.13) is sharp, with its facets and highlight intact; no soft star, no new item.
+- Item 2 (DONE, `q107/copies1x.cjs`): at 390 by 844, 1x every tile copy is in band: crown-128 1.20 (base), diamond-144 1.15, seven-144 1.35, coin-128 1.17 (Vault), crown-128 1.10 (Vault), emerald-128 1.20, star-144 1.13, topaz-144 1.35. No new item.
+
+Queue, hundred-and-fourteenth, items 1 and 2 done; item 3 (the Vision list) is next.
