@@ -19860,3 +19860,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W292-1.
+
+## UI-V9bl results (2026-12-03): all pass, no code
+- V9bl-1: check corrected: the lobby's one image has `alt=""`, which is correct for decoration (it names nothing on purpose). Pass.
+- V9bl-2: the first Tab lands on "Skip to games"; Enter moves focus to the first tile (`#/slots`, POPULAR Gem Rush), and the hash stays `#/`. Pass.
+- V9bl-3: the skip link is on screen when focused at 390 (box 8, 8, 146 × 44). Pass.
+- V9bl-4: one `main`. Pass.
+- V9bl-5: `focus-return.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9bm (the UI-V9bl queue is done).
+
+## Section UI-V9bm: next queue (2026-12-03)
+1. UI-V9bm-1 (Vision): the skip link's target is the grid, so the next Tab after the first tile moves to the second tile (not back to the header). Check: Tab after Enter on the skip link lands on the second `a.tile`. Files: js/lobby.js only if it fails.
+2. UI-V9bm-2 (Vision): the lobby's header controls (numbers button, back link) are reached in DOM order before the filters. Check: the Tab order names the header button before the first filter chip. Files: index.html or js/lobby.js only if it fails.
+3. UI-V9bm-3 (Vision): the search field's `enterkeyhint` is "search" (already set). Check: attribute value. Files: none unless it fails.
+4. UI-V9bm-4 (Vision): the filter chips' focus ring is visible at 390. Check: computed outline on focus-visible is not `none`. Files: css/app.css only if it fails.
+5. UI-V9bm-5 (Vision): `node tools/ui/landscape-check.cjs` rows are unchanged from the recorded limits (UI-V9aw-5): exit as recorded. Check: no new row beyond the lobby V2 decision. Files: none unless it fails.
+- Next: UI-V9bm-1.
