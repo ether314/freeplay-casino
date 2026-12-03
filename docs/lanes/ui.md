@@ -13687,13 +13687,4 @@ Next: UI-W104-1 (the desktop hero's paragraph).
 - UI-W103 item 3 DONE: `focus-return.cjs --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). The Escape path is the keyboard close; the Close button's reach at 320 is covered by the audit's clipped-dialog check (UI-W95 item 2, clean).
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
-
-## Section UI-W104: the next Vision list (2026-12-03)
-
-Vision (each with its check):
-  1. Tablet widows on the lobby at 768 and 1024 px: `text-widows --widths 768,1024 --ids lobby`, 0 one-word last lines. DONE: 2280 measured, 0 (exit 0).
-  2. Small text on the lobby at 768 px: `small-text --below 11 --width 768 --ids lobby`, 0. DONE: 0 (exit 0).
-  3. The game headers' back link at 390 on the 10 most used games: `tap-size --width 390 slots,dice,baccarat,roulette,keno,blackjack,lottery,mines,threecard,crash`, 0 under 44 px. Next.
-  4. Dialog widows on the 10 most used games at 320: `dialog-widows --width 320 --ids slots,dice,baccarat,roulette,keno,blackjack,lottery,mines,threecard,crash`, exit 0.
-  5. Lobby focus outline visible at 768 px: `audit keyboard --ids lobby --widths 768` if supported, else record the limit.
-Next: UI-W104-3.
+- UI-W104 tablet checks (ui lane, the session that wrote the first UI-W104 section did not record these): `text-widows --widths 768,1024 --ids lobby`: 2280 measured, 0 one-word last lines (exit 0). `small-text --below 11 --width 768 --ids lobby`: 0 (exit 0). No change.
