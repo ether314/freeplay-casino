@@ -3831,10 +3831,10 @@ Written when the eighteenth queue closed. Each item names its check; the premise
 ### Queue, twentieth (2026-12-03)
 Written when the nineteenth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Gem Rush 3D lobby tile at 320 px, 2x, at rest: the 3D badge and the crown, diamond and seven. Check: a 2x capture of the `.art-3d` card, read by eye; the 3D badge sits inside the tile.
+1. DECIDED 2026-12-03, no change (`ab1/ab1-3d-tile-rest-320.png`, scratchpad): the Gem Rush 3D lobby tile at 320 px, 2x, at rest. The 3D badge sits inside the top-left corner, and the crown, diamond and seven are whole, with the seven clear of the right edge. Item 2 is next.
 2. The base Gem Rush's Paytable at 390 px, 2x, the star note at phone width: the cyan star line and the note's rule. Check: a 2x capture, read by eye; the note's last line clears the Close button.
 3. The Gem Rush Boost Paytable at 320 px, 2x: the copper crown row and the top prize at the narrowest width. Check: a 2x capture, read by eye; the top prize stays gold and no multiplier wraps.
 4. The base Gem Rush at 390 px, 2x, idle: the reel glass and the crown symbols at rest. Check: a 2x capture of the reel window, read by eye; no symbol cut.
 5. The notes: the twentieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is decided; items 2 to 5 are open, item 2 is next.
