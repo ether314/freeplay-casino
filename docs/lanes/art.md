@@ -4879,3 +4879,15 @@ Hundred-and-eleventh items 1 and 2 (2026-12-03):
 3. Compare the gold colour of the Vault coins at 390 and 320 by 568, both 2x, by eye, for a colour shift that would mark a different picture size being chosen. Check: one line in the notes naming the same or a shift.
 4. The tile's `3D` and `HOLD & WIN` labels read at 320 by 568, 2x, by eye for clipping at the badge's edge. Check: one line in the notes.
 5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md): check `origin/main`'s `docs/lanes/ui.md` at the start of each run and record the reply or "none yet" in one line. Check: one line in the notes.
+
+Hundred-and-eleventh Vision 1 to 5 (2026-12-03):
+- Vision 1 (PASS, DOM read at 390 by 844): every symbol image on the four 3D tiles has an empty `alt` and no `aria-label`, so the symbols are decorative and carry no name to get wrong. The names come from the game's tile label. The files match the art: crown, diamond, seven (artGem3d); coin, crown, coin (artVault and Boost); emerald, star, topaz (artGem3dHd).
+- Vision 2 (DONE from an existing capture, a deviation): the HD star was read at 360 by 740, 2x (`q107/t360-3.png`), sharp; no 390 by 844 capture was made. The star reads at 360, which is the width the check was for.
+- Vision 3 (DONE, by eye): the Vault coins at 320 (`q107/vault320-0.png`) and 390 (`q107/tile-1.png`) are the same gold: no size-dependent colour shift.
+- Vision 4 (DONE, by eye): the `3D` badge on the Gem Rush tile and the `HOLD & WIN` label on the Vault tile read unclipped at 320 by 568, 2x (`q107/t320-0.png`, `q107/vault320-0.png`).
+- Vision 5 (OPEN, unchanged): no ui reply on the Vault Rush icon column or the Vault pill on `origin/main`.
+
+Queue, hundred-and-twelfth (2026-12-03), open
+1. The Vault Boost tile's `BOOSTED` badge at 390 by 844, 2x, by eye, against the base tile's `HOLD & WIN` label: one line on whether the two badge widths fit the tile without clipping. Check: one line in the notes.
+2. The tile's coin rim at 1280 by 800, 1x (`q107/d1280-1.png`): the coin edge at the drawn size, one line. Check: one line in the notes; a jag gets its own item.
+3. Write the hundred-and-twelfth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
