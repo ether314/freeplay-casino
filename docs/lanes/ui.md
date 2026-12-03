@@ -20630,3 +20630,8 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
 5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cq-1.
+
+## UI-V9cq results (partial, 2026-12-03)
+- V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
+- V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
+- Next: UI-V9cq-3 (COLLECT focus outline).
