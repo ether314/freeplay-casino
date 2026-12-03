@@ -35,7 +35,7 @@ const WIDOWS = `(() => {
   const root = document.querySelector('main') || document.body;
   const out = [];
   let paragraphs = 0;
-  for (const p of root.querySelectorAll('p, .hint, .honest, .muted, .tile-blurb, .tile-title, .game-head h1, .mg-head h2, .mg-rules')) {
+  for (const p of root.querySelectorAll('p, .hint, .honest, .muted, .tile-blurb, .tile-title, .game-head h1, .mg-head h2, .mg-rules, .rl-msg, .pm-status, .pm-note, .lp-status, .hs-status, .ge-status, .gd-status')) {
     if (p.closest('[role="dialog"]')) continue;
     const tops = [];
     const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
