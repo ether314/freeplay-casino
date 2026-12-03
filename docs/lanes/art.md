@@ -6356,6 +6356,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `diamond-144.webp` (lobby tile) | 125 to 130 px (1366 by 768 and 1280 by 800, 1x; 390 by 844, 1x) | 39.9 to 40.9 (125 px 40.9, 127 px 40.5, 130 px 39.9) | 2026-12-03 | keep (passes; 39.9 at 130 px is the closest value on the list) |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
+| `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
 
@@ -6822,4 +6823,14 @@ Queue, one-hundred-forty-second, results (2026-12-03)
 Queue, one-hundred-forty-third (2026-12-03)
 1. Paytable at 768 by 1024, 1x: `SIZES=768x1024@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line, each value to 0.1 dB, and the px group listed against the watch table.
 2. Lobby at 320 by 568, 2x, after a 400 px scroll: `SIZES=320x568@2 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB is recorded in the watch table, not silently passed.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-third, results (2026-12-03)
+1. Paytable at 768 by 1024, 1x: DONE. 8 raster icons at 48 px, all at or above 39 dB: lowest diamond-64 at 45.2 dB, highest seven-gem-64 at 48.7 dB.
+2. Lobby at 320 by 568, 2x, after a 400 px scroll: DONE. Gem Rush tile at 276 px, 40.3 dB (added to the watch table); 1 vector skipped.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-fourth (2026-12-03)
+1. Paytable at 320 by 568, 2x: `SIZES=320x568@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 36 px.
+2. Win sweep at 768 by 1024, 1x (slots): `SIZES=768x1024@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
