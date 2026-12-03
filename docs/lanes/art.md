@@ -6494,3 +6494,14 @@ Written when the one-hundred-sixteenth queue closed. Nothing is parked.
 1. Sweep at 1024 by 768, 2x (landscape tablet, `SIZES=1024x768@2 IDS=slots MAX_MS=150000`): record the RESULT line; each copy under 41 dB as a watch line.
 2. Sweep at 1920 by 1080, 2x (slots, `SIZES=1920x1080@2 IDS=slots MAX_MS=150000`): record the RESULT line; the star master at 293 px is by construction.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventeenth, results (2026-12-03)
+1. Sweep at 1024 by 768, 2x (slots): DONE. RESULT: every copy at or above 39 dB. Ten masters at 206 to 216 px (by construction) and star-burst-288 at 206 px: 40.3 dB (the watch value, unchanged).
+2. Sweep at 1920 by 1080, 2x (slots): DONE. RESULT: every copy at or above 39 dB. Nine masters at 293 to 295 px and the star master at 334 px (all by construction; no copy was drawn at this width).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-eighteenth (2026-12-03)
+Written when the one-hundred-seventeenth queue closed. Nothing is parked. The sweep covers the sizes; the next items are the lobby and the Paytable through the same tool.
+1. Paytable sweep, if the tool can take it: `win-draws.cjs` cannot see the Paytable, so write the Paytable's icon check as a small addition to `win-sweep.cjs` (a `PAYTABLE=1` env that reads the `?pt` icons' `currentSrc` and px in the Paytable dialog). Check: `PAYTABLE=1 SIZES=390x844@2 IDS=slots node tools/playtest/win-sweep.cjs` prints the 96 copies at their px and the RESULT line.
+2. Lobby tile sweep at 390 by 844, 2x: `lobby390.cjs` with W=390 H=844 DPR=2 (the tiles' px), then `win-psnr.py` on each tile copy at its px. Check: each tile line and the PSNR.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
