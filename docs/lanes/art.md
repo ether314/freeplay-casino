@@ -1867,9 +1867,14 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NS3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 390 by 844 and 3x (`ns3-gemrush-hd-390-3x.png`, scratchpad): the emerald and the topaz show clear facets, and the gold star is sharp. No change.
 - NT3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 390 by 844 and 3x (`nt3-boost-390-3x.png`, scratchpad): the copper frame is smooth, the crown and the diamond are sharp, and the shell and ruby read clearly; the glow is soft. No change.
 - NU3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 1024 by 1366 and 2x (`nu3-hd-1024-2x.png`, scratchpad): the emerald and the topaz show clear facets, and the gold star is sharp. No change.
-- NV3 (Vision, queue): the Vault Rush tile at 768 by 1024 and 1x, by eye for the coins' gold and the ₿ faces at the tablet's 1x. Check: the faces are legible; no change unless they are not.
-- NW3 (Vision, queue): the Gem Rush Boost tile's coin at 320 by 568 and 2x, by eye. Check: the coin reads gold at the narrowest 2x phone; no change unless soft.
-Started now: NV3, measured first (the Vault Rush tile at 768 by 1024 and 1x, by eye, for the coins' ₿ faces at the tablet's 1x).
+- NV3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`nv3-vault-768-1x.png`, scratchpad): the coins read gold, and their ₿ faces are legible at this small size. No change.
+- NW3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 320 by 568 and 2x (`nw3-boost-320-2x.png`, scratchpad): the copper frame, the crown, the diamond, the shell and the ruby all read clearly. No change.
+- NX3 (Vision, queue): the dice tile at 390 by 844 and 2x, by eye for the die faces' pips and the die's edges. Check: the pips read as dots and the edges are sharp; no change unless soft.
+- NY3 (Vision, queue): the blackjack tile at 390 by 844 and 2x, by eye for the card faces and the 3D card bodies behind them (round 190's blackjack picture). Check: the faces read and the card edges are sharp; no change unless soft.
+- NZ3 (Vision, queue): the roulette tile at 390 by 844 and 2x, by eye for the wheel's pockets and the 576 px wheel's sharpness at its drawn size. Check: the pockets' numbers or colours read; no change unless soft.
+- OA3 (Vision, queue): the Gem Rush 3D HD tile at 320 by 568 and 1x, by eye for the gems' facets at the narrowest 1x phone. Check: the facets read at 1x; no change unless the gems are lost.
+- OB3 (Vision, queue): the classic Gem Rush tile at 1366 by 768 and 2x, by eye (the desktop read; NL3 read it at 1024 by 1366). Check: the crown, the diamond and the frame are sharp at the desktop size; no change unless soft.
+Started now: NX3, measured first (the dice tile at 390 by 844 and 2x, by eye, with the tile screenshot method and the dice tile's text in the lobby).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -4582,6 +4587,18 @@ Queue, eighty-seventh (2026-12-03)
 Written when the eighty-sixth queue closed.
 
 1. The lobby's HD and 3D tile symbols at 390 by 844, 2x (after a search for "3D"): the same read as the 1280 pass, with the phone's smaller tiles. Check: each symbol's file and ratio against the rule, decided with the file names.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
+
+Queue, eighty-seventh, results (2026-12-03)
+1. DECIDED, no change: the lobby's tile symbols at 390 by 844, 2x load the 288 px copies. Crown, seven and emerald are drawn at 213 device px (1.35); diamond and star at 248 to 249 (1.16). Inside the rule.
+2. Closed: the eighty-seventh queue ends here.
+
+Queue, eighty-eighth (2026-12-03)
+Written when the eighty-seventh queue closed.
+
+1. The "Gem Rush 3D HD" Paytable at 390 by 844, 3x (after a search for "HD" and the card's ENTER, or the game's Paytable link): a look at the Paytable's symbol icons and title for static art defects, since the HD game's Paytable was not read in an earlier queue. Check: a named capture, decided either way.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
