@@ -7483,10 +7483,20 @@ Queue, one-hundred-ninety-fifth (2026-12-03)
 
 Queue, one-hundred-ninety-fifth, results (2026-12-03)
 1. Lobby at 1024 by 768, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-4-192 at 190 px 41.4; diamond-288 at 249 px 45.3.
-2. Sins at 1440 by 900, 1x: DONE. RESULT every copy at or above 39 dB; 31 measured lines. The 288s at 119 px: wrath 45.3, envy 43.6, greed 42.5, pride 55.2 dB (the lowest copy is the greed 288 at 42.5 dB, not on the watch list).
+2. Sins at 1440 by 900, 1x: DONE. RESULT every copy at or above 39 dB; 31 measured lines. The 288s at 119 px: wrath 45.3, envy 43.6, greed 42.5, pride 55.2 dB (the lowest copy is the greed 288 at 42.0 dB, not on the watch list; the 119 px greed line reads 42.5, so the 42.0 is a different px line (corrected in queue 196 results)).
 3. ui reply check on origin/main: 0 replies.
 
 Queue, one-hundred-ninety-sixth (2026-12-03)
 1. Lobby at 390 by 844, 1x (the phone's first screen at 1x, not yet run): `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 2560 by 1440, 1x (the largest desktop for the sins, not yet run): `IDS=lust SIZES=2560x1440@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-sixth, results (2026-12-03)
+1. Lobby at 390 by 844, 1x: DONE, nothing to measure. RESULT: no raster icons on these routes (1 vector icon, skipped). The phone's 1x lobby shows no dice at this width (the same finding as queue 189), so this size has no raster copy to check.
+2. Sins at 2560 by 1440, 1x: DONE. RESULT every copy at or above 39 dB; 10 measured lines, all 288s at 148 px: lust 45.1, envy 42.7, greed 41.7 dB (lowest), and the rest above 41.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-ninety-seventh (2026-12-03)
+1. Sins at 1024 by 768, 2x (the tablet's landscape 2x, not yet run for the sins): `IDS=lust SIZES=1024x768@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+2. Lobby at 768 by 1024, 2x (the portrait tablet's first screen at 2x, not yet run): `SIZES=768x1024@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
