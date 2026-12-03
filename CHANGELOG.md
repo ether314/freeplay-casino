@@ -100,6 +100,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: Baccarat's Deal button is 62 px nearer the fold on phones
+
+- On phones 560 px wide and shorter than 900 px, Baccarat and Baccarat Boost use smaller cards (60 by 84 px), tighter hand and felt spacing, and a shorter Deal button. Deal moves from 957 px to 895 px from the top at 390 by 844 px, still 51 px below the fold. The audit at 320 and 390 px is clean.
+
 ## UI lane: Mines' Start button is in view on phones
 
 - On phones 560 px wide and shorter than 900 px, the Mines and Mines Boost grid is 264 px wide, so its cells are 44 px (the tap minimum) and the Start button is in view at 390 by 844 px (it was 38 px below the fold). Phone screens use a 10 px gap between the screen's blocks.
