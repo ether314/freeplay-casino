@@ -2003,10 +2003,10 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - VN4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1280 by 800 and 2x (`vn4-vault-1280-2x.png`, scratchpad): the coins are gold with clear ₿ faces, the crown's gems are sharp, and the ₿2.50 bubble sits above the crown, clear of the coins. No change.
 - VO4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`vo4-vault-768-1x.png`, scratchpad): the coins' ₿ faces, the crown's gems and the bubbles read at the tablet's 1x. No change.
 - VP4 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 768 by 1024 and 1x (`vp4-boost-768-1x.png`, scratchpad): the copper frame reads smooth, and the crown, diamond and crest's ruby are clear. No change.
-- VQ4 (Vision, queue): the Chuck-a-Luck tile at 390 by 844 and 1x, for the three dice's pips at the phone's 1x (VC4 read 1x at 768, US4 2x at 1280). Check: the pips read; no change unless soft.
-- VR4 (Vision, queue): the Blackjack tile at 768 by 1024 and 2x, for the card art and the chip stack at the tablet (VE4 read 3x at 390; UT4 1x at 1280). Check: the cards and chips read; no change unless soft.
+- VQ4 (DONE 2026-12-03, PASS by eye): the Chuck-a-Luck tile at 390 by 844 and 1x (`vq4-chuck-390-1x.png`, scratchpad): the three dice's pips are crisp, and the NEW badge reads. No change.
+- VR4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 768 by 1024 and 2x (`vr4-blackjack-768-2x.png`, scratchpad): the ace and king are sharp with clear suits, and the chip stack reads. No change.
 - VS4 (Vision, queue): the Penalty tile at 1366 by 768 and 2x, by eye for the goal art and the ENTER overlap's width at the common laptop size. Check: the goal reads; the overlap is recorded with its width, not re-logged as a new finding.
-Started now: VQ4, measured first (the Chuck-a-Luck tile at 390 by 844 and 1x, for the three dice's pips).
+Started now: VS4, measured first (the Penalty tile at 1366 by 768 and 2x, for the goal art and the ENTER overlap's width).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -5182,3 +5182,16 @@ Written when the twenty-fourth queue closed. Each item names its check.
 1. The Vault Rush Paytable's icons at 1280 by 800, 1x (WebGL on): the copy each icon takes and its PSNR at the drawn size, one line per name. Check: eight lines; any under 39 dB gets its own item.
 2. The base Gem Rush reel symbols at 390 by 844, 2x: the copy each reel takes and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in these notes.
 3. Item 3 of the twenty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-fifth item 1 (DONE 2026-12-03, PIL premultiplied PSNR, the Vault Rush Paytable at 1280 by 800, 1x, WebGL on; the page takes the -96 copies at 68 device px, 1.41 times): crown 47.4 dB; diamond 46.2; seven 49.0; bars 50.9; emerald 48.8; amethyst 47.9; topaz 48.8; ruby 48.9. All pass. No new item.
+
+Twenty-fifth item 2 (DONE 2026-12-03, the base reel symbols at 390 by 844, 2x, 114 device px; WebGL on): one fix shipped (`js/games/slots.js`, `MID_2X`, cross-lane line in cross-lane.md). Before: ruby-144 34.3 dB, amethyst-144 35.4 dB (both under the bar); diamond-144 43.3, bars-144 39.1, seven-gem-144 42.0, star-144 41.5. A correction to my own measurement: a first seven-gem reading (30.2 dB) used the wrong source (seven.webp); against its own seven-gem.webp it is 42.0. After: ruby-128 44.3, amethyst-128 42.9, topaz-128 43.3, emerald-128 42.8 at 114 px. The reels take the 128 copies for the sharp set at 390 by 844, 2x. Checks: `sprite-ratio --routes slots,slotsboost --cases 390x844@2,320x568@2,390x844@1,1280x800@1`: exit 0, 0 new out-of-band rows.
+
+Twenty-fifth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open.
+
+### Queue, twenty-sixth (2026-12-03)
+Written when the twenty-fifth queue closed. Each item names its check.
+
+1. The reel band at 2x phones from 361 to 430 px wide (the `MID_2X` band shipped in dd2ed039): the reel copies at 375 by 667 and 414 by 896, 2x, with PSNR at the drawn size, one line per sharp name. Check: the figures in these notes; any under 39 dB gets a fix or its own item.
+2. The reel at 1x phones (WebGL off), 390 by 844 and 360 by 740: the copies the reel takes, with PSNR, one line per name. Check: one line each; any under 39 dB gets its own item.
+3. Item 3 of the twenty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
