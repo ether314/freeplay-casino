@@ -15899,3 +15899,19 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Vision: the Lucky Wheel at 390 px at its Spin row: `audit --ids wheel --widths 390` exit 0 (the recorded fold stays; the check is the layout).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W175b-1.
+
+## UI-W189 result (2026-12-03)
+
+- Wheel's table header at 320 px (item 2): fixed. "Pays on your stake" took three lines (a 71 px header row; 52 px at 360 px). Up to 340 px the header's letter-spacing eases to 0.06em and its side padding to 6 px (css/app.css, Wheel only). Now 52 px at 320 px (two lines), the same as 360 px. Audit clean at 320 px.
+- Coin Flip at 320 px after one flip (item 1), Vault Rush at 390 px after a spin (item 3), Lobby at 390 px with the filter bar (item 4) and the Progress achievements at 320 px (item 5): not read in this cycle; carried into W190.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W190: next queue, by looking
+
+1. Coin Flip at 320 px after one flip: the coin, the payout box and the Flip row at the narrowest phone. Check: `audit --ids coinflip --widths 320` exit 0 plus the viewport read after a flip.
+2. Vault Rush at 390 px after one spin: the Spin row and the win or loss line. Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read.
+3. Lobby at 390 px with the filter bar: the chips at the common width. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+4. Progress achievements at 320 px: the cards after the gutter change. Check: `audit --ids progress --widths 320` exit 0 plus the viewport read at the achievements list.
+5. Wheel at 390 px: the header after the change (no change expected at 390). Check: `audit --ids wheel --widths 390` exit 0 plus the measurement that the header row stays 52 px.
+
+- Next: UI-W190-1 (Coin Flip at 320 px after one flip).

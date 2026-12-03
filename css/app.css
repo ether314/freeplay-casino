@@ -1083,3 +1083,5 @@ body label.pg-setting > input[type='checkbox'] { margin-top: 3px; }
 @container (max-width: 420px) { .hero-card.has3d .hero-3d { top: -4px; } }
 /* UI-W185-2: the Progress page's own 16 px padding was added to the view's 16 px gutter, so its cards sat 32 px in from a 360 px phone's edges, not the 16 px gutter REVIEW.md asks for. On phones the page takes the view's gutter only. css/minigames.css sets the padding; this is more specific. */
 @media (max-width: 560px) { body .pg-page { padding-left: 0; padding-right: 0; } }
+/* UI-W189-2: at 320 px the Lucky Wheel's "Pays on your stake" header wrapped to three lines (71 px row; two lines at 360 px). Up to 340 px the header's letter-spacing and side padding ease, so it sits on two lines. Wheel only. */
+@media (max-width: 340px) { body .wheel-table th { letter-spacing: 0.06em; padding-left: 6px; padding-right: 6px; } }
