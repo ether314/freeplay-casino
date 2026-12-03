@@ -58,20 +58,26 @@ if (process.env.LIGHT) {
   served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
 }
 if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
-// The ruby's orbit: the committed line is ruby.position.set(x, y, z) with x = cos * 1.0, y = sin * 0.4 - 0.4 and z = sin * 0.8 + 0.3 (YE5).
-// RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset.
-// The old orbit before YE5 is RUBYX=-0.2,1.0 RUBYY=-0.6,0.5 RUBYZ=0.
+// The ruby's orbit: the committed line is ruby.position.set(x, y, z) with x = cos * 1.0, y = sin * 0.4 - 0.4 and z = sin * 0.8 + z0, where z0 is
+// the depth offset (0.3 at YE5; 0.6 from ZG5). The line is found by its shape, so a trial works whatever z0 is committed.
+// RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset
+// (without RUBYZ the committed z0 is kept). The old orbit before YE5 is RUBYX=-0.2,1.0 RUBYY=-0.6,0.5 RUBYZ=0.
+const orbitLine = /ruby\.position\.set\(Math\.cos\(t \* 0\.7 \+ 3\) \* 1\.0, Math\.sin\(t \* 0\.9 \+ 2\) \* 0\.4 - 0\.4, Math\.sin\(t \* 0\.7 \+ 3\) \* 0\.8 \+ ([0-9.]+)\);/;
+const orbitFound = served.match(orbitLine);
+if (!orbitFound) throw new Error('hero3d.js: the ruby position line is not as expected');
 if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
   const [rxc, rxa] = (process.env.RUBYX || '0,1.0').split(',').map(Number);
   const [ryc, rya] = (process.env.RUBYY || '-0.4,0.4').split(',').map(Number);
-  const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : 0.3;
-  served = once(served, 'ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.3);', `ruby.position.set(Math.cos(t * 0.7 + 3) * ${rxa} + (${rxc}), Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
+  const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : Number(orbitFound[1]);
+  served = served.replace(orbitLine, `ruby.position.set(Math.cos(t * 0.7 + 3) * ${rxa} + (${rxc}), Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
 served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
+// The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
+const BASELINES = { '390x844x2': { sd: 17.76, luma: 148.4 }, '1280x800x1': { sd: 20.31, luma: 236.8 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {
@@ -191,7 +197,13 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(2500);
     // the card's dotted trim and the copy behind the hero run CSS animations that never end; a composite taken a moment later shows
     // them at another phase, which reads as a footprint. Pause them where they are, so every composite shows the same frame.
-    await page.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
+    // Finite animations are finished (their end state), and endless ones are paused at a fixed time. Pausing each where it happened to be
+    // gave a different frame on each page load, which moved the phone's sd between loads by about 2 percent (ZH5).
+    await page.evaluate(() => document.getAnimations().forEach((a) => {
+      const timing = a.effect?.getComputedTiming?.();
+      if (timing && Number.isFinite(timing.endTime)) a.finish();
+      else { a.pause(); a.currentTime = 1000; }
+    }));
     const hero = page.locator('.hero-3d');
     // Sets what is left out, then waits for two frames rendered after the change, and returns the composite.
     const shot = async (hide) => {
@@ -278,6 +290,18 @@ server.listen(0, '127.0.0.1', async () => {
         const reliable = sdPct <= 3 && lumaSpan <= 1;
         console.log(`  repeat: diamond sd ${Math.min(...sds)} to ${Math.max(...sds)} (spread ${sdPct.toFixed(1)} percent of the mean, bar 3), coin luma ${Math.min(...luma)} to ${Math.max(...luma)} (spread ${lumaSpan.toFixed(1)} levels, bar 1): ${reliable ? 'reliable' : 'not reliable'}; hero opacity ${opacity}`);
       } else console.log(`  repeat: a run found no diamond footprint, so the reading is not reliable; hero opacity ${opacity}`);
+    }
+    // BASELINE=1 compares the first run with the committed figures: the diamond's sd within 0.5 percent, the coin's luma within 1 level (ZH5)
+    if (process.env.BASELINE === '1') {
+      const want = BASELINES[`${w}x${h}x${dpr}`];
+      if (!want) { missing++; console.log(`  baseline: no figures recorded for ${label}`); }
+      else {
+        const r0 = runs[0];
+        const sdOk = !!r0.n && Math.abs(r0.sd - want.sd) <= want.sd * 0.005;
+        const lumaOk = Math.abs(r0.coinLuma - want.luma) <= 1;
+        if (!(sdOk && lumaOk)) missing++;
+        console.log(`  baseline: diamond sd ${r0.sd} against ${want.sd} (bar 0.5 percent), coin luma ${r0.coinLuma} against ${want.luma} (bar 1 level): ${sdOk && lumaOk ? 'PASS' : 'FAIL'}`);
+      }
     }
     if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
     await ctx.close();
