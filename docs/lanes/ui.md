@@ -18045,3 +18045,20 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W268-1.
 
+## UI-W268 results
+
+- W268-1 Roulette Tab order and W268-2 Dice press at 320: carried to W269.
+- W268-3 Keno cell press at 390: no change before the fix (a gap). Fixed (UI-W268-3/4 in css/app.css): `body .kn-cell:active:not(:disabled)` sinks 2 px (matrix 0, 2). Audit `--ids keno,mines --widths 390` exit 0.
+- W268-4 Mines cell press: at rest there is no round, so the cells are disabled and correctly do not press. During a round a cell sinks 2 px (matrix 0, -2). Pass.
+- W268-5 Roulette spot press at 390: sinks 1 px (matrix 0, -1). Pass.
+
+## Section UI-W269: next queue (each with its check)
+
+1. Roulette Tab order (carried): a Tab walk from the top of #/roulette at 390 reaches Spin within 40 stops, no trap.
+2. Dice mode press at 320 (carried): transform changes while pressed, and the dice audit at 320 is clean.
+3. Vision: the Baccarat zone press at 390: transform changes while pressed on `.bac-zone`. Check: a press measurement.
+4. Vision: the Slots reel or spin control press at 390: transform changes on the slots Spin. Check: a press measurement on #/slots.
+5. Vision: the Horses bet control press at 390: transform changes on its primary button. Check: a press measurement on #/horses.
+
+- Next: UI-W269-1.
+
