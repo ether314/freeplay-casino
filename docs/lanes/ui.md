@@ -18080,3 +18080,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. Vision: the Horses bet control press at 390: transform changes on its primary button. Check: a press measurement on #/horses.
 
 - Next: UI-W269-1.
+
+## UI-W269 results
+
+- W269-1 Roulette Tab order (decision: keep the DOM order, revise the check). Spin is disabled until a bet is placed, so it cannot take focus on a fresh screen (a walk of 80 stops from the top never reached it, 59 distinct). After a red bet, Spin takes focus at Tab stop 54 with no trap. The 37 Bet-on spots come before it, in reading order. Rejected: moving Spin ahead of the grid, because js/games/roulette.js is the games lane's file and reading order matters more to pointer users. Recorded as a Vision item for the games lane: a skip control to Spin.
+- W269-2 Dice mode press at 320: transform 0, 2 px while pressed (matrix 0, 2). `audit --ids dice --widths 320` exit 0. Pass.
+- W269-3 Baccarat zone press at 390: no change before the fix (a gap). Fixed (UI-W269-3 in css/app.css): `body .bac-zone:active:not(:disabled)` sinks 2 px (matrix 0, 2). `audit --ids baccarat --widths 390` exit 0.
+- W269-4 Slots Spin press at 390: sinks 5 px (matrix 0, 5). Pass.
+- W269-5 Horses primary press at 390: sinks 3 px from rest -1 (matrix 0, 2). Pass.
+
+## Section UI-W270: next queue (each with its check)
+
+1. Vision: a skip control from the top of #/roulette to Spin (games lane file, cross-lane note). Check: Tab from the top reaches Spin within 3 stops.
+2. Vision: the Blackjack and Horses bet controls press check at 320 px.
+3. Standing: `node tools/lane/ship.cjs --smoke baccarat,roulette,dice,slots` after each section.
+
+- Next: UI-W270-2 (the W270-1 skip control is a games-lane change, so it waits for a cross-lane note).
