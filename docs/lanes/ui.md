@@ -16058,3 +16058,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Settings page (the "..." menu) at 320: the checkboxes and their tap areas (the 44 px rule as on the Arcade in UI-W193-1). Check: a script that lists every `label` with a checkbox and its height, at 320, all 44 px or more.
 
 - Next: UI-W194-1 (Keno's Play button after the picks).
+
+## UI-W178b result (2026-12-03): four checks clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids lobby --widths 1280`: exit 0.
+- 2. Lobby "Player-favored" at 390 px: no sideways scroll (390 = 390); 127 tiles, matching the chip count.
+- 3. Lobby "Free play" at 1024 px: no sideways scroll (1024 = 1024); 18 tiles, matching the chip count.
+- 4. `audit --ids blackjack --widths 390`: exit 0. The after-deal read of the action row is carried to the next queue (not read in this section).
+
+## Section UI-W179b: next queue, by looking (2026-12-03)
+1. Blackjack at 390 px after a deal: screenshot read of the action row (carried from UI-W178b-4). Check: the read; no clipped action.
+2. Lobby at 320 px with "Free play" selected: the probe (no sideways scroll; tile count recorded). Check: 18 tiles, no sideways scroll at 320.
+3. Lobby at 320 px with "Table games" selected: the probe. Check: 115 tiles, no sideways scroll at 320.
+4. Vision: the Gem Breaker screen at 390 px: `audit --ids gembreaker --widths 390` exit 0 and a read of the brick field's bottom edge.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W179b-1.
