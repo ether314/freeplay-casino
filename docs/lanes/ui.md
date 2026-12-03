@@ -13583,3 +13583,13 @@ Next: UI-W99-5 (Gem Swap at 390 by 844, the board above the fold).
 - UI-W99 item 5 DONE (measured): Gem Swap has no main action button, so the fold check has nothing to measure (0 buttons). The board is in view: at 390 by 844 it runs 274 to 632 px, and at 320 by 568 it runs 274 to 562 px (both above the screen's bottom edge). No change.
 - Section UI-W99 closed (items 1 to 5).
 Next: write the UI-W100 queue. Remaining lane items are the owner's progress-card decision (REVIEW.md) and the scroll-by-decision playing surfaces (UI-W83).
+
+## Section UI-W100: the queue (2026-12-03)
+
+Queue, each with the figure it must move and its check:
+  1. The lobby's progress card on phones, shorter labels on the two open buttons (features-lane copy; the UI lane may propose only): measure 1466 px first tile; the decision goes to the features lane in cross-lane.md with the figures from UI-W97. Check: the line is written there.
+  2. The three-row filter block at 320 px (162 px): try "All" as a normal-width pill at 320 only, two rows of pills (All + one pair per row), and measure the first tile. Check: the first tile moves up at least 20 px at 320 by 568, `text-widows --widths 320 --ids lobby` 0, `audit --ids lobby --widths 320` clean; revert if not.
+  3. The tile grid's gap at 390 (20 px): a 16 px gap on phones gives one more tile per row? No: at 390 the grid is one column; measure whether a 2-column phone grid fits (250 px minimum tile): record the figure. Check: the number of columns at 390 and 320.
+  4. The Gem Swap readout (`.dice-message`) on desktop at 1280: check it is one line for the four messages (UI-W95 figures at 320 only).
+  5. The keyboard pass after any change in items 2 or 3: `audit keyboard --ids lobby` exit 0.
+Next: UI-W100-2 (the filter block at 320 px).
