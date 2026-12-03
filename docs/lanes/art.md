@@ -6386,6 +6386,8 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 202 px (1440 by 900, 2x) | 41.8 (was 40.4 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1; +14,600 B) |
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
+| `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
+| `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
 | `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
@@ -6953,4 +6955,14 @@ Queue, one-hundred-fifty-first, results (2026-12-03)
 Queue, one-hundred-fifty-second (2026-12-03)
 1. The star burst's 384 master (`star-burst.webp`, lossy, `-quality 90`) at 293 px: measure it against the pipeline's own 384 intermediate, which `gemrush-burst.sh` makes and then deletes. Rebuild the intermediate in scratch exactly as the script does (same glow, rays and star, the 384 PNG), write it as a lossless PNG-to-WebP copy named `star-burst-293.webp` in its own folder, and run `python3 -I tools/playtest/win-psnr.py 293 <that folder>/star-burst.webp` with the master copied in. Check: the dB value at 293 px. If under 40 dB, record the figure; a lossless 384 master (about 43 KB, as measured this round) would be the next fix, to decide in the next queue.
 2. The halo 192 copy at 206 px (1.07 times): `python3 -I tools/playtest/win-psnr.py 206 /home/user/freeplay-casino/assets/symbols-3d/webp/crown-halo-192.webp` (absolute repo path, the master in the same folder). Check: the dB value; if it reads 39 dB or more, record that the chooser's 384 pick at 206 px is bytes-only over-sized and the chooser change is a games-lane proposal for cross-lane.md.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-second, results (2026-12-03)
+1. The star burst's 384 master at 293 px: DONE, no change. Against its own PNG intermediate (rebuilt in scratch exactly as `gemrush-burst.sh` makes it, then compared lossless), the lossy master reads 39.95 dB at 293 px (passes; 0.95 above the bar), 41.1 at 234, 41.8 at 206, 43.9 at 146. Watch row added. A lossless 384 would cost about 43 KB, so it waits for a failure.
+2. The halo 192 copies at 206 px (1.07 times, so the chooser takes 384): DONE, no change. crown-halo-192 reads 39.9 dB and topaz-halo-192 39.5 dB, so a 192 pick would pass by only 0.5 dB. The chooser's 384 pick stays (bytes over-sized, but not a failure). No cross-lane proposal.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-third (2026-12-03)
+1. Win sweep at 1440 by 900, 1x (slots, the 1x laptop the lobby table does not yet list for wins): `SIZES=1440x900@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+2. Paytable at 1440 by 900, 1x (slots): `SIZES=1440x900@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 48 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
