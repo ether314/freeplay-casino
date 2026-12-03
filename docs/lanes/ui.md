@@ -14169,3 +14169,5 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
 - Found: `tools/ui/tap-size.cjs` read `--ids a,b` as a route named `--ids`, so the earlier `--ids` runs of this lane measured the named routes only by accident (the route filter still applied). Fixed in the tool: `--ids a,b` and the positional form are both accepted, and the value is not counted twice. Checked: `--ids gemswap --width 390` and `gemswap --width 390` both give 76 targets, 0 under 44 px.
 - Shared tooling, one commit, the lane's own tool (`tools/ui/`). Existing options unchanged (`--width`, positional ids, no ids = every route).
 - Next: UI-W129-2, the same `--ids` check on `small-text.cjs` (its width flag is `--width`; confirm it also reads the ids it is given).
+- UI-W129 item 2 DONE (no change): `small-text.cjs` reads `--ids` correctly (`lobby` maps to the empty route), so its earlier runs measured the routes they named (2 routes for `lobby,progress`).
+- UI-W129 item 3 (next): the lobby's tile PLAY text at 1280 px, the widest desktop tile, through `audit contrast --ids lobby --widths 1280` (exit 0).
