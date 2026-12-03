@@ -14246,3 +14246,14 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
 - UI-W134 item 4: the progress card's screenshot at 320 px is not read yet; the audit passes (UI-W133 item 4).
 - UI-W134 item 5: the arcade at 1280 px was captured (`arcade-1280.png`) but not yet read; carried to UI-W135 item 1.
 - Next: UI-W135-1 (read the arcade at 1280 px screenshot).
+- UI-W134 item 5 LOOKED (arcade at 1280 px): the same stacked stat lines as at 390 px, in one narrow left column that leaves the right side of the page empty; passed to the features lane in the same cross-lane note as the 390 px observation.
+- UI-W134 is closed: one passed to games (baccarat), one passed to features (arcade), two screens clean (mines, Paytable), one decided (Paytable fade is a scroll cue).
+
+## Section UI-W135: the queue, by looking at the UI lane's own screens (2026-12-03)
+
+  1. The top bar at 320 by 568: screenshot the header. Check: `audit --ids lobby --widths 320` exit 0 plus the screenshot read; the wallet and Sound pills must not wrap oddly.
+  2. The "Daily tokens collected" claim card at 390 px: screenshot. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+  3. The lobby's filter row at 390 px: screenshot the pills row. Check: `text-widows --widths 390 --ids lobby` 0 lone words plus the screenshot read.
+  4. The Gem Swap hint and buttons at 320 px: screenshot. Check: `audit --ids gemswap --widths 320` exit 0 plus the screenshot read.
+  5. The lobby hero at 768 px (tablet): screenshot the hero and the claim card. Check: `audit --ids lobby --widths 768` exit 0 plus the screenshot read.
+- Next: UI-W135-1 (the top bar at 320 by 568).
