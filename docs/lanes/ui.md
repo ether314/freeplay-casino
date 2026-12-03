@@ -11384,4 +11384,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `text-widows.cjs --widths 1024` for the Arcade and Progress paragraphs. Check: no one-word last line on either route.
 5. Vision: `contrast` audit on arcade and progress at 1024 px (the contrast audit covers 390 and 1280 only). Check: a note of whether 1024 adds anything; run `audit.cjs contrast --ids arcade,progress` if the tool accepts a width, otherwise record that it does not.
 
-Next: UI-V63-1.
+- 2026-12-03: UI-V63-1 PASS: `audit.cjs --ids arcade,progress --widths 1024` clean (2 game screens and the lobby).
+- 2026-12-03: UI-V63-3 reading, no change: at 1024 px the Arcade filter label is two lines (top 362 px) and the count line sits below it (top 399 px) at the same left edge (88 px). They stack and do not overlap, so this is the intended layout, not a wrap apart.
+- 2026-12-03: UI-V63-4 PASS: `text-widows.cjs --widths 1024`: 1428 paragraphs and titles, 0 one-word last lines.
+- UI-V63-2: measured at 1024 px in UI-V49-1 (both top-row cards end at 410 px); not re-measured here because no CSS changed.
+- UI-V63-5 NOT RUN as written: `audit.cjs contrast` measures 390 and 1280 px only; a 1024 contrast run needs a width option in the tool. Recorded.
+- Section UI-V63 closed. Next: write UI-V64 from the Vision list before starting its first item.
