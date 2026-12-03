@@ -3930,10 +3930,19 @@ Written when the twenty-ninth queue closed. Each item names its check; the premi
 ### Queue, thirty-first (2026-12-03)
 Written when the thirtieth queue closed. Each item names its check; the premise is checked before any change. These are art-lane items: the symbols, tiles and drum art, not the dialogs and ribbons the ui lane owns.
 
-1. The Gem Rush paytable's crown (wild) icon at 390 by 844, 2x: edge crispness of the icon beside its row. Check: a 2x capture of the Paytable's first row, read by eye for halo or soft edges.
-2. The Gem Rush Boost tile's BOOSTED badge at 320 by 640, 2x, hovered. Check: badge bounding box inside the tile's bounding box, and a capture read by eye.
-3. The Gem Rush 3D lobby tile art (`.art-3d`) at 1280 by 800, 2x, at rest. Check: a 2x capture of the tile, read by eye for the drum and gem edges.
-4. The Gem Rush Boost reel symbols at 1280 by 800, 2x, after a forced win. Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slotsboost`, read the reel symbols by eye.
-5. The notes: the thirty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q31/q31-crown-row-390.png`, scratchpad): the crown (wild) icon beside its Paytable row at 390 by 844, 2x. The edges are crisp with no halo or soft fringe, and the row reads cleanly. Check: a 2x capture of the Paytable's first row, read by eye for halo or soft edges.
+2. DECIDED 2026-12-03, no change (`q31/q31-boost-badge-hover-320.png`, scratchpad): the Boost tile's BOOSTED badge at 320 by 640, 2x, hovered. Measured: badge 27 to 117 by 287 to 314 px, tile 17 to 303 by 277 to 468 px, so the badge sits about 10 px inside the top-left corner. Check: badge bounding box inside the tile's bounding box, and a capture read by eye.
+3. DECIDED 2026-12-03, no change (`q31/q31-3d-tile-rest-1280.png`, scratchpad): the 3D lobby tile art at 1280 by 800, 2x, at rest. The drum's diamond, crown and 7 are sharp, and the "3D" badge sits inside the tile. Check: a 2x capture of the tile, read by eye for the drum and gem edges.
+4. RECORDED 2026-12-03, a limit, no art change (`q31/mega-1280-slotsboost.png`, scratchpad): the forced MEGA WIN card on the Boost route at 1280 by 800 covers the reels, so the reel symbols can't be read in a win state. The ₿145.00 amount again crosses the ribbon's lower rule (the existing handoff). Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slotsboost`, read the reel symbols by eye.
+5. DONE 2026-12-03 (this line): the thirty-first queue's notes check; the thirty-second queue is written below.
+
+### Queue, thirty-second (2026-12-03)
+Written when the thirty-first queue closed. Each item names its check; the premise is checked before any change. The reads are art: symbols, tiles and icons, at rest, not in a win state.
+
+1. The Gem Rush Boost Paytable's crown (wild) row at 390 by 844, 2x. Check: a 2x capture of the Boost Paytable's first row, read by eye for halo or soft edges.
+2. The base Gem Rush lobby tile at 1280 by 800, 2x, at rest with its POPULAR badge. Check: a 2x capture of the tile at rest, read by eye for the badge and the frame edge.
+3. The Gem Rush 3D reel window at 390 by 844, 2x, before any spin. Check: a 2x capture of `.reels` or the machine window, read by eye for the drum's symbol edges.
+4. The base Gem Rush reel window at 320 by 640, 2x, before any spin. Check: a 2x capture at 320 by 640, read by eye for symbol clipping at the window edges.
+5. The notes: the thirty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
