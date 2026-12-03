@@ -20779,3 +20779,8 @@ The lobby checks now pass on the first measurement. This section starts with the
 - V9cu-3: decision: keep. The count line is the query's feedback, so a polite announcement per change is intended. No change.
 - V9cu-4 and V9cu-5: still to run after the next code change (the section has none yet).
 - Next: the section needs a real code change. Its next Vision item is UI-V9cv (to be written from the lobby audit output).
+
+## Section UI-V9cv: the search clear button (2026-12-03)
+- V9cv-1: the search clear button (`::-webkit-search-cancel-button`, `css/app.css`) was 32 px. The tap-size audit does not measure pseudo-elements, so it missed this. Changed to 44 px with margin -12 (the glyph stays 12 px). Probe: a click 6 px in from the right edge now clears the field; the lobby audit at 320 and 390 is clean. The hit test is indicative, since the pseudo-element cannot be measured directly. Pass.
+- Recorded limit: `tap-size.cjs` does not see `::-webkit-` pseudo-elements. A later section could extend it.
+- Next: UI-V9cu-4 (audit exit 0), then UI-V9cu-5 (keyboard audit exit 0).
