@@ -1984,9 +1984,9 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - UU4 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1366 by 768 and 1x (`uu4-vault-1366-1x.png`, scratchpad): the ₿2.50 bubble sits above the crown's top point, the MINI bubble is clear, and the coins' ₿ faces read. No change.
 - UV4 (PARTLY READ 2026-12-03; the crown tile was not the one captured): the tile I captured at 768 by 1024 and 1x was the Gem Rush 3D HD tile, not the crown tile (`uv4-gemrush-768-1x.png`, scratchpad). Its emerald, topaz and gold star read crisply at 1x and the HD badge reads. The crown tile at 768 and 1x is still open; the item is kept, not dropped.
 - UW4 (DONE 2026-12-03, PASS by eye): the Crash tile at 1280 by 800 and 1x (`uw4-crash-1280-1x.png`, scratchpad): the curve is smooth, the ×3.42 badge and the NEW badge read, and the starfield is crisp. No change.
-- UX4 (Vision, queue): the Sum to Ten tile at 768 by 1024 and 2x, by eye for the tile art. Check: the tile art reads at the tablet 2x; no change unless soft.
+- UX4 (DONE 2026-12-03, PASS by eye): the Sum to Ten tile at 768 by 1024 and 2x (`ux4-sumtoten-768-2x.png`, scratchpad): one die with clear purple pips and smooth gold edges, and the PLAY badge reads. No change.
 - UY4 (Vision, queue): the Dice Race tile at 1280 by 800 and 1x, by eye for the dice on the tile art (SJ4 read 2x at 320). Check: the dice read at the desktop 1x; no change unless soft.
-Started now: UX4, measured first (the Sum to Ten tile at 768 by 1024 and 2x, by eye for the tile art).
+Started now: UY4, measured first (the Dice Race tile at 1280 by 800 and 1x, by eye for the dice on the tile art).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
