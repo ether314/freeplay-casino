@@ -19228,6 +19228,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9aj-5: "gem" → "12 games match “gem”". Pass.
 - Next: write UI-V9ak (the UI-V9aj queue is done).
 
+## Section UI-V9ak: next queue (2026-12-03)
+1. UI-V9ak-1 (Vision): the game screens' visible text sweep for British spellings (the lobby is clean; check the game screens' Paytable and header copy in js/games/*.js by a grep for the same list, and record the count). Check: the grep lists only code identifiers or none visible. Files: js/games/*.js only where a visible word is British (games lane owns js/games/: record a cross-lane note, do not edit).
+2. UI-V9ak-2 (Vision): the lobby's `.jump-chip` strip at 320 px wraps without a chip wider than the column. Check: each chip's right ≤ 304 at 320. Files: css/app.css only if it fails.
+3. UI-V9ak-3 (Vision): the lobby's search field and the chip bar have the same left edge at 390 px (aligned). Check: `left` of `.game-search` equals `left` of `.filters` within 1 px. Files: css/app.css only if it fails.
+4. UI-V9ak-4 (Vision): the "The Gaming Floor" heading's underline (the gold rule) does not clip at 320 px. Check: the heading's scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+5. UI-V9ak-5 (Vision): the lobby's `.featured` card keeps its top border (the gold rule) at 1280 px. Check: computed `border-top-style` is solid at 1280. Files: none unless it fails.
+- Next: UI-V9ak-1.
+
 
 ## UI-W279 results
 
