@@ -3822,10 +3822,10 @@ Written when the seventeenth queue closed. Each item names its check; the premis
 ### Queue, nineteenth (2026-12-03)
 Written when the eighteenth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Gem Rush Boost Auto spins dialog at 390 px, 2x: the chips, the note and the Start button. Check: a 2x capture, read by eye; the note's full text is visible above the Start bar (compared with the 320 px finding in the eighteenth queue, item 4).
+1. DECIDED 2026-12-03, no change (`aa1/aa1-boost-auto-390.png`, scratchpad): the Gem Rush Boost Auto spins dialog at 390 px, 2x. The chips, the cost note and Cancel and Start read; the whole cost note sits above the Start bar, and only its closing paragraph runs under the button, the shared design. So the 320 px finding (eighteenth queue, item 4) is narrow-width only, not a Boost fault. Item 2 is next.
 2. The base Gem Rush's Turbo pill pressed at 390 px, 2x: the TOTAL BET block's y before and after, as numbers. Check: `aria-pressed` and the y values, recorded as numbers (the 320 px shift was 21 px; the 3D route's was 47 px at 390 px).
 3. The 3D Gem Rush's Paytable crown row at 1280 px, 2x. Check: a 2x capture of the dialog's first row, read by eye; the top prize stays gold.
 4. The Gem Rush lobby's base tile at 390 px, 2x, at rest (no hover): the POPULAR badge and the frame. Check: a 2x capture, read by eye; the badge sits inside the tile.
 5. The notes: the nineteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is decided; items 2 to 5 are open, item 2 is next.
