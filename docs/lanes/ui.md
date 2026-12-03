@@ -13547,3 +13547,10 @@ Next: UI-W96-5 (Vision item 5): `sr-names.cjs` on the lobby and the five busiest
 - UI-W96 item 5 DONE: `sr-names.cjs --ids lobby,dice,baccarat,keno,roulette,mines` at 390 px: every visible button and link has an accessible name (exit 0).
 - Section UI-W96 closed (items 1 to 5).
 Next: write the UI-W97 Vision list. The remaining open items are owner decisions (progress card above the games, REVIEW.md); the lane's measured faults are all fixed or recorded as limits.
+
+## Section UI-W97: the progress card on phones (2026-12-03)
+
+- 1. TRIED (attempt 1): the two `.pg-open` buttons side by side at half the card width, default size: the card grew from 1187 to 1259 px, the first tile moved to 1562 px (from 1490). Reverted.
+- 2. TRIED (attempt 2): half width, 14 px labels, 10 px padding: the card 1196 px, the first tile 1499 px (worse than 1490). Reverted. The labels ("Achievements, chip history and settings"; "Arcade: every mini-game and what to try next") wrap to three lines in half a 358 px card.
+- 3. PARKED (two failed attempts, rule 1 of Blocked items): the card's height is its copy (about 14 lines of `small` text plus two buttons at 70 px). A shorter card is a features-lane change to the content (`js/features/progress.js`: fewer lines or a shorter pair of labels), not a UI-lane CSS change. Options for that lane, with the figures: (a) shorten the two button labels to one line each at 390 px, stacked (about 44 px each, saves about 52 px); (b) move the "Week XP" and "Most played" lines into the card's top row (saves about 45 px). Neither is taken here.
+- Section UI-W97 closed as parked. The owner decision in REVIEW.md still stands; the card's height is unchanged at 546 px.
