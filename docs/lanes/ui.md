@@ -19118,3 +19118,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9af-5 (Vision): the arcade "Arcade: every mini-game" button at 1280 keeps one line. Check: its height ≤ 2 lines (≤ 80 px). Files: css/app.css only if it fails.
 - Next: UI-V9af-1.
 
+
+## UI-W275 results
+
+- W275-1 Press sweep at 768 px, all 280 routes: 1563 controls pressed, 832 covered (skipped), 0 gaps. Pass; no code change.
+- Next: UI-W276-1, the layout audit across all routes at 768 px (`node tools/ui/audit.cjs --widths 768`, one background run with a wait on its pid). Check: exit 0, or each finding recorded and fixed as one rule per class.
