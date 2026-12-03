@@ -7171,3 +7171,14 @@ Queue, one-hundred-seventieth (2026-12-03)
 1. The crown master against its truth at 293 px (the 2x desktop draw): rebuild the truth in scratch (the shine script's halo image, already in `/q166/c/truth-384.png`, or rerun `shine288.py`) and measure the committed `crown-halo.webp` at 293 px with the same function as the queue 166 measurement. Check: the dB value. Record it in the budget decision above; no change.
 2. Win sweep at 1600 by 900, 2x (slots, a size not yet in the sweep set): `SIZES=1600x900@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventieth, results (2026-12-03): the CROWN DECISION, made (not parked)
+- Measured against the crown's own truth (the shine script's halo image, lossless, rebuilt in scratch): the lossy master read 38.3 to 38.9 dB at 191 to 209 px and 35.97 at 293 px (35.88 at 300), and the crown 192 copy 35.6 to 36.7 dB. The lane's sweep compared copies with the lossy master, so it hid this (the lossy 288 shared the master's noise).
+- DECISION: the crown takes the lossless set, the same pattern as the diamond. `crown-halo.webp` (384 master) is now lossless (80,650 B, was 33,894 B; exact against the truth by construction). `crown-halo-288.webp` is lossless (80,488 B, was 27,110 B) and takes the crown's 192 slot (one condition in `js/games/slots.js`, logged in cross-lane.md). `tools/assets/gemrush-crown-shine.py` writes both lossless. Measured against the truth or the new master: the 288 at 191 px 51.0 dB, 209 px 50.5, 234 px 48.1. Bytes: about +38 KB per crown win at 103 to 288 px, and about +47 KB per crown win at 293 px and above. Rejected: keeping the lossy set (a 36 dB crown on large desktops); a lossless 192 (the 192 grid misaligns at every width but 192, as the diamond showed).
+- Unused now: `crown-halo-192.webp` and `diamond-halo-192.webp` (no route requests them after the chooser changes). Not deleted here; the next queue checks them with `tools/assets/unused-assets.cjs` before any removal.
+- The crown's 288 at 103 to 146 px is larger than the 192 it replaces: the bytes are the price of the honest reference. Recorded.
+
+Queue, one-hundred-seventy-first (2026-12-03)
+1. Win sweep at 1280 by 720, 2x, until a crown draws: `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: a `crown-halo-288.webp` line at 191 px reads 40 dB or more (expected 51.0), RESULT every copy at or above 39 dB.
+2. Unused assets: `node tools/assets/unused-assets.cjs` (exit code read directly). Check: whether `crown-halo-192.webp` and `diamond-halo-192.webp` are listed as unused; record the list. No deletion in this queue.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
