@@ -1,3 +1,7 @@
+## UI lane: the search placeholder names the "/" key on desktop
+
+At desktop widths (1024 px and up) the search placeholder ends "(press /)". Phones keep the short placeholder.
+
 ## UI lane: the no-match line names the category
 
 When a search has no result inside a category chip, the line says which category it searched ("No games match “zzzz” in Slots.").
