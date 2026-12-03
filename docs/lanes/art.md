@@ -6155,3 +6155,14 @@ Written when the ninety-first queue closed. The 1x phone halo draw path and the 
 1. Paytable at 1366 by 768, 1x: `ptslots` at W=1366 H=768 DPR=1 (copy `ptslots390x2.cjs` with the viewport changed), then `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
 2. Reel copies at 1280 by 800, 2x: `reelv2all.cjs` with `W=1280 H=800 DPR=2`, then `reelpsnr.py` at the drawn px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
 3. Item 3 of ninety-first repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-second, results (2026-12-03)
+1. Paytable at 1366 by 768, 1x: DONE, no change. The Paytable draws the 64 copies at 48 CSS px (48 device px). `ptpsnr.py 48`: crown 45.6, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7 dB. (Same numbers as the 1920 by 1080, 1x run.)
+2. Reel copies at 1280 by 800, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px). `ptpsnr.py 206`: diamond 50.4, ruby 51.0, topaz 50.7, bars 53.5, amethyst 50.0, crown 48.9, emerald 50.5, seven-gem 45.5 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-third (2026-12-03)
+Written when the ninety-second queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Reel copies at 800 by 1280 (a portrait tablet, 2x): `reelv2all.cjs` with `W=800 H=1280 DPR=2`, then `reelpsnr.py` at the drawn device px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+2. Lobby symbols at 1280 by 800, 2x: `lobby390.cjs` with `W=1280 H=800 DPR=2`, then `ptpsnr.py` at the drawn px for each tile. Check: a line per tile; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-second repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
