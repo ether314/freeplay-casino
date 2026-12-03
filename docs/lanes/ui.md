@@ -21067,3 +21067,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the lobby's section headings (any `h2` or `.section-title` at 390 px) with `text-contrast.cjs`. Check: lowest recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W306-1.
+
+## UI-W306 results (2026-12-03)
+- W306-1 header return line on slots, vaultrush, gem3d: none of the three shows "return" at rest. Their return figure is in the Paytable text ("Long-run return is 99%…"), which `paytable-contrast.cjs` already measures: all pass (lowest 8.94:1). Decision: the Paytable text is the measured line for these games; no header line exists.
+- W306-2 lobby section headings: one heading (`h2`), gradient-filled and exempt. Nothing else to measure. Recorded as exempt.
+
+## Section UI-W307: next queue (each with its check)
+
+1. Vision: the lobby hero's subtitle and the "Freeplay" banner text at 390 px via `text-contrast.cjs` (find the selector by probing the lobby's hero first). Check: lowest recorded here, at least 4.5:1.
+2. Vision: each game's Paytable "honest" paragraph (`.honest`) at 390 px, across the five Paytable games. Check: lowest per game recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W307-1.
