@@ -1,3 +1,7 @@
+## UI lane: the Roulette bet panel has a solid background on phones
+
+The bet panel's top edge was see-through, so board numbers showed between the chips as the board scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
+
 ## UI lane: the lobby search's clear (x) is a 32px target with a visible cross
 
 The search field's clear button was the browser's 14px glyph. It is now a 32px target with a clear cross, and it clears the search as before (68 tiles back to 280 in the probe).
