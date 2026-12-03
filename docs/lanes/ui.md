@@ -20901,3 +20901,18 @@ Each item names its files and its check.
 2. Vision: the lobby's "Your numbers" dialog text at 390 px, pixel-sampled: each text line at least 4.5:1. Check: lowest ratio recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W302-1.
+
+## Section UI-V9cy results (2026-12-03): all pass, no code
+- V9cy-1: `small-text.cjs --below 11`: 0 text elements under 11 px at 390 across 281 routes. Pass.
+- V9cy-2: `arcade-hud.cjs --widths 320,390`: no overflow or "null" text on 9 arcade routes. Exit 0. Pass.
+- V9cy-3: `picture-gap.cjs --min 10`: 101 pictures, none closer than 10 px. Exit 0. Pass.
+- V9cy-4: `dialog-widows`, `title-check`, `name-check`, `focus-return`, `return-text`: all exit 0 (294 dialogs, 280 titles, 294 focus returns, 241 headers with a return, 0 mismatches). Pass.
+
+## Section UI-V9cz: next queue (2026-12-03)
+Each item names its files and its check. The remaining tools, then a fresh Vision section.
+1. UI-V9cz-1: `landscape-check.cjs` exit 0 at 844x390 and 667x375 (sideways scroll 0; dialogs with an unreachable Close 0). Check: exit 0. Files: none unless it fails.
+2. UI-V9cz-2: `fold-check.cjs` prints no game whose main action sits below the fold at 390x844, beyond the recorded limits. Check: the list matches the recorded limits. Files: none unless it fails.
+3. UI-V9cz-3: `title-sizes.cjs` at most two sizes per width. Check: exit 0. Files: none unless it fails.
+4. UI-V9cz-4: `text-widows.cjs` 0 one-word last lines. Check: exit 0. Files: none unless it fails.
+5. UI-V9cz-5: write the next Vision section from the output of 1 to 4 if any item fails; otherwise record the pass and the next audit to run.
+- Next: UI-V9cz-1.
