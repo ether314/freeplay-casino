@@ -22978,3 +22978,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game headers: the title does not wrap to three lines at 320 px. Check: probe `.game-head h1` (or the title element) height against its line-height at 320 px across dice, slots, roulette.
 5. Lobby: the search count line is readable (12px or larger) at 390 px. Check: `node tools/ui/small-text.cjs --below 12` names no `.search-count` line.
 - Next: UI-W377-4 (game title line count at 320 px), then UI-W377-2.
+
+## UI-W377 results (2026-12-03)
+- 1. Tile badge contrast, 390 px: 280 measured, lowest 8.13:1 ("BOOSTED"). Pass, no change.
+- 2. "Your numbers" focus ring, 390 px: solid 3 px outline. Pass, no change.
+- 3. Hero decoration: the hero has no `img` (the coin is in the 3D scene), so there is no alt text to check. Pass by that measurement, no change.
+- 4. Game title line count, 320 px: dice, roulette, crash and keno titles each fit on one line. Slots has no visible header title: its `.game-head` heading is a 1 px screen-reader-only element (`sr`), and the visible title sits in the slot art. Check not applicable to slots; recorded.
+- 5. Search count, 390 px: 14 px ("68 games match “dice”"). Pass, no change.
+
+## Section UI-W378: five more Vision items, each with its check
+1. Lobby: the hover state of `.tile` lifts the tile by 2 px or less at 390 px, so the grid does not shift under a tap. Check: probe `.tile` transform on hover at 390 px with `hasTouch`.
+2. Game screens: the header's back link keeps a focus ring at 320 px. Check: `node tools/ui/focus-return.cjs --width 320`.
+3. Lobby: the featured card's title is at least 20 px at 390 px. Check: probe `a.featured` title `font-size`.
+4. Game screens: the "102% return" line uses the same colour token as the rest of the header meta. Check: probe the computed colour of the return line against the header meta line on dice.
+5. Lobby: the jump row's chips keep a 44 px height at 320 px. Check: `node tools/ui/tap-size.cjs` (or a probe of `.jump-chip` height at 320 px, as in UI-W372 `v9cn`).
+- Next: UI-W378-5 (jump chip height at 320 px), then UI-W378-2.
