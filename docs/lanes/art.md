@@ -4220,8 +4220,17 @@ Items 1 and 2 are closed; item 3 closes the queue. The sixtieth queue has no ope
 Queue, sixty-first (2026-12-03)
 Written when the sixtieth queue closed. The art lane has no open defect. The items below are premise-first Vision entries from the lane goal (the Gem Rush machine's own art), each with a check that can fail.
 
-1. The desktop bulb ring at 1280 by 800, 2x (`#/gem3d`): the top-right corner of the frame's ring, clipped at 40 CSS px, read by eye for a soft edge at 2x. Premise: the ring is drawn at the frame's 1x or 2x copy at desktop; the check is whether the 2x copy's edge is crisp. Check: the clip is named, read by eye, and decided either way.
-2. The base machine's gem reel symbols at 390 by 844, 3x: the crispness of the 192 px copy in the reel, against the 384 px copy at 2x. Premise: the reel uses the 192 px copy on a phone (the sizing sweep, fifty-seventh queue, item 1). Check: a 3x clip of one centre symbol, read by eye for softness at its drawn size; decided either way.
+1. LIMIT 2026-12-03: the desktop ring check cannot be read as written. A 40 CSS px clip at the frame's top-right corner at 1280 by 800, 2x (`q28/q61/ringdesk/ring-topright.png`) shows teal and purple backdrop, not the ring, so the ring is not drawn at that corner on desktop. The check moves to the ring's real box in the sixty-second queue.
+2. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 390 by 844, 3x (`#/slots`, `q28/q61/sym/sym-centre.png`). The browser loads `emerald-192.webp` (`currentSrc`; the `-288` in the `src` attribute is only the fallback), and the symbol is drawn at 57 CSS px, about 171 device px, so the 192 px copy is about 1.12 times its drawn size. Within the sizing rule; the earlier reading of 288 used the attribute and was wrong.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-second (2026-12-03)
+Written when the sixty-first queue closed. Two open items, each measured from the element's own box rather than a guessed corner.
+
+1. The desktop bulb ring's real box at 1280 by 800, 2x: read the frame's `::before` box (its inset is -39 px, so the ring's box is the frame's box grown by 39 px on each side), and clip its top-left corner from that box. Check: the clip is named, read by eye for a soft edge at 2x; decided either way.
+2. The base machine's centre reel symbol at 1280 by 800, 2x: the file the browser loads (`currentSrc`) and the drawn device pixels. Premise: desktop uses a larger copy than the phone's 192 px. Check: the ratio of the file's width to the drawn device pixels, decided against the sizing rule (about 1 to 1.5 times).
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
