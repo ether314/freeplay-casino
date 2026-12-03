@@ -1,3 +1,7 @@
+## Art lane: the Seven Deadly Sins win pictures are sharper
+
+The sins' win pictures (the 288 px copies drawn on a win) are rebuilt from their own SVG, so each is exact at its drawn size. They were lossy and read 40 to 44 dB at that size; they now read 48 to 52 dB against the same picture. The file sizes stay about the same (the page loads the 288 copies, about 2 KB more in total).
+
 ## UI lane: the lobby's filter pills stay on one line at 320 px
 
 At 320 px the category pills ("Player-favored · 127") wrapped to three lines, with the name broken at its hyphen. They now sit on one line at 11.5 px, and every pill is the same height. Phones 361 px and wider keep their 12 px pills.
