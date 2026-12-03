@@ -13488,3 +13488,13 @@ Next: UI-W93-5 (Vision item 5): the lobby's progress card at 1280 by 800 against
 - UI-W93 item 5 DONE (measured, no change): at 1024 by 768 and 1280 by 800 the hero runs 83 to 359 px, the progress card 385 to 700 px (315 px tall), and the first tile top is at 886 px, so on a 768 or 800 px tall desktop the games start below the fold. Scroll width equals the viewport (no sideways scroll). This is the same owner decision as UI-W37 item 1: the card sits above the tiles. Moving it below the tiles is the features lane's placement and changes the keyboard order, so it is not changed here.
 - Section UI-W93 closed (items 1 to 5).
 Next: UI-W94-1: write the next Vision list from the lane goal (the owner decision stays open and is listed in REVIEW.md), and start the first item.
+
+## Section UI-W94: the next Vision list (2026-12-03)
+
+Vision (each with its check):
+  1. The game screens' header return at 1024 by 768 (`return-text.cjs` at that width is not run; the header is the same at every width, so check one width per tier, 390 and 1280): record any header that wraps to three lines. Check: the count and the list.
+  2. Lobby tile keyboard focus at 1280: `audit keyboard --ids lobby` after any tile CSS change (no change yet); check exit 0.
+  3. The Keno board's cell size at 1280 by 800 (the board is the tallest playing surface): record its height and whether the Play button is beside it on desktop. Check: the two numbers and a decision.
+  4. Mines and Dice desktop: `fold-check --width 1280 --height 800 --ids mines,dice`: check each main action in view (recorded if not).
+  5. Lane ownership check: `grep` the UI-owned CSS for rules that target another lane's class (none should exist); check: the list, and any rule moved or recorded.
+Next: UI-W94-1 (Vision item 1).
