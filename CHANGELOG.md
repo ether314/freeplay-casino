@@ -106,7 +106,7 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
 ## UI lane: Progress lines and Arcade blurbs no longer leave one word alone
 
-At phone width the Arcade's mini-game blurbs and the Progress page's weekly lines ended on a single word. They now balance their lines (a CSS rule on the Progress page), so the words wrap evenly. The copy is unchanged.
+At phone width the Arcade's mini-game blurbs and the Progress page's weekly lines ended on a single word. They now balance their lines (a CSS rule on the Progress page), so the words wrap evenly. The copy is unchanged. The Arcade blurbs and the Progress challenge and achievement names now keep their last two words together, as the lobby tiles do.
 
 ## UI lane: Baccarat's Deal button is 62 px nearer the fold on phones
 
