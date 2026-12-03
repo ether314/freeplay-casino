@@ -22493,3 +22493,13 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W359: queue (each with its check)
 1. Run `node tools/ui/result-contrast.cjs --ids all --width 390 --report <scratchpad>/rc-all.txt` (about several minutes; foreground, timeout 590000). Check: report ends DONE with exit 0, or the failing games are recorded with their lines.
 - Next: UI-W359-1.
+
+## UI-W359-1 result (2026-12-03)
+- Full result-line run (`--ids all --width 390`, 8 tries per game): no contrast failure on any game. Reach problems: keno and horses reached one outcome colour in 8 tries; mines had three click timeouts in its tries (two colours still reached).
+- Reruns with 16 tries: keno win 19.34:1 and lose 10.34:1 (pass); horses win 9.45:1 and lose 10.28:1 (pass).
+- The `all` run now defaults to 16 tries (tools/ui/result-contrast.cjs). Its full run is not repeated here; the per-game results above stand.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W360: queue (each with its check)
+1. Vision: mines' result line at 390 px after its click timeouts: find the cell that is always enabled (`.mn-cell:not(:disabled)`) and make the mines step wait for the cell to be enabled before clicking. Check: `--ids mines --width 390 --tries 12` shows two outcome colours with no ERROR lines.
+- Next: UI-W360-1.

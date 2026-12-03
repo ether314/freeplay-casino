@@ -11,7 +11,8 @@ const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
 const id = opt('--ids', 'dice');
 const width = Number(opt('--width', '390'));
-const tries = Number(opt('--tries', '8'));
+// UI-W359-1: the full run defaults to 16 tries, because keno and horses reached only one outcome in 8 tries (both pass at 16).
+const tries = Number(opt('--tries', id === 'all' ? '16' : '8'));
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const report = opt('--report', '');
