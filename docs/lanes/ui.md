@@ -23028,3 +23028,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the back link text is at least 13 px at 320 px. Check: probe `.game-head a.back` font-size on dice at 320 px.
 5. Lobby: the "Today's pick" pill keeps 4.5:1 text contrast on its fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-pick" --width 390` (the pill exists only on the day's pick, so the check may need `--unclaimed`).
 - Next: UI-W379-2 (game header title size at 320 px), then UI-W379-4.
+
+## UI-W379 results (2026-12-03)
+- 1. Featured blurb on hover, 390 px: 12.36:1. Pass, no change.
+- 2. Header title, 320 px: 22 px on dice and roulette. Pass, no change.
+- 3. Search field edge, 1280 px: the border was gold at 28% (`--line`), about 1.77:1 against the dark field (estimated from the field's dark backdrop, not pixel-measured). Fixed: `.game-search` border now gold at 60% in `css/app.css`, about 4.12:1 by the same estimate. Decision: scope the change to the search field, not the shared `--line` token, which also draws every other rule line. Rejected: changing `--line` globally (it would alter every card border on the lobby and needs a full contrast pass).
+- 4. Back link font size, 320 px: 16 px. Pass, no change.
+- 5. Today's pick pill, 390 px: 14.67:1 (`--unclaimed`). Pass, no change.
+
+## Section UI-W380: five more Vision items, each with its check
+1. Lobby: the other filter chips (not the search field) have a 3:1 edge at rest at 1280 px. Check: probe `button.filter` border colour blended over the backdrop, as in UI-W379-3.
+2. Game screens: the bet chips' edges reach 3:1 at 390 px. Check: probe the chip border on dice (blend over backdrop).
+3. Lobby: the search field's focus ring is at least 3:1 against its backdrop. Check: `.game-search:focus-visible` outline colour `--gold2` blended; expected pass.
+4. Game screens: the header back link's edge (`.game-head a.back`) reaches 3:1 at 320 px. Check: probe its border colour at rest.
+5. Lobby: the tile edges reach 3:1 at 390 px, or the tile's fill does. Check: probe `.tile-frame` edge against the page background.
+- Next: UI-W380-1 (filter chip edges at rest), then UI-W380-4.
