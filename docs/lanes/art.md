@@ -1994,9 +1994,9 @@ Round two hundred and fifty-one (2026-12-03; usage: five-hour figure not visible
 - VE4 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 390 by 844 and 3x (`ve4-blackjack-390-3x.png`, scratchpad): the ace and king are sharp with legible suits, and the chip stack reads. No change.
 - VF4 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 390 by 844 and 1x (`vf4-gem3d-390-1x.png`, scratchpad): the crown has its coloured gems, the diamond shows its facets, and the red 7 is sharp with a clean gold edge. No change.
 - VG4 (DONE 2026-12-03, PASS by eye): the Dice Race tile at 390 by 844 and 3x (`vg4-dicerace-390-3x.png`, scratchpad): the dice's purple pips and gold edges are clean, and the PLAY badge reads. No change.
-- VH4 (Vision, queue): the Crash tile at 390 by 844 and 3x, by eye for the curve and the badge on the tile at the phone's 3x. Check: the curve reads; no change unless soft.
+- VH4 (DONE 2026-12-03, PASS by eye): the Crash tile at 390 by 844 and 3x (`vh4-crash-390-3x.png`, scratchpad): the curve is smooth, the ×3.42 badge and the NEW badge read, and the starfield is crisp. No change.
 - VI4 (Vision, queue): the Gem Breaker tile at 768 by 1024 and 2x, by eye for the brick art and the gem on the tablet tile (UI4 read the Boost tile there). Check: the bricks and gem read; no change unless soft.
-Started now: VH4, measured first (the Crash tile at 390 by 844 and 3x, by eye for the curve and the badge).
+Started now: VI4, measured first (the Gem Breaker tile at 768 by 1024 and 2x, by eye for the brick art and the gem).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
