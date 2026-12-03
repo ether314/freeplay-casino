@@ -3921,10 +3921,19 @@ Written when the twenty-eighth queue closed. Each item names its check; the prem
 ### Queue, thirtieth (2026-12-03)
 Written when the twenty-ninth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Gem Rush base "Your numbers" dialog at 390 by 844, 2x, scrolled to its middle. Check: capture after the scroller's `scrollTop` is half its height; read by eye for clipping at the section edges.
-2. The Gem Rush Boost lobby tile at 390 by 844, 2x, hovered. Check: bounding box before and after hover, and a capture of the tile at hover.
-3. The Gem Rush 3D Paytable at 320 by 640, 2x, at its top. Check: capture, and the table's left edge against the modal's inner edge read by eye (the known 2 px inset handoff).
-4. The Gem Rush base MEGA WIN card at 1280 by 800, 2x. Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slots`, read the amount against the ribbon by eye.
-5. The notes: the thirtieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. RECORDED 2026-12-03, a finding for the ui lane, no art change (`q30/q30-numbers-mid-390.png`, scratchpad): "Your numbers" at 390 by 844, 2x has no inner scroller; the whole dialog fits. The last line of the Most-games note ("They are her…") runs under the Close button at this width. Check: capture after the scroller's `scrollTop` is half its height; read by eye for clipping at the section edges.
+2. DECIDED 2026-12-03, no change (`q30/q30-boost-tile-hover-390.png`, scratchpad): the Gem Rush Boost tile at 390 by 844, 2x, hovered. The BOOSTED badge sits inside the top-left corner; lift 352 by 188 to 357 by 191 px (the measured 352 to 357 px). Check: bounding box before and after hover, and a capture of the tile at hover.
+3. DECIDED 2026-12-03, no change (`q30/q30-gem3d-paytable-top-320.png`, scratchpad): the 3D Paytable at 320 by 640, 2x, at its top. The table spans x 34 to 286 inside the modal's 16 to 304, so it has 18 px clear on each side; the title and the symbol column sit inside the frame. The 2 px inset noted earlier is not visible here. Check: capture, and the table's left edge against the modal's inner edge read by eye.
+4. RECORDED 2026-12-03, a finding for the ui lane, no art change (`q30/mega-1280.png`, scratchpad): the base MEGA WIN card at 1280 by 800, 2x. The ₿145.00 amount again crosses the ribbon's lower gold rule, so the handoff now covers 320, 390 and 1280 px. Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slots`, read the amount against the ribbon by eye.
+5. DONE 2026-12-03 (this line): the thirtieth queue's notes check; the thirty-first queue is written below.
+
+### Queue, thirty-first (2026-12-03)
+Written when the thirtieth queue closed. Each item names its check; the premise is checked before any change. These are art-lane items: the symbols, tiles and drum art, not the dialogs and ribbons the ui lane owns.
+
+1. The Gem Rush paytable's crown (wild) icon at 390 by 844, 2x: edge crispness of the icon beside its row. Check: a 2x capture of the Paytable's first row, read by eye for halo or soft edges.
+2. The Gem Rush Boost tile's BOOSTED badge at 320 by 640, 2x, hovered. Check: badge bounding box inside the tile's bounding box, and a capture read by eye.
+3. The Gem Rush 3D lobby tile art (`.art-3d`) at 1280 by 800, 2x, at rest. Check: a 2x capture of the tile, read by eye for the drum and gem edges.
+4. The Gem Rush Boost reel symbols at 1280 by 800, 2x, after a forced win. Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slotsboost`, read the reel symbols by eye.
+5. The notes: the thirty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
