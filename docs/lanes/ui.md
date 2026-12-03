@@ -15571,3 +15571,20 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lucky Numbers at 1280 px: `audit --ids lottery --widths 1280` exit 0 (passed in UI-W160) plus a read of the header stats (the "Best match" line on one line).
 5. Standing: `text-widows --widths 1280 --ids lobby` exit 0.
 - Next: UI-W167-1 (Vault Rush at 390 px read).
+
+## UI-W178 result (2026-12-03)
+
+- Mines at 320 px: fixed (item 1). The bet line wrapped to three rows and Start sat 70 px below the fold (bottom 914 of 844). Up to 340 px (css/app.css): the stake and ½, 2×, Clear share one row, the chips are 42 px, and Start / Cash out takes the full-width row below with 8 px padding. Start's bottom is now 842 of 844 at 320 px; the revealed state reads "Cash out" full width on the first screen. Audit clean at 320 and 390 px. 390 px and wider unchanged.
+- Mines at 390 px (item 4): audit clean; the bet line is still one row there (BET, stake and tools in one row; Start's bottom 842).
+- Blackjack after Stand (item 2) and the lobby claim card at 320 px (item 3), and Keno at 390 px after Play (item 5): not read in this cycle; carried into W179.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W179: next queue, by looking
+
+1. Blackjack at 320 px after Stand: read the dealer's turn and the hands. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read after Stand.
+2. Lobby claim card at 320 px with Add under ₿100.00: read the Add button and its copy. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read of the claim card.
+3. Keno at 390 px after ten picks and Play: read the result line. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read after Play.
+4. Mines at 360 px: confirm the bet line sits on one row with Start on the first screen (360 is in the 341 to 420 band, not the 340 rule). Check: `audit --ids mines --widths 360` exit 0 plus the measurement of Start's bottom at 360 by 844.
+5. Wheel at 360 px after one spin: the stage clip (UI-W175-2) at a width between phones. Check: `audit --ids wheel --widths 360` exit 0 plus the sideways-scroll measurement during a spin.
+
+- Next: UI-W179-1 (Blackjack at 320 px after Stand).
