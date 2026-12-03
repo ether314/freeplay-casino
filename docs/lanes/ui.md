@@ -11575,3 +11575,21 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `sr-names.cjs --width 768`. Check: exit 0.
 
 Next: UI-V71-1.
+
+## Section UI-V71 results (2026-12-03, recorded)
+
+- 2026-12-03: UI-V71-1 clean: `return-text.cjs --paytable` exit 0: 280 routes, 256 with a header return, 11 Paytables opened, 10 Paytable returns checked, mismatches 0. Coverage is narrow (11 of 280 Paytables opened), recorded as a limit; the rest are not checked by this tool.
+- 2026-12-03: UI-V71-2 clean: `return-text.cjs --lobby` exit 0: 280 tiles, 254 stating a return, 239 compared with the header, 5 with the note, mismatches 0. One informational line: wrath's tile states 99% with no header return on screen (not a failure).
+- 2026-12-03: UI-V71-3 clean: `name-check.cjs` exit 0 (280 tiles, 271 exact, 9 by containment, 0 mismatches) and `title-check.cjs` exit 0 (280 titles name their tile, 0 mismatches).
+- 2026-12-03: UI-V71-4 clean: `focus-return.cjs --width 768` exit 0: 294 dialogs opened and closed by Escape, 0 without focus returned.
+- 2026-12-03: UI-V71-5 clean: `sr-names.cjs --width 768` exit 0: 281 routes, every visible control has a name.
+
+## Section UI-V72 backlog (2026-12-03: the next five checks from the existing tools; take them in order)
+
+1. Vision: `tap-size.cjs` at 390 px on every route. Check: exit 0, or each finding fixed in its own file.
+2. Vision: `text-spacing.cjs` (WCAG text-spacing overrides on the lobby and game screens). Check: exit 0.
+3. Vision: `sticky-focus.cjs` at 390 px (focus stays visible while scrolling the dialogs). Check: exit 0.
+4. Vision: `headings.cjs` (one h1 per screen, no skipped levels). Check: exit 0.
+5. Vision: `arcfilter.cjs` (the lobby's filter chips at 390 and 1280 px). Check: exit 0.
+
+Next: UI-V72-1.
