@@ -20154,3 +20154,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: the win colour (--green) on the wheel result line at 390 px, measured on a winning spin. Check: a ratio of at least 4.5:1 recorded here, or 3:1 if the text is large. Files: css/app.css only if it fails.
 2. Vision: dice win and lose result lines at 390 px, each measured after a round that produces that result (repeat rounds until one occurs, at most ten). Check: a ratio per colour recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-V9bw results (2026-12-03)
+- V9bw-1: after one visit, the "JUMP BACK IN" label is `rgb(248, 223, 156)` on `rgb(7, 4, 8)`: 15.6:1 (390 px). Measured by probe, WCAG formula. Pass.
+- V9bw-2: after one visit, the chip text `rgb(255, 250, 242)` and the category `rgb(217, 207, 191)` on the card (`rgba(255,255,255,0.06)` over ~`rgb(7,4,8)`): about 17:1 and 12:1 (1280 px, same values as 390). Pass. (A first helper read the translucent overlay as white and gave 1.04; corrected by hand, recorded here so the number is not trusted blindly.)
+- V9bw-3: `audit contrast --ids arcade,progress --widths 390` clean (2 screens, exit 0). Pass.
+- V9bw-4: the arcade table headers are inside the arcade screen, covered by V9bw-3. Pass.
+- V9bw-5: not in this section's list; `focus-return` was run in UI-V9bu-5 (exit 0).
+- Next: UI-V9bx (the UI-V9bw queue is done).
+
+## Section UI-V9bx: next queue (2026-12-03)
+1. UI-V9bx-1 (Vision): the featured card's whole-card link is at least 44 px tall at 390 (it is 89 px). Check: `a.featured` height at 390. Files: css/app.css only if it fails.
+2. UI-V9bx-2 (Vision): the search field's focus ring is visible on the lobby at 390 (the phone's keyboard focus). Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
+3. UI-V9bx-3 (Vision): the filter chips wrap to a two-column grid at 390 with no chip wider than its column. Check: each chip width ≤ (viewport − 32 − gap)/2 + 1. Files: css/app.css only if it fails.
+4. UI-V9bx-4 (Vision): the lobby's "Your numbers" button label is readable at 320 (not truncated): its scrollWidth ≤ clientWidth. Check: probe. Files: css/app.css only if it fails.
+5. UI-V9bx-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bx-1.
