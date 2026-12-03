@@ -5403,3 +5403,16 @@ Written when the fortieth queue closed. Each item names its check.
 1. The lobby tiles at 430 by 932, 2x, WebGL on (the large 2x phone, the widest phone band): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
 2. The Paytables (Vault and HD) at 430 by 932, 2x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
 3. Item 3 of the fortieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-first item 1 (DONE 2026-12-03, `lobby390.cjs` at 430 by 932, 2x, WebGL on): the tiles draw 107 and 116 CSS px (crown, seven, Vault `c`) and 130 CSS px (diamond), and take the 288 copies (213, 232 and 259 device px). These are the same copies at the same widths as the thirty-first item 2 measurement (crown-288 213 px 48.6 dB; crown-288 232 px 46.8 dB; diamond-288 260 px 43.8 dB; seven-288 213 px 53.0 dB). All pass. No change.
+
+Forty-first item 2 (DONE 2026-12-03, `pt430x2.cjs`, the Vault and HD Paytables at 430 by 932, 2x, WebGL on; PIL premultiplied PSNR at 104 device px): both Paytables draw 52 CSS px (104 device) and take the 192 copies (1.85 times, bytes only; the sprite tool parks the Vault and HD Paytable 192 rows at this size). The eight names are recorded at 104 px in the twenty-third item 2 (48.8 to 53.6 dB); star-192 at 104 px reads 54.1 dB. All pass. No change.
+
+Forty-first item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-second (2026-12-03)
+Written when the forty-first queue closed. Each item names its check.
+
+1. The lobby tiles at 1024 by 768, 1x, WebGL on (a small desktop, the 1x band between phones and the 1280 desktop): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The Vault and HD Paytables at 1024 by 768, 1x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
