@@ -16952,6 +16952,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W197b-1.
 
+## UI-W197b result (2026-12-03): search text survives a filter change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. "dice" then Slots: field "dice", 0 tiles, no count (no-match). Then Table games: field "dice", 34 tiles, "34 games match “dice”". The text persists and the count follows the filter. Clean; no change.
+
+## Section UI-W198b: next queue (2026-12-03)
+1. Standing: the whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`) once after these search changes; record the result. Check: exit 0 or the failing route named with its reason.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W198b-1.
+
 ## UI-W224 results
 
 - W224-1 Hero title at 390 by 844: two lines. Pass.
