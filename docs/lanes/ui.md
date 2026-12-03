@@ -12999,3 +12999,16 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W59 closed.
 
 Next: UI-W60-1: write five new Vision items (phone width, the whole game set in turn): the Lobby back link's hit area on the boost screens at 390 (`tap-size --width 390 threecard vaultboost`), the title-size count at 390 and 1280 on the boost screens, `text-widows --widths 360` on the boost screens, `audit --ids threecard,vaultboost --widths 390`, and `focus-return --width 390 --ids threecard,vaultboost` (the boost screens' Paytable), and start the first.
+
+## Section UI-W60: the boost screens at phone width (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `tap-size --width 390 threecard vaultboost`: 20 targets, 0 under 44 px.
+- 2. DONE: `focus-return --width 390 --ids threecard,vaultboost`: 3 dialogs (Paytables and numbers), 0 focus failures.
+- 3. DONE: `text-widows --widths 360 --ids threecard,vaultboost`: 575 measured, 0 one-word last lines.
+- 4. DONE: `audit --ids threecard,vaultboost --widths 390`: exit 0.
+- 5. DONE: `fold-check --width 390 --ids threecard,vaultboost`: 2 action buttons, 0 below the fold (the boost Deal is inside the fold at 390 by 844 now; UI-W30-3's 1005 px was the 1280 header case, not this one at phone width, recorded).
+- Section UI-W60 closed.
+
+Next: UI-W61-1: write five new Vision items for the lobby's search and filter row at 320 px (the filter pills' fit, `tap-size --width 320 lobby`, `text-widows --widths 320 --ids lobby`, `audit --ids lobby --widths 320`, `small-text --below 11 --width 320 --ids lobby`) and start the first.
