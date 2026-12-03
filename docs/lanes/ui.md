@@ -21186,3 +21186,8 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Reviewed the lobby at 1280x800 and 390x844 by screenshot. Desktop: clean (hero, claim card, progress, floor chips). Phone: clean except one thing considered.
 - V9dg-1 (decision, no change): at 390 px the 3D coin (`.hero-3d`, css/scene.css:129 and the 420px container rule) runs past the dotted frame (box 137 to 379 px, frame 147 to 366 px). This is the designed look: scene.css says the coin sits faded (opacity 0.55) "behind the title" on phones, and an earlier item (UI V4) placed it to clear the title. It is not a defect, so it is kept. Recorded so a later review does not re-open it.
 - Next: UI-V9dh. The lobby's visual review is done; the next items come from the game screens (a screenshot review of a few routes at 390) and are written into the queue when that review runs.
+
+## Section UI-V9dh: visual review of a game screen (2026-12-03)
+- V9dh-1: dice (`#/dice`) at 390x844, screenshot: the whole game fits one screen (table, roll mode, win chance, stats, chips, bet and Roll). Clean.
+- V9dh-2 (polish candidate, not changed): the stat labels wrap unevenly ("PAYOUT ON WIN" and "PROFIT ON WIN" take two lines, "MULTIPLIER" one). The values stay aligned and nothing clips, so it is recorded, not fixed. A later section may give the three labels one line each at 390 px (`arcade-hud.cjs` style check).
+- Next: UI-V9di, the same screenshot review of one more game (roulette) at 390, then the queue is re-written from what it shows.
