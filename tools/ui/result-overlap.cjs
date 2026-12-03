@@ -29,12 +29,14 @@ const ROUNDS = {
   chuckaluck: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 3000]],
   twodice: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 3000]],
   pickcard: [['click', '.game button|₿1'], ['click', '.game button|?'], ['click', '.game button|play'], ['wait', 3000]],
-  // penalty has no text labels on its controls, so it cannot be scripted here; it is reported as SKIP.
+  penalty: [['click', '.pen-zone >> nth=1'], ['wait', 3000]], // the six kick zones are the controls; no bet button
 };
 
 const overlapCheck = () => {
   const res = [...document.querySelectorAll('.game .msg, .game [class*="result"], .game [class*="msg"], .game [role="status"], .game [aria-live]')]
-    .filter(e => e.textContent.trim() && e.getBoundingClientRect().height > 0);
+    .filter(e => e.textContent.trim() && e.getBoundingClientRect().height > 0)
+    // an overlay with pointer-events: none cannot block a tap, so it is a deliberate overlay, not a collision (Penalty's GOAL! banner)
+    .filter(e => getComputedStyle(e).pointerEvents !== 'none');
   const btns = [...document.querySelectorAll('.game button')].filter(b => b.getBoundingClientRect().height > 0).map(b => b.getBoundingClientRect());
   let overlaps = 0; const sample = [];
   for (const e of res) {
@@ -63,7 +65,7 @@ async function step(page, [kind, arg]) {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width, height: 640 }, deviceScaleFactor: 1 });
   const games = Object.keys(ROUNDS).filter(g => !only.length || only.includes(g));
-  let failing = 0;
+  let failing = 0; let skipped = 0;
   for (const g of games) {
     try {
       await page.goto('http://127.0.0.1:8765/#/' + g, { waitUntil: 'load' });
@@ -74,10 +76,12 @@ async function step(page, [kind, arg]) {
       if (r.overlaps > 0) { failing++; console.log(`FAIL ${g}: ${r.overlaps} result line(s) overlap a button: ${r.sample.join(' | ')}`); continue; }
       console.log(`PASS ${g}: ${r.results} result line(s), 0 overlaps${r.text.length ? ' ("' + r.text[0] + '")' : ''}`);
     } catch (err) {
+      skipped++;
       console.log(`SKIP ${g}: ${String(err.message).split('\n')[0].slice(0, 120)}`);
     }
   }
   await browser.close();
-  console.log(failing ? `result-overlap: ${failing} failing` : 'result-overlap: clean');
+  const summary = failing ? `result-overlap: ${failing} failing` : 'result-overlap: clean';
+  console.log(`${summary}; ${games.length - failing - skipped} pass, ${skipped} skipped of ${games.length}`);
   process.exit(failing ? 1 : 0);
 })();

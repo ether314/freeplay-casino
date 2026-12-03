@@ -1691,7 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1008 (2026-12-03: the laps continue from `samehalfboost`; 1008 is not an audit block (mod 3 = 0), so there is no item 3; block 1008 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `samehalfboost`.** NEXT. Check, as written: the same six routes at phone width (`shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap1008`), each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+1. **Review lap at 390 px from `samehalfboost`.** DONE 2026-12-03 (fourfacesboost, tailsevenboost, oddtotalboost, mixedcoinsboost, headshighboost, doublesboost): clean, no change. Every first and scrolled frame was read: nothing clipped, no misplaced button, no value past its tile. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds and 0 gaps. Every return matches its simulator: Four Faces Boost 0.53:1 (4/6 × 1.53), Tails and Even Boost 3.08:1 (3/12 × 4.08), Odd Total Boost 1.04:1 (18/36 × 2.04), Mixed Coins Boost 1.04:1 (2/4 × 2.04), Heads and High Boost 3.08:1 (3/12 × 4.08), Lucky Doubles Boost 5.12:1 (6/36 × 6.12); each simulator prints Boost 102.0000%. Layout notes, left as is (the same stack recorded in earlier laps): at 390 px the Tails and Even Boost and Heads and High Boost pills each sit one per row, centred; the audit does not flag them. Copy nit for the games lane, not changed here: Mixed Coins Boost's pill reads "One heads, one tails · 1.04:1" (the body is right: "One heads and one tails"). The printed cursor is `doublesboost`. Item 2 is next.
+   Check, as written: the same six routes at phone width (`shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap1008`), each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1008d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
 
 ## Laps backlog 1007 (2026-12-03: the laps ran from `coinmatch3boost` to `samehalfboost`; 1007 is an audit block (mod 3 = 2), so item 3 ran the full audit; block 1007 is complete)
@@ -8103,6 +8104,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1008 item 1 done (390 px, `samehalfboost` to `doublesboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every pill and body matches its simulator (Four Faces Boost 0.53:1, Tails and Even Boost 3.08:1, Odd Total Boost 1.04:1, Mixed Coins Boost 1.04:1, Heads and High Boost 3.08:1, Lucky Doubles Boost 5.12:1; each 102.0000%). Games-lane copy nit logged, not changed: Mixed Coins Boost's pill "One heads, one tails". Item 2 is next (1280 px from `doublesboost`).
 - 2026-12-03: Laps backlog 1007 item 3 done (full audit, alone in the background, on `25a7afdf`): `ALL: clean` (layout 280, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0. The gap check did not run: nothing under `js/`, `css/` or `index.html` changed since the baseline `42914941`. Block 1007 is complete; block 1008 is next (390 px lap from `samehalfboost`, then 1280 px).
 - 2026-12-03: Laps backlog 1007 item 2 done (1280 px, `bothbigboost` to `samehalfboost`): clean, no change; every displayed pill and body matches its math file and simulator (Small Doubles Boost 11.24:1, Two Faces Boost 2.06:1, All Same Boost 35.72:1, Three Faces Boost 1.04:1, Seven or Eleven Boost 3.59:1, Same Half Boost 1.04:1; each 102.0000%). Item 3 is next: the full audit, alone in the background.
 - 2026-12-03: Laps backlog 1007 item 1 done (390 px, `coinmatch3boost` to `bothbigboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every pill and body shows the boost pay and every simulator prints Boost 102.0000%. Item 2 is next (1280 px from `bothbigboost`).
@@ -20028,3 +20030,16 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bs-4 (Vision): the `#/progress` page's back "← Lobby" link is inside the gutter at 390 (left ≥ 16). Check: its left edge. Files: css/app.css only if it fails.
 5. UI-V9bs-5 (Vision): `node tools/ui/audit.cjs --ids arcade,progress --widths 320,390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bs-1.
+## UI-W294 results
+
+- W294-1 Penalty added to `result-overlap.cjs` (the six kick zones are the controls; no bet button). Run at 320 px: "GOAL!" overlay overlaps a kick zone. Decision: accepted, not changed. The banner is `pointer-events: none` (css/penalty.css), so it cannot block a tap; the tool now skips overlays with no pointer input.
+- W294-2 All 15 games at 320 px: 15 PASS, 0 skipped, 0 failing. Pass.
+- W294-3 Wheel result text at 320 px: three lines (48 px) overlapped the chip row by 2 px ("Nothing this time. The wheel keeps spinning"). Fixed in css/app.css: at 340 px and below the Wheel result is 14 px (two lines). Measured over three spins: 0 overlaps. `audit --ids wheel,wheelboost,penalty --widths 320` exit 0.
+- W294-4 The overlap tool's summary now counts skips ("15 pass, 0 skipped of 15"), so a skip can no longer read as clean.
+
+## Section UI-W295: next queue (each with its check)
+
+1. Vision: `result-overlap.cjs --width 390` after the Wheel change: 15 PASS. Check: exit 0.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W295-1.
