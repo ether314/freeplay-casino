@@ -14301,3 +14301,8 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The lobby's filter row at 390 px (screenshot, scrolled to the pills). Check: `text-widows --widths 390 --ids lobby` 0 lone words (done in UI-W113) plus the screenshot read.
   5. The progress route at 320 px (screenshot the top two cards). Check: `audit --ids progress --widths 320` exit 0 (done) plus the screenshot read.
 - Next: UI-W139-1 (write the scripted Gem Swap match).
+
+## Section UI-W139 closed (2026-12-03)
+
+- Item 1 DONE: `tools/playtest/gemswap-win.cjs` (new, shared playtest tooling): tries adjacent swaps until one scores, screenshots the win readout, exits 0 on a win. Run at 390 px: won, "+30" (exit 0). Screenshot read: the "+30" readout sits under the board and is fully visible; the board, score and buttons fit. No fault.
+- Items 2 to 5: carried to UI-W140.
