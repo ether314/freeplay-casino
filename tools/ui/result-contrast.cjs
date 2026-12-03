@@ -18,6 +18,8 @@ const { chromium } = require('playwright');
 const GAMES = {
   dice: { setup: [['click', '.game button|₿1'], ['wait', 300]], action: [['click', '.game button|roll'], ['wait', 2500]], msg: '.dice-message' },
   wheel: { setup: [], action: [['click', '.game.wheel-game button|spin'], ['wait', 9000]], msg: '.dice-message' },
+  crash: { setup: [['click', '.game button|₿1'], ['click', '.game button|1.5×'], ['wait', 300]], action: [['click', '.game button|bet'], ['wait', 12000]], msg: '.crash-message' },
+  roulette: { setup: [['click', '.spot[data-key="red"]'], ['wait', 300]], action: [['click', 'button|spin'], ['wait', 35000]], msg: '.rl-msg' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -50,7 +52,9 @@ async function step(page, [kind, arg]) {
       const el = page.locator(game.msg).filter({ hasText: /\S/ }).first();
       if (!(await el.count())) { await page.close(); continue; }
       const info = await el.evaluate(e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { text: e.textContent.trim().slice(0, 48), color: getComputedStyle(e).color, box: { x: r.left, y: r.top, w: r.width, h: r.height } }; });
-      if (seen.has(info.color)) { await page.close(); continue; }
+      const outcome = /no win|not this time|before you cashed|lost/i.test(info.text) ? 'lose' : 'win';
+      const key = outcome + ' ' + info.color;
+      if (seen.has(key)) { await page.close(); continue; }
       await el.evaluate(e => { e.style.color = 'transparent'; e.style.textShadow = 'none'; });
       const png = await page.screenshot({ clip: { x: info.box.x, y: info.box.y, width: info.box.w, height: info.box.h } });
       const px = await page.evaluate(async (b64) => {
@@ -64,9 +68,9 @@ async function step(page, [kind, arg]) {
       const med = sorted[Math.floor(sorted.length / 2)][0];
       const fg = info.color.match(/rgba?\(([^)]+)\)/)[1].split(',').map(v => parseFloat(v));
       const r = ratio(fg.slice(0, 3), med);
-      seen.set(info.color, r);
+      seen.set(key, r);
       if (r < 4.5) failing++;
-      console.log(`${r >= 4.5 ? 'PASS' : 'FAIL'} ${id} ${info.color} ${r.toFixed(2)}:1 on rgb(${med.join(',')}) | "${info.text}"`);
+      console.log(`${r >= 4.5 ? 'PASS' : 'FAIL'} ${id} ${outcome} ${info.color} ${r.toFixed(2)}:1 on rgb(${med.join(',')}) | "${info.text}"`);
     } catch (err) {
       console.log(`ERROR ${id} try ${n + 1}: ${String(err.message).split('\n')[0].slice(0, 100)}`);
     }

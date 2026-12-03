@@ -1,3 +1,15 @@
+## UI lane: a tap does not leave buttons and cards lit on a touch screen
+
+Four more hover highlights (the step, the spin button, the dice faces and the progress ranks) now apply to mouse hover only, like the rest of the lobby. A tap no longer leaves them lit.
+
+## UI lane: a tapped "Jump back in" chip does not stay raised
+
+The recently played chips lift and lighten on a mouse hover only. On a touch screen a tap no longer leaves them raised.
+
+## UI lane: a tap no longer leaves the top-bar buttons brighter
+
+The top-bar buttons brighten on mouse hover only. On a touch screen a tap no longer leaves them lit.
+
 ## UI lane: the game blurbs in the lobby are 13 px
 
 The one-line description under each game name was 12.5 px. It is now 13 px, which reads more easily on a phone.

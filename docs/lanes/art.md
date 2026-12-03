@@ -6404,6 +6404,8 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
 | `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
+| `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) |
+| `crown-halo-192.webp` | 205 and 209 px (1280 by 720, 2x) | 40.0 and 39.4 | 2026-12-03 | keep (passes; 209 px is 0.4 dB above the bar, the closest crown copy in the table) |
 | `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
 | `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
@@ -7089,4 +7091,50 @@ Queue, one-hundred-sixty-second, results (2026-12-03)
 Queue, one-hundred-sixty-third (2026-12-03)
 1. Paytable at 2560 by 1440, 1x (slots, a QHD desktop not yet in the sweep set): `SIZES=2560x1440@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
 2. Win sweep at 2560 by 1440, 1x (slots): `SIZES=2560x1440@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-third, results (2026-12-03)
+1. Paytable at 2560 by 1440, 1x: DONE. 8 icons at 48 px, all at 45.2 dB or higher (the same values as the other 1x desktops).
+2. Win sweep at 2560 by 1440, 1x: DONE. 5 halo-192 copies at 146 px, RESULT every copy at or above 39 dB; lowest crown-halo-192 at 49.7 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-fourth (2026-12-03)
+1. Paytable at 1280 by 720, 1x (slots, a 720p laptop): `SIZES=1280x720@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
+2. Win sweep at 1280 by 720, 2x (slots): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-fourth, results (2026-12-03)
+1. Paytable at 1280 by 720, 1x: DONE. 8 icons at 48 px, all at 45.2 dB or higher.
+2. Win sweep at 1280 by 720, 2x: FAILED (exit 1). `diamond-halo-192.webp` at 191 px reads 37.0 dB, under the bar (crown-halo-192 at 192 px is 66.2 dB, emerald 39.8 and amethyst 40.4 at 191, star-burst-288 42.2). Cause, measured: the 192 copy is lossless and matches its own truth at 192 px exactly (70.8 dB) but misaligns at any other width. A 384 image halved to 192 and resized to 190, 208 or 224 px reads 34 to 38 dB against the direct resize of the 384, because the diamond's sharp edges show a sub-pixel shift. The crown's and the star's soft glows do not show it. The committed master, `diamond-halo.webp` (lossy 384), reads 43.96 dB against its rebuilt truth at 191 px, so the master is fine.
+   FIX (shipped with this commit): the diamond halo now takes `diamond-halo-288.webp` in the 192 slot (games-lane chooser, one line in `js/games/slots.js`, logged in cross-lane.md as a cross-lane change). The 288 is re-encoded lossless (58,012 B, was 14,886 B lossy, `gemrush-halos.sh` now writes it lossless): 53.6 dB at 103, 52.5 at 146, 51.6 at 191, 50.0 at 206, 47.0 at 234. The 192 copy stays as it is (it passes at 192 and at 103 to 114). Only diamond halos draw the 288, and only when the chooser picks its slot; no other halo changed.
+   Still to do: a diamond must draw at 1280 by 720, 2x to re-run the sweep's RESULT (queue 165 item 1).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-fifth (2026-12-03)
+1. Win sweep at 1280 by 720, 2x, until a diamond draws: `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line; a diamond-halo-288 line at 191 px reads 40 dB or more. If no diamond draws in 300 s, record that and re-run the direct check: `python3 -I tools/playtest/win-psnr.py 191 <the committed 288 with the master beside it>` (the 43.5 dB scratch value).
+2. Paytable at 1280 by 720, 2x (slots, 96 copies at 48 CSS px): `SIZES=1280x720@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-fourth, closed (2026-12-03): the diamond fix is shipped (a7f04957, cross-lane change for the games lane), and queue 165 item 1 re-ran the 1280 by 720 2x sweep: RESULT every copy at or above 39 dB, 13 copies, no diamond drawn in 300 s (the direct check is the scratch value, 43.5 dB at 191 px, against the committed 288). The crown halo 192 copies at 193, 195, 205 and 209 px read 41.6, 40.5, 40.0 and 39.4 dB; the 209 px row is the closest crown copy in the watch table. The star burst at 190 and 191 px reads 42.2 dB. Other copies: emerald-halo-192 39.8, amethyst-halo-192 40.4, topaz-halo-192 40.1 at 191 px (all on the watch list as the 192 family near the bar; no change).
+
+Queue, one-hundred-sixty-fifth, results (2026-12-03)
+1. Win sweep at 1280 by 720, 2x: DONE, RESULT every copy at or above 39 dB (13 copies; no diamond drawn; see above).
+2. Paytable at 1280 by 720, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher (lowest ruby-96 at 59.9, the same as the other 2x desktops).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-sixth (2026-12-03)
+1. The diamond's 288 copy at its drawn widths, with the chooser's new slot, from a real draw: `SIZES=1366x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs` (a size where the diamond's 288 is the chosen rung, if one draws). Check: a `diamond-halo-288.webp` line and its dB at the drawn width (40 or more), or a line saying none drew in 300 s.
+2. The crown halo 192 at 209 px (the closest crown copy in the table, 39.4 dB): measure the crown halo 384 master at 209 px against the copy the browser draws there, to see whether the chooser's 192 pick is still the right one at 205 to 209 px: `python3 -I tools/playtest/win-psnr.py 209 /home/user/freeplay-casino/assets/symbols-3d/webp/crown-halo-192.webp` (the 39.4 value re-read at its own draw width), then the 288 rung for the crown if it is needed (a lossless 288 from the crown's shine script, scratch only). Check: the dB values; a decision recorded (keep 192, or propose the crown's 288 to the games lane).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-sixth, results (2026-12-03)
+1. Win sweep at 1366 by 768, 2x, until a diamond draws: DONE, RESULT every copy at or above 39 dB (7 copies: star burst at 198 and 205 px 41.9 and 41.7; the halos at 206 and 207 px drew masters). No diamond in 300 s; the diamond's direct check stands (43.5 dB at 191 px, scratch).
+2. The crown halo 192 at 209 px, re-read at its drawn width: 39.4 dB (205 px 40.0), passes the bar. The crown's lossy 288 at 209 px reads 40.2 dB.
+   DECISION (recorded, no change): against its own truth (the crown's shine-script halo image, rebuilt in scratch, lossless), the crown master is 38.3 to 38.9 dB at 191 to 209 px, under the bar, and the crown 192 copy is 35.6 to 36.7 dB. A lossless crown 288 reads 50.5 to 51.0 dB against the truth, the only crown copy near it. The same fix as the diamond would need a lossless crown 288 (80,488 B, was 27,110 B) in the 192 slot, and a lossless 384 master (80,650 B, was 33,894 B) so the sweep's reference is honest; about +100 KB on every crown win at 2x desktops. Not done: the lane's standard (copy against master) passes the 192 copy at 39.4, the 288 lossless would read 38.5 against the lossy master (the lossy master shares the lossy 288's noise, so the lane's own method penalises the better copy), and the bytes are a budget decision. Revisit with the owner's art budget; until then the crown stays as it is. Vision item for later: "crown halo: lossless 288 and 384 with a chooser change, +100 KB per crown win, measured against truth".
+3. Paytable at 1366 by 768, 2x: not yet run; see queue 167.
+4. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-seventh (2026-12-03)
+1. Win sweep at 1920 by 1080, 1x, until a diamond draws (the diamond's 288 slot at 146 px, a downscale of the lossless 288): `SIZES=1920x1080@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: a `diamond-halo-288.webp` line and its dB at 146 px (40 or more), or a line saying none drew in 300 s.
+2. Paytable at 1366 by 768, 2x (slots): `SIZES=1366x768@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
