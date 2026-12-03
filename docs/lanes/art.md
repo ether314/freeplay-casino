@@ -9261,3 +9261,13 @@ Queue, three-hundred-and-forty-ninth (2026-12-03)
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since b7498528. Check: one line here.
 
 Next: queue 349 item 1.
+
+Queue, three-hundred-and-twenty-ninth, results (2026-12-03; run through `tools/playtest/art-bands.sh`)
+1. Band check at 1280 by 720, DPR 1.5: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 8 copies drawn).
+2. Band check at 1920 by 1080, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 31 copies drawn; the crown-64 watch row at 60 px is in this run and passes).
+3. Band check at 390 by 844, DPR 3, lobby only: DONE, exit 0, 5 raster icons. LIMIT (queue 325): all five are drawn from the masters, so each reads 99 dB against itself; the copies are not measured at this size. The script reports them as passing, and that pass is not a copy measurement.
+
+Queue, three-hundred-and-thirtieth (2026-12-03)
+1. Band check at 1366 by 768, DPR 1.25: `SIZES=1366x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Band check at 1280 by 800, DPR 2: `SIZES=1280x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1. Sins at 2x may draw only masters (queue 319); say so in the line if the sins part reports no 288.
+3. Band check at 320 by 568, DPR 2 (the smallest phone, the lobby's real 288 copies): `SIZES=320x568@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby part must show raster 288 copies, not masters (the count is recorded here).
