@@ -15604,21 +15604,35 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `tile-art --widths 1280` exit 0.
 - Next: UI-W168-1 (lobby "dice" search read at 1280 px).
 
-## Section UI-W167 carried reads and UI-W168 result (2026-12-03): one fix (lobby blurbs level above 1040 px)
+## UI-W179 result (2026-12-03)
 
+- Blackjack at 320 px after Stand (item 1): audit clean, hscroll 0 (the three buttons share a row). The dealer's turn takes about 4 to 7 seconds: at 3.5 s the table still showed Dealer 5 and the action row; at 7 s the result read "Blackjack! Pays 3 to 2. +₿7.50" with Dealer 20 and You 21, and the chips, BET ₿5.00, Clear and Deal fit on one row.
+- Lobby claim card at 320 px with Add under ₿100.00 (item 2): audit clean, hscroll 0. The Add ₿100.00 button is full width; "Under ₿100.00 you can add ₿100.00 at any time." wraps to two lines and fits. The achievement toast covers the hero's top for its two seconds (temporary).
+- Keno at 390 px after ten picks and Play (item 3): audit clean, hscroll 0. The hits show green and the misses red; the balance moved to ₿110.00. The achievement toast sits over the "Pick 10 of 80" line while it is up; the result line is below the first screen and is not read in this frame.
+- Mines at 360 px (item 4): audit clean; the bet line is one row and Start's bottom is 842 of 844.
+- Wheel at 360 px during a spin (item 5): audit clean; four runs of a spin, sideways scroll 0 px each (the UI-W175-2 clip holds at 360).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W180: next queue, by looking
+
+1. Keno at 390 px after Play: read the result line below the board. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read at scrollY 300 after Play.
+2. Blackjack at 320 px: the dealer's turn is slow (4 to 7 s). Decide whether the result line reads before the next Deal; record the decision. Check: `audit --ids blackjack --widths 320` exit 0 plus the timed read of the result line.
+3. Achievement toast on Keno at 390 px: it covers the "Pick 10 of 80" line for two seconds. Decide whether the top placement should start below the game head (about 170 px) on the game screens. Check: `audit --ids keno --widths 390` exit 0 plus the measurement of the toast's top against the game title's bottom.
+4. Lobby at 360 px: read the hero and the Daily tokens card at the in-between width. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+5. Vault Rush at 360 px after one spin: the reel frame and the Spin row at the in-between width. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read after one spin.
+
+- Next: UI-W180-1 (Keno at 390 px, the result line after Play).
+
+## Section UI-W167 carried reads and UI-W168 result (2026-12-03): one fix (lobby blurbs level above 1040 px)
 - UI-W168-1 lobby search "dice" at 1280 px (carried from UI-W167-2): audit exit 0; screenshot read showed a fault: "Dice Climb Boost" wraps its title to two lines and "Dice Climb" stays on one, so the blurbs of one row started 28 px apart (blurb top 236 px against 264 px, measured at 1041, 1280 and 1440 px). FIXED: `@media (min-width: 1041px) { .tile-title { min-height: 3em } }` at the end of `css/app.css`, the same two-line reserve the 481 to 1040 px bands already keep. Measured after: every blurb of the row starts at 264 px at 1041, 1280 and 1440 px. Checks after: `audit --ids lobby` exit 0 at 1280 and 1440 px; `tile-art --widths 1280` exit 0; screenshot read at 1280 (blurbs and ENTER level). CHANGELOG line added.
 - UI-W168-2 Hi-Lo at 1280 px (carried from UI-W167-3): screenshot read: felt, Deal, chips and bet row fit. No change.
 - UI-W168-3 lobby "gem" at 320 px: not re-run (the lobby changed only at 1041 px and up, so the 320 px result of UI-W162-1 stands).
 - UI-W168-4 `audit keyboard --ids lobby --widths 390` exit 0 (1 screen).
 - UI-W168-5 `tile-art --widths 1280` exit 0 (280 tiles, 0 faults).
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-
 ## Section UI-W169: next queue, by looking (2026-12-03)
-
 1. Lobby at 1024 px (below the new 1041 px rule, so unchanged): `tile-art --widths 1024` exit 0 and `blurbtop`-style measure: blurbs in a row level at 1024 px (the 850 to 1040 band keeps its own reserve).
 2. Lobby at 1440 px, the full grid with no search: screenshot read of the first two rows (the rule now applies to every title).
 3. Lobby at 390 px with "dice": `audit --ids lobby --widths 390` exit 0 (the phone layout is not touched by the new rule; confirm).
 4. Lobby at 1920 px: `tile-art --widths 1920` exit 0 (the new rule applies at every wide width).
 5. Standing: `text-widows --widths 1440 --ids lobby` exit 0.
-
 - Next: UI-W169-1 (lobby blurb level at 1024 px).
