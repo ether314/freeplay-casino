@@ -17,7 +17,11 @@ const { execFileSync } = require('child_process');
 const report = opt('--report', '');
 // --ids all runs every game in turn (one child process each) and writes the lines to --report.
 if (id === 'all') {
+<<<<<<< HEAD
   const games = ['dice','wheel','crash','roulette','sicbo','hilo','craps','pickthree','keno','mines','horses','chuckaluck','twodice','pickcard','penalty'];
+=======
+  const games = ['dice','wheel','crash','roulette','sicbo','pickthree','keno','mines','horses','chuckaluck','twodice','pickcard','penalty','bothblack'];
+>>>>>>> origin/main
   const lines = []; let bad = 0;
   for (const g of games) {
     let out = '';
@@ -51,6 +55,8 @@ const GAMES = {
   twodice: { setup: [['click', '.game button|7'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 3000]], msg: '.dice-message' },
   pickcard: { setup: [['click', '.game button|₿1'], ['click', '.game button|?'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 3000]], msg: '.dice-message' },
   penalty: { setup: [], action: [['click', '.pen-zone >> nth=1'], ['wait', 3000]], msg: '.pen-banner' },
+  // UI-W358-1: two cards, resolved on Deal; each fresh page is one round, so both outcomes are reached in a few tries.
+  bothblack: { setup: [['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|deal'], ['wait', 1500]], msg: '.dice-message' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };

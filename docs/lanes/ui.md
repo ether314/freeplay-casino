@@ -22499,3 +22499,12 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W358: queue (each with its check)
 1. Add a bothblack round to tools/ui/result-contrast.cjs (setup and action from js/games/bothblack.js; the outcome line selector from its file). Check: `node tools/ui/result-contrast.cjs --ids bothblack --width 390` exits 0 with two outcome colours, or it exits 2 with the reason recorded.
 - Next: UI-W358-1.
+
+## UI-W358-1 result (2026-12-03)
+- result-contrast.cjs: bothblack round added (GAMES entry and the `all` list). Setup: ₿1 chip; action: Deal; message `.dice-message`.
+- `--ids bothblack --width 390 --tries 12`: win "Both black! You win ₿17.52." 9.43:1; lose "At least one red card. Not this time." 10.27:1. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W359: queue (each with its check)
+1. Run `node tools/ui/result-contrast.cjs --ids all --width 390 --report <scratchpad>/rc-all.txt` (about several minutes; foreground, timeout 590000). Check: report ends DONE with exit 0, or the failing games are recorded with their lines.
+- Next: UI-W359-1.
