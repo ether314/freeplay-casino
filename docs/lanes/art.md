@@ -9054,3 +9054,13 @@ Written when the three-hundred-and-thirty-second queue closes. Each item names i
 1. The frame at its drawn 9-slice box on a 390 by 844, 2x phone and a 1280 by 720, 1x desktop (`gemrush-frame.webp`, `css/scene.css` line 270; its rect from the page): read by eye at that size, against the frame's own look at 1x. Its bytes are not changed by this item, and the decision of queue 332 item 2 comes first if it changes the file. Check: one line per box.
 2. The byte budget after any change: `node tools/assets/weight.cjs --width=390 --dpr=2 --json slots slotsboost`, in KB (bytes / 1000). Check: both under 770 KB, or a fix or a parked line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
+
+Queue, three-hundred-and-twenty-sixth, results (2026-12-03)
+1. Phone lobby at 320 by 568, DPR 2, scrolled: DONE. RESULT every icon at or above 39 dB (5 raster, real 288 copies drawn at 189 to 198 px; lowest crown-288 at 192 px, 49.6 dB). The master limit of queue 325 is 3x only.
+2. Paytable (slots) at 1024 by 768, DPR 1: DONE. RESULT every icon at or above 39 dB (8 raster; lowest crown-64 at 48 px, 45.6 dB).
+3. Sins win sweep at 1024 by 768, DPR 1 (IDS=lust, 8 copies drawn): DONE. RESULT every copy at or above 39 dB (288 copies at 119 to 122 px, lowest envy-win-288 at 119 px, 50.7 dB).
+
+Queue, three-hundred-and-twenty-seventh (2026-12-03)
+1. Paytable (slots) at 1280 by 800, DPR 1: `SIZES=1280x800@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+2. Lobby at 1280 by 800, DPR 1: `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Sins win sweep at 1280 by 800, DPR 1 (IDS=lust): `IDS=lust SIZES=1280x800@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
