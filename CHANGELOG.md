@@ -1,6 +1,9 @@
 ## UI lane: Roulette's vertical column labels pass taps through to their spots
 
 On phones the "1st 12", "2nd 12" and "3rd 12" labels are drawn inside 44 px spots. The labels now pass taps through, so a tap on a label is a tap on its spot.
+## UI lane: a search shows how many games match
+
+While a search is typed, a line under the field reads "68 games match “dice”" (the count is announced to screen readers). It hides when the field is empty.
 
 ## UI lane: the chips on Mines and Coin Flip are 44 px at 320 px
 

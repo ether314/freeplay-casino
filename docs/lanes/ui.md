@@ -16253,9 +16253,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W200-1 (Roulette and Keno tap sizes at 320).
 
+## UI-W181b result (2026-12-03): search count shipped; contrast clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search count (shipped, `js/lobby.js` and `css/app.css`, CHANGELOG entry): "68 games match “dice”" under the field while typed; hidden when empty; "0 games match" with the no-match line on zero results. Probe: count equals the visible tiles (68), no page errors. Lobby audit at 390 and 1280 exit 0; contrast lobby exit 0. Read: the line sits just under the field, above the first tile.
+- Decision: the count is `aria-live="polite"` and muted (existing `--muted` token); the native search clear (x) is kept and enlarged to 32px (UI-W180b-2).
+- 2. Blackjack after-deal read: still carried; not read this section.
+
+## Section UI-W182b: next queue (2026-12-03)
+1. Blackjack after-deal read at 390 px (carried from UI-W178b-4). Check: the read; fix only a clipped action.
+2. Vision: the search count's pluralisation with a single match: probe `"lucky"` or any query with one match (expect "1 game match"), fix the verb to "matches" for one. Files: `js/lobby.js`. Check: probe for a one-match query reads "1 game matches".
+3. Vision: the search field's native clear on desktop (1280): probe that the × is not too large next to the field border. Files: `css/app.css`. Check: `audit --ids lobby --widths 1280` exit 0 and a read.
+4. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W182b-2.
+
 ## UI-W200 results
 
-- W200-1 Roulette and Keno tap sizes at 320: 193 targets; one reported under 44 px: the vertical "1st 12" label span (11 by 27) inside a 44 px spot. The tool counts the span because it inherits the pointer cursor (its own caveat). Fix shipped: `.rt-grid .spot .lbl { pointer-events: none }` at phones (css/app.css), so a tap goes to the spot. The tool still lists the span after the fix, because it does not read pointer-events; this is recorded as the tool's limit, not a missed target. Audit `roulette` at 320 clean.
+- W200-1 Roulette and Keno tap sizes at 320: 193 targets; one reported under 44 px: the vertical "1st 12" label span (11 by 27) inside a 44 px spot. The tool counts the span because it inherits the pointer cursor. Fix shipped: `.rt-grid .spot .lbl { pointer-events: none }` at phones (css/app.css). The tool still lists the span after the fix because it does not read pointer-events; recorded as the tool's limit. Audit `roulette` at 320 clean.
 - W200-2 focus-return: 294 dialogs opened and closed by Escape, 0 without focus back on the opener. Pass.
 - W200-3 dialog-widows: 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
 - W200-4 and W200-5 not yet run this cycle (queued).
