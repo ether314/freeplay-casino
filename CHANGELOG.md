@@ -1,6 +1,6 @@
-## Art lane: the Gem Rush lobby tile is sharper on a 1x screen
+## UI lane: High-Low's Deal button is above the fold at 320 px
 
-On a laptop or any 1x screen, the Gem Rush tile's picture is now a lossless 192 px copy instead of a lossy 160 px one, so the ring, the crown and the diamond keep their edges at its drawn size (about 154 px). The page takes 19 KB more on those screens only; phones and 2x and 3x screens are unchanged.
+At 320 px the two cards sit side by side again, slightly smaller, so the Deal button is visible on a short phone without scrolling.
 
 ## UI lane: the crash cash-out choices fit one row at 320 px too
 
