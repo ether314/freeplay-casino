@@ -11778,3 +11778,15 @@ Next: UI-V80-1.
 - 2026-12-03: 390 by 844 folds now 12 of 280 (fold-check, run this pass): baccarat, baccaratboost (1037), boostdice (1036), keno and kenoboost (1469), lottery (902), mines and minesboost (961), roulette (1795), rouletteboost (1824), threecardboost (864), wheel (1008).
 - 2026-12-03: threecardboost (20 px over) cause found, not changed: the title 'Three Card Poker Boost' (`js/games/threecard-boost.js` line 9) is too wide to sit beside the back link at 390 px, so the title drops to its own line and the header is 96 px tall (the plain screen's is 66). The fix is a shorter title, a games-lane copy decision, and the title must still match the lobby tile for `name-check.cjs`; recorded as a cross-lane question, no change.
 - 2026-12-03: UI-V80 Lottery re-check, decision recorded: the Lottery is already at its spacing floor (`css/app.css` lines 922 to 923: panel padding 10 px, grid gap 4 px; the cells stay 44 px by the tap rule). Picks in one row saves about 42 px and leaves about 16 px over, which needs the picks on the label's row (a layout change). Not made; the owner's option is that layout change, recorded as a known limit.
+
+## Section UI-V81 backlog (2026-12-03: the routine's "keep working"; the open 390 by 844 folds, one measured decision each; take them in order)
+
+Weekly figure: not visible; five-hour figure: not visible (the session's usage display is not readable from the lane, so the 98% stop cannot be read; the lane keeps working as the notes allow).
+
+1. Mines (961 px): shrink the cells to 48 px, the readout and the chips, and measure; the expected saving is about 90 px, 27 px short. If it still folds, record the figure and stop there. Check: `fold-check.cjs --width 390 --height 844` lists `mines`, with the figure.
+2. Dice (plain, 1046 px) and its boosted twin: the readout in one row of three, 48 px chips (about 95 px). Measure and record; no partial change unless the fold closes. Check: the same fold check.
+3. Keno, Roulette, Wheel (1469, 1795, 1008 px): measure the tallest block on each and write one decision each (a layout the owner can accept). No code change without the measurement. Check: a written reading with the block heights.
+4. Baccarat (1037 px): the road row out of the play column at 560 px and under (26 px), measure. Record whether the total closes. Check: `fold-check` lists `baccarat` with its figure.
+5. Vision: the 320 by 568 phone folds, the count against the recorded 258 of 262. Check: the count is recorded; not higher.
+
+Next: UI-V81-1.
