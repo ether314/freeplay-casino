@@ -8597,3 +8597,43 @@ Queue, three-hundred-and-sixth (2026-12-03)
 1. Lobby at 1366 by 768, 2x, re-run after main's latest changes (queue 293 ran the 1x; 2x on record from queue 274): `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Paytable (slots) at 1440 by 900, 2x, re-run after main's latest changes (queue 267 ran it once): `SIZES=1440x900@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-sixth, results (2026-12-03)
+1. Lobby at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. Paytable (slots) at 1440 by 900, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-seventh (2026-12-03)
+1. Sins at 1366 by 768, 2x, direct check of the seven 288s at 233 px (the laptop's 2x band top, the same px as the 1x check in queue 305): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Paytable (slots) at 2560 by 1440, 1x, re-run after main's latest changes (queue 233 ran it once): `SIZES=2560x1440@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-seventh, results (2026-12-03)
+1. The seven sins' 288s at 233 px (direct, the laptop's 2x band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+2. Paytable (slots) at 2560 by 1440, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-eighth (2026-12-03)
+1. Lobby at 2560 by 1440, 2x, re-run after main's latest changes (queue 210 ran it once): `SIZES=2560x1440@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 2560 by 1440, 2x, direct check of the seven 288s at 190 px (the largest 2x desktop's band; on record only at 233 px for this width): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-eighth, results (2026-12-03)
+1. Lobby at 2560 by 1440, 2x: DONE. RESULT every icon at or above 39 dB (12 raster, 1 vector skipped).
+2. The seven sins' 288s at 190 px (direct, the largest 2x desktop's band): DONE, all at or above 39 dB. Lowest sloth 40.5; greed 41.0.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-ninth (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 1x, re-run after main's latest changes (queue 245 ran it once): `SIZES=1680x1050@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1680 by 1050, 1x, direct check of the seven 288s at 190 px (on record only at 233 and 150 px for this width): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-ninth, results (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 190 px (direct, the large laptop's 1x band): DONE, all at or above 39 dB. Lowest sloth 40.5; greed 41.0.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-tenth (2026-12-03)
+1. Lobby at 1680 by 1050, 1x, re-run after main's latest changes (queue 246 ran it once): `SIZES=1680x1050@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 1280 by 1024, 2x, re-run after main's latest changes (queue 284 ran the lobby; the slots Paytable at this size is on record only at 1x from queue 229): `SIZES=1280x1024@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
