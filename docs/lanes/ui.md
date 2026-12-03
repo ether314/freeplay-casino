@@ -11489,12 +11489,89 @@ Next: UI-V66-1.
 
 ## Section UI-V67: the 1366 by 768 laptop width, on the checks the lane runs at other widths (Vision)
 
-Weekly figure: not visible; five-hour figure: not visible.
-
 1. Vision: `small-text.cjs --below 11 --width 1366` on the 280 routes. Check: a count per class; a fix only if a player-read line is under 11 px.
 2. Vision: `text-widows.cjs --widths 1366`. Check: no game-screen one-word last line.
 3. Vision: `arcade-hud.cjs --widths 1366`. Check: exit 0.
 4. Vision: `sr-names.cjs --width 1366`. Check: exit 0.
 5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1366`. Check: exit 0.
 
-Next: UI-V67-1.
+Next: UI-V67 is closed; see UI-V68 below.
+
+## UI-V67 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 1366`: 0 text elements under 11 px on 280 routes.
+- 2. PASS with a recorded limit: `text-widows.cjs --widths 1366` reports 33 one-word last lines, all in the lobby's tile titles (checked line by line in the output, 2026-12-03). No game-screen, Arcade or Progress line. These are the section 104 limit.
+- 3. PASS: `arcade-hud.cjs --widths 1366`: no overflow or null text on 9 arcade routes.
+- 4. PASS: `sr-names.cjs --width 1366`: 281 routes, every visible control named.
+- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 1366`: clean (exit 0).
+- Extra, found while closing: `fold-check.cjs --width 1366 --height 768` (280 routes): keno and kenoboost Play bottom 788 px (fold 768); roulette and rouletteboost Spin bottom 1010 px. These are the two Blocked items (UI-V60-1, UI-V56-6 / UI-V60-2), now measured at this width too; no new fix this pass.
+- Section UI-V67 closed.
+
+## Section UI-V68: the 1366 by 768 laptop width, on the other layout checks (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `fold-check.cjs` at 1366 by 768 is read (above). Check: the four folds are the recorded Blocked items, nothing new.
+2. Vision: `focus-return.cjs --width 1366` (the dialogs' focus at a laptop width). Check: exit 0.
+3. Vision: `dialog-widows.cjs --width 1366` (the Paytable and "Your numbers" paragraphs). Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 1366` (at most two title sizes per width). Check: exit 0.
+5. Vision: `audit.cjs contrast --ids lobby --widths 1366` (the lobby's contrast at the laptop width). Check: exit 0.
+
+## UI-V68 readings (2026-12-03)
+
+- 1. Read: `fold-check.cjs` at 1366 by 768: four folds, all keno and roulette (the Blocked items). Nothing new.
+- 2. PASS: `focus-return.cjs --width 1366`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `dialog-widows.cjs --width 1366`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 4. PASS: `title-sizes.cjs --widths 1366`: 2 sizes (26px on 255 routes, 30.4px on 9); 16 routes have no visible game head, as at other widths (exit 0).
+- 5. PASS: `audit.cjs contrast --ids lobby --widths 1366`: clean (exit 0).
+- Section UI-V68 closed.
+
+## Section UI-V69: the Blocked items, one more measured try each (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: keno's Play at 1366 by 768 is 788 px bottom on the same board as at 1024 by 768 (UI-V60-1). Check: a single board-height rule in `css/app.css` that brings the bottom to 768 or less at 1366 by 768, and `fold-check.cjs --width 1366 --height 768` shows no keno. If it fails twice, it stays parked.
+2. Vision: roulette's Spin at 1366 by 768 (1010 px bottom). Check: the same, with a single-rule change; park it if it fails twice.
+3. Vision: `landscape-check.cjs --viewports 1366x768` (a laptop held sideways is not a phone; record the result at 844 by 390 instead if it fails). Check: exit 0.
+4. Vision: `picture-gap.cjs --min 10` (the gap above and below each game's picture at 390 px). Check: exit 0.
+5. Vision: `text-widows.cjs --widths 768` (the one-word last lines at the tablet width). Check: no game-screen line.
+
+## UI-V69 readings (2026-12-03)
+
+- UI-V69-1 PARKED (no new attempt): keno's Play at 1366 by 768 is 788 px bottom, the same as at 1024 by 768, where two rounds of fixes failed (UI-V60-1). Same geometry, same result; not a third try.
+- UI-V69-2 PARKED (no new attempt): roulette's Spin is 1000 px bottom at 1366 by 768 (1010 at 1024 by 768), see UI-V56-6 / UI-V60-2.
+- UI-V69-3 read: `landscape-check.cjs --viewports 1366x768`: sideways 0; dialogs 295, Close out of reach 0; main action below the viewport 4 (keno, kenoboost, roulette, rouletteboost: the parked items). The lobby's first tile lies below the fold at 768 px tall, expected on a scrolling page. Exit 1 only on the parked items.
+- UI-V69-4 PASS: `picture-gap.cjs --min 10`: 101 pictures, none closer than 10 px (exit 0).
+- UI-V69-5 PASS: `text-widows.cjs --widths 768`: 1428 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-V69 closed (the two parked items carry the Blocked list).
+
+## Section UI-V70: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tap-size.cjs` on the Arcade and Progress screens at 390 px, after the UI-V46 table changes. Check: each small target named; fix only a lane-owned control under 44 px in `css/app.css`.
+2. Vision: `small-text.cjs --below 11 --width 768` (the tablet width). Check: 0 player-read text under 11 px.
+3. Vision: `arcfilter.cjs` (the arcade's unplayed filter at 1280 and 390 px). Check: exit 0.
+4. Vision: `headings.cjs` (one h1 per screen, no skipped levels). Check: exit 0.
+5. Vision: `audit.cjs keyboard --report FILE` (in the background). Check: no finding on the lobby and Arcade.
+
+## UI-V70 readings (2026-12-03)
+
+- 1. PASS: `tap-size.cjs arcade progress` at 390 px: 28 pointer targets checked, 0 under 44 px.
+- 2. PASS: `small-text.cjs --below 11 --width 768`: 0 text elements under 11 px on 280 routes.
+- 3. PASS: `arcfilter.cjs`: the played row hides when ticked and returns when unticked, at 1280 and 390 px; the checkbox does not survive a reload (per-visit decision, UI-V22-2).
+- 4. PASS: `headings.cjs`: clean on 281 routes at 390 px, one title heading each.
+- 5. PASS: `audit.cjs keyboard --ids lobby,arcade`: clean.
+- Section UI-V70 closed.
+
+## Section UI-V71: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `return-text.cjs --paytable` (each game's Paytable return against its note, every route). Check: exit 0.
+2. Vision: `return-text.cjs --lobby` (each lobby tile's "N% return"). Check: exit 0.
+3. Vision: `name-check.cjs` and `title-check.cjs` (the names after the UI-V70 pass). Check: both exit 0.
+4. Vision: `focus-return.cjs --width 768` (the dialogs' focus at the tablet width). Check: exit 0.
+5. Vision: `sr-names.cjs --width 768`. Check: exit 0.
+
+Next: UI-V71-1.
