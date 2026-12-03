@@ -18176,3 +18176,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids penalty,bingo,stacktower --widths 1280` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W217b-1.
+
+## UI-W217b result (2026-12-03): marbles, pachinko, coinpusher at 390 and penalty, bingo, stacktower at 1280 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids marbles,pachinko,coinpusher --widths 390`: exit 0 (every id resolved).
+- 2. `audit --ids penalty,bingo,stacktower --widths 1280`: exit 0.
+
+## Section UI-W218b: next queue (2026-12-03)
+1. Vision: `audit --ids pokerdice,jackpotwheel,bingoboost --widths 390` exit 0 (a missing id is named and recorded).
+2. Vision: `audit --ids penaltyboost,stacktowerboost,marblesboost --widths 1024` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W218b-1.
