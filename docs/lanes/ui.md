@@ -13136,3 +13136,11 @@ Next: UI-W71-2: `audit contrast --ids arcade,dice --widths 1024` (the page and a
 - Section UI-W71 closed.
 
 Next: UI-W72-1: write five new Vision items for the desktop lobby hover (the tile's hover state, read by the `tap-size` probe approach with `hover`, which the tool does not do yet, so the first item is a probe script in the scratchpad that hovers one tile and reads its computed box-shadow), and start the first.
+
+## Section UI-W72: desktop hover on the lobby tiles (2026-12-03)
+
+- 1. DONE (probe in the scratchpad, `hover.cjs`): hovering the first lobby tile at 1280 px changes its shadow (0 14px 34px to 0 22px 50px plus a brass glow) and lifts it (transform: translateY(-6px), scale 1.015). The hover state is present and visible.
+- Not yet done: the hover on the touch-free desktop for other tiles, and the focus state of the tile (covered by the keyboard pass, UI-W68-3).
+- Section UI-W72 item 1 closed.
+
+Next: UI-W72-2: the same hover probe at 390 px is not meaningful (no hover on touch), so instead check that the tile lift does not push the tile outside its grid cell at 1024 px: hover the last tile in the grid and compare its box with its neighbour (`getBoundingClientRect`), then record.
