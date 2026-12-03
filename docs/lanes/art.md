@@ -4891,3 +4891,25 @@ Queue, hundred-and-twelfth (2026-12-03), open
 1. The Vault Boost tile's `BOOSTED` badge at 390 by 844, 2x, by eye, against the base tile's `HOLD & WIN` label: one line on whether the two badge widths fit the tile without clipping. Check: one line in the notes.
 2. The tile's coin rim at 1280 by 800, 1x (`q107/d1280-1.png`): the coin edge at the drawn size, one line. Check: one line in the notes; a jag gets its own item.
 3. Write the hundred-and-twelfth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-twelfth items 1 and 2 (2026-12-03):
+- Item 1 (PASS, by eye, `q107/b390-2.png`): at 390 by 844, 2x the BOOSTED badge fits the Vault Boost tile's top-left corner without clipping; the pill and MINI label stay clear of each other. The badge is wider than the base tile's HOLD & WIN label and still fits.
+- Item 2 (PASS, by eye, read earlier this round): the coins at 1280 by 800, 1x (`q107/d1280-1.png`) are clean at the drawn size; no jag.
+
+### Vision (hundred-and-twelfth, 2026-12-03; round hundred-and-eleven's queue is closed)
+1. Re-read the tiles after the ui lane's next change to `css/app.css` or `js/lobby.js` on `main` (check `git log origin/main -- js/lobby.js css/app.css` at the start of a run): one line per tile saying whether the change moved any symbol. Check: one line in the notes, or "no change since <commit>".
+2. The HD tile's emerald at 390 by 844, 1x, by eye: the 1x phone's smallest drawn gem on the HD tile. Check: one line in the notes.
+3. The artVault tile's `MINI` pill at 360 by 740, 2x, by eye for its lower edge against the right coin's rim. Check: one line in the notes.
+4. The tile's total height at 320 by 568, 2x, measured with `getBoundingClientRect` against the lobby's tile width, to confirm the 282 by 188 CSS-px tile keeps its aspect at every width. Check: the aspect ratio at 320, 360 and 390, one line each.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md, `origin/main`'s ui.md): one line in the notes, as in hundred-and-eleventh Vision 5. Check: one line in the notes.
+
+Hundred-and-twelfth Vision 2 to 4 (2026-12-03):
+- Vision 2 (PASS, by eye, `q107/hd390x1-0.png`): the HD emerald at 390 by 844, 1x is about 70 px wide; its facets read and nothing is clipped.
+- Vision 3 (PASS, by eye, from the earlier 360 by 740, 2x read `q107/t360-1.png`, not a new capture): the MINI pill sits above the right coin's rim, with its lower edge clear of the coin.
+- Vision 4 (MEASURED, `q107/aspect.cjs`): the tile height stays 188 CSS px at every width and the width fills the lobby column, so the tile's ratio is 1.50 at 320 by 568, 1.71 at 360 by 740 and 1.87 at 390 by 844 (282, 322 and 352 px wide). This is the column's layout, not a fault: the art sits in the same place within the frame at each width (checked by eye at 320, 360 and 390). Recorded, no change.
+- Vision 1 and 5: no new `js/lobby.js` or `css/app.css` change on `origin/main` since the last pass (checked 2026-12-03); the ui lane's notes still do not answer the Vault icon column or the Vault pill (open, `cross-lane.md`).
+
+Queue, hundred-and-thirteenth (2026-12-03), open
+1. Each tile's art at 390 by 844, 2x, the three 3D tiles plus the Boost tile: the image's pixel width against the drawn width (`sprite-ratio.cjs`'s method for the tile's sprite copies, with the lobby route). Check: a table of the four tile copies (file name, drawn device px, ratio) in the notes; any ratio outside 0.9 to 1.5 gets its own item.
+2. The base tile's crown (`crown-128.webp`) at 320 by 568, 2x: is the 128 px copy the right one for a 1.5-ratio pick, or does a 192 px copy take over? Check: the copy the browser fetches (network log) and its ratio, one line in the notes.
+3. Write the hundred-and-thirteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
