@@ -177,6 +177,16 @@ html { scroll-padding-top: 140px; }
 
 .tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); transform: translateY(-6px) scale(1.015); } /* UI-W200b-2: the keyboard focus lifts the tile as the hover does */
 @media (hover: hover) { .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(227, 180, 94, 0.28); } }
+/* UI-W266-4: the two-option picks (Coin Flip Heads and Tails, Dice modes) had no press state; a tap sank 2 px so the choice reads as pressed. */
+body .dice-mode:active:not(:disabled) { transform: translateY(2px); }
+/* UI-W267-5: the Lottery number cells had no press state (measured: transform unchanged while pressed). Same 2 px sink. */
+body .lt-num:active:not(:disabled) { transform: translateY(2px); }
+/* UI-W268-3/4: Keno and Mines cells had no press state (measured: transform unchanged while pressed). Same 2 px sink as the other picks. */
+body .kn-cell:active:not(:disabled), body .mn-cell:active:not(:disabled) { transform: translateY(2px); }
+/* UI-W269-3: the Baccarat zones (Player, Banker, Tie) had no press state (measured at 390: transform unchanged while pressed). Same 2 px sink. */
+body .bac-zone:active:not(:disabled) { transform: translateY(2px); }
+/* UI-W270-2: the Horses horse picks (1 to 6) had no press state (measured at 320: transform unchanged while pressed). Same 2 px sink. */
+body .hr-pick:active:not(:disabled) { transform: translateY(2px); }
 .tile:active { transform: translateY(-1px) scale(0.985); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); transition-duration: 0.08s; } /* UI-W232-2: a touch press gives a visible answer before the route changes */
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
 
@@ -1004,6 +1014,14 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 }
 
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
+/* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
+@media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
+/* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
+@media (max-width: 340px) { body .game.lottery .gs-actions .btn { padding-left: 12px; padding-right: 12px; } }
+/* UI-W249-2: at 320 Mines' Start sat exactly on the fold (bottom 844 of 844), with no margin. The chips and the bet line are 14 px apart; 8 px at this width gives Start 6 px of room. */
+@media (max-width: 340px) { body .game.mines .bj-panel { gap: 8px; } }
+/* UI-W252-1: at 320 the lottery grid's squares were 54 px, which put the Draw row 780 px below the grid top. 46 px squares (still above the 44 px target) centred in their columns shorten the page without moving the action row into a new line. */
+@media (max-width: 340px) { body .lt-grid .lt-num { width: 46px; justify-self: center; } }
 
 @media (max-width: 560px) { body .wheel-stage { width: min(252px, 76vw); } }
 

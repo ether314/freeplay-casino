@@ -1,3 +1,39 @@
+## UI lane: the Horses picks answer a press
+
+The six horse picks sink 2 px while they are pressed, like the other picks.
+
+## UI lane: the Baccarat zones answer a press
+
+The Player, Banker and Tie zones sink 2 px while they are pressed, like the other picks.
+
+## UI lane: Keno picks answer a press
+
+Keno number cells sink 2 px while pressed, like the other picks. Mines cells already pressed during a round; with no round they are disabled, so they do not press.
+
+## UI lane: Lottery numbers answer a press
+
+The Lottery number cells sink 2 px while pressed, like the other picks.
+
+## UI lane: the two-option picks answer a press
+
+Coin Flip's Heads and Tails, and the Dice mode buttons, now sink 2 px while they are pressed, so a tap reads as a press before the choice changes. Hover is unchanged.
+
+## UI lane: the Lottery number grid is shorter at 320 px
+
+At 320 px the number squares were 54 px, so the Draw row sat 780 px below the grid. They are 46 px on screens 340 px and narrower (still above the 44 px tap size), and the Draw row is 83 px nearer the grid. Quick pick, Clear and Draw stay on one row.
+
+## UI lane: Mines' Start button has room above the fold at 320 px
+
+The Start button sat exactly on the bottom edge at 320 px. The bet panel's gap is 8 px on screens 340 px and narrower instead of 14 px, so Start ends 6 px above the edge.
+
+## UI lane: Lottery's action buttons stay on one row at 320 px
+
+At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On screens 340 px and narrower the three buttons have 12 px side padding, so they share one row again.
+
+## UI lane: Roulette's chips stay on one row at 320 px
+
+At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
+
 ## Art lane: the big-win crest clears the title on phones
 
 On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). The desktop card is unchanged.

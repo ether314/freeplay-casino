@@ -27,6 +27,8 @@ const GEM_WIN_PICTURES = Object.fromEntries(
 
 // the halos that also have a 128 px copy (`<name>-128.webp`), for the 114 device px cell of a 2x phone (sixty-third queue, item 1)
 const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo']);
+// the `sizes` a win picture takes when its cell has none (the sins' SVG cells): a 57 px phone reel and the 146 px desktop reel
+const WIN_SIZES = '(max-width: 600px) 57px, 146px';
 
 // the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
 export const WIN_WASH = { crown: '200, 150, 255', star: '120, 240, 255', /* a star win is teal, as its tag and its stars are (round-forty-four OD, OH) */ seven: '190, 40, 80', cherry: '255, 80, 110', lemon: '255, 150, 60', grape: '160, 100, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
@@ -297,6 +299,9 @@ export function mount(root, ctx) {
                 `${master} 384w`,
               ];
               cell.srcset = ladder.filter(Boolean).join(', ');
+              // seventy-fourth queue, item 1 (art lane): the sins' cells are SVG symbols with no `sizes`, so the browser took the glow as 100 vw
+              // wide and drew the 384 master on a 320 px phone (a 7 times ratio). A cell without `sizes` takes the reel's band here.
+              if (!cell.hasAttribute('sizes')) cell.setAttribute('sizes', WIN_SIZES);
             }
           }
         }
