@@ -5904,3 +5904,5 @@ Written when the seventy-second queue closed. Each item names its check.
 2. The sins' 288 rung at its drawn size on the 1x phone (the rung the browser should pick): PSNR at the device size of that cell (about 53 px per the probe). Check: one PSNR figure; if under 39 dB, a sin 64 copy (the halos' method) goes in the sin ladder as a cross-lane change.
 3. The star burst's 288 at 320 by 568, 1x (the star's cell is 22 to 65 device px across the zoom bands): one PSNR at 23 px and one at 65 px (65 already 46.6 dB). Check: both figures in these notes; under 39 dB at 23 px gets a 64 copy (the halos' method) and a srcset rung in slots.js (cross-lane).
 4. Item 4 of the seventy-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-third item 3 (DONE 2026-12-03, `ptpsnr.py` on the star burst's 288): 51.2 dB at 23 device px (the 320 by 568, 1x zoomed cell) and 46.6 dB at 65 px (the 390 by 844, 1x cell). Both pass; no 64 copy needed for the star. No change.
