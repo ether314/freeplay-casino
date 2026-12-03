@@ -18489,3 +18489,25 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9f-2.
 
+## UI-V9f-2 result (2026-12-03): the count follows the chip
+- Probe at 390 px: "gem" + Slots → "3 games match “gem”" and 3 tiles. "dice" + Slots (no Slots match) → count hidden, no-match line "in Slots". No code.
+
+## UI-V9f-3 result (2026-12-03): Escape on a game returns to the search
+- Before: focus stayed on the game after Escape. Fix: Escape on a focused tile focuses the field, its text kept. Probe after: focus on `game-search` with "dice".
+
+## UI-V9f-4 result (2026-12-03): Enter on a game opens it
+- Probe: focused "Dice Climb" tile, Enter → `#/diceclimb`. No code.
+
+## UI-V9f-5 result (2026-12-03): the chip bar is one Tab stop
+- Before: Tab from the chip after an arrow went to the next chip (every chip was a Tab stop). Fix: the selected chip has tabindex 0 and the others -1, so the arrows move between chips (and select them, as before) and Tab leaves the bar to the search field. Probe after: Tab → `game-search`.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9f-6 (queue to be written by the next section).
+
+## Section UI-V9g: next queue (2026-12-03, from the Vision list)
+1. UI-V9g-1 (Vision): the keyboard audit on the lobby is clean after the chip tab-stop change. Check: `node tools/ui/audit.cjs keyboard --report FILE` on the lobby, exit 0 (run in the background; wait with one exit wait).
+2. UI-V9g-2 (Vision): Shift+Tab from the search goes to the selected chip, not the last chip. Check: probe Shift+Tab from the field lands on the "On" chip. Files: none unless it fails.
+3. UI-V9g-3 (Vision): the arrow-selected chip keeps its focus ring off on a mouse click (focus-visible stays false). Check: probe as UI-W-chip mouse check. Files: none unless it fails.
+4. UI-V9g-4 (Vision): the Home and End keys on the chip bar go to the first and last chip (the tabs pattern). Check: End on "All games" → "Free play" chip focused. Files: js/lobby.js if it fails.
+5. UI-V9g-5 (Vision): the search field's aria-controls points at the tile grid so a screen reader knows what the query filters. Check: the field has aria-controls naming the `.tiles` id. Files: js/lobby.js.
+- Next: UI-V9g-1.
+
