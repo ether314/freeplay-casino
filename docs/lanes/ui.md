@@ -19714,3 +19714,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W288-1.
+
+- W288-2 Wheel result line after one spin at 320 px ("1.25×! You win ₿1.25."): 0 overlaps with a button. Pass.
+- W288-3 Sic Bo result line after one roll with a bet at 320 px ("9 is small. You win ₿5.00."): 0 overlaps. Pass.
+
+## Section UI-W289: next queue (each with its check)
+
+1. Vision: the Pick Three result line after a draw at 320 px does not overlap a control. Check: the overlap measurement on `#/pickthree` after one draw.
+2. Vision: the Crash result line after a cash-out at 320 px does not overlap the Cash out button. Check: the overlap measurement on `#/crash` after one round.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W289-1.
