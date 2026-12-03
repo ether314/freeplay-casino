@@ -1,3 +1,7 @@
+## UI lane: the achievement toast sits under the top bar on phones
+
+On a phone the "Achievement unlocked" toast now shows under the top bar instead of over the bottom bet row, so it no longer covers the Roll or Spin button for its two seconds. Measured at 390 px: it covered 100% of the Roll button and now covers none.
+
 ## UI lane: Lucky Numbers' Draws and Best match counts stay on one line from 361 px
 
 The "Best match 0" count no longer drops its number onto a line of its own at phone widths from 361 px up. At 320 px the header is too narrow for it, so it keeps the wrap.
