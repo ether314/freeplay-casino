@@ -9154,4 +9154,14 @@ Queue, three-hundred-and-thirty-ninth (2026-12-03)
 2. The Gem Breaker and Gem Stack screens at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 gembreaker <out.png>` and the same for `gemstack`, read by eye. Check: one line per game.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a8237e09. Check: one line here.
 
-Next: queue 339 item 1.
+Queue, three-hundred-and-thirty-ninth, results (2026-12-03)
+1. The Gem Breaker game screen at 390 by 844, 2x (`q339-gembreaker-390-2x.png`, crop `q339-gembreaker-crop.png`, scratchpad): DONE, sharp. The bricks, the paddle, the ball, the sun and the grid read cleanly.
+2. The Gem Breaker and Gem Stack screens at 1280 by 720, 1x (`q339-gembreaker-1280-1x.png`, `q339-gemstack-1280-1x.png`): DONE, both sharp. Gem Breaker's bricks, sun and mountains read crisply; Gem Stack's block, aurora and peaks read crisply.
+3. ui reply check: DONE. 0 new replies: `git diff c1fe165e..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-fortieth (2026-12-03)
+1. The Sins (`lust`) screen at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 lust <out.png>`, read the girl pictures by eye. Check: one line per picture (sharp, soft or clipped); a soft one becomes an item that names its file.
+2. The Vault Rush Boost screen at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 vaultboost <out.png>`, read the backdrop for banding in its gradients. Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since c1fe165e. Check: one line here.
+
+Next: queue 340 item 1.
