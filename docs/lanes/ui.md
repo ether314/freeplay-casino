@@ -18782,3 +18782,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9n-5 (Vision): the "Search N games" placeholder is the same count as the tile total at 390 px. Check: placeholder number equals `.tile` count with no filter. Files: none unless it fails.
 - Next: UI-V9n-1.
 
+## UI-V9n results (2026-12-03): all pass, no code
+- V9n-1: `.pg-pick` at 390 px: scroll width 324 = client width 324 (no clipped text). Pass.
+- V9n-2: `.featured` block at 390 px: 89 px tall (≥ 44). Pass.
+- V9n-3: the rightmost chip at 390 px ends at 350 px (limit 374 = 390 − 16). Pass.
+- V9n-4: `(hover: hover)` is false in the touch context, so the tile lift is gated off. Pass.
+- V9n-5: the placeholder says 280 and the grid holds 280 tiles. Pass.
+
+## Section UI-V9o: next queue (2026-12-03)
+1. UI-V9o-1 (Vision): the search field at 390 px with a 30-character query keeps its text inside the field (scrollWidth ≤ clientWidth on the input). Check: type the 30-character query at 390, the input's scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
+2. UI-V9o-2 (Vision): the lobby's count line for a one-game match reads "1 game matches" grammar fix stays correct after the UI-V9c changes. Check: query "pride" (one match) → "1 game matches “pride”". Files: js/lobby.js only if it fails.
+3. UI-V9o-3 (Vision): the no-match line's "Clear search" button is not covered by the header at 390 when scrolled. Check: scroll so the no-match line is at the top, the button's top is below the header bar. Files: css/app.css only if it fails.
+4. UI-V9o-4 (Vision): the "/" key does not steal focus when the lobby's header "Your numbers" button has focus. Check: focus that button, press "/", the focus stays on the button (no search focus). Files: js/lobby.js only if it fails.
+5. UI-V9o-5 (Vision): the lobby's first paint of the search placeholder has no layout shift at 1024 (placeholder set at mount). Check: placeholder set before the first `load`. Files: none unless it fails.
+- Next: UI-V9o-1.
+
