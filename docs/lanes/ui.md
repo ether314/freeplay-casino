@@ -14576,3 +14576,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W148-1 (mines at 390 px).
+
+
+## UI-W148 result (2026-12-03): items 1 to 5
+
+- Mines at 390 px: audit clean; grid, mine-count row, chips and Start fit. No change.
+- Dice at 320 px: audit clean; stat values on one line (tops 662, 662, 662, from UI-W147-1); Multiplier fits its box. No change.
+- Lobby tile grid at 320 px: audit clean; no sideways scroll (scrollWidth equals width); tiles and ENTER fit.
+- Progress at 1280 px: audit clean at 1280 and 390. FAULT FOUND: "null" printed under Chip history when there are no days yet (dayTable returns null and the page printed it). Fixed in js/features/progress.js (features lane file, one token: `dayTable(days) || ''`). Checked: no line reads exactly "null" now. Logged in cross-lane.md for the features lane.
+- Baccarat at 390 px: audit clean. Games lane file, read only.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W149: next queue, by looking
+
+1. Progress page at 320 px: check the cards and table; audit `--ids progress --widths 320` exit 0 plus a viewport read.
+2. Whack-a-Gem (arcade) at 390 px: screenshot the start card and stat boxes. Check: `audit --ids whackagem --widths 390` exit 0 plus the screenshot read (route id checked by `audit list` first).
+3. Progress page at 390 px, the "Your games" and Arcade bests tables: check no table overflows sideways. Check: `audit --ids progress --widths 390` exit 0 plus the scrollWidth measure.
+4. Lobby search "dice" at 390 px: screenshot the results. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+5. Achievements list (on Progress) at 390 px: screenshot the locked/unlocked filter row. Check: `audit --ids progress --widths 390` exit 0 plus the filter read.
+
+- Next: UI-W149-1 (Progress at 320 px).
