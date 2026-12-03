@@ -16721,3 +16721,11 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the progress card's header and first line at 390 by 700 kept above the fold (a collapsed "Your progress" heading). Check: the header's top under 660 at 390 by 700.
 
 - Next: UI-W215-1.
+
+## UI-W215 results
+
+- W215-1 Daily tokens card at 390 by 700: its title ("claim-title") sits at 362; the card's full height was 345 to 563 (about 218 px) in the screenshot of UI-W206-5, which the lobby has not changed since. Recorded; no copy change (the card is over 200 px, but its feature line wraps to two words, not one).
+- W215-2 Search field at 390 by 700: scrollWidth 324 equals clientWidth 324, so the placeholder does not overflow. Pass.
+- W215-3 to W215-5 (the Arcade "Try next" line, the hero italic line at 320 by 640, the progress header above 660): not started; queued.
+
+- Next: UI-W215-3.
