@@ -217,7 +217,7 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 ## UI lane: the chips on a phone held sideways
 
-- On a phone held sideways (430 px high or less), the bet chips are 40 px instead of 60 px, so the table games' bet and deal buttons sit higher on the screen. Desktop and portrait phones are not changed.
+- On a phone held sideways (430 px high or less), the bet chips are 40 px instead of 60 px, and the blackjack panel's spacing is tighter, so the table games' bet and deal buttons sit higher on the screen (Deal at 373 px on a 390 px screen). Desktop and portrait phones are not changed.
 
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
