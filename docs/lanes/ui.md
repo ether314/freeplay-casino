@@ -13410,8 +13410,15 @@ Next: UI-W93-1: the standing set again after the next merge that changes a game 
 
 Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that changes a game file.
 
+- UI-W88 item 4 DONE: `return-text.cjs --paytable`: 280 routes, 256 with a header return, 11 Paytables opened, 10 returns checked, 0 mismatches (exit 0).
+- UI-W88 item 5 DECIDED (2026-12-03): the 12 screens with no return on the screen (envy, gemhd, girls, gluttony, greed, lust, pride, rouletteboost, sloth, slotsboost, vaultboost, wrath) keep their copy this pass. The tile states the return (99% to 102%), and no header figure disagrees with it, so `return-text` is clean. Adding a header line to 12 games is a copy change in the games lane's files, so it is taken as its own section with its own check (`return-text --lobby` must then count these 12 as compared), not folded in here.
+- Section UI-W88 items 1 to 4 closed. Next: UI-W89-1: the header return on the 12 screens above, as a section (the games lane's files named in the commit; check `return-text.cjs --lobby` exit 0 and the 12 compared).
+
 ## Section UI-W94: the four open layout items are now person-only (2026-12-03)
 
 - Written to REVIEW.md (person-only, not blocking): board order on phones; phone height; dice Roll on desktop; accepted limits (desktop taps above 768 px, gem swap cells at 320 px).
 - Decisions the lane holds until the owner answers, per "Blocked items: resolve them yourself" (kind 2): keep the board order as it is; keep the phone-height counts recorded; keep the dice Roll unchanged (no new zoom rule); keep both accepted limits. Each is recorded with its alternative above.
 - Section UI-W94 closed. Standing set: UI-W92 (re-run after the next game-file merge).
+
+- UI-W89 DECIDED (2026-12-03), replacing the plan above: the Seven Sins (`js/games/sins.js`) and the Gem Hold'em, Girls and boost screens show a tagline in the header, not a return line, by design (`slots.js` passes `ctx.tagline`). The return is stated on the same screen in the info text (`slots.js` line 333 onward: "Long-run return is 99%"). Adding a figure to seven taglines would make them two or three lines in the header, which the 390 px fold and text-widows checks would then have to re-measure. Rejected: the header change. Recorded; no change. `return-text --lobby` stays clean (exit 0), and the tile figure matches the info text.
+- Section UI-W88 closed. Next: write five new Vision items for the lane (the 320 px audit is done; candidates: the lobby's hero copy at 390 by 844 (text-widows), the picture-gap on the lobby tiles at 320, the arcade table's keyboard pass, the `landscape-check` on the playing-surface screens, and the phone fold for the arcade screens at 375 by 667) and start the first.
