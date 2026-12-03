@@ -13500,3 +13500,5 @@ Vision (each with its check):
 Next: UI-W94-1 (Vision item 1).
 - UI-W94 item 3 DONE (measured, no change): Keno at 1280 by 800: the board (`.kn-board`) is 380 by 308 px at top 178; the Play button is at 728 to 788 px, so it is in view below the board. No decision needed.
 Next: UI-W94-4 (Vision item 4): `fold-check --width 1280 --height 800 --ids mines,dice`.
+- UI-W94 item 4 DONE: `fold-check --width 1280 --height 800 --ids mines,dice`: 2 action buttons measured, 0 below the fold, 2 stages with the gap above in the 8 to 24 px band (exit 0).
+Next: UI-W94-5 (Vision item 5): the ownership check (UI-owned CSS files must not style another lane's classes): list the selectors in css/app.css, css/play.css, css/scene.css that name a `.game.<id>` or `.mg-` (features) or `.bac-`/`.dice-` (games) prefix, and record each one.
