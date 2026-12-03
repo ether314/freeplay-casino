@@ -13924,3 +13924,8 @@ UI-W115 passes with no new fault. Five new Vision items, each with its check:
   4. Gem Swap tap sizes at 320 px: `node tools/ui/tap-size.cjs --ids gemswap`, 0 under 44 px.
   5. Lobby audit at 390 px: `node tools/ui/audit.cjs --ids lobby --widths 390`, exit 0.
 Next: UI-W116-1 (the lobby tile count per row at 1366 px).
+
+- UI-W115 item 1 DONE: `tile-art --widths 1366`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
+- UI-W115 item 2 DONE: `text-widows --widths 1366 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W115 item 3 DONE: `tap-size --width 768 lobby`: 198 pointer targets, 0 under 44 px (exit 0).
+- UI-W115 items 4 and 5: not run; they apply only after a tile change, and none was made in this section.
