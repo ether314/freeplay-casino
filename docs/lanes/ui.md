@@ -19049,3 +19049,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ab-5: decision from UI-V9d-4 still holds (one message per change); not re-measured this run. Open for the next queue.
 - Next: UI-V9ac (write the queue; the V9ab queue is done after V9ab-5 is re-checked).
 
+## Section UI-V9ac: next queue (2026-12-03)
+1. UI-V9ac-1 (Vision): the search count line updates on each keystroke without losing focus or the caret. Check: type "dice" one character at a time, the field keeps focus and the value is "dice". Files: none unless it fails.
+2. UI-V9ac-2 (Vision): a paste into the search field runs the filter (the input event fires on paste). Check: `fill` (which emits input) shows the count; a paste simulated with a clipboard-equivalent input event filters. Files: none unless it fails.
+3. UI-V9ac-3 (Vision): the search's clear (×) native button works by mouse (click it at 390 → value empty, 280 tiles). Check: click the native cancel button position; value empty after. Files: css/app.css only if it fails.
+4. UI-V9ac-4 (Vision): the filter chips' counts stay the catalogue totals while a query is set (decision UI-W204b). Check: "dice" + All → "All games · 280" still. Files: none unless it fails.
+5. UI-V9ac-5 (Vision): the lobby loads with the search field focusable by the `/` key on a fresh page with no prior click. Check: fresh load, press "/", focus is the field. Files: none unless it fails.
+- Next: UI-V9ac-1.
+
