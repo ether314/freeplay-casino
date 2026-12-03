@@ -6183,3 +6183,10 @@ Queue, ninety-fourth, results (2026-12-03)
 2. Lobby symbols at 768 by 1024, 2x: carried to the next queue (not run in this pass).
 3. ui reply check: 0 replies on origin/main (2026-12-03).
 2. Lobby symbols at 768 by 1024, 2x: DONE, no change. The tiles draw the 288 copies at 213, 218, 232 and 252 device px, the sizes measured in the 1280 by 800 run. Diamond at 252 px: 45.1 dB (the others as before: crown 48.6 and 46.8, seven 53.0, coin 50.7).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-fifth (2026-12-03)
+Written when the ninety-fourth queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Gem Rush Paytable at 768 by 1024, 2x (a portrait tablet): copy `ptslots390x2.cjs` with the viewport at 768 by 1024, then `ptpsnr.py` at the drawn device px for each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Gem Rush Paytable at 1280 by 800, 2x: copy `ptslots390x2.cjs` with the viewport at 1280 by 800, then `ptpsnr.py` at the drawn device px. Check: a line per icon, the same bar.
+3. Item 3 of ninety-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
