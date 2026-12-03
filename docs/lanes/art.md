@@ -4498,3 +4498,17 @@ Written when the eighty-first queue closed.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-second, results (2026-12-03)
+1. DECIDED, no change: the base centre symbol at 390 by 844, 3x loads `topaz-192.webp`, drawn at 57 CSS px (about 171 device px): a ratio of 1.12, inside the rule (`q28/q57/sym/`).
+2. DECIDED, no change: the bulb ring's left edge at 390 by 844, 2x (`q28/q57/ringleft390x2/ring-left.png`). The gold band is a clean edge at the lower density too.
+3. Closed: the eighty-second queue ends here.
+
+Queue, eighty-third (2026-12-03)
+Written when the eighty-second queue closed.
+
+1. The Boost centre reel symbol at 390 by 844, 2x (`#/slotsboost`): the loaded file and the drawn device pixels, at the lower density. Check: the ratio against the rule, decided with the file named.
+2. The lobby's 3D tile at 390 by 844, 2x (after a search for "3D"): the tile art's crispness, read by eye. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
