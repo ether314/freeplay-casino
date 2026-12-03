@@ -3653,8 +3653,8 @@ Written when the reset queue was done. Each item names its check; the premise is
 
 1. DECIDED 2026-12-03, crossing shared with the base, handed to the ui lane: `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320` gives the same figures as the base (box y 902, height 120, digits rows 32 to 93, rule rows 47 to 54, 8 rows inside the digits). So the crossing is in the shared ribbon layout, not in Boost's copper; no Boost-only change applies.
 2. DECIDED 2026-12-03, no change: the base tagline plate at 1280 px, 2x. It sits centred under the reel frame, inside the stage, with its two lines whole (`s2-slots-1280.png`, scratchpad). `node tools/ui/audit.cjs --ids slots --widths 1280` is clean (exit 0), with scroll width equal to client width (1280). Item 3 is next.
-3. The 3D Gem Rush's drum at 390 px, 2x, during a spin: whether the drum's motion blur or its frame reads as a 3D machine. Premise: a still capture is not enough; take two captures 150 ms apart. Check: the two frames differ in the drum region and the drum keeps its frame (no sideways scroll, `audit.cjs --ids gem3d --widths 390` exit 0).
+3. DECIDED 2026-12-03, no change: the 3D Gem Rush's drum at 390 px, 2x, during a spin. Two captures 150 ms apart differ (`s3/drum-a.png` and `drum-b.png`, scratchpad); the mid-spin frame shows the symbols cut off at the window's top and bottom, with the frame and window held still, which reads as a turning drum. `audit.cjs --ids gem3d --widths 390` is clean (exit 0). Item 4 is next.
 4. The Boost Paytable's footer (the Close bar) at 320 px, 2x: whether it covers the last paytable row. Premise: a scroll to the bottom of the dialog. Check: the last row's bounding box is above the Close bar's top at 320 px (measured), and a capture read by eye.
 5. The lobby's Gem Rush and Gem Rush Boost tiles together at 390 px, 2x: whether the two tiles read as one family and as two distinct games. Check: a crop of both tiles side by side, read by eye, recorded as decided with no change or as a named change.
 
-Items 1 and 2 are decided; item 3 is next.
+Items 1 to 3 are decided; item 4 is next.
