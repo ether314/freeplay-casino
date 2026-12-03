@@ -21080,3 +21080,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: each game's Paytable "honest" paragraph (`.honest`) at 390 px, across the five Paytable games. Check: lowest per game recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W307-1.
+
+## UI-W307 results (2026-12-03)
+- W307-1 lobby hero and related text at 390 px (`text-contrast.cjs`): `.hero p` lowest 13.77:1; `.hero-eyebrow` 15.16:1; `.featured-blurb` 12.36:1; `.label` 13.95:1; `p.muted` lowest 11.87:1; `.claim-title` exempt (gradient). Pass.
+- W307-2 Paytable "honest" paragraphs: they are dialog lines, already measured by `paytable-contrast.cjs` (slots, vaultrush, gem3d: every solid line at least 8.94:1). Covered; no new measurement.
+
+## Section UI-W308: next queue (each with its check)
+
+1. Vision: the lobby's bottom navigation or tab bar (if present) at 390 px via `text-contrast.cjs`. Probe the selector first. Check: lowest recorded here.
+2. Vision: the Lottery, Blackjack and Baccarat game pages' header return lines (`.game .muted.small`), which were not in W305-2. Check: each at least 4.5:1, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W308-1.
