@@ -13574,3 +13574,5 @@ Queue, each with its check:
 Next: UI-W99-1.
 - UI-W99 item 1 DONE: `title-sizes.cjs --widths 320`: 280 routes, 2 title sizes (22 px on 253 routes, 22.4 px on 9): within the limit of two (exit 0). The hero's own heading is a single clamp size (30 px minimum) and is not counted by this probe.
 Next: UI-W99-2 (the search row and filters at 320 px).
+- UI-W99 item 2 DONE (measured, no change): at 320 by 568 the search field is 1462 to 1508 px (46 px tall, 44 px rule met) and the filters 1290 to 1452 px (three rows, as UI-W93); the first tile is at 1524 px. At 390 by 844: search 1404 to 1450, filters 1241 to 1394, first tile 1466. Nothing clipped.
+Next: UI-W99-3 (the arcade table's tap sizes at 390 px).
