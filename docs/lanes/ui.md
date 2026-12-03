@@ -1689,10 +1689,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 1044 (2026-12-03: the laps run from `sixcount`; 1044 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1044 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `sixcount`.** NEXT. Check, as written: `shots --after sixcount --count 6 --widths 390 --out <scratchpad>/lap1044`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1044d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+
 ## Laps backlog 1043 (2026-12-03: the laps run from `reddog`; 1043 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1043 is complete when item 3 is recorded)
 
-1. **Review lap at 390 px from `reddog`.** NEXT. Check, as written: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap1043`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1043d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `reddog`.** DONE (2026-12-03). `shots --after reddog --count 6 --widths 390` covered reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder and ladderboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Red Dog Boost 102% (copy 102.07%, `simulate-reddog` 102.0748%); Six Symbols 96.13% (`simulate-symbols` 96.1296%) and its Boost 102.13% (102.1296%); Two Dice Boost "about 102%" (per total 101.94% to 102.00%); Ladder 96% (per cash-out point 95.85% to 96.26%, `simulate-ladder`) and Ladder Boost 102% (101.76% to 102.40%). Pills against the math files: Red Dog Boost 5.7, 3.5, 2.2 and 1.32 to 1 (`BOOST_SAME_RANK`, `BOOST_SPREAD`); Six Symbols 1.08 and 1.2 to 1 (`PER_MATCH`). Two Dice Boost pays ₿6.12 for ₿1 on a 7 (`BOOST_NUM` 3672). Finding, checked at ₿5.00 because the Ladder screen was open (the item-2 check, recorded here once): the rung labels round to two decimals, but a cash-out pays the exact multiplier to the cent. At ₿5.00 the standard Ladder pays rung 3 ₿9.38 (1.88× would give ₿9.40) and rung 4 ₿11.72 (2.34× gives ₿11.70); Ladder Boost pays rung 1 ₿6.38 (1.28× gives ₿6.40), rung 2 ₿7.97 (1.59× gives ₿7.95), rung 3 ₿9.96 (1.99× gives ₿9.95) and rung 5 ₿15.56 (3.11× gives ₿15.55). At ₿1 they agree, so the simulator figures hold. The games lane owns the payout (`ladder-math.js`, `ladder.js`): logged in `cross-lane.md`, not changed. Cursor for item 2: `ladderboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`ladderboost`).** DONE (2026-12-03). `shots --after ladderboost --count 6 --widths 1280` covered overunder, overunderboost, lucky5boost, samecolor, samecolorboost and sixcount; each first frame read; `audit --ids --widths 1280` clean. Returns against the simulators: Over or Under Seven 95.83% (`simulate-overunder` 95.8333%) and its Boost 102.08% (102.0833%); Lucky Five Boost 102% in its header and 101.95% in its copy (101.9506%); Same Color Pair 96.08% (96.0784%) and its Boost 101.96% (101.9608%); Six Count 95.99% (95.9877%). Labels at a ₿5.00 stake, against the cent: Over or Under 2.3 and 2.45 total (₿11.50 and ₿12.25, exact); Same Color 1.96 and 2.08 total (₿9.80 and ₿10.40, exact); Six Count 0.2, 1.62, 9 and 50 to 1 (₿1.00, ₿8.10, ₿45.00 and ₿250.00 of profit, exact); Lucky Five Boost's pays are whole numbers (`BOOST_PAY`), so exact. The Ladder rung finding from item 1 is the only label that misses the cent at ₿5.00. No stage looked off-centre. Cursor for block 1044 (a lap block): `sixcount`.
 3. **Full audit in the background.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1043.txt`, started in the background with its pid written to `.git/lane-waiting` and one wait for its exit (never polled); the report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1043.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
 
 ## Laps backlog 1042 (2026-12-03: the laps run from `pachinko`; 1042 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1042 is complete when items 1 and 2 are done)
@@ -8351,6 +8356,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1043 item 2 done (1280 px `ladderboost` to `sixcount`): six first frames read, audit clean; every return matches its simulator; every label is an exact cent at ₿5.00 apart from the Ladder rung finding already logged; no change.
+- 2026-12-03: Laps backlog 1043 item 1 done (390 px `reddog` to `ladderboost`): six frames read, audit and fold-check clean; every return matches its simulator (Red Dog Boost, Six Symbols and Boost, Two Dice Boost, Ladder and Boost); one finding logged for the games lane: the Ladder rung labels are rounded to two decimals, so at ₿5.00 the standard rungs 3 and 4 and four Boost rungs pay 1 or 2 cents off their label times the stake; no change by the ui lane.
 - 2026-12-03: Laps backlog 1042 item 2 done (1280 px `pickboxboost` to `reddog`): six first frames read, audit clean; every return matches its simulator; rungs checked at ₿5.00, with one cent of floor on Two Dice totals 6 and 8 (in the player's favour, by design); no change. Block 1042 complete; block 1043 (laps from `reddog`, then the full audit) is next.
 - 2026-12-03: Laps backlog 1042 item 1 done (390 px `pachinko` to `pickboxboost`): six frames read; audit, fold-check and pills clean; returns match the simulators; the games lane's `fivecard-math.js` comments swap the two Five Card tables (logged in `cross-lane.md`); no change.
 - 2026-12-03: Laps backlog 1041 item 2 done (1280 px `gembreaker` to `pachinko`): six first frames read; all six are free play; the Lucky Numbers odds table and the Penalty Shootout save rates match `check-lottery` and `check-penalty`; no change. Block 1041 complete; block 1042 (laps from `pachinko`) is next.
@@ -21893,3 +21900,23 @@ Every check in UI-W334 passes. No code change was needed.
 1. Paytable body text for vaultrush in hover at 390 px (`--route vaultrush --width 390 --hover --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"`). Check: lowest at least 4.5:1.
 2. Paytable body text for gem3d in hover at 390 px (same selector, `--route gem3d`). Check: lowest at least 4.5:1.
 - Next: UI-W336-1.
+
+## UI-W336 results (2026-12-03)
+- W336-1 vaultrush Paytable body text in hover at 390 px: 3 measured, lowest 12.03:1, highest 12.75:1. Pass.
+- W336-2 gem3d Paytable body text in hover at 390 px: 3 measured, lowest 12.16:1, highest 14.19:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W337: queue (each with its check)
+1. Lobby tile titles (`.tile-title`) in hover at 1280 px. Check: lowest at least 4.5:1.
+2. Lobby tile titles (`.tile-title`) in hover at 390 px. Check: lowest at least 4.5:1.
+- Next: UI-W337-1.
+
+## UI-W337 results (2026-12-03)
+- W337-1 lobby tile titles in hover at 1280 px: 280 measured, lowest 13.72:1 (Blackjack), highest 13.90:1. Pass.
+- W337-2 lobby tile titles in hover at 390 px: 280 measured, lowest 13.33:1 (Same Color Pair Boost), highest 14.25:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W338: queue (each with its check)
+1. Lobby tile captions (`.tile-blurb`) in hover at 390 px. Check: lowest at least 4.5:1.
+2. Lobby tile captions (`.tile-blurb`) at 320 px at rest, the narrowest phone width. Check: lowest at least 4.5:1.
+- Next: UI-W338-1.
