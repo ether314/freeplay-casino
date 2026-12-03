@@ -117,6 +117,16 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round forty-two, 2026-12-03; round forty-one is closed: items 2 to 5 pass, item 1 moved here)
+
+1. (QUEUED) The lobby's Gem Rush tile read by eye at 1280 by 800, 1x: scroll the tile into view (the `coin/total-bet.cjs` pattern, scratch), capture it, and read its velvet. Check: a crop read; no softening from the 384 copy.
+2. (QUEUED) The lobby's Gem Rush tile at 390 px, 2x, by eye (same pattern, DPR 2). Check: a crop read; the 512 copy at 2x is clean.
+3. (QUEUED) Re-run `ref-check.cjs` and `fingerprint.cjs --check lobby slots gemhd gem3d slotsboost` once more; the lobby NEW status is to be recorded as it stands. Check: ref-check exit 0; the four Gem Rush routes match.
+4. (QUEUED) Gem Rush big-win overlay at 390 px 1x (`bigwin-shot.cjs` takes DPR 2 only; add a DPR argument, default 2, as its width and height arguments do). Check: the 1x capture is read by eye; no halo cut.
+5. (QUEUED) Summary CHANGELOG line for rounds thirty-nine to forty-one (the lobby velvet, the three-coin 56 copy, the Boost and SPIN copies), under the art lane's existing round entry. Check: each change of rounds thirty-nine to forty-one is named in `CHANGELOG.md`.
+
+Round forty-two: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round forty-one, 2026-12-03; round forty is closed: items 1 to 5 done or read)
 
 1. (DEFERRED 2026-12-03, PASS by the standing check) The tile was not captured by eye this round; `tile-art.cjs` (item 2) is clean at 1280 and 390 px, with 0 findings on 280 tiles. A by-eye read is still open and is queued as the next capture in round forty-two. Original item: at 1280 by 800, 1x: scroll the tile into view (the same scroll pattern as `coin/total-bet.cjs`), capture it, and read its velvet by eye. Check: a crop read; no softening from the 384 copy.
