@@ -18380,3 +18380,17 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9c-4.
 
+## UI-V9c-4 result (2026-12-03): no "Showing N games" line
+- Decision: no second count line for a category chip. The chip already reads "Slots · 20", so a line under the field would repeat it and cost height on a phone. Rejected: the line. No code.
+
+## UI-V9c-5 result (2026-12-03): no focus ring on a tap
+- Probe at 390 px: a mouse click on the first tile opens the game, and the tile does not match `:focus-visible` after a mouse focus. The keyboard ring stays for keyboard focus only. No code.
+
+## Section UI-V9d: next queue (2026-12-03, from the Vision list)
+1. UI-V9d-1 (Vision): focus survives a category chip click. The filter bar rebuilds its buttons on each click, so a keyboard user who pressed Enter on a chip may lose focus to the body. Check: Tab to a chip, press Enter on "Slots", the focused element is the Slots chip (not the body). Files: js/lobby.js.
+2. UI-V9d-2 (Vision): the "Clear search" button in the no-match line is reachable by Tab after the search is typed. Check: after a zero-match query, Tab from the field reaches the Clear button, Enter clears and returns focus to the field. Files: js/lobby.js only if the order is wrong.
+3. UI-V9d-3 (Vision): the search placeholder keeps contrast at 1280 px. Check: `node tools/ui/audit.cjs contrast --report FILE` is clean for the lobby; the placeholder is not in the exempt list unless its reason is written. Files: css/app.css only if it fails.
+4. UI-V9d-4 (Vision): the search count line is announced once per change (no double announcement with the no-match line). Check: with zero matches only the no-match line is visible and the count is hidden (the probe reads the hidden state, not textContent). Files: js/lobby.js.
+5. UI-V9d-5 (Vision): ArrowUp from the first tile returns focus to the search field. Check: from tile 1, ArrowUp focuses `game-search` with the query intact. Files: js/lobby.js.
+- Next: UI-V9d-1.
+
