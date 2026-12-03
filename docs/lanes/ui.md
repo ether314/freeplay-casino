@@ -17028,3 +17028,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: Lucky Numbers history or board rows at 1280 kept on one screen (the Draw bottom measured). Check: at or under 800.
 
 - Next: UI-W227-3.
+
+## UI-W227 results
+
+- W227-3 Coin Flip at 1280 by 800: Flip's bottom 653 (on screen); `audit --ids coinflip --widths 1280` clean. Pass.
+- W227-1 Progress grid at 1280: not measured (the selector found the card's header, not the grid). Carried to UI-W228-1 with a corrected selector.
+- W227-2 Keno history at 390: not measured (no matching element found). Carried to UI-W228-2; the selector must be taken from js/games/keno.js first.
+- W227-4 and W227-5 (Vision): not started; queued below.
+
+## Section UI-W228: next queue, by looking
+
+1. Lobby progress cards at 1280 by 800: take the grid from the `.pg-card-top` parent chain (measure the parent's computed columns and children count). Check: one column; recorded.
+2. Keno history at 390 by 844 after four picks and a Play: find the element by reading js/games/keno.js for its history class first. Check: one row; recorded.
+3. Wheel at 390 by 844 with the sticky panel: the last row of the pays table's overlap with the panel in pixels at scroll 0. Check: recorded; a rule only if the last row is hidden at scroll 0.
+4. Vision: Lucky Numbers at 1280 by 800: Draw's bottom (measured). Check: at or under 800.
+5. Vision: Mines at 1280 by 800: Start's bottom (measured). Check: at or under 800.
+
+- Next: UI-W228-1.
