@@ -127,15 +127,25 @@ Each has its check; take the first one with no block.
 
 Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
 
+### Vision (round forty-nine, 2026-12-03; round forty-eight is closed: items 1 to 5 pass)
+
+1. (DONE 2026-12-03, PASS, the test can fail) `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 390 1280` (the route is an environment variable, so the width arguments keep their meaning): exit 1 with both widths crossing, and the route is named in each line: slotsboost 390 px (rule rows 69 to 73 inside digits 31 to 81, 5 rows) and 1280 px (141 to 155 inside 60 to 184, 15 rows). Original item: extend the check with a route. Check: exit 1 names every width that crosses; the route appears in the output.
+2. (QUEUED) The SPIN sheen decision, reopened once with the numbers: measure its drawn width at 390 and 1280 by 2x, and read it against the SPIN face by eye. Check: the decision (keep, or a 2x copy) recorded with both widths and the reason.
+3. (QUEUED) The three-coin stack at 320 by 568, 1x: a crop read by eye (`coin/total-bet.cjs` pattern, 1x). Check: a read; the coin copy is not soft at the drawn size.
+4. (QUEUED) The `bigwin-rule.py` helper's negative control: feed it a PNG with no gold band (a flat test image) and check it reports no crossing. Check: a recorded count of zero gold rows on the flat image, so the check's zero means the band is absent, not a reader fault.
+5. (QUEUED) The lobby tile art after round forty-eight: `node tools/assets/fingerprint.cjs --check` (exit 0 or the changed routes named as intended). Check: the list is recorded; any route that moved is named and is either intended or queued.
+
+Round forty-nine: item 1 DONE (PASS). Queue open: items 2 to 5. Next: item 2.
+
 ### Vision (round forty-eight, 2026-12-03; round forty-seven is closed: items 1 to 5 pass)
 
 1. (DONE 2026-12-03, PASS, the test can fail) `tools/playtest/bigwin-rule.cjs` (with `bigwin-rule.py`, Pillow): drives the win, reads the screenshot, and reports the amount's digit rows against the ribbon's gold rule in device px. Today it exits 1 with all three widths crossing: 320 px (rule rows 47 to 54 inside digits 32 to 81, 8 rows), 390 px (69 to 73 inside 32 to 81, 5 rows), 1280 px (141 to 155 inside 60 to 184, 15 rows). The 390 px figures agree with the earlier by-hand measure (the rule 37 rows below the digits' top, as before). It is a test for the ui lane's fix, not a smoke gate. Original item: the check that exits 1 today with the widths named. Check: exit 1 today with the widths named; committed under tools/playtest/.
 2. (DONE 2026-12-03, PASS, read) The Boost big win at 390 by 844, 3x (`coin/bw48/mega-390-slotsboost.png`, scratchpad, banner in the DOM): the MEGA WIN title, the ribbon ends and the rays read sharp at 3x; the amount (₿145.00) crosses the lower rule, as `bigwin-rule.cjs` measures on the 2x captures. Not art: the "Achievement unlocked" toast is mid-fade over the header, so its text reads doubled for a moment (features lane, logged below). Original item: the Boost big win at 390 by 844, 3x. Check: the banner is in the DOM; the title and ribbon read clean at 3x; the figures recorded.
-3. (QUEUED) The blackjack lobby tile at 320 by 568, 2x: the card body and label read by eye, with the table filter selected. Check: a read; the label and the card body are not cut.
-4. (QUEUED) The Gem Rush reel symbols at 390 by 844, 2x against the games lane's `sizes` note (`docs/lanes/cross-lane.md`, round thirty-five item 7): measure the 1x and 2x copies' drawn size with `picture-sizes.cjs slots`. Check: the list recorded; any copy over 1.5 times named (the games lane's, not art's).
-5. (QUEUED) Shared-tooling pass: `tools/playtest/bigwin-shot.cjs` takes its arguments in a fixed order; add a usage line at the top naming all six (dir, width, height, density, route, and the WAIT_MS variable). Check: the header matches the code; `node tools/playtest/bigwin-shot.cjs` with no arguments prints its usage and exits 0 or 1 with the usage line.
+3. (DONE 2026-12-03, PASS, read) The blackjack lobby tile at 320 by 568, 2x with the table filter (`coin/bjd/bj-tile-320-cards-2x.png`, scratchpad): the CLASSIC label, both cards with their A and K, and the chips read sharp; nothing is cut. Original item: the blackjack tile at 320 by 568, 2x. Check: a read; the label and the card body are not cut.
+4. (DONE 2026-12-03, PASS, the recorded decision) `WIDTH=390 DPR=2 picture-sizes.cjs slots`: 16 pictures measured, exit 1 on one: `assets/machine/spin-sheen.webp` at 2.03 times (the SPIN sheen, decided in round forty-one: its width depends on the layout and the gradient is blurred). No reel symbol is flagged at 2x; the games lane's `sizes` note (round thirty-five item 7) concerns 1x phones, where the reel symbols' 144 px copies draw at 57 device px. Original item: the reel symbols at 390 by 844, 2x, against the games lane's note. Check: the list recorded; any copy over 1.5 times named (the games lane's, not art's).
+5. (DONE 2026-12-03, PASS) `tools/playtest/bigwin-shot.cjs`: the header now names the five arguments in order (`<out-dir> [width] [height] [density] [route]`) and `WAIT_MS`; a run with no output directory prints the usage and exits 1 (it used to write into the current directory, the repo, when given none). The default run still writes `mega-390.png` (checked, exit 0). Original item: the usage line. Check: the header matches the code; the no-argument run prints usage and exits 1.
 
-Round forty-eight: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
+Round forty-eight is closed: items 1 to 5 PASS. Round forty-nine is queued below.
 
 ### Vision (round forty-seven, 2026-12-03; round forty-six is closed: items 1 to 5 pass)
 

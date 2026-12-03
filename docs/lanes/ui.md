@@ -12606,3 +12606,9 @@ Section UI-W35 closed.
 - Next: UI-W36-1: find where the Arcade and Progress lines render, apply the join, run the check above, then ship with `node tools/lane/ship.cjs --smoke arcade,progress,dice,slots`.
 
 Next: UI-W36-1.
+## UI-W31-1 (2026-12-03): the bet line on one row (Dice and Baccarat), a decision made by the lane
+- Decision: the bet line on phones is one row, not two. Its children at 390 px are the bet label (32 px), the amount (67), the tool buttons (156) and the main button (84 to 116). They fit one 358 px row once the gap is 6 px, the tool buttons have 8 px side padding and the main button has 12 px. The alternative I rejected: hiding the bet label on phones (it is the only word for the amount, and removing copy is not a layout fix).
+- Measured: Dice bet line 112 px (two rows) to 56 px (one row); Dice's Roll at 390 by 844 now 0 folds (was 890 after UI-W30-2). Baccarat's bet line 112 px to 56 px; Baccarat's Deal now 0 folds (was 895).
+- Audit `--ids dice,boostdice,baccarat,baccaratboost --widths 320,360,390`: clean.
+- The same pattern is the owner choice recorded for Lottery's draw strip only; Lottery is not changed here.
+- Next: UI-W31-2: the Lottery draw strip (32 px over). Decide and measure as UI-W30 did.
