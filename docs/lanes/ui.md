@@ -21454,3 +21454,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dt-2: three-card at 320x700: the dealer and player rows, the chips and the ante message: clean. Pass.
 - Families reviewed by eye at 320 px so far: lobby, dice, roulette (recorded limit), slots, crash, wheel (recorded limit), blackjack, baccarat, plinko, mines, hilo (fixed), keno (recorded), craps, sic bo (fixed), bingo, three-card. The rest of the catalogue (about 260 routes, mostly variants and boosted versions of these families) is checked by the sideways-scroll and fold measurements.
 - Next: the lane has no open item from the 320 review. The next Vision section (UI-V9du) comes from a new check.
+
+## Section UI-V9du: the desktop review of game screens at 1280 by 800 (2026-12-03)
+- Screenshots at 1280x800; sideways scroll 0 on dice, roulette, blackjack and keno (page heights 972 to 1179).
+- V9du-1 dice: the bar, the odds mode, the win-chance slider, the stat boxes, the chips and the Roll button: clean. Pass.
+- V9du-2 roulette: the wheel (350 px, sized by its grid column), the status circle and message, the full number table and outside bets: clean. The wheel is smaller than the empty space to its right, but the status circle balances it. Decision: keep.
+- V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
+- Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
+- Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
