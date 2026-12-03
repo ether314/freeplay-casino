@@ -1,3 +1,7 @@
+## UI lane: Coin Flip's bet line sits on one row at 320 px
+
+At 320 px the bet line wrapped and pushed Flip about 45 px below the bottom edge. On screens 340 px wide and under, the chips, the bet line and the Flip button take a step tighter, so Flip is on the first screen. Phones 360 px and wider are unchanged.
+
 ## UI lane: the Lucky Wheel's table header fits two lines at 320 px
 
 "Pays on your stake" wrapped to three lines on the narrowest phones. The header's letter-spacing eases on screens 340 px wide and under, so it sits on two lines, as it does at 360 px.
