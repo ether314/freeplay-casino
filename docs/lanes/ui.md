@@ -14214,3 +14214,15 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
 - UI-W132 item 2 LOOKED (arcade at 390 px): the top stat block stacks about eight short lines with uneven gaps, and "9 mini-games" sits alone above the pick card. The arcade hub is the features lane's file (`js/minigames/`, `css/minigames.css`), so this is passed on in `docs/lanes/cross-lane.md`, not restyled here.
 - UI-W132 item 4 LOOKED (Gem Swap at 1280 px): clean; the board, score and hint read clearly.
 - Next: UI-W132-3 (the dice table at 390 px, screenshot with a bet placed).
+- UI-W132 item 3 LOOKED (dice at 390 px): clean. Minor: "Payout on win" and "Profit on win" wrap to two lines while "Multiplier" fits on one; the three boxes stay equal, so no change.
+- UI-W132 item 5 LOOKED (lobby at 1366 by 768): clean. The hero gem renders whole on desktop; the phone fault of UI-W131 was phone-only.
+- UI-W132 is closed: one fault fixed (UI-W131), one passed to the features lane (arcade stat block), three screens clean.
+
+## Section UI-W133: the queue, by looking (2026-12-03)
+
+  1. The lobby's tile grid at 390 px: screenshot the first two rows of tiles; read the art, names and PLAY labels for legibility. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+  2. The lobby at 320 by 568: screenshot the first screen. Check: `audit --ids lobby --widths 320` exit 0 plus the screenshot read; the hero gem must be whole (heroph read: canvas top inside the frame).
+  3. A Paytable dialog at 390 px (open it from dice): screenshot. Check: `focus-return --width 390` exit 0 plus the screenshot read.
+  4. The progress card's claim row at 320 px: screenshot. Check: `audit --ids progress --widths 320` exit 0 plus the screenshot read.
+  5. The Gem Swap screen at 390 px: screenshot the board and hint. Check: `audit --ids gemswap --widths 390` exit 0 plus the screenshot read.
+- Next: UI-W133-1 (the lobby tile grid at 390 px, screenshot).
