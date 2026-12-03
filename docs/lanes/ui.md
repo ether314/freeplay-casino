@@ -22647,3 +22647,14 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the bingo and keno card or grid labels at 390 px (`.bingo-cell` and `.kn-cell` text, the smaller numbers). Check: lowest per selector recorded, at least 4.5:1; a fail is fixed in the game's CSS (css/app.css or the lane's own files).
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W359-1.
+
+## UI-W359 results (2026-12-03)
+- 1. Header return line at 320 px: dice 12.73:1, roulette 12.62:1. Pass.
+- 2. Grid labels at 390 px: keno `.kn-cell` 80 measured, lowest 10.91:1; bingo `.bg-cell` 25 measured, lowest 8.18:1 (the "FREE" square on green). Pass. (The first bingo selector, `.bingo-cell`, does not exist; the class is `.bg-cell`, recorded so the next run uses it.)
+- No page change.
+
+## Section UI-W360: next queue (each with its check)
+1. Vision: the Paytable dialog text on the games with a Paytable button not yet measured in hover at 390 px. (Inventory: slots and gem3d only, UI-W331; both done.) So: the "Your numbers" dialog in hover at 320 px (`--route lobby --open "Your numbers" --hover --width 320`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the bingo ball caller (`.bg-caller`) and the last-called ball (`.bg-ball`) at 390 px. Check: lowest per selector recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W360-1.
