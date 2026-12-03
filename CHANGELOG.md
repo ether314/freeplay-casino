@@ -1,3 +1,7 @@
+## UI lane: the search placeholder names the number of games
+
+The lobby's search field reads "Search 280 games", so the player sees how many games it covers.
+
 ## UI lane: a "Jump to the games" button on short phones
 
 On phones up to 560 px wide and 760 px tall the games sit well below the hero and the progress cards. A "Jump to the games" button now sits above them and scrolls to The Gaming Floor. It shows only on those short phones; the page address does not change.
