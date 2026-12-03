@@ -6340,6 +6340,8 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
 | `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
 | `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
+| `diamond-144.webp` (lobby tile) | 127 px (1280 by 800, 1x, after a scroll) | 40.5 | 2026-12-03 | keep; the lobby 144 copies at 1x read 40.5 to 45.8 dB |
+| `diamond-144.webp` (lobby tile) | 130 px (390 by 844, 1x, after a scroll) | 39.9 | 2026-12-03 | keep (passes, closest value on the list); the same copy at 127 px reads 40.5 |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
@@ -6575,4 +6577,48 @@ Queue, one-hundred-twenty-second (2026-12-03)
 Written when the one-hundred-twenty-first queue closed. Nothing is parked.
 1. Confirm the other six sin Paytables are SVG: `IDS=pride,greed,wrath,envy,gluttony,sloth SIZES=390x844@2 node tools/playtest/paytable-sweep.cjs`, output to a file. Check: the RESULT line per route (expected: no raster icons), or a raster icon named and measured.
 2. Lobby at 1280 by 800, 1x, after a scroll (the 1x desktop): `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image; any under 41 dB goes on the watch list.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-second, results (2026-12-03)
+1. Sins' Paytables (pride, greed, wrath, envy, gluttony, sloth at 390 by 844, 2x): DONE. 48 vector icons in all (eight per route), no raster icon. RESULT: no raster icons on these routes. The sins' Paytables are SVG, confirmed for all seven routes.
+2. Lobby at 1280 by 800, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster icons, 56 vector skipped). Lowest diamond-144 at 127 px, 40.5 dB (added to the watch table).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-third (2026-12-03)
+Written when the one-hundred-twenty-second queue closed. Nothing is parked.
+1. Lobby at 390 by 844, 1x, after a scroll: `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line, the lowest image, and any under 41 dB on the watch table.
+2. Lobby at 1366 by 768, 2x, after a scroll: `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-third, results (2026-12-03)
+1. Lobby at 390 by 844, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (14 raster, 5 vector). Lowest diamond-144 at 130 px, 39.9 dB (added to the watch table).
+2. Lobby at 1366 by 768, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 56 vector). Lowest die-2-192 at 218 px, 41.1 dB; no watch line.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-fourth (2026-12-03)
+Written when the one-hundred-twenty-third queue closed. Nothing is parked. The watch table has the closest copies; the next check is whether any of them moves.
+1. Re-measure the watch table in one run (the six closest copies at their drawn px): `ptpsnr.py` (or `win-psnr.py`) on `diamond-64.webp` at 57, `crown-64.webp` at 57, `diamond-96.webp` at 88, `crown-96.webp` at 88, `star-burst-288.webp` at 206, `diamond-144.webp` at 130. Check: each value matches its table line to 0.1 dB, or the table is corrected.
+2. Lobby at 1920 by 1080, 2x, after a scroll: `SIZES=1920x1080@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-fourth, results (2026-12-03)
+1. Watch table re-measured in one run: DONE. Every value matches its table line to 0.1 dB: diamond-64 at 57 px 40.3, crown-64 at 57 px 40.4, diamond-96 at 88 px 39.6, crown-96 at 88 px 40.1, star-burst-288 at 206 px 40.3, diamond-144 at 130 px 39.9. No change.
+2. Lobby at 1920 by 1080, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB (20 raster, 56 vector). Lowest die-2-192 at 218 px, 41.1 dB; no watch line.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-fifth (2026-12-03)
+Written when the one-hundred-twenty-fourth queue closed. Nothing is parked.
+1. Lobby at 768 by 1024, 1x, after a scroll (the portrait tablet at 1x): `SIZES=768x1024@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+2. Win sweep at 1920 by 1080, 2x for the sins (`IDS=lust,sloth SIZES=1920x1080@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`): masters expected by construction. Check: the RESULT line and any 288 copy measured at its px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-fifth, results (2026-12-03)
+1. Lobby at 768 by 1024, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 43 vector). Lowest diamond-144 at 126 px, 41.1 dB; no watch line.
+2. Win sweep for the sins at 1920 by 1080, 2x (lust and sloth, 150 s each): DONE. RESULT every copy at or above 39 dB, 12 copies drawn in each run, all masters (99 dB by construction): no 288 copy at this width.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-sixth (2026-12-03)
+Written when the one-hundred-twenty-fifth queue closed. Nothing is parked.
+1. Win sweep at 320 by 568, 1x for the sins and the gems (`IDS=slots,lust SIZES=320x568@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`). Check: the RESULT line and each 288 copy's PSNR at its px; a line under 41 dB goes on the watch table.
+2. Paytable sweep at 1366 by 768, 2x (the gems' Paytable at a laptop density): `SIZES=1366x768@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: the RESULT line and the lowest icon.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
