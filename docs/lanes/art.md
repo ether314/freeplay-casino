@@ -3755,3 +3755,14 @@ Written when the tenth queue closed. Each item names its check; the premise is c
 5. DONE 2026-12-03: the notes check. The eleventh queue is the last section; items 1, 2 and 4 are decided and item 3 is a finding handed to the ui lane, so the queue is closed.
 
 Items 1, 2 and 4 are decided; item 3 is a finding handed to the ui lane; the eleventh queue is closed.
+
+### Queue, twelfth (2026-12-03)
+Written when the eleventh queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush's crown symbol at 320 px in a win: whether the crown's gold reads on the reel's glass at the narrowest phone. Premise: a real reel win is needed for the win state; the forced payout does not show it. Check: a 2x capture of the crown in an idle reel at 320 px, read by eye, and the win-state limit recorded.
+2. The 3D Gem Rush's STOP at 320 px during an auto run, 2x: whether it matches the flat machine's STOP at the narrowest phone. Check: `n3`-style capture at 320 px, read by eye against `m1/m1-stop-slots-320.png`.
+3. The Boost Paytable's star note's copper rule at 390 px, 2x: whether the rule reads against the copper-tinted dialog at phone width. Premise: the 320 px read is decided; this item checks 390 px. Check: a 2x capture of the note at 390 px, read by eye.
+4. The lobby's 3D tile hover at 390 px, 2x: whether the hover lift keeps the 3D tile's art whole. Check: a 2x capture of the hovered 3D tile, read by eye.
+5. The notes: the twelfth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the twelfth queue's last line.
+
+Item 1 is next; the next session starts it.
