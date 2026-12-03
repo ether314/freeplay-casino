@@ -16648,3 +16648,19 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby filter pills at 320 by 640, the first pill's top measured at rest. Check: recorded figure; a rule only if over 640 and the hero is under 200 px.
 
 - Next: UI-W212-1.
+
+## UI-W212 results
+
+- W212-1 Hero card heights at rest: 189 at 320 by 640, 189 at 360 by 640, 189 at 360 by 700, 188 at 390 by 700. The 424 px figure of UI-W208-1 and the 189 px figure of UI-W211-2 are the same layout at different times: the hero is compact on the current main (the art is smaller and the title and italic line fit). The 390 by 700 screenshot reads well: the title on two lines, the italic line on two, the gem art visible at the card's top-right. No clipped text. Pass; the "anomaly" of UI-W211-2 is withdrawn. Note: a later change on main shrank the hero; the owner of that change is not recorded here.
+- W212-2 Jump button bottom at 668 at 320 and 360 by 640 (28 px under the screen at scroll 0); at 390 by 700 it is 635. Recorded, not met at 640 tall. Decision: leave; the button is reached with a 30 px scroll, and the hero is already compact.
+- W212-3 Progress card: UI-W211-1 (the header at 678 at 390 by 700). Recorded; no change.
+
+## Section UI-W213: next queue, by looking
+
+1. Jump button at 320 by 640: its bottom 668. Check: measure the figure after one scroll of 40 px (the button on screen), and record; no change.
+2. Lobby at 390 by 844 (the common phone) at rest: the hero card's height (measured; was 424 at 700 before the change) and the first game tile's position. Check: recorded figures for the record; audit `lobby` at 390 exit 0.
+3. Lobby at 1280 by 800 (a desktop window): the hero and the Jump button hidden (the phone rule). Check: `audit --ids lobby --widths 1280` exit 0 and the Jump button's display none.
+4. Vision: a phone-only "Gaming floor" heading size at 320 (the section title) measured for two lines. Check: text-widows 0 at 320.
+5. Vision: the Daily tokens card's copy on phones shorter than 700 px (the feature line) collapsed to one line. Check: the card's height measured before and after at 390 by 700.
+
+- Next: UI-W213-1.
