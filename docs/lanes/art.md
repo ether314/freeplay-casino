@@ -103,6 +103,14 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty-three, 2026-12-03; round twenty-two is closed: its five checks all pass)
+
+1. (DONE 2026-12-03, PASS) Picture sizes at 390 px, 3x (`picture-sizes.cjs`, the lobby): 16 pictures, 0 over 1.5 times their drawn size; the one accepted case (the SPIN pill at 1x, 1.85 to 2.65 times) is already recorded in its own note. Check: exit 0.
+2. (DONE 2026-12-03, PASS) Bare boards (`tools/assets/check-boards.cjs`): 0 of 284 routes with a bare play surface; 14 routes hold a canvas and are checked by item 3. Check: exit 0.
+3. (DONE 2026-12-03, PASS for art, a feel-lane note) Canvas sizes at 390 px, 3x (`canvas-sizes.cjs`, the lobby): 2 canvases. The hero (`js/hero3d.js`) is sharp, 531 by 243 backing for 177 by 81 drawn. The one soft canvas is the ambient gold dust (`js/fx.js`, 1x backing on a 3x phone), a feel-lane file: logged in `docs/lanes/cross-lane.md` for the feel lane to decide. Check: the hero is at 3x and the soft one is named.
+4. (QUEUED) Tile states at 390 px for the Gem Rush tile (`tools/playtest/tile-states.cjs --route=slots`): the hover and the press keep the tile's picture inside its frame. Check: exit 0.
+5. (QUEUED) The Gem Rush and Boost crest pictures on the lobby at 3x (`picture-sizes.cjs` on the crest copies): no picture over 1.5 times its drawn size. Check: exit 0.
+
 ### Vision (round twenty-two, 2026-12-03; round twenty-one is closed)
 
 1. (DONE 2026-12-03, PASS) Name check: `name-check.cjs` compares 279 headings (270 exact, 9 by containment), 0 mismatches. Check: exit 0.
