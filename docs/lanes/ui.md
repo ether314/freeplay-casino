@@ -7745,11 +7745,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: V1 clean: non-lobby one-word widows are 1 at 600 px (the games-lane title), 0 at 390 and 0 at 320.
 - 2026-12-03: V5 clean: `text-widows.cjs --widths 1024` has 0 one-word last lines (1427 paragraphs and titles). No change.
 - 2026-12-03: queue empty after V1 to V5; the next five (W1 to W5) are written below. W1 is next.
-- 2026-12-03: queue, next five (each with its check; W1 is next):
+- 2026-12-03: W4 clean: under-13 px text at 1280 by 844 is 0.
+- 2026-12-03: queue, next five (each with its check; W1 is next, then W2, W3 and W5):
   - W1: the 561 to 700 px band's game-head controls ("Your numbers" and the back link) at 600 px: a 44 px tap target and no overlap with the title. Measure with the audit (`audit.cjs --ids dice --widths 600`). Check: the audit is clean.
   - W2: the Paytable dialog's sticky Close bar at 600 px by 900 px (the intended design): confirm Close is reachable with `focus-return.cjs` and the audit at 600. Check: both exit 0.
   - W3: landscape check at 844 by 390 (the phone sideways): the count of main actions below the viewport is recorded (526 at last run). Look for one more route whose action sits within a few pixels of the window. Check: the count drops and `landscape-check.cjs` stays at sideways 0.
-  - W4: small text at 1280 by 844 (the tool's default) after the S, T and U changes. Check: 0.
+  - W4 (clean, see the log): small text at 1280 by 844 (the tool's default) after the S, T and U changes. Check: 0.
   - W5 (Vision): the chip and button sizes of the phone-sideways band (40 px chips, 430 px high and less) at 667 by 375, for a 44 px tap target. Check: the audit reports no undersized tap target at 667 by 375 on the table routes.
 
   - V1 (clean, see the log): the 600 px non-lobby widow count (`text-widows.cjs --widths 600`): 1 (Edge Walk Boost, games lane). Check: unchanged; no new non-lobby widow at 600, 390 or 320 px.
