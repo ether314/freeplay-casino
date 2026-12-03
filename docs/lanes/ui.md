@@ -13756,3 +13756,18 @@ The UI-W106 list is closed. The lane's measured faults are fixed or recorded as 
   4. Lone words on the arcade and progress text: `node tools/ui/text-widows.cjs --widths 390 --ids arcade,progress`, 0 one-word last lines.
   5. Dialog widows: `node tools/ui/dialog-widows.cjs`, exit 0 (rerun after any copy change).
 Next: UI-W107-1 (the lobby's keyboard focus at 390 px).
+- UI-W107 item 1 DONE: `audit keyboard --ids lobby --widths 390`: clean, 1 screen (exit 0).
+- UI-W107 item 2 DONE: `tap-size --ids arcade,progress`: 148 pointer targets, 0 under 44 px (exit 0).
+- UI-W107 item 3 DONE: `small-text --below 11 --ids arcade,progress` at 390: 0 text elements under 11 px (exit 0).
+- UI-W107 item 4 DONE: `text-widows --widths 390 --ids arcade,progress`: 683 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W107 item 5 DONE: `dialog-widows`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+
+## Section UI-W108: the next Vision list (2026-12-03)
+
+The UI-W107 list passes with no change. Five new Vision items, each with its check:
+  1. Progress card keyboard focus at 390 px: `node tools/ui/audit.cjs keyboard --ids progress --widths 390`, exit 0.
+  2. Lobby hero lone words at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids lobby`, 0 one-word last lines.
+  3. Lobby title sizes: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
+  4. Picture gaps on the lobby and the progress route: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+  5. Focus return on Paytable and "Your numbers" dialogs at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
+Next: UI-W108-1 (the progress card's keyboard focus at 390 px).
