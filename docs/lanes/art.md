@@ -4069,10 +4069,19 @@ Written when the forty-fourth queue closed. Fifteen queues have found no art def
 ### Queue, forty-sixth (2026-12-03)
 Written when the forty-fifth queue closed. Sixteen queues have found no art defect, and the sizing sweep is complete: every measured raster is drawn at or below its source at every width and device pixel ratio the lane tested, and the one unmeasurable element is noted above. The forty-sixth queue moves to a different check: whether each badge sits inside its tile at 1280 and 390, measured from the bounding boxes, not read by eye.
 
-1. The Gem Rush 3D lobby tile's "3D" badge inside its tile at 1280 by 800, device pixel ratio 2. Check: the badge's bounding box inside the tile's bounding box; change only if it spills.
-2. The Gem Rush Boost tile's BOOSTED badge inside its tile at 1280 by 800, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
-3. The base tile's POPULAR badge inside its tile at 390 by 844, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
-4. The base Paytable's Crown icon inside its row at 1280 by 800, device pixel ratio 2. Check: the icon's bounding box inside the row's bounding box; change only if it spills.
-5. The notes: the forty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`, scratchpad): the "3D" badge (151 to 193 by 842 to 868 px) sits inside its tile (141 to 456 by 832 to 1020 px) at 1280 by 800, device pixel ratio 2. Check: the badge's bounding box inside the tile's bounding box; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`): the BOOSTED badge (491 to 583 by 841 to 869 px) sits inside its tile (482 to 798 by 832 to 1020 px) at 1280 by 800, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`): the POPULAR badge (29 to 117 by 885 to 912 px) sits inside its tile (19 to 371 by 875 to 1063 px) at 390 by 844, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/measure.cjs`): the Crown icon (356 to 404 by 139 to 187 px) sits inside its Paytable row (348 to 932 by 135 to 190 px) at 1280 by 800, device pixel ratio 2. Check: the icon's bounding box inside the row's bounding box; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-sixth queue's notes check; the forty-seventh queue is written below.
+
+### Queue, forty-seventh (2026-12-03)
+Written when the forty-sixth queue closed. Seventeen queues have found no art defect. The containment test passes at every width tested so far. The forty-seventh queue runs the same bounding-box test at the phone widths the lane has used least (320 and 390 by 844 at device pixel ratio 3), and on the Boost Paytable's icons.
+
+1. The "3D" badge inside its tile at 390 by 844, device pixel ratio 3. Check: the badge's bounding box inside the tile's bounding box; change only if it spills.
+2. The BOOSTED badge inside its tile at 320 by 640, device pixel ratio 3. Check: the same bounding-box test; change only if it spills.
+3. The Crown icon inside its Boost Paytable row at 390 by 844, device pixel ratio 2. Check: the icon's bounding box inside the row's bounding box; change only if it spills.
+4. The POPULAR badge inside its tile at 320 by 640, device pixel ratio 3. Check: the same bounding-box test; change only if it spills.
+5. The notes: the forty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
