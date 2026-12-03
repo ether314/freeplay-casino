@@ -8597,3 +8597,97 @@ Queue, three-hundred-and-sixth (2026-12-03)
 1. Lobby at 1366 by 768, 2x, re-run after main's latest changes (queue 293 ran the 1x; 2x on record from queue 274): `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Paytable (slots) at 1440 by 900, 2x, re-run after main's latest changes (queue 267 ran it once): `SIZES=1440x900@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-sixth, results (2026-12-03)
+1. Lobby at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. Paytable (slots) at 1440 by 900, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-seventh (2026-12-03)
+1. Sins at 1366 by 768, 2x, direct check of the seven 288s at 233 px (the laptop's 2x band top, the same px as the 1x check in queue 305): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Paytable (slots) at 2560 by 1440, 1x, re-run after main's latest changes (queue 233 ran it once): `SIZES=2560x1440@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-seventh, results (2026-12-03)
+1. The seven sins' 288s at 233 px (direct, the laptop's 2x band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+2. Paytable (slots) at 2560 by 1440, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-eighth (2026-12-03)
+1. Lobby at 2560 by 1440, 2x, re-run after main's latest changes (queue 210 ran it once): `SIZES=2560x1440@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 2560 by 1440, 2x, direct check of the seven 288s at 190 px (the largest 2x desktop's band; on record only at 233 px for this width): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-eighth, results (2026-12-03)
+1. Lobby at 2560 by 1440, 2x: DONE. RESULT every icon at or above 39 dB (12 raster, 1 vector skipped).
+2. The seven sins' 288s at 190 px (direct, the largest 2x desktop's band): DONE, all at or above 39 dB. Lowest sloth 40.5; greed 41.0.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-ninth (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 1x, re-run after main's latest changes (queue 245 ran it once): `SIZES=1680x1050@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1680 by 1050, 1x, direct check of the seven 288s at 190 px (on record only at 233 and 150 px for this width): `python3 -I tools/playtest/win-psnr.py 190 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-ninth, results (2026-12-03)
+1. Paytable (slots) at 1680 by 1050, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 190 px (direct, the large laptop's 1x band): DONE, all at or above 39 dB. Lowest sloth 40.5; greed 41.0.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-tenth (2026-12-03)
+1. Lobby at 1680 by 1050, 1x, re-run after main's latest changes (queue 246 ran it once): `SIZES=1680x1050@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 1280 by 1024, 2x, re-run after main's latest changes (queue 284 ran the lobby; the slots Paytable at this size is on record only at 1x from queue 229): `SIZES=1280x1024@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-tenth, results (2026-12-03)
+1. Lobby at 1680 by 1050, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. Paytable (slots) at 1280 by 1024, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-eleventh (2026-12-03)
+1. Paytable (slots) at 1920 by 1080, 2x, re-run after main's latest changes (queue 265 ran it once): `SIZES=1920x1080@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1280 by 1024, 1x, direct check of the seven 288s at 233 px (the 4:3 desktop's 1x band top; on record at 150 px from queue 229): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-eleventh, results (2026-12-03)
+1. Paytable (slots) at 1920 by 1080, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 233 px (direct, the 4:3 desktop's 1x band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twelfth (2026-12-03)
+1. Lobby at 1920 by 1080, 2x, re-run after main's latest changes (queue 212 ran it once): `SIZES=1920x1080@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1920 by 1080, 1x, direct check of the seven 288s at 233 px (the full-HD 1x band top; on record at 119 and 150 px): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twelfth, results (2026-12-03)
+1. Lobby at 1920 by 1080, 2x (re-run as item 1): DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. The seven sins' 288s at 233 px at 1x (direct): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-thirteenth (2026-12-03) — a new width class: Windows display scaling (125 and 150 percent) is not yet on record. A 1920 by 1080 screen at 125 percent is 1536 by 864 CSS px at a device ratio of 1.25, so the device px the pictures draw at differ from the 1x and 2x runs.
+1. Lobby at 1536 by 864, DPR 1.25 (the 125 percent Windows laptop): `SIZES=1536x864@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the tile and the dice are the watch rows).
+2. Sins at 1536 by 864, DPR 1.25, direct check of the seven 288s at the device px the sweep reports for this width (run the sweep first if the px is not known: `IDS=lust SIZES=1536x864@1.25 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s, then the direct check on the px it prints). Check: all copy lines at or above 39 dB.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-first, item 2 (1440 by 900, 2x, slots and lust, claude/festive-wright-aizz9r): DONE, RESULT every copy at or above 39 dB (38 copies drawn, scratchpad `q191c-winsweep-1440x900x2.txt`). Two notes: the first run was killed at 580 s with no output (it prints only at the end), so this is the second run, waited on once. The envy master (lossy) is drawn at 237 to 243 px and the sweep prints it as "master (99 dB by construction)": that is the tool comparing the master with itself, not a measure; against its truth the envy master read 40.7 dB at 293 px (queue 186). The 288s and halos at 234 to 258 px read 44.0 to 51.5 dB.
+
+Tooling fix (2026-12-03, claude/festive-wright-aizz9r): `tools/playtest/win-psnr.py` printed "master (99 dB by construction)" for every master, including the lossy ones. A lossy master is compared with itself by that tool, so the line was a false pass (the sweep's RESULT counted it). The tool now reads the codec from the RIFF chunks (`is_lossless`): a lossless master keeps "99 dB by construction", a lossy master prints "master, LOSSY: not measured here" and is not counted. Lossy masters at this date: the envy master (`envy-win.webp`), and the sloth, gluttony, greed, wrath and lust masters (their truth-based figures are in queue 186). Checks: `python3 -I tools/playtest/win-psnr.py 240 envy-win.webp pride-win.webp crown-halo.webp` prints the LOSSY line for envy and the 99 lines for pride and crown-halo (the two lossless masters).
+
+Queue, three-hundred-and-thirteenth, results (2026-12-03)
+1. Lobby at 1536 by 864, DPR 1.25: FOUND A MISS, FIXED. Before the fix: `diamond-144.webp` at 161 device px read 34.2 dB, UNDER THE BAR (the sharp diamond edges misaligned on the 144 grid). DECISION: the diamond takes no 144 candidate in the lobby's srcset (`js/lobby.js` line 29, one condition; cross-lane change, logged in cross-lane.md, CHANGELOG entry). Measured: `diamond-192` 44.1 dB at 161 px, 50.7 at 110, 49.0 at 129, 46.1 at 150; `diamond-288` 51.5 at 193 and 53.1 at 161 (the 288 takes 193 px and up). The diamond's 192 at 193 px is 36.6 (the 192 grid), which is why the 288 takes that band. After the fix: RESULT every icon at or above 39 dB (7 raster, 1 vector skipped); lowest diamond-192 at 161 px 44.1; tile-gem-rush-384 at 193 px 42.0 (watch row); die-4-192 at 119 px 43.9.
+   Ship: `node tools/lane/ship.cjs --smoke dice,slots,lust` passed on the merged tree (shipped 7a94262c, attempt 4).
+2. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-fourteenth (2026-12-03)
+1. Lobby at 1280 by 720, DPR 1.5 (the 150 percent 720p laptop): `SIZES=1280x720@1.5 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the diamond at 1.5 is the one to watch: its 144 candidate is dropped only in the lobby, so the Paytable is not changed).
+2. Paytable (slots) at 1280 by 720, DPR 1.5, the diamond's Paytable icon at the 1.5 band: `SIZES=1280x720@1.5 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named, and the diamond-144 line if one draws (the Paytable still takes its 144 rung; a miss there is a separate item).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-fourteenth, results (2026-12-03)
+1. Lobby at 1280 by 720, DPR 1.5: FOUND A SECOND MISS, FIXED. The first fix (no 144 candidate) left the diamond's 192 copy drawn at 193 device px (36.6 dB, UNDER): the srcset picks 192 where sizes times DPR rounds up to it. DECISION: the diamond takes no 192 candidate either (`js/lobby.js` line 29, a second cross-lane change, logged in cross-lane.md and CHANGELOG). It draws its 288 from 144 px up (51.5 to 54.2 dB at 110 to 193 px). Cost: about 30 KB per diamond draw on a 1x phone, where the 192 was 16 KB. Rejected: a lossless 192 (the 192 grid misaligns at 193 px, as the halos did). After: lobby at 1280 by 720, DPR 1.5, RESULT every icon at or above 39 dB (7 raster, 1 vector skipped); lobby at 1536 by 864, DPR 1.25, RESULT every icon at or above 39 dB (7 raster, 1 vector skipped); lobby at 390 by 844, 1x, no raster icons (nothing to measure). Ship: `--smoke dice,slots,lust` passed (shipped 167a7ad6).
+2. Paytable (slots) at 1280 by 720, DPR 1.5: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector). The Paytable keeps its own 144 rung for the diamond, and no copy under 39 dB drew there.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-fifteenth (2026-12-03)
+1. Paytable (slots) at 1536 by 864, DPR 1.25 (the Paytable's diamond at the 125 percent band, where the lobby found the 144 miss): `SIZES=1536x864@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any diamond-144 line under 39 dB named (if one is named, the Paytable's diamond needs the same srcset treatment in `js/games/slots.js`, a games-lane file, as a cross-lane change).
+2. Lobby at 1920 by 1080, DPR 1.5 (the 150 percent full-HD laptop, which is 1280 by 720 CSS, measured in item 1 of queue 314, so this is 1920 by 1080 CSS at DPR 1.5, a 2880 by 1620 device screen): `SIZES=1920x1080@1.5 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

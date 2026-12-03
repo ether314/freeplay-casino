@@ -22587,6 +22587,16 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W357-1.
 
+## UI-W357 results (2026-12-03)
+- 1. `.tile-blurb` at 320 px: 280 measured, lowest 12.08:1. Pass.
+- 2. Paytable dialogs at 320 px in hover: slots 4 measured, lowest 11.32:1 ("Close"); gem3d 4 measured, lowest 11.79:1. Pass.
+- 3. Header return line at 390 px (`span.muted.small`, the "96% return" on dice): 12.73:1. Pass. (Found by probing the dice header for the element whose text reads "% return"; the tag is a span with the classes `muted small`.)
+
+## Section UI-W358: next queue (each with its check)
+1. Vision: the header return line at 390 px for every game route that has one (`span.muted.small` on each game route, one run per game, `--route <id> --sel "span.muted.small"`). Check: the lowest per game recorded, at least 4.5:1; a route whose return line is not that element is recorded with its selector.
+2. Vision: the header return line at 320 px for dice and roulette. Check: lowest recorded.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W358-1.
 ## UI-W360 decision (2026-12-03)
 - The mines ERROR lines in the full run are the round ending early: a hit mine leaves no enabled cell, so the next click times out. That try is expected to end, and the other tries reach both colours (mines: two outcome colours, all at least 4.5:1). Decision: no change to the tool; the ERROR lines stay as they are, and the pass/fail rule is unchanged.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -22601,4 +22611,86 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 
 ## Section UI-W362: queue (each with its check)
 1. Vision: the Paytable body text at 320 px at rest for the three Paytable games (`--width 320 --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"`). Check: each lowest at least 4.5:1.
+- Next: UI-W362-1.
+
+## UI-W362-1 result (2026-12-03)
+- Paytable body text at 320 px at rest: slots lowest 12.03:1, vaultrush 12.00:1, gem3d 12.03:1. All pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W363: queue (each with its check)
+1. Vision: the Paytable Close button at 320 px at rest for the three Paytable games (`--width 320 --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
+- Next: UI-W363-1.
+
+## UI-W363-1 result (2026-12-03)
+- Paytable Close button at 320 px at rest: slots, vaultrush and gem3d each 8.94:1 on rgb(223,181,105). All pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W364: queue (each with its check)
+1. Vision: the lobby filter pills and tile titles on a hover at 320 px (`--width 320 --hover --sel ".filters .filter"`, then `.tile-title`). Check: each lowest at least 4.5:1.
+- Next: UI-W364-1.
+## UI-W358 results (2026-12-03): the header return line on each game route at 390 px (`span.muted.small`)
+| route | lowest | result |
+|---|---|---|
+| roulette | 12.65:1 | pass |
+| keno | 12.65:1 | pass |
+| baccarat | 12.73:1 | pass |
+| craps | 12.57:1 | pass |
+| sicbo | 12.67:1 | pass |
+| hilo | 12.60:1 | pass |
+| bingo | 12.65:1 | pass |
+| crash | 12.59:1 | pass |
+| triple | 12.48:1 | pass |
+| nudge | 12.62:1 | pass |
+| wheel | 12.65:1 | pass |
+| dice | 12.73:1 | pass (UI-W357) |
+| slots | no header return line (not measured; its return is in the Paytable) | n/a |
+| gem3d | no header return line (not measured; its return is in the Paytable) | n/a |
+
+Lowest across the measured routes: 12.48:1. No change.
+
+## Section UI-W359: next queue (each with its check)
+1. Vision: the header return line at 320 px for dice and roulette (the narrower phone width for item 2 of UI-W358). Check: lowest recorded, at least 4.5:1.
+2. Vision: the bingo and keno card or grid labels at 390 px (`.bingo-cell` and `.kn-cell` text, the smaller numbers). Check: lowest per selector recorded, at least 4.5:1; a fail is fixed in the game's CSS (css/app.css or the lane's own files).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W359-1.
+
+## UI-W359 results (2026-12-03)
+- 1. Header return line at 320 px: dice 12.73:1, roulette 12.62:1. Pass.
+- 2. Grid labels at 390 px: keno `.kn-cell` 80 measured, lowest 10.91:1; bingo `.bg-cell` 25 measured, lowest 8.18:1 (the "FREE" square on green). Pass. (The first bingo selector, `.bingo-cell`, does not exist; the class is `.bg-cell`, recorded so the next run uses it.)
+- No page change.
+
+## Section UI-W360: next queue (each with its check)
+1. Vision: the Paytable dialog text on the games with a Paytable button not yet measured in hover at 390 px. (Inventory: slots and gem3d only, UI-W331; both done.) So: the "Your numbers" dialog in hover at 320 px (`--route lobby --open "Your numbers" --hover --width 320`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the bingo ball caller (`.bg-caller`) and the last-called ball (`.bg-ball`) at 390 px. Check: lowest per selector recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W360-1.
+
+## UI-W364-1 result (2026-12-03)
+- Lobby filter pills in hover at 320 px: 5 measured, lowest 9.47:1. Pass.
+- Lobby tile titles in hover at 320 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154), a purple tile). Pass, but the lowest of the tile titles so far; the next section checks it at 390 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W365: queue (each with its check)
+1. "Gem Dig" tile title in hover at 390 px (`--width 390 --hover --sel ".tile-title"`, check the lowest line names Gem Dig or another purple tile). Check: lowest at least 4.5:1; if below 7:1, record the tile's background and decide whether to darken the tile's title shadow.
+- Next: UI-W365-1.
+## UI-W360 results (2026-12-03)
+- 1. "Your numbers" in hover at 320 px: 6 measured, 1 exempt; lowest 12.16:1. Pass.
+- 2. Bingo caller `.bg-caller` 18.91:1 (1 measured); last-called ball `.bg-ball` 14.40:1 (1 measured). Pass.
+
+## Section UI-W361: next queue (each with its check)
+1. Vision: the lobby's `.search-count` and `.no-match` at 320 px with `--type` (UI-W352 did 390). Check: lowest recorded, at least 4.5:1.
+2. Vision: the lobby's `.pg-card p` at 320 px (UI-W351 did 390; 8 lines). Check: lowest recorded, at least 4.5:1.
+3. Vision: the game routes' Paytable button text (`button.link`, "Paytable") contrast at 320 px on slots and gem3d. Check: lowest recorded, at least 4.5:1.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W361-1.
+
+## UI-W361 results (2026-12-03), all at 320 px
+- 1. `.no-match` 12.01:1; `.search-count` 12.49:1. Pass.
+- 2. `.pg-card p` 8 measured, lowest 11.85:1. Pass.
+- 3. Paytable button (`button.link`, "Paytable"): slots 14.75:1, gem3d 14.85:1. Pass.
+
+## Section UI-W362: next queue (each with its check)
+1. Vision: a final whole-lobby confirmation: `node tools/ui/audit.cjs contrast --ids lobby` after the day's changes (no page colour changed; this is the confirmation). Check: exit 0, recorded here.
+2. Vision: the lobby's `.hero-card` text and button at 1280 px in hover (`--route lobby --sel ".hero p" --hover --width 1280`). Check: lowest recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W362-1.
