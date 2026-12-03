@@ -15512,3 +15512,21 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `dialog-widows` exit 0 after the Lucky Numbers change.
 
 - Next: UI-W166-1 (Gem Rush 3D at 390 px).
+
+## UI-W176 result (2026-12-03)
+
+- Blackjack at 320 px after one deal (item 1): fixed. Hit, Stand and Double shared a row at 390 px only if they fit: at 320 and 390 px Double wrapped to a second row. Now one row at 320, 390 and 414 px (widths 59, 74 and 85 px at 320; the big buttons drop a step, Blackjack only, css/app.css under 420 px). Measured at 430 px: one row, unchanged. Audit clean at 320 and 390 px.
+- Lobby Add at 390 px (item 2): read. The Add button shows only when the purse is under ₿100.00. After playing Dice down to ₿99.20 it read "Add ₿100.00"; the toast after the click, "+₿100.00 in tokens", sits under the top bar, and the purse went to ₿199.20 (the balance then also carried the Dice result). Audit clean on the lobby at 390 px.
+- Baccarat at 320 px (item 3): fixed. The Deal button was 45 px below the fold (bottom 889 of 844; 390 px fits with 5 px to spare). On 340 px and under the cards' row, the zones, the felt padding and the hand gap take a step tighter (css/baccarat.css). Deal's bottom is now 841 at 320 by 844, inside the fold. Audit clean at 320 and 390 px. Logged in cross-lane.md (games lane file).
+- Mines at 320 px (item 4) and Keno at 320 px (item 5): not yet read, carried into W177.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W177: next queue, by looking
+
+1. Mines at 320 px after one reveal: read the board, the stat boxes and the Cash out row. Check: `audit --ids mines --widths 320` exit 0 plus the viewport read after one reveal.
+2. Keno at 320 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read.
+3. Blackjack at 320 px: the Stand and Hit buttons read after the change. The 3-button row now fits; read the state with a player-stand (dealer's turn) to see the hands at 320 px. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read.
+4. Baccarat at 390 px: confirm the Deal button still sits on the first screen after the 340 px rule (the rule does not reach 390). Check: `audit --ids baccarat --widths 390` exit 0 plus the measurement of the Deal bottom at 390 by 844.
+5. Lobby Add at 320 px: read the Add button under the purse at 320 px (it shows under ₿100 only). Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read of the claim card with Add.
+
+- Next: UI-W177-1 (Mines at 320 px after one reveal).
