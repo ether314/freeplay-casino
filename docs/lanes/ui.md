@@ -12728,6 +12728,7 @@ Next: UI-W42-5 (Vision item 5): contrast on arcade and progress at 390 px.
 - Section UI-W42 closed (items 1 to 5 all measured). Queue is empty again.
 
 Next: UI-W43-1: write five new Vision items from the lane goal (desktop first this time: the lobby grid at 1024 and 1366 px, the arcade table at 1280 px, the progress weekly list at 1366 px, and the hero at 768 px), each with its check, and start the first.
+- DECIDED by the lane (2026-12-03), the 360 by 740 band: it is a recorded limit, like the 320 by 568 band. REVIEW.md's reference is 390 px wide and the lane's gate is 390 by 844; a 360 by 740 phone is shorter than the reference, and the bet-panel screens (Mines, Dice Duel and the other screens with the same two-row bet line) fold there by 50 to 110 px. Decision: those screens scroll on a 360 by 740 phone, and the lane does not add a rule for them. Rejected: removing the tool "Clear" label or a bet-line row at 360 px (a copy and layout change for one band, which the 390 reference does not need). Already done for the band: the short-phone rule (`css/app.css`, 760 px tall or less) and Cherry Scatter's Spin in view. The 360 by 740 count (91 of 263) is kept as a reading, not a gate.
 
 ## Section UI-W43: desktop checks at 1366 px (2026-12-03)
 
@@ -12746,3 +12747,18 @@ Next: UI-W43-3: `node tools/ui/text-widows.cjs --widths 1366`; fix any one-word 
 - Section UI-W43 closed.
 
 Next: UI-W44-1: write five Vision items from the lane goal at a phone width of 360 px (the common Android width, not yet in the audit's widths list) and start the first: `audit --ids lobby,arcade,progress --widths 360`.
+
+## Section UI-W44: the 360 px width (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit --ids lobby,arcade,progress --widths 360`: exit 0 (layout clean at a common Android width).
+- 2. Vision: `text-widows --widths 360 --ids lobby,arcade,progress`: check 0 one-word last lines.
+- 3. Vision: `tap-size --width 360 lobby arcade progress`: check 0 under 44 px.
+- 4. Vision: `small-text --below 11 --width 360` on all routes: check exit 0.
+- 5. Vision: `fold-check --width 360 --height 740 --ids lobby`: check 0 action buttons below the fold.
+
+Next: UI-W44-2: `node tools/ui/text-widows.cjs --widths 360 --ids lobby,arcade,progress`, fix any one-word line, then ship.
+- UI-W44-2 DONE (cross-lane, logged in cross-lane.md): at 360 px the lobby's "Next: First round..." line (js/features/progress.js, the Next line on the lobby) ended on "round." alone (2 lines). The last two words of the Next lines (lobby and Progress) now join with a non-breaking space at render time, copy unchanged. `text-widows --widths 360,320,390 --ids lobby,arcade,progress`: 3759 measured, 0 one-word last lines.
+
+Next: UI-W44-3: `tap-size --width 360 lobby arcade progress`, then `small-text --below 11 --width 360`, record, then ship.
