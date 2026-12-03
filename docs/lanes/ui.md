@@ -12568,3 +12568,24 @@ Next: UI-W34-1.
 - Tried (1 attempt): the title at 22.4 px (a size the lobby already uses, so no third title size). The title's box is 301 px wide and still wraps below the link; Deal went to 859 px (15 over). Reverted, not shipped, because it does not fold-fix the screen.
 - Blocked: the fold needs either a smaller title (a new size, which `title-sizes` counts) or a shorter header. Unblock: an owner choice on the header of the boost screens (a title below the link is the design today on every game with a long name). Not decided here; the copy and name-check tie are unchanged.
 - Next: take the Vision list (write five new items from the lane goal first, since the queue is parked: Dice's bet line, Baccarat's bet line, and Lottery's draw strip are the three owner choices, all recorded).
+
+### UI-W34 readings (2026-12-03)
+
+- 1. DONE (tool): `focus-return.cjs --ids` now runs exactly the routes named, page routes included (the earlier filter only kept game routes, so `arcade` ran nothing). `--width 390 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures (exit 0). The default run is unchanged (it lists game routes).
+- 2. DECISION (no change): `landscape-check.cjs` exits 1 whenever a row prints, as its header has always said. The LOBBY line (first tile below the viewport) and the BELOW rows (height counts) are recorded lines, and their notes say so; the exit contract is kept so that a sideways scroll or an out-of-reach Close still fails loudly. Alternative rejected: changing the exit to ignore LOBBY and BELOW, which would hide the counts from anyone who reads the exit alone.
+- 3. PASS: `audit.cjs --ids progress --widths 1024`: clean (exit 0).
+- 4. PASS: `text-widows.cjs --widths 320,1366 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- 5. PASS: `small-text.cjs --below 11 --width 390` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- Section UI-W34 closed.
+
+## Section UI-W35: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `focus-return.cjs --width 1024 --ids arcade,progress,lobby` (the page routes' dialogs at the laptop width). Check: exit 0; the dialog count recorded.
+2. Vision: the default `focus-return.cjs` run after UI-W34-1 (confirm the default is unchanged). Check: 294 dialogs, 0 failures.
+3. Vision: `sr-names.cjs --ids arcade,progress` (the page routes' names). Check: exit 0.
+4. Vision: `dialog-widows.cjs --width 390 --ids arcade,progress` (the page routes' dialog paragraphs, if any). Check: exit 0.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 320` standing guard. Check: clean.
+
+Next: UI-W35-1.
