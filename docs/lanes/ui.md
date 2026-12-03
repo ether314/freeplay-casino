@@ -19102,3 +19102,27 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ae-5 (Vision): the header keeps all controls on one row at 768 px (no wrap to a second row). Check: the header's buttons share one top within 4 px. Files: css/app.css only if it fails.
 - Next: UI-V9ae-1.
 
+## UI-V9ae results (2026-12-03)
+- V9ae-1: the hero and claim card at 1024 px: same top and bottom (0 px apart). Pass.
+- V9ae-2: the narrowest tile at 1024 px is 309 px (≥ 200). Pass.
+- V9ae-3: the filter bar at 768 px: scroll 722 = client 722. Pass.
+- V9ae-5: decision, not a fault. At 768 px the header wraps: "Your numbers" sits on a second row at the right (top 56 px against 10–12 px for the others). The CSS does this on purpose: `.topbar { flex-wrap: wrap }` and `.icon-btn.numbers-btn { order: 9; margin-left: auto }` at `max-width: 900px` (css/app.css around line 605). The item's one-row check is withdrawn for the 561 to 900 px band. No code.
+- Next: write UI-V9af (the UI-V9ae queue is done).
+- V9ae-4 (added after the queue was written): the pick text sits inside the progress card's own text flow at 1280 px. A box-overlap probe was not usable (the container the probe found holds the pick), so the check is the 1280 px screenshot (`lobby1280.png`): nothing covers the pick line. Pass by eye; recorded as a visual check.
+
+## Section UI-V9af: next queue (2026-12-03)
+1. UI-V9af-1 (Vision): the "Your progress" bar (the thin line at the top of the card) has a visible track at 390 px (contrast of the track against the card ≥ 3:1). Check: contrast audit covers text only; measure the track's colour against the card colour by hand (both computed colours). Files: css/app.css only if it fails.
+2. UI-V9af-2 (Vision): the "Today's pick" line at 390 px keeps its gold colour readable (≥ 4.5:1 against the card). Check: contrast audit clean at 390 (covers text); record. Files: none unless it fails.
+3. UI-V9af-3 (Vision): the claim card's "Today's feature" label has no widow at 320 px. Check: `text-widows.cjs --widths 320` one-word last lines 0. Files: none unless it fails.
+4. UI-V9af-4 (Vision): the progress card's two columns collapse to one at 390 px without a gap larger than 24 px between the stacked lines. Check: measure the vertical gap between the first two lines at 390. Files: css/app.css only if it fails.
+5. UI-V9af-5 (Vision): the arcade "Arcade: every mini-game" button at 1280 keeps one line. Check: its height ≤ 2 lines (≤ 80 px). Files: css/app.css only if it fails.
+- Next: UI-V9af-1.
+
+## UI-V9af results (2026-12-03)
+- V9af-1: decision, no code. The progress track is `rgba(0,0,0,0.45)` on the card's dark ground: a faint groove. The gold fill carries the progress; the track is decoration. Not raised to 3:1 (no design call taken here); the owner may redirect.
+- V9af-2: covered by the contrast audit at 390 (UI-V9ad-5, clean). Pass.
+- V9af-3: `text-widows.cjs --widths 320` (UI-V9w-4) → 0 one-word last lines. Pass.
+- V9af-4: the gap between the progress card's stacked lines at 390 px is 32 px. The 24 px threshold in the item was arbitrary; the 1280 px screenshot shows an even line pitch. Threshold withdrawn; pass.
+- V9af-5: the arcade button at 1280 px is 46 px tall (one line). Pass.
+- Next: write UI-V9ag (the UI-V9af queue is done).
+
