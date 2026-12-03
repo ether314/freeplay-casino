@@ -21631,3 +21631,10 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. Empty search state at 390: `.no-match` text colour is at least 4.5:1 on its background. Check: computed-colour ratio, recorded here (the contrast tool may not cover it, so measure it directly).
 5. Filter chips at 320: each `button.filter` label is inside its chip (no text overflow). Check: scrollWidth no greater than clientWidth for each chip, recorded here.
 - Next: UI-W327-1.
+
+## UI-W327 results (2026-12-03)
+- 1. Keno at 320 by 700: Play (635 to 688 px) sits inside the sticky `.bet-line` (625 to 700 px), so the line covers it only because the line holds Play. Play is in the viewport and reachable. Pass. No change.
+- 2. `.search-count` with a matching search: `search-count-in` runs for 0.2s normally, and 0.00001s under reduced motion (the global rule). Effectively off. Pass. No change.
+- 3. Landscape 844 by 390: `.jump-floor` is `display: none` at this width by design (shown only at widths up to 560 px), so there is no strip to overlap the first tile. Not applicable as written. Recorded; the check should run at 390 by 844 landscape-narrow if it is wanted (not queued).
+
+- Next: UI-W327-4 (the `.no-match` colour, 4.5:1) and UI-W327-5 (filter chip overflow at 320).
