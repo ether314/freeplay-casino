@@ -22787,6 +22787,14 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 1. Add `--hover-wait MS` to tools/ui/text-contrast.cjs (waits after the hover before sampling; default 0, so existing runs are unchanged). Check: `--hover --hover-wait 1500 --route lobby --width 320 --sel ".tile-blurb"` runs and reports a lowest figure; if it is at least 7:1, the sweep is the cause, recorded in notes.
 - Next: UI-W368-1.
 
+## UI-W368-1 result (2026-12-03)
+- text-contrast.cjs: `--hover-wait MS` added (default 0, existing runs unchanged). Parses.
+- Confirmed: `--hover --hover-wait 1500` at 320 px, tile captions lowest 11.57:1 (was 6.08:1 without the wait). The shine sweep (css/app.css line 219, 0.9 s) was the cause. The lowest figure after the sweep ends is what a person reads, so the caption passes. Decision: no CSS change.
+- Note: a full caption run with the wait takes about seven minutes; run it in the background.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W369: queue (each with its check)
+1. Vision: record the hover-wait result for the tile titles at 320 px (`--hover --hover-wait 1500 --sel ".tile-title"`, in the background). Check: lowest at least 7:1, or the sweep cause is recorded for any caption that stays low.
 ## UI-W366 results (2026-12-03)
 - 1. Hi-lo calls after a deal at 320 px: 2 measured, lowest 17.63:1. Pass.
 - 2. Sic bo tiles in hover at 390 px: 8 measured, lowest 6.91:1. Pass.

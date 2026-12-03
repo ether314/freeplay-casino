@@ -2,6 +2,7 @@
 # picture. The plaque's title is still text in the page (for screen readers); the picture is its background.
 #
 # Run from the repo root:   blender -b --python tools/assets/gemrush-logo.py -- assets/machine/logo-gem-rush.png
+# The Boost plaque:        blender -b --python tools/assets/gemrush-logo.py -- assets/machine/logo-gem-rush-boost.png 'GEM RUSH BOOST'
 # Blender 4.0 (apt: blender). Deterministic: no random numbers, so a re-run gives the same picture.
 import os
 import sys
@@ -11,6 +12,8 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else 'assets/machine/logo-gem-rush.png')
+# the words on the plaque: the base machine's 'GEM RUSH' (the default), or the Boost machine's 'GEM RUSH BOOST' (queue 320, 2026-12-03)
+TEXT = argv[1] if len(argv) > 1 else 'GEM RUSH'
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -18,7 +21,7 @@ scene = bpy.context.scene
 # the lettering: Blender's built-in font, extruded and beveled so each letter has a gold edge
 bpy.ops.object.text_add(location=(0.0, 0.0, 0.0))
 text = bpy.context.active_object
-text.data.body = 'GEM RUSH'
+text.data.body = TEXT
 text.data.align_x = 'CENTER'
 text.data.align_y = 'CENTER'
 text.data.extrude = 0.06
@@ -26,6 +29,10 @@ text.data.bevel_depth = 0.035
 text.data.bevel_resolution = 4
 text.data.size = 1.0
 text.data.space_character = 1.0
+# the base 'GEM RUSH' keeps size 1.0 (its picture is unchanged); any other words are scaled to 4.9 units of the 5.2-unit frame, so they fit
+if TEXT != 'GEM RUSH':
+    bpy.context.view_layer.update()
+    text.data.size = 4.9 / text.dimensions.x
 
 gold = bpy.data.materials.new('LogoGold')
 gold.use_nodes = True
