@@ -5570,3 +5570,19 @@ Written when the fifty-first queue closed. Each item names its check.
 2. The reels at 320 by 568, 2x (the narrowest 2x phone): the copy each reel symbol takes and its PSNR at the drawn size, with the same method (`reelv2.cjs` at 320 by 568, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
 3. The hero gems at 390 by 844, 1x, WebGL off (the 1x hero on a phone): the copy each takes and its PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line with its reason.
 4. Item 4 of the fifty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-second item 1 (DONE 2026-12-03, decision: keep the 64 copy): diamond-96 at 57 px reads 49.3 dB against diamond-64's 40.3 dB, so the 96 copy would read 9 dB higher. But 96/57 is 1.68 times the drawn size, outside the 0.9 to 1.5 band, so switching would trade the PSNR check for the band check. The 64 copy stays (40.3 dB passes, in band). Rejected alternative: the 96 copy, out of band. Watch item stays.
+
+Fifty-second item 2 (DONE 2026-12-03, `reelv2.cjs` at 320 by 568, 2x, then `ptpsnr.py` at 88 px; all eight symbols take their 96 copy at 43.8 CSS px, in band at 1.09): bars 44.2 dB, emerald 41.2, ruby 41.9, crown 40.1, diamond 39.6, topaz 42.3, seven-gem 44.6, star 44.8. All pass. Watch items: diamond at 39.6 and crown at 40.1 (within 1.6 dB of the bar). No change.
+
+Fifty-second item 3 (DONE 2026-12-03, `hero-off1.cjs` at 390 by 844, 1x, WebGL off): diamond-192 at 157 px 45.1 dB; crown-128 at 121 px 40.4 dB; coin-128 at 107 px 46.0 dB; seven-96 at 95 px 42.8 dB. All pass. No change.
+
+Fifty-second item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-third (2026-12-03)
+Written when the fifty-second queue closed. Each item names its check.
+
+1. The watch items at 320 by 568, 2x (diamond 39.6 dB, crown 40.1 dB): re-measure each against its 128 copy at 88 px (a larger file, out of band at 1.45 times, so only a decision line; no change if the 96 copy stays in band). Check: the two figures and a decision line in these notes.
+2. The base Gem Rush Paytable at 390 by 844, 1x (the phone's 48 CSS px icons, 48 device px): the copy each takes and its PSNR. Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+3. The reels at 390 by 844, 2x for the diamond-144 watch item (43.3 dB at 114 px, the copy the 2x phone takes): measure diamond-192 at 114 px for a decision line. Check: the figure and a decision line; no change unless the 192 copy reads at least 3 dB higher and stays in band.
+4. Item 4 of the fifty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
