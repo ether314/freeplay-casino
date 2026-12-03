@@ -1689,10 +1689,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 982 (2026-12-03: the laps continue from `exactlytwo`; 982 is not an audit block, so there is no item 3)
+
+1. **Review lap at 390 px from `exactlytwo`.** DONE 2026-12-03 (lowthree, dicerun, cardrun, dicerunboost, cardrunboost, acefirst): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: lowthree in blocks 23, 93, 140, 188, 211, 258, 328, 445, 515, 585, 702, 725, 772, 795, 842, 865, 912 and 935; dicerun in the same blocks with 375 added; cardrun and dicerunboost in blocks 23, 70, 93, 188, 235, 258, 305, 328, 375, 422, 445, 492, 515, 562, 585, 702, 772, 842 and 912; cardrunboost and acefirst in blocks 23, 70, 165, 188, 235, 305, 375, 422, 492, 562, 702, 749, 772, 819, 842, 889, 912 and 959. Each first frame and each scrolled frame was read at 390 px. Low Three: `lowthree-math.js` PAY 4.93 gives 35/216 × 5.93 = 96.09% (copy 96.09%; simulator 96.0880%). Dice Run: PAY 7.64 gives 24/216 × 8.64 = 96% (copy 96.00%; simulator 96.0000%). Card Run: PAY 29.14 gives 704/22,100 × 30.14 = 96.01% (copy 96.01%; simulator 96.0116%; the 704 hands are 11 ace-high runs × 4³ suits). Dice Run Boost: BOOST_PAY 8.18 gives 102.00% (copy 102.00%; simulator 102.0000%). Card Run Boost: BOOST_PAY 31.02 gives 102% (copy 102%; simulator 102.0004%). Ace First: `acefirst-math.js` PAY [3, 3, 4.33] gives 96.00% (copy 96.00%; simulator 96.0014%). Every pill matches its pay, and every simulator exits 0. `audit --ids` at 390 px is clean on the six (6 game screens and the lobby). The Low Three Boost return (101.9213%) is on its own route's lap. The review cursor is `acefirst`.
+2. **Review lap at 1280 px from `acefirst`, the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after acefirst --count 6 --widths 1280` on the six.
+
 ## Laps backlog 981 (2026-12-03: the laps continue from `fourfaces`; 981 is not an audit block, so there is no item 3)
 
 1. **Review lap at 390 px from `fourfaces`.** DONE 2026-12-03 (facepickboost, fivefaces, headshigh, headsred, tailseven, aceorking): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: facepickboost in blocks 22, 92, 139, 187, 210, 257, 327, 444, 514, 584, 701, 724, 771, 794, 841, 864, 911 and 934; fivefaces in the same blocks with 374 added; headshigh and headsred in blocks 2, 22, 69, 92, 187, 234, 257, 304, 327, 374, 421, 444, 491, 514, 561, 584, 701, 771, 841 and 911; tailseven and aceorking in blocks 2, 22, 69, 164, 187, 234, 304, 374, 421, 491, 561, 701, 748, 771, 818, 841, 888, 911 and 958. Each first frame and each scrolled frame was read at 390 px. Face Pick Boost: `facepick-math.js` BOOST_PAY 5.12 gives 1/6 × 6.12 = 102% (copy 102%; `tools/simulate-facepick.mjs` agrees). Five Faces: `fivefaces-math.js` PAY 0.15 gives 5/6 × 1.15 = 95.83% (copy 95.83%; simulator agrees). Heads and High: `headshigh-math.js` PAY 2.84 gives 3/12 × 3.84 = 96% (simulator agrees). Heads and Red: `headsred-math.js` PAY 2.84 gives 1/4 × 3.84 = 96% (simulator agrees). Tails and Even: `tailseven-math.js` PAY 2.84 gives 3/12 × 3.84 = 96% (simulator agrees). Ace or King: `aceorking-math.js` PAY 5.24 gives 8/52 × 6.24 = 96% (simulator agrees). Every pill matches its pay, and every simulator exits 0. Not on this lap: Five Faces Boost, whose simulator gives 101.6667% at BOOST_PAY 0.22; its copy is for its own route's lap. The review cursor is `aceorking`.
-2. **Review lap at 1280 px from `aceorking`, the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after aceorking --count 6 --widths 1280` on the six.
+2. **Review lap at 1280 px from `aceorking`, the cursor item 1 leaves.** DONE 2026-12-03 (bothlow, bothhigh, sevenoreleven, samehalf, coinmatch3, exactlytwo): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: bothlow in blocks 22, 92, 139, 187, 210, 257, 327, 444, 514, 584, 701, 724, 771, 794, 841, 864, 911 and 934; bothhigh in the same blocks with 374 added; sevenoreleven and samehalf in blocks 2, 22, 69, 92, 187, 234, 257, 304, 327, 374, 421, 444, 491, 514, 561, 584, 701, 771, 841 and 911; coinmatch3 and exactlytwo in blocks 2, 22, 69, 164, 187, 234, 304, 374, 421, 491, 561, 701, 748, 771, 818, 841, 888, 911 and 958. Each first frame was read at 1280 px. Both Low: `bothlow-math.js` PAY 5.7 gives 380/2,652 × 6.7 = 96.00% (copy 96.00%; `tools/simulate-bothlow.mjs` gives 96.0030%). Both High: `bothhigh-math.js` PAY 9.6 gives 240/2,652 × 10.6 = 95.93% (copy 95.93%; simulator gives 95.9276%). Seven or Eleven: PAY 3.32 gives 8/36 × 4.32 = 96% (simulator agrees). Same Half: PAY 0.92 gives 18/36 × 1.92 = 96% (simulator agrees). Coin Match Three: PAY 2.84 gives 2/8 × 3.84 = 96% (simulator agrees). Exactly Two: PAY 1.56 gives 3/8 × 2.56 = 96% (simulator agrees). Every pill matches its pay, and every simulator exits 0. The Boost variants are not on this lap. The printed cursor is `exactlytwo`.
 
 ## Laps backlog 980 (2026-12-03: the laps continue from `nosix`; 980 is an audit block, so item 3 runs the full audit)
 
@@ -7952,6 +7957,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 982 item 1 done: 390 px lap from `exactlytwo` clean, no change; Low Three, Dice Run, Card Run, Dice Run Boost, Card Run Boost and Ace First returns checked by their simulators (96.0880%, 96.0000%, 96.0116%, 102.0000%, 102.0004%, 96.0014%); `audit --ids` at 390 px is clean on the six; cursor `acefirst`. Block 982 item 2 (1280 px lap from `acefirst`) is next.
+- 2026-12-03: Laps backlog 981 gap on the shipped tree: `audit gap` clean at `17a413d5` (250 with a line under a stage, 30 without), exit 0. `origin/main` moved to `b0da6257` after the run with no change to a covered file since `17a413d5`, so `17a413d5` is the new baseline.
+- 2026-12-03: Laps backlog 981 item 2 done: 1280 px lap from `aceorking` clean, no change; Both Low, Both High, Seven or Eleven, Same Half, Coin Match Three and Exactly Two returns checked by their simulators (96.0030%, 95.9276%, 96.0000%, 96.0000%, 96.0000%, 96.0000%); the Boost variants are not on this lap; cursor `exactlytwo`. Block 982 item 1 (390 px lap from `exactlytwo`) is next.
+- 2026-12-03: Laps backlog 981 gap re-run result: `audit gap` clean at `3ad3ab2c` (249 with a line under a stage, 31 without); the report ends `DONE exit=0`. The wrapper printed exit 1 only because its final `tail` could not open the output path (the scratchpad variable was set inside the backgrounded list, so it was empty in the parent shell); `audit gap` itself exited 0. Main then moved to `9165fdb2` with a 14-line `js/lobby.js` change, so this run covers `3ad3ab2c` only, and a gap run on the shipped tree is next.
+- 2026-12-03: Laps backlog 981 gap result: `audit gap` clean at `a3d643dc` (250 with a line under a stage, 30 without). `js/lobby.js` changed on main after it (6 lines), so a second `audit gap` is running on the current tree at `3ad3ab2c`; its result is in the next log line and sets the baseline.
 - 2026-12-03: Laps backlog 981 item 1 done: 390 px lap from `fourfaces` clean, no change; Face Pick Boost, Five Faces, Heads and High, Heads and Red, Tails and Even and Ace or King returns checked by their simulators (102.0000%, 95.8333%, 96.0000%, 96.0000%, 96.0000%, 96.0000%); the Five Faces Boost simulator gives 101.6667% at its 0.22 pay, to be checked on its own lap; covered files changed since `72722d1f`, so `audit gap` is running at `a3d643dc` and its result is in the next log line; cursor `aceorking`. Item 2 (1280 px lap from `aceorking`) is next.
 - 2026-12-03: Laps backlog 980 item 3 done: full audit clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, at `197085d5`; no finding; cursor `fourfaces`. Laps 981 (390 px lap from `fourfaces`) is next.
 - 2026-12-03: Laps backlog 980 item 2 done: 1280 px lap from `pickcoinboost` clean, no change; Pick a Card, Pick a Card Boost, Face Pick, Two Faces, Three Faces and Four Faces returns checked by their simulators (96.0000%, 102.0000%, 96.0000%, 96.0000%, 96.0000%, 96.0000%); no covered file changed since `72722d1f`, so no gap run; cursor `fourfaces`. Item 3 (the full audit, alone) is next.
@@ -18428,7 +18438,6 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9e-3 (Vision): the featured "TODAY'S FEATURE" link is reachable by Tab before the filter chips. Check: Tab order from the field starts with the featured link's place in the DOM; record the order. Files: none unless it is wrong.
 4. UI-V9e-4 (Vision): the search field keeps its typed query when a game opened by Enter is closed with Back on a phone. Decision already recorded as "clear on return" (UI-V9b-1); check it still matches the probe. Files: none.
 5. UI-V9e-5 (Vision): the tile grid at 320 px keeps one column with the arrow moves (no tile skipped). Check: at 320 px Right from tile 1 goes to tile 2 and the tiles are all reachable. Files: none unless a tile is hidden.
-- Next: UI-V9e-1.
 
 
 
@@ -18439,3 +18448,36 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
 - Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
 - Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.
+
+## UI-V9e-1 result (2026-12-03): Up and Down in the grid
+- Decision: Up and Down move to the tile in the same column of the row above or below (nearest column when the rows differ in width). Up from the first tile still goes to the search (UI-V9d-5). Rejected: reading-order steps for Up and Down (that is what Left and Right do).
+- Probe: 390 px (one column) Down, Down → tiles 1, 2; 1280 px (three columns) Down from 0 → 3, Down → 6, Up from 7 → 4; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9e-2.
+
+## UI-V9e-2 result (2026-12-03): the ENTER hint sits inside the tile
+- Probe at 390 px: the focused tile is 13 to 377 px wide, 342 to 630 px tall; the "ENTER" hint is 253 to 357 px by 550 to 595 px, opacity 1. No code.
+
+## UI-V9e-3 result (2026-12-03): the featured link's Tab place
+- Probe: Tab order from the top is skip link, brand, Sound, menu, Your numbers, the featured game link ("TODAY'S FEATURE"), today's pick, Achievements, Arcade, then the games and filters. Sensible; no code.
+
+## UI-V9e-4 result (2026-12-03): the search still clears on return
+- Re-probe: "dice", open the game, go back → value "", 280 tiles. Matches the UI-V9b-1 decision. No code.
+
+## UI-V9e-5 result (2026-12-03): the arrow walk at 320 px
+- Probe: at 320 px, Right from tile 1 walks all 280 tiles (279 steps), ends on the last tile, no page errors. No code.
+
+## Section UI-V9f: next queue (2026-12-03, from the Vision list)
+1. UI-V9f-1 (Vision): Home and End in the grid go to the first and last game shown. Check: on the lobby, End focuses the last tile and Home the first; with a query, both use the filtered list. Files: js/lobby.js.
+2. UI-V9f-2 (Vision): the count line follows a category chip while a query is set. Check: "dice" + the Slots chip → the count reads the matches inside Slots (not 68). Files: js/lobby.js.
+3. UI-V9f-3 (Vision): Escape on a focused tile returns focus to the search field, with its text kept. Check: tile focused → Escape → the field is focused and holds "dice". Files: js/lobby.js.
+4. UI-V9f-4 (Vision): Enter on a focused tile opens its game (the native link). Check: focus a tile, Enter → the hash is the tile's route. Files: none unless it fails.
+5. UI-V9f-5 (Vision): the lobby's filter bar keeps its tab order after a Home/End move. Check: after ArrowRight on the chips, Tab leaves the bar to the games. Files: none unless it fails.
+- Next: UI-V9f-1.
+
+## UI-V9f-1 result (2026-12-03): Home and End in the grid
+- Decision: Home and End go to the first and last game shown (the filtered list when a query or chip is on). Rejected: Home and End moving the caret in the search field (they are for the field when it has focus; the grid handles them only from a tile).
+- Probe at 390 px: End from tile 5 → 279 (Gem Pairs); Home → 0 (Gem Rush); "dice" + ArrowDown + End → 67 (the last of 68 matches); no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9f-2.
+

@@ -1,3 +1,11 @@
+## UI lane: Home and End go to the first and last game
+
+With a game focused in the lobby, Home goes to the first game shown and End to the last, so a long list can be crossed in one key.
+
+## UI lane: the arrow keys move up and down the game grid
+
+With a game focused, Up and Down move to the game in the same column of the row above or below.
+
 ## UI lane: ArrowUp from the first game returns to the search
 
 With the first game focused, the Up arrow moves focus back to the lobby search, with its text kept.
