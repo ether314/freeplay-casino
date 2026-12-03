@@ -8996,3 +8996,13 @@ Written when the three-hundred-and-twenty-ninth queue closed. Each item names it
 1. The 2x reel copies (`9bed37a6`): the 128 lossless set that now draws the sharp symbols on 2x phones, against the lossy 144 set it replaced (both in the tree at `19e22bc3`, read with `git show`). Measure each symbol at the 2x phone's drawn cell (114 device px, 57 CSS px) with the RGBa Lanczos method of `tools/playtest/win-psnr.py`, against the symbol master in `assets/symbols-3d/webp/`. Check: a line per symbol with both PSNRs and the bytes saved. If a lossy 144 clears 43 dB at 114 px, record it as a candidate decision for queue 331 (not a change now).
 2. The Gem Rush and Boost plaques at 1280 by 720, 1x (the 288 copy at its 160 px box), read by eye at that size. Check: one line each.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
+
+Queue, three-hundred-and-twenty-fourth, results (2026-12-03)
+1. Lobby at 768 by 1024, DPR 2: DONE. RESULT every icon at or above 39 dB (6 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 308 px, 39.8 dB, the known watch row).
+2. Paytable (slots) at 768 by 1024, DPR 2: DONE. RESULT every icon at or above 39 dB (8 raster; lowest 59.8 dB, crown-96).
+3. Sins win sweep at 768 by 1024, DPR 2 (IDS=lust, 4 copies drawn): DONE. RESULT every copy at or above 39 dB, but the 288 did not draw: only the masters (253 to 258 px). Passes without a 288 measurement, as at 2x in queue 319.
+
+Queue, three-hundred-and-twenty-fifth (2026-12-03)
+1. Phone lobby raster selector (the gap found in queue 323 item 1): the `SELECTOR=img` run at 390 by 844, DPR 3 found only the coin SVG. Find the selector the lobby's tile pictures use (`grep -n "srcset" js/lobby.js`, and the tile's class), then `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=<that selector> node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line with the raster count; any copy under 39 dB named. If the selector still finds nothing, name the reason here.
+2. Paytable (slots) at 320 by 568, DPR 2 (the smallest phone): `SIZES=320x568@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Lobby at 1024 by 768, DPR 1 (the 1x desktop sweep, not run on the rebuilt files): `SIZES=1024x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
