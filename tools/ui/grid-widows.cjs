@@ -10,10 +10,14 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
 const WIDTHS = String(arg('--widths', '320,360,390')).split(',').map(Number);
+const HEIGHT = Number(arg('--height', 740));
 const IDS = arg('--ids', 'lottery').split(',').map((s) => s.trim()).filter(Boolean);
 
 // Grids the check counts: the route id, the grid's selector, and a reason for each widow the lane has decided to keep.
-const GRIDS = [{ id: 'lottery', selector: '.lt-grid .lt-num' }];
+const GRIDS = [
+  { id: 'lottery', selector: '.lt-grid .lt-num' },
+  { id: 'lobby', route: '', selector: '.tiles > a.tile' }, // the lobby's tile grid (UI-W37 item 2)
+];
 const KNOWN_WIDOWS = {
   'lottery@360': 'UI-W32 Vision 3 (2026-12-03): six columns at 360 px keep the 44 px cells; 49 numbers leave number 49 alone on the ninth row. Seven columns need 326 px of grid width, and a 360 px phone has 306 px.',
 };
@@ -35,19 +39,27 @@ const srv = http.createServer((q, r) => {
   let bad = 0;
   for (const g of GRIDS.filter((x) => IDS.includes(x.id))) {
     for (const w of WIDTHS) {
-      const p = await b.newPage({ viewport: { width: w, height: 740 } });
-      await p.goto(`http://localhost:${port}/#/${g.id}`, { waitUntil: 'load' });
+      const p = await b.newPage({ viewport: { width: w, height: HEIGHT } });
+      await p.goto(`http://localhost:${port}/#/${g.route !== undefined ? g.route : g.id}`, { waitUntil: 'load' });
       await p.waitForTimeout(700);
       const rows = await p.evaluate((sel) => {
         const cells = [...document.querySelectorAll(sel)].filter((c) => c.getBoundingClientRect().height > 0);
         const byRow = {};
         for (const c of cells) { const t = Math.round(c.getBoundingClientRect().top); byRow[t] = (byRow[t] || 0) + 1; }
-        return Object.keys(byRow).sort((a, b) => a - b).map((k) => byRow[k]);
+        const lefts = cells.map((c) => c.getBoundingClientRect().left);
+        const minLeft = Math.min(...lefts);
+        const lastRow = Math.max(...cells.map((c) => Math.round(c.getBoundingClientRect().top)));
+        const lastCell = cells.filter((c) => Math.round(c.getBoundingClientRect().top) === lastRow);
+        const lastLeft = lastCell.length ? lastCell[0].getBoundingClientRect().left : 0;
+        return { rows: Object.keys(byRow).sort((a, b) => a - b).map((k) => byRow[k]), centred: lastCell.length === 1 && Math.abs(lastLeft - minLeft) > 2 };
       }, g.selector);
-      const last = rows.length ? rows[rows.length - 1] : 0;
+      const counts = rows.rows;
+      const last = counts.length ? counts[counts.length - 1] : 0;
       const key = `${g.id}@${w}`;
-      const lone = rows.length > 1 && last === 1;
-      console.log(`${key.padEnd(16)} rows ${rows.join(',')}  last row ${last}${lone ? '  LONE CELL' : ''}`);
+      // a one-column grid (every row holds one cell) has no widow: only a grid with two or more columns can leave a lone cell
+      // a lone last cell aligned to the first column is a widow; one centred by its grid rule (css/app.css) is not
+      const lone = counts.length > 1 && last === 1 && Math.max(...counts) > 1 && !rows.centred;
+      console.log(`${key.padEnd(16)} rows ${counts.join(',')}  last row ${last}${lone ? '  LONE CELL' : ''}${lone && rows.centred ? ' (centred in its grid: not a widow)' : ''}`);
       if (lone) {
         if (KNOWN_WIDOWS[key]) console.log(`  known: ${KNOWN_WIDOWS[key]}`);
         else { bad++; console.log('  NOT RECORDED: a lone cell on the last row (fix the grid or record it in KNOWN_WIDOWS with its reason)'); }
