@@ -13172,3 +13172,12 @@ Next: UI-W74-1: write five new Vision items and start the first: the lobby's fir
 - Section UI-W74 closed for item 1.
 
 Next: UI-W74-2: the lobby tile's touch behaviour (hover should not stick after a tap): on a touch-emulated context at 390 px, tap one tile and check that its computed transform is back to `none` 500 ms later. Record, then ship.
+
+## Section UI-W75: tile hover on touch devices (2026-12-03)
+
+- 1. FOUND (static read): the lobby tile's hover rules (css/app.css lines 186 to 240, eight rules) applied to every device, so a touch tap left the lift and glow on until the next tap.
+- 2. FIXED: each of the eight rules is wrapped in `@media (hover: hover)`. Desktop hover is unchanged (hover probe: the tile's shadow and transform change on hover, as before). Lobby audit at 390 and 1280 px: exit 0.
+- 3. CHECK NOTE: a touch tap navigates to the game, so a sticky-hover probe on the tile cannot read the state after the tap (the probe errored on navigation and is not a result). The fix rests on the media query, which the static read confirmed.
+- Section UI-W75 closed.
+
+Next: UI-W76-1: write five new Vision items (the game headers' back link hover on touch, the Paytable button's hover on touch, the progress and arcade table rows' hover, the keno and roulette cell hover, and the `@media (hover: hover)` coverage of every `:hover` rule in app.css, counted by a grep), and start the last (the coverage count).

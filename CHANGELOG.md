@@ -108,6 +108,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: lobby tiles lift only on devices that can hover
+
+A tapped lobby tile on a phone kept its lift and glow until the next tap, because the hover rules applied to touch screens too. The lift and glow now apply only where the device can hover (a mouse or a trackpad), so a tap leaves the tile flat. Desktop hover is unchanged.
+
 ## UI lane: the Lobby back link is 44 px tall on tablets too
 
 On the mini-game and Progress screens at 561 to 768 px, the Lobby link was 36 px tall, under the touch target the phone widths already use. It is now 44 px at those widths as well.
