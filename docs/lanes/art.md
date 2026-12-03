@@ -3651,10 +3651,10 @@ The notes above reached round numbers out of order, and their "Next:" pointers c
 ### Queue, second (2026-12-03)
 Written when the reset queue was done. Each item names its check; the premise is checked before any change.
 
-1. The Boost MEGA WIN amount's rule at 320 px (the crossing recorded in the reset queue's item 4). Premise: whether the crossing is the amount's only overlap or the stage's copper rule also crosses at 320 px. Check: `node tools/playtest/bigwin-rule.cjs 320` names the crossing rows and a 2x capture is read by eye on `slotsboost`; recorded as decided, or handed to the ui lane with its figures.
+1. DECIDED 2026-12-03, crossing shared with the base, handed to the ui lane: `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320` gives the same figures as the base (box y 902, height 120, digits rows 32 to 93, rule rows 47 to 54, 8 rows inside the digits). So the crossing is in the shared ribbon layout, not in Boost's copper; no Boost-only change applies.
 2. The base Gem Rush's tagline plate at 1280 px, 2x: whether the maroon plate sits within the stage's frame at desktop width. Check: a 2x capture of `slots` at 1280 px cropped to the plate, read by eye, and `node tools/ui/audit.cjs --ids slots --widths 1280` exit 0.
 3. The 3D Gem Rush's drum at 390 px, 2x, during a spin: whether the drum's motion blur or its frame reads as a 3D machine. Premise: a still capture is not enough; take two captures 150 ms apart. Check: the two frames differ in the drum region and the drum keeps its frame (no sideways scroll, `audit.cjs --ids gem3d --widths 390` exit 0).
 4. The Boost Paytable's footer (the Close bar) at 320 px, 2x: whether it covers the last paytable row. Premise: a scroll to the bottom of the dialog. Check: the last row's bounding box is above the Close bar's top at 320 px (measured), and a capture read by eye.
 5. The lobby's Gem Rush and Gem Rush Boost tiles together at 390 px, 2x: whether the two tiles read as one family and as two distinct games. Check: a crop of both tiles side by side, read by eye, recorded as decided with no change or as a named change.
 
-Started now: item 1.
+Item 1 is decided; item 2 is next.
