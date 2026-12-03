@@ -15202,3 +15202,27 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Lobby at 1280 px, search open with "rush": viewport read of the results. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W169-1 (Achievements list at 1280 px).
+
+## Section UI-W157 correction (2026-12-03)
+
+- UI-W157-4 said `js/lobby.js` had not changed since UI-W146-Q2. That was wrong: `df770f9e` ("keep the last two words of each lobby tile title together") changed it. Re-run: `tile-art --widths 1440,390` exit 0 (560 tiles, 0 faults). Recorded here; the earlier note stands corrected.
+
+## Section UI-W158 result (2026-12-03): items 1, 2, 3, 5 clean; item 4 clean; one fix
+
+- UI-W158-1 Lucky Numbers (`lottery`) at 390 px: audit exit 0. FIXED a stat wrap: "Best match" and its value "0" dropped to two lines while "Draws 0" stayed on one. Now `body .gs-stat-right .gs-best { white-space: nowrap }` at 361 to 560 px (css/app.css, end of file). Checks after: `audit --ids lottery` exit 0 at 320, 360 and 390 px; screenshot read at 390: both counts on one line, aligned with the balls.
+- Recorded limit (UI-W158-1b): at 320 px "Best match" / "0" still wraps. A nowrap rule there overflowed the header by 54 px (audit caught it, reverted); the header has no room at 320 px. Open for a later cycle: a shorter label or a column change in `js/games/lottery.js` (games lane).
+- UI-W158-2 Lucky Five (`lucky5`) at 768 px: audit exit 0 (route id; "Ring Toss" is not a route, so the item was re-pointed). Screenshot read at 768: not separately read; the audit covers the layout.
+- UI-W158-3 Lucky Seven Cards (`luckyseven`) at 320 px: audit exit 0 (route id; "Quick Draw" is not a route, so the item was re-pointed). Not separately read.
+- UI-W158-4 Progress at 320 px with "Unlocked only" ticked: audit exit 0; screenshot read: both checkboxes and their labels fit; the arcade table is inside its wrapper. No change.
+- UI-W158-5 keyboard at 320 px, Marble Race and Penalty Shootout: `audit keyboard` exit 0 (2 screens).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W159: next queue, by looking (2026-12-03)
+
+1. Lucky Five at 768 px: screenshot read (the audit passed in UI-W158-2). Check: `audit --ids lucky5 --widths 768` exit 0 plus the read.
+2. Lucky Seven Cards at 320 px: screenshot read (passed in UI-W158-3). Check: `audit --ids luckyseven --widths 320` exit 0 plus the read.
+3. Lucky Numbers at 320 px: decide the "Best match" wrap (the recorded limit UI-W158-1b): either shorten the label in `js/games/lottery.js` (games lane copy, cross-lane note needed) or leave it. Check: `audit --ids lottery --widths 320` exit 0 plus the read.
+4. Lobby at 390 px, the tile titles after `df770f9e`: `text-widows --widths 390 --ids lobby` exit 0.
+5. Standing: `tile-art --widths 320` exit 0 after the lobby title change.
+
+- Next: UI-W159-1 (Lucky Five at 768 px, screenshot read).

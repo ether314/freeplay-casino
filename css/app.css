@@ -1064,3 +1064,4 @@ body .bac-zone-odds { text-wrap: balance; }
 /* UI-W158-1: at a phone width the settings label (long text) wrapped below its checkbox, 28 px lower than the box. The label takes the
    row's free width, so it sits beside the checkbox at 320 and 390 px. css/minigames.css loads later, so this rule is made more specific. */
 body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }
+@media (min-width: 361px) and (max-width: 560px) { body .gs-stat-right .gs-best { white-space: nowrap; } } /* UI-W158-2: at 361 to 560 px "Best match 0" and "Draws 0" keep their value on the label's line (Lucky Numbers); at 320 px the header has no room, so it keeps the wrap (nowrap there overflowed by 54 px) */
