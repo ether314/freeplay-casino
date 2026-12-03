@@ -19460,3 +19460,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9av-4 (Vision): the lobby's `aria-live` regions (count, no-match, live-region) do not duplicate on a page load. Check: `document.querySelectorAll('[aria-live]')` count is stable across two loads. Files: js/lobby.js only if it fails.
 5. UI-V9av-5 (Vision): `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9av-1.
+
+## UI-V9av results (2026-12-03): all pass, no code
+- V9av-1: `text-widows.cjs --widths 320` exit 0. Pass.
+- V9av-2: the first tile's position is the same when focused and when hovered (136, 577). Pass.
+- V9av-3: the "JUMP BACK IN" heading is one `.label` span (lobby.js, no duplicate, no `aria-hidden` copy). The strip only renders after a game is visited, so the check is the source, not a probe. Pass.
+- V9av-4: three `aria-live` regions on the lobby on both loads. Pass.
+- V9av-5: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9aw (the UI-V9av queue is done).
+
+## Section UI-V9aw: next queue (2026-12-03)
+1. UI-V9aw-1 (Vision): the filter chip "Player-favored" fits its grid cell at 320 without clipping (`scrollWidth ≤ clientWidth` on the chip). Check: probe at 320. Files: css/app.css only if it fails.
+2. UI-V9aw-2 (Vision): the search field's clear (×) is not doubled by a custom control (only the native one, if any). Check: no second clear control in `.game-search`'s container. Files: js/lobby.js only if it fails.
+3. UI-V9aw-3 (Vision): the no-match "Clear search" button's focus outline is visible at 390. Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
+4. UI-V9aw-4 (Vision): ArrowUp from the first tile moves focus to the search field (documented as the way back). Check: press ArrowUp on `a.tile` index 0, focus is `game-search`. Files: js/lobby.js only if it fails.
+5. UI-V9aw-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/landscape-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9aw-1.
