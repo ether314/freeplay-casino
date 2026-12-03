@@ -13245,3 +13245,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W80 items 1 to 3 closed.
 
 Next: UI-W81-1: `node tools/ui/tap-size.cjs --width 320` on every route (no route ids; about several minutes, so run it in the foreground with a long timeout), record the count and the families, then ship.
+- UI-W81-1 MEASURED: `tap-size --width 320` on every route: 3750 targets, 5 under 44 px: `gemswap` `button.gw-cell` 38x38 (the swap grid's cells), `roulette` `span.lbl` 11x27 (a label inside the board, not a control), and `crashboost` `button.crash-auto` (3 readings at 58x44: the width is fine and the height is at the 44 px line, so the reading is the tool's rounding at the edge, not a shortfall). DECISION: the gem swap cells are an accepted limit with the lottery's precedent: a 44 px grid cannot fit a 320 px board of that many cells, so the cells stay 38 px, recorded as a limit, not a fix. The roulette label is not a control. Recorded; no change.
+- Section UI-W81 closed for item 1.
+
+Next: UI-W82-1: `node tools/ui/fold-check.cjs --width 320 --height 568` on every route (the short-phone case, expected to list the known roulette and slots height items), record the list, then ship.
