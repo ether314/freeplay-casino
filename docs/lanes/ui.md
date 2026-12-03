@@ -20438,3 +20438,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ck-4 (Vision): the `.featured:hover` rule (the underline) does not lift or scale. Check: grep shows no transform in `.featured:hover`. Files: none unless it fails.
 5. UI-V9ck-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1280` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ck-1.
+
+## UI-V9ck results (2026-12-03)
+- V9ck-1: `.btn:hover` (css/app.css:95) is inside `(hover: hover)`. Pass. Note: `.btn-spin:hover` (css/app.css:333) and `.step:hover` (:286) are not guarded; they are game-screen buttons (games lane), with a brightness change only. Recorded for the next queue, not changed here.
+- V9ck-2: there is no `.filter:hover` rule. Pass (nothing to guard).
+- V9ck-3: FIXED. `.jump-chip:hover` (css/app.css:877) lifted by 1 px and lightened with no guard, so a tap left it raised on touch. Change: wrapped in `@media (hover: hover)`; the reduced-motion rule (878) is kept. After: lobby audit at 390, 1280 and 320 exit 0. Pass after the fix.
+- V9ck-4: `.featured:hover` (css/app.css:164) is an underline only, no transform. Pass.
+- V9ck-5: `audit --ids lobby --widths 1280` exit 0 (run with 390 and 320 above). Pass.
+- Next: UI-V9cl (the UI-V9ck queue is done).
+
+## Section UI-V9cl: next queue (2026-12-03)
+1. UI-V9cl-1 (Vision): the game-screen hover rules `.btn-spin:hover` and `.step:hover` (css/app.css:333, :286) are inside `(hover: hover)`, so a tap does not leave a game button lit. Check: grep. Files: css/app.css only if it fails (the games lane owns the game screens, but the rule is in app.css, which is this lane's).
+2. UI-V9cl-2 (Vision): `.dp-face:hover` and `.pr-rank:hover` (css/app.css:858, :863) border changes are inside `(hover: hover)`. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9cl-3 (Vision): `.game-head a.back:hover` (css/app.css:269) has a visible focus ring as well (the keyboard path). Check: focus outline on the back link. Files: css/app.css only if it fails.
+4. UI-V9cl-4 (Vision): the lobby's tiles have no `:active` scale that sticks on touch. Check: grep `.tile:active`. Files: css/app.css only if it fails.
+5. UI-V9cl-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cl-1.

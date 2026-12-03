@@ -1,3 +1,7 @@
+## UI lane: a tapped "Jump back in" chip does not stay raised
+
+The recently played chips lift and lighten on a mouse hover only. On a touch screen a tap no longer leaves them raised.
+
 ## UI lane: a tap no longer leaves the top-bar buttons brighter
 
 The top-bar buttons brighten on mouse hover only. On a touch screen a tap no longer leaves them lit.
