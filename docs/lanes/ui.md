@@ -12266,4 +12266,25 @@ Next: UI-W22-1.
 - Mines Start at 390 by 844: 38 px over after the 48 px cells. Unblock: the readout in one row.
 - Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane.
 - Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each.
-- 2026-12-03: queue closed for this pass. Every open 390 by 844 fold is parked under Blocked above with its evidence and unblock step; the 320 by 568 count (259 of 263) is recorded. The next pass starts from the Vision list (the next read-only checks at 1024 and 1280 px), not from these parked items.
+
+### UI-W22 readings (2026-12-03)
+
+- 1. DONE (tool): `landscape-check.cjs --ids a,b` limits the run; `lobby` is the empty route. `--ids lobby --viewports 844x390`: 1 screen (was 281). Without `--ids`, unchanged. Exit 1 on the lobby run is the first tile below the viewport, the recorded scrolling-page line, not a sideways scroll (sideways 0).
+- 2. DONE (tool): `fold-check.cjs --ids` added the same way. `--ids keno`: 1 route. `--ids lobby`: 1 route (lobby has no action button; 0 measured).
+- 3. DONE (tool): `small-text.cjs --ids` added the same way. `--ids lobby`: 1 route, 0 text under 11 px. `--ids keno,lobby`: 2 routes.
+- 4. NOT RUN in this pass: `audit.cjs --ids lobby --widths 1280` (carried to UI-W23).
+- 5. NOT RUN in this pass: `headings.cjs` alone (carried).
+- Section UI-W22 closed for items 1 to 3; items 4 and 5 carry to UI-W23.
+
+## Section UI-W23: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids lobby --widths 1280` (UI-W22-4). Check: clean.
+2. Vision: `headings.cjs` alone (UI-W22-5). Check: exit 0.
+3. Vision: `fold-check.cjs --ids` and `small-text.cjs --ids` on the three arcade routes (`arcade,progress` if present), as a check that the new filter works on game routes too. Check: each reports the routes named.
+4. Vision: `tap-size.cjs` accepts `--width` (done in UI-W6); add the same `--ids` note to its header if it is missing. Check: the header matches its usage line.
+5. Vision: `name-check.cjs --ids` (the same option, for one route at a time). Check: a one-route run exits 0.
+
+Next: UI-W23-1.
+- 2026-12-03: queue closed for this pass. Every open 390 by 844 fold is parked under Blocked with its evidence and unblock step; the 320 by 568 count (259 of 263) is recorded. The next pass starts from the Vision list, not from these parked items.

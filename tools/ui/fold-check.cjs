@@ -22,8 +22,12 @@ const srv = http.createServer((q, r) => {
     r.end(d);
   });
 });
-const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+// --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
+const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
+const ids = process.argv.includes('--ids')
+  ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s) => s !== undefined)
+  : ALL_IDS;
 
 const MEASURE = `(() => {
   const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;

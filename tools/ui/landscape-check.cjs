@@ -26,7 +26,10 @@ const srv = http.createServer((q, r) => {
   });
 });
 // the lobby ('' is the hash-less lobby route) is checked too, first
-const ids = [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+// --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
+const ids = process.argv.includes('--ids')
+  ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s, i, a) => s !== undefined && a.indexOf(s) === i)
+  : [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean));
 
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
