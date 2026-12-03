@@ -41,6 +41,8 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2).join(',').split
           const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
           if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) { n++; continue; }
           const hit = document.elementFromPoint(cx, cy);
+          // covered by an unrelated overlay (a start card, a dialog): a tap there never reaches this element, so it is not measured here
+          if (hit && !e.contains(hit) && !hit.contains(e)) { n++; continue; }
           // a link or button at the point is the target (its text is part of it); otherwise the innermost pointer element
           const target = (hit && hit.closest('a[href], button, [role="button"]')) || innerPointer(hit) || e;
           const tr = target.getBoundingClientRect();

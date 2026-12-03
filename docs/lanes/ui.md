@@ -11146,4 +11146,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V53-5 PASS: `session-sign.cjs`: 10 rounds, sign matches the chip, 0 mismatches (exit 0).
 - Section UI-V53 items 1, 2, 4, 5 pass; item 3 (the tap-size question on the Whack-a-Gem mound) is still open and is the next item.
 
-Next: UI-V53-3 (tap-size on whack: find why the span is the hit, then fix the tool, not the game).
+- 2026-12-03: UI-V53-3 closed, the tool fixed, not the game: the mound's centre on the Whack-a-Gem route is covered by `div.mg-overlay` (the start card, shown before a game begins), so no tap there reaches the mound. `tools/ui/tap-size.cjs` now skips a target whose centre is covered by an unrelated overlay (a tap there cannot reach it). Result: 0 under 44 px on all routes; the hole button stays measured at 67 px (320) and 91 px (390). Caveat recorded: the checked count moved from 3745 to 3771 between the two runs (the page state varies between runs); the count is a measurement, not a gate.
+- Section UI-V53 closed. Next: write UI-V54 from the Vision list before starting its first item.
