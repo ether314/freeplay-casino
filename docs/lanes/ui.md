@@ -20186,3 +20186,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9by-4 (Vision): the lobby keeps one `h1` at 1280 after the search changes. Check: `h1` count after typing. Files: none unless it fails.
 5. UI-V9by-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 320,768` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9by-1.
+
+## UI-V9by results (2026-12-03): all pass, no code
+- V9by-1: the featured card is 89 px tall at 320, the same as at 390 (no wrap). Pass.
+- V9by-2: the tiles share one left edge (16 px) at 320: one column. Pass.
+- V9by-3: at 768 the tiles have two left edges (23 and 394): two columns. Pass.
+- V9by-4: one `h1` after typing "gem" at 1280. Pass.
+- V9by-5: `audit --ids lobby --widths 320,768` exit 0. Pass.
+- Next: UI-V9bz (the UI-V9by queue is done).
+
+## Section UI-V9bz: next queue (2026-12-03)
+1. UI-V9bz-1 (Vision): the lobby's tile titles are at least 16 px at 390 (readable). Check: computed `font-size` of `.tile-title`. Files: css/app.css only if it fails.
+2. UI-V9bz-2 (Vision): the tile blurbs are at least 13 px at 390. Check: computed `font-size` of `.tile-blurb`. Files: css/app.css only if it fails.
+3. UI-V9bz-3 (Vision): the "Free play" tiles' cue "FREE PLAY" has a contrast of at least 4.5:1. Check: the lobby contrast audit at 390 clean. Files: css/app.css only if it fails.
+4. UI-V9bz-4 (Vision): the page's `<html lang>` is set. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
+5. UI-V9bz-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0 and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bz-1.
