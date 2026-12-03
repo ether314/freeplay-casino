@@ -13649,3 +13649,15 @@ Next: UI-W102-2 (Vision item 2): the Daily claim button's height at 320 by 568.
 - UI-W102 item 2 DONE: the Daily claim at 320 by 568 is 248 px tall and has no button; its one control is the "Today's feature" link, 254 by 89 px (well over 44 px). Recorded.
 - UI-W102 item 3 DONE (by rule and the tap check): the tile's PLAY link has a 44 px minimum on phones (`css/app.css` line 685, `.tile-play`), and `tap-size --width 390 lobby` found 0 targets under 44 px (UI-W102 above).
 Next: UI-W102-4 (Vision item 4): the lobby's keyboard pass (`audit keyboard --ids lobby`).
+- UI-W102 item 4 DONE: `audit keyboard --ids lobby`: clean (exit 0).
+- Section UI-W102 closed (items 1 to 5).
+
+## Section UI-W103: the next Vision list (2026-12-03)
+
+Vision (each with its check):
+  1. The lobby's Daily claim link at 1280 by 800 (it is in the progress area, below the fold there): record the figure; check it is reachable by Tab (`audit keyboard --ids lobby`, exit 0).
+  2. The game headers' back link ("← Lobby") tap size at 320 by 568 on the 10 most used games: `tap-size --width 320 slots,dice,baccarat,roulette,keno,blackjack,lottery,mines,threecard,crash`; check 0 under 44 px, or a recorded decision.
+  3. The Paytable's close button at 320 by 568 on the 11 games with one: `landscape-check`-style reach, at portrait: check the Close is reachable (`focus-return --width 320` covers the open and close, exit 0).
+  4. The arcade's game-start card at 390 by 844 (`mg-overlay`): check its Start button is at least 44 px tall (`tap-size --width 390 arcade-hud` games, or a probe).
+  5. The toast or status line after a win (the `dice-message` on dice): check its line count at 320 by 568 (`text-widows --widths 320 --ids dice`, exit 0).
+Next: UI-W103-2 (Vision item 2).
