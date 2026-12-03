@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 980 (2026-12-03: the laps continue from `nosix`; 980 is an audit block, so item 3 runs the full audit)
 
-1. **Review lap at 390 px from `nosix`.** NEXT. Check, as written: `shots --after nosix --count 6 --widths 390 --out <scratchpad>`; each first frame and each scrolled second frame read; the figures checked against the math files and simulators.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after <item 1 cursor> --count 6 --widths 1280` on the six.
+1. **Review lap at 390 px from `nosix`.** DONE 2026-12-03 (dicethirteen, dicethirteenboost, bothblack, bothblackboost, pickcoin, pickcoinboost): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: dicethirteen in blocks 21, 91, 138, 186, 209, 256, 326, 443, 513, 583, 700, 723, 770, 793, 840, 863, 910 and 933; dicethirteenboost in the same blocks with 373 added; bothblack and bothblackboost in blocks 21, 68, 91, 186, 233, 256, 303, 326, 373, 420, 443, 490, 513, 560, 583, 700, 770, 840 and 910; pickcoin and pickcoinboost in blocks 21, 68, 163, 186, 233, 303, 373, 420, 490, 560, 700, 747, 770, 817, 840, 887, 910 and 957. Each first frame and each scrolled frame was read at 390 px. Dice Thirteen: `js/games/dicethirteen-math.js` PAY 8.9 gives 21/216 × 9.9 = 96.25% (copy 96.25%; `tools/simulate-dicethirteen.mjs` agrees). Dice Thirteen Boost: BOOST_PAY 9.49 gives 21/216 × 10.49 = 101.99% (copy 101.99%, header 101.99%). Both Black: `bothblack-math.js` PAY 2.92 gives 650/2,652 × 3.92 = 96.08% (copy 96.08%; simulator agrees). Both Black Boost: BOOST_PAY 3.16 gives 650/2,652 × 4.16 = 101.96% (copy 101.96%, header 102%). Pick a Coin: `pickcoin-math.js` PAY 1.88 gives 1/3 × 2.88 = 96% (simulator agrees). Pick a Coin Boost: BOOST_PAY 2.06 gives 1/3 × 3.06 = 102% (copy 102%). Every pill matches its pay. Layout: every title fits, and the Both Black Boost title ends at 355 px inside the 374 px gutter edge. The review cursor is `pickcoinboost`.
+2. **Review lap at 1280 px from `pickcoinboost`, the cursor item 1 leaves.** DONE 2026-12-03 (pickcard, pickcardboost, facepick, twofaces, threefaces, fourfaces): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: pickcard in blocks 21, 91, 138, 186, 209, 256, 326, 443, 513, 583, 700, 723, 770, 793, 840, 863, 910 and 933; pickcardboost in the same blocks with 373 added; facepick and twofaces in blocks 21, 68, 91, 186, 233, 256, 303, 326, 373, 420, 443, 490, 513, 560, 583, 700, 770, 840 and 910; threefaces and fourfaces in blocks 21, 68, 163, 186, 233, 303, 373, 420, 490, 560, 700, 747, 770, 817, 840, 887, 910 and 957. Each first frame was read at 1280 px, and the card row and the die-face tabs are centred. Pick a Card: `pickcard-math.js` PAY 2.84 gives 1/4 × 3.84 = 96% (`tools/simulate-pickcard.mjs` agrees). Pick a Card Boost: BOOST_PAY 3.08 gives 1/4 × 4.08 = 102% (simulator agrees). Face Pick: `facepick-math.js` PAY 4.76 gives 1/6 × 5.76 = 96% (simulator agrees). Two Faces: `twofaces-math.js` PAY 1.88 gives 2/6 × 2.88 = 96% (simulator agrees). Three Faces: `threefaces-math.js` PAY 0.92 gives 3/6 × 1.92 = 96% (simulator agrees). Four Faces: `fourfaces-math.js` PAY 0.44 gives 4/6 × 1.44 = 96% (simulator agrees). Every pill matches its pay, and every simulator exits 0. The review cursor is `fourfaces`.
 3. **Full audit, alone (laps 980 is 3 × 326 + 2, so the full run is due).** NEXT. Command: `node tools/ui/audit.cjs all --report <scratchpad>/all980.txt`, run in the background with the `.git/lane-waiting` wait, about eight minutes, after items 1 and 2 are shipped. The printed cursor is the one the laps continue from.
 
 ## Laps backlog 979 (2026-12-03: the laps continue from `mixedcoins`; 979 is not an audit block, so there is no item 3)
@@ -7947,6 +7947,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 980 item 2 done: 1280 px lap from `pickcoinboost` clean, no change; Pick a Card, Pick a Card Boost, Face Pick, Two Faces, Three Faces and Four Faces returns checked by their simulators (96.0000%, 102.0000%, 96.0000%, 96.0000%, 96.0000%, 96.0000%); no covered file changed since `72722d1f`, so no gap run; cursor `fourfaces`. Item 3 (the full audit, alone) is next.
+- 2026-12-03: Laps backlog 980 gap result: `audit gap` clean at `72722d1f` (248 with a line under a stage, 32 without) and is the new baseline; no covered file differs between it and `main` at `e77a7557`, so the run covers the current tree.
+- 2026-12-03: Laps backlog 980 item 1 done: 390 px lap from `nosix` clean, no change; Dice Thirteen, Dice Thirteen Boost, Both Black, Both Black Boost, Pick a Coin and Pick a Coin Boost returns checked by their simulators (96.2500%, 101.9861%, 96.0784%, 101.9608%, 96.0000%, 102.0000%); `js/lobby.js` changed on main again (7 lines), so `audit gap` is running at `72722d1f` and its result is in the next log line; cursor `pickcoinboost`. Item 2 (1280 px lap from `pickcoinboost`) is next.
 - 2026-12-03: Laps backlog 979 gap result: `audit gap` clean at `a68e7484` (245 with a line under a stage, 35 without) and is the new baseline; the `js/lobby.js` change UI-V9c-2 (Left and Right move between the lobby games) came in with that merge, and no covered file changed on `main` after it. An earlier run at `3e360504` (250 with a line, 30 without) moved under its own merge, so it is not the baseline.
 - 2026-12-03: Laps backlog 979 item 2 done: 1280 px lap from `quadheads` clean, no change; Quad Heads Boost, Flush Three, Flush Three Boost, Lone One Boost, Small Doubles and No Six returns checked by their simulators (102.0000%, 96.0235%, 101.9765%, 102.0833%, 96.0000%, 96.0648%); `js/lobby.js` changed on main (6 lines), so `audit gap` is running at `3e360504` and its result is in the next log line; cursor `nosix`. Laps 980 (390 px from `nosix`, then 1280 px, then the full audit) is next.
 - 2026-12-03: Laps backlog 979 item 1 done: 390 px lap from `mixedcoins` clean, no change; Lone One, Any Pair, All Same, Double Ace, Double Ace Boost and Quad Heads returns checked by their simulators (95.8333%, 96.0000%, 96.0000%, 96.0000%, 102.0000%, 96.0000%); `audit --ids` at 390 px is clean for the six; `js/lobby.js` changed on main again (a 3-line change), so `audit gap` ran clean at the merged `main` (249 with a line, 31 without) and is the new baseline; cursor `quadheads`. Item 2 (1280 px lap from `quadheads`) is next.
@@ -18377,3 +18380,32 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9c-4.
 
+## UI-V9c-4 result (2026-12-03): no "Showing N games" line
+- Decision: no second count line for a category chip. The chip already reads "Slots · 20", so a line under the field would repeat it and cost height on a phone. Rejected: the line. No code.
+
+## UI-V9c-5 result (2026-12-03): no focus ring on a tap
+- Probe at 390 px: a mouse click on the first tile opens the game, and the tile does not match `:focus-visible` after a mouse focus. The keyboard ring stays for keyboard focus only. No code.
+
+## Section UI-V9d: next queue (2026-12-03, from the Vision list)
+1. UI-V9d-1 (Vision): focus survives a category chip click. The filter bar rebuilds its buttons on each click, so a keyboard user who pressed Enter on a chip may lose focus to the body. Check: Tab to a chip, press Enter on "Slots", the focused element is the Slots chip (not the body). Files: js/lobby.js.
+2. UI-V9d-2 (Vision): the "Clear search" button in the no-match line is reachable by Tab after the search is typed. Check: after a zero-match query, Tab from the field reaches the Clear button, Enter clears and returns focus to the field. Files: js/lobby.js only if the order is wrong.
+3. UI-V9d-3 (Vision): the search placeholder keeps contrast at 1280 px. Check: `node tools/ui/audit.cjs contrast --report FILE` is clean for the lobby; the placeholder is not in the exempt list unless its reason is written. Files: css/app.css only if it fails.
+4. UI-V9d-4 (Vision): the search count line is announced once per change (no double announcement with the no-match line). Check: with zero matches only the no-match line is visible and the count is hidden (the probe reads the hidden state, not textContent). Files: js/lobby.js.
+5. UI-V9d-5 (Vision): ArrowUp from the first tile returns focus to the search field. Check: from tile 1, ArrowUp focuses `game-search` with the query intact. Files: js/lobby.js.
+- Next: UI-V9d-1.
+
+## UI-V9d-1 result (2026-12-03): focus stays on the chip
+- Probe before: Enter on "Slots", Space on "Table games" → focus on the body (the chips are rebuilt on each click).
+- Decision: after the rebuild, focus goes back to the chip that was pressed. A mouse click also focuses the chip, but `:focus-visible` stays false (probe), so no ring shows for a tap. Rejected: keeping the old chip nodes (a larger change to renderFilters).
+- Probe after: Enter on "Slots" → focused "Slots · 20"; Space on "Table games" → focused "Table games · 115"; mouse click on "Slots" → no focus-visible; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9d-2.
+
+
+## UI-W272 sweep result (full run, 390 px, all 280 routes)
+
+- First full sweep: 280 routes, 1610 controls pressed, 785 covered (skipped), 160 gaps. Every gap was a chance-game control with no press state: pick numbers (`.ck-num`, incl. `.on`), Sic Bo bets (`.sb-bet`), Bingo cells (`.bg-cell`), Crash auto-cash-out (`.crash-auto`), Pick Three/cards/coins (`.pk-card`, `.pc-coin`) and penalty zones (`.pen-zone`). Routes: bingo, chuckaluck, crash, facepick, fivefaces, fourfaces, penalty, pickcard, pickcoin, pickthree, sicbo, sixsymbols, threefaces, twodice, twofaces, plus the boost variants.
+- W272-3 fix (css/app.css, one rule): all seven classes sink 2 px while pressed, `:not(:disabled)` only.
+- Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
+- Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
+- Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.

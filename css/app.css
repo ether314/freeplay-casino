@@ -187,6 +187,8 @@ body .lt-num:active:not(:disabled) { transform: translateY(2px); }
 body .kn-cell:active:not(:disabled), body .mn-cell:active:not(:disabled) { transform: translateY(2px); }
 /* UI-W269-3: the Baccarat zones (Player, Banker, Tie) had no press state (measured at 390: transform unchanged while pressed). Same 2 px sink. */
 body .bac-zone:active:not(:disabled) { transform: translateY(2px); }
+/* UI-W272-3: the press-sweep at 390 px found the number, card, coin, bet, cell, zone and crash-auto controls of the chance games had no press state (transform and shadow unchanged while pressed). Same 2 px sink. */
+body .ck-num:active:not(:disabled), body .sb-bet:active:not(:disabled), body .bg-cell:active:not(:disabled), body .crash-auto:active:not(:disabled), body .pk-card:active:not(:disabled), body .pen-zone:active:not(:disabled), body .pc-coin:active:not(:disabled) { transform: translateY(2px); }
 /* UI-W270-2: the Horses horse picks (1 to 6) had no press state (measured at 320: transform unchanged while pressed). Same 2 px sink. */
 body .hr-pick:active:not(:disabled) { transform: translateY(2px); }
 .tile:active { transform: translateY(-1px) scale(0.985); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); transition-duration: 0.08s; } /* UI-W232-2: a touch press gives a visible answer before the route changes */
