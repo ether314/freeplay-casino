@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 946 (2026-12-03: the laps continue from `scratchboost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `scratchboost`.** Open. Check: `shots --after scratchboost --count 6 --widths 390 --out <scratchpad>/lap946`; each first screen read; the earlier-review lists from `refs.cjs` (excluding this block) written into the item when it is done; `check --ids` on the six routes the shots print exits 0. The printed cursor moves the review on.
+1. **Review lap at 390 px from `scratchboost`.** DONE 2026-12-03 (plinko, plinkoboost, mines, minesboost, keno, kenoboost): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Plinko and Plinko Boost routes in blocks 34, 57, 58, 152, 175, 222, 292, 362, 409, 479, 549, 689, 736, 759, 806, 829, 876 and 899; the Mines and Mines Boost routes in blocks 34, 57, 58, 104, 152, 222, 269, 292, 339, 362, 386, 409, 456, 479, 526, 549, 736, 806 and 876; and the Keno and Keno Boost routes in blocks 34, 104, 128, 152, 199, 269, 339, 386, 456, 526, 713, 736, 783, 806, 853, 876 and 923. Each first screen was read at 390 px: the Plinko screen with its nine bins in a row, Pick a stake and drop a ball, its chips, Bet and Drop, and its paragraph below the fold; the Plinko Boost screen with the same layout and its 102% wording; the Mines screen with its Multiplier and Profit tiles, the five-by-five board, the three mine-count pills on one row, its chips, Bet, and Start on the first screen; the Mines Boost screen with the same layout; the Keno screen with its 0 of 10 picked line, Quick pick and Clear, and the board from 1 to 54 in view; and the Keno Boost screen with the same layout. The keno bulbs on the top edge, the leftmost one half cut by the board's edge, are the marquee design recorded in the 2026-11-24 review, left as built. `check --ids` on the six printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `kenoboost`. Item 2 (the 1280 px lap from `kenoboost`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap946d`), with `audit centre --ids` on the six that `shots` prints. Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`c88e8065`, set by laps 945 item 2), measured with `git diff --stat c88e8065 origin/main -- css js index.html`.
 3. **No full audit in this block.** DONE 2026-12-03 (none run): laps 946 is 1 mod 3 (946 = 3 × 315 + 1), so `audit all` is not due. The next full run is laps 947 (947 = 3 × 315 + 2).
 
@@ -7721,6 +7721,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 946 item 1 done: 390 px lap from `scratchboost` (plinko, plinkoboost, mines, minesboost, keno, kenoboost) read; `check --ids` clean, exit 0; no change. Cursor: `kenoboost`.
 - 2026-12-03: Laps backlog 945 item 2 done: 1280 px lap from `gemhd` (boostdice, coinflip, hilo, hiloboost, scratch, scratchboost) read; `audit centre` clean, exit 0; no change. `audit gap` at `c88e8065` (merged with `origin/main`; covered diff since `c6f731ed` is `css/app.css`, UI-W178-1 at 340 px and below and UI-W168-1 for the lobby tile height): `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`; baseline moves to `c88e8065`. Cursor: `scratchboost`.
 - 2026-12-03: Laps backlog 945 item 1 done: 390 px lap from `wrath` (envy, sloth, gluttony, lust, girls, gemhd) read; `check --ids` clean, exit 0; no change. Cursor: `gemhd`.
 - 2026-12-03: Laps backlog 944 item 3 done: full `audit all` in the background, exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, report ends `DONE exit=0`; no change. Block 945 written from cursor `wrath`.
@@ -15738,18 +15739,35 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W170-1.
 
-## UI-W170 result (2026-12-03): four checks clean, no change
-- Weekly figure: not visible; five-hour figure: not visible.
-- 1. `text-widows --widths 1024 --ids lobby`: exit 0 (no lone-word title).
-- 2. `audit --ids lobby --widths 1024`: exit 0.
-- 3. `small-text --below 11 --width 390 --ids lobby`: 0 text elements under 11 px, 0 CSS-size under 11 px. Recorded; nothing to fix.
-- 4. `audit --ids lobby --widths 320`: exit 0.
-- Item 5 (ship): this notes commit ships with the next section.
+## UI-W184 result (2026-12-03)
 
-## Section UI-W171: next queue, by looking (2026-12-03)
-1. Game screens at 1024 px: `audit --ids dice,slots,roulette --widths 1024` exit 0 (the tablet width the game screens are least checked at).
+- Progress settings at 320, 360 and 390 px (item 1): fixed. Each checkbox was centred on its label (28 to 40 px below the label's first line at 320 and 360 px). Now the box's top is within 1 px of the first line's top (css/app.css, `body label.pg-setting` in the UI-W184-1 block, which outranks css/minigames.css). Audit clean at the three widths.
+- Observed, not changed: the Progress page's cards sit 32 px in from each phone edge at 360 px, not the 16 px gutter that REVIEW.md asks of the game column and the lobby. The audit's gutter check does not cover the progress page. Queued as W185-2 (measure, then decide).
+- Lobby hero at 414 px (item 2) and the Keno and Roulette reads at 360 px (items 3 and 4) and Dice after a roll (item 5): not done this cycle; carried into W185.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W185: next queue, by looking
+
+1. Lobby hero at 414 px: nudge the flat-hero red gem clear of the top of "the" (scene.css, container 421 px and under). Check: `audit --ids lobby --widths 414` exit 0 plus the measurement of the gap (2 px or more).
+2. Progress page gutter at 360 px: measure the card edges against the 16 px gutter; decide whether the page's column should widen to the gutter (features lane owns the page's markup, so only the layout override goes in app.css). Check: `audit --ids progress --widths 360` exit 0 plus the measurement of the card's left and right edges.
+3. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+4. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+5. Dice at 360 px after a roll: the result line and the Roll row on the first screen with the tighter layout. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+
+- Next: UI-W185-1 (lobby hero gem clearance at 414 px).
+
+## UI-W170b result (2026-12-03): four checks clean, no change
+- Note: this session's numbering clashed with the UI-W170 and UI-W171 entries above (written on another ui branch). Both are kept; this section and the next use new IDs, UI-W170b and UI-W172.
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `text-widows --widths 1024 --ids lobby`: exit 0.
+- 2. `audit --ids lobby --widths 1024`: exit 0.
+- 3. `small-text --below 11 --width 390 --ids lobby`: 0 under 11 px. Nothing to fix.
+- 4. `audit --ids lobby --widths 320`: exit 0.
+
+## Section UI-W172: next queue, by looking (2026-12-03)
+1. Game screens at 1024 px: `audit --ids dice,slots,roulette --widths 1024` exit 0.
 2. Game screens at 1024 px: `text-widows --widths 1024 --ids dice,slots,roulette` exit 0.
-3. Game screens at 1024 px: `tap-size` on the same three routes; record the count under 44 px. Check: 0, or each one named in the notes with its reason.
-4. Lobby at 768 px: `audit --ids lobby --widths 768` exit 0 (the 768 px band between phone and tablet).
+3. Game screens at 1024 px: `tap-size` on the same three routes; record the count under 44 px, each with its reason or fixed.
+4. Lobby at 768 px: `audit --ids lobby --widths 768` exit 0.
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
-- Next: UI-W171-1.
+- Next: UI-W172-1.
