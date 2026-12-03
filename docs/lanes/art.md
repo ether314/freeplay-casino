@@ -4060,10 +4060,19 @@ Written when the forty-third queue closed. Fourteen queues have found no art def
 ### Queue, forty-fifth (2026-12-03)
 Written when the forty-fourth queue closed. Fifteen queues have found no art defect. Every raster measured is drawn at or below its source. The forty-fifth queue is the last of the sizing sweep: it checks the widths and ratios not yet covered (the 1280 by 800 machine at device pixel ratio 3, and the 320 by 640 tile at device pixel ratio 1), then the lane moves its next queue to a different kind of check.
 
-1. The base machine's symbols at 1280 by 800, device pixel ratio 3. Check: each symbol's source (PIL width) against its drawn device size; change only if a symbol is drawn larger than its source.
-2. The Boost tile at 320 by 640, device pixel ratio 1. Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
-3. The base Paytable's icons at 1280 by 800, device pixel ratio 1. Check: each icon's source (PIL width) against its drawn device size; change only if an icon is drawn larger than its source.
-4. The 3D lobby tile at 1280 by 800, device pixel ratio 3. Check: the tile's art is drawn no larger than its own source; change only if it is.
-5. The notes: the forty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q41/m45b.cjs`, scratchpad; PIL widths): the base machine's symbols at 1280 by 800, device pixel ratio 3, are 384 px sources drawn 308 device px (a ratio of 0.80). Check: each symbol's source (PIL width) against its drawn device size; change only if a symbol is drawn larger than its source.
+2. DECIDED 2026-12-03, no change (measured, `q41/m45.cjs`): the Boost tile at 320 by 640, device pixel ratio 1, is drawn 138 device px from its 160 px source (a ratio of 0.86). Check: the loaded source against the drawn size; change only if the tile is drawn larger than its source.
+3. DECIDED 2026-12-03, no change (measured, `q41/m45.cjs`): the base Paytable's icons at 1280 by 800, device pixel ratio 1, are drawn 48 device px from 128 to 144 px sources (ratios 0.33 to 0.38). Check: each icon's source (PIL width) against its drawn device size; change only if an icon is drawn larger than its source.
+4. RECORDED 2026-12-03, a measurement limit, no art change: the 3D lobby tile art (`.art-3d`) has no raster `img` element, so its drawn size against a source cannot be measured in this form. Check: the tile's art is drawn no larger than its own source; change only if it is.
+5. DONE 2026-12-03 (this line): the forty-fifth queue's notes check; the forty-sixth queue is written below.
+
+### Queue, forty-sixth (2026-12-03)
+Written when the forty-fifth queue closed. Sixteen queues have found no art defect, and the sizing sweep is complete: every measured raster is drawn at or below its source at every width and device pixel ratio the lane tested, and the one unmeasurable element is noted above. The forty-sixth queue moves to a different check: whether each badge sits inside its tile at 1280 and 390, measured from the bounding boxes, not read by eye.
+
+1. The Gem Rush 3D lobby tile's "3D" badge inside its tile at 1280 by 800, device pixel ratio 2. Check: the badge's bounding box inside the tile's bounding box; change only if it spills.
+2. The Gem Rush Boost tile's BOOSTED badge inside its tile at 1280 by 800, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
+3. The base tile's POPULAR badge inside its tile at 390 by 844, device pixel ratio 2. Check: the same bounding-box test; change only if it spills.
+4. The base Paytable's Crown icon inside its row at 1280 by 800, device pixel ratio 2. Check: the icon's bounding box inside the row's bounding box; change only if it spills.
+5. The notes: the forty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
