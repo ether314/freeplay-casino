@@ -11932,3 +11932,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` standing guard alone. Check: exit 0.
 
 Next: UI-W7-1.
+
+### UI-W7 readings (2026-12-03)
+
+- 1. PASS: `tap-size.cjs --width 320 arcade progress lobby`: 144 pointer targets, 0 under 44 px (exit 0).
+- 2. PASS: `tap-size.cjs --width 768 lobby`: 198 pointer targets, 0 under 44 px (exit 0). No touch-only rule needed.
+- 3. READ: `tap-size.cjs --width 1366 arcade`: the same four desktop links as UI-W6-1 (back link 87 by 36 px, three inline links 16 to 20 px tall). Recorded; no change (decision in UI-W6).
+- 4. PASS: `focus-return.cjs --width 768`: 294 dialogs, 0 focus failures (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W7 closed.
+
+## Section UI-W8: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Arcade back link (`a.mg-back`) at 390 px read by eye (a screenshot in the scratchpad): is its tap area clear of the next control? Check: a written reading; no change without a measured overlap.
+2. Vision: `dialog-widows.cjs --width 768` standing guard. Check: exit 0.
+3. Vision: `text-widows.cjs --widths 1024` standing guard. Check: no game-screen one-word line.
+4. Vision: `sr-names.cjs --width 320` (the narrowest width's names). Check: exit 0.
+5. Vision: `name-check.cjs` standing guard. Check: exit 0.
+
+Next: UI-W8-1.
