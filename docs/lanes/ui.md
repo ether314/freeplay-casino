@@ -13821,3 +13821,18 @@ UI-W110 is closed with no new fault. Five new Vision items, each with its check:
   4. Progress layout at 1280 px: `node tools/ui/audit.cjs --ids progress --widths 1280`, exit 0.
   5. Lobby and progress headings: `node tools/ui/headings.cjs --ids lobby,progress`, exit 0.
 Next: UI-W111-1 (the lobby hero's lone words at 1280 px).
+- UI-W111 item 1 DONE: `text-widows --widths 1280 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W111 item 2 DONE: `audit contrast --ids lobby --widths 320`: clean, 1 screen (exit 0).
+- UI-W111 item 3 DONE: `tap-size --ids arcade`: 141 pointer targets, 0 under 44 px (exit 0).
+- UI-W111 item 4 DONE: `audit --ids progress --widths 1280`: clean (exit 0).
+- UI-W111 item 5 DONE: `headings --ids lobby,progress`: one title heading each (exit 0).
+
+## Section UI-W112: the next Vision list (2026-12-03)
+
+UI-W111 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tiles at 1024 px (two-column band): `node tools/ui/grid-widows.cjs --widths 1024 --ids lobby`, no lone cell not recorded.
+  2. Arcade route at 1280 px layout: `node tools/ui/audit.cjs --ids arcade --widths 1280`, exit 0.
+  3. Gem Swap cells at 340 px (the edge of the UI-W81 rule): `node tools/ui/tap-size.cjs --ids gemswap`, 0 under 44 px.
+  4. Lobby focus outline on the search field at 1280 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 1280`, exit 0.
+  5. Progress and lobby small text at 320 px: `node tools/ui/small-text.cjs --below 11 --ids lobby,progress --widths 320`, 0 visible hits.
+Next: UI-W112-1 (the lobby tiles at 1024 px).
