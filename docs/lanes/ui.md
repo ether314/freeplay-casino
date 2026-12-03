@@ -16443,3 +16443,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W204-5 (sticky Spin for the Wheel): not started; stays queued.
 
 - Next: UI-W204-5.
+
+## UI-W188b result (2026-12-03): contrast decision; no change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. The count line's colour is the `--muted` token, the colour is not width-dependent, and the contrast audit (390 and 1280 px, lobby) is clean with it. The tool takes no width, so 320 px is recorded as covered by the same colour, not measured separately. No change.
+
+## Section UI-W189b: next queue (2026-12-03)
+1. Vision: the lobby's first tile is reachable by keyboard straight after the search field (tab order: field, then count (not focusable), then the no-match Clear button when shown, then tiles). Check: `audit keyboard --ids lobby` exit 0.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W189b-1.
