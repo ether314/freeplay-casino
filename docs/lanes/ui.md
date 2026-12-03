@@ -22810,3 +22810,19 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Header controls (`header button, header a`) at 320 px, not hover. Check: `text-contrast.cjs --route lobby --sel "header button, header a" --width 320`, lowest recorded, at least 4.5:1.
 5. The dice route's `span.muted.small` return line in hover at 390 px. Check: `text-contrast.cjs --route dice --sel "span.muted.small" --hover --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W368-1.
+
+## UI-W368 results (2026-12-03)
+- Shared tooling: `tools/ui/text-contrast.cjs` gains `--unclaimed`, which seeds the store as unclaimed before the page loads. Needed for the claim card, which changes the hero copy (the state is "Your purse is topped up to ₿100.00" when unclaimed).
+- 1. Hero copy in hover at 1280 px, unclaimed: 3 measured, lowest 14.02:1. Pass.
+- 2. Claim copy at 390 px, unclaimed: 2 measured, lowest 14.05:1. Pass.
+- 3. Tile captions in hover at 390 px: 280 measured, lowest 5.96:1 (on a purple arcade tile, "Arcade · dig for three gems · points"). Pass (4.5:1).
+- 4. Header controls at 320 px: 4 measured, lowest 11.18:1. Pass.
+- 5. Dice return line in hover at 390 px: 12.73:1. Pass.
+
+## Section UI-W369: five more Vision items, each with its check
+1. Hero copy in hover at 320 px, unclaimed. Check: `text-contrast.cjs --route lobby --sel ".hero p" --hover --width 320 --unclaimed`, lowest recorded, at least 4.5:1.
+2. Claim copy at 320 px, claimed (the default profile). Check: `text-contrast.cjs --route lobby --sel ".claim p" --width 320`, lowest recorded, at least 4.5:1.
+3. Lobby `.tile-blurb` at 320 px in hover. Check: `text-contrast.cjs --route lobby --sel ".tile-blurb" --hover --width 320`, lowest recorded, at least 4.5:1 (the purple tile is the one to watch).
+4. Lobby `.tile-blurb` at 1280 px, not hover. Check: lowest recorded, at least 4.5:1.
+5. Lobby `.pg-card p` at 1280 px in hover. Check: lowest recorded, at least 4.5:1.
+- Next: UI-W369-1.
