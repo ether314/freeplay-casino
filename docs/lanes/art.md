@@ -6051,3 +6051,7 @@ Written when the eighty-second queue closed. The 2x star burst stays in the Bloc
 1. The sins' 288 rung at 1366 by 768, 2x: the sins' 288 rung was not drawn at 1366 2x last window (the master was). Run `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots` and log the `currentSrc`, `sizes` and `srcset` of each win. Check: name the file drawn and the rule it follows (the smallest candidate at or above the drawn width), and write the rule here. If the rule gives 288 and the browser drew 384, record the reason (the width at which `sizes` makes it choose 384).
 2. The halo 192 set at 1920 by 1080, 2x: `sinwin.cjs` with `W=1920 H=1080 DPR=2`, watching for a halo win that draws a 192 copy. Check: any 192 copy drawn at 146 px or above is measured with `ptpsnr.py`, and the PSNR is recorded.
 3. Item 3 of the eighty-second queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-third, results (2026-12-03)
+1. Sins' rung at 1366 by 768, 2x: PARTLY DONE. `sinwin2.cjs` (6 spins, 4 wins) drew `topaz-halo.webp`, the 384 master, at 206 device px (103 CSS px). The rule: `WIN_SIZES` says 146 px, which is 292 device px, so the smallest candidate at or above that is the 384 (the 192 rung is 192 px, too small). Halos skip the 288 rung by design, so this run could not show a 288 choice. The 288 choice for non-halo sins was not observed here; carried to the next queue. No change.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
