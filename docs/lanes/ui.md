@@ -10958,3 +10958,15 @@ Next: UI-V44-1.
 - 2026-12-03: UI-V44-2 PASS: full keyboard audit clean (281 screens), exit 0. UI-V44-3 PASS: full contrast audit clean (564 screens at 390 and 1280 px), exit 0. (The background wrapper that ran them reported exit 1 after both had exited 0; the audit logs are the record.)
 - 2026-12-03: UI-V44-4 PASS: whole-lobby smoke (GAMES=all, strict) exit 0, 281 routes "errors": "none". The first run was lost when the container restarted; the re-run is the record.
 - 2026-12-03: UI-V44-5 notes-only ship. Section UI-V44 closed; no finding in the full audits, so no fix. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V45 from the Vision list.
+
+## Section UI-V45: the Arcade table and the Progress lists at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The Arcade table's sort headers at 390 by 844 after the 44 px minimum (UI-V37-5): screenshot the header row. Check: a written reading; the headers do not overlap and the sort arrow is visible.
+2. The Arcade table's rows at 390 px: the game name and the best score columns. Check: a written reading; no clipped name; a fix in app.css only if a name is cut.
+3. The Progress page's chest list at 390 px (the long list under "Daily chest"). Check: a written reading; the lines keep their spacing.
+4. `audit.cjs --ids arcade,progress --widths 320,390` and the keyboard audit on the same routes after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke arcade,progress,dice,slots` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V45-1.
