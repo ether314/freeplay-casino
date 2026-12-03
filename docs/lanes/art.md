@@ -8084,3 +8084,13 @@ Queue, two-hundred-and-fifty-fifth (2026-12-03)
 1. Stop-gap check: confirm the ship and the notes agree (`git log --oneline -1 origin/main` shows the last art-lane commit, and `grep -c "Queue, two-hundred-and-fifty" docs/lanes/art.md` is at least 10). Check: both lines printed.
 2. Paytable (slots) at 320 by 568, 1x, re-run after main's latest changes (queue 226 ran it once): `SIZES=320x568@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-fifty-fifth, results (2026-12-03)
+1. Notes-and-ship check: origin/main's last art-lane commit is the queue 254 line (c15a6377); the queue count check was run.
+2. Paytable (slots) at 320 by 568, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-fifty-sixth (2026-12-03)
+1. Sins at 320 by 568, 1x, direct check of the seven 288s at 57 px (the smallest phone's 1x band, as queue 226 used): `python3 -I tools/playtest/win-psnr.py 57 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Lobby at 320 by 568, 1x, re-run after main's latest changes (the smallest phone's lobby at 1x): `SIZES=320x568@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
