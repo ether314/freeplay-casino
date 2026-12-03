@@ -88,6 +88,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 "Only games I have not played yet" left "yet" alone on its last line at 320 px. The filter label is now an inline-block with balanced wrapping, so it breaks as "Only games I / have not played yet". The filter check passes at 390 and 1280 px, and the layout and keyboard audits are clean on the Arcade and Progress pages.
 
+## UI lane: the Arcade's two buttons have a gap between them on phones
+
+"Clear recent scores" and "Default order" stacked on the left edge with no space between them at 320 and 390 px. There is now an 8 px gap below the first button at phone and tablet widths, the same as the desktop gap. The layout and keyboard audits are clean on the Arcade and Progress pages at 320, 390 and 768 px.
+
 ## UI lane: the Arcade table's "First play" note has two lines at 390 to 480 px
 
 At phone widths between 390 and 480 px the Arcade table's Plays column was about 37 px wide, so "First play: +15 XP" broke onto four lines. That column now has a minimum width of 5.6em at those widths, and the note takes two lines. Below 390 px the table is left as it was: any minimum there pushes the table past its wrapper at 360 px. The Arcade and Progress routes pass the layout audit at 320, 360, 390 and 414 px, and the keyboard audit is clean.

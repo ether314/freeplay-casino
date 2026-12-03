@@ -11032,4 +11032,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 2026-12-03: UI-V48-4 PASS: `focus-return.cjs`: 294 dialogs closed by Escape, 0 without focus back on the opener. UI-V48-5 PASS: `return-text.cjs --lobby`: 0 mismatches across 239 headers and 5 notes (exit 0; the "NO RETURN ON SCREEN" line for the Wrath tile is an existing informational line, not a failure).
 
-Next: UI-V48-1 (the Top bests list at 320 and 390 px), then UI-V48-2 and UI-V48-3.
+- 2026-12-03: UI-V48-1 PASS, no change: the Top bests rows ("High Striker · 150 points", "Whack-a-Gem · 120 points", "Gem Pairs · 80 points") are one line each at 320 and 390 px.
+- 2026-12-03: UI-V48-2 FIXED: the two buttons touched (0 px apart) when stacked at 320 and 390 px. `css/app.css`: `@media (max-width: 768px) { .pg-page .arcade-clear { margin-bottom: 8px; } }`. Measured after: 8 px apart at 320 and 390. Audit clean on arcade and progress at 320, 390, 768; keyboard clean.
+
+Next: UI-V48-3 (the sort headers' height at 1280 px, before and after a sort), then write UI-V49 from the Vision list.
