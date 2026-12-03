@@ -23105,3 +23105,13 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Contrast audit of the buttons: run `node tools/ui/audit.cjs contrast --ids dice,roulette --widths 390` in the background (about 4 minutes) and check no new text finding comes from the edge change. Check: its report file ends in DONE with no new line.
 2. Measure the disabled `.btn` edge on roulette at 390 px and record whether a disabled button still reads as a control. Check: a probe of a disabled `.btn`, edge and fill against the backdrop.
 - Next: UI-W384-1 (contrast audit in the background).
+
+## UI-W371-1 result (2026-12-03)
+- The arcade caption's 5.77:1 (W370-1) was an artifact of the tool, not the page. text-contrast.cjs took the element's box before the hover, and the hover can move or scroll it, so the screenshot clip was stale. The caption box is entirely inside `.tile-info` (dark gradient) in hover.
+- Fix (tools/ui/text-contrast.cjs): the box is read again after the hover. Re-measured: tile captions in hover with a 1500 ms wait at 390 px: 280 measured, lowest 12.12:1 (rgb(27,15,19)), highest 12.34:1. Pass.
+- Consequence: the hover-state figures recorded before this fix (UI-W331-1, UI-W332-1, UI-W337-2, UI-W338-1, UI-W364-1, UI-W366-1, UI-W369-1, UI-W370-1) may have been measured on a stale box. Their passes stand on their own figures; the lowest tile titles (Gem Dig, 7.01:1) are re-measured next.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W372: queue (each with its check)
+1. Re-measure the tile titles in hover with the fixed tool, in the background: `--width 320 --hover --hover-wait 1500 --sel ".tile-title"`. Check: lowest at least 4.5:1, with the lowest tile named.
+- Next: UI-W372-1.
