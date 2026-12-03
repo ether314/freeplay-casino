@@ -7379,3 +7379,4 @@ Queue, one-hundred-eighty-eighth (2026-12-03)
 1. The lobby's smoke test for the change (the dice and slots routes, the lobby's `src` change does not touch them, so this is the shared-tree check): `node tools/lane/ship.cjs --smoke dice,slots` (in the commit that ships the change). Check: exit 0.
 2. The old 160 tile copy (`tile-gem-rush-160.webp`, 7,562 B, lossy): grep for its name (`grep -rn "tile-gem-rush-160" js css index.html tools`). If only the lobby's old `src` referenced it and that is gone, the file is unrequested: remove it (`git rm`), note its bytes. Check: the grep output and the file gone, or a line saying it is still requested by name and kept.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 187 item 1 (the lobby at 1440 by 900, 1x), running now (results follow in the next ship).

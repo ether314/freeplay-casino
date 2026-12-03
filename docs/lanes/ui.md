@@ -21370,3 +21370,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the lobby's tile hover state text at 1280 px (desktop hover applies there), `text-contrast.cjs --width 1280 --route lobby --sel .tile-title`. Check: lowest recorded, at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W317-1.
+
+## UI-W317 results (2026-12-03)
+- W317-1 green "₿10" chip, hover state: not measured. The text-contrast tool does not hover. The default state (5.02:1, passes) is the one a phone player sees, since hover only applies on hover-capable devices. Hover is queued below.
+- W317-2 lobby tile titles at 1280 px (desktop, where hover applies): 280 measured, lowest 13.68:1 (Blackjack), highest 13.73:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W318: next queue (each with its check)
+
+1. Vision: measure the green "₿10" chip in its hover state at 1280 px: hover it with Playwright before sampling (`locator.hover()`), then sample. Check: at least 4.5:1, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W318-1.
