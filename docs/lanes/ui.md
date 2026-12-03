@@ -14429,6 +14429,30 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W122 item 5 DONE: the lobby search with a 40-character query at 320 and 390 px: the field spans 16 to 304 px and 16 to 374 px (inside the gutter, 46 px tall), the "No games match that search. Clear search" line shows inside the gutter, and the page does not scroll sideways (exit 0 on the probe, `tools/ui/` not committed: a one-off).
 - UI-W122 item 4: covered only in the default state (`tile-art --widths 390`, 0 faults, UI-W117). The "Best" pill state was not set, so this is not proof for a tile with a long "Best" value; not run as written.
 - UI-W122 items 2 and 3: not run yet (the weekly-challenge state, and the arcade best-score state).
+
+
+## Section UI-W143 result (2026-12-03): queue done, all clean
+
+- Lobby empty search "zzzq" at 390 px: audit clean; the no-match message, Clear search and the query fit. No change.
+- Lobby at 1280 px: audit clean (search results grid checked at 390 already). No change.
+- Blackjack at 320 px: audit clean; table, chips, bet line and Deal fit. No change.
+- Baccarat at 320 px: audit clean; hands, three bet zones, chips and Deal fit. Games lane file, read only, no fault.
+- Gem Swap at 768 px: audit clean; board and controls fit. The header wraps "Your numbers" to a second line, a recorded decided limit.
+
+## Section UI-W144: next queue, by looking
+
+1. Lobby search "slot" at 320 px: screenshot the results and the query field. Check: `audit --ids lobby --widths 320` exit 0 plus the screenshot read.
+2. Gem Rush (slots) at 768 px: screenshot the reels and controls. Check: `audit --ids slots --widths 768` exit 0 plus the screenshot read.
+3. Dice at 1024 px: screenshot the table and bet row. Check: `audit --ids dice --widths 1024` exit 0 plus the screenshot read.
+4. Mines at 768 px: screenshot the grid and controls. Check: `audit --ids mines --widths 768` exit 0 plus the screenshot read.
+5. Lobby at 1024 px: screenshot the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W144-1 (lobby search at 320 px).
+
+<<<<<<< HEAD
 - UI-W122 item 3 FOUND A FAULT AND FIXED IT FOR REALISTIC SCORES: the arcade table with every best score set. At 320 px with seven-digit scores the table was 334 px in a 256 px wrapper; with five-digit scores (120 to 12345) it was 276 px at 320 and 332 px at 390, so a phone needed a sideways swipe inside the table. Fix in `css/app.css` (UI-W122): cell side padding 4 px at 560 px and under; at 360 px and under, 6 by 1 px cells and 0.7rem type (11.2 px, above the 11 px floor). With five-digit scores: 255 px at 320 (in 256) and 324 px at 390 (in 326): both fit. Seven-digit scores still overflow at 320 px (open): the minimum width of five columns with nine-digit numbers is wider than the screen; that needs a content choice like the chip ledger's (REVIEW.md).
 - Checks after the change: `text-widows --widths 320,390 --ids progress,arcade` 0 (exit 0); `audit --ids progress,arcade,lobby --widths 320,390` clean (exit 0); `small-text --below 11 --width 320 --ids progress,arcade` 0; `tap-size --width 320 progress arcade` 0 under 44 px.
 - UI-W122 items 2 and 4 still not run as written.
+=======
+>>>>>>> origin/main
