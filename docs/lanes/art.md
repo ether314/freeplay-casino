@@ -4968,3 +4968,4 @@ Hundred-and-fourteenth Vision 1 (NOT RUN this round): the 192 candidate for the 
 Hundred-and-fifteenth items 3 and 4 (2026-12-03, `q107/fonts390.cjs`, 390 by 844):
 - Item 4 (DONE): the Vault tile's `₿2.50` and `MINI` bubbles are 14 px, above the 11 px floor.
 - Item 3 (NOT READ): the `HD` badge was not in the result: the script keeps the first eight matches and the BOOSTED badges filled them. The `3D` and `HOLD & WIN` labels read 11 px. The next run must raise the cap (or search for `HD` alone) and record the `HD` badge's size; it is not a pass yet.
+- Hundred-and-fifteenth Item 3 (DONE 2026-12-03, `q107/fonts-hd.cjs`, 390 by 844): the `HD` badge is 11 px, the same floor as `3D` and `HOLD & WIN`. Replaces the NOT READ note above.
