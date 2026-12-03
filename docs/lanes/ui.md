@@ -11367,4 +11367,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `landscape-check.cjs --viewports 667x375` on the five routes of item 1 (the phone held sideways). Check: no sideways scroll on any; a count of main buttons below the viewport, recorded.
 5. Vision: `picture-gap.cjs --min 10` (the pictures on the pick and dice games). Check: exit 0.
 
-Next: UI-V62-1.
+- 2026-12-03: UI-V62-1 PASS: `audit.cjs --ids sixsymbols,chuckaluck,lottery,diceduel,keno --widths 320,390` clean (5 game screens and the lobby).
+- 2026-12-03: UI-V62-2 PASS: `text-spacing.cjs` clean on 281 routes at 390 px.
+- 2026-12-03: UI-V62-3 PASS: `tap-size.cjs` 0 targets under 44 px (3741 checked; the hole buttons are still counted).
+- 2026-12-03: UI-V62-4 reading (recorded limit): `landscape-check.cjs --viewports 667x375`: sideways scroll 0; 262 main buttons below the 375 px viewport (the phone-held-sideways height limit); the five games are in the list (chuckaluck 650 px, diceduel 822 px, keno 913 px, lottery 829 px, sixsymbols 1021 px). Dialogs 295, Close in reach 0.
+- 2026-12-03: UI-V62-5 PASS: `picture-gap.cjs --min 10`: 101 pictures, 0 closer than 10 px.
+- Section UI-V62 closed. Next: write UI-V63 from the Vision list before starting its first item.
