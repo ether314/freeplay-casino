@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel's last pays row shows above its bet panel on phones
+
+On phones the Wheel's bet panel sticks to the bottom edge, and at the top of the page it covered the table's last row (the 12x segment). The wheel is now at most 252 px wide on phones up to 560 px, so the whole table sits above the panel at 320 and 390 px. The wheel stays round.
+
 ## UI lane: the lobby's progress card starts higher on short phones
 
 On phones up to 560 px wide and 760 px tall the gap under the hero and under the Jump button is smaller, so the "Your progress" card starts 20 px higher (its header is at 658 px at 390 by 700, was 678).
