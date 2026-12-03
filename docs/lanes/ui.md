@@ -18445,3 +18445,23 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9e-2.
 
+## UI-V9e-2 result (2026-12-03): the ENTER hint sits inside the tile
+- Probe at 390 px: the focused tile is 13 to 377 px wide, 342 to 630 px tall; the "ENTER" hint is 253 to 357 px by 550 to 595 px, opacity 1. No code.
+
+## UI-V9e-3 result (2026-12-03): the featured link's Tab place
+- Probe: Tab order from the top is skip link, brand, Sound, menu, Your numbers, the featured game link ("TODAY'S FEATURE"), today's pick, Achievements, Arcade, then the games and filters. Sensible; no code.
+
+## UI-V9e-4 result (2026-12-03): the search still clears on return
+- Re-probe: "dice", open the game, go back → value "", 280 tiles. Matches the UI-V9b-1 decision. No code.
+
+## UI-V9e-5 result (2026-12-03): the arrow walk at 320 px
+- Probe: at 320 px, Right from tile 1 walks all 280 tiles (279 steps), ends on the last tile, no page errors. No code.
+
+## Section UI-V9f: next queue (2026-12-03, from the Vision list)
+1. UI-V9f-1 (Vision): Home and End in the grid go to the first and last game shown. Check: on the lobby, End focuses the last tile and Home the first; with a query, both use the filtered list. Files: js/lobby.js.
+2. UI-V9f-2 (Vision): the count line follows a category chip while a query is set. Check: "dice" + the Slots chip → the count reads the matches inside Slots (not 68). Files: js/lobby.js.
+3. UI-V9f-3 (Vision): Escape on a focused tile returns focus to the search field, with its text kept. Check: tile focused → Escape → the field is focused and holds "dice". Files: js/lobby.js.
+4. UI-V9f-4 (Vision): Enter on a focused tile opens its game (the native link). Check: focus a tile, Enter → the hash is the tile's route. Files: none unless it fails.
+5. UI-V9f-5 (Vision): the lobby's filter bar keeps its tab order after a Home/End move. Check: after ArrowRight on the chips, Tab leaves the bar to the games. Files: none unless it fails.
+- Next: UI-V9f-1.
+
