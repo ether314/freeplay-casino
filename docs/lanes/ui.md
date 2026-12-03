@@ -13281,6 +13281,8 @@ Next: UI-W84-1: `fold-check --width 375 --height 667` on every route (the iPhone
 
 Next: UI-W85-1: write five new Vision items for work that does not depend on the phone-height answer (the lobby hero copy at 320, the arcade table at 320, the progress weekly list at 320 with the fold, the Paytable dialog height at 320 by 568 via `dialog-widows --width 320`, the focus return at 320 on the three page routes) and start the first.
 
+- UI-W81-2 DONE (2026-12-03): `tap-size.cjs --width 360 gemswap`: 76 targets, 0 under 44 px. The 340 px rule does not reach 360 px.
+
 ## Section UI-W85: work that does not wait on the phone-height answer (2026-12-03)
 
 - 1. DONE: `dialog-widows --width 320`: exit 0.
