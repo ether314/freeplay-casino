@@ -17,6 +17,6 @@ convert "$TMP/glow.png" "$TMP/rays.png" -composite "$TMP/burst-bg.png"
 convert "$TMP/burst-bg.png" assets/symbols-3d/star.png -background none -composite "$TMP/star-burst-384.png"
 convert "$TMP/star-burst-384.png" -resize 288x288 "$TMP/star-burst-288.png"
 convert "$TMP/star-burst-384.png" -quality 90 assets/symbols-3d/webp/star-burst.webp
-convert "$TMP/star-burst-288.png" -quality 90 assets/symbols-3d/webp/star-burst-288.webp
+convert "$TMP/star-burst-288.png" -define webp:lossless=true -define webp:method=6 assets/symbols-3d/webp/star-burst-288.webp  # lossless since art lane item 150.1 (the lossy copy read 40.4 and 39.6 dB at 202 and 234 px)
 rm -rf "$TMP"
 echo "wrote assets/symbols-3d/webp/star-burst.webp and star-burst-288.webp"
