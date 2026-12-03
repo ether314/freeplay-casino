@@ -16591,3 +16591,19 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby filter pills on one row scrolled sideways at phones up to 560 tall. Check: the first pill's top at or under 700 at 390 by 700, text-widows 0.
 
 - Next: UI-W209-1.
+
+## UI-W209 results
+
+- W209-1 Jump button at 390 by 700 at scroll 0: top 589, bottom 635, on screen. Pass.
+- W209-2 Jump button at 320 by 640: top 622, bottom 668, so its bottom is 28 px under the 640 screen at scroll 0. Not met; recorded. Decision: a 640 px screen is shorter than most phones (the hero alone is over 400 px); the button is on screen once the hero is scrolled 40 px. Audit `lobby` at 320 clean. No change.
+- W209-3 Keyboard: Tab reaches "Jump to the games" in the lobby at 390 by 700, and Enter scrolls the floor to 140 px. Pass.
+
+## Section UI-W210: next queue, by looking
+
+1. Lobby at 320 by 640: the hero's padding and the progress card height measured; record the figure, and a 2-line title check (text-widows 0). Check: measurement and `audit --ids lobby --widths 320` exit 0.
+2. Lobby at 390 by 844 (the common phone) at rest: the Jump button is hidden (760 px rule) and the floor's top measured. Check: the floor's top recorded; the button is hidden at 844 (display none).
+3. The Jump button's focus ring at 390 by 700 (keyboard): the outline is visible (focus-visible rule). Check: a screenshot after Tab reads a gold ring.
+4. Vision: the Jump button's copy on phones "Games ↓" in place of "Jump to the games" if the button is narrower than 160 px at 320. Check: width measured; text-widows 0.
+5. Vision: a sticky "Jump to the games" at the top of the lobby on short phones (after scroll) — no; keep the button static. Record the decision.
+
+- Next: UI-W210-2.
