@@ -12977,3 +12977,10 @@ Next: UI-W57-4: the remaining board check, `landscape-check --viewports 568x320 
 - Section UI-W57 closed.
 
 Next: UI-W58-1: write five new Vision items (phone width, game screens) and start the first: the slots Spin at 390 by 844 is inside the fold (confirmed), so the next item is `tap-size --width 320 --ids keno,mines` for the picks at the smallest width.
+- UI-W58-1 DONE: `tap-size --width 320 keno mines`: 102 targets, 0 under 44 px (exit 0). The keno and mines picks meet 44 px at the smallest phone width.
+
+Next: UI-W58-2: `audit --ids keno,mines,slots --widths 320` (the layout of the picks and the slot screen at 320 px), record, then ship.
+- UI-W58-2 DONE: `audit --ids keno,mines,slots --widths 320`: exit 0.
+- Section UI-W58 closed (phone picks and slots at 320 px).
+
+Next: UI-W59-1: write five new Vision items for the phone-width game headers (the Lobby "back" link and title at 320 and 390, the `title-sizes` count, the topbar balance at 320) and start the first with `name-check` excluded (it covers tiles only).
