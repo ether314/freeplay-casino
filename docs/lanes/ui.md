@@ -10871,3 +10871,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke arcade,progress,dice,slots` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V40-1.
+- 2026-12-03: UI-V40-1 measured (Arcade top block, 390 and 1280 px): the text lines sit 13 to 16 px apart (a 3 px spread, inside the 8 px rule). The checkbox row's 37 px gap is the form control's own row; the 73 to 93 px around the pick block is the space added in UI-V39-2. No change.
+- 2026-12-03: UI-V40-2 read from the earlier Progress shots at 390 px: the card lines are 13 to 16 px apart. No change.
+- 2026-12-03: UI-V40-3 and 4 not needed (no CSS changed). UI-V40-5 notes-only ship. Section UI-V40 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V41 from the Vision list.
