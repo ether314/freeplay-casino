@@ -4719,7 +4719,7 @@ Queue, ninety-fifth (2026-12-03), open
 After ninety-fifth items 1 and 2: the lobby's sprites read 0.97 to 1.01 at 320 (1x and 2x), 1.10 to 1.35 at 390 (1x) and 1.10 to 1.35 at 1280 (1x). The gold 7 at 320 1x is 1.01 with the 96 px candidate (lobby.js, `s96`). Coins are flat art and have no sprite ratio.
 
 Queue, ninety-sixth (2026-12-03), open
-1. The lobby's Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
+1. DONE as a record 2026-12-03 (the lobby's six sprite tiles at 390 by 844: 1x 1.10 to 1.35, 2x 1.11 to 1.35; the Vault and Slots tiles are among them, all in the rule; no change). The Vault Rush tile (`artVault`: crown, coin, coin; js/lobby.js) and the Slots tile (`artSlots`: ruby, diamond, emerald) at 390 by 844, 1x and 2x, by name, sprites only. Check: each sprite 0.9 to 1.5. Record only; a fix goes through the ui lane as a cross-lane change, with the file and the number.
 2. The hero's flat gems (`heroGems`: diamond, crown, seven, sized 130 px) at 390 by 844 and 1280 by 800, 1x, by name. Check: each 0.9 to 1.5 at 130 px sizes. Record only.
 3. The Gem Rush 3D Paytable's Boost variant (`#/gemhd`, Boost): the icons' ratio by name at 390 by 844, 1x. Same as ninety-fifth item 3, for the 3D game. Record only.
 
