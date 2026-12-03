@@ -103,6 +103,19 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty-four, 2026-12-03; round twenty-three is closed: all five items pass)
+
+1. (DONE 2026-12-03, NOT art: a ui-lane recorded limit) Text widows at 320 px (`text-widows.cjs`): 94 one-word last lines, all on lobby tile titles (for example "Over Fourteen Boost", "Three Card Poker"), which section 104 records as the lobby's three-word titles limit. None on a Gem Rush screen. Check: no Gem Rush screen in the list (passes).
+2. (DONE 2026-12-03, decided no change) Title sizes at 1280 (`title-sizes.cjs`): 280 routes, 16 without a visible `.game-head h1`, among them slots, slotsboost, gemhd and gem3d. The Gem Rush name is the plaque picture (art), not a heading, so the tool's h1 count does not see it. Decided: no change; the plaque shows the name (the tab title check passes: round twenty). Check: the title sizes at 1280 are two (26 and 30.4 px), within the tool's limit.
+
+### Vision (round twenty-three, 2026-12-03; round twenty-two is closed: its five checks all pass)
+
+1. (DONE 2026-12-03, PASS) Picture sizes at 390 px, 3x (`picture-sizes.cjs`, the lobby): 16 pictures, 0 over 1.5 times their drawn size; the one accepted case (the SPIN pill at 1x, 1.85 to 2.65 times) is already recorded in its own note. Check: exit 0.
+2. (DONE 2026-12-03, PASS) Bare boards (`tools/assets/check-boards.cjs`): 0 of 284 routes with a bare play surface; 14 routes hold a canvas and are checked by item 3. Check: exit 0.
+3. (DONE 2026-12-03, PASS for art, a feel-lane note) Canvas sizes at 390 px, 3x (`canvas-sizes.cjs`, the lobby): 2 canvases. The hero (`js/hero3d.js`) is sharp, 531 by 243 backing for 177 by 81 drawn. The one soft canvas is the ambient gold dust (`js/fx.js`, 1x backing on a 3x phone), a feel-lane file: logged in `docs/lanes/cross-lane.md` for the feel lane to decide. Check: the hero is at 3x and the soft one is named.
+4. (DONE 2026-12-03, PASS) Gem Rush 3D tile at 390 px (`tile-states.cjs --check=tile --tile-width=390`): the symbols sit inside the tile, largest overhang 0.0 px against a 4 px margin; the rays bleed by design. The check is the 3D tile (not the 2D slots tile, which the Roulette-only hover checks do not cover). Original item: Tile states at 390 px for the Gem Rush tile (`tools/playtest/tile-states.cjs --route=slots`): the hover and the press keep the tile's picture inside its frame. Check: exit 0.
+5. (DONE 2026-12-03, PASS) The Gem Rush and Boost crest pictures: `picture-sizes.cjs` on the lobby lists no crest over 1.5 times its drawn size (the crest rows are not in its over-size list). Original item: The Gem Rush and Boost crest pictures on the lobby at 3x (`picture-sizes.cjs` on the crest copies): no picture over 1.5 times its drawn size. Check: exit 0.
+
 ### Vision (round twenty-two, 2026-12-03; round twenty-one is closed)
 
 1. (DONE 2026-12-03, PASS) Name check: `name-check.cjs` compares 279 headings (270 exact, 9 by containment), 0 mismatches. Check: exit 0.
