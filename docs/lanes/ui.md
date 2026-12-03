@@ -11408,3 +11408,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V64-4: `sr-names.cjs --width 768` ignores the width option; it ran at 390 px: 281 routes clean. A 768 px run needs the tool to read the option; recorded.
 - 2026-12-03: UI-V64-5 PASS (width not confirmed): `focus-return.cjs --width 768`: 294 dialogs closed by Escape, 0 without focus back on the opener (exit 0). The tool may ignore `--width` as `sr-names.cjs` does, so this is a 390 px result unless the tool is shown to read the option.
 - Next: write UI-V65 from the Vision list before starting its first item.
+
+## Section UI-V65: the two tools that ignore their width option (shared tooling, UI-V64-4 and -5)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tools/ui/sr-names.cjs`: make `--width` set the viewport (as `text-widows.cjs --widths` does), keeping the 390 default. Check: `sr-names.cjs --width 768` reports "at 768 px"; exit 0.
+2. Vision: `tools/ui/focus-return.cjs`: make `--width` set the viewport, keeping 390 as the default. Check: `focus-return.cjs --width 768` reports 768 and exit 0.
+3. Vision: `tools/ui/dialog-widows.cjs`: make `--width` set the viewport (the 320 px Paytable check in UI-V60-3 needs it). Check: `dialog-widows.cjs --width 320` exit 0.
+4. Vision: `tools/ui/contrast`: add a `--width` option to `audit.cjs contrast` (the 1024 px contrast check in UI-V63-5). Check: `audit.cjs contrast --ids arcade,progress --width 1024` exit 0.
+5. Vision: each change in items 1 to 4 keeps its old default (no width flag runs the same 390 check as before). Check: the default runs of the four tools exit as before.
+
+Next: UI-V65-1.
