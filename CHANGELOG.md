@@ -2,6 +2,10 @@
 
 With the first game focused, the Up arrow moves focus back to the lobby search, with its text kept.
 
+
+## UI lane: the chance-game picks answer a press
+
+The number, card and coin picks, the Sic Bo bets, the Bingo cells, the Crash auto-cash-out and the penalty zones sink 2 px while they are pressed, like the other picks.
 ## UI lane: focus stays on a category chip
 
 Pressing Enter or Space on a category chip keeps the keyboard focus on that chip. It used to drop to the top of the page.

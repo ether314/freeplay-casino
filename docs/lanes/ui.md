@@ -18423,3 +18423,12 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9e-5 (Vision): the tile grid at 320 px keeps one column with the arrow moves (no tile skipped). Check: at 320 px Right from tile 1 goes to tile 2 and the tiles are all reachable. Files: none unless a tile is hidden.
 - Next: UI-V9e-1.
 
+
+
+## UI-W272 sweep result (full run, 390 px, all 280 routes)
+
+- First full sweep: 280 routes, 1610 controls pressed, 785 covered (skipped), 160 gaps. Every gap was a chance-game control with no press state: pick numbers (`.ck-num`, incl. `.on`), Sic Bo bets (`.sb-bet`), Bingo cells (`.bg-cell`), Crash auto-cash-out (`.crash-auto`), Pick Three/cards/coins (`.pk-card`, `.pc-coin`) and penalty zones (`.pen-zone`). Routes: bingo, chuckaluck, crash, facepick, fivefaces, fourfaces, penalty, pickcard, pickcoin, pickthree, sicbo, sixsymbols, threefaces, twodice, twofaces, plus the boost variants.
+- W272-3 fix (css/app.css, one rule): all seven classes sink 2 px while pressed, `:not(:disabled)` only.
+- Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
+- Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
+- Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.

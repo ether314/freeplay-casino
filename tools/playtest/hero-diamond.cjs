@@ -1,19 +1,21 @@
-// The lobby hero's diamond, measured as it is seen (art lane, round 254, item XC5; the measurement behind WK5). The hero is
-// rendered at a fixed pose (t = 2.5 s: js/hero3d.js is served with its frame time frozen), once with the diamond and once
-// without. The two composites (the hero element's screenshot, over the card) differ only where the stone is, so the
-// difference is the stone's footprint. This prints how many pixels it covers, the luminance mean and spread over them
-// (the standard deviation), and the colour at the stone's centre. Nothing is saved.
+// The lobby hero's diamond and coin, measured as they are seen (art lane, rounds 254 items XC5 and XA5; the measurement behind
+// WK5). The hero is rendered at a fixed pose (t = 2.5 s: js/hero3d.js is served with its frame time frozen). The composite
+// (the hero element's screenshot, over the card) is taken three times: all three models, the diamond left out, and the coin
+// left out. Each stone's footprint is the difference between two composites. This prints, for the diamond, how many pixels
+// it covers, the luminance mean and spread over them (the standard deviation), and the colour at its centre; and for the
+// coin, its pixel count and luminance mean. Nothing is saved.
 //
-// The stone is drawn as a translucent white (alpha about 0.6 at its body), so its look is the composite over the card, not
-// its canvas colour: read the canvas and you get white. On phones the hero is also faded (css/scene.css, the 420 px
-// container rule, opacity 0.55), and the printed opacity says so. A neutral centre is one whose red, green and blue sit
-// within 8 levels of each other.
+// The diamond is a translucent white (about 0.6 alpha at its body), so it is judged over the card, not by its canvas colour.
+// On phones the hero is faded (css/scene.css, the 420 px container rule, opacity 0.55); the printed opacity says so. A neutral
+// centre is one whose red, green and blue sit within 8 levels of each other.
 //
 // Usage (from the repo root): node tools/playtest/hero-diamond.cjs
 //   GLB=/path/gem-diamond.glb    serve this diamond GLB instead of the committed one (a trial; the repo is not changed)
 //   EXPO=1.2                     set the hero's tone-mapping exposure for this run (a trial)
+//   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
+//   GLOW=0.3                    set the diamond's glow under 600 px for this run (a trial; the committed value is 0.6)
 //   WIDTHS=390x844x2,1280x800x1  the viewports to measure (width x height x device pixel ratio)
-// Exits 0 when the stone's footprint is found at every width, 1 when it is not.
+// Exits 0 when the diamond's and the coin's footprints are found at every width, 1 when they are not.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -29,8 +31,9 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-// The served copy of js/hero3d.js: the frame time is frozen at window.__heroT, the exposure is EXPO if set, and while
-// window.__hideDiamond is true the diamond is left out of the frame.
+// The served copy of js/hero3d.js. The frame time is frozen at window.__heroT; EXPO sets the exposure; LIGHT adds a second
+// directional light; window.__hide ('diamond' or 'coin') leaves that model out of the frame; window.__rendered counts frames,
+// so the measure waits for two new frames after each change instead of a fixed time (a stale frame made the readings vary).
 const src = fs.readFileSync(path.join(ROOT, 'js/hero3d.js'), 'utf8');
 function once(text, from, to) {
   if (text.split(from).length !== 2) throw new Error(`hero3d.js: expected one "${from}"`);
@@ -38,38 +41,46 @@ function once(text, from, to) {
 }
 let served = once(src, 'const t = (now - t0) / 1000;', 'const t = (window.__heroT ?? ((now - t0) / 1000));');
 if (process.env.EXPO) served = once(served, 'renderer.toneMappingExposure = 1.6;', `renderer.toneMappingExposure = ${Number(process.env.EXPO)};`);
-served = once(served, 'renderer.render(scene, camera);', 'if (window.__hideDiamond) diamond.visible = false; renderer.render(scene, camera); diamond.visible = true;');
+if (process.env.LIGHT) {
+  const [x, y, z] = (process.env.LIGHT_POS || '-4,3,-2').split(',').map(Number);
+  served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
+}
+if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
+served = once(served, 'renderer.render(scene, camera);', 'if (window.__hide === "diamond") diamond.visible = false; if (window.__hide === "coin") coin.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 
-// Runs in the page: finds the stone's footprint from the two composites and returns its figures.
-function measure({ full, nod }) {
+// Runs in the page: finds the footprints from the three composites and returns the figures.
+function measure({ full, nod, noc }) {
   return new Promise((resolve, reject) => {
     const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
-    Promise.all([load(full), load(nod)]).then(([a, b]) => {
+    Promise.all([load(full), load(nod), load(noc)]).then(([a, b, c]) => {
       const w = a.naturalWidth, h = a.naturalHeight;
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const g = c.getContext('2d', { willReadFrequently: true });
-      g.drawImage(a, 0, 0); const A = g.getImageData(0, 0, w, h).data;
-      g.clearRect(0, 0, w, h); g.drawImage(b, 0, 0); const B = g.getImageData(0, 0, w, h).data;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
+      const A = read(a), B = read(b), C = read(c);
+      const lum = (D, k) => 0.2126 * D[k] + 0.7152 * D[k + 1] + 0.0722 * D[k + 2];
+      const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
+      // the diamond: the footprint between the full frame and the frame without it
       const idx = [];
-      for (let i = 0; i < w * h; i++) {
-        const k = i * 4;
-        if (Math.max(Math.abs(A[k] - B[k]), Math.abs(A[k + 1] - B[k + 1]), Math.abs(A[k + 2] - B[k + 2])) > 12) idx.push(i);
-      }
+      for (let i = 0; i < w * h; i++) if (differs(A, B, i * 4)) idx.push(i);
       const n = idx.length;
-      if (!n) return resolve({ n: 0 });
-      const lum = (k) => 0.2126 * A[k] + 0.7152 * A[k + 1] + 0.0722 * A[k + 2];
-      let sum = 0; for (const i of idx) sum += lum(i * 4);
+      // the coin: the footprint between the full frame and the frame without it
+      let coinN = 0, coinL = 0;
+      for (let i = 0; i < w * h; i++) if (differs(A, C, i * 4)) { coinN++; coinL += lum(A, i * 4); }
+      const coinLuma = coinN ? +(coinL / coinN).toFixed(1) : 0;
+      if (!n) return resolve({ n: 0, coinN, coinLuma });
+      let sum = 0; for (const i of idx) sum += lum(A, i * 4);
       const mean = sum / n;
-      let sq = 0; for (const i of idx) sq += (lum(i * 4) - mean) ** 2;
+      let sq = 0; for (const i of idx) sq += (lum(A, i * 4) - mean) ** 2;
       const sd = Math.sqrt(sq / n);
       let cx = 0, cy = 0; for (const i of idx) { cx += i % w; cy += Math.floor(i / w); } cx /= n; cy /= n;
       const r = Math.sqrt(n / Math.PI);
       const disc = idx.filter((i) => (i % w - cx) ** 2 + (Math.floor(i / w) - cy) ** 2 <= (0.4 * r) ** 2);
       const use = disc.length ? disc : idx;
       const centre = [0, 1, 2].map((ch) => Math.round(use.reduce((s, i) => s + A[i * 4 + ch], 0) / use.length));
-      resolve({ n, mean: +mean.toFixed(1), sd: +sd.toFixed(2), centre, spread: Math.max(...centre) - Math.min(...centre) });
+      resolve({ n, mean: +mean.toFixed(1), sd: +sd.toFixed(2), centre, spread: Math.max(...centre) - Math.min(...centre), coinN, coinLuma });
     }).catch(reject);
   });
 }
@@ -89,16 +100,22 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(2500);
     const hero = page.locator('.hero-3d');
-    const full = 'data:image/png;base64,' + (await hero.screenshot()).toString('base64');
-    await page.evaluate(() => { window.__hideDiamond = true; });
-    await page.waitForTimeout(600);
-    const nod = 'data:image/png;base64,' + (await hero.screenshot()).toString('base64');
-    await page.evaluate(() => { window.__hideDiamond = false; });
-    const r = await page.evaluate(measure, { full, nod });
+    // Sets what is left out, then waits for two frames rendered after the change, and returns the composite.
+    const shot = async (hide) => {
+      const before = await page.evaluate(() => window.__rendered || 0);
+      await page.evaluate((h2) => { window.__hide = h2; }, hide);
+      await page.waitForFunction((b) => (window.__rendered || 0) >= b + 2, before, { timeout: 30000 });
+      return 'data:image/png;base64,' + (await hero.screenshot()).toString('base64');
+    };
+    const full = await shot('');
+    const nod = await shot('diamond');
+    const noc = await shot('coin');
+    await page.evaluate(() => { window.__hide = ''; });
+    const r = await page.evaluate(measure, { full, nod, noc });
     const opacity = await page.evaluate(() => getComputedStyle(document.querySelector('.hero-3d')).opacity);
     const label = `${w}x${h} ${dpr}x`;
-    if (!r.n) { missing++; console.log(`${label}: the diamond's footprint was not found`); }
-    else console.log(`${label}: diamond px ${r.n}, luma mean ${r.mean}, luma sd ${r.sd}, centre RGB ${r.centre.join(', ')}, centre spread ${r.spread} (${r.spread <= 8 ? 'neutral' : 'not neutral'}), hero opacity ${opacity}`);
+    if (!r.n) { missing++; console.log(`${label}: the diamond's footprint was not found; coin px ${r.coinN}, coin luma ${r.coinLuma}`); }
+    else console.log(`${label}: coin px ${r.coinN}, coin luma ${r.coinLuma}; diamond px ${r.n}, luma mean ${r.mean}, luma sd ${r.sd}, centre RGB ${r.centre.join(', ')}, centre spread ${r.spread} (${r.spread <= 8 ? 'neutral' : 'not neutral'}), hero opacity ${opacity}`);
     if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
     await ctx.close();
   }
