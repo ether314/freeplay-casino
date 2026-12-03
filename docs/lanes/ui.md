@@ -16567,3 +16567,27 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W190b-1.
+
+## UI-W190b result (2026-12-03): count line is not in the tab order
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Probe at 390 px with "dice" typed: the count is a plain `<p>` with no tabindex and is not focusable. The keyboard audit (UI-W189b) already passes. Clean; no change.
+
+## Section UI-W191b: next queue (2026-12-03)
+1. Vision: the lobby search field's placeholder ("Search games") shows the number of games it searches, so the player knows the scope ("Search 280 games"). Files: `js/lobby.js`. Check: probe the placeholder at 390 reads "Search 280 games"; `audit --ids lobby --widths 390` exit 0; `contrast` lobby exit 0 (the placeholder is covered by the muted token).
+2. Vision: the count line says "No games" (not "0 games match") when a search matches nothing, so the zero case reads as a result, not a number. Check: probe "zzzz" reads the line hidden (the no-match line already speaks); decide and record.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W191b-1.
+
+## UI-W208-5 result
+
+- W208-5 "Jump to the games" button (js/lobby.js, a plain button with no route change, scrolls The Gaming Floor to the top; css/app.css shows it only up to 560 px wide and 760 px tall, 46 px tall, 44 px tap floor). Measured at 390 by 700: after the click the floor's heading is at 140 px, the address stays `#/`, no page errors. `audit --ids lobby --widths 390` clean; `tap-size --width 390 --ids lobby` 0 under 44 px. Pass. The lobby.js change is UI-owned; no other lane's file changed.
+
+## Section UI-W209: next queue, by looking
+
+1. The Jump button at 390 by 700 at scroll 0: its top and bottom on screen (measured). Check: bottom at or under 700 (or the figure recorded if not), audit exit 0.
+2. The Jump button at 320 by 640 (a very short phone): on screen at scroll 0. Check: measured, audit `lobby` at 320 exit 0.
+3. Keyboard: Tab reaches the Jump button in the lobby at 390 by 700 and Enter scrolls. Check: a script pressing Tab from the top; record the result.
+4. Vision: the progress card collapsed behind its title at phones up to 760 tall. Check: the floor's top at or under 500 at 390 by 700 after the collapse, audit exit 0.
+5. Vision: the lobby filter pills on one row scrolled sideways at phones up to 560 tall. Check: the first pill's top at or under 700 at 390 by 700, text-widows 0.
+
+- Next: UI-W209-1.

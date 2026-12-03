@@ -1,3 +1,7 @@
+## UI lane: a "Jump to the games" button on short phones
+
+On phones up to 560 px wide and 760 px tall the games sit well below the hero and the progress cards. A "Jump to the games" button now sits above them and scrolls to The Gaming Floor. It shows only on those short phones; the page address does not change.
+
 ## UI lane: the Lucky Wheel's bet panel has a solid background on phones
 
 The Wheel's bet panel had a see-through top edge, so the pays table's numbers showed between the chips as the table scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.

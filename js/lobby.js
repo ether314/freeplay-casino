@@ -18,7 +18,10 @@ const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald', 'topaz']);
 // ninety-fifth queue, item 2 (art lane, cross-lane change for the ui lane): the 96 px copy leads the srcset, so a 320 px 1x phone's gold 7 (95 device px)
 // takes it at 1.01 times, not the 144 px copy at 1.52. `coin` is a flat SVG-style file with no 96 px copy, so it keeps its list.
 const s96 = (n) => (['coin', 'emerald', 'topaz'].includes(n) ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
-const sym3 = (n, cls = '', sizes = 'min(30vw, 107px)') => SHARP_AT_1X.has(n)
+// thirty-second queue, item 1 (art lane, 2026-12-03): on a 2x phone from 320 to 360 wide the art tiles draw 189 to 200 device px, and the 192 copy
+// sits just off that size: crown 38.4 dB at 190, diamond 37.4 dB at 200, seven 42.5 dB at 190 (the bar is 39). The 288 copies read 50 to 54 dB at
+// the same sizes. The narrow 2x band (100 CSS px, 200 device) sends these tiles to 288. Wider screens keep the 96 CSS px default.
+const sym3 = (n, cls = '', sizes = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)') => SHARP_AT_1X.has(n)
   ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
   : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
@@ -426,6 +429,13 @@ export function mount(root, ctx) {
         ),
         claim,
       ),
+      h('button', {
+        class: 'btn btn-ghost jump-floor',
+        type: 'button',
+        text: 'Jump to the games',
+        // UI-W208-5: a short phone sees the games only after the hero and the progress cards; this scrolls to the floor (no route change)
+        onclick: () => document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      }),
       jump,
       progress.el,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),
