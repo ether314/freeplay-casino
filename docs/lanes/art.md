@@ -6343,6 +6343,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
 | `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
 | `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
+| `tile-gem-rush-160.webp` (lobby tile, 1x) | 154 px (1920 by 1080, 1x) | 31.8 (ACCEPTED LIMIT, KU 2026-11-30) | 2026-12-03 | accepted by the art lane: a lossy encode; listed in `ACCEPTED` in `tools/playtest/win-psnr.py`; the 192 copy (46.3 dB at 154 px) would be the fix, a `js/lobby.js` change for the ui lane |
 | `diamond-144.webp` (lobby tile) | 127 px (1280 by 800, 1x, after a scroll) | 40.5 | 2026-12-03 | keep; the lobby 144 copies at 1x read 40.5 to 45.8 dB |
 | `diamond-144.webp` (lobby tile) | 130 px (390 by 844, 1x, after a scroll) | 39.9 | 2026-12-03 | keep (passes, closest value on the list); the same copy at 127 px reads 40.5 |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
@@ -6646,4 +6647,15 @@ Queue, one-hundred-twenty-eighth (2026-12-03)
 Written when the one-hundred-twenty-seventh queue closed. Nothing is parked.
 1. Watch-table audit: confirm the watch table and the accepted-limit table in `win-psnr.py` agree (the tile-gem-rush-160 limit is in both; the diamond-144 and star-144 lines are watch lines, not limits). Check: a one-line result per entry, and any entry that is neither a watch nor an accepted limit corrected.
 2. Lobby at 390 by 844, 2x, before the scroll (the top of the page only, no `SCROLL`): the first screen's images. Check: the RESULT line and the count; the count is compared with the scrolled run (32) to say how much of the list is below the fold.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-eighth, results (2026-12-03)
+1. Consistency audit: DONE. The watch table and `ACCEPTED` in `win-psnr.py` now agree: the Gem Rush 160 tile (31.8 dB at 154 px, KU) is a row in the table that points to its accepted-limit entry. Every other row is a watch line that passes.
+2. Lobby at 390 by 844, 2x, without a scroll: DONE. One image on the first screen (the coin SVG). So the phone lobby's tile list (32 images with the scroll) is all below the fold at this size.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-ninth (2026-12-03)
+Written when the one-hundred-twenty-eighth queue closed. Nothing is parked.
+1. Phone lobby above the fold (390 by 844, 2x): the phone's first screen is one image, so the Gem Rush tile and the dice are below it. Check: a measurement of the phone's tile row after a scroll of a set height (e.g. 400 px), in `paytable-sweep.cjs` as `SCROLL_PX` (a fixed scroll instead of the full wheel), so the next session can see the tiles at their first-screen position. Check: the RESULT line at that scroll.
+2. Lobby at 1024 by 768, 2x, after a scroll: `SIZES=1024x768@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
