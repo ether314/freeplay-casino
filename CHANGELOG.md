@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo is sharper on every screen
+
+The logo on the Gem Rush machine was a lossy copy that read a little soft at each density (34 to 37 dB against its master). Its copies at 1x, 2x, 3x and on the large landscape phones are now lossless, so the gold edges and the bevel stay crisp. Each screen loads one copy, so the cost is about 2 KB on a 1x phone, 8 KB on a 2x and 18 KB on a 3x.
+
 ## Art lane: the Gem Rush Boost plaque says GEM RUSH BOOST
 
 The boosted machine's plaque read GEM RUSH, the same as the base game, so the word BOOST could only be seen as a colour. The plaque now carries the full name, in lettering set to fit the same plate, on the Boost machine only. Its pictures are lossless, so they stay sharp at 1x, 2x and 3x.
