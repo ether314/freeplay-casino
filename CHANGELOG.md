@@ -1,3 +1,7 @@
+## UI lane: a search with no result shows one message
+
+With no match, the lobby shows only "No games match “zzzz”. Clear search", not a count line as well. Screen readers announce that line.
+
 ## UI lane: the search placeholder names the number of games
 
 The lobby's search field reads "Search 280 games", so the player sees how many games it covers.
