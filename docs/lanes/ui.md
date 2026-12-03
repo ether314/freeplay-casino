@@ -11692,4 +11692,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `dialog-widows.cjs --width 1024` (the paragraphs in dialogs at the laptop width). Check: exit 0.
 5. Vision: `headings.cjs` after the tile-title change (the lobby's heading structure). Check: exit 0.
 
-Next: UI-V77-1.
+## UI-V77 readings (2026-12-03)
+
+- 1. PASS: `title-sizes.cjs --widths 390,1280`: at most two sizes per width (26px and 22.4px at 390; 26px and 30.4px at 1280); 15 routes without a visible game head, as before (exit 0).
+- 2. PASS: `sr-names.cjs --width 1024`: 281 routes, every visible control named (exit 0).
+- 3. READ (recorded, not a gate): `landscape-check.cjs --viewports 1024x768`: sideways 0; Close out of reach 0; main action below the viewport 4 (keno, kenoboost, roulette, rouletteboost: the parked items). Exit 1 on those four.
+- 4. PASS: `dialog-widows.cjs --width 1024`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 5. PASS with noise: `headings.cjs` read once as exit 1 (boostdice: no h1 or h2), run in parallel with four other checks; rerun twice alone, clean at 390 px (281 routes, one title heading each). Recorded as a load flake, not a fix. If it recurs when run alone, check boostdice's render timing.
+- Section UI-V77 closed.
+
+## Section UI-V78: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `headings.cjs` run alone, three times, to settle item 5 of UI-V77 (the flake). Check: three clean runs, or the boostdice render timing recorded.
+2. Vision: `focus-return.cjs --width 1280` (the desktop width's dialog focus). Check: exit 0.
+3. Vision: `name-check.cjs` and `title-check.cjs` at this point (a standing guard after the lobby change). Check: both exit 0.
+4. Vision: `small-text.cjs --below 11 --width 320` (the narrowest width's text). Check: a count per class; fix only a player-read line under 11 px.
+5. Vision: `text-widows.cjs --widths 768,1024,1280,1366` as one run (a single standing guard). Check: no game-screen one-word line.
+
+Next: UI-V78-1.
