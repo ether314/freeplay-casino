@@ -266,6 +266,12 @@ export function mount(root, ctx) {
         best.focus();
         return;
       }
+      // UI-V9f-3: Escape on a tile returns to the search field, with its text kept
+      if (e.key === 'Escape' && e.target.closest?.('.tile')) {
+        e.preventDefault();
+        search.focus();
+        return;
+      }
       // UI-V9f-1: Home and End go to the first and last game shown
       if (e.key === 'Home' || e.key === 'End') {
         const list = tiles.querySelectorAll('.tile');

@@ -1,3 +1,7 @@
+## UI lane: Escape on a game returns to the search
+
+Escape on a focused game returns focus to the lobby search, with its text kept.
+
 ## UI lane: Home and End go to the first and last game
 
 With a game focused in the lobby, Home goes to the first game shown and End to the last, so a long list can be crossed in one key.
@@ -89,6 +93,10 @@ At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On sc
 ## UI lane: Roulette's chips stay on one row at 320 px
 
 At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
+
+## Art lane: the lobby hero's gold coin turns to face you
+
+The coin in the lobby hero used to sit almost edge-on, so its ₿ face showed as a thin sliver for the whole turn. It now tilts up toward the camera: the face is in view for about 80 percent of the time, and the ₿ reads clearly on a desktop. On a phone the coin is small, at the top right of the card, and it stays clear of the title. The diamond and the ruby are unchanged.
 
 ## Art lane: the big-win crest clears the title at every width
 
