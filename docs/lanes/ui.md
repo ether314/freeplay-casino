@@ -18351,3 +18351,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9c-5 (Vision): the search keeps a focus outline at 390 px after a tap (keyboard parity for taps). Check: the keyboard audit is clean on the lobby; the tap leaves no outline on a mouse click (focus-visible rule). Files: css/app.css.
 - Next: UI-V9c-1.
 
+## UI-V9c-1 result (2026-12-03): ArrowDown from the search
+- Decision: ArrowDown in the field focuses the first tile shown, and does nothing when no tile shows (focus stays in the field, so the no-match line stays with it). Rejected: ArrowDown moving to the last-focused tile (the state would need to survive re-renders).
+- Probe at 390 px: "dice" + ArrowDown → focus on "Dice Climb", the value stays "dice"; "zzzz" + ArrowDown → focus stays in the field; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9c-2.
+

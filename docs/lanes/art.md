@@ -6330,3 +6330,14 @@ Written when the one-hundred-third queue closed. The 1x phone halo draw path sta
 1. Sins at 1366 by 768, 1x: `IDS=lust,sloth W=1366 H=768 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. At 1x the sins' 146 CSS px is 146 device px, so the 288 rung should be drawn. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
 2. Star burst at 1920 by 1080, 1x: `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst node tools/playtest/win-draws.cjs`. Check: the file and px drawn; the 288 copy gets `ptpsnr.py` at its px (the star keeps the 288 rung at 1x, measured at 121 px earlier: 43.2 dB).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifth, results (2026-12-03)
+1. Star burst at 1366 by 768, 1x: DONE, no change. SEEN after 18 spins: `star-burst-288.webp` at 103 device px (three times). `ptpsnr.py 103`: 44.0 dB. The same run drew halo copies at 103 and 112 px: crown-halo-192 51.9 and 51.6 dB, seven-halo-192 54.2 dB, emerald-halo-128 47.4 dB.
+2. Halo 192 at 147 px: DONE, no change. `ptpsnr.py 147 crown-halo-192.webp`: 49.4 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixth (2026-12-03)
+Written when the one-hundred-fifth queue closed. The 1x phone halo draw path and the 1920 by 1080, 1x star stay parked.
+1. Star burst at 1920 by 1080, 2x (the master case): `IDS=slots W=1920 H=1080 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs` (seen once before at the master, 293 px, 99 dB by construction). Check: a second sighting; if the 288 is drawn at a width of 206 px or above, it is a copy to measure.
+2. Star burst 288 at 1366 by 768, 2x (the watch item at 206 px, 40.3 dB): re-measure with `ptpsnr.py 206 star-burst-288.webp` in a second run to confirm the watch value. Check: the PSNR; record if it moves.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
