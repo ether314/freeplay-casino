@@ -3860,8 +3860,8 @@ Written when the twenty-second queue closed. Each item names its check; the prem
 
 1. DECIDED 2026-12-03, no change (`ae1/ae1-before-turbo.png` and `ae1-after-turbo.png`, scratchpad; `ac1.cjs` on the 3D route): the 3D Gem Rush reel window at 390 px, 2x, before and after Turbo. The reel box is identical both times (x 52.7, y 330.4, 284.6 by 194.7 CSS px), and the drum shows the same curved-face neighbours at its top and bottom edges after Turbo as at rest. Item 2 is next.
 2. RECORDED 2026-12-03, no change, the ui-lane finding reinforced (`ae2/ae2-base-auto-320.png`, scratchpad; `ae2.cjs` sets the dialog's scroller to its top): the base Gem Rush's Auto spins dialog at 320 by 640, 2x. With the scroller at its top the note is still cut under the Start bar: only the first line shows, so the dialog does not scroll further at this height. The finding from the eighteenth queue, item 4, stands; it is a ui-lane layout change (the dialog's fixed height at a 640 px viewport), not a copy or art change. Item 3 is next.
-3. The Gem Rush Boost lobby tile at 390 px, 2x, after a search for "Gem Rush Boost": the card's frame and the picture at rest. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 and a 2x capture read by eye.
+3. DECIDED 2026-12-03, no change (`ae3/ae3-boost-tile-rest-390.png`, scratchpad; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the Gem Rush Boost lobby tile at 390 px, 2x, at rest, after the search "Gem Rush Boost". The BOOSTED badge sits inside the top-left corner, and the copper frame, crown, diamond and ruby ornament are whole. Item 4 is next.
 4. The base Gem Rush's MEGA WIN at 1280 px, 2x: the title, crest and ribbon only (the amount's crossing is already handed to the ui lane). Check: `node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2 slots`, read by eye.
 5. The notes: the twenty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Item 1 is decided, item 2 is recorded for the ui lane; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are closed (1 and 3 decided, 2 recorded for the ui lane); items 4 and 5 are open, item 4 is next.
