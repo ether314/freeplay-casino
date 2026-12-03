@@ -18257,3 +18257,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W272-1 Press sweep: `tools/ui/press-sweep.cjs` presses each visible enabled control on each route at 390 px, releases off the control (no click, no state change), and reports any control whose transform and shadow do not change. Covered controls and text links styled as links are skipped and counted. A full run over all routes is in progress; its gaps go in the next results block.
 - W272-2 Lobby category filters: no press state (sweep gap). Fixed in css/app.css: `body .filter:active:not(:disabled)` sinks 2 px. Sweep on roulette, slots, lobby: 0 gaps.
 - Next: read the full sweep report and fix each real gap as its own item (W272-3 onward).
+
+## UI-W272 sweep result (full run, 390 px, all 280 routes)
+
+- First full sweep: 280 routes, 1610 controls pressed, 785 covered (skipped), 160 gaps. Every gap was a chance-game control with no press state: pick numbers (`.ck-num`, incl. `.on`), Sic Bo bets (`.sb-bet`), Bingo cells (`.bg-cell`), Crash auto-cash-out (`.crash-auto`), Pick Three/cards/coins (`.pk-card`, `.pc-coin`) and penalty zones (`.pen-zone`). Routes: bingo, chuckaluck, crash, facepick, fivefaces, fourfaces, penalty, pickcard, pickcoin, pickthree, sicbo, sixsymbols, threefaces, twodice, twofaces, plus the boost variants.
+- W272-3 fix (css/app.css, one rule): all seven classes sink 2 px while pressed, `:not(:disabled)` only.
+- Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
+- Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
+- Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.

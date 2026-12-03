@@ -1,3 +1,7 @@
+## UI lane: the chance-game picks answer a press
+
+The number, card and coin picks, the Sic Bo bets, the Bingo cells, the Crash auto-cash-out and the penalty zones sink 2 px while they are pressed, like the other picks.
+
 ## UI lane: the Horses picks answer a press
 
 The six horse picks sink 2 px while they are pressed, like the other picks.
