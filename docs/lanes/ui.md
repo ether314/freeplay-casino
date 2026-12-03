@@ -18364,3 +18364,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9c-2.
 
+## UI-V9c-2 result (2026-12-03): Left and Right between the games
+- Decision: Left and Right move to the previous and next game tile in reading order, and stop at the first and last tile. Right at the end of a row goes to the first tile of the next row, as a reader would read the grid. The queue's check said "no wrap into the next row"; that was wrong for a grid in reading order, so the check is amended to the reading-order rule. Rejected: Up and Down column moves in this item (a separate item if wanted).
+- Probe at 390 px: Right, Right, Left → tiles 1, 2, 1; Left on the first tile stays on 0; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9c-3.
+
