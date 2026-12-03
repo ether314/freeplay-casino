@@ -16729,3 +16729,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W215-3 to W215-5 (the Arcade "Try next" line, the hero italic line at 320 by 640, the progress header above 660): not started; queued.
 
 - Next: UI-W215-3.
+
+## UI-W193b result (2026-12-03): focus ring and Enter both clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Keyboard focus on the search field at 1280 px (Tab only, no mouse): focus-visible true, a solid 2 px outline. Clean. (A first probe used `focus()` and got no focus-visible, which is correct for programmatic focus; the keyboard path is the one that counts.)
+- 2. Enter in the search field with "dice" typed: URL unchanged, 68 tiles before and after, no page errors. Clean.
+
+## Section UI-W194b: next queue (2026-12-03)
+1. Vision: the lobby search keeps working after a filter chip change (type "dice", click "Slots", then the count and tiles agree with the filter). Check: probe count equals visible tiles (0 for Slots + dice, already proven in UI-W186b; re-run after UI-W191b/UI-W190b changes).
+2. Vision: a very long query (60 characters) does not overflow the count line at 320 px (`overflow-wrap`). Check: probe scrollWidth = clientWidth at 320 with a 60-character query.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W194b-1.
