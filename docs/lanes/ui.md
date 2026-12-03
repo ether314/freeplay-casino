@@ -14984,3 +14984,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Dice at 320 px: viewport read of the table and stat boxes. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read.
 
 - Next: UI-W162-1 (Vault Key at 390 px).
+
+## UI-W162 result (2026-12-03): all clean
+
+- Vault Key at 390 px: audit clean; both card rows, odds pills, chips, bet row and Deal fit.
+- Gem Swap at 390 px: audit clean; board, Hint and New board, and the instruction line fit. Base state only: the selection state after one tap is not yet read (carried into W163).
+- Progress at 1280 px: audit clean; level, challenge, chest and bonus cards sit in two columns.
+- European Roulette at 1280 px: audit clean; wheel, chip button and the full table fit.
+- Dice Roll at 320 px: audit clean; roll display, odds slider, the three stat boxes (labels wrap to two lines) and the chip row fit. The Roll button sits at the fold, which is expected.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W163: next queue, by looking
+
+1. Gem Swap at 390 px after one tap on a gem: viewport read of the selected-gem state. Check: `audit --ids gemswap --widths 390` exit 0 plus a viewport read taken after one tap.
+2. Sloth at 320 px: viewport read of the reels and Spin row. Check: `audit --ids sloth --widths 320` exit 0 plus the viewport read.
+3. Mines at 1280 px: viewport read. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
+4. Keno at 1024 px: viewport read of the board and Play row. Check: `audit --ids keno --widths 1024` exit 0 plus the viewport read.
+5. Vault Boost at 390 px: viewport read of the reels and Spin row. Check: `audit --ids vaultboost --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W163-1 (Gem Swap selection state at 390 px).
