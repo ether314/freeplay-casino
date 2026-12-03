@@ -18980,3 +18980,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9y-5 (Vision): the chip counts (e.g. "Slots · 20") read sensibly to a screen reader (the "·" separator does not read as a word). Check: the chip's accessible name equals its text; record the decision. Files: none unless it fails.
 - Next: UI-V9y-1.
 
+
+
+## UI-W274 results
+
+- W274-1 Press sweep at 390 px, all 280 routes, after the chance-game fix: 1633 controls pressed, 761 covered (skipped), 0 gaps. Pass.
+- Next: UI-W275-1, the press sweep at 768 px (`node tools/ui/press-sweep.cjs --width 768 --report <file>`, background, one wait on its pid). Fix any gap it reports as one rule per class, then re-sweep only those routes.
