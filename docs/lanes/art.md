@@ -1861,10 +1861,11 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NL3 (DONE 2026-12-03, PASS by eye; the classic Gem Rush tile, not the 3D one): the tile at 1024 by 1366 and 2x (`nl3-gemrush-tile.png`, a crop of `nh3-nogl-1024x1366-2x.png`, scratchpad): the crown has its gems and sharp points, the diamond shows its facets, and the gold frame's corners are smooth. No change.
 - NM3 (NOT READ 2026-12-03; a limit of the probe): the classic Gem Rush tile is not rendered at this scroll depth on a 320 by 568 lobby (the tile list found the 3D, HD and Boost Gem Rush tiles only). NL3 read the classic tile at 1024 by 1366 and 2x. Its 320 by 568 read needs a longer scroll in a later run; the item is recorded, not dropped.
 - NN3 (DONE 2026-12-03, PASS by eye): the 3D hero at 1280 by 800 and 1x (`nn3-1.png`, scratchpad): the card is about 676 CSS px wide, the coin and the ruby sit in the right column, and nothing crosses the title. The ₿ on the coin is faint at this size, as in KK.
-- NO3 (Vision, queue): the flat hero at 320 by 568 and 1x with WebGL off, by eye (the narrowest 1x phone without 3D). Check: the copy and the dimmed art read; no change unless the copy is unclear.
-- NP3 (Vision, queue): the Gem Rush 3D tile's diamond at 1366 by 768 and 2x, by eye against the sprite diamond (LO3). Check: the sprite's facets are visible at the desktop size; record the figures.
-- NQ3 (Vision, queue): the classic Gem Rush tile's scallop shell and ruby at 390 by 844 and 3x, by eye. Check: the shell's edge and the ruby read sharp; no change unless soft.
-Started now: NO3, measured first (the flat hero at 320 by 568 and 1x with WebGL off, by eye).
+- NO3 (DONE 2026-12-03, PASS by eye): the flat hero at 320 by 568 and 1x with WebGL off (`no3-nogl-320x568-1x.png`, scratchpad): the title and the copy are sharp, and the crown and coin sit dimmed behind them by design. No change.
+- NP3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 1366 by 768 and 2x (`np3-tile-webgl-0.png`, scratchpad): the sprite diamond shows clear facets against the sprite's own light, as LO3 read it at the same drawn size.
+- NQ3 (PARTLY READ 2026-12-03; the 390 by 844 and 3x read is open): the scallop shell and the ruby on the classic Gem Rush tile read sharp in NL3's crop at 1024 by 1366 and 2x (`nl3-gemrush-tile.png`, scratchpad). The 390 by 844 and 3x read is not done: the classic tile's description text is not in the DOM at that width without a scroll to its section, and three selector attempts did not find it (`nq3-find.cjs`, `nm3-tile.cjs`, scratchpad).
+- NR3 (Vision, queue; the selector fix for NM3 and NQ3): scroll to the "The Gaming Floor" heading, wait for the tile list to render, then find the classic Gem Rush tile by its "5 reels" description and screenshot its element. Check: the tile is found at 390 by 844 and 3x and at 320 by 568 and 1x; then NM3 and NQ3 are read, and the notes say so.
+Started now: NR3, measured first (the "The Gaming Floor" heading's position at 390 by 844, and whether the "5 reels" text is in the DOM after scrolling to it).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -4556,3 +4557,14 @@ Items 1 and 2 are open; item 1 is next.
 
 Queue, eighty-fifth, results (2026-12-03)
 1. DONE 2026-12-03, changed (cross-lane, logged in `cross-lane.md`): the "Gem Rush 3D HD" card draws its own tile art. `js/lobby.js` adds `artGem3dHd` (emerald, star and topaz from the existing `-192` copies), and `js/main.js` points the HD entry at it. Checked at 390 by 844, 2x: `q28/q77/hd-tile-new-390x2.png` reads as a different tile from the 3D card. The smoke test on `gemhd` runs in the ship.
+2. DECIDED, no static defect: the lobby's two Gem Rush 3D tiles at 1280 by 800, 2x after a search for "3D" (`q28/q77/lobby-3d-1280x2.png`). They read as two games now, with no clipped art.
+3. Closed: the eighty-fifth queue ends here.
+
+Queue, eighty-sixth (2026-12-03)
+Written when the eighty-fifth queue closed.
+
+1. The HD tile's art at 1280 by 800, 2x, measured for the file ratio: the HD card's emerald, star and topaz use the `-192` copies, so the drawn device pixels against the 192 px file (the lobby's tile sizing rule). Check: the ratio against the 1-to-1.5 rule, decided with the file names.
+2. The "Gem Rush 3D" tile at 1280 by 800, 2x: the crown's file ratio (the `-192` copy, as the HD card's). Check: the ratio, decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
