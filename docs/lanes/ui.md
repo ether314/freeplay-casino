@@ -17340,3 +17340,7 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby section heading "The Gaming Floor" has one line at 390 (measured). Check: its height is one line (under 40 px).
 
 - Next: UI-W237-1.
+
+## UI-W204b result (2026-12-03): Clear search target confirmed
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `tap-size --width 390 --ids lobby`: exit 0, no target under 44 px. The no-match "Clear search" button measures 138 by 46 px. Clean; no change (it already had its target from UI-W151).
