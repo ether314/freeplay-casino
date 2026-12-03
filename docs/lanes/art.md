@@ -5812,3 +5812,19 @@ Written when the sixty-seventh queue closed. Each item names its check.
 2. The win glows at 390 by 844, 2x for the star burst and the crown at 107 and 124 px (the 288 rung, not changed): the PSNR recorded in sixty-fourth item 2 (43.8 and 43.0) stays the figure; re-check after the sixty-sixth ladder change. Check: one line confirming the file drawn and the PSNR.
 3. The Gem Rush and sins' win ladders' transfer cost on a 2x desktop win (the 384 master is now the largest file a win downloads per symbol): the bytes of each master, against the bytes of the 288 rung it replaced. Check: one line in these notes with the bytes and the decision.
 4. Item 4 of the sixty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-eighth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1366 by 768, 2x, 4 spins): the file drawn is `pride-win.webp` (the 384 master) at 249 to 251 device px, not the 288 rung. The 288 at those sizes reads pride-win-288 40.0 dB at 249 and 251, so the rung would have passed; the browser drew the master, and the reason is not confirmed. Pass either way. No change.
+
+Sixty-eighth item 2 (DONE 2026-12-03): the crown is a halo now, so at 124 px (390 by 844, 2x) it takes its 192 copy, which reads 51.2 dB (was 43.0 on the 288). The star burst keeps its 288 at 107 px, 43.8 dB, unchanged. Both pass.
+
+Sixty-eighth item 3 (DECIDED 2026-12-03, decision: keep the ladder; the cost is recorded): bytes per file: halo 288 14.4 to 27.1 KB (crown 27.1, seven 23.7); halo 384 master 15.0 to 33.9 KB (seven 14.8, crown 33.9, the rest 17.0 to 21.3); halo 192 copy 35.5 to 46.3 KB (lossless, the set's 332 KB). So a 2x desktop win now downloads the 384 (about 4 KB more than the 288 it replaced, for the seven halos and the sins that take it) and a 1x desktop or 2x phone win takes a 192 or a 128 copy (about 40 KB and 20 KB, both larger than the 288). The rejected option was lossy 192 copies: the symbol-96 notes record a lossy encode costing about 10 dB on these renders, which fails the bar. Bytes are fetched only when the symbol wins.
+
+Sixty-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-ninth (2026-12-03)
+Written when the sixty-eighth queue closed. Each item names its check.
+
+1. The 192 copies' bytes: measure whether a lossless WebP at method 6 with a smaller palette or near-lossless (`near_lossless=60`) keeps 39 dB at 103 px and 114 px for the eight halos; if it does, the set shrinks. Check: the bytes per file and the PSNR at 103 and 114 px for one halo (the crown); the decision line in these notes; no change unless the bar holds at both sizes.
+2. The win glows at 1920 by 1080, 2x for the sins (the sins' 384 master now drawn at 293 to 328 px, pride measured at 328 in sixty-fifth item 2): confirm the sins' ladder draws the master and no 288 at that width. Check: a line per sin with the file drawn.
+3. The reels at 390 by 844, 2x and 1x for the four WIN_128 halos (the 128 at 114 px and the 192 at 57 px is not drawn): confirm the probe draws the 128 for the four and the 288 or master for the rest at each width. Check: the file names per width in these notes.
+4. Item 4 of the sixty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
