@@ -21820,3 +21820,12 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Lobby tile captions (`.tile-blurb`) in hover at 1280 px: 280 measured, lowest 12.22:1 (rgb(26,14,18), "6 decks · pays 3:2 · double down"), highest 12.43:1. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W332-2 (Paytable Close button and dialog text in hover at 390 px).
+
+## UI-W332-2 result (2026-12-03)
+- Paytable Close button of slots in hover at 390 px: 1 measured, 11.32:1 on rgb(250,203,117). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W333: queue (each with its check)
+1. Paytable Close button in hover at 390 px for vaultrush and gem3d (`--hover --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
+2. Paytable dialog body text at 390 px in hover (`--hover --open Paytable --sel "[role=dialog] p, [role=dialog] li"`) for slots. Check: lowest at least 4.5:1.
+- Next: UI-W333-1.
