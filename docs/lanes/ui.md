@@ -13643,3 +13643,9 @@ Next: write UI-W103 (the queue) once UI-W102 is merged.
   3. The lobby's tile PLAY link at 390 by 844: its height and the tile's whole-card tap area (check: the PLAY link is at least 44 px tall).
   4. The keyboard focus outline on the lobby's jump row (`audit keyboard --ids lobby`): check exit 0 after any edit (none planned).
   5. The arcade table's sort headers at 320 px (the 44 px width rule, UI-V37-5): `tap-size --width 320 progress`; check 0 under 44 px.
+<<<<<<< HEAD
+=======
+Next: UI-W102-1 (Vision item 1).
+- UI-W102 item 5 DONE: `tap-size.cjs --width 320 progress`: 7 pointer targets, 0 under 44 px (exit 0).
+Next: UI-W102-1 (Vision item 1): the lobby's search field at 1280 by 800.
+>>>>>>> origin/main
