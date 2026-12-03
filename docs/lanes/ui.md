@@ -13025,6 +13025,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W62-1: write five new Vision items for the Progress page and arcade at 1366 px (the Progress weekly list, the arcade table, `text-widows`, `tap-size`, and `small-text`), and start the first.
 
+## UI-W37 Vision list (2026-12-03): five items with checks
+
+1. The lobby's first tile row at 360 by 740 and 390 by 844: the top of the first tile, and whether a full tile row shows above the fold. Check: both numbers written here; a row of tiles visible at each size.
+2. `title-sizes.cjs --widths 360`: the game titles' sizes at 360 px (the band the title rules do not reach). Check: at most two sizes, with the count written.
+3. `focus-return.cjs` on the screens with dialogs whose spacing changed (Lucky Numbers, Mines, Dice, Baccarat). Check: exit 0.
+4. `small-text.cjs --below 11 --width 360` on every route (the narrowest phone the bet-line screens reach). Check: 0 elements under 11 px, or each one written.
+5. `arcade-hud.cjs --widths 360` (the arcade stat boxes at 360 px). Check: exit 0.
+- Next: item 4 (small text at 360 px), then item 2.
 ## Section UI-W62: Progress and arcade at 1366 px (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
