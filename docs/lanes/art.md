@@ -7573,3 +7573,13 @@ Queue, two-hundred-and-fourth (2026-12-03)
 1. Lobby at 1920 by 1080, 1x, the sins' 384 masters at 2x-free widths: not needed (done in queue 187 family). Replaced by: lobby at 2560 by 1440, 1x (the largest desktop at 1x, not yet run): `SIZES=2560x1440@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 390 by 844, 2x, direct check of envy's 288 at 119 px (the 2x phone's sin draw, the one the 1024 by 768 1x sweep just measured at 43.6): `python3 -I tools/playtest/win-psnr.py 119 envy-win-288.webp`. Check: one line at or above 39 dB; a line in the watch table only if it is under 41.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-fourth, results (2026-12-03)
+1. Lobby at 2560 by 1440, 1x: DONE. RESULT every icon at or above 39 dB (12 raster, 1 vector skipped). Lowest: die-5-128 at 109 px 40.8; die-4-128 at 107 px 41.2; crown-128 at 116 px 41.3.
+2. envy-win-288 at 119 px (direct): 43.6 dB, passes; not added to the watch table (above 41).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-fifth (2026-12-03)
+1. Lobby at 390 by 844, 2x, no scroll (the phone's first screen at 2x; the dice are not on screen at this width, so the check is the tile and crests): `SIZES=390x844@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1366 by 768, 1x (the laptop's 1x sins, not yet run at this size): `IDS=lust SIZES=1366x768@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
