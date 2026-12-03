@@ -19528,6 +19528,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W285-1.
 
+## UI-V9ax results (2026-12-03): all pass, no code
+- V9ax-1: the landscape rows are the recorded limits (see UI-V9aw-5), no new lobby row. Pass.
+- V9ax-2: all five chips share one top (778 px) at 1280: one row. Pass.
+- V9ax-3: the tile's focus outline is solid at 1280. Pass.
+- V9ax-4: the featured card's focus outline is solid at 1280. Pass.
+- V9ax-5: `name-check.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9ay (the UI-V9ax queue is done).
+
+## Section UI-V9ay: next queue (2026-12-03)
+1. UI-V9ay-1 (Vision): the lobby's "Your numbers" dialog opens and closes with the keyboard at 1280 (Enter on the button, Escape closes). Check: a probe: focus the button, Enter, dialog exists, Escape, dialog gone. Files: none unless it fails.
+2. UI-V9ay-2 (Vision): the "/" shortcut moves focus to the search field from a tile (not only from the body). Check: focus a tile, press "/", focus is the search field. Files: js/lobby.js only if it fails.
+3. UI-V9ay-3 (Vision): Enter on the search field with one match opens that game. Check: type a query that matches one game, Enter, the hash becomes `#/<id>`. Files: js/lobby.js only if it fails.
+4. UI-V9ay-4 (Vision): the lobby's search does not lose its query when the "Your numbers" dialog opens and closes. Check: type "gem", open and close the dialog, the field still reads "gem". Files: none unless it fails.
+5. UI-V9ay-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ay-1.
 ## UI-W285 results
 
 - W285-1 Blackjack at 320 px after a deal: two cards, two Hit and Stand buttons, no overlap; no sideways scroll. `audit --ids blackjack,blackjackboost --widths 320` exit 0. Pass.
