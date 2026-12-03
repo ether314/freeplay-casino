@@ -21548,3 +21548,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
 - No code change. These checks found nothing new after the changes of this session.
 - Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+
+## UI-W323 results (2026-12-03)
+- 1. Focus ring on bet chips (`.chip`, `.hr-pick`, `.kn-cell`) at 390 px, 9 game routes, 40 chips: outline colour against the parent panel. Lowest 9.93:1 (roulette ₿5, gold on the dark panel); 0 below 3:1. No change needed.
+- 2. Disabled controls (`button:disabled`, `input:disabled`, `[aria-disabled="true"]`) at 390 px, 10 routes: 6 found (roulette 4, keno 2). `focus()` moved focus to none of them, and none is tabbable. Tab skips them; the dim is the only cue, which is the native behaviour. No change needed.
+
+## Section UI-W324: next queue (each with its check)
+1. Vision: the focus ring on the lobby's search clear button and the `.jump-chip` links at 390 px, the same 3:1 method as UI-W323-1. Check: lowest ratio recorded here.
+2. Vision: the `.numbers-btn` and `.claim` focus rings at 390 px and 1280 px. Check: each at least 3:1, or recorded with the fix.
+3. Vision: the outline width of the focus ring on the sticky bet docks (`.bj-panel`) at 390 px, so a dock's ring is not clipped by its own `overflow`. Check: a focused control at the dock's edge shows its full 3px ring (`getBoundingClientRect` inside the dock's box).
+
+## UI-W324 results (2026-12-03)
+- Nothing run yet. The first item is next.
