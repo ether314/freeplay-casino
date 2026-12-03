@@ -19181,13 +19181,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9ai-3 (Vision): the jump strip's label names what it is for a screen reader (it should not read as "Recently played" if the text differs). Check: the strip's heading text. Files: js/lobby.js only if it fails.
 4. UI-V9ai-4 (Vision): the jump chips' category text ("Slots", "Table", "Free play", "Player-favoured") matches the filter chip names (one vocabulary). Check: recorded decision (the jump uses "Table", the filter "Table games"). Decide and record. Files: js/lobby.js only if the decision is to match.
 5. UI-V9ai-5 (Vision): the game screen title check (`node tools/ui/title-check.cjs`) still exits 0 after the search changes. Check: exit 0. Files: none unless it fails.
-- Next: UI-V9ai-1.
 
 
 ## UI-W276 results
 
 - W276-1 Layout audit at 768 px, all 280 screens and the lobby: clean (`audit --widths 768`, exit 0). Pass; no code change.
 - Next: UI-W277-1, the layout audit at 1024 px across all routes (`node tools/ui/audit.cjs --widths 1024`, one background run and one wait on its pid). Check: exit 0, or each finding fixed as one rule per class.
+
+## UI-V9ai results (2026-12-03)
+- V9ai-1: `focus-return.cjs` → exit 0. Pass.
+- V9ai-5: `title-check.cjs` → exit 0. Pass.
+- V9ai-2: FAIL, then fixed. A "Jump back in" chip was 41 px tall at 390 px (under the 44 px rule). Fix: `.jump-chip { min-height: 44px }` (css/app.css). After: 44 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- V9ai-3: the strip's heading reads "JUMP BACK IN" (the visible text). Pass.
+- V9ai-4: the jump strip's category said "Player-favoured" (British spelling, against the organization's American English rule) while the filter chip says "Player-favored". Fix: js/lobby.js now says "Player-favored". Decision: the jump strip keeps its short captions ("Slots", "Table", "Free play") rather than the full filter names; the caption is a chip label, not a filter name. Pass after the fix.
+- Next: write UI-V9aj (the UI-V9ai queue is done).
+
 
 ## UI-W277 results
 

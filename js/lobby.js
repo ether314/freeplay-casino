@@ -512,7 +512,7 @@ export function mount(root, ctx) {
         'div',
         { class: 'jump' },
         h('span', { class: 'label', text: 'JUMP BACK IN' }),
-        h('div', { class: 'jump-list' }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favoured' })))),
+        h('div', { class: 'jump-list' }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
       )
     : null;
 
