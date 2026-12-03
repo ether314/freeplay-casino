@@ -20170,3 +20170,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bx-4 (Vision): the lobby's "Your numbers" button label is readable at 320 (not truncated): its scrollWidth ≤ clientWidth. Check: probe. Files: css/app.css only if it fails.
 5. UI-V9bx-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bx-1.
+
+## UI-V9bx results (2026-12-03): all pass, no code
+- V9bx-1: the featured link is 89 px tall at 390. Pass.
+- V9bx-2: the search field's focus outline is solid at 390. Pass.
+- V9bx-3: the two-column chip grid: four chips are 164 px in a 175 px column; "All games" spans the row (334 px) by design (`.filters > .filter:first-child`). Pass.
+- V9bx-4: "Your numbers" has no overflow at 320 (0 px). Pass.
+- V9bx-5: `audit --ids lobby --widths 390,1280` exit 0. Pass.
+- Next: UI-V9by (the UI-V9bx queue is done).
+
+## Section UI-V9by: next queue (2026-12-03)
+1. UI-V9by-1 (Vision): the "TODAY'S FEATURE" label and the game name stay on one line each at 320 (no wrap that pushes the card tall). Check: `a.featured` height at 320 ≤ 2 × its single-line height + padding. Files: css/app.css only if it fails.
+2. UI-V9by-2 (Vision): the tile grid is one column at 320 (no two tiles side by side under 360 px). Check: all `a.tile` share one left edge at 320. Files: css/app.css only if it fails.
+3. UI-V9by-3 (Vision): the tile grid is two columns at 768 (the grid uses the width). Check: two distinct left edges at 768. Files: css/app.css only if it fails.
+4. UI-V9by-4 (Vision): the lobby keeps one `h1` at 1280 after the search changes. Check: `h1` count after typing. Files: none unless it fails.
+5. UI-V9by-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 320,768` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9by-1.
