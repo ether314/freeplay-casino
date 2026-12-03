@@ -20422,3 +20422,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cj-4 (Vision): the "Your numbers" button has a hover state inside `(hover: hover)`. Check: the rule guard in css/app.css. Files: css/app.css only if it fails.
 5. UI-V9cj-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cj-1.
+
+## UI-V9cj results (2026-12-03)
+- V9cj-1: the featured card's focus outline is solid on keyboard focus (normal and reduced motion). Pass.
+- V9cj-2: the tile's focus ring is solid, 3 px. Pass.
+- V9cj-3: under `prefers-reduced-motion: reduce` the tile's focus ring is still solid 3 px. Pass.
+- V9cj-4: FIXED. `.icon-btn:hover { filter: brightness(1.2) }` (css/app.css:132) was not guarded, so a tap left the top-bar buttons brighter on touch. Change: wrapped in `@media (hover: hover)`. After: lobby audit at 390 exit 0, `focus-return` exit 0. Pass after the fix.
+- V9cj-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9ck (the UI-V9cj queue is done).
+
+## Section UI-V9ck: next queue (2026-12-03)
+1. UI-V9ck-1 (Vision): the `.btn:hover` rules (if any) sit inside `(hover: hover)`, so a tap does not leave a button lit. Check: grep `.btn:hover` in css/app.css and confirm each is guarded. Files: css/app.css only if it fails.
+2. UI-V9ck-2 (Vision): the `.filter:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9ck-3 (Vision): the `.jump-chip:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+4. UI-V9ck-4 (Vision): the `.featured:hover` rule (the underline) does not lift or scale. Check: grep shows no transform in `.featured:hover`. Files: none unless it fails.
+5. UI-V9ck-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ck-1.

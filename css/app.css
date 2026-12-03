@@ -129,7 +129,7 @@ html { scroll-padding-top: 140px; }
 .net.down { color: var(--red); }
 .pill:has(.net) { padding: 4px 14px; font-size: 13px; }
 .icon-btn { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 800; }
-.icon-btn:hover { filter: brightness(1.2); }
+@media (hover: hover) { .icon-btn:hover { filter: brightness(1.2); } }
 
 .view { max-width: 1060px; margin: 0 auto; padding: 22px clamp(16px, 3vw, 28px) 30px; min-height: 70vh; }
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 16px 28px; }
