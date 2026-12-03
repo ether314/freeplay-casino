@@ -22606,3 +22606,11 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 ## Section UI-W362: queue (each with its check)
 1. Vision: the Paytable body text at 320 px at rest for the three Paytable games (`--width 320 --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"`). Check: each lowest at least 4.5:1.
 - Next: UI-W362-1.
+
+## UI-W362-1 result (2026-12-03)
+- Paytable body text at 320 px at rest: slots lowest 12.03:1, vaultrush 12.00:1, gem3d 12.03:1. All pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W363: queue (each with its check)
+1. Vision: the Paytable Close button at 320 px at rest for the three Paytable games (`--width 320 --open Paytable --sel "dialog button, [role=dialog] button"`). Check: each lowest at least 4.5:1.
+- Next: UI-W363-1.
