@@ -19656,3 +19656,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bd-5 (Vision): `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bd-1.
 
+
+## UI-W287 results
+
+- W287-1 Result line against the buttons after one round at 320 px: Dice (2 result lines, 0 overlaps), Blackjack (1, 0), Roulette (2, 0; "17 black. No win this time."). No sideways scroll. Pass.
+- W287-2 Keno Play at 390 px: the single visible Play sits at 832 px, inside the first 844 px screen (no scroll needed). A rerun of `fold-check` reports 0 folds across 269 buttons. The earlier two Keno folds (UI-W282-1, Play at 1469 px) did not reproduce: that run measured six pages at once, which the tool's own comment says can draw a button late. The decision recorded at UI-W282-1 is withdrawn; there is no Keno fold.
+- Next: a new section from the Vision list, to be written when this ships.
