@@ -13430,3 +13430,5 @@ Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that chang
 - Next: UI-W90-3: `picture-gap --min 10 --width 320` (the same measure at the narrowest phone; check 0 closer than 10 px).
 - UI-W90 item 3 DONE: `picture-gap --min 10 --width 320`: 101 pictures, 0 closer than 10 px (exit 0). The two `UI-W90` headings in this file are two passes of the same number (the other session's queue and this Vision list); both are kept.
 Next: UI-W90-4: the arcade table's keyboard pass (`audit keyboard --ids arcade,progress`, check clean).
+- UI-W90 item 4 DONE: `audit keyboard --ids arcade,progress`: clean on 2 screens (exit 0).
+Next: UI-W90-5: `landscape-check --ids keno,roulette,wheel,vault` (the playing-surface screens at 844 by 390 and 667 by 375), check no sideways scroll and record the height-limit lines.
