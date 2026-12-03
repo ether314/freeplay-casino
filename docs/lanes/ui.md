@@ -19194,13 +19194,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ai-2: FAIL, then fixed. A "Jump back in" chip was 41 px tall at 390 px (under the 44 px rule). Fix: `.jump-chip { min-height: 44px }` (css/app.css). After: 44 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
 - V9ai-3: the strip's heading reads "JUMP BACK IN" (the visible text). Pass.
 - V9ai-4: the jump strip's category said "Player-favoured" (British spelling, against the organization's American English rule) while the filter chip says "Player-favored". Fix: js/lobby.js now says "Player-favored". Decision: the jump strip keeps its short captions ("Slots", "Table", "Free play") rather than the full filter names; the caption is a chip label, not a filter name. Pass after the fix.
-- Next: write UI-V9aj (the UI-V9ai queue is done).
 
 
 ## UI-W277 results
 
 - W277-1 Layout audit at 1024 px, all 280 screens and the lobby: clean (exit 0). Pass; no code change.
 - Next: UI-W278-1, the contrast audit at 390 px on every route (`node tools/ui/audit.cjs contrast --widths 390 --report <file>`, background, one wait on its pid). Check: the report has no failing line, or each failing line is fixed or recorded as an accepted exception with its reason.
+
+## Section UI-V9aj: next queue (2026-12-03: American spelling and tap targets, swept)
+1. UI-V9aj-1 (Vision): a sweep of the lobby's visible text for British spellings (favoured, colour, centre, grey, honour, programme, etc.). Check: `grep -n "favour\|colour\|centre\|grey\|honour\|programme" js/lobby.js js/main.js index.html` lists only code comments or non-visible text. Files: js/lobby.js, index.html only where a visible word is British.
+2. UI-V9aj-2 (Vision): every visible `.jump-chip`, `.featured`, `.filter`, `.btn` at 390 px is ≥ 44 px tall (the tap rule, swept for the lobby). Check: a script over those classes at 390; list any under 44. Files: css/app.css only if one is under.
+3. UI-V9aj-3 (Vision): the `.tile` link height at 390 is ≥ 44 px (it is large, so this is expected; record). Check: measure one tile. Files: none unless it fails.
+4. UI-V9aj-4 (Vision): the lobby's "Your numbers" dialog text uses American spelling. Check: open the dialog, grep its text for the same British list. Files: js/main.js only if it fails (shared file: merge main first).
+5. UI-V9aj-5 (Vision): the search placeholder and messages use "matches" (not "matche"s). Check: the count line text for "gem" reads "games match". Files: none unless it fails.
+- Next: UI-V9aj-1.
+
 
 ## UI-W278 results
 
