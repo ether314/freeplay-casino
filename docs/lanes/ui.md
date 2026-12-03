@@ -22055,3 +22055,12 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 1. Add a `--type "<text>"` option to tools/ui/text-contrast.cjs that fills the first matching input (`.game-search`) before measuring. Check: `--route lobby --width 390 --type blackjack --sel ".search-count"` prints PASS with at least one measured line.
 2. Measure `.search-count` while a query is typed, at 390 and 1280 px. Check: lowest at least 4.5:1.
 - Next: UI-W342-1.
+
+## UI-W342 results (2026-12-03)
+- W342-1 `text-contrast.cjs --type "<text>"` added: fills `.game-search` before measuring. Parses; `--type blackjack --sel .search-count` PASS at 390 and 1280 px.
+- W342-2 `.search-count` with "blackjack" typed: 390 px lowest 13.05:1 (rgb(11,6,10), "2 games match"); 1280 px lowest 12.97:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W343: queue (each with its check)
+1. Empty-search message at 390 px: `--type zzzzqq` with the message's selector (check the lobby's no-result text first with `grep -n "no game" js/lobby.js`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+- Next: UI-W343-1.
