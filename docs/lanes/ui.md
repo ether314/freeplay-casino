@@ -12644,6 +12644,18 @@ Section UI-W35 closed.
   5. Cherry Scatter and Dice Duel at 360 by 740 (746 and 857 px): their chips and dice. Check: `fold-check --ids cherryscatter,diceduel --width 360 --height 740` below 800 px.
 - Next: Vision item 1 (the band rule), since it covers the most routes at once; then item 2 (Keno) as the largest single block.
 
+## Section UI-W39: standing guard and the next Vision items (2026-12-03)
+
+- DONE: `text-widows --widths 320,390` on all 281 screens and the lobby: 2871 paragraphs and titles, 0 one-word last lines (exit 0). The queue of one-word lines is empty at phone widths.
+- Vision (each with its check):
+  1. The same sweep at 1280 px on all routes (`text-widows --widths 1280`). Check: 0 one-word last lines.
+  2. `small-text --below 11 --width 1280` on all routes, to confirm the 11 px floor holds on desktop. Check: exit 0.
+  3. `tap-size --width 1280` on the lobby and the arcade and progress pages. Check: no target under 44 px reported on those routes.
+  4. `headings.cjs` after the render-wait change, three runs in a row. Check: three clean runs.
+  5. `focus-return.cjs --width 1024 --ids arcade,progress,lobby` as a standing guard. Check: exit 0.
+- Started: UI-W39-1 (item 1 above).
+
+Next: UI-W39-1: `node tools/ui/text-widows.cjs --widths 1280` on all routes; record the count; if any one-word line appears, fix it in css/app.css or the render join, then ship.
 - UI-W32 Vision 1, PARTIAL (2026-12-03): the band rule (`css/app.css`, phones 560 px wide and 760 px tall or less: chip gap 6 px, bet-line main button 10 px top and bottom) takes `fold-check --width 360 --height 740` from 95 to 91 folds. Audit `--ids dice,baccarat,keno,crash,lottery --widths 320,360,390`: clean. The check's target (under 60) is not reached by this rule alone; the remaining folds are the screens' own blocks (Keno, Lottery, Mines and the bet panels), which Vision items 2 to 5 cover one by one.
 - UI-W32 Vision 4, MEASURED, parked as a layout choice (2026-12-03): Mines at 360 by 740: Start bottom 834 px (94 over). Blocks: readout 67, grid 264, message 24, modes 46, chips row 48 (664 to 712), a two-row bet line (BET, amount, ½, 2×, Clear at 726 to 770), Start 782 to 834. One row is not possible at 328 px (label 32 + amount 67 + tools 156 + Start 126 + gaps). Unblock: the bet panel redesigned for short phones (the owner's layout choice); not changed here.
 - UI-W32 Vision 5, RESOLVED by the band rule (2026-12-03): Cherry Scatter at 360 by 740: Spin bottom 738 px (was 746 before the band rule), so it is in view. Dice Duel (857 px) not yet measured.
