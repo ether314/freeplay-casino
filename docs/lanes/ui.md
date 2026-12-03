@@ -21274,3 +21274,16 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dj-2: Blackjack at 390x844: the dealer and player labels, the table, the chips, Clear and Deal, and the rules text all in order. Clean, no change.
 - Review status: lobby, dice, roulette, slots, crash, Wheel and blackjack reviewed at 390. Remaining un-reviewed families: baccarat, hilo, mines, plinko (next section).
 - Next: UI-V9dk, the phone review of baccarat, plinko, mines and hilo.
+
+## Section UI-V9dk: phone review of baccarat, plinko, mines and hilo (2026-12-03)
+- V9dk-1: plinko (nine bins, pegs, Drop): clean.
+- V9dk-2: mines (grid, multiplier and profit boxes, mine counts, Start): clean.
+- V9dk-3: hilo (two card slots, Deal, bet bar, rules): clean.
+- V9dk-4: baccarat: clean, with one polish point. The Banker choice wraps "pays 0.95 to 1" onto a third line, so the three bet choices (Player, Tie, Banker) differ in height. Queued as UI-V9dl-1.
+- Review status: every game family has now been reviewed at 390 px (lobby, dice, roulette, slots, crash, Wheel, blackjack, baccarat, plinko, mines, hilo).
+
+## Section UI-V9dl: the baccarat bet choices (2026-12-03)
+1. UI-V9dl-1: the three baccarat bet choices (Player, Tie, Banker) are the same height at 390 px, so the Banker choice's "pays 0.95 to 1" stays on two lines. Check: the three buttons' heights are equal at 390 and 320. Files: the baccarat CSS (css/app.css, beside the game's rules) only if they differ.
+2. UI-V9dl-2: `audit --ids baccarat --widths 320,390` exit 0 after 1. Check: exit 0.
+3. UI-V9dl-3: `audit keyboard` exit 0 after 1. Check: exit 0.
+- Next: UI-V9dl-1.
