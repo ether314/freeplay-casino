@@ -23167,3 +23167,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: `.btn` hover keeps an edge of at least 3:1. Check: probe `.btn:hover` border at 390 px on dice.
 5. Lobby: the hero coin image keeps alt "" (decorative) at 390 px. Check: probe `.hero-3d` or `.coin-ico` alt attribute.
 - Next: UI-W388-4 (`.btn` hover edge at 390 px on dice).
+
+## UI-W372-1 result (2026-12-03)
+- Tile titles in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 13.43:1 ("Mines Boost" on rgb(37,20,26)), highest 13.77:1. Pass. The earlier Gem Dig figure (7.01:1) was the same stale-box artifact; it is withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W373: queue (each with its check)
+1. Re-measure the tile captions in hover with the fixed tool at 320 px, in the background (`--width 320 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1 with the lowest tile named.
+- Next: UI-W373-1.
