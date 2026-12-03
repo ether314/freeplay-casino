@@ -5008,3 +5008,8 @@ Hundred-and-seventeenth items 1 to 4 (2026-12-03):
 - Item 3 (DONE, `q107/firstscreen320.cjs`, 320 by 568, 2x, no scroll): 5 image responses, 123,126 bytes, the same as at 390, because the same 288 copies are picked at both widths.
 - Item 4 (DONE, `q107/netlog-coin1x.cjs`, 390 by 844, 1x, earlier this round): the lobby loads one `coin-128.webp` for both Vault tiles (the base and the Boost tile share one picture in the page); the Boost tile needs no separate copy.
 - Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or pill in `origin/main`'s ui notes (checked 2026-12-03).
+
+Queue, hundred-and-eighteenth (2026-12-03), open
+1. Record the 192-versus-288 PSNR table (seventeenth item 1) in the weight table as its own block, so the reason each symbol keeps its 288 pick is in one place. Check: one table in the notes, six rows, each with its PSNR at 192 and the bar result.
+2. The 288 picks at 320 by 568, 2x (the crown, diamond, emerald and topaz, under the same bar at 189 device px): one PIL PSNR at 189 px for the four, to confirm the 288 is still needed at that width. Check: four figures in the notes; any 192 copy over 39 dB at 189 px is a candidate change for the next round.
+3. Write the hundred-and-eighteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
