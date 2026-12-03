@@ -16029,3 +16029,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 ## UI-W193 result
 
 - W193-1 Arcade at 320 and 390: arcade-hud exit 0 on nine stat boxes; no sideways scroll; every link and button 44 px or more. The filter checkbox's label was 24 px tall, so it is now 44 px (css/app.css, `label:has(> input.arcade-unplayed)`). Re-measured at 320: label 44 px, box still on its first line. No audit id covers the Arcade, so this was a script (`/tmp` scratch, not committed; the rule is in app.css).
+- W193-2 Lobby tile grid at 320, 360, 390: grid-widows reports every row as one tile (the lobby is one column of tiles at these widths), so there is no lone last tile to widow. Pass; the grid-widows lobby entry is a one-column case by its own rule.
+- W193-3 Coin Flip copy: decision from W192-5 stands (left as is). Pass by decision.
+- W193-4 Keno at 360 after four picks: audit `keno,blackjack` at 320 and 360 clean; viewport read shows the picks and the 4 of 10 line clearly, no sideways scroll. The Play button sits below the board (bottom 1455, a scroll), as recorded in earlier Keno reads. Pass.
+- W193-5 Blackjack at 320 after Deal: Hit, Stand and Double all end at 538, on the first screen; no sideways scroll. Pass.
+
+## Section UI-W194: next queue, by looking
+
+1. Keno at 360 and 320: the Play button sits 600 px below the first screen after the picks. Decide whether a sticky Play row is the fix (copy-only) or the board's cell size is. Check: `node tools/ui/fold-check.cjs` for keno at 390, and the measurement at 360.
+2. Roulette at 320 after one chip and one bet: the chip row and the bet line. Check: `audit --ids roulette --widths 320` exit 0 plus the measurement that the bet button's bottom is at or above 844.
+3. Wheel at 320 after Spin: the result line and the table header. Check: `audit --ids wheel --widths 320` exit 0 plus the viewport read after the spin.
+4. Lobby search at 320 with a typed query: the no-match line. Check: `audit --ids lobby --widths 320` exit 0 plus a viewport read after typing "zzz" in `.game-search`.
+5. Settings page (the "..." menu) at 320: the checkboxes and their tap areas (the 44 px rule as on the Arcade in UI-W193-1). Check: a script that lists every `label` with a checkbox and its height, at 320, all 44 px or more.
+
+- Next: UI-W194-1 (Keno's Play button after the picks).
