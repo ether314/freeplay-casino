@@ -62,7 +62,10 @@ const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 
 // and the Gem Rush skin pictures are 313 KB; code and fonts are 673 KB. Lossy symbols were not taken: a q80 copy is 112 KB, but the facets soften (an earlier art note). About 10% headroom.
 // gem3d is 1,100 KB since 2026-11-29 (was 730): measured 992 KB that day. Its code, fonts and three.js are 689 KB; the flat machine's skin pictures on the 3D cabinet are 331 KB.
 // The 3D cabinet has carried the skin since the art lane's 2026-11-29 rounds. About 10% headroom.
-const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1100,blackjack:740,dice:260,slots:770';
+// dice is 270 KB since 2026-12-03 (was 260): measured 266 KB that day, after the IT fix (255 KB, 2026-12-01). The growth since is css/app.css
+// (+5.4 KB gzip, the ui lane's UI-W rounds), css/scene.css (+0.9 KB, mostly ui) and the lobby's symbol copies in js/lobby.js (+0.5 KB, art round 249).
+// The ui lane is asked to trim css/app.css (cross-lane.md); the budget keeps about 2% headroom.
+const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1100,blackjack:740,dice:270,slots:770';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
