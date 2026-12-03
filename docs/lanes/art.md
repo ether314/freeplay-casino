@@ -49,6 +49,7 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 - Not checked: the desktop shot by eye at 1024 and 768 (the tablet copies); the weight budget at desktop width (the phone budget is measured at 390 px, and the phone stage did not change).
 - Done 2026-12-02 (after the ship): the tablet read at 768 and 1024 px, by eye (floor reflections and horizon show; labels readable). Checked, nothing to change.
 - Done 2026-12-02: a soft stage vignette, `tools/assets/gimp/stage-vignette.sh` (GIMP, an ellipse at 92 percent, feathered by a third, black at 22 percent) on the shipped source pictures (`stage-gem.png` and the 2x source; no re-render), re-encoded, shaded once (`gemrush-contact.py`), tablets resized. Subtle by design: the edges fall a little, the centre stays lit. Checks: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths unchanged).
+- Blocked (Tried 2026-12-03, twice, parked): the base Gem Rush Paytable icons at 390 by 844, 3x load the 192 px copies (108 device px, 1.78 times). Tried: (1) the Paytable's own `sizes` (`(max-width: 600px) 36px, 48px`, from css/app.css) passed through a `sizesOverride` in `spriteImg`; the attribute reads back right on all eight icons, and all eight still load the -192 files. (2) A bare page with the same srcset and sizes picks `diamond-144` at 390 px, 3x, also with the 192 copy preloaded, so the markup is fine and the Gem Rush page holds the cause. The lobby's JG item (round 186) shows the same pattern. Reverted: `js/games/slots.js` is main's version again, nothing shipped. Unblock: a probe on the Paytable's images after the dialog opens that prints `currentSrc` and the srcset candidate chosen, to find what in the page changes selection (the games lane owns the file, so the probe is first). Not taken again in this form.
 - Blocked (Tried 2026-12-02, twice, parked): gem-coloured caustic pools on the floor under each cluster. Tried: a spot straight above each base (its own glass shadows the pool: nothing visible); the spots moved in front and aimed at the base at 300 W, then 1500 W (the floor brightens, the pools do not show); then the floor's base colour lifted from 0.04 to 0.13 (still no visible pool). Cause: the floor's diffuse colour is near black, so the lights barely show on it. Unblock: a re-lit floor (a brighter diffuse colour across the stage, checked against the cabinet's contrast), a separate decision for the owner; not done here, the reverted script is the shipped one.
 
 ## Run log (2026-12-02)
@@ -4643,3 +4644,12 @@ Written when the eighty-ninth queue closed.
 2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Item 1 is next.
+
+Queue, ninetieth, results (2026-12-03)
+1. PARKED (see Blocked, 2026-12-03): the base Paytable icons at 390 by 844, 3x load the 192 px copies (1.78 times). The `sizes` fix is reverted; the cause is in the page.
+2. DONE: the browser's pick checked on a bare page (see Blocked). The Paytable markup is right; nothing shipped.
+
+Queue, ninety-first (2026-12-03), open
+1. Measure the 3D Gem Rush Paytable's icons (`#/gemhd`) at 390 by 844, 2x and 3x, with the icon script (`q28/q77/baseicon2.cjs`, route and selector changed). Check: each icon's device-px ratio to its file, 1.0 to 1.5, and the file named in the result. If over 1.5, record the file and the sizes attribute in this queue and park it like the ninetieth.
+2. Measure the lobby's HD tile symbols (`artGem3dHd`, js/lobby.js) at 1280 by 800, 1x and 2x, with the lobby's own `sizes`. Check: ratio 1.0 to 1.5 for the three gems. One line per gem in the result.
+3. Measure the Boost Paytable's icons at 390 by 844, 3x (`#/slots`, Boost). Check: the same ratio rule as item 1. Record the result line; no change unless a ratio is over 1.5 and its cause is in the art lane's files.
