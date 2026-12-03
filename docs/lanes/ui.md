@@ -14750,3 +14750,20 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Vault Key at 768 px: viewport read. Check: `audit --ids vaultkey --widths 768` exit 0 plus the viewport read.
 
 - Next: UI-W154-1 (mines at 768 px).
+
+## Section UI-W150 result (2026-12-03): items 1 to 5 clean; three standing checks run
+- UI-W150-1 achievements filter taps at 320 px (`tap-size --width 320 progress`): exit 0; 7 targets, 0 under 44 px.
+- UI-W150-2 lobby tile frames at 1024 px (`tile-art --widths 1024`): exit 0; 280 tiles, 0 faults.
+- UI-W150-3 Progress at 360 px (`audit --ids progress --widths 360`): exit 0; no sideways scroll.
+- UI-W150-4 dialogs (`dialog-widows`): exit 0; 294 dialogs, 0 one-word last lines.
+- UI-W150-5 Whack-a-Gem at 390 px (`audit --ids whackagem --widths 390`): exit 0 (main's UI-W149-2 recorded the same).
+- Standing: `focus-return` exit 0 (294 dialogs closed by Escape, 0 focus losses).
+- Standing: `landscape-check --ids roulette,wheel,dice`: sideways 0, dialogs with Close out of reach 0; main action below the 390 or 375 px height on 6 screens. That is the recorded height limit (UI-W109 item 4), not a new fault.
+- Header at 600 to 820 px: "Your numbers" alone on a second row (header 105 px tall). Recorded and decided (UI-W135 item 5); from 900 px it is one row. Measured again: no change.
+## Section UI-W151: next queue, by looking (2026-12-03)
+1. Title sizes per width (`title-sizes.cjs`, running in the background at the time of writing): at most two title font sizes per width. Check: exit 0; record the counts.
+2. Lobby "no match" state at 320 px: type "zzz" in the search, screenshot the message and the Clear button. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+3. Lobby search at 1440 px with "slot": screenshot the results. Check: `audit --ids lobby --widths 1280` exit 0 (1440 is not in the audit list, so the 1280 check covers the grid) plus the read.
+4. Contrast on the roulette status line after `text-wrap: balance` (no colour change, so this is a confirmation): `audit contrast --ids roulette --report <scratch file>` exit 0.
+5. Phone Paytable of Roulette at 320 px: open it and check the Close and the table. Check: `dialog-widows` (already exit 0) plus a viewport read.
+- Next: UI-W151-1 (title sizes; result arrives by background notification).
