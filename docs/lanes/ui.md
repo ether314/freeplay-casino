@@ -21856,3 +21856,12 @@ Every check in UI-W334 passes. No code change was needed.
 - Paytable Close button in hover at 390 px: vaultrush 11.88:1, gem3d 11.88:1 (both rgb(255,208,121)). Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W333-2 (slots Paytable body text in hover at 390 px).
+
+## UI-W333-2 result (2026-12-03)
+- Slots Paytable body text (p, li, span) in hover at 390 px: 3 measured, lowest 12.03:1, highest 14.09:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W334: queue (each with its check)
+1. Lobby filter chips in hover at 1280 px (`--route lobby --width 1280 --hover --sel <filter chip selector>`). Check: lowest at least 4.5:1. Files: none unless a fix is needed (css/app.css).
+2. Disabled controls at 1280 px on slots (`--route slots --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or a recorded measurement with the reason.
+- Next: UI-W334-1.
