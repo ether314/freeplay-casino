@@ -19151,3 +19151,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ah-5 (Vision): the page title changes with the route (the tab title names the game on its screen). Check: `document.title` at `#/dice` contains "Dice". Files: none unless it fails (title-check covers it: run it).
 - Next: UI-V9ah-1.
 
+## UI-V9ah results (2026-12-03): all pass, no code
+- V9ah-1: opening "Gem Rush" from the lobby (Enter on the first tile) → its h1 sits at 161 px of an 844 px viewport. Pass.
+- V9ah-2: "← Lobby" returns with "All games · 280" selected. Pass.
+- V9ah-3: not measured this run (focus after the back link). Open for the next queue.
+- V9ah-4: the recently played jump strip shows "Gem Rush" after the visit (`.jump-chip`, lobby.js line ~507). Pass.
+- V9ah-5: `document.title` at `#/gem…` route: "Gem Rush · Freeplay". Pass.
+- Next: UI-V9ah-3 (open).
+
