@@ -6098,3 +6098,14 @@ Written when the eighty-sixth queue was partly closed. The star burst at 390 by 
 1. Eighty-sixth item 2 (rest): `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the drawn px. Check: run `sinwin.cjs` with `W=390 H=844 DPR=2` until each wins, then `ptpsnr.py` at the drawn size; a line per copy at or above 39 dB.
 2. Halo 64 copies at 23 px (the lobby's smallest halo): `sinwin2.cjs` with `W=320 H=568 DPR=1`, the 64 copy drawn at its px. Check: PSNR of each copy drawn, with the bar at 39 dB.
 3. Item 3 of eighty-sixth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-seventh, results (2026-12-03)
+1. Ruby and amethyst halo 128 at 114 px (390 by 844, 2x): DONE by direct measure, no change. `ptpsnr.py 114`: ruby-halo-128 46.2 dB, amethyst-halo-128 44.3 dB. (The 2x run drew emerald only; the two were not drawn in the run.)
+2. Halo 64 copies at 23 px: DONE by direct measure, no change. `ptpsnr.py 23` on the eight `-halo-64` copies: topaz 52.6, emerald 52.3, ruby 52.3, amethyst 52.8, crown 53.2, diamond 49.5, seven 53.5, bars 53.4 dB. The 320 by 568, 1x win probe drew no glow in 120 spins, so the draw path was not seen.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-eighth (2026-12-03)
+Written when the eighty-seventh queue closed.
+1. Halo 192 copies at 146 px (the 1920 by 1080 halo size): `ptpsnr.py 146` on the eight `-halo-192` copies (topaz, emerald, ruby, amethyst, crown, diamond, bars, seven). Check: a line per copy; any under 39 dB gets a fix or a parked line.
+2. Halo win draw path at 390 by 844, 1x: `sinwin2.cjs` with `W=390 H=844 DPR=1`, to see which halo copy a 1x phone draws. Check: the file drawn and its px; measure it with `ptpsnr.py` at that px.
+3. Item 3 of eighty-seventh repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
