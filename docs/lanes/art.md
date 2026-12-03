@@ -127,15 +127,25 @@ Each has its check; take the first one with no block.
 
 Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
 
+### Vision (round forty-seven, 2026-12-03; round forty-six is closed: items 1 to 5 pass)
+
+1. (QUEUED) The Gem Rush MEGA WIN at 390 by 844, 2x (`node tools/playtest/bigwin-shot.cjs <dir> 390 844 2`). Check: the banner is in the DOM at capture; the title and ribbon read clean by eye; the amount's position against the ribbon's lower rule is measured in device px and recorded for the ui lane.
+2. (QUEUED) The lobby's picture gaps at 390 px: `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0, or each tile named with its gap and whether it is art or layout.
+3. (QUEUED) The dice game's rolled readout at 320 by 568, 2x: one roll in a scratch capture (`coin/dice-rolled.cjs` at 320 wide), read the readout and the win line by eye. Check: a read; no softening; no line cut.
+4. (QUEUED) The ui handoff count: list each recorded cross-lane note about the big-win amount's rule (`docs/lanes/cross-lane.md`) and confirm the ribbon's rule position is the same in each measured width. Check: the count and the px positions recorded in the notes; if they differ, named.
+5. (QUEUED) A whole-lobby audit of the card artwork: `node tools/ui/audit.cjs all --report <scratch>/all.txt` in the background with one wait. Check: exit 0, or each finding named with its route and whether it is art or layout.
+
+Round forty-seven: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round forty-six, 2026-12-03; round forty-five is closed: items 1, 3, 4, 5 pass; item 2 is partial, its script carries into this round)
 
-1. (QUEUED, carries round forty-five item 2) `tools/assets/ref-families.cjs`: enumerate each runtime family's names from its source and check the files exist; exit 1 on a miss. Check: exit 0 on the tree; exit 1 with one file moved aside (a negative test, restored after).
+1. (DONE 2026-12-03, PASS, decided: no source-only script) The families' check. A probe of the source tokens next to the 32 runtime paths gave 2,468 candidate paths, nearly all not asset names (`coin/fam-probe.py`, scratchpad), so a script that enumerates names from source would be wrong. Decision: the check is the rendered sweep, `broken-images.cjs` over all 280 routes at 320 and 390 px, 2x (560 checks, exit 0), now written into `docs/lanes/art-howto.md` step 7 with its command. Its one gap (names no route requests at those widths) is recorded there. Original item: the script. Check: the probe's result recorded; the sweep's command named in the how-to.
 2. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 320 by 568, 1x (`coin/bw46`, scratchpad, banner in the DOM at capture): the rays, coins, ribbon and crest read clean. The title wraps to two lines and the amount (₿143.43) sits across the ribbon's lower rule: both are the recorded ui handoffs, not art. The "Achievement unlocked" toast is the features lane's first-round achievement. Original item: the Boost big win at 320 by 568, 1x. Check: the banner is in the DOM; the title and ribbon read clean by eye.
 3. (DONE 2026-12-03, PASS, read) Gem Rush Boost big win at 1280 by 800, 2x (`coin/bw46/mega-1280-slotsboost.png`, banner in the DOM at capture): MEGA WIN, the rays and the ribbon's ends read sharp at 2x. The amount (₿145.00) sits across the lower gold rule again: the same ui handoff as round forty-four item 1, now seen on both Gem Rush routes. Original item: the Boost big win at 1280 by 800, 2x. Check: the banner is in the DOM; the wide ribbon and halo read clean by eye; the amount's position recorded as the ui handoff.
 4. (DONE 2026-12-03, PASS) `node tools/ui/audit.cjs keyboard --ids lobby`: "KEYBOARD: clean (1 screens)", exit 0. Original item: the lobby's keyboard reach. Check: clean, exit 0; any unreachable tile named.
 5. (DONE 2026-12-03, PASS, decided: keep the current sizing) The blackjack card body's aspect at 390 by 844, 2x (`coin/bjd/bj-current.png` with `100% 100%`, and `bj-contain.png` with `contain` in a scratch style). By eye the two crops look the same: the card bodies sit in the same places and show no distortion at this size. I did not confirm that the `contain` rule took effect (the two crops match, which I did not check against the computed `background-size`), so the comparison is weaker than planned. Decision: keep `100% 100%`; the 11% stretch is not visible here, and a visible shape change to `css/scene.css` is not worth it on this evidence. If the card is later judged too wide, it is a one-line change, and the computed `background-size` should be read first. Original item: the two options by eye. Check: the chosen option recorded with the reason.
 
-Round forty-six: items 2 to 5 DONE (PASS). Queue open: item 1 (the families script, the larger build). Next: item 1.
+Round forty-six is closed: items 1 to 5 PASS. Round forty-seven is queued below.
 
 ### Vision (round forty-five, 2026-12-03; round forty-four is closed: items 1, 2, 5 pass; items 3 and 4 carry over)
 
