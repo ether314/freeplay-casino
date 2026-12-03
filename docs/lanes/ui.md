@@ -11866,3 +11866,24 @@ Next: UI-W4-1.
 - 2. PASS: `picture-gap.cjs --min 10 --width 320`: 101 pictures, none closer than 10 px (exit 0).
 - 3. PASS: `title-sizes.cjs --widths 320`: 17 routes with no visible game head (the known set); the size count is in the output (exit 0).
 - Next: UI-V82-4 (`arcade-hud.cjs --widths 320`) and UI-V82-5 (`sr-names.cjs --width 320`), the same read-only pattern.
+
+### UI-W4 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 768`: 0 text elements under 11 px on 280 routes.
+- 2. PASS: `focus-return.cjs --width 1366`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `sr-names.cjs --width 1366`: 281 routes, every visible control named (exit 0).
+- 4. PASS: `dialog-widows.cjs --width 1366`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W4 closed.
+
+## Section UI-W5: lane backlog (UI-W prefix). Measurements have found little; this section takes one real change if a reading shows one.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Progress page's level card at 390 px, read by eye (a screenshot in the scratchpad). Check: a written reading; a CSS change only if a number or label is cut off.
+2. Vision: the lobby hero's sign-in chip at 320 px (the chip text was the UI-V6-3 item). Check: `audit.cjs --ids lobby --widths 320` clean, and a reading by eye.
+3. Vision: the Arcade's first-play note at 1366 px (read by eye). Check: a written reading.
+4. Vision: `picture-gap.cjs --min 10 --width 1366`. Check: exit 0.
+5. Vision: `landscape-check.cjs --viewports 1280x800`, recorded count (not a gate). Check: sideways 0.
+
+Next: UI-W5-1.
