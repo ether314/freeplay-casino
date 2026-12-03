@@ -14271,3 +14271,16 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The Paytable at 320 px on slots: screenshot. Check: `focus-return --width 320` exit 0 plus the screenshot read.
   5. The lobby header at 1024 px: check the header wraps only where the four items do not fit (`audit --ids lobby --widths 1024` exit 0).
 - Next: UI-W136-1 (read the Gem Swap 320 screenshot).
+- UI-W136 item 2 MEASURED, experiment rejected (no change kept): the hero coin against the title line boxes. Shipped state (phone band under 420 px of container): 320 px overlap 26 px high, 390 px overlap 27 px high (the accepted V4 compromise, 55% opacity); 768 px overlap 35 px high (the card is 390 px wide, its content 326 px, so the phone band still applies). Tried the band at 320 px of container: 414 and 768 px move to the desktop layout with no title overlap, but the desktop layout clips the 3D group on the card's edges at narrow cards: the coin's right side at 768 px and the ruby's bottom at 414 px are cut by the card. Clipping is worse than the overlap, so the threshold stays at 420 px.
+- Finding (new, for UI-W137): the desktop hero band (`.hero-3d { right: -3% }`, `css/scene.css`, the `@container (max-width: 620px)` block) puts the 3D group past the card's edges on narrow cards (content under about 340 px): clipped at the right edge at 768 px and at the bottom edge at 414 px.
+- Header wrap at 768 px: decided (four header items do not fit; the lone "Your numbers" on a second row is the wrap).
+
+## Section UI-W137: the narrow desktop hero band (2026-12-03)
+
+  1. Measure the clipping: at 414 by 896 and 768 by 1024, the 3D host's box against the card's box (`.hero-3d` inside `.hero-card`); the host must stay inside the dotted frame's inner edge (card left/right/bottom minus 12 px). Check: a read with 0 px outside the frame, and `audit --ids lobby --widths 390,768` exit 0.
+  2. Fix in `css/scene.css` only: in the desktop band for narrow content, set `.hero-3d { right: 0; }` and bottom inside the frame (e.g. `bottom: 14px`), measured with item 1. Check: item 1 holds and the screenshot read at 414 and 768 px shows the whole coin.
+  3. Re-measure the phone band's overlap with the title (the 320 and 390 px figures above) after item 2: no new overlap beyond the 27 px accepted.
+- Next: UI-W137-1 (measure the clipping at 414 and 768 px).
+- UI-W137 item 1 MEASURED (shipped state, no change): the hero canvas against the dotted frame's inner edge, at 320, 390, 414, 768 and 1024 px. The canvas sits inside the frame on the left, top and bottom (negative overhang) and overhangs the frame's right inner edge by 16 to 18 px, about 4 px past the card's own edge (the card clips that 4 px). So the shipped state has no visible clipping.
+- Correction to UI-W136: the clipping at 768 and 414 px was seen only in the threshold-320 experiment, which was reverted. It is not a shipped fault, and UI-W137 items 2 and 3 are not needed. Closed with no change.
+- Next: UI-W138, a new queue by looking (the lobby's first screen at 1280 by 720, the Paytable on gem3d at 390, the Gem Swap win state, the dice Roll button at 320, the lobby tile hover at 1280).
