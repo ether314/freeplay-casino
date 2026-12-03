@@ -15721,3 +15721,37 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 1920 px: `tile-art --widths 1920` exit 0 (the new rule applies at every wide width).
 5. Standing: `text-widows --widths 1440 --ids lobby` exit 0.
 - Next: UI-W169-1 (lobby blurb level at 1024 px).
+
+## UI-W169 result (2026-12-03): five items clean, one screenshot read
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Blurb tops at 1024 px (`blurbtop` probe, Dice row): 264 px for all three, level. The play buttons sit at 299 px at 1024 and 205 px at 1041 and wider; the blurbs are level, so no change. Recorded.
+- 2. Lobby at 1440 px, full grid, no search: screenshot read (first two rows). Blurb rows line up, no clipped tile. Clean.
+- 3. Lobby at 390 px with "dice": page scroll width 390 = client width 390; `audit --ids lobby --widths 390` exit 0. Clean.
+- 4. `tile-art --widths 1024,1920`: 560 tiles, 0 faults, exit 0.
+- 5. `text-widows --widths 1440 --ids lobby`: exit 0.
+- Decision: no CSS change in this section. The play-button offset at 1024 is a different layout from the blurb row and is not a text widow; left alone.
+
+## Section UI-W170: next queue, by looking (2026-12-03)
+1. Lobby at 1024 px: `text-widows --widths 1024 --ids lobby` exit 0 (the tile titles at the tablet landscape width). Check: exit 0; if a lone word shows, fix it with a band rule like U1's in `css/app.css`.
+2. Lobby at 1024 px: `audit --ids lobby --widths 1024` exit 0.
+3. Lobby at 390 px, no search: `small-text --below 11 --width 390` on the lobby; record the count. Check: the count is recorded; a class under 11 px on the lobby is fixed in `css/app.css` only if the change is a size bump of 1px or less.
+4. Lobby at 320 px: `audit --ids lobby --widths 320` exit 0 (after UI-W169, the search state is covered; the no-search state is the check).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W170-1.
+
+## UI-W184 result (2026-12-03)
+
+- Progress settings at 320, 360 and 390 px (item 1): fixed. Each checkbox was centred on its label (28 to 40 px below the label's first line at 320 and 360 px). Now the box's top is within 1 px of the first line's top (css/app.css, `body label.pg-setting` in the UI-W184-1 block, which outranks css/minigames.css). Audit clean at the three widths.
+- Observed, not changed: the Progress page's cards sit 32 px in from each phone edge at 360 px, not the 16 px gutter that REVIEW.md asks of the game column and the lobby. The audit's gutter check does not cover the progress page. Queued as W185-2 (measure, then decide).
+- Lobby hero at 414 px (item 2) and the Keno and Roulette reads at 360 px (items 3 and 4) and Dice after a roll (item 5): not done this cycle; carried into W185.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W185: next queue, by looking
+
+1. Lobby hero at 414 px: nudge the flat-hero red gem clear of the top of "the" (scene.css, container 421 px and under). Check: `audit --ids lobby --widths 414` exit 0 plus the measurement of the gap (2 px or more).
+2. Progress page gutter at 360 px: measure the card edges against the 16 px gutter; decide whether the page's column should widen to the gutter (features lane owns the page's markup, so only the layout override goes in app.css). Check: `audit --ids progress --widths 360` exit 0 plus the measurement of the card's left and right edges.
+3. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+4. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+5. Dice at 360 px after a roll: the result line and the Roll row on the first screen with the tighter layout. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+
+- Next: UI-W185-1 (lobby hero gem clearance at 414 px).
