@@ -20737,7 +20737,6 @@ Each item names its files and its check. Measure first; change CSS only where th
 1. Vision: add chuckaluck, twodice, pickcard and penalty rounds to `result-contrast.cjs` (from result-overlap ROUNDS, with their result-line selectors). Check: each game's outcome colours recorded here at 4.5:1 or better, or the reason it could not be reached.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W299-3 item 1.
-=======
 
 ## UI-V9cp results (2026-12-03): all pass, no code
 - V9cp-1: "Jump to the games" is 46 px at 320 (measured in UI-V9co). Pass.
@@ -20754,19 +20753,14 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
 5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cq-1.
->>>>>>> origin/main
-=======
 
 ## UI-V9cq results (partial, 2026-12-03)
 - V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
 - V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
 - Next: UI-V9cq-3 (COLLECT focus outline).
->>>>>>> origin/main
-=======
 - V9cq-3: the focused COLLECT button has a 3 px solid outline at 320. Pass, no code.
 - V9cq-4: the count line had no fade. `css/app.css` now fades `.search-count:not([hidden])` in over 0.2 s (keyframes `search-count-in`). The global reduced-motion rule sets the animation to 0.01 ms, so reduced motion gets no fade. Measured: animation name applied normally and under reduced motion. The duration was checked by the global rule, not by a direct measurement. Pass.
 - Next: UI-V9cq-5 (tap-size exit 0).
->>>>>>> origin/main
 - V9cq-5: `tap-size.cjs` exit 0 (3450 targets, 0 under 44 px; the empty summary lines are empty lists). Pass.
 - UI-V9cq section done and shipped. Its two changes are in CHANGELOG.md.
 
@@ -20856,7 +20850,6 @@ The tap-size check cannot see pseudo-elements, so the 32 px search clear button 
 - Games with only one outcome reached in ten tries: wheel (win only), keno (lose only), mines (neutral line only; three click timeouts), horses (lose only), bingo (neutral line only). Not failures: the tool exits 1 for them. Their other outcome is either random at this sample size or appears only at the end of a card (bingo). The next step is more tries for wheel, horses and keno, one page per try.
 - Usage: weekly figure: not visible; five-hour figure: not visible (this session cannot read the usage display).
 - Next: UI-W300-2 (lobby tile captions).
-=======
 - UI-V9cu-4 and -5: the lobby audit (320, 390) and the keyboard audit (281 screens) both pass after UI-V9cv. Done.
 
 ## Section UI-V9cw: tap-size tool blind spot (2026-12-03)
@@ -20867,7 +20860,6 @@ The tap-size check cannot see pseudo-elements, so the 32 px search clear button 
 4. UI-V9cw-4: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
 5. UI-V9cw-5: `keyboard` audit exit 0 after the section. Check: exit 0.
 - Next: UI-V9cw-1.
->>>>>>> origin/main
 
 ## UI-W300-2 results (2026-12-03)
 - Lobby tile captions (`.tile-blurb`, "N% return" lines and the rest of each caption) at 390 px, pixel-sampled as in result-contrast: 280 captions, all at least 4.5:1; lowest 12.12:1 (on the card background rgb(27,14,19)). Pass.
@@ -20952,3 +20944,19 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - UI-V9da-1 (tried, reverted): at 844x390 the first game tile starts at 1154 px. Blocks: topbar 105, hero 276 (the hero text column and the claim column, both 276 px tall), progress and recent about 500 px, section head 177, then the tiles. A landscape-only rule that tightened the hero and claim padding moved the tiles up only 12 px (1154 to 1142). The hero height comes from its text content, not its padding. Reverted; the 100 px bar was not met.
 - Decision: the landscape lobby needs a layout decision (a compact hero, or the games before the progress cards), not padding. That is a layout choice a person should judge on a real phone, so it goes to REVIEW.md as a person-only item and is not built here.
 - Next: a fresh Vision section, UI-V9db, from checks that do not depend on the landscape hero.
+## UI-W302-2 results (2026-12-03)
+- "Your numbers" dialog at 390 px (dice): 37 text elements, each pixel-sampled as in result-contrast. Lowest 8.94:1 (the Close button, dark text on gold). The heading "Your numbers" measures 1.21:1 only because its colour is transparent: it is gradient-filled text (background-clip), which the audit exempts. Pass for every solid-colour line; the gradient heading is recorded as exempt, not as a fail.
+- Next: UI-W302-3 (the Paytable dialog, same method).
+
+## Section UI-W303: next queue (each with its check)
+
+1. Vision: the Paytable dialog at 390 px for dice, pixel-sampled as in W302-2: each solid-colour line at least 4.5:1. Check: lowest ratio recorded here.
+2. Vision: the same for the Paytable of roulette and crash. Check: lowest ratio per game recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W303-1.
+## UI-V9cz results (2026-12-03)
+- V9cz-1: correction to the queue: `landscape-check.cjs` exits 1 by design (its exit rule is `rows.length`). Its rows are the recorded limits: 526 BELOW rows (a height limit, UI-V9aw-5) and 2 LOBBY rows (the lobby V2 decision, UI-V9ax-1); sideways 0; dialogs 590 with Close out of reach 0. Pass as recorded.
+- V9cz-2: `fold-check.cjs` exit 0 (280 routes, 276 action buttons measured, 0 folds, 0 stage gaps outside the band). Pass.
+- V9cz-3: `title-sizes.cjs` exit 0. Pass.
+- V9cz-4: `text-widows.cjs` exit 0, 0 one-word last lines across 4302. Pass.
+- V9cz-5: all four are pass or recorded; no new Vision section needed for them. Next: the lane's next Vision list (to be written from fresh audit output).
