@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1004 (2026-12-03: the laps continue from `pickcardboost`; 1004 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1004 is complete when item 3 is done)
 
-1. **Review lap at 390 px from `pickcardboost`.** NEXT. Check, as written: the same six routes at phone width (`shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap1004`), each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1004d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `pickcardboost`.** DONE 2026-12-03 (facepick, twofaces, threefaces, fourfaces, facepickboost, fivefaces): clean, no change. Every first and scrolled frame was read: nothing clipped, no misplaced face button, no value past its tile, no sideways scroll. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds and 0 gaps. Every return matches its simulator: Face Pick 96.0000% (1/6 × 5.76) and Boost 102.0000%; Two Faces 96.0000%; Three Faces 96.0000%; Four Faces 96.0000%; Five Faces 95.8333% (shown as 95.83%). No rung labels on these six. The printed cursor is `fivefaces`. Item 2 is next.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (headshigh, headsred, tailseven, aceorking, bothlow, bothhigh): clean, no change. Each first frame was read at 1280 px: each stage is centred, nothing is clipped, and each pill agrees with its body. Returns checked against the simulators (base games, as displayed): Heads and High 96.0000% (3/12 × 3.84); Heads and Red 96.0000% (1/4 × 3.84); Tails and Even 96.0000% (3/12 × 3.84); Ace or King 96.0000% (8/52 × 6.24); Both Low 96.0030% (shown as 96.00%; 380/2,652 × 6.70); Both High 95.9276% (shown as 95.93%; 240/2,652 × 10.60). No rung labels on these six. The printed cursor is `bothhigh`. Item 3 is next: the full audit.
 3. **Full audit, alone in the background, then the gap check if the layout changed.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit1004.txt` run alone in the background, with one wait on its pid (`.git/lane-waiting`, removed after the exit); then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1004.txt` only if `git diff --stat a00dba66..origin/main -- js/ css/ index.html` shows a change, since the gap baseline is `a00dba66`. Block 1004 is complete when the reports read clean.
 
 ## Laps backlog 1003 (2026-12-03: the laps ran from `flushthree` to `pickcardboost`; 1003 is not an audit block (mod 3 = 1), so there is no item 3; block 1003 is complete)
@@ -8079,6 +8079,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1004 item 2 done (1280 px, `headshigh` to `bothhigh`): clean, no change; every displayed return matches its simulator (Heads and High, Heads and Red, Tails and Even, Ace or King 96.0000%; Both Low 96.0030%, shown 96.00%; Both High 95.9276%, shown 95.93%). Item 3 is next: the full audit, in the background.
+- 2026-12-03: Laps backlog 1004 item 1 done (390 px, `pickcardboost` to `fivefaces`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return matches its simulator (Face Pick 96.0000% and Boost 102.0000%; Two, Three and Four Faces 96.0000%; Five Faces 95.8333%). Item 2 is next (1280 px from `fivefaces`).
 - 2026-12-03: Laps backlog 1003 item 2 done (1280 px, `bothblack` to `pickcardboost`): clean, no change; each first frame read; every return matches its simulator (Both Black 96.0784% and Boost 101.9608%; Pick a Coin 96.0000% and Boost 102.0000%; Pick a Card 96.0000% and Boost 102.0000%). Block 1003 is complete; block 1004 is next (390 px lap from `pickcardboost`, then 1280 px, then the full audit).
 - 2026-12-03: Laps backlog 1003 item 1 done (390 px, `flushthree` to `dicethirteenboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return matches its simulator (Flush Three Boost 101.9765%, Lone One Boost 102.0833%, Small Doubles 96.0000%, No Six 96.0648%, Dice Thirteen 96.2500%, Dice Thirteen Boost 101.9861%). Item 2 is next (1280 px from `dicethirteenboost`).
 - 2026-12-03: Laps backlog 1002 item 2 done (1280 px, `allsame` to `flushthree`): clean, no change; each first frame read; every displayed return matches its simulator (All Same 96.0000%; Double Ace 96.0000% and Boost 102.0000%; Quad Heads 96.0000% and Boost 102.0000%; Flush Three 96.0235%, shown as 96.02%). Block 1002 is complete; block 1003 is next (390 px lap from `flushthree`).
@@ -19841,3 +19843,20 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bl-4 (Vision): the lobby's `main` landmark exists once. Check: `document.querySelectorAll('main').length === 1`. Files: index.html only if it fails.
 5. UI-V9bl-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bl-1.
+## UI-W290 results
+
+- W290-1 Keno result line after one Quick pick and draw at 320 px ("3 of 10 matched. No prize this…"): 0 overlaps. Pass. (The bet is placed by Quick pick, which enables Play; a chip alone does not.)
+- W290-2 Mines result line after one reveal at 320 px ("Find safe cells. 3 mines hidden…"): 0 overlaps. Pass.
+- W290-3 Horses result line after one race at 320 px ("Horse 1 wins! You win ₿28.56."): 0 overlaps. Pass.
+
+## UI-W291 results
+
+- W291-1 New tool `tools/ui/result-overlap.cjs`: plays one scripted round on each of ten games (dice, blackjack, roulette, wheel, sicbo, pickthree, crash, keno, mines, horses) at a phone width and reports any result line that overlaps a button, a sideways scroll, or a SKIP with its reason. Run at 320 px: 10 PASS, 0 SKIP, 0 FAIL; exit 0.
+
+## Section UI-W292: next queue (each with its check)
+
+1. Vision: `result-overlap.cjs --width 390` clean. Check: exit 0 with 10 PASS.
+2. Vision: `result-overlap.cjs --width 768` clean. Check: exit 0 with 10 PASS.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W292-1.
