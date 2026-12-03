@@ -16418,3 +16418,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a sticky Spin only for the Wheel at 390 (the bet line stays in view while the stage is read). Check: Spin's bottom at or under 844 at 390 with `audit --ids wheel --widths 390` exit 0; decision recorded if it covers the stage.
 
 - Next: UI-W204-2 (tap sizes at 390 for the chip screens).
+
+## UI-W187b result (2026-12-03): live count is polite and changes only with the count
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Typing "dice" one key at a time (probe, MutationObserver on the count): `aria-live` is polite; four keys gave four text changes, 249, 92, 71, 68 games, and each change is a real change in the number. No extra announcements. Clean; no change.
+
+## Section UI-W188b: next queue (2026-12-03)
+1. Vision: the count line's colour contrast at 320 px on the lobby (the contrast audit covers 390 and 1280 only). Check: `audit contrast --ids lobby` at 320 if the tool takes a width, else record "390 and 1280 only, the same token as the placeholder".
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W188b-1.
