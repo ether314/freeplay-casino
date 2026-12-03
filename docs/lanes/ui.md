@@ -16747,3 +16747,27 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W215-4 (the hero italic line at 320 by 640) and W215-5 (the progress header above 660 at 390 by 700; measured at 678 in UI-W211-1, so not met): W215-5 needs a rule to lift the progress header 18 px; not started, queued.
 
 - Next: UI-W215-5.
+
+## UI-W215-5 result
+
+- W215-5 Progress card header at 390 by 700: 658 (was 678). The check (under 660) is met. Rule: css/app.css, phones up to 560 px wide and 760 px tall, the hero's bottom margin 14 px and the Jump button's bottom margin 4 px. `audit --ids lobby --widths 390` clean.
+- W215-4 (the hero italic line at 320 by 640): not started; left queued in the next section.
+
+## Section UI-W216: next queue, by looking
+
+1. Hero italic line at 320 by 640: its line count at rest (measured), and the card's bottom edge clear of the text. Check: recorded figures; a copy change only if the line runs past the card.
+2. Lobby at 390 by 700 after the spacing change: the Jump button's bottom and the progress header's top both on the first screen (measured). Check: recorded; `audit --ids lobby --widths 390` exit 0.
+3. Lobby at 360 by 640: the progress header's top (measured). Check: recorded.
+4. Vision: the Jump button's label on phones under 360 wide shortened to "Games ↓". Check: width measured at 320; text-widows 0.
+5. Vision: the "Your progress" card's first line ("Level 1 · Newcomer") above 700 at 390 by 700. Check: recorded figure.
+
+- Next: UI-W216-1.
+
+## UI-W216 results
+
+- W216-1 Hero italic line: two lines at 320 by 640, 360 by 640 and 390 by 700; the line ends 18 px above the card's bottom edge (italic bottom 310, card bottom 328). Pass; no copy change.
+- W216-2 Lobby at 390 by 700 after the spacing change: the Jump button's bottom 623 (on screen) and the progress header's top 658 (on screen). Pass. Audit `lobby` at 390 clean (UI-W215-5).
+- W216-3 Lobby at 360 by 640: the progress header at 691 and the Jump button's bottom at 656, both under the 640 screen at scroll 0. Recorded; not met (the 640-tall screen is the shortest phone case, as in UI-W209-2).
+- W216-4 and W216-5 (Vision: the "Games ↓" label under 360 wide; the "Level 1" line above 700): not started; they stay queued.
+
+- Next: UI-W216-4.
