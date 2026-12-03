@@ -16529,14 +16529,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W208-1.
 
-## UI-W189b result (2026-12-03): keyboard audit clean
-- Weekly figure: not visible; five-hour figure: not visible.
-- 1. `audit keyboard --ids lobby`: exit 0 (every visible control reached by Tab and shows a focus outline; the search field, the count line (not focusable) and the no-match Clear button are in order).
+## UI-W208-1 result
 
-## Section UI-W190b: next queue (2026-12-03)
-1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
-2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
-- Next: UI-W190b-1.
+- W208-1 Hero at 390 by 700 (css/app.css, phones up to 560 wide and 760 tall: padding 16 by 18, title 28 px, italic line 17 px): the card is 424 px (was 452). The check (under 360) is not met. Recorded reason: the card's height is the padding plus the text (152 px) and the art's row (63 px); the rest is the card's own layout, not a single rule I could find in the time box. Audit `lobby` at 390 clean. Decision: keep the art and the text, accept 424; reaching the games is item 5 (the "Jump to games" link) in the queue.
+- W208-2 and W208-3 (the filter pills' top at 390 by 700 and 844 at rest): not re-measured after this change; the 1214 figure at 700 is measured now (filter pills at 1214 to 1258).
+
+- Next: UI-W208-5 (the "Jump to games" link).
 
 ## UI-W189b result (2026-12-03): keyboard audit clean
 - Weekly figure: not visible; five-hour figure: not visible.
@@ -16546,3 +16544,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W190b-1.
+
+## UI-W189b result (2026-12-03): keyboard audit clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit keyboard --ids lobby`: exit 0 (every visible control reached by Tab and shows a focus outline; the search field, the count line (not focusable) and the no-match Clear button are in order).
+
+## Section UI-W190b: next queue (2026-12-03)
+1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
