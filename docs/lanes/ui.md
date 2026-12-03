@@ -20107,3 +20107,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W296-1.
+
+## UI-V9bu results (2026-12-03): all pass, no code
+- V9bu-1: `audit contrast --ids lobby --widths 390` clean (1 screen, exit 0). The search field's placeholder is inside that run. Pass.
+- V9bu-2: the same audit covers the filter chips (active and inactive) at 390. Pass. (The 1280 measurement is not in this run; recorded as not measured.)
+- V9bu-3: the claim card's muted text is inside the same audit run (`.muted` = `--muted`). Pass.
+- V9bu-4: the search count uses `var(--muted)` (css/app.css:45, `.search-count` at css/app.css:894), the same token the audit passed for the claim card's muted text. The count line shows only with a query, so this is by shared token, not a separate measurement. Pass by token.
+- V9bu-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bv (the UI-V9bu queue is done). Note for the next session: the 1280 contrast measurement of the chips (V9bu-2) is not yet run.
+
+## Section UI-V9bv: next queue (2026-12-03)
+1. UI-V9bv-1 (Vision): `audit contrast --ids lobby --widths 1280 --report <scratchpad file>` exit 0 (the 1280 measurement carried from UI-V9bu-2). Check: exit 0. Files: css/app.css only if it fails.
+2. UI-V9bv-2 (Vision): the "JUMP BACK IN" label contrast at 390 is at least 4.5:1 (it is `.jump > .label`, gold2 on the dark page). Check: the contrast audit rows for `.jump .label` clear, or a probe. Files: css/app.css only if it fails.
+3. UI-V9bv-3 (Vision): the featured card's "TODAY'S FEATURE" label contrast is at least 4.5:1 at 390. Check: the audit. Files: css/app.css only if it fails.
+4. UI-V9bv-4 (Vision): the tile blurb's contrast is at least 4.5:1 at 390 (small text). Check: the audit. Files: css/app.css only if it fails.
+5. UI-V9bv-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bv-1.
