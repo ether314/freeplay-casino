@@ -13601,3 +13601,12 @@ Next: UI-W100-5 (the keyboard pass after the lobby's CSS changes; none made in t
 - UI-W100 item 5 DONE: `audit keyboard --ids lobby`: clean (exit 0).
 - Section UI-W100 closed (items 2 to 5 done or decided; item 1 is the features-lane cross-lane note still to write: the card's two open labels and the 1466 px figure).
 Next: write the cross-lane note for item 1 in docs/lanes/cross-lane.md (the features lane reads it), then the next queue.
+- UI-W100 item 1 DONE: the cross-lane note for the features lane is in `docs/lanes/cross-lane.md` (the progress card's labels, the 1466 px first tile at 390 by 844). Section UI-W100 closed.
+
+## Section UI-W101: the queue (2026-12-03)
+
+Queue, each with the check that proves it:
+  1. The lobby hero at 390 by 844: confirm the first tile's position after the UI-W98 change is the only hero change needed (no new CSS). Check: `fold-check --ids lobby --width 390` prints the same figures as recorded in UI-W98.
+  2. Tile title widows across the 280 routes at 320 and 1366 px: `text-widows --widths 320,1366`, 0 one-word last lines. Check: exit 0.
+  3. Hover on touch devices: re-run `hover.cjs`-style probe on the lobby tile after the merge of `acfc116a`. Check: the tile lift is still guarded by `@media (hover: hover)` in `css/app.css` (grep).
+Next: UI-W101-1.
