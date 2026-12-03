@@ -1,6 +1,6 @@
 ## Art lane: the lobby's diamond loads a smaller copy on 1x screens
 
-On a 1x screen the lobby's diamond tiles loaded a 288 px copy drawn at 100 to 130 px, more than twice the size they needed. Those screens now load a 136 px copy (8.5 KB, lossless), which reads 39 to 47 dB against the master at the sizes the tiles are drawn at. Phones at 1.25x and 2x, and the hero's diamond, are unchanged.
+On 1x and 1.25x screens the lobby's diamond tiles loaded a 288 px copy, more than twice the size they were drawn at. 1x screens now load a 136 px copy (8.5 KB, lossless), which reads 39 to 47 dB against the master at the tiles' sizes; 1.25x screens load the 192 px copy, which reads 44 to 48 dB at the sizes it is drawn at. Screens at 1.5x and 2x, and the hero's diamond, are unchanged.
 
 ## Art lane: the Gem Rush plaques are sharp on phones and desktops
 

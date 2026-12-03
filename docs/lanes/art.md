@@ -9294,4 +9294,13 @@ Queue, three-hundred-and-fifty-first (2026-12-03)
 2. A 1.25x copy for the tile diamond: extend `tools/assets/diamond-136.py` to take the copy size and the drawn sizes as arguments (keep its defaults), then measure a lossless 160 px copy at 128, 134 and 140 px (a 1.25x screen's 107 CSS tile draws 134 px). Check: the script writes the copy only when every line reads 39 dB or more; if one reads under 39 dB, park it here with the numbers and leave js/lobby.js as it is.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41. Check: one line here.
 
-Next: queue 351 item 1.
+1. The 1.25x and 1.5x tile diamonds (`node tools/assets/sprite-ratio.cjs --routes lobby --cases 1366x768@1.25,390x844@1.5`, run after 1d730580): DONE, one out-of-band row. At 390 by 844, 1.5x, the diamond is in band (288 at 195 device px, ratio 1.48). At 1366 by 768, 1.25x, the diamond drew 157 device px and took `diamond-288.webp` (ratio 1.83), so the check exited 1 and named it. Fixed by item 2.
+2. A 1.25x copy for the tile diamond: DONE, without a new file. The shipped `diamond-192.webp` reads 49.2 dB at 128 px, 48.4 at 134 (1.43 times), 45.9 at 150, 45.0 at 157, 43.7 at 163 (1.18 times), and 36.6 at 193 (0.99 times: the 7e109131 case; scratch script `q351-192-at-125.py`). The 1.25x tile draws 134 to 163 device px, so the copy is offered to `(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)` only, as a second `source` in the tile's `picture`, after the 1x one. 1.5x and 2x keep the 288 copy. A 1.25x tile would reach 193 device px only at a 154 CSS box, which the 1366 sweep did not show (queue 352 item 1 checks the wider widths). After the change: sprite-ratio at 1366 by 768 1.25x, 390 by 844 1.5x, 320 by 568 1x, 390 by 844 1x and 1280 by 800 1x exits 0, with no new out-of-band rows (the 1.25x diamond at most 1.44 times).
+3. ui reply check: DONE. Since 19b2bd41 the only added lines in `docs/lanes/cross-lane.md` are the art lane's own (6fdda7eb and 70df49d3); no ui reply.
+
+Queue, three-hundred-and-fifty-second (2026-12-03)
+1. The 1.25x tile diamonds at the wider sizes: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1920x1080@1.25,1440x900@1.25`. Check: each diamond row with its file and drawn device width is named here; any row drawn at 193 device px or more that is served the 192 copy (the 36.6 dB case) is named and parked, with the number.
+2. The layout of the 1.25x source at 1366 by 768, 1.25x: HEAD against the working tree with animations frozen (the `q350-boxes2.cjs` method, served through a route for `js/lobby.js`). Check: the diamond's x, y and width match HEAD to 0.01 px; if they do not, name the row and the offset.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41 (or since the last check). Check: one line here.
+
+Next: queue 352 item 1.
