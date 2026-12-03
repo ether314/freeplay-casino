@@ -4123,10 +4123,19 @@ Written when the fiftieth queue closed. Twenty-one queues have found no art defe
 ### Queue, fifty-second (2026-12-03)
 Written when the fifty-first queue closed. Twenty-two queues have found no art defect. The sizing, containment and colour checks pass at every point measured. The fifty-second queue returns to the owner-facing surfaces the lane owns, the lobby tiles, at the widths and states not yet read, and records the first state that a player sees before any interaction.
 
-1. The 3D lobby tile at 1280 by 800, device pixel ratio 1, before any hover, at the first load (no search). Check: a capture of the tile's art at rest, read by eye for the drum's edges and the "3D" badge; change only if a defect shows.
-2. The base lobby tile at 320 by 640, device pixel ratio 1, at the first load (no search). Check: the same read, for the tile's frame and POPULAR badge; change only if a defect shows.
-3. The Boost lobby tile at 390 by 844, device pixel ratio 1, at the first load (no search). Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
-4. The lobby's tile order at 390 by 844: the three Gem Rush tiles' order, read from their DOM sequence. Check: the order is the one the notes name; change only if it is not.
-5. The notes: the fifty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q52/q52-3d-first-load-1280.png`, scratchpad): the 3D lobby tile at 1280 by 800, device pixel ratio 1, at first load. The crown, diamond and 7 are sharp, and the "3D" badge sits inside its top-left corner. Check: a capture of the tile's art at rest, read by eye for the drum's edges and the "3D" badge; change only if a defect shows.
+2. RECORDED 2026-12-03, a lobby-structure limit, no art change: at 320 by 640 on first load the lobby renders no base Gem Rush tile image (its only `img` is the coin SVG), so the base tile cannot be captured at first load; it appears after a search. Logged to the ui lane in `cross-lane.md`. Check: the same read, for the tile's frame and POPULAR badge; change only if a defect shows.
+3. RECORDED 2026-12-03, a lobby-structure limit, no art change: at 390 by 844 on first load the Boost tile is not rendered either (the lobby shows a "Gem Rush Boost" label without its tile image), so the Boost tile cannot be captured at first load; it appears after a search (`q46/m49.cjs`). Check: the same read, for the BOOSTED badge and the orange frame; change only if a defect shows.
+4. RECORDED 2026-12-03, no change, read from the DOM (`q52/order.cjs`, scratchpad): the first-load lobby's Gem Rush labels appear in the order "Gem Rush 3D", "Gem Rush Boost", "Gem Rush 3D HD". The notes name no order to compare with, so the item is recorded, not judged. Check: the order is the one the notes name; change only if it is not.
+5. DONE 2026-12-03 (this line): the fifty-second queue's notes check; the fifty-third queue is written below.
+
+### Queue, fifty-third (2026-12-03)
+Written when the fifty-second queue closed. Twenty-three queues have found no art defect. The first-load lobby renders the 3D tile and the "Gem Rush 3D HD" and "Gem Rush Boost" labels, but no base or Boost tile image; the base and Boost tiles appear after a search. The lobby's structure is the ui lane's, so the fifty-third queue reads what the lane's art does show on first load and what the search reveals.
+
+1. The "Gem Rush 3D HD" label's tile on first load, at 1280 by 800, device pixel ratio 1. Check: the label's tile exists and shows art from the lane's files; read by eye; change only if its art is missing or from another game.
+2. The 3D tile's art at 390 by 844, device pixel ratio 2, on first load. Check: a capture read by eye for the same edges as the 1280 read; change only if a defect shows.
+3. The Boost tile's art after a search, at 1280 by 800, device pixel ratio 2. Check: the tile's art, with the search, read by eye; change only if a defect shows.
+4. The base tile's art after a search, at 390 by 844, device pixel ratio 2. Check: the tile's art, with the search, read by eye; change only if a defect shows.
+5. The notes: the fifty-third queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
