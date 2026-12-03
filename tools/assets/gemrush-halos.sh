@@ -13,7 +13,7 @@ for item in $HALOS; do
   convert -size 384x384 radial-gradient:"rgba($rgb,0.85)"-"rgba($rgb,0)" "$TMP/$name-glow.png"
   convert "$TMP/$name-glow.png" "assets/symbols-3d/$name.png" -background none -composite "$TMP/$name-halo-384.png"
   convert "$TMP/$name-halo-384.png" -resize 288x288 "$TMP/$name-halo-288.png"
-  convert "$TMP/$name-halo-384.png" -quality 90 "assets/symbols-3d/webp/$name-halo.webp"
+  convert "$TMP/$name-halo-384.png" -define webp:lossless=true -define webp:method=6 "assets/symbols-3d/webp/$name-halo.webp"  # lossless (art lane, queue 174): the lossy masters read 33 to 40 dB against their truth
   convert "$TMP/$name-halo-288.png" -define webp:lossless=true -define webp:method=6 "assets/symbols-3d/webp/$name-halo-288.webp"  # lossless (art lane, queue 164): the diamond takes its 288 in the chooser
 done
 rm -rf "$TMP"
