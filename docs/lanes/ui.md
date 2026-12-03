@@ -18027,3 +18027,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. Vision: the Lottery number cells sink on press at 390. Check: transform changes while pressed on `.lt-num`.
 
 - Next: UI-W267-1.
+
+## UI-W267 results
+
+- W267-3 Blackjack Deal press at 390: sinks 2 px (`.btn-primary:active`). Pass.
+- W267-4 Wheel Spin press at 390: sinks 2 px. Pass.
+- W267-5 Lottery number press at 390: no change before the fix (a gap). Fixed (UI-W267-5 in css/app.css): `body .lt-num:active:not(:disabled)` sinks 2 px. Now matrix(1, 0, 0, 1, 0, 2). Audit `--ids lottery --widths 390` exit 0.
+- W267-1 Roulette Tab order and W267-2 Dice press at 320: carried to W268.
+
+## Section UI-W268: next queue (each with its check)
+
+1. Roulette Tab order: a Tab walk from the top of #/roulette at 390 reaches Spin within the first 40 stops, with no trap (carried from W267-1).
+2. Dice mode press at 320: transform changes while pressed, and `audit --ids dice --widths 320` is clean (carried from W267-2).
+3. Keno pick cells press at 390: transform changes while pressed on `.kn-cell`. Check: a press measurement.
+4. Mines cells press at 390: transform changes while pressed on `.mn-cell`. Check: a press measurement.
+5. Vision: Roulette spots press at 390: transform changes while pressed on `.spot`. Check: a press measurement.
+
+- Next: UI-W268-1.
+

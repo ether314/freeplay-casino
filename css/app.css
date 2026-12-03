@@ -179,6 +179,8 @@ html { scroll-padding-top: 140px; }
 @media (hover: hover) { .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(227, 180, 94, 0.28); } }
 /* UI-W266-4: the two-option picks (Coin Flip Heads and Tails, Dice modes) had no press state; a tap sank 2 px so the choice reads as pressed. */
 body .dice-mode:active:not(:disabled) { transform: translateY(2px); }
+/* UI-W267-5: the Lottery number cells had no press state (measured: transform unchanged while pressed). Same 2 px sink. */
+body .lt-num:active:not(:disabled) { transform: translateY(2px); }
 .tile:active { transform: translateY(-1px) scale(0.985); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); transition-duration: 0.08s; } /* UI-W232-2: a touch press gives a visible answer before the route changes */
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
 
