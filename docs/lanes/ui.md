@@ -11159,3 +11159,33 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 2026-12-03: UI-V53-3 closed, the tool fixed, not the game: the mound's centre on the Whack-a-Gem route is covered by `div.mg-overlay` (the start card, shown before a game begins), so no tap there reaches the mound. `tools/ui/tap-size.cjs` now skips a target whose centre is covered by an unrelated overlay (a tap there cannot reach it). Result: 0 under 44 px on all routes; the hole button stays measured at 67 px (320) and 91 px (390). Caveat recorded: the checked count moved from 3745 to 3771 between the two runs (the page state varies between runs); the count is a measurement, not a gate.
 - Section UI-V53 closed. Next: write UI-V54 from the Vision list before starting its first item.
+
+## Section UI-V54: the remaining checks on the Arcade and Progress pages, and the game titles (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs contrast --ids arcade,progress` at 390 and 1280 px. Result: PASS, 4 screens clean (exit 0).
+2. Vision: `dialog-widows.cjs`. Result: PASS, 294 dialogs and 602 paragraphs, 0 one-word last lines (exit 0).
+3. Vision: `title-sizes.cjs` at 320, 390 and 1280 px (two sizes or fewer per width). Result: PASS at 1280 (two sizes: 26 px on 256 routes, 30.4 px on 9); 15 routes at 1280 have no visible game title (`h1.sr`, hidden from sight by design, e.g. slots, wrath, gem3d, girls). Decision: keep it as it is; the stage art and the Paytable carry the name. Not verified visually: a future pass should screenshot one of the 15 (slots) to confirm the art shows the title, and record the result here.
+4. Vision: `title-sizes.cjs` at 320 and 390 px (the same two-size check). Check: exit 0 at both widths.
+5. Vision: `small-text.cjs --below 11 --width 1280` on the lobby. Check: a count and the classes named.
+
+- 2026-12-03: UI-V54-4 PASS: `title-sizes.cjs` at 320 px (two sizes: 22 px and 22.4 px) and 390 px (26 px and 22.4 px), exit 0 at both. The 14 and 16 routes with no visible title are the same `h1.sr` routes as at 1280 px.
+- 2026-12-03: UI-V54-5 PASS: `small-text.cjs --below 11 --width 1280`: 0 text elements under 11 px on the 280 routes (CSS-size 0 as well).
+- Section UI-V54 closed. Next: write UI-V55 from the Vision list before starting its first item. Verified (UI-V54-3): the slots screen at 1280 px shows "GEM RUSH" on the stage marquee above the reels, so the hidden `h1.sr` is a screen-reader heading, not a missing title (screenshot `v54-slots-1280.png` in the scratchpad).
+
+## Section UI-V55: the lobby at 1024 and 1280 px, read as a player would (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's hero and first tile row at 1024 px: the first tile row starts above the fold (about 900 px tall viewport). Check: a measured top of the first `.tiles` row at 1024 by 768 px; a reading only (the hero is a recorded decision, section 33).
+2. Vision: the lobby's search row at 1280 px: its input's width and the chips' row stay on one line. Check: a measured width and line count.
+3. Vision: the lobby's tile titles at 1280 px: the recorded widow limit (section 104) still lists only those tiles. Check: `text-widows.cjs` at 1280 lists lobby tile titles only.
+4. Vision: `landscape-check.cjs --viewports 1024x768` (a laptop-sized window). Check: no sideways scroll on any route.
+5. Vision: `fold-check.cjs` at 1024 by 768 px for the game screens. Check: a count and the routes whose main button is below the fold.
+
+- 2026-12-03: UI-V55-4 reading (recorded limit): `landscape-check.cjs --viewports 1024x768`: 281 screens, sideways scroll 0, dialogs 295 opened with Close in reach 0. Nine game screens need a scroll to reach the main action in a 1024 by 768 window (diceduel and diceduelboost, keno and kenoboost, lottery, roulette and rouletteboost, sixsymbols and sixsymbolsboost; the action sits 4 to 244 px below the fold). The lobby's first tile row starts at 886 px. Decision: a recorded limit, not a fix: the stage is tall by design on 4:3 landscape, the action is reachable by scrolling, and a shorter stage would change the game screens for every width.
+- 2026-12-03: UI-V55-5 not run: `fold-check.cjs` checks 390 by 844 px only (its header names that size); a 1024 by 768 check would need a new option in the tool. Recorded; not started.
+- 2026-12-03: UI-V55-1 and UI-V55-2 and UI-V55-3 are the next items.
+
+Next: UI-V55-1 (the lobby's first tile row at 1024 by 768 px: measured as 886 px top above; a reading only), then UI-V55-2 and UI-V55-3.

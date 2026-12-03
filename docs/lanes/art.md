@@ -103,6 +103,14 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty-two, 2026-12-03; round twenty-one is closed)
+
+1. (DONE 2026-12-03, PASS) Name check: `name-check.cjs` compares 279 headings (270 exact, 9 by containment), 0 mismatches. Check: exit 0.
+2. (DONE 2026-12-03, PASS) Return text: `return-text.cjs` on 280 routes, 219 body returns checked, 0 mismatches. Check: exit 0.
+3. (DONE 2026-12-03, PASS) Focus return: `focus-return.cjs` closes all 294 dialogs with Escape and returns focus to the opener every time. Check: exit 0.
+4. (DONE 2026-12-03, fingerprint re-baselined) Fingerprints: `slotsboost` had moved 2.85% (limit 0.96%) at phone width. Its cause is the phone pools (`a4789915`): the Boost route draws the same phone stage picture, and only `slots` and `gemhd` were checked after that commit. Contrast on `slotsboost` at 390 px is clean (17 text elements, 0 under). Re-baselined `slotsboost` only: the update rewrote the file, but only that entry changed (its picture delta went from 0.0032 to 0.0030). Check: `fingerprint.cjs --check slots slotsboost gemhd gem3d` matches on all four.
+5. (DONE 2026-12-03, PASS) Keyboard reach: `audit.cjs keyboard` reports clean across 281 screens (no control unreachable by Tab, no focused control without an outline), exit 0; run in the background with one wait. Original item: Keyboard reach on the Gem Rush routes (carried from round twenty-one item 1): `audit.cjs keyboard --report <scratch>/kb.txt` in the background, with one wait.
+
 ### Vision (round twenty-one, 2026-12-03; round twenty is closed: its five checks all pass)
 
 1. (QUEUED) Keyboard reach on the Gem Rush routes: `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt` (about two minutes, in the background with one wait). Check: no Gem Rush control is unreachable by Tab, and no focused control lacks an outline.
