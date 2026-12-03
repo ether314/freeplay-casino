@@ -15,11 +15,13 @@ const SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emer
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
 const img = (name) => gem.spriteIcon(`assets/symbols-3d/webp/${SPRITES[name]}`, LABEL[name] || name);
 
-function paytable(pay = PAYTABLE, name = 'Vault Rush 3D') {
+function paytable(pay = PAYTABLE, name = 'Vault Rush 3D', scale = 1) {
   const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
     h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
   );
-  const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${c.mult}`).join(', ');
+  // The boosted variant pays its coins, jackpots and GRAND on the coin scale (holdwin-math.js), so the text states those figures.
+  const x = (m) => String(Number((m * scale).toFixed(2)));
+  const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${x(c.mult)}`).join(', ');
   modal({
     title: `${name} paytable`,
     className: 'wide',
@@ -28,7 +30,7 @@ function paytable(pay = PAYTABLE, name = 'Vault Rush 3D') {
       { class: 'paytable' },
       h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
       h('p', { class: 'muted', text: `Line values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild.` }),
-      h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between 0.5× and 10× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${GRAND} your bet.` }),
+      h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between ${x(0.5)}× and ${x(10)}× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${x(GRAND)} your bet.` }),
       h('p', { class: 'honest', text: pay === BOOST_PAYTABLE
         ? 'Same machine as the flat Vault Rush, on the boosted table: long-run return is about 102%, so on average the game pays back about ₿102 for every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.'
         : 'Same math as the flat Vault Rush: long-run return is about 99%, so on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.' }),
@@ -129,7 +131,7 @@ const cfg = {
   pay: PAYTABLE,
   scale: 1,
   paytable() {
-    return paytable(this.pay, this.paytableName);
+    return paytable(this.pay, this.paytableName, this.scale ?? 1);
   },
   async bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total }) {
     const cells = coinCells(grid);
