@@ -13929,3 +13929,18 @@ Next: UI-W116-1 (the lobby tile count per row at 1366 px).
 - UI-W115 item 2 DONE: `text-widows --widths 1366 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W115 item 3 DONE: `tap-size --width 768 lobby`: 198 pointer targets, 0 under 44 px (exit 0).
 - UI-W115 items 4 and 5: not run; they apply only after a tile change, and none was made in this section.
+- UI-W116 item 1 DONE: `grid-widows --widths 1366 --ids lobby`: clean (exit 0).
+- UI-W116 item 2 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
+- UI-W116 item 3 DONE: `text-widows --widths 1280 --ids progress`: 649 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W116 item 4 DONE: `tap-size --ids gemswap`: 196 pointer targets, 0 under 44 px (exit 0).
+- UI-W116 item 5 DONE: `audit --ids lobby --widths 390`: clean (exit 0).
+
+## Section UI-W117: the next Vision list (2026-12-03)
+
+UI-W116 passes with no new fault. Five new Vision items, each with its check:
+  1. Lobby tap sizes at 1280 px: `node tools/ui/tap-size.cjs --ids lobby`, 0 under 44 px at a desktop width.
+  2. Arcade keyboard focus at 390 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 390`, exit 0.
+  3. Progress title sizes at 1280 px: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
+  4. Lobby contrast at 1280 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 1280`, exit 0.
+  5. Arcade layout at 390 px: `node tools/ui/audit.cjs --ids arcade --widths 390`, exit 0.
+Next: UI-W117-1 (the lobby tap sizes at 1280 px).
