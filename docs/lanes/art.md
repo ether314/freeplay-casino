@@ -1839,10 +1839,15 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - MK3 (DONE 2026-12-03, PASS by eye, from the 320 by 568 and 2x tile read in round 250): the Gem Rush 3D tile's seven is sharp with its red face and gold edge at its drawn size. No change.
 - ML3 (DONE 2026-12-03, PASS by eye): at 1366 by 768 and 1x, the 3D coin (`lg3-1366-1.png`) and the flat coin sprite (`ml3-flat-1.png`) both read as gold with a clear ₿ face; the sprite is a little brighter (`ml3-coins.png`, scratchpad). No change.
 - MM3 (DECIDED 2026-12-03, the material item stands): at 390 by 844 and 2x the 3D coin reads bronze in most frames, which meets this item's threshold. The change it would need is the coin's material and lights, which are KK, LE3 and LF3, and MD3 and LJ3 showed that a light change alone is too small a gain. No separate change here.
-- MN3 (Vision, queue): the hero's copy at 390 by 844 and 2x over eight frames, for any frame where the copy's first word meets the coin or the ruby. Check: count the frames; record the figures; no change unless a frame hides a word.
-- MO3 (Vision, queue): the Vault Rush tile at 1280 by 800 and 2x, by eye for the coins' gold and the crown's facets. Check: the tile reads as gold and sharp at its drawn size; no change unless soft.
-- MP3 (Vision, queue): the Gem Rush 3D tile's diamond at 320 by 568 and 2x, against the 390 read (KX2). Check: the facets read at the narrowest phone; no change unless the facets are lost.
-- MQ3 (Vision, queue): the flat hero's coin at 320 by 568 and 2x with WebGL off, by eye, against LV3's read. Check: the coin reads gold at its dim level; decide with no change if it does.
+- MN3 (DONE 2026-12-03, PASS, from the LA2 sheet, `la2-390-sheet.png`): the cluster sits above the title, and the ruby touches the title's line but never reaches the body copy, so no frame hides a copy word.
+- MO3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1280 by 800 and 2x (`mo3-tile-webgl-1.png`, scratchpad): the coins are bright gold with clear ₿ faces, and the crown is sharp. The ₿2.50 bubble covers part of the crown's top point in this frame; it is a placed tile overlay, so no change is made.
+- MP3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 320 by 568 and 2x (`mp3-mp3-tile-webgl-0.png`, scratchpad): the diamond shows clear facets, and the crown and the seven are sharp. No change.
+- MS3 (Vision, queue): the flat hero's coin at 320 by 568 and 2x with WebGL off, by eye (the open part of MQ3, which was not read in round 250). Check: the coin reads gold at its dim level; decide with no change if it does.
+- MT3 (Vision, queue): the ₿2.50 bubble over the crown's top point on the Vault Rush tile (MO3), at 1280 by 800 and 2x. Check: whether the bubble hides a point for more than a fifth of the tile's frames; if so, record it, and decide with no change because the bubble is a placed overlay.
+- MU3 (Vision, queue): the Vault Rush tile at 390 by 844 and 1x, by eye for the coins at 1x. Check: the coins read as gold at 1x; no change unless the faces are lost.
+- MV3 (Vision, queue): the Gem Rush 3D tile's crown at 390 by 844 and 2x, by eye for its gems. Check: the gems read as coloured; no change unless they are lost.
+- MW3 (Vision, queue): the hero's cluster placement at 1366 by 768 and 1x, measured for the diamond's top edge against the card's top border. Check: the diamond clears the border in eight frames; record the frame numbers.
+Started now: MS3, measured first (the flat hero's coin at 320 by 568 and 2x with WebGL off, `hero-nogl-320x568-2x.png` at 2x, read by eye).
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
 
@@ -4457,6 +4462,20 @@ Written when the seventy-ninth queue closed, so the next run starts from a queue
 
 1. The base Gem Rush Paytable at 1280 by 800, 2x (after the Paytable link): a look at the crown row, the star note and the Close button for any static art defect, as the 3D Paytable was read in the seventy-ninth queue. Check: a named capture, decided either way.
 2. The Boost Paytable at 390 by 844, 3x: a look at the copper Paytable title, the crown row and the rule note for any static defect. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eightieth, results (2026-12-03)
+1. DECIDED, no static art defect: the base Paytable at 1280 by 800, 2x (`q28/q77/pt-base-1280.png`). The gem and crown icons are crisp, the figures fit, and Close sits clear of the star note.
+2. DECIDED, no art defect; a layout finding for the ui lane: the Boost Paytable at 390 by 844, 3x (`q28/q77/pt-boost-390.png`). Icons are crisp, but the "Long-run return" note runs under the Close button at scroll top. Logged for the ui lane in `cross-lane.md`; no art change.
+3. Closed: the eightieth queue ends here.
+
+Queue, eighty-first (2026-12-03)
+Written when the eightieth queue closed. Three open looks, each a named capture.
+
+1. The base Gem Rush reels at 1280 by 800, 2x (`#/slots`): a look at the reel symbols and the frame in the desktop layout, for static art defects. Check: a named capture, decided either way.
+2. The Boost reels at 1280 by 800, 2x (`#/slotsboost`): the same look for the copper machine. Check: a named capture, decided either way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
