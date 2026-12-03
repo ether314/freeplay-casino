@@ -7768,6 +7768,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   - Z3: the title check (`title-check.cjs`) and name check (`name-check.cjs`) after the S and U changes. Check: both exit 0.
   - Z4: the lobby widows at 1280 (`text-widows.cjs --widths 1280`, lobby entries). Check: the count is recorded and not higher than 33.
   - Z5 (Vision): the sideways landscape check after the W3 limit (`landscape-check.cjs --viewports 844x390`). Check: the count is recorded and not higher than 526.
+- 2026-12-03: Z2 clean: whole-lobby smoke test (background, pid waited): exit 0, 281 routes with `"errors": "none"`, no other error lines.
+- 2026-12-03: Z3 clean: `title-check.cjs` exit 0 (280 game titles name their tile; lobby title "Freeplay"); `name-check.cjs` exit 0 (280 tiles, 271 exact and 9 by containment, 0 mismatches).
+- 2026-12-03: Z4 recorded: lobby widows at 1280 = 33, at the limit of 33 (not higher).
+- 2026-12-03: Z5 recorded: `landscape-check.cjs --viewports 844x390`: 281 screens, sideways 0, main action below the viewport 262 (recorded limit was 526, so not higher), dialogs with Close out of reach 0. The script exits 1 on the 262 folds, which are the known landscape limit, not a new regression.
+- 2026-12-03: Z1 covered: the sideways pass at 844 by 390 is clean (sideways 0 in the Z5 run above; the earlier 844 by 390 audit was clean too).
+- 2026-12-03: queue empty after Z1 to Z5 (all done). Next: the next five items, to be written from the Vision list below.
   - Y1 (done, see the log): the full audit in the background (`node tools/ui/audit.cjs all --report FILE`, one pid wait). Check: `ALL: clean`, `DONE exit=0`.
   - Y2 (sample clean; full 280-route run still open): the audit at 667 by 375 for every table route (`audit.cjs --widths 667 --height 375`). Check: clean, or each finding fixed in its own file.
   - Y3 (done, see the log): the arcade stat boxes at 390 after the X changes (`arcade-hud.cjs --widths 390`). Check: exit 0.
