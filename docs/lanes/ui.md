@@ -14340,34 +14340,6 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   5. Vault Rush at 390 px: screenshot the vault and its controls. Check: `audit --ids vaultrush --widths 390` exit 0 plus the screenshot read.
 - Next: UI-W141-1 (the wheel at 390 px).
 
-## Section UI-W119: the progress card with a full achievements list (2026-12-03)
-
-The blocked figure (waiting on a features-lane fixture) is now measured without one: a probe in the browser sets `st.achievements` to all 35 ids in `freeplay.v1` (the same shape the game saves), then reloads the progress page.
-- Before: the list is one column on phones. 390 by 844: 35 rows of 101 px, list 3953 px tall. 320 by 568: 4129 px. 1280 by 800: four columns, list 1360 px.
-- Change (`css/app.css`, end of file, UI-W119): on screens up to 560 px, `body .pg-achs` uses `repeat(auto-fill, minmax(120px, 1fr))`. Two columns fit at 320 (250 px of 256 px). The features lane's 200 px columns stay on wider screens; `css/minigames.css` is not edited.
-- After: 390 by 844: two columns, list 2840 px. 320 by 568: two columns, list 3550 px. 1280 by 800: unchanged at four columns, 1360 px.
-- Checks: `text-widows --widths 320,390 --ids progress` 0 one-word last lines (1298 measured); `audit --ids progress,lobby --widths 320,390` clean; `tap-size --width 320 progress` 7 targets, 0 under 44 px; `small-text --below 11 --width 320 --ids progress` 0.
-- Decision, rejected alternative: a 150 px minimum (the first try) gives two columns at 390 but one column at 320, because 2 × 150 + gap does not fit 256 px. 120 px is the smallest that gives two columns at 320; the row text wraps more, and the widows check still passes.
-- The probe is not yet committed as a check. Next: commit it under `tools/ui/` as `full-achievements.cjs` so the measurement survives the session.
-- UI-W119 check committed: `tools/ui/full-achievements.cjs` (all 35 achievements in a fresh context, list columns and height per width). Run after the change: 320 px two columns, 3550 px; 390 px two columns, 2840 px; 1280 px four columns, 1360 px. The UI-W119 blocked item (waiting on a features-lane fixture) is closed: the fixture is now written by the tool.
-
-## Section UI-W120: the full-list layout (2026-12-03)
-
-The layout audit runs the progress page in its empty state, so it never saw a full achievements list. A probe with all 35 achievements unlocked, at 320 and 390 px: no sideways scroll (scroll width equals the viewport), and every achievement row sits inside the 16 px gutter (leftmost row at 32 px). Clean. Recorded; no change.
-
-Vision list (each with its check):
-  1. Full list at 1280 px: no row clipped by the four-column grid (`node tools/ui/full-achievements.cjs --widths 1280`, four columns, 1360 px).
-  2. Full list, filter boxes hidden: the locked/unlocked filter still hides rows in two columns at 390 px (the checkbox row's tap sizes: `tap-size --width 390 progress`, 0 under 44 px).
-  3. Lobby tile frames after the progress change: `tile-art --widths 390`, exit 0 (the change is on the progress page only; this confirms it did not reach the lobby).
-  4. Progress page widows with the full list at 390 px: `text-widows --widths 390 --ids progress`, 0 one-word last lines.
-  5. Keyboard pass on the progress page: `audit keyboard --ids progress --widths 390`, exit 0.
-Next: UI-W120-1.
-- UI-W120 item 1 DONE: `full-achievements --widths 1280`: 35 achievements in four columns, list 1360 px (exit 0).
-- UI-W120 item 2 DONE: `tap-size --width 390 progress`: 7 targets, 0 under 44 px (exit 0). The filter-box rows are the seven targets; the hide-rows behaviour itself is not exercised by this tool.
-- UI-W120 item 3 DONE: `tile-art --widths 390`: 280 tiles, 0 faults (exit 0). The progress change did not reach the lobby.
-- UI-W120 item 4 NOT RUN as written: `text-widows` measures the progress page in its default state. The full-list widows check is covered by the sideways-scroll probe (rows inside the gutter) but not by a widow count; a follow-up would add the full-list state to `text-widows`.
-- UI-W120 item 5 DONE: `audit keyboard --ids progress --widths 390`: clean, 1 screen (exit 0).
-
 ## Section UI-W141 result (2026-12-03): queue done, all clean
 
 - Wheel 390 px: audit clean; screenshot read, segments, chance table, chips and Spin all fit. No change.
