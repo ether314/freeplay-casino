@@ -16937,3 +16937,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Roulette history chips (the last numbers) on one line at 320 (measured). Check: recorded line count; `audit --ids roulette --widths 320` exit 0.
 
 - Next: UI-W224-1.
+
+## UI-W196b result (2026-12-03): Table games count agrees
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Table games with "dice": 34 visible tiles, count "34 games match “dice”". Agrees. Clean.
+
+## Section UI-W197b: next queue (2026-12-03)
+1. Vision: a search keeps its text when the player changes the filter chip (the field value and the count stay; the count re-reads for the new filter). Check: probe type "dice", click Slots, then Table games: the field still reads "dice", and the count reads 0 then 34.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W197b-1.
