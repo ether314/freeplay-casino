@@ -4924,3 +4924,15 @@ Hundred-and-thirteenth items 1 and 2 (2026-12-03, `q107/copies.cjs`, the tile im
 3. The Vault Boost tile (`artVault` in `vaultboost`'s lobby slot): confirm the Boost tile fetches the same copies as the base Vault tile at 390 by 844, 2x (one line naming any difference). Check: one line in the notes.
 4. The star at 320 by 568 (star-192, 0.97): in band, and the star is the HD tile's centre; confirm by eye that the 192 copy is not soft at that size. Check: one line in the notes.
 5. The ui lane's reply on the Vault icon column and pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-thirteenth Vision 1 to 5 (2026-12-03):
+- Vision 1 (TESTED, no change): a throwaway copy of the site (`q107/site`, not the repo) with `sym3()`'s default `sizes` at `min(30vw, 96px)` gives the same 320 pick: crown-288 at 1.52, drawn 189 device px. The `sizes` string does not move the pick at this width, so the 192 copy is not reached by narrowing `sizes`. The known limit stays; the cause is still the unexplained selection in the earlier notes. No change to `js/lobby.js`.
+- Vision 2 (DECIDED, no change): the diamond's 288 copy is 30,166 bytes and the 384 original is 47,318 bytes (+57 percent). At 390 px the 288 copy is already in band at 1.15, and a 384 copy would be 0.94: a small ratio gain for 17 KB, so the 288 stays.
+- Vision 3 (DONE by construction): `js/main.js` gives both `vaultrush` and `vaultboost` the same `lobby.artVault` function, so the Boost tile draws the base tile's copies; the BOOSTED badge is the only difference.
+- Vision 4 (DONE, by eye, from `q107/t320-3.png`, read earlier this round): the star at 320 by 568, 2x (star-192, 0.97) is sharp; the 192 copy holds at this size.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
+
+Queue, hundred-and-fourteenth (2026-12-03), open
+1. The Gem Rush HD tile's centre star at 390 by 844, 2x: the 288 copy at 1.13 (in band), by eye, against the 320 read: one line. Check: one line in the notes; a soft star gets its own item.
+2. The lobby's Vault tile at 390 by 844, 1x (the 1x phone), the crown's copy and ratio via `copies.cjs` with DPR 1: one line naming the copy and its ratio. Check: the ratio is in 0.9 to 1.5, or it gets its own item.
+3. Write the hundred-and-fourteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
