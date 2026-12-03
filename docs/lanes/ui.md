@@ -7737,11 +7737,19 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: U3 clean on a single page: blackjack boost Deal at 667 by 375 ends at 355 px (fresh page, 400 ms, 1.2 s and 3 s waits all agree). The 684 px reading was from the parallel-page check, so the screen is in view.
 - 2026-12-03: U1 done: the lobby tile titles at 600 px were 3 lone-word widows ("Over Fourteen Boost", "Small Doubles Boost", "Lucky Doubles Boost"). `css/app.css`: in the 561 to 700 px band the tile title is 18 px (was 19 px). Lobby widows at 600: 0. Unchanged at 390 (3) and 1280 (33). Title sizes at 600 still two. Audit clean on dice and the lobby.
 - 2026-12-03: U2 clean: under-11 px text at 320 px is 0 on all 280 routes (the wheel's 74 elements from UI-T320 were fixed by the J1 to K2 changes). Audit clean on wheel. The UI-T320 limit is closed.
-- 2026-12-03: queue, next five (each with its check; U4 is next, recorded):
+- 2026-12-03: U4 done: the Edge Walk Boost note is now in docs/lanes/cross-lane.md for the games lane (the title's wording is theirs). Non-lobby widows at 600 px: 1, the same title.
+- 2026-12-03: queue empty after U1 to U5; the next five (V1 to V5) are written below. V1 is next.
+- 2026-12-03: queue, next five (each with its check; V1 is next):
+  - V1: the 600 px non-lobby widow count (`text-widows.cjs --widths 600`): 1 (Edge Walk Boost, games lane). Check: unchanged; no new non-lobby widow at 600, 390 or 320 px.
+  - V2: small text at 390 px by 844 (`small-text.cjs --below 13 --width 390`) after the U1 and S changes. Check: 0.
+  - V3: dialog widows at 1280 (`dialog-widows.cjs --width 1280`). Check: exit 0.
+  - V4: arcade stat boxes at 1280 (`arcade-hud.cjs --widths 1280`). Check: exit 0.
+  - V5 (Vision): the lobby's tile titles at 1024 (`text-widows.cjs --widths 1024`). Check: the lobby count is recorded; fix any lone-word title in the 961 to 1100 px band with a band rule like U1's.
+
   - U1 (done, see the log): the lobby's three title widows at 600 px (T2, a recorded limit). Look for a lobby title size in the 561 to 700 px band that leaves no lone word on a tile title, keeping the two-sizes rule for the lobby's titles. Check: `text-widows.cjs --widths 600` lobby count is 0 or lower than 3, and `title-sizes.cjs --widths 600` still shows at most two sizes.
   - U2 (clean, see the log): the Lucky Wheel at 320 by 568 (UI-T320, a recorded limit). Re-measure its table at 320 px after the J1 and K2 changes, and fix one cell class if it is still under 11 px. Check: `small-text.cjs --below 11 --width 320 --list` shows fewer wheel entries, and the audit is clean on wheel at 320.
   - U3 (clean, see the log): the landscape check at 667 by 375 (blackjack boost reads 684 px under parallel pages; M2). Measure it with one page at a time for that route only. Check: the route's reading in the single-page run is 375 px or less.
-  - U4: the game-title widow Edge Walk Boost at 600 px (T3, a games-lane note). Confirm the note is still in the games lane's notes, and leave it. Check: `text-widows.cjs --widths 600` shows one non-lobby entry, with the note in place.
+  - U4 (done, see the log): the game-title widow Edge Walk Boost at 600 px (T3, a games-lane note). Confirm the note is still in the games lane's notes, and leave it. Check: `text-widows.cjs --widths 600` shows one non-lobby entry, with the note in place.
   - U5 (clean, see the log): `small-text.cjs --below 13 --width 1024 --height 768` after the K1 and S3 changes. Check: 0.
 
   - T1: the remaining 600 by 900 folds (`fold-check.cjs --width 600 --height 900`, 14 at last run; R2 is a recorded limit). Look at the slots and slotsboost HUD height again, this time measuring each change over three runs because the reading moves with the boost state. Check: the slots routes are in view in all three runs, or the limit is re-recorded with the three readings.
