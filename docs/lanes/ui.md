@@ -13308,3 +13308,7 @@ Next: UI-W87-1: write five new Vision items from the lane goal (the phone-width 
 - Section UI-W87 item 1 closed.
 
 Next: UI-W87-2: the full keyboard pass on every route after the latest merges: `audit keyboard` (about two minutes; foreground), record, then ship.
+- UI-W87-2 DONE: `audit keyboard` after the latest merges: clean on 281 screens (exit 0).
+- Section UI-W87 closed.
+
+Next: UI-W88-1: the standing re-check set after each games push is `text-widows --widths 320,390`, `audit keyboard`, `fold-check --width 390`, and `tap-size --width 390` (all routes). Run it as UI-W88 and record the counts against UI-W81, UI-W83 and UI-W87. Start with `tap-size --width 390` on every route.
