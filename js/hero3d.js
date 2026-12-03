@@ -62,10 +62,9 @@ export async function mountHero3D(container) {
   key.position.set(3, 4, 6);
   scene.add(key);
 
-  // the environment reflection is what makes gold and glass read as real. The models have no envMap of their own, so the renderer takes the reflection's
-  // strength from scene.environmentIntensity (1 by default), not from material.envMapIntensity: the old 3.2 loop did nothing. 2.4 lifts the coin's mean
-  // luma from 231 to 241 at 1280 and from 145 to 150 at 390 (art lane, round 255, ZS5); the diamond's mean is within 5 percent of its value at 1280
-  scene.environmentIntensity = 2.4;
+  // the environment reflection is what makes gold and glass read as real. The models have no envMap of their own, so the renderer reads the scene's
+  // intensity (scene.environmentIntensity, 1 by default), not material.envMapIntensity (the old 3.2 loop did nothing). A higher value lifts the coin's luma by about
+  // 10 levels, but it cuts the coin's chroma by a third at 1280 (32.8 to 21.2 at 2.4), so the gold reads paler: it stays at 1 (art lane, round 255, ZS5 and ZW5)
   const coin = normalised(THREE, coinModel, 2.0);
   scene.add(coin);
   const diamond = normalised(THREE, diamondModel, 0.95);
