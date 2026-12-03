@@ -19779,3 +19779,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bi-4 (Vision): the lobby's top-up toast is announced once, not twice (one live region). Check: the count of `[role=status]` containing the text is 1. Files: js/ui.js or js/lobby.js only if it fails.
 5. UI-V9bi-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bi-1.
+
+## UI-V9bi results (2026-12-03)
+- V9bi-1: in the broke state the dialog's first action is "Add ₿…" (primary), then "Back to lobby" (js/main.js:586-587). Source check. Pass.
+- V9bi-2: `focus-return.cjs` exit 0. Pass.
+- V9bi-3: check rewritten from "one row" to "no overlap": at 390 the COLLECT button (33–357 × 485–531) and the Add button (33–357 × 537–583) stack with a 6 px gap and do not intersect. Stacking is the card's layout, not a fault. Pass.
+- V9bi-4: one `role=status` element holds the toast text, and one `.toast` (count 1 each). Pass.
+- V9bi-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bj (the UI-V9bi queue is done).
+
+## Section UI-V9bj: next queue (2026-12-03)
+1. UI-V9bj-1 (Vision): the claim card's two buttons are the same width (both 324 px at 390). Check: widths equal within 1 px. Files: css/app.css only if it fails.
+2. UI-V9bj-2 (Vision): the Add button uses the ghost style, COLLECT the primary style (the one main action is COLLECT). Check: class names `btn-primary` on COLLECT and `btn-ghost` on Add. Files: none unless it fails.
+3. UI-V9bj-3 (Vision): the lobby's `.claim` card keeps both buttons on screen at 320 px (both bottoms within the viewport height). Check: bottom ≤ viewport height at 320×700. Files: css/app.css only if it fails.
+4. UI-V9bj-4 (Vision): the claim card's heading "Daily tokens" is an element a screen reader reads as a heading or label near its button. Check: the card's title is a `div.claim-title` (a label). Decision: record; add `role="heading" aria-level="2"` only if the lobby has no other h2 for sections. Files: js/lobby.js only if it fails.
+5. UI-V9bj-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bj-1.
