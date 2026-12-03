@@ -6738,3 +6738,14 @@ Written when the one-hundred-thirty-fifth queue closed. Nothing is parked.
 1. Sweep at 768 by 1024, 1x (slots, lust): `IDS=slots,lust SIZES=768x1024@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
 2. Paytable sweep at 390 by 844, 2x for the sin routes, to confirm the vector count (`IDS=pride,lust SIZES=390x844@2 node tools/playtest/paytable-sweep.cjs`). Check: the RESULT line says no raster icons.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-sixth, results (2026-12-03)
+1. Sweep at 768 by 1024, 1x (slots and lust): DONE. RESULT every copy at or above 39 dB, 16 copies. Lowest amethyst-halo-128 at 125 px, 41.8 dB (not under 41, so no watch row); the halo-192 copies at 125 px read 51.1 to 53.8 dB.
+2. Sin Paytables at 390 by 844, 2x (pride and lust): DONE. RESULT no raster icons on these routes (16 vector icons), confirming the sins' Paytables are SVG.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-seventh (2026-12-03)
+Written when the one-hundred-thirty-sixth queue closed. Nothing is parked.
+1. Watch table: remove nothing; add a row for `amethyst-halo-128.webp` only if a later run reads under 41 dB at 125 px. Check: the run's RESULT line, and a row only if the value is under 41.
+2. Sweep at 1366 by 768, 2x (slots and lust, the last laptop density not yet swept this round): `IDS=slots,lust SIZES=1366x768@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
