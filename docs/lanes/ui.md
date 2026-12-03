@@ -1714,7 +1714,12 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `mixedcoinsboost`.** DONE (2026-12-03). `shots --after mixedcoinsboost --count 6 --widths 390 --out <scratchpad>/lap1055` covered headshighboost, doublesboost, suithuntboost, aceorkingboost, headsredboost and justonebigboost; every first and scrolled frame read (twelve). `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds and 0 gaps (four stages measured: Suit Hunt Boost and Ace or King Boost have no stage panel); `return-text` 0 mismatches. Returns against the simulators: Heads and High, Lucky Doubles, Suit Hunt, Ace or King and Heads and Red Boost each print 102.0000%; Just One Big Boost prints 102.2222%, and its header and copy say 102.22%, which is right. Pills against the math files (`BOOST_PAY`): Heads and High 3.08; Lucky Doubles 5.12; Suit Hunt 3.08; Ace or King 5.63; Heads and Red 3.08; Just One Big 1.3. Each gives its return with its win count (3/12 × 4.08, 1/6 × 6.12, 13/52 × 4.08, 8/52 × 6.63, 1/4 × 4.08, 16/36 × 2.30). Labels at a ₿5.00 stake, against the cent: profit ₿15.40, ₿25.60, ₿15.40, ₿28.15, ₿15.40 and ₿6.50, all exact. Comments: the Just One Big Boost comments (`justonebig-math.js` line 5, `justonebig-boost.js` line 1) say 102.00% exact, but the true figure is 102.22%, and no two-decimal pay gives exactly 102.00%. Logged in `cross-lane.md` for the games lane; not changed here. Layout: the Heads and High, Lucky Doubles and Heads and Red heads stack, since their titles are too wide for a row beside Lobby (accepted decision). The Heads and High and Heads and Red pill pairs stack one per row (accepted, as Five Faces and the block 1054 pairs). The Ace or King Boost message sits close above its pill row; that is the queued message-to-pill item from block 1033, not measured again here. Cursor for item 2: `justonebigboost`.
 2. **Review lap at 1280 px from the cursor item 1 leaves (`justonebigboost`).** DONE (2026-12-03). `shots --after justonebigboost --count 6 --widths 1280 --out <scratchpad>/lap1055d` covered anypairboost, topcardboost, fivefacesboost, bothlowboost, bothhighboost and acehuntboost; each first frame read; `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds and 0 gaps; `return-text` 0 mismatches. Returns against the simulators: Ace Hunt Boost 102.0000% (header 102%, copy 102.00%); Any Pair Boost 102.2222% (header and copy 102.22%); Top Card Boost 102.1538% (header and copy 102.15%); Five Faces Boost 101.6667% (101.67%); Both Low Boost 102.0211% (102.02%); Both High Boost 101.9910% (101.99%). Each screen states its simulator figure. Pills against the math files (`BOOST_PAY`): Any Pair 1.3; Top Card 2.32; Five Faces 0.22; Both Low 6.12; Both High 10.27; Ace Hunt 12.26. Labels at a ₿5.00 stake, against the cent: profit ₿6.50, ₿11.60, ₿1.10, ₿30.60, ₿51.35 and ₿61.30, all exact. Comments: the Boost comments on Top Card, Any Pair, Five Faces, Both Low and Both High say 102.00% exact, and each is already in `cross-lane.md` (2026-12-03 entries for topcard, anypair, fivefaces, bothlow and bothhigh). The Just One Big comment was logged in an earlier pass (line 524), and the entry added at block 1055 item 1 repeats it (line 533); the log is append-only, so the repeat stays. Layout: every title fits on one row, the stage captions sit inside their panels, the pill rows centre, and the Five Faces face tabs (five of six selected) sit on one row; no change. Cursor for block 1056 (a lap block, mod 3 = 0): `acehuntboost`.
-3. **Full audit in the background.** NEXT (after items 1 and 2). Run `git diff --stat 3155891d..origin/main -- js css index.html` first; if it shows a change, also run `audit gap`. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit1055.txt` in the background, with one wait for its exit (write the pid to `.git/lane-waiting`, then one background `until ! kill -0 <pid>; do sleep 30; done`), read the report once, and clear `.git/lane-waiting`. Record the `ALL:` counts and the exit code in the log.
+3. **Full audit in the background.** DONE (2026-12-03). `git diff --stat 3155891d..origin/main -- js css index.html` showed 12 files changed (65 insertions, 21 deletions), the same figures the block 1052 sweep recorded, so `audit gap` ran with the full audit. Both ran as one background job (pid 8209), with one wait for its exit. `audit all` reports `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` with `DONE exit=0`. `audit gap` reports `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)` with `DONE exit=0`. One slip on the way: the pid was first written to `/lane-waiting` at the filesystem root, because a variable was set inside the backgrounded chain. The repo's `.git/lane-waiting` was written with the right pid before the wait started, and cleared after the reports were read. The root file still needs a user `rm`. Block 1055 complete; cursor `acehuntboost` for block 1056.
+
+## Laps backlog 1056 (2026-12-03: the laps run from `acehuntboost`; 1056 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1056 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `acehuntboost`.** NEXT. Check, as written: `node tools/ui/audit.cjs shots --after acehuntboost --count 6 --widths 390 --out <scratchpad>/lap1056`, every first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check`; `return-text`; the return, pill and cent checks against the simulators and math files. Record the cursor the shots output prints, for item 2.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1056d`, each first frame read; `audit --ids --widths 1280` exit 0; `fold-check`; the same return, pill and cent checks. Record the cursor for block 1057 (an audit block, mod 3 = 2).
 
 ## Laps backlog 1051 (2026-12-03: the laps run from `fourfaces`; 1051 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1051 is complete when items 1 and 2 are done)
 
@@ -8417,6 +8422,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Audit backlog 1055 item 3 done: full `audit all` ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9; `DONE exit=0`) and `audit gap` GAP clean (280 at 1280 px, 249 with a line under a stage, 31 with none; `DONE exit=0`), one background job with one wait. Block 1055 complete; cursor `acehuntboost` for block 1056.
 - 2026-12-03: Audit backlog 1055 item 2 done (1280 px `justonebigboost` to `acehuntboost`): six first frames read; audit, fold-check and return-text clean; every simulator matches its screen; every pill matches its math file; every label an exact cent; the Just One Big comment repeats the earlier cross-lane entry (line 524), so no new finding; no change. Cursor `acehuntboost` for block 1056. Item 3 (full audit) is next.
 - 2026-12-03: Audit backlog 1055 item 1 done (390 px `mixedcoinsboost` to `justonebigboost`): twelve frames read; audit, fold-check and return-text clean; each simulator prints 102.0000% except Just One Big Boost (102.2222%, the screen is right, its comments say 102.00%, logged in `cross-lane.md`); every pill matches its math file; every label an exact cent; no change. Cursor `justonebigboost` for item 2.
 - 2026-12-03: Laps backlog 1054 item 2 done (1280 px `threefacesboost` to `mixedcoinsboost`): six first frames read; audit, fold-check and return-text clean; each Boost simulator prints 102.0000%; every pill matches its math file; every label an exact cent; the Mixed Coins Boost pill wording logged in `cross-lane.md` for the games lane. Block 1054 complete; cursor `mixedcoinsboost` for block 1055.
@@ -22659,6 +22665,14 @@ Lowest across the measured routes: 12.48:1. No change.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W360-1.
 
+## UI-W364-1 result (2026-12-03)
+- Lobby filter pills in hover at 320 px: 5 measured, lowest 9.47:1. Pass.
+- Lobby tile titles in hover at 320 px: 280 measured, lowest 7.01:1 ("Gem Dig" on rgb(91,45,154), a purple tile). Pass, but the lowest of the tile titles so far; the next section checks it at 390 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W365: queue (each with its check)
+1. "Gem Dig" tile title in hover at 390 px (`--width 390 --hover --sel ".tile-title"`, check the lowest line names Gem Dig or another purple tile). Check: lowest at least 4.5:1; if below 7:1, record the tile's background and decide whether to darken the tile's title shadow.
+- Next: UI-W365-1.
 ## UI-W360 results (2026-12-03)
 - 1. "Your numbers" in hover at 320 px: 6 measured, 1 exempt; lowest 12.16:1. Pass.
 - 2. Bingo caller `.bg-caller` 18.91:1 (1 measured); last-called ball `.bg-ball` 14.40:1 (1 measured). Pass.
@@ -22669,3 +22683,14 @@ Lowest across the measured routes: 12.48:1. No change.
 3. Vision: the game routes' Paytable button text (`button.link`, "Paytable") contrast at 320 px on slots and gem3d. Check: lowest recorded, at least 4.5:1.
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W361-1.
+
+## UI-W361 results (2026-12-03), all at 320 px
+- 1. `.no-match` 12.01:1; `.search-count` 12.49:1. Pass.
+- 2. `.pg-card p` 8 measured, lowest 11.85:1. Pass.
+- 3. Paytable button (`button.link`, "Paytable"): slots 14.75:1, gem3d 14.85:1. Pass.
+
+## Section UI-W362: next queue (each with its check)
+1. Vision: a final whole-lobby confirmation: `node tools/ui/audit.cjs contrast --ids lobby` after the day's changes (no page colour changed; this is the confirmation). Check: exit 0, recorded here.
+2. Vision: the lobby's `.hero-card` text and button at 1280 px in hover (`--route lobby --sel ".hero p" --hover --width 1280`). Check: lowest recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W362-1.
