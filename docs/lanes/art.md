@@ -5170,3 +5170,10 @@ Twenty-fourth item 1 (DONE 2026-12-03, `tools/assets/sprite-ratio.cjs`): the fir
 Twenty-fourth item 2 (DONE 2026-12-03, PIL premultiplied PSNR, the HD Gem Rush Paytable at 1280 by 800, 1x, WebGL on; the page takes the -96 copies at 68 device px, 1.41 times, in band): crown 47.4 dB; diamond 46.2; seven 49.0; bars 50.9; emerald 48.8; amethyst 47.9; topaz 48.8; ruby 48.9; star 51.0. All pass the 39 dB bar. No new item.
 
 Twenty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open. No change.
+
+### Queue, twenty-fifth (2026-12-03)
+Written when the twenty-fourth queue closed. Each item names its check.
+
+1. The Vault Rush Paytable's icons at 1280 by 800, 1x (WebGL on): the copy each icon takes and its PSNR at the drawn size, one line per name. Check: eight lines; any under 39 dB gets its own item.
+2. The base Gem Rush reel symbols at 390 by 844, 2x: the copy each reel takes and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in these notes.
+3. Item 3 of the twenty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
