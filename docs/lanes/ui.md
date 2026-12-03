@@ -14105,12 +14105,9 @@ UI-W124 passes with no new fault. Five new Vision items, each with its check:
   5. Lobby focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
 Next: UI-W125-1 (the arcade layout at 320 px).
 
-<<<<<<< HEAD
 - UI-W118 item 1 DONE: `tile-art --widths 768`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
 - UI-W118 item 2 DONE: `text-widows --widths 1280 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W118 item 3 DONE: `audit keyboard --ids lobby --widths 390`: clean, 1 screen (exit 0).
 - UI-W118 item 4 DONE: `small-text --below 11 --width 1280 --ids lobby`: 0 under 11 px (exit 0).
 - UI-W118 item 5 DONE: `focus-return --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus lost (exit 0).
 - Section UI-W118 closed (all five clean, no change).
-=======
->>>>>>> origin/main
