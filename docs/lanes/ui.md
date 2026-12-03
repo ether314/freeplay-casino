@@ -11142,4 +11142,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `sticky-focus.cjs` on the Arcade and Progress routes at 390 px. Check: exit 0.
 5. Vision: `session-sign.cjs` (the session chip's sign after a round). Check: exit 0.
 
-Next: UI-V53-4, then UI-V53-3 (close the tap-size question).
+- 2026-12-03: UI-V53-4 PASS: `sticky-focus.cjs`: 544 focused controls over 21 screens at 390 and 1280 px, 0 under the top bar (exit 0).
+- 2026-12-03: UI-V53-5 PASS: `session-sign.cjs`: 10 rounds, sign matches the chip, 0 mismatches (exit 0).
+- Section UI-V53 items 1, 2, 4, 5 pass; item 3 (the tap-size question on the Whack-a-Gem mound) is still open and is the next item.
+
+Next: UI-V53-3 (tap-size on whack: find why the span is the hit, then fix the tool, not the game).
