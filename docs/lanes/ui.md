@@ -15072,3 +15072,37 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Stack Tower at 390 px after Start: viewport read of the tower. Check: `audit --ids stack --widths 390` exit 0 plus the viewport read after Start.
 
 - Next: UI-W165-1 (achievement toast at 390 px).
+
+## Section UI-W155 result (2026-12-03): items 1, 2, 3 and 5 clean; item 4 not measured by that tool
+- UI-W155-1 Mines Boost at 320 px: audit exit 0; screenshot read: multiplier and profit boxes, grid, mine-count row and stake chips fit. No change.
+- UI-W155-2 Keno Boost at 768 px: audit exit 0; screenshot read: board, pay pills (two rows), chips and Play fit. No change.
+- UI-W155-3 Vault Rush at 1280 px: audit exit 0; screenshot read: reel frame, Turbo and Auto spins, balance bar and Spin fit. No change.
+- UI-W155-4 lobby first tile at 390 px: `fold-check --ids lobby` has no action button on the lobby, so it prints no position. The figure on record (first tile at 886 px at 1024 and 1280 px; UI-W102) stands; not re-measured here. No change.
+- UI-W155-5 Progress at 390 px: audit exit 0 (no sideways scroll, chip history table inside its wrapper).
+## Section UI-W156: next queue, by looking (2026-12-03)
+1. Gem Rush at 320 px, the win heap and SPIN: `audit --ids slots --widths 320` exit 0 plus a screenshot read.
+2. Dice Duel at 390 px: `audit --ids diceduel --widths 390` exit 0 plus a screenshot read.
+3. Three Card Poker at 768 px: `audit --ids threecard --widths 768` exit 0 plus a screenshot read.
+4. Lobby filter "Free play" at 390 px: tap `Free play · 18` and screenshot the results. Check: `audit --ids lobby --widths 390` exit 0 plus the read.
+5. Keyboard pass at 390 px for Mines Boost and Keno Boost: `audit keyboard --ids minesboost,kenoboost --widths 390` exit 0.
+- Next: UI-W156-1 (Gem Rush at 320 px).
+
+## UI-W165 result (2026-12-03)
+
+- Achievement toast at 390 px (UI-W165-1): measured with `w165-toast-hit.cjs` (scratchpad). The toast is up for 2.7 s (2.2 s visible, then a 0.5 s fade), fixed at the bottom (y 758 to 828 px at 390 px width). It overlaps the Roll button (771 to 827 px). Its `pointer-events` is `none`, and a tap at the Roll button's centre lands on the button.
+- Decision: keep the bottom placement. It is the same at every width, it covers the action row for under three seconds, and it blocks no input. Rejected: moving the toast to the top of the screen at phone widths, which would cover the header and the result display. No CSS change.
+- Lucky Wheel at 320 px: audit clean; wheel, odds table and the top of the chip row fit.
+- Lobby at 1024 px: audit clean; hero and daily tokens side by side, the coin clears the title.
+- Whack-a-Gem at 390 px after Start: audit clean; stat boxes, playfield and rules text fit.
+- Stack Tower at 390 px after Start: audit clean; stat boxes, playfield and rules fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W166: next queue, by looking
+
+1. Lobby at 390 px, tile grid (not search): viewport read of the first tiles. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+2. Progress at 1024 px: viewport read of the progress grid. Check: `audit --ids progress --widths 1024` exit 0 plus the viewport read.
+3. Keno at 768 px after a pick of 3 numbers: viewport read of the picked state. Check: `audit --ids keno --widths 768` exit 0 plus a viewport read after 3 taps.
+4. Roulette at 390 px after one chip placed on Red: viewport read of the placed state. Check: `audit --ids roulette --widths 390` exit 0 plus a viewport read after one bet tap.
+5. Vault Key at 320 px after Deal: viewport read of the card reveal. Check: `audit --ids vaultkey --widths 320` exit 0 plus the viewport read after Deal.
+
+- Next: UI-W166-1 (Lobby tile grid at 390 px).
