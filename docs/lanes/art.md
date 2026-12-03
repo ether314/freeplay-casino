@@ -4192,4 +4192,17 @@ Written when the fifty-seventh queue closed. Three open items, each with a check
 2. The 3D Paytable's rule note at 390 by 844, 3x: whether Close covers the note's last line there too. Check: `q28/q57/close.cjs` at 390 by 844; recorded beside item 3 of the fifty-seventh queue.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
+1. DECIDED 2026-12-03, no change: at 1280 by 800, 2x the 3D machine's frame corner is a rounded gold rim over the page's magenta backdrop (`q28/q57/desk/desk-corner.png`). No square pink facet lies inside the machine; the pink pixels are the backdrop. The phone square was the stage art's gem facet (fifty-seventh queue, item 4).
+2. DECIDED 2026-12-03, no change: the 3D Paytable's rule note and Close do not overlap at 390 by 844, 3x (the note ends at 658 px, Close starts at 734 px; `q28/q57/close390.cjs`). The overlap is only at 320 by 640, already logged in `cross-lane.md`.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, fifty-ninth (2026-12-03)
+Written when the fifty-eighth queue closed. Three open items, each with a check, drawn from the same premise: whether the phone stage's art has any facet that reads as a square corner on the other Gem Rush machine.
+
+1. The Boost machine's stage at 390 by 844, 3x (`#/slotsboost`): the copper stage raster's top-left, read for any straight-edged facet at the frame's rounded corner, as item 4 of the fifty-seventh queue did for the base. Check: a 40 CSS px clip at the frame's top-left corner, counted for pink, and read by eye.
+2. The base Gem Rush's stage at 390 by 844, 3x (`#/slots`): the same clip, as the control for item 1. Check: the same count, so the two machines are compared on the same method.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
 Items 1 to 3 are open; item 1 is next.
