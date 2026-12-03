@@ -1,3 +1,7 @@
+## UI lane: the Progress settings' checkboxes line up with their first line
+
+On phones the two settings checkboxes sat in the middle of their labels, 28 to 40 px below the first line of a two- or three-line label. Each box now lines up with the first line of its text.
+
 ## UI lane: Dice's Roll button is on the first screen at 320 and 360 px
 
 At 320 and 360 px the Roll button sat 33 px below the screen edge. The felt, the slider and the stat boxes are a step tighter on screens up to 380 px wide, so Roll is on the first screen. Phones 390 px and wider are unchanged.
