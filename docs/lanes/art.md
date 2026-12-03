@@ -7864,3 +7864,13 @@ Queue, two-hundred-and-thirty-third (2026-12-03)
 2. Sins at 2560 by 1440, 2x, direct check of the seven 288s at 233 px (the largest 2x desktop's sins band top): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 Queue, one-hundred-ninety-first, item 1 (1366 by 768, 2x, claude/festive-wright-aizz9r): DONE, RESULT every icon at or above 39 dB (7 raster copies); the Gem Rush tile at 308 px is the 384 copy at 39.8 dB, the same as at 1920 by 1080. Item 2 (the sins at 1440 by 900, 2x) was lost with its session, and is run again in the next block.
+
+Queue, two-hundred-and-thirty-third, results (2026-12-03)
+1. Paytable (slots) at 2560 by 1440, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 233 px (direct, the largest 2x desktop's band top): DONE, all at or above 39 dB. Lowest sloth 39.6 (watch row); greed 40.4.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-thirty-fourth (2026-12-03)
+1. Paytable (slots) at 390 by 844, 3x (the 3x phone's Paytable; queue 220 measured it, so this re-runs it after main's changes): `SIZES=390x844@3 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1920 by 1080, 1x, direct check of the seven 288s at 119 px (the full-HD 1x band's low end, not yet recorded at this size): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
