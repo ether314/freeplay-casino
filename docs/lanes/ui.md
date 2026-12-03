@@ -13214,3 +13214,7 @@ Vision (each with its check):
   5. `fold-check --width 390 --ids lottery,slotsboost`: check the main action's fold (recorded if below).
 
 Started: item 1 (UI-W78-1).
+- UI-W78 (Vision items 1 to 5, all DONE): 1. `audit keyboard --ids lottery,gem3d,slotsboost`: clean on 3 screens. 2. `tap-size --width 390 lottery`: 52 targets, 0 under 44 px. 3. `text-widows --widths 390 --ids lottery,slotsboost`: 575 measured, 0 one-word lines (the one-word check on slotsboost is the same 575 as the boost screens). 4. `audit contrast --ids lottery --widths 320`: clean (exit 0). 5. `fold-check --width 390 --ids lottery,slotsboost`: 2 action buttons, 0 below the fold.
+- Section UI-W78 closed.
+
+Next: UI-W79-1: write five new Vision items for the phone-width game screens not yet checked in a keyboard or contrast pass (the remaining 280-route set), choosing the families with the most controls, and start the first.
