@@ -11001,4 +11001,17 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V46-2 PASS, no change: at 390 px the Last five cell "No scores yet" wraps to three lines ("No / scores / yet"); the table is 324 px in a 326 px wrapper, so nothing overflows and the check's fix condition (more than two lines and an overflow) is not met. Recorded as a reading.
 - 2026-12-03: UI-V46-3 recorded limit, no change: at 320 px the Arcade table is 291 px in a 256 px wrapper, which has `overflow-x: auto`, so the table scrolls inside its own box and the page does not. The page-level audit is clean. Rejected: giving the Game column 35 px back (names would wrap to four lines on the 320 px phone, a worse trade than a scroll inside the table).
 
-Next: UI-V46-4 (the filter row at 320 px, `arcfilter.cjs` plus a 320 px screenshot). Then write UI-V47 from the Vision list.
+- 2026-12-03: UI-V46-4 DONE: the filter label at 320 px left "yet" alone on its last line. Fix: `css/app.css` `.pg-page .arcade-filter { display: inline-block; text-wrap: balance; }` (measured: "Only games I / have not played yet"). `arcfilter.cjs` PASS at 390 and 1280; audit clean on arcade and progress at 320, 390, 1280; keyboard clean.
+- Section UI-V46 closed.
+
+## Section UI-V47: widows and small-text on the Arcade and Progress pages (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. `node tools/ui/text-widows.cjs` at 320 and 390 px: list the Arcade and Progress paragraphs and hints that end on one word. Check: a written list; a fix in app.css only for an item on these two routes that the `text-balance`/`pretty` rules can clear without a layout change.
+2. `node tools/ui/small-text.cjs --below 11 --width 320` on the Arcade and Progress routes. Check: a written count per class; a fix only where a class is below 11 px on a line the player reads.
+3. `node tools/ui/arcade-hud.cjs --widths 320,390` (the stat boxes). Check: exit 0; a reading of each stat label's line count.
+4. The "Perfect score" and "First play" hints under each table name at 320 px. Check: a reading of which lines are one word; a fix in app.css only if a line is one word.
+5. The Progress page's "Your progress" heading and subtitle at 320 px. Check: a reading; no one-word last line.
+
+Next: UI-V47-1.
