@@ -1,7 +1,7 @@
 // Paytable icon sweep: opens each route's Paytable at each size, reads every icon's file and drawn device px
 // (the `?pt` copies, see slots.js spriteImg), and checks each against its master with win-psnr.py.
 // Exits 1 if any icon is under 39 dB or missing. Art lane notes: docs/lanes/art.md.
-// Env: SIZES (WxH@DPR list, default '390x844@2,1920x1080@1'), IDS (route ids, default 'slots'),
+// Env: SCROLL (1 to scroll the page down before reading, for lazy images), SIZES (WxH@DPR list, default '390x844@2,1920x1080@1'), IDS (route ids, default 'slots'),
 //      SELECTOR (images to read, default '.paytable img'), CLICK (0 to skip opening the Paytable, e.g. for the lobby tiles).
 // Example: SIZES=390x844@2 IDS=slots node tools/playtest/paytable-sweep.cjs
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -23,6 +23,7 @@ const SIZES = (process.env.SIZES || '390x844@2,1920x1080@1').split(',').map((s) 
 const IDS = (process.env.IDS ?? 'slots').split(',');
 const SELECTOR = process.env.SELECTOR || '.paytable img';
 const CLICK = process.env.CLICK !== '0';
+const SCROLL = process.env.SCROLL === '1';
 let failed = false;
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
@@ -33,6 +34,11 @@ srv.listen(0, '127.0.0.1', async () => {
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
     if (CLICK) { await pg.getByText('Paytable', { exact: true }).first().click().catch(() => {}); await pg.waitForTimeout(1500); }
+    if (SCROLL) {
+      // lazy tiles load as the page scrolls: go down in steps, then wait for the images
+      for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
+      await pg.waitForTimeout(800);
+    }
     const icons = await pg.evaluate((SEL) => [...document.querySelectorAll(SEL)].map((e) => ({
       f: e.currentSrc.split('/').pop().split('?')[0],
       dev: Math.round(e.getBoundingClientRect().width * (window.devicePixelRatio || 1)),
