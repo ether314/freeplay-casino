@@ -38,8 +38,15 @@ server.listen(0, '127.0.0.1', async () => {
       const m = await import('./js/fx.js');
       m.winBanner('BIG WIN', 250, null, null);
       [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
-      await new Promise((res) => setTimeout(res, 900));
       const bw = [...document.querySelectorAll('.bw.gem-tier')].pop();
+      // the title starts about 17 px lower at 1x and settles within half a second: wait until its top holds still
+      let last = null, still = 0;
+      for (let i = 0; i < 60 && still < 3; i++) {
+        await new Promise((res) => setTimeout(res, 100));
+        const top = bw.querySelector('.bw-title').getBoundingClientRect().top;
+        still = top === last ? still + 1 : 0;
+        last = top;
+      }
       const inner = bw.querySelector('.bw-inner');
       const cs = getComputedStyle(inner, '::after');
       const url = (/url\("?([^")]+)"?\)/.exec(cs.backgroundImage) || [])[1];
