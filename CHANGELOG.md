@@ -1,3 +1,7 @@
+## UI lane: Baccarat's Deal button fits the screen at 320 px, and Lobby Add is measured
+
+On a 320 px phone the Deal button sat 45 px below the screen edge. The felt is a step tighter on screens 340 px wide and under, so Deal sits on the first screen. Phones at 390 px and wider are unchanged.
+
 ## UI lane: Blackjack's Hit, Stand and Double share one row on phones
 
 On phones up to 420 px wide the three action buttons now sit on one row. Before, at 320 and 390 px, Double was alone on a second row.
