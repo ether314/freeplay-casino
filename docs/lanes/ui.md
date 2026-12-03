@@ -20630,6 +20630,11 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
 5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cq-1.
+
+## UI-V9cq results (partial, 2026-12-03)
+- V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
+- V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
+- Next: UI-V9cq-3 (COLLECT focus outline).
 ## UI-W299-2 results (2026-12-03)
 - mines (₿1 stake, start, up to four cells): "A mine! You lose ₿6.00." #ff9ea8 on rgb(11,6,9) 10.25:1, pass. Neutral line "Find safe cells. 3 mines hidden." 19.35:1, pass. A cash-out win line was not reached.
 - horses (back a horse, ₿1, race): "Horse 6 wins. Not this time." 10.24:1 pass; "Horse 1 wins! You win ₿28.56." --green 9.41:1 pass. Both outcomes pass. Took 20 tries (about 16 s each), so the winning horse is a matter of chance.
@@ -20658,4 +20663,11 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
 5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cq-1.
+>>>>>>> origin/main
+=======
+
+## UI-V9cq results (partial, 2026-12-03)
+- V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
+- V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
+- Next: UI-V9cq-3 (COLLECT focus outline).
 >>>>>>> origin/main
