@@ -23232,3 +23232,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header's return line is not the only place the return is stated for screen readers. Check: probe that `Your numbers` or the paytable states the return too.
 5. Lobby: the skip link (`.skip-link`) reaches the tile grid on Enter. Check: probe focus and the target after Enter on the skip link.
 - Next: UI-W391-1 (filter tabs' aria-controls target).
+
+## UI-W391 results (2026-12-03)
+- 1. Filter tabs `aria-controls`: absent before. Fixed in `js/lobby.js`: each tab has `aria-controls="game-tiles"`, the id the tile grid already has. Verified: the target exists. Pass after.
+- 2. Roulette chip accessible names: "Chip 100" (no currency) before, where the chip shows ₿1. Fixed in `js/games/roulette.js` (cross-lane, one line, the games lane's file): the name is now "Chip ₿1.00" from `fmt(v)`. Verified on roulette. The commit names this change. Other games' chips have no `aria-label` of this kind (checked by grep: only roulette uses `'Chip ' + v`).
+- 3. Hero images: none in the DOM (the hero is 3D). Pass, no change.
+- 4. Return stated elsewhere for screen readers: not measured in this pass; the `Your numbers` and Paytable content is checked by `return-text.cjs`. Left open as UI-W392-4.
+- 5. Skip link: Enter on "Skip to games" moves focus into the tile grid. Pass.
+
+## Section UI-W392: next items
+1. Lobby: the filter tabs' `aria-controls` change is covered by the keyboard audit at 390 px. Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` clean.
+2. Game screens: the chip `aria-label` change is covered by the roulette layout audit. Check: `node tools/ui/audit.cjs --ids roulette --widths 390` clean.
+3. Lobby: the other games' bet chips (acefirst, acehunt, and the rest) have an `aria-label` that names their amount, if they name one. Check: grep the chip `aria-label` patterns across `js/games/*.js` and record which ones name a bare number.
+4. Game screens: the return is stated in a form a screen reader hears (the header line is text, so yes). Check: probe the header return line's text is in the accessibility tree at 390 px.
+- Next: UI-W392-1 (keyboard audit at 390 px after the tab change).

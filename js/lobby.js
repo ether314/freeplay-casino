@@ -427,6 +427,7 @@ export function mount(root, ctx) {
         h('button', {
           class: 'filter' + (filter === id ? ' on' : ''),
           role: 'tab',
+          'aria-controls': 'game-tiles', // UI-W391-1: each tab names the grid it filters
           'aria-selected': filter === id ? 'true' : 'false',
           text: `${label} · ${id === 'all' ? games.length : games.filter((g) => g.cat === id).length}`,
           onclick: () => {
