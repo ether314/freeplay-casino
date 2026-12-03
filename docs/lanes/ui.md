@@ -22758,6 +22758,20 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 5. Roulette's spin button (`button.btn-primary`) in hover at 390 px. Check: `text-contrast.cjs --route roulette --sel "button.btn-primary" --hover --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W365-1 (start in the next run; the tool needs the static server on 8765 during the run).
 
+## UI-W365 results (2026-12-03)
+- 1. Hi-lo call buttons (`.hl-call`) at 390 px: not visible before a deal (the tool finds none, NOMATCH, as the buttons are hidden until the card is dealt). After `--open Deal`: 2 measured, lowest 17.97:1. Pass.
+- 2. Sic bo bet tiles (`.sb-bet`) at 390 px: 8 measured, lowest 6.91:1 ("Small 4–10", on the gold tile). Pass.
+- 3. Craps Roll in hover at 390 px: 9.34:1. Pass.
+- 4. Lobby `.jump-chip` in hover at 1280 px (after `--visit dice,slots`): 13.02:1. Pass.
+- 5. Roulette Spin (`button.btn-primary`) in hover at 390 px: 5.42:1 (on the gold gradient, sampled colour). Pass (4.5:1 for text).
+
+## Section UI-W366: five more Vision items, each with its check
+1. Hi-lo's Higher/Lower after a deal at 320 px (the narrower phone). Check: `text-contrast.cjs --route hilo --open Deal --sel ".hl-call" --width 320`, lowest recorded, at least 4.5:1.
+2. Sic bo's bet tiles in hover at 390 px. Check: `text-contrast.cjs --route sicbo --sel ".sb-bet" --hover --width 390`, lowest recorded, at least 4.5:1.
+3. Roulette's Spin in hover at 320 px (the phone width of the dock). Check: `text-contrast.cjs --route roulette --sel "button.btn-primary" --hover --width 320`, lowest recorded, at least 4.5:1.
+4. Craps' Roll at 320 px (not hover). Check: `text-contrast.cjs --route craps --sel "button.btn-primary" --width 320`, lowest recorded, at least 4.5:1.
+5. The lobby's `.jump-chip` at 320 px in hover. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 320`, lowest recorded, at least 4.5:1.
+- Next: UI-W366-1.
 ## UI-W367-1 decision (2026-12-03)
 - The tile hover lift (css/app.css line 181) does not tint the caption. The likely cause of the 6.08:1 arcade caption is the `.tile:hover .shine` sweep (line 219, 0.9 s), which passes a highlight across the tile while `--hover` samples the caption. Not verified yet: text-contrast samples straight after the hover.
 - Decision: no CSS change now. UI-W368 measures after the sweep ends, to confirm or refute the cause.
@@ -22766,3 +22780,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 ## Section UI-W368: queue (each with its check)
 1. Add `--hover-wait MS` to tools/ui/text-contrast.cjs (waits after the hover before sampling; default 0, so existing runs are unchanged). Check: `--hover --hover-wait 1500 --route lobby --width 320 --sel ".tile-blurb"` runs and reports a lowest figure; if it is at least 7:1, the sweep is the cause, recorded in notes.
 - Next: UI-W368-1.
+
+## UI-W366 results (2026-12-03)
+- 1. Hi-lo calls after a deal at 320 px: 2 measured, lowest 17.63:1. Pass.
+- 2. Sic bo tiles in hover at 390 px: 8 measured, lowest 6.91:1. Pass.
+- 3. Roulette Spin in hover at 320 px: 5.43:1. Pass.
+- 4. Craps Roll at 320 px: 9.10:1. Pass.
+- 5. Lobby jump chips in hover at 320 px: 2 measured, lowest 15.00:1. Pass.
+
+## Section UI-W367: five more Vision items, each with its check
+1. Hi-lo's call buttons in hover at 390 px. Check: `text-contrast.cjs --route hilo --open Deal --sel ".hl-call" --hover --width 390`, lowest recorded, at least 4.5:1.
+2. Craps' Roll in hover at 390 px. Check: `text-contrast.cjs --route craps --sel "button.btn-primary" --hover --width 390`, lowest recorded (UI-W365-3 measured this; record it again only if the colours changed).
+3. Lobby's `.tile-title` in hover at 1280 px. Check: `text-contrast.cjs --route lobby --sel ".tile-title" --hover --width 1280`, lowest recorded, at least 4.5:1.
+4. Lobby's `.search-count` at 1280 px with `--type sl`. Check: lowest recorded, at least 4.5:1.
+5. The lobby's `.featured` at 1280 px in hover. Check: `text-contrast.cjs --route lobby --sel ".featured" --hover --width 1280`, lowest recorded, at least 4.5:1.
+- Next: UI-W367-1.

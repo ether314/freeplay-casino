@@ -8739,3 +8739,20 @@ Queue, three-hundred-and-nineteenth (2026-12-03)
 1. Paytable (slots) at 1280 by 720, DPR 1.5: `SIZES=1280x720@1.5 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 1366 by 768, DPR 1.25: `IDS=lust SIZES=1366x768@1.25 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
 3. Watch row, sloth-win-288 at 233 to 260 px (39.2 to 39.6 dB on record): `IDS=sloth SIZES=1920x1080@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: the sloth 288 lines at 233 to 260 px in the output; record the lowest.
+
+Queue, three-hundred-and-eighteenth, results (2026-12-03, this session)
+1. Sins at 1280 by 720, DPR 1.5: DONE. RESULT every copy at or above 39 dB (28 copy lines; the sweep drew all seven sins, so the `IDS=lust` filter did not limit it). Lowest envy 48.1 at 167 px; the rest 48.2 to 51.8. Output: `scratchpad/q318-sins-lust-1280x720-15.txt`.
+2. Lobby at 1366 by 768, DPR 1.25: DONE. RESULT every raster icon at or above 39 dB (7 raster, 1 vector skipped). Lowest `tile-gem-rush-384.webp` at 193 px, 42.0 dB; `diamond-288` at 162 px, 52.9.
+3. ui reply check on origin/main: 0 replies.
+
+Vision (hundred-and-twentieth, 2026-12-03; the hundred-and-nineteenth list is closed). Started from a phone-width look at the lobby, the Gem Rush base game and the lust screen (`slots-390x844-2x.png`, `lust-390x844-2x.png`, `lobby-390x844-2x.png`, scratchpad; the tools are `tools/playtest/art-shot.cjs` and `tools/assets/symbol-centre.py`, both new this run).
+1. DECIDED 2026-12-03, no change (premise true, already on record as LN and LK). The base symbols' ink sits off centre in its 384 picture: the gems (amethyst, emerald, ruby, topaz) 5.1 percent high (the box and the centroid agree), the bars 6.6 percent low, the crown 7.8 percent low (its centroid 16.5 percent low), the seven 1.0 percent high (its centroid 7.5 percent high), the star 1.8 percent low. Rejected: recentring the masters, because the halos are full-bleed and centred on these same offsets (LN), so each halo would need regenerating too, and the reel's look is an owner and feel-lane decision (LK). Visible fault? No: in the phone reels the gem rows read evenly spaced, and the lust symbols read centred.
+2. Lobby crest (`crest-gem-224`, 2x) against its tile's window. Premise to check first: the crest file is in `assets/`, and its opaque fill over its picture. Check: one line with the fill; a crest under 50 percent fill is a candidate for its own item.
+3. The sin seals (`assets/sins/*-seal.svg`) at 48 CSS px, the 1x Paytable's size. Check: render each at 48 and 96 with the SVG renderer in `tools/assets/` (look up its name and arguments first), and read the thinnest line in device px; a line under 1.5 px is a candidate.
+4. The lobby at 1024 by 768, 2x, read by eye: `node tools/playtest/art-shot.cjs 1024 768 2 "" <out.png>`, then read the four tiles' art and captions. Check: one line per tile, fits or does not; a fault gets its own item.
+5. A win picture at 390 by 844, 2x, read by eye: draw one with `tools/playtest/win-draws.cjs`, then read the glow's edge against the reel frame. Check: one line per win picture read; a fault gets its own item.
+
+Queue, three-hundred-and-nineteenth (2026-12-03)
+1. Paytable (slots) at 1440 by 900, DPR 1.25 (1800 by 1125 device; the 64 band at this width is not on record): `SIZES=1440x900@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any 64 copy under 39 dB named.
+2. The seven sins' 288s at 183 px (the 1440 by 900 halo at 1.25: 146 CSS px, 183 device px): `python3 -I tools/playtest/win-psnr.py 183 <the seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
