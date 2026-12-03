@@ -1,3 +1,7 @@
+## UI lane: the Wheel's result line fits a small phone
+
+On phones 340 px wide and narrower, the Wheel's result line is 14 px, so it no longer runs into the chip row below it.
+
 ## UI lane: the recently played strip fits its column on a small phone
 
 At 480 px and narrower, a long game name in "Jump back in" can no longer push its chip past the column.

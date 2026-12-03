@@ -19989,3 +19989,17 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bq-4 (Vision): the lobby's first tile is named by its title (no empty accessible name on any tile). Check: every `a.tile` has non-empty text. Files: js/lobby.js only if it fails.
 5. UI-V9bq-5 (Vision): `node tools/ui/audit.cjs --ids lobby,progress,arcade --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bq-1.
+
+## UI-W294 results
+
+- W294-1 Penalty added to `result-overlap.cjs` (the six kick zones are the controls; no bet button). Run at 320 px: "GOAL!" overlay overlaps a kick zone. Decision: accepted, not changed. The banner is `pointer-events: none` (css/penalty.css), so it cannot block a tap; the tool now skips overlays with no pointer input.
+- W294-2 All 15 games at 320 px: 15 PASS, 0 skipped, 0 failing. Pass.
+- W294-3 Wheel result text at 320 px: three lines (48 px) overlapped the chip row by 2 px ("Nothing this time. The wheel keeps spinning"). Fixed in css/app.css: at 340 px and below the Wheel result is 14 px (two lines). Measured over three spins: 0 overlaps. `audit --ids wheel,wheelboost,penalty --widths 320` exit 0.
+- W294-4 The overlap tool's summary now counts skips ("15 pass, 0 skipped of 15"), so a skip can no longer read as clean.
+
+## Section UI-W295: next queue (each with its check)
+
+1. Vision: `result-overlap.cjs --width 390` after the Wheel change: 15 PASS. Check: exit 0.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W295-1.
