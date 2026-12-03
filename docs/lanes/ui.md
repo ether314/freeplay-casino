@@ -23299,3 +23299,66 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W375: queue (each with its check)
 1. Vision: check the lane notes' newest result blocks for a hover figure recorded before the fix, and mark each one "re-measured" or "not re-measured" in a single line. Check: every hover-state block from UI-W331 onward carries one of the two marks.
 - Next: UI-W375-1.
+
+## UI-W394 results (2026-12-03)
+- 1. Paytable control: dice has none (no "Paytable" text or dialog in `js/games/dice.js` or `js/ui.js`), so UI-W393-2's premise was wrong for dice. The Paytable control found is on slots: a button with text "Paytable".
+- 2. Its accessible name is "Paytable" (no `aria-label`), which says what it opens. Pass, no change.
+
+## Section UI-W395: five more Vision items, each with its check
+1. Slots: the Paytable dialog's title names the game (not only "Paytable"). Check: probe the dialog's first heading on slots after opening it.
+2. Lobby: the tile's caption (`.tile-blurb`) is read after the tile name by screen readers, in that order. Check: probe the tile's `textContent` order.
+3. Game screens: the back link's accessible name is "← Lobby", which says it returns to the lobby, but its arrow may be read aloud. Check: probe `.game-head a.back` accessible name; if the arrow is read, use `aria-hidden` on the arrow span (one line).
+4. Lobby: the "Clear search" button's name is unambiguous at 390 px. Check: probe the `.no-match-clear` name after typing `zzzz`.
+5. Game screens: the bet chips' pressed (selected) chip announces as selected. Check: probe `.chip.sel` for `aria-pressed` or `aria-checked` on roulette.
+- Next: UI-W395-3 (back link accessible name).
+
+## UI-W395 results (2026-12-03)
+- 1. Slots Paytable heading: "Gem Rush paytable", which names the game. Pass.
+- 2. (Tile caption order: not probed this pass; left open as UI-W396-2.)
+- 3. Back link name: "← Lobby". The arrow is read as a direction; accepted, no change.
+- 4. "Clear search" name after a no-match query: unambiguous. Pass.
+- 5. Roulette selected chip: no `aria-pressed` before, so the active chip was not announced. Fixed in `js/games/roulette.js` (cross-lane, one line on creation and one in the click handler): `aria-pressed` is "true" on the selected chip and moves on click. Verified: before Chip ₿5.00 true; after clicking the third chip, Chip ₿10.00 true, no page errors. The commit names this change.
+
+## Section UI-W396: next items
+1. Lobby: the tile caption order (name, then blurb) in the tile's text. Check: probe `a.tile` textContent order on the first tile.
+2. Lobby: the roulette and other chips' `aria-pressed` is not needed on the other games (only roulette has a selected chip). Check: grep `'.sel'` chip classes across `js/games` and list which games set a selected chip.
+- Next: UI-W396-1.
+
+## UI-W396 results (2026-12-03)
+- 1. Tile text order: name ("Gem Rush"), then blurb ("5 reels · 10 lines · wild & scatter"), and the ENTER cue is `aria-hidden`. Pass, no change.
+- 2. Selected-chip pattern: roulette is the only bet-chip row with a selected chip (`' sel'`). `js/games/gemswap.js` also uses `sel`, but for the gem chosen to swap, not a bet chip, so it is out of scope here. Pass, no change.
+
+## Section UI-W397: five more Vision items, each with its check
+1. Lobby: the tile's `aria-hidden` ENTER cue has no focusable child. Check: probe `.tile-play` for focusable descendants (none).
+2. Game screens: the "Your numbers" dialog's close button has an accessible name ("Close"). Check: probe the dialog's close button name on dice.
+3. Lobby: the featured card's link names the game. Check: probe `a.featured` accessible text includes "Gem Breaker".
+4. Game screens: the Paytable dialog on slots restores focus to the Paytable button (already checked by focus-return; re-check after the roulette edit). Check: `node tools/ui/focus-return.cjs --width 390`.
+5. Lobby: the search field has an accessible name (a label or aria-label). Check: probe `input.game-search` accessible name (not only the placeholder).
+- Next: UI-W397-5 (search field accessible name).
+
+## UI-W375 result (2026-12-03)
+- Landscape check (`node tools/ui/landscape-check.cjs`, 844 by 390 and 667 by 375): 562 screens, sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 (recorded baseline 526, plus 2 lobby rows as before). Not grown. Exit 1 by design (recorded height limit). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (2026-12-03), each with its check
+1. Lobby tile hover shine: the sweep (css/app.css `.tile:hover .shine`, 0.9 s) is decorative motion. Check: it is reduced to a single short pass under `prefers-reduced-motion` (already present at css/app.css line 568) and the reduced-motion rule is confirmed in a measurement with `--reduced-motion` emulation.
+2. Tile captions on the arcade tiles: no change needed (12.08:1 measured in hover with the fixed tool). Skip.
+3. Phone landscape lobby: the first tile starts at 677 px at 844 by 390 (below the fold). Check: the hero is shorter at max-height 430 px so the first tile starts at or above 500 px; measured with the landscape check's position line.
+4. Filter pills at 320 px: the 11.5 px label is the smallest text in the lobby. Check: `small-text.cjs --below 12 --width 320` lists only the pill class, so the rule can stay as it is or move to 12 px with the fit check.
+5. Result-line contrast at 1280 px for crash, mines, keno and horses (the games not yet re-measured at 1280). Check: `result-contrast.cjs --ids <game> --width 1280 --tries 16` exits 0 for each.
+- Next: Vision item 5 (cheapest, measurement only), then item 3.
+
+## UI-W397 results (2026-12-03)
+- 1. Tile ENTER cue: no focusable descendant (0). Pass.
+- 2. "Your numbers" close button name: "Close". Pass.
+- 3. Featured link text: "TODAY'S FEATURE Gem Breaker Free play · breakout…", so it names the game. Pass.
+- 4. `focus-return.cjs --width 390`: 294 dialogs opened and closed by Escape, none lost focus. Pass.
+- 5. Search field name: `aria-label="Search games"`. Pass.
+
+## Section UI-W398: five more Vision items, each with its check
+1. Lobby: the lobby's `h2` "The Gaming Floor" is followed by the filter tabs, so the heading structure leads into the games. Check: probe the element order after the H2.
+2. Game screens: the header title is the page's only H1 (the `sr` heading on slots is an H1 too; check it is not duplicated). Check: count H1 on dice and slots.
+3. Lobby: each jump-chip link names the game and its category. Check: probe `.jump-chip` text after visiting dice and slots.
+4. Game screens: the bet-line total ("TOTAL BET") is a live region so a bet change is announced. Check: probe `aria-live` on the total's element on roulette.
+5. Lobby: the hero copy paragraph is not announced twice (no duplicate hidden text). Check: probe duplicate visible-and-hidden text in `.hero`.
+- Next: UI-W398-4 (TOTAL BET live region).
