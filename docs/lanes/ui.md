@@ -21320,6 +21320,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
   3. UI-V9dn-3: `audit keyboard` exit 0 after 1. Check: exit 0.
 - Next: UI-V9dn-1.
 
+## UI-V9dn results (2026-12-03): partial, measured limit
+- UI-V9dn-1: a smaller top margin on short roulette screens (`css/app.css`, max-height 760 px, `.game.roulette .rl-top` margin 8 px) moves the wheel up 12 px. At 320x700 the hidden part falls from 163 px to 151 px of the 288 px wheel. The target (at most 72 px hidden, at least 75% visible) is not reached: the rest of the stack above the wheel (topbar 105 px, title, status line) would have to shrink by about 80 px more. That is the measured limit. Recorded; not forced.
+- UI-V9dn-2: `audit --ids roulette --widths 320,390` exit 0. Pass.
+- UI-V9dn-3: `audit keyboard` exit 0 (281 screens). Pass.
+- Parked: the remaining 80 px needs either the Spin button moved onto the bet line on short screens (js/games/roulette.js, the games lane's markup) or the topbar's second row folded into the first. Both are layout decisions. The lane will not force them. Next: the lobby review at 320 px (a new section, UI-V9do).
 ## UI-W314 results (2026-12-03)
 - W314-1 lobby disabled buttons: none (`button:disabled` matches nothing on the lobby). Recorded as none.
 - W314-2 full disabled sweep after the vault fix (281 routes, background): 60 routes pass, 0 fail, 220 have no disabled buttons. Lowest 5.21:1. The two vault routes (vaultkey, vaultkeyboost) now pass (previously failed at 3.90:1). Blocked item resolved.
@@ -21331,3 +21336,31 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the game screens' main action buttons at 390 px (`.game .btn-primary`), pixel-sampled: each label at least 4.5:1. Check: lowest per game recorded here, with the route list used.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W315-1.
+
+## UI-W315 results (2026-12-03)
+- W315-1 claim and banner: no claim button is visible at rest (the day's allowance is already claimed); the claim title is gradient text (exempt). Recorded as none to measure.
+- W315-2 enabled `.game .btn-primary` at 390 px: 13 games pass (dice 9.01, wheel 9.07, crash 9.07, sicbo 9.10, mines 9.10, horses 9.07, bingo 9.10, chuckaluck 9.10, twodice 9.10, pickcard 9.07, blackjack 8.94, baccarat 9.01); the lowest is 8.94:1 (blackjack Deal). 9 games use other classes for their main action and are not measured (roulette, pickthree, keno, penalty, slots, vaultrush, gem3d, lottery; plus any not listed).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W316: next queue (each with its check)
+
+1. Vision: find the main action button class on roulette, pickthree, keno, penalty, slots, vaultrush, gem3d and lottery (probe each page for the enabled button whose text matches the action), then measure it. Check: a ratio per game recorded here, at least 4.5:1.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W316-1.
+
+## Section UI-V9do: the lobby at 320 px, screenshot (2026-12-03)
+- V9do-1: the lobby at 320x700 is clean: the topbar, "Your numbers", the hero (the coin sits faded at the corner, as designed), the claim card, the jump button and the start of the progress card. No overlap, no clipping. Pass, no change.
+- Phone review now covers 320 (lobby) and 390 (lobby and every game family). The 320 review of the games is not done yet: the roulette wheel at 320x700 is the recorded limit (UI-V9dn).
+
+## UI-W316 results (2026-12-03)
+- W316-1 every enabled game button (`.game button:not(:disabled)`) at 390 px: roulette 53 measured, pickthree 17, keno 87, slots 6, vaultrush 6, gem3d 6, lottery 50. All pass. Lowest 5.02:1 (the green "₿10" chip on rgb(21,128,61)); highest 18.90:1.
+- penalty: the kick zones have no visible text (`.pen-zone` matches nothing); the banners were measured in W299. Not applicable.
+- Every game's enabled buttons are now measured (W315-2 for the 13 with `.btn-primary`, W316-1 for the rest). The green chip (5.02:1) is the tightest; it passes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W317: next queue (each with its check)
+
+1. Vision: the green "₿10" chip's own ratio on its hover and pressed states (hover is inside `@media (hover: hover)`, so the default state is the one to keep). Check: a ratio at least 4.5:1 for each state, or the chip's default recorded as the only state a player sees on a phone.
+2. Vision: the lobby's tile hover state text at 1280 px (desktop hover applies there), `text-contrast.cjs --width 1280 --route lobby --sel .tile-title`. Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W317-1.
