@@ -20736,3 +20736,11 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cs-4: the hero text stays inside the hero card at 320 with no overflow. Check: each `.hero-text` child's right edge is at most the card's right edge. Files: css/app.css only if it fails.
 5. UI-V9cs-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cs-2.
+
+## UI-V9cs results (2026-12-03): all pass, no code
+- V9cs-1: no change (see above). Pass.
+- V9cs-2: `.hero-eyebrow` is one line at 320 and 390. Pass.
+- V9cs-3: `title-sizes.cjs` exit 0, at most two sizes per width (26px and 22.4px at 390). Pass.
+- V9cs-4: no hero text child crosses the hero card edge at 320 or 390. Pass.
+- V9cs-5: `audit --ids lobby --widths 320,390` clean, exit 0. Pass.
+- Section UI-V9cs done with no code change. The lobby checks now mostly pass on the first measurement, so the next section needs real visible work: see UI-V9ct.
