@@ -4248,8 +4248,35 @@ Queue, sixty-fourth (2026-12-03)
 Written when the sixty-third queue closed. Three open sizing checks at the smallest phone, 320 by 640 at 3x, where the textures are most likely to be oversized. Each is measured from the element's box and the file the browser loads, and each can fail.
 
 1. DONE 2026-12-03, changed: the 3D drum's texture at 320 by 640, 3x was 192 px for a symbol drawn at about 121 device px (`q28/q57/widths.cjs`), a ratio of 1.59, above the lane's 1-to-1.5 rule. The drum had no 144 band. Change: `js/games/gem3d.js` `sizeFor` takes 144 for a reel up to 150 device px, and `js/three-kit.js` `symbolTexture` reads the `-144` copies (11 of them exist). The 320 px symbol is now 144 for a ratio of about 1.19, and every band stays at or under 1.5. Logged as a cross-lane change for the games lane. Check: the page loads the 320 px drum with no page error and two canvases (`q28/q64/req.cjs`); the smoke test on `gem3d` in the ship run.
-2. The 3D Paytable's sprite icons at 320 by 640, 3x: the icon is 52 CSS px (156 device px) on a phone, and `spriteIcon` picks `-192` by its rule (`js/games/gem3d.js` line 44). Check: the file loaded and the ratio, against the 1.5 limit.
-3. The base machine's centre reel symbol at 320 by 640, 3x (`#/slots`): the loaded file and the drawn device pixels. Check: the ratio against the 1-to-1.5 rule, with the file named in the note.
+2. DECIDED 2026-12-03, no change, by the code's rule (not a browser read): the 3D Paytable's sprite icon is 52 CSS px, 156 device px at 3x, and `spriteIcon` takes `-192` for anything above 140 device px (`js/games/gem3d.js` line 44). 192 over 156 is 1.23, inside the rule.
+3. DECIDED 2026-12-03, no change: the base machine's centre reel symbol at 320 by 640, 3x (`#/slots`, `q28/q64/sym320/`) loads `ruby-192.webp` and is drawn at 43.8 CSS px, about 131 device px: a ratio of 1.47. Inside the 1-to-1.5 rule, but close to its limit; a 144 band here would be 1.10, which is the same change as item 1, and is not made because the flat machine's `srcset` is the games lane's file and the ratio passes.
 4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 3 are open; item 1 is next.
+Items 1 to 3 are closed; item 4 closes the queue.
+
+Queue, sixty-fifth (2026-12-03)
+Written when the sixty-fourth queue closed. Three open items, each measured at the smallest phone or from the file the browser loads.
+
+1. DECIDED 2026-12-03, no change: at 1.47 the flat base's 320 px symbol passes the rule, and a 144 band would be a games-lane `srcset` change for a gain of about 0.4 times one symbol's bytes. Not made.
+2. DECIDED 2026-12-03, no change: the Boost centre symbol at 320 by 640, 3x (`#/slotsboost`, `q28/q65/symboost320/`) loads `amethyst-192.webp` and is drawn at about 131 device px, a ratio of 1.47, the same as the base.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-sixth (2026-12-03)
+Written when the sixty-fifth queue closed. Three open items, each a measurement from the file the browser loads.
+
+1. DECIDED 2026-12-03, no change: the flat base's centre symbol at 1920 by 1080, 2x loads `seven-gem.webp` (a 384 px file, `assets/symbols-3d/webp/`), drawn at 293 device px: a ratio of 1.31 (`q28/q66/sym1920/`).
+2. DECIDED 2026-12-03, no change: the Boost centre symbol at 1280 by 800, 2x loads `emerald-288.webp`, drawn at 206 device px: a ratio of 1.40 (`q28/q66/symboost1280/`).
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The reel symbol sizing is complete at every width measured (320, 390, 1280, 1920 and the Boost route at 320, 390 and 1280): every ratio is between 1.0 and 1.5, with the one 3D-drum fix (sixty-fourth queue, item 1).
+
+Queue, sixty-seventh (2026-12-03)
+Written when the sixty-sixth queue closed. The reel sizing is done, so this queue moves to the lobby's Gem Rush tile, an art asset (`assets/machine/tile-gem-rush*.webp`), measured the same way: the file the browser loads and the drawn device pixels.
+
+1. The lobby's Gem Rush tile at 390 by 844, 3x: the file loaded (`currentSrc`) and the drawn device pixels of the tile image. Premise: `gemRushTile` in `js/lobby.js` uses a srcset of `tile-gem-rush-384.webp 2x` and `tile-gem-rush.webp 3x`. Check: the ratio of the file's pixel width to the drawn device pixels, decided against the 1-to-1.5 rule, with the file named.
+2. The same tile at 1280 by 800, 2x. Check: the same ratio, decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.

@@ -14424,3 +14424,28 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Gem Swap at 768 px: screenshot the board and controls. Check: `audit --ids gemswap --widths 768` exit 0 plus the screenshot read.
 
 - Next: UI-W143-1 (lobby empty search at 390 px).
+- UI-W122 item 1 FOUND A FAULT AND FIXED PART OF IT: the chip history on the progress page at 320 px. The comment in `css/minigames.css` says it fits a phone; it did not. With five ledger entries the ledger table was 293 px inside a 256 px wrapper and the daily table 259 px, so a phone needed a sideways swipe inside the table to read "Balance after". A 360 px and under override in `css/app.css` (UI-W122: cell padding 6 by 3 px, type 0.72rem = 11.5 px) fits both tables at 320 px with five entries (254 px each, exit clean). With 200 entries the ledger is 268 px: 12 px over, because the balances are larger ("₿1,001.99"). Open decision, recorded: the table still scrolls inside its own wrapper for a long ledger with four-digit balances at 320 px; the page does not scroll sideways. Fixing that fully needs a column choice (hide "Where" on the narrowest phones?), which is a content decision, not a layout one; left for the owner in REVIEW.md.
+- Checks after the override: `small-text --below 11 --width 320 --ids progress` 0 (exit 0); `text-widows --widths 320,390 --ids progress` 0 (exit 0); `audit --ids progress,lobby --widths 320,390` clean (exit 0).
+- UI-W122 item 5 DONE: the lobby search with a 40-character query at 320 and 390 px: the field spans 16 to 304 px and 16 to 374 px (inside the gutter, 46 px tall), the "No games match that search. Clear search" line shows inside the gutter, and the page does not scroll sideways (exit 0 on the probe, `tools/ui/` not committed: a one-off).
+- UI-W122 item 4: covered only in the default state (`tile-art --widths 390`, 0 faults, UI-W117). The "Best" pill state was not set, so this is not proof for a tile with a long "Best" value; not run as written.
+- UI-W122 items 2 and 3: not run yet (the weekly-challenge state, and the arcade best-score state).
+
+
+## Section UI-W143 result (2026-12-03): queue done, all clean
+
+- Lobby empty search "zzzq" at 390 px: audit clean; the no-match message, Clear search and the query fit. No change.
+- Lobby at 1280 px: audit clean (search results grid checked at 390 already). No change.
+- Blackjack at 320 px: audit clean; table, chips, bet line and Deal fit. No change.
+- Baccarat at 320 px: audit clean; hands, three bet zones, chips and Deal fit. Games lane file, read only, no fault.
+- Gem Swap at 768 px: audit clean; board and controls fit. The header wraps "Your numbers" to a second line, a recorded decided limit.
+
+## Section UI-W144: next queue, by looking
+
+1. Lobby search "slot" at 320 px: screenshot the results and the query field. Check: `audit --ids lobby --widths 320` exit 0 plus the screenshot read.
+2. Gem Rush (slots) at 768 px: screenshot the reels and controls. Check: `audit --ids slots --widths 768` exit 0 plus the screenshot read.
+3. Dice at 1024 px: screenshot the table and bet row. Check: `audit --ids dice --widths 1024` exit 0 plus the screenshot read.
+4. Mines at 768 px: screenshot the grid and controls. Check: `audit --ids mines --widths 768` exit 0 plus the screenshot read.
+5. Lobby at 1024 px: screenshot the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W144-1 (lobby search at 320 px).

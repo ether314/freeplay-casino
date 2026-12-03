@@ -1050,3 +1050,9 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 560px) { body .pg-achs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
 /* UI-W120: achievement rows balance their lines; the full list had 19 one-word last lines at 320 px and 3 at 390 px before this */
 .pg-ach, .pg-ach .muted, .pg-ach strong, .pg-ach span { text-wrap: balance; }
+/* UI-W122: at 320 px the chip ledger (293 px) and the daily table (259 px) were wider than their 256 px wrapper, so a
+   phone needed a sideways swipe inside the table to read "Balance after". Tighter cells and type only at 360 px and under. */
+@media (max-width: 360px) {
+  body .pg-table { font-size: 0.72rem; }
+  body .pg-table th, body .pg-table td { padding: 6px 3px; }
+}
