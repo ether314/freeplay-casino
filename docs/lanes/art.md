@@ -6394,3 +6394,8 @@ Written when the one-hundred-eighth queue closed. Nothing is parked.
 1. Win draws at 390 by 844, 2x (the phone, the sins and the star together): `IDS=slots,lust W=390 H=844 DPR=2 TARGET='(star-burst|lust-win)' MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: a line per file and px; each 288 copy with `ptpsnr.py` or `ptpsnr2.py` at its px.
 2. Win draws at 1024 by 768, 1x (a 1x landscape tablet): `IDS=slots W=1024 H=768 DPR=1 TARGET=star-burst`. Check: a line per file and px; each 288 copy at its px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninth, results (2026-12-03)
+2. Win draws at 1024 by 768, 1x: DONE, no change. No star in 63 spins. Drawn at 103 device px: bars-halo-192 54.2, crown-halo-192 51.9, amethyst-halo-128 47.8 dB (all pass).
+1. Win draws at 390 by 844, 2x (phone, sins and star): carried to the next queue.
+3. ui reply check: 0 replies on origin/main (2026-12-03).

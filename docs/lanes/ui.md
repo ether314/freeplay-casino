@@ -1689,11 +1689,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 981 (2026-12-03: the laps continue from `fourfaces`; 981 is not an audit block, so there is no item 3)
+
+1. **Review lap at 390 px from `fourfaces`.** DONE 2026-12-03 (facepickboost, fivefaces, headshigh, headsred, tailseven, aceorking): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: facepickboost in blocks 22, 92, 139, 187, 210, 257, 327, 444, 514, 584, 701, 724, 771, 794, 841, 864, 911 and 934; fivefaces in the same blocks with 374 added; headshigh and headsred in blocks 2, 22, 69, 92, 187, 234, 257, 304, 327, 374, 421, 444, 491, 514, 561, 584, 701, 771, 841 and 911; tailseven and aceorking in blocks 2, 22, 69, 164, 187, 234, 304, 374, 421, 491, 561, 701, 748, 771, 818, 841, 888, 911 and 958. Each first frame and each scrolled frame was read at 390 px. Face Pick Boost: `facepick-math.js` BOOST_PAY 5.12 gives 1/6 × 6.12 = 102% (copy 102%; `tools/simulate-facepick.mjs` agrees). Five Faces: `fivefaces-math.js` PAY 0.15 gives 5/6 × 1.15 = 95.83% (copy 95.83%; simulator agrees). Heads and High: `headshigh-math.js` PAY 2.84 gives 3/12 × 3.84 = 96% (simulator agrees). Heads and Red: `headsred-math.js` PAY 2.84 gives 1/4 × 3.84 = 96% (simulator agrees). Tails and Even: `tailseven-math.js` PAY 2.84 gives 3/12 × 3.84 = 96% (simulator agrees). Ace or King: `aceorking-math.js` PAY 5.24 gives 8/52 × 6.24 = 96% (simulator agrees). Every pill matches its pay, and every simulator exits 0. Not on this lap: Five Faces Boost, whose simulator gives 101.6667% at BOOST_PAY 0.22; its copy is for its own route's lap. The review cursor is `aceorking`.
+2. **Review lap at 1280 px from `aceorking`, the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after aceorking --count 6 --widths 1280` on the six.
+
 ## Laps backlog 980 (2026-12-03: the laps continue from `nosix`; 980 is an audit block, so item 3 runs the full audit)
 
 1. **Review lap at 390 px from `nosix`.** DONE 2026-12-03 (dicethirteen, dicethirteenboost, bothblack, bothblackboost, pickcoin, pickcoinboost): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: dicethirteen in blocks 21, 91, 138, 186, 209, 256, 326, 443, 513, 583, 700, 723, 770, 793, 840, 863, 910 and 933; dicethirteenboost in the same blocks with 373 added; bothblack and bothblackboost in blocks 21, 68, 91, 186, 233, 256, 303, 326, 373, 420, 443, 490, 513, 560, 583, 700, 770, 840 and 910; pickcoin and pickcoinboost in blocks 21, 68, 163, 186, 233, 303, 373, 420, 490, 560, 700, 747, 770, 817, 840, 887, 910 and 957. Each first frame and each scrolled frame was read at 390 px. Dice Thirteen: `js/games/dicethirteen-math.js` PAY 8.9 gives 21/216 × 9.9 = 96.25% (copy 96.25%; `tools/simulate-dicethirteen.mjs` agrees). Dice Thirteen Boost: BOOST_PAY 9.49 gives 21/216 × 10.49 = 101.99% (copy 101.99%, header 101.99%). Both Black: `bothblack-math.js` PAY 2.92 gives 650/2,652 × 3.92 = 96.08% (copy 96.08%; simulator agrees). Both Black Boost: BOOST_PAY 3.16 gives 650/2,652 × 4.16 = 101.96% (copy 101.96%, header 102%). Pick a Coin: `pickcoin-math.js` PAY 1.88 gives 1/3 × 2.88 = 96% (simulator agrees). Pick a Coin Boost: BOOST_PAY 2.06 gives 1/3 × 3.06 = 102% (copy 102%). Every pill matches its pay. Layout: every title fits, and the Both Black Boost title ends at 355 px inside the 374 px gutter edge. The review cursor is `pickcoinboost`.
 2. **Review lap at 1280 px from `pickcoinboost`, the cursor item 1 leaves.** DONE 2026-12-03 (pickcard, pickcardboost, facepick, twofaces, threefaces, fourfaces): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: pickcard in blocks 21, 91, 138, 186, 209, 256, 326, 443, 513, 583, 700, 723, 770, 793, 840, 863, 910 and 933; pickcardboost in the same blocks with 373 added; facepick and twofaces in blocks 21, 68, 91, 186, 233, 256, 303, 326, 373, 420, 443, 490, 513, 560, 583, 700, 770, 840 and 910; threefaces and fourfaces in blocks 21, 68, 163, 186, 233, 303, 373, 420, 490, 560, 700, 747, 770, 817, 840, 887, 910 and 957. Each first frame was read at 1280 px, and the card row and the die-face tabs are centred. Pick a Card: `pickcard-math.js` PAY 2.84 gives 1/4 × 3.84 = 96% (`tools/simulate-pickcard.mjs` agrees). Pick a Card Boost: BOOST_PAY 3.08 gives 1/4 × 4.08 = 102% (simulator agrees). Face Pick: `facepick-math.js` PAY 4.76 gives 1/6 × 5.76 = 96% (simulator agrees). Two Faces: `twofaces-math.js` PAY 1.88 gives 2/6 × 2.88 = 96% (simulator agrees). Three Faces: `threefaces-math.js` PAY 0.92 gives 3/6 × 1.92 = 96% (simulator agrees). Four Faces: `fourfaces-math.js` PAY 0.44 gives 4/6 × 1.44 = 96% (simulator agrees). Every pill matches its pay, and every simulator exits 0. The review cursor is `fourfaces`.
-3. **Full audit, alone (laps 980 is 3 × 326 + 2, so the full run is due).** NEXT. Command: `node tools/ui/audit.cjs all --report <scratchpad>/all980.txt`, run in the background with the `.git/lane-waiting` wait, about eight minutes, after items 1 and 2 are shipped. The printed cursor is the one the laps continue from.
+3. **Full audit, alone (laps 980 is 3 × 326 + 2, so the full run is due).** DONE 2026-12-03: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, run in the background at `197085d5` with the `.git/lane-waiting` wait, about eight minutes. Command: `node tools/ui/audit.cjs all --report <scratchpad>/all980.txt`. No finding, so no fix. The printed cursor is `fourfaces`, and laps 981 starts there.
 
 ## Laps backlog 979 (2026-12-03: the laps continue from `mixedcoins`; 979 is not an audit block, so there is no item 3)
 
@@ -7947,6 +7952,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 981 item 1 done: 390 px lap from `fourfaces` clean, no change; Face Pick Boost, Five Faces, Heads and High, Heads and Red, Tails and Even and Ace or King returns checked by their simulators (102.0000%, 95.8333%, 96.0000%, 96.0000%, 96.0000%, 96.0000%); the Five Faces Boost simulator gives 101.6667% at its 0.22 pay, to be checked on its own lap; covered files changed since `72722d1f`, so `audit gap` is running at `a3d643dc` and its result is in the next log line; cursor `aceorking`. Item 2 (1280 px lap from `aceorking`) is next.
+- 2026-12-03: Laps backlog 980 item 3 done: full audit clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, at `197085d5`; no finding; cursor `fourfaces`. Laps 981 (390 px lap from `fourfaces`) is next.
 - 2026-12-03: Laps backlog 980 item 2 done: 1280 px lap from `pickcoinboost` clean, no change; Pick a Card, Pick a Card Boost, Face Pick, Two Faces, Three Faces and Four Faces returns checked by their simulators (96.0000%, 102.0000%, 96.0000%, 96.0000%, 96.0000%, 96.0000%); no covered file changed since `72722d1f`, so no gap run; cursor `fourfaces`. Item 3 (the full audit, alone) is next.
 - 2026-12-03: Laps backlog 980 gap result: `audit gap` clean at `72722d1f` (248 with a line under a stage, 32 without) and is the new baseline; no covered file differs between it and `main` at `e77a7557`, so the run covers the current tree.
 - 2026-12-03: Laps backlog 980 item 1 done: 390 px lap from `nosix` clean, no change; Dice Thirteen, Dice Thirteen Boost, Both Black, Both Black Boost, Pick a Coin and Pick a Coin Boost returns checked by their simulators (96.2500%, 101.9861%, 96.0784%, 101.9608%, 96.0000%, 102.0000%); `js/lobby.js` changed on main again (7 lines), so `audit gap` is running at `72722d1f` and its result is in the next log line; cursor `pickcoinboost`. Item 2 (1280 px lap from `pickcoinboost`) is next.
@@ -18401,6 +18408,28 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9d-2.
 
+## UI-V9d-2 result (2026-12-03): Clear search is in the Tab order
+- Probe at 390 px: "zzzz" in the field, Tab → "Clear search" at once; Enter → the field is focused and empty. No code.
+
+## UI-V9d-3 result (2026-12-03): contrast clean
+- `node tools/ui/audit.cjs contrast --report` on all routes: "CONTRAST: clean (564 screens at 390, 1280 px)", exit 0. No code.
+
+## UI-V9d-4 result (2026-12-03): one message on zero matches
+- Probe at 390 px: "zzzz" → count line hidden, no-match line shown. The code path (UI-W191b-2) already does this. No code.
+
+## UI-V9d-5 result (2026-12-03): ArrowUp returns to the search
+- Decision: only the first tile's ArrowUp moves to the field; other tiles' ArrowUp does nothing (a column move is not in the lane's list). Rejected: ArrowUp from any tile in the first row (it would need a row measure, and the first tile is the case the item names).
+- Probe: "dice" + ArrowDown + ArrowUp → focus on the field, value "dice"; zero matches → count hidden, no-match shown; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+
+## Section UI-V9e: next queue (2026-12-03, from the Vision list)
+1. UI-V9e-1 (Vision): the Up and Down arrows move between the game rows in a column (a column move, not reading order). Check: from tile 1 in a 390 px grid, Down focuses the tile below it (the same column). Files: js/lobby.js.
+2. UI-V9e-2 (Vision): the "ENTER" hint on a focused tile is visible at 390 px and not cut off. Check: focus a tile, the `.tile-play` span is inside the tile's box (no overflow). Files: css/app.css only if it clips.
+3. UI-V9e-3 (Vision): the featured "TODAY'S FEATURE" link is reachable by Tab before the filter chips. Check: Tab order from the field starts with the featured link's place in the DOM; record the order. Files: none unless it is wrong.
+4. UI-V9e-4 (Vision): the search field keeps its typed query when a game opened by Enter is closed with Back on a phone. Decision already recorded as "clear on return" (UI-V9b-1); check it still matches the probe. Files: none.
+5. UI-V9e-5 (Vision): the tile grid at 320 px keeps one column with the arrow moves (no tile skipped). Check: at 320 px Right from tile 1 goes to tile 2 and the tiles are all reachable. Files: none unless a tile is hidden.
+
+
 
 ## UI-W272 sweep result (full run, 390 px, all 280 routes)
 
@@ -18409,3 +18438,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Re-sweep of those 24 routes: 280 controls pressed, 0 gaps.
 - Not swept as a gap: text links styled as links (skipped by design), and controls covered by a sticky panel at their centre point.
 - Next: W272-4, run the layout audit on the 24 routes at 390 (`audit --ids ... --widths 390`) and the whole-lobby smoke, then close W272.
+
+## UI-V9e-1 result (2026-12-03): Up and Down in the grid
+- Decision: Up and Down move to the tile in the same column of the row above or below (nearest column when the rows differ in width). Up from the first tile still goes to the search (UI-V9d-5). Rejected: reading-order steps for Up and Down (that is what Left and Right do).
+- Probe: 390 px (one column) Down, Down → tiles 1, 2; 1280 px (three columns) Down from 0 → 3, Down → 6, Up from 7 → 4; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9e-2.
+
