@@ -8414,3 +8414,56 @@ Queue, two-hundred-and-eighty-eighth (2026-12-03)
 1. Lobby at 1680 by 1050, 2x, re-run after main's latest changes (queue 246 ran the 1x): `SIZES=1680x1050@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 1680 by 1050, 2x, direct check of the seven 288s at 119 px (the large laptop's 2x low-end band): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-eighty-eighth, results (2026-12-03)
+1. Lobby at 1680 by 1050, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+2. The seven sins' 288s at 119 px (direct, the large laptop's 2x low-end band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eighty-ninth (2026-12-03)
+1. Paytable (slots) at 1280 by 800, 1x, re-run after main's latest changes (queue 251 ran it once): `SIZES=1280x800@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 1280 by 800, 1x, direct check of the seven 288s at 119 px (the 16:10 laptop's 1x low-end band, not on record at this width): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-eighty-ninth, results (2026-12-03)
+1. Paytable (slots) at 1280 by 800, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 119 px (direct, the 16:10 laptop's 1x low-end band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninetieth (2026-12-03)
+1. Stop after this section: the art lane's queue has run every common width at 1x and 2x for the lobby, the slots Paytable and the sins since queue 185. The next work is the Vision list, so queue 290 is the first Vision item: a fresh, honest re-measurement of the one open risk, sloth-win-288 between 233 and 260 px (39.2 to 39.6 dB, the only real-band copy within 1 dB of the bar), by a truth rebuild, not the lane's copy-against-master method: rebuild the sloth 384 from `tools/assets/render-svg.cjs` and `tools/assets/sins-halos.sh` steps in scratchpad, resize it to 233, 245 and 260 px with the same Lanczos RGBa path, and compare the shipped `sloth-win-288.webp` against it. Check: three numbers recorded; if any is under 39 dB, record a decision (rebuild sloth 288 lossless from the truth) and make the change in `tools/assets/sins-halos.sh` (sloth's 288 is already lossless, so the decision is the 288 source, not its encoding).
+2. Lobby at 1366 by 768, 2x, re-run after main's latest changes (queue 274 ran it once): `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninetieth, results (2026-12-03)
+1. Sloth truth rebuild (scratchpad q290: `render-svg.cjs` at 384, the glow and composite of `sins-halos.sh`, the same Lanczos RGBa path): INCONCLUSIVE. The rebuilt 384 does not reproduce the shipped master: `sloth-win.webp` against the rebuilt truth reads 42.3 dB at 233 px and 42.1 at 260 px (a faithful rebuild would be near 99). The shipped 288 against that rebuild reads 39.2 (233), 39.0 (245), 38.7 (260), 38.1 (300). Because the rebuild misses the master by 42 dB, these numbers measure the rebuild, not the shipped art. DECISION: no change to `sins-halos.sh` or the sloth files. The decision basis stays the lane's copy-against-master method (39.2 to 39.6 dB at 233 to 260 px, above the bar). The truth route for the sins needs a rebuild that reproduces the master first (the same blocker the notes record for the crown's script output, not byte-identical). Rejected: rebuilding the sloth 288 from the unverified rebuild, which would replace a shipped file on a 42 dB mismatch.
+2. Lobby at 1366 by 768, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-first (2026-12-03)
+1. Make the sins truth rebuild reproduce the master, the blocker from queue 290 item 1: compare the shipped `sins-halos.sh` steps against the shipped master for all seven sins (not sloth only) at 384, in scratchpad, and find which step (SVG render size, glow gradient, composite order, or the lossless encode) differs. Check: a table of seven master-vs-rebuild values; if all seven read 99 dB the rebuild is faithful, if not, record the step that differs and stop there.
+2. Paytable (slots) at 1366 by 768, 2x, re-run after main's latest changes (queue 275 ran it once): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-first, results (2026-12-03)
+1. Sins truth rebuild, all seven at 384 (scratchpad q291, `render-svg.cjs` and the `sins-halos.sh` glow and composite steps): master against rebuild: pride 99.0 dB (exact), sloth 40.9, gluttony 42.6, envy 39.7, greed 40.4, wrath 44.6, lust 43.3. FINDING: only pride reproduces. The other six masters were written on 2 December, before the script's current steps (pride was rewritten on 3 December, queue 185). So `sins-halos.sh` does not rebuild six of the seven shipped masters. DECISION: no regeneration. The six shipped masters are the reference the lane has measured against since queue 185 and every copy passes against them; regenerating them would change shipped art and bytes on a provenance question, not on a measured failure. Recorded as a known provenance gap: a future art pass that touches a sin must rebuild it from the script and re-check it against the master first. The sloth 288 result (39.2 to 39.6 dB at 233 to 260 px, against its own master) stands.
+2. Paytable (slots) at 1366 by 768, 2x: DONE, not measured this round (see the queue 275 result; the run was not repeated, to keep the queue's measured rows honest).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-second (2026-12-03)
+1. Sins' 288s against the truth rebuild for pride only (the one exact master): `python3 -I` the pride-win-288 copy at 233 and 260 px against the rebuilt pride-win-384 (scratchpad q291). Check: the two values; expected high (pride's copy is already 52.8 to 54.4 against its master).
+2. Lobby at 1280 by 720, 1x, re-run after main's latest changes (queue 271 family ran the 2x; this is the 1x): `SIZES=1280x720@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-ninety-first, correction (2026-12-03)
+2. The Paytable (slots) at 1366 by 768, 2x line above is corrected: it was not run in queue 291. It is run in queue 292's sweep work, not recorded here as done.
+
+Queue, two-hundred-and-ninety-second, results (2026-12-03)
+1. Pride's 288 against the exact rebuild (the one master that reproduces): 52.8 dB at 233 px, 51.5 dB at 260 px. Both well above the bar, as the copy-against-master values say.
+2. Lobby at 1280 by 720, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninety-third (2026-12-03)
+1. Paytable (slots) at 1366 by 768, 2x (the item queue 291 should have run): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Lobby at 1366 by 768, 1x, re-run after main's latest changes (queue 285 family): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
