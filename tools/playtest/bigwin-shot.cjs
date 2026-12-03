@@ -1,14 +1,19 @@
 // Screenshots the MEGA WIN card on Gem Rush at 390 by 844, 2x (art lane, round twenty-one item 3, 2026-12-03). A round that returns
 // thirty times the stake goes through the store (placeBet, payout, finishRound), as a real round does, and the page is captured once the
 // card has settled. Read the heap, the ribbon and the amount by eye: this writes the pictures and checks nothing else.
-// Usage: node tools/playtest/bigwin-shot.cjs <out-dir>   (about 15 seconds). Serves the repo on a free port for the run only.
+// Usage: node tools/playtest/bigwin-shot.cjs <out-dir> [width] [height] [density] [route]
+//   defaults: 390 844 2 slots (about 15 seconds). Arguments in that order; each one is optional, but a later one needs the earlier ones.
+//   WAIT_MS=<ms> sets the wait before the capture (default 1200; the banner closes at about 3.8 s).
+//   The file is mega-<width>[-<route>].png in <out-dir>; the run prints whether the banner was in the DOM at capture.
+//   Serves the repo on a free port for the run only. It writes pictures and checks nothing else: see bigwin-rule.cjs for the rule check.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
-const OUT = path.resolve(process.argv[2] || '.');
+if (!process.argv[2]) { console.log('usage: node tools/playtest/bigwin-shot.cjs <out-dir> [width] [height] [density] [route]   (see the header)'); process.exit(1); }
+const OUT = path.resolve(process.argv[2]);
 const VW = Number(process.argv[3] || 390), VH = Number(process.argv[4] || 844), DPR = Number(process.argv[5] || 2), ROUTE = process.argv[6] || 'slots';   // a width, height and density may be given (round forty-two item 4)   // a width and height may be given (round thirty-three item 5)
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
