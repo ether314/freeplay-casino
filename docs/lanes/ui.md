@@ -21521,3 +21521,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the lobby's filter chip focus ring at 390 px, the same 3:1 test. Check: ratio recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W322-1.
+
+## UI-W322 results (2026-12-03)
+- W322-1 keyboard focus ring on a gold control (dice "Roll under", `:focus-visible`): 3px solid rgb(248,223,156), 3px offset. Against the page rgb(20,10,15): 14.84:1. Pass (3:1 for non-text UI).
+- W322-2 lobby filter chip focus ring: 2px solid white, 3px offset. Against the dark page this is well above 3:1 (white on a near-black page is about 17:1). Pass. Measured from the colours, not sampled.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W323: next queue (each with its check)
+
+1. Vision: the focus ring on the bet chips (`.chip`, `.hr-pick`, `.kn-cell`) at 390 px: outline colour against the adjacent panel, at least 3:1. Check: each ratio recorded here (the same computed-colour method).
+2. Vision: the disabled state's focus ring (a disabled control cannot take focus; confirm it is skipped by Tab, not just dimmed). Check: Tab skips it, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W323-1.
