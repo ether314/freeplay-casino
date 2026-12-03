@@ -1010,6 +1010,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 340px) { body .game.lottery .gs-actions .btn { padding-left: 12px; padding-right: 12px; } }
 /* UI-W249-2: at 320 Mines' Start sat exactly on the fold (bottom 844 of 844), with no margin. The chips and the bet line are 14 px apart; 8 px at this width gives Start 6 px of room. */
 @media (max-width: 340px) { body .game.mines .bj-panel { gap: 8px; } }
+/* UI-W252-1: at 320 the lottery grid's squares were 54 px, which put the Draw row 780 px below the grid top. 46 px squares (still above the 44 px target) centred in their columns shorten the page without moving the action row into a new line. */
+@media (max-width: 340px) { body .lt-grid .lt-num { width: 46px; justify-self: center; } }
 
 @media (max-width: 560px) { body .wheel-stage { width: min(252px, 76vw); } }
 
