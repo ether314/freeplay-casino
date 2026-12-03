@@ -22658,3 +22658,14 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the bingo ball caller (`.bg-caller`) and the last-called ball (`.bg-ball`) at 390 px. Check: lowest per selector recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W360-1.
+
+## UI-W360 results (2026-12-03)
+- 1. "Your numbers" in hover at 320 px: 6 measured, 1 exempt; lowest 12.16:1. Pass.
+- 2. Bingo caller `.bg-caller` 18.91:1 (1 measured); last-called ball `.bg-ball` 14.40:1 (1 measured). Pass.
+
+## Section UI-W361: next queue (each with its check)
+1. Vision: the lobby's `.search-count` and `.no-match` at 320 px with `--type` (UI-W352 did 390). Check: lowest recorded, at least 4.5:1.
+2. Vision: the lobby's `.pg-card p` at 320 px (UI-W351 did 390; 8 lines). Check: lowest recorded, at least 4.5:1.
+3. Vision: the game routes' Paytable button text (`button.link`, "Paytable") contrast at 320 px on slots and gem3d. Check: lowest recorded, at least 4.5:1.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W361-1.
