@@ -20737,3 +20737,20 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cs-4: the hero text stays inside the hero card at 320 with no overflow. Check: each `.hero-text` child's right edge is at most the card's right edge. Files: css/app.css only if it fails.
 5. UI-V9cs-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cs-2.
+
+## UI-V9cs results (2026-12-03): all pass, no code
+- V9cs-1: no change (see above). Pass.
+- V9cs-2: `.hero-eyebrow` is one line at 320 and 390. Pass.
+- V9cs-3: `title-sizes.cjs` exit 0, at most two sizes per width (26px and 22.4px at 390). Pass.
+- V9cs-4: no hero text child crosses the hero card edge at 320 or 390. Pass.
+- V9cs-5: `audit --ids lobby --widths 320,390` clean, exit 0. Pass.
+- Section UI-V9cs done with no code change. The lobby checks now mostly pass on the first measurement, so the next section needs real visible work: see UI-V9ct.
+
+## Section UI-V9ct: next queue (2026-12-03)
+The checks in UI-V9cp to UI-V9cs pass on the first measurement, so this section adds keyboard and focus behaviour a player can use. Each item names its files and its check.
+1. UI-V9ct-1: pressing Escape in the game search clears the query and restores the full list (and the count line hides). Check: a headless probe types a query, presses Escape, and checks the input value is empty and all tiles are back. Files: js/lobby.js (search keydown handler).
+2. UI-V9ct-2: `.jump-chip` shows a visible keyboard focus outline at least 2 px wide. Check: focus the first chip with focusVisible, read outlineWidth. Files: css/app.css only if it fails.
+3. UI-V9ct-3: `.featured` shows a visible keyboard focus outline at least 2 px wide. Check: focus with focusVisible, read outlineWidth. Files: css/app.css only if it fails.
+4. UI-V9ct-4: after Escape clears the search, focus stays in the search input. Check: document.activeElement is the input after the key press. Files: js/lobby.js.
+5. UI-V9ct-5: `audit --ids lobby --widths 320,390` exit 0 and `keyboard` audit exit 0 after the section. Check: both exit 0.
+- Next: UI-V9ct-1.

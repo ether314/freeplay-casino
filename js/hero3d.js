@@ -79,6 +79,8 @@ export async function mountHero3D(container) {
 
   // the ruby's x swing, set by the hero's width in the resize callback below (art lane, round 255, ZAV5)
   let rubyAmp = 1;
+  // the diamond's drop at a phone width, set in the resize callback below (art lane, ZBG5): at 2 s and 18 s its top went above the card's top edge
+  let diamondDrop = 0;
   const stopFit = fitToContainer(container, renderer, (w, h) => {
     camera.aspect = w / h;
     // a wide canvas (a phone's, 142 by 81 px) is limited by its height, so the camera comes closer there: the three models fill about 60 percent of it,
@@ -95,6 +97,9 @@ export async function mountHero3D(container) {
     // the ruby's x swing is 0.9 on a desktop: at 1024 by 768 (a hero of 254 px) the full swing touched the picture's left and right edges at 0, 14 and 18 s, 7 to 9 px,
     // so the ruby was cut off there; at 0.9 the edges are clear at 1024 and 1280 (coin coverage 7 percent on average, from 6). A phone and a tablet keep 1.0, where the sweep is clear
     rubyAmp = w < 230 ? 1 : 0.9;
+    // at a phone or tablet width (a hero under 230 px) the diamond's top is kept inside the card: the card clips the canvas's top 4 CSS px at a phone, and the diamond rose
+    // above the top edge at 2 s and 18 s at 320, 390 and 768 px (ZBG5: 0.2 leaves 6 px at 2 s, 0.3 and 0.35 leave none; 0.35 keeps a margin)
+    diamondDrop = w < 230 ? 0.35 : 0;
   });
   const t0 = performance.now();
   let raf = 0;
@@ -113,7 +118,7 @@ export async function mountHero3D(container) {
     coin.position.y = Math.sin(t * 1.3) * 0.1 * k;
     // at 1024 px the card's right edge is about 1.37 units from the centre, and the diamond (about 0.95 wide) reached it when its centre passed 0.9 (14 of 150
     // frames, 2026-11-24), so the swing is 0.8 and the centre sits at -0.1: its tips keep about 0.2 units clear of the card's edge on each side at 1024 px
-    diamond.position.set(Math.cos(t * 0.8) * 0.7 - 0.05, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
+    diamond.position.set(Math.cos(t * 0.8) * 0.7 - 0.05, Math.sin(t * 1.1) * 0.6 + 0.5 - diamondDrop, Math.sin(t * 0.8) * 0.9);
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
     // the ruby's orbit (art lane, round 255, YE5): at 0.95 it is centred on the coin and a little toward the camera, so it is in front of the coin's
