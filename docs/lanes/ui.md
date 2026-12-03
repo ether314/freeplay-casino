@@ -17999,3 +17999,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W266-1.
 
+## UI-W266 results
+
+- W266-1 Roulette Tab order: carried to W267-1.
+- W266-2 Keno cell `aria-pressed`: false, then true after one pick. Pass.
+- W266-3 Lottery number `aria-pressed`: false, then true after one pick. Pass.
+- W266-4 Coin Flip Heads press: the style did not change while pressed (transform none, shadow the same), a real gap. Fixed (UI-W266-4 in css/app.css): `body .dice-mode:active:not(:disabled)` sinks 2 px (matrix 1, 0, 0, 1, 0, 2). Audit `--ids coinflip,dice --widths 390` exit 0.
+- W266-5 Lobby filter chips are role=tab with `aria-selected` true on the active one. Pass.
+
+## Section UI-W267: next queue (each with its check)
+
+1. Roulette Tab order: a Tab walk from the top of #/roulette at 390 reaches Spin within the first 40 stops, with no trap. Check: the walk records the order and Spin appears.
+2. Dice modes press (the fix above) at 320: the press still changes the transform and the audit is clean. Check: press measurement at 320 and `audit --ids dice --widths 320`.
+3. Vision: the Blackjack Hit, Stand and Double buttons sink on press (`.btn` :active). Check: transform changes while pressed.
+4. Vision: the Wheel "Spin" (`.btn-spin`) sinks on press at 390. Check: transform changes while pressed (the existing `.btn-spin:active` rule).
+5. Vision: the Lottery number cells sink on press at 390. Check: transform changes while pressed on `.lt-num`.
+
+- Next: UI-W267-1.
+

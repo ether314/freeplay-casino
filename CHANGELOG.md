@@ -1,3 +1,7 @@
+## UI lane: the two-option picks answer a press
+
+Coin Flip's Heads and Tails, and the Dice mode buttons, now sink 2 px while they are pressed, so a tap reads as a press before the choice changes. Hover is unchanged.
+
 ## UI lane: the Lottery number grid is shorter at 320 px
 
 At 320 px the number squares were 54 px, so the Draw row sat 780 px below the grid. They are 46 px on screens 340 px and narrower (still above the 44 px tap size), and the Draw row is 83 px nearer the grid. Quick pick, Clear and Draw stay on one row.
