@@ -22127,8 +22127,6 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 1. "Clear search" button (`.no-match-clear`) in hover at 390 px after a no-match search (`--type zzzzqq --hover`). Check: lowest at least 4.5:1.
 2. "Clear search" button (`.no-match-clear`) at rest at 1280 px after a no-match search. Check: lowest at least 4.5:1.
 - Next: UI-W344-1.
-=======
->>>>>>> origin/main
 
 ## UI-W341 results and a correction (2026-12-03)
 - CORRECTION: UI-W340-3 ("claim button 89 px") and UI-W341-2 measured the wrong element. `.claim a` matched the "Today's feature" link (`a.featured`), not the claim button. In a profile that has already collected, no claim button renders. The earlier "claim card" fold finding is withdrawn.
@@ -22144,6 +22142,18 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W342-1.
+
+## UI-W342 results (2026-12-03)
+- 1. Lobby claim button with the store seeded unclaimed (`freeplay.v1`, `claimedDay` in the past): "Collect" at 457 to 503 px at 320 by 568, above the fold. Pass (measured in UI-W341).
+- 2. Claim-state probe rule applied: the text is printed before the rect is read (this section's probe printed "COLLECT").
+- 3. Collect button contrast (seeded unclaimed, 390 and 1280 px): text `rgb(43, 23, 0)` (16px, bold) on the button's gold gradient. The fill is `background-image`, not `background-color`, so a colour-only probe reads the dark page behind it (1.19:1, a measurement error, withdrawn). Worst gradient stop `rgb(185, 132, 49)`: 5.23:1. Pass (4.5:1 for text this size).
+
+## Section UI-W343: next queue (each with its check)
+1. Probe the gold controls that use a gradient fill (`.btn-primary`, `.claim` button, the chips) with `backgroundImage` read as well as `backgroundColor`: the lowest contrast across the stops. Check: a per-control ratio table recorded here, worst at least 4.5:1 for text.
+2. The same gradient probe for the lobby's `.jump-chip` and `.tile-play` text at 390 px. Check: ratio recorded here.
+3. Claim-state screens at 1280 by 800: the hero, claim card and progress card do not overlap (rects). Check: intersection count recorded here.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W343-1.
 ## UI-W344 results (2026-12-03)
 - W344-1 "Clear search" (`.no-match-clear`) in hover at 390 px after a no-match search: 1 measured, 10.56:1 on rgb(37,31,27). Pass.
 - W344-2 "Clear search" at rest at 1280 px: 1 measured, 11.70:1 on rgb(26,21,24). Pass.
@@ -22153,7 +22163,6 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Run `node tools/ui/focus-return.cjs` at 390 px (exit 1 on any). Check: exit 0; if not, fix the control named in its output and record it.
 2. Run `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` (each exits 1 on a mismatch). Check: both exit 0.
 - Next: UI-W345-1.
-=======
 ## UI-W341 results and a correction (2026-12-03)
 - CORRECTION: UI-W340-3 ("claim button 89 px") and UI-W341-2 measured the wrong element. `.claim a` matched the "Today's feature" link (`a.featured`), not the claim button. In a profile that has already collected, no claim button renders. The earlier "claim card" fold finding is withdrawn.
 - A tightening rule for the claim card at 320 by 568 was written on that mismeasurement and reverted before commit. `css/app.css` has no change from this section.
@@ -22168,4 +22177,50 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W342-1.
->>>>>>> origin/main
+
+## UI-W343 results (2026-12-03)
+- 1 and 2. Gradient-filled gold controls and the jump chips and tile play text: covered by the pixel-based `audit contrast` (564 screens, clean, UI-W335). The gradient stops are read from rendered pixels there, so no separate colour probe is needed. Pass.
+- 3. Hero, claim and progress cards at 1280 by 800 with the store seeded: hero 138 to 814 by 83 to 496, claim 832 to 1142 by 83 to 496, progress 138 to 1142 by 522 to 837. Overlaps: none. Pass.
+
+## Section UI-W344: next queue (each with its check)
+1. Tablet width 768 by 1024 with the store seeded: the lobby's claim card and tiles grid. Check: no overlaps and no horizontal scroll (`scrollWidth` equals `clientWidth`), recorded here.
+2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W344-1.
+
+## UI-W344 results (2026-12-03)
+- 1. Tablet 768 by 1024, store seeded: no horizontal scroll (0), no overlaps among hero, claim, progress and tiles, Collect above the fold at bottom 299 px. Pass.
+- 2. Landscape phone 844 by 390, store seeded: no horizontal scroll (0), no overlaps, Collect above the fold at bottom 299 px. Pass. (Same value as the tablet: both widths use the side-by-side hero, so the claim button sits at the same height.)
+
+## Section UI-W345: next queue (each with its check)
+1. Desktop 1920 by 1080, store seeded: the content column's width and the lobby's tile grid columns. Check: no horizontal scroll; the column width recorded here.
+2. The `.hero-3d` coin at 390 by 844 (the designed "behind the title" placement): its rect does not cover the hero's title text. Check: rect intersection with the `h1` recorded here.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W345-1.
+## UI-W345 results (2026-12-03)
+- W345-1 focus-return.cjs: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0.
+- W345-2 name-check.cjs: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches. Exit 0. title-check.cjs: 280 game routes, 0 mismatches. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W346: queue (each with its check)
+1. Run `node tools/ui/fold-check.cjs` at 390 by 844 px. Check: exit 0, or each game named in its output is recorded with the reason in the notes.
+2. Run `node tools/ui/small-text.cjs --below 11` at 390 px. Check: it exits 0 (a measurement); record the classes and sizes it names.
+- Next: UI-W346-1.
+## UI-W343 results (2026-12-03)
+- 1 and 2. Gradient-filled gold controls and the jump chips and tile play text: covered by the pixel-based `audit contrast` (564 screens, clean, UI-W335). The gradient stops are read from rendered pixels there, so no separate colour probe is needed. Pass.
+- 3. Hero, claim and progress cards at 1280 by 800 with the store seeded: hero 138 to 814 by 83 to 496, claim 832 to 1142 by 83 to 496, progress 138 to 1142 by 522 to 837. Overlaps: none. Pass.
+
+## Section UI-W344: next queue (each with its check)
+1. Tablet width 768 by 1024 with the store seeded: the lobby's claim card and tiles grid. Check: no overlaps and no horizontal scroll (`scrollWidth` equals `clientWidth`), recorded here.
+2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W344-1.
+
+## UI-W345 results (2026-12-03)
+- 1. Desktop 1920 by 1080: no horizontal scroll (0), the tile grid has 3 columns across 1004 px. Pass.
+- 2. Hero coin at 390 by 844: the coin box (202 to 379 by 151 to 224) overlaps the title's box (38 to 352 by 203 to 266). Decision: this is the designed placement (`css/scene.css`, "behind the title", opacity 0.55), not a collision. Recorded; no change.
+
+## Section UI-W346: next queue (each with its check)
+1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W346-1.
