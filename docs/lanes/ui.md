@@ -21320,6 +21320,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
   3. UI-V9dn-3: `audit keyboard` exit 0 after 1. Check: exit 0.
 - Next: UI-V9dn-1.
 
+## UI-V9dn results (2026-12-03): partial, measured limit
+- UI-V9dn-1: a smaller top margin on short roulette screens (`css/app.css`, max-height 760 px, `.game.roulette .rl-top` margin 8 px) moves the wheel up 12 px. At 320x700 the hidden part falls from 163 px to 151 px of the 288 px wheel. The target (at most 72 px hidden, at least 75% visible) is not reached: the rest of the stack above the wheel (topbar 105 px, title, status line) would have to shrink by about 80 px more. That is the measured limit. Recorded; not forced.
+- UI-V9dn-2: `audit --ids roulette --widths 320,390` exit 0. Pass.
+- UI-V9dn-3: `audit keyboard` exit 0 (281 screens). Pass.
+- Parked: the remaining 80 px needs either the Spin button moved onto the bet line on short screens (js/games/roulette.js, the games lane's markup) or the topbar's second row folded into the first. Both are layout decisions. The lane will not force them. Next: the lobby review at 320 px (a new section, UI-V9do).
 ## UI-W314 results (2026-12-03)
 - W314-1 lobby disabled buttons: none (`button:disabled` matches nothing on the lobby). Recorded as none.
 - W314-2 full disabled sweep after the vault fix (281 routes, background): 60 routes pass, 0 fail, 220 have no disabled buttons. Lowest 5.21:1. The two vault routes (vaultkey, vaultkeyboost) now pass (previously failed at 3.90:1). Blocked item resolved.
