@@ -26,11 +26,11 @@ The art files come in copies so that a picture is never drawn much larger than i
 
 Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), the non-halo sins' 288 rung at 1366 by 768, 2x. Two `sinwin2.cjs` runs (6 and 2 spins, 7 wins) drew halo wins only (topaz, crown, emerald); no crown, diamond or seven win appeared. Would unblock: a probe that keeps spinning until a non-halo sin wins, or a forced win in a scratch page.
 
-Blocked (2026-12-03): Tried: eighty-sixth item 1 (eighty-fifth item 2), the star burst at 390 by 844, 2x. Two `sinwin.cjs` runs (9 and 7 spins) drew halo wins only (topaz-halo-128, emerald-halo-128 at 114 px); no star burst appeared. Would unblock: a probe that spins until a star shows, as with the 1920 star.
+RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/playtest/win-draws.cjs` (new: it keeps spinning until a target draws, rather than stopping at the first win): after 79 spins `star-burst-288.webp` at 112 and 114 px, measured 43.6 and 43.5 dB. The probe that stopped at the first win was the cause.
 
 Blocked (2026-12-03): Tried: eighty-eighth item 2, the halo draw path on a 1x phone. At 320 by 568, 1x, 120 spins drew no glow; at 390 by 844, 1x, the probe reported "no spin button" and 11 spins with no glow. Would unblock: a probe that finds the SPIN control at 1x phone widths (the layout differs there), or a forced win in a scratch page.
 
-Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
+RESOLVED (2026-12-03): the star burst at 1920 by 1080, 2x was seen with `tools/playtest/win-draws.cjs` after 9 spins: `star-burst.webp` (the master) at 293 px, which is 99 dB by construction (no copy involved).
 
 
 
@@ -6229,3 +6229,17 @@ Queue, ninety-eighth, results (2026-12-03)
 1. Halo 192 at 1366 by 768, 2x: NO 192 DRAWN in 15 spins. The wins drew the 384 masters: amethyst-halo at 206 device px and crown-halo at 225 px. This fits the rule: 192 is smaller than the 206 px drawn, so the browser takes the next candidate up.
 2. Win copies at 320 by 568, 2x: DONE, no change. `sinwin2.cjs` (7 spins) drew `star-burst-288.webp` at 100 device px three times; `ptpsnr.py 100` gives 44.1 dB against `star-burst.webp`.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-eighth, results and resolutions (2026-12-03)
+- NEW PROBE: `tools/playtest/win-draws.cjs` (committed). It keeps spinning until `TARGET` draws, logs every win picture with its device px, and stops at `MAX_MS`. The old probe stopped at the first win, which is why the star and the non-halo sins were never seen.
+- Star burst at 390 by 844, 2x: SEEN after 79 spins. `star-burst-288.webp` at 112 and 114 px: 43.6 and 43.5 dB. Resolved (see the Blocked note at the top).
+- Star burst at 1920 by 1080, 2x: SEEN after 9 spins. `star-burst.webp` (the master) at 293 px: 99 dB by construction. Resolved.
+- Halo 192 copies at 390 by 844, 2x (drawn in the same run, not planned): crown-halo-192 at 114, 117 and 125 px (51.6, 51.5, 51.1 dB); bars-halo-192 at 114 px (54.1); seven-halo-192 at 114 px (53.8). Pass.
+- Sin envy at 1366 by 768, 2x: SEEN after 2 spins. `envy-win.webp` (the 384 master) at 239 to 241 device px. The sins' `WIN_SIZES` gives 146 CSS px, which is 292 device px; the 288 rung is 288 px, too small, so the master is taken. This explains the earlier unexplained case: the 288 rung is never chosen at that width. Master: 99 dB by construction.
+- ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-ninth (2026-12-03)
+Written when the ninety-eighth queue closed. The 1x phone halo draw path stays parked.
+1. Sin lust and sloth at 390 by 844, 2x: `IDS=lust,sloth TARGET=<sin>-win W=390 H=844 DPR=2 MAX_MS=240000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn, and its PSNR at the drawn px with `ptpsnr.py` (the 288 copy against `<sin>-win.webp`, the sins' master). Each sin is a line.
+2. Sin win 288 rung at 292 device px and above: the envy case shows the 384 master is taken at 1366 by 768, 2x. Check: note in the `WIN_SIZES` comment in `js/games/slots.js` is accurate (a games-lane file: a comment-only change, logged in cross-lane if made). If the comment is right, no change; record it here.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
