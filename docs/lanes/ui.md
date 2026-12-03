@@ -22128,3 +22128,43 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 - Next: UI-W344-1.
 =======
 >>>>>>> origin/main
+
+## UI-W341 results and a correction (2026-12-03)
+- CORRECTION: UI-W340-3 ("claim button 89 px") and UI-W341-2 measured the wrong element. `.claim a` matched the "Today's feature" link (`a.featured`), not the claim button. In a profile that has already collected, no claim button renders. The earlier "claim card" fold finding is withdrawn.
+- A tightening rule for the claim card at 320 by 568 was written on that mismeasurement and reverted before commit. `css/app.css` has no change from this section.
+- Real check, with the store seeded unclaimed (`freeplay.v1` with `claimedDay` in the past): the "Collect" button is at 457 to 503 px at 320 by 568 and 485 to 531 px at 390 by 844. Both above the fold. Pass; no change.
+- Featured card title at 320 by 568: not fully in view (the card's bottom sits below the fold). Recorded as a scroll detail; no change.
+- Strip order: the jump strip comes before the progress card at both widths (design order). Pass.
+
+Lesson for the next section: seed the store before measuring any claim-state element, and check the element's text before reading its rect.
+
+## Section UI-W342: next queue (each with its check)
+1. Re-run the UI-W338-1 lobby probe with the store seeded (unclaimed), so the claim button, not the featured link, is what is measured at 320 by 568. Check: rect recorded here.
+2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W342-1.
+## UI-W344 results (2026-12-03)
+- W344-1 "Clear search" (`.no-match-clear`) in hover at 390 px after a no-match search: 1 measured, 10.56:1 on rgb(37,31,27). Pass.
+- W344-2 "Clear search" at rest at 1280 px: 1 measured, 11.70:1 on rgb(26,21,24). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W345: queue (each with its check)
+1. Run `node tools/ui/focus-return.cjs` at 390 px (exit 1 on any). Check: exit 0; if not, fix the control named in its output and record it.
+2. Run `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` (each exits 1 on a mismatch). Check: both exit 0.
+- Next: UI-W345-1.
+=======
+## UI-W341 results and a correction (2026-12-03)
+- CORRECTION: UI-W340-3 ("claim button 89 px") and UI-W341-2 measured the wrong element. `.claim a` matched the "Today's feature" link (`a.featured`), not the claim button. In a profile that has already collected, no claim button renders. The earlier "claim card" fold finding is withdrawn.
+- A tightening rule for the claim card at 320 by 568 was written on that mismeasurement and reverted before commit. `css/app.css` has no change from this section.
+- Real check, with the store seeded unclaimed (`freeplay.v1` with `claimedDay` in the past): the "Collect" button is at 457 to 503 px at 320 by 568 and 485 to 531 px at 390 by 844. Both above the fold. Pass; no change.
+- Featured card title at 320 by 568: not fully in view (the card's bottom sits below the fold). Recorded as a scroll detail; no change.
+- Strip order: the jump strip comes before the progress card at both widths (design order). Pass.
+
+Lesson for the next section: seed the store before measuring any claim-state element, and check the element's text before reading its rect.
+
+## Section UI-W342: next queue (each with its check)
+1. Re-run the UI-W338-1 lobby probe with the store seeded (unclaimed), so the claim button, not the featured link, is what is measured at 320 by 568. Check: rect recorded here.
+2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W342-1.
+>>>>>>> origin/main
