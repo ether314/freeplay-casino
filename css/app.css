@@ -1066,3 +1066,5 @@ body .bac-zone-odds { text-wrap: balance; }
    row's free width, so it sits beside the checkbox at 320 and 390 px. css/minigames.css loads later, so this rule is made more specific. */
 body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }
 @media (min-width: 361px) and (max-width: 560px) { body .gs-stat-right .gs-best { white-space: nowrap; } } /* UI-W158-2: at 361 to 560 px "Best match 0" and "Draws 0" keep their value on the label's line (Lucky Numbers); at 320 px the header has no room, so it keeps the wrap (nowrap there overflowed by 54 px) */
+/* UI-W175-2: the Lucky Wheel's spin layer is turned by a transform, and its rotated box reaches 424 px at 390 px (the stage's right edge is 343 px), so the page scrolled sideways for the length of a spin (34 px). The stage clips it, with 24 px for the pointer and the shadow. */
+body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
