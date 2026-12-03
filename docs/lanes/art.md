@@ -8973,3 +8973,14 @@ Written when the three-hundred-and-twenty-seventh queue closed. Each item names 
 1. The bytes of the Gem Rush page after the plaque copies, at 390 by 844, 2x: the summed body size of every response the `slots` and `slotsboost` pages load (a scratch script in the scratchpad, `response` events, `body().length`), against the 770 KB budget (round 35, item 5). The estimate from the copy sizes is about 572 KB for `slots`. Check: one line per route with the measured total; over 770 KB gets a fix or a parked line.
 2. The base and Boost plaques at 1280 by 720, 2x (the desktop 2x: a 320 device-px box, drawn from the 512 copy): read GEM RUSH and GEM RUSH BOOST by eye at that size. Check: one line each; a soft plaque gets its own item.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
+
+Queue, three-hundred-and-twenty-eighth, results, closed (2026-12-03, this session).
+1. The phone bytes of the Gem Rush pages at 390 by 844, 2x, with `tools/assets/weight.cjs` (gzip as nginx.conf, cold first load): `slots` 591 KB over 88 requests, `slotsboost` 602 KB over 91: both PASS under the 770 KB budget. The copy step accounts for part of the rise since round 35 item 5 (which read 544 and 532 KB): the base 224 to 512 step is +27.8 KB (15.9 to 43.6), the Boost step +25.1 KB (11.9 to 37.1). The rest is NOT reconciled: +19 KB on `slots` and +45 KB on `slotsboost` came from elsewhere on main (queue 329 item 1). A scratch sum of decoded response bodies (1193 KB, uncompressed) is not comparable with weight.cjs and is not the budget measure.
+2. The desktop 2x plaques at 1280 by 720 (320 device px, drawn from the 512 copy): DONE, both read crisp by eye, GEM RUSH and GEM RUSH BOOST (`q328-base-1280x720-2x.png` and `q328-boost-1280x720-2x.png`, scratchpad).
+3. ui reply check: 0 new replies on origin/main since the last check.
+
+Queue, three-hundred-and-twenty-ninth (2026-12-03)
+Written when the three-hundred-and-twenty-eighth queue closed. Each item names its check.
+1. Reconcile the phone byte rise: the per-request list of `tools/assets/weight.cjs --width=390 --dpr=2 slotsboost` now against the same list at the commit that recorded round 35 item 5 (`git log -S "544 KB" -- docs/lanes/art.md`, then a worktree at that commit, not in the repo), grouped by file. Name each file that grew by 5 KB or more and its commit. Check: a line per file that grew by 5 KB or more; the unexplained part under 10 KB, or a parked line that names it.
+2. The plaques at 320 by 568, 2x (the smallest 2x phone: the 512 copy at 291 device px, 52.0 dB base and 52.1 Boost in `tools/playtest/logo-psnr.py`): a by-eye read of both. Check: one line each.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
