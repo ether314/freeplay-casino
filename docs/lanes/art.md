@@ -3804,10 +3804,10 @@ Written when the fifteenth queue closed. Each item names its check; the premise 
 ### Queue, seventeenth (2026-12-03)
 Written when the sixteenth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The base Gem Rush's Paytable at 1280 px, 2x: the crown row and the star note at desktop width. Check: a 2x capture of the dialog, read by eye; the top prize stays gold and the note's copper or gold rule reads.
+1. RECORDED 2026-12-03, no change, a finding for the ui lane (`y1/y1-paytable-1280.png`, scratchpad): the base Gem Rush's Paytable at 1280 px, 2x. The crown row is tinted, the top prize (×26352.19) is gold, and the multipliers are whole. The star note's gold rule and its second line fade toward the Close bar, so the line reads dimmer at its end. I cannot tell from one still whether the fade is intended. Handed to the ui lane for `check-contrast.cjs` on the note's faded line (no repo change here). Item 2 is next.
 2. The 3D Gem Rush's "Your numbers" dialog at 390 px, 2x: the title, the note and the Close bar. Check: a 2x capture, read by eye; focus-return stays clean (`node tools/ui/focus-return.cjs` exit 0 on the merged tree).
 3. The Gem Rush Boost reel window at 1280 px, 2x, at rest: the copper frame and the glass at desktop width. Check: a 2x capture, read by eye; no symbol cut at the window's edges.
 4. The Gem Rush lobby tile for the base game at 1280 px, 2x: the POPULAR badge and the frame. Check: a 2x capture of the tile, read by eye; the badge and title sit inside the tile.
 5. The notes: the seventeenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is recorded; items 2 to 5 are open, item 2 is next.
