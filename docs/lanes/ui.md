@@ -7714,8 +7714,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Q4 done: `dialog-widows.cjs --width 320` found 2 widows (the Vault Rush and Vault Boost paytable's Hold & Win paragraph). `css/app.css`: `.modal p.muted { text-wrap: pretty }`. Both widths now report 0. The script takes `--width` now (default 390). Audit clean on vaultrush, vaultboost and dice.
 - 2026-12-03: Q5 clean: `arcade-hud.cjs --widths 600` exits 0 (9 routes, no overflow or null).
 - 2026-12-03: queue empty after Q1 to Q5; five new items written below. R1 is next.
-- 2026-12-03: queue, next five (each with its check; R1 is next):
-  - R1: small text at 600 px (`small-text.cjs --below 13 --width 600`): the 561 to 700 px band, which has its own zoom rules. Check: 0, or each class fixed in its own band rule with the main button in view.
+- 2026-12-03: R1 done: under-13 px text at 600 px was 98 elements on 2 routes (roulette and rouletteboost; the table zoomed to 0.7). `css/app.css`, in the 561 to 700 px band: the spot numbers and outside labels go to 18.6 px CSS (13 px on screen). Under-13 px at 600 px: 0. Audit clean on roulette and rouletteboost; a 600 px screenshot reads cleanly.
+- 2026-12-03: queue, next five (each with its check; R2 is next):
+  - R1 (done, see the log): small text at 600 px (`small-text.cjs --below 13 --width 600`): the 561 to 700 px band, which has its own zoom rules. Check: 0, or each class fixed in its own band rule with the main button in view.
   - R2: fold at 600 by 900 (`fold-check.cjs --width 600 --height 900`). Check: the count is recorded and every route that can move under 900 without a new layout rule is fixed, else recorded.
   - R3: return text and name check after the Q changes (`return-text.cjs --paytable` and `name-check.cjs`). Check: both exit 0.
   - R4: text widows at 600 px outside the lobby (`text-widows.cjs --widths 600`). Check: 0 non-lobby one-word last lines.

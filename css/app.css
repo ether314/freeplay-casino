@@ -607,6 +607,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 /* small phones: keep the top bar inside the screen. "Your numbers" drops to a second row, so it stays reachable. */
 /* roulette on tablets and small laptops: the wide table is scaled down; phones get their own vertical table below */
 @media (min-width: 561px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
+/* R1 (UI lane): the table is zoomed to 0.7 in this band, so the 17 px numbers draw at 11.9 px and the 14 px outside labels at 9.8 px; 18.6 px and
+   18.6 px CSS read 13 px on screen */
+@media (min-width: 561px) and (max-width: 700px) { .rt-grid .spot .lbl, .rt-grid .spot.outside { font-size: 18.6px; } }
 /* roulette on phones (560px and narrower): a vertical table with 44px cells, nothing scaled. Left to right: the three dozens, the
    numbers 1 2 3 / 4 5 6 / ... in three columns, and the six even-money bets. "0" sits on top and the three "2:1" column bets at
    the bottom. The game places every spot inline with grid-column and grid-row, so these rules need !important. The numbers are
