@@ -19488,3 +19488,17 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W283-1 Press sweep at 1280 px, all 280 routes: 1559 controls pressed, 836 covered (skipped), 0 gaps. Pass; no code change.
 - Next: UI-W284-1, the picture-gap measurement (`node tools/ui/picture-gap.cjs --min 10`, background, one wait on its pid). Check: exit 0, or each closer gap fixed by a spacing rule in the game's own stylesheet owned by the UI lane, or recorded with its reason.
+
+## UI-W284 results
+
+- W284-1 Picture gap at 390 px, 101 pictures: closer than 10 px: 0. Pass; no code change.
+
+## Section UI-W285: next queue (each with its check)
+
+1. Vision: the Blackjack felt at 320 px after a round: no overlap between the dealt cards and the Hit/Stand row. Check: `audit --ids blackjack,blackjackboost --widths 320` exit 0 plus a bounding-box overlap measurement after a deal.
+2. Vision: the Roulette Bet-on grid at 320 px: all 37 spots at least 32 px square. Check: `tap-size.cjs --width 320 --ids roulette` reports no spot below 32 px.
+3. Vision: the Dice roll button stays inside the viewport after a roll at 320 px. Check: `fold-check`-style measurement on `#/dice` after one roll.
+4. Vision: the lobby search field keeps a 44 px tall tap target at 320 px. Check: `tap-size.cjs --width 320 --ids lobby`.
+5. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, and a notes line for each result.
+
+- Next: UI-W285-1.
