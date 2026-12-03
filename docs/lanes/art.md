@@ -4949,3 +4949,8 @@ Queue, hundred-and-fourteenth, items 1 and 2 done; item 3 (the Vision list) is n
 3. The desktop 1x Vault tile (1280 by 800, 1x) copies via `copies.cjs` with the desktop viewport, one line per copy. Check: each ratio in 0.9 to 1.5 or its own item.
 4. The Gem Rush tile's `3D` badge and the Vault tile's `HOLD & WIN` label: a DOM check that both have a `font-size` at or above 11 px at 320 by 568. Check: the two computed sizes, one line.
 5. The ui lane's reply on the Vault icon column and the Vault pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-fourteenth Vision 3 and 4 (2026-12-03):
+- Vision 3 (DONE, `q107/copies-desk.cjs`): at 1280 by 800, 1x every tile copy is in band: crown-128 1.20, diamond-144 1.13, seven-144 1.35, coin-128 1.17, crown-128 1.10, emerald-128 1.20, star-144 1.15, topaz-144 1.35. No new item.
+- Vision 4 (DONE, `q107/fonts.cjs`): at 320 by 568 the `3D` badge and the `HOLD & WIN` label are 11 px, the floor, and the BOOSTED badges are 11 px too. The badges sit beside the `.art` element, not inside it, so a check on `.art` alone would miss them; recorded for the next check.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
