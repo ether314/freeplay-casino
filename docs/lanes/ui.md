@@ -11855,3 +11855,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` standing guard, alone, after the flake fix. Check: exit 0.
 
 Next: UI-W4-1.
+- 2026-12-03: UI-V81-5 reading: `fold-check.cjs --width 320 --height 568`: 259 folds of 263 buttons measured; the recorded figure was 258 of 262, so one more fold than the note says. The new route is not named here. Recorded as the phone-height limit, not changed.
