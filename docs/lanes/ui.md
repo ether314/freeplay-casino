@@ -23387,3 +23387,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the back link's `href` is the lobby route (`#/`). Check: probe `.game-head a.back` href on dice.
 5. Lobby: each filter tab's count is in its name (e.g. "Slots · 20"). Check: probe `button.filter` text on the Slots tab.
 - Next: UI-W400-2 (chip row group name).
+
+## UI-W400 results (2026-12-03)
+- 1. Tile grid name: none before. Fixed in `js/lobby.js`: `#game-tiles` is `role="group"`, `aria-label="Games"`. Verified. Pass after.
+- 2. Chip row name: none before. Fixed in `js/games/roulette.js` (cross-lane, one line): `.chips` is `role="group"`, `aria-label="Bet chips"`. Verified; roulette layout audit at 390 px clean. The commit names this change.
+- 3. Skip link is the first focusable element: pass.
+- 4. Back link href: `#/`. Pass.
+- 5. Filter count in the name: "Slots · 20". Pass.
+
+## Section UI-W401: next items
+1. Lobby: the keyboard audit at 390 px stays clean after the group roles (role changes only). Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` clean.
+2. Game screens: the chip group's name is read when focus enters the row. Check: probe the first `.chip` accessible name includes "Chip ₿1.00" inside `role=group "Bet chips"` on roulette. Recorded already; verify once.
+- Next: UI-W401-1.
