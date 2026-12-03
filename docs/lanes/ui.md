@@ -18869,3 +18869,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9s-5 (Vision): the header "Sound on" button shows a focus ring when focused by Tab at 390. Check: its outline is solid and ≥ 2 px. Files: css/app.css only if it fails.
 - Next: UI-V9s-1.
 
+## UI-V9s results (2026-12-03)
+- V9s-1: "Your numbers" dialog at 320 px: scroll 284 = client 284, no sideways scroll on the page. Pass.
+- V9s-2: no claim button is shown in the current state (the "Daily tokens collected" card is already collected), so the 44 px check has no target here. Not a pass or a fail: the claim state needs a day's allowance, which this probe cannot set. Left open for a claim-state run; no code.
+- V9s-3: `text-widows.cjs --widths 1024` → "one-word last lines 0" over 1434 paragraphs and titles, exit 0. Pass.
+- V9s-4: the hero h1 at 768 px: scroll 326 = client 326. Pass.
+- V9s-5: "Sound on" focused by Tab (three Tabs from the top) → solid 3 px outline. Pass.
+- Next: UI-V9t queue (to be written).
+
