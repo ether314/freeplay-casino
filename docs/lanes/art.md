@@ -1854,7 +1854,8 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NE3 (Vision, queue): the hero's three models at 390 by 844 and 3x with WebGL on, for the coin's bronze read (LE3) at the 3x phone. Check: the coin reads gold at 3x; record the figures, with no change unless it reads dark in most frames.
 - NF3 (Vision, queue): the flat hero at 390 by 844 and 3x with WebGL off, by eye, for the dimmed gems at 3x. Check: the gems read as art; no change unless they are soft.
 - NG3 (Vision, queue): the lobby tile for the Hold and Win Vault Rush at 1366 by 768 and 1x, by eye (the tile at a common laptop width). Check: the coins and the crown read; no change unless the tile is soft at its drawn size.
-Started now: NE3, measured first (the hero's coin at 390 by 844 and 3x with WebGL on, by eye, against LE3's 2x read).
+- NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
+Started now: NF3, measured first (the flat hero at 390 by 844 and 3x with WebGL off, `ne3-3x-*` for the 3D read as the comparison).
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
 
