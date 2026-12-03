@@ -19135,6 +19135,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ag-5 (Vision): the lobby's category chips at 1280 keep the same height (no chip taller than its neighbours by > 2 px). Check: chip heights at 1280. Files: css/app.css only if it fails.
 - Next: UI-V9ag-1.
 
+## UI-V9ag results (2026-12-03): all pass, no code
+- V9ag-1: the only element past the 390 px edge is `hero-rays` (decorative); the page does not scroll sideways, so it is clipped. Pass.
+- V9ag-2: "Your numbers" at 390 px: 44 px tall, shown as a block. Pass.
+- V9ag-3: covered by UI-V9t-4 (the Sound label flips "on" → "off"). Pass.
+- V9ag-4: the "⋯" button is named "Music, effects and volume" (aria-label and title). Pass.
+- V9ag-5: all five chips at 1280 px are 36 px tall. Pass.
+- Next: write UI-V9ah (the UI-V9ag queue is done).
+
 
 ## UI-W275 results
 
