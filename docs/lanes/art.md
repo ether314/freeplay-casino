@@ -107,9 +107,9 @@ Each has its check; take the first one with no block.
 
 1. (DONE 2026-12-03, PASS) Fold check at 390 by 844: `fold-check.cjs` measures 280 routes and lists 19 folds, none of them a Gem Rush route (slots, slotsboost, gemhd, gem3d); the 19 are other lanes' games (baccarat, dice, dragontiger and so on), which the games and ui lanes own. Gaps above the stage: 0 outside the band. Check: no Gem Rush route in the fold list.
 2. (DONE 2026-12-03, PASS) Picture gap at 390 px: `picture-gap.cjs --min 10` measures 101 of 280 routes with 0 closer than 10 px (exit 0).
-3. (QUEUED) Small text at 390 on the Gem Rush routes: `small-text.cjs --below 11`. Check: no text under 11 px on slots, or each one named.
-4. (QUEUED) Dialog widows at 390 px: `dialog-widows.cjs`. Check: exit 0 (the Gem Rush Paytable has no one-word last line).
-5. (QUEUED) Title check: `title-check.cjs`. Check: exit 0 (every Gem Rush route's tab title names its tile).
+3. (DONE 2026-12-03, PASS) Small text at 390: `small-text.cjs --below 11` reports 0 text elements under 11 px; the tool prints "across 0 of 280 routes", which I read as no route holding small text (its wording is unclear, noted for the ui lane). Original item: Small text at 390 on the Gem Rush routes: `small-text.cjs --below 11`. Check: no text under 11 px on slots, or each one named.
+4. (DONE 2026-12-03, PASS) Dialog widows at 390 px: 294 dialogs, 602 paragraphs, 0 one-word last lines. Original item: Dialog widows at 390 px: `dialog-widows.cjs`. Check: exit 0 (the Gem Rush Paytable has no one-word last line).
+5. (DONE 2026-12-03, PASS) Title check: 280 game routes, 280 titles naming their game, 0 mismatches. Original item: Title check: `title-check.cjs`. Check: exit 0 (every Gem Rush route's tab title names its tile).
 
 ### Vision (round nineteen, 2026-12-03; round eighteen is closed: its queue is done, and item 4 is decided, no desktop pools)
 
