@@ -3748,10 +3748,10 @@ Items 1 to 4 are decided; the tenth queue is closed.
 ### Queue, eleventh (2026-12-03)
 Written when the tenth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Boost route's SPIN at rest at 320 px, 2x: whether the copper SPIN's label reads on its pill at the narrowest phone. Check: a 2x capture of the SPIN on `slotsboost` at 320 px, read by eye.
+1. DECIDED 2026-12-03, no change: the Boost route's SPIN at rest at 320 px, 2x (`q1/q1-spin-boost-320.png`, scratchpad). The dark-brown SPIN label sits on the copper pill and reads clearly at the narrowest phone. Item 2 is next.
 2. The base Gem Rush's Turbo pill at 320 px, 2x, pressed: whether the on-state's ring holds its shape at the narrowest phone. Check: a 2x capture with Turbo pressed at 320 px, read by eye.
 3. The 3D Gem Rush's Paytable crown row at 320 px, 2x: whether the crown row fits as on the flat machine. Check: a 2x capture of `gem3d`'s Paytable top at 320 px, read by eye, and `dialog-widows.cjs` exits 0.
 4. The Boost lobby tile's BOOSTED badge at 1280 px, 2x: whether the bronze badge reads against the violet art at desktop width. Check: a 2x crop from the search row at 1280 px, read by eye (`p2/p2-boost-hover-1280.png` is the hovered crop).
 5. The notes: the eleventh queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the eleventh queue's last line.
 
-Item 1 is next; the next session starts it.
+Item 1 is decided; item 2 is next.
