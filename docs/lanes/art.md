@@ -5075,3 +5075,10 @@ Twentieth items 1, 2 and 4 (2026-12-03, PIL, premultiplied, 39 dB bar):
 - Item 4 (DONE, reel 96 copies at 95 device px): ruby 38.4, topaz 38.3, amethyst 37.3, emerald 37.6, crown 36.0, diamond 35.4 dB fail; bars 39.9, seven 42.8, star 41.1 pass. The reels draw at 88 device px on their narrowest 2x phone, where the encoder checked the 96 copies (39.5 to 44.7 dB, round 241), so the reel is not exposed. The only picker of a 96 copy at 95 px is the lobby tile at 1x 320, which the eighteenth round already fixed for emerald and topaz; crown and diamond there take 128 and 144 by the hero's reuse. No live exposure left; no change.
 - Item 3 (NOT RUN this round): the HD Paytable's copy at 1280 by 800, 1x needs a network-log run with the Paytable open. Carried to the twenty-first round as its own item.
 - Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
+
+### Vision (twenty-first, 2026-12-03; round twenty is closed except item 3, carried here, and item 5, which repeats each run)
+1. The HD Paytable's copy names at 1280 by 800, 1x (the 68 CSS px icon at dev 68 takes the 96 copy): open the HD Paytable in a headless run and log the `img` requests under `.paytable` (network log, not `currentSrc`), one line per symbol. Check: nine copy names in the notes; any copy other than `-96` is recorded with its ratio.
+2. The Vault Paytable's copies at 1280 by 800, 1x (the same 68 px icon): the same log for the Vault Rush route. Check: the eight copy names in the notes.
+3. The base Gem Rush (`slots`) Paytable's icons at 390 by 844, 2x: the same network log, and the PSNR of the copy taken for the seven, one line. Check: one line in the notes.
+4. The desktop reel symbols at 1280 by 800, 1x: the copy each reel takes (the reel's `spriteImg`), and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
