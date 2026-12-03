@@ -1008,6 +1008,8 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
+- UI-V56-6 roulette (`fold-check --width 1280 --height 800`: Spin at 1000 px, 200 px below the fold; the boosted twin too). Tried (2 attempts, evidence in the UI-V56 log): (1) spacing only, `.rl-top` margins 12 px and `.rt-wrap` padding 0: Spin 938 px; (2) the same plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. About 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Resolves with: a decision on the table's height at 1280 by 800 (a smaller cell at that window only), which the lane makes in its next pass (it is a layout choice, not a person-only item).
+
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
   tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
 - Section 24, item 1 (the Blackjack contrast flake, runs `all556`, `all610`, `all736` and `all771`): Tried: the layer diagnostic (the top element, its background and opacity; now also its box and the sample point); a throwaway 50:1 run; a browser probe of the 3D canvas against the Deal button at 1280 by 800 and 900 px (24 samples, the canvas never over the button); and eight heavy routes at once. Evidence: the full run names the canvas on top of four of the five lines, yet the probes and three isolated runs stay clean. Unblocked by: one full run whose report shows the canvas box over the text, or a page state the probes do not reach.
@@ -11212,3 +11214,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V56-6 roulette parked (Blocked): roulette's Spin is at 1000 px (table row 156 to 506, table 320 px, panel 134 px). Tried: spacing only (`.rl-top` margin 12 px top and bottom, `.rt-wrap` padding 0): Spin 938 px. Tried: spacing plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. Still about 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Two attempts used. Would unblock it: a decision on how tall the roulette table may be at 1280 by 800 (a smaller table cell), which the lane will record in a later pass.
 - Next (UI-V56-6, the open fold): keno and roulette at 1280 by 800 px. Keno's screen (`.kn-screen`, 563 px) must lose about 112 px; roulette's table and wheel (`.rl-top` 350 px, `.rt-wrap` 320 px) must lose about 210 px. Check: `fold-check.cjs --width 1280 --height 800` shows no keno or roulette fold, and the layout audit is clean on both at 320, 390 and 1280 px. Attempt 1: measure the grid of keno cells and the roulette wheel's size inside a 1024 to 1439 px window and try a smaller stage there only; park under Blocked after two failed tries.
 
+## Section UI-V57: the laptop fold on the other games at 1280 by 800 px (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `fold-check.cjs --width 1280 --height 800` after UI-V56-6: the remaining folds are roulette and rouletteboost only (Blocked). Check: the count is 2 and both are in Blocked.
+2. Vision: `fold-check.cjs --width 1024 --height 768` (UI-V55-4's nine folds). Check: a count, and for each fold, whether its pick-tile or board rule from UI-V56 would reach it. Record only; a fix only where the rule is one line in app.css and the audit stays clean.
+3. Vision: `fold-check.cjs --width 1366 --height 768` (a common laptop size). Check: a count; the routes listed are recorded with their bottoms.
+4. Vision: `landscape-check.cjs --viewports 1280x720` (a 720 px laptop). Check: no sideways scroll; a count of main buttons below the viewport.
+5. Vision: the lobby at 1366 by 768: the first tile's PLAY button position. Check: a measured bottom edge; a reading.
+
+Next: UI-V57-1 (already known: roulette only; recorded, so take item 3 next).
