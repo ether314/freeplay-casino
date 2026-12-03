@@ -21611,3 +21611,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the result line after a win at 1280 px (`result-contrast.cjs` takes `--width`). Check: each outcome at least 4.5:1, recorded here, for dice and wheel.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W326-1.
+
+## UI-W325 results (2026-12-03)
+- 1. Keno's visible bet dock at 390 px: the probe found no `.bj-panel` with a non-zero height on the keno route, so the dock check did not run. Inconclusive, not a pass: the earlier keno measurement (UI-W324-3) read the zero-sized copy. The sticky bet line itself (`.bj-panel > .bet-line`, css/app.css:1051) is what the next check should target. Not re-run this round.
+
+## Section UI-W326: next queue (each with its check)
+1. Vision: target `.bj-panel > .bet-line` on keno (the sticky line, not the panel) for the ring-clipping check. Check: the focused control's ring sits inside an ancestor with `overflow: visible`, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, one notes line per result.
+- Next: UI-W326-1. The lane has no other measurable code item from these checks.
