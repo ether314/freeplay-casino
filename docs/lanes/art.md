@@ -7138,3 +7138,14 @@ Queue, one-hundred-sixty-seventh (2026-12-03)
 1. Win sweep at 1920 by 1080, 1x, until a diamond draws (the diamond's 288 slot at 146 px, a downscale of the lossless 288): `SIZES=1920x1080@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: a `diamond-halo-288.webp` line and its dB at 146 px (40 or more), or a line saying none drew in 300 s.
 2. Paytable at 1366 by 768, 2x (slots): `SIZES=1366x768@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-seventh, results (2026-12-03)
+1. Win sweep at 1920 by 1080, 1x: DONE, RESULT every copy at or above 39 dB (5 halo-192 copies at 146 px, 49.7 to 52.3 dB). No diamond drawn in 300 s.
+2. Paytable at 1366 by 768, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher.
+3. Diamond draws are rare in these probes: at 1280 by 720, 2x, `tools/playtest/win-draws.cjs` with `TARGET='diamond-halo'` spun 130 times and drew no diamond. The fix's evidence stays the direct PSNR (43.5 dB at 191 px against the committed 288, scratch), and the chooser change is shipped (a7f04957).
+4. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-eighth (2026-12-03)
+1. The Gem Rush 1x tile proposal (`tile-gem-rush-192.webp`, 46.4 dB at 154 px): is it adopted in `js/lobby.js` on main? Check: `git show origin/main:js/lobby.js | grep -c tile-gem-rush-192`. If 0, log "not adopted" here and leave it to the ui lane. If it is adopted, run `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs` and record the tile's new value.
+2. Win sweep at 1280 by 720, 1x (slots, a 720p laptop at 1x, not yet in the sweep set): `SIZES=1280x720@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
