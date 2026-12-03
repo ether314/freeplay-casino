@@ -5960,3 +5960,19 @@ Written when the seventy-sixth queue closed. Each item names its check.
 2. The sins' 288 at 320 by 568, 2x (the 88 device px cell, the narrowest 2x phone): the file drawn with the new `sizes` and its PSNR at the drawn size. Check: a line per sin measured; any under 39 dB gets a 64 or 128 sin copy (the halos' method) or a parked line.
 3. The lobby's sprite sweep at 390 by 844, 1x (the 1x phone's lobby tiles and hero, WebGL off): exit 0 and any parked row named. Check: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@1`.
 4. Item 4 of the seventy-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-seventh item 1 (DONE 2026-12-03, from seventy-first item 1 at 23 device px, not re-run): the 64 copies read 49.5 to 53.2 dB at 23 px (emerald 52.3, amethyst 52.8, crown 53.2, diamond 49.5). Pass. No change.
+
+Seventy-seventh item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 320 by 568, 2x): greed-win-288.webp at 105 device px (2 times), 43.0 dB. Pass. No change.
+
+Seventy-seventh item 3 (DONE 2026-12-03, `sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@1`): exit 0; 10 sprites; max 1.48; 0 out of band; 0 parked. No change.
+
+Seventy-seventh item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-eighth (2026-12-03)
+Written when the seventy-seventh queue closed. Each item names its check.
+
+1. The sins' glows at 390 by 844, 1x (the 1x phone, 57 px cell, the sins' 288 at about 57 device px, 5 times): spin one sin and measure the glow drawn and PSNR at its drawn size. Check: a line with the file and PSNR; any under 39 dB gets a 64 copy for the sin (the halos' method) or a parked line.
+2. The lobby's hero gems at 390 by 844, 2x with WebGL off (the 2x phone's flat hero, `hero-off2x.cjs` at 390 by 844): the copy each takes and PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+3. The Gem Rush reels at 1366 by 768, 1x (the laptop's 1x reels, 103 px): the copy each symbol takes and PSNR (`reelv2all.cjs` at 1366 by 768, 1x, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the seventy-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
