@@ -12640,3 +12640,4 @@ Next: UI-W37-1: find why `balance` leaves those two lines alone (the Arcade blur
   5. Cherry Scatter and Dice Duel at 360 by 740 (746 and 857 px): their chips and dice. Check: `fold-check --ids cherryscatter,diceduel --width 360 --height 740` below 800 px.
 - Next: Vision item 1 (the band rule), since it covers the most routes at once; then item 2 (Keno) as the largest single block.
 
+- UI-W32 Vision 1, PARTIAL (2026-12-03): the band rule (`css/app.css`, phones 560 px wide and 760 px tall or less: chip gap 6 px, bet-line main button 10 px top and bottom) takes `fold-check --width 360 --height 740` from 95 to 91 folds. Audit `--ids dice,baccarat,keno,crash,lottery --widths 320,360,390`: clean. The check's target (under 60) is not reached by this rule alone; the remaining folds are the screens' own blocks (Keno, Lottery, Mines and the bet panels), which Vision items 2 to 5 cover one by one.
