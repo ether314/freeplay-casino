@@ -17587,3 +17587,16 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Baccarat Player, Banker and Tie zones at 320 share one row. Check: `.bac-zone` tops are equal at 320 on #/baccarat.
 
 - Next: UI-W246-1.
+
+## UI-W209b result (2026-12-03): audits clean; desktop tap counts recorded
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `tap-size --width 1024 --ids keno,blackjack,roulette`: exit 0; 201 targets, 85 under 44 px. Decision: no change, the same desktop-pointer case as UI-W172b (the 44 px rule is a phone rule; at 390 px the same routes are clean).
+- 2. `audit --ids lobby --widths 768`: exit 0 (after the UI-W200b and UI-W202b changes).
+- 3. `audit --ids wheel --widths 768`: exit 0.
+- 4. `audit --ids vaultrush --widths 390`: exit 0.
+
+## Section UI-W210b: next queue (2026-12-03)
+1. Vision: `audit --ids diceboost,rouletteboost,blackjackboost --widths 390` exit 0 (the Boost variants were not in the UI-W208b list).
+2. Vision: `audit --ids newhigh,sixagain,lucky5boost --widths 1024` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W210b-1.
