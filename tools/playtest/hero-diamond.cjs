@@ -16,6 +16,8 @@
 //   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
 //   GLOW=0.3                    set the diamond's glow at every width for this run (a trial; the committed value is 0.6 under 230 px and 0.05 from 230 px up) (ZR5)
 //   DTILT=-0.7                  set the diamond's x tilt for this run (a trial; the committed value is -0.45) (ZN5)
+//   DZROT=0.3                   set the diamond's z tilt for this run (a trial; the committed value is 0.1) (ZAC5)
+//   DROTY=0.5                   add an offset to the diamond's spin for this run (a trial; the committed offset is 0) (ZAH5)
 //   COINX=0.85                  set the coin's base x tilt for this run (a trial; the committed value is 1.0) (ZO5)
 //   ENVI=2.4                    set the scene's environment intensity (scene.environmentIntensity) for this run (a trial; the committed value is the default, 1; material.envMapIntensity has no effect here) (ZS5, ZW5)
 //   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.9, it was 0.6 before ZU5 and ZAB5)
@@ -66,6 +68,10 @@ if (process.env.LIGHT) {
 if (process.env.GLOW) served = once(served, 'const glow = w < 230 ? 0.6 : 0.05;', `const glow = ${Number(process.env.GLOW)};`);
 // DTILT (ZN5) replaces the diamond's x tilt (committed -0.45); COINX (ZO5) replaces the coin's base x tilt (committed 1.0).
 if (process.env.DTILT) served = once(served, 'diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);', `diamond.rotation.set(${Number(process.env.DTILT)}, t * 0.9 * k, 0.1);`);
+// DROTY (ZAH5) adds an offset to the diamond's spin (committed 0); DZROT (ZAC5) replaces the diamond's z tilt (committed 0.1)
+if (process.env.DROTY) served = once(served, 'diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);', `diamond.rotation.set(-0.45, t * 0.9 * k + ${Number(process.env.DROTY)}, 0.1);`);
+if (process.env.DZROT) served = once(served, 'diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);', `diamond.rotation.set(-0.45, t * 0.9 * k, ${Number(process.env.DZROT)});`);
+
 if (process.env.COINX) served = once(served, 'coin.rotation.x = 1.0 + Math.sin(t * 0.7) * 0.08 * k;', `coin.rotation.x = ${Number(process.env.COINX)} + Math.sin(t * 0.7) * 0.08 * k;`);
 // ENVI (ZS5) sets the scene's environment intensity (committed 1, the default). The models have no envMap, so the renderer reads scene.environmentIntensity, not material.envMapIntensity (the old 3.2 loop in js/hero3d.js did nothing: ENVI=0 gave an identical render)
 if (process.env.ENVI) served = once(served, 'scene.environment = heroEnvironment(THREE, renderer);', `scene.environment = heroEnvironment(THREE, renderer); scene.environmentIntensity = ${Number(process.env.ENVI)};`);
@@ -88,7 +94,7 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
-const BASELINES = { '390x844x2': { sd: 14.49, luma: 148.4 }, '1280x800x1': { sd: 25.54, luma: 236.6 } };
+const BASELINES = { '320x568x2': { sd: 15.91, luma: 146.1 }, '390x844x2': { sd: 14.49, luma: 148.4 }, '768x1024x2': { sd: 13.62, luma: 149 }, '1280x800x1': { sd: 25.54, luma: 236.6 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {
