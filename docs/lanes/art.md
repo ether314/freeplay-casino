@@ -4455,3 +4455,17 @@ Written when the seventy-ninth queue closed, so the next run starts from a queue
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eightieth, results (2026-12-03)
+1. DECIDED, no static art defect: the base Paytable at 1280 by 800, 2x (`q28/q77/pt-base-1280.png`). The gem and crown icons are crisp, the figures fit, and Close sits clear of the star note.
+2. DECIDED, no art defect; a layout finding for the ui lane: the Boost Paytable at 390 by 844, 3x (`q28/q77/pt-boost-390.png`). Icons are crisp, but the "Long-run return" note runs under the Close button at scroll top. Logged for the ui lane in `cross-lane.md`; no art change.
+3. Closed: the eightieth queue ends here.
+
+Queue, eighty-first (2026-12-03)
+Written when the eightieth queue closed. Three open looks, each a named capture.
+
+1. The base Gem Rush reels at 1280 by 800, 2x (`#/slots`): a look at the reel symbols and the frame in the desktop layout, for static art defects. Check: a named capture, decided either way.
+2. The Boost reels at 1280 by 800, 2x (`#/slotsboost`): the same look for the copper machine. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
