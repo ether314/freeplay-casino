@@ -1092,3 +1092,7 @@ body label:has(> input.arcade-unplayed) { min-height: 44px; display: inline-flex
 /* UI-W194-5: the Progress filters "Locked only" and "Unlocked only" were 24 px tall, under the 44 px tap rule. Every checkbox label takes the 44 px floor; the settings rows keep their own layout (pg-setting). */
 body label:has(> input[type='checkbox']) { min-height: 44px; }
 body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex; align-items: center; gap: 8px; }
+/* UI-W196-1: on a phone the Roulette Spin sat 1181 px down at 320 and 1795 px at 390 (below the board). The bet panel (chips, total, Spin) now stays on the screen's bottom edge while the board is read, so Spin is on the first screen. Phones only. */
+@media (max-width: 560px) {
+  .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: linear-gradient(180deg, rgba(20, 10, 40, 0.0), rgba(20, 10, 40, 0.94) 14px, rgba(20, 10, 40, 0.96)); }
+}
