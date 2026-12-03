@@ -22,6 +22,9 @@ const STEP = 0.05;
 const WIDTHS = [
   { label: '390x844 2x (canvas 2.43)', aspect: 2.425 },
   { label: '1280x800 1x (canvas 0.99)', aspect: 0.989 },
+  { label: '320x568 2x (canvas 2.25)', aspect: 2.254 },
+  { label: '768x1024 2x (canvas 2.12)', aspect: 2.120 },
+  { label: '1024x768 1x (canvas 0.93)', aspect: 0.934 },
 ];
 
 // The face normal from the GLB: the CoinFace mesh's positions, decoded (KHR_mesh_quantization stores them as normalised int16).
