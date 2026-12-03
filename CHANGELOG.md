@@ -1,6 +1,6 @@
 ## Art lane: the lobby's diamond stays sharp at 125 percent Windows scaling
 
-At 1536 by 864 with 125 percent display scaling, the lobby's diamond drew from a copy that misaligned its sharp edges (34 dB). The diamond now takes its 192 and 288 copies there (44 to 52 dB).
+At 1536 by 864 with 125 percent display scaling, the lobby's diamond drew from a copy that misaligned its sharp edges (34 dB). The diamond now draws its 288 copy there and on every width from 144 device px up (51 to 54 dB; the 192 copy read 36 dB at 193 px).
 
 ## UI lane: the lobby's filter pills stay on one line at 320 px
 
