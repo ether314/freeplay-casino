@@ -1,3 +1,7 @@
+## UI lane: Lottery's action buttons stay on one row at 320 px
+
+At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On screens 340 px and narrower the three buttons have 12 px side padding, so they share one row again.
+
 ## UI lane: Roulette's chips stay on one row at 320 px
 
 At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
