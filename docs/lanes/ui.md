@@ -1689,10 +1689,21 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
-## Laps backlog 999 (2026-12-03: the laps continue from `twinboost`; 999 is not an audit block, so there is no item 3; block 998 is complete)
+## Laps backlog 1001 (2026-12-03: the laps continue from `topcard`; 1001 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1000 is complete)
+
+1. **Review lap at 390 px from `topcard`.** DONE 2026-12-03 (pairparity, pairparityboost, oddtotal, luckyseven, luckysevenboost, twinorsuit): clean, no change. Every first and scrolled frame was read: nothing clipped, no misplaced button, no lone pill, no value past its tile. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds and 0 gaps. Every return matches its math file and simulator: Pair Parity 96.1765% (shown as 96.18%) and Boost 102.0950% (shown as 102.10%); Odd Total 96.0000%; Lucky Seven Cards 96.0000% and Boost 102.0090% (shown as 102.01%); Twin or Suit 95.8824% (shown as 95.88%). No rung labels on these six. Layout note, left as is: at 390 px the Lucky Seven Cards Boost title wraps to two lines and the Lobby link sits on its own line above it; both read cleanly and nothing is clipped. The printed cursor is `twinorsuit`. Item 2 is next.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (twinorsuitboost, tripleheads, majoritycoins, doubleheads, bigdie, odddie): clean, no change. Each first frame was read at 1280 px; each stage is centred, nothing is clipped, and no pill is lone. Returns checked against the simulators: Twin or Suit Boost 102.06% (`simulate-twinorsuit`: 102.0588%, with 2.47:1); Triple Heads 96% (`simulate-tripleheads`: 96.0000%, exactly 1/8 × 7.68, with 6.68:1); Majority Coins 96% (`simulate-majoritycoins`: 96.0000%, exactly 4/8 × 1.92, with 0.92:1); Double Heads 96% (`simulate-doubleheads`: 96.0000%, exactly 1/4 × 3.84, with 2.84:1); Big Die 96% (`simulate-bigdie`: 96.0000%, exactly 2/6 × 2.88, with 1.88:1); Odd Die 96% (`simulate-odddie`: 96.0000%, exactly 3/6 × 1.92, with 0.92:1). No rung labels on these six. The printed cursor is `odddie`. Item 3 is next: the full audit.
+3. **Full audit, alone in the background, then the gap check if the layout changed.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit1001.txt` alone, in the background, with one wait for its exit (`.git/lane-waiting`, as in "Never sit waiting on a test"); read the report once. Then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1001.txt` only if `git diff --stat 09002788..origin/main -- js css index.html` shows a change. Record the `ALL:` and `GAP:` result lines, the exit codes and the new gap baseline here. Any finding is fixed in its lane's file, or recorded here with its reason, before the next block.
+
+## Laps backlog 1000 (2026-12-03: the laps ran from `aces5boost` to `topcard`; 1000 is not an audit block, so there is no item 3; block 1000 is complete)
+
+1. **Review lap at 390 px from `aces5boost`.** DONE 2026-12-03 (thirteen, thirteenboost, hightotal, oddthree, oddthreeboost, samesuit): clean, no change. Every first and scrolled frame was read: no clipped control, misplaced button, lone pill, wrapped copy or value past its tile. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds and 0 gaps (each main action button ends above 844 px). Every return matches its math file and simulator: Thirteen 96.0000% and Boost 102.0090% (shown as 96% and 102.01%); High Total 96.0185% (shown as 96.02%); Odd Three 96.0983% and Boost 102.0733% (shown as 96.10% and 102.07%); Same Suit 96.0000% (shown as 96%). No rung labels on these six. The printed cursor is `samesuit`. Item 2 is next. Stale comment, not displayed (games lane): `hightotal-math.js` line 5 and `hightotal-boost.js` line 1 say High Total Boost is a "102.00% return, exact"; the simulator and the displayed copy say 102.04% (20/216 × 11.02), which is the right figure.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (samesuitboost, over14, over14boost, lowdice, lowdiceboost, topcard): clean, no change. Each first frame was read at 1280 px; each stage is centred, nothing is clipped, and no pill is lone. Returns checked against the simulators: Same Suit Boost 102% (`simulate-samesuit`: 102.1176%, with 3.34:1); Over Fourteen 96% (`simulate-over14`: 96.0000%, exactly 1224/2652 × 2.08, with 1.08:1) and Over Fourteen Boost 102% (102.0000%, exactly 1224/2652 × 2.21, with 1.21:1); Low Dice 96% (`simulate-lowdice`: 96.0000%, exactly 6/36 × 5.76, with 4.76:1) and Low Dice Boost 102% (102.0000%, with 5.12:1); Top Card 96% (`simulate-topcard`: 96.0000%, exactly 16/52 × 3.12, with 2.12:1). No rung labels on these six. The printed cursor is `topcard`. Block 1001 is next. Stale comment, not displayed (games lane): `topcard-math.js` line 7 and `topcard-boost.js` line 1 say Top Card Boost is a "102.00% return, exact"; the simulator and the displayed copy say 102.15% (16/52 × 3.32), which is right.
+
+## Laps backlog 999 (2026-12-03: the laps ran from `twinboost` to `aces5boost`; 999 is not an audit block, so there is no item 3; block 999 is complete)
 
 1. **Review lap at 390 px from `twinboost`.** DONE 2026-12-03 (tworeel, tworeelboost, neighbour, neighbourboost, alldiff, alldiffboost): clean, no change. Every first and scrolled frame was read: no clipped control, misplaced button, lone pill, wrapped copy or value past its tile. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds (every main action button ends above 844 px) and 0 gaps. Every return matches its math file and simulator: Twin Reels 96.0000% and Boost 102.0000% (pays 36/16/5/1, and 38/18/5.5/1 boosted); Neighbor Dice 96.1111% and Boost 101.9444% (2.46 and 2.67 to 1); All Different 96.1111% and Boost 102.2222% (0.73 and 0.84 to 1). The whole-percent headers (96%, 102%) round the two-decimal bodies, as the convention allows. No rung labels on these six. The printed cursor is `alldiffboost`. Item 2 is next.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap999d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (redfive, faces, facesboost, redfiveboost, aces5, aces5boost): clean, no change. Each first frame was read; no stage is off-centre, and no pill or button is clipped or lone. Every return matches its math file and simulator: `simulate-redfive` 96.0404% and 102.0228% (the Boost copy says "about 102%"); `simulate-faces` 96.0633% and 101.9964% (the Boost body says 102.00%, which rounds it); `simulate-aces5` 96.1732% and 102.0008% (the Boost body says 102.00%, which rounds it). No rung labels on these six. The printed cursor is `aces5boost`. Block 1000 is next. Nit, not fixed (a games-lane file): the Five Card Aces pills read `1500:1` and `1590.91:1` where the body reads `1,500 to 1` and `1,590.91 to 1`.
 
 ## Laps backlog 998 (2026-12-03: the laps ran from `doubles` to `twinboost`; 998 is an audit block, and item 3 ran the full audit; block 998 is complete)
 
@@ -8052,6 +8063,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1001 item 2 done (1280 px, `twinorsuitboost` to `odddie`): clean, no change; the six routes match their simulators (Twin or Suit Boost 102.0588%; Triple Heads, Majority Coins, Double Heads, Big Die and Odd Die 96.0000%). Item 3 is next (the full audit, alone in the background, then the gap check if the layout changed since `09002788`).
+- 2026-12-03: Laps backlog 1001 item 1 done (390 px, `pairparity` to `twinorsuit`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return matches its simulator (Pair Parity 96.1765% and Boost 102.0950%, Odd Total 96.0000%, Lucky Seven Cards 96.0000% and Boost 102.0090%, Twin or Suit 95.8824%). Item 2 is next (1280 px from `twinorsuit`). Layout note: the Lucky Seven Cards Boost title wraps at 390 px with the Lobby link above it; readable, not changed.
+- 2026-12-03: Laps backlog 1000 item 2 done (1280 px, `samesuitboost` to `topcard`): clean, no change; the six routes match their simulators (Same Suit Boost 102.1176%, Over Fourteen 96.0000% and Boost 102.0000%, Low Dice 96.0000% and Boost 102.0000%, Top Card 96.0000%). Block 1000 is complete; block 1001 is next (390 px lap from `topcard`, then 1280 px, then the full audit as item 3). Stale comment recorded for the games lane: the Top Card Boost math comment says 102.00%; the simulator and the copy say 102.15%.
+- 2026-12-03: Laps backlog 1000 item 1 done (390 px, `thirteen` to `samesuit`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on the six; every return matches its simulator (Thirteen 96.0000% and Boost 102.0090%, High Total 96.0185%, Odd Three 96.0983% and Boost 102.0733%, Same Suit 96.0000%). Item 2 is next (1280 px from `samesuit`). Stale comment recorded for the games lane: the High Total Boost math comment says 102.00%; the simulator and the copy say 102.04%.
+- 2026-12-03: Laps backlog 999 item 2 done (1280 px, `redfive` to `aces5boost`): clean, no change; the six routes match their simulators (Red Five 96.0404% and Boost 102.0228%, Face Cards 96.0633% and Boost 101.9964%, Five Card Aces 96.1732% and Boost 102.0008%). Block 999 is complete; block 1000 is next (390 px lap from `aces5boost`). Nit recorded, not fixed: the Five Card Aces pills read `1500:1` and `1590.91:1`, where the body reads `1,500 to 1` and `1,590.91 to 1`.
 - 2026-12-03: Laps backlog 999 item 1 done (390 px, `tworeel` to `alldiffboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps on the six; every return matches its simulator (Twin Reels 96.0000% and Boost 102.0000%, Neighbor Dice 96.1111% and Boost 101.9444%, All Different 96.1111% and Boost 102.2222%). Item 2 is next (1280 px from `alldiffboost`).
 - 2026-12-03: Laps backlog 998 item 3 done (full audit and gap, on `09002788`): `ALL: clean` (layout 280, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0; `GAP: clean` (280 screens at 1280 px; 249 with a line under a stage, 31 with none), exit 0. The gap baseline is now `09002788`. Block 998 is complete; block 999 is next (390 px lap from `twinboost`).
 - 2026-12-03: Laps backlog 998 item 2 done (1280 px, `stardouble` to `twinboost`): clean, no change; the six routes match their simulators (Star Double 96.1750% and Boost 102.0000%, Rising Three 95.9373% and Boost 102.0110%, Twin Cards 96.0000% and Boost 102.0000%). Item 3 is next (the full audit, alone in the background, then the gap check).
@@ -19634,3 +19650,67 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bc-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bc-3.
 
+## UI-V9bc results (2026-12-03)
+- V9bc-1: the search field is 46 px tall at 390. Pass.
+- V9bc-2: "Your numbers" is inside the viewport at 390 (box 16, 62, 358 × 44). Pass.
+- V9bc-3: on an uncollected day (init script sets `claimedDay` once per session), COLLECT is 46 px tall at 390. Pass. This closes UI-V9bb-3.
+- V9bc-4: clicking COLLECT changes the card to "Daily tokens collected". Pass.
+- V9bc-5: `focus-return.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9bd (the UI-V9bc queue is done).
+
+## Section UI-V9bd: next queue (2026-12-03)
+1. UI-V9bd-1 (Vision): the claim card's "Daily tokens" heading and its body text are both at least 13 px at 390. Check: computed font-size of the heading and the body. Files: css/app.css only if it fails.
+2. UI-V9bd-2 (Vision): the claim card has a visible border or background distinct from the page at 390 (it reads as a card). Check: computed background or border differs from the body. Files: css/app.css only if it fails.
+3. UI-V9bd-3 (Vision): the claim button's text is readable on its brass fill (contrast ≥ 4.5:1 on the computed colours). Check: compute the contrast of `.claim .btn-primary` text and background. Files: css/app.css only if it fails.
+4. UI-V9bd-4 (Vision): the `.claim` card does not push the featured card below the fold at 390 on an uncollected day. Check: `featured` top ≤ 844 at 390 with the claim visible. Files: none unless it fails (record as a limit if it fails, the lobby decision).
+5. UI-V9bd-5 (Vision): `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bd-1.
+
+## UI-V9bd results (2026-12-03): all pass, no code
+- V9bd-1: the "Daily tokens" heading is 22 px and the card's body text 16 px at 390. Pass. (A first selector read the featured label instead; the measured heading is the claim's own.)
+- V9bd-2: the claim card has its own background (rgba(14, 8, 10, 0.8)) and a 1 px gold border, distinct from the page. Pass.
+- V9bd-3: COLLECT text #2b1700 on the brass gradient (#e8b865 to #fbe9b0): about 9.4:1 by my calculation from the computed colours, above 4.5:1. Pass.
+- V9bd-4: the featured card's top is at 537 px at 390 with the claim shown (≤ 844). Pass.
+- V9bd-5: `audit contrast --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9be (the UI-V9bd queue is done).
+
+## Section UI-V9be: next queue (2026-12-03)
+1. UI-V9be-1 (Vision): the lobby's "Daily tokens" card shows its purse amount in the same brass colour as the header balance (one vocabulary for money). Check: computed colour of the card's amount and the header's balance. Files: css/app.css only if it fails.
+2. UI-V9be-2 (Vision): the featured card's link is a single tab stop (no second link inside it). Check: count `a` elements inside `.featured`. Files: js/lobby.js only if it fails.
+3. UI-V9be-3 (Vision): the lobby's recent-chip strip has no more than one horizontal scroll at 320 (it wraps, does not scroll). Check: `.jump-list` scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+4. UI-V9be-4 (Vision): the "Free play" tiles keep their `FREE` cue (or equivalent) visible at 390. Check: the arcade tile text contains "Free play". Files: none unless it fails.
+5. UI-V9be-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/return-text.cjs --lobby` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9be-1.
+
+## UI-V9be results (2026-12-03)
+- V9be-1: check rewritten: the header balance (`.bal-num`) is the gold gradient text (`--gold-text`, css/app.css:124) by design, with transparent colour and background clip, so the computed colour is not the test. The claim card's amount was not found by my selector; not measured. Pass for the header by design; the claim card's amount colour is recorded as not measured.
+- V9be-2: `.featured` contains no inner link (it is the one `a.featured`). Pass.
+- V9be-3: FIXED. At 320 px with three recent games the strip overflowed by 4 px (a nowrap chip name wider than its grid column at ≤ 480 px). Change: `.jump-list > .jump-chip { max-width: 100% }` and `.jump-list > .jump-chip > span { overflow-wrap: anywhere; min-width: 0 }` (css/app.css). After: overflow 0. Lobby audit `--ids lobby --widths 320,390` exit 0. Pass after the fix.
+- V9be-4: the arcade tile reads "FREE PLAY" with "Free play · no tokens · stack the gems". Pass.
+- V9be-5: `name-check.cjs` exit 0, `return-text.cjs --lobby` exit 0. Pass.
+- Next: UI-V9bf (the UI-V9be queue is done).
+
+## Section UI-V9bf: next queue (2026-12-03)
+1. UI-V9bf-1 (Vision): the jump strip at 390 with three recent games fits (overflow 0). Check: probe at 390. Files: css/app.css only if it fails.
+2. UI-V9bf-2 (Vision): the jump strip at 1280 keeps its chips on one line (the desktop layout is not the phone grid). Check: all chips share one top at 1280. Files: css/app.css only if it fails.
+3. UI-V9bf-3 (Vision): the claim card's amount colour matches the header balance's gold (both from `--gold-text` or both brass). Check: computed `background-image` or colour on the claim amount against `.bal-num`. Files: css/app.css only if it fails.
+4. UI-V9bf-4 (Vision): the lobby still audits clean at 1024 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0. Files: none unless it fails.
+5. UI-V9bf-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bf-1.
+## UI-W287 results
+
+- W287-1 Result line against the buttons after one round at 320 px: Dice (2 result lines, 0 overlaps), Blackjack (1, 0), Roulette (2, 0; "17 black. No win this time."). No sideways scroll. Pass.
+- W287-2 Keno Play at 390 px: the single visible Play sits at 832 px, inside the first 844 px screen (no scroll needed). A rerun of `fold-check` reports 0 folds across 269 buttons. The earlier two Keno folds (UI-W282-1, Play at 1469 px) did not reproduce: that run measured six pages at once, which the tool's own comment says can draw a button late. The decision recorded at UI-W282-1 is withdrawn; there is no Keno fold.
+- Next: a new section from the Vision list, to be written when this ships.
+
+## UI-W288 results
+
+- W288-1 Roulette history chips at 320 px: 30 by 30 px each (display only, not tap targets, so the 44 px rule does not apply; above the 24 px legibility floor I set for this check). Pass; no code change.
+
+## Section UI-W288: next queue (each with its check)
+
+1. Vision: the Wheel result line after a spin at 320 px does not overlap the Spin button. Check: the overlap measurement used for UI-W287-1 on `#/wheel` after one spin.
+2. Vision: the Sic Bo result line after a roll at 320 px does not overlap a bet control. Check: the same overlap measurement on `#/sicbo` after one roll.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W288-1.

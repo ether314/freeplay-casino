@@ -6372,6 +6372,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `diamond-144.webp` (lobby tile) | 125 to 130 px (1366 by 768 and 1280 by 800, 1x; 390 by 844, 1x) | 39.9 to 40.9 (125 px 40.9, 127 px 40.5, 130 px 39.9) | 2026-12-03 | keep (passes; 39.9 at 130 px is the closest value on the list) |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
+| `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
 
@@ -6829,3 +6830,53 @@ Written when the one-hundred-forty-first queue closed. Nothing is parked.
 1. The phone tile row, first screen at 390 by 844, 2x with `SCROLL_PX=400` (done earlier: 5 images, all passing). Re-run with `SCROLL_PX=200` to see whether the dice or the tiles show earlier. Check: the RESULT line and the count at that scroll.
 2. Gems' Paytable at 390 by 844, 1x (the phone's 36 px icons, the 64 copies): `SIZES=390x844@1 IDS=slots node tools/playtest/paytable-sweep.cjs` (done earlier this round at 390 by 844, 1x: 8 icons, 48.3 to 48.9 dB). Re-run to confirm the values. Check: the RESULT line and each value to 0.1 dB.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-second, results (2026-12-03)
+1. Phone lobby, 390 by 844, 2x, `SCROLL_PX=200`: DONE. 2 icons (1 raster at 308 px, tile-gem-rush-384, 39.8 dB; 1 vector skipped). The 400 px scroll result stands.
+2. Gems Paytable, 390 by 844, 1x: DONE. 8 raster icons at 36 px, all at or above 39 dB: lowest diamond-64 at 47.5 dB, highest bars-64 at 51.1 dB (the earlier note's 48.3 to 48.9 was a subset).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-third (2026-12-03)
+1. Paytable at 768 by 1024, 1x: `SIZES=768x1024@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line, each value to 0.1 dB, and the px group listed against the watch table.
+2. Lobby at 320 by 568, 2x, after a 400 px scroll: `SIZES=320x568@2 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB is recorded in the watch table, not silently passed.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-third, results (2026-12-03)
+1. Paytable at 768 by 1024, 1x: DONE. 8 raster icons at 48 px, all at or above 39 dB: lowest diamond-64 at 45.2 dB, highest seven-gem-64 at 48.7 dB.
+2. Lobby at 320 by 568, 2x, after a 400 px scroll: DONE. Gem Rush tile at 276 px, 40.3 dB (added to the watch table); 1 vector skipped.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-fourth (2026-12-03)
+1. Paytable at 320 by 568, 2x: `SIZES=320x568@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 36 px.
+2. Win sweep at 768 by 1024, 1x (slots): `SIZES=768x1024@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-fourth, results (2026-12-03)
+1. Paytable at 320 by 568, 2x: DONE. 8 raster icons. The icons draw at 56 px and are the 96 copies (not the 64 copies at 36 px this item's text assumed). Lowest diamond-96 at 48.3 dB, highest bars-96 at 53.1 dB.
+2. Win sweep at 768 by 1024, 1x (slots): DONE. 10 copies drawn, RESULT every copy at or above 39 dB; lowest emerald-halo-128 at 41.3 dB (125 px), not on the watch list.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-fifth (2026-12-03)
+1. Lobby at 390 by 844, 3x, after a 400 px scroll: `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each raster copy at or above 39 dB, and any at 0.9 times or less of its copy's size named.
+2. Win sweep at 390 by 844, 3x (slots): `SIZES=390x844@3 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-fifth, results (2026-12-03)
+1. Lobby at 390 by 844, 3x, after a 400 px scroll: DONE, but no copy measured. At 3x the lobby draws the master files (crown and seven at 320 px, diamond at 378 px, the Gem Rush tile at 462 px), so each reads 99 dB by construction and the RESULT is not evidence about copies. The 3x phone has no copy rung for these; a copy check needs the masters' drawn size against their source size, which is the lobby item the ui lane owns (`js/lobby.js`). Recorded, not changed.
+2. Win sweep at 390 by 844, 3x (slots): DONE. 6 copies, all halo-192 at 171 to 174 px, RESULT every copy at or above 39 dB; lowest crown-halo-192 at 174 px, 44.9 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-sixth (2026-12-03)
+1. Paytable at 390 by 844, 3x (the phone's Paytable at 3x): `SIZES=390x844@3 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB, and the px group against the 96 copies at 56 px (or the 64 copies, whichever is drawn).
+2. Win sweep at 1366 by 768, 1x (slots, a common laptop size not yet in the sweep set): `SIZES=1366x768@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-fifth, closed (2026-12-03), item 146.1 (a failure found and fixed)
+- Queue, one-hundred-forty-sixth, item 1: Paytable at 390 by 844, 3x. First run FAILED (exit 1): five of eight icons under 39 dB at 108 device px, the 144 copies (crown 34.8, emerald 34.2, amethyst 35.9, topaz 34.7, ruby 34.7). Cause: the nine 144 copies are lossy encodes (round 227, WU), and the 3x phone draws them at 108 px, where the lossy copies read 34 to 39 dB.
+- Decision (made, recorded): replace the nine 144 copies with lossless encodes from their PNG renders, written by `tools/assets/symbol-144.py` (new; the pattern of `symbol-96.py`, with SIZE 144 and DRAWN 108). Same names and paths, so the chooser in `js/games/slots.js` needs no change. Cost: +53,794 B (52,154 to 105,948 B), the figure WU measured. It is paid on every route that loads these copies, which is most of the 2x and 3x phones' reel and Paytable. Rejected: (a) a new 108 px rung, which needs a chooser change in the games lane's file; (b) the lossless 96 set at 108 px, 1.12 times, which also needs a chooser change; (c) leaving the failure, since it is a visible soft icon on the 3x Paytable.
+- Result: 3x Paytable re-run, exit 0. Eight raster icons, all at or above 39 dB: lowest seven-gem-144 at 42.4 dB (a lossy file, see the caveat), highest bars-144 at 51.2 dB.
+- Caveat, not fixed: the Paytable draws `seven-gem-144.webp`, which is a different file from the `seven-144.webp` the encoder rewrote. It is still lossy and reads 42.4 dB at 108 px, so it passes. A later item can re-encode it the same way (`symbol-144.py` with the name `seven-gem`, if the source PNG exists).
+- Item 146.1 is a finding that was re-measured after the fix. The "Queue, one-hundred-forty-sixth, item 1" wording (`64 copies at 36 px`) was wrong and is corrected here: the 3x phone's Paytable draws the 144 copies at 108 px.
+- Item 2 of the one-hundred-forty-sixth queue (the 1366 by 768 win sweep) is still to run. The 145 queue's item 1 found that the lobby at 3x draws masters, so it measures no copies.
+- Commit message note: `64286278` says "one-hundred-sixth queue"; it should read "one-hundred-forty-sixth". The commit is on main and was not rewritten.
+- ui reply check on origin/main: 0 replies.
