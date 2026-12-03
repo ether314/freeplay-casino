@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round thirty-two, 2026-12-03; round thirty-one is closed: items 1 to 5 done or decided)
 
-1. (QUEUED) Gem Rush at 1280 by 720 (the short desktop): `node tools/assets/check-contrast.cjs --width=1280 --height=720 slots`. Check: exit 0, 0 text elements under the threshold.
-2. (QUEUED) Gem Rush at 1920 by 1080 (the common full-HD desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=1920 slots`. Check: exit 0, no soft raster image named.
-3. (QUEUED) Ref-check after any file change: `node tools/assets/ref-check.cjs` exit 0 at the start and end of each run that touches `assets/`. Check: exit 0 both times; a run that adds or renames a file records its count here.
-4. (QUEUED) Gem Rush and Boost picture weights at 390 px, 2x (`weight.cjs --width=390 --dpr=2 slots slotsboost`) recorded in bytes beside round thirty's figures. Check: both under the 770 KB phone budget.
-5. (QUEUED) Lobby Gem Rush tile at 390 px (`tile-art.cjs --width=390`, the common phone width). Check: 0 findings on 280 tiles, exit 0.
+1. (DONE 2026-12-03, PASS) Gem Rush at 1280 by 720: `check-contrast.cjs --width=1280 --height=720 slots`, 16 text elements, 0 under, exit 0. Original item: Gem Rush at 1280 by 720 (the short desktop): `node tools/assets/check-contrast.cjs --width=1280 --height=720 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (DONE 2026-12-03, PASS) Gem Rush at 1920 by 1080 (sharpness at 1920, 1x): 8 raster images on the route, 0 canvases measured, none soft, exit 0. Original item: Gem Rush at 1920 by 1080 (the common full-HD desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=1920 slots`. Check: exit 0, no soft raster image named.
+3. (DONE 2026-12-03, PASS, one run) `ref-check.cjs` exit 0 at the end of this run (no `assets/` file changed in round thirty-two, so the start run is not separate). Original item: Ref-check after any file change: `node tools/assets/ref-check.cjs` exit 0 at the start and end of each run that touches `assets/`. Check: exit 0 both times; a run that adds or renames a file records its count here.
+4. (DONE 2026-12-03, PASS) Phone weights at 390 px, 2x: slots 552 KB (89 requests), slotsboost 545 KB (90 requests), both under the 770 KB budget, exit 0. Round thirty's slotsboost figure was 537 KB; the 8 KB rise is the same route's other art (242 to 242 KB) and js/css unchanged, so the cause is not recorded here. Original item: Gem Rush and Boost picture weights at 390 px, 2x (`weight.cjs --width=390 --dpr=2 slots slotsboost`) recorded in bytes beside round thirty's figures. Check: both under the 770 KB phone budget.
+5. (DONE 2026-12-03, PASS) Lobby tiles at 390 px: `tile-art.cjs --width=390` gives 0 findings on 280 tiles, exit 0. Original item: Lobby Gem Rush tile at 390 px (`tile-art.cjs --width=390`, the common phone width). Check: 0 findings on 280 tiles, exit 0.
 
-Round thirty-two: queue open (items 1 to 5). Next: item 1.
+Round thirty-two is closed: items 1 to 5 pass. The next round is to be written.
 
 ### Vision (round thirty-one, 2026-12-03; round thirty is closed: items 1 to 5 done or covered)
 
