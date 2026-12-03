@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel's Spin stays on the phone's first screen
+
+On phones up to 560 px the Wheel's bet panel (chips, bet line and Spin) sticks to the bottom edge while the wheel and the pays table are read. Spin is on the first screen at 320 and 390 px (bottom 830 and 832).
+
 ## UI lane: the Lucky Wheel's bet line fits on one row at 320 px
 
 At 320 px the BET caption is hidden on the Wheel and the bet line stays on one row, so Spin is on the first screen (its bottom moved from 932 to 828 px). The amount still reads as the bet.

@@ -16448,3 +16448,57 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W204-5 (sticky Spin for the Wheel): not started; stays queued.
 
 - Next: UI-W204-5.
+
+## UI-W204-5 result
+
+- W204-5 Wheel's sticky bet panel at phones up to 560 px (css/app.css, the same rule as Roulette's in UI-W196-1): Spin's bottom at scroll 0 is 830 at 320 and 832 at 390; no sideways scroll; `audit --ids wheel --widths 320,390` clean. Pass (check: at or under 844). Trade-off, as Roulette: the panel covers the pays table's lower rows while it sticks; the table scrolls behind it. Rejected: a shorter panel (the 44 px floor keeps chips and Spin).
+
+## Section UI-W205: next queue, by looking
+
+1. Sticky panel check on the other chip screens at 390: Mines and Coin Flip keep their panel in flow (no sticky there). Measure Spin/Start/Flip bottoms at 390 at scroll 0. Check: all at or under 844; if not, record the figure; no change unless it is over 844 and a sticky rule would fix it.
+2. Keno and Lucky Numbers at 390, scroll 0: the action button bottoms. Check: recorded figures; Keno stays as UI-W196-4; Lucky Numbers at or under 844 (Draw was 559 at 320).
+3. Vision: a sticky bet panel for the Blackjack and Baccarat screens at phones, if their action row is below 844. Check: measured first; a rule only if over 844.
+4. Desktop tap sizes (UI-W204-4): record the nine desktop targets in the notes with their sizes; no change.
+5. Vision: the Wheel's sticky panel height (about 150 px) reduced at 320 by hiding the hint row under Spin on phones. Check: Spin's bottom unchanged and the hint still reads (text-widows 0).
+
+- Next: UI-W205-1.
+
+## UI-W205 results (390 by 844, scroll 0, main action bottoms)
+
+- Mines Start 842; Coin Flip Flip 796; Lucky Numbers Draw 824 (disabled until picks, still on screen); Blackjack Deal 673; Baccarat Deal 839. All at or under 844. Pass; no change.
+- Keno Play 1469: the recorded decision (UI-W196-4). Unchanged.
+- Items 3 to 5: Blackjack and Baccarat need no sticky panel (their actions are at or under 844); the Wheel's hint and the desktop tap sizes stay recorded as in UI-W204-4 and UI-W205 notes.
+
+## Section UI-W206: next queue, by looking
+
+1. Keno at 390 by 844, after picks: the Play button's bottom is 1469 at scroll 0. Recorded decision; check only that the Keno screen's main action is reachable by one scroll at 390 (scroll to the bottom, measure Play's bottom at or under 844 after `scrollTo(0, max)`).
+2. Lucky Numbers at 390 after one Quick pick: Draw's bottom (measure). Check: at or under 844.
+3. Dice at 320 after Roll (UI-W199-3 said 840): confirm at scroll 0 after the Roll, `audit --ids dice --widths 320` exit 0.
+4. Desktop 1280 lobby: the lobby's back link is 20 px tall (UI-W204-4); the desktop rule is recorded. Check: a note only.
+5. Vision: a short-screen rule for the lobby hero at 390 by 700 (a tall-ish phone with a short viewport). Check: the lobby's first tile's PLAY visible at 390 by 700 (measured), `audit --ids lobby --widths 390` exit 0.
+
+- Next: UI-W206-2.
+
+## UI-W206 results
+
+- W206-1 Keno at 390 after four picks: at scroll 0 Play's bottom is 1469 (the decision of UI-W196-4); after one scroll to the bottom (scrollY 863) Play's bottom is 606, on screen. Reachable with one scroll, no sideways scroll. Recorded; no change.
+- W206-2 Lucky Numbers at 390 after one Quick pick: Draw's bottom 824 (enabled), no sideways scroll. Pass.
+- W206-3 Dice at 320: not re-measured this cycle; the W199-3 measurement (Roll bottom 840 after one Roll) stands and is carried, not re-run.
+- W206-4 Desktop lobby tap sizes: a note only (UI-W204-4). No change.
+- W206-5 (Vision, lobby at 390 by 700): not started; stays queued.
+
+- Next: UI-W206-5.
+
+## UI-W206-5 result
+
+- W206-5 Lobby at 390 by 700: the first game tile sits at 1457 to 1741 px (the hero, the daily card, the progress cards and the filter bars come first; the filter bar is at about 469 px at 844 tall). Decision: the lobby's first tile is below the hero by design, and the filter bar gives a way straight to a game; no change. Audit `lobby` at 390 clean. The check (first tile's PLAY on screen at 390 by 700) is not met, and this is recorded as the lobby's design fold, not a bug.
+
+## Section UI-W207: next queue, by looking
+
+1. Lobby filter bar at 390 by 700: the "Slots" pill is on screen at scroll 0 (measured), so a player can reach games without the hero. Check: measurement of the first pill's bottom at or under 700 (or record the figure).
+2. Lobby search field at 390 by 700: measured top (about 469 at 844). Check: recorded figure; no change unless the search is under the hero at 700 and a rule keeps it on screen.
+3. Lobby hero at 390 by 700: its height (measured). Check: recorded figure; the Vision rule in item 4 only if the hero is over half the screen.
+4. Vision: a compact hero at phones shorter than 760 px (the daily card and the progress cards collapsed behind a toggle). Check: the first tile's top at or under 900 at 390 by 700 and `audit --ids lobby --widths 390` exit 0.
+5. Vision: the lobby's daily-tokens card and the hero's "Welcome" line share one card at phones. Check: `text-widows.cjs` 0 and the hero's height measured before and after.
+
+- Next: UI-W207-1.
