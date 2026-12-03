@@ -100,6 +100,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the lobby's tile badges and the hero's eyebrow are 11 px and larger
+
+- The "BOOST" and "NEW" badges on the lobby's tiles were 10 px above 480 px wide (only phones had 11 px); they are now 11 px at every width. The hero's "Members' Salon" eyebrow measured 10 px at 1024 px and is now 12 px above 560 px wide, as its base rule says.
+
 ## UI lane: lobby tile titles no longer leave one word alone on the last line
 
 - The last two words of each lobby tile title are kept together (`js/lobby.js`), so a three-word name such as "Over Fourteen Boost" wraps as "Over" and "Fourteen Boost", not "Over Fourteen" and "Boost". At 390 px the one-word last lines go from 3 to 0. Names and tab titles are unchanged (`name-check` and `title-check` clean).

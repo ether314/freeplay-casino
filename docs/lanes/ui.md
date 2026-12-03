@@ -12398,3 +12398,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `dialog-widows.cjs --width 390` full default run. Check: exit 0.
 
 Next: UI-W28-1.
+
+### UI-W28 readings (2026-12-03)
+
+- 1. FOUND AND FIXED (correction): `small-text.cjs` never measured the lobby: its route list had the 280 game routes only. Measured now (lobby included by default): at 1024 px the lobby had 281 text elements under 11 px: the tile badges ("BOOST"/"NEW", `.badge`, 10 px at 768 px and above) and one hero eyebrow ("Members' Salon", 10 px at 1024 px). Earlier "0 under 11 px" readings at 768, 1024 and 1366 px covered the games only; the lobby was not counted. Recorded as a correction to UI-V-era and UI-W readings.
+- 2. FIXED (css/app.css): `.badge` font-size 10px to 11px at every width (the 480 px override is now redundant and left in place). The eyebrow: a 10 px computed size could not be traced to any stylesheet rule or inline style (checked: rules, shorthands, inline styles, transforms, zoom); a `@media (min-width: 561px) { body .hero-eyebrow { font-size: 12px } }` rule lifts it. Open: the 10 px source is not found; the rule is a fix, not a cause.
+- 3. PASS after the change: `audit.cjs --ids lobby --widths 320,390,768,1024,1280`: clean (exit 0). `text-widows.cjs --widths 390,1024`: 2859 paragraphs and titles, 0 one-word last lines (exit 0).
+- 4. PASS after the change: `small-text.cjs --below 11` (lobby included) at 390, 768, 1024 and 1366 px: 0 text elements under 11 px on 281 routes at each width.
+- 5. CHANGELOG entry added (UI lane).
+- Section UI-W28 closed for items 1 to 5.
+
+## Section UI-W29: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 320` (the lobby now included; the narrowest width). Check: 0 under 11 px.
+2. Vision: `arcade-hud.cjs` at 1024 px after the lobby change (standing guard, the badge is lobby-only). Check: exit 0.
+3. Vision: `name-check.cjs` standing guard (the badge sits on the tile, and names are read from the tile title). Check: exit 0.
+4. Vision: `small-text.cjs --below 11 --width 480` (the phone-to-tablet breakpoint). Check: 0.
+5. Vision: `headings.cjs` standing guard alone. Check: exit 0.
+
+Next: UI-W29-1.
