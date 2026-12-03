@@ -107,9 +107,9 @@ Each has its check; take the first one with no block.
 
 1. (DONE 2026-12-03, PASS) Sharpness at 1x on the phone: `check-sharpness.cjs --dpr=1 --width=390 slots` reads no soft raster image or canvas. Check: the run is clean.
 2. (DONE 2026-12-03, PASS) Broken images at 1x on the Gem Rush routes: `broken-images.cjs --dpr=1` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: none. Check: exit 0.
-3. (QUEUED) Contrast at tablet width: `check-contrast.cjs --width=768 slots slotsboost`. Check: 0 text elements under the threshold.
-4. (QUEUED) Weight at 320 px, 2x: `weight.cjs --width=320 --dpr=2 slots gemhd`, against the same budgets as at 390 px. Check: under budget (slots 770 KB, gemhd 1600 KB).
-5. (QUEUED) Layout audit on the other two Gem Rush routes: `audit.cjs --ids gemhd,gem3d`. Check: exit 0.
+3. (DONE 2026-12-03, PASS) Contrast at tablet width: 19 text elements each on slots and slotsboost at 768 px, 0 under the threshold. Original item: Contrast at tablet width: `check-contrast.cjs --width=768 slots slotsboost`. Check: 0 text elements under the threshold.
+4. (DONE 2026-12-03, PASS) Weight at 320 px, 2x: gemhd 1073 KB (budget 1600), slots 551 KB (budget 770). Original item: Weight at 320 px, 2x: `weight.cjs --width=320 --dpr=2 slots gemhd`, against the same budgets as at 390 px. Check: under budget (slots 770 KB, gemhd 1600 KB).
+5. (DONE 2026-12-03, PASS) Layout audit on the other two Gem Rush routes: `audit.cjs --ids gemhd,gem3d`. Check: exit 0.
 
 ### Vision (round eighteen, 2026-12-03; round seventeen is closed except item 5, the desktop pools, which stays blocked)
 
