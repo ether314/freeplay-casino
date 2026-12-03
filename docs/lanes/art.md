@@ -6332,6 +6332,8 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
 | `envy-win-288` (sin) | 162 to 164 px (1920 by 1080, 1x) | 40.6 to 40.7 | 2026-12-03 sweep | keep (passes) |
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
+| `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
+| `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
@@ -6507,4 +6509,31 @@ Queue, one-hundred-eighteenth (2026-12-03)
 Written when the one-hundred-seventeenth queue closed. Nothing is parked. The sweep covers the sizes; the next items are the lobby and the Paytable through the same tool.
 1. Paytable sweep, if the tool can take it: `win-draws.cjs` cannot see the Paytable, so write the Paytable's icon check as a small addition to `win-sweep.cjs` (a `PAYTABLE=1` env that reads the `?pt` icons' `currentSrc` and px in the Paytable dialog). Check: `PAYTABLE=1 SIZES=390x844@2 IDS=slots node tools/playtest/win-sweep.cjs` prints the 96 copies at their px and the RESULT line.
 2. Lobby tile sweep at 390 by 844, 2x: `lobby390.cjs` with W=390 H=844 DPR=2 (the tiles' px), then `win-psnr.py` on each tile copy at its px. Check: each tile line and the PSNR.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-eighteenth, results (2026-12-03)
+1. Paytable sweep: DONE. `tools/playtest/paytable-sweep.cjs` (new) opens each route's Paytable at each size, reads every `.paytable img` file and its device px, and checks each with `win-psnr.py`. At 390 by 844, 2x: 8 icons (the 96 copies at 72 px), 46.0 to 49.9 dB, RESULT every icon at or above 39 dB. The same numbers as the earlier hand run.
+2. Lobby tile sweep: DONE at 1280 by 800, 2x (`SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img`): 9 images. `die-4-192` at 190 px 41.4 dB; the tile sets (crown, seven, coin, crown at 232, diamond at 256) 44.5 to 53.0 dB; `tile-gem-rush-384` at 308 px 39.8 dB (WATCH, now in the table). At 390 by 844, 2x the lobby shows one image only: the tiles are below the fold or load on scroll, so that width has no tile list yet.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Fixes this round (tools only):
+- `win-psnr.py` searches `assets/` for files the usual folders do not hold (the lobby dice, `assets/dice/`); a size list now includes 384; an SVG is skipped, not failed.
+- `paytable-sweep.cjs`: `IDS=` (empty) means the lobby; `SELECTOR` and `CLICK=0` pick other images.
+- The exit code shown after a pipe into `tail` is the code of `tail`; read the sweep's own exit code (write its output to a file, as here).
+
+Queue, one-hundred-nineteenth (2026-12-03)
+Written when the one-hundred-eighteenth queue closed. Nothing is parked.
+1. Lobby tiles at 390 by 844, 2x, after a scroll: a scroll to the tile list, then the sweep (`SELECTOR=img CLICK=0`), if the tool can scroll; otherwise record the lobby's phone tile list as a missing measurement and add a scroll step to `paytable-sweep.cjs` (an env `SCROLL=1` that scrolls the page to the bottom before reading). Check: the tile lines at 390 by 844, 2x, or the RESULT line with the count.
+2. Paytable sweep at 1920 by 1080, 1x and 2x: `SIZES=1920x1080@1,1920x1080@2 IDS=slots node tools/playtest/paytable-sweep.cjs`, output to a file. Check: the RESULT line and the icon count.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-nineteenth, results (2026-12-03)
+1. Lobby tiles at 390 by 844, 2x, after a scroll: DONE. `paytable-sweep.cjs` has a `SCROLL=1` option (it wheels the page down in steps, then reads the images). 32 images: the dice (`die-N-192`) at 172 to 218 px, 40.3 to 42.3 dB; crown, seven, coin at 213 to 218 px 48.6 to 53.0; crown at 232 px 46.8; diamond at 256 px 44.5; the Gem Rush tile at 308 px 39.8 (watch). RESULT every icon at or above 39 dB. The lowest, die-5-192 at 218 px (40.3), is on the watch list.
+2. Paytable sweep at 1920 by 1080, 1x and 2x: DONE. RESULT every icon at or above 39 dB. 1x: 8 icons at 48 px, 45.2 to 48.7 dB. 2x: 8 icons at 96 px, 59.8 to 66.0 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twentieth (2026-12-03)
+Written when the one-hundred-nineteenth queue closed. Nothing is parked.
+1. Lobby tiles at 1920 by 1080, 1x, after a scroll: `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img SCROLL=1 node tools/playtest/paytable-sweep.cjs`, output to a file. Check: the RESULT line and the lowest image (add it to the watch table if under 41 dB).
+2. Lobby tiles at 768 by 1024, 2x, after a scroll: the same at `SIZES=768x1024@2`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
