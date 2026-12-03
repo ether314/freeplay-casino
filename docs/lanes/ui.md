@@ -21591,3 +21591,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the pressed (`:active`) state of the lobby tiles: transform only, so the contrast equals rest. Check: confirm no `:active` rule in css/ changes a tile's background or colour, recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W325-1.
+
+## UI-W325 results (2026-12-03)
+- W325-1 header buttons in hover at 390 px (`--hover`, "header button, header a"): 4 measured; lowest 10.42:1 ("Sound on"), highest 16.34:1 ("Your numbers"). Pass.
+- W325-2 lobby tile pressed state: the only `.tile:active` rule (css/app.css:196) sets transform and box-shadow, not background or colour. A pressed tile keeps its rest contrast (the title ratios above, 13.56:1 or better). Pass by the rule, not sampled while held.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W326: next queue (each with its check)
+
+1. Vision: the Paytable's "honest" paragraph colour on the Paytable's own panel at 1280 px (desktop width, where the dialog is wider). Check: lowest solid-colour line recorded, at least 4.5:1 (`paytable-contrast.cjs --width 1280 --ids slots,vaultrush,gem3d`).
+2. Vision: the result line after a win at 1280 px (`result-contrast.cjs` takes `--width`). Check: each outcome at least 4.5:1, recorded here, for dice and wheel.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W326-1.
