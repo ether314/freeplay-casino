@@ -1,3 +1,6 @@
+## UI lane: Dice's Roll button is on the first screen at 320 and 360 px
+
+At 320 and 360 px the Roll button sat 33 px below the screen edge. The felt, the slider and the stat boxes are a step tighter on screens up to 380 px wide, so Roll is on the first screen. Phones 390 px and wider are unchanged.
 ## UI lane: lobby tile blurbs line up in a row above 1040 px
 
 On desktop widths a tile whose title wraps to two lines no longer pushes its blurb below the blurbs of its row-mates. Each title keeps room for two lines, as it already does on tablets.
