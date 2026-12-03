@@ -14175,3 +14175,14 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
 - Next (UI-W129 item 4): the arcade's Start buttons at 320 px through `tap-size arcade --width 320` (0 under 44 px expected, 21 targets measured earlier at 320 px in UI-W118).
 - UI-W129 item 4 DONE: `tap-size arcade --width 320`: 21 pointer targets, 0 under 44 px (exit 0).
 - UI-W129 is closed: one shipped fix (tap-size takes --ids, 6959b58b), four checks passing. Next: UI-W130, a new list to be written from the lane goal in the next cycle (the sweeps are repeating; the next list must ship something a player can see or fix a measured fault).
+
+## Section UI-W130: the queue (2026-12-03)
+
+- UI-W106 item 2 DONE (measured, no change): the hero's 3D gem is one canvas (`.hero-card.has3d canvas`) and the text is `.hero-text`. Box overlap at 1024 by 768: canvas 431 to 685 px, text ends 405 px, 0 px overlap; at 1280 by 800: canvas starts 563, text ends 537, 0 overlap; at 1366 by 768: canvas starts 606, text ends 580, 0 overlap. The canvas box can include transparent space, so this is the strictest reading. Read with WebGL on (`--use-gl=swiftshader`); without WebGL the hero shows sprite gems instead and the read is empty.
+- Queue, each with its check:
+  1. Hero canvas clear of the text at 1440 by 900: the same box read (`.hero-card canvas` against `.hero-text`), 0 px overlap.
+  2. Progress route lone words at 1024 px: `node tools/ui/text-widows.cjs --widths 1024 --ids progress`, 0 one-word last lines.
+  3. Gem Swap tap sizes at 320 px: `node tools/ui/tap-size.cjs gemswap --width 320`, 0 under 44 px.
+  4. Arcade contrast at 390 px: `node tools/ui/audit.cjs contrast --ids arcade --widths 390`, exit 0.
+  5. Lobby focus return at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
+- Next: UI-W130-1 (the hero canvas at 1440 by 900).
