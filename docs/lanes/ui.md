@@ -17588,6 +17588,24 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W246-1.
 
+## UI-W246 results
+
+- W246-1 Keno drawn balls after ten picks and one Play at 390: `.kn-drawn` 114 px tall, 20 balls in 3 rows, no sideways overflow. Pass (120 px limit).
+- W246-2 Lottery action row at 390: Quick pick and Draw at the same top (768), Clear between them. Pass (measured in W245-5).
+- W246-3 Dice at 320: the control panel is three stacked rows by design (chips, the bet tools, then Roll on its own). Roll is a single full-width button, so "one row" does not apply. Decision: keep the design; closed.
+- W246-4 Blackjack Hit, Stand and Double at 320 after a deal: all at top 485. Pass.
+- W246-5 Baccarat zones at 320: 3 zones, one row. Pass.
+
+## Section UI-W247: next queue (each with its check)
+
+1. Keno pick cells at 320 after ten picks: no pick cell changes size (width and height unchanged from rest). Check: measurement at rest and after the picks, equal within 1 px.
+2. Blackjack Deal button at 390 after the round ends: the Deal returns and is in view (bottom at or under 844). Check: a measurement after a round finishes.
+3. Vision: the Dice Roll button at 390 is in view at scroll 0 (bottom under 844). Check: a measurement on #/dice at 390.
+4. Vision: the Coin Flip Heads and Tails buttons are the same width at 320. Check: widths equal within 1 px on #/coinflip.
+5. Vision: the Baccarat Deal button at 320 is in view at scroll 0. Check: bottom under 844 on #/baccarat at 320.
+
+- Next: UI-W247-1.
+
 ## UI-W209b result (2026-12-03): audits clean; desktop tap counts recorded
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `tap-size --width 1024 --ids keno,blackjack,roulette`: exit 0; 201 targets, 85 under 44 px. Decision: no change, the same desktop-pointer case as UI-W172b (the 44 px rule is a phone rule; at 390 px the same routes are clean).
