@@ -11698,3 +11698,14 @@ Next: UI-V77-1.
 
 - 1. PARTIAL: `css/app.css` (the phone rule for `.game.diceduel` at 560 px wide and 900 px tall): chips 48 px, dice 52 px, stat boxes tighter. Roll bottom 923 px to 875 px at 390 by 844; still 31 px over the fold. Audit clean at 320 and 390 on `diceduel` and `diceduelboost`. Measured breakdown before the change: chips 60 px, each dice row 60 px, each stat box about 75 px, the payout list two rows (67 px). Left: the 31 px, which needs a layout decision (the two stat boxes side by side, or the payout list in one row). Decision: leave it for the next pass, since the stat row already has its labels at 16.4 px and shrinking more breaks the label size rule.
 - New folds seen in the same run (not from this change, which matches only `.game.diceduel`): `boostdice` Roll bottom 1036 px and `sicboboost` Roll bottom 902 px, at 390 by 844. They were not in the earlier 390 by 844 run (2 folds more than before). Recorded for the next pass; not yet traced to a commit.
+- 2026-12-03: correction to UI-V78: `boostdice` (1034 px) and `sicboboost` (902 px) were NOT new. The baseline commit 96f6ff2f (2 December) already has both at the same heights; they appeared absent in one earlier run only (fold-check is noisy near the edge). They belong to the parked table-game fold class.
+
+## Section UI-V79 backlog (2026-12-03: the parked table-game folds at 390 by 844; take them in order)
+
+1. Measure, don't fix: the Dice Duel's remaining 31 px (`css/app.css` UI-V78-1). Check: a written reading of the stat boxes side by side at 390 by 844 (a screenshot read by eye, scratch files only). No change without that reading.
+2. Vision: the Lottery's Draw and Sicbo's Roll at 390 by 844 (902 px each, 58 px over). Check: `fold-check.cjs --width 390 --height 844` shows them at or under 844, and `audit.cjs --ids lottery,sicbo --widths 320,390` is clean.
+3. Vision: Dragon Tiger and Baccarat's Deal (991 and 1037 px). Check: the same two checks on those routes.
+4. Vision: Mines' Start (961 px). Check: the same two checks on `mines,minesboost`.
+5. Vision: Three Card's Deal (886 and 915 px). Check: the same two checks on `threecard,threecardboost`.
+
+Next: UI-V79-1.
