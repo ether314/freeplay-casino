@@ -17340,3 +17340,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby section heading "The Gaming Floor" has one line at 390 (measured). Check: its height is one line (under 40 px).
 
 - Next: UI-W237-1.
+
+## UI-W237 results
+
+- W237-1 Lobby tile art at 320: 280 frames, all 188 px tall. Pass.
+- W237-2 "Your numbers" on #/dice at 390: 358 by 44 px. Pass.
+- Next: UI-W237-3 (balance pill on one line at 320).
+
