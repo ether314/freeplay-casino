@@ -4534,3 +4534,17 @@ Written when the eighty-third queue closed.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-fourth, results (2026-12-03)
+1. DECIDED, no change: the Boost lobby tile at 320 by 640, 2x loads `tile-gem-rush-384.webp`, drawn at 276 device px: a ratio of 1.39, inside the rule.
+2. DECIDED, a gap for the art lane (not changed here): the "Gem Rush 3D HD" card at 390 by 844, 2x (`q28/q77/hd-tile-390x2.png`) is clean, but its art is the same crown, diamond and seven as the "Gem Rush 3D" tile. Two lobby entries look identical. Filed as the eighty-fifth queue's item 1.
+3. Closed: the eighty-fourth queue ends here.
+
+Queue, eighty-fifth (2026-12-03)
+Written when the eighty-fourth queue closed.
+
+1. A distinct tile for "Gem Rush 3D HD": premise: the HD card and the 3D card share one tile art (eighty-fourth queue, item 2). Check: a new HD art variant, as `assets/machine/tile-gem-rush-3dhd*.webp` or an art change to the existing tile, shown at 390 by 844, 2x beside the 3D tile, the two read as different; the file names go in the commit message, and the card's wiring is the ui lane's (`js/main.js`), logged in `cross-lane.md` if touched.
+2. The lobby's Gem Rush 3D tile at 1280 by 800, 2x (after a search for "3D"): a look for static defects at the desktop density. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
