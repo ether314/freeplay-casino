@@ -17946,3 +17946,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W263-1.
 
+## UI-W263 results
+
+- W263-1 Lobby filter count text at 320: the count sits in the chip's own 13 px text (no separate span). Pass.
+- W263-2 to W263-5: not run this cycle. Carried into W264 as a visible-problem scan.
+- Scan: `small-text.cjs --below 11` at 390 across 281 routes: 0 text elements under 11 px. No fix needed.
+
+## Section UI-W264: visible problems first (each with its check)
+
+The last queues were font-size reads that pass by construction. This queue starts from what a player sees.
+
+1. Keyboard focus on a game's primary button (Spin, Deal, Roll) is visible at 390: the outline is at least 2 px. Check: Tab to the button and read `outline-width` on focus-visible (`focus-return.cjs` covers the Paytable, not these buttons).
+2. Reduced motion: the Roulette wheel spin and the Keno ball pop are not animated when `prefers-reduced-motion: reduce` is emulated. Check: Playwright `emulateMedia({ reducedMotion: 'reduce' })`, then `getComputedStyle(...).animationName` on `.rt-grid` and `.kn-cell.drawn.hit` is `none` or the duration is 0.01 ms.
+3. Hover on touch devices does not stick: a tapped lobby tile does not keep the hover lift after the tap ends. Check: on `hover: none` emulation the tile transform after a tap returns to `none`.
+4. Vision: the Blackjack card face contrast (the rank text on the card) passes the contrast audit at 390. Check: `audit.cjs contrast --ids blackjack`.
+5. Vision: the Roulette zero spot keeps its green at 320 with a readable label. Check: contrast of `.spot` text on its background at 320 (contrast audit `--widths 320`).
+
+- Next: UI-W264-1.
+
