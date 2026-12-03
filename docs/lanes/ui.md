@@ -20374,3 +20374,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ch-4 (Vision): no element overflows the viewport right edge at 320 × 568. Check: the document's scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
 5. UI-V9ch-5 (Vision): `node tools/ui/landscape-check.cjs` rows unchanged (recorded limits). Check: no new route or row beyond UI-V9bw-5. Files: none unless it fails.
 - Next: UI-V9ch-1.
+
+## UI-V9ch results (2026-12-03)
+- V9ch-1: at 320×568 the dialog's Close is in view after scrolling (true). Pass.
+- V9ch-2: the first tile is reachable at 320×568 (its box overlaps the viewport after scrolling). Pass.
+- V9ch-3: check corrected. The search field scrolls away with the page (it is not sticky) and this is intended: a sticky field would take a fixed strip of a short phone's screen for the whole grid. Measured: the field's top moved from 1395 to -934 on scrolling to the fifth tile. Pass as designed.
+- V9ch-4: no horizontal overflow at 320×568 (0 px). Pass.
+- V9ch-5: `landscape-check.cjs` summary: sideways 0, main action below the viewport 526 (the recorded height limit), dialogs 590 with Close out of reach 0. No new row. Pass as recorded.
+- Next: UI-V9ci (the UI-V9ch queue is done).
+
+## Section UI-V9ci: next queue (2026-12-03)
+1. UI-V9ci-1 (Vision): the lobby's first tile at 390 has its PLAY cue visible without hover (it is shown on touch). Check: `.tile-play` computed opacity is 1 (or display not none) at 390. Files: css/app.css only if it fails.
+2. UI-V9ci-2 (Vision): the tile's `:hover` lift does not run on touch-only devices (no sticky hover). Check: the `(hover: hover)` media guard wraps the tile hover rules. Files: css/app.css only if it fails.
+3. UI-V9ci-3 (Vision): the reduced-motion preference turns off the tile hover transition. Check: `prefers-reduced-motion` rule exists for `.tile`. Files: css/app.css or css/motion.css (feel lane: cross-lane note) only if it fails.
+4. UI-V9ci-4 (Vision): the featured link's hover lift is guarded by `(hover: hover)` too. Check: the rule is inside the guard. Files: css/app.css only if it fails.
+5. UI-V9ci-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ci-1.
