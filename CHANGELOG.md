@@ -1,3 +1,7 @@
+## UI lane: the lobby's first tile starts higher on a phone held sideways
+
+On a phone held sideways (844 by 390 px), the hero card and the claim card had more padding than the short screen needs, so the first game tile started at 677 px. The padding is smaller on short landscape screens now, and the first tile starts at 651 px. Portrait phones are unchanged.
+
 ## Art lane: the lobby's diamond loads a smaller copy on 1x screens
 
 On a 1x screen the lobby's diamond tiles loaded a 288 px copy drawn at 100 to 130 px, more than twice the size they needed. Those screens now load a 136 px copy (8.5 KB, lossless), which reads 39 to 47 dB against the master at the sizes the tiles are drawn at. Phones at 1.25x and 2x, and the hero's diamond, are unchanged.
