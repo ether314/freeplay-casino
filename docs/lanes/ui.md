@@ -13370,3 +13370,11 @@ Weekly figure: not visible; five-hour figure: not visible.
   3. Dice Roll fold at 900 to 1366 px: games lane's dice.css, a smaller board gap if the owner wants it.
   4. Desktop tap sizes (under 44 px above 768 px) and the gem swap cells at 320 px: recorded decisions, not bugs.
 - Next: UI-W91-1: the re-run of the standing set (UI-W88) after the next games push; the page-route name check (a new tool option) is the Vision item to build when there is time.
+
+## Section UI-W91: the name check covers the two page routes (2026-12-03)
+
+- DONE: `tools/ui/name-check.cjs` now also checks the arcade and progress pages: each page's `.pg-head h2` must name its route ("Arcade" names arcade; "Your progress" names progress). Before this, the tool compared 0 headings for those two routes (UI-W43-5). Full run: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches, both page routes named (exit 0). `--ids arcade,progress` now checks the two pages (exit 0).
+- Options kept: `--ids` still limits the tile checks; the page check runs when no `--ids` is given or when it names arcade or progress.
+- Section UI-W91 closed.
+
+Next: UI-W92-1: a changelog-free tool change, so the commit names the tool. Re-run the standing set (UI-W88) after the next games push.
