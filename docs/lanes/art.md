@@ -4284,8 +4284,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, sixty-eighth (2026-12-03)
 Written when the sixty-seventh queue closed. Three open items, all on the lobby's Gem Rush tile at the widths the reel sizing did not cover, measured as before.
 
-1. The lobby's Gem Rush tile at 320 by 640, 3x (after the search): the file loaded and the drawn device pixels. Premise: the narrowest phone draws the tile at the smallest size, so the ratio is the most likely to exceed 1.5 here. Check: the ratio against the rule, decided with the file named.
-2. The lobby's Gem Rush tile at 1920 by 1080, 2x (after the search): the same read at the widest common desktop. Check: the ratio, decided the same way.
+1. DECIDED 2026-12-03, no change: the lobby's Gem Rush tile at 320 by 640, 3x loads `tile-gem-rush.webp` (576 px), drawn at 413 device px: a ratio of 1.39, inside the rule.
+2. DECIDED 2026-12-03, no change: the same tile at 1920 by 1080, 2x loads `tile-gem-rush-384.webp` (384 px), drawn at 308 device px: a ratio of 1.25.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. Every Gem Rush tile and reel copy measured at widths from 320 to 1920 is between 1.0 and 1.5 times its drawn size, except the 3D drum at 320 px, which the sixty-fourth queue fixed. The sizing sweep is complete for the lane's files.
+
+Queue, sixty-ninth (2026-12-03)
+Written when the sixty-eighth queue closed. The sizing sweep is complete, so the open items are the ones the lane's notes still mark as questions for the ui lane, plus the lane's own next checks. Three open items:
+
+1. The desktop Boost lobby tile at 1280 by 800, 2x (after a search for "Gem Rush Boost"): the file loaded and the drawn device pixels, as the base tile was checked. Premise: the Boost tile uses the same srcset (`js/lobby.js` `gemRushTile`). Check: the ratio against the rule, decided with the file named.
+2. The phone Boost lobby tile at 390 by 844, 3x (after a search for "Gem Rush Boost"): the same read. Check: the ratio, decided the same way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
