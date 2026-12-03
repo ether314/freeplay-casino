@@ -265,6 +265,12 @@ export function mount(root, ctx) {
     },
     // UI-V9b-2: Enter opens the game when the search leaves exactly one; with more than one, Enter does nothing
     onkeydown: (e) => {
+      // UI-V9c-1: ArrowDown moves from the field to the first tile shown
+      if (e.key === 'ArrowDown') {
+        const first = tiles.querySelector('.tile');
+        if (first) { e.preventDefault(); first.focus(); }
+        return;
+      }
       if (e.key !== 'Enter' || !query || shownGames.length !== 1) return;
       e.preventDefault();
       location.hash = '#/' + shownGames[0].id;
