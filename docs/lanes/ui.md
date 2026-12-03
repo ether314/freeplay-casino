@@ -13881,3 +13881,6 @@ UI-W113 is closed (item 1 replaced by `tools/ui/tile-art.cjs`). Five new Vision 
   4. The lobby's tile titles at 768 px: `node tools/ui/text-widows.cjs --widths 768 --ids lobby`, 0 one-word last lines.
   5. The lobby's tile blurbs at 1024 px: `node tools/ui/small-text.cjs --below 11 --width 1024 --ids lobby`, 0.
 Next: UI-W114-1 (tile frames at 768 px).
+- UI-W114 item 1 DONE: `tile-art --widths 768,1024`: 560 tiles, every frame inside its tile, 0 faults (exit 0). Covers item 2 too (1024 is in the same run).
+- UI-W114 item 4 DONE: `text-widows --widths 768 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+Next: UI-W114-3 and -5 (320 px frames; the 1024 px blurbs).
