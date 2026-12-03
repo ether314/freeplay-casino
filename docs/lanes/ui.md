@@ -15537,3 +15537,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Lobby Add at 320 px: read the Add button under the purse at 320 px (it shows under ₿100 only). Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read of the claim card with Add.
 
 - Next: UI-W177-1 (Mines at 320 px after one reveal).
+
+## UI-W177 result (2026-12-03)
+
+- Mines at 320 px after one reveal (item 1): audit clean, hscroll 0. The board, the Multiplier and Profit boxes and "Find safe cells. 3 mines hidden." fit. Found a real problem: the bet line wraps, so BET ₿5.00 sits on its own row and ½, 2× and Clear on the next, and Start / Cash out falls below the fold (carried into W178 as a fix).
+- Keno at 320 px after ten picks (item 2): audit clean, hscroll 0. "10 of 10 picked", Quick pick and Clear, and the five-column board fit; the last rows scroll below the first screen.
+- Blackjack at 320 px (item 3): audit clean, hscroll 0 (the three-button row fits since UI-W176-1). The dealer's-turn read is not made in this cycle (carried into W178 as a check).
+- Baccarat at 390 px (item 4): audit clean, hscroll 0. The 340 px rule does not reach 390, so the 390 layout is unchanged.
+- Lobby at 320 px (item 5): audit clean, hscroll 0. The Add button shows only under ₿100.00 (see UI-W176), so the claim card is read in W178.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W178: next queue, by looking
+
+1. Mines at 320 px: keep the bet line on one row, so BET, the stake, ½, 2×, Clear and Start / Cash out fit above the fold. Check: `audit --ids mines --widths 320` exit 0 plus a measurement that Start / Cash out's bottom is at or above 844 px.
+2. Blackjack at 320 px after a Stand: read the dealer's turn and the hands. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read after Stand.
+3. Lobby claim card at 320 px with Add under ₿100.00: read the Add button and the copy beside it. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read of the claim card.
+4. Mines at 390 px: confirm the bet line stays on one row there too after item 1. Check: `audit --ids mines --widths 390` exit 0 plus the measurement of the bet line's top count (one row).
+5. Keno at 390 px after ten picks and a Play: read the result line. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read after Play.
+
+- Next: UI-W178-1 (Mines bet line on one row at 320 px).
