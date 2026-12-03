@@ -22078,6 +22078,19 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 4. Roulette's Spin button at 320 by 568 (a shorter phone than the usual 700): in view or recorded as the same limit. Check: rect recorded here.
 5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
 - Next: UI-W340-1.
+
+## UI-W340 results (2026-12-03)
+- 1. Featured card at 320 by 568: 500 to 589 px, so its top is in view and its bottom 21 px is below the fold. Its title sits at the top of the card. Recorded: the lobby scrolls by design; no change.
+- 2. Jump chips at 320 by 568: 54 px tall each (2 chips). Pass (44 px or more).
+- 3. Claim button at 320 by 568: 89 px tall, top 500. Pass.
+- 4. Roulette Spin at 320 by 568: 504 to 556 px, fully in view. Pass.
+
+## Section UI-W341: next queue (each with its check)
+1. Re-measure the lobby's featured card title alone (`a.featured` heading or the first line) at 320 by 568: the title's rect inside the viewport. Check: recorded here; if the title is in view, the 21 px is a scroll detail, not a finding.
+2. The `.claim` card at 390 by 844 and 320 by 568: the claim button stays above the fold at the common phone sizes. Check: rects recorded here.
+3. Jump strip and progress card order at 320 by 568: the strip sits above the progress card (its design order). Check: DOM order recorded here.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W341-1.
 ## UI-W342 results (2026-12-03)
 - W342-1 `text-contrast.cjs --type "<text>"` added: fills `.game-search` before measuring. Parses; `--type blackjack --sel .search-count` PASS at 390 and 1280 px.
 - W342-2 `.search-count` with "blackjack" typed: 390 px lowest 13.05:1 (rgb(11,6,10), "2 games match"); 1280 px lowest 12.97:1. Pass.
@@ -22086,7 +22099,6 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 ## Section UI-W343: queue (each with its check)
 1. Empty-search message at 390 px: `--type zzzzqq` with the message's selector (check the lobby's no-result text first with `grep -n "no game" js/lobby.js`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
 - Next: UI-W343-1.
-=======
 ## UI-W339 results (2026-12-03)
 - 1. Crash's Bet button at 320 by 700: not in a sticky dock (the dock's position is not sticky on crash), so it is ordinary content below the first screen. Recorded as the known 320 by 700 fold limit (UI-V9dr). Decision: no change; a static dock would move the button down, not up.
 - 2. Header hit targets at 320 by 568: "Sound on" 44 by 44 px, "Your numbers" 288 by 44 px. Pass.
@@ -22100,4 +22112,13 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 4. Roulette's Spin button at 320 by 568 (a shorter phone than the usual 700): in view or recorded as the same limit. Check: rect recorded here.
 5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
 - Next: UI-W340-1.
+## UI-W343 results (2026-12-03)
+- W343-1 no-match line (`.no-match`, typed "zzzzqq") at 390 px: 2 measured, lowest 12.16:1, highest 12.35:1. Pass. At 1280 px: lowest 13.06:1, highest 13.12:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W344: queue (each with its check)
+1. "Clear search" button (`.no-match-clear`) in hover at 390 px after a no-match search (`--type zzzzqq --hover`). Check: lowest at least 4.5:1.
+2. "Clear search" button (`.no-match-clear`) at rest at 1280 px after a no-match search. Check: lowest at least 4.5:1.
+- Next: UI-W344-1.
+=======
 >>>>>>> origin/main
