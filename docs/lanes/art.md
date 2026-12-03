@@ -5442,3 +5442,16 @@ Written when the forty-third queue closed. Each item names its check.
 1. The Vault art tiles and Gem Rush 3D art tiles at 1280 by 800, 2x, WebGL on (the desktop 2x): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
 2. The hero gems at 1280 by 800, 2x, WebGL off (the desktop flat hero at 2x): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
 3. Item 3 of the forty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-fourth item 1 (DONE 2026-12-03, `lobby390.cjs` at 1280 by 800, 2x, WebGL on): the tiles take 288 copies at 213, 232, 251 and 252 device px. Earlier measurements cover crown at 213 px (48.6 dB), crown at 232 px (46.8), seven at 213 px (53.0), emerald and topaz at 213 px (49.8 and 50.0 in the forty-third item 1). New today: diamond-288 at 251 px 44.8 dB; star-288 at 252 px 50.4 dB. All pass. No change.
+
+Forty-fourth item 2 (DONE 2026-12-03, `hero-off.cjs` at 1280 by 800, 2x, WebGL off; PIL premultiplied PSNR): the hero diamond (g1) takes diamond-288 at 202 device px, 50.6 dB; the hero crown (g2) takes crown-288 at 169 device px (1.70 times, bytes only), 50.9 dB; the hero seven (g4) takes seven-192 at 149 device px, 49.5 dB. The hero coin is flat art. All pass. No change.
+
+Forty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-fifth (2026-12-03)
+Written when the forty-fourth queue closed. Each item names its check.
+
+1. The reels at 1920 by 1080, 1x, WebGL on (the widest desktop band, the 146 px reel band in the reel's `sizes`): the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
+2. The Vault and HD Paytables at 1920 by 1080, 1x, WebGL on: the copy each icon takes and PSNR at the drawn size, one line per route family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
