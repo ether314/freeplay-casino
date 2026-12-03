@@ -1689,10 +1689,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 933 (2026-12-03: the laps continue from `flushthree`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `flushthree`.** Check: the six first screens from `shots --after flushthree --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`6d7955a8`, set by laps 931 item 2).
+3. **No full audit in this block.** Laps 933 is 0 mod 3 (933 = 3 × 311), so the full `audit all` is not due. The next full run is in laps 935 (935 = 3 × 311 + 2), where it is item 3 again.
+
 ## Laps backlog 932 (2026-12-03: the laps continue from `odddie`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `odddie`.** DONE 2026-12-03 (bothbig, eitherbig, justonebig, mixedcoins, loneone, anypair): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Both Big and Either Big routes in blocks 43, 113, 137, 161, 208, 278, 348, 395, 465, 535, 722, 745, 792, 815, 862 and 885; the Just One Big and Mixed Coins routes in blocks 43, 90, 113, 137, 208, 255, 278, 325, 348, 395, 442, 465, 512, 535, 582, 722, 792 and 862; and the Lone One and Any Pair routes in blocks 20, 90, 137, 185, 208, 255, 325, 442, 512, 582, 699, 722, 769, 792, 839, 862 and 909 (Any Pair also in block 372). Each first screen was read: the Both Big frame with two dice, the Both 5 or 6 and Otherwise pills, the chip row, and Roll inside the gutter; the Either Big frame with two dice, the At least one 5 or 6 and Neither pills, the chip row, and Roll inside the gutter; the Just One Big frame with two dice, the Exactly one 5 or 6 and None or both pills, the chip row, and Roll inside the gutter; the Mixed Coins frame with two coins in the stage, the One heads, one tails and Matching pills, the chip row, and Flip inside the gutter; the Lone One frame with three dice, the Exactly one 1 pill and the None or two or more pill (stacked as built), the chip row, and Roll inside the gutter; and the Any Pair frame with three dice, the Two or three alike and All different pills, the chip row, and Roll inside the gutter. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `anypair`. Item 2 (the 1280 px lap from `anypair`) is next.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`6d7955a8`, set by laps 931 item 2).
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (allsame, doubleace, doubleaceboost, quadheads, quadheadsboost, flushthree): clean, no change. Each was reviewed at 1280 px in an earlier block, and the full lists from the parser are: the All Same and Double Ace routes in blocks 43, 113, 137, 161, 208, 278, 348, 395, 465, 535, 722, 745, 792, 815, 862 and 885; the Double Ace Boost and Quad Heads routes in blocks 43, 90, 113, 137, 208, 255, 278, 325, 348, 395, 442, 465, 512, 535, 582, 722, 792 and 862; and the Quad Heads Boost and Flush Three routes in blocks 20, 90, 137, 185, 208, 255, 325, 442, 512, 582, 699, 722, 769, 792, 839, 862 and 909 (Flush Three also in blocks 302 and 372). Each frame was read at 1280 px: the All Same frame with three dice, the Three alike and Anything else pills, the chip row, and Roll on the bet row; the Double Ace and Double Ace Boost frames with two card backs, the Two aces and Anything else pills, the chip row, and Deal on the bet row; the Quad Heads and Quad Heads Boost frames with four coins in the stage, the Four heads and Anything else pills, the chip row, and Flip on the bet row; and the Flush Three frame with three card backs, the All one suit and Mixed suits pills, the chip row, and Deal on the bet row. `audit centre` printed `CENTRE: clean (6 screens at 1280 px; 6 against their controls, 0 against their game column, 0 not measured: no game section)`, exit 0. `audit gap` was skipped: `git diff --stat 6d7955a8 origin/main -- css js index.html` is empty. The printed cursor is `flushthree`, where block 933 starts.
 3. **The full `audit all` is due in this block.** Laps 932 is 2 mod 3 (932 = 3 × 310 + 2). Check: `node tools/ui/audit.cjs all --report <scratchpad>/all1332.txt` (about eight minutes: background, one explicit pid wait, then read the report) exits 0 with `ALL: clean` and `DONE exit=0`, and that line is read. If a run exits 2 with `AUDIT failed to run`, or exits 1 on a finding, it is not clean: rerun it, and record every run. A background line sets its variables before the `&`, or uses absolute paths.
 
 ## Laps backlog 931 (2026-12-03: the laps continue from `topcard`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
@@ -7635,6 +7641,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 932 item 2 done: 1280 px lap from `anypair` (six screens, `allsame` to `flushthree`) read; `audit centre` clean, exit 0; `audit gap` skipped (no css/js/index.html change since `6d7955a8`); no change. Cursor: `flushthree`.
 - 2026-12-03: Laps backlog 932 item 1 done: 390 px lap from `odddie` (six first screens, `bothbig` to `anypair`) read; `check --ids` clean, exit 0; no change. Cursor: `anypair`.
 - 2026-12-03: Laps backlog 931 item 2 done: 1280 px lap from `twinorsuit` (six screens, `twinorsuitboost` to `odddie`) read; `audit centre` clean, exit 0; `audit gap` ran because `js/features/progress.js` changed on `main` (`23c0a332`, which the checkout gained at `6d7955a8`): `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)`, `DONE exit=0`; no change. Sweep baseline now `6d7955a8`. Cursor: `odddie`. Correction: the block 930 item 2 gap run covered `9fd5d722`, which lacked `23c0a332`; this entry records the first audit of that change.
 - 2026-12-03: Laps backlog 931 item 1 done: 390 px lap from `topcard` (six first screens, `pairparity` to `twinorsuit`) read; `check --ids` clean, exit 0; no change. Cursor: `twinorsuit`.
@@ -14703,3 +14710,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Mines at 1280 px: viewport read of the grid and controls. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W152-1 (Stack Tower at 1280 px).
+
+
+## UI-W152 result (2026-12-03)
+
+- Stack Tower at 1280 px: audit clean; stat boxes and start card centred.
+- Dice at 1280 px: audit clean; table, odds, stat boxes and chips fit; Roll at the fold edge (1280 by 800 viewport), fine on a desktop.
+- Vault Key at 1280 px: audit clean; cards, odds pills, bet row and Deal fit.
+- Lobby at 768 px: audit clean; hero and daily-tokens cards side by side, progress card follows. Known limit (UI-W136/137): the 3D coin touches the top of "the" in "Welcome to the House" at 768 px; the fixes tried clipped the 3D art, so it stays.
+- Mines at 1280 px: audit clean; multiplier and profit, grid, mine count, chips and Start fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W153: next queue, by looking
+
+1. Sloth at 320 px: viewport read. Check: `audit --ids sloth --widths 320` exit 0 plus the viewport read.
+2. Vault Boost at 390 px: viewport read. Check: `audit --ids vaultboost --widths 390` exit 0 plus the viewport read.
+3. Whack-a-Gem at 320 px: viewport read. Check: `audit --ids whack --widths 320` exit 0 plus the viewport read.
+4. Progress at 768 px: viewport read of the progress cards. Check: `audit --ids progress --widths 768` exit 0 plus the viewport read.
+5. Lobby at 1024 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the viewport read.
+
+- Next: UI-W153-1 (Sloth at 320 px).
