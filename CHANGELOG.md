@@ -1,7 +1,463 @@
+## Art lane: the Gem Rush Boost SPIN sheen is drawn from copies sized to its button
+
+The Boost version of the SPIN sheen now uses the same 256, 96 and 48 px copies as the base sheen (it was the 512 px file, at 2 to 6 times its drawn size). Checked: `picture-sizes.cjs slotsboost` at 390 and 1280 px, 2x, flags nothing; the four Gem Rush fingerprints match.
+
+## Art lane: the Gem Rush SPIN sheen is drawn from a copy sized to its button
+
+The light sweep across the SPIN button now uses a 256 px copy on phones and a 96 px copy on desktop (a 48 px copy on 1x desktop screens), in place of the 512 px file it was drawing at 2 to 12 times its size. The sweep is a blurred gradient, so the picture is the same to the eye. Checked: `picture-sizes.cjs slots` at 390 and 1280 px, 2x, flags nothing for the sheen; the Gem Rush fingerprints match; the SPIN button reads clean in a still at 390 px, 2x (the sweep itself moves, and a still does not show it). The Boost sheen is unchanged and is the next item.
+
+## Art lane: the Gem Rush lobby velvet, the three-coin stack and the SPIN sheen copies fit their boxes
+
+The lobby's slots tile at desktop 1x, the three-coin stack on the narrowest 2x phones, and the SPIN on 1x desktops (base and Boost) now draw copies sized for their boxes, so less is loaded for the same picture. Checked: the tiles read clean by eye at desktop 1x and phone 2x, and the big win card at phone 1x shows no cut halo.
+
+## Art lane: the Gem Rush lights, glass and glow are sized to each screen density
+
+The reel's lightbar, velvet and glass, the WIN glow, the TOTAL BET coin stack, the phone stage and the SPIN sheen now draw from copies sized for their boxes at 1x and 2x, not the largest file at every density. The 1x and 2x copies for the reel lights are smaller, so a phone loads less and the lights stay the same. Checked by eye at 390 px 1x: the reel, the velvet and the glass are clean.
+
+## Art lane: the Gem Rush logo is sized to each screen density
+
+The logo is drawn from copies sized for its box at each density (112, 224 and 336 px, from the 1024 px source). The 3x copy was 640 px for a box that draws at about 330 device px. The logo looks the same and loads less on a 3x phone. Checked: the logo reads crisp at 3x by eye, and no logo picture is over 1.5 times its box at 390 px (3x), 1280 px (2x) or 390 px (2x and 1x).
+
+## Art lane: the Gem Rush desktop stage has soft light pools on its floor
+
+The Gem Rush desktop stage now shows a soft pool of light on the floor in front of each crystal cluster, in that cluster's own glass colour, as the crystals' light would fall. The wall, the horizon and the crystals are unchanged.
+
+## Art lane: the Gem Rush reel's gold 7 shows at 320 px wide phones
+
+On a 320 px phone the reels asked for a 96 px copy of the gold 7 that was not in the game, so the seven showed as a broken picture with the words "Lucky 7". The copy is added, and a new check (`tools/playtest/broken-images.cjs`) lists any picture that fails to load on the Gem Rush routes at 320 and 390 px.
+
+## Art lane: the Gem Rush phone stage has soft gem-coloured light pools on its floor
+
+The phone's Gem Rush stage now shows a soft pool of light under each crystal cluster on the floor's top edge, in that cluster's own glass colour (rose under the left, green-teal under the right), as the crystals' light would fall. The wall and the horizon are unchanged.
+
 # Changelog
 
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
+
+## Art lane: the Gem Rush phone stage loses the warm disc above its sign
+
+On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sign. The shaft is now hidden on the phone render only; the desktop stage is unchanged. The phone picture is re-rendered with the same bloom and grade and re-encoded (58.8 KB, 40.6 dB at 984 and 1140 device px). Checked at 390 and 320 px (contrast clean, slots 552 KB under its 770 KB budget, audit clean).
+
+## Art lane: the Gem Rush medium and small win heaps have sparkles too
+
+- **The change**: the medium and small gold heaps behind the WIN amount glint on their coin tops, as the large heap does, so every size of the win heap matches. Made in GIMP from each heap's own picture.
+- **The effect**: small; the heaps' layout and the WIN amount are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slots`, `check-contrast.cjs slots` and `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots` matches.
+- **Not checked**: the medium and small heaps on a real big win, by eye at 3x.
+
+## Art lane: the Gem Rush Boost big-win heap has sparkles on its coins
+
+- **The change**: the Boost version of the big-win gold heap has the same small sparkles as the gold one, so the Boost win glints too. Made in GIMP from the Boost heap's own picture.
+- **The effect**: small; the heap's layout and the WIN amount are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slotsboost`, `check-contrast.cjs slotsboost` and `audit.cjs --ids slotsboost` clean; the 3x copy read by eye.
+- **Not checked**: a live Boost big win on a real phone.
+
+## Art lane: the Gem Rush plaque's corner gems glint
+
+- **The change**: each of the four corner gems on the GEM RUSH plaque has a small glint at its centre, made in GIMP (`tools/assets/gimp/plaque-glint.sh`). The gold frame is unchanged.
+- **The effect**: small; the plaque's gems catch the light.
+- **Checked**: `check-sharpness.cjs --dpr=2 slots`, `check-contrast.cjs slots` and `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches.
+- **Not checked**: the glint at 3x on a real phone, by eye.
+
+## Art lane: the Gem Rush logo has a soft shadow under its letters
+
+- **The change**: the GEM RUSH logo has a soft dark shadow under its gold letters, so the title lifts off the violet behind it. Made in GIMP (`tools/assets/gimp/logo-shadow.sh`) and carried into its copies.
+- **The effect**: subtle; the shadow shows as a soft dark line under the letters on the violet.
+- **Checked**: `check-sharpness.cjs --dpr=2 slots` and `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --update gem3d` (the logo moved on purpose).
+- **Not checked**: the logo at 3x on a real phone, by eye.
+
+## Art lane: a soft gold sheen along the Gem Rush lobby tile's frame
+
+- **The change**: the top bar of the Gem Rush lobby tile's gold frame has a soft sheen, made in GIMP (`tools/assets/gimp/tile-frame-glint.sh`), cut to the frame's own shape so the transparent corners stay empty.
+- **The effect**: subtle; the frame keeps its gold.
+- **Checked**: `tools/playtest/tile-art.cjs` (0 findings at 390 px) and `tile-sharp.cjs` (0 drawn bigger than the file at 2x) clean; the top bar compared before and after at 576 px by eye.
+- **Not checked**: the sheen at 3x on a real phone.
+
+## Art lane: a glint on the Gem Rush lobby tile's crown
+
+- **The change**: a small white glint on the crown's gold tips in the Gem Rush lobby tile, made in GIMP (`tools/assets/gimp/tile-glint.sh`), so the tile's crown catches the light.
+- **The effect**: small; the tile's layout, badge and border are unchanged.
+- **Checked**: `tools/playtest/tile-art.cjs` (0 findings at 390 px) and `tools/playtest/tile-sharp.cjs` (0 drawn bigger than the file at 2x) clean; `audit.cjs --ids -` clean. The lobby fingerprint moves with and without this change (its first screen is day-dependent), so it is recorded in the art notes, not re-baselined.
+- **Not checked**: the glint at 3x by eye on a real phone.
+
+## Art lane: the Gem Rush big-win heap has sparkles on its coins
+
+- **The change**: the gold heap behind the WIN amount on a big win has a few small white sparkles on the coin tops, so the heap reads as glinting rather than flat. Made in GIMP (`tools/assets/gimp/pile-sparkle.sh`) and carried into the heap's copies.
+- **The effect**: small and subtle; the WIN amount and the cell's layout are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slots` and `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots` matches; the 3x copy read by eye.
+- **Not checked**: the teal and Boost heaps (they have no sparkles), and a live big-win on a real phone.
+
+## Art lane: the Gem Rush phone stage has the same depth as the desktop
+
+- **The change**: the phone stage behind the cabinet has the desktop's depth: soft coloured light pools on the floor and a glow where the wall meets the floor. The floor stays matte on phones, since a glossy floor mirrored the lights as bright spots.
+- **The effect**: a soft gold glow behind the title sign, and a floor with light in it; the cabinet and the controls are unchanged.
+- **Checked**: `weight.cjs --width=390 --dpr=2 slots` is 565 KB (budget 770; was 557); `check-contrast.cjs` at 390 and 320 px clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --update slots gemhd` (the phone picture moved on purpose), read at 390 px.
+- **Not checked**: 320 px by eye.
+
+## Art lane: the Gem Rush crystals have a thin warm edge
+
+- **The change**: each crystal shard on the desktop stage has a thin warm gold rim along its inner edge, so the cut glass reads as polished rather than flat. The rim comes from the shards' own silhouette (a mask rendered from the same scene), so nothing outside the crystals changes. The phone stage is unchanged.
+- **The effect**: the two outer crystal clusters' edges are crisper and warmer at 1280 px; the rest of the stage is the same.
+- **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `check-sharpness.cjs --dpr=2 slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
+- **Not checked**: the 2x copy's rim by eye.
+
+## Art lane: the TOTAL BET coin stack has a soft sheen on its top coin
+
+- **The change**: a soft white sheen across the top coin of the Gem Rush TOTAL BET stack, made in GIMP (`tools/assets/gimp/stack-sheen.sh`), so the coins read as polished metal rather than a flat disc. The stack's copies are regenerated from the same source.
+- **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
+- **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
+- **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: a shorter hero card on phones
+
+- On phones the lobby's hero card has less padding and no minimum height, so the games start about 24 px higher. The copy is unchanged.
+
+## UI lane: Gem Swap cells at 320 px
+
+- On the narrowest phones (340 px and under) the Gem Swap board is a little tighter, so its gem cells reach the 44 px tap minimum. Wider phones are unchanged.
+
+## UI lane: lobby tile widow
+
+- The lobby's last tile sits in the middle column when three tile columns leave it alone (about 845 px and wider), so it no longer hangs at the left edge.
+
+## UI lane: lobby tiles lift only on devices that can hover
+
+A tapped lobby tile on a phone kept its lift and glow until the next tap, because the hover rules applied to touch screens too. The lift and glow now apply only where the device can hover (a mouse or a trackpad), so a tap leaves the tile flat. Desktop hover is unchanged. The same applies to the lifting buttons, chips and board spots, which also stay flat after a tap on a phone.
+
+## UI lane: the Lobby back link is 44 px tall on tablets too
+
+On the mini-game and Progress screens at 561 to 768 px, the Lobby link was 36 px tall, under the touch target the phone widths already use. It is now 44 px at those widths as well.
+
+## UI lane: Progress lines and Arcade blurbs no longer leave one word alone
+
+At phone width the Arcade's mini-game blurbs and the Progress page's weekly lines ended on a single word. They now balance their lines (a CSS rule on the Progress page), so the words wrap evenly. The copy is unchanged. The Arcade blurbs and the Progress challenge and achievement names now keep their last two words together, as the lobby tiles do.
+
+## UI lane: Baccarat's Deal button is 62 px nearer the fold on phones
+
+- On phones 560 px wide and shorter than 900 px, Baccarat and Baccarat Boost use smaller cards (60 by 84 px), tighter hand and felt spacing, and a shorter Deal button. Deal moves from 957 px to 895 px from the top at 390 by 844 px, still 51 px below the fold. The audit at 320 and 390 px is clean.
+
+## UI lane: Dice's Roll is 134 px nearer the fold on phones
+
+- On phones 560 px wide and shorter than 900 px, Dice and Dice Boost show their three readout tiles in one row, with tighter spacing and a shorter Roll button. Roll moves from 1024 px to 890 px from the top at 390 by 844 px, still 46 px below the fold. The audit at 320 and 390 px is clean.
+
+## UI lane: Dice's and Baccarat's bet lines fit one row on phones, so Roll and Deal are in view
+
+- On phones 560 px wide and shorter than 900 px, the bet line on Dice, Dice Boost, Baccarat and Baccarat Boost sits on one row (the bet label, the amount, the tool buttons and the main button). Roll and Deal are in view at 390 by 844 px (Dice folded at 1024 px before the earlier changes and 890 px after them; Baccarat at 895 px before this change). The audit at 320, 360 and 390 px is clean.
+
+## UI lane: Lucky Numbers' Draw button is in view on phones
+
+- On phones 560 px wide and shorter than 900 px, Lucky Numbers has smaller draw balls, a shorter draw strip, shorter action buttons and a tighter gap between its blocks. Draw moves from 876 px to 0 px below the fold at 390 by 844 px (it was 32 px below). The number grid keeps its 44 px cells. The audit at 320, 360 and 390 px is clean.
+
+## UI lane: Three Card Poker Boost's Deal is in view on phones
+
+- On phones 560 px wide and shorter than 900 px, Three Card Poker Boost's table felt, hand gaps and bet line are a little tighter, so Deal is in view at 390 by 844 px (it was 19 px below the fold). The title and header are unchanged. The audit at 320, 360 and 390 px is clean.
+
+## UI lane: Mines' Start button is in view on phones
+
+- On phones 560 px wide and shorter than 900 px, the Mines and Mines Boost grid is 264 px wide, so its cells are 44 px (the tap minimum) and the Start button is in view at 390 by 844 px (it was 38 px below the fold). Phone screens use a 10 px gap between the screen's blocks.
+
+## UI lane: the lobby's tile badges and the hero's eyebrow are 11 px and larger
+
+- The "BOOST" and "NEW" badges on the lobby's tiles were 10 px above 480 px wide (only phones had 11 px); they are now 11 px at every width. The hero's "Members' Salon" eyebrow measured 10 px at 1024 px and is now 12 px above 560 px wide, as its base rule says.
+
+## UI lane: lobby tile titles no longer leave one word alone on the last line
+
+- The last two words of each lobby tile title are kept together (`js/lobby.js`), so a three-word name such as "Over Fourteen Boost" wraps as "Over" and "Fourteen Boost", not "Over Fourteen" and "Boost". At 390 px the one-word last lines go from 3 to 0. Names and tab titles are unchanged (`name-check` and `title-check` clean).
+
+## UI lane: the Arcade filter label breaks in two balanced lines at 320 px
+
+"Only games I have not played yet" left "yet" alone on its last line at 320 px. The filter label is now an inline-block with balanced wrapping, so it breaks as "Only games I / have not played yet". The filter check passes at 390 and 1280 px, and the layout and keyboard audits are clean on the Arcade and Progress pages.
+
+## UI lane: the Arcade's two buttons have a gap between them on phones
+
+"Clear recent scores" and "Default order" stacked on the left edge with no space between them at 320 and 390 px. There is now an 8 px gap below the first button at phone and tablet widths, the same as the desktop gap. The layout and keyboard audits are clean on the Arcade and Progress pages at 320, 390 and 768 px.
+
+## UI lane: Lottery's Draw is in view on a 1024 by 768 window
+
+On a 1024 by 768 window Lottery's Draw button sat 21 px below the fold, because the number panel was 380 px wide and its seven-column grid was tall. At 1024 px and wider, 780 px tall or less, the panel is 340 px wide, and Draw ends at 749 px. Taller windows are unchanged. The layout audit is clean on Lottery at 320, 390 and 1024 px.
+
+## UI lane: Dice Duel's Roll is in view on a 1024 by 768 window
+
+On a 1024 by 768 window Dice Duel's Roll sat 4 px below the fold. At 1024 px and wider, 800 px tall or less, its 84 px dice are 80 px, and Roll ends at 764 px. Other games' dice (Pick Three's 72 px dice, for example) are not changed. The layout audit is clean on Dice Duel, Dice Duel Boost, Pick Three and Dice at 320, 390 and 1024 px.
+
+## UI lane: Keno's Play button is in view on a laptop window
+
+On a 1280 by 800 window Keno's Play button sat 112 px below the fold. At 1024 px and wider, in a window 860 px tall or less, the Keno board is 380 px wide with an 8 px gap, and Play ends at 788 px. Phone widths are unchanged. Roulette still folds at that size and is recorded. The layout audit is clean on Keno and Keno Boost at 320, 390 and 1280 px.
+
+## UI lane: the pick games' number tiles are shorter on laptop windows
+
+On a 1280 by 800 window the Sixsymbols Roll button sat 47 px below the fold, because its pick tiles were 154 px tall in two rows. At 1024 px and wider, in a window 860 px tall or less, the pick tiles are 140 px tall, which brings Roll above the fold. The change applies to the ten pick games (Sixsymbols, Chuck-a-Luck, Pick Coin, Ladder and others that share the tile), so their tiles are about 10% shorter in those windows. Phone widths are unchanged. Keno and Roulette still fold at 1280 by 800 px and are recorded for a later pass. The layout audit is clean on Sixsymbols, Chuck-a-Luck, Pick Coin and Ladder at 320, 390 and 1280 px.
+
+## UI lane: the Arcade table's "First play" note has two lines at 390 to 480 px
+
+At phone widths between 390 and 480 px the Arcade table's Plays column was about 37 px wide, so "First play: +15 XP" broke onto four lines. That column now has a minimum width of 5.6em at those widths, and the note takes two lines. Below 390 px the table is left as it was: any minimum there pushes the table past its wrapper at 360 px. The Arcade and Progress routes pass the layout audit at 320, 360, 390 and 414 px, and the keyboard audit is clean.
+
+## UI lane: the lobby's "Jump back in" names stay on one line on phones
+
+"Whack-a-Gem" broke after "Whack-a-" with "Gem" alone on the next line. The game names in the Jump back in chips now stay on one line; the lobby is checked at 320 and 390 px.
+
+## UI lane: "Play today's pick" has room above and below it on the Arcade page
+
+The button sat against the line above and the line below it. It now has about 9 px of space on a phone and about 24 px on a desktop, and its phone tap target is unchanged.
+
+## UI lane: the Progress page's daily bonus card is no taller than its content
+
+On a desktop, the Daily bonus card was stretched to the height of the Daily chest card beside it, leaving an empty band. It now ends where its content does.
+
+## UI lane: achievement and weekly copy shows ₿, not $
+
+Four achievement and weekly-challenge lines named amounts in dollars. They now use the ₿ the rest of the casino uses. On the Arcade page, the sort headers are at least 44 px wide on phones.
+
+## UI lane: "The Gaming Floor" has more room above it
+
+The lobby's section heading sits 24 px below the progress card, up from 14 px, so it reads as the start of a new section on phones and on the desktop.
+
+## UI lane: the lobby's progress card uses the desktop width
+
+From 900 px wide, the "Your progress" card lays its lines in two columns under the level and XP bar, instead of filling a full-width card with lines in its left half. Phone widths and the Progress page are unchanged.
+
+## UI lane: the sound panel's volume slider is a 44 px tap target
+
+- **The change**: the Volume slider in the Music, effects and volume panel was 16 px tall, the browser's default. Its box is now 44 px, so the whole row takes a tap or a click; the track stays centred and the width is unchanged.
+- **How it was checked**: headless at 320 px, the slider's box measures 193 by 44 px (was 189 by 16). The lobby audit is clean at 320 and 390 px.
+- **Not checked**: a real phone's slider drag.
+
+## UI lane: an empty lobby search offers "Clear search"
+
+- **The change**: when a search matches no game, the line "No games match that search." now has a Clear search button. It empties the field, shows all the games again and returns focus to the field. Before, the player had to find the field's own × control.
+- **How it was checked**: headless at 390 px: a search for "zzzz" shows the line with the button, and Clear restores all 280 tiles, with the field empty and focused. The lobby audit is clean at 320, 390 and 1280 px.
+- **Not checked**: the button on a real phone's search keyboard.
+
+## UI lane: the Progress and Arcade pages' small links and sort headers are 44 px tall on phones
+
+- **The change**: on the Your numbers and Arcade pages, the game links in the tables and the running-text links, the sort headers and the "Play today's pick" button now have a 44 px tall hit area at widths up to 768 px. The extra height is padding that a matching negative margin cancels, so the pages keep their height.
+- **How it was checked**: headless at 390 px, the small-control count on Your numbers, Arcade and Play money goes from 9, 16 and 0 to 0, 0 and 0. The page heights are unchanged (8011 and 2250 px). The lobby and two games are clean at 390 and 768 px in the layout audit.
+- **Not checked**: the pages' look at 768 px on a real tablet; the audit does not open these two pages.
+
+## UI lane: the lobby, the dice readout and the wheel table hold at 256 px wide
+
+- **The change**: the lobby's game tiles use `minmax(min(250px, 100%), 1fr)`, so at 256 CSS px a tile fits the 224 px column instead of running 10 px past the edge. Below 290 px the profile level may wrap, so it stays inside its card. At 290 px and wider, and at 320 px and up, nothing changes.
+- **How it was checked**: `audit.cjs --widths 256` on the lobby, sins and slots is clean for sideways scroll on the lobby and sins. Dice's roll readout and the Lucky Wheel's table now fit at 256 px too (the readout loses its 220 px minimum and some padding below 290 px; the table's cell padding steps down). Slots' Paytable dialog still runs past the edge there: its five columns need about 264 px, recorded as a limit below the 320 px reflow floor. `audit.cjs --widths 320,390,1280` on lobby, slots, dice and wheel is clean.
+- **Not checked**: the 256 px run covers ten routes, not the whole list.
+
+## UI lane: the sin machines' Turbo and Auto spins text is larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the sin machines' Turbo and Auto spins text is larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
+## UI lane: the Lucky Wheel's header and footer text is larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Lucky Wheel's header note and the footer text under the stake row are larger (about 12.75px on screen, up from 11px). Layout checked at 1280 by 800: the table, stake row and Spin button all fit.
+
+## UI lane: the Coin Pusher's labels and header note are larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Coin Pusher's PUSHED OFF label, its hint and its header note are larger (about 12.75px on screen, up from 11px). Layout checked at 1280 by 800: nothing clips.
+
+## UI lane: the Marble Race's labels and hint are larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Marble Race's BACK A MARBLE label, its header note and its hint are larger (about 12px on screen, up from 11px). Layout checked at 1280 by 800: nothing clips, and the Start race button is in view.
+
+## UI lane: the stat and bet labels are larger on desktop screens
+
+- On desktop screens wider than 768 pixels, the small uppercase labels on every game screen (BET, WIN CHANCE, MULTIPLIER, PAYOUT ON WIN and the like) are 13px, up from 12px. Phone widths already used 13px. Layout checked on the full audit at six widths (280 screens and the lobby, clean), the text-widow and fold scans are unchanged, and the dice screen was read at 1280 by 800.
+
+## UI lane: the reel and sin screens have a title heading for screen readers
+
+- The cabinet plaque that carries each slot, Gem Rush, Vault Rush, sin and Girls screen's title is marked as a level-1 heading. Nothing changes on screen. A screen reader now finds the screen's title on those 14 routes.
+
+## UI lane: the Tab key reaches the 'Skip to games' link first
+
+- On first load, the first Tab press now reaches the 'Skip to games' link, which was skipped before because focus sat on the lobby heading. Pressing Enter on it moves focus to the first game tile. Moving focus on a route change (a tile or a tab) is unchanged.
+## UI lane: the Keno pay pills are larger on desktop screens
+
+- On desktop screens wider than 768 pixels, the Keno pay pills (for example "10 hits · 1,144,860.51×") are 13px, up from 12px, the size phones already used. The pills keep their two rows; checked at 768, 1024 and 1280 px on Keno and Keno Boost, and the Keno screen was read at 1280 by 800.
+
+## UI lane: the Pachinko bins, baccarat road odds and dice scale are larger on desktop screens
+
+- On desktop screens wider than 768 pixels, the Pachinko bin labels, the baccarat road odds ("pays 0.95 to 1") and the dice scale numbers are 13px, up from 12px, the size phones already used. Full layout audit clean at six widths (280 screens and the lobby); the Pachinko screen was read at 1280 by 800.
+
+## UI lane: the play-money page names the Add button as the only other top-up
+
+- The Play money page said "There is no other top-up", which was not true: the Add button under the balance is a top-up the owner chose on 2026-11-29. The line now reads "The Add button under your balance is the only other top-up." Layout checked at 320 and 390 px and by the full audit (280 screens and the lobby, clean).
+
+## UI lane: the Lucky Wheel's pay table
+
+- The Lucky Wheel's pay table, its BET label and its header and hint text are a little larger in the short desktop band (761 to 920 px high), so they read at 13 px or more on screen. The Spin button stays in view at 1280 by 800.
+
+## UI lane: the Marble Race's labels and picks
+
+- In the short desktop band (761 to 920 px high) the Marble Race's labels, pick numbers, back link and status line are a little larger, so they read at 13 px or more on screen. The Start race button stays in view at 1280 by 800.
+
+## UI lane: the stage labels and buttons in the short desktop band
+
+- On the Seven Deadly Sins, Pretty Girls and Vault Rush screens in the short desktop band (761 to 920 px high), the BALANCE, WIN, TOTAL BET and Turbo and Auto spins labels are a little larger, so they read at 13 px or more on screen. The SPIN button stays in view at 1280 by 800.
+
+## UI lane: the last short-band labels
+
+- In the short desktop bands, the Gem Rush and Slots screens' BALANCE, WIN, TOTAL BET, Turbo and Auto spins labels and the win line, the Coin Pusher's header, hint and PUSHED OFF label, and the Vault Rush win line are a little larger. Every stage now draws its labels at 13 px or more on screen at 1280 by 844. The buttons stay in view.
+
+## UI lane: the Gem Rush and Slots labels at 768 px high
+
+- On a 768-high desktop, the Gem Rush and Slots screens' HUD labels, Turbo and Auto spins labels and win line are a little larger, so they read at 13 px or more on screen. The SPIN button moves from 696 to 717 px, in view at 768.
+
+## UI lane: the Marble Race and Lucky Wheel text in the shortest desktop band
+
+- At 720 to 760 px high, the Marble Race's labels, pick numbers and status line, and the Lucky Wheel's pay table, header and hint, are a little larger, so they read at 13 px or more on screen. The Start race button ends at 719 px and the Spin at 718 px, both in view at 720.
+
+## UI lane: the Sins and Pretty Girls labels at 720 px high
+
+- At 760 px high and less, the Seven Deadly Sins and Pretty Girls screens' BALANCE, WIN, TOTAL BET, Turbo and Auto spins labels are a little larger, so they read at 13 px or more on screen. The SPIN button moves from 670 to 673 px, in view at 720.
+
+## UI lane: the Gem Rush and Slots labels at 720 px high
+
+- At 740 px high and less, the Gem Rush and Slots screens' HUD labels, Turbo and Auto spins labels and win line are a little larger, so they read at 13 px or more on screen. The Slots SPIN moves from 653 to 680 px and the Seven Deadly Sins' Wrath SPIN from 673 to 697 px, both in view at 720.
+
+## UI lane: the last short-band text at 720 px high
+
+- At 720 px high, the Crash screens' labels and hint, the Coin Pusher's header and hint and PUSHED OFF label, and the Lucky Wheel's chips, bet buttons, back link and status line are a little larger, so every text element on the desktop screens reads at 13 px or more on screen at 1280 by 720. The Bet, Drop and Spin buttons stay in view.
+
+## UI lane: the Lucky Wheel's table headers on tall desktops
+
+- On desktop screens 921 px high and taller, the Lucky Wheel's table headers are a little larger (13 px, up from 11 px), so every text element on the desktop screens reads at 13 px or more at 1280 by 1024 and 1080.
+
+## UI lane: Top Die's picks on a phone
+
+- On a phone, Top Die's six picks sit in two columns instead of one, so the Roll button is in view at 390 by 844 without a scroll. Each pick's label balances over two lines.
+
+## UI lane: the chips on a phone held sideways
+
+- On a phone held sideways (430 px high or less), the bet chips are 40 px instead of 60 px, and the blackjack panel's spacing is tighter, so the table games' bet and deal buttons sit higher on the screen (Deal at 373 px on a 390 px screen). Desktop and portrait phones are not changed.
+
+## UI lane: the roulette wheel's numbers at phone width
+
+- The numbers around the European Roulette wheel are a little larger, so they read at 13 px or more on a 320 px phone. The wheel is otherwise unchanged.
+
+## UI lane: the roulette wheel on a tall tablet
+
+- On a tablet held upright (481 to 899 px wide and 921 px high or taller), the roulette wheel is a little smaller, so its Spin button is in view at 768 by 1024 without a scroll.
+
+## UI lane: the Vault Rush rules dialog at phone width
+
+- The Hold & Win paragraph in the Vault Rush paytable no longer leaves a single word alone on its last line at 320 px.
+
+## UI lane: the roulette table's labels at 600 px
+
+- On a tablet between 561 and 700 px wide, the roulette table's numbers and outside-bet labels (1st 12, Red, Even and the rest) are a little larger, so they read at 13 px or more on screen.
+
+## UI lane: game titles on a tablet
+
+- Game titles between 561 and 700 px wide are a little smaller (23 px, down from 26 px), so the long ones no longer leave a single word on a second line. Other widths are not changed.
+
+## UI lane: dice and three card poker on a short desktop window
+
+- On a desktop window 760 px high and less, the Dice, Dice Duel, Boost Dice and Three Card Poker screens are zoomed to 80%, so their Roll and Deal buttons are in view without a scroll, and their text is raised to keep it at 13 px or more on screen.
+
+## UI lane: lobby game titles on a tablet
+
+- Game tile titles in the lobby are a little smaller between 561 and 700 px wide (18 px, down from 19 px), so no tile title leaves one word alone on its second line there.
+
+## UI lane: the layout audit takes a height
+
+- The layout audit (shared tooling) accepts `--height` for the game screens, so a phone held sideways can be checked at its true height (for example 667 by 375). The default heights are unchanged.
+
+## UI lane: the Dice Duel fits more of its phone screen
+
+- On a phone (560 px wide or less, 900 px tall or less) the Dice Duel's chips are 48 px, its dice 52 px and its stat boxes tighter, so the Roll button ends at 875 px instead of 923 px. It still sits 31 px below a 390 by 844 phone's fold; the rest needs a layout change, recorded in the lane notes.
+
+## UI lane: the Dragon Tiger's Deal fits a phone
+
+- On a phone (560 px wide or less, 900 px tall or less) the Dragon Tiger's cards are 88 by 126 px and its chips 48 px, so the Deal button now ends at 723 px instead of 991 px, and it is in view at 390 by 844.
+
+## UI lane: Three Card's Deal is in view at a phone's fold
+
+- On a phone (560 px wide or less, 900 px tall or less) the Three Card's cards are 62 by 90 px and its chips 48 px, so the plain screen's Deal button ends at 844 px, in view at 390 by 844. Its boosted twin still needs its title shortened (recorded in the lane notes).
+
+## UI lane: Sic Bo's three dice on one row on a phone
+
+- On a phone (560 px wide or less) the three Sic Bo dice sit on one row, 84 px each, instead of wrapping to two rows, so the Roll button is in view at 390 by 844 (it ended at 902 px).
+
+## UI lane: the Dice Duel's payouts on one line
+
+- On a phone the Dice Duel's three payout pills sit on one line ("Higher · 0.91:1", "Equal · push", "Lower · lose"), so the Roll button is in view at 390 by 844 (it ended at 875 px).
+
+## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
+
+- On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
+
+## UI lane: the Vault stages' labels are larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Vault Rush cabinets' BALANCE, WIN and TOTAL BET labels and their Turbo and Auto spins text are larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
+## UI lane: the Pretty Girls stage's labels are larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Pretty Girls cabinet's BALANCE, WIN and TOTAL BET labels and its Turbo and Auto spins text are larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
+## UI lane: the Lucky Wheel's table is larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Lucky Wheel's table headers and cells are larger (about 12.75px on screen, up from about 11.9px). Layout checked at 1280 by 844: the table and the stake row fit.
+
+## UI lane: the Gem Rush cabinet's labels are larger on short desktop screens
+
+- On desktop screens 801 to 900 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels and its Turbo and Auto spins text are larger (they read about 12px, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
+## UI lane: the sin machines' labels are larger on short desktop screens
+
+- The BALANCE, WIN and TOTAL BET labels on the seven sin machines are larger on desktop screens 761 to 920 pixels tall (they read about 12px, up from 11px). Layout checked on the sin screens at 1280 by 844: nothing clips.
+
+## UI lane: the Pachinko bin counters are 12px on desktop
+
+- The bin numbers under the Pachinko board are 12px on desktop (were 11px). Phones keep 13px. Full layout audit clean.
+
+## UI lane: the dice scale labels are 12px on desktop
+
+- The 0, 50 and 100 scale under the dice bar is 12px on desktop (was 11px). Phones keep 13px. Full layout audit clean on 280 screens and the lobby.
+
+## UI lane: the desktop labels are 12px (were 11px)
+
+- The small uppercase labels on desktop screens (WIN CHANCE, MULTIPLIER, and the rest of the `.label` class) are 12px at widths above 768 px, up from 11px. Phones keep their 13px. The full layout audit is clean on 280 screens and the lobby.
+
+## UI lane: the roulette wheel's numbers are larger
+
+- The numbers round the European Roulette and Roulette Boost wheels are about 8% larger (SVG font 7.4 to 8). They were 12.9px at 768 px. Visible text under 13px is now zero on every route at 390 and 768 px. Checked by screenshot at 390 px: the numbers read, none touch.
+
+## UI lane: the Keno pay pills are 13px on tablets too
+
+- The Keno pay pills are 13px up to 768 px (was up to 480 px), so the tablet screens have no 12px Keno text. Visible text under 13px at 768 px on Keno and Keno Boost is gone (the roulette wheel's numbers are the one left, recorded).
+
+## UI lane: no visible text under 13px on phones
+
+- The blackjack hand labels on the 3D felt are 13px on phones (were 12px). With the Keno, dice scale and arcade stat changes, no text on any of the 280 routes at 390 px is under 13px.
+
+## UI lane: the arcade stat labels are 13px
+
+- The Score, Time and Best labels on the arcade games (Catch, Echo, Memory and the rest) were 12px. They are 13px. The stat boxes still fit their values (`tools/ui/arcade-hud.cjs` clean at 320 and 390 px). Visible text under 13px at 390 px falls from 30 to 4 elements.
+
+## Art lane: the Gem Rush desktop stage's edges fall a little into the dark
+
+- **The change**: the desktop stage behind the cabinet has a soft dark vignette (GIMP, `tools/assets/gimp/stage-vignette.sh`), so the corners fall away and the cabinet reads more clearly. The phone stage is unchanged.
+- **The effect**: subtle, by design. The edges are a little darker; the centre and the cabinet are not changed.
+- **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
+- **Not checked**: the tablet copies were re-made from the new 2x and read by eye at 768 and 1024 px in the earlier round, not again.
+## UI lane: the dice scale's 0, 50 and 100 labels are 13px on phones
+
+- The chance scale under the dice bar read 12px on phones, the last 12px text on the dice screens. It is 13px at 768 px and under. Layout audit clean at 320 and 390 px on Dice, Dice Boost, Dice Duel and Dice Duel Boost. Visible text under 13px at 390 px falls from 34 to 30 elements.
+
+## UI lane: the Keno pay pills are 13px on phones
+
+- The seven pay pills under the Keno board and Keno Boost board were 12px, the smallest text on the phone screens. They are 13px at phone widths. Layout audit clean at 320 and 390 px on Keno and Keno Boost; visible text under 13px on phones falls from 50 elements to 36.
+
+## Art lane: the Gem Rush desktop stage has depth
+
+- **The change**: on desktop, the stage behind the Gem Rush cabinet has a glossy floor, so the crystals reflect in it; a warm pool of light on the floor; a violet glow on the back wall behind the cabinet; a thin lit line where the wall meets the floor; and two faint light shafts from above. A GIMP bloom pass makes the lit crystals and the halo glow softly. The phone stage is unchanged.
+- **The effect**: at 1280 by 800, the stage has depth where it was one flat violet plane with a hard horizon. The cabinet and the controls sit where they did.
+- **Checked**: `check-contrast.cjs slots` and `--width=1280 slots gemhd gem3d` are clean (19 text elements each, none under the threshold); `check-sharpness.cjs --dpr=2 slots` is clean; `audit.cjs --ids slots` is clean; the Gem Rush and 3D routes at 390 px read by eye.
+- **Not checked**: the tablet copies at 768 and 1024 px by eye; the desktop weight budget.
+## UI lane: the game titles at 320 pixels fit in two even lines
+
+- On phones 360 pixels wide and narrower, a game's title is 22px (was 26px). Four titles (Dice Thirteen Boost, Over Fourteen Boost, Small Doubles Boost, Lucky Doubles Boost) left the word "Boost" alone on their second line; at 22px each fits in two even lines. The layout audit is clean at 320 and 390 pixels on the four routes.
+
+## UI lane: the Crown Wild Triple Boost odds pill no longer starts a line with a dot
+
+- On phones, the "Three cherries · 17.94:1" pill wrapped so its line began with a stray middle dot. The dot now stays with "Three cherries" (a no-break space before it), on the base and the boost.
 
 ## Art lane: the lobby's 3D hero coin reads as gold, and the ruby sparkles
 

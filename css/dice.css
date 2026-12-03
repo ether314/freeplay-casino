@@ -12,7 +12,7 @@
 .dice-track { width: 100%; height: 26px; display: block; border-radius: 99px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(30, 14, 70, 0.6)); border: 1px solid var(--line); overflow: visible; }
 .dice-track .zone { fill: #22d283; opacity: 0.55; }
 .dice-track .marker { fill: var(--gold2); filter: drop-shadow(0 0 4px rgba(255, 226, 138, 0.9)); }
-.dice-scale { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; padding: 0 4px; }
+.dice-scale { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; padding: 0 4px; }
 .dice-target { text-align: center; color: var(--muted); font-weight: 700; font-size: 14px; min-height: 18px; }
 
 .dice-message { min-height: 22px; text-align: center; font-weight: 800; font-size: 16px; }
@@ -61,3 +61,13 @@
    gives way to the picture: no cream card behind it, and the die carries its own shadow. Art lane, 2026-11-29. */
 .ck-die.has-face { background: none; box-shadow: none; padding: 0; }
 .ck-die .die-face { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); pointer-events: none; }
+/* UI-V81-decide: Dice's Roll folded at 390 by 844 (1046 px). On a short phone the chips and the Roll button are a little smaller (tap targets stay 44 px or more), this screen only */
+/* UI-W30-2: the Roll button is 180 px below the fold at 390 by 844. Measured blocks: the readout is two rows (159 px) with a lone third tile;
+   three tiles in one row, the felt and the Roll button tighter. */
+@media (max-width: 560px) and (max-height: 900px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+  body .game.dice .dice-readout { grid-template-columns: repeat(3, 1fr); gap: 6px; } body .game.dice .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: auto; }
+  .game.dice .dice-stat { padding: 4px 4px; } .game.dice .dice-stat strong { font-size: 20px; } .game.dice .dice-felt { padding: 14px 12px 12px; gap: 10px; }
+  .game.dice .dice-screen, .game.dice .dice-panel, .game.dice .bj-panel { gap: 10px; }
+  /* UI-W31-1: the bet line is two rows (label, amount and tools; then Roll). Their widths (32 + 67 + 172 + 116 px) fit one 358 px row with an 8 px gap
+     and tighter tool buttons, which saves the second row (about 56 px). */
+  .game.dice .bet-line { gap: 6px; } .game.dice .dice-bet-tools { gap: 4px; } .game.dice .dice-bet-tools .btn { padding: 8px 8px; } .game.dice .bet-line > .btn-primary { padding-left: 12px; padding-right: 12px; } .game.dice .dice-slider { padding: 8px 12px; gap: 6px; } .game.dice .dice-roll { font-size: 52px; } }

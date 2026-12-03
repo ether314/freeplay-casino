@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : dflt);
-const GAP_MIN = arg('--gap-min', 8), GAP_MAX = arg('--gap-max', 24), FOLD = 844;
+const GAP_MIN = arg('--gap-min', 8), GAP_MAX = arg('--gap-max', 24), FOLD = arg('--height', 844), WIDTH = arg('--width', 390);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -22,8 +22,12 @@ const srv = http.createServer((q, r) => {
     r.end(d);
   });
 });
-const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+// --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
+const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
+const ids = process.argv.includes('--ids')
+  ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s) => s !== undefined)
+  : ALL_IDS;
 
 const MEASURE = `(() => {
   const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
@@ -47,7 +51,7 @@ const MEASURE = `(() => {
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: FOLD } });
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: FOLD } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });

@@ -21,6 +21,8 @@ const srv = http.createServer((q, r) => {
 });
 const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
+// --ids a,b runs exactly those routes, page routes included; without it, every game route
+if (process.argv.includes('--ids')) { ids.splice(0, ids.length, ...process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => (x.trim() === 'lobby' ? '' : x.trim()))); } // page routes (arcade, progress) and the lobby are allowed, not only game routes
 
 // The visible control whose text is the label; written as page code so it can be used in evaluate.
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
@@ -32,7 +34,8 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
   const rows = [];
   let next = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    const WIDTH = Number((process.argv[process.argv.indexOf('--width') + 1])) || 390;
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
