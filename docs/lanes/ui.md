@@ -19632,3 +19632,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bc-4 (Vision): the claim card's COLLECT click shows a toast and the button turns into "Daily tokens collected". Check: click, then the card text reads "Daily tokens collected". Files: js/lobby.js only if it fails.
 5. UI-V9bc-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bc-3.
+
+## UI-V9bc results (2026-12-03)
+- V9bc-1: the search field is 46 px tall at 390. Pass.
+- V9bc-2: "Your numbers" is inside the viewport at 390 (box 16, 62, 358 × 44). Pass.
+- V9bc-3: on an uncollected day (init script sets `claimedDay` once per session), COLLECT is 46 px tall at 390. Pass. This closes UI-V9bb-3.
+- V9bc-4: clicking COLLECT changes the card to "Daily tokens collected". Pass.
+- V9bc-5: `focus-return.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9bd (the UI-V9bc queue is done).
+
+## Section UI-V9bd: next queue (2026-12-03)
+1. UI-V9bd-1 (Vision): the claim card's "Daily tokens" heading and its body text are both at least 13 px at 390. Check: computed font-size of the heading and the body. Files: css/app.css only if it fails.
+2. UI-V9bd-2 (Vision): the claim card has a visible border or background distinct from the page at 390 (it reads as a card). Check: computed background or border differs from the body. Files: css/app.css only if it fails.
+3. UI-V9bd-3 (Vision): the claim button's text is readable on its brass fill (contrast ≥ 4.5:1 on the computed colours). Check: compute the contrast of `.claim .btn-primary` text and background. Files: css/app.css only if it fails.
+4. UI-V9bd-4 (Vision): the `.claim` card does not push the featured card below the fold at 390 on an uncollected day. Check: `featured` top ≤ 844 at 390 with the claim visible. Files: none unless it fails (record as a limit if it fails, the lobby decision).
+5. UI-V9bd-5 (Vision): `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bd-1.
