@@ -21182,6 +21182,10 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Finding: the claim card (title, copy, COLLECT, Add, and the featured game) is the height driver at 844x390. Shrinking it is a content decision (which of those to move), not a padding fix. Recorded for a person to judge with the compact-hero item in REVIEW.md.
 - Next: the lane's queue has no unblocked code item for landscape. The next Vision items are the games' own screens at 844x390 (the BELOW rows, 525), which the rules keep as recorded limits.
 
+## Section UI-V9dg: visual review of the lobby (2026-12-03)
+- Reviewed the lobby at 1280x800 and 390x844 by screenshot. Desktop: clean (hero, claim card, progress, floor chips). Phone: clean except one thing considered.
+- V9dg-1 (decision, no change): at 390 px the 3D coin (`.hero-3d`, css/scene.css:129 and the 420px container rule) runs past the dotted frame (box 137 to 379 px, frame 147 to 366 px). This is the designed look: scene.css says the coin sits faded (opacity 0.55) "behind the title" on phones, and an earlier item (UI V4) placed it to clear the title. It is not a defect, so it is kept. Recorded so a later review does not re-open it.
+- Next: UI-V9dh. The lobby's visual review is done; the next items come from the game screens (a screenshot review of a few routes at 390) and are written into the queue when that review runs.
 ## UI-W311 results (2026-12-03)
 - W311-1 disabled-button sweep, every route (`text-contrast.cjs --sel ".game button:disabled, main button:disabled"`, 281 routes, background): 58 routes have disabled buttons and pass (lowest 5.21:1); 220 have none; 2 fail: vaultkey and vaultkeyboost.
 - Failing: the disabled `.vk-door` buttons ("?", lavender rgb(157,150,201) at opacity 0.55, lowest 3.90:1 on the vault's brown background).
@@ -21198,3 +21202,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the vault doors blocked item: read css/scene.css around `.game.vaultkey .vk-doors` and find the brown source. Check: the source named here, and a measured door ratio at least 4.5:1 or the next step recorded.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W312-1.
+=======
+## Section UI-V9dg: visual review of the lobby (2026-12-03)
+- Reviewed the lobby at 1280x800 and 390x844 by screenshot. Desktop: clean (hero, claim card, progress, floor chips). Phone: clean except one thing considered.
+- V9dg-1 (decision, no change): at 390 px the 3D coin (`.hero-3d`, css/scene.css:129 and the 420px container rule) runs past the dotted frame (box 137 to 379 px, frame 147 to 366 px). This is the designed look: scene.css says the coin sits faded (opacity 0.55) "behind the title" on phones, and an earlier item (UI V4) placed it to clear the title. It is not a defect, so it is kept. Recorded so a later review does not re-open it.
+- Next: UI-V9dh. The lobby's visual review is done; the next items come from the game screens (a screenshot review of a few routes at 390) and are written into the queue when that review runs.
+>>>>>>> origin/main
