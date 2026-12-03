@@ -3696,8 +3696,8 @@ Written when the fifth queue closed. Each item names its check; the premise is c
 
 1. DECIDED 2026-12-03, no change: the Boost "Your numbers" dialog at 320 px, 2x (`h1/h1-numbers-boost-320.png`, scratchpad). The rows wrap cleanly, the gold title and note read on the dark panel, and the note's last line scrolls under the floating Close bar, as in the other dialogs. `focus-return.cjs` exits 0: 294 dialogs, none loses focus. Item 2 is next.
 2. DECIDED 2026-12-03, no change: the base TOTAL BET cell at ₿5 (the default) at 320 px, 2x (`h2/h2-bet5-cell-slots-320.png`, scratchpad). The stack reads as small gold coins, the minus and plus buttons and the ₿5.00 figure all fit, and nothing is cut. Item 3 is next.
-3. The Boost MEGA WIN card at 320 px, 2x: whether the copper crest holds at the narrowest phone, with the two-line title. Check: `bigwin-shot.cjs <dir> 320 844 2 slotsboost`, read by eye, recorded against the 390 px read.
+3. DECIDED 2026-12-03, no change: the Boost MEGA WIN card at 320 px, 2x (`h3/mega-320-slotsboost.png`, scratchpad). The copper crest holds on the red ribbon, and the two-line title fits. The amount (₿145.00) crosses the lower gold rule, the known crossing handed to the ui lane. Item 4 is next.
 4. The lobby's 3D tile at 1280 px, 2x: whether its ring matches the base tile's gold. Check: `tile-states.cjs --check=row --row-width=1280` exits 0 and a crop read by eye.
 5. The notes: the sixth queue's items are checked in order by the next session; this item is the check that the queue section is the last one in the file. Check: `tail -n 1 docs/lanes/art.md` is the sixth queue's last line.
 
-Items 1 and 2 are decided; item 3 is next.
+Items 1 to 3 are decided; item 4 is next.
