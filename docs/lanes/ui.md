@@ -18277,3 +18277,12 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: mark the blurb match too (the blurb is the second line; same helper). Check: probe "bonus" marks the blurb text in a tile; `contrast --ids lobby` exit 0. Decide after the probe whether it reads calmly; record either way.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W223b-1.
+
+## UI-W223b result (2026-12-03): blurb marks decided no
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Blurb matches stay unmarked. Reason: a common word such as "bonus" or "dice" appears in many blurbs, so marking them would mark most second lines of the grid and crowd it. The name mark (UI-W222b) already shows the match on the title. Decision recorded; no code.
+
+## Section UI-W224b: next queue (2026-12-03)
+1. Vision: the no-match line's query quote uses the query as typed (not lowercased): check the probe "DICE" reads "No games match “DICE”" for zero results, or "68 games match “DICE”" for a match.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W224b-1.
