@@ -72,6 +72,26 @@ for (const name of winNames) gemCheck(name, ['-288'], 'Gem Rush win picture');
 console.log(`gem rush: ${gemNames.size} sprite names and ${winNames.size} win pictures, ${gemChecked} copies checked, ${gemMissing.length} missing`);
 missing.push(...gemMissing);
 
+// Lobby symbols (round twenty-nine, item 3): js/lobby.js's sym3('name') copies, picked as sym3 picks them (the sharp four take -128).
+// The literal names are read from every game and lobby source; a name built at run time is not in this list.
+const lobbySrc = fs.readFileSync(path.join(ROOT, 'js/lobby.js'), 'utf8');
+const lobbySharp = (lobbySrc.match(/SHARP_AT_1X = new Set\(\[([^\]]*)\]/) || [])[1] || '';
+const lobbySharpSet = new Set([...lobbySharp.matchAll(/'([^']+)'/g)].map(m => m[1]));
+const sym3Names = new Set();
+for (const f of files) for (const [, name] of fs.readFileSync(f, 'utf8').matchAll(/sym3\('([a-z0-9-]+)'/g)) sym3Names.add(name);
+const sym3Missing = [];
+let sym3Checked = 0;
+for (const name of sym3Names) {
+  const base = `assets/symbols-3d/webp/${name}`;
+  const sizes = lobbySharpSet.has(name) ? ['', '-128', '-192', '-288'] : ['', '-144', '-192', '-288'];
+  for (const s of sizes) {
+    sym3Checked++;
+    if (!fs.existsSync(path.join(ROOT, `${base}${s}.webp`))) sym3Missing.push(`${base}${s}.webp  (lobby sym3 ${name})`);
+  }
+}
+console.log(`lobby symbols: ${sym3Names.size} sym3 names, ${sym3Checked} copies checked, ${sym3Missing.length} missing`);
+missing.push(...sym3Missing);
+
 console.log(`ref-check: ${found.size} literal art paths named in ${files.length} source files; ${dynamic.length} built at run time (not checked)`);
 if (verbose) for (const d of dynamic) console.log(`  dynamic: ${d}`);
 if (missing.length) {
