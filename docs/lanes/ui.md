@@ -1008,9 +1008,9 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
-- UI-V60-1 keno's Play at 1024 by 768 px (788 px, fold 768): measured blocks: header 83 to 112; top row 124 to 170; board 178 to 485; drawn balls 493 to 531; message 539 to 563; action panel 579 to 788 (its payout pills 579 to 640). Tried (three attempts in all, with UI-V58-3): a 360 px board (828 px), a 340 px board (812 px), a 6 px gap (782 px), board padding 6 px and cell gap 4 px (781 px), panel padding 6 px (788 px), pill gap 4 px (786 px), a 0 px message margin (788 px). None clears 20 px alone. Resolves with: a layout decision to move the drawn-balls row or the message beside the board at this window only, which the lane makes in its next pass (a layout choice, not a person-only item).
-- UI-V60-2 roulette's table at 1280 by 800 px (Spin 1000 px): the table's spots are 168 px tall in the grid, and a spot height of 34 or 38 px leaves the table at 320 px (the grid's rows set its height, not the spot). Tried (two attempts with UI-V56-6): spacing and a 280 px wheel (868 px); spot height 34 and 38 px (no change). Resolves with: the table's grid row template at this window (a layout choice in `css/app.css` `.rt-grid`), which the lane makes in its next pass.
-- UI-V56-6 roulette (`fold-check --width 1280 --height 800`: Spin at 1000 px, 200 px below the fold; the boosted twin too). Tried (2 attempts, evidence in the UI-V56 log): (1) spacing only, `.rl-top` margins 12 px and `.rt-wrap` padding 0: Spin 938 px; (2) the same plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. About 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Resolves with: a decision on the table's height at 1280 by 800 (a smaller cell at that window only), which the lane makes in its next pass (it is a layout choice, not a person-only item).
+- UI-V60-1 keno's Play at 1024 by 768 px (788 px, fold 768): measured blocks: header 83 to 112; top row 124 to 170; board 178 to 485; drawn balls 493 to 531; message 539 to 563; action panel 579 to 788 (its payout pills 579 to 640). Tried (three attempts in all, with UI-V58-3): a 360 px board (828 px), a 340 px board (812 px), a 6 px gap (782 px), board padding 6 px and cell gap 4 px (781 px), panel padding 6 px (788 px), pill gap 4 px (786 px), a 0 px message margin (788 px). None clears 20 px alone. Resolves with: a layout decision to move the drawn-balls row or the message beside the board at this window only, which the lane makes in its next pass (a layout choice, not a person-only item). DECIDED 2026-12-03: the playing-surface case; the board scrolls on a short window (see UI-W34 and UI-W35).
+- UI-V60-2 roulette's table at 1280 by 800 px (Spin 1000 px): the table's spots are 168 px tall in the grid, and a spot height of 34 or 38 px leaves the table at 320 px (the grid's rows set its height, not the spot). Tried (two attempts with UI-V56-6): spacing and a 280 px wheel (868 px); spot height 34 and 38 px (no change). Resolves with: the table's grid row template at this window (a layout choice in `css/app.css` `.rt-grid`), which the lane makes in its next pass. DECIDED 2026-12-03: the playing-surface case; the table scrolls on a short window (see UI-W35).
+- UI-V56-6 roulette (`fold-check --width 1280 --height 800`: Spin at 1000 px, 200 px below the fold; the boosted twin too). Tried (2 attempts, evidence in the UI-V56 log): (1) spacing only, `.rl-top` margins 12 px and `.rt-wrap` padding 0: Spin 938 px; (2) the same plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. About 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Resolves with: a decision on the table's height at 1280 by 800 (a smaller cell at that window only), which the lane makes in its next pass (it is a layout choice, not a person-only item). DECIDED 2026-12-03: the playing-surface case; the table scrolls on a short window (see UI-W35).
 
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
   tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
@@ -12260,11 +12260,11 @@ Next: UI-W22-1.
 
 ## Blocked (UI lane; each with the evidence)
 
-- Lottery Draw at 390 by 844: 32 px over after the one-row picks. Tried: label beside the picks (worse, 946 px). Unblock: the label's row removed or the picks' grid moved.
-- Baccarat Deal at 390 by 844: 113 px over after smaller cards and chips. Tried: the 64 by 92 cards. Unblock: the road row out of the play column, and a hand layout.
-- Dice Roll at 390 by 844: 180 px over after smaller chips and button. Tried: three-column readout (worse, 1053 px). Unblock: the bet line in one row, a layout choice.
-- Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane.
-- Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each.
+- Lottery Draw at 390 by 844: 32 px over after the one-row picks. Tried: label beside the picks (worse, 946 px). Unblock: the label's row removed or the picks' grid moved. RESOLVED 2026-12-03 (UI-W31-2): Draw in view at 390 by 844.
+- Baccarat Deal at 390 by 844: 113 px over after smaller cards and chips. Tried: the 64 by 92 cards. Unblock: the road row out of the play column, and a hand layout. RESOLVED 2026-12-03 (UI-W30-1 and UI-W31-1): Deal in view at 390 by 844 (0 folds).
+- Dice Roll at 390 by 844: 180 px over after smaller chips and button. Tried: three-column readout (worse, 1053 px). Unblock: the bet line in one row, a layout choice. RESOLVED 2026-12-03 (UI-W30-2 and UI-W31-1): Roll in view at 390 by 844 (0 folds).
+- Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane. RESOLVED 2026-12-03 (UI-W33): Deal in view at 390 by 844; the header stays as it is.
+- Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each. DECIDED 2026-12-03 (UI-W32 Vision 2 and the Roulette and Wheel decision): these scroll on phones by decision.
 
 ### UI-W22 readings (2026-12-03)
 
@@ -12423,10 +12423,10 @@ Next: UI-W29-1.
 
 ## Blocked, added 2026-12-03 (1280 by 720; the seven folds left after UI-V84-2)
 
-- Keno and Keno boost (788 px at 1280 by 720): the board's height. Tried: none this pass (the 1280 by 800 Keno fix from section 8d63e07c does not reach 720). Unblock: the board in a scroll region at this height, an owner's layout choice.
-- Lottery (756 px at 1280 by 720, 36 over): the same block as the 390 case (the number grid's 44 px floor, the picks row). Tried: none at this width. Unblock: the picks beside the label, a layout choice.
-- Roulette and Roulette boost (1010 and 1000 px): far taller than this window. Unblock: a table layout the owner accepts.
-- Vault Rush and Vault Boost (982 and 976 px): the vault's stage height. Tried: none. Unblock: a measured layout for the vault at 720 px tall.
+- Keno and Keno boost (788 px at 1280 by 720): the board's height. Tried: none this pass (the 1280 by 800 Keno fix from section 8d63e07c does not reach 720). Unblock: the board in a scroll region at this height, an owner's layout choice. DECIDED 2026-12-03: the playing-surface case; the board scrolls on a 720-tall window (see UI-W34).
+- Lottery (756 px at 1280 by 720, 36 over): the same block as the 390 case (the number grid's 44 px floor, the picks row). Tried: none at this width. Unblock: the picks beside the label, a layout choice. RESOLVED 2026-12-03 (UI-W34): Draw in view at 1280 by 720.
+- Roulette and Roulette boost (1010 and 1000 px): far taller than this window. Unblock: a table layout the owner accepts. DECIDED 2026-12-03: the playing-surface case; the table scrolls on a 720-tall window (see UI-W34).
+- Vault Rush and Vault Boost (982 and 976 px): the vault's stage height. Tried: none. Unblock: a measured layout for the vault at 720 px tall. DECIDED 2026-12-03: the playing-surface case; the vault scrolls on a 720-tall window (see UI-W34).
 
 ## UI-W28 readings and the Mines fold (2026-12-03)
 
@@ -12852,6 +12852,14 @@ Next: UI-W50-1: write five new Vision items (the tablet width 561 to 768 px is n
 - UI-W35 Vision 4, MEASURED and recorded (2026-12-03): `landscape-check.cjs` (with `--ids dice,baccarat,lottery,mines,threecard,cherryscatter`: 6 routes at 844 by 390 and 667 by 375, 12 screens): sideways scroll 0, dialogs' Close out of reach 0, main action below the viewport 12 (the height limit the README records; the phone-landscape height is 375 to 390 px, so a main action sits below it on every game screen). No change: the height limit is recorded, not fixed (README: "The button count is a height limit"). Correction (same day): the tool has `--ids` (line 30); the 'does not exist' note above was my error, from a `grep` call with the flag, not from the tool.
 - UI-W35 Vision list: 1, 2, 3, 4 and 5 done. The queue is empty of unblocked items again: the next session starts from the decisions in this file.
 
+## UI-W36 Vision list (2026-12-03): five items with checks, for the next session
+
+1. Keno at 390 by 844 (Play 1469 px): measure the board's cell size against the 44 px floor and record whether the board's 14-row layout can drop to 13 rows at 7 columns with the cells unchanged. Check: `fold-check --ids keno,kenoboost --width 390 --height 844` prints the same figure as this note, or a smaller one with the cause written.
+2. Wheel at 390 by 844 (Spin 1008 px): measure the wheel's diameter and the bet panel below it. Check: the wheel's diameter, the panel's top and the Spin bottom recorded, and whether the wheel may shrink while its segments stay readable (screenshot at 2x).
+3. Vault screens at 1280 by 720 (SPIN 976 and 982 px): measure the vault stage's height. Check: the stage height and the cell count written, with the decision (scroll or a shorter stage) recorded in this file.
+4. Three Card Boost's header (title on its own row under the Lobby link, 390 px): measure the title width against the header's free width and record whether a two-line balanced title beside the link fits (no new font size: `title-sizes.cjs` counts sizes). Check: `title-sizes.cjs --widths 390` still shows two sizes at most, and the header height is written.
+5. A cross-check of the notes: count the open Blocked entries against the decisions in this file, and move each decided entry out of Blocked. Check: no entry under "Blocked" is also recorded as DECIDED in the same file (grep both).
+- Next: item 5 (a notes-only tidy is allowed as a step when the others need measuring), then item 1.
 ## Section UI-W50: tablet checks at 768 px (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.

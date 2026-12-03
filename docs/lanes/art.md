@@ -129,13 +129,13 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 
 ### Vision (round fifty-two, 2026-12-03; round fifty-one is closed: items 2 to 5 pass; item 1 is the ui lane's decision)
 
-1. (QUEUED) The reel symbols' 1x phone copies, the lane's own part: check whether the art lane can offer a 96 px copy of the eight symbols that the games lane could request (`tools/assets/`, with `ref-check.cjs` covering it), and measure the drawn sizes at 390 by 844 1x. Check: the copies exist, `ref-check.cjs` exits 0, and the drawn-size list recorded for the games lane.
-2. (QUEUED) Gem Rush at 768 by 1024 (a tablet portrait), 2x: `picture-sizes.cjs slots` at WIDTH=768 HEIGHT=1024 DPR=2. Check: the list recorded; any copy over 1.5 times named.
+1. (DONE 2026-12-03, PASS, the art side; the games lane's request is open) Eight `<name>-80.webp` copies (lossless, 80 px, from the 288 px masters, Lanczos) for star, topaz, seven-gem, ruby, bars, diamond, crown and emerald: 1.40 times the 57 device px a reel symbol draws at on 1x phones (under the 1.5 bar; the 144 px copies were 2.53 times), and 39 dB or better at 57 px against the master (lowest diamond 41.1 dB). Tried and not kept: 64 px (five under 39 dB, diamond 35.2) and 72 px (diamond 38.6). Total about 37 KB. `ref-check.cjs` does not check them, since no code requests them yet; the games lane's `spriteImg` change will bring them under it. Original item: the copies and the drawn-size list. Check: the copies exist; the drawn sizes recorded for the games lane (1.40 times). The games lane's request is in cross-lane.md.
+2. (DONE 2026-12-03, PASS, changed) Gem Rush at 768 by 1024, 2x: `picture-sizes.cjs slots` exit 1 on the SPIN sheen (256 px at 2.21 times: 116 device px drawn, the phone copy applied to tablets up to 900 px). Changed: `css/scene.css`, a media rule for 601 to 900 px wide screens at 2x and above draws the 128 px copies (base and Boost; 1.10 times). Re-measured: 768 by 1024 2x exit 0, 390 by 844 2x exit 0, the Gem Rush fingerprints match. Original item: the tablet portrait picture sizes. Check: the list recorded; any copy over 1.5 times named (named and fixed).
 3. (QUEUED) The SPIN button at 1280 by 800, 1x: the new desktop 48 px copy read by eye on a crop (`coin/spin-crop.cjs` pattern at DPR 1). Check: a read; the sheen is not blocky.
 4. (QUEUED) The pick-game screens at 320 by 568, 2x: a read of Pick Three by eye. Check: a read; no cut text, no softened art.
 5. (QUEUED) A fingerprint baseline note: the re-baseline of round fifty-one (114 routes) is in `docs/lanes/art.md`; check whether any of those routes' moves were not intended, by reading two of them at 390 by 844 (`shot.cjs`). Check: two routes read and recorded as intended, or a route named as a change to revisit.
 
-Round fifty-two: queue open (items 1 to 5). Next: item 1.
+Round fifty-two: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
 
 ### Vision (round fifty-one, 2026-12-03; round fifty is closed: items 1 to 5 pass)
 
