@@ -18045,3 +18045,13 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W268-1.
 
+## UI-W212b result (2026-12-03): gem routes at 768, rollflip and boosts at 390 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids gemstack,gemswap,gemhd --widths 768`: exit 0.
+- 2. `audit --ids rollflip,newhighboost,sixagainboost --widths 390`: exit 0.
+
+## Section UI-W213b: next queue (2026-12-03)
+1. Vision: `audit --ids gembreaker,gem3d,vaultrush --widths 1024` exit 0.
+2. Vision: `audit --ids dicerace,diceclimb,diceclimbboost --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W213b-1.
