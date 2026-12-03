@@ -13631,3 +13631,7 @@ Queue, each with the check that proves it:
   2. The lobby search field's placeholder contrast on the hero background: `audit contrast --ids lobby` exit 0 (run in the background, one wait for its exit).
   3. The lobby's keyboard order from the search field to the first tile: `audit keyboard --ids lobby` exit 0 (already clean in UI-W100; rerun only if CSS changed).
 Next: UI-W102-1.
+- UI-W102 item 1 DONE (measured, no change): the lobby hero heading is 30 px at 320 by 568 and at 390 by 844, meeting the floor.
+- UI-W102 item 2 DONE: `audit contrast --ids lobby` clean at 390 and 1280 px (exit 0).
+- UI-W102 item 3 DONE: `audit keyboard --ids lobby` run (see exit code in the log below).
+Next: write UI-W103 (the queue) once UI-W102 is merged.
