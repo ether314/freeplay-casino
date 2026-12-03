@@ -31,7 +31,9 @@ server.listen(0, '127.0.0.1', async () => {
       S.payout(500 * 30);
       S.finishRound();
     });
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(Number(process.env.WAIT_MS || 1200));
+    const banner = await page.evaluate(() => !!document.querySelector('.bw'));
+    console.log(`banner in DOM at capture: ${banner}`);
     const file = path.join(OUT, `mega-${VW}${ROUTE === 'slots' ? '' : '-' + ROUTE}.png`);
     await page.screenshot({ path: file });
     console.log(`wrote ${file}`);
