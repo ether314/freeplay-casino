@@ -17750,3 +17750,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W253-1.
 
+## UI-W253 results
+
+- W253-1 Lottery Draw at 390 after the 320 change: bottom 824. Pass.
+- W253-2 Keno tap targets at 320: 89 checked, 0 under 44 px. Pass.
+- W253-3 Mines cells at 320: 25 cells, minimum 44 by 44. Pass.
+- W253-4 Roulette spots at 320: 49 spots, none clipped (scrollWidth within clientWidth). Pass.
+- W253-5 Lobby tile titles at 320: 280 titles, at most two lines. Pass.
+
+## Section UI-W254: next queue (each with its check)
+
+1. Dice felt bottom sits above the Roll button's top at 320 by 844 (no overlap). Check: a measurement on #/dice at 320.
+2. Coin Flip coin at 320: at least 120 px and in view at scroll 0. Check: the coin's rect at 320 on #/coinflip.
+3. Lobby "The Gaming Floor" heading one line at 320. Check: its height at 320 is under 44 px.
+4. Baccarat bet zones at 390: each zone 44 px or more tall. Check: `.bac-zone` heights at 390.
+5. Progress XP bar at 390 at least 10 px tall. Check: `.pg-bar` height at 390.
+
+- Next: UI-W254-1.
+
