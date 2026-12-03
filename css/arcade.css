@@ -55,9 +55,10 @@
 .art-pachinko .pk-row span { width: 8px; height: 8px; border-radius: 50%; background: #ffe28a; box-shadow: 0 0 6px rgba(255, 226, 138, 0.6); }
 .art-pachinko .pk-ball { position: absolute; z-index: 3; left: 58%; top: 28%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #7be8ff 60%, #1b5f7a); box-shadow: 0 0 12px rgba(123, 232, 255, 0.8); }
 
-/* Gem Breaker and Pachinko on a phone: the stage is capped so its action button (Launch, Drop) sits in view at 390 by 844 without a scroll.
-   A keyboard user who tabs to the button scrolls the page to show it, and the game title then goes under the top bar. The cap keeps the
-   stage at 56% of the screen height, a width of two thirds of that. Shorter phones (under 700 px tall) keep the full stage. UI lane, 2026-11-29. */
+/* Gem Breaker, Pachinko and Coin Pusher on a phone: the stage is capped so its action button (Launch, Drop, Drop a coin) sits in view at 390 by 844
+   without a scroll. A keyboard user who tabs to the button scrolls the page to show it, and the game title then goes under the top bar. The cap keeps
+   the stage at 56% of the screen height, a width of two thirds of that. Shorter phones (under 700 px tall) keep the full stage. UI lane, 2026-11-29;
+   Coin Pusher added 2026-12-03 (its Drop a coin button ended at 892 px at 390 by 844; the fold check does not measure that label). */
 @media (max-width: 560px) and (min-height: 700px) {
-  .gembreaker .gs-screen, .pachinko .gs-screen { width: min(380px, 100%, calc(56vh * 2 / 3)); }
+  .gembreaker .gs-screen, .pachinko .gs-screen, .coinpusher .gs-screen { width: min(380px, 100%, calc(56vh * 2 / 3)); }
 }
