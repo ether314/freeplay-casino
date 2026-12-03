@@ -22832,3 +22832,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Lobby `.tile-blurb` at 1280 px, not hover. Check: lowest recorded, at least 4.5:1.
 5. Lobby `.pg-card p` at 1280 px in hover. Check: lowest recorded, at least 4.5:1.
 - Next: UI-W369-1.
+
+## UI-W369 results (2026-12-03)
+- 1. Hero copy in hover at 320 px, unclaimed: 3 measured, lowest 13.57:1. Pass.
+- 2. Claim copy at 320 px, claimed: 1 measured, 14.56:1. Pass.
+- 3. Tile captions in hover at 320 px: 280 measured, lowest 11.53:1. Pass.
+- 4. Tile captions at 1280 px: 280 measured, lowest 12.18:1. Pass.
+- 5. Progress card copy in hover at 1280 px: 8 measured, lowest 11.98:1. Pass.
+
+## Section UI-W370: five more Vision items, each with its check
+1. Hero copy at 1280 px, claimed (not unclaimed). Check: `text-contrast.cjs --route lobby --sel ".hero p" --width 1280`, lowest recorded, at least 4.5:1.
+2. Filter chips (`button.filter`) in hover at 390 px. Check: `text-contrast.cjs --route lobby --sel "button.filter" --hover --width 390`, lowest recorded, at least 4.5:1.
+3. Lobby `.featured` at 320 px in hover. Check: `text-contrast.cjs --route lobby --sel ".featured" --hover --width 320`, lowest recorded, at least 4.5:1.
+4. Header controls in hover at 390 px. Check: `text-contrast.cjs --route lobby --sel "header button, header a" --hover --width 390`, lowest recorded, at least 4.5:1.
+5. Lobby `.no-match` in hover at 390 px after `--type zzzz` (the clear-search link). Check: `text-contrast.cjs --route lobby --type zzzz --sel ".no-match" --hover --width 390`, lowest recorded, at least 4.5:1.
+- Next: UI-W370-1.
