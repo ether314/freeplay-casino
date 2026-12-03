@@ -1695,7 +1695,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, over14): clean, no change. The earlier 1280 px reviews are the High Total and Odd Three routes in blocks 17, 64, 159, 182, 229, 299, 369, 416, 486, 556, 696, 743, 766, 813, 836, 883 and 906; the Odd Three Boost route in blocks 41, 64, 111, 159, 229, 276, 299, 346, 369, 393, 416, 463, 486, 533, 556, 743, 813 and 883; the Same Suit route in blocks 41, 64, 111, 159, 229, 276, 299, 346, 393, 416, 463, 486, 533, 556, 743, 813 and 883; and the Same Suit Boost and Over Fourteen routes in blocks 41, 111, 135, 159, 206, 276, 346, 393, 463, 533, 720, 743, 790, 813, 860, 883 and 930. Each first screen was read at 1280 px. High Total: three dice, the two odds pills in one row, the chips, Roll and the paragraph. Odd Three and Odd Three Boost, Same Suit and Same Suit Boost, and Over Fourteen: the card backs, the two odds pills in one row, the chips, Deal and the paragraph. `audit centre --ids` on the six printed `CENTRE: clean (6 screens at 1280 px; 6 against their controls, 0 against their game column, 0 not measured: no game section)`, exit 0. The covered-file check, `git diff --stat cf2b7a9a origin/main -- css js index.html`, printed nothing, so no `audit gap` was run and the gap baseline stays `cf2b7a9a`. The printed cursor is `over14`. Item 3 (the full audit) is next, and it is due in this block.
 
-3. **Full audit in the background.** Open: the first run on `0fd8a43a` failed (see the log line below); the fix is in the commit that carries this note, and the rerun is the next step. Check: `node tools/ui/audit.cjs all --report <scratchpad>/all953.txt` run in the background with the pid wait on `.git/lane-waiting`; the report ends `DONE exit=0` and prints `ALL: clean (...)`. Laps 953 is 2 mod 3 (953 = 3 × 317 + 2), so the full audit is due in this block. Record the result, and any finding, in this block.
+3. **Full audit in the background.** DONE 2026-12-03 (all): the first run on `0fd8a43a` exited 1 with six contrast findings (roulette and rouletteboost at 390 px, labels 22 to 26 and 32 under the Roulette bet panel). Cause: the UI-W196-1 panel's top edge was see-through. Fix in `c0812ce1`: the panel's background is solid (`css/app.css`), and `tools/ui/audit.cjs` (shared tooling) treats text fully inside an opaque flat-background sticky bar as covered. Decision: the audit rule, because the text cannot be seen. Rejected: leaving the audit unchanged, which fails on text that is covered; and a solid CSS background alone, which left the same six lines (the audit samples chip-ring pixels inside each covered label's box). Re-run on the shipped tree: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`. Next full audit is due at laps 956 (956 mod 3 = 2).
 
 ## Laps backlog 952 (2026-12-03: the laps continue from `stardoubleboost`, the cursor the 1280 px lap printed; the full audit is not due in this block because 952 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
@@ -7771,6 +7771,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 953 item 3 done: `audit all` on `c0812ce1` exit 0, `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`. The six contrast findings from the first run are closed by the solid panel background and the covered-text rule in `tools/ui/audit.cjs`.
 - 2026-12-03: Laps backlog 953 item 3 first run FAILED: `audit all` on `0fd8a43a` exit 1, `ALL: 6 finding(s): layout 0, contrast 6, keyboard 0, arcade HUD 0`. All six are board numbers 22 to 26 and 32 at 390 px under the Roulette bet panel (roulette and rouletteboost). The panel's top edge was see-through (a gradient from alpha 0), so the numbers showed between the chips. Fix: the panel's background is solid (`css/app.css`, the UI-W196-1 rule, `rgba(20, 10, 40, 0.97)`), and `tools/ui/audit.cjs` (`readTextLines`, shared tooling) now treats text fully inside an opaque flat-background sticky bar as covered, as it treats text under an overlay. The gradient topbar and modal actions do not qualify. `contrast --ids roulette,rouletteboost`: clean at 390 and 1280 px. The rerun of `audit all` is the next step.
 - 2026-12-03: Laps backlog 953 item 2 done: 1280 px lap from `thirteenboost` (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, over14) read; `audit centre` clean, exit 0; no change. Covered diff since `cf2b7a9a` is empty, so no `audit gap`; baseline stays `cf2b7a9a`. Cursor: `over14`.
 - 2026-12-03: Laps backlog 953 item 1 done: 390 px lap from `faces` (facesboost, redfiveboost, aces5, aces5boost, thirteen, thirteenboost) read; `audit check` clean, exit 0; no change. Cursor: `thirteenboost`.
@@ -16418,6 +16419,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a sticky Spin only for the Wheel at 390 (the bet line stays in view while the stage is read). Check: Spin's bottom at or under 844 at 390 with `audit --ids wheel --widths 390` exit 0; decision recorded if it covers the stage.
 
 - Next: UI-W204-2 (tap sizes at 390 for the chip screens).
+
+## UI-W187b result (2026-12-03): live count is polite and changes only with the count
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Typing "dice" one key at a time (probe, MutationObserver on the count): `aria-live` is polite; four keys gave four text changes, 249, 92, 71, 68 games, and each change is a real change in the number. No extra announcements. Clean; no change.
+
+## Section UI-W188b: next queue (2026-12-03)
+1. Vision: the count line's colour contrast at 320 px on the lobby (the contrast audit covers 390 and 1280 only). Check: `audit contrast --ids lobby` at 320 if the tool takes a width, else record "390 and 1280 only, the same token as the placeholder".
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W188b-1.
 
 ## UI-W204 results
 
