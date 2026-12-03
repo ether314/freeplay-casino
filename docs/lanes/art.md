@@ -9230,4 +9230,14 @@ Queue, three-hundred-and-forty-sixth (2026-12-03)
 2. The Vault Rush Boost backdrop at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>`, rows from a scan of the dark margin, the same band check. Check: the counts; a run becomes an item.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 2e22ccfc. Check: one line here.
 
-Next: queue 346 item 1.
+Queue, three-hundred-and-forty-sixth, results (2026-12-03)
+1. The lobby hero's banding at 320 by 568, 1x (`q346-lobby-320-1x.png`, scratchpad): DONE, no banding. Rows from the dark margin scan: y 120 (x 4 to 59) and y 340. Each has 0 steps of 3 or more; the largest raw step is 4 at y 120 and at y 340, and the print of those neighbourhoods shows them as 2-pixel blips that return to the background (16, 17, then 13), so they are specks, not steps.
+2. The Vault Rush Boost backdrop at 390 by 844, 2x (`q336-vaultboost-390-2x.png`, scratchpad): DONE, no banding. Rows from the brown panel's margin (x 70 to 100): y 440 has 0 steps of 3 or more (largest step 2; levels 113 to 115 in R) and y 1180 has 0 (largest step 1).
+3. ui reply check: DONE. 0 new replies since 41500afa: `git diff 41500afa..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-seventh (2026-12-03)
+1. The lobby hero's banding at 390 by 844, 1x: `node tools/playtest/art-shot.cjs 390 844 1 "" <out.png>`, dark rows from the margin scan (as queue 346 item 1), then `band-steps.py band`. Check: the step counts per row; a run of 3 or more levels that is not a speck becomes an item.
+2. The Pretty Girls screen at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 girls <out.png>`, read the portraits at the reel size on desktop by eye. Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 41500afa. Check: one line here.
+
+Next: queue 347 item 1.
