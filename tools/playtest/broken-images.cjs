@@ -1,6 +1,6 @@
 // Lists the images that fail to load on each route at 320 and 390 px, 2x (art lane, 2026-12-03). The reel's 96 px copy of
 // `seven-gem` was missing, and the 320 px phone showed broken images with "Lucky 7" alt text until it was added.
-// Usage: node tools/playtest/broken-images.cjs [--dpr=N] [route ...]   (default: slots slotsboost gemhd gem3d, at 2x). Exit 1 on any broken image.
+// Usage: node tools/playtest/broken-images.cjs [--dpr=N] [--width=N] [route ...]   (default: slots slotsboost gemhd gem3d, at 2x, at 320 and 390 px; --width=N tests one width). Exit 1 on any broken image.
 // It serves the repo on a local port, so run it from the repo root.
 const http = require('http');
 const fs = require('fs');
@@ -25,7 +25,8 @@ const server = http.createServer((req, res) => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   let bad = 0;
-  for (const width of [320, 390]) {
+  const widthArg = process.argv.find(a => a.startsWith("--width="));
+  for (const width of widthArg ? [Number(widthArg.slice(8))] : [320, 390]) {
     for (const route of routes) {
       const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: dpr });
       await page.goto(`${base}#/${route}`, { waitUntil: 'networkidle' });
