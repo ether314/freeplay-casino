@@ -14450,9 +14450,6 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W144-1 (lobby search at 320 px).
 
-<<<<<<< HEAD
 - UI-W122 item 3 FOUND A FAULT AND FIXED IT FOR REALISTIC SCORES: the arcade table with every best score set. At 320 px with seven-digit scores the table was 334 px in a 256 px wrapper; with five-digit scores (120 to 12345) it was 276 px at 320 and 332 px at 390, so a phone needed a sideways swipe inside the table. Fix in `css/app.css` (UI-W122): cell side padding 4 px at 560 px and under; at 360 px and under, 6 by 1 px cells and 0.7rem type (11.2 px, above the 11 px floor). With five-digit scores: 255 px at 320 (in 256) and 324 px at 390 (in 326): both fit. Seven-digit scores still overflow at 320 px (open): the minimum width of five columns with nine-digit numbers is wider than the screen; that needs a content choice like the chip ledger's (REVIEW.md).
 - Checks after the change: `text-widows --widths 320,390 --ids progress,arcade` 0 (exit 0); `audit --ids progress,arcade,lobby --widths 320,390` clean (exit 0); `small-text --below 11 --width 320 --ids progress,arcade` 0; `tap-size --width 320 progress arcade` 0 under 44 px.
 - UI-W122 items 2 and 4 still not run as written.
-=======
->>>>>>> origin/main
