@@ -341,7 +341,9 @@ export function mount(root, ctx) {
     shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
-    noMatchText.textContent = query ? `No games match “${queryShown}”. ` : 'No games match that search. ';
+    // UI-V9b-4: with a category chip on, the line names the category too ("in Slots")
+    const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];
+    noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
     countLine.hidden = !query || shown.length === 0;
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”` : '';

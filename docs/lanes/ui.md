@@ -18322,3 +18322,12 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9b-3.
 
+## UI-V9b-3 result (2026-12-03): no visible search label
+- Decision: keep the placeholder as the only visible cue ("Search N games"), with the aria-label as the accessible name. Rejected: a visible label above the field (a new control the owner did not ask for, and it costs height on a phone where the first tile is already below the fold). No code.
+
+## UI-V9b-4 result (2026-12-03): the no-match line names the category
+- Decision: with a category chip on, the no-match line adds "in <category>" (labels as the chips show them). The "All games" view keeps the plain wording.
+- Probe at 390 px: Slots + "zzzz" → "No games match “zzzz” in Slots. Clear search"; All + "zzzz" → plain wording; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9b-5.
+

@@ -1,3 +1,7 @@
+## UI lane: the no-match line names the category
+
+When a search has no result inside a category chip, the line says which category it searched ("No games match “zzzz” in Slots.").
+
 ## UI lane: Enter in the search opens the one game shown
 
 When a search leaves exactly one game, Enter opens it. With more than one game shown, Enter does nothing.
