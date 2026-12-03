@@ -18931,3 +18931,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9v-5: the "Level 1 · Newcomer" line at 320: scroll 229 = client 229. Pass.
 - Next: UI-V9v-1 (open, the claim state).
 
+## UI-V9v-1 result (2026-12-03): the COLLECT button at 390 px
+- Method: an init script sets `claimedDay` to 2000-01-01 in `freeplay.v1` before the app's scripts run (setting it after load is overwritten when the page saves on unload). The card then shows COLLECT.
+- Probe: COLLECT is 46 px tall and 324 px wide, its label fits. Pass (≥ 44 px). No code.
+
+## Section UI-V9w: next queue (2026-12-03)
+1. UI-V9w-1 (Vision): the claimable card's "Add" button (top-up) at 390 px is ≥ 44 px tall. Check: with the claimable state set (UI-V9v-1's method) and a balance under DAILY_COINS, the "Add" button height at 390. Files: none unless it fails.
+2. UI-V9w-2 (Vision): COLLECT gets the lobby's primary focus ring at 390 px on Tab. Check: outline solid ≥ 2 px. Files: css/app.css only if it fails.
+3. UI-V9w-3 (Vision): clicking COLLECT shows a toast and the card switches to "collected" with no page error. Check: after the click the `.claim-title` reads "Daily tokens collected" and the error list is empty. Files: none unless it fails.
+4. UI-V9w-4 (Vision): the claim card's copy does not widow at 320 px (`text-widows.cjs --widths 320` for the lobby's card text). Check: the claim paragraph's last line has more than one word, or the tool reports 0 one-word lines overall. Files: none unless it fails.
+5. UI-V9w-5 (Vision): the toast from COLLECT is announced (it sits in the polite live region). Check: after COLLECT, `.live-region` contains the toast text. Files: none unless it fails.
+- Next: UI-V9w-1.
+
