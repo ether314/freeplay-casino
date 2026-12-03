@@ -541,7 +541,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile:hover { transform: none; }
+  .tile:hover, .tile:focus-visible { transform: none; } /* UI-W202b-2: the keyboard focus lift (UI-W200b) is motion too; the ring stays */
   .tile:hover .shine { transform: translateX(-120%); }
 }
 

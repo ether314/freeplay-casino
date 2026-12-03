@@ -1,3 +1,7 @@
+## UI lane: a keyboard-focused tile holds still for reduced motion
+
+Players who ask the system for less motion no longer see the keyboard focus lift on game tiles. The white focus ring stays.
+
 ## UI lane: lobby tiles answer a touch press
 
 A game tile now sinks slightly and its shadow tightens while it is pressed, so a tap on a phone shows a reply before the game opens. Hover is unchanged.

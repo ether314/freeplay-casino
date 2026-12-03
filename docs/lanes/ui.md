@@ -17236,3 +17236,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W233-1.
 
+## UI-W233 results
+
+- W233-1 Blackjack felt to bet panel at 320: felt bottom 469, panel top 485, gap 16 px. Pass.
+- W233-2 Lobby filters at 320: 5 filters in 3 rows (All games full width, then two rows of two, 44 px tall each). The 2-column grid is the phone design; the check's "two rows" limit was my own guess, and each chip is a 44 px target. Decision: keep the grid and change the check to "no sideways scroll, every filter 44 px or more". No change.
+- W233-3 Mines tap sizes at 390: 13 targets checked, 0 under 44 px. Pass.
+- W233-4 Coin Flip at 320: lowest button bottom 762, none below 844. Pass.
+- W233-5 Dice felt radius 32 px, tile radius 22 px. The felt is a larger inset panel, and matching the tile would look flatter. Decision: keep 32 px. Recorded.
+
+## Section UI-W234: next queue (each with its check)
+
+1. Lobby tile press (UI-W232-2) on keyboard: Enter on a focused tile also shows no hover state, so check that `.tile:focus-visible` still lifts and no `:active` style fights it at 390. Check: computed transform for a focused tile equals the focus transform.
+2. Wheel stage at 320 by 844: the stage bottom and the pays table's top gap (measured). Check: gap 8 to 24 px.
+3. Slots reel frame at 533 px: the gutter stays 16 px at the lobby breakpoint. Check: `audit --ids slots --widths 533` exit 0.
+4. Vision: the Blackjack Deal button's disabled style reads as disabled (opacity under 0.6 and no pointer cursor). Check: computed opacity and cursor for a disabled Deal before the round starts.
+5. Vision: the Roulette total-bet line uses tabular numbers, so it does not shift as digits change. Check: computed `font-variant-numeric` includes `tabular-nums` on the total.
+
+- Next: UI-W234-1.
+

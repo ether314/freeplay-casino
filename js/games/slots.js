@@ -278,11 +278,14 @@ export function mount(root, ctx) {
             if (picture) {
               cell.removeAttribute('srcset');
               cell.src = picture;
-              // sixty-third queue, item 1 (art lane): at 390 by 844, 2x the halo draws 114 device px, and four halos read under 40 dB there at 288
-              // (emerald and topaz 38.8, ruby 39.3, amethyst 39.7). Their 128 copies read 43.8 to 46.2 dB at 114 px (the ratio is 1.12), so the win
-              // picture takes the 128 copy for those four and the 288 for the rest. The copies are lossless, from the 384 masters.
+              // sixty-third queue, item 1 (art lane): a win picture takes a srcset of its own. The 128 copy only for the four halos that have one
+              // (WIN_128: at 390 by 844, 2x the halo draws 114 device px, where their 288 reads 38.8 to 39.7 dB; the 128 copy reads 43.8 to 46.2).
+              // Every picture ends in its 384 master: at 1920 by 1080, 2x the 288 draws 293 to 322 px and reads 33.6 to 38.1 dB, while the master
+              // is in band there (1.19 to 1.31 times). The master is `<name>.webp` or the sin's `<name>-win.webp`, the 288 name with its size dropped.
               const name = picture.split('/').pop().replace('-288.webp', '');
-              if (WIN_128.has(name)) cell.srcset = `${picture.replace('-288.webp', '-128.webp')} 128w, ${picture} 288w`;
+              const master = picture.replace('-288.webp', '.webp');
+              const ladder = [WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null, `${picture} 288w`, `${master} 384w`];
+              cell.srcset = ladder.filter(Boolean).join(', ');
             }
           }
         }
