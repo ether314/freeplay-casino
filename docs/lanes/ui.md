@@ -22331,3 +22331,11 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Vision: the result line (`.rl-result` / the outcome line) at 1280 px for roulette and dice, the same method as UI-W330's result-contrast item. Check: lowest recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W349-1.
+
+## UI-W350 results (2026-12-03)
+- Full contrast audit (`node tools/ui/audit.cjs contrast`): CONTRAST clean across 564 screens at 390 and 1280 px. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W351: queue (each with its check)
+1. Full keyboard audit (`node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard.txt`, about two minutes). Check: exit 0, or each unreached or unfocused control recorded with its fix.
+- Next: UI-W351-1.
