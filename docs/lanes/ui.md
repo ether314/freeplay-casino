@@ -13465,3 +13465,17 @@ Next: UI-W91-3: `text-widows --widths 844 --ids keno,roulette,wheel` (the landsc
 - 2. DECIDED: no change. The hero is the owner's 2026-11-29 choice, and the games' distance from the top at a phone height is the progress card, which is the owner's open decision (UI-W37 item 1, Person-only note in REVIEW.md). Rejected here: shrinking the hero further (it would cut copy the owner chose, and it would not bring a tile above the fold).
 - Section UI-W92 item 1 closed. UI-W37 second list item 3 is done.
 - Next: UI-W92-2: the Vision list for the next pass (write five items with checks), then start the first.
+
+## Section UI-W93: the lobby's category filters (2026-12-03)
+
+- 1. MEASURED (read only, `scratchpad filters.js`): at 320 by 568 and 390 by 844 the five pills sit in three rows (All full width, then two pairs), none alone, every pill at least 44 px tall and 141 px wide or more. At 1280 by 800 they sit in one row, 36 px tall.
+- 2. DECIDED: no change. The phone layout has no lone pill and meets the 44 px rule (`css/app.css` line 678). The 36 px desktop pills are pointer targets, outside the lane's 44 px rule for phones; changing them would be a visual change with no measured fault.
+- Section UI-W93 item 1 closed.
+
+Vision (each with its check):
+  1. Lobby tile hover on desktop: the tile's lift and glow are checked at 1280 px only by eye; add a probe that measures the lift (`transform`) and the glow (`box-shadow`) on hover, and check each tile lifts by the same amount. Check: the probe exits 0 on all 280 tiles.
+  2. Game screen headers at 1280 by 800: the return text and title size per game (the header probe `title-sizes.cjs --widths 1280`); check at most two title sizes on desktop.
+  3. The Paytable dialog's first screen at 1280 by 800: check the dialog's Close button is visible without scrolling on every game that has a Paytable (the 11 Paytables opened by `return-text --paytable`).
+  4. Arcade stat boxes at 1280: `arcade-hud.cjs --widths 1280`; check each label and value sits inside its box.
+  5. The lobby's progress card at 1280 by 800: check its position relative to the tiles (above or beside), and record the decision if it pushes the tiles below the fold.
+- Next: UI-W93-2 (Vision item 2): `title-sizes.cjs --widths 1280`.
