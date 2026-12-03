@@ -12940,3 +12940,11 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2. DONE: `return-text --lobby`: exit 0 (every lobby tile's "N% return" matches its note).
 
 Next: UI-W54-3: write five new Vision items for the game screens at 1024 px and start the first (the dice Roll 7 px case is item 1: measure the dice board's gap at 1024 by 844 with `fold-check --width 1024 --ids dice` to confirm the figure before deciding).
+- Vision for UI-W54 (five items, each with its check):
+  1. `fold-check --width 1024 --ids dice,boostdice`: confirm the 851 and 861 px figures on a second run. Check: the same two routes listed (or not).
+  2. `audit --ids dice,roulette --widths 1024`: the layout of the two board screens at the laptop width. Check: exit 0.
+  3. `tap-size --width 1024 dice roulette`: the board controls' target sizes at 1024 px. Check: each under 44 px named.
+  4. `text-widows --widths 1024 --ids dice,roulette,boostdice`: one-word lines on the board screens. Check: 0.
+  5. `contrast --ids dice,roulette` (background): text on the boards at 390 and 1280 px. Check: clean.
+
+Started: item 1 (UI-W55-1).
