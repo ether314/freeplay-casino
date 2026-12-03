@@ -15675,3 +15675,20 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
 
 - Next: UI-W183-1 (Dice at 360 px, the Roll button on the first screen).
+
+## UI-W183 result (2026-12-03)
+
+- Dice at 320 and 360 px (item 1): fixed. Roll's bottom was 877 of 844 at 360 px (390 px fits with 17 px to spare). Measured on the tree: the bet line wraps to two rows (BET, the stake and ½ 2× Clear, then Roll), so the rows above it had to give 33 px. Up to 380 px (css/app.css, under `body .game.dice`, which outranks `css/dice.css`): the felt top and gaps, the slider, the mode buttons and the stat boxes take a step tighter, the chips stay 44 px (the phone tap size), and the Roll button's vertical padding drops to 10 px. Roll's bottom is now 841 at 320 and 360 px. Audit clean at 320, 360 and 390 px; 390 px unchanged. Changelog entry added.
+- Note for the next session: a rule for a game screen must be written as `body .game.dice ...` to beat `css/dice.css`, which loads after app.css at equal specificity. The first attempt did nothing for that reason; the computed padding showed the dice.css value.
+- Queued items still open: W183-2 (Progress checkbox alignment) and W183-3 (hero gem clearance at 414 px) carry into W184.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W184: next queue, by looking
+
+1. Progress settings at 320 and 360 px: top-align each checkbox with the first line of its label. Check: `audit --ids progress --widths 320,360` exit 0 plus the measurement that each checkbox's top is within 4 px of its label's first line.
+2. Lobby hero at 414 px: nudge the flat-hero red gem clear of the top of "the" (scene.css, container 421 px and under). Check: `audit --ids lobby --widths 414` exit 0 plus the measurement of the gap (2 px or more).
+3. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+4. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+5. Dice at 360 px after a roll: the result line and the Roll row on the first screen with the tighter layout. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+
+- Next: UI-W184-1 (Progress settings checkboxes top-aligned at 320 and 360 px).
