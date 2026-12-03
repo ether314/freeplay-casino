@@ -20094,3 +20094,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bu-4 (Vision): the `.search-count` text has at least 4.5:1 at 390 (it is shown on a query). Check: a probe with a query, computed colour against the background. Files: css/app.css only if it fails.
 5. UI-V9bu-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bu-1.
+## UI-W295 results
+
+- W295-1 `result-overlap.cjs --width 390` (15 games): 15 PASS, 0 skipped, 0 failing. Pass.
+
+## Section UI-W296: next queue (each with its check)
+
+1. Vision: `result-overlap.cjs --width 1280` over 15 games: 15 PASS. Check: exit 0.
+2. Vision: contrast of the win and lose result text after one round, at 390 px: the lose colour (#ff9ea8) and the win colour (--green) against their panel background, at least 4.5:1 (or 3:1 for large text). Check: a measured ratio per game for the result line, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W296-1.
