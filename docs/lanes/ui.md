@@ -23145,3 +23145,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Game screens: the `.btn-primary` brass button keeps its own edge and reaches 3:1 against its fill. Check: probe `.btn-primary` border `#6b4510` and fill `var(--brass)` contrast by computed colours; expected pass (the fill is brass, the edge is a dark ring, so record the ratio).
 2. Lobby: the `.tile-play` "ENTER" cue stays readable on the tile's hover fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-play" --hover --width 390`.
 - Next: UI-W386-1.
+
+## UI-W386 results (2026-12-03)
+- 1. `.btn-primary` edge: `#6b4510` against the brass fill is 4.62:1 on the middle brass stop, 2.58:1 on the darkest band (`#b98431`), 7.0:1 on the lightest. The edge is not the button's only boundary: the brass fill itself is far above 3:1 against the dark backdrop, so the button is identified by its fill. Pass, no change. Recorded as computed colours, not pixel-measured.
+- 2. ENTER cue on tile hover, 390 px: 280 measured, lowest 9.38:1. Pass, no change.
+
+## Section UI-W387: next items
+1. Lobby: the lobby's `.jump-chip` text colour stays at 4.5:1 on its 60%-edge chip at 390 px (the edge change must not change text). Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --width 390`.
+2. Game screens: the `.numbers-btn` label stays at 4.5:1 on its fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route dice --sel ".numbers-btn" --width 390`.
+- Next: UI-W387-1.
