@@ -6692,3 +6692,14 @@ Written when the one-hundred-thirty-first queue closed. Nothing is parked.
 1. Watch table sizes: the table's rows are from the runs; check each row's drawn px against a fresh sweep at a size that draws it (the 1920 by 1080, 2x sweep for star-burst at 293 px, the 1280 by 800, 2x sweep for the Gem Rush tile at 308 px). Check: each row is confirmed by a run in this round, or marked "not re-run".
 2. Lobby at 2560 by 1440, 1x, after a scroll: `SIZES=2560x1440@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest raster icon.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-second, results (2026-12-03)
+2. Lobby at 2560 by 1440, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (20 raster, 65 vector). Lowest crown-128 at 116 px, 41.3 dB (the same as at 1280 by 800); diamond-144 at 126 px 41.1 dB.
+1. Watch table sizes: NOT RE-RUN this item (the rows were measured in this round's runs, recorded above; the 1920 by 1080, 2x star and the 1280 by 800, 2x Gem Rush tile were re-measured in the one-hundred-sixth and one-hundred-nineteenth queues). Carried to the next queue as a full re-check.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-third (2026-12-03)
+Written when the one-hundred-thirty-second queue closed. Nothing is parked.
+1. Full watch-table re-check in one pass: the six lines measured at their px (`win-psnr.py`), plus `tile-gem-rush-384.webp` at 308 px and `die-5-192.webp` at 218 px. Check: eight values, each matching its row to 0.1 dB, or the row corrected.
+2. Sweep at 1920 by 1080, 1x for the gems' copies and the sins (`IDS=slots,lust SIZES=1920x1080@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`). Check: the RESULT line; the lowest 288 copy under 41 dB goes on the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
