@@ -6914,3 +6914,13 @@ Queue, one-hundred-forty-ninth (2026-12-03)
 1. Win sweep at 1440 by 900, 2x (slots, a size not yet in the sweep set): `SIZES=1440x900@2 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 2. Paytable at 1440 by 900, 2x (slots): `SIZES=1440x900@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copies at 48 CSS px (96 device px).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-ninth, results (2026-12-03)
+1. Win sweep at 1440 by 900, 2x (slots): DONE, RESULT every copy at or above 39 dB, 10 copies. Two watch rows: `star-burst-288.webp` at 202 px reads 40.4 dB and at 234 px 39.6 dB (0.6 above the bar, the closest passing copy in the table). The halo copies drawn at 234 to 236 px are their 384 masters (99 dB by construction, no copy measured).
+2. Paytable at 1440 by 900, 2x (slots): DONE. 8 icons at 96 px, all at 59.8 dB or higher (lowest ruby-96 at 59.9; highest seven-gem-96 at 66.0).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fiftieth (2026-12-03)
+1. `star-burst-288.webp` at 234 px (1440 by 900, 2x): the closest passing copy (39.6 dB). Find its source: there is no PNG for star-burst in `assets/symbols-3d/` (only `star.png`, the star symbol). If its master is lossy, record it as a source limit. If a lossless 288 can be made from a PNG render, re-encode and re-measure at 234 px. Check: the value at 234 px and its bytes; a change in `assets/symbols-3d/webp/` only.
+2. Win sweep at 1280 by 800, 2x (slots, not yet in the sweep set): `SIZES=1280x800@2 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
