@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const OUT = path.resolve(process.argv[2] || '.');
-const VW = Number(process.argv[3] || 390), VH = Number(process.argv[4] || 844), DPR = Number(process.argv[5] || 2);   // a width, height and density may be given (round forty-two item 4)   // a width and height may be given (round thirty-three item 5)
+const VW = Number(process.argv[3] || 390), VH = Number(process.argv[4] || 844), DPR = Number(process.argv[5] || 2), ROUTE = process.argv[6] || 'slots';   // a width, height and density may be given (round forty-two item 4)   // a width and height may be given (round thirty-three item 5)
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -23,7 +23,7 @@ server.listen(0, '127.0.0.1', async () => {
     fs.mkdirSync(OUT, { recursive: true });
     const context = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR });
     const page = await context.newPage();
-    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     await page.evaluate(async () => {
       const S = await import('/js/store.js');
@@ -32,7 +32,7 @@ server.listen(0, '127.0.0.1', async () => {
       S.finishRound();
     });
     await page.waitForTimeout(3000);
-    const file = path.join(OUT, `mega-${VW}.png`);
+    const file = path.join(OUT, `mega-${VW}${ROUTE === 'slots' ? '' : '-' + ROUTE}.png`);
     await page.screenshot({ path: file });
     console.log(`wrote ${file}`);
     await context.close();

@@ -119,13 +119,23 @@ Each has its check; take the first one with no block.
 
 ### Vision (round forty-three, 2026-12-03; round forty-two is closed: items 1 to 5 done)
 
-1. (QUEUED) Gem Rush big win at 320 by 568, 1x (`node tools/playtest/bigwin-shot.cjs <dir> 320 568 1`). Check: a read by eye; the title's wrap and the ribbon are the recorded ui handoffs; no halo cut.
-2. (QUEUED) Gem Rush Boost big win at 390 by 844, 2x (`bigwin-shot.cjs` on the Boost route needs a route argument; add one, default `slots`). Check: a read of the Boost heap and ribbon by eye; the Boost heap copies are named if a copy flags.
-3. (QUEUED) Picture sizes on the Boost route at 1280 px 2x (`WIDTH=1280 DPR=2 node tools/playtest/picture-sizes.cjs slotsboost`). Check: the list is recorded; only the decided Boost sheen is expected.
-4. (QUEUED) Blackjack and dice first screens at 390 px 2x by eye (scratch capture, `shot.cjs` is 1x): a crop of the card art and the dice. Check: a read; no softening.
-5. (QUEUED) Keyboard reach on the Gem Rush routes (`node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt`, in the background with one wait, per the lane rules). Check: no Gem Rush control unreachable by Tab; no focused control without an outline.
+1. (DONE 2026-12-03, PASS, read) Gem Rush big win at 320 by 568, 1x (`bigwin-shot.cjs <dir> 320 568 1`): read by eye. The title's wrap and the ribbon are the recorded ui handoffs (`cross-lane.md`); no halo cut. Original item: the big win at 320 by 568, 1x. Check: a read by eye; no halo cut.
+2. (DONE 2026-12-03, PASS, read; a tool change) Gem Rush Boost big win at 390 by 844, 2x: `bigwin-shot.cjs` now takes a route as its sixth argument (default `slots`), so `bigwin-shot.cjs <dir> 390 844 2 slotsboost` runs the Boost route. Read by eye: heap and ribbon clean, no copy flagged. Original item: the Boost big win at 390 by 844, 2x. Check: a read by eye; any flagged copy named.
+3. (DONE 2026-12-03, PASS) `WIDTH=1280 DPR=2 node tools/playtest/picture-sizes.cjs slotsboost`: the only overage is the decided Boost sheen (`spin-sheen-boost.webp` at 4.41 times, the blurred gradient, left as decided in round forty-two). Original item: the picture sizes on the Boost route at 1280 px 2x. Check: the list is recorded; only the decided sheen is expected.
+4. (DONE 2026-12-03, PASS, read) Blackjack and dice first screens at 390 px 2x, by eye (scratch captures `coin/bjd/blackjack-390-2x.png` and `coin/bjd/dice-390-2x.png`). Blackjack: felt, shoe, chips, BET ₿5.00 and the DEAL and Clear buttons all sharp. Dice: the chips, the odds bar, the stat boxes and ROLL all sharp; the die face shows only a gold dash before the first roll, which is the idle design, not softening. Original item: the blackjack and dice first screens at 390 by 844, 2x. Check: a read; no softening.
+5. (DONE 2026-12-03, PASS) `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt`: "KEYBOARD: clean (281 screens)", exit 0. No Gem Rush control unreachable by Tab; no focused control without an outline. Original item: keyboard reach on the Gem Rush routes. Check: clean, exit 0.
 
-Round forty-three: queue open (items 1 to 5). Next: item 1.
+Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
+
+### Vision (round forty-four, 2026-12-03; round forty-three is closed: items 1 to 5 pass)
+
+1. (QUEUED) Gem Rush big win at 1280 by 800, 2x (`node tools/playtest/bigwin-shot.cjs <dir> 1280 800 2`). Check: a read by eye of the wide layout's ribbon and halo; no halo cut, no soft ribbon text.
+2. (QUEUED) The dice game's rolled face at 390 by 844, 2x: run one roll in a scratch capture (`coin/bjd/dice.cjs` pattern), then read the die face by eye. Check: the face reads sharp at 2x; if it softens, name the copy (`face-N-256` or `-192`) in the notes.
+3. (QUEUED) Blackjack card art at 390 by 844, 2x: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs blackjack`. Check: the list is recorded; any copy over 1.5 times is named for a change or a decision.
+4. (QUEUED) `node tools/assets/ref-check.cjs --verbose`: read the runtime-built names it cannot check and record which ones resolve to files that exist. Check: every listed runtime name is recorded with its file, or named as a new item.
+5. (QUEUED) Lobby pictures at 390 px 2x: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs lobby`. Check: the list is recorded; any new flag names its copy and whether it is art or layout.
+
+Round forty-four: queue open (items 1 to 5). Next: item 1.
 
 ### Vision (round forty-two, 2026-12-03; round forty-one is closed: items 2 to 5 pass, item 1 moved here)
 
