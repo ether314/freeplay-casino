@@ -14031,3 +14031,9 @@ UI-W120 passes with no new fault. Five new Vision items, each with its check:
   4. Arcade keyboard focus at 1280 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 1280`, exit 0.
   5. Lobby contrast at 390 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 390`, exit 0.
 Next: UI-W121-1 (the lobby's tap sizes at 320 px).
+- UI-W117 item 1 DONE: `tile-art --widths 390`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
+- UI-W117 item 2 DONE: `text-widows --widths 390 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W117 item 3 DONE: `audit keyboard --ids lobby` at 1280 px: clean, 1 screen (exit 0).
+- UI-W117 item 4 DONE: `small-text --below 11 --width 768 --ids lobby`: 0 under 11 px (exit 0).
+- UI-W117 item 5 DONE: `focus-return --width 1280`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus lost (exit 0).
+- Section UI-W117 closed (all five items clean, no change).
