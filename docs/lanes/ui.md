@@ -16969,3 +16969,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Coin Flip hint copy at 1280 (line count). Check: text-widows 0 at 1280.
 
 - Next: UI-W225-1.
+
+## UI-W225 results
+
+- W225-1 Achievement toast against "Your numbers" at 390 by 844: the toast sits at 128 to 198 px, the button at 62 to 106 px; no overlap (22 px clear). Pass.
+- W225-3 Blackjack at 1280 by 800: Deal's bottom 774 (on screen); `audit --ids blackjack --widths 1280` clean. Pass.
+- W225-2 (Roulette history with ten results at 320): not run; queued below.
+- W225-4 and W225-5 (Vision: the desktop hero overlap at 1280 by 800; the Coin Flip hint at 1280): not started; queued below.
+
+## Section UI-W226: next queue, by looking
+
+1. Roulette history at 320 with ten spins at the minimum bet: the chips' rows (measured). Check: at most two rows; `audit --ids roulette --widths 320` exit 0.
+2. Desktop hero at 1280 by 800: the art against the title (overlap measured in pixels). Check: recorded; a rule only if over 6 px.
+3. Coin Flip hint at 1280 by 800: the copy's line count (measured). Check: `text-widows` 0 at 1280 (the tool runs 320, 390, 1280).
+4. Vision: the lobby's progress card at 1280 by 800 kept to one column (measured column count). Check: one column; recorded.
+5. Vision: the Keno history (the last numbers) at 390 kept to one row (measured). Check: recorded row count.
+
+- Next: UI-W226-1.
