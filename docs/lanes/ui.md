@@ -12764,3 +12764,12 @@ Next: UI-W44-2: `node tools/ui/text-widows.cjs --widths 360 --ids lobby,arcade,p
 Next: UI-W44-3: `tap-size --width 360 lobby arcade progress`, then `small-text --below 11 --width 360`, record, then ship.
 - UI-W34 (2026-12-03): the 1280 by 720 folds (fold-check: 7 of 261 action buttons). Lucky Numbers (Draw 749 px, 29 over) is in view after a short-desktop rule (`css/lottery.css`, 1024 px wide or more and 760 px tall or less: the phone spacing for the balls, the action buttons and the screen gap). `fold-check --ids lottery --width 1280 --height 720`: 0 folds. Audit `--ids lottery --widths 390,1280`: clean.
 - DECIDED by the lane (2026-12-03), the 1280 by 720 folds left after this: Keno and Keno Boost (Play 788 px), Roulette and Roulette Boost (Spin 1000 px) and the two Vault screens (SPIN 976 and 982 px) are the playing-surface case of the phone rule: the board, table or vault is taller than a 720 px window at its own cell size. Decision: these scroll on a 720-tall window; no change. The Blocked entries for them are closed on this decision. The 1280 by 800 window is not affected by these decisions (Keno and the others fold only at 720).
+- UI-W44-3 DONE: `tap-size --width 360 lobby arcade progress`: 144 pointer targets, 0 under 44 px (exit 0).
+- UI-W44-4 DONE: `small-text --below 11 --width 360` on all routes: 0 text elements under 11 px (exit 0).
+- Section UI-W44 items 1 to 4 done; item 5 (fold-check at 360 by 740 on lobby) is next.
+
+Next: UI-W44-5: `node tools/ui/fold-check.cjs --width 360 --height 740 --ids lobby`, record, then ship.
+- UI-W44-5 DONE: `fold-check --width 360 --height 740 --ids lobby`: 0 action buttons below the fold, 0 stages outside the band (exit 0).
+- Section UI-W44 closed.
+
+Next: UI-W45-1: write five Vision items from the lane goal for the game screens at 360 px (the 9 arcade mini-games' stat boxes via `arcade-hud --widths 360`, the Paytable dialogs via `dialog-widows --width 360`, the game headers via `title-check`, the picture gap via `picture-gap --width 360 --min 10`, and `return-text --paytable`), each with its check, and start the first.
