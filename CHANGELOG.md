@@ -1,6 +1,9 @@
 ## UI lane: the Lucky Wheel's pays header fits one line on phones
 
 The "Pays on your stake" header wrapped to two lines at 390 px, making the pays table taller. On phones from 341 to 560 px the header is one line now (tighter tracking, nowrap). At 320 px it still wraps, because the table cannot fit the longer header there; the table still ends above the bet panel.
+## UI lane: a keyboard-focused game tile lifts like a hovered one
+
+Tabbing to a game tile now lifts it the same way a mouse hover does, so keyboard players see the same focus as mouse players. The white focus ring is unchanged.
 
 ## UI lane: the Lucky Wheel's last pays row shows above its bet panel on phones
 
