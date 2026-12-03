@@ -24,7 +24,7 @@ The art files come in copies so that a picture is never drawn much larger than i
 - **Lobby hero (3D)**: `assets/3d/coin-gold.glb` and the two gems, quantized (`tools/assets/quantize-glb.py`); the hero renders its own pixel ratio (`js/three-kit.js`).
 - **Gem Rush 3D reel textures**: sized to the reel in `js/games/gem3d.js` (192, 288 or 384 px).
 
-Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), the non-halo sins' 288 rung at 1366 by 768, 2x. Two `sinwin2.cjs` runs (6 and 2 spins, 7 wins) drew halo wins only (topaz, crown, emerald); no crown, diamond or seven win appeared. Would unblock: a probe that keeps spinning until a non-halo sin wins, or a forced win in a scratch page.
+RESOLVED (2026-12-03): the non-halo sins at 1366 by 768, 2x were seen with `tools/playtest/win-draws.cjs` and the sweep: they draw the 384 masters at 237 to 243 device px (the `WIN_SIZES` 146 CSS px is 292 device px, above the 288 rung), so no 288 is chosen at that width. The 288 is drawn at 1x and 2x phone widths (61 to 133 px, measured 41.5 to 47.8 dB).
 
 RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/playtest/win-draws.cjs` (new: it keeps spinning until a target draws, rather than stopping at the first win): after 79 spins `star-burst-288.webp` at 112 and 114 px, measured 43.6 and 43.5 dB. The probe that stopped at the first win was the cause.
 
@@ -6773,3 +6773,8 @@ Written when the one-hundred-thirty-eighth queue closed. Nothing is parked.
 1. Review the notes' open ends: the table rows against the latest runs (`docs/lanes/art.md` watch table), and the Blocked note at the top (which should list only items still parked: none, as of this round). Check: a one-line result, and any stale line corrected.
 2. Sweep at 2560 by 1440, 2x (slots and lust, the large 2x desktop): `IDS=slots,lust SIZES=2560x1440@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-ninth (2026-12-03)
+1. Review of the open notes: DONE. The parked item for the non-halo sins at 1366 by 768, 2x (the top Blocked note) is now RESOLVED in place, with the reason: the masters are drawn there, so no 288 is chosen. The other Blocked lines at the top are not the art lane's open items from this round (the diamond material and the Gem Rush caustics are from earlier rounds, parked there). No row in the watch table is stale.
+2. Sweep at 2560 by 1440, 2x (slots and lust): carried to the one-hundred-fortieth queue (not run in this pass).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
