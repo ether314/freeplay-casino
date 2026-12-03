@@ -105,7 +105,9 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
       grid.append(makeSpot('n:' + n, String(n), colorOf(n), String(c + 2), String(r + 1)));
     }
   }
-  grid.append(makeSpot('c3', '2:1', 'outside', '14', '1'), makeSpot('c2', '2:1', 'outside', '14', '2'), makeSpot('c1', '2:1', 'outside', '14', '3'));
+  // The column label follows the table: 2:1 on the base, 2.15:1 on the boost (its total is 3.15, so the profit is 2.15).
+  const colPay = `${Number((totals.dozen - 1).toFixed(2))}:1`;
+  grid.append(makeSpot('c3', colPay, 'outside', '14', '1'), makeSpot('c2', colPay, 'outside', '14', '2'), makeSpot('c1', colPay, 'outside', '14', '3'));
   grid.append(makeSpot('d1', '1st 12', 'outside', '2 / span 4', '4'), makeSpot('d2', '2nd 12', 'outside', '6 / span 4', '4'), makeSpot('d3', '3rd 12', 'outside', '10 / span 4', '4'));
   grid.append(
     makeSpot('low', '1–18', 'outside', '2 / span 2', '5'),

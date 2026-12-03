@@ -473,6 +473,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .rt-grid { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); display: grid; grid-template-columns: 56px repeat(12, minmax(42px, 1fr)) 64px; grid-template-rows: repeat(3, 54px) 44px 44px; gap: 3px; min-width: 660px; padding: 12px; border-radius: 18px; border: 8px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 70%) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.35); }
 .spot { position: relative; border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, 0.7); background: rgba(0, 0, 0, 0.12); color: #fff; font-family: var(--display); font-size: 17px; display: grid; place-items: center; padding: 0; transition: background 0.1s, box-shadow 0.15s, transform 0.1s; }
 @media (hover: hover) { .spot:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); } }
+/* Gold and mint gradient controls keep their fill on hover (the games' hover rule replaced it with a translucent white): UI-W319 */
+@media (hover: hover) {
+  body .dice-mode.on:hover:not(:disabled), body .sb-bet.on:hover:not(:disabled) { background: linear-gradient(rgb(255, 243, 176), rgb(255, 210, 74) 55%, rgb(240, 165, 22)); }
+  body .bg-cell.free:hover:not(:disabled) { background: linear-gradient(rgb(157, 255, 200), rgb(34, 210, 131)); }
+}
 .spot.red { background: linear-gradient(180deg, #d92b3c, #a3182a); }
 .spot.black { background: linear-gradient(180deg, #26222f, #0e0c14); }
 .spot.green { background: linear-gradient(180deg, #0c7a44, #0a6a3a); }
@@ -682,6 +687,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   /* UI-V9dm-1: at 320 px the five choices fit one row only with narrower chips (the 58 px minimum is for wider phones) */
   @media (max-width: 340px) { .crash-autos .crash-auto { min-width: 50px; padding: 6px 8px; } }
   /* UI-V9dq-1: at 320 px the two hilo cards (124 px slots + 18 px gap = 266 px) wrapped one above the other, so Deal fell below the fold. Smaller slots keep them on one row */
+  /* UI-V9ds-1: at 320 px the three sic bo dice (84 px each) ran past the felt by about 10 px and sat off-centre. Smaller dice keep them inside */
+  @media (max-width: 340px) { body .sb-dice { gap: 8px; } body .sb-dice .craps-die { width: 72px; height: 72px; border-radius: 16px; } }
   @media (max-width: 340px) { .hilo .hl-row { gap: 10px; } .hilo .hl-slot { width: 112px; height: 160px; } .hilo .hl-card { width: 104px; height: 150px; } body .hilo .hl-felt { gap: 10px; padding: 14px 12px 12px; } }
 
   body .kn-board { grid-template-columns: repeat(8, 1fr); }

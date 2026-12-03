@@ -1691,8 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 1037 (2026-12-03: the laps run from `twobagboost`; 1037 is an audit block (mod 3 = 2), so item 3 is the full audit; block 1037 is complete when items 1, 2 and 3 are done)
 
-1. **Review lap at 390 px from `twobagboost`.** NEXT. Check, as written: `shots --after twobagboost --count 6 --widths 390 --out <scratchpad>/lap1037`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1037d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `twobagboost`.** DONE (2026-12-03). Shots: `shots --after twobagboost --count 6 --widths 390` for sixagain, sixagainboost, letitride, letitrideboost, edgewalk and edgewalkboost; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. Returns checked against the math files and simulators: Six Again 11.52× and 1.05× (`simulate-sixagain`: 96.0000%, 96.2500%), Six Again Boost 12.24× and 1.11× (102.0000%, 101.7500%); Let It Ride 96.66% (`simulate-letitride`: 96.6597%) and Boost 101.99% with the pair at 1.5 to 1 (101.9903%), and the pay table matches `PAY`; Edge Walk 1.44× and 2.88× (`simulate-edgewalk`: 96.0000% each), Edge Walk Boost 1.53× and 3.06× (102.0000% each). None of the six shows a `ck-pay` pill. Cursor for item 2: `edgewalkboost`.
+2. **Review lap at 1280 px from `edgewalkboost`.** DONE (2026-12-03). Shots: `shots --after edgewalkboost --count 6 --widths 1280` for roulette, rouletteboost, dice, crash, crashboost and slotsboost; each first frame read. European Roulette shows 35:1 (₿175.00 profit on ₿5.00; the base returns 97.2973%, `simulate-roulette`); Boost shows straight-up 36.74:1 (₿183.70; 102.0000%), with even money at 1.10:1 (₿5.50) and dozens at 2.15:1 (₿10.75; 102.1622%). The Boost's column bets were labelled 2:1 for a 2.15:1 pay, so the label now comes from the table: `js/games/roulette.js` line 108, a cross-lane copy change, shipped as fa193908; the labels read back at 390 and 1280 px as 2.15:1 on the Boost and 2:1 on the base, nothing clipped. Dice Roll shows 1.92× (96 ÷ 50, exact), which pays ₿9.60, or +₿4.60, on ₿5.00 (`simulate-dice`: the targets range from 95.991% to 96.000%). Crash shows 96% and Crash Boost 102% (`simulate-crash`: 96.0000% and 102.0000% at every target); the cash-out rungs 1.5×, 2×, 5× and 10× pay ₿7.50, ₿10.00, ₿25.00 and ₿50.00 in total on ₿5.00, all whole cents. Gem Rush Boost (`slotsboost`) shows no return on the board; its Paytable, which I did not open in this lap (I read `slots-math.js` and the dialog's code), says 102%, and `simulate-slots-exact` gives 102.0000%. Eleven of its line-bet rungs pay a fraction of a cent at ₿5.00 (eight on Gem Rush): a games-lane question, logged in `cross-lane.md`, not changed here. The marquee reads GEM RUSH on the Boost too: the logo is a shared art picture, and the screen-reader heading and the Paytable title say Gem Rush Boost, so the logo is left as it is. Cursor for the next block: `slotsboost`.
 3. **Full audit, alone.** NEXT. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit1037.txt` in the background, with the `.git/lane-waiting` pid wait from "Never sit waiting on a test"; read the report once it ends (its `DONE` line and exit). Run `audit gap` only if `git diff --stat 3155891d..origin/main -- js css index.html` shows a change, and otherwise record that it was skipped. Any finding is fixed in `css/app.css` or recorded in this file with its reason before the next item.
 
 The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
@@ -8313,6 +8313,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1037 item 2 done (1280 px `edgewalkboost` to `slotsboost`): six first frames read; returns and pays match `simulate-roulette`, `simulate-dice`, `simulate-crash` and `simulate-slots-exact`; the Boost's column label read 2:1 for a 2.15:1 pay, fixed in `roulette.js` (cross-lane, `fa193908`); eleven Gem Rush Boost rungs pay a fraction of a cent at ₿5.00, logged for the games lane. Cursor `slotsboost`; item 3 (full audit) is next.
+- 2026-12-03: Laps backlog 1037 item 1 done (390 px `twobagboost` to `edgewalkboost`): twelve frames read, clean; returns match `simulate-sixagain`, `simulate-letitride` and `simulate-edgewalk`; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Cursor `edgewalkboost`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1036 item 2 done (1280 px `diceraceboost` to `twobagboost`): six first frames read, clean; returns and pills match `simulate-newhigh`, `simulate-rollflip` and `simulate-twobag`; the `×` labels are total multiples as their bodies state. Block 1036 complete; block 1037 (laps from `twobagboost`, audit block) is next.
 - 2026-12-03: Laps backlog 1036 item 1 done (390 px `blackjackboost` to `diceraceboost`): twelve frames read, clean; dice returns and pills match their three simulators; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Cursor `diceraceboost`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1035 item 2 done (1280 px `dig` to `blackjackboost`): six first frames read, clean; Blackjack 99.10% and Blackjack Boost 102% match `simulate-blackjack` (99.0993%, 101.9892%); the boost's naturals pay 2.2:1 is a whole cent at ₿5.00. Block 1035 complete; block 1036 (laps from `blackjackboost`) is next.
@@ -21419,6 +21421,12 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
 - The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
 - Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
+
+## Section UI-V9ds: the 320 px review, the next families (2026-12-03)
+- Screenshots at 320x700, sideways scroll 0 on keno, bingo, craps, sic bo and three-card. Looked at by eye: keno, craps, sic bo.
+- UI-V9ds-1: sic bo at 320: the three 84 px dice ran past the felt (16 to 304 px) to 314 px and sat off-centre. At 340 px and below the dice are 72 px with an 8 px gap (`css/app.css`, with `body .sb-dice` for specificity: sicbo.css loads after app.css). Measured: dice 44 to 276 px, centred on the felt. 390 unchanged. `audit --ids sicbo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
+- Keno at 320 (recorded, not changed): the sticky bet bar covers the bottom row (26 to 30) on first view; the board scrolls into view. Same class as the roulette limit in UI-V9dn.
+- Not looked at by eye: bingo and three-card (sideways scroll 0 only). Next: UI-V9dt.
 ## UI-W318 results (2026-12-03)
 - `text-contrast.cjs` gained `--hover` (hovers each measured element before sampling) and `LIST_LOW=1` (lists every line below 4.5:1).
 - W318-1 roulette buttons in hover at 1280 px, before the change: lowest 4.08:1 on "2nd 12₿0" (rgb(77,137,117)). The `.spot:hover` overlay (rgba(255,255,255,.24), css/app.css line 475) lightened the spot under its white text.
@@ -21431,17 +21439,73 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the lobby's tiles and chips in hover at 1280 px. Check: lowest recorded, at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W319-1.
-=======
 ## Section UI-V9dq: dice and High-Low at 320 px (2026-12-03)
 - V9dq-0: dice at 320x700 by eye: clean.
 - UI-V9dq-1: High-Low at 320x700: the two card slots (124 px + 18 px gap = 266 px) wrapped one above the other, so the Deal button started at 697 px, below the 700 px fold. Fixed with a 340 px rule (`css/app.css`): slots 112 px, cards 104 px, gap 10 px, and the felt's padding and gap tightened. Deal now sits at 469 to 529 px at 320x700; at 390x844 it is unchanged (503 to 563 px). Sideways scroll 0. `audit --ids hilo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
 - Lesson recorded: `css/hilo.css` loads after `css/app.css`, so a rule with equal specificity in app.css loses to it. The fix uses `body .hilo .hl-felt` for that reason.
 - Section UI-V9dq done. The 320 review of every game screen is now complete (roulette's wheel is the recorded limit in UI-V9dn).
->>>>>>> origin/main
-=======
 
 ## Section UI-V9dr: the fold at 320 by 700 px (2026-12-03), a recorded limit
 - `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
 - The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
 - Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
->>>>>>> origin/main
+
+## Section UI-V9dt: bingo and three-card at 320 px, by eye (2026-12-03)
+- V9dt-1: bingo at 320x700: the card, the stats (the quickest bingo wraps neatly on the right), the call button below: clean. Pass.
+- V9dt-2: three-card at 320x700: the dealer and player rows, the chips and the ante message: clean. Pass.
+- Families reviewed by eye at 320 px so far: lobby, dice, roulette (recorded limit), slots, crash, wheel (recorded limit), blackjack, baccarat, plinko, mines, hilo (fixed), keno (recorded), craps, sic bo (fixed), bingo, three-card. The rest of the catalogue (about 260 routes, mostly variants and boosted versions of these families) is checked by the sideways-scroll and fold measurements.
+- Next: the lane has no open item from the 320 review. The next Vision section (UI-V9du) comes from a new check.
+
+## Section UI-V9du: the desktop review of game screens at 1280 by 800 (2026-12-03)
+- Screenshots at 1280x800; sideways scroll 0 on dice, roulette, blackjack and keno (page heights 972 to 1179).
+- V9du-1 dice: the bar, the odds mode, the win-chance slider, the stat boxes, the chips and the Roll button: clean. Pass.
+- V9du-2 roulette: the wheel (350 px, sized by its grid column), the status circle and message, the full number table and outside bets: clean. The wheel is smaller than the empty space to its right, but the status circle balances it. Decision: keep.
+- V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
+- Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
+- Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
+
+## Section UI-V9dv: the desktop review, the remaining games (2026-12-03)
+- V9dv-1 blackjack at 1280x800: the table, the shoe, the DEALER and YOU labels, the chips, Clear and Deal: clean. The YOU label sits by the bet line, away from the table, which reads as the player's seat. Decision: keep.
+- V9dv-2 baccarat at 1280x800: the two hands, the three bet choices with equal widths, the chips, Deal and the rules text: clean.
+- V9dv-3 sic bo at 1280x800: the three dice centred on the felt, the pick grid, the stake and the rules: clean.
+- Desktop review status: dice, roulette, keno, blackjack, baccarat and sic bo reviewed at 1280x800. Sideways scroll 0 on all.
+- Next: the lane has no open item from the desktop review. The next Vision section (UI-V9dw) comes from a new check.
+## UI-W319 results (2026-12-03)
+- W319-1 hover sweep at 1280 px over 22 game routes (background run, LIST_LOW=1): 18 routes pass; 3 fail; penalty has no matching controls.
+- Failing: dice "Roll under" 1.11:1, sicbo "Small 4–10" 1.24:1, bingo "FREE" 1.28:1. The cause is the same in all three: a selected or special control has a gradient fill (gold for `.on`, mint for `.free`), and the games' hover rule (css/dice.css:25, css/bingo.css, css/app.css:475 family) sets `background: rgba(255,255,255,.12)`, which removes the gradient. Dark text then sits on a dark panel.
+- Fix (css/app.css, UI-owned): on hover, restore the same gradient for `.dice-mode.on` and `.sb-bet.on` (gold) and for `.bg-cell.free` (mint), with `body` specificity. Verified after the fix at 1280 px: dice lowest 5.02:1 (₿10), sicbo 5.02:1, bingo 8.27:1 (FREE). All pass.
+- Not yet: a full hover sweep again after this fix (queued below).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W320: next queue (each with its check)
+
+1. Vision: rerun the full hover sweep at 1280 px over the 22 game routes in the background, with LIST_LOW=1. Check: 0 fail, or each failure recorded with its cause.
+2. Vision: the same hover sweep at 390 px (touch devices do not hover, so this is a control: `@media (hover: hover)` should keep it off). Check: lowest recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W320-1.
+
+## Section UI-V9dt: bingo and three-card at 320 px, by eye (2026-12-03)
+- V9dt-1: bingo at 320x700: the card, the stats (the quickest bingo wraps neatly on the right), the call button below: clean. Pass.
+- V9dt-2: three-card at 320x700: the dealer and player rows, the chips and the ante message: clean. Pass.
+- Families reviewed by eye at 320 px so far: lobby, dice, roulette (recorded limit), slots, crash, wheel (recorded limit), blackjack, baccarat, plinko, mines, hilo (fixed), keno (recorded), craps, sic bo (fixed), bingo, three-card. The rest of the catalogue (about 260 routes, mostly variants and boosted versions of these families) is checked by the sideways-scroll and fold measurements.
+- Next: the lane has no open item from the 320 review. The next Vision section (UI-V9du) comes from a new check.
+
+## Section UI-V9du: the desktop review of game screens at 1280 by 800 (2026-12-03)
+- Screenshots at 1280x800; sideways scroll 0 on dice, roulette, blackjack and keno (page heights 972 to 1179).
+- V9du-1 dice: the bar, the odds mode, the win-chance slider, the stat boxes, the chips and the Roll button: clean. Pass.
+- V9du-2 roulette: the wheel (350 px, sized by its grid column), the status circle and message, the full number table and outside bets: clean. The wheel is smaller than the empty space to its right, but the status circle balances it. Decision: keep.
+- V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
+- Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
+- Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
+
+## UI-W320 results (2026-12-03)
+- W320-1 full hover sweep at 1280 px after the gradient fix (22 routes, background): 21 pass, 0 fail, penalty has no matching controls. Lowest 5.02:1. The three UI-W319 failures are gone.
+- W320-2 the 390 px hover control: not applicable. The Playwright desktop profile hovers at 390 px too, so the sweep cannot emulate a touch device; a real touch check needs a phone, which is person-only (REVIEW.md).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W321: next queue (each with its check)
+
+1. Vision: the active (`.on`, selected) state of every gold control at rest and in focus (keyboard focus ring) at 390 px: each label at least 4.5:1. Check: lowest recorded here.
+2. Vision: the pressed state (`:active`) of the gold controls at 390 px, sampled while held. Check: each at least 4.5:1, or recorded with the fix.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W321-1.
