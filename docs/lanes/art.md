@@ -6549,3 +6549,14 @@ Written when the one-hundred-nineteenth queue closed. Nothing is parked.
 1. Lobby tiles at 768 by 1024, 2x, after a scroll: `SIZES=768x1024@2 IDS= CLICK=0 SELECTOR=img SCROLL=1 node tools/playtest/paytable-sweep.cjs`, output to a file, exit code read directly. Check: the RESULT line, the lowest image, and any copy under 41 dB as a watch line.
 2. Win and Paytable sweep at 390 by 844, 1x (`SIZES=390x844@1 IDS=slots node tools/playtest/paytable-sweep.cjs`, then `win-sweep.cjs` at the same size): check both RESULT lines.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twentieth, results (2026-12-03)
+1. Lobby at 768 by 1024, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB. 79 images (the dice, crowns, seven, coins, diamond, star, and the Gem Rush tile at 308 px, 39.8 dB, the watch item). Lowest passing die-5 at 218 px (40.3, watch). Exit 0.
+2. Paytable and win sweeps at 390 by 844, 1x: DONE. Paytable: 8 icons at 36 px (the 64 copies), lowest 48.3 dB, RESULT every icon at or above 39 dB, exit 0. Win sweep (slots, 150 s): RESULT every copy at or above 39 dB, halo-64 copies at 57 and 59 px (43.8 and 42.8 dB), exit 0.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-first (2026-12-03)
+Written when the one-hundred-twentieth queue closed. Nothing is parked. The Paytable and lobby sweeps now run from `tools/playtest/paytable-sweep.cjs`; the win sweep from `tools/playtest/win-sweep.cjs`.
+1. Sweep of the sins' Paytable (the seven sin routes, `IDS=lust,sloth,pride,greed,wrath,envy,gluttony`, at `SIZES=390x844@2`): the sins' Paytable icons are not the gem `?pt` copies; check the sizes and the RESULT line per route, and a watch line for any copy under 41 dB.
+2. Lobby sweep at 320 by 568, 1x, after a scroll: `SIZES=320x568@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
