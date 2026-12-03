@@ -13294,3 +13294,7 @@ Next: UI-W86-1: `audit --ids arcade,progress --widths 320` (the table layout at 
 - Section UI-W86 closed. The UI lane's standing checks are clean at every width and on every route the tools cover.
 
 Next: UI-W87-1: write five new Vision items. The honest next candidates are the owner's and the other lanes' decisions (the roulette and keno board order, the phone-height question, the dice Roll fold), so the lane's own next work is measurement of copy that changes with other lanes' pushes: a re-run of `text-widows --widths 320,390` on every route after the games lane's next merge, and a re-run of the full keyboard pass. Start the first.
+- UI-W87-1 DONE: `text-widows --widths 320,390` on every route after the latest merges: 2865 measured, 0 one-word last lines (exit 0). The copy from the other lanes' pushes stays clean at both phone widths.
+- Section UI-W87 item 1 closed.
+
+Next: UI-W87-2: the full keyboard pass on every route after the latest merges: `audit keyboard` (about two minutes; foreground), record, then ship.
