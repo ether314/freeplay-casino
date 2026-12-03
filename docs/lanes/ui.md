@@ -20012,3 +20012,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9br-4 (Vision): the lobby's `.featured` link stays in the gutter at 320 (`left ≥ 16`). Check: the `a.featured` left edge at 320. Files: css/app.css only if it fails.
 5. UI-V9br-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9br-1.
+
+## UI-V9br results (2026-12-03): all pass, no code
+- V9br-1: `audit --ids lobby,progress,arcade --widths 320` exit 0. Pass.
+- V9br-2: covered by the UI-V9bq-5 audit at 390 (exit 0 after the fix). Pass.
+- V9br-3: the arcade's paragraph links are 50, 50 and 46 px tall at 390 (≥ 44). Pass.
+- V9br-4: the featured link's left edge is 33 px at 320 (≥ 16). Pass.
+- V9br-5: `audit --ids lobby --widths 1024` exit 0. Pass.
+- Next: UI-V9bs (the UI-V9br queue is done).
+
+## Section UI-V9bs: next queue (2026-12-03)
+1. UI-V9bs-1 (Vision): the `.pg-page td a` links (the arcade table) are at least 44 px tall at 390. Check: heights of `.pg-page td a` on `#/arcade`. Files: css/app.css only if it fails.
+2. UI-V9bs-2 (Vision): the arcade table's sort buttons (`.arcade-sort`) are at least 44 px wide and tall at 390. Check: measure one `.arcade-sort`. Files: css/app.css only if it fails.
+3. UI-V9bs-3 (Vision): the arcade's "Try next" and "Continue" links are at least 44 px tall at 390. Check: heights of `.arcade-next a` and `.arcade-continue a`, when shown. Files: css/app.css only if it fails.
+4. UI-V9bs-4 (Vision): the `#/progress` page's back "← Lobby" link is inside the gutter at 390 (left ≥ 16). Check: its left edge. Files: css/app.css only if it fails.
+5. UI-V9bs-5 (Vision): `node tools/ui/audit.cjs --ids arcade,progress --widths 320,390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bs-1.
