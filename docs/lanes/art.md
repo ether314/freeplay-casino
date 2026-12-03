@@ -1849,12 +1849,12 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - MW3 (Vision, queue): the hero's cluster placement at 1366 by 768 and 1x, measured for the diamond's top edge against the card's top border. Check: the diamond clears the border in eight frames; record the frame numbers.
 - MX3 (Vision, queue): the Hold and Win coin tile at 1024 by 1366 and 2x, by eye, against the 1280 read (MO3). Check: the coins read gold and sharp at the tablet width; no change unless soft.
 - MY3 (Vision, queue): the hero's copy at 320 by 568 and 2x with WebGL off, by eye for the line breaks (the flat hero's copy is the copy the phone reads most). Check: no one-word last line; no change if there is none.
-- NC3 (Vision, queue): the Vault Rush tile at 320 by 568 and 1x, by eye, for the ₿2.50 and MINI bubbles' size against the coins at the narrowest 1x phone. Check: the bubbles fit and do not cover a coin's face; no change if they do not.
-- ND3 (Vision, queue): the Gem Rush 3D tile's seven at 1280 by 800 and 2x, by eye for the red face and the gold edge (the seven was read at 320 in MK3 only). Check: sharp and gold-edged; no change unless soft.
+- NC3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 320 by 568 and 1x (`nc3-tile-webgl-1.png`, scratchpad): the ₿2.50 and MINI bubbles sit above the coins, and neither covers a coin's face. No change.
+- ND3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile's seven at 1280 by 800 and 2x (`nd3-nd3-tile-webgl-0.png`, scratchpad): a bright red face with a clean gold edge, sharp at its drawn size. No change.
 - NE3 (Vision, queue): the hero's three models at 390 by 844 and 3x with WebGL on, for the coin's bronze read (LE3) at the 3x phone. Check: the coin reads gold at 3x; record the figures, with no change unless it reads dark in most frames.
 - NF3 (Vision, queue): the flat hero at 390 by 844 and 3x with WebGL off, by eye, for the dimmed gems at 3x. Check: the gems read as art; no change unless they are soft.
 - NG3 (Vision, queue): the lobby tile for the Hold and Win Vault Rush at 1366 by 768 and 1x, by eye (the tile at a common laptop width). Check: the coins and the crown read; no change unless the tile is soft at its drawn size.
-Started now: NC3, measured first (the Vault Rush tile at 320 by 568 and 1x, by eye, against `mu3-tile-webgl-1.png` at 390 and 1x).
+Started now: NE3, measured first (the hero's coin at 390 by 844 and 3x with WebGL on, by eye, against LE3's 2x read).
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
 
