@@ -45,6 +45,33 @@ for (const [p, src] of found) {
   if (!fs.existsSync(path.join(ROOT, p))) missing.push(`${p}  (named in ${src})`);
 }
 
+// Gem Rush (round twenty-eight, item 2): the reel's copies are built at run time from the names in js/games/slots.js.
+// Read the names from the source (the module is not imported) and check every copy `spriteImg` and the win pictures can request.
+const slotsSrc = fs.readFileSync(path.join(ROOT, 'js/games/slots.js'), 'utf8');
+// the reel's symbols: spriteImg's copies (the sharp five also take -128); the win pictures: only the -288 copy is requested
+const gemNames = new Set();
+const gemSprites = slotsSrc.match(/const GEM_SPRITES = (\{[^}]*\})/);
+if (gemSprites) for (const [, name] of gemSprites[1].matchAll(/:\s*'([^']+)'/g)) gemNames.add(name);
+const winNames = new Set();
+const winPictures = slotsSrc.match(/\{ crown: 'crown-halo'[^}]*\}/);
+if (winPictures) for (const [, name] of winPictures[0].matchAll(/:\s*'([^']+)'/g)) winNames.add(name);
+const SHARP_AT_1X = (slotsSrc.match(/SHARP_AT_1X = new Set\(\[([^\]]*)\]/) || [])[1] || '';
+const sharp = new Set([...SHARP_AT_1X.matchAll(/'([^']+)'/g)].map(m => m[1]));
+const gemMissing = [];
+let gemChecked = 0;
+if (!gemNames.size || !winNames.size) gemMissing.push('no Gem Rush names found in js/games/slots.js (the parse failed; fix the check)');
+const gemCheck = (name, sizes, what) => {
+  const base = `assets/symbols-3d/webp/${name}`;
+  for (const s of sizes) {
+    gemChecked++;
+    if (!fs.existsSync(path.join(ROOT, `${base}${s}.webp`))) gemMissing.push(`${base}${s}.webp  (${what} ${name})`);
+  }
+};
+for (const name of gemNames) gemCheck(name, ['', '-96', '-144', '-192', '-288', ...(sharp.has(name) ? ['-128'] : [])], 'Gem Rush sprite');
+for (const name of winNames) gemCheck(name, ['-288'], 'Gem Rush win picture');
+console.log(`gem rush: ${gemNames.size} sprite names and ${winNames.size} win pictures, ${gemChecked} copies checked, ${gemMissing.length} missing`);
+missing.push(...gemMissing);
+
 console.log(`ref-check: ${found.size} literal art paths named in ${files.length} source files; ${dynamic.length} built at run time (not checked)`);
 if (verbose) for (const d of dynamic) console.log(`  dynamic: ${d}`);
 if (missing.length) {
