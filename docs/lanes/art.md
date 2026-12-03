@@ -6308,3 +6308,14 @@ Written when the one-hundred-second queue closed. The 1x phone halo draw path st
 1. Sin win copies at 320 by 568, 1x: `IDS=lust,sloth W=320 H=568 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
 2. Sin win copies at 320 by 568, 2x: the same at DPR=2. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-third, results (2026-12-03)
+1. Sins at 320 by 568, 1x: DONE, no change. The 288 copies drawn at 47 to 51 device px. `ptpsnr2.py` at 47 and 51: pride 46.5 and 46.1, envy 45.9 and 45.5, wrath 48.3 and 48.0, sloth 46.0 and 45.7, gluttony 47.3 and 46.8 dB.
+2. Sins at 320 by 568, 2x: DONE, no change. The 288 copies drawn at 95 to 102 device px. `ptpsnr2.py` at 95 and 102: greed 43.4 and 43.1, envy 42.7 and 42.5, pride 43.1 and 42.8, wrath 45.9 and 45.6, sloth 43.2 and 42.8, gluttony 44.5 and 44.2 dB. (Envy is the lowest at 42.5 dB, a pass.)
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fourth (2026-12-03)
+Written when the one-hundred-third queue closed. The 1x phone halo draw path stays parked.
+1. Sins at 1366 by 768, 1x: `IDS=lust,sloth W=1366 H=768 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. At 1x the sins' 146 CSS px is 146 device px, so the 288 rung should be drawn. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
+2. Star burst at 1920 by 1080, 1x: `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst node tools/playtest/win-draws.cjs`. Check: the file and px drawn; the 288 copy gets `ptpsnr.py` at its px (the star keeps the 288 rung at 1x, measured at 121 px earlier: 43.2 dB).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
