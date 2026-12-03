@@ -11030,4 +11030,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `focus-return.cjs` on the Arcade page's sort buttons (keyboard focus stays on the header after a sort). Check: exit 0.
 5. Vision: `return-text.cjs --lobby` after the copy changes of UI-V37. Check: exit 0.
 
-Next: UI-V48-1.
+- 2026-12-03: UI-V48-4 PASS: `focus-return.cjs`: 294 dialogs closed by Escape, 0 without focus back on the opener. UI-V48-5 PASS: `return-text.cjs --lobby`: 0 mismatches across 239 headers and 5 notes (exit 0; the "NO RETURN ON SCREEN" line for the Wrath tile is an existing informational line, not a failure).
+
+Next: UI-V48-1 (the Top bests list at 320 and 390 px), then UI-V48-2 and UI-V48-3.
