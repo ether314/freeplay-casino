@@ -5325,3 +5325,16 @@ Written when the thirty-fourth queue closed. Each item names its check.
 1. The hero's g1 and g2 at 1280 by 800, 1x, WebGL off (the desktop flat hero, where the hero gems draw at the desktop's own size): the copy each takes and PSNR at the drawn size, one line each. Check: two lines; any under 39 dB gets a fix.
 2. The lobby tiles at 768 by 1024, 2x, WebGL on (the tablet lobby): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
 3. Item 3 of the thirty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-fifth item 1 (DONE 2026-12-03, `hero-off1.cjs`, the hero gems at 1280 by 800, 1x, WebGL off; PIL premultiplied PSNR): the diamond (g1) takes diamond-144 at 98.8 device px, 1.46 times, 45.6 dB (passes). The crown (g2) takes crown-128 at 84.7 device px, 1.51 times, 48.3 dB (passes; over the band only in bytes, the same case as the parked desktop lobby crown; the 96 copy reads 41.1 dB). The hero coin is flat art; the hero seven is not in the item. No change.
+
+Thirty-fifth item 2 (DONE 2026-12-03, `lobby390.cjs` at 768 by 1024, 2x, WebGL on; PIL premultiplied PSNR at the drawn size): the tablet tiles take the 288 copies. crown-288 at 213 px (106.6 CSS) 48.6 dB; crown-288 at 232 px (116 CSS) 46.8 dB; diamond-288 at 255 px (127.7 CSS) 44.4 dB; seven-288 at 213 px 53.0 dB. All pass. The coin is flat art, not judged. No change.
+
+Thirty-fifth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-sixth (2026-12-03)
+Written when the thirty-fifth queue closed. Each item names its check.
+
+1. The Vault Rush and HD Gem Rush Paytables at 768 by 1024, 2x, WebGL on (the tablet Paytable): the copy each icon takes and PSNR at the drawn size, one line per route family. Check: a line each; any under 39 dB gets a fix or its own item.
+2. The base Gem Rush reel at 768 by 1024, 2x, WebGL on: the copy each symbol takes and PSNR at the drawn size, one line per sharp and non-sharp family. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
