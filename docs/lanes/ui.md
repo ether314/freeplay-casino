@@ -14831,3 +14831,15 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Achievements at 320 px: viewport read of the badge list. Check: `audit --ids achievements --widths 320` exit 0 plus the viewport read (if the achievements route id is missing from `audit.cjs list`, record it as a route gap and use the Progress route's Achievements button instead).
 
 - Next: UI-W157-1 (Progress Chip history at 390 px).
+
+## Section UI-W151 queue complete (2026-12-03): items 3 and 4 clean
+- UI-W151-3 lobby search "slot" at 1280 px: audit `--ids lobby --widths 1280` exit 0; two results, filters and search field fit; screenshot read.
+- UI-W151-4 contrast on the roulette status line: `audit contrast --ids roulette` exit 0 (390 and 1280 px).
+- UI-W151-5 (covered by the dialog check run in UI-W150-4): `dialog-widows` exit 0.
+## Section UI-W152: next queue, by looking (2026-12-03)
+1. Lobby search "slot" at 768 px: `audit --ids lobby --widths 768` exit 0 plus a screenshot read.
+2. Progress at 768 px: `audit --ids progress --widths 768` exit 0 plus a screenshot read.
+3. Keno at 768 px: `audit --ids keno --widths 768` exit 0 plus a screenshot read.
+4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
+5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
+- Next: UI-W152-1 (lobby search "slot" at 768 px).
