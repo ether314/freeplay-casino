@@ -14556,3 +14556,19 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W145-4 Lucky Wheel at 1280 px: audit clean. Measured: the wheel stage is 289 px wide at 1280 by 800 (Spin bottom at 750) and 340 px at 1280 by 1000 (Spin bottom at 852). The stage is sized by window height, so a larger wheel would push Spin below the fold on common desktop windows. Decision: no change. Recorded so the size is not raised without a height rule. Art note for the art lane: the thin top segments (4.5x, 12x) crowd their labels at some rotations; not changed here (wheel art is the art lane's).
 - UI-W145-5 Blackjack at 1280 px: audit clean; table, bet row and Deal fit above the fold. No change.
 - Next: UI-W146 (Vision: the lobby's "The Gaming Floor" heading at 1024 by 768 sits below the fold; decide whether the hero should shrink at short desktop heights; measure first).
+
+## Section UI-W146: decisions from the UI-W145 pass, and the next queue (2026-12-03)
+
+- UI-W146-1 DECIDED (no change): the lobby's "Two From the Bag" / "Two From the Bag Boost" tile heights (REVIEW.md, UI lane item). At 390 px the tiles stack one per row, so the heights do not break a row. Measured: 320 px 320 and 320; 390 px 284 and 310 (stacked); 768 px and 1280 px both level. Reserving two title lines on phones would add 26 px to every single-line tile on a long list. REVIEW.md item annotated with this decision.
+- UI-W146-2 CHECKED (clean): `audit keyboard --ids roulette,lobby --widths 390` exit 0 (2 screens); `title-check` exit 0 (280 game routes, 0 mismatches); `name-check` exit 0.
+- UI-W146-3 RECORDED LIMIT, not new: `fold-check --ids wheel,roulette,kenoboost` shows Spin at 1008 px, 1795 px and Play at 1469 px on a 390 by 844 phone. These are the scroll-by-decision limits of UI-W109 item 5. No change.
+- Cross-lane note for the art lane (`docs/lanes/cross-lane.md`): the Lucky Wheel's thin top segments (4.5x and 12x) crowd their labels at some rotations. Wheel art is the art lane's.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- UI-W146-4 DECIDED (no change): the art lane's note on the Paytable Close (cross-lane, 2026-12-03, `#/gem3d` and `#/slots` at 320 by 640). Reproduced: at scroll top, Close sits at 540 to 586 px over the last paragraph (the rule note runs 479 to 575 px on gem3d). Scrolled to the bottom, the last text ends at 506 px on both, above Close, with no overlap. So the text is reachable by scrolling and the footer is the sticky-action pattern (`.modal-actions`, css/app.css line 495). Rejected: a Close that scrolls with the content, which would push it out of view on a 640 px phone with a long Paytable.
+- Queue (each item has its check):
+  1. Roulette at 390 px tap sizes: `node tools/ui/tap-size.cjs --width 390 roulette`, exit 0 for every bet cell at 44 px; if one is short, fix it in `css/app.css` and re-run.
+  2. Lobby tile grid at 1440 by 900 px: `node tools/ui/tile-art.cjs --widths 1440` exit 0 (every tile frame inside its tile).
+  3. Lucky Wheel keyboard focus at 1280 px: `node tools/ui/audit.cjs keyboard --ids wheel,blackjack --widths 1280` exit 0.
+  4. Dice at 320 px: `node tools/ui/small-text.cjs --below 11 --width 320 --ids dice`; any UI-lane class under 11 px is raised or recorded as a limit.
+  5. Standing after any lobby change: `full-achievements.cjs --widows` and `max-balance.cjs` (exit 0).
+- Next: UI-W146-Q1 (roulette tap sizes at 390 px).
