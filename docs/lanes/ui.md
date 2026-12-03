@@ -1691,6 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 964 (2026-12-03: the laps continue from `plus3`, the cursor the 1280 px lap printed; the full audit is not due in this block because 964 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
+1. **Review lap at 390 px from `plus3`.** DONE 2026-12-03 (plus3boost, threecolor, threecolorboost, firsttail, firsttailboost, coinpattern): clean, no change. The earlier 390 px reviews are the 21 Plus Three Boost and Three of a Color routes in blocks 5, 28, 75, 170, 193, 240, 310, 427, 497, 567, 707, 754, 777, 824, 847, 894, 917 and 941; the Three of a Color Boost and First Tail routes in blocks 5, 52, 75, 122, 170, 217, 240, 287, 310, 357, 404, 427, 474, 497, 544, 567, 754, 824, 894 and 941; and the First Tail Boost and Coin Pattern routes in blocks 52, 122, 146, 170, 217, 287, 357, 404, 474, 544, 731, 754, 801, 824, 871, 894 and 941. Each first screen was read at 390 px. 21 Plus Three Boost: 102.00% matches; the six pills in a two-column grid (40×, 30×, 11×, 5×, stake back, lose) match the paragraph's payouts. Three of a Color: 96.00% matches (all one color, 4 in 17, at 3.08:1). Three of a Color Boost: 102.12% matches (3.34:1). First Tail: 96.00% matches (each pick returns 96.00%; flip six 60.44:1); the six flip pills in two columns. First Tail Boost: 102.00% matches (flip six 64.28:1). Coin Pattern: 96.00% matches (6.68:1 on one pattern in eight); the eight patterns in two rows of four. The second frame of each route is the page scrolled down, as in item 1 of block 962; it was not read in this pass. The printed cursor is `coinpattern`.
+
 ## Laps backlog 963 (2026-12-03: the laps continue from `doublepick`, the cursor the 1280 px lap printed; the full audit is not due in this block because 963 is 0 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `doublepick`.** DONE 2026-12-03 (doublepickboost, triplepick, triplepickboost, pickrank, pickrankboost, picksuit): clean, no change. The earlier 390 px reviews are the Double Pick Boost and Triple Pick routes in blocks 27, 74, 169, 192, 239, 309, 426, 496, 566, 706, 753, 776, 823, 846, 893, 916 and 940; the Triple Pick Boost and Pick a Rank routes in blocks 51, 74, 121, 169, 216, 239, 286, 309, 356, 403, 426, 473, 496, 543, 566, 753, 823, 893 and 940; and the Pick a Rank Boost and Pick a Suit routes in blocks 51, 121, 145, 169, 216, 286, 356, 403, 473, 543, 730, 753, 800, 823, 870, 893 and 940. Each first screen was read at 390 px. Double Pick Boost: 102% matches (1 roll in 36 at 35.72:1); the six face selectors, the two pills stacked one per row, the chips, the Roll muted until a face is chosen, and the paragraph. Triple Pick: 96.00% matches (1 in 216 at 206.36:1); the three dice, the pills stacked, the chips, Roll and the four-line paragraph. Triple Pick Boost: 102% matches (1 in 216 at 219.32:1). Pick a Rank: 96.00% matches (6 of 1,326 pairs, 1 in 221, at 211.16:1); the rank selectors in two rows, the two card backs, the pills stacked, the chips and Deal. Pick a Rank Boost: 102% matches (1 in 221 at 224.42:1). Pick a Suit: 96.00% matches (78 of 1,326 pairs, 1 in 17, at 15.32:1); the four suit selectors in one row, the pills stacked, the chips and Deal. The second frame of each route is the page scrolled down, as in item 1 of block 962; it was not read in this pass. The printed cursor is `picksuit`.
@@ -7841,6 +7843,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 964 item 1 done: 390 px lap from `plus3` clean, no change; cursor `coinpattern`.
 - 2026-12-03: Laps backlog 963 item 2 done: 1280 px lap from `picksuit` clean, no change; gap clean on `29e486be` (249 with a line, 31 with no line), baseline now `29e486be`; cursor `plus3`.
 - 2026-12-03: Laps backlog 963 item 1 done: 390 px lap from `doublepick` clean, no change; cursor `picksuit`.
 - 2026-12-03: Laps backlog 962 item 3 done: full audit clean on `e9e8458e` (280 layout, 564 contrast, 281 keyboard, 9 arcade HUD), exit 0; the parked Blackjack item is unchanged. Next full audit at block 965.
@@ -17250,6 +17253,24 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Roulette total-bet line uses tabular numbers, so it does not shift as digits change. Check: computed `font-variant-numeric` includes `tabular-nums` on the total.
 
 - Next: UI-W234-1.
+
+## UI-W234 results
+
+- W234-1 Keyboard focus on a lobby tile (Tab to #/slots): settled transform matrix(1.015, 0, 0, 1.015, 0, -6), the focus lift. The `:active` rule does not change focus. Pass. (A read at 350 ms caught the transition mid-way; the check waits 1.2 s.)
+- W234-2 Wheel at 320: the stage ends at 460 and the pays table starts at 496, a 36 px gap that holds the "Set your stake and spin." line. Decision: keep; the gap is the status line plus its spacing, not an empty band. Recorded.
+- W234-3 Slots audit at 533 px: exit 0. Pass.
+- W234-4 Disabled buttons: the global `button:disabled` rule sets opacity 0.5 and cursor default, and `.btn-spin:disabled` desaturates. The Blackjack Deal is enabled at rest, so the check was on the rule, not on a state. Pass.
+- W234-5 Roulette total bet: `font-variant-numeric: tabular-nums`. Pass.
+
+## Section UI-W235: next queue (each with its check)
+
+1. Wheel status line at 320: "Set your stake and spin." fits on one line (measured). Check: `text-widows.cjs` shows no new widow on the wheel at 320.
+2. Lobby hero title at 1280 by 720: the title and the first tile do not overlap (measured). Check: `node tools/ui/landscape-check.cjs` is not needed here; use a measurement, overlap 0 px.
+3. Keno board cell hover at desktop (hover: hover): the lift stays inside the board's padding (no clipped cell edge). Check: the cell's transform bounds fit inside `.kn-board` at 1280.
+4. Vision: the Mines grid's cells keep equal widths at 390 (max minus min width under 2 px). Check: a measurement of the cell widths.
+5. Vision: the lobby's Jump button label on desktop is hidden (it is phone-only). Check: `display: none` computed at 1280 by 800.
+
+- Next: UI-W235-1.
 
 ## UI-W202b result (2026-12-03): accessible name kept; reduced-motion focus lift fixed
 - Weekly figure: not visible; five-hour figure: not visible.

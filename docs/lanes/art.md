@@ -5768,3 +5768,19 @@ Written when the sixty-fourth queue closed. Each item names its check.
 2. The sins' glows at 1920 by 1080, 2x now draw the 384 masters: spin one sin at that width and confirm the file drawn (`IDS=pride,... W=1920 H=1080 DPR=2`). Check: the file names drawn; PSNR is the reference at the master's own size, so no PSNR line is needed unless a 288 is drawn.
 3. The Gem Rush reels and the Paytable at 1920 by 1080, 2x: confirm they still draw the 384 master and the 96 `?pt` copies, as the earlier rounds recorded (no change expected). Check: a line per route naming the file; any new out-of-band row is fixed or parked.
 4. Item 4 of the sixty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fifth item 1 (DONE 2026-12-03, shipped a28a41fe with `--smoke slots,slotsboost,dice,lobby`; the 1920 by 1080, 2x and 390 by 844, 2x file names are in sixty-fourth item 2).
+
+Sixty-fifth item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 1920 by 1080, 2x, 3 spins): the glow drawn is `pride-win.webp` (the 384 master) at 328 device px, a 1.17 ratio. Pass by construction at the master's size.
+
+Sixty-fifth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 1920x1080@2`): exit 0; 28 sprites per route; max 1.31; 0 out of band; 0 parked (the Paytable's `?pt` icons are now in band at this width too, where the 384 master used to be drawn, 4.0 times).
+
+Sixty-fifth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-sixth (2026-12-03)
+Written when the sixty-fifth queue closed. Each item names its check.
+
+1. The win glows at 1366 by 768, 2x (the laptop's 2x cell, about 103 CSS px, 206 device): which copy the glows draw (the 288 or the 384 master) and PSNR at the drawn size if the 288 is drawn. Check: a line per glow file with its PSNR; any under 39 dB gets a fix in the win-picture ladder (games lane, cross-lane line) or a parked line.
+2. The win glows on a 320 by 568, 2x phone (the narrowest 2x cell, about 88 device px): the copy drawn and PSNR at the drawn size (the 96 copies are not in the win ladder; the 128 copy is the smallest for the four WIN_128 halos). Check: a line per glow; any under 39 dB gets a fix or a parked line with its reason.
+3. The win glow's transfer cost: the total bytes of each halo's 288 and 384 files and the four 128 copies, against the bytes a 2x desktop win now downloads (the 384 master replaces the 288). Check: one line in these notes with the bytes and the decision (keep the ladder, or drop the 288 from the ladder where the 384 always wins).
+4. Item 4 of the sixty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
