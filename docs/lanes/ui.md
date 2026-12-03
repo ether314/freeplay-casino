@@ -12786,3 +12786,15 @@ Next: UI-W45-1: write five Vision items from the lane goal for the game screens 
   4. Landscape phones after the band rule: `landscape-check.cjs` on the 760-tall band routes. Check: no sideways scroll and no action button beyond the viewport on the 844 by 390 phone-landscape size, or each one recorded.
   5. Widow scan after the bet-line change: `text-widows.cjs --widths 390 --ids dice,boostdice,baccarat,baccaratboost,lottery`. Check: 0 one-word last lines.
 - Next: Vision 1 (tablet width, 768 by 1024).
+## Section UI-W45: game screens at 360 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `arcade-hud --widths 360`: exit 0 (stat boxes contain their labels and values).
+- 2. DONE: `dialog-widows --width 360`: exit 0 (no one-word last lines in the dialogs).
+- 3. DONE: `picture-gap --width 360 --min 10`: 101 pictures, 0 closer than 10 px (exit 0).
+- 4. DONE: `return-text --paytable`: 280 routes, 256 headers with a return, 11 Paytables opened, 10 Paytable returns checked, 0 mismatches (exit 0).
+- 5. DONE: `title-check`: exit 0 (every game route's tab title names its tile).
+- Section UI-W45 closed. Vision queue is empty again.
+
+Next: UI-W46-1: write five new Vision items from the lane goal (the phone and desktop look of the game headers, the sound-off toggle's tap size, the hero at 768 px, the arcade's Today's pick tag contrast, and the lobby's tile badges at 1024 px), each with its check, and start the first.
