@@ -13887,3 +13887,13 @@ Next: UI-W114-3 and -5 (320 px frames; the 1024 px blurbs).
 - UI-W114 item 3 DONE: `tile-art --widths 320 --min 0`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
 - UI-W114 item 5 DONE: `small-text --below 11 --width 1024 --ids lobby`: 0 under 11 px on the lobby (exit 0).
 - Section UI-W114 closed (all five items run, all clean).
+
+## Section UI-W115: the next Vision list (2026-12-03)
+
+UI-W114 is closed (all five items clean). Five new Vision items, each with its check:
+  1. Tile frames at 1366 px (laptop, four columns): `node tools/ui/tile-art.cjs --widths 1366`, exit 0.
+  2. Tile titles at 1366 px: `node tools/ui/text-widows.cjs --widths 1366 --ids lobby`, 0 one-word last lines.
+  3. Lobby tap sizes at 768 px: `node tools/ui/tap-size.cjs --width 768 lobby`, 0 under 44 px.
+  4. Lobby name check after any tile change: `node tools/ui/name-check.cjs`, exit 0.
+  5. Lobby title-check after any tile change: `node tools/ui/title-check.cjs`, exit 0.
+Next: UI-W115-1 (tile frames at 1366 px).
