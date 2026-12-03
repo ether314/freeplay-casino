@@ -20784,3 +20784,9 @@ The lobby checks now pass on the first measurement. This section starts with the
 - V9cv-1: the search clear button (`::-webkit-search-cancel-button`, `css/app.css`) was 32 px. The tap-size audit does not measure pseudo-elements, so it missed this. Changed to 44 px with margin -12 (the glyph stays 12 px). Probe: a click 6 px in from the right edge now clears the field; the lobby audit at 320 and 390 is clean. The hit test is indicative, since the pseudo-element cannot be measured directly. Pass.
 - Recorded limit: `tap-size.cjs` does not see `::-webkit-` pseudo-elements. A later section could extend it.
 - Next: UI-V9cu-4 (audit exit 0), then UI-V9cu-5 (keyboard audit exit 0).
+
+## UI-W300-1 results (2026-12-03)
+- `result-contrast.cjs --ids all --tries 10 --report` (14 games, one child process each): every measured outcome at least 4.5:1, lowest 5.12:1 (sicbo win). Report: `/tmp/rc-all.txt` (not committed; the numbers are above and in the W299 notes).
+- Games with only one outcome reached in ten tries: wheel (win only), keno (lose only), mines (neutral line only; three click timeouts), horses (lose only), bingo (neutral line only). Not failures: the tool exits 1 for them. Their other outcome is either random at this sample size or appears only at the end of a card (bingo). The next step is more tries for wheel, horses and keno, one page per try.
+- Usage: weekly figure: not visible; five-hour figure: not visible (this session cannot read the usage display).
+- Next: UI-W300-2 (lobby tile captions).
