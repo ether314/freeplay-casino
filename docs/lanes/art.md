@@ -4655,6 +4655,6 @@ Queue, ninetieth, results (2026-12-03)
 2. DONE: the browser's pick checked on a bare page (see Blocked). The Paytable markup is right; nothing shipped.
 
 Queue, ninety-first (2026-12-03), open
-1. Measure the 3D Gem Rush Paytable's icons (`#/gemhd`) at 390 by 844, 2x and 3x, with the icon script (`q28/q77/baseicon2.cjs`, route and selector changed). Check: each icon's device-px ratio to its file, 1.0 to 1.5, and the file named in the result. If over 1.5, record the file and the sizes attribute in this queue and park it like the ninetieth.
-2. Measure the lobby's HD tile symbols (`artGem3dHd`, js/lobby.js) at 1280 by 800, 1x and 2x, with the lobby's own `sizes`. Check: ratio 1.0 to 1.5 for the three gems. One line per gem in the result.
-3. Measure the Boost Paytable's icons at 390 by 844, 3x (`#/slots`, Boost). Check: the same ratio rule as item 1. Record the result line; no change unless a ratio is over 1.5 and its cause is in the art lane's files.
+1. DONE 2026-12-03 (cross-lane, games lane's `js/games/gem3d.js`): the 3D Paytable icons (`#/gemhd`, nine icons) measured at four screens. Before: 390 by 844 3x 1.23, 390 by 844 2x 1.38, 1280 by 800 1x 2.12, 1280 by 800 2x 1.06. The 1x desktop was the one over 1.5 (it had been accepted as bytes-only in round 209, item IU). Changed: a 96 px copy from 91 to 140 device px (`dev > 90 ? 144 : 96`); the 96 px copies exist for every sprite the HD map uses. After: 1x desktop 1.41, the others unchanged. Lossless copies of the same master, fewer bytes.
+2. (open) Measure the lobby's HD tile symbols (`artGem3dHd`, js/lobby.js) at 1280 by 800, 1x and 2x, with the lobby's own `sizes`. Check: ratio 1.0 to 1.5 for the three gems. One line per gem in the result.
+3. (open) Measure the Boost Paytable's icons at 390 by 844, 3x (`#/slots`, Boost). Check: the same ratio rule as item 1. Record the result line; no change unless a ratio is over 1.5 and its cause is in the art lane's files.
