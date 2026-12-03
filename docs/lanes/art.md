@@ -1803,11 +1803,17 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - LD2 (DECIDED 2026-12-03, no change; a trial, reverted): a near-black environment with two small bright panels, assigned to the diamond's materials only (`envMapIntensity` 2.0), read over eight frames at 390 by 844 and 2x (`ld2-390-sheet.png`, scratchpad). The diamond's top still reads as the same pale shape in the same frames, so the environment is not the cause either. Reverted. The diamond's look stays a person-only item (REVIEW.md), with the trials of KP, KQ, KR, KS, KT and LD2 recorded.
 - LE3 (Vision, queue): the hero's coin at 390 by 844 and 2x, WebGL on and off, side by side. Check: both read as gold at their drawn size; if the flat coin is noticeably duller, record the figures and decide with no change, since the flat hero dims its art by design.
 - LF3 (Vision, queue): the coin sprite in the Vault Rush tile against the 3D coin in the hero, at 390 by 844 and 1x. Check: by eye, the two read as one gold; the tile's sprite is not changed.
-- LG3 (Vision, queue): the hero at 1366 by 768 and 1x with WebGL on (a common laptop). Check: by eye, the coin and the ruby fit the desktop column with nothing over the title.
-- LH3 (Vision, queue): the hero at 1440 by 900 and 2x with WebGL on. Check: by eye, the same as LG3 at a retina size.
-- LI3 (Vision, queue): the hero's three models at the desktop size (1280 by 800, 2x) over eight frames, for a sheet like LA2. Check: the ruby never crosses the title on the desktop; if it does, record the frame numbers and decide.
+- LG3 (DONE 2026-12-03, PASS by eye): the hero at 1366 by 768 and 1x with WebGL on (`lg3-1366-1.png`, scratchpad). The card is about 676 CSS px wide, so the desktop column applies: the coin reads gold, the ruby sparkles, and nothing crosses the title.
+- LH3 (DONE 2026-12-03, PASS by eye): the hero at 1440 by 900 and 2x with WebGL on (`lh3-1440-1.png`, scratchpad). The same column; the coin reads gold with its ₿ visible, and the ruby and the diamond sit clear of the copy.
+- LI3 (DONE 2026-12-03, PASS by eye): eight frames at 1280 by 800 and 2x (`li3-1280-sheet.png`, scratchpad). The ruby stays in the right column and never crosses the title. The diamond overlaps the coin's top edge in two frames, which is normal occlusion in 3D.
 - LE3 (DONE 2026-12-03, a finding; the material is KK's item): the 3D coin at 390 by 844 and 2x with WebGL on reads dark bronze in the frame compared, with its face visible but dim; the flat hero's coin, dimmed by the hero's design, reads more clearly as gold (`le3-coin-compare.png`, scratchpad). The brightness depends on the coin's angle to the key light, so the fix is the material and the lights, the same as KK and KN. No change here.
-Started now: LF3, measured first (the Vault Rush tile's coin sprite and the 3D coin, at 390 by 844 and 1x, by eye).
+- LF3 (DONE 2026-12-03, a finding; the material is KK's item): at 390 by 844 and 1x, the Vault Rush tile's coin sprites read as bright gold, and the 3D hero's coin is small and bronze, so the two do not read as one gold at that size (`lf3-compare.png`, scratchpad). No change to the tile; the hero's coin is the material item, as LE3 says.
+- LJ3 (Vision, queue): the coin's material for the hero (KK, LE3, LF3): a trial that raises the key light's share on the coin's top, not its env intensity, read at 390 by 844 and 2x over eight frames. Check: the coin's top reads gold in most frames; the desktop coin is unchanged in one frame; keep only if both hold.
+- LK3 (Vision, queue): the hero at 390 by 844 and 1x with WebGL on (a 1x phone). Check: by eye, the coin and the ruby are visible at that size; if the coin is too small to read, decide with no change and say so, since 1x phones are rare for this lane's art.
+- LL3 (Vision, queue): the diamond overlapping the coin's top edge (LI3, frames 3 and 6): a by-eye read at 1280 by 800 and 2x. Check: the overlap reads as a gem in front of the coin, not as a clipped shape; no change if it does.
+- LM3 (Vision, queue): the lobby's contrast over the hero's copy at 1366 by 768, where `audit.cjs contrast` runs at 390 and 1280 px by default. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 1366` exits 0, or each finding is named with its cause.
+- LN3 (Vision, queue): the flat hero's gems (no WebGL) at 1280 by 800 and 2x, by eye. Check: the gems read as art at desktop size, with the title clear; no change unless a gem is soft at its drawn size.
+Started now: LJ3, measured first (the coin's top in the 390 frames of `la2-390-sheet.png`, as the baseline).
 
 Round two hundred and forty-nine (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the open item JG (blocked since round 186) is the lobby's symbol copies on 2x phones 320 px wide and narrower, where the 288 px copy is about 1.5 times what a symbol draws. Round 186's block said the browser ignored a 192 px candidate in the lobby. This round measures the real markup, and the candidate works. Codes JG3, JG4, JG5, JG6 and JG7 (checked unused). Items:
 - JG3 (DONE 2026-12-01, the measurement): at 320 by 568 and 2x every visible symbol drew 189 to 194 device px and took the 288 copy (1.5 times: bytes only). At 360, 390, 412 and 430 px at 2x the symbols draw 213 to 255 device px, and the 288 copy is in band. The picks were read from the page with a scratch probe (`jg-probe.cjs`, scratchpad); the committed `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` is the repeatable form, and it was run after the change (see JG6). (The item's wording was: the lobby's symbol picks at 2x across the narrow phones, read from the page, not the file names.)
@@ -4334,8 +4340,26 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, seventy-second (2026-12-03)
 Written when the seventy-first queue closed. Three open items. The first is a browser check of a decision made from the code alone (sixty-fourth queue, item 2).
 
-1. The 3D Paytable's sprite icon at 320 by 640, 3x: the file the browser loads (`currentSrc`) and the drawn device pixels, read in the browser rather than from the rule. Premise: `spriteIcon` takes `-192` for 156 device px (`js/games/gem3d.js` line 44), a ratio of 1.23. Check: the loaded file and the ratio against the rule, decided with the file named.
-2. The same icon at 390 by 844, 3x, read in the browser. Check: the loaded file and the ratio, decided the same way.
+1. DECIDED 2026-12-03, premise false (`q28/q72/pticon.cjs`): the 3D Paytable has no `img.pt-sprite` at 320 or 390 px at 3x. Its icons are the 28 px symbol SVGs (`assets/symbols/*.svg`, seen in the fifty-seventh queue's capture), so the `spriteIcon` rule in `js/games/gem3d.js` line 44 does not run on this route. The sixty-fourth queue's item 2 was decided from that rule and is moot for this route; it is not reopened.
+2. DECIDED 2026-12-03, premise false: the same icon at 390 by 844, 3x has no sprite either (the same check, item 1). Closed with item 1.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are open; item 1 is next.
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-third (2026-12-03)
+Written when the seventy-second queue closed. It checks the sixty-fourth queue's shipped change (the 144 px drum texture, 6ce9fda1) by eye, since the change was verified only by its loaded requests and the arithmetic.
+
+1. DECIDED 2026-12-03, no change: the 3D drum at 320 by 640, 3x after the 144 px change (`q28/q73/drum144/drum-320.png`, `q28/q57/drum.cjs`): five reels render with crisp gems, the crown, the sevens and the gold bars, and the page raises no error. No visible softness at this size. The change stands.
+2. DECIDED 2026-12-03, no change: the drum at 390 by 844, 3x, the 192 band, as the control (`q28/q57/drum390/drum-320.png`; the file name comes from the script, which saved the 390 px frame under that name): all five reels are crisp, the same as at 320 with the 144 band. The change does not soften the 192 band.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 2 and 3 are closed; item 3 closes the queue.
+
+Queue, seventy-fourth (2026-12-03)
+Written when the seventy-third queue closed. Three open items, each a look at a drum band the 144 change did not touch, on the same method.
+
+1. The drum at 1280 by 800, 2x (the 288 band at a desktop stage width): the capture read by eye for crispness, against the 384 band's reel at 1920. Check: a capture named, read by eye, decided either way.
+2. The drum at 1920 by 1080, 2x (the 288 band at the widest common desktop, reel near the 300 px limit): the same read. Check: decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
