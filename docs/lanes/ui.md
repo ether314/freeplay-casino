@@ -12910,3 +12910,23 @@ Next: UI-W52-3: `node tools/ui/tap-size.cjs --width 561 lobby arcade progress`, 
 - Section UI-W52 closed.
 
 Next: UI-W53-1: write five new Vision items (the lobby's tile grid at 1366 px and the Paytable layout at 561 px, the progress page's weekly list at 1024 px, the arcade table at 1024 px, the topbar at 561 px), each with its check, and start the first.
+
+## Section UI-W53: five new Vision items (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. Vision: `audit --ids progress,arcade --widths 1024`: the progress weekly list and the arcade table at the laptop width. Check: exit 0.
+- 2. Vision: `audit --ids lobby --widths 1366`: the lobby tile grid at the desktop width. Check: exit 0.
+- 3. Vision: `tap-size --width 1024 progress arcade`: the desktop taps on the two page routes, which the 10-target reading (UI-W39-3) did not split by route. Check: each target named and recorded.
+- 4. Vision: `title-check --ids arcade,progress,lobby`: the browser tab titles of the page routes. Check: exit 0 or recorded.
+- 5. Vision: `focus-return --width 1024 --ids arcade,progress,lobby`: repeat of UI-W35-1 after this week's changes. Check: exit 0.
+
+Started: UI-W53-1.
+- UI-W53-1 DONE: `audit --ids progress,arcade --widths 1024`: exit 0.
+- UI-W53-2 DONE: `audit --ids lobby --widths 1366`: exit 0.
+- UI-W53-3 MEASURED: `tap-size --width 1024 progress arcade`: 45 targets, 5 under 44 px: `a.mg-back` 87x36 x2 (arcade), and three inline text links (`a.` 113x20, 164x20, 119x16, in running copy on arcade and progress). DECISION: the back link keeps the tablet rule's edge at 768 px (UI-W49); at 1024 px and above it is a desktop mouse target, so it stays 36 px. Inline text links inside sentences are not buttons and are not resized (a taller hit area would change the line spacing of the copy). Recorded, not changed.
+- UI-W53-4 DONE: `title-check --ids arcade,progress,lobby`: exit 0.
+- UI-W53-5 DONE: `focus-return --width 1024 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures.
+- Section UI-W53 closed.
+
+Next: UI-W54-1: write five new Vision items for the game screens at 1024 px (the Paytable and "Your numbers" dialogs' Close target size, the game header at 1024, the Lobby link on game screens, the boost screen's Deal button fold, the balance pill at 1024), each with its check, and start the first.
