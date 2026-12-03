@@ -15285,3 +15285,17 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Wheel at 1024 px after one spin: read the spin state. Check: `audit --ids wheel --widths 1024` exit 0 plus the viewport read after the spin.
 
 - Next: UI-W172-1 (lobby search box on the first screen at 390 px).
+
+## Section UI-W159 result (2026-12-03): all five items done
+- UI-W159-1 Lucky Five at 768 px: audit exit 0; screenshot read: reel grid, chips, bet row and Spin fit; rules text wraps cleanly. No change.
+- UI-W159-2 Lucky Seven Cards at 320 px: audit exit 0; screenshot read: cards, prompt, odds and "Otherwise · lose" pills, chips and Bet fit. No change.
+- UI-W159-3 Lucky Numbers "Best match" wrap at 320 px (UI-W158-1b): DECIDED, no change. At 320 px the label and its "0" sit on two lines, and both read correctly. The fix would be a copy change in `js/games/lottery.js` (games lane) for one width, and a nowrap rule overflows the header. Recorded.
+- UI-W159-4 lobby tile titles at 390 px, after `df770f9e`: `text-widows --widths 390 --ids lobby` exit 0; 1140 paragraphs and titles, 0 one-word last lines.
+- UI-W159-5 `tile-art --widths 320` exit 0; 280 tiles, 0 faults.
+## Section UI-W160: next queue, by looking (2026-12-03)
+1. Gem Stack at 390 px (a "Free play" tile from UI-W156-4): screenshot read of the tile grid's first card, then `audit --ids gemstack --widths 390` exit 0 (check the id with `audit list`).
+2. Bingo at 1280 px: `audit --ids bingo --widths 1280` exit 0 plus a screenshot read.
+3. Achievements list at 1280 px, four columns: `audit --ids progress --widths 1280` exit 0 plus a viewport read.
+4. Lobby search "dice" at 768 px: `audit --ids lobby --widths 768` exit 0 plus a read of the results.
+5. Standing after the `lottery` change: `audit --ids lottery --widths 1280` exit 0.
+- Next: UI-W160-1 (Gem Stack at 390 px; check the id first).
