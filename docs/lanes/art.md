@@ -9098,4 +9098,14 @@ Queue, three-hundred-and-thirty-sixth (2026-12-03)
 2. The arcade tiles (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png> <tile selector>`, the selectors from `js/main.js` (the arcade row's ids), scrolled into view. Check: one line per tile.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 089ce717. Check: one line here.
 
-Next: queue 336 item 1.
+Queue, three-hundred-and-thirty-sixth, results (2026-12-03)
+1. The Vault Rush Boost coins: DONE. Sharp at 390 by 844, 2x (`q336-vaultboost-390-2x.png`, scratchpad; 1:1 crop enlarged in `q336-vaultboost-crop.png`): the crown with its gems, the gold bars and the two coins have clean edges and no clipping. No new item.
+2. The arcade tiles at 390 by 844, 2x (`q336-tile-<id>-390-2x.png`, crops `q336-tile-<id>-crop.png`, scratchpad): Gem Stack, sharp, the three blocks and the peaks are clean. Gem Breaker, sharp, the bricks, paddle and ball are clean. Gem Swap, sharp, but two gems read dimmer than their neighbours: the middle-left gem reads olive and the bottom-middle gem reads dark red. The picture alone does not say whether that is intended: queue 337 item 1.
+3. ui reply check: DONE. 0 new replies: `git diff 089ce717..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-seventh (2026-12-03)
+1. The Gem Swap tile's two dim gems: find the generator (`grep -rln "gemswap\|gem-swap" tools/assets`) and read it for a dimming step. Write one line: intended (name the line and why it stays) or a fault (fix it in the generator and name the file that changes). Check: the mean RGB of the middle-left and bottom-middle gems against their neighbours in `q336-tile-gemswap-390-2x.png`, and that line.
+2. The arcade pictures at the narrowest phone: `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png> "a.tile[href=\"#/gemstack\"]"`, and the same for `gembreaker` and `gemswap`, read by eye. Check: one line per tile at 320 by 568.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 0726ed64. Check: one line here.
+
+Next: queue 337 item 1.
