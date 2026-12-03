@@ -13793,3 +13793,4 @@ The UI-W108 list passes with no change. Five new Vision items, each with its che
 Next: UI-W109-1 (the arcade HUD at 320 and 390 px).
 - UI-W109 item 1 DONE: `arcade-hud --widths 320,390`: no overflow or null text on 9 arcade routes (exit 0). Next: UI-W109-2 (`return-text --lobby`).
 - UI-W109 item 2 DONE: `return-text --lobby`: 254 tiles state a return, 239 compared with the header, 5 with the note, 0 mismatches (exit 0). Next: UI-W109-3 (`sr-names`).
+- UI-W109 item 3 DONE: `sr-names`: 281 routes at 390 px, every visible control has a name (exit 0). Next: UI-W109-4 (`landscape-check --viewports 568x320`).
