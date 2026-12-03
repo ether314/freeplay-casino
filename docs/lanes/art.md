@@ -3731,6 +3731,16 @@ Written when the eighth queue closed. Each item names its check; the premise is 
 2. RECORDED 2026-12-03, a limit, not a defect: the win count-up at 320 px needs a real reel win. The count-up runs from the reel result in `js/games/slots.js`, and the store's forced payout settles the round without it, so no mid-count frame can be taken from a forced win. Reaching it would mean forcing a reel result, which is the games lane's file; that is not done here. The count-up stays unread at 320 px, and the rest of the queue goes on.
 3. DECIDED 2026-12-03, no change: the 3D Gem Rush's STOP at 390 px, 2x during an auto run (`n3/n3-stop-gem3d-390.png`, scratchpad). It matches the flat machine's STOP: the same red and white label, with the same sheen glint at the right edge. Item 4 is next.
 4. DECIDED 2026-12-03, no change: the Boost Paytable's star note at 320 px, 2x, read from the scrolled capture already taken (`s4/s4-paytable-bottom-320.png`, scratchpad). The note's rule is a copper-orange bar beside cyan text on the dark brown dialog, and it reads clearly; the rule is not lost on the copper tint. The ninth queue is closed after item 5's notes check, which is next.
-5. The notes: the ninth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the ninth queue's last line.
+5. DONE 2026-12-03: the notes check. The ninth queue is the last section; items 1, 3 and 4 are decided and item 2 is a recorded limit, so the queue is closed.
 
-Items 1, 3 and 4 are decided; item 2 is a recorded limit; item 5 is the notes check.
+
+### Queue, tenth (2026-12-03)
+Written when the ninth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base Gem Rush Paytable's crown row at 390 px, 2x: whether the crown's gold tint reads as the wild row. Premise: T69-K read the tint from computed rules, not by eye at phone width. Check: a 2x capture of the Paytable's crown row at 390 px, read by eye.
+2. The Boost lobby tile at 1280 px, 2x, when hovered: whether the lift keeps the ring inside the lobby's row. Premise: the hover lift is the same as at 390 px. Check: a 2x capture of the hovered tile at 1280 px, read by eye.
+3. The 3D Gem Rush's win picture at 320 px, 2x: whether the crest and ribbon fit at the narrowest phone. Check: `bigwin-shot.cjs <dir> 320 844 2 gem3d`, read by eye against `h3/mega-320-slotsboost.png`.
+4. The base Gem Rush's TOTAL BET cell at ₿100 (the top bet) at 390 px, 2x: whether the widest stack and figure fit the cell. Premise: the bet cell's width is fixed. Check: a 2x capture of the cell at ₿100, stepped with the plus button, read by eye.
+5. The notes: the tenth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the tenth queue's last line.
+
+Item 1 is next; the next session starts it.
