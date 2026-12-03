@@ -12454,3 +12454,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `tap-size.cjs --width 390 lobby` standing guard. Check: 0 under 44 px.
 
 Next: UI-W30-1.
+
+### UI-W30 readings (2026-12-03)
+
+- 1. UNRESOLVED (recorded): the eyebrow's 10 px source is still not found. Checked: every CSSOM rule whose selector matches, including media and supports blocks, with no `font` match; inline styles; the ancestor chain (no zoom, transform, or size change; every ancestor 16 px). With the new `@media (min-width: 561px) { body .hero-eyebrow { font-size: 12px } }` rule the eyebrow computes 12 px, so the fix is in place without the cause. Not a player-facing fault any more; recorded for a future pass that reads the page's script-created styles.
+- 2. PASS: `audit.cjs contrast --ids lobby --widths 1024`: clean (exit 0).
+- 3. PASS: `text-widows.cjs --widths 1366`: 1428 paragraphs and titles, 0 one-word last lines (exit 0).
+- 4. READ (exit 1 is the scrolling-page line, as before): `landscape-check.cjs --ids lobby --viewports 844x390`: sideways 0; Close out of reach 0; the first tile below the viewport (expected on a scroll page).
+- 5. PASS: `tap-size.cjs --width 390 lobby`: 117 pointer targets, 0 under 44 px (exit 0).
+- Section UI-W30 closed.
+
+## Section UI-W31: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: read the page's script-created `<style>` elements and `CSSStyleSheet`s added at runtime (`document.styleSheets` with `ownerNode` not in index.html), to find the eyebrow's original 10 px source (UI-W30-1). Check: the source named, or the list of runtime sheets recorded as having no font rule for the eyebrow.
+2. Vision: `audit.cjs --ids lobby --widths 390,1280` after the eyebrow rule. Check: clean.
+3. Vision: `small-text.cjs --below 11 --width 1280` standing guard (lobby included). Check: 0.
+4. Vision: `dialog-widows.cjs --width 1024` standing guard. Check: exit 0.
+5. Vision: `arcfilter.cjs` standing guard. Check: exit 0.
+
+Next: UI-W31-1.
