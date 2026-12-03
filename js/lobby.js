@@ -15,9 +15,12 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 // Their 192 px copies measure 48 to 52 dB, so at 1x they take the 192 px copy (art lane, round 189, item KO; tools/assets/sym-1x-psnr.py).
 // Their 1x candidate is a 128 px copy (round 201, item HV: 1.10 to 1.35 times on every 1x lobby screen, 95 to 116 device px); their 2x and 3x candidates are the copies they had before. Diamond and seven measure 40 dB or more at 144 px, so they keep the srcset.
 const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald']);
+// ninety-fifth queue, item 2 (art lane, cross-lane change for the ui lane): the 96 px copy leads the srcset, so a 320 px 1x phone's gold 7 (95 device px)
+// takes it at 1.01 times, not the 144 px copy at 1.52. `coin` is a flat SVG-style file with no 96 px copy, so it keeps its list.
+const s96 = (n) => (n === 'coin' ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
 const sym3 = (n, cls = '', sizes = 'min(30vw, 107px)') => SHARP_AT_1X.has(n)
-  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
-  : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
+  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
+  : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
 // the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
