@@ -6039,3 +6039,15 @@ Written when the eighty-first queue closed. Item 1 is parked in the Blocked note
 1. Sin win glow at 1920 by 1080, 1x: `sinwin.cjs` with `W=1920 H=1080 DPR=1 IDS=slots`, then `ptpsnr2.py` on each drawn file. Check: every drawn file named and at or above 39 dB at its drawn size.
 2. Watch items at 57 px (390 by 844, 1x): crown-64 (40.4 dB) and diamond-64 (40.3 dB). Check: re-measure with `reelpsnr.py 57`. If either is still under 41 dB, record the decision (keep, since both pass 39 dB) in this file; a new copy needs a `slots.js` change, so it goes to cross-lane first.
 3. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line here (0 replies at 2026-12-03).
+
+Queue, eighty-second, results (2026-12-03)
+1. Sin win glow at 1920 by 1080, 1x: DONE, no change. `sinwin.cjs` (54 spins) drew `star-burst-288.webp` at 121 px three times; `ptpsnr.py 121` gives 43.2 dB against `star-burst.webp`. Halos were not drawn in this run.
+   Blocked note: the 2x star burst at 1920 by 1080 is still unseen (see the Blocked note at the top).
+2. Watch items at 57 px, 390 by 844, 1x: re-measured crown-64 40.4 dB and diamond-64 40.3 dB. Decision: KEEP, no change. Both pass the 39 dB bar; a new copy would need a `slots.js` change, which is not justified by a margin above the bar.
+3. ui reply check: 0 replies on the Vault icon column on origin/main docs/lanes/ui.md (2026-12-03).
+
+Queue, eighty-third (2026-12-03)
+Written when the eighty-second queue closed. The 2x star burst stays in the Blocked note.
+1. The sins' 288 rung at 1366 by 768, 2x: the sins' 288 rung was not drawn at 1366 2x last window (the master was). Run `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots` and log the `currentSrc`, `sizes` and `srcset` of each win. Check: name the file drawn and the rule it follows (the smallest candidate at or above the drawn width), and write the rule here. If the rule gives 288 and the browser drew 384, record the reason (the width at which `sizes` makes it choose 384).
+2. The halo 192 set at 1920 by 1080, 2x: `sinwin.cjs` with `W=1920 H=1080 DPR=2`, watching for a halo win that draws a 192 copy. Check: any 192 copy drawn at 146 px or above is measured with `ptpsnr.py`, and the PSNR is recorded.
+3. Item 3 of the eighty-second queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
