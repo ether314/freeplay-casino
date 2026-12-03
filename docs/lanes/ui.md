@@ -1689,10 +1689,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
-## Laps backlog 1006 (2026-12-03: the laps continue from `starpair`; 1006 is not an audit block (mod 3 = 1), so there is no item 3; block 1005 is complete)
+## Laps backlog 1007 (2026-12-03: the laps continue from `coinmatch3boost`; 1007 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1007 is complete when item 3 is done)
 
-1. **Review lap at 390 px from `starpair`.** NEXT. Check, as written: the same six routes at phone width (`shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap1006`), each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1006d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `coinmatch3boost`.** NEXT. Check, as written: the same six routes at phone width (`shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap1007`), each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1007d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+3. **Full audit, alone in the background, then the gap check if the layout changed.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit1007.txt` run alone in the background, with one wait on its pid (`.git/lane-waiting`, removed after the exit); then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1007.txt` only if `git diff --stat 42914941..origin/main -- js/ css/ index.html` shows a change, since the gap baseline is `42914941`. Block 1007 is complete when the reports read clean.
+
+## Laps backlog 1006 (2026-12-03: the laps ran from `starpair` to `coinmatch3boost`; 1006 is not an audit block (mod 3 = 1), so there is no item 3; block 1006 is complete)
+
+1. **Review lap at 390 px from `starpair`.** DONE 2026-12-03 (starpairboost, lowthreeboost, vaultkey, vaultkeyboost, cherryscatter, cherryscatterboost): clean, no change. Every first and scrolled frame was read: nothing clipped, no misplaced button, no value past its tile, no sideways scroll. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds and 0 gaps. Every return matches its simulator: Star Pair Boost 102.0000% (3/45 × 6.9 + 21/45 × 1.2); Low Three Boost 101.9213% (shown as 101.92%); Vault Key 96.0000% and Boost 102.0000%; Cherry Scatter 96.0187% (shown as 96.02%) and Boost 101.9925% (shown as 101.99%), exact over all 8,000 reel stops (`simulate-cherryscatter`). No rung labels on these six. Layout note, left as is: at 390 px Star Pair Boost's third pill, "No star · lose", sits alone on the second row, centred; the audit does not flag it (the same stack as Lone One). The printed cursor is `cherryscatterboost`. Item 2 is next.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (fourdice, fourdiceboost, longestrun, longestrunboost, exactlytwoboost, coinmatch3boost): clean, no change. Each first frame was read at 1280 px: each stage is centred, nothing is clipped, and each pill agrees with its body. Returns checked against the simulators and by hand: Four Dice Hands 96.0000% (1,296 rolls: 6 × 63.36 + 120 × 3 + 90 × 4 + 72 × 2, over 1,296) and Boost 102.0000%; Longest Run 96.0000% (1 / 7 / 5 / 2 / 1 flips by longest run) and Boost 102.0000%; Exactly Two Boost 102.0000% (3/8 × 2.72); Coin Match Three Boost 102.0000% (2/8 × 4.08). No rung labels on these six. The printed cursor is `coinmatch3boost`. Block 1006 is complete; block 1007 is next.
 
 ## Laps backlog 1005 (2026-12-03: the laps ran from `bothhigh` to `starpair`; 1005 is not an audit block (mod 3 = 0), so there is no item 3; block 1005 is complete)
 
@@ -8089,6 +8095,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1006 item 2 done (1280 px, `fourdice` to `coinmatch3boost`): clean, no change; every displayed return matches its simulator or hand count (Four Dice Hands 96.0000%, Boost 102.0000%; Longest Run 96.0000%, Boost 102.0000%; Exactly Two Boost 102.0000%; Coin Match Three Boost 102.0000%). Block 1006 is complete; block 1007 is next (390 px lap from `coinmatch3boost`, then 1280 px, then the full audit).
+- 2026-12-03: Laps backlog 1006 item 1 done (390 px, `starpair` to `cherryscatterboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return matches its simulator (Star Pair Boost 102.0000%; Low Three Boost 101.9213%; Vault Key 96.0000%, Boost 102.0000%; Cherry Scatter 96.0187%, Boost 101.9925%). Item 2 is next (1280 px from `cherryscatterboost`).
 - 2026-12-03: Laps backlog 1005 item 2 done (1280 px, `cardrun` to `starpair`): clean, no change; every displayed return matches its simulator (Card Run 96.0116%, Boost 102.0004%; Dice Run Boost 102.0000%; Ace First 96.0014%, Boost 101.9803%; Star Pair 96.0000%). Block 1005 is complete; block 1006 is next (390 px lap from `starpair`).
 - 2026-12-03: Laps backlog 1005 item 1 done (390 px, `bothhigh` to `dicerun`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return matches its simulator (Seven or Eleven, Same Half, Coin Match Three, Exactly Two and Dice Run 96.0000%; Low Three 96.0880%, shown 96.09%). Item 2 is next (1280 px from `dicerun`).
 - 2026-12-03: Laps backlog 1004 item 3 done (full audit and gap, on `42914941`): `ALL: clean` (layout 280, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0; `GAP: clean` (280 screens at 1280 px; 248 with a line under a stage, 32 with none), exit 0. `css/app.css` and `js/hero3d.js` had changed since `a00dba66`, so the gap ran. The gap baseline is now `42914941`. Block 1004 is complete; block 1005 is next (390 px lap from `bothhigh`).
@@ -19890,6 +19898,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bm-5 (Vision): `node tools/ui/landscape-check.cjs` rows are unchanged from the recorded limits (UI-V9aw-5): exit as recorded. Check: no new row beyond the lobby V2 decision. Files: none unless it fails.
 - Next: UI-V9bm-1.
 
+## UI-V9bm results (2026-12-03): all pass, no code
+- V9bm-1: after the skip link moves focus to the first tile, Tab goes to the second tile ("3D Gem Rush 3D"). Pass.
+- V9bm-2: Tab order: skip link, brand, sound, more, "Your numbers", featured, today's pick, achievements, arcade, then the filter chips. Header controls come before the filters. Pass.
+- V9bm-3: `enterkeyhint` is "search". Pass.
+- V9bm-4: the focused filter chip's outline is solid. Pass.
+- V9bm-5: `landscape-check.cjs` summary: sideways 0, main action below the viewport 526 (the recorded height limit), dialogs 590 with Close out of reach 0. Same as UI-V9aw-5. Pass as recorded.
+- Next: UI-V9bn (the UI-V9bm queue is done).
+
+## Section UI-V9bn: next queue (2026-12-03)
+1. UI-V9bn-1 (Vision): the tile count line and the filter chips are in the same reading order for a screen reader (the count line sits before the tiles). Check: the count line's DOM index is before `#game-tiles`. Files: js/lobby.js only if it fails.
+2. UI-V9bn-2 (Vision): the `.featured` card's gold top rule is still visible at 390 (the card is a link; its rule is its border). Check: computed `border-top-style` solid at 390. Files: css/app.css only if it fails.
+3. UI-V9bn-3 (Vision): the "Today's pick" line (`.pg-pick`) has a visible label at 390. Check: its text is at least 11 px. Files: css/app.css only if it fails.
+4. UI-V9bn-4 (Vision): the "Achievements" and "Arcade" open links are at least 44 px tall at 390. Check: `.pg-open` height. Files: css/app.css only if it fails.
+5. UI-V9bn-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bn-1.
 ## UI-W292 results
 
 - W292-1 `result-overlap.cjs --width 390`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
@@ -19902,3 +19925,31 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W293-1.
+
+## UI-V9bn results (2026-12-03): all pass, no code
+- V9bn-1: the search count line comes before `#game-tiles` in the DOM (it is hidden with no query, so it is read only when shown). Pass.
+- V9bn-2: the featured card's top border is solid at 390. Pass.
+- V9bn-3: the "Today's pick" line is 13 px at 390. Pass.
+- V9bn-4: both "Achievements" and "Arcade" open links are 70 px tall at 390. Pass.
+- V9bn-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bo (the UI-V9bn queue is done).
+
+## Section UI-V9bo: next queue (2026-12-03)
+1. UI-V9bo-1 (Vision): the "Today's pick" card's game link is reachable by keyboard and has a focus ring at 390. Check: focus the pick's link, computed outline is not `none`. Files: css/app.css only if it fails.
+2. UI-V9bo-2 (Vision): the "Achievements" open link goes to the achievements dialog or page and back returns focus to it. Check: activate, then Escape, focus is back on the link. Files: js/lobby.js only if it fails.
+3. UI-V9bo-3 (Vision): the "Arcade" open link goes to the arcade view and the lobby's search is still reachable by "/" after. Check: activate Arcade, press "/", focus is in the search field. Files: js/lobby.js only if it fails.
+4. UI-V9bo-4 (Vision): the lobby's `.pg-pick` text names a real game (the pick's name is in the lobby catalogue). Check: the pick's name appears in `games`. Files: js/lobby.js only if it fails.
+5. UI-V9bo-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bo-1.
+## UI-W293 results
+
+- W293-1 `result-overlap.cjs --width 1280`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
+- W293-2 Added bingo, chuckaluck, twodice and pickcard to `tools/ui/result-overlap.cjs` (each a scripted round). At 320 px: 4 PASS, 0 overlaps. Penalty is not in the tool: its controls have no text labels, so it cannot be scripted by label (noted in the tool). The tool now covers 14 games.
+
+## Section UI-W294: next queue (each with its check)
+
+1. Vision: script Penalty in `result-overlap.cjs` by its control position (the first kick button in `.game`), so the tool covers all 15 games. Check: Penalty PASS at 320 px with a result line.
+2. Vision: run `result-overlap.cjs --width 320` across all 15 games. Check: 15 PASS, 0 SKIP, exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W294-1.
