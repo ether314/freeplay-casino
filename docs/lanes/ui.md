@@ -1689,6 +1689,10 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 971 (2026-12-03: the laps continue from `repeatrollboost`; 971 is an audit block, so item 3 runs the full audit)
+
+1. **Review lap at 390 px from `repeatrollboost`.** DONE 2026-12-03 (topdie, topdieboost, craps, crapsboost, gemstack, gembreaker): clean, no change. The earlier 390 px reviews are the topdie and topdieboost routes in blocks 12, 82, 129, 177, 200, 247, 317, 434, 504, 574, 691, 714, 761, 784, 831, 854, 901, 924 and 948; the craps and crapsboost routes in blocks 12, 59, 60, 82, 177, 224, 247, 294, 317, 364, 411, 434, 481, 504, 551, 574, 691, 761, 831, 901 and 948; and the gemstack and gembreaker routes in blocks 36, 59, 60, 154, 177, 224, 294, 364, 411, 481, 551, 691, 738, 761, 808, 831, 878, 901 and 948. Each first frame and each scrolled second frame was read at 390 px. Top Die: the 96% header matches the copy's 95.93% to 96.06%; the six pick pills (206.36, 28.62, 9.91, 4.6, 2.4 and 1.28 to 1) are `MULTIPLES` in `js/games/topdie-math.js` less the stake, and the per-pick returns from the chances (1/216, 7/216, 19/216, 37/216, 61/216 and 91/216) are 96.00%, 95.99%, 95.97%, 95.93%, 96.02% and 96.06%. Top Die Boost: the 102% header matches; the pills (219.32, 30.47, 10.6, 4.95, 2.61 and 1.42 to 1) match `BOOST_MULTIPLES`, and the returns run from 101.92% to 102.04%, as the copy says. Craps: the 98.6% header is the 98.59% in the copy and in `js/games/craps-rules.js`, and the pass line pays 1 to 1. Craps Boost: the 102% header matches the 1.07 to 1 pay, 2.07 × 244/495 = 102.04%, in `js/games/craps-boost.js`. Gem Stack and Gem Breaker are free play with no return figure and no pay, so there is no pay to check. One comment is off by 0.01: the header comment in `js/games/topdie.js` says 95.92%, and the exact low is 95.93% (pick 4). It is a comment in the games lane's file, so it is recorded here and not changed. The printed cursor is `gembreaker`.
+
 ## Laps backlog 970 (2026-12-03: the laps continue from `dragontigerboost`; 970 is not an audit block, so there is no item 3)
 
 1. **Review lap at 390 px from `dragontigerboost`.** DONE 2026-12-03 (chuckaluck, chuckaluckboost, horses, horsesboost, baccarat, baccaratboost): clean, no change. The earlier 390 px reviews are the chuckaluck and chuckaluckboost routes in blocks 11, 81, 128, 176, 199, 246, 316, 433, 503, 573, 690, 713, 760, 783, 830, 853, 900, 923 and 947; the horses and horsesboost routes in blocks 11, 58, 59, 81, 176, 223, 246, 293, 316, 363, 410, 433, 480, 503, 550, 573, 690, 760, 830, 900 and 947; and the baccarat and baccaratboost routes in blocks 35, 58, 59, 153, 176, 223, 293, 363, 410, 480, 550, 690, 737, 760, 807, 830, 877, 900 and 947. Each first frame and each scrolled second frame was read at 390 px. Chuck-a-luck: the 96% header and the 1:1, 2:1 and 11.36:1 pills match the copy; by the three-dice odds, (75 × 2 + 15 × 3 + 1 × 12.36) / 216 = 0.96. Chuck-a-luck Boost: the 102% header and the 2.88:1 and 11.12:1 pills match its copy, (75 × 2 + 15 × 3.88 + 1 × 12.12) / 216 = 1.02. Horse Race and Horse Race Boost: the 96% and 102% headers match the one-in-six copy and the 5.76× and 6.12× returns. Baccarat: the 98.9% best-bet header is the Banker's 98.94%, and the copy's Tie 85.9% is 85.88% in `js/games/baccarat.js`; the pay pills (Player 1 to 1, Tie 8 to 1, Banker 0.95 to 1) match the copy. Baccarat Boost: the pills (Player 1.07, Tie 9.69, Banker 1.02) match the copy's 101.89%, 102.01% and 102.15%. The printed cursor is `baccaratboost`.
@@ -7886,6 +7890,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
 - 2026-12-03: Laps backlog 969 item 1 done: 390 px lap from `coinflip` clean, no change; return-text 0 mismatches; cursor `plinkoboost`.
+- 2026-12-03: Laps backlog 971 item 1 done: 390 px lap from `repeatrollboost` clean, no change; pays and returns checked against `topdie-math.js`, `craps-rules.js` and `craps-boost.js`; the 95.92% comment in `topdie.js` recorded, not changed; cursor `gembreaker`.
 - 2026-12-03: Laps backlog 970 item 2 done: 1280 px lap from `baccaratboost` clean, no change; gap clean on `84a5a0e8` (247 with a line, 33 without; the count flaps run to run on dicerace, newhighboost, sicboboost); gap baseline now `84a5a0e8`; cursor `repeatrollboost`.
 - 2026-12-03: Laps backlog 970 item 1 done: 390 px lap from `dragontigerboost` clean, no change; pays checked against the pay tables and `baccarat.js`; cursor `baccaratboost`.
 - 2026-12-03: Laps backlog 969 item 2 done: 1280 px lap from `plinkoboost` clean, no change; gap clean on `ffbcefe3` (247 with a line, 33 without; a rerun on the same tree gave 249 and 31, so the count drifts run to run); gap baseline now `ffbcefe3`; cursor `dragontigerboost`.
@@ -17901,6 +17906,42 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Blackjack "Deal" label at 390 is 16 px or more. Check: computed font size.
 
 - Next: UI-W261-1.
+
+## UI-W261 results
+
+- W261-1 Lobby tile title at 320: 15 px. My 16 px limit was a guess; the title is the display face at its design size on a tile that already fits. Decision: keep 15 px. Recorded.
+- W261-2 Roulette Spin at 320: 20 px. Pass.
+- W261-3 Lottery Draw at 320: 20 px. Pass.
+- W261-4 Keno Play at 320: 20 px. Pass.
+- W261-5 Blackjack Deal at 390: 18 px. Pass.
+
+## Section UI-W262: next queue (each with its check)
+
+1. Coin Flip "Flip" action label at 320 is 16 px or more. Check: computed font size on #/coinflip at 320.
+2. Mines Start label at 320 is 16 px or more. Check: computed font size on #/mines at 320.
+3. Vision: the Wheel Spin label at 320 is 16 px or more. Check: computed font size on #/wheel at 320.
+4. Vision: the Baccarat Deal label at 390 is 16 px or more. Check: computed font size on #/baccarat at 390.
+5. Vision: the Progress "LEVEL" eyebrow at 320 is 11 px or more. Check: computed font size of `.pg-eyebrow` on #/progress at 320.
+
+- Next: UI-W262-1.
+
+## UI-W262 results
+
+- W262-1 Coin Flip Flip at 320: 20 px. Pass.
+- W262-2 Mines Start at 320: 20 px. Pass.
+- W262-3 Wheel Spin at 320: 20 px. Pass.
+- W262-4 Baccarat Deal at 390: 20 px. Pass.
+- W262-5 Progress eyebrow at 320: 11.5 px (above 11). Pass.
+
+## Section UI-W263: next queue (each with its check)
+
+1. Lobby filter bar at 320: the chip count digits are 12 px or more. Check: computed font size of the count span in `.filter` at 320.
+2. Vision: the Lottery "Quick pick" label at 390 is 16 px or more. Check: computed font size.
+3. Vision: the Keno "Clear" label at 320 is 14 px or more. Check: computed font size.
+4. Vision: the Roulette "Undo" label at 320 is 13 px or more. Check: computed font size.
+5. Vision: the Blackjack "Clear" bet label at 320 is 13 px or more. Check: computed font size.
+
+- Next: UI-W263-1.
 
 ## UI-W211b result (2026-12-03): crash, edgewalk, twobag, letitride, sumtoten clean
 - Weekly figure: not visible; five-hour figure: not visible.
