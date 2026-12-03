@@ -6243,3 +6243,14 @@ Written when the ninety-eighth queue closed. The 1x phone halo draw path stays p
 1. Sin lust and sloth at 390 by 844, 2x: `IDS=lust,sloth TARGET=<sin>-win W=390 H=844 DPR=2 MAX_MS=240000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn, and its PSNR at the drawn px with `ptpsnr.py` (the 288 copy against `<sin>-win.webp`, the sins' master). Each sin is a line.
 2. Sin win 288 rung at 292 device px and above: the envy case shows the 384 master is taken at 1366 by 768, 2x. Check: note in the `WIN_SIZES` comment in `js/games/slots.js` is accurate (a games-lane file: a comment-only change, logged in cross-lane if made). If the comment is right, no change; record it here.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-ninth, results (2026-12-03)
+1. Sins at 390 by 844, 2x: DONE, no change. The probe (`IDS=lust,sloth`, 16 and 26 spins) drew every sin's 288 win copy at 121 to 129 device px. `ptpsnr2.py` at 121 and 129 px (copy against the sin's `-win.webp` master): lust 45.6 and 45.4, wrath 45.3 and 45.2, gluttony 43.7 and 43.5, pride 42.1 and 41.9, sloth 42.2 and 42.0, greed 42.4 and 42.2, envy 41.8 and 41.6 dB. All pass.
+2. The `WIN_SIZES` comment in `js/games/slots.js` (the line that says the sins keep 288 then 384): DONE, no change. It describes the ladder, and the envy run (the master at 240 px, the 288 rung at 390 px) fits it. No edit.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundredth (2026-12-03)
+Written when the ninety-ninth queue closed. The 1x phone halo draw path stays parked.
+1. Sin win copies at 1366 by 768, 2x (the master case): `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1366 H=768 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: which copy (288 or master) is drawn for each sin at its px, and the PSNR of any 288 drawn (with `ptpsnr2.py`) at its px.
+2. Star burst at 1366 by 768, 2x: `IDS=slots W=1366 H=768 DPR=2 TARGET=star-burst MAX_MS=240000`. Check: the star's drawn file and px; its PSNR (the 288 copy against `star-burst.webp`) at the drawn px, or the master note if it draws the master.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
