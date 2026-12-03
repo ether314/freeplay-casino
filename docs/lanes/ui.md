@@ -13691,3 +13691,7 @@ Next: UI-W104-3 (the desktop filter pills, decision in UI-W93, record only) and 
 - UI-W103 item 3 DONE: `focus-return.cjs --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). The Escape path is the keyboard close; the Close button's reach at 320 is covered by the audit's clipped-dialog check (UI-W95 item 2, clean).
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
 
+- UI-W104 item 3 DECIDED (recorded in UI-W93, no change): the 36 px desktop pills are pointer targets; the 44 px rule is for phones.
+- UI-W104 item 4 DONE (measured): at 1280 by 800 the progress card is 315 px tall in two 471 px columns, and both columns end at 675 px: balanced, nothing to rebalance. No change.
+- Section UI-W104 closed (item 5 is the keyboard pass after any item 1 change; item 1 made none, so it is not needed).
+Next: write the UI-W105 queue. The lane has no open measured fault; the parked items (progress card labels, Paytable Star row) wait on the features and art lanes.
