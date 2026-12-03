@@ -21944,3 +21944,18 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 1. Lobby filter chips (`.filters .filter`) at rest at 320 px. Check: lowest at least 4.5:1.
 2. Lobby tile titles (`.tile-title`) at rest at 320 px. Check: lowest at least 4.5:1.
 - Next: UI-W339-1.
+
+## UI-W336 result (2026-12-03), decision shipped
+- Change: css/app.css, new rule `@media (max-width: 560px) and (max-height: 760px) { .game.keno .bj-panel > .bet-line { position: static; } }` after the keno dock block.
+- Before (320 by 700): bet line sticky at top 625, covering 75 px of the board's bottom row on first view.
+- After (320 by 700): bet line static at top 1504, board bottom 1194, cover 0. Play in the document and reachable by scrolling. Pass.
+- 390 by 844 (height above 760, rule not applied): unchanged, sticky at top 769, 75 px cover. Recorded; that is the decision's scope, not a fix.
+- `audit --ids keno --widths 320,390`: exit 0, clean. `fold-check --width 390 --height 844`: exit 0.
+- Rejected: moving the line markup (a games-lane file, larger change).
+- CHANGELOG entry added under the ui heading.
+
+## Section UI-W337: next queue (each with its check)
+1. Roulette at 320 by 700: decide whether the same static rule suits its dock (the wheel is still half under the dock on first view, recorded limit). Check: probe the wheel's coverage before and after, recorded here; ship only if the cover drops to 0 and the Spin control stays reachable.
+2. Keno at 390 by 844: the 75 px cover is a recorded limit at heights above 760. Check: a probe at 390 by 844 with the sticky line measuring the board's visible rows, recorded here as a decision (keep sticky, or make static).
+3. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` after each change.
+- Next: UI-W337-1.
