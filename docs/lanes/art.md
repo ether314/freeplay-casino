@@ -3825,7 +3825,16 @@ Written when the eighteenth queue closed. Each item names its check; the premise
 1. DECIDED 2026-12-03, no change (`aa1/aa1-boost-auto-390.png`, scratchpad): the Gem Rush Boost Auto spins dialog at 390 px, 2x. The chips, the cost note and Cancel and Start read; the whole cost note sits above the Start bar, and only its closing paragraph runs under the button, the shared design. So the 320 px finding (eighteenth queue, item 4) is narrow-width only, not a Boost fault. Item 2 is next.
 2. DECIDED 2026-12-03, no change, recorded as numbers (`aa2.cjs`, `aa2/` scratchpad): the base Gem Rush's Turbo pill at 390 by 844. `aria-pressed` reads true, and TOTAL BET moves from y 826.7 to 847.7 CSS px, a 21 px shift, the same as at 320 px (21 px). The 47 px shift in the thirteenth queue is therefore specific to the 3D route, not to phone height. The ui lane owns the fix. Item 3 is next.
 3. DECIDED 2026-12-03, no change (`aa3/aa3-gem3d-paytable-1280.png`, scratchpad): the 3D Gem Rush's Paytable at 1280 px, 2x. The WILD crown sprite is crisp, the top prize (×26352.19) is gold, the Star row is complete, and the table ends inside the dialog. Item 4 is next.
-4. The Gem Rush lobby's base tile at 390 px, 2x, at rest (no hover): the POPULAR badge and the frame. Check: a 2x capture, read by eye; the badge sits inside the tile.
-5. The notes: the nineteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+4. DECIDED 2026-12-03, no change (`aa4/aa4-base-tile-rest-390.png`, scratchpad): the base Gem Rush lobby tile at 390 px, 2x, at rest. The POPULAR badge sits inside the top-left corner, and the frame, crown, diamond and ruby ornament are whole. Item 5 is next.
+5. DONE 2026-12-03 (this line): the nineteenth queue's notes check; the twentieth queue is written below.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+### Queue, twentieth (2026-12-03)
+Written when the nineteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush 3D lobby tile at 320 px, 2x, at rest: the 3D badge and the crown, diamond and seven. Check: a 2x capture of the `.art-3d` card, read by eye; the 3D badge sits inside the tile.
+2. The base Gem Rush's Paytable at 390 px, 2x, the star note at phone width: the cyan star line and the note's rule. Check: a 2x capture, read by eye; the note's last line clears the Close button.
+3. The Gem Rush Boost Paytable at 320 px, 2x: the copper crown row and the top prize at the narrowest width. Check: a 2x capture, read by eye; the top prize stays gold and no multiplier wraps.
+4. The base Gem Rush at 390 px, 2x, idle: the reel glass and the crown symbols at rest. Check: a 2x capture of the reel window, read by eye; no symbol cut.
+5. The notes: the twentieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
