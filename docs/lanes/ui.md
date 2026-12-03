@@ -10927,3 +10927,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V43-1.
+- 2026-12-03: UI-V43-1 read (lobby at 320 by 568): the hero and the top of the daily card fill the first screen; the first tile is below the fold, the order decided in section 25. The hero's ornament across the frame is the 3D canvas (art lane, already handed over). No change.
+- 2026-12-03: UI-V43-2 PASS: the focused filter chip has a solid 2 px white outline at 1280 px, far above 3:1 on the dark background. No change.
+- 2026-12-03: UI-V43-3 read (Dice at 1280 by 800): the header, the return line and the controls read in order, nothing clashes. No change.
+- 2026-12-03: UI-V43-4 and 5 not needed (no CSS changed). Section UI-V43 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V44 from the Vision list.
