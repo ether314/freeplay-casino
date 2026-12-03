@@ -16235,3 +16235,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W199-1 (Blackjack result line at 390) and W199-3 to W199-5: not done this cycle; still queued.
 
 - Next: UI-W199-1 (Blackjack's result line at 390).
+
+## UI-W199 results
+
+- W199-1 Blackjack at 390 after Stand: the result message ("You win! +₿5.00") bottom 514. Pass.
+- W199-3 Dice at 320 after Roll: the result message bottom 412; Roll bottom 840. No sideways scroll. Pass.
+- W199-4 Slots at 390 after one Spin: Spin bottom 817; the win line bottom 570. Pass.
+- W199-5 Baccarat at 320: Deal bottom 841; `audit --ids baccarat --widths 320` clean. Pass.
+
+## Section UI-W200: next queue, by looking
+
+1. Roulette and Keno tap sizes at 320: `node tools/ui/tap-size.cjs --width 320 --ids roulette,keno` exit 0 (0 targets under 44 px).
+2. Dialogs at 390: `node tools/ui/focus-return.cjs` exit 0 (Escape returns focus to the control that opened it).
+3. Dialog paragraphs at 390: `node tools/ui/dialog-widows.cjs` exit 0 (no one-word last line).
+4. Small text at 390: `node tools/ui/small-text.cjs --below 11` counts and names the classes; record the count and the top classes; fix any class that is ours (app.css) and under 11 px on a player-facing line.
+5. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs` exit 0 or the list of findings recorded with their reasons.
+
+- Next: UI-W200-1 (Roulette and Keno tap sizes at 320).
