@@ -21445,3 +21445,17 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
 - Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
 >>>>>>> origin/main
+
+## UI-W319 results (2026-12-03)
+- W319-1 hover sweep at 1280 px over 22 game routes (background run, LIST_LOW=1): 18 routes pass; 3 fail; penalty has no matching controls.
+- Failing: dice "Roll under" 1.11:1, sicbo "Small 4–10" 1.24:1, bingo "FREE" 1.28:1. The cause is the same in all three: a selected or special control has a gradient fill (gold for `.on`, mint for `.free`), and the games' hover rule (css/dice.css:25, css/bingo.css, css/app.css:475 family) sets `background: rgba(255,255,255,.12)`, which removes the gradient. Dark text then sits on a dark panel.
+- Fix (css/app.css, UI-owned): on hover, restore the same gradient for `.dice-mode.on` and `.sb-bet.on` (gold) and for `.bg-cell.free` (mint), with `body` specificity. Verified after the fix at 1280 px: dice lowest 5.02:1 (₿10), sicbo 5.02:1, bingo 8.27:1 (FREE). All pass.
+- Not yet: a full hover sweep again after this fix (queued below).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W320: next queue (each with its check)
+
+1. Vision: rerun the full hover sweep at 1280 px over the 22 game routes in the background, with LIST_LOW=1. Check: 0 fail, or each failure recorded with its cause.
+2. Vision: the same hover sweep at 390 px (touch devices do not hover, so this is a control: `@media (hover: hover)` should keep it off). Check: lowest recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W320-1.
