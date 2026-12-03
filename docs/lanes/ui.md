@@ -11890,3 +11890,24 @@ Next: UI-W5-1.
 - 2026-12-03: UI-V82-4 PASS: `arcade-hud.cjs --widths 320`: no overflow or null text on 9 arcade routes at 320 px (exit 0).
 - 2026-12-03: UI-V82-5 PASS: `sr-names.cjs --width 320`: 281 routes at 320 px, every visible control has a name (exit 0).
 - Section UI-V82 closed: all five read-only checks pass at 320 px (dialogs, picture gaps, title sizes, arcade stats, names). The 320 by 568 fold count (259 of 263) is recorded in UI-V81-5, not fixed.
+
+### UI-W5 readings (2026-12-03)
+
+- 1. READ by eye (scratch screenshot `w5-progress-390.png`): the level card, challenge and chest cards fit at 390 px; the level bar and "0 of 25 XP" line are clear; "Claim 30 XP" is dim because it is not yet claimable (a state, not a fault). No change.
+- 2. PASS: `audit.cjs --ids lobby --widths 320`: clean (exit 0).
+- 3. READ by eye (scratch screenshot `w5-arcade-1366.png`): the Arcade column reads top to bottom with nothing cut off; the grey lines are above 11 px. Copy note, not changed: "Today's pick" and "Play today's pick" say the same thing twice; a copy decision for the owner's wording, recorded here.
+- 4. PASS: `picture-gap.cjs --min 10 --width 1366`: 100 pictures, none closer than 10 px (exit 0).
+- 5. READ (recorded, not a gate): `landscape-check.cjs --viewports 1280x800`: sideways 0; Close out of reach 0; main action below the viewport 2 (the parked roulette pair). Exit 1 on those two.
+- Section UI-W5 closed.
+
+## Section UI-W6: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tap-size.cjs --width` is fixed at 390 px; add a `--width` option (the tool's header says it measures 390 only) so the tap-target check runs at 320 and 1024 too. Check: `tap-size.cjs --width 1024 arcade` exit 0.
+2. Vision: `audit.cjs --ids lobby --widths 1024,1366` after the tile change. Check: clean.
+3. Vision: `name-check.cjs` and `title-check.cjs` standing guard. Check: both exit 0.
+4. Vision: `small-text.cjs --below 11 --width 390` standing guard. Check: 0 player-read text under 11 px.
+5. Vision: the Arcade's "Today's pick" copy note (UI-W5-3). Check: a decision recorded in this file, with the alternative rejected; no copy change without it.
+
+Next: UI-W6-1.
