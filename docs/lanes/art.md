@@ -4730,6 +4730,13 @@ Queue, ninety-sixth (2026-12-03), open
 
 Queue, ninety-seventh (2026-12-03), open
 1. DONE 2026-12-03 (cross-lane, js/lobby.js `heroGems`): before, the flat hero gems were 1.55, 1.55 and 1.78 at 390 by 844, 1x (crown, gold 7, coin), with WebGL off. Each gem now takes its drawn width: crown 124 px, coin 108, gold 7 93. After: 390 1x 0.94 to 1.20 and 390 2x 0.95 to 1.37; 1280 1x 1.29 to 1.51 (the crown 1.51 and the coin 1.50 are on the line, 1.280 wide drawn at 85 and 86 px; accepted as a limit, not tuned to a second width). Earlier text of this item: launch the lobby with WebGL off (`--disable-webgl --disable-3d-apis`) at 390 by 844, 1x, and read each flat gem's file and drawn width by name. Check: each 0.9 to 1.5. If the gems are still not in the DOM, record that and the flag that hides them.
-2. The lobby's sprite tiles at 1280 by 800, 2x, by name (the ninety-sixth item 1 covered 390). Check: every sprite 0.9 to 1.5. Record only.
+2. DONE 2026-12-03 (record): the lobby's 12 sprites at 1280 by 800, 2x read 1.12 to 1.35, all in the rule. No change.
 3. The 2D Gem Rush Boost Paytable's icons at 390 by 844, 1x (`#/slots`, Boost). The ninetieth block; record the file and ratio per icon, one line each.
 Ninety-seventh item 1 result: the flat hero gems with WebGL off are inside the rule at 390 (both densities) and at 1280 they read 1.29 to 1.51 (two on the line). The per-gem sizes are in js/lobby.js `heroGems` (cross-lane).
+Not yet done (ninety-seventh item 3): the Boost Paytable route was not found by the Paytable script (the script opens the base Paytable on `#/slots`). Next: find the route that shows `GEM RUSH BOOST` (grep js/main.js and js/games/slots.js) before measuring.
+
+Queue, ninety-eighth (2026-12-03), open
+1. Find the Gem Rush BOOST route (`grep -n "GEM RUSH BOOST" js/*.js js/games/*.js`), open its Paytable, and measure the icons at 390 by 844, 1x, by name. Check: each icon's file and ratio, one line per icon. Record only (the Boost icons share the base block).
+2. The flat hero gems with WebGL off at 320 by 568, 1x and 2x (the hero-ratio script in the scratchpad, q91, with the 320 case). Check: each gem 0.9 to 1.5. If one is over, record the drawn width and the file, and decide whether a per-width `sizes` is needed (one more cross-lane change to js/lobby.js, with the check).
+3. Decide and record the 1280 by 800, 1x hero gems (crown 1.51, coin 1.50 with WebGL off, from ninety-seventh item 1): either accept the two as the limit (the gems draw 85 and 86 device px there) or set a second `sizes` for the 1280 band. Check: the same script at 1280 by 800, 1x, with the decision recorded.
+
