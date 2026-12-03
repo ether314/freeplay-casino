@@ -11755,6 +11755,16 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: the total 390 by 844 folds after items 1 to 4. Check: the count is recorded; no route added to the list.
 
 Next: UI-V80-1.
+
+## Section UI-W1: the headings flake, fixed in the tool; lane backlog (numbering: this lane's own UI-W prefix, so it does not clash with the UI-V80+ sections written in parallel)
+
+- 2026-12-03: UI-V77-5 closed. `headings.cjs` read `ROW vaultrush` once in three runs alone: the check waited a fixed 300 ms after load, and a title can fade in later. Fix in `tools/ui/headings.cjs`: wait up to 3 s for a visible heading, then 150 ms. Three runs alone after the fix: clean, exit 0, 281 routes at 390 px each time.
+- Next: UI-W1-2 (below), the first item the other session's backlog does not cover.
+1. Vision: `audit.cjs --ids progress,arcade --widths 1024` (the laptop width for the two pages that have a table). Check: exit 0.
+2. Vision: `sr-names.cjs --width 390` after UI-V76 (a standing guard). Check: exit 0.
+3. Vision: `picture-gap.cjs --min 10 --width 768` after the lobby change. Check: exit 0.
+4. Vision: `text-widows.cjs --widths 390` once more after the other session's table-game CSS work, to confirm no game-screen line appeared. Check: no game-screen one-word line.
+5. Vision: `headings.cjs` standing guard after the fix. Check: exit 0 in a run alone.
 - 2026-12-03: UI-V80-1 decision: side-by-side hands REJECTED for Baccarat at 390 px. A hand can hold three cards (`.bac-card` 76 px wide at this width); two hands in a row leave each hand about 165 px, which fits three cards only at about 45 px wide, too small to read a rank. No change made. The remaining option is the layout-level one already noted (the road row out of the play column, about 26 px), which alone does not close the 193 px gap.
 - 2026-12-03: UI-V80-2 decision: Mines' bet-panel-in-one-row rejected as a route to the fold: even with the cells at 48 px, the readout and the chips shrunk, the Start button stays about 27 px below the fold (UI-V79-7). Recorded as a known limit; no change.
 - Next: UI-V80-3 (Dice Duel's payout pills, a copy change, cross-lane note first) and UI-V80-4 (Lottery picks), then the V80-5 count.
@@ -11764,3 +11774,4 @@ Next: UI-V80-1.
 - 2026-12-03: correction to UI-V80-5: the list I wrote above was not measured. `fold-check.cjs --width 390 --height 844` (run now) lists 16 folds before the next change: baccarat, baccaratboost (1037), boostdice (1036), dice (1046), diceduel and diceduelboost (875), keno and kenoboost (1469), lottery (902), mines and minesboost (961), roulette and rouletteboost (1805, 1834), threecard (854: on the edge, after main's change), threecardboost (881), wheel (1008).
 - 2026-12-03: threecard fix: `css/threecard.css` phone cards 58 by 84 px (was 62 by 90). `threecard` clear of the fold; `threecardboost` 881 to 863 px. Total 390 by 844 folds now 15. Audit clean on `threecard`, `threecardboost` at 320 and 390.
 - 2026-12-03: UI-V80-6 measured, not changed: plain Dice (`dice`, Roll bottom 1046 px, 202 px over at 390 by 844). Breakdown: the modes row 46 px, the slider 100 px, the readout two rows (75 px each, the two-column rule from `css/app.css` line 823, the lone-tile fix), the chips 60 px, the bet line 116 px. Three readout columns and 48 px chips would save about 95 px, leaving about 107 px; no partial change made. Recorded as a known limit; the owner's option is the readout in the slider's row, or the bet line in one row.
+- 2026-12-03: UI-V80-3 DONE (Dice Duel, and its boosted twin): the three payout pills on one line at 390 px. `js/games/diceduel.js` (cross-lane, logged in cross-lane.md): "Higher total · N:1" is now "Higher · N:1"; `css/app.css` (the duel's phone rule): the pill row is one line (the lone-pill grid from section 50 applies to other games, not this one). Roll bottom 875 to 837 px at 390 by 844. Folds 15 to 13. Audit clean on `diceduel`, `diceduelboost` at 320 and 390; paytable returns 0 mismatches.
