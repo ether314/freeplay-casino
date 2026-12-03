@@ -13120,3 +13120,11 @@ Next: UI-W69-2: `audit keyboard --ids roulette,mines,threecard` (the three other
 - Section UI-W69 closed (keyboard pass on six board screens: dice, slots, keno, roulette, mines, threecard).
 
 Next: UI-W70-1: write five new Vision items (the lobby's tile hover on desktop, and the focus rings on the boost screens) and start the first with `audit keyboard --ids vaultboost,gem3d,girls`.
+
+## Section UI-W70: focus on the boost, 3D and girls screens (2026-12-03)
+
+- 1. DONE: `audit keyboard --ids vaultboost,gem3d,girls`: clean on 3 screens (exit 0).
+- Vision items written for the next pass: the lobby's tile hover state on desktop (a hover read with `tap-size`-style probes, not run yet); the focus rings on the boost screens (done in item 1); the reduced-motion check on the lobby hero (read only, a feel-lane file); a contrast read at 1024 px (needs a `--width` option on `audit contrast`, not yet present); the game header's back link focus (covered by item 1's keyboard pass).
+- Section UI-W70 closed for item 1.
+
+Next: UI-W71-1: add a `--width` option to `audit.cjs contrast` only if it is missing (check `grep -n width tools/ui/audit.cjs`), then run `audit contrast --ids lobby --width 1024` and record. If the option exists, run it directly.
