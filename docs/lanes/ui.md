@@ -16535,3 +16535,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a one-line "Jump to games" link under the hero at phones shorter than 760 px. Check: the link's top on screen at 390 by 700 and its tap size (44 px) with `tap-size.cjs --width 390 --ids lobby` exit 0.
 
 - Next: UI-W208-1.
+
+## UI-W208-1 result
+
+- W208-1 Hero at 390 by 700 (css/app.css, phones up to 560 wide and 760 tall: padding 16 by 18, title 28 px, italic line 17 px): the card is 424 px (was 452). The check (under 360) is not met. Recorded reason: the card's height is the padding plus the text (152 px) and the art's row (63 px); the rest is the card's own layout, not a single rule I could find in the time box. Audit `lobby` at 390 clean. Decision: keep the art and the text, accept 424; reaching the games is item 5 (the "Jump to games" link) in the queue.
+- W208-2 and W208-3 (the filter pills' top at 390 by 700 and 844 at rest): not re-measured after this change; the 1214 figure at 700 is measured now (filter pills at 1214 to 1258).
+
+- Next: UI-W208-5 (the "Jump to games" link).

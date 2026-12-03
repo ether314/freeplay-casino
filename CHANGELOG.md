@@ -1,6 +1,9 @@
 ## UI lane: the Lucky Wheel's bet panel has a solid background on phones
 
 The Wheel's bet panel had a see-through top edge, so the pays table's numbers showed between the chips as the table scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
+## UI lane: the lobby's hero is a little shorter on short phones
+
+On phones up to 560 px wide and 760 px tall the hero card's padding, title and italic line are tighter, so the card is 28 px shorter (452 to 424 px at 390 by 700). The art and the text stay.
 
 ## UI lane: the Lucky Wheel's Spin stays on the phone's first screen
 
