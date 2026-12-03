@@ -13540,3 +13540,5 @@ Next: UI-W96-1 (Vision item 1).
 Next: UI-W96-2 (Vision item 2): `arcade-hud.cjs --widths 320`.
 - UI-W96 item 2 DONE: `arcade-hud.cjs --widths 320`: no overflow or null text on the 9 arcade routes (exit 0).
 Next: UI-W96-3 (Vision item 3): `focus-return.cjs --width 1280`.
+- UI-W96 item 3 DONE: `focus-return.cjs --width 1280`: 294 dialogs, 0 not opened, 0 focus failures (exit 0).
+Next: UI-W96-4 (Vision item 4): `text-spacing.cjs` on the lobby and five game screens.
