@@ -14385,3 +14385,5 @@ Next: UI-W120-1.
 5. Lobby search results at 390 px: type a query, screenshot the filtered tiles. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
 
 - Next: UI-W142-1 (keno at 320 px).
+- UI-W120 item 4 DONE (after the tool gained a widow count): `full-achievements --widths 320,390,1280 --widows` before the fix: 19 of 105 text blocks had a one-word last line at 320 px, 3 at 390 px, 0 at 1280 px. The fix is `text-wrap: balance` on the achievement rows (`css/app.css`, end of file, UI-W120): 0 at all three widths. `text-wrap: pretty` was tried first and left 1 at 320 px. Default-state checks: `text-widows --widths 320,390 --ids progress` 0 (exit 0); `audit --ids progress,lobby --widths 320,390` clean (exit 0).
+- Section UI-W120 closed (five items run; item 4 fixed, not just recorded).
