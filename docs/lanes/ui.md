@@ -12894,3 +12894,4 @@ Started: UI-W51-1.
 - Section UI-W51 closed. Vision list is empty again.
 
 Next: UI-W52-1: write five new Vision items for the game screens (not the page routes) at 561 px and 1024 px, each with its check, and start the first.
+- UI-W36 item 1, DONE (2026-12-03): Keno at 390 by 844 uses seven columns, so 80 numbers make 12 rows (the last row holds 3). Eight columns would make 10 rows, but at 390 px that leaves cells of about 36 px, under the 44 px floor. So the board cannot be made shorter at 44 px cells; the 1469 px Play position is the playing-surface case already decided. No change.
