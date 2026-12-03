@@ -18286,3 +18286,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: the no-match line's query quote uses the query as typed (not lowercased): check the probe "DICE" reads "No games match “DICE”" for zero results, or "68 games match “DICE”" for a match.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W224b-1.
+
+## UI-W224b result (2026-12-03): query shown as typed
+- Decision: `queryShown` keeps the trimmed query as typed for the two messages; `query` stays lowercased for matching and marks. Rejected: lowercasing only the display (would lose the typed case).
+- Probe: "DICE" → "68 games match “DICE”"; "ZZZZ" → "No games match “ZZZZ”. Clear search"; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-W225b-1 (Vision list to be refilled before the next section).
