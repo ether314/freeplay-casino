@@ -22374,3 +22374,27 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Vision: lobby tile hover lift at 390 px does not add a horizontal scroll or clip the tile's edge (`node tools/ui/audit.cjs --ids lobby --widths 390`, then a screenshot of the first two rows to inspect the hover state). Check: audit clean, and the screenshot shows no clipped tile edge.
 2. Vision: the win-line and lose-line colours at 390 px after a round on the three most-played games (dice, roulette, sicbo), re-run with `node tools/ui/result-contrast.cjs --ids <game> --width 390`. Check: each game exits 0.
 - Next: UI-W352-1.
+
+## UI-W351 results (2026-12-03): the lobby selector table at 390 px (text-contrast, one run per selector)
+| selector | measured | exempt | lowest | result |
+|---|---|---|---|---|
+| `.tile-title` | 280 | 0 | 13.56:1 | pass |
+| `.tile-blurb` (UI-W347a) | 280 | 0 | 12.22:1 (hover, 1280) | pass |
+| `.hero h1` | 0 | 1 | none (gradient fill, exempt by rule) | exempt |
+| `.hero p` | 2 | 0 | 13.77:1 | pass |
+| `.claim p` | 1 | 0 | 14.38:1 | pass |
+| `.claim-title` | 0 | 1 | none (gradient fill, exempt) | exempt |
+| `.section-head h2` | 0 | 1 | none (gradient fill, exempt) | exempt |
+| `button.filter` | 5 | 0 | 9.47:1 (selected chip, "All games · 280") | pass |
+| `.featured` | 1 | 0 | 17.87:1 | pass |
+| `.pg-card p` | 8 | 0 | 11.87:1 | pass |
+| `.jump-chip` (UI-W348) | 2 | 0 | 16.50:1 | pass |
+| header controls, hover (UI-W347a) | 4 | 0 | 10.98:1 | pass |
+
+Every measured row is at least 4.5:1. The gradient-filled headings are exempt under the audit's own rule (gradient text is read by the pixel audit, not this tool).
+
+## Section UI-W352: next queue (each with its check)
+1. Vision: the remaining game screens' result lines not yet covered (`result-contrast.cjs --ids <game>`): run it for each game whose screen has an outcome line, one run per game. Check: lowest per game recorded.
+2. Vision: the lobby's `.search-count` and `.no-match` at 390 px with `--type` (the `--type` option of text-contrast). Check: lowest recorded (the no-match and count were measured in UI-W327/W332 by hand: 13.23:1; confirm with the tool).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W352-1.
