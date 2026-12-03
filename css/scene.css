@@ -496,7 +496,7 @@ html .hl-calls { margin-top: 12px; }
 /* Mines' safe gem (◆) on the green safe cell: the gold measured 2.8:1 at full brightness, so it takes the dark green ink the Keno hits use. */
 .mn-screen .mn-cell.safe .mn-gem { color: #06240f; }
 
-.art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+.art.art-slots.art-machine { background: image-set(url('../assets/machine/reel-velvet-384.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 
 @media (min-resolution: 2.5dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 

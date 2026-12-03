@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round thirty-nine, 2026-12-03; round thirty-eight is closed: items 1, 2, 4 and 5 pass, item 3 decided)
 
-1. (QUEUED) Lobby pictures at 390 px 2x and 3x: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs` and `DPR=3`, the default lobby route. Check: the list of over-size pictures is recorded; each art item gets its own line; the roulette decision (round thirty-six item 6) is cited, not re-measured.
-2. (QUEUED) Lobby pictures at 1280 px 1x and 2x (`WIDTH=1280`): the same sort as item 1 on the desktop lobby. Check: the list is recorded with each picture's drawn size.
+1. (DONE 2026-12-03, PASS, read) Lobby at 390 px: 2x has one overage, the roulette wheel at 1.6 times (the recorded trade-off, round thirty-six item 6); 3x has none. Nothing new to add. Original item:: `WIDTH=390 DPR=2 node tools/playtest/picture-sizes.cjs` and `DPR=3`, the default lobby route. Check: the list of over-size pictures is recorded; each art item gets its own line; the roulette decision (round thirty-six item 6) is cited, not re-measured.
+2. (DONE 2026-12-03, PASS, one cross-lane change) Lobby at 1280 px 1x: the slots tile's velvet (`css/scene.css` line 499, the `.art-slots.art-machine` rule) drew the 512 copy at 1.62 times; it now draws `reel-velvet-384.webp` at 1x (the 512 copy stays at 2x). The roulette wheel at 3.2 times on 1x is the recorded trade-off; at 2x the roulette is at 1.6 times, the same trade-off. Logged in `docs/lanes/cross-lane.md`. Also noted: `fingerprint.cjs --check lobby` reports the lobby as NEW (no baseline in `fingerprints.json`), not a moved route; the lobby baseline is not added here. Original item: (`WIDTH=1280`): the same sort as item 1 on the desktop lobby. Check: the list is recorded with each picture's drawn size.
 3. (QUEUED) Blackjack and dice pictures at 390 px 1x (`WIDTH=390 DPR=1 node tools/playtest/picture-sizes.cjs blackjack dice`): the copies named in `js/` for the cards and the dice. Check: the list is recorded; a flagged copy with a 320 or 128 px sibling gets its copy; a flagged copy with no sibling is named for the games lane.
 4. (QUEUED) Gem Rush at 1920 by 1080, 2x: `WIDTH=1920 DPR=2 node tools/playtest/picture-sizes.cjs slots`, the full-HD desktop at the retina density. Check: the list is recorded; the stage (`stage-gem-2x.webp`) is noted with its drawn size.
 5. (QUEUED) Gem Rush route sharpness at 390 px 2x, reading the phone stage and the reels by eye (scratch capture): `shot.cjs` at DPR 2 is not available, so use the scratch playwright script (`coin/logo.cjs` pattern) on `slots` at 390 by 844, 2x. Check: a crop read by eye; no softening introduced by rounds thirty-five to thirty-eight.
 
-Round thirty-nine: queue open (items 1 to 5). Next: item 1.
+Round thirty-nine: items 1 and 2 are done; items 3 to 5 are queued. Next: item 3.
 
 ### Vision (round thirty-eight, 2026-12-03; round thirty-seven is closed: items 1 to 5 done or read)
 
