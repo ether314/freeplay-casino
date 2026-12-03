@@ -23526,3 +23526,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Item 3, text widows at 320, 390 and 1280 px (`text-widows.cjs`): 4308 paragraphs and titles measured across 281 screens and the lobby, 0 one-word last lines. Exit 0. Pass; the 11.5 px filter pills create no new widow.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: second-set item 4 (focus-return at 844 by 390; add a width option if needed).
+
+## UI-W377 results (2026-12-03): second Vision set, item 4
+- focus-return.cjs gained `--height N` (default 844; shared tooling, UI lane). Parses.
+- `--width 844 --height 390`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 5 (picture gap, `picture-gap.cjs --min 10`).

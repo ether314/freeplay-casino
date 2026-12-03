@@ -35,7 +35,10 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
   let next = 0;
   async function worker() {
     const WIDTH = Number((process.argv[process.argv.indexOf('--width') + 1])) || 390;
-    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
+    // UI-W376-4: --height sets the viewport height (default 844), so the check can run at a phone held sideways (844 by 390)
+    const hi = process.argv.indexOf('--height');
+    const HEIGHT = (hi >= 0 && Number(process.argv[hi + 1])) || 844;
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
