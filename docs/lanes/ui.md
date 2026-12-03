@@ -20772,3 +20772,10 @@ The lobby checks now pass on the first measurement. This section starts with the
 4. UI-V9cu-4: `audit --ids lobby --widths 320,390` exit 0 after each of the above. Check: exit 0.
 5. UI-V9cu-5: `keyboard` audit exit 0 after the section. Check: exit 0.
 - Next: UI-V9cu-1.
+
+## UI-V9cu progress (2026-12-03)
+- V9cu-1: rejected. The no-match message is already a polite live region (`js/lobby.js`, `noMatch`). Making it a heading would add a transient message to the page outline. Decision: keep the paragraph and the live region. No change.
+- V9cu-2: already in place. Each chip's text carries its count ("Slots · 68", from `renderFilters`), so its accessible name includes the count. Pass, no change.
+- V9cu-3: decision: keep. The count line is the query's feedback, so a polite announcement per change is intended. No change.
+- V9cu-4 and V9cu-5: still to run after the next code change (the section has none yet).
+- Next: the section needs a real code change. Its next Vision item is UI-V9cv (to be written from the lobby audit output).
