@@ -3760,9 +3760,9 @@ Items 1, 2 and 4 are decided; item 3 is a finding handed to the ui lane; the ele
 Written when the eleventh queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change, with the win-state limit kept: the base crown symbol on the reel glass at 320 px, idle (`r1/r1-reels-slots-320.png`, scratchpad). The gold crowns read clearly on the purple glass, and the glare crosses them without hiding them. The win state is not read: it needs a real reel win, as recorded in the ninth queue. Item 2 is next.
-2. The 3D Gem Rush's STOP at 320 px during an auto run, 2x: whether it matches the flat machine's STOP at the narrowest phone. Check: `n3`-style capture at 320 px, read by eye against `m1/m1-stop-slots-320.png`.
+2. DECIDED 2026-12-03, no change: the 3D Gem Rush's STOP at 320 px, 2x during an auto run (`r2/r2-stop-gem3d-320.png`, scratchpad). It matches the flat machine's STOP at the same width: a white label on the same red, with the sheen glints at the left edge. Item 3 is next.
 3. The Boost Paytable's star note's copper rule at 390 px, 2x: whether the rule reads against the copper-tinted dialog at phone width. Premise: the 320 px read is decided; this item checks 390 px. Check: a 2x capture of the note at 390 px, read by eye.
 4. The lobby's 3D tile hover at 390 px, 2x: whether the hover lift keeps the 3D tile's art whole. Check: a 2x capture of the hovered 3D tile, read by eye.
 5. The notes: the twelfth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the twelfth queue's last line.
 
-Item 1 is decided; item 2 is next.
+Items 1 and 2 are decided; item 3 is next.
