@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 929 (2026-12-03: the laps continue from `twinboost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `twinboost`.** Check: the six first screens from `shots --after twinboost --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+1. **Review lap at 390 px from `twinboost`.** DONE 2026-12-03 (tworeel, tworeelboost, neighbour, neighbourboost, alldiff, alldiffboost): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Twin Reels and Twin Reels Boost routes in blocks 40, 110, 134, 158, 205, 275, 345, 392, 462, 532, 719, 742, 789, 812, 859 and 882; the Neighbor Dice and Neighbor Dice Boost routes in blocks 40, 87, 110, 134, 205, 252, 275, 322, 345, 392, 439, 462, 509, 532, 579, 719, 789 and 859; and the All Different and All Different Boost routes in blocks 17, 87, 134, 182, 205, 252, 322, 439, 509, 579, 696, 719, 766, 789, 836, 859 and 906 (All Different Boost also in block 369). Each first screen was read: the Twin Reels frame with two reel tiles, the Two sevens, Two bars, Two bells and Two cherries pills, the chip row, and Spin inside the gutter; the Twin Reels Boost frame with the same layout and its pill values; the Neighbor Dice frame with two dice in the stage, the Faces one apart and Otherwise pills, the chip row, and Roll inside the gutter; the Neighbor Dice Boost frame with the same layout; the All Different frame with three dice, the Three different faces and Any match pills, the chip row, and Roll inside the gutter; and the All Different Boost frame with the same layout and its pill values. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `alldiffboost`. Item 2 (the 1280 px lap from `alldiffboost`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`e32ffdfd`, set by laps 928 item 2).
 3. **The full `audit all` is due in this block.** Laps 929 is 2 mod 3 (929 = 3 × 309 + 2). Check: `node tools/ui/audit.cjs all --report <scratchpad>/all1329.txt` (about eight minutes: background, one explicit pid wait, then read the report) exits 0 with `ALL: clean` and `DONE exit=0`, and that line is read. If a run exits 2 with `AUDIT failed to run`, or exits 1 on a finding, it is not clean: rerun it, and record every run. A background line sets its variables before the `&`, or uses absolute paths.
 
@@ -7617,6 +7617,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 929 item 1 done: 390 px lap from `twinboost` (six first screens, `tworeel` to `alldiffboost`) read; `check --ids` clean, exit 0; no change. Cursor: `alldiffboost`.
+- 2026-12-03: Shared file: other UI sessions (branches `claude/festive-wright-aizz9r` and `claude/gracious-dijkstra-xgnpsc`) append `UI-Wnnn` sections to this file (seen at `6fcadb55`). On a merge conflict in this file, keep main's version and reapply only this lane's lines.
 - 2026-12-03: Laps backlog 928 item 2 done: 1280 px lap from `bellbonusboost` (six screens, `stardouble` to `twinboost`) read; `audit centre` clean, exit 0; `audit gap` ran because the covered files changed on `main` (30 files since `89f7624f`): `GAP: clean (280 screens at 1280 px; 247 with a line under a stage, 33 with no line)`, `DONE exit=0`; no change. Sweep baseline now `e32ffdfd`. Cursor: `twinboost`.
 - 2026-12-03: Laps backlog 928 item 1 done: 390 px lap from `doubles` (six first screens, `acehunt` to `bellbonusboost`) read; `check --ids` clean, exit 0; no change. Cursor: `bellbonusboost`.
 - 2026-12-02: AA1 done: `css/app.css` line 89, the shared `.label` on desktop is 13px (was 12px; phones already 13px at line 702). Under 13 px at 1280 by 844: 414 to 142 elements on 265 to 24 routes. Full layout audit clean at six widths (280 screens and the lobby). Text widows 94 of 4293 (was 94 of 4302, the same count); folds 22 before and after. Dice screen at 1280 by 800 read: nothing wraps or clips.
@@ -14512,3 +14514,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W146-1 (blackjack at 768 px).
+
+
+## Section UI-W146 result (2026-12-03): queue done, all clean
+
+- Blackjack at 768 px: audit clean; table, chips, bet line and Deal fit. Header wraps "Your numbers" (decided limit). No change.
+- Baccarat at 768 px: audit clean; hands, zones, chips and Deal fit side by side. Games lane file, read only.
+- Vault Key at 320 px: audit clean; cards, odds pills, chips, bet line and Deal fit. No change.
+- Lobby tile grid at 390 px: audit clean; one full-width column, gutter fine. Captured as one viewport of the grid (the full grid is 86,000 px tall, so a full-page shot is unreadable; use the grid viewport).
+- Dice at 390 px, Roll under: audit clean; table, stat boxes, chips and Roll fit. Nit: "Payout on win" and "Profit on win" wrap to two lines, so their values sit a few px lower than "Multiplier". Recorded as UI-W147 item 1.
+
+## Section UI-W147: next queue, by looking
+
+1. Dice stat boxes at 390 px: align the three values on one baseline when a label wraps (a box-level grid or fixed label height in the dice styles, games lane file: cross-lane note). Check: `audit --ids dice --widths 390` exit 0 plus the screenshot read, and the three value tops measured equal within 2 px.
+2. Lobby tile grid at 1280 px: capture one viewport of the grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the viewport read.
+3. Keno at 1280 px: screenshot the board and pays. Check: `audit --ids keno --widths 1280` exit 0 plus the screenshot read.
+4. Roulette at 1280 px: screenshot the layout and bet row. Check: `audit --ids roulette --widths 1280` exit 0 plus the screenshot read.
+5. Slots (Gem Rush) at 390 px: screenshot the reels and controls. Check: `audit --ids slots --widths 390` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W147-1 (dice stat boxes at 390 px).

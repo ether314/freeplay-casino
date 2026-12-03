@@ -4351,7 +4351,16 @@ Queue, seventy-third (2026-12-03)
 Written when the seventy-second queue closed. It checks the sixty-fourth queue's shipped change (the 144 px drum texture, 6ce9fda1) by eye, since the change was verified only by its loaded requests and the arithmetic.
 
 1. DECIDED 2026-12-03, no change: the 3D drum at 320 by 640, 3x after the 144 px change (`q28/q73/drum144/drum-320.png`, `q28/q57/drum.cjs`): five reels render with crisp gems, the crown, the sevens and the gold bars, and the page raises no error. No visible softness at this size. The change stands.
-2. The same drum at 390 by 844, 3x (the 192 band, unchanged by the change), as the control for item 1. Check: the drum reads with the same crispness; decided either way, with the capture named.
+2. DECIDED 2026-12-03, no change: the drum at 390 by 844, 3x, the 192 band, as the control (`q28/q57/drum390/drum-320.png`; the file name comes from the script, which saved the 390 px frame under that name): all five reels are crisp, the same as at 320 with the 144 band. The change does not soften the 192 band.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 2 and 3 are open; item 2 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
+Items 2 and 3 are closed; item 3 closes the queue.
+
+Queue, seventy-fourth (2026-12-03)
+Written when the seventy-third queue closed. Three open items, each a look at a drum band the 144 change did not touch, on the same method.
+
+1. The drum at 1280 by 800, 2x (the 288 band at a desktop stage width): the capture read by eye for crispness, against the 384 band's reel at 1920. Check: a capture named, read by eye, decided either way.
+2. The drum at 1920 by 1080, 2x (the 288 band at the widest common desktop, reel near the 300 px limit): the same read. Check: decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
