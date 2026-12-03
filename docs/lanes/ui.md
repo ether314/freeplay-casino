@@ -11660,6 +11660,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 4. PASS: the blurb is in the 390 px widows run (UI-V75 item 4 is covered by the 390 px count of 0 after the change, UI-V74-1).
 - 5. PASS: `arcade-hud.cjs --widths 390,1280`: no overflow or null text on 9 arcade routes (exit 0).
 - Section UI-V75 closed.
+- 2026-12-03: V74-5 resolved as a recorded limit, not a regression: `fold-check.cjs --width 390 --height 844` on the baseline commit 96f6ff2f (2 December, a worktree, since removed) has 20 folds; the current tree has 18 (the same table-game class). The phone fold of the table games predates this pass; recorded, nothing changed.
 
 ## Section UI-V76: lane backlog from the Vision list (Vision)
 
