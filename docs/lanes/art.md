@@ -117,6 +117,16 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-three, 2026-12-03; round thirty-two is closed: items 1 to 5 pass)
+
+1. (QUEUED) Gem Rush at 1366 by 768 (the common laptop size): `node tools/assets/check-contrast.cjs --width=1366 --height=768 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (QUEUED) Gem Rush at 2560 by 1440 (the large desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=2560 slots`. Check: exit 0, no soft raster image named.
+3. (QUEUED) Slots boost phone weight breakdown: find the unlisted ~70 KB in `weight.cjs --width=390 --dpr=2 slotsboost` (the reel and sprite files the tool does not list in its categories), and record which copies they are, in bytes. Check: the breakdown sums to the total, and the figure is in this section.
+4. (QUEUED) Gem Rush at 2x desktop 1280 by 800: `node tools/playtest/broken-images.cjs --dpr=2 slots gem3d` at 1280 is not covered (it tests 320 and 390 only); extend the check's width list by an argument, or record that it is not covered. Check: exit 0 at the width chosen.
+5. (QUEUED) Gem Rush big win at 320 by 568 (the short phone): `node tools/playtest/bigwin-shot.cjs <out>` at 320 by 568 (add the width as an argument if the script has none). Check: a read by eye, no halo or ribbon cut by the viewport beyond the known ribbon handoff.
+
+Round thirty-three: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round thirty-two, 2026-12-03; round thirty-one is closed: items 1 to 5 done or decided)
 
 1. (DONE 2026-12-03, PASS) Gem Rush at 1280 by 720: `check-contrast.cjs --width=1280 --height=720 slots`, 16 text elements, 0 under, exit 0. Original item: Gem Rush at 1280 by 720 (the short desktop): `node tools/assets/check-contrast.cjs --width=1280 --height=720 slots`. Check: exit 0, 0 text elements under the threshold.
@@ -125,7 +135,7 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Phone weights at 390 px, 2x: slots 552 KB (89 requests), slotsboost 545 KB (90 requests), both under the 770 KB budget, exit 0. Round thirty's slotsboost figure was 537 KB; the 8 KB rise is the same route's other art (242 to 242 KB) and js/css unchanged, so the cause is not recorded here. Original item: Gem Rush and Boost picture weights at 390 px, 2x (`weight.cjs --width=390 --dpr=2 slots slotsboost`) recorded in bytes beside round thirty's figures. Check: both under the 770 KB phone budget.
 5. (DONE 2026-12-03, PASS) Lobby tiles at 390 px: `tile-art.cjs --width=390` gives 0 findings on 280 tiles, exit 0. Original item: Lobby Gem Rush tile at 390 px (`tile-art.cjs --width=390`, the common phone width). Check: 0 findings on 280 tiles, exit 0.
 
-Round thirty-two is closed: items 1 to 5 pass. The next round is to be written.
+Round thirty-two is closed: items 1 to 5 pass. Round thirty-three is queued above; next is its item 1.
 
 ### Vision (round thirty-one, 2026-12-03; round thirty is closed: items 1 to 5 done or covered)
 
