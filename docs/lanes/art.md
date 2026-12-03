@@ -6224,3 +6224,8 @@ Written when the ninety-seventh queue closed. The 1x phone halo draw path and th
 1. Halo 192 copies at 1366 by 768, 2x: `sinwin2.cjs` with `W=1366 H=768 DPR=2` until a 192 copy is drawn, then `ptpsnr.py` at the drawn px. Check: the file drawn and its PSNR, or the line "no 192 drawn" with the spin count.
 2. Sin win 64 copies at 320 by 568, 2x (a phone's smallest win cell): `sinwin2.cjs` with `W=320 H=568 DPR=2`. Check: the file drawn and its PSNR at the drawn px, or "no win" with the spin count.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-eighth, results (2026-12-03)
+1. Halo 192 at 1366 by 768, 2x: NO 192 DRAWN in 15 spins. The wins drew the 384 masters: amethyst-halo at 206 device px and crown-halo at 225 px. This fits the rule: 192 is smaller than the 206 px drawn, so the browser takes the next candidate up.
+2. Win copies at 320 by 568, 2x: DONE, no change. `sinwin2.cjs` (7 spins) drew `star-burst-288.webp` at 100 device px three times; `ptpsnr.py 100` gives 44.1 dB against `star-burst.webp`.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
