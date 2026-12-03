@@ -23508,3 +23508,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Lobby: the tile grid name is read before its first tile (group label, then tiles). Check: probe the first tile's ancestor chain for the labelled group.
 3. Lobby: the filter tabs' `aria-selected` follows a click. Check: click the second tab and read `aria-selected`.
 - Next: UI-W406-3.
+
+## UI-W406 results (2026-12-03)
+- 1. Jump chip names: "Gem Rush Slots", "Dice Roll Table". Pass.
+- 2. Tile group: the first tile sits inside a `role="group"` labelled "Games". Pass.
+- 3. Filter `aria-selected` after a click: Slots is "true", the others "false". Pass.
+
+## Section UI-W407: five more Vision items, each with its check
+1. Lobby: the "Clear search" button sits inside the no-match group so it is read with its message. Check: probe the `.no-match-clear` ancestor chain for a shared container with `.no-match`.
+2. Game screens: the header's game title is an H1 that screen readers reach first on each game. Check: the first heading on dice is the H1 "Dice Roll" (UI-W390-4 says yes; re-check on roulette).
+3. Lobby: the hero's H1 and H2 are the first two headings in document order. Check: `h1, h2` order on the lobby.
+4. Game screens: the bet input-free bet line total updates announce nothing noisy (no live region) — confirmed in UI-W398. Check: no `aria-live` on `.bet-line` value (regression guard).
+5. Lobby: the search field's count line is read after the field (describedby order). Check: the count element's DOM position is after the field.
+- Next: UI-W407-2 (roulette H1).
