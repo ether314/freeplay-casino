@@ -13542,3 +13542,5 @@ Next: UI-W96-2 (Vision item 2): `arcade-hud.cjs --widths 320`.
 Next: UI-W96-3 (Vision item 3): `focus-return.cjs --width 1280`.
 - UI-W96 item 3 DONE: `focus-return.cjs --width 1280`: 294 dialogs, 0 not opened, 0 focus failures (exit 0).
 Next: UI-W96-4 (Vision item 4): `text-spacing.cjs` on the lobby and five game screens.
+- UI-W96 item 4 DONE: `text-spacing.cjs --ids lobby,dice,baccarat,keno,roulette,mines` at 390 px (WCAG 1.4.12 spacing): clean on 6 routes, no clipped or overflowing text (exit 0).
+Next: UI-W96-5 (Vision item 5): `sr-names.cjs` on the lobby and the five busiest games.
