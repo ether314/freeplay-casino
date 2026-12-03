@@ -49,4 +49,5 @@ halo288 = halo.resize((288, 288), Image.LANCZOS)
 os.makedirs(OUT, exist_ok=True)
 halo.save(os.path.join(OUT, "crown-halo.webp"), "WEBP", quality=90, method=6)
 halo288.save(os.path.join(OUT, "crown-halo-288.webp"), "WEBP", quality=90, method=6)
+halo.resize((128, 128), Image.LANCZOS).save(os.path.join(OUT, "crown-halo-128.webp"), "WEBP", lossless=True, method=6)  # lossless 128 rung (art lane, queue 156.1): 47.2 dB at 63 px
 print("wrote", os.path.join(OUT, "crown-halo.webp"), "and crown-halo-288.webp")
