@@ -6799,3 +6799,14 @@ Written when the one-hundred-fortieth queue closed. Nothing is parked.
 1. Win sweep at 1920 by 1080, 2x for the gems and the sins with the masters (`IDS=slots,lust SIZES=1920x1080@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`): expect masters by construction. Check: the RESULT line, and any 288 copy measured at its px.
 2. Lobby at 1280 by 800, 1x, without a scroll (the first screen at a laptop size): `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img`. Check: the RESULT line and the count (the phone's first screen had one image; the laptop's may show more).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-first, results (2026-12-03)
+1. Win sweep at 1920 by 1080, 2x (slots and lust): DONE. RESULT every copy at or above 39 dB, 14 copies (masters at 293 to 302 px, by construction; no 288 at this width).
+2. Lobby at 1280 by 800, 1x, without a scroll: DONE. 9 images on the first screen; RESULT every icon at or above 39 dB (7 raster, 1 vector). The laptop's first screen shows 7 raster tiles (the phone's showed none). Lowest in this set is the crown at 116 px, 41.3 dB if drawn; the row values are unchanged.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-forty-second (2026-12-03)
+Written when the one-hundred-forty-first queue closed. Nothing is parked.
+1. The phone tile row, first screen at 390 by 844, 2x with `SCROLL_PX=400` (done earlier: 5 images, all passing). Re-run with `SCROLL_PX=200` to see whether the dice or the tiles show earlier. Check: the RESULT line and the count at that scroll.
+2. Gems' Paytable at 390 by 844, 1x (the phone's 36 px icons, the 64 copies): `SIZES=390x844@1 IDS=slots node tools/playtest/paytable-sweep.cjs` (done earlier this round at 390 by 844, 1x: 8 icons, 48.3 to 48.9 dB). Re-run to confirm the values. Check: the RESULT line and each value to 0.1 dB.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
