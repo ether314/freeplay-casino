@@ -16740,3 +16740,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: a very long query (60 characters) does not overflow the count line at 320 px (`overflow-wrap`). Check: probe scrollWidth = clientWidth at 320 with a 60-character query.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W194b-1.
+
+## UI-W215-3 result
+
+- W215-3 Arcade "Try next" line at 320 by 844: two lines (48 px). `text-widows.cjs` at 320 is 0 one-word last lines. Pass; no change.
+- W215-4 (the hero italic line at 320 by 640) and W215-5 (the progress header above 660 at 390 by 700; measured at 678 in UI-W211-1, so not met): W215-5 needs a rule to lift the progress header 18 px; not started, queued.
+
+- Next: UI-W215-5.
