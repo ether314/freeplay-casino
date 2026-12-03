@@ -18058,3 +18058,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids dicerace,diceclimb,diceclimbboost --widths 390` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W213b-1.
+
+## UI-W213b result (2026-12-03): gem group at 1024 and dice climb at 390 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids gembreaker,gem3d,vaultrush --widths 1024`: exit 0.
+- 2. `audit --ids dicerace,diceclimb,diceclimbboost --widths 390`: exit 0.
+
+## Section UI-W214b: next queue (2026-12-03)
+1. Vision: `audit --ids sumtotenboost,twobagboost,letitrideboost --widths 1280` exit 0.
+2. Vision: `audit --ids edgewalkboost,crashboost,blackjackboost --widths 320` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W214b-1.
