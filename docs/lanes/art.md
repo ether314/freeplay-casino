@@ -5036,3 +5036,55 @@ Eighteenth Vision 1 and the Blocked 320 px entry (RESOLVED 2026-12-03, cause fou
 - Cause: a same-URL image earlier on the page sets the copy the tile crowns take. Not a srcset bug in the art copies.
 - Decision (no repo change): the hero's 288 is needed at 122 CSS px, 2x, so the bytes are paid already; the tile reuses them. A 192 pick for the tiles would save nothing while the hero fetches 288, and the hero's `sizes` belongs to the ui lane. With WebGL on, the flat hero gems are not downloaded (the JK note), so the tile picks its own copy there; that case is not measured here.
 - Earlier Blocked entry: resolved by this cause. The three tried attempts stay recorded as the evidence.
+
+Eighteenth round: the 320 by 568, 1x tile gems (found 2026-12-03, a live defect, fixed as a cross-lane change for the ui lane):
+- Measured at 95 device px (PIL, premultiplied Lanczos, over the lobby ground): emerald-96 37.55 dB, topaz-96 38.26 dB, crown-96 35.99 dB, diamond-96 35.35 dB (all under 39); star-96 41.09 and seven-96 42.82 pass. The page's `sym3()` offered the 96 px copy to every symbol but the coin, so the 1x 320 browser took `emerald-96` and `topaz-96`, which are under the bar. (The crown and diamond take 128 and 144 by the hero's reuse, so their 96 copies were never served.)
+- Fix (cross-lane change, `js/lobby.js`): `SHARP_AT_1X` gains `topaz`; `s96` no longer lists `emerald` or `topaz`. Result at 320 by 568, 1x: emerald-128 1.35 (48.77 dB), topaz-128 1.35 (48.90 dB). Checks: 2x 320 picks unchanged (192, 1.02); 390 by 844 2x unchanged (288, 1.35); 390 by 844 1x 128 at 1.20; `sprite-ratio.cjs --routes lobby` exit 0, 0 out-of-band rows.
+- Rejected: keeping topaz out of the sharp set (it takes 144 at 1.52 times, 35.6 dB, which is worse); re-encoding the 96 copies (the 96 px render cannot match the 384 detail at 95 px: the failure is the size, not the encode).
+- Whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`): run on the changed tree in the background; the result line is recorded below once the run ends.
+- Whole-lobby smoke on the changed tree (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, 2026-12-03): exit 0, 281 route results, every one `"errors": "none"`, no error lines. Shipped as `df6666ee` with `ship.cjs --smoke dice,slots,gemhd` (the merge conflict in `cross-lane.md` was two appended log lines, both kept).
+
+Eighteenth Vision 3 (DONE 2026-12-03, a live defect, fixed as a cross-lane change for the games lane): the Paytable icons (`spriteIcon` in `js/games/gem3d.js`) at 390 by 844, 2x draw 104 device px and took the 144 copy. Measured at 104 px (premultiplied, over the ground, 39 dB bar): 144 fails for crown 35.0, emerald 34.4, topaz 34.9, ruby 35.0, amethyst 36.1; 192 passes for all (48.8 to 53.6); diamond 144 passes (45.0), seven 41.3, bars 39.9. Fix: the 144 band becomes 192 (`dev > 90 ? 192`). The 64 copy at 52 px (1x 390) and the 96 copy at 68 px (1x desktop) also pass (43.7 to 51 dB), so those bands are unchanged. The sprite ratio check had passed this case (144 at 1.38), so the ratio band alone is not a bar: the PSNR check is the one that catches it.
+- Eighteenth Vision 4 (DONE 2026-12-03, `q107/netlog-coin320.cjs`, 320 by 568, 1x): the Vault coin requests `coin-128.webp` (ratio 1.32 at 97 device px, 47.9 dB at that size).
+- Eighteenth Vision 5 (CHECKED 2026-12-03): the ui notes on `origin/main` still have no reply on the Vault Rush icon column or the Vault pill (the only matches are older unrelated lines). Both stay open in `cross-lane.md`.
+
+### Vision (nineteenth, 2026-12-03; round eighteen is closed, item 5 repeats each run)
+1. The vault Paytable icons at 390 by 844, 1x (the 52 CSS px icon at dev 52 takes the 64 copy): a PSNR on the four Vault names (crown, coin, emerald, topaz) at 52 px, one line each. Check: four figures in the notes; any under 39 dB is a limit with its bytes.
+2. The HD Paytable at 1280 by 800, 1x (the 68 CSS px icon at dev 68 takes the 96 copy): the PSNR on the nine HD names at 68 px, one line. Check: nine figures in the notes; under 39 dB gets its own item.
+3. The 192 Paytable copies at 390 by 844, 2x: the bytes against the 144 they replace, summed over the HD table's nine rows, one line. Check: the total in the notes.
+4. The first-screen image total at 1280 by 800, 1x (the desktop first screen): the same method as the 390 and 320 totals, one line. Check: the total and image count in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill (`origin/main`'s ui notes): one line per run. Check: one line in the notes.
+
+Nineteenth items 1 to 4 (2026-12-03):
+- Item 1 (DONE, PIL, 52 device px, the 64 copy, 39 dB bar): crown 44.4, emerald 43.9, topaz 44.2 dB (pass). Coin: no 64 copy exists, but the Vault Paytable has no coin row (sprite-ratio at 390 by 844, 1x counts 8 sprites, the eight non-coin symbols), so no coin icon is requested; not a defect. Checked, not changed.
+- Item 2 (DONE, PIL, 68 device px, the 96 copy): ruby 48.9, topaz 48.8, amethyst 47.9, emerald 48.8, diamond 46.2, bars 50.9, seven 49.0, star 51.0, crown 47.4 dB, all pass.
+- Item 3 (DONE, bytes): the HD table's nine icons total 52,154 bytes at the 144 copies and 170,486 at the 192 copies, +118 KB. It is paid only when the Paytable opens (not on the first screen), and it is the cost of the Vision 3 fix; the 128 copies would pass for five of the nine but do not exist for diamond, seven or bars, so a cheaper mixed band is a games-lane decision for later, recorded here.
+- Item 4 (DONE, `q107/firstscreen1280.cjs`, 1280 by 800, 1x, no scroll): 12 image responses, 110,553 bytes, 10 of them symbol copies.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
+
+### Vision (twentieth, 2026-12-03; round nineteen is closed, item 5 repeats each run)
+1. The HD Paytable's 192 copies on the first 2x phone (320 by 568, 2x, where the icon is 56 device px and takes the 64 copy): a PSNR for the nine HD names at 56 px on the 64 copy, one line. Check: nine figures in the notes; under 39 dB gets its own item.
+2. The mixed band for the HD Paytable: at 104 device px, the 128 copy for the five names that have it (crown, emerald, topaz, ruby, amethyst) against the 192 copy's bytes, so the games lane has the saving in numbers. Check: the byte totals and the PSNRs in the notes; no change without the games lane.
+3. The desktop Paytable (1280 by 800, 1x, the 68 CSS px icon at dev 68): the HD icon row's copy is the 96 copy; confirm by the copy name from the network log, one line. Check: the copy named in the notes.
+4. The reel symbols' 96 copies at 320 by 568, 1x (the reel's 87 to 96 device px): PSNR of the nine reel names' 96 copies at 95 px, one line on any under 39 dB. Check: the figures in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
+
+Twentieth items 1, 2 and 4 (2026-12-03, PIL, premultiplied, 39 dB bar):
+- Item 1 (DONE): the nine HD names on the 64 copy at 56 device px (the 320 by 568, 2x icon): ruby 42.4, topaz 42.3, amethyst 41.9, emerald 42.2, diamond 40.5, bars 44.6, seven 45.0, star 43.8, crown 42.4 dB. All pass.
+- Item 2 (DONE, a games-lane decision with numbers): at 104 device px, the five names that have a 128 copy (crown, emerald, topaz, ruby, amethyst) pass on 128 at 44.8 to 46.8 dB, and the 128 set is 59,440 bytes against 116,540 for the 192 set, so a mixed band (128 where it exists) would save about 57 KB per open of the HD Paytable. Diamond, seven and bars have no 128 copy and keep the 192. Not changed: the games lane owns `spriteIcon`; the number is recorded for it.
+- Item 4 (DONE, reel 96 copies at 95 device px): ruby 38.4, topaz 38.3, amethyst 37.3, emerald 37.6, crown 36.0, diamond 35.4 dB fail; bars 39.9, seven 42.8, star 41.1 pass. The reels draw at 88 device px on their narrowest 2x phone, where the encoder checked the 96 copies (39.5 to 44.7 dB, round 241), so the reel is not exposed. The only picker of a 96 copy at 95 px is the lobby tile at 1x 320, which the eighteenth round already fixed for emerald and topaz; crown and diamond there take 128 and 144 by the hero's reuse. No live exposure left; no change.
+- Item 3 (NOT RUN this round): the HD Paytable's copy at 1280 by 800, 1x needs a network-log run with the Paytable open. Carried to the twenty-first round as its own item.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
+
+### Vision (twenty-first, 2026-12-03; round twenty is closed except item 3, carried here, and item 5, which repeats each run)
+1. The HD Paytable's copy names at 1280 by 800, 1x (the 68 CSS px icon at dev 68 takes the 96 copy): open the HD Paytable in a headless run and log the `img` requests under `.paytable` (network log, not `currentSrc`), one line per symbol. Check: nine copy names in the notes; any copy other than `-96` is recorded with its ratio.
+2. The Vault Paytable's copies at 1280 by 800, 1x (the same 68 px icon): the same log for the Vault Rush route. Check: the eight copy names in the notes.
+3. The base Gem Rush (`slots`) Paytable's icons at 390 by 844, 2x: the same network log, and the PSNR of the copy taken for the seven, one line. Check: one line in the notes.
+4. The desktop reel symbols at 1280 by 800, 1x: the copy each reel takes (the reel's `spriteImg`), and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
+
+Twenty-first item 1 (partly done, 2026-12-03, `q107/paynet.cjs`, the HD Paytable at 1280 by 800, 1x):
+- With WebGL on (the sprite-ratio default), the HD Paytable icons are `pt-sprite` at 68 CSS px and take the 96 copy at 1.41 times (`sprite-ratio --cases 1280x800@1`: 9 sprites, 0 out). In band.
+- With WebGL off (`--disable-webgl`), the Paytable's icons are 48 CSS px with NO `pt-sprite` class, and they request 128 or 144 copies (crown-128, diamond-144, seven-gem-144, bars-144, emerald-128, amethyst-128, topaz-128, ruby-128): 2.7 to 3.0 times, over-size, bytes only (the image is sharp, not soft).
+- The 48 px copies exist and pass at their drawn size: ruby 59.0, topaz 59.9, amethyst 59.9, emerald 59.3, diamond 61.0, bars 61.2, seven-gem 63.2, star 61.2, crown 59.7 dB. The 48 set is 19,654 bytes against 52,248 for the 128/144 set.
+- Not yet identified: the code that draws the class-less 48 px icons (it is not `spriteIcon`, which adds `pt-sprite`, and not the WebGL reel texture in `gem3d.js` near line 126). Next run: find the WebGL-off Paytable path (grep for the 48 CSS px icon, or the `.paytable img` rule in `css/app.css` and `css/scene.css`), then decide the 48 copy there; the 48 copies are the candidate, measured above. No change yet.

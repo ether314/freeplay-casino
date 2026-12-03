@@ -16035,6 +16035,88 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W193-1 (Arcade page at 320 and 390 px).
 
+## UI-W177b result (2026-12-03): four checks clean; one read
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Lobby "Table games" at 390 px: no sideways scroll (390 = 390); 115 tiles, matching the chip count.
+- 2. Lobby "Slots" at 1024 px: no sideways scroll (1024 = 1024); 20 tiles, matching the chip count.
+- 3. `audit --ids wheel --widths 320`: exit 0. Read at 320 by 568: the wheel, the header and the stake line fit; the table header "PAYS ON YOUR STAKE" wraps to two lines (the recorded K6 limit); Spin is below the 568 px fold (the recorded wheel fold). Decision: no change.
+- 4. `audit --ids keno --widths 1280`: exit 0.
+
+## Section UI-W178b: next queue, by looking (2026-12-03)
+1. Lobby at 1280 by 720: `audit --ids lobby --widths 1280` exit 0 (standing; the filter probes are done).
+2. Lobby "Player-favored" filter at 390 px: the probe in `tools/ui/` style (no sideways scroll; tile count recorded). Check: 127 tiles, no sideways scroll.
+3. Lobby "Free play" at 1024 px: the same probe at 1024 px. Check: 18 tiles, no sideways scroll.
+4. Vision: the Blackjack screen at 390 px after a deal: `audit --ids blackjack --widths 390` exit 0 and a read of the action row.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W178b-1.
+
 ## UI-W193 result
 
 - W193-1 Arcade at 320 and 390: arcade-hud exit 0 on nine stat boxes; no sideways scroll; every link and button 44 px or more. The filter checkbox's label was 24 px tall, so it is now 44 px (css/app.css, `label:has(> input.arcade-unplayed)`). Re-measured at 320: label 44 px, box still on its first line. No audit id covers the Arcade, so this was a script (`/tmp` scratch, not committed; the rule is in app.css).
+- W193-2 Lobby tile grid at 320, 360, 390: grid-widows reports every row as one tile (the lobby is one column of tiles at these widths), so there is no lone last tile to widow. Pass; the grid-widows lobby entry is a one-column case by its own rule.
+- W193-3 Coin Flip copy: decision from W192-5 stands (left as is). Pass by decision.
+- W193-4 Keno at 360 after four picks: audit `keno,blackjack` at 320 and 360 clean; viewport read shows the picks and the 4 of 10 line clearly, no sideways scroll. The Play button sits below the board (bottom 1455, a scroll), as recorded in earlier Keno reads. Pass.
+- W193-5 Blackjack at 320 after Deal: Hit, Stand and Double all end at 538, on the first screen; no sideways scroll. Pass.
+
+## Section UI-W194: next queue, by looking
+
+1. Keno at 360 and 320: the Play button sits 600 px below the first screen after the picks. Decide whether a sticky Play row is the fix (copy-only) or the board's cell size is. Check: `node tools/ui/fold-check.cjs` for keno at 390, and the measurement at 360.
+2. Roulette at 320 after one chip and one bet: the chip row and the bet line. Check: `audit --ids roulette --widths 320` exit 0 plus the measurement that the bet button's bottom is at or above 844.
+3. Wheel at 320 after Spin: the result line and the table header. Check: `audit --ids wheel --widths 320` exit 0 plus the viewport read after the spin.
+4. Lobby search at 320 with a typed query: the no-match line. Check: `audit --ids lobby --widths 320` exit 0 plus a viewport read after typing "zzz" in `.game-search`.
+5. Settings page (the "..." menu) at 320: the checkboxes and their tap areas (the 44 px rule as on the Arcade in UI-W193-1). Check: a script that lists every `label` with a checkbox and its height, at 320, all 44 px or more.
+
+- Next: UI-W194-1 (Keno's Play button after the picks).
+
+## UI-W178b result (2026-12-03): four checks clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids lobby --widths 1280`: exit 0.
+- 2. Lobby "Player-favored" at 390 px: no sideways scroll (390 = 390); 127 tiles, matching the chip count.
+- 3. Lobby "Free play" at 1024 px: no sideways scroll (1024 = 1024); 18 tiles, matching the chip count.
+- 4. `audit --ids blackjack --widths 390`: exit 0. The after-deal read of the action row is carried to the next queue (not read in this section).
+
+## Section UI-W179b: next queue, by looking (2026-12-03)
+1. Blackjack at 390 px after a deal: screenshot read of the action row (carried from UI-W178b-4). Check: the read; no clipped action.
+2. Lobby at 320 px with "Free play" selected: the probe (no sideways scroll; tile count recorded). Check: 18 tiles, no sideways scroll at 320.
+3. Lobby at 320 px with "Table games" selected: the probe. Check: 115 tiles, no sideways scroll at 320.
+4. Vision: the Gem Breaker screen at 390 px: `audit --ids gembreaker --widths 390` exit 0 and a read of the brick field's bottom edge.
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W179b-1.
+
+## UI-W194 result
+
+- W194-5 checkbox tap areas at 320: Progress's "Locked only" and "Unlocked only" were 24 px, now 44 px; the Arcade's filter is 44 px (UI-W193-1). The settings rows (96 and 72 px) are unchanged. The rule is one line in css/app.css (`body label:has(> input[type='checkbox'])`, with the pg-setting rows excluded from the flex layout). Progress at 390 px: both filters sit on one row, no sideways scroll. `audit --ids progress --widths 320,390` clean.
+
+## UI-W194 results (the rest)
+
+- W194-1 Keno's Play below the board at 360 (bottom 1455 after picks): decision, leave. The 80-cell board has to be read before a pick is confirmed, and its rows already sit at the 44 px floor, so no CSS shrink reaches the first screen. Rejected: a sticky Play bar (a js/games change, not a layout rule). Recorded in Vision.
+- W194-2 Roulette at 320 after one chip and a red bet: audit `roulette,wheel` at 320 clean. Spin bottom 1181 (below the fold). The 3×12 board is about 650 px at the 44 px row floor, so no CSS rule reaches the first screen. Decision, as Keno: the board comes first and Spin sits below it. Vision: a sticky Spin bar at 320 for Roulette and Keno (a js change, not queued).
+- W194-3 Wheel at 320: audit `wheel` clean with Roulette above (exit 0). The viewport read after a spin is not done; queued below.
+- W194-4 and W194-5: W194-5 done (see above). W194-4 (lobby search no-match) not done; queued below.
+
+## Section UI-W195: next queue, by looking
+
+1. Wheel at 320 after one Spin: the result line and the table header. Check: viewport read plus `audit --ids wheel --widths 320` exit 0.
+2. Lobby search at 320 with "zzz": the no-match line. Check: `audit --ids lobby --widths 320` exit 0 plus a viewport read after typing into `.game-search`.
+3. Roulette at 390 (not 320): measure the Spin bottom against 844. Check: a measurement; if it is at or below 844, record it, otherwise record the figure as the known fold.
+4. Blackjack's Double at 360 after Deal: the Double button only appears on the first two cards. Check: `audit --ids blackjack --widths 360` exit 0 plus a measurement.
+5. Vision (from the W194 decisions): a sticky Spin or Play bar at 320 for Roulette and Keno. Check: `fold-check.cjs` shows both within 844 at 320 without hiding a board cell.
+
+- Next: UI-W195-1 (Wheel at 320 after one Spin).
+
+## UI-W195 results
+
+- W195-1 Wheel at 320 after one Spin: Spin's bottom 605, no sideways scroll. The result line ("1.25×: You win ₿1.25.") is partly covered by the achievement toast for a few seconds (the phone toast's place from UI-W173-3, top 128 px). Decision: leave, it is transient and the toast auto-dismisses; a bottom toast would cover Spin again (UI-W173-3's reason). Pass with a recorded trade-off.
+- W195-2 Lobby search "zzz" at 320: "No games match that search." and a Clear search button on screen; no sideways scroll. The category pill "Player-favored · 127" breaks at the hyphen ("Player-" / "favored"). Nit, recorded; a nowrap would not fit at 320.
+- W195-3 Roulette at 390: Spin's bottom is 1795 (below the fold, more than at 320's 1181). Same decision as UI-W194-2 (board first, Spin below). The gap is larger at 390 than at 320, so the sticky-Spin idea in Vision now has the stronger case.
+- W195-4 Blackjack at 360 after Deal: Hit, Stand and Double all at bottom 573; Double 85 px wide, no sideways scroll. `audit --ids blackjack --widths 360` clean. Pass.
+
+## Section UI-W196: next queue, by looking
+
+1. Roulette at 320 and 390: a sticky Spin row (a `position: sticky` bet line under the board) at phone widths, measured so Spin is on the screen while the board is read. Check: Spin's bottom at or above 844 at 320 and 390, the board's last row still reachable (scroll), and `audit --ids roulette --widths 320,390` exit 0. Files: css/app.css (the rule) and no js change.
+2. Lobby category pills at 320: stop "Player-favored" breaking at the hyphen by a non-breaking hyphen in the label (the pill's copy, in js/lobby.js or the lobby's list). Check: the pill reads "Player-favored · 127" on two lines split at the space, measured, and `audit --ids lobby --widths 320` exit 0.
+3. Wheel's result toast at 320: the toast's place is recorded as a trade-off (UI-W195-1). Check: nothing new unless a second toast place reaches Spin.
+4. Keno at 320 and 360: a sticky Play row, the same rule as item 1 (measure before and after).
+5. Vision: a sticky action row for Lucky Numbers (lottery) at phone widths, measured against its Draw button. Check: Draw on screen at 320 and `audit --ids lottery --widths 320` exit 0.
+
+- Next: UI-W196-1 (sticky Spin row for Roulette at phone widths).
