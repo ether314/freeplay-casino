@@ -18532,3 +18532,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: the next Vision section. The UI-V9g queue is done; write UI-V9h before the next item.
 
+## Section UI-V9h: next queue (2026-12-03, from the Vision list)
+1. UI-V9h-1 (Vision): the "Clear search" button shows a focus ring at 390 px when focused by Tab. Check: focus it with Tab, the computed outline is not "none" and is at least 2 px. Files: css/app.css only if it fails.
+2. UI-V9h-2 (Vision): the search count line is read by a screen reader once a query changes (aria-live polite stays on). Check: `aria-live` is "polite" on `.search-count` and the no-match line. Files: none unless it fails.
+3. UI-V9h-3 (Vision): the search field's width is full at 320 px (no clipped placeholder). Check: the field's box width is the game column width at 320, and the placeholder text is not truncated (scrollWidth <= clientWidth). Files: css/app.css only if it fails.
+4. UI-V9h-4 (Vision): the "/" shortcut is not triggered while typing in the search field. Check: type "a/b" in the field; the field value is "a/b" and focus stays in it. Files: none unless it fails.
+5. UI-V9h-5 (Vision): the tile grid keeps focus on the same tile after a filter chip press is re-rendered with the same tile visible. Check: focus a tile, press Enter on the "All games" chip (the same list), the focused tile is still the one focused before, or the decision is recorded. Files: js/lobby.js.
+- Next: UI-V9h-1.
+
