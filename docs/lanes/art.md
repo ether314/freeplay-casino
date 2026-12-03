@@ -9303,7 +9303,16 @@ Queue, three-hundred-and-fifty-second (2026-12-03)
 2. The layout of the 1.25x source at 1366 by 768, 1.25x: HEAD against the working tree with animations frozen (the `q350-boxes2.cjs` method, served through a route for `js/lobby.js`). Check: the diamond's x, y and width match HEAD to 0.01 px; if they do not, name the row and the offset.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41 (or since the last check). Check: one line here.
 
-Next: queue 352 item 1.
+1. The 1.25x tile diamonds at the wider sizes: DONE, every diamond row in band. `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1920x1080@1.25,1440x900@1.25`: max 1.44 at both, out 0, no row drawn at 193 device px or more, so the 36.6 dB case (7e109131) is not reached at these widths.
+2. The 1.25x source's layout at 1366 by 768 and 1920 by 1080, 1.25x: DONE, identical boxes. With animations frozen, the tile's x, y and size (124 CSS px) match the version without the 192 source to 0.01 px at both widths; only the file changes, from `diamond-288.webp` to `diamond-192.webp`. Scratch scripts `q352-boxes125.cjs` and the route-served "before" file.
+3. ui reply check: DONE. Since 19b2bd41 the only added lines in `docs/lanes/cross-lane.md` are this lane's own (6fdda7eb, 70df49d3, dafc5d53, which log for the ui lane) and the art lane's entry from 6fdda7eb. No ui reply.
+
+Queue, three-hundred-and-fifty-third (2026-12-03)
+1. The one parked edge in the lobby sweep: the lobby crown at 320 by 568, 2x, which reads 1.52 times (the sprite-ratio parked row, two rows since 2026-12-03). `node tools/assets/sprite-ratio.cjs --routes lobby --cases 320x568@2`. Check: the parked row's file, drawn device width and ratio named here; then either a 256 px copy is measured at that width (the lane's bar, 39 dB, 0.9 to 1.5 times) and the item becomes a change, or the reason it stays parked is written with its numbers.
+2. The Welcome card's coin at 390 by 844, 1x, after the ui lane's changes on main: `node tools/playtest/art-shot.cjs 390 844 1 "" <out.png>`, read the coin against the dotted top border by eye (the 3x crop method of queue 350 item 2). Check: one line saying whether the overlap logged in cross-lane.md (6fdda7eb) is still there.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41. Check: one line here.
+
+Next: queue 353 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
