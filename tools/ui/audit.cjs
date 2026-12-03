@@ -444,6 +444,16 @@ const readTextLines = () => {
   const bar = document.querySelector('.topbar');
   const top = bar ? bar.getBoundingClientRect().bottom : 0;
   const covers = [...document.querySelectorAll('.mg-overlay:not([hidden]), .modal-backdrop, .bw')];
+  // an opaque sticky bar (a flat background at 0.9 alpha or more: the Roulette bet panel at phone widths, UI-W196-1) covers the text
+  // beneath it as an overlay does; a gradient background does not count, so the topbar and the modal's action row are unchanged
+  const bars = [...document.querySelectorAll('*')].filter((b) => {
+    const cs = getComputedStyle(b);
+    if (cs.position !== 'sticky') return false;
+    const m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
+    if (!m) return false;
+    const parts = m[1].split(',');
+    return parts.length < 4 || parseFloat(parts[3]) >= 0.9;
+  }).map((b) => ({ el: b, box: b.getBoundingClientRect() }));
   const out = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -469,6 +479,10 @@ const readTextLines = () => {
     range.selectNodeContents(n);
     const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2);
     if (!rects.length || rects.some((r) => r.top < top || r.bottom > innerHeight)) continue;
+    // text fully inside an opaque sticky bar is covered: the bar's own chips and Spin are sampled instead of the text, and the text
+    // cannot be seen (laps 953: board numbers 22 to 26 and 32 at 390 px sat under the Roulette bet panel). Text that shows past the
+    // bar's edge is still judged.
+    if (bars.some((b) => !b.el.contains(el) && rects.every((r) => r.left >= b.box.left - 0.5 && r.right <= b.box.right + 0.5 && r.top >= b.box.top - 0.5 && r.bottom <= b.box.bottom + 0.5))) continue;
     out.push({
       text: text.slice(0, 48), cls: String(el.getAttribute('class') || el.tagName).split(' ')[0], fg: cs.color,
       size: parseFloat(cs.fontSize), weight: parseInt(cs.fontWeight, 10) || 400, abs: Math.round(rects[0].top + scrollY),
