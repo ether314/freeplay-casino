@@ -12206,3 +12206,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `focus-return.cjs --width 390` standing guard. Check: exit 0.
 
 Next: UI-W20-1.
+
+### UI-W20 readings (2026-12-03)
+
+- 1. PASS (measured): the claimable "Claim 30 XP" button at 320 px: text #2B1700 on the gradient, 14.2:1 light, 9.4:1 middle, 5.2:1 dark stops, all above 4.5:1 (same as at 390 px).
+- 2. DONE (person-only): the "Today's pick" copy choice is written into REVIEW.md as a person-only item with Option A (current) and Option B. No copy changed.
+- 3. PASS: `audit.cjs --ids progress --widths 320`: clean (exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 390`: 0 text elements under 11 px on 280 routes.
+- 5. PASS: `focus-return.cjs --width 390`: 294 dialogs, 0 focus failures (exit 0).
+- Section UI-W20 closed.
+
+## Section UI-W21: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids lobby,arcade,progress --widths 320` standing guard. Check: clean.
+2. Vision: `dialog-widows.cjs --width 320` standing guard. Check: exit 0.
+3. Vision: `text-widows.cjs --widths 768` standing guard. Check: 0 one-word last lines.
+4. Vision: `title-check.cjs` standing guard. Check: exit 0.
+5. Vision: `landscape-check.cjs --viewports 844x390 --ids lobby` (the lobby held sideways, the recorded height figure). Check: sideways 0; figure recorded.
+
+Next: UI-W21-1.
