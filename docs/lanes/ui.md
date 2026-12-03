@@ -19740,3 +19740,15 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W289-1.
+
+- W289-1 Pick Three result line after one draw at 320 px ("1 match. Two or more to win. N…"): 0 overlaps. Pass.
+- W289-2 Crash result line after one round at 320 px ("Crashed at 1.02× before you ca…"): 0 overlaps. Pass.
+
+## Section UI-W290: next queue (each with its check)
+
+1. Vision: the Keno result line after one draw at 320 px does not overlap a control. Check: the overlap measurement on `#/keno` after one draw.
+2. Vision: the Mines result line after one reveal at 320 px does not overlap a control. Check: the same measurement on `#/mines` after one reveal.
+3. Vision: the Horses result line after one race at 320 px does not overlap a control. Check: the same measurement on `#/horses` after one race.
+4. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W290-1.
