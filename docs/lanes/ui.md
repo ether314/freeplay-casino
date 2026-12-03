@@ -19174,3 +19174,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W275-1 Press sweep at 768 px, all 280 routes: 1563 controls pressed, 832 covered (skipped), 0 gaps. Pass; no code change.
 - Next: UI-W276-1, the layout audit across all routes at 768 px (`node tools/ui/audit.cjs --widths 768`, one background run with a wait on its pid). Check: exit 0, or each finding recorded and fixed as one rule per class.
+
+## UI-W276 results
+
+- W276-1 Layout audit at 768 px, all 280 screens and the lobby: clean (`audit --widths 768`, exit 0). Pass; no code change.
+- Next: UI-W277-1, the layout audit at 1024 px across all routes (`node tools/ui/audit.cjs --widths 1024`, one background run and one wait on its pid). Check: exit 0, or each finding fixed as one rule per class.
