@@ -21306,3 +21306,13 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 ## Section UI-V9dm: the crash choices at 320 (2026-12-03)
 - UI-V9dm-1: at 320 px the five auto cash-out choices were two rows (the 58 px minimum). A rule at 340 px and below sets a 50 px minimum and 8 px padding, so they are one row (`css/app.css`, beside the 390 px rule). Measured: 1 row at 320 and at 390, no sideways scroll. `audit --ids crash --widths 320,390` exit 0. Pass. Touch height stays 44 px (the existing rule).
 - Next: UI-V9dn (a fresh check to choose from; see the lane notes).
+
+## Section UI-V9dn: the roulette wheel at 320 px (2026-12-03), a finding
+- Measured: the roulette wheel (`.wheel-wrap` canvas, 288 px tall at 320 px) sits under the sticky bet dock (`.game.roulette .bj-panel`, css/app.css:1032, 246 px tall). At 320x700 the dock starts at 454 px, so about 163 px of the wheel (over half) is hidden on first view. At 320x844 about 27 px is hidden. At 390x844 the visible rim is cut about 10 px (see UI-V9dh-3).
+- Why it is not a quick fix: the wheel starts at 329 px, below the topbar (105 px), the game title and the status line. At 320x700 only 125 px is free above the dock, so a smaller wheel alone cannot clear it. The fix is a layout decision with two options: (a) shrink the dock on short screens (put the Spin button on the bet line), which is a change to the roulette's markup (js/games/roulette.js, the games lane's file); or (b) shrink the stack above the wheel on short screens (the topbar and the margins), which is ui-owned CSS.
+- Decision: option (b) is ui-owned and the smaller change, so it is the next item (UI-V9dn-1 below). Recorded here so the choice is visible.
+- Queue:
+  1. UI-V9dn-1: at 320x700 the roulette wheel is at least 75% visible on first view (visible height ≥ 216 px of 288). Check: the measurement above. Files: css/app.css (the roulette's short-screen rules). If the top stack cannot shrink enough, record the measured limit and stop this item.
+  2. UI-V9dn-2: `audit --ids roulette --widths 320,390` exit 0 after 1. Check: exit 0.
+  3. UI-V9dn-3: `audit keyboard` exit 0 after 1. Check: exit 0.
+- Next: UI-V9dn-1.
