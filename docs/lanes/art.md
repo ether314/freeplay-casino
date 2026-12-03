@@ -7733,3 +7733,13 @@ Queue, two-hundred-and-twentieth (2026-12-03)
 1. Paytable at 390 by 844, 3x (the phone's Paytable at 3x, where the 144 copies draw at 108 px; the queue 46 family was measured once, not on this run): `SIZES=390x844@3 IDS= CLICK=1 SELECTOR=.paytable-open node tools/playtest/paytable-sweep.cjs`. If `.paytable-open` is not the right selector, record the attempt and use the selector the paytable-sweep script's own default takes. Check: RESULT line; any 144 copy under 39 dB named.
 2. Sins at 1024 by 768, 1x, direct check of the seven 288s at 150 px (the tablet's 1x band, not yet recorded at this width): `python3 -I tools/playtest/win-psnr.py 150 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-twentieth, results (2026-12-03)
+1. Paytable (slots) at 390 by 844, 3x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector). Lowest: seven-gem-144 at 108 px 42.4 dB (the lossy 144 with no PNG source, on the record); crown-144 at 108 px 46.8.
+2. The seven sins' 288s at 150 px (direct, the tablet's 1x band): DONE, all at or above 39 dB. Lowest sloth 41.5 dB; greed 41.7. (A stray `win-sweep` run at 1024 by 768 1x was started in the same command and its output discarded; it writes nothing.)
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-twenty-first (2026-12-03)
+1. Paytable (slots) at 1024 by 768, 2x (the tablet's landscape Paytable at 2x; queue 211 measured the lobby there, not the Paytable): `SIZES=1024x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+2. Sins at 390 by 844, 1x, direct check of the seven 288s at 62 px (the 1x phone's band, where the sweep drew them at 61 to 63 px in queue 192): `python3 -I tools/playtest/win-psnr.py 62 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
