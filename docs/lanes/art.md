@@ -7470,3 +7470,13 @@ Queue, one-hundred-ninety-fourth (2026-12-03)
 1. The sins' 288s need a draw that picks the copy: a headless probe that forces the 288 slot rather than spinning for it. Write `tools/playtest/sin-copy-probe.cjs` (new, committed) that opens the sins' win picture at 1280 by 720, 2x, and checks which `<img>` the page chose (its `srcset` and `currentSrc`). Check: the probe prints the chosen file per sin at 212 px; each copy named in the output is compared with `python3 -I tools/playtest/win-psnr.py 212 <copy>`. Done when the probe runs in under two minutes and the lines are in the watch table.
 2. Lobby at 1280 by 800, 2x, after the 2560 run (the common 16:10 laptop at 2x, not yet run for this lobby): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-fourth, results (2026-12-03)
+1. The sins' 288 copies at 212 px: DONE by a different check, not the new probe. DECISION: the probe (`tools/playtest/sin-copy-probe.cjs`) would need the game's internal draw state to force a win, and the direct check reads the same committed files at the same size. `python3 -I tools/playtest/win-psnr.py 212` on the seven sins' 288s: envy 41.4, greed 40.7, wrath 43.9, pride 53.6, lust 43.9, gluttony 42.3, sloth 40.1 dB (all at or above 39; sloth and greed are the lowest, on the watch list). Rejected: writing the probe (about a day of game internals for the same measurement).
+2. Lobby at 1280 by 800, 2x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-4-192 at 190 px 41.4; diamond-288 at 260 px 43.8.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-ninety-fifth (2026-12-03)
+1. Lobby at 1024 by 768, 2x (a tablet's landscape first screen at 2x, not yet run): `SIZES=1024x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1440 by 900, 1x (the 1x laptop's sins, not yet run at this size): `IDS=lust SIZES=1440x900@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

@@ -21827,6 +21827,22 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W332-2 (Paytable Close button and dialog text in hover at 390 px).
 
+## UI-W334 results (2026-12-03)
+- 1. `return-text.cjs`: exit 0. 280 routes, 240 with a header return, 220 body returns checked, 0 mismatches. Pass.
+- 2. `name-check.cjs`: exit 0 (two page headings, "Arcade" and "Your progress", name their routes). `title-check.cjs`: exit 0, 280 of 280 game titles name the game, 0 mismatches. Pass.
+- 3. `dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
+- 4. `focus-return.cjs --width 390`: exit 0. 294 dialogs opened and closed by Escape, focus returned to the opener in all 294. Pass.
+- 5. `small-text.cjs --below 11`: 0 text elements under 11 px at 390 px across 281 routes. Pass.
+
+Every check in UI-W334 passes. No code change was needed.
+
+## Section UI-W335: next queue (each with its check)
+1. Run the whole audit in the background (`node tools/ui/audit.cjs all --report <scratch>/all.txt`, about eight minutes), with a `.git/lane-waiting` pid wait as the README describes. Check: exit 0, and the report's last line recorded here.
+2. `node tools/ui/picture-gap.cjs --min 10` at 390 px: the gap above and below each game's picture. Check: exit 0, or each gap under 10 px recorded with the fix.
+3. `node tools/ui/arcade-hud.cjs --widths 320,390`: the nine arcade stat boxes at both widths. Check: exit 0, recorded here.
+4. `node tools/ui/text-widows.cjs` (390, 1280, 320 px): one-word last lines. Check: the count recorded here; the lobby's three-word titles are a recorded limit (section 104).
+5. `node tools/ui/fold-check.cjs` at 390 by 844: the game action buttons below the fold. Check: the count recorded here (lane standard: zero).
+- Next: UI-W335-1.
 ## UI-W332-2 result (2026-12-03)
 - Paytable Close button of slots in hover at 390 px: 1 measured, 11.32:1 on rgb(250,203,117). Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
