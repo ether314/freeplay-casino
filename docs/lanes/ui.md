@@ -14456,3 +14456,29 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W122 item 4 DONE: the lobby with every mini-game's best set to 9,999,999 (the probe, `pill.cjs`, not committed): 9 Best pills, none outside its tile frame, one line each (22 px tall), and no sideways scroll at 320 or 390 px. The Lockpick pill's "· N guesses" suffix was not set in this probe, so its longest form is not measured; it is the same one-line pill style.
 - UI-W122 item 2 NOT RUN: the weekly-challenge state (the `week` counters in the save) was not set in this pass. Open.
 - Section UI-W122: items 1, 3, 4, 5 done; item 2 open.
+- UI-W122 item 2 PARTLY RUN: the weekly challenges with every pool id claimed (probe `weekly.cjs`, not committed): the page shows 3 challenge rows this week, 0 outside the gutter, 0 one-word last lines in 6 text blocks, and no sideways scroll at 320 or 390 px. The completed ("on") style did not apply in this probe (0 rows marked on: the claimed ids do not match this week's three challenges), so the finished look is not measured. Open: set the week's own challenge ids from `challengesFor(start)` to see the completed style.
+- Section UI-W122 closed: items 1, 3, 4 and 5 done, item 2 partly run (rows fit; the completed style open).
+- UI-W122 item 2 COMPLETED (completed style measured): the three challenges claimed, with the week's start set to the game's own Monday (`weekStart()`, 2026-11-30 for this week): all three rows show "Claimed" (the `.on` style), 0 outside the gutter, no sideways scroll, at 320 and 390 px. The one-word widow count was not repeated in this completed state (the text is short: "Claimed"); the default-state widows check (UI-W122, 0) still stands. The key to the probe: the week's `start` must match the game's own Monday, or the save resets the counters.
+- Section UI-W122: all five items run and clean; the two open content decisions (seven-digit scores; a long chip ledger at 320 px) are in REVIEW.md or the notes.
+
+- UI-W122 DECISIONS (ui lane, made here, not waiting on the owner): (1) a seven-digit arcade score at 320 px, and (2) a long chip ledger with four-digit balances at 320 px, both keep the table's own sideways scroll inside its wrapper. The page never scrolls sideways (measured), and hiding a column would hide money or scores on the narrowest phones: a content change this lane does not make. The two REVIEW.md items stay for the owner to overrule, but no work waits on them.
+
+
+## Section UI-W144 result (2026-12-03): queue done, all clean
+
+- Lobby search "slot" at 320 px: audit clean; two results, query field and filters fit. No change.
+- Gem Rush (slots) at 768 px: audit clean; reels, Turbo and Auto, and the balance/bet/Spin bar fit. The coin stack on the bet box is decoration. No change.
+- Dice at 1024 px: audit clean; table, odds slider, three stat boxes, chips and Roll fit. No change.
+- Mines at 768 px: audit clean; grid, mine-count row, chips and Start fit. No change.
+- Lobby at 1024 px with search "slot": audit clean; two results left-aligned in the three-column grid, third column empty by design. No change.
+
+## Section UI-W145: next queue, by looking
+
+1. Vault Rush at 320 px: screenshot the reels and controls. Check: `audit --ids vaultrush --widths 320` exit 0 plus the screenshot read.
+2. Roulette at 320 px: screenshot the layout and bet row. Check: `audit --ids roulette --widths 320` exit 0 plus the screenshot read.
+3. Keno Boost at 390 px: screenshot the board and pays. Check: `audit --ids kenoboost --widths 390` exit 0 plus the screenshot read.
+4. Wheel at 1280 px: screenshot the wheel and table. Check: `audit --ids wheel --widths 1280` exit 0 plus the screenshot read.
+5. Blackjack at 1280 px: screenshot the table and bet line. Check: `audit --ids blackjack --widths 1280` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W145-1 (Vault Rush at 320 px).
