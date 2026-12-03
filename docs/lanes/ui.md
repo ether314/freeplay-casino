@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 930 (2026-12-03: the laps continue from `aces5boost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `aces5boost`.** Check: the six first screens from `shots --after aces5boost --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+1. **Review lap at 390 px from `aces5boost`.** DONE 2026-12-03 (thirteen, thirteenboost, hightotal, oddthree, oddthreeboost, samesuit): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Thirteen and Thirteen Boost routes in blocks 41, 111, 135, 159, 206, 276, 346, 393, 463, 533, 720, 743, 790, 813, 860 and 883; the High Total and Odd Three routes in blocks 41, 88, 111, 135, 206, 253, 276, 323, 346, 393, 440, 463, 510, 533, 580, 720, 790 and 860; and the Odd Three Boost and Same Suit routes in blocks 18, 88, 135, 183, 206, 253, 323, 370, 440, 510, 580, 697, 720, 767, 790, 837, 860 and 907 (Same Suit also in block 370). Each first screen was read: the Thirteen frame with two card backs, the Values add to 13 and Otherwise pills, the chip row, and Deal inside the gutter; the Thirteen Boost frame with the same layout and its pill values; the High Total frame with three dice in the stage, the Total 15 or more and Under pills, the chip row, and Roll inside the gutter; the Odd Three frame with three card backs, the Odd total and Even total pills, the chip row, and Deal inside the gutter; the Odd Three Boost frame with the same layout and its pill values; and the Same Suit frame with two card backs, the Same suit and Different suits pills, the chip row, and Deal inside the gutter. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `samesuit`. Item 2 (the 1280 px lap from `samesuit`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`e32ffdfd`, set by laps 929 item 2).
 3. **No full audit in this block.** Laps 930 is 0 mod 3 (930 = 3 × 310), so the full `audit all` is not due. The next full run is in laps 932 (932 = 3 × 310 + 2), where it is item 3 again.
 
@@ -7623,6 +7623,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 930 item 1 done: 390 px lap from `aces5boost` (six first screens, `thirteen` to `samesuit`) read; `check --ids` clean, exit 0; no change. Cursor: `samesuit`.
 - 2026-12-03: Laps backlog 929 item 3 done: full `audit all` (`all1329`) exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. Next full run: laps 932.
 - 2026-12-03: Laps backlog 929 item 2 done: 1280 px lap from `alldiffboost` (six screens, `redfive` to `aces5boost`) read; `audit centre` clean, exit 0; `audit gap` skipped (no css/js/index.html change since `e32ffdfd`); no change. Cursor: `aces5boost`.
 - 2026-12-03: Laps backlog 929 item 1 done: 390 px lap from `twinboost` (six first screens, `tworeel` to `alldiffboost`) read; `check --ids` clean, exit 0; no change. Cursor: `alldiffboost`.
@@ -14576,3 +14577,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W148-1 (mines at 390 px).
+
+
+## UI-W148 result (2026-12-03): items 1 to 5
+
+- Mines at 390 px: audit clean; grid, mine-count row, chips and Start fit. No change.
+- Dice at 320 px: audit clean; stat values on one line (tops 662, 662, 662, from UI-W147-1); Multiplier fits its box. No change.
+- Lobby tile grid at 320 px: audit clean; no sideways scroll (scrollWidth equals width); tiles and ENTER fit.
+- Progress at 1280 px: audit clean at 1280 and 390. FAULT FOUND: "null" printed under Chip history when there are no days yet (dayTable returns null and the page printed it). Fixed in js/features/progress.js (features lane file, one token: `dayTable(days) || ''`). Checked: no line reads exactly "null" now. Logged in cross-lane.md for the features lane.
+- Baccarat at 390 px: audit clean. Games lane file, read only.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W149: next queue, by looking
+
+1. Progress page at 320 px: check the cards and table; audit `--ids progress --widths 320` exit 0 plus a viewport read.
+2. Whack-a-Gem (arcade) at 390 px: screenshot the start card and stat boxes. Check: `audit --ids whackagem --widths 390` exit 0 plus the screenshot read (route id checked by `audit list` first).
+3. Progress page at 390 px, the "Your games" and Arcade bests tables: check no table overflows sideways. Check: `audit --ids progress --widths 390` exit 0 plus the scrollWidth measure.
+4. Lobby search "dice" at 390 px: screenshot the results. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+5. Achievements list (on Progress) at 390 px: screenshot the locked/unlocked filter row. Check: `audit --ids progress --widths 390` exit 0 plus the filter read.
+
+- Next: UI-W149-1 (Progress at 320 px).

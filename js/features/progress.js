@@ -479,7 +479,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
-      dayTable(days),
+      dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
