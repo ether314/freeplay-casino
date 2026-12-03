@@ -20125,3 +20125,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bv-4 (Vision): the tile blurb's contrast is at least 4.5:1 at 390 (small text). Check: the audit. Files: css/app.css only if it fails.
 5. UI-V9bv-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bv-1.
+
+## UI-V9bv results (2026-12-03)
+- V9bv-1: `audit contrast --ids lobby --widths 1280` clean (exit 0). Pass.
+- V9bv-2: NOT COVERED. The "JUMP BACK IN" label renders only after a game is visited, and the audit ran on a fresh lobby. Its colour is `--gold2` (css/app.css, `.jump > .label`). Carried: run the contrast audit after visiting one game, or probe the label's computed colour against the page background.
+- V9bv-3: the featured label is inside the 390 and 1280 audits (clean). Pass.
+- V9bv-4: the tile blurbs are inside the 390 and 1280 audits (clean). Pass.
+- V9bv-5: `name-check.cjs` exit 0. Pass.
+- Next: UI-V9bw (the UI-V9bv queue is done; V9bv-2 is carried into it).
+
+## Section UI-V9bw: next queue (2026-12-03)
+1. UI-V9bw-1 (Vision): the "JUMP BACK IN" label contrast after one game is visited, at 390 (carried from UI-V9bv-2). Check: visit `#/dice`, return, run `audit contrast --ids lobby --widths 390` exit 0. Files: css/app.css only if it fails.
+2. UI-V9bw-2 (Vision): the jump chip text contrast after one visit, at 1280. Check: the same audit at 1280. Files: css/app.css only if it fails.
+3. UI-V9bw-3 (Vision): `audit contrast --ids arcade,progress --widths 390` exit 0 (the two pages added this section). Check: exit 0. Files: css/app.css only if it fails.
+4. UI-V9bw-4 (Vision): the arcade's table headers ("Best", "Plays") contrast at 390. Check: the same audit. Files: css/app.css only if it fails.
+5. UI-V9bw-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bw-1.
