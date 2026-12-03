@@ -6608,3 +6608,14 @@ Written when the one-hundred-twenty-fourth queue closed. Nothing is parked.
 1. Lobby at 768 by 1024, 1x, after a scroll (the portrait tablet at 1x): `SIZES=768x1024@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 2. Win sweep at 1920 by 1080, 2x for the sins (`IDS=lust,sloth SIZES=1920x1080@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`): masters expected by construction. Check: the RESULT line and any 288 copy measured at its px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-fifth, results (2026-12-03)
+1. Lobby at 768 by 1024, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 43 vector). Lowest diamond-144 at 126 px, 41.1 dB; no watch line.
+2. Win sweep for the sins at 1920 by 1080, 2x (lust and sloth, 150 s each): DONE. RESULT every copy at or above 39 dB, 12 copies drawn in each run, all masters (99 dB by construction): no 288 copy at this width.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-sixth (2026-12-03)
+Written when the one-hundred-twenty-fifth queue closed. Nothing is parked.
+1. Win sweep at 320 by 568, 1x for the sins and the gems (`IDS=slots,lust SIZES=320x568@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`). Check: the RESULT line and each 288 copy's PSNR at its px; a line under 41 dB goes on the watch table.
+2. Paytable sweep at 1366 by 768, 2x (the gems' Paytable at a laptop density): `SIZES=1366x768@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: the RESULT line and the lowest icon.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
