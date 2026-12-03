@@ -30,7 +30,9 @@ if (arg('--ids')) { const want = new Set(arg('--ids').split(',')); ids = ids.fil
   const rows = [];
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
-    await pg.waitForTimeout(300);
+    // a title can fade in after load: wait (up to 3 s) for a visible heading, then measure; a fixed wait read it too early
+    await pg.waitForFunction(() => [...document.querySelectorAll('h1, h2, [role="heading"]')].some((e) => e.offsetParent !== null && !e.classList.contains('sr') && !e.closest('[aria-hidden="true"]')), null, { timeout: 3000 }).catch(() => {});
+    await pg.waitForTimeout(150);
     const [h1, h2] = await pg.evaluate(() => { const vis = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent !== null && !e.classList.contains('sr') && !e.closest('[aria-hidden="true"]')).length; return [vis('h1, [role="heading"][aria-level="1"]'), vis('h2, [role="heading"][aria-level="2"]')]; });
     if (!(h1 === 1 || (h1 === 0 && h2 === 1))) rows.push(`ROW ${id.padEnd(20)} h1 ${h1}, h2 ${h2}`);
   }

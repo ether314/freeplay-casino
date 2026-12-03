@@ -11755,3 +11755,13 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: the total 390 by 844 folds after items 1 to 4. Check: the count is recorded; no route added to the list.
 
 Next: UI-V80-1.
+
+## Section UI-W1: the headings flake, fixed in the tool; lane backlog (numbering: this lane's own UI-W prefix, so it does not clash with the UI-V80+ sections written in parallel)
+
+- 2026-12-03: UI-V77-5 closed. `headings.cjs` read `ROW vaultrush` once in three runs alone: the check waited a fixed 300 ms after load, and a title can fade in later. Fix in `tools/ui/headings.cjs`: wait up to 3 s for a visible heading, then 150 ms. Three runs alone after the fix: clean, exit 0, 281 routes at 390 px each time.
+- Next: UI-W1-2 (below), the first item the other session's backlog does not cover.
+1. Vision: `audit.cjs --ids progress,arcade --widths 1024` (the laptop width for the two pages that have a table). Check: exit 0.
+2. Vision: `sr-names.cjs --width 390` after UI-V76 (a standing guard). Check: exit 0.
+3. Vision: `picture-gap.cjs --min 10 --width 768` after the lobby change. Check: exit 0.
+4. Vision: `text-widows.cjs --widths 390` once more after the other session's table-game CSS work, to confirm no game-screen line appeared. Check: no game-screen one-word line.
+5. Vision: `headings.cjs` standing guard after the fix. Check: exit 0 in a run alone.
