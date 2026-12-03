@@ -12644,3 +12644,15 @@ Section UI-W35 closed.
   5. Cherry Scatter and Dice Duel at 360 by 740 (746 and 857 px): their chips and dice. Check: `fold-check --ids cherryscatter,diceduel --width 360 --height 740` below 800 px.
 - Next: Vision item 1 (the band rule), since it covers the most routes at once; then item 2 (Keno) as the largest single block.
 
+## Section UI-W39: standing guard and the next Vision items (2026-12-03)
+
+- DONE: `text-widows --widths 320,390` on all 281 screens and the lobby: 2871 paragraphs and titles, 0 one-word last lines (exit 0). The queue of one-word lines is empty at phone widths.
+- Vision (each with its check):
+  1. The same sweep at 1280 px on all routes (`text-widows --widths 1280`). Check: 0 one-word last lines.
+  2. `small-text --below 11 --width 1280` on all routes, to confirm the 11 px floor holds on desktop. Check: exit 0.
+  3. `tap-size --width 1280` on the lobby and the arcade and progress pages. Check: no target under 44 px reported on those routes.
+  4. `headings.cjs` after the render-wait change, three runs in a row. Check: three clean runs.
+  5. `focus-return.cjs --width 1024 --ids arcade,progress,lobby` as a standing guard. Check: exit 0.
+- Started: UI-W39-1 (item 1 above).
+
+Next: UI-W39-1: `node tools/ui/text-widows.cjs --widths 1280` on all routes; record the count; if any one-word line appears, fix it in css/app.css or the render join, then ship.
