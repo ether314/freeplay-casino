@@ -17150,12 +17150,7 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W201b-1.
 
-## UI-W201b result (2026-12-03): decision, no change
-- Weekly figure: not visible; five-hour figure: not visible.
-- 1. ENTER inside a tile: the tile is one `<a>` with no inner focusable element; ENTER is a `<span>` with tabindex -1 (probe). There is no separate focus target, so the tile's focus ring is the only focus indicator, and it is already shown (UI-W200b). Decision: no change.
+## UI-W230 results
 
-## Section UI-W202b: next queue (2026-12-03)
-1. Vision: a tile's accessible name (the link text) reads the game name and blurb, not the decorative badges. Check: probe the first tile's accessible name (`aria-label` or text content); if it includes "POPULAR" or other badge text without need, record a decision.
-2. Vision: the tile focus ring keeps showing under reduced motion (the transform is removed, the ring must stay). Check: probe with `prefers-reduced-motion: reduce` emulation: focus-visible true and outline width 3px on the focused tile.
-3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
-- Next: UI-W202b-1.
+- W230-2 Wheel pays header at 390: two lines, 48 px high (table bottom 703). Fix on phones 341 to 560 px: last header nowrap, tracking 0.04em, so 28 px and table bottom 683. At 320 the nowrap version overflowed the table by 17 px, so the 340 px and under rule drops nowrap (tracking 0.02em); 320 still wraps to 48 px, table bottom 694, above the panel at 702. Decision: accept the 320 wrap. Audit `--ids wheel --widths 320,390` exit 0.
+- Next: UI-W230-3 (Keno Play below the fold check).
