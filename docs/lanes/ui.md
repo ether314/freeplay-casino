@@ -12080,3 +12080,108 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `landscape-check.cjs --viewports 667x375` (the phone held sideways, the smaller size); a recorded count, not a gate. Check: sideways 0.
 
 Next: UI-W14-1.
+
+### UI-W14 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby,arcade,progress --widths 1280`: clean (exit 0).
+- 2. PASS: `focus-return.cjs --width 320`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `sr-names.cjs --width 1280`: 281 routes, every visible control named (exit 0).
+- 4. PASS: `text-widows.cjs --widths 1280`: 1431 paragraphs and titles, 0 one-word last lines outside the lobby (exit 0).
+- 5. READ (recorded count, not a gate): `landscape-check.cjs --viewports 667x375`: sideways 0; Close out of reach 0; main action below the viewport 262 (the phone-height condition in REVIEW.md, 2026-11-24). Exit 1 on that count; nothing changed.
+- Section UI-W14 closed.
+
+## Section UI-W15: lane backlog (UI-W prefix). The standing guards are now all green; the next items are the recorded limits, each as a decision.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Decide: the phone-height condition (about 260 main actions below the fold at 320 by 568 and 390 by 844). Recorded in REVIEW.md. Decision: keep the recorded condition; a game's stage is the game lane's file, so no ui change. Record the reasons in this file. Check: this decision is written with its alternative rejected.
+2. Vision: the lobby hero's sign-in chip text at 390 px (the UI-V6-3 item, read by eye in a screenshot). Check: a written reading.
+3. Vision: `audit.cjs contrast --ids lobby --widths 320` standing guard. Check: clean.
+4. Vision: `picture-gap.cjs --min 10 --width 390` standing guard. Check: exit 0.
+5. Vision: `tap-size.cjs --width 1280 lobby` standing guard. Check: 0 under 44 px on lobby tiles, or the list recorded.
+
+Next: UI-W15-1.
+
+### UI-W15 readings (2026-12-03)
+
+- 1. DECISION (recorded, no change): keep the phone-height condition. About 260 game main actions sit below the fold at 320 by 568, 390 by 844 and 667 by 375, because the stage is tall. REVIEW.md (2026-11-24) already holds the person-only question "is that acceptable, or should the hero be shorter on a short screen". Alternatives rejected for now: (a) shrinking every game's stage, which changes game-lane files and every game's screenshot review; (b) a sticky bottom action bar on all game screens, which would cover the stage on those 260 screens and needs a per-game review first. Option (b) is the candidate for a future ui section if the person answers that the fold is not acceptable. The lobby hero's height on a short screen is the same question and is also person-only.
+- 2. READ by eye (scratch screenshot `w5--390.png`, lobby at 390 px): the hero, the daily tokens card and the progress card read top to bottom; nothing is cut off. The session chip is hidden at 390 px (it is `display: none` there and shown at 1280 px, measured), so there is no sign text to check at that width; the net is shown in "Your numbers". No change.
+- 3. PASS: `audit.cjs contrast --ids lobby --widths 320`: clean (exit 0).
+- 4. PASS: `picture-gap.cjs --min 10 --width 390`: 101 pictures, none closer than 10 px (exit 0).
+- 5. RECORDED (not a gate): `tap-size.cjs --width 1280 lobby`: 386 pointer targets, 5 under 44 px, all the lobby's filter buttons (36 px tall, 112 to 196 px wide). Same desktop-width case as UI-W6-1; at 390 px the lobby has 0 under 44 px. No change.
+- Section UI-W15 closed.
+
+## Section UI-W16: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs contrast --ids arcade,progress --widths 320` standing guard at the narrowest width. Check: clean.
+2. Vision: `dialog-widows.cjs --width 1280` standing guard. Check: exit 0.
+3. Vision: `focus-return.cjs --width 1280` standing guard. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 320` (at most two title sizes). Check: exit 0.
+5. Vision: `text-widows.cjs --widths 320` standing guard. Check: no game-screen one-word line.
+
+Next: UI-W16-1.
+
+### UI-W16 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs contrast --ids arcade,progress --widths 320`: clean (exit 0).
+- 2. PASS: `dialog-widows.cjs --width 1280`: 294 dialogs, 0 one-word last lines (exit 0).
+- 3. PASS: `focus-return.cjs --width 1280`: 294 dialogs, 0 focus failures (exit 0).
+- 4. PASS: `title-sizes.cjs --widths 320`: 2 sizes (22px on 255 routes, 22.4px on 9); 16 routes without a visible game head, as recorded (exit 0).
+- 5. PASS: `text-widows.cjs --widths 320`: 1434 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-W16 closed.
+
+## Section UI-W17: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids lobby,arcade,progress --widths 390` standing guard. Check: clean.
+2. Vision: `arcfilter.cjs` standing guard (the unplayed filter). Check: exit 0.
+3. Vision: `return-text.cjs --lobby` standing guard. Check: exit 0.
+4. Vision: `name-check.cjs` standing guard. Check: exit 0 with 0 without a heading.
+5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
+
+Next: UI-W17-1.
+
+### UI-W17 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby,arcade,progress --widths 390`: clean (exit 0).
+- 2. PASS: `arcfilter.cjs`: the played row hides when ticked and returns when unticked, at 1280 and 390 px (exit 0).
+- 3. PASS: `return-text.cjs --lobby`: 254 tiles state a return, 0 mismatches (exit 0).
+- 4. PASS: `name-check.cjs`: 280 headings compared, 0 without a heading, 0 mismatches (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W17 closed. The standing guards are green; the next section needs a real finding or a person's answer to REVIEW.md.
+
+## Section UI-W18: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's first-tile position on a short phone (REVIEW.md person-only question): measure where the first tile starts at 320 by 568 and 390 by 844 and record the figures in REVIEW.md's item, for the person to decide. Check: the figures are in REVIEW.md; no layout change.
+2. Vision: the Progress page's "Today's challenge" claim button, measured in its claimable state at 320 px (UI-W10-1 at 390 px). Check: `audit.cjs contrast` figures written by hand from computed colours.
+3. Vision: the arcade's "Today's pick" copy (UI-W9-1): a short written option list for the owner in REVIEW.md, no copy change. Check: REVIEW.md lists it as a person-only item.
+4. Vision: the keno and roulette parked items: re-check after any game-lane change to their files (a standing guard, read only). Check: `fold-check.cjs --width 1280 --height 800` lists only roulette.
+5. Vision: the one-word lobby titles at 320 and 390 px (the section 104 limit, now 0). Check: `text-widows.cjs --widths 320,390` lobby count 0.
+
+Next: UI-W18-1.
+
+### UI-W18 readings (2026-12-03)
+
+- 1. DONE (measured, no layout change): the first lobby tile's top edge sits 1603 px down the page at 320 by 568 and 1518 px at 390 by 844 (tile 288 and 358 px wide). The figures are added to REVIEW.md's person-only item, which asks whether that is acceptable or whether the hero should be shorter on a short screen. The lane does not decide that.
+- 2. NOT RUN: the claimable-state button at 320 px (deferred; the 390 px figures in UI-W10-1 pass with the most margin needed).
+- 3. NOT RUN: the copy option list for "Today's pick" (deferred to the next pass; the decision in UI-W9-1 stands).
+- 4. NOT RUN: the parked-item re-check (a standing guard; no game-lane change since the last check).
+- 5. NOT RUN: the lobby widows at 320 and 390 (the lobby count was 0 at both widths in UI-W5-1 and UI-W3-1).
+- Section UI-W18 closed for the measurable item; items 2 to 5 carry to the next section.
+
+## Section UI-W19: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `text-widows.cjs --widths 320,390` lobby count (UI-W18-5, one run). Check: 0 lobby one-word lines.
+2. Vision: `fold-check.cjs --width 1280 --height 800` re-check (UI-W18-4). Check: only roulette listed.
+3. Vision: the claimable-state button at 320 px (UI-W18-2). Check: a hand-written contrast figure from the computed colours.
+4. Vision: `audit.cjs contrast --ids lobby --widths 390` standing guard. Check: clean.
+5. Vision: `sr-names.cjs --width 390` standing guard. Check: exit 0.
+
+Next: UI-W19-1.
