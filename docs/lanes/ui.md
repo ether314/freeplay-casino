@@ -15370,3 +15370,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Wheel at 390 px after one spin: read the spin state on a phone. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read after the spin.
 
 - Next: UI-W174-1 (achievement toast at 1280 px on Dice).
+
+## UI-W174 result (2026-12-03)
+
+- Toast at 1280 px on Dice (item 1): audit clean. The bottom-centre toast covers 41% of the Roll button (Roll at x 733 to 849, toast at x 459 to 821). Decision: keep the bottom position on desktop. It is under the 50% line set in UI-W173, and the toast has pointer-events none.
+- Toast at 768 px on Dice (item 2): audit clean. The bottom toast covers 42% of Roll. Decision: keep the tablet band at the bottom, for the same reason.
+- Toast at 390 px, first second (item 3): decision: keep `top: 128px`. The toast covers the "Dice Roll" title and the "← Lobby" link for its two seconds. Those are text and a link, not the action; taps pass through, so the Lobby link still works under the toast.
+- Lobby at 320 px at scrollY 0 (item 4): audit clean, hscroll 0. The Welcome card (the coin and gem art stay clear of "the"), Daily tokens collected (wraps to two lines, fits), Today's feature and the progress card fit.
+- Lucky Wheel at 390 px after one spin (item 5): audit clean, hscroll 0. The spin control is enabled and the segment table, bet row and footer fit. The page scrolled to Spin, so the wheel and the result line are above the frame: partly read (carried into W175).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W175: next queue, by looking
+
+1. Lucky Wheel at 390 px after one spin, with the wheel and its result line in one frame: scroll to the wheel (not to Spin) before reading. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read after the spin.
+2. Lobby at 390 px after one "Add" to the purse: read the "+₿ in tokens" toast at its top position. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+3. Blackjack at 320 px after one deal: read the hands and the bet row. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read after a deal.
+4. Baccarat at 320 px after one deal: read the two hands and the three bet zones. Check: `audit --ids baccarat --widths 320` exit 0 plus the viewport read.
+5. Dice Paytable at 320 px: open the Paytable and read the dialog. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read of the open dialog.
+
+- Next: UI-W175-1 (Wheel at 390 px with the wheel and result in one frame).
