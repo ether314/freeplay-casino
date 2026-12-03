@@ -92,6 +92,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 "Clear recent scores" and "Default order" stacked on the left edge with no space between them at 320 and 390 px. There is now an 8 px gap below the first button at phone and tablet widths, the same as the desktop gap. The layout and keyboard audits are clean on the Arcade and Progress pages at 320, 390 and 768 px.
 
+## UI lane: Lottery's Draw is in view on a 1024 by 768 window
+
+On a 1024 by 768 window Lottery's Draw button sat 21 px below the fold, because the number panel was 380 px wide and its seven-column grid was tall. At 1024 px and wider, 780 px tall or less, the panel is 340 px wide, and Draw ends at 749 px. Taller windows are unchanged. The layout audit is clean on Lottery at 320, 390 and 1024 px.
+
 ## UI lane: Dice Duel's Roll is in view on a 1024 by 768 window
 
 On a 1024 by 768 window Dice Duel's Roll sat 4 px below the fold. At 1024 px and wider, 800 px tall or less, its 84 px dice are 80 px, and Roll ends at 764 px. Other games' dice (Pick Three's 72 px dice, for example) are not changed. The layout audit is clean on Dice Duel, Dice Duel Boost, Pick Three and Dice at 320, 390 and 1024 px.
