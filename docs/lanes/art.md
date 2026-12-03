@@ -6259,3 +6259,10 @@ Queue, one-hundredth, results (2026-12-03)
 2. Star burst at 1366 by 768, 2x: SEEN after 15 spins. `star-burst-288.webp` drawn three times at 206 device px. `ptpsnr.py 206`: 40.3 dB. Passes, close to the bar: a WATCH item. The star keeps the 288 rung at that width (the 384 master is the only other copy); a ladder change would be a games-lane decision, so none is made here.
 1. Sin win copies at 1366 by 768, 2x: not run this pass (carried to the one-hundred-first queue).
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Sin win at 1366 by 768, 2x: DONE, no change. The probe drew the 384 masters at 237 to 242 device px (greed, wrath, envy, sloth masters; the lust route drew the sins' masters too). A master against itself is 99 dB by construction, so no measurement was needed. The 288 rung is not drawn at this width.
+
+Queue, one-hundred-first (2026-12-03)
+Written when the one-hundredth queue closed. The 1x phone halo draw path stays parked.
+1. Watch list in one table: in these notes, add a table of every item marked WATCH (file, px, dB, date measured). Items so far: crown-64 and diamond-64 at 57 px (40.4, 40.3); diamond-96 and crown-96 at 88 px (39.6, 40.1); star-288 at 206 px (40.3). Check: the table has one line per item and each dB matches the line above it.
+2. Sins at 1920 by 1080, 2x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Check: the file and px drawn for each sin; a 288 copy gets `ptpsnr2.py` at its px, a master is noted as by construction.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
