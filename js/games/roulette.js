@@ -262,7 +262,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
         { class: 'bj-panel' },
         h(
           'div',
-          { class: 'chips' },
+          { class: 'chips', role: 'group', 'aria-label': 'Bet chips' }, // UI-W400-2 (cross-lane, one line): the row is named
           CHIPS.map((v) =>
             h('button', {
               class: 'chip c' + v + (v === chip ? ' sel' : ''),

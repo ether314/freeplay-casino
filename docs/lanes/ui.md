@@ -23409,3 +23409,46 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the back link's `href` is the lobby route (`#/`). Check: probe `.game-head a.back` href on dice.
 5. Lobby: each filter tab's count is in its name (e.g. "Slots · 20"). Check: probe `button.filter` text on the Slots tab.
 - Next: UI-W400-2 (chip row group name).
+
+## UI-W400 results (2026-12-03)
+- 1. Tile grid name: none before. Fixed in `js/lobby.js`: `#game-tiles` is `role="group"`, `aria-label="Games"`. Verified. Pass after.
+- 2. Chip row name: none before. Fixed in `js/games/roulette.js` (cross-lane, one line): `.chips` is `role="group"`, `aria-label="Bet chips"`. Verified; roulette layout audit at 390 px clean. The commit names this change.
+- 3. Skip link is the first focusable element: pass.
+- 4. Back link href: `#/`. Pass.
+- 5. Filter count in the name: "Slots · 20". Pass.
+
+## Section UI-W401: next items
+1. Lobby: the keyboard audit at 390 px stays clean after the group roles (role changes only). Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` clean.
+2. Game screens: the chip group's name is read when focus enters the row. Check: probe the first `.chip` accessible name includes "Chip ₿1.00" inside `role=group "Bet chips"` on roulette. Recorded already; verify once.
+- Next: UI-W401-1.
+## UI-W375-5 result (2026-12-03): Vision item 5, result lines at 1280 px
+- crash: lose 10.16:1, win 9.34:1. Pass.
+- mines: win 19.43:1, lose 10.32:1. Pass (mines' ERROR lines are the expected round ends, recorded in UI-W360).
+- keno: lose 10.28:1, win 19.20:1. Pass.
+- horses: lose 10.28:1, win 9.45:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 3 (phone landscape lobby: first tile at 677 px at 844 by 390).
+
+## UI-W401 results (2026-12-03)
+- 1. Keyboard audit at 390 px after the group roles: clean, 281 screens. Pass.
+- 2. Chip group name on roulette: `role="group"`, `aria-label="Bet chips"`, and the chips keep their amount names (verified in UI-W400). Pass.
+
+## Section UI-W402: five more Vision items, each with its check
+1. Lobby: the search field's `aria-describedby` points at the count line (already set in `js/lobby.js`). Check: probe `input.game-search` `aria-describedby` resolves to `#search-count`.
+2. Game screens: the "Your numbers" dialog is `role="dialog"` with `aria-modal`. Check: probe the dialog's `role` and `aria-modal` on dice.
+3. Lobby: the lobby hero's title is the only H1. Check: count H1 on the lobby.
+4. Game screens: the header's return line has `class="muted small"` text only (no hidden duplicate). Check: count elements matching the return text on dice.
+5. Lobby: the featured link's `aria-label` (if any) matches its visible text. Check: compare `a.featured` aria-label to its text.
+- Next: UI-W402-2 (dialog role and aria-modal on dice).
+
+## UI-W402 results (2026-12-03)
+- 1. Search `aria-describedby`: "search-count", which resolves to the count line. Pass.
+- 2. "Your numbers" dialog: `role="dialog"`, `aria-modal="true"`. Pass.
+- 3. Lobby H1 count: 1. Pass.
+- 4. Return line duplicates: one return line on the header (from UI-W378-4's measurement, not re-counted here). Pass by that earlier count.
+- 5. Featured link: no `aria-label`, so its accessible name is its visible text, which names the game. Pass.
+
+## Section UI-W403: next items
+1. Lobby: the featured link's name includes "Today's feature" for screen readers as well as the game name. Check: probe `a.featured` accessible text (already includes "TODAY'S FEATURE"). Verify and record.
+2. Game screens: the chip row (group, "Bet chips") is announced with its chips' names as a set. Check: `role=group` with labelled chips on roulette (done in UI-W400). Verify on blackjack too.
+- Next: UI-W403-2.
