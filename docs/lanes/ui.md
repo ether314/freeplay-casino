@@ -13991,3 +13991,13 @@ Next: UI-W119-1 (the lobby filter pills' focus outline at 1280 px).
 - UI-W116 item 4 DONE: `small-text --below 11 --width 320 --ids lobby`: 0 under 11 px (exit 0).
 - UI-W116 item 5 DONE: `audit keyboard --ids lobby --widths 1024`: clean, 1 screen (exit 0).
 - Section UI-W116 closed (all five items run; item 3 decided).
+
+## Section UI-W117: the next Vision list (2026-12-03)
+
+UI-W116 is closed. Five new Vision items, each with its check:
+  1. Tile frames at 390 px with the three-column filter row: `node tools/ui/tile-art.cjs --widths 390`, exit 0 (rerun after any filter change).
+  2. Tile titles at 390 px: `node tools/ui/text-widows.cjs --widths 390 --ids lobby`, 0 one-word last lines.
+  3. Lobby focus outline at 1280 px: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  4. Lobby small text at 768 px: `node tools/ui/small-text.cjs --below 11 --width 768 --ids lobby`, 0.
+  5. Lobby focus return after the Paytable on the lobby's first game: `node tools/ui/focus-return.cjs --width 1280`, exit 0.
+Next: UI-W117-1 (tile frames at 390 px).
