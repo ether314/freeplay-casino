@@ -16058,3 +16058,7 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Settings page (the "..." menu) at 320: the checkboxes and their tap areas (the 44 px rule as on the Arcade in UI-W193-1). Check: a script that lists every `label` with a checkbox and its height, at 320, all 44 px or more.
 
 - Next: UI-W194-1 (Keno's Play button after the picks).
+
+## UI-W194 result
+
+- W194-5 checkbox tap areas at 320: Progress's "Locked only" and "Unlocked only" were 24 px, now 44 px; the Arcade's filter is 44 px (UI-W193-1). The settings rows (96 and 72 px) are unchanged. The rule is one line in css/app.css (`body label:has(> input[type='checkbox'])`, with the pg-setting rows excluded from the flex layout). Progress at 390 px: both filters sit on one row, no sideways scroll. `audit --ids progress --widths 320,390` clean.

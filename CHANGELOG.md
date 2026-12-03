@@ -1,3 +1,7 @@
+## UI lane: every checkbox label on the phone has a 44 px tap area
+
+The Progress page's "Locked only" and "Unlocked only" filters were 24 px tall, and the Arcade's filter was too. Each checkbox label is now at least 44 px tall, with the box on its first line. The settings rows keep their own layout.
+
 ## UI lane: the Arcade's "Only games I have not played yet" has a 44 px tap area
 
 The filter's label was 24 px tall, under the 44 px tap rule on phones. The whole label is now a 44 px target, and the box still sits on its first line.

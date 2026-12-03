@@ -1089,3 +1089,6 @@ body label.pg-setting > input[type='checkbox'] { margin-top: 3px; }
 @media (max-width: 340px) { body .game.coinflip .chips .chip { width: 42px; height: 42px; font-size: 12px; } body .game.coinflip .bj-panel > .bet-line { gap: 6px; } body .game.coinflip .dice-bet-tools { gap: 4px; } body .game.coinflip .dice-bet-tools .btn { padding: 8px 6px; } body .game.coinflip .bj-panel > .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }
 /* UI-W193-1: the Arcade's "Only games I have not played yet" label was 24 px tall, under the 44 px tap rule. The label now gives a 44 px target, with the box still on its first line. */
 body label:has(> input.arcade-unplayed) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+/* UI-W194-5: the Progress filters "Locked only" and "Unlocked only" were 24 px tall, under the 44 px tap rule. Every checkbox label takes the 44 px floor; the settings rows keep their own layout (pg-setting). */
+body label:has(> input[type='checkbox']) { min-height: 44px; }
+body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex; align-items: center; gap: 8px; }
