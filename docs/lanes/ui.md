@@ -13985,3 +13985,9 @@ UI-W118 passes. Five new Vision items, each with its check:
   4. Gem Swap layout at 1280 px: `node tools/ui/audit.cjs --ids gemswap --widths 1280`, exit 0.
   5. Arcade title sizes: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
 Next: UI-W119-1 (the lobby filter pills' focus outline at 1280 px).
+- UI-W116 item 1 DONE: `tile-art --widths 1280`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
+- UI-W116 item 2 DONE: `text-widows --widths 1024 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W116 item 3 DECIDED (no change): `tap-size --width 1024 lobby`: 344 targets, 5 under 44 px, all five the desktop filter pills at 36 px (112 to 196 px wide). This is the case UI-W94 and UI-W104 item 3 decided: the 44 px rule is for touch and phone widths, and a pointer-only desktop keeps the 36 px pill.
+- UI-W116 item 4 DONE: `small-text --below 11 --width 320 --ids lobby`: 0 under 11 px (exit 0).
+- UI-W116 item 5 DONE: `audit keyboard --ids lobby --widths 1024`: clean, 1 screen (exit 0).
+- Section UI-W116 closed (all five items run; item 3 decided).
