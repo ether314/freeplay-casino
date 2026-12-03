@@ -107,8 +107,9 @@ export async function mountHero3D(container) {
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
     // the ruby's orbit (art lane, round 255, YE5): at 0.95 it is centred on the coin and a little toward the camera, so it is in front of the coin's
-    // plane for more of the turn. The sweep (tools/playtest/hero-diamond.cjs, SWEEP=1) keeps its edges clear at 320 and 1280 px over 20 seconds
-    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.3);
+    // plane for more of the turn. The sweep (tools/playtest/hero-diamond.cjs, SWEEP=1) keeps its edges clear at 320 and 1280 px over 20 seconds.
+    // The depth offset is 0.6 (art lane, round 255, ZG5; it was 0.3): in front of the coin for 79 percent of its footprint at both widths, against 66 and 67
+    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.6);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
   };
