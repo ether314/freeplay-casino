@@ -14385,3 +14385,42 @@ Next: UI-W120-1.
 5. Lobby search results at 390 px: type a query, screenshot the filtered tiles. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
 
 - Next: UI-W142-1 (keno at 320 px).
+- UI-W120 item 4 DONE (after the tool gained a widow count): `full-achievements --widths 320,390,1280 --widows` before the fix: 19 of 105 text blocks had a one-word last line at 320 px, 3 at 390 px, 0 at 1280 px. The fix is `text-wrap: balance` on the achievement rows (`css/app.css`, end of file, UI-W120): 0 at all three widths. `text-wrap: pretty` was tried first and left 1 at 320 px. Default-state checks: `text-widows --widths 320,390 --ids progress` 0 (exit 0); `audit --ids progress,lobby --widths 320,390` clean (exit 0).
+- Section UI-W120 closed (five items run; item 4 fixed, not just recorded).
+
+## Section UI-W121: the largest balance in the header (2026-12-03)
+
+The header balance can reach ₿9,999,999,999.99 (the save caps it at 1e12 cents). Checked on the lobby and a game screen at 320 and 390 px, with the balance set before the page loads (`tools/ui/max-balance.cjs`): every figure stays on one line, ends inside the 16 px gutter (291 px at 320, 361 px at 390 on the game screen), and the page does not scroll sideways. Clean; no change.
+- Lesson kept from UI-W120: setting the state after load is overwritten by the page's own save. The check sets it before the first script runs (`addInitScript`).
+- Section UI-W121 closed (one check, clean).
+Next: UI-W122 (the Vision list, written when the section is merged).
+
+## Section UI-W122: the next Vision list (2026-12-03)
+
+The states the audits never saw (UI-W120, UI-W121) are the gap. Five new Vision items, each with a check that sets the state first (before the page loads, with `addInitScript`):
+  1. The chip history with a full ledger (the save keeps a long `history`) at 320 px: no sideways scroll, rows inside the gutter (`tools/ui/max-balance.cjs` pattern, on the history route).
+  2. The progress page with every weekly challenge complete at 320 px: widows and gutter (the `full-achievements` pattern, `--widows`, for the challenge rows).
+  3. The arcade page with every game's best score set at 390 px: name and value boxes do not clip (`arcade-hud --widths 390`, extended to the full-score state).
+  4. The lobby with the daily claim already taken and every tile's "Best" pill set at 390 px: the pills stay inside their tiles (`tile-art --widths 390` after the state is set).
+  5. The lobby search with a 30-character query at 320 px: the field does not push the filters off the screen (`fold-check --width 320 --ids lobby`).
+Next: UI-W122-1 (the chip history with a full ledger at 320 px).
+
+
+## Section UI-W142 result (2026-12-03): queue done, all clean
+
+- Keno 320 px: audit clean; five-column board, no lone cell, pay pills and Play fit. No change.
+- Vault Boost 320 px: audit clean; reels, balance panel and Spin fit. The intro wraps to three lines, normal wrapping. No change.
+- Vault Key 390 px: audit clean; card rows, odds pills, chips and Deal fit. No change.
+- Achievements: lives on the Progress page, already looked at 320 and 390 px (earlier section). Covered, no new check.
+- Lobby search "slot" at 390 px: two tiles, the query and clear control fit, the pills stay visible. The sticky header only overlaps in the full-page capture. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible (the session cannot read the usage display, so it works as usual).
+
+## Section UI-W143: next queue, by looking
+
+1. Lobby empty search at 390 px: type "zzz", screenshot the "No games match" message and Clear search. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+2. Lobby search results at 1280 px: type "slot", screenshot the grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the screenshot read.
+3. Blackjack at 320 px: screenshot the felt, bet line and Deal. Check: `audit --ids blackjack --widths 320` exit 0 plus the screenshot read.
+4. Baccarat at 320 px: screenshot the zones and Deal (games lane file, read only; a fault goes to cross-lane.md). Check: `audit --ids baccarat --widths 320` exit 0 plus the screenshot read.
+5. Gem Swap at 768 px: screenshot the board and controls. Check: `audit --ids gemswap --widths 768` exit 0 plus the screenshot read.
+
+- Next: UI-W143-1 (lobby empty search at 390 px).

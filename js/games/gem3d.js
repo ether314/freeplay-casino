@@ -124,7 +124,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     // round one hundred and forty-nine, PH)
     const sizeFor = (stageCss) => {
       const reelDevicePx = (stageCss * (window.devicePixelRatio || 1)) / 5;
-      return reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
+      return reelDevicePx <= 150 ? 144 : reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
     };
     let texSize = sizeFor(sceneEl.getBoundingClientRect().width);
     const loadTextures = (size) => Promise.all(

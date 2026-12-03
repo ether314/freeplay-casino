@@ -4238,8 +4238,18 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, sixty-third (2026-12-03)
 Written when the sixty-second queue closed. Two open items, each with a check.
 
-1. The desktop bulb ring's left edge at 1280 by 800, 2x: a 40 CSS px clip at x 0 and y frame top plus 70 (the same place as the 320 and 390 checks, the sixtieth queue's item 1). Check: the clip is named and read by eye for a soft edge at 2x; decided either way.
-2. The Boost centre reel symbol at 390 by 844, 3x (`#/slotsboost`): the file the browser loads (`currentSrc`) and the drawn device pixels, against the base's 1.12 times. Check: the ratio decided against the 1-to-1.5 rule, with the file name in the note.
+1. LIMIT 2026-12-03: the desktop ring's left edge (`q28/q63/ring63b/ring-left-desk.png`, a clip at the frame's left minus 39 px, plus 70 px down) shows pink and teal stripes, not a gold ring. The ring is not at the left edge on desktop either. Not decidable by corner or edge crops at desktop; the ring's desktop position is a question for the ui lane's layout, logged here, not changed.
+2. DECIDED 2026-12-03, no change: the Boost centre reel symbol at 390 by 844, 3x (`#/slotsboost`) loads `emerald-192.webp` and is drawn at 57 CSS px, about 171 device px: 1.12 times, the same as the base (`q28/q63/symboost/`).
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are open; item 1 is next.
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, sixty-fourth (2026-12-03)
+Written when the sixty-third queue closed. Three open sizing checks at the smallest phone, 320 by 640 at 3x, where the textures are most likely to be oversized. Each is measured from the element's box and the file the browser loads, and each can fail.
+
+1. DONE 2026-12-03, changed: the 3D drum's texture at 320 by 640, 3x was 192 px for a symbol drawn at about 121 device px (`q28/q57/widths.cjs`), a ratio of 1.59, above the lane's 1-to-1.5 rule. The drum had no 144 band. Change: `js/games/gem3d.js` `sizeFor` takes 144 for a reel up to 150 device px, and `js/three-kit.js` `symbolTexture` reads the `-144` copies (11 of them exist). The 320 px symbol is now 144 for a ratio of about 1.19, and every band stays at or under 1.5. Logged as a cross-lane change for the games lane. Check: the page loads the 320 px drum with no page error and two canvases (`q28/q64/req.cjs`); the smoke test on `gem3d` in the ship run.
+2. The 3D Paytable's sprite icons at 320 by 640, 3x: the icon is 52 CSS px (156 device px) on a phone, and `spriteIcon` picks `-192` by its rule (`js/games/gem3d.js` line 44). Check: the file loaded and the ratio, against the 1.5 limit.
+3. The base machine's centre reel symbol at 320 by 640, 3x (`#/slots`): the loaded file and the drawn device pixels. Check: the ratio against the 1-to-1.5 rule, with the file named in the note.
+4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 3 are open; item 1 is next.

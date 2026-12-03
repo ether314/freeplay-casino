@@ -63,7 +63,7 @@ export function makeEnvironment(THREE, renderer) {
 export function symbolTexture(THREE, renderer, name, size = 384, dir = 'assets/symbols', ext = 'svg') {
   // A webp sprite drawn at 192 or 288 px loads its own copy at that size (`<name>-<size>.webp`, 49 to 56 dB against the 384 px file at
   // the same size), not the 384 px file: about 321 KB less per 3D drum at 192 px. The 384 px file is the fallback.
-  const sources = ext === 'webp' && (size === 192 || size === 288)
+  const sources = ext === 'webp' && (size === 144 || size === 192 || size === 288)
     ? [`${dir}/${name}-${size}.${ext}`, `${dir}/${name}.${ext}`]
     : [`${dir}/${name}.${ext}`];
   return new Promise((resolve) => {
