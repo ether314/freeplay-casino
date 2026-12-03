@@ -12266,3 +12266,4 @@ Next: UI-W22-1.
 - Mines Start at 390 by 844: 38 px over after the 48 px cells. Unblock: the readout in one row.
 - Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane.
 - Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each.
+- 2026-12-03: queue closed for this pass. Every open 390 by 844 fold is parked under Blocked above with its evidence and unblock step; the 320 by 568 count (259 of 263) is recorded. The next pass starts from the Vision list (the next read-only checks at 1024 and 1280 px), not from these parked items.
