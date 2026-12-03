@@ -19578,3 +19578,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9az-4 (Vision): the search field's placeholder at 1024 px shows "(press /)" (the desktop breakpoint is 1024). Check: placeholder at 1024 and at 1023. Files: js/lobby.js only if it fails.
 5. UI-V9az-5 (Vision): `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9az-1.
+
+## UI-V9az results (2026-12-03): all pass, no code
+- V9az-1: the first tile is `#/slots` at load and after "Slots" then "All games". Pass.
+- V9az-2: five games visited, the jump strip shows 4 chips (the cap). Pass.
+- V9az-3: the lobby's `document.title` is "Freeplay". Pass.
+- V9az-4: fresh loads: "(press /)" at 1024 px, not at 1023 px. Decision: the placeholder is set when the lobby mounts; a live resize does not rewrite it. The hint is optional, so no code change. Pass.
+- V9az-5: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ba (the UI-V9az queue is done).
+
+## Section UI-V9ba: next queue (2026-12-03)
+1. UI-V9ba-1 (Vision): the lobby's tiles have a visible hover state at 1280 (the tile's background or border changes on hover). Check: computed background or border differs between rest and hover. Files: css/app.css only if it fails.
+2. UI-V9ba-2 (Vision): the featured card's title is not clipped at 320 px. Check: `scrollWidth ≤ clientWidth` on `.featured` at 320. Files: css/app.css only if it fails.
+3. UI-V9ba-3 (Vision): the search field's text is 16 px or larger at 390 (iOS zooms inputs below 16 px). Check: computed font-size of `input.game-search` ≥ 16. Files: css/app.css only if it fails.
+4. UI-V9ba-4 (Vision): the filter chips' text is 12 px or larger at 390 (readable). Check: computed font-size ≥ 12 on `button.filter`. Files: css/app.css only if it fails.
+5. UI-V9ba-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ba-1.
