@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel's pays header fits one line on phones
+
+The "Pays on your stake" header wrapped to two lines at 390 px, making the pays table taller. On phones from 341 to 560 px the header is one line now (tighter tracking, nowrap). At 320 px it still wraps, because the table cannot fit the longer header there; the table still ends above the bet panel.
+
 ## UI lane: the Lucky Wheel's last pays row shows above its bet panel on phones
 
 On phones the Wheel's bet panel sticks to the bottom edge, and at the top of the page it covered the table's last row (the 12x segment). The wheel is now at most 252 px wide on phones up to 560 px, so the whole table sits above the panel at 320 and 390 px. The wheel stays round.

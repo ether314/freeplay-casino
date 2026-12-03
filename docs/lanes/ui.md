@@ -17134,4 +17134,5 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Dice felt's last row against Roll at 320 by 844 (overlap in px). Check: overlap 0 or recorded.
 
 - W230-1 Roulette sticky panel at 390: 272 px tall. Controls: chips 60 px, Undo, Clear and Repeat last 46 px, Spin 60 px, total line 36 px. Reaching 240 px needs chips 44 px (saves 16) and the tool row at 40 px, which breaks the 44 px tap rule. Decision: keep 272 px; the panel is the first-screen Spin. Recorded; no change.
-- Next: UI-W230-2.
+- W230-2 Wheel pays header at 390: two lines, 48 px high (table bottom 703). Fix on phones 341 to 560 px: last header nowrap, tracking 0.04em, so 28 px and table bottom 683. At 320 the nowrap version overflowed the table by 17 px, so the 340 px and under rule drops nowrap (tracking 0.02em); 320 still wraps to 48 px, table bottom 694, above the panel at 702. Decision: accept the 320 wrap. Audit `--ids wheel --widths 320,390` exit 0.
+- Next: UI-W230-3 (Keno Play below the fold check).
