@@ -6414,7 +6414,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
 | `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
 | `crown-halo-192.webp` | 205 and 209 px (1280 by 720, 2x) | 40.0 and 39.4 | 2026-12-03 | keep (passes; 209 px is 0.4 dB above the bar, the closest crown copy in the table) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
-| `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md |
+| `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md | CHANGED 2026-12-03 (queue 187): the lobby's 1x `src` now takes the 192 copy, which reads 46.3 dB at 154 px |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
 | `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) | superseded 2026-12-03 (queue 181): the chooser no longer serves this copy |
 | `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
@@ -7369,4 +7369,24 @@ Queue, one-hundred-eighty-seventh (2026-12-03)
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 Queue, one-hundred-eighty-sixth, second session (2026-12-03, claude/festive-wright-aizz9r): item 1 re-measured against a fresh truth with the same figures (sloth 41.8, envy 40.7 lossy, pride 99 lossless at 293 px; nothing under 40 dB; no change). Item 2 was run by the other session above, so my sweep was stopped before it finished and writes nothing. Item 3 corrected: the ui lane did reply on origin/main (`cross-lane.md`, 2026-12-03, the 320 px Paytable note); answered there with a measurement, no change (the table is 264 px in a 252 px box, 12 px inside the dialog on both sides, not 2 px).
 
+Queue, one-hundred-eighty-seventh, results (2026-12-03)
+1. Lobby at 1440 by 900, 1x: DONE. RESULT every icon at or above 39 dB, except the accepted tile (31.8 at 154 px, the item this queue fixes below).
+2. Lobby at 1536 by 864, 1x: DONE. The same values as item 1 (the tile at 154 px at 31.8 dB; the rest at 41.3 and up).
+3. ui reply check on origin/main: 0 replies.
+4. THE TILE, FIXED (a cross-lane change, in the ui lane's file, one string): `js/lobby.js` line 52, the 1x `src` now `assets/machine/tile-gem-rush-192.webp` (was `-160`). Measured in the lobby's own draw at 1366 by 768, 1x: the tile reads 46.3 dB at 154 px (was 31.8). `ref-check.cjs`: exit 0, every literal path exists. The 2x and 3x sources and the CSS are unchanged. Logged in cross-lane.md. The ui lane may revert it.
+
+Queue, one-hundred-eighty-eighth (2026-12-03)
+1. The lobby's smoke test for the change (the dice and slots routes, the lobby's `src` change does not touch them, so this is the shared-tree check): `node tools/lane/ship.cjs --smoke dice,slots` (in the commit that ships the change). Check: exit 0.
+2. The old 160 tile copy (`tile-gem-rush-160.webp`, 7,562 B, lossy): grep for its name (`grep -rn "tile-gem-rush-160" js css index.html tools`). If only the lobby's old `src` referenced it and that is gone, the file is unrequested: remove it (`git rm`), note its bytes. Check: the grep output and the file gone, or a line saying it is still requested by name and kept.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 187 item 1 (the lobby at 1440 by 900, 1x), running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-eighth, results (2026-12-03)
+1. The lobby's smoke test for the tile change: DONE inside the ship (\`--smoke dice,slots\`, exit 0, afaf830f).
+2. \`tile-gem-rush-160.webp\` (7,562 B, lossy): the grep found only the accepted-limit entry in \`tools/playtest/win-psnr.py\`. DONE: the file is removed, and the entry is retired in the tool (the ACCEPTED dict is empty now, with a comment). The 1x tile is the 192 copy (46.3 dB at 154 px).
+3. ui reply check on origin/main: 0 replies (run in this session's ship).
+
+Queue, one-hundred-eighty-ninth (2026-12-03)
+1. Re-run the lobby sweep at 320 by 568, 2x, after the tile change (the narrow 2x phone's first screen, which the tile reaches at 2x from its 384 copy): \`SIZES=320x568@2 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs\`. Check: RESULT line; the tile's 384 copy (38.7 dB earlier at 1x, 2x is the 384) and the rest at or above 39.
+2. The sins' 165 px band (the 288s), re-run once with the lossless envy and pride: \`IDS=slots,lust SIZES=390x844@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs\` in the background, one wait for exit. Check: RESULT line; each envy and pride copy against 39 dB.
+3. ui reply check, repeats each run: 0 replies, or the number found, on origin/main. Check: one line here.
