@@ -129,13 +129,13 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 
 ### Vision (round forty-seven, 2026-12-03; round forty-six is closed: items 1 to 5 pass)
 
-1. (QUEUED) The Gem Rush MEGA WIN at 390 by 844, 2x (`node tools/playtest/bigwin-shot.cjs <dir> 390 844 2`). Check: the banner is in the DOM at capture; the title and ribbon read clean by eye; the amount's position against the ribbon's lower rule is measured in device px and recorded for the ui lane.
+1. (DONE 2026-12-03, PASS, read and measured) The Gem Rush MEGA WIN at 390 by 844, 2x (`coin/bw47/mega-390.png`, scratchpad, banner in the DOM at capture): the title is on one line and sharp, the rays, coins and ribbon read clean. Measured in device px (2x): the amount's white digits span rows 880 to 929, and a gold band at rows 917 to 921 lies inside that span, so the ribbon's lower rule crosses the lower part of the amount. This is the ui handoff already logged (`cross-lane.md`, round forty-four item 1), now with px figures for the ui lane. The achievement toast at the top is the features lane's. Check: the banner is in the DOM; the title and ribbon read clean; the amount's position measured and recorded.
 2. (QUEUED) The lobby's picture gaps at 390 px: `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0, or each tile named with its gap and whether it is art or layout.
 3. (QUEUED) The dice game's rolled readout at 320 by 568, 2x: one roll in a scratch capture (`coin/dice-rolled.cjs` at 320 wide), read the readout and the win line by eye. Check: a read; no softening; no line cut.
 4. (QUEUED) The ui handoff count: list each recorded cross-lane note about the big-win amount's rule (`docs/lanes/cross-lane.md`) and confirm the ribbon's rule position is the same in each measured width. Check: the count and the px positions recorded in the notes; if they differ, named.
 5. (QUEUED) A whole-lobby audit of the card artwork: `node tools/ui/audit.cjs all --report <scratch>/all.txt` in the background with one wait. Check: exit 0, or each finding named with its route and whether it is art or layout.
 
-Round forty-seven: queue open (items 1 to 5). Next: item 1.
+Round forty-seven: item 1 DONE (PASS). Queue open: items 2 to 5. Next: item 2.
 
 ### Vision (round forty-six, 2026-12-03; round forty-five is closed: items 1, 3, 4, 5 pass; item 2 is partial, its script carries into this round)
 
