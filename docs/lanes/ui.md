@@ -15788,3 +15788,123 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 768 px: `audit --ids lobby --widths 768` exit 0.
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W172-1.
+
+## UI-W172b result (2026-12-03): audits clean; one decision on tap sizes at 1024
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids dice,slots,roulette --widths 1024`: exit 0.
+- 2. `text-widows --widths 1024 --ids dice,slots,roulette`: exit 0.
+- 3. `tap-size` at 1024 px: 11 of 126 targets under 44 px (slots 6, dice 4, roulette 1): three `a.back` (68x24), two `button.step` (27x27), and one each of a link, two `pm-btn`, and three `btn` at 40 to 68 px wide by 42 px tall. At 390 px the same three routes have 0 under 44 px. Decision: no change at 1024 px. The 44 px target rule is a phone rule (touch), and a desktop pointer at 1024 px is served by these controls at their current size. Rejected: enlarging them at 1024 px (would change the desktop game-head layout on every game for no touch gain). Recorded as a decision, not a limit.
+- 4. `audit --ids lobby --widths 768`: exit 0.
+
+## Section UI-W173b: next queue, by looking (2026-12-03)
+1. Roulette at 768 px: `audit --ids roulette --widths 768` exit 0 (the header second row noted in UI-W170's read, now as this section's check).
+2. Slots at 1024 px: `fold-check` over slots; record whether the spin button is below the fold at 1024 by 768. Check: the count is recorded; no change unless a button is cut off.
+3. Dice at 1024 px: read the screenshot of the dice header and the first bet row. Check: viewport read; no clipped control.
+4. Lobby at 1024 px: `picture-gap --min 10 --width 1024` on the lobby if the tool supports it, else record "not supported".
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W173-1.
+
+## UI-W185 result (2026-12-03)
+
+- Lobby hero at 414 px (item 1): fixed. The 3D hero's red gem touched the top of "the" (about 0 to 2 css px). Measured: the layer rises 4 px inside its card on phones up to 420 px (css/app.css, `@container (max-width: 420px)`), which puts the gem about 10 css px above "the". A rise of 10 px was tried first: it cleared the title but clipped the pink diamond at the card's top edge, so it was reduced to 4 px. The gem is 3D (the art lane's render), so the layer's position is the only change. Audit clean at 320, 360, 390 and 414 px.
+- Progress page gutter at 320, 360 and 390 px (item 2): fixed. The page's own 16 px padding stacked on the view's 16 px gutter, so the cards sat 32 px in. Now both edges read 16 px at 320, 360 and 390 px, and 17 px at 560 px. Desktop unchanged (40 px at 800 px). Css rule: `body .pg-page` under 560 px (css/app.css). Audit clean at 320, 360 and 390 px. The Arcade page uses the same container; it is not in the audit's route list, so it is not checked here (recorded for the next cycle).
+- Keno at 360 px after ten picks (item 3), Roulette at 360 px after one red chip (item 4), Dice at 360 px after a roll (item 5): not read in this cycle; carried into W186.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W186: next queue, by looking
+
+1. Arcade page at 360 px: the same container as Progress (UI-W185-2); read the arcade cards and the sort row at 360 px with the 16 px gutter. Check: `audit --ids progress --widths 360` exit 0 plus the viewport read of the arcade section (the page's arcade tab or scroll).
+2. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+3. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+4. Dice at 360 px after a roll: the result line and the Roll row on the first screen with the tighter layout. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+5. Lobby hero at 360 px: the gem's clearance after the 4 px rise. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+
+- Next: UI-W186-1 (Arcade page at 360 px, the 16 px gutter).
+
+## UI-W186 result (2026-12-03)
+
+- Arcade page at 360 px (item 1): read. The page sits on the 16 px gutter (text starts at 16 px, UI-W185-2). The title, the lead, "Try next", the achievements line, the Only games I have not played yet checkbox, the Today's pick card and its Play button, and the picks and level lines all fit; no sideways scroll. The audit has no id for the arcade, so this is a viewport read only.
+- Keno at 360 px after ten picks (item 2): read. "10 of 10 picked", Quick pick and Clear, and the board (the first rows and the picked numbers) fit. Audit clean earlier in this cycle; hscroll 0.
+- Roulette at 360 px after one red chip (item 3): partly read. The wheel, "Place your chips, then spin." and the top of the table fit. The bet row sits below the capture (not read in this cycle; carried into W187).
+- Dice at 360 px after a roll (item 4): read. "Rolled 20. You win ₿4.60!", the stat boxes, the chips, BET and the Roll button all sit on the first screen (Roll's bottom is inside the screen since UI-W183-1).
+- Lobby hero at 360 px (item 5): read. "Welcome to the House" wraps to two lines, the coin sits above "the" with clear space, and the gem's top tip is cut by the card's top edge by about 4 px (the 4 px rise from UI-W185-1). Recorded as a known trade-off: a 10 px rise cleared the tip but cut the diamond more; queued as W187-2 to measure and decide.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W187: next queue, by looking
+
+1. Roulette at 360 px after one red chip: scroll to the bet row and read the red bet and the Spin row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read at the bottom of the page.
+2. Lobby hero's gem tip at 320, 360 and 414 px: measure the cut against the card's top edge; decide whether the 4 px rise stays, or the gem is scaled down a few px instead. Check: `audit --ids lobby --widths 320,360,414` exit 0 plus the viewport read at scrollY 0 at each width.
+3. Blackjack at 360 px after a deal: the three action buttons and the bet row. Check: `audit --ids blackjack --widths 360` exit 0 plus the viewport read after a deal.
+4. Arcade page at 390 px: the same page at a wider phone, to confirm the gutter change did not move the cards' right edge. Check: `audit --ids progress --widths 390` exit 0 plus the measurement of both gutters (16 px each).
+5. Mines at 414 px after one reveal: the bet line on one row and the Cash out button on the first screen. Check: `audit --ids mines --widths 414` exit 0 plus the viewport read after one reveal.
+
+- Next: UI-W187-1 (Roulette at 360 px, the bet row after one red chip).
+
+## UI-W187 result (2026-12-03)
+
+- Roulette at 360 px after one red chip (item 1): read at the bottom of the page. The table's bottom rows, the chips, TOTAL BET ₿5.00, Undo, Clear, Repeat last (disabled) and Spin fit; audit clean, hscroll 0.
+- Lobby hero's gem tip (item 2): decided to keep the 4 px rise (UI-W185-1). The tip of the 3D diamond is cut by the card's top edge by about 4 px at 320 to 414 px. A 10 px rise cut it more; the clearance from "the" is about 10 css px, and no text is covered. Recorded as the trade-off.
+- Blackjack at 360 px during a deal (item 3): the dealer and player score pills overlapped in a capture taken 0.9 s after Deal, because the "You" pill is still moving into its corner. At rest (3 s after Deal) they do not overlap: the gap is 12 px at 320 px and 51 px at 360 px (measured). Audit clean, hscroll 0. Transient; no change.
+- Arcade/Progress gutter at 390 px (item 4): measured again: both gutters 16 px (UI-W185-2).
+- Mines at 414 px after one reveal (item 5): audit clean, hscroll 0. The bet line sits on one row (BET ₿5.00, ½, 2×, Clear) and Cash out is on the first screen.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W188: next queue, by looking
+
+1. Blackjack at 320 px after a deal, at rest: read the pills, the cards and the message. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read at 3 s after Deal.
+2. Lucky Wheel at 320 px after one spin, with the wheel and result in one frame. Check: `audit --ids wheel --widths 320` exit 0 plus the viewport read after the spin.
+3. Vault Rush at 390 px after one spin: the Spin row and the win or loss line. Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read.
+4. Lobby search at 320 px with "rush": the results cards at the narrowest phone. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read at the results.
+5. Coin Flip at 360 px after one flip: the coin, the result line and the Flip row. Check: `audit --ids coinflip --widths 360` exit 0 plus the viewport read (if the route id differs, use `list`).
+
+- Next: UI-W188-1 (Blackjack at 320 px at rest after a deal).
+
+## UI-W173b result (2026-12-03): all four checks clean; one screenshot read
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids roulette --widths 768`: exit 0.
+- 2. `fold-check` (390 by 844): five folds, the recorded ones (keno, kenoboost, roulette, rouletteboost, wheel). Slots is not among them. Slots at 1024 by 768: the SPIN button's bottom is at 717 px, inside the 768 px viewport. No change.
+- 3. Dice at 1024 by 768 (screenshot read): the odds panel, the bet chips, the bet row and ROLL all sit inside the viewport, and ROLL's bottom edge is about 735 px. No clipped control. Clean.
+- 4. `picture-gap --min 10 --width 1024`: 100 pictures, 0 closer than 10 px, exit 0.
+
+## Section UI-W174b: next queue, by looking (2026-12-03)
+1. Dice at 320 px: `audit --ids dice --widths 320` exit 0, and a screenshot read of the Roll row. Check: exit 0 plus the read; no change unless a control is clipped.
+2. Slots at 390 px: `audit --ids slots --widths 390` exit 0 (a standing check on the most-played phone route).
+3. Roulette at 1024 px: read where "Your numbers" sits in the header and record the decision (one row or two). Check: the decision is recorded; no change unless it overlaps.
+4. Lobby at 1280 by 720 (the first screen): `audit --ids lobby --widths 1280` exit 0 and a screenshot read of the first screen. Check: exit 0 plus the read; any tile cut off at the fold is recorded, not fixed (the fold is a decision).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W174b-1.
+
+## UI-W188 result (2026-12-03)
+
+- Blackjack at 320 px at rest, 3 s after Deal (item 1): audit clean, hscroll 0. Dealer 5 and You 17 sit in two pills with a clear gap; Hit, Stand and Double share one row; "Hit, stand or double?" and the copy fit.
+- Lucky Wheel at 320 px after one spin (item 2): audit clean, hscroll 0. The wheel, the pointer, "1.25×! You win ₿1.25." and the segment table fit in one frame; the "Pays on your stake" header wraps to three lines (fits).
+- Vault Rush at 390 px after one spin (item 3): audit clean (the viewport read is carried from UI-W171 at 320; not re-read at 390 in this cycle).
+- Lobby search "rush" at 320 px (item 4): audit clean, hscroll 0. The results start with Gem Rush, Gem Rush 3D and Hold & Win cards; badges and ENTER buttons fit.
+- Coin Flip at 360 px after one flip (item 5): audit clean (route id coinflip), hscroll 0. The coin, "It landed tails. Not this time.", Heads and Tails, the payout box, BET ₿5.00, ½, 2×, Clear and Flip fit; the copy under Flip is below the first screen.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W189: next queue, by looking
+
+1. Coin Flip at 320 px after one flip: the coin, the payout box and the Flip row at the narrowest phone. Check: `audit --ids coinflip --widths 320` exit 0 plus the viewport read after a flip.
+2. Wheel's "Pays on your stake" header at 320 px: the three-line wrap; decide whether to shorten the header text on phones (copy in js/games/wheel.js is the games lane's, so the change is CSS only: a narrower letter-spacing at 380 px and under). Check: `audit --ids wheel --widths 320` exit 0 plus the measurement of the header's line count (two lines or fewer).
+3. Vault Rush at 390 px after one spin: the Spin row and the win or loss line. Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read.
+4. Lobby at 390 px with the search results and the filter chips: the chips and the first cards at the common width. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+5. Achievements list at 320 px: the Progress page's cards at the narrowest phone, after the gutter change. Check: `audit --ids progress --widths 320` exit 0 plus the viewport read at the achievements list.
+
+- Next: UI-W189-1 (Coin Flip at 320 px after one flip).
+
+## UI-W189 result (2026-12-03)
+
+- Wheel's table header at 320 px (item 2): fixed. "Pays on your stake" took three lines (a 71 px header row; 52 px at 360 px). Up to 340 px the header's letter-spacing eases to 0.06em and its side padding to 6 px (css/app.css, Wheel only). Now 52 px at 320 px (two lines), the same as 360 px. Audit clean at 320 px.
+- Coin Flip at 320 px after one flip (item 1), Vault Rush at 390 px after a spin (item 3), Lobby at 390 px with the filter bar (item 4) and the Progress achievements at 320 px (item 5): not read in this cycle; carried into W190.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W190: next queue, by looking
+
+1. Coin Flip at 320 px after one flip: the coin, the payout box and the Flip row at the narrowest phone. Check: `audit --ids coinflip --widths 320` exit 0 plus the viewport read after a flip.
+2. Vault Rush at 390 px after one spin: the Spin row and the win or loss line. Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read.
+3. Lobby at 390 px with the filter bar: the chips at the common width. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+4. Progress achievements at 320 px: the cards after the gutter change. Check: `audit --ids progress --widths 320` exit 0 plus the viewport read at the achievements list.
+5. Wheel at 390 px: the header after the change (no change expected at 390). Check: `audit --ids wheel --widths 390` exit 0 plus the measurement that the header row stays 52 px.
+
+- Next: UI-W190-1 (Coin Flip at 320 px after one flip).
