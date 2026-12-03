@@ -982,3 +982,5 @@ body .bac-zone-odds { text-wrap: balance; }
 .pg-page .arcade-clear { margin-right: 8px; }
 /* UI-V45-2 / UI-V46-1: at phone width the Arcade table's Plays column is about 37 px, so "First play: +15 XP" breaks onto four lines. A 5.6em minimum on that column gives two lines (measured at 390 px) and the table still fits its wrapper. Scoped to the Arcade rows. */
 @media (min-width: 390px) and (max-width: 480px) { .pg-page tr[data-id] > td:nth-child(3) { min-width: 5.6em; } }
+/* UI-V46-4: the Arcade filter label ("Only games I have not played yet") left "yet" alone on its last line at 320 px. Its box is inline-block so balanced wrapping can split the words evenly. */
+.pg-page .arcade-filter { display: inline-block; text-wrap: balance; }

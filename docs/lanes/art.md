@@ -103,13 +103,29 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty-one, 2026-12-03; round twenty is closed: its five checks all pass)
+
+1. (QUEUED) Keyboard reach on the Gem Rush routes: `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt` (about two minutes, in the background with one wait). Check: no Gem Rush control is unreachable by Tab, and no focused control lacks an outline.
+2. (QUEUED) Landscape phone on the Gem Rush routes: `landscape-check.cjs --viewports 844x390,667x375` (round eleven's SPIN height limit is recorded; check that no art picture is cut by the viewport).
+3. (QUEUED) The big-win card at 390 by 844, 2x: `bigwin.cjs` capture, read the heap and the ribbon by eye after the phone pools (no art change expected).
+4. (QUEUED) The Gem Rush Paytable at 320 px: `dialog-widows.cjs --width=320` on the Gem Rush Paytable only. Check: 0 one-word last lines.
+5. (QUEUED) Whole-lobby smoke test on the art-owned routes: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the background, at most once every few hours. Check: no page error.
+
+### Vision (round twenty, 2026-12-03; round nineteen is closed: its five checks all pass)
+
+1. (DONE 2026-12-03, PASS) Fold check at 390 by 844: `fold-check.cjs` measures 280 routes and lists 19 folds, none of them a Gem Rush route (slots, slotsboost, gemhd, gem3d); the 19 are other lanes' games (baccarat, dice, dragontiger and so on), which the games and ui lanes own. Gaps above the stage: 0 outside the band. Check: no Gem Rush route in the fold list.
+2. (DONE 2026-12-03, PASS) Picture gap at 390 px: `picture-gap.cjs --min 10` measures 101 of 280 routes with 0 closer than 10 px (exit 0).
+3. (DONE 2026-12-03, PASS) Small text at 390: `small-text.cjs --below 11` reports 0 text elements under 11 px; the tool prints "across 0 of 280 routes", which I read as no route holding small text (its wording is unclear, noted for the ui lane). Original item: Small text at 390 on the Gem Rush routes: `small-text.cjs --below 11`. Check: no text under 11 px on slots, or each one named.
+4. (DONE 2026-12-03, PASS) Dialog widows at 390 px: 294 dialogs, 602 paragraphs, 0 one-word last lines. Original item: Dialog widows at 390 px: `dialog-widows.cjs`. Check: exit 0 (the Gem Rush Paytable has no one-word last line).
+5. (DONE 2026-12-03, PASS) Title check: 280 game routes, 280 titles naming their game, 0 mismatches. Original item: Title check: `title-check.cjs`. Check: exit 0 (every Gem Rush route's tab title names its tile).
+
 ### Vision (round nineteen, 2026-12-03; round eighteen is closed: its queue is done, and item 4 is decided, no desktop pools)
 
 1. (DONE 2026-12-03, PASS) Sharpness at 1x on the phone: `check-sharpness.cjs --dpr=1 --width=390 slots` reads no soft raster image or canvas. Check: the run is clean.
 2. (DONE 2026-12-03, PASS) Broken images at 1x on the Gem Rush routes: `broken-images.cjs --dpr=1` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: none. Check: exit 0.
-3. (QUEUED) Contrast at tablet width: `check-contrast.cjs --width=768 slots slotsboost`. Check: 0 text elements under the threshold.
-4. (QUEUED) Weight at 320 px, 2x: `weight.cjs --width=320 --dpr=2 slots gemhd`, against the same budgets as at 390 px. Check: under budget (slots 770 KB, gemhd 1600 KB).
-5. (QUEUED) Layout audit on the other two Gem Rush routes: `audit.cjs --ids gemhd,gem3d`. Check: exit 0.
+3. (DONE 2026-12-03, PASS) Contrast at tablet width: 19 text elements each on slots and slotsboost at 768 px, 0 under the threshold. Original item: Contrast at tablet width: `check-contrast.cjs --width=768 slots slotsboost`. Check: 0 text elements under the threshold.
+4. (DONE 2026-12-03, PASS) Weight at 320 px, 2x: gemhd 1073 KB (budget 1600), slots 551 KB (budget 770). Original item: Weight at 320 px, 2x: `weight.cjs --width=320 --dpr=2 slots gemhd`, against the same budgets as at 390 px. Check: under budget (slots 770 KB, gemhd 1600 KB).
+5. (DONE 2026-12-03, PASS) Layout audit on the other two Gem Rush routes: `audit.cjs --ids gemhd,gem3d`. Check: exit 0.
 
 ### Vision (round eighteen, 2026-12-03; round seventeen is closed except item 5, the desktop pools, which stays blocked)
 

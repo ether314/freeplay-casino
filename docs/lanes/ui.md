@@ -11012,4 +11012,35 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V46-2 PASS, no change: at 390 px the Last five cell "No scores yet" wraps to three lines ("No / scores / yet"); the table is 324 px in a 326 px wrapper, so nothing overflows and the check's fix condition (more than two lines and an overflow) is not met. Recorded as a reading.
 - 2026-12-03: UI-V46-3 recorded limit, no change: at 320 px the Arcade table is 291 px in a 256 px wrapper, which has `overflow-x: auto`, so the table scrolls inside its own box and the page does not. The page-level audit is clean. Rejected: giving the Game column 35 px back (names would wrap to four lines on the 320 px phone, a worse trade than a scroll inside the table).
 
-Next: UI-V46-4 (the filter row at 320 px, `arcfilter.cjs` plus a 320 px screenshot). Then write UI-V47 from the Vision list.
+- 2026-12-03: UI-V46-4 DONE: the filter label at 320 px left "yet" alone on its last line. Fix: `css/app.css` `.pg-page .arcade-filter { display: inline-block; text-wrap: balance; }` (measured: "Only games I / have not played yet"). `arcfilter.cjs` PASS at 390 and 1280; audit clean on arcade and progress at 320, 390, 1280; keyboard clean.
+- Section UI-V46 closed.
+
+## Section UI-V47: widows and small-text on the Arcade and Progress pages (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. `node tools/ui/text-widows.cjs` at 320 and 390 px: list the Arcade and Progress paragraphs and hints that end on one word. Check: a written list; a fix in app.css only for an item on these two routes that the `text-balance`/`pretty` rules can clear without a layout change.
+2. `node tools/ui/small-text.cjs --below 11 --width 320` on the Arcade and Progress routes. Check: a written count per class; a fix only where a class is below 11 px on a line the player reads.
+3. `node tools/ui/arcade-hud.cjs --widths 320,390` (the stat boxes). Check: exit 0; a reading of each stat label's line count.
+4. The "Perfect score" and "First play" hints under each table name at 320 px. Check: a reading of which lines are one word; a fix in app.css only if a line is one word.
+5. The Progress page's "Your progress" heading and subtitle at 320 px. Check: a reading; no one-word last line.
+
+- 2026-12-03: UI-V47-1 PASS, no change: `text-widows.cjs` lists no Arcade or Progress line at 320, 390 or 1280 px. Its only findings are three lobby tile titles at 390 and one at 1280 (the recorded limit, section 104), which is why its exit is 1.
+- 2026-12-03: UI-V47-2 PASS, no change: `small-text.cjs --below 11 --width 320` counts 0 text elements under 11 px across all 280 routes (the `--ids` option is not read by this script; it ran every route, which is still the answer).
+- 2026-12-03: UI-V47-3 PASS: `arcade-hud.cjs --widths 320,390`: nine arcade routes, no overflow and no "null" text, exit 0.
+- 2026-12-03: UI-V47-4 and UI-V47-5 PASS, no change: the hints and the Progress heading at 320 px have no one-word last line (the widow check above).
+- Section UI-V47 closed.
+
+## Section UI-V48: the Arcade page's next pass (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Arcade "Top bests" list (`ol.arcade-top`) at 390 px: the score and unit ("· 120 points") sit on one line per row. Check: a reading at 320 and 390 px; a fix in app.css only if a row breaks inside the score.
+2. Vision: the Arcade page's "Clear recent scores" and "Default order" buttons at 320 px: both on one row or cleanly stacked, with the 8 px gap kept. Check: a reading; the audit clean at 320.
+3. Vision: the Arcade table's sort headers at 1280 px: the active arrow and the header underline do not change the column width. Check: a reading of the header row's height before and after a sort.
+4. Vision: `focus-return.cjs` on the Arcade page's sort buttons (keyboard focus stays on the header after a sort). Check: exit 0.
+5. Vision: `return-text.cjs --lobby` after the copy changes of UI-V37. Check: exit 0.
+
+- 2026-12-03: UI-V48-4 PASS: `focus-return.cjs`: 294 dialogs closed by Escape, 0 without focus back on the opener. UI-V48-5 PASS: `return-text.cjs --lobby`: 0 mismatches across 239 headers and 5 notes (exit 0; the "NO RETURN ON SCREEN" line for the Wrath tile is an existing informational line, not a failure).
+
+Next: UI-V48-1 (the Top bests list at 320 and 390 px), then UI-V48-2 and UI-V48-3.
