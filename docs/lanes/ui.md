@@ -20755,3 +20755,20 @@ The checks in UI-V9cp to UI-V9cs pass on the first measurement, so this section 
 4. UI-V9ct-4: after Escape clears the search, focus stays in the search input. Check: document.activeElement is the input after the key press. Files: js/lobby.js.
 5. UI-V9ct-5: `audit --ids lobby --widths 320,390` exit 0 and `keyboard` audit exit 0 after the section. Check: both exit 0.
 - Next: UI-V9ct-1.
+
+## UI-V9ct results (2026-12-03): all pass, no code
+- V9ct-1: Escape clears the search (`js/lobby.js` handler from UI-V9c-3). Probe: 280 tiles back, count line hidden. Pass.
+- V9ct-2: `.jump-chip` focus outline is 2px solid. Pass.
+- V9ct-3: `.featured` focus outline is 2px solid. Pass.
+- V9ct-4: focus stays in the search after Escape. Pass.
+- V9ct-5: `audit --ids lobby --widths 320,390` exit 0; `audit keyboard` exit 0 (281 screens). Pass.
+- Note: the jump chips appear only after a game has been played, so the probe visits dice and slots first.
+
+## Section UI-V9cu: next queue (2026-12-03)
+The lobby checks now pass on the first measurement. This section starts with the Vision items below, each with its check.
+1. UI-V9cu-1: the lobby's "no match" state names the search term in a heading, not only in a paragraph, so a screen reader reads it as a section. Check: heading role present when the no-match state shows. Files: js/lobby.js (no-match block).
+2. UI-V9cu-2: the filter chips report how many games each holds in their accessible name (for example "Dice, 12 games"). Check: accessible name of each `button.filter`. Files: js/lobby.js (renderFilters).
+3. UI-V9cu-3: the count line announces the chip it names only once per change (no repeat on every key press). Check: aria-live region text changes once per query. Files: js/lobby.js.
+4. UI-V9cu-4: `audit --ids lobby --widths 320,390` exit 0 after each of the above. Check: exit 0.
+5. UI-V9cu-5: `keyboard` audit exit 0 after the section. Check: exit 0.
+- Next: UI-V9cu-1.
