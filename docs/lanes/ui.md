@@ -10908,3 +10908,15 @@ Next: UI-V42-1.
 - 2026-12-03: UI-V42-1 read (Jump back in at 1280 by 800): one row, four chips, names on one line, no clipping. No change.
 - 2026-12-03: UI-V42-2 read (at 1024 by 768): one row, equal chip heights, names intact; `audit.cjs --ids lobby --widths 768,1024` clean (exit 0). No change.
 - 2026-12-03: UI-V42-3 and 4 not needed (no CSS changed). UI-V42-5 notes-only ship. Section UI-V42 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V43 from the Vision list.
+
+## Section UI-V43: small phones, focus and a game header (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The lobby at 320 by 568 (the smallest phone height): screenshot the first screen. Check: a written reading of the first tile's visibility; a decision recorded if the first tile is below the fold (section 25 decided the order; do not reopen without a measurement).
+2. The focus outline on the filter chips at 1280 by 800: Tab to the second chip and screenshot it. Check: a visible outline with at least 3:1 contrast against the background (the contrast audit covers text, not the outline); a fix in app.css only if the outline is missing.
+3. The Dice game header at 1280 by 800 read by eye (screenshot). Check: a written reading; any header clash fixed by one rule.
+4. `audit.cjs keyboard --ids lobby,dice` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V43-1.
