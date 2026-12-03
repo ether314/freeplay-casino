@@ -22331,3 +22331,32 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Vision: the result line (`.rl-result` / the outcome line) at 1280 px for roulette and dice, the same method as UI-W330's result-contrast item. Check: lowest recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W349-1.
+
+## UI-W350 results (2026-12-03)
+- Full contrast audit (`node tools/ui/audit.cjs contrast`): CONTRAST clean across 564 screens at 390 and 1280 px. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W351: queue (each with its check)
+1. Full keyboard audit (`node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard.txt`, about two minutes). Check: exit 0, or each unreached or unfocused control recorded with its fix.
+- Next: UI-W351-1.
+
+## UI-W349 results (2026-12-03)
+- 2. Result line at 1280 px (`tools/ui/result-contrast.cjs`): roulette 2 outcome colours, all at least 4.5:1 (lowest "16 red. You win" 18.91:1 for win; lose colour in the same run). Dice 2 outcome colours, lowest "Rolled 99. Not this time." 8.07:1. Both exit 0. Pass.
+- 1. Not run this round: the lobby selector table needs a longer pass (one run per selector). Carried to UI-W350-1.
+
+## Section UI-W350: next queue (each with its check)
+1. Vision: the lobby text-contrast table: for each lobby selector in the UI-W3xx notes, run `tools/ui/text-contrast.cjs` with the server, and record the lowest per selector. Check: a table, every row at least 4.5:1.
+2. Vision: the result line for the remaining games with a result line (`result-contrast.cjs --ids <game>`), one game per run. Check: lowest per game recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W350-1.
+
+## UI-W351 results (2026-12-03)
+- Full keyboard audit (`node tools/ui/audit.cjs keyboard`): KEYBOARD clean across 281 screens. Exit 0.
+- text-contrast.cjs (changed on disk, committed upstream in 3e9a27a1): parses, and `--type blackjack --sel .search-count` still passes at 390 px (13.05:1). Kept as is.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- The UI-lane queue is now empty. Next section: the Vision list, to be written from the lane goal.
+
+## Section UI-W352: queue (each with its check)
+1. Vision: lobby tile hover lift at 390 px does not add a horizontal scroll or clip the tile's edge (`node tools/ui/audit.cjs --ids lobby --widths 390`, then a screenshot of the first two rows to inspect the hover state). Check: audit clean, and the screenshot shows no clipped tile edge.
+2. Vision: the win-line and lose-line colours at 390 px after a round on the three most-played games (dice, roulette, sicbo), re-run with `node tools/ui/result-contrast.cjs --ids <game> --width 390`. Check: each game exits 0.
+- Next: UI-W352-1.
