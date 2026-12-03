@@ -1,3 +1,14 @@
+## UI lane: the no-match line names the search
+
+A search with no result now reads "No games match “zzzz”." so the player sees what they searched.
+
+## UI lane: Roulette's vertical column labels pass taps through to their spots
+
+On phones the "1st 12", "2nd 12" and "3rd 12" labels are drawn inside 44 px spots. The labels now pass taps through, so a tap on a label is a tap on its spot.
+## UI lane: a search shows how many games match
+
+While a search is typed, a line under the field reads "68 games match “dice”" (the count is announced to screen readers). It hides when the field is empty.
+
 ## UI lane: the chips on Mines and Coin Flip are 44 px at 320 px
 
 On screens 340 px wide and under the bet chips were 42 px, under the 44 px tap rule. They are 44 px now; the bet line still fits on one row, and Flip and Cash out stay on the first screen (Flip 762, Cash out 820 at 320).

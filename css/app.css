@@ -957,6 +957,8 @@ body .bac-zone-odds { text-wrap: balance; }
 .game-search { width: min(360px, 100%); padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+/* UI-W180b-3: the count under the field while a search is typed (hidden attribute still hides it) */
+.search-count { margin: -8px 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
 /* UI-W180b-2: the field's clear (x) is a 32px target with a visible cross, not the browser's 14px glyph (phone tap size) */
 .game-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 32px; height: 32px; margin-right: -8px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 2.5l7 7M9.5 2.5l-7 7' stroke='%23e8dcc4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
 .no-match { text-align: center; margin: 24px 0; }
@@ -1098,3 +1100,5 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: linear-gradient(180deg, rgba(20, 10, 40, 0.0), rgba(20, 10, 40, 0.94) 14px, rgba(20, 10, 40, 0.96)); }
 }
+/* UI-W200-1: at 320 px the vertical "1st 12" / "2nd 12" / "3rd 12" labels inside the Roulette spots were the tap target (11 by 27 px), not their 44 px spot. The label passes taps through to its spot. */
+@media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
