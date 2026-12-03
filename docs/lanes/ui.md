@@ -20965,3 +20965,17 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - V9cz-4: `text-widows.cjs` exit 0, 0 one-word last lines across 4302. Pass.
 - V9cz-5: all four are pass or recorded; no new Vision section needed for them. Next: the lane's next Vision list (to be written from fresh audit output).
 >>>>>>> origin/main
+
+## UI-W303-1 results (2026-12-03)
+- Dice has no Paytable (the Paytable exists only in fivecard, gem3d, bellbonus, vaultrush and slots: `grep -rl Paytable js/`). Item 1 is measured on slots instead.
+- Slots Paytable at 390 px: 40 solid-colour text elements, lowest 8.94:1 (the Close button, dark on gold), highest 17.84:1. One gradient-filled element exempt. Pass.
+- Roulette and crash have no Paytable, so W303 item 2 is replaced: the same check on bellbonus, vaultrush, fivecard and gem3d.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W303-2.
+
+## Section UI-W303-2 (replaces item 2 above): next queue
+
+1. Vision: the Paytable at 390 px for bellbonus: each solid-colour line at least 4.5:1, lowest recorded here.
+2. Vision: the same for vaultrush, fivecard and gem3d (one line each). Check: lowest ratio per game recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W303-2 item 1.
