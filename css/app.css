@@ -559,6 +559,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (prefers-reduced-motion: reduce) {
   .tile:hover, .tile:focus-visible { transform: none; } /* UI-W202b-2: the keyboard focus lift (UI-W200b) is motion too; the ring stays */
   .tile:hover .shine { transform: translateX(-120%); }
+  body .filter:active:not(:disabled) { transform: none; } /* UI-V9cq-2: the 2px press drop is motion too; the colour change stays */
 }
 
 @media (max-width: 360px) {
@@ -895,6 +896,9 @@ body .bac-zone-odds { text-wrap: balance; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
 .search-count { margin: -8px 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+/* UI-V9cq-4: the count line fades in when a search first shows it; the global reduced-motion rule shortens this to 0.01 ms */
+.search-count:not([hidden]) { animation: search-count-in 0.2s ease both; }
+@keyframes search-count-in { from { opacity: 0; } to { opacity: 1; } }
 /* UI-W222b-1: the query inside a tile title: the title's own colour on a faint gold mark */
 .tile-title .q-mark { color: inherit; background: rgba(227, 180, 94, 0.28); border-radius: 4px; padding: 0 2px; }
 

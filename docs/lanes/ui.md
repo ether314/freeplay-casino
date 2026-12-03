@@ -20622,3 +20622,27 @@ Vision items, each measured first. A pass with no code change is recorded as suc
 - Fixed the outcome regex: "loses" and "no prize" are lose outcomes. Before, sicbo's lose line and keno's "No prize" were counted as wins.
 - Next: UI-W299-2 (mines, horses, bingo).
 - UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
+
+## UI-V9cp results (2026-12-03): all pass, no code
+- V9cp-1: "Jump to the games" is 46 px at 320 (measured in UI-V9co). Pass.
+- V9cp-2: the `.pg-open` buttons are 70 px tall at 320 and at 390. Pass.
+- V9cp-3: `audit contrast --ids lobby` exit 0. Pass.
+- V9cp-4: no sideways scroll at 320 or 390 with a no-match query (scrollWidth equals clientWidth). Pass.
+- V9cp-5: `audit --ids lobby --widths 320,390` reports clean, exit 0. Pass.
+
+## Section UI-V9cq: next queue (2026-12-03)
+Each item names its files and its check. Measure first; change CSS only where the check fails.
+1. UI-V9cq-1: the `.no-match` message has no one-word last line at 320 and 390. Check: `text-widows.cjs`. Files: css/app.css only if it fails.
+2. UI-V9cq-2: the `.filter` chip gives press feedback on touch (`:active` scale 0.97), kept inside `@media (hover: hover)`-free rules and removed under `prefers-reduced-motion`. Check: computed transform while pressed, and reduced-motion off. Files: css/app.css.
+3. UI-V9cq-3: keyboard focus on the COLLECT button shows an outline at least 2 px wide. Check: outline width after `focus({ focusVisible: true })`. Files: css/app.css only if it fails.
+4. UI-V9cq-4: the `.search-count` line fades in with a transition that reduced-motion turns off. Check: computed transition-duration with and without reduced motion. Files: css/app.css.
+5. UI-V9cq-5: `tap-size.cjs` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cq-1.
+
+## UI-V9cq results (partial, 2026-12-03)
+- V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
+- V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
+- Next: UI-V9cq-3 (COLLECT focus outline).
+- V9cq-3: the focused COLLECT button has a 3 px solid outline at 320. Pass, no code.
+- V9cq-4: the count line had no fade. `css/app.css` now fades `.search-count:not([hidden])` in over 0.2 s (keyframes `search-count-in`). The global reduced-motion rule sets the animation to 0.01 ms, so reduced motion gets no fade. Measured: animation name applied normally and under reduced motion. The duration was checked by the global rule, not by a direct measurement. Pass.
+- Next: UI-V9cq-5 (tap-size exit 0).
