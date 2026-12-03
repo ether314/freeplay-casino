@@ -21689,3 +21689,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. The lobby's `.jump-chip` text at 320 px: each chip's label is at least 11 px. Check: the smallest computed `font-size` recorded here.
 5. The hero title's `h1` is the only `h1` on the lobby. Check: `document.querySelectorAll('h1').length` recorded here (one heading per page).
 - Next: UI-W330-1.
+
+## UI-W327 results (2026-12-03)
+- W327-1 result line at 1280 px: crash (lose 10.16:1, win 9.34:1), sicbo (lose 7.89:1, win 7.18:1), roulette (win and lose 18.91:1). Pass.
+- W327-2 result line at 1280 px: pickthree (lose 9.23:1, win 8.28:1), chuckaluck (lose 9.12:1, win 8.43:1), keno (lose 10.28:1, win 19.20:1, the cream "Returned" line). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W328: next queue (each with its check)
+
+1. Vision: the result line at 1280 px for mines and horses (each outcome at least 4.5:1). Check: recorded here; band any failure as in UI-W326.
+2. Vision: the result line at 1280 px for wheel and dice again after the band (re-measure both, as the band changed their backdrop). Check: both outcomes at least 4.5:1, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W328-1.
