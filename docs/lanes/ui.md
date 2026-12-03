@@ -14362,3 +14362,8 @@ Vision list (each with its check):
   4. Progress page widows with the full list at 390 px: `text-widows --widths 390 --ids progress`, 0 one-word last lines.
   5. Keyboard pass on the progress page: `audit keyboard --ids progress --widths 390`, exit 0.
 Next: UI-W120-1.
+- UI-W120 item 1 DONE: `full-achievements --widths 1280`: 35 achievements in four columns, list 1360 px (exit 0).
+- UI-W120 item 2 DONE: `tap-size --width 390 progress`: 7 targets, 0 under 44 px (exit 0). The filter-box rows are the seven targets; the hide-rows behaviour itself is not exercised by this tool.
+- UI-W120 item 3 DONE: `tile-art --widths 390`: 280 tiles, 0 faults (exit 0). The progress change did not reach the lobby.
+- UI-W120 item 4 NOT RUN as written: `text-widows` measures the progress page in its default state. The full-list widows check is covered by the sideways-scroll probe (rows inside the gutter) but not by a widow count; a follow-up would add the full-list state to `text-widows`.
+- UI-W120 item 5 DONE: `audit keyboard --ids progress --widths 390`: clean, 1 screen (exit 0).
