@@ -17532,3 +17532,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W244-1 (done in this commit: roulette chips at 320; the measurement above).
 
+## UI-W244 results
+
+- W244-1 Keno drawn balls after a draw: not run (needs a full ten-pick draw script); carried to W245-1.
+- W244-2 Roulette chips at 390: one row (60 px chips). Pass.
+- W244-3 Blackjack chips at 320: 4 chips, one row, 60 px. Pass.
+- W244-4 Baccarat chips at 320: 4 chips, one row, 48 px. Pass.
+- W244-5 Dice chips at 320: 4 chips, one row, 44 px. Pass.
+
+## Section UI-W245: next queue (each with its check)
+
+1. Keno drawn balls after one ten-pick draw at 390: `.kn-drawn` height at or under 120 px. Check: the measurement after a draw (carried from W244-1).
+2. Mines chip row at 320: one row. Check: chip tops equal at 320 on #/mines.
+3. Coin Flip chip row at 320: one row. Check: chip tops equal at 320 on #/coinflip.
+4. Vision: the Wheel chip row (`.game.wheel-game .chips`) at 320 is one row. Check: chip tops equal at 320 on #/wheel.
+5. Vision: the Lottery quick-pick and draw buttons at 320 share one row. Check: their tops are equal at 320 on #/lottery.
+
+- Next: UI-W245-1.
+
