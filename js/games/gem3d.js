@@ -605,13 +605,15 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     return { spun: true, bet, total, feature };
   }
 
+  // Paytable multipliers of 1000 and more show as whole numbers, so the five-of-a-kind column fits a 320 px dialog (UI-W101). Payouts are unchanged.
+  const payText = (v) => (v >= 1000 ? String(Math.round(v)) : String(v));
   function showPaytable() {
     if (cfg.paytable) return cfg.paytable();
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + (cfg.pay ?? PAYTABLE)[n][k] }))),
+      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + payText((cfg.pay ?? PAYTABLE)[n][k]) }))),
     );
     // The Star pays anywhere on the reels, so its row shows the scatter pays, labeled as such.
-    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + (cfg.scatterPay ?? SCATTER_PAY)[k] }))));
+    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + payText((cfg.scatterPay ?? SCATTER_PAY)[k]) }))));
     modal({
       title: `${cfg.paytableName ?? 'Gem Rush 3D'} paytable`,
       className: 'wide',
