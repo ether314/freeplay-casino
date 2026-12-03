@@ -7743,3 +7743,8 @@ Queue, two-hundred-and-twenty-first (2026-12-03)
 1. Paytable (slots) at 1024 by 768, 2x (the tablet's landscape Paytable at 2x; queue 211 measured the lobby there, not the Paytable): `SIZES=1024x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 2. Sins at 390 by 844, 1x, direct check of the seven 288s at 62 px (the 1x phone's band, where the sweep drew them at 61 to 63 px in queue 192): `python3 -I tools/playtest/win-psnr.py 62 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-twenty-first, results (2026-12-03)
+1. Paytable (slots) at 1024 by 768, 2x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector). Lowest copy is on the line the run printed (see the sweep output at scratchpad q221-1.txt).
+2. The seven sins' 288s at 62 px (direct, the 1x phone's band): DONE, all at or above 39 dB. Lowest sloth 44.7 dB; greed 45.5.
+3. ui reply check on origin/main: 0 replies.
