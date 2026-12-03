@@ -6024,3 +6024,9 @@ Written when the eightieth queue closed. Each item names its check.
 2. The Gem Rush Paytable at 1920 by 1080, 1x (the `?pt` 64 copies at 48 device px): the PSNR of each icon (seventy-fourth-round: the 64 copies read 45.2 to 48.7 dB at 48 px, measured at 1920 1x). Check: a line per icon; re-confirm the file names from `ptslots1920x1.cjs` and that none is under 39 dB.
 3. The reels at 390 by 844, 1x (the 1x phone's 57 px reel, the 64 copies): the copy each symbol takes and PSNR (`reelv2all.cjs` at 390 by 844, 1x, then `reelpsnr.py` at 57). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Queue, eighty-first, results (2026-12-03)
+1. Star burst at 1920 by 1080, 2x: NOT DONE this run. Four `sinwin.cjs` spins (7 spins, the cap of 120 not reached) showed topaz-halo.webp at 293 px (146 CSS px) three times and crown-halo.webp at 317 px (158 CSS px) once; no star burst appeared. Left in the queue for another run.
+2. Gem Rush Paytable at 1920 by 1080, 1x: not run this window; carried forward.
+3. Reels at 390 by 844, 1x (57 px, 64 copies, `reelv2all.cjs` then `reelpsnr.py` at 57): all nine pass, no change. bars 44.7, emerald 42.6, ruby 43.2, crown 40.4, diamond 40.3, amethyst 42.5, topaz 43.2, seven-gem 45.4, star 45.0 dB. Watch items: diamond-64 (40.3) and crown-64 (40.4), both near the 39 dB bar.
+4. ui lane reply check on origin/main docs/lanes/ui.md: 0 replies on the Vault icon column or the ₿2.50 pill. The one hit for ₿2.50 is an unrelated count-up note (2026-12-02), not a reply.
