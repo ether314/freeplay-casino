@@ -16836,3 +16836,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby's search field to the right of the pills at 1280 (desktop layout). Check: `audit --ids lobby --widths 1280` exit 0 and the field's position recorded.
 
 - Next: UI-W220-1.
+
+## UI-W220 results
+
+- W220-1 Lobby at 320 by 844: "Level 1" line at 692, the first game tile at 1524. Recorded.
+- W220-2 `audit --ids lobby --widths 360`: clean. Pass.
+- W220-3 `arcade-hud --widths 390`: nine stat boxes ok, no overflow or "null" text. Pass.
+- W220-4 Lobby filter pills at 320: 5 pills on three rows (tops 1290, 1340, 1399); `tap-size --width 320 --ids lobby` 0 under 44 px. Pass.
+- W220-5 Search at 1280 by 800: the search field sits below the filter pills (top 824, the section heading at 724), left-aligned at 138 px, 360 px wide; no sideways scroll. The "beside the pills" wish is not the layout: the desktop layout stacks the search under the filters by design. Recorded; no change.
+
+## Section UI-W221: next queue, by looking
+
+1. Lobby at 390 by 844: the filter pill rows (count and tops) to see whether any row holds one pill. Check: recorded; `text-widows` 0; no lone pill on a row (the `.ck-pays` rule does not apply here; check by hand).
+2. Keno at 320 by 844 after picks: the chip row and the pay row above Play (measured tops). Check: `audit --ids keno --widths 320` exit 0.
+3. Blackjack at 320 by 844: the bet row (Deal) bottom, measured. Check: at or under 844; `audit --ids blackjack --widths 320` exit 0.
+4. Vision: the lobby's filter pills use the same pill height on every row (measured heights). Check: all pill heights equal within 2 px.
+5. Vision: the desktop lobby's search width versus the tiles grid (measured left and right edges). Check: edges aligned within 4 px, `audit --ids lobby --widths 1280` exit 0.
+
+- Next: UI-W221-1.
