@@ -1703,7 +1703,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `neighbourboost`.** DONE (2026-12-03). `shots --after neighbourboost --count 6 --widths 390 --out <scratchpad>/lap1046` covered alldiff, alldiffboost, redfive, redfiveboost, faces and facesboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: All Different 96% (`simulate-alldiff` 96.1111%; copy 96.11%) and its Boost 102% (102.2222%; copy 102.22%); Red Five 96% (`simulate-redfive` 96.0404%; copy 96.04%) and its Boost 102% (102.0228%; copy "about 102%"); Face Cards 96% (`simulate-faces` 96.0633%; copy 96.06%) and its Boost 102% (101.9964%; copy 102.00%). Pills against the math files: All Different 0.73 and 0.84 to 1; Red Five 4 and 7.4 (`PAY`) and 4.4 and 7.4 (`BOOST_PAY`); Face Cards 6 and 11.5 (`PAY`) and 6.43 and 12.3 (`BOOST_PAY`). At a ₿5.00 stake every label is an exact cent (₿3.65 and ₿4.20 for All Different; ₿20, ₿22 and ₿37 for Red Five; ₿30, ₿57.50, ₿32.15 and ₿61.50 for Face Cards). Two notes, with no change to the screens. (1) The All Different Boost header wraps its title beneath the Lobby link at 390 px, because the title is wider than the row beside the link; the other Boost headers keep the link and title on one row. It reads cleanly, so it is recorded here and left as is. (2) The Player-favored comment in `alldiff-math.js` and `faces-math.js` sits above `PAY`, one line out, as in `rising-math.js`; the values are right, so it is logged in `cross-lane.md` for the games lane. Cursor for item 2: `redfiveboost`.
 2. **Review lap at 1280 px from the cursor item 1 leaves (`redfiveboost`).** DONE (2026-12-03). `shots --after redfiveboost --count 6 --widths 1280` covered aces5, aces5boost, thirteen, thirteenboost, hightotal and oddthree; each first frame read; `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds and 0 gaps. Returns against the simulators: Five Card Aces 96% (`simulate-aces5` 96.1732%; copy 96.17%) and its Boost 102% (102.0008%; copy 102.00%); Thirteen 96% (`simulate-thirteen` 96.0000%) and its Boost 102% (102.0090%; copy 102.01%); High Total 96% (`simulate-hightotal` 96.0185%; copy 96.02%); Odd Three 96% (`simulate-oddthree` 96.0983%; copy 96.10%). Labels at a ₿5.00 stake, against the cent: Five Card Aces 18, 100 and 1,500 to 1 (₿90, ₿500 and ₿7,500 of profit), and the Boost's 19.15, 106.15 and 1,590.91 (₿95.75, ₿530.75 and ₿7,954.55); Thirteen 12.26 and 13.09 (₿61.30 and ₿65.45); High Total 9.37 (₿46.85); Odd Three 0.93 (₿4.65). All exact. Two comment findings, neither changes a screen, both logged in `cross-lane.md`: `hightotal-math.js` line 5 and `hightotal-boost.js` line 1 call the 10.02 Boost "102.00% return, exact", but 20/216 × 11.02 is 102.04% (the Boost screen and its copy already say 102.04%); and `aces5-math.js`, `thirteen-math.js` and `oddthree-math.js` put the Player-favored comment above `PAY`, one line out, as in the earlier entries. No stage looked off-centre at 1280 px (the card rows and pill rows sit on the centre line), so nothing was measured and no change was made. Cursor for block 1047 (a lap block): `oddthree`.
-3. **Full audit in the background.** NEXT (after items 1 and 2). Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1046.txt`, started in the background with its pid written to `$(git rev-parse --absolute-git-dir)/lane-waiting` in the same shell (not inside a `&` subshell, which put the file at the root in block 1043), and one wait for its exit (never polled). The report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1046.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
+3. **Full audit in the background.** DONE (2026-12-03). `audit all` reports `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` with `DONE exit=0`, read from the report after one wait on the background run (the pid was in `.git/lane-waiting`, which was cleared once it exited). The diff since 3155891d showed 12 changed files, so `audit gap` also ran: `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)`, exit 0. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1046.txt`, started in the background with its pid written to `$(git rev-parse --absolute-git-dir)/lane-waiting` in the same shell (not inside a `&` subshell, which put the file at the root in block 1043), and one wait for its exit (never polled). The report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1046.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
 
 ## Laps backlog 1045 (2026-12-03: the laps run from `wildtripleboost`; 1045 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1045 is complete when items 1 and 2 are done)
 
@@ -8374,6 +8374,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1046 item 3 done: full `audit all` clean (layout 280, contrast 564, keyboard 281, arcade HUD 9; `DONE exit=0`) and `audit gap` clean (280 screens at 1280 px; 249 with a line, 31 with none); block 1046 complete; block 1047 (laps from `oddthree`) is next.
 - 2026-12-03: Laps backlog 1046 item 2 done (1280 px `redfiveboost` to `oddthree`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; two comment findings for the games lane (cross-lane.md; `hightotal` comments say 102.00% where the exact return is 102.04%); no change. Block 1046 item 3 (the full audit) is next; block 1047 (laps from `oddthree`) follows it.
 - 2026-12-03: Laps backlog 1046 item 1 done (390 px `neighbourboost` to `redfiveboost`): six frames and six scrolled frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; the All Different Boost title wraps under its Lobby link (recorded, no change); one comment finding for the games lane (cross-lane.md); no change to a screen.
 - 2026-12-03: Laps backlog 1045 item 2 done (1280 px `risingboost` to `neighbourboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; one comment finding for the games lane (cross-lane.md); no change. Block 1045 complete; block 1046 (an audit block, laps from `neighbourboost`, then the full audit) is next.
@@ -22176,3 +22177,69 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 2. Any claim-card measurement: the probe must print the element's text and confirm it reads "Collect" (or the claimed text) before the rect is read.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W342-1.
+
+## UI-W343 results (2026-12-03)
+- 1 and 2. Gradient-filled gold controls and the jump chips and tile play text: covered by the pixel-based `audit contrast` (564 screens, clean, UI-W335). The gradient stops are read from rendered pixels there, so no separate colour probe is needed. Pass.
+- 3. Hero, claim and progress cards at 1280 by 800 with the store seeded: hero 138 to 814 by 83 to 496, claim 832 to 1142 by 83 to 496, progress 138 to 1142 by 522 to 837. Overlaps: none. Pass.
+
+## Section UI-W344: next queue (each with its check)
+1. Tablet width 768 by 1024 with the store seeded: the lobby's claim card and tiles grid. Check: no overlaps and no horizontal scroll (`scrollWidth` equals `clientWidth`), recorded here.
+2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W344-1.
+
+## UI-W344 results (2026-12-03)
+- 1. Tablet 768 by 1024, store seeded: no horizontal scroll (0), no overlaps among hero, claim, progress and tiles, Collect above the fold at bottom 299 px. Pass.
+- 2. Landscape phone 844 by 390, store seeded: no horizontal scroll (0), no overlaps, Collect above the fold at bottom 299 px. Pass. (Same value as the tablet: both widths use the side-by-side hero, so the claim button sits at the same height.)
+
+## Section UI-W345: next queue (each with its check)
+1. Desktop 1920 by 1080, store seeded: the content column's width and the lobby's tile grid columns. Check: no horizontal scroll; the column width recorded here.
+2. The `.hero-3d` coin at 390 by 844 (the designed "behind the title" placement): its rect does not cover the hero's title text. Check: rect intersection with the `h1` recorded here.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W345-1.
+## UI-W345 results (2026-12-03)
+- W345-1 focus-return.cjs: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0.
+- W345-2 name-check.cjs: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches. Exit 0. title-check.cjs: 280 game routes, 0 mismatches. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W346: queue (each with its check)
+1. Run `node tools/ui/fold-check.cjs` at 390 by 844 px. Check: exit 0, or each game named in its output is recorded with the reason in the notes.
+2. Run `node tools/ui/small-text.cjs --below 11` at 390 px. Check: it exits 0 (a measurement); record the classes and sizes it names.
+- Next: UI-W346-1.
+## UI-W343 results (2026-12-03)
+- 1 and 2. Gradient-filled gold controls and the jump chips and tile play text: covered by the pixel-based `audit contrast` (564 screens, clean, UI-W335). The gradient stops are read from rendered pixels there, so no separate colour probe is needed. Pass.
+- 3. Hero, claim and progress cards at 1280 by 800 with the store seeded: hero 138 to 814 by 83 to 496, claim 832 to 1142 by 83 to 496, progress 138 to 1142 by 522 to 837. Overlaps: none. Pass.
+
+## Section UI-W344: next queue (each with its check)
+1. Tablet width 768 by 1024 with the store seeded: the lobby's claim card and tiles grid. Check: no overlaps and no horizontal scroll (`scrollWidth` equals `clientWidth`), recorded here.
+2. Landscape phone 844 by 390 with the store seeded: the claim button's position. Check: rect recorded here (the landscape limit is 526 rows, recorded in UI-V9cz).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W344-1.
+
+## UI-W345 results (2026-12-03)
+- 1. Desktop 1920 by 1080: no horizontal scroll (0), the tile grid has 3 columns across 1004 px. Pass.
+- 2. Hero coin at 390 by 844: the coin box (202 to 379 by 151 to 224) overlaps the title's box (38 to 352 by 203 to 266). Decision: this is the designed placement (`css/scene.css`, "behind the title", opacity 0.55), not a collision. Recorded; no change.
+
+## Section UI-W346: next queue (each with its check)
+1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W346-1.
+## UI-W346 results (2026-12-03)
+- W346-1 fold-check.cjs at 390 by 844 px: 280 routes, 275 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band. Exit 0.
+- W346-2 small-text.cjs --below 11 at 390 px: 0 text elements under 11 px across 281 routes. Exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- The routine audits in the queue now pass. Next section finds a real UI change from REVIEW.md.
+
+## Section UI-W347: queue (each with its check)
+1. Read REVIEW.md for open UI items in the ui lane. Pick the first one with a file and a check, record it here, and do it. Check: the item's own check passes and is recorded.
+- Next: UI-W347-1.
+=======
+## UI-W345 results (2026-12-03)
+- 1. Desktop 1920 by 1080: no horizontal scroll (0), the tile grid has 3 columns across 1004 px. Pass.
+- 2. Hero coin at 390 by 844: the coin box (202 to 379 by 151 to 224) overlaps the title's box (38 to 352 by 203 to 266). Decision: this is the designed placement (`css/scene.css`, "behind the title", opacity 0.55), not a collision. Recorded; no change.
+
+## Section UI-W346: next queue (each with its check)
+1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
+2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W346-1.
+>>>>>>> origin/main
