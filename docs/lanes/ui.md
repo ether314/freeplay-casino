@@ -10948,3 +10948,5 @@ Why: the progress card, the pick button, the jump chips and the arcade sort head
 Next: UI-V44-1.
 - 2026-12-03: UI-V44-1 PASS: full default layout audit clean (280 game screens and the lobby), exit 0, DONE.
 - 2026-12-03: UI-V44-2 PASS: full keyboard audit clean (281 screens), exit 0. UI-V44-3 PASS: full contrast audit clean (564 screens at 390 and 1280 px), exit 0. (The background wrapper that ran them reported exit 1 after both had exited 0; the audit logs are the record.)
+- 2026-12-03: UI-V44-4 PASS: whole-lobby smoke (GAMES=all, strict) exit 0, 281 routes "errors": "none". The first run was lost when the container restarted; the re-run is the record.
+- 2026-12-03: UI-V44-5 notes-only ship. Section UI-V44 closed; no finding in the full audits, so no fix. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V45 from the Vision list.
