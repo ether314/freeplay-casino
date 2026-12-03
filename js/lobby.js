@@ -304,6 +304,7 @@ export function mount(root, ctx) {
     placeholder: `Search ${games.length} games${matchMedia('(min-width: 1024px)').matches ? ' (press /)' : ''}`,
     'aria-label': 'Search games',
     'aria-controls': 'game-tiles',
+    'aria-describedby': 'search-count', // UI-V9ar-3: the count is read when focus enters the field
     // UI-V9z-2..4: the phone's action key reads Search; no browser suggestions of old queries; game names are not spell-checked
     enterkeyhint: 'search',
     autocomplete: 'off',
@@ -349,7 +350,7 @@ export function mount(root, ctx) {
   };
   document.addEventListener('keydown', slashKey);
   // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
-  const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
+  const countLine = h('p', { id: 'search-count', class: 'search-count', 'aria-live': 'polite', hidden: true });
 
   // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
   // The pick pill says what the pick is worth today: "+10 XP" until its bonus is claimed, then "claimed".
@@ -387,7 +388,7 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
     );
   };
 
@@ -410,7 +411,8 @@ export function mount(root, ctx) {
     noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
     countLine.hidden = !query || shown.length === 0;
-    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”` : '';
+    // UI-V9ar-1: with a category chip on, the count names it too ("in Slots"), like the no-match line
+    countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}` : '';
   }
 
   function renderFilters() {

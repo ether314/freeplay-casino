@@ -31,7 +31,9 @@ const ids = process.argv.includes('--ids')
 
 const MEASURE = `(() => {
   const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
-  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet'];
+  // Added 2026-12-03 (ui lane, block 995 item 5): Call, Launch, Drop a ball, Drop a coin and Start race were not measured, so Coin Pusher's Drop a
+  // coin sat 48 px below the fold while this check reported none, and Bingo's Call and Marble Race's Start race were missed the same way.
+  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'start race', 'call', 'launch', 'drop a ball', 'drop a coin'];
   const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && ACTIONS.includes(e.textContent.trim().toLowerCase()));
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
@@ -55,7 +57,8 @@ const MEASURE = `(() => {
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
-      await pg.waitForTimeout(400);
+      // 1200 ms (was 400): with six pages at once a slow route was measured before its button drew, so Bingo's Call was missed on the full run.
+      await pg.waitForTimeout(1200);
       rows.push({ id, r: await pg.evaluate(MEASURE) });
     }
     await pg.close();

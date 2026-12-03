@@ -1,3 +1,15 @@
+## UI lane: a screen reader reads the game name, not "ENTER"
+
+Each game tile reads its name and description; the "ENTER" cue is hidden from screen readers.
+
+## UI lane: the search result count names the category
+
+With a category chip on, the count reads "3 games match “gem” in Slots", and the search field reads that count when focus enters it.
+
+## UI lane: the selected category reads without colour
+
+The selected filter chip ("All games", "Slots" and so on) is set in a heavier weight as well as its brass fill, so it is clear without colour.
+
 ## UI lane: the recently played chips are 44 px tall, and their category uses American spelling
 
 The "Jump back in" chips are at least 44 px tall to tap, and say "Player-favored" like the filter.
@@ -125,6 +137,10 @@ The coin in the lobby hero used to sit almost edge-on, so its ₿ face showed as
 ## Art lane: the lobby hero's ruby sits in front of the coin for more of its turn
 
 The red ruby in the lobby hero comes a little nearer the camera. It now passes in front of the gold coin for about 79 percent of its footprint over the turn, up from about two thirds, and behind it for the rest. It is about 5 percent larger, and it stays inside the hero's edges through a full turn at 320 and 1280 px wide. The diamond is unchanged.
+
+## Art lane: the lobby hero's diamond shows more facets on a desktop
+
+On a desktop the lobby hero's diamond has less of its own glow, so its facets show more contrast. A phone and a tablet look the same as before.
 
 ## Art lane: the big-win crest clears the title at every width
 

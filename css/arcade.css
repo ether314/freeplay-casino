@@ -62,3 +62,21 @@
 @media (max-width: 560px) and (min-height: 700px) {
   .gembreaker .gs-screen, .pachinko .gs-screen, .coinpusher .gs-screen { width: min(380px, 100%, calc(56vh * 2 / 3)); }
 }
+/* Bingo on a phone (block 995 item 4): its Call button sat at 903 to 963 px at 390 by 844, below the first screen. The caller ball goes from 92 to
+   60 px, the card is 280 px wide (its cells about 45 px, still a full tap target), and the gap between sections goes from 12 to 8 px. The order of
+   the controls is unchanged, so the keyboard order is too. Rejected: moving Call above the card, which changes the tab order, and a card narrower
+   than this, whose cells would be too small to tap. The gap selector is .game.bingo because bingo.css loads after this file. */
+@media (max-width: 560px) and (min-height: 700px) {
+  .game.bingo { gap: 8px; }
+  .bingo .bg-ball { width: 60px; height: 60px; font-size: 22px; }
+  .bingo .bg-card { width: min(380px, 100%, 280px); }
+}
+/* Marble Race on a phone (block 995 item 6): Start race sat at 934 to 994 px at 390 by 844. The track is 534 px tall and cannot shrink enough, so the
+   action row moves above the track with CSS order only. The DOM, and so the focus order (picks, Start race, hint), does not change, and the track
+   is not focusable. The track is about 72% in view at 390 by 844; the rest, the finish, is reached by a scroll. Rejected: a track about 290 px wide (too small to
+   watch), and a sticky action bar (it would cover the finish line at the foot of the track). */
+@media (max-width: 560px) and (min-height: 700px) {
+  .game.marbles > .gs-actions { order: 1; }
+  .game.marbles > .gs-screen { order: 2; }
+  .game.marbles > .hint { order: 3; }
+}

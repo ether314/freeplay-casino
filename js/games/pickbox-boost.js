@@ -10,6 +10,6 @@ export function mount(root, ctx) {
     title: 'Pick a Box Boost',
     subtitle: 'Player-favored · 102% return',
     pays: ['3.06× · 1 box in 6', '2.04× · 1 in 6', '1.02× · 1 in 6', 'Empty · 3 in 6'],
-    note: 'Player-favored: six boxes, three empty, and the prizes are 2% richer than Pick a Box. The return is 102% on average, so over time the house pays back more than it takes.',
+    note: 'Player-favored: six boxes, three empty, and the prizes are 6.25% richer than Pick a Box. The return is 102% on average, so over time the house pays back more than it takes.',
   });
 }
