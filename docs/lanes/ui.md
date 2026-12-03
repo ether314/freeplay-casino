@@ -17175,7 +17175,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 ## UI-W231 results
 
 - W231-1 Wheel pays header at 320: was two lines (48 px, table bottom 694). Now 11 px on one line (28 px high, table bottom 674) at 340 px and under, nowrap. Audit `--ids wheel --widths 320` exit 0. Pass. The 11 px size is the floor of the small-text rule, so it does not count as small text.
-- Next: UI-W231-2 (Roulette Spin bottom at scroll 0 once the board is in view).
+
+- W231-2 Roulette Spin at 390: top 772, bottom 832 at scroll 0 and 700; 695 to 755 at 1100. In view at every scroll position (sticky). Pass.
+- W231-3 Lottery Draw at 390: 768 to 824, and `fold-check` does not list lottery. Pass.
+- W231-4 Keno gap between the board and the pay row at 390: board to drawn balls 12 px, drawn to message 12 px, message to pays 16 px. All inside 8 to 24. Pass.
+- W231-5 Blackjack Deal at 320: 559 to 612, no sideways scroll. Pass.
+
+## Section UI-W232: next queue (each with its check)
+
+1. Wheel pays table text contrast: the muted header and segment colours at 390 and 320 px. Check: `node tools/ui/audit.cjs contrast --report` (background, one wait) lists no Wheel line; fix the colour in css/bonus.css or css/app.css only if it fails.
+2. Lobby tile press feedback on touch: a tile shows a visible pressed state (a transform or shadow change on :active). Check: computed style of `.game-tile:active` (or the tile class) differs from rest in a Playwright test; audit clean.
+3. Blackjack bet panel at 390: the Deal/Hit row bottoms and the bet line's gap (measured). Check: `picture-gap.cjs --min 8` and `fold-check.cjs` show no blackjack entry.
+4. Vision: Keno's drawn-ball row gets a short settle animation under reduced-motion rules (check: `prefers-reduced-motion` media query present and animation disabled under it, `grep` in css/app.css).
+5. Vision: the lobby filter bar at 390 scrolls horizontally without a visible scrollbar (check: `scrollbar-width: none` on the bar and no sideways page scroll at 320 and 390).
+
+- Next: UI-W232-1.
 
 ## UI-W201b result (2026-12-03): decision, no change
 - Weekly figure: not visible; five-hour figure: not visible.
