@@ -21055,3 +21055,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: each game's header return line ("102% return") at 390 px, pixel-sampled: each at least 4.5:1 (the lobby-wide check). Check: lowest recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W305-1.
+
+## UI-W305 results (2026-12-03)
+- W305-1 lobby tile titles (`.tile-title`, 280 at 390 px, via the new `tools/ui/text-contrast.cjs --route lobby --sel .tile-title`): lowest 13.56:1 (Dice Duel Boost), highest 13.72:1. Pass.
+- W305-2 header return line (`.game .muted.small`) on 14 games at 390 px: every game passes; lowest 12.45:1 (pickcard "One in four · 96% return"), highest 12.73:1 (dice). Slots, vaultrush and gem3d do not match this selector and are not measured (queued below).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W306: next queue (each with its check)
+
+1. Vision: find the header return line on slots, vaultrush and gem3d (their markup differs: probe for the "return" text in each page), then measure it with `text-contrast.cjs`. Check: a ratio per game recorded here, at least 4.5:1.
+2. Vision: the lobby's section headings (any `h2` or `.section-title` at 390 px) with `text-contrast.cjs`. Check: lowest recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W306-1.
