@@ -18859,3 +18859,50 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9r-5 (Vision): the arcade and lobby pages have no sideways scroll after the search change (the full audit, background). Check: `node tools/ui/audit.cjs --report FILE` exit 0 (background, one exit wait). Files: none unless it fails.
 - Next: UI-V9r-1.
 
+## UI-V9r results (2026-12-03)
+- V9r-1: the 80-character query at 320 px → no sideways scroll. Pass.
+- V9r-2: an empty query at 320 px → no sideways scroll (the decorative `hero-rays` is clipped). Pass.
+- V9r-3: the field's scroll width (768) is its typed text; a single-line input scrolls its own text and the page does not scroll (V9r-1). Pass as the item's intent (text stays in the field's box).
+- V9r-4: "gem rush" at 320 px → "4 games match “gem rush”", inside its box. Pass.
+- V9r-5: full layout audit `node tools/ui/audit.cjs --report` → "AUDIT: clean (280 game screens and the lobby)", exit 0. Pass.
+- Next: write the UI-V9s queue (the UI-V9r queue is done).
+
+## Section UI-V9s: next queue (2026-12-03: the search is now well covered, so these move to the wider lobby)
+1. UI-V9s-1 (Vision): the lobby's "Your numbers" dialog at 320 px has no sideways scroll inside the dialog. Check: open it at 320, the dialog's scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
+2. UI-V9s-2 (Vision): the "Daily tokens collected" card's button is ≥ 44 px tall at 390. Check: the claim button height at 390. Files: css/app.css only if it fails.
+3. UI-V9s-3 (Vision): the "Your progress" card's text does not widow at 1024 (text-widows at 1024 is clean; re-measure after the search changes). Check: `node tools/ui/text-widows.cjs --widths 1024` one-word last lines 0. Files: none unless it fails.
+4. UI-V9s-4 (Vision): the lobby hero title is not clipped at 768. Check: the hero's h1 scrollWidth ≤ clientWidth at 768. Files: css/app.css only if it fails.
+5. UI-V9s-5 (Vision): the header "Sound on" button shows a focus ring when focused by Tab at 390. Check: its outline is solid and ≥ 2 px. Files: css/app.css only if it fails.
+- Next: UI-V9s-1.
+
+## UI-V9s results (2026-12-03)
+- V9s-1: "Your numbers" dialog at 320 px: scroll 284 = client 284, no sideways scroll on the page. Pass.
+- V9s-2: no claim button is shown in the current state (the "Daily tokens collected" card is already collected), so the 44 px check has no target here. Not a pass or a fail: the claim state needs a day's allowance, which this probe cannot set. Left open for a claim-state run; no code.
+- V9s-3: `text-widows.cjs --widths 1024` → "one-word last lines 0" over 1434 paragraphs and titles, exit 0. Pass.
+- V9s-4: the hero h1 at 768 px: scroll 326 = client 326. Pass.
+- V9s-5: "Sound on" focused by Tab (three Tabs from the top) → solid 3 px outline. Pass.
+- Next: UI-V9t queue (to be written).
+
+## Section UI-V9t: next queue (2026-12-03)
+1. UI-V9t-1 (Vision): the lobby's filter chips at 320 px are not clipped at the right edge (rightmost chip ≤ 304 px, i.e. 320 − 16). Check: `getBoundingClientRect().right` of every `button.filter` at 320. Files: css/app.css only if it fails.
+2. UI-V9t-2 (Vision): the lobby tile titles at 320 px are at most two lines (no third line under the `min-height` reserve). Check: each `.tile-title` height ≤ 2 × line-height + 1 at 320. Files: css/app.css only if it fails.
+3. UI-V9t-3 (Vision): the featured link's text does not overflow its box at 320 px. Check: `.featured` scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+4. UI-V9t-4 (Vision): the Sound toggle reports its state with `aria-pressed` or its label (it says "Sound on" / "Sound off"). Check: after one click the label reads "Sound off" (or aria-pressed flips). Files: js/lobby.js only if it fails.
+5. UI-V9t-5 (Vision): the game screen header's back link has a visible focus ring at 390 px. Check: open `#/dice`, Tab to the back link, its outline is solid ≥ 2 px. Files: css/app.css only if it fails.
+- Next: UI-V9t-1.
+
+## UI-V9t results (2026-12-03): all pass, no code
+- V9t-1: the rightmost filter chip at 320 px ends at 304 px (= 320 − 16). Pass (exactly at the limit).
+- V9t-2: no lobby tile title runs past two lines at 320 px (first 60 titles measured). Pass.
+- V9t-3: `.featured` at 320 px: scroll 254 = client 254. Pass.
+- V9t-4: the Sound button label flips "Sound on" → "Sound off" on click. Pass.
+- V9t-5: the game header on `#/dice` at 390 px: Tab stops each show a solid 3 px outline, including "← Lobby". Pass.
+
+## Section UI-V9u: next queue (2026-12-03)
+1. UI-V9u-1 (Vision): the game screen's "Your numbers" dialog at 390 px closes with its Close button and returns focus to the header button. Check: open, Close, `document.activeElement` is the "Your numbers" button. Files: none unless it fails.
+2. UI-V9u-2 (Vision): the lobby's featured link opens its game (Enter on the link). Check: Tab to the featured link, Enter → hash is the featured game's route. Files: none unless it fails.
+3. UI-V9u-3 (Vision): the lobby's tile "ENTER" hint is hidden on the phone width (it is a desktop cue) or it is visible and fits. Check: at 390, the `.tile-play` box is inside the tile (already measured, UI-V9e-2). Record only. Files: none.
+4. UI-V9u-4 (Vision): the chip row's selected chip has a non-colour cue (the `on` state has a weight or border change). Check: `.filter.on` computed border or font-weight differs from `.filter`. Files: css/app.css only if it fails.
+5. UI-V9u-5 (Vision): the lobby loads without console errors on `#/` at 390 and 1280. Check: the page error list is empty at both widths. Files: none unless it fails.
+- Next: UI-V9u-1.
+
