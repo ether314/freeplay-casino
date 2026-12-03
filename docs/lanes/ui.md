@@ -11674,3 +11674,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-V76-1.
 - 2026-12-03: V74-4 PASS: `tap-size.cjs --width 390 --ids lobby`: 468 pointer targets checked, 0 under 44 px where a tap lands (exit 0).
+
+## UI-V76 readings (2026-12-03, recorded)
+
+- 1. PASS: `audit.cjs all` (background-free, foreground in 8 minutes): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, exit 0.
+- 2. PASS: `return-text.cjs --paytable`: 256 with a header return, 10 Paytable returns checked, 0 mismatches (exit 0). The coverage limit (11 Paytables opened) still applies.
+- 3. PASS: `focus-return.cjs --width 390`: 294 dialogs opened and closed by Escape, 0 focus failures.
+- 4. PASS: `picture-gap.cjs --min 10 --width 1024`: 101 pictures, 0 closer than 10 px.
+- 5. PASS: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px on 280 routes (the same zero on the zoom-not-counted measure).
+- Section UI-V76 closed.
+
+## Section UI-V77 backlog (2026-12-03: five checks from the existing tools; take them in order)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `name-check.cjs` and `title-check.cjs` after UI-V76 (the names must still match). Check: both exit 0.
+2. Vision: `arcade-hud.cjs --widths 320,1024` (the arcade stat boxes at a phone and a laptop width). Check: exit 0.
+3. Vision: `text-widows.cjs --widths 1280` (the one-word last lines at desktop; the lobby count is recorded against the limit of 33). Check: the count is not higher than 33.
+4. Vision: `sr-names.cjs --width 390` (every visible control named at phone width). Check: exit 0.
+5. Vision: `title-sizes.cjs --widths 390,1280` (at most two game-title sizes per width). Check: exit 0.
+
+Next: UI-V77-1.
