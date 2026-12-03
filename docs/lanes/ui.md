@@ -21527,3 +21527,8 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
 - No code change. These checks found nothing new after the changes of this session.
 - Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+
+## Section UI-V9dx: the keno sticky bet bar (2026-12-03), decision
+- Measured: at 320x700 and 390x844 the keno board (`.kn-board`, five columns, about 880 px tall) starts at 315 px; the sticky bet line (`.bj-panel > .bet-line`, css/app.css:1051) starts at 625 px (320) and 769 px (390) and covers 75 px of the board (one row of numbers) at first view. The board scrolls underneath, and the bet controls stay reachable.
+- Decision: keep. It is the same sticky-bar pattern as roulette (UI-V9dn), and the bar is what keeps Play reachable while the board is long. Shrinking the tiles enough to clear the bar would redesign the keno grid for a short-screen case, which is a design choice rather than a fix.
+- Next: no open item. The next section (UI-V9dy) comes from a new check.
