@@ -4013,10 +4013,19 @@ Written when the thirty-eighth queue closed. Measurements first, with a threshol
 ### Queue, fortieth (2026-12-03)
 Written when the thirty-ninth queue closed. Ten queues have now found no art defect, so the measured checks have not yet produced an art change. The fortieth queue keeps measuring and adds one step: when a measurement fails its threshold, the change goes in as a single art file edit with its before and after in these notes.
 
-1. The 3D lobby tile art (`.art-3d`) at 320 by 640: the canvas's size against the tile's box. Check: the canvas stays inside the tile's bounding box; change only if it spills.
-2. The base lobby tile at 390 by 844: the tile image's natural size against its displayed size. Check: the image is not scaled below half its natural size, read from `naturalWidth` against the rendered width; change only if it is.
-3. The Gem Rush Boost reel window's canvas or element at 320 by 640, before any spin. Check: the element's box inside its frame; change only if it spills.
-4. The base Paytable's Star note at 320 by 640. Check: the computed font size; change only if under 11 px.
-5. The notes: the fortieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured at 320 by 640, `q40/measure.cjs`, scratchpad): the 3D lobby tile art is 282 by 188 px, the same box as its tile, so nothing spills. (The 3D canvas is on the 3D machine, not the lobby tile.) Check: the canvas stays inside the tile's bounding box; change only if it spills.
+2. DECIDED 2026-12-03, no change, with a correction (`q40/src.cjs`, scratchpad): the base tile at 390 by 844, 2x loads `tile-gem-rush-384.webp`, a 384 px source. The browser reports `naturalWidth` as 192 because the srcset's 2x density halves it, so the earlier ratio of 0.8 compared CSS pixels to a density-adjusted size. In device pixels the image is 308 px from a 384 px source: a downscale, sharp. The threshold for this item is now device pixels: change only if the drawn device size exceeds the source's pixel width. Check: `naturalWidth` times the density, against the drawn size times the device pixel ratio.
+3. DECIDED 2026-12-03, no change (`q40/measure.cjs`, scratchpad): the Boost reel block at 320 by 640 is 219 by 131 px inside its 267 by 179 px frame, so it sits clear. Check: the element's box inside its frame; change only if it spills.
+4. DECIDED 2026-12-03, no change (`q40/measure.cjs`, scratchpad): the base Paytable's Star note is 16 px at 320 by 640. Check: the computed font size; change only if under 11 px.
+5. DONE 2026-12-03 (this line): the fortieth queue's notes check; the forty-first queue is written below.
+
+### Queue, forty-first (2026-12-03)
+Written when the fortieth queue closed. Eleven queues have found no art defect, and the one candidate (item 2 of the fortieth) was a unit error, now corrected. Every upscale check from here is in device pixels: the source's pixel width against the drawn size times the device pixel ratio.
+
+1. The base tile at 320 by 640 at device pixel ratio 1: the `tile-gem-rush-160.webp` source against the drawn size. Check: drawn size divided by source width is at most 1.0; change only if the tile is drawn larger than its 160 px source.
+2. The Boost tile at 390 by 844 at device pixel ratio 2: the loaded source's width against the drawn size times 2. Check: the source is at least the drawn device size; change only if it is not.
+3. The base tile at 390 by 844 at device pixel ratio 3: the loaded source against the drawn size times 3. Check: the 576 px `tile-gem-rush.webp` is loaded and covers the device size; change only if it does not.
+4. The base machine's symbol images at 390 by 844 at device pixel ratio 2. Check: each symbol image's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+5. The notes: the forty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
