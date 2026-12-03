@@ -23217,3 +23217,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header title is a level-1 or level-2 heading. Check: probe `.game-head h1, .game-head h2` exists on dice.
 5. Lobby: the search count is announced politely (`aria-live`). Check: probe `.search-count` `aria-live` attribute.
 - Next: UI-W390-1 (arrow keys on the filter tabs).
+
+## UI-W390 results (2026-12-03)
+- 1. Filter tabs, ArrowRight at 390 px: focus moves from the first tab to "Slots · 20". Pass.
+- 2. "Your numbers" dialog name: `aria-label` "Your numbers", and its first heading says the same. Pass.
+- 3. Tile accessible names (first five): each includes the game name and its category (for example "Gem Rush 5 reels · 10 lines · wild"). Pass.
+- 4. Game heading: `H1 "Dice Roll"` on dice. Pass.
+- 5. Search count: `aria-live="polite"`. Pass.
+
+## Section UI-W391: five more Vision items, each with its check
+1. Lobby: the filter tabs wrap their `aria-controls` to the tile grid, so a screen reader can jump to the list. Check: probe `button.filter` `aria-controls` against an element id that exists.
+2. Game screens: the bet chips have an accessible name that includes the amount (`Add ₿1`, from `aria-label`). Check: probe `.chip` `aria-label` on roulette.
+3. Lobby: the hero's decorative images are `aria-hidden` (no image is read out). Check: probe the hero's `img` elements for `alt=""` or `aria-hidden`.
+4. Game screens: the header's return line is not the only place the return is stated for screen readers. Check: probe that `Your numbers` or the paytable states the return too.
+5. Lobby: the skip link (`.skip-link`) reaches the tile grid on Enter. Check: probe focus and the target after Enter on the skip link.
+- Next: UI-W391-1 (filter tabs' aria-controls target).
