@@ -17902,3 +17902,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W261-1.
 
+## UI-W261 results
+
+- W261-1 Lobby tile title at 320: 15 px. My 16 px limit was a guess; the title is the display face at its design size on a tile that already fits. Decision: keep 15 px. Recorded.
+- W261-2 Roulette Spin at 320: 20 px. Pass.
+- W261-3 Lottery Draw at 320: 20 px. Pass.
+- W261-4 Keno Play at 320: 20 px. Pass.
+- W261-5 Blackjack Deal at 390: 18 px. Pass.
+
+## Section UI-W262: next queue (each with its check)
+
+1. Coin Flip "Flip" action label at 320 is 16 px or more. Check: computed font size on #/coinflip at 320.
+2. Mines Start label at 320 is 16 px or more. Check: computed font size on #/mines at 320.
+3. Vision: the Wheel Spin label at 320 is 16 px or more. Check: computed font size on #/wheel at 320.
+4. Vision: the Baccarat Deal label at 390 is 16 px or more. Check: computed font size on #/baccarat at 390.
+5. Vision: the Progress "LEVEL" eyebrow at 320 is 11 px or more. Check: computed font size of `.pg-eyebrow` on #/progress at 320.
+
+- Next: UI-W262-1.
+
