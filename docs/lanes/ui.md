@@ -11834,3 +11834,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W3-1.
 - 2026-12-03: UI-V81-2 tried and REVERTED (Dice, 390 by 844): a three-column readout with 48 px chips made the Roll worse (1046 to 1053 px), the stat labels wrap taller in the narrower column. File restored; Dice stays at 1046 px as a known limit (the bet line in one row would be the owner's layout choice).
+- 2026-12-03: UI-V81-5 reading: `fold-check.cjs --width 320 --height 568`: 259 folds of 263 buttons measured. The recorded figure was 258 of 262, so one more fold and one more button now than the note says. The added button is on a route main changed; the list of the old run is not in these notes, so the new route is not named here (the next pass can name it from `fold-check` output). Not a fix: 320 by 568 is the recorded phone-height limit. Recorded, not changed.
