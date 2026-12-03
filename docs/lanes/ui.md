@@ -13601,6 +13601,15 @@ Next: UI-W100-5 (the keyboard pass after the lobby's CSS changes; none made in t
 - UI-W100 item 5 DONE: `audit keyboard --ids lobby`: clean (exit 0).
 - Section UI-W100 closed (items 2 to 5 done or decided; item 1 is the features-lane cross-lane note still to write: the card's two open labels and the 1466 px figure).
 Next: write the cross-lane note for item 1 in docs/lanes/cross-lane.md (the features lane reads it), then the next queue.
+
+## Section UI-W101: the Paytable's right inset at 320 px (art lane note, 2026-12-03)
+
+- 1. REPRODUCED (`scratchpad ptwidth4.js`): at 320 by 568 the Gem Rush 3D Paytable's table is 274 px wide inside its 252 px box, so it runs 2 px from the dialog's right edge (left inset 12). The base Gem Rush table is 265 px (right inset 11). The table overflows its box, not the dialog.
+- 2. TRIED (attempt 1): `table-layout: fixed; width: 100%` at 480 px and under. The table fits (12 px each side on all three games), but the `audit --widths 320` run found 5 Paytables with clipped cells (gem3d 6, gemhd 6, slots 5, slotsboost 6, vaultboost 1): the labels were cut off. Reverted.
+- 3. TRIED (attempt 2): a 12 px table font and 2 px cell padding: gem3d's table is 272 px (right inset 4): still over the box. Not applied.
+- 4. PARKED (two failed attempts, rule 1 of Blocked items): the overflow is in the Star row's content (the sprite and its label). The fix that closes it is a shorter Star label or a smaller sprite on that row, which is copy and art (the games and art lanes). Cross-lane note for the art lane: the Star row's sprite size at 320 px (`.paytable img.pt-sprite`, 68 px) and the label are the parts to shrink. No clipping on any route (the audit's clipped-cell check is clean with the reverted CSS).
+- Section UI-W101 closed as parked. The reverted CSS is unchanged on `main`.
+
 - UI-W100 item 1 DONE: the cross-lane note for the features lane is in `docs/lanes/cross-lane.md` (the progress card's labels, the 1466 px first tile at 390 by 844). Section UI-W100 closed.
 
 ## Section UI-W101: the queue (2026-12-03)
