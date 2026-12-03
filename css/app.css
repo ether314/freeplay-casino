@@ -995,5 +995,7 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (min-width: 390px) and (max-width: 480px) { .pg-page tr[data-id] > td:nth-child(3) { min-width: 5.6em; } }
 /* UI-V46-4: the Arcade filter label ("Only games I have not played yet") left "yet" alone on its last line at 320 px. Its box is inline-block so balanced wrapping can split the words evenly. */
 .pg-page .arcade-filter { display: inline-block; text-wrap: balance; }
+/* UI-V56-3: on a 1280 by 800 laptop window the Sixsymbols pick tiles (154 px tall, two rows) pushed the Roll button to 847 px, below the fold. At 1024 px and wider, in a window 860 px tall or less, the pick tiles are 140 px tall: Roll ends at 671 px (measured). */
+@media (min-width: 1024px) and (max-height: 860px) { .ck-picks > .ck-num { height: 140px; } }
 /* UI-V48-2: at phone width the two Arcade buttons stack on the left edge and touched (0 px between them at 320 and 390 px). An 8 px gap below the first one matches the desktop gap. */
 @media (max-width: 768px) { .pg-page .arcade-clear { margin-bottom: 8px; } }
