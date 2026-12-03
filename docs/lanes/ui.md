@@ -20941,6 +20941,12 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W302-2 (the "Your numbers" dialog text).
 
+## UI-V9cz results (2026-12-03)
+- V9cz-1: correction to the queue: `landscape-check.cjs` exits 1 by design (its exit rule is `rows.length`). Its rows are the recorded limits: 526 BELOW rows (a height limit, UI-V9aw-5) and 2 LOBBY rows (the lobby V2 decision, UI-V9ax-1); sideways 0; dialogs 590 with Close out of reach 0. Pass as recorded.
+- V9cz-2: `fold-check.cjs` exit 0 (280 routes, 276 action buttons measured, 0 folds, 0 stage gaps outside the band). Pass.
+- V9cz-3: `title-sizes.cjs` exit 0. Pass.
+- V9cz-4: `text-widows.cjs` exit 0, 0 one-word last lines across 4302. Pass.
+- V9cz-5: all four are pass or recorded; no new Vision section needed for them. Next: the lane's next Vision list (to be written from fresh audit output).
 ## UI-W302-2 results (2026-12-03)
 - "Your numbers" dialog at 390 px (dice): 37 text elements, each pixel-sampled as in result-contrast. Lowest 8.94:1 (the Close button, dark text on gold). The heading "Your numbers" measures 1.21:1 only because its colour is transparent: it is gradient-filled text (background-clip), which the audit exempts. Pass for every solid-colour line; the gradient heading is recorded as exempt, not as a fail.
 - Next: UI-W302-3 (the Paytable dialog, same method).
@@ -20951,3 +20957,11 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 2. Vision: the same for the Paytable of roulette and crash. Check: lowest ratio per game recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W303-1.
+=======
+## UI-V9cz results (2026-12-03)
+- V9cz-1: correction to the queue: `landscape-check.cjs` exits 1 by design (its exit rule is `rows.length`). Its rows are the recorded limits: 526 BELOW rows (a height limit, UI-V9aw-5) and 2 LOBBY rows (the lobby V2 decision, UI-V9ax-1); sideways 0; dialogs 590 with Close out of reach 0. Pass as recorded.
+- V9cz-2: `fold-check.cjs` exit 0 (280 routes, 276 action buttons measured, 0 folds, 0 stage gaps outside the band). Pass.
+- V9cz-3: `title-sizes.cjs` exit 0. Pass.
+- V9cz-4: `text-widows.cjs` exit 0, 0 one-word last lines across 4302. Pass.
+- V9cz-5: all four are pass or recorded; no new Vision section needed for them. Next: the lane's next Vision list (to be written from fresh audit output).
+>>>>>>> origin/main
