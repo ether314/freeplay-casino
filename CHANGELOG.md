@@ -1,3 +1,7 @@
+## Art lane: the Paytable icons on a 2x phone load smaller copies
+
+On a 2x phone the Gem Rush 3D and Vault Rush Paytables take the 144 px copies of the symbols instead of the 192 px ones. Each icon is drawn at about 52 px, and the 144 copies read 47 to 52 dB at that size, so the table looks the same and about 64 KB less is loaded when the Paytable opens. Wider screens are unchanged.
+
 ## UI lane: the Sic Bo dice stay on the felt at 320 px
 
 At 320 px the three dice are a little smaller, so they sit inside the green table and centred.

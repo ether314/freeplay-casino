@@ -46,7 +46,9 @@ export const spriteIcon = (base, alt) => {
   // Ninety-second queue, item 3: the 64 px copy serves a 1x phone's 52 device px (1.23 times; the 96 px copy was 1.85).
   const dev = css * (window.devicePixelRatio || 1);
   // ninety-third queue, item 1: the 28 px icons (320 and 360 wide) take the 32 px copy at 1x (1.14 times) and the 64 px copy at 2x (1.14)
-  const size = dev > 210 ? 288 : dev > 90 ? 192 : dev > 60 ? 96 : dev > 40 ? 64 : 32;
+  // art lane, queue 191 (cross-lane change for the games lane): the 144 copies are lossless now (commit 0d4518ea), so the 2x phone's 104 device px takes
+  // the 144 copy (1.38 times; 47.6 to 52.2 dB at 104 px for the nine HD icons, against 48.8 to 53.6 on the 192) and saves about 64 KB when the Paytable opens
+  const size = dev > 210 ? 288 : dev > 120 ? 192 : dev > 90 ? 144 : dev > 60 ? 96 : dev > 40 ? 64 : 32;
   return h('img', { class: 'pt-sprite', src: `${base}-${size}.webp`, alt, draggable: 'false' });
 };
 const paytableIcon = (name, sprites) =>
