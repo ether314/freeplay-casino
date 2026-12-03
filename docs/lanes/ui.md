@@ -14037,3 +14037,13 @@ Next: UI-W121-1 (the lobby's tap sizes at 320 px).
 - UI-W117 item 4 DONE: `small-text --below 11 --width 768 --ids lobby`: 0 under 11 px (exit 0).
 - UI-W117 item 5 DONE: `focus-return --width 1280`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus lost (exit 0).
 - Section UI-W117 closed (all five items clean, no change).
+
+## Section UI-W118: the next Vision list (2026-12-03)
+
+UI-W117 is closed (all five clean). Five new Vision items, each with its check:
+  1. Tile frames at 768 px: `node tools/ui/tile-art.cjs --widths 768`, exit 0.
+  2. Tile titles at 1280 px: `node tools/ui/text-widows.cjs --widths 1280 --ids lobby`, 0 one-word last lines.
+  3. Lobby keyboard pass at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
+  4. Lobby small text at 1280 px: `node tools/ui/small-text.cjs --below 11 --width 1280 --ids lobby`, 0.
+  5. Paytable focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
+Next: UI-W118-1 (tile frames at 768 px).
