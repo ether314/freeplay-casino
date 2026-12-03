@@ -117,6 +117,16 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
+### Vision (round thirty-two, 2026-12-03; round thirty-one is closed: items 1 to 5 done or decided)
+
+1. (QUEUED) Gem Rush at 1280 by 720 (the short desktop): `node tools/assets/check-contrast.cjs --width=1280 --height=720 slots`. Check: exit 0, 0 text elements under the threshold.
+2. (QUEUED) Gem Rush at 1920 by 1080 (the common full-HD desktop): `node tools/assets/check-sharpness.cjs --dpr=1 --width=1920 slots`. Check: exit 0, no soft raster image named.
+3. (QUEUED) Ref-check after any file change: `node tools/assets/ref-check.cjs` exit 0 at the start and end of each run that touches `assets/`. Check: exit 0 both times; a run that adds or renames a file records its count here.
+4. (QUEUED) Gem Rush and Boost picture weights at 390 px, 2x (`weight.cjs --width=390 --dpr=2 slots slotsboost`) recorded in bytes beside round thirty's figures. Check: both under the 770 KB phone budget.
+5. (QUEUED) Lobby Gem Rush tile at 390 px (`tile-art.cjs --width=390`, the common phone width). Check: 0 findings on 280 tiles, exit 0.
+
+Round thirty-two: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round thirty-one, 2026-12-03; round thirty is closed: items 1 to 5 done or covered)
 
 1. (DECIDED 2026-12-03, no change) Three-coin tier read by eye at 390 by 844, 2x (`coin/bets-up.png`, scratchpad): it shows at ฿10.00, a 2-to-3-coin stack whose top face is flatter than the glossy tops at ฿25.00 and ฿50.00. At 30 px the missing highlight is a pixel or two, so it reads as the same coin family. Decided: no change. Rejected: adding a sheen straight to `coin-stack-3.webp` with no PNG source, because the next `machine-webp.py` run would erase it (round eight, item 4). Original item: step the bet (`coin/tiers.cjs`, scratchpad) until the three-coin copy shows, capture it at 390 by 844, 2x, and read it beside the one-coin and full stacks. Check: a crop read by eye; a flat tier gets its source, otherwise no change.
