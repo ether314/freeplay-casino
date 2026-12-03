@@ -36,6 +36,8 @@ const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + e
 export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
+// the HD tile: its own three gems (art lane, eighty-fifth queue), so it does not read as the same tile as Gem Rush 3D
+export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c'), sym3('topaz', 'r'));
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));

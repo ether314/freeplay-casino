@@ -4548,3 +4548,6 @@ Written when the eighty-fourth queue closed.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-fifth, results (2026-12-03)
+1. DONE 2026-12-03, changed (cross-lane, logged in `cross-lane.md`): the "Gem Rush 3D HD" card draws its own tile art. `js/lobby.js` adds `artGem3dHd` (emerald, star and topaz from the existing `-192` copies), and `js/main.js` points the HD entry at it. Checked at 390 by 844, 2x: `q28/q77/hd-tile-new-390x2.png` reads as a different tile from the 3D card. The smoke test on `gemhd` runs in the ship.
