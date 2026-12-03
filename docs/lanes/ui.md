@@ -21673,3 +21673,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. The lobby's `.featured` card: its title's contrast on its background at 390 px. Check: ratio recorded here (computed-colour method).
 5. Roulette's `.rl-top` at 320 by 700: the wheel's bounding box is inside the viewport's width (no horizontal overflow). Check: `scrollWidth` no greater than `clientWidth` on the page, recorded here.
 - Next: UI-W329-1.
+
+## UI-W329 results (2026-12-03)
+- 1. Dock controls under 44 px at 390 px: roulette 8 controls, 0 under 44 px; baccarat 8, 0 under 44 px; keno's `.bj-panel` was not visible to the probe (zero-sized copy), so keno is not measured. Pass for roulette and baccarat.
+- 2. Paytable close at 320 px: inconclusive. The probe found no button labelled "Paytable" on the roulette route, so the opener was not clicked. The label is not yet known; the next run must find it from the game's header markup before measuring.
+- 3. `tools/ui/focus-return.cjs --width 320`: exit 0, "dialogs opened and closed by Escape 294; focus not returned to the opener 0". Pass.
+- 4. `.featured` title ("Gem Breaker" block, 16px, `rgb(255, 250, 242)` on `rgb(7, 4, 8)`): 19.62:1. Pass.
+- 5. Roulette at 320 by 700: `scrollWidth` 320 equals `clientWidth` 320, no horizontal overflow. Pass.
+
+## Section UI-W330: next queue (each with its check)
+1. Find the Paytable opener on each game's header (the label or aria-label that opens its Paytable dialog), then measure its Close button at 320 px. Check: opener label and Close rect recorded here.
+2. Keno's visible dock: locate the visible `.bj-panel` (the zero-sized copy is the first match on keno) and count its controls under 44 px. Check: count recorded here.
+3. The "Your numbers" dialog at 390 px with the screen reader's accessible name: its `aria-labelledby` resolves to a non-empty title. Check: the title text recorded here.
+4. The lobby's `.jump-chip` text at 320 px: each chip's label is at least 11 px. Check: the smallest computed `font-size` recorded here.
+5. The hero title's `h1` is the only `h1` on the lobby. Check: `document.querySelectorAll('h1').length` recorded here (one heading per page).
+- Next: UI-W330-1.
