@@ -1,6 +1,9 @@
 # Gem Rush cabinet frame (art lane, 2026-11-23): a gold 3D ring with a rounded profile and a ring of bulbs, rendered with Cycles
 # as a transparent square. The CSS uses it as a 9-slice border-image, so the frame stretches to any width and keeps its corners.
 #
+# NOT the shipped frame (art lane, 2026-12-03, queue 332 item 2): assets/machine/gemrush-frame.webp (1024 px) is a separate picture,
+# and neither this render nor the 624 px master PNG reproduces it. The shipped webp is kept; do not regenerate it from here.
+#
 # Run from the repo root:   blender -b --python tools/assets/gemrush-frame.py -- assets/machine/gemrush-frame.png
 # Blender 4.0 (apt: blender). Deterministic: no random numbers, so a re-run gives the same picture.
 import math
@@ -13,6 +16,8 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else 'assets/machine/gemrush-frame.png')
+# Optional second argument: the picture's size in px (art lane, queue 335 item 2). The default 624 is the size of the master PNG
+RES = int(argv[1]) if len(argv) > 1 else 624
 
 # ring geometry in scene units: the outer square is 2 * HALF wide
 HALF = 1.0
@@ -153,8 +158,8 @@ scene.view_settings.view_transform = 'Standard'
 # 624 px (art lane, 2026-11-24; it was 480): the frame is drawn 24 CSS px wide, which is 72 device px on a 3x phone, and the slice
 # (the ring's thickness in this picture, 46 px at 480) grows with the size to 60. 72 / 60 = 1.2 device px per image px, under the
 # 1.25 limit of tools/playtest/machine-pixels.cjs (at 480 px it was 72 / 46 = 1.57). The composition is set by the camera, so only the size changes
-scene.render.resolution_x = 624
-scene.render.resolution_y = 624
+scene.render.resolution_x = RES
+scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'

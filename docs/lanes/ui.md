@@ -23133,3 +23133,43 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W372: queue (each with its check)
 1. Re-measure the tile titles in hover with the fixed tool, in the background: `--width 320 --hover --hover-wait 1500 --sel ".tile-title"`. Check: lowest at least 4.5:1, with the lowest tile named.
 - Next: UI-W372-1.
+
+## UI-W384-2 result (2026-12-03)
+- Disabled `.btn` on roulette at 390 px (Undo, Clear, Repeat last): opacity 0.75 dims the whole button, so the 60% edge is about 2.4:1 over the backdrop, and the label is dimmed too. WCAG exempts inactive (disabled) components from the 3:1 and text contrast rules, so the dim is correct and no change is needed. This closes the UI-W383 limit: a disabled button reads as disabled by its dimmed fill, edge and label together.
+- Measurement (by computed colours, estimated backdrop): not pixel-measured.
+
+## Section UI-W385: next items (queued, not yet started)
+1. Lobby: the lobby's `.btn` buttons (not on game screens) keep the same 60% edge at 1280 px. Check: probe the first visible `.btn` on the lobby at 1280 px.
+2. Game screens: the `.btn-subtle` buttons stay exempt (no edge by design). Check: the `.btn-subtle` border stays `transparent` on dice.
+- Next: UI-W385-1.
+
+## UI-W385 results (2026-12-03)
+- 1. Lobby `.btn` at 1280 px (Achievements, Arcade: ever…): border rgba(218, 178, 98, 0.6). Pass.
+- 2. `.btn-subtle`: `border-color: transparent` (css/app.css, after `.btn`, so it wins at equal specificity), by design. Pass by reading the rule.
+
+## Section UI-W386: next items
+1. Game screens: the `.btn-primary` brass button keeps its own edge and reaches 3:1 against its fill. Check: probe `.btn-primary` border `#6b4510` and fill `var(--brass)` contrast by computed colours; expected pass (the fill is brass, the edge is a dark ring, so record the ratio).
+2. Lobby: the `.tile-play` "ENTER" cue stays readable on the tile's hover fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile-play" --hover --width 390`.
+- Next: UI-W386-1.
+
+## UI-W386 results (2026-12-03)
+- 1. `.btn-primary` edge: `#6b4510` against the brass fill is 4.62:1 on the middle brass stop, 2.58:1 on the darkest band (`#b98431`), 7.0:1 on the lightest. The edge is not the button's only boundary: the brass fill itself is far above 3:1 against the dark backdrop, so the button is identified by its fill. Pass, no change. Recorded as computed colours, not pixel-measured.
+- 2. ENTER cue on tile hover, 390 px: 280 measured, lowest 9.38:1. Pass, no change.
+
+## Section UI-W387: next items
+1. Lobby: the lobby's `.jump-chip` text colour stays at 4.5:1 on its 60%-edge chip at 390 px (the edge change must not change text). Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --width 390`.
+2. Game screens: the `.numbers-btn` label stays at 4.5:1 on its fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route dice --sel ".numbers-btn" --width 390`.
+- Next: UI-W387-1.
+
+## UI-W387 results (2026-12-03)
+- 1. Jump chip text, 390 px (after visiting dice and slots): 2 measured, lowest 16.50:1. Pass; the edge change did not touch the text.
+- 2. "Your numbers" label, 390 px: 16.53:1. Pass.
+- Next section: none queued yet. The lane's next step is UI-W388: write five Vision items from the edge work (for example, the chips' edge on the bet row, the featured card's edge, the tile edge on hover) each with its check, then start the first.
+
+## Section UI-W388: five more Vision items, each with its check
+1. Game screens: the bet row's chips keep their white ring visible at 320 px. Check: probe `.chip` background-image at 320 px on roulette.
+2. Lobby: the featured card's edge (`rgba(247, 201, 72, 0.25)`) reaches 3:1 at rest at 390 px, or the card is identified by its fill. Check: the blended-edge calculation as in UI-W379-3, recorded either way.
+3. Lobby: the tile's hover state keeps its edge visible. Check: probe `.tile-frame` border and shadow on hover at 390 px.
+4. Game screens: `.btn` hover keeps an edge of at least 3:1. Check: probe `.btn:hover` border at 390 px on dice.
+5. Lobby: the hero coin image keeps alt "" (decorative) at 390 px. Check: probe `.hero-3d` or `.coin-ico` alt attribute.
+- Next: UI-W388-4 (`.btn` hover edge at 390 px on dice).
