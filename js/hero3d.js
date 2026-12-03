@@ -70,8 +70,9 @@ export async function mountHero3D(container) {
   const diamond = normalised(THREE, diamondModel, 0.95);
   const ruby = normalised(THREE, rubyModel, 0.95);
   // at 320 px the ruby was about 9 CSS px and sank into the maroon card; a red glow of its own keeps it readable as a spark (art lane, 2026-11-25).
-  // At 0.95 it is about 13 CSS px (art lane, round 255, YE5)
-  ruby.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6; } });
+  // At 0.95 it is about 13 CSS px (art lane, round 255, YE5). The glow is 0.9 at every width: 10 percent more colour contrast from the card than 0.6 at 390, 768, 1024 and 1280
+  // (art lane, round 255, ZU5 and ZAB5)
+  ruby.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.9; } });
   // the diamond is pale and translucent, so at 320 px its glint is lost on the maroon card; a cool glow of its own keeps it a bright glint (art lane, 2026-11-25)
   diamond.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xbfd8ff); o.material.emissiveIntensity = 0.6; } });
   scene.add(diamond, ruby);
@@ -89,10 +90,6 @@ export async function mountHero3D(container) {
     // by about 20 percent: 27.80 against 23.12 at 1280 (twice), 27.99 against 23.37 at 1024
     const glow = w < 230 ? 0.6 : 0.05;
     diamond.traverse((o) => { if (o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity = glow; });
-    // the ruby's glow (art lane, round 255, ZU5): 0.9 on a desktop, where its colour distance from the card is about 10 percent more (196.8 against 177.6 at 1280, 197.9 against 178.8 at 1024);
-    // a phone and a tablet keep 0.6 (82 levels at 390 and 768, unchanged). It is set here, not at mount, because it depends on the hero's width
-    const rubyGlow = w < 230 ? 0.6 : 0.9;
-    ruby.traverse((o) => { if (o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity = rubyGlow; });
   });
   const t0 = performance.now();
   let raf = 0;
