@@ -297,6 +297,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
 
 @media (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-192.webp'); } }
+@media (max-resolution: 1.49dppx) and (min-width: 901px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-128.webp'); } }
 
 .machine-gem-rush .btn-spin { overflow: hidden; }
 .machine-gem-rush .btn-spin::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 42%; background: url('../assets/machine/spin-sheen.webp') center / 100% 100% no-repeat; transform: rotate(18deg); filter: blur(2px); mix-blend-mode: screen; opacity: 0.6; pointer-events: none; z-index: 2; animation: gr-spin-sheen 5s ease-in-out infinite; }
