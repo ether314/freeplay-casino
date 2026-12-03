@@ -3705,10 +3705,10 @@ Items 1 to 5 are done or decided; the sixth queue is closed.
 ### Queue, seventh (2026-12-03)
 Written when the sixth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The base Gem Rush at 390 px, 2x, with Turbo on: whether the Turbo pill's gold ring reads on the stage at phone width. Check: a 2x capture with Turbo pressed (`aria-pressed="true"`) and a read by eye of the pill.
+1. DECIDED 2026-12-03, no change: the base Gem Rush at 390 px, 2x with Turbo on (`k1/k1-turbo-slots-390.png`, scratchpad; `aria-pressed` is true). The pill's bright gold fill and light ring read clearly as on against the purple stage, apart from the darker Auto pill beside it. Observed, not changed: pressing Turbo adds a line of text under the row ("Turbo is on. Rounds go faster…") that pushes the TOTAL BET block down; that layout is the ui lane's, so it is handed over here. Item 2 is next.
 2. The Boost route at 1280 px, 2x during a spin: whether the copper reels' glass reads as one glass with the base's at desktop width. Premise: the two routes' glass is the same picture. Check: a 2x capture of each route mid-spin, read by eye side by side.
 3. The Boost "Paytable" top row at 390 px, 2x: whether the copper tint and the bold multiplier read together. Premise: T72-A recorded the 1280 px read only. Check: a 2x capture of the Paytable's top row at 390 px, read by eye.
 4. The lobby's Boost tile ENTER pill at 390 px, 2x: whether its copper fill holds its label's contrast. Check: `audit.cjs contrast --ids slotsboost` clean at 390 px (the existing contrast check), and a 2x crop read by eye.
 5. The notes: the seventh queue is the last section; the next session starts its item 1. Check: `tail -n 1 docs/lanes/art.md` is the seventh queue's last line.
 
-Item 1 is next; the next session starts it.
+Item 1 is decided; item 2 is next.
