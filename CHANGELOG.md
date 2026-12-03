@@ -1,3 +1,7 @@
+## UI lane: a very long search no longer scrolls the lobby sideways
+
+The search messages break a long unbroken query so the page does not scroll sideways on a phone.
+
 ## UI lane: the lobby search names the game grid
 
 The search field is linked to the list of games it filters, so a screen reader can tell what a query searches.
