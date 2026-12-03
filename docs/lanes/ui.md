@@ -12506,3 +12506,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
 
 Next: UI-W32-1.
+
+### UI-W32 readings (2026-12-03)
+
+- 1. PASS: `text-widows.cjs --widths 390 --ids lobby`: 570 paragraphs and titles, 0 one-word last lines (exit 0). The lobby is measured on its own; the 570 is the lobby's count (titles and blurbs), the game list is filtered out by `--ids`.
+- 2. PASS: `audit.cjs --ids lobby --widths 320`: clean (exit 0).
+- 3. PASS: `sr-names.cjs --width 1024`: 281 routes, every visible control named (exit 0).
+- 4. PASS: `title-sizes.cjs --widths 1024`: 2 sizes (26px on 255 routes, 30.4px on 9); 16 routes without a visible game head, as recorded (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W32 closed.
+
+## Section UI-W33: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `landscape-check.cjs --ids lobby --viewports 667x375` standing guard (the smaller phone held sideways; a recorded count, not a gate). Check: sideways 0.
+2. Vision: `picture-gap.cjs --min 10 --ids lobby` (the lobby has no picture route; confirm it counts 0 and exits 0). Check: exit 0.
+3. Vision: `fold-check.cjs --width 1024 --height 768 --ids keno,roulette` (the two parked items at the laptop width). Check: the two routes listed, nothing new.
+4. Vision: `focus-return.cjs --width 1024 --ids arcade` (the Arcade's dialogs only). Check: exit 0.
+5. Vision: `name-check.cjs --ids keno,roulette` (the parked items' names). Check: exit 0.
+
+Next: UI-W33-1.
