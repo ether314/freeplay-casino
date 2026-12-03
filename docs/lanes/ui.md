@@ -13580,3 +13580,6 @@ Next: UI-W99-3 (the arcade table's tap sizes at 390 px).
 Next: UI-W99-4 (landscape phone on the lobby at 844 by 390).
 - UI-W99 item 4 DONE: `landscape-check --ids lobby`: sideways scroll 0, Close out of reach 0. Exit 1 is the lobby line only: the first tile is at 1154 px on 844 by 390 and 1381 px on 667 by 375, below the progress card (the same open placement as UI-W37 item 1 and UI-W92). No change.
 Next: UI-W99-5 (Gem Swap at 390 by 844, the board above the fold).
+- UI-W99 item 5 DONE (measured): Gem Swap has no main action button, so the fold check has nothing to measure (0 buttons). The board is in view: at 390 by 844 it runs 274 to 632 px, and at 320 by 568 it runs 274 to 562 px (both above the screen's bottom edge). No change.
+- Section UI-W99 closed (items 1 to 5).
+Next: write the UI-W100 queue. Remaining lane items are the owner's progress-card decision (REVIEW.md) and the scroll-by-decision playing surfaces (UI-W83).
