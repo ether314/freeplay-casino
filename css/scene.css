@@ -139,7 +139,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
   .hero-text { max-width: none; }
   /* up and to the right, behind the title, so the body copy stays clear */
   /* the coin is shorter and higher, so it clears the title's first line ("Welcome to the"): it sat on "THE" at 390 px (UI lane, V4) */
-  .hero-3d { opacity: 0.55; width: 50%; height: 34%; top: -2%; bottom: auto; right: -4%; }
+  .hero-3d { opacity: 0.55; width: 50%; height: 34%; top: 10px; bottom: auto; right: -2%; }
 }
 
 /* sound control */

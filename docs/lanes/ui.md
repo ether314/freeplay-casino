@@ -14192,3 +14192,11 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
 - UI-W130 item 4 DONE: `audit contrast --ids arcade --widths 390`: clean (exit 0).
 - UI-W130 item 5 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
 - UI-W130 is closed with no new fault. Next: UI-W131, a new queue to be written in the next cycle from the lane goal, with at least one item that changes a file.
+
+## Section UI-W131: the phone hero's gem is whole (2026-12-03)
+
+- Found by looking at the lobby at 390 px (a screenshot, not a tool): the hero's 3D gem was cut off along the top edge of the card. The canvas started 2 px above the card (`top: -2%`), so the card's clipping removed the top of the gem.
+- Changed (one rule, `css/scene.css`, the phone band at container width 420 px and under): `.hero-3d` top -2% to 10 px, right -4% to -2%. Height stays 34%, opacity 0.55.
+- Measured after the change: the canvas is 151 to 224 px tall at 390 px (card 139 to 358), inside the dotted frame (inner edge at 151 px); the gem's top is whole. At 320 px the gem is whole and clear of the title.
+- Trade-off recorded: at 390 px the coin touches the top of "the" in "Welcome to the" (at 55% opacity). That is the placement the earlier V4 note already accepted: the coin sits up and to the right of the title's first line. A taller canvas (40%) showed the whole gem but covered "the" more; rejected.
+- Checks: `audit --ids lobby --widths 320,390`: clean (exit 0). `audit contrast --ids lobby --widths 390`: clean (exit 0).
