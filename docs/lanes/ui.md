@@ -22718,3 +22718,11 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the keyboard audit (`node tools/ui/audit.cjs keyboard`) after the day's changes. Check: exit 0, recorded here.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W363-1.
+
+## UI-W366-1 result (2026-12-03)
+- Lobby tile captions in hover at 320 px: 280 measured, lowest 6.08:1 ("Arcade · dig for three gems · points" on rgb(101,57,76)), highest 12.57:1. Pass. At rest the same tile measured 12.08:1, so the hover tint lowers it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W367: queue (each with its check)
+1. Find the hover background of the arcade tiles (the `.tile:hover` rule in css/app.css, and any tile tint for `.arcade` or the Free play category). Check: at 320 px, the arcade caption's lowest hover ratio is at least 7:1, or the rule is left and the decision is recorded with the figure.
+- Next: UI-W367-1.
