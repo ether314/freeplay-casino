@@ -1689,11 +1689,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
-## Laps backlog 998 (2026-12-03: the laps continue from `doubles`; 998 is an audit block, so item 3 runs the full audit)
+## Laps backlog 999 (2026-12-03: the laps continue from `twinboost`; 999 is not an audit block, so there is no item 3; block 998 is complete)
 
-1. **Review lap at 390 px from `doubles`.** NEXT. Check, as written: `shots --after doubles --count 6 --widths 390 --out <scratchpad>/lap998`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator; each rung or multiplier label checked against the cent it pays; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap998d`), each first frame read; each displayed return or pill checked against its math file and simulator; any stage that looks off-centre measured before a rule is written.
-3. **Full audit, alone in the background, then the gap check.** NEXT. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit998.txt` alone, in the background, with one wait for its exit (`.git/lane-waiting`, as in "Never sit waiting on a test"). Then run `node tools/ui/audit.cjs gap --report <scratchpad>/gap998.txt` only if `git diff --stat 77485cba..origin/main -- js css index.html` shows a change, which it does since block 996 (`js/games/ladder.js`, `js/games/twodice-boost.js`). Record the `ALL:` and `GAP:` result lines, the exit codes and the new gap baseline here. Any finding is fixed in its lane's file, or recorded here with its reason, before the next block.
+1. **Review lap at 390 px from `twinboost`.** NEXT. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>/lap999`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator; each rung or multiplier label checked against the cent it pays; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap999d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+
+## Laps backlog 998 (2026-12-03: the laps ran from `doubles` to `twinboost`; 998 is an audit block, and item 3 ran the full audit; block 998 is complete)
+
+1. **Review lap at 390 px from `doubles`.** DONE 2026-12-03 (acehunt, suithunt, wildtriple, wildtripleboost, bellbonus, bellbonusboost): `audit --ids` on the six is clean (`AUDIT: clean (6 game screens and the lobby)`), and each first frame and each scrolled frame was read at 390 px: nothing clipped, no sideways scroll, and each main button (Draw, Spin) above the fold. Returns checked against the simulators: Ace Hunt 96% and its note 96.15% (`tools/simulate-acehunt.mjs`: 96.1538%, exactly 4/52 × 12.5); Suit Hunt 96% (`tools/simulate-suithunt.mjs`: 96.0000%, exactly 13/52 × 3.84) with its 2.84:1 pay; Crown Wild Triple 95.90% (`tools/simulate-wildtriple.mjs`: 95.9000%) and Crown Wild Triple Boost 102% and its note 102.01% (102.0070%), with its 17.94:1 cherry from `BOOST_CHERRY`; Bell Bonus 96.03% (`tools/simulate-bellbonus.mjs`: 96.0275% with the free spin) and Bell Bonus Boost 102% and its note 102.00% (101.9996%), with its 3.57:1 first-reel cherry from `BOOST_FIRST_CHERRY`. No change. The review cursor is `bellbonusboost`. Check, as written: `shots --after doubles --count 6 --widths 390 --out <scratchpad>/lap998`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator; each rung or multiplier label checked against the cent it pays; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (stardouble, stardoubleboost, rising, risingboost, twin, twinboost): clean, no change. Each first frame was read at 1280 px; each stage sits in the centre column, nothing is clipped, and each main button (Spin, Deal) is in view on the first screen. Returns checked against the simulators: Star Double 96.18% (`tools/simulate-stardouble.mjs`: 96.1750%, which is exactly 769,400 of 800,000 units, so 96.175% rounds to 96.18%) and Star Double Boost 102% (102.0000%), with its 355, 190, 36, 18 and 9.5 pays from `BOOST_PAY`; Rising Three 95.94% (`tools/simulate-rising.mjs`: 95.9373%) and Rising Three Boost 102% with its note 102.01% (102.0110%; a rising run is 13.80% of draws); Twin Cards 96% (`tools/simulate-twin.mjs`: 96.0000%, exactly 156/2652 × 16.32) and Twin Cards Boost 102% (102.0000%, exactly 156/2652 × 17.34). The review cursor is `twinboost`. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap998d`), each first frame read; each displayed return or pill checked against its math file and simulator; any stage that looks off-centre measured before a rule is written.
+3. **Full audit, alone in the background, then the gap check.** DONE 2026-12-03 on `09002788` (the run's tree was clean and equal to `origin/main`): `node tools/ui/audit.cjs all --report` reads `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, exit 0; then `node tools/ui/audit.cjs gap --report` reads `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)`, exit 0. The gap ran because six files under `js/`, `css/` and `index.html` had changed since `77485cba` (`css/app.css`, `css/arcade.css`, `js/games/ladder.js`, `js/games/twodice-boost.js`, `js/hero3d.js`, `js/lobby.js`). The gap baseline is now `09002788`. Both runs were in one background shell, with one wait on its pid (`.git/lane-waiting`, removed after the exit). Run `node tools/ui/audit.cjs all --report <scratchpad>/audit998.txt` alone, in the background, with one wait for its exit (`.git/lane-waiting`, as in "Never sit waiting on a test"). Then run `node tools/ui/audit.cjs gap --report <scratchpad>/gap998.txt` only if `git diff --stat 77485cba..origin/main -- js css index.html` shows a change, which it does since block 996 (`js/games/ladder.js`, `js/games/twodice-boost.js`). Record the `ALL:` and `GAP:` result lines, the exit codes and the new gap baseline here. Any finding is fixed in its lane's file, or recorded here with its reason, before the next block.
 
 ## Laps backlog 997 (2026-12-03: the laps ran from `overunderboost` to `doubles`; 997 is not an audit block, so there is no item 3; block 997 is complete)
 
@@ -8047,6 +8052,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 998 item 3 done (full audit and gap, on `09002788`): `ALL: clean` (layout 280, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0; `GAP: clean` (280 screens at 1280 px; 249 with a line under a stage, 31 with none), exit 0. The gap baseline is now `09002788`. Block 998 is complete; block 999 is next (390 px lap from `twinboost`).
+- 2026-12-03: Laps backlog 998 item 2 done (1280 px, `stardouble` to `twinboost`): clean, no change; the six routes match their simulators (Star Double 96.1750% and Boost 102.0000%, Rising Three 95.9373% and Boost 102.0110%, Twin Cards 96.0000% and Boost 102.0000%). Item 3 is next (the full audit, alone in the background, then the gap check).
+- 2026-12-03: Laps backlog 998 item 1 done (390 px, `doubles` to `bellbonusboost`): clean, no change; the six routes match their simulators (Ace Hunt 96.1538%, Suit Hunt 96.0000%, Crown Wild Triple 95.9000% and Boost 102.0070%, Bell Bonus 96.0275% and Boost 101.9996%). Item 2 is next (1280 px from `bellbonusboost`).
 - 2026-12-03: Laps backlog 997 item 2 done (1280 px, `coinstreakboost` to `doubles`): clean, no change; the six routes match their simulators (Coin Streak Boost 102.0000%, Dice Duel 96.0069% and Boost 102.2184%, Pick Three of Ten 96.0000% and Boost 102.0000%, Lucky Doubles 96.0000%). Block 997 is complete; block 998 is next (390 px lap from `doubles`; item 3 is the full audit).
 - 2026-12-03: Laps backlog 997 item 1 done (390 px, `overunderboost` to `coinstreak`): clean, no change; the six routes match their simulators (Lucky Five Boost 101.9506%, Same Color Pair 96.0784% and Boost 101.9608%, Six Count 95.9877% and Boost 102.0000%, Coin Streak 96.0000%). Item 2 is next (1280 px from `coinstreak`).
 - 2026-12-03: Laps backlog 996 item 2 done (1280 px, `sixsymbolsboost` to `overunderboost`): two copy and display fixes in games-lane files (Two Dice Total Boost's note '2% richer' to '6.25% richer'; the Ladder rung labels rounded to the cent as they are paid, 1.88× and 1.28×, not 1.87× and 1.27×); the rest clean. Block 996 is complete; block 997 is next (390 px lap from `overunderboost`).
@@ -19526,6 +19534,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - Next: UI-W285-1.
 
+## UI-V9ax results (2026-12-03): all pass, no code
+- V9ax-1: the landscape rows are the recorded limits (see UI-V9aw-5), no new lobby row. Pass.
+- V9ax-2: all five chips share one top (778 px) at 1280: one row. Pass.
+- V9ax-3: the tile's focus outline is solid at 1280. Pass.
+- V9ax-4: the featured card's focus outline is solid at 1280. Pass.
+- V9ax-5: `name-check.cjs` exit 0, `title-check.cjs` exit 0. Pass.
+- Next: UI-V9ay (the UI-V9ax queue is done).
+
+## Section UI-V9ay: next queue (2026-12-03)
+1. UI-V9ay-1 (Vision): the lobby's "Your numbers" dialog opens and closes with the keyboard at 1280 (Enter on the button, Escape closes). Check: a probe: focus the button, Enter, dialog exists, Escape, dialog gone. Files: none unless it fails.
+2. UI-V9ay-2 (Vision): the "/" shortcut moves focus to the search field from a tile (not only from the body). Check: focus a tile, press "/", focus is the search field. Files: js/lobby.js only if it fails.
+3. UI-V9ay-3 (Vision): Enter on the search field with one match opens that game. Check: type a query that matches one game, Enter, the hash becomes `#/<id>`. Files: js/lobby.js only if it fails.
+4. UI-V9ay-4 (Vision): the lobby's search does not lose its query when the "Your numbers" dialog opens and closes. Check: type "gem", open and close the dialog, the field still reads "gem". Files: none unless it fails.
+5. UI-V9ay-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ay-1.
 ## UI-W285 results
 
 - W285-1 Blackjack at 320 px after a deal: two cards, two Hit and Stand buttons, no overlap; no sideways scroll. `audit --ids blackjack,blackjackboost --widths 320` exit 0. Pass.
@@ -19545,3 +19568,68 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W286-1.
+
+## UI-V9ay results (2026-12-03): all pass, no code
+- V9ay-1: Enter on "Your numbers" opens a dialog (role dialog); Escape closes it; focus returns to the button. Pass.
+- V9ay-2: "/" pressed from a tile moves focus to `game-search`. Pass.
+- V9ay-3: "gem breaker" then Enter opens `#/gembreaker`. Pass.
+- V9ay-4: "gem" is still in the field after the dialog closes. Pass.
+- V9ay-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9az (the UI-V9ay queue is done).
+
+## Section UI-V9az: next queue (2026-12-03)
+1. UI-V9az-1 (Vision): the lobby's tiles keep their order when a filter is cleared (All games shows the same first tile as the first load). Check: first `a.tile` href at load equals the first href after choosing "Slots" then "All games". Files: js/lobby.js only if it fails.
+2. UI-V9az-2 (Vision): the "JUMP BACK IN" strip lists at most the recent games (no more than 4 chips at 1280). Check: visit 5 games, the lobby lists no more than the strip's cap. Files: js/lobby.js only if it fails.
+3. UI-V9az-3 (Vision): the page title on the lobby route names the lobby (not a game). Check: `document.title` on `#/`. Files: index.html only if it fails.
+4. UI-V9az-4 (Vision): the search field's placeholder at 1024 px shows "(press /)" (the desktop breakpoint is 1024). Check: placeholder at 1024 and at 1023. Files: js/lobby.js only if it fails.
+5. UI-V9az-5 (Vision): `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9az-1.
+
+## UI-V9az results (2026-12-03): all pass, no code
+- V9az-1: the first tile is `#/slots` at load and after "Slots" then "All games". Pass.
+- V9az-2: five games visited, the jump strip shows 4 chips (the cap). Pass.
+- V9az-3: the lobby's `document.title` is "Freeplay". Pass.
+- V9az-4: fresh loads: "(press /)" at 1024 px, not at 1023 px. Decision: the placeholder is set when the lobby mounts; a live resize does not rewrite it. The hint is optional, so no code change. Pass.
+- V9az-5: `title-check.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9ba (the UI-V9az queue is done).
+
+## Section UI-V9ba: next queue (2026-12-03)
+1. UI-V9ba-1 (Vision): the lobby's tiles have a visible hover state at 1280 (the tile's background or border changes on hover). Check: computed background or border differs between rest and hover. Files: css/app.css only if it fails.
+2. UI-V9ba-2 (Vision): the featured card's title is not clipped at 320 px. Check: `scrollWidth ≤ clientWidth` on `.featured` at 320. Files: css/app.css only if it fails.
+3. UI-V9ba-3 (Vision): the search field's text is 16 px or larger at 390 (iOS zooms inputs below 16 px). Check: computed font-size of `input.game-search` ≥ 16. Files: css/app.css only if it fails.
+4. UI-V9ba-4 (Vision): the filter chips' text is 12 px or larger at 390 (readable). Check: computed font-size ≥ 12 on `button.filter`. Files: css/app.css only if it fails.
+5. UI-V9ba-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ba-1.
+
+## UI-V9ba results (2026-12-03): all pass, no code
+- V9ba-1: check corrected to include the shadow: the tile's hover lifts its shadow (0 14px → 0 22px blur 50 px); its background and border stay the same. Visible hover state. Pass.
+- V9ba-2: `.featured` overflow at 320 is 0. Pass.
+- V9ba-3: search field font is 16 px at 320 (no iOS zoom). Pass.
+- V9ba-4: filter chip font is 13 px at 320 (≥ 12). Pass.
+- V9ba-5: `small-text.cjs --below 11` exit 0. Pass.
+- Next: UI-V9bb (the UI-V9ba queue is done).
+
+## Section UI-V9bb: next queue (2026-12-03)
+1. UI-V9bb-1 (Vision): the tile hover lift does not push the next tile in the same row (no layout shift at 1280). Check: the second tile's box is the same before and after hovering the first. Files: css/app.css only if it fails.
+2. UI-V9bb-2 (Vision): the "Clear search" button text is at least 13 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
+3. UI-V9bb-3 (Vision): the lobby's "Daily tokens" claim card keeps its COLLECT button ≥ 44 px tall at 390. Check: measure `.claim .btn-primary` height, or the "Daily tokens collected" state. Files: css/app.css only if it fails.
+4. UI-V9bb-4 (Vision): the featured card's "TODAY'S FEATURE" label is at least 11 px at 390. Check: computed font-size. Files: css/app.css only if it fails.
+5. UI-V9bb-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bb-1.
+
+## UI-V9bb results (2026-12-03)
+- V9bb-1: the second tile's document position is the same before and after hovering the first (138, 886) and (479, 886); shift 0. (A first measurement compared viewport positions and read a 301 px shift; that was the hover scrolling the tile into view, not a layout shift.) Pass.
+- V9bb-2: "Clear search" font is 16 px at 390. Pass.
+- V9bb-3: NOT MEASURED. The daily claim was already collected in the test store, so the card shows "Daily tokens collected" with no COLLECT button. To measure the button, set the store to an uncollected day with the init-script trick (UI-V9v-1) and re-probe. Recorded as an open probe, carried into UI-V9bc-3.
+- V9bb-4: the featured label is 13 px at 390 (≥ 11). Pass.
+- V9bb-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9bc (the UI-V9bb queue is done).
+
+## Section UI-V9bc: next queue (2026-12-03)
+1. UI-V9bc-1 (Vision): the search field's `type="search"` clear control is removed from the layout at 390 if the browser draws it, or is at least 44 px. Check: the field's height ≥ 44 at 390 (measured 46 at UI-V9am). Files: none unless it fails.
+2. UI-V9bc-2 (Vision): the lobby has a visible "Your numbers" button at 390 (the header keeps it on screen). Check: the button is in the viewport at 390. Files: css/app.css only if it fails.
+3. UI-V9bc-3 (Vision): the daily claim's COLLECT button is ≥ 44 px tall at 390 on an uncollected day (carried from UI-V9bb-3). Check: init script sets `claimedDay` to yesterday; measure `.claim .btn-primary`. Files: none unless it fails.
+4. UI-V9bc-4 (Vision): the claim card's COLLECT click shows a toast and the button turns into "Daily tokens collected". Check: click, then the card text reads "Daily tokens collected". Files: js/lobby.js only if it fails.
+5. UI-V9bc-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bc-3.
+
