@@ -12080,3 +12080,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `landscape-check.cjs --viewports 667x375` (the phone held sideways, the smaller size); a recorded count, not a gate. Check: sideways 0.
 
 Next: UI-W14-1.
+
+### UI-W14 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby,arcade,progress --widths 1280`: clean (exit 0).
+- 2. PASS: `focus-return.cjs --width 320`: 294 dialogs, 0 focus failures (exit 0).
+- 3. PASS: `sr-names.cjs --width 1280`: 281 routes, every visible control named (exit 0).
+- 4. PASS: `text-widows.cjs --widths 1280`: 1431 paragraphs and titles, 0 one-word last lines outside the lobby (exit 0).
+- 5. READ (recorded count, not a gate): `landscape-check.cjs --viewports 667x375`: sideways 0; Close out of reach 0; main action below the viewport 262 (the phone-height condition in REVIEW.md, 2026-11-24). Exit 1 on that count; nothing changed.
+- Section UI-W14 closed.
+
+## Section UI-W15: lane backlog (UI-W prefix). The standing guards are now all green; the next items are the recorded limits, each as a decision.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Decide: the phone-height condition (about 260 main actions below the fold at 320 by 568 and 390 by 844). Recorded in REVIEW.md. Decision: keep the recorded condition; a game's stage is the game lane's file, so no ui change. Record the reasons in this file. Check: this decision is written with its alternative rejected.
+2. Vision: the lobby hero's sign-in chip text at 390 px (the UI-V6-3 item, read by eye in a screenshot). Check: a written reading.
+3. Vision: `audit.cjs contrast --ids lobby --widths 320` standing guard. Check: clean.
+4. Vision: `picture-gap.cjs --min 10 --width 390` standing guard. Check: exit 0.
+5. Vision: `tap-size.cjs --width 1280 lobby` standing guard. Check: 0 under 44 px on lobby tiles, or the list recorded.
+
+Next: UI-W15-1.
