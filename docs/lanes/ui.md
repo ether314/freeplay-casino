@@ -16882,3 +16882,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Keno pay row at 1280 on one line (measured). Check: recorded line count; no change.
 
 - Next: UI-W222-1.
+
+## UI-W222 results
+
+- W222-1 Search and pills at 390 by 844: the search's left edge (16) matches the pills' left edge (16); the search runs to 374, the two-column pills to 350 (the grid's last column is narrower). Recorded; no change.
+- W222-2 Tiles at 1280 by 800: three columns; the first tile's left edge (138) matches the heading's (138); no sideways scroll; `audit --ids lobby` clean at 1280. Pass.
+- W222-3 Roulette at 1280 by 800: Spin's bottom 1000 (below the 800 px viewport at scroll 0; desktop pages scroll). `audit --ids roulette` clean at 1280. Recorded.
+- W222-4 Roulette bet panel at 1280: `position: static` (the sticky rule is phones only). Pass.
+- W222-5 (Keno pay row on one line at 1280): not run this cycle; queued.
+
+## Section UI-W223: next queue, by looking
+
+1. Keno at 1280 by 800: the pay row's line count and the Play bottom (measured). Check: recorded; `audit --ids keno --widths 1280` exit 0.
+2. Wheel at 1280 by 800: the stage and the Spin bottom (measured). Check: recorded; `audit --ids wheel --widths 1280` exit 0.
+3. Desktop tap sizes: the nine targets under 44 px (UI-W204-4) listed by name at 1280 with the route. Check: `tap-size.cjs --width 1280 --ids lobby,wheel` listing recorded; no change.
+4. Vision: the desktop lobby's back link (20 px tall) raised to 24 px tap height at 1280 only. Check: height measured; `audit --ids lobby --widths 1280` exit 0.
+5. Vision: the desktop filter pills at 36 px raised to 40 px. Check: height measured; the filter row still fits one line at 1280.
+
+- Next: UI-W223-1.
