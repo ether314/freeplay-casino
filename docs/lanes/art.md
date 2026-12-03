@@ -3887,8 +3887,8 @@ Written when the twenty-fifth queue closed. Each item names its check; the premi
 
 1. DECIDED 2026-12-03, no change (`ai1/ai1-3d-hover-320.png`, scratchpad): the 3D Gem Rush lobby tile at 320 px, 2x, on hover. The card lifts from 282 to 286 px wide, the 3D badge stays inside the top-left corner, and the crown, diamond and seven are whole. Item 2 is next.
 2. DECIDED 2026-12-03, no change (`ai2/ai2-base-auto-foot-390.png`, scratchpad; the one scroller set to its foot): the base Gem Rush Auto spins dialog at 390 px, 2x. Scrolled to its foot, the whole cost note and the closing paragraph read above the Start and Cancel controls, which clear the text. So at phone width the closing paragraph is hidden only until the dialog is scrolled. Item 3 is next.
-3. The Gem Rush Boost Paytable at 1280 px, 2x, scrolled to its foot: the return note above the Close button. Check: `r3.cjs`-style scroll at 1280 by 800, read by eye.
+3. DECIDED 2026-12-03, no change (`ai3/ai3-boost-paytable-foot-1280.png`, scratchpad; "modal wide" set to its foot): the Gem Rush Boost Paytable at 1280 by 800, 2x. The copper star note and its rule read, and the whole return note sits above Close (Close top at 686 px, last row bottom at 438 px). The crown row is cut only by the scroll. Item 4 is next.
 4. The base Gem Rush reel window at 390 px, 2x, after a spin completes (the symbols at rest after the reels stop). Check: wait for the spin to end (the SPIN label returns), then a 2x capture of the reel element; read by eye.
 5. The notes: the twenty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
