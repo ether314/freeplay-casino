@@ -1,3 +1,6 @@
+## UI lane: the Wheel's result line fits a small phone
+
+On phones 340 px wide and narrower, the Wheel's result line is 14 px, so it no longer runs into the chip row below it.
 ## UI lane: the arcade page's summary links stay inside the gutter on a phone
 
 The achievement and level links on the Arcade page reached 4 px into the side gutter, from the enlarged tap area. The tap area now grows up and down only, so the links stay in the gutter and keep their height.
