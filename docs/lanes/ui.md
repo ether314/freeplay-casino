@@ -13328,6 +13328,10 @@ Next: UI-W87-2 (Vision item 2): `tap-size.cjs --width 320 keno roulette vault wh
 
 Next: UI-W88-1: the standing re-check set after each games push is `text-widows --widths 320,390`, `audit keyboard`, `fold-check --width 390`, and `tap-size --width 390` (all routes). Run it as UI-W88 and record the counts against UI-W81, UI-W83 and UI-W87. Start with `tap-size --width 390` on every route.
 
+- UI-W87 item 2 DONE: `tap-size.cjs --width 320 keno roulette vault wheel`: 319 targets, 1 under 44 px: `span.lbl` 11x27 on roulette. DECIDED: the same label as UI-W81-1 above (a text label inside the board, the pointer cursor inherited from its parent), not a control. No change.
+- UI-W87 item 3 DONE: `text-widows --widths 320 --ids keno,roulette,vault,wheel`: 1149 paragraphs and titles, 0 one-word last lines (exit 0).
+Next: UI-W87-4 (Vision item 4): `audit keyboard` on lobby, vault and wheel, check every visible control reachable with an outline.
+
 ## Section UI-W88: the standing re-check set after the games pushes (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.

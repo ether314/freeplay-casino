@@ -3676,6 +3676,17 @@ Written when the third queue closed. Each item names its check; the premise is c
 2. DECIDED 2026-12-03, no change: the base reel window at 390 px, 2x during a spin. Two frames 150 ms apart differ (`f2/f2-a.png` and `f2-b.png`, scratchpad). The symbols run past the window's top and bottom while the glass holds still, which reads as motion. `audit.cjs --ids slots --widths 390` is clean (exit 0). Item 3 is next.
 3. DECIDED 2026-12-03, no change: the Boost "Auto spins" setup dialog at 390 px, 2x (`f3/f3-auto-boost-390.png`, scratchpad). It is the shared dialog, and its selected chips are gold, the family U2 decided to keep for every machine, so there is no Boost-specific chip to change. Its note's last line runs under the floating Start button, the same design as the other dialogs. `focus-return.cjs` exits 0 on the merged tree: 294 dialogs, none loses focus. Item 4 is next.
 4. RECORDED 2026-12-03, crossing named, handed to the ui lane (no repo change): `node tools/playtest/bigwin-rule.cjs 1280` exits 1. The amount box is at y 866, height 258; the digits run rows 60 to 196 and the ribbon's lower gold rule runs rows 141 to 155, inside the digits (15 rows). These figures match the earlier 1280 px reading. Item 5 is next.
-5. The 3D Gem Rush's win picture at 390 px, 2x (a forced win on `gem3d`): whether its win card matches the flat machine's card in crest and ribbon. Check: a capture from `bigwin-shot.cjs <dir> 390 844 2 gem3d`, read by eye against the flat card.
+5. DECIDED 2026-12-03, no change: the 3D Gem Rush's MEGA WIN card at 390 px, 2x (`f5/mega-390-gem3d.png`, scratchpad; banner in DOM at capture). It matches the flat machine's card: the same gold crest on the red ribbon, the same coin shower, and the same amount crossing the lower gold rule (the known crossing, handed to the ui lane). The fourth queue is closed.
 
-Items 1 to 4 are decided or recorded; item 5 is next.
+
+
+### Queue, fifth (2026-12-03)
+Written when the fourth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The base route's win counter at 320 px, 2x during a win: whether the WIN figure's gold reads on the glass at the narrowest phone. Check: `bigwin-shot.cjs <dir> 320 640 2 slots` and a read by eye of the WIN cell.
+2. The Boost route's TOTAL BET stack at ₿10 (two coins) at 390 px, 2x: whether two coins read as copper. Premise: T76-B recorded the one-coin read only. Check: a 2x capture of the bet cell at ₿10 and a read by eye.
+3. The 3D Gem Rush's reels at 1280 px, 2x: whether the drum's frame and the glass read as one machine with the flat base. Check: `audit.cjs --ids gem3d --widths 1280` exits 0 and a 2x capture read by eye.
+4. The Boost lobby tile's ring at 390 px, 2x against the lobby's dark background: whether the copper ring reads at phone width. Check: the tile crop from `s5-boost-tile-390.png`'s route read by eye, recorded as decided.
+5. The notes: the reset, second, third and fourth queues are closed. Check: `git log --oneline -1 origin/main` shows the lane's latest ship, and the notes name the fifth queue's item 1 as next.
+
+Item 1 is next; the next session starts it.
