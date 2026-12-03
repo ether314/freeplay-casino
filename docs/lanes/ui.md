@@ -19352,3 +19352,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W282-1 Fold check at 390 px: 264 action buttons measured, 2 below the fold (Keno and Keno boost, Play at 1469 px). Decision: accepted, as recorded for Keno at 320 px: the 80-cell pick grid sits above Play by design. Gaps above the stage outside the 8 to 24 px band: 0. Pass.
 - W282-2 Small text at 390 px, all 281 routes: 0 text elements under 11 px; 0 CSS sizes under 11 px. Pass.
 - Next: a new section, from the Vision list: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background, one wait); (2) the picture-gap measurement (`picture-gap.cjs --min 10`) on the games with a picture.
+
+## UI-V9ap results (2026-12-03): all pass, no code
+- V9ap-1: `audit --ids lobby --widths 320,390` exit 0 (the heavier selected chip does not wrap badly). Pass.
+- V9ap-2: check corrected: the tap rule is a minimum, not a maximum. At 320 the chips are 44 px ("All games") and 53 px (two-line labels, balanced by `text-wrap`). All are ≥ 44 px, none clipped. Pass.
+- V9ap-3: the "Free play" chip's accessible name is "Free play · 18" (no split digits). Pass.
+- V9ap-4: ArrowRight from the first tile (`#/slots`) moves focus to `#/gem3d`, the next tile in reading order. Pass.
+- V9ap-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9aq (the UI-V9ap queue is done).
+
+## Section UI-V9aq: next queue (2026-12-03)
+1. UI-V9aq-1 (Vision): the game count in the search placeholder matches the number of games in the lobby data (`games.length`). Check: placeholder number equals the count of `a.tile` at the full filter. Files: js/lobby.js only if it fails.
+2. UI-V9aq-2 (Vision): the "No games match" message names the category when a filter is active and the query matches nothing (it reads "in Slots", not just "No games match"). Check: choose "Slots", type "zzzqqq", the `.no-match` text contains "Slots". Files: js/lobby.js only if it fails.
+3. UI-V9aq-3 (Vision): the header "Your numbers" button keeps a visible focus ring at 390. Check: computed outline on focus-visible is not `none`. Files: css/app.css only if it fails.
+4. UI-V9aq-4 (Vision): the lobby page has one `h1` at 1280 and 390. Check: `document.querySelectorAll('h1').length === 1` at both widths. Files: index.html or js/lobby.js only if it fails.
+5. UI-V9aq-5 (Vision): `node tools/ui/title-check.cjs` exit 0 and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9aq-1.
