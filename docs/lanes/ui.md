@@ -14812,3 +14812,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W151-1 title sizes (`title-sizes`, background run): exit 0; 2 title sizes at 390 px (26px on 253 routes, 22.4px on 9) and 2 at 1280 px (26px on 254, 30.4px on 9). 18 and 17 routes have no visible `.game-head h1` (arcade and 3D routes using their own heads, recorded in the tool's output); no change.
 - UI-W151-2 lobby "no match" at 320 px: FIXED. "Clear search" sat inline in the sentence, leaving "search." beside it. Now `.no-match .no-match-clear { display: block; margin: 12px auto 0 }` (css/app.css): the message is one line and the button is centred beneath it. Checks: `audit --ids lobby` exit 0 at 320, 390 and 1280 px; `keyboard --ids lobby --widths 390` exit 0; `text-widows --widths 320,390 --ids lobby` exit 0. CHANGELOG line added.
 - Next: UI-W151-3 (lobby search "slot" at 1280 px, screenshot).
+
+## UI-W156 result (2026-12-03): all clean
+
+- Lobby search "slot" at 390 px: audit clean; two result cards (Gem Rush Boost, Sloth) fill the column, ENTER buttons fit.
+- Progress at 390 px: audit clean; top of page read (level, challenge, chest cards fit). The Chip history block was not scrolled to in this read, so it is not yet checked at 390 px.
+- Vault Rush at 1024 px: audit clean; reels, gold frame, Turbo and Auto spins, balance and Spin panel fit.
+- Gem Swap at 320 px: audit clean; board, score, Hint and New board and the rules text fit.
+- Keno at 1280 px: audit clean; board, odds rows, chips and Play fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W157: next queue, by looking
+
+1. Progress at 390 px, scrolled to Chip history: viewport read. Check: `audit --ids progress --widths 390` exit 0 plus a viewport read at the Chip history block (scroll the block into view).
+2. Lobby at 320 px: viewport read of the hero and the first tiles. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+3. Mines at 1024 px: viewport read. Check: `audit --ids mines --widths 1024` exit 0 plus the viewport read.
+4. Dice at 768 px: viewport read. Check: `audit --ids dice --widths 768` exit 0 plus the viewport read.
+5. Achievements at 320 px: viewport read of the badge list. Check: `audit --ids achievements --widths 320` exit 0 plus the viewport read (if the achievements route id is missing from `audit.cjs list`, record it as a route gap and use the Progress route's Achievements button instead).
+
+- Next: UI-W157-1 (Progress Chip history at 390 px).
