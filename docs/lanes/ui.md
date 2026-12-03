@@ -16550,3 +16550,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W208-2 and W208-3 (the filter pills' top at 390 by 700 and 844 at rest): not re-measured after this change; the 1214 figure at 700 is measured now (filter pills at 1214 to 1258).
 
 - Next: UI-W208-5 (the "Jump to games" link).
+
+## UI-W189b result (2026-12-03): keyboard audit clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit keyboard --ids lobby`: exit 0 (every visible control reached by Tab and shows a focus outline; the search field, the count line (not focusable) and the no-match Clear button are in order).
+
+## Section UI-W190b: next queue (2026-12-03)
+1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W190b-1.
