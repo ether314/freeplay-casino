@@ -18957,3 +18957,39 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9w-5 (Vision): the toast from COLLECT is announced (it sits in the polite live region). Check: after COLLECT, `.live-region` contains the toast text. Files: none unless it fails.
 - Next: UI-V9w-1.
 
+## UI-V9w results (2026-12-03): all pass, no code
+- V9w-1: the Add button (top-up, balance ₿20.00 in the probe) is 46 px tall at 390. Pass.
+- V9w-2: COLLECT has a solid 3 px focus ring on Tab. Pass.
+- V9w-3: COLLECT at the full balance → the title reads "Daily tokens collected" and the toast says the purse already has more than the daily amount; no page errors. Pass.
+- V9w-4: `text-widows.cjs --widths 320` → "one-word last lines 0" over 1429 paragraphs and titles. Pass.
+- V9w-5: the toast text sits in `.live-region` (the polite region). Pass.
+
+## Section UI-V9x: next queue (2026-12-03)
+1. UI-V9x-1 (Vision): the top-up "Add" button's helper line ("Under ₿100.00 you can add ₿…") does not overflow at 320 px. Check: the `.muted.small` helper's scrollWidth ≤ clientWidth at 320 with the balance under the daily amount. Files: css/app.css only if it fails.
+2. UI-V9x-2 (Vision): the toast from COLLECT leaves the screen after its timeout (the toast removes itself; no leftover node after 3 s). Check: `.live-region .toast` count is 0 after 3 s. Files: none unless it fails.
+3. UI-V9x-3 (Vision): the "Your purse is topped up" copy does not widow at 390 px (lobby text widows at 390). Check: `text-widows.cjs --widths 390` one-word last lines 0. Files: none unless it fails.
+4. UI-V9x-4 (Vision): the lobby's claim card keeps a 16 px side gutter at 320 px. Check: the card's left edge ≥ 16 px. Files: css/app.css only if it fails.
+5. UI-V9x-5 (Vision): the claim card's COLLECT button is reachable by keyboard before the featured link (DOM order). Check: Tab order places COLLECT before `a.featured` in the claimable state. Files: none unless it fails.
+- Next: UI-V9x-1.
+
+## UI-V9x results (2026-12-03): all pass, no code
+- V9x-1: the top-up helper line at 320 px (balance under the daily amount): scroll 307 = client 307. Pass.
+- V9x-2: after COLLECT, no toast remains in `.live-region` after 3.3 s. Pass.
+- V9x-3: `text-widows.cjs --widths 390` → "one-word last lines 0" over 1430 paragraphs and titles. Pass.
+- V9x-4: the claim card at 320 px: 16 px gutter left and right. Pass.
+- V9x-5: COLLECT comes before `a.featured` in the DOM and so in the Tab order. Pass.
+
+## Section UI-V9y: next queue (2026-12-03)
+1. UI-V9y-1 (Vision): the "Today's feature" card's blurb wraps without a widow at 320 px (`text-widows.cjs --widths 320` covers it: rerun and read the lobby line). Check: one-word last lines 0. Files: none unless it fails.
+2. UI-V9y-2 (Vision): the progress card's "Next:" line is not clipped at 320 px. Check: its scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
+3. UI-V9y-3 (Vision): the "Your progress" bar has an accessible name or value (role progressbar or a text equivalent). Check: the bar has `role="progressbar"` with aria-valuenow, or the text line beside it states the level. Files: js/lobby.js only if it fails.
+4. UI-V9y-4 (Vision): the hero's decorative coin art is aria-hidden. Check: the coin's SVG/img has aria-hidden or alt="". Files: js/lobby.js or css only if it fails.
+5. UI-V9y-5 (Vision): the chip counts (e.g. "Slots · 20") read sensibly to a screen reader (the "·" separator does not read as a word). Check: the chip's accessible name equals its text; record the decision. Files: none unless it fails.
+- Next: UI-V9y-1.
+
+
+
+## UI-W274 results
+
+- W274-1 Press sweep at 390 px, all 280 routes, after the chance-game fix: 1633 controls pressed, 761 covered (skipped), 0 gaps. Pass.
+- Next: UI-W275-1, the press sweep at 768 px (`node tools/ui/press-sweep.cjs --width 768 --report <file>`, background, one wait on its pid). Fix any gap it reports as one rule per class, then re-sweep only those routes.
