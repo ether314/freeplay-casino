@@ -22492,3 +22492,10 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 2. Vision: the hi-lo and craps result colours at 390 px (the phone width; UI-W353 measured 1280). Check: lowest per game recorded.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W354-1.
+## UI-W357-1 result (2026-12-03)
+- Sampled on screen after a busted hand: "Bust. Dealer wins." (`.bj-message.lose`), 13.12:1 on rgb(13,7,11). Matches the computed figure. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W358: queue (each with its check)
+1. Add a bothblack round to tools/ui/result-contrast.cjs (setup and action from js/games/bothblack.js; the outcome line selector from its file). Check: `node tools/ui/result-contrast.cjs --ids bothblack --width 390` exits 0 with two outcome colours, or it exits 2 with the reason recorded.
+- Next: UI-W358-1.
