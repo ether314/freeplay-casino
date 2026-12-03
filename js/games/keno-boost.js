@@ -9,6 +9,6 @@ export function mount(root, ctx) {
     jackpot: BOOST_JACKPOT,
     title: 'Keno Boost',
     subtitle: 'Pick 10 of 80 · 102% return',
-    note: 'Pick exactly 10 numbers. Twenty numbers are drawn from 80. Pay depends on how many of yours come up. The pay table gives a 102% return on average, ties included. Player-favored.',
+    note: 'Pick exactly 10 numbers. Twenty numbers are drawn from 80. Pay depends on how many of yours come up. The pay table gives a 102% return on average. Player-favored.',
   });
 }
