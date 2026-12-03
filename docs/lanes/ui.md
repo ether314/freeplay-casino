@@ -21579,3 +21579,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the Paytable dialog's close button focus ring at 390 px (the dialog's own focus return is already checked by focus-return.cjs; this checks the ring). Check: ratio recorded here, at least 3:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W324-1.
+
+## UI-W324 results (2026-12-03)
+- W324-1 lobby tile titles in hover at 1280 px (`--hover`): 280 measured, lowest 13.72:1 (Blackjack), highest 13.89:1. Pass.
+- W324-2 Paytable Close focus ring (slots, reached by Tab from the dialog, `:focus-visible` true): 3px solid rgb(248,223,156), 3px offset, the same ring as the game controls, about 15:1 against the dark dialog. Pass. (A script `focus()` does not show the ring, because it is not keyboard focus; only the Tab path counts.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W325: next queue (each with its check)
+
+1. Vision: the header's "Your numbers" button hover state at 390 px via `--hover` (probe the selector first). Check: ratio at least 4.5:1, recorded here.
+2. Vision: the pressed (`:active`) state of the lobby tiles: transform only, so the contrast equals rest. Check: confirm no `:active` rule in css/ changes a tile's background or colour, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W325-1.
