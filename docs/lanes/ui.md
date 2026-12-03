@@ -11172,3 +11172,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V54-4 PASS: `title-sizes.cjs` at 320 px (two sizes: 22 px and 22.4 px) and 390 px (26 px and 22.4 px), exit 0 at both. The 14 and 16 routes with no visible title are the same `h1.sr` routes as at 1280 px.
 - 2026-12-03: UI-V54-5 PASS: `small-text.cjs --below 11 --width 1280`: 0 text elements under 11 px on the 280 routes (CSS-size 0 as well).
 - Section UI-V54 closed. Next: write UI-V55 from the Vision list before starting its first item. Verified (UI-V54-3): the slots screen at 1280 px shows "GEM RUSH" on the stage marquee above the reels, so the hidden `h1.sr` is a screen-reader heading, not a missing title (screenshot `v54-slots-1280.png` in the scratchpad).
+
+## Section UI-V55: the lobby at 1024 and 1280 px, read as a player would (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's hero and first tile row at 1024 px: the first tile row starts above the fold (about 900 px tall viewport). Check: a measured top of the first `.tiles` row at 1024 by 768 px; a reading only (the hero is a recorded decision, section 33).
+2. Vision: the lobby's search row at 1280 px: its input's width and the chips' row stay on one line. Check: a measured width and line count.
+3. Vision: the lobby's tile titles at 1280 px: the recorded widow limit (section 104) still lists only those tiles. Check: `text-widows.cjs` at 1280 lists lobby tile titles only.
+4. Vision: `landscape-check.cjs --viewports 1024x768` (a laptop-sized window). Check: no sideways scroll on any route.
+5. Vision: `fold-check.cjs` at 1024 by 768 px for the game screens. Check: a count and the routes whose main button is below the fold.
+
+Next: UI-V55-1.
