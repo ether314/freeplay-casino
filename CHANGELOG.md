@@ -1,3 +1,7 @@
+## Art lane: the lobby's diamond stays sharp at 125 percent Windows scaling
+
+At 1536 by 864 with 125 percent display scaling, the lobby's diamond drew from a copy that misaligned its sharp edges (34 dB). The diamond now takes its 192 and 288 copies there (44 to 52 dB).
+
 ## UI lane: the lobby's filter pills stay on one line at 320 px
 
 At 320 px the category pills ("Player-favored · 127") wrapped to three lines, with the name broken at its hyphen. They now sit on one line at 11.5 px, and every pill is the same height. Phones 361 px and wider keep their 12 px pills.
