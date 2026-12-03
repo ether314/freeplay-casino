@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round thirty-five, 2026-12-03; from round thirty-four item 3's pre-existing finds, all at 2x and 1x, not the logo)
 
-1. (QUEUED) `glow-ring.webp` (512 px) at 1280 px 2x draws 286 device px (1.79 times) and at 390 px 2x 291 px (1.76 times). Check: a copy at 288 px brings it under 1.5 times at both widths, and `check-sharpness.cjs --dpr=2` stays clean on `gemhd`.
+1. (DONE 2026-12-03, PASS, one cross-lane change) The WIN cell's glow (`css/scene.css` line 510, the effective rule) now uses `glow-ring-288.webp` at 2x (Lanczos from the 512 px source) and keeps the 512 px copy at 3x, so a 3x screen is not upscaled. `picture-sizes.cjs` on `gemhd` no longer flags the glow ring at 1280 px 2x (was 1.79 times) or 390 px 2x (1.76 times); 390 px 3x still reads 0 over. Logged in `docs/lanes/cross-lane.md`. Note: line 343 has the same rule but is overridden by line 510, so it is left as it was. Original item: `glow-ring.webp` (512 px) at 1280 px 2x draws 286 device px (1.79 times) and at 390 px 2x 291 px (1.76 times). Check: a copy at 288 px brings it under 1.5 times at both widths, and `check-sharpness.cjs --dpr=2` stays clean on `gemhd`.
 2. (QUEUED) `spin-sheen.webp` (512 px) draws 116 device px at 1280 px 2x (4.41 times), 253 at 390 px 2x (2.03 times) and 126 at 390 px 1x (4.06 times). Check: a copy sized for the box (about 256 px at 2x, 128 px at 1x) passes `picture-sizes.cjs` at all three.
 3. (QUEUED) `coin-stack-96.webp` draws 60 device px at 2x (1.6 times). Check: a 128 px copy (or the -80 copy at 2x) passes; the TOTAL BET coin stack stays readable.
 4. (QUEUED) `stage-gem-portrait.webp` (780 px) draws 356 device px at 390 px 1x (2.19 times). Check: a 390 px copy for 1x passes; `fingerprint.cjs --check gemhd slots` is re-baselined on purpose or unchanged.
 5. (QUEUED) `reel-glass.webp` (480 px) draws 285 device px at 390 px 1x (1.69 times). Check: a copy at 320 px for 1x passes `picture-sizes.cjs`; the reel glass read by eye unchanged.
 
-Round thirty-five: queue open. Next: item 1.
+Round thirty-five: item 1 is done; items 2 to 5 are queued. Next: item 2.
 
 ### Vision (round thirty-four, 2026-12-03; round thirty-three is closed: items 1 to 5 done, item 5 with a ui handoff)
 
