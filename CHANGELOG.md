@@ -1,3 +1,27 @@
+## UI lane: Escape clears the lobby search
+
+Escape clears a typed search and keeps the focus in the field. Escape in an empty field leaves the field, so the keys for the lobby work again.
+
+## UI lane: the arrow keys move between games
+
+With a game tile focused, the Left and Right arrows move to the neighbouring game, and stop at the first and last game.
+
+## UI lane: ArrowDown moves from the search to the games
+
+In the lobby search, the Down arrow moves focus to the first game shown, so the keyboard can reach the tiles without a Tab through the filters.
+
+## UI lane: the search placeholder names the "/" key on desktop
+
+At desktop widths (1024 px and up) the search placeholder ends "(press /)". Phones keep the short placeholder.
+
+## UI lane: the no-match line names the category
+
+When a search has no result inside a category chip, the line says which category it searched ("No games match “zzzz” in Slots.").
+
+## UI lane: Enter in the search opens the one game shown
+
+When a search leaves exactly one game, Enter opens it. With more than one game shown, Enter does nothing.
+
 ## UI lane: the "/" key moves to the lobby search
 
 Pressing "/" anywhere on the lobby moves the cursor to the game search. It does nothing while a field has focus or a dialog is open.

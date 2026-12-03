@@ -245,21 +245,54 @@ export function mount(root, ctx) {
   const { store, games } = ctx;
   let filter = 'all';
 
-  const tiles = h('div', { class: 'tiles' });
+  // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
+  const tiles = h('div', {
+    class: 'tiles',
+    onkeydown: (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const cur = e.target.closest?.('.tile');
+      if (!cur || !tiles.contains(cur)) return;
+      const sibling = e.key === 'ArrowLeft' ? cur.previousElementSibling : cur.nextElementSibling;
+      if (!sibling || !sibling.classList.contains('tile')) return;
+      e.preventDefault();
+      sibling.focus();
+    },
+  });
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist' });
   let query = '';
+  let shownGames = []; // the games the tiles show now (UI-V9b-2)
   let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
   const search = h('input', {
     class: 'game-search',
     type: 'search',
     // UI-W191b-1: the placeholder names the scope (the catalogue size)
-    placeholder: `Search ${games.length} games`,
+    // UI-V9b-5: on desktop widths the placeholder names the "/" key (a phone has no such key)
+    placeholder: `Search ${games.length} games${matchMedia('(min-width: 1024px)').matches ? ' (press /)' : ''}`,
     'aria-label': 'Search games',
     oninput: (e) => {
       queryShown = e.target.value.trim();
       query = queryShown.toLowerCase();
       renderTiles();
+    },
+    // UI-V9b-2: Enter opens the game when the search leaves exactly one; with more than one, Enter does nothing
+    onkeydown: (e) => {
+      // UI-V9c-3: Escape clears a typed search; in an empty field it leaves the field (so the lobby keys work again)
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (search.value) { search.value = ''; query = ''; queryShown = ''; renderTiles(); }
+        else search.blur();
+        return;
+      }
+      // UI-V9c-1: ArrowDown moves from the field to the first tile shown
+      if (e.key === 'ArrowDown') {
+        const first = tiles.querySelector('.tile');
+        if (first) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      if (e.key !== 'Enter' || !query || shownGames.length !== 1) return;
+      e.preventDefault();
+      location.hash = '#/' + shownGames[0].id;
     },
   });
   // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
@@ -331,9 +364,12 @@ export function mount(root, ctx) {
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
+    shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
-    noMatchText.textContent = query ? `No games match “${queryShown}”. ` : 'No games match that search. ';
+    // UI-V9b-4: with a category chip on, the line names the category too ("in Slots")
+    const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];
+    noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
     countLine.hidden = !query || shown.length === 0;
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”` : '';

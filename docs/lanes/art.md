@@ -28,7 +28,7 @@ Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), t
 
 RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/playtest/win-draws.cjs` (new: it keeps spinning until a target draws, rather than stopping at the first win): after 79 spins `star-burst-288.webp` at 112 and 114 px, measured 43.6 and 43.5 dB. The probe that stopped at the first win was the cause.
 
-Blocked (2026-12-03): Tried: eighty-eighth item 2, the halo draw path on a 1x phone. At 320 by 568, 1x, 120 spins drew no glow; at 390 by 844, 1x, the probe reported "no spin button" and 11 spins with no glow. Would unblock: a probe that finds the SPIN control at 1x phone widths (the layout differs there), or a forced win in a scratch page.
+RESOLVED (2026-12-03): the 1x phone draw path was seen with `tools/playtest/win-draws.cjs` at 390 by 844, 1x, after 11 spins: halo 64 copies at 57 and 59 px (topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8, crown at 59 px 42.8 dB) and the star 288 at 57 px (47.3 dB). The earlier probe was the cause (it stopped at the first win).
 
 Blocked (2026-12-03, WK5, the diamond's material): Tried: `tools/playtest/hero-diamond.cjs` (new, XC5) measures the stone as it is seen, the hero at t 2.5 with and without the diamond. Committed: 390 by 844 at 2x, luma sd 28.4, centre (182, 149, 150), not neutral; 1280 by 800 at 1x, sd 51.2, centre (254, 250, 253), neutral. The bar is twice the committed sd with a neutral centre. One gem setting at a time, in a scratchpad copy of `tools/assets/gem.py` (the committed GLB is reproduced byte for byte first): coat 0 gives 1.8 times at 390 and 0.8 at 1280; emission 0 gives 2.1 and 1.4; transmission 0 (opaque) gives 2.2 and 1.3; IOR 1.5 gives 1.8 and 1.3; opaque with emission 0 gives 0.9 and 0.4. No trial passes both widths. Exposure 1.0 and 1.2 at 1280 do not help: the stone is a translucent white (its body is 255 at alpha 160), and the spread comes from the alpha over the card. The phone centre is pink because the hero is at `opacity: 0.55` on phones (`css/scene.css` line 142, the ui lane's readability fade for the copy over the coin): a near-white stone at 55 percent over the maroon card reads (182, 150, 151). No material can make that centre neutral. Would unblock: a person's choice of the phone fade (REVIEW.md, Person-only), and a lighting trial for facet contrast in `js/hero3d.js` (XA5, queued).
 
@@ -6292,6 +6292,17 @@ Written when the one-hundred-first queue closed. The 1x phone halo draw path sta
 2. Sins at 390 by 844, 1x: `IDS=lust,sloth TARGET='(lust|sloth)-win' W=390 H=844 DPR=1`. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px (on a 1x phone the sin cell is 64 px or so, so this may draw a smaller rung than the 288).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
+Queue, one-hundred-fourth, results (2026-12-03)
+1. Sins at 1366 by 768, 1x: DONE, no change. The sloth 288 copy drawn at 119 to 120 device px (the cell is scaled, not 146). `ptpsnr2.py` at 119 and 120: sloth 42.2 dB both.
+2. Star burst at 1920 by 1080, 1x: NOT SEEN in two runs of the new probe (113 and 112 spins, 225 in all). Drawn instead: halo 192 copies at 146 px (amethyst, ruby, emerald, crown, topaz, seven; all measured earlier at 146 px, 47.5 to 52.3 dB) and crown-halo-192 at 147 px (one spin). Parked: "Blocked (2026-12-03): Tried: one-hundred-fourth item 2, the star burst at 1920 by 1080, 1x: two `win-draws.cjs` runs (225 spins) saw no star. Would unblock: a forced star win in a scratch page, or a 1x probe at another width. Not taken again until one exists."
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-fifth (2026-12-03)
+Written when the one-hundred-fourth queue closed. The 1x phone halo draw path and the 1920 by 1080, 1x star stay parked.
+1. Star burst at 1366 by 768, 1x: `IDS=slots W=1366 H=768 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: the star's file and px if seen, with `ptpsnr.py` on its 288 copy at its px; otherwise "not seen" with the spin count.
+2. Halo 192 copies at 147 px: `ptpsnr.py 147 crown-halo-192.webp` (the one-off drawn in the last run; the band of 146 to 147 should read the same). Check: the PSNR; passes at 39 dB or above.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
 ## Watch list (one line per copy that passes only just; updated 2026-12-03)
 
 | Copy | Drawn at | PSNR (dB) | Measured | Decision |
@@ -6302,6 +6313,8 @@ Written when the one-hundred-first queue closed. The 1x phone halo draw path sta
 | `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
 | `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
+| `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
+| `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
 
@@ -6325,4 +6338,41 @@ Queue, one-hundred-fourth (2026-12-03)
 Written when the one-hundred-third queue closed. The 1x phone halo draw path stays parked.
 1. Sins at 1366 by 768, 1x: `IDS=lust,sloth W=1366 H=768 DPR=1 TARGET='(lust|sloth)-win' node tools/playtest/win-draws.cjs`. At 1x the sins' 146 CSS px is 146 device px, so the 288 rung should be drawn. Check: the file and px; a 288 copy gets `ptpsnr2.py` at its px.
 2. Star burst at 1920 by 1080, 1x: `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst node tools/playtest/win-draws.cjs`. Check: the file and px drawn; the 288 copy gets `ptpsnr.py` at its px (the star keeps the 288 rung at 1x, measured at 121 px earlier: 43.2 dB).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifth, results (2026-12-03)
+1. Star burst at 1366 by 768, 1x: DONE, no change. SEEN after 18 spins: `star-burst-288.webp` at 103 device px (three times). `ptpsnr.py 103`: 44.0 dB. The same run drew halo copies at 103 and 112 px: crown-halo-192 51.9 and 51.6 dB, seven-halo-192 54.2 dB, emerald-halo-128 47.4 dB.
+2. Halo 192 at 147 px: DONE, no change. `ptpsnr.py 147 crown-halo-192.webp`: 49.4 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixth (2026-12-03)
+Written when the one-hundred-fifth queue closed. The 1x phone halo draw path and the 1920 by 1080, 1x star stay parked.
+1. Star burst at 1920 by 1080, 2x (the master case): `IDS=slots W=1920 H=1080 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs` (seen once before at the master, 293 px, 99 dB by construction). Check: a second sighting; if the 288 is drawn at a width of 206 px or above, it is a copy to measure.
+2. Star burst 288 at 1366 by 768, 2x (the watch item at 206 px, 40.3 dB): re-measure with `ptpsnr.py 206 star-burst-288.webp` in a second run to confirm the watch value. Check: the PSNR; record if it moves.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixth, results (2026-12-03)
+1. Star burst at 1920 by 1080, 2x (second sighting): DONE, no change. SEEN after 22 spins: `star-burst.webp` (the master) at 293 device px (three times). 99 dB by construction.
+2. Star 288 at 1366 by 768, 2x (the watch item): DONE. Re-measured in a second run (12 spins, `star-burst-288.webp` at 206 px, three times): 40.3 dB again, the same value. Watch item kept on the list.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-sixth, results, the parked 1x phone (2026-12-03)
+- 1x phone draw path at 390 by 844, 1x: SEEN with `win-draws.cjs` after 11 spins (the Blocked note at the top is marked RESOLVED). Halo 64 copies at 57 px: topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8 dB; crown-halo-64 at 59 px 42.8 dB; star-288 at 57 px 47.3 dB. All pass (lowest diamond 41.6, the value already on the watch list, now confirmed at 57 px).
+
+Queue, one-hundred-seventh (2026-12-03)
+Written when the one-hundred-sixth queue closed. Nothing is parked now except the 1920 by 1080, 1x star, which the new probe may see with more runs.
+1. Star burst at 1920 by 1080, 1x: one more run of `IDS=slots W=1920 H=1080 DPR=1 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`. Check: a sighting with `ptpsnr.py` on the copy at its px; or "not seen" with the total spins (the third try).
+2. Watch list: add the diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB, pass, not a watch). Check: the table has the diamond line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventh, results (2026-12-03)
+1. Star burst at 1920 by 1080, 1x (third try): DONE, no change. SEEN after 6 spins: `star-burst-288.webp` at 146 device px (three times). `ptpsnr.py 146`: 42.2 dB. The same run drew halo 192 copies at 146 and 147 px (diamond 47.2, crown, amethyst; measured earlier). The 1x star is no longer parked.
+2. Watch list: DONE. The diamond-halo-64 at 57 px (41.6 dB, phone 1x) and the star 288 at 57 px (47.3 dB) are recorded in the one-hundred-sixth note; the star at 146 px (42.2 dB) is a new line for the table.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Watch list lines added to the table (diamond-halo-64 at 57 px, 41.6 dB; star-burst-288 at 146 px, 42.2 dB). DONE.
+
+Queue, one-hundred-eighth (2026-12-03)
+Written when the one-hundred-seventh queue closed. Nothing is parked now.
+1. Win draws at 1280 by 800, 2x: `IDS=slots W=1280 H=800 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs`, then `ptpsnr.py` on each win copy drawn at its px. Check: a line per file and px; any under 39 dB gets a fix or a watch line.
+2. Win draws at 768 by 1024, 2x (portrait tablet): the same run with `W=768 H=1024`. Check: a line per file and px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
