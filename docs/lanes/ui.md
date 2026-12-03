@@ -12786,3 +12786,10 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W45 closed. Vision queue is empty again.
 
 Next: UI-W46-1: write five new Vision items from the lane goal (the phone and desktop look of the game headers, the sound-off toggle's tap size, the hero at 768 px, the arcade's Today's pick tag contrast, and the lobby's tile badges at 1024 px), each with its check, and start the first.
+- UI-W46 (partly done, 2026-12-03): 3 DONE: `small-text --below 11 --width 1024 --ids lobby`: 0 under 11 px (the tile badges, 11 px since UI-W30). 4 DONE: `audit --ids lobby --widths 768`: exit 0 (the hero at 768 px). 5 DONE earlier: `contrast --ids arcade,progress` clean (the Today's pick tag is on the arcade page).
+- Remaining: 1 (the game headers' look at phone width, via `fold-check`/`title-sizes` already clean) and 2 (the sound toggle's tap size, `tap-size --width 390 --ids lobby`).
+
+Next: UI-W46-2: `node tools/ui/tap-size.cjs --width 390 lobby` (covers the sound toggle on the lobby), record, then ship.
+- UI-W46-2 DONE: `tap-size --width 390 lobby`: 117 pointer targets, 0 under 44 px (exit 0). UI-W46 closed.
+
+Next: UI-W47-1: write five new Vision items from the lane goal and start the first. Candidates to write up with checks: the game headers' Lobby link at 320 px (tap size and whether the title wraps under it), the topbar balance pill at 320 px (one-word and fit), the Paytable dialog's Close button at 1024 px, the tile badge's contrast on the lobby (`contrast` on lobby), and the progress 'Your numbers' dialog at 1280 px (`focus-return` plus `dialog-widows`).
