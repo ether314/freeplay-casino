@@ -9295,3 +9295,13 @@ Queue, three-hundred-and-fifty-first (2026-12-03)
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 19b2bd41. Check: one line here.
 
 Next: queue 351 item 1.
+
+Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
+1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
+2. Band check at 1280 by 800, DPR 2: DONE, every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 21 copies drawn at 2x).
+3. Band check at 320 by 568, DPR 2: DONE, every part at or above 39 dB (Paytable 8 raster, lobby 5 raster, sins 6 copies drawn). The lobby's five are the real 288 copies at this size (queue 326), not masters.
+
+Queue, three-hundred-and-thirty-first (2026-12-03)
+1. Band check at 1440 by 900, DPR 2: `SIZES=1440x900@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Band check at 768 by 1024, DPR 2 (tablet portrait): `SIZES=768x1024@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the sins part may draw masters at this size (queue 324), which is said in the line.
+3. Band check at 2560 by 1440, DPR 1 (the 1440p desktop): `SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
