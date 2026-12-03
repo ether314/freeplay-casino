@@ -11187,4 +11187,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V55-5 not run: `fold-check.cjs` checks 390 by 844 px only (its header names that size); a 1024 by 768 check would need a new option in the tool. Recorded; not started.
 - 2026-12-03: UI-V55-1 and UI-V55-2 and UI-V55-3 are the next items.
 
-Next: UI-V55-1 (the lobby's first tile row at 1024 by 768 px: measured as 886 px top above; a reading only), then UI-V55-2 and UI-V55-3.
+- 2026-12-03: UI-V55-1 reading: the lobby's first tile row starts at 886 px in a 1024 by 768 window (its PLAY bottom at 1226 px), so it is below the fold there; the hero is the recorded decision (section 33), no change.
+- 2026-12-03: UI-V55-2 PASS: the lobby search row at 1280 px is 46 px tall and 1004 px wide, with a 360 px input, all on one line.
+- 2026-12-03: UI-V55-3 PASS (recorded): the only 1280 px widow entry is the lobby tile title "Dice Climb Boost" (section 104).
+- Section UI-V55 closed. Next: write UI-V56 from the Vision list before starting its first item.
