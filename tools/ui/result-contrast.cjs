@@ -23,6 +23,9 @@ const GAMES = {
   sicbo: { setup: [['click', '.sb-bet'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 6000]], msg: '.dice-message' },
   pickthree: { setup: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|draw'], ['wait', 6000]], msg: '.dice-message' },
   keno: { setup: [['click', '.game button|quick pick'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 9000]], msg: '.dice-message' },
+  mines: { setup: [['click', '.game button|₿1'], ['click', '.game button|start'], ['wait', 800]], action: [['click', '.mn-cell:not(:disabled)'], ['wait', 600], ['click', '.mn-cell:not(:disabled)'], ['wait', 600], ['click', '.mn-cell:not(:disabled)'], ['wait', 600], ['click', '.mn-cell:not(:disabled)'], ['wait', 1200]], msg: '.dice-message' },
+  horses: { setup: [['click', '.hr-pick'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|race'], ['wait', 14000]], msg: '.dice-message' },
+  bingo: { setup: [], action: [['click', '.game button|call'], ['wait', 2500]], msg: '.dice-message' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
