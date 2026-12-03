@@ -4022,10 +4022,19 @@ Written when the thirty-ninth queue closed. Ten queues have now found no art def
 ### Queue, forty-first (2026-12-03)
 Written when the fortieth queue closed. Eleven queues have found no art defect, and the one candidate (item 2 of the fortieth) was a unit error, now corrected. Every upscale check from here is in device pixels: the source's pixel width against the drawn size times the device pixel ratio.
 
-1. The base tile at 320 by 640 at device pixel ratio 1: the `tile-gem-rush-160.webp` source against the drawn size. Check: drawn size divided by source width is at most 1.0; change only if the tile is drawn larger than its 160 px source.
-2. The Boost tile at 390 by 844 at device pixel ratio 2: the loaded source's width against the drawn size times 2. Check: the source is at least the drawn device size; change only if it is not.
-3. The base tile at 390 by 844 at device pixel ratio 3: the loaded source against the drawn size times 3. Check: the 576 px `tile-gem-rush.webp` is loaded and covers the device size; change only if it does not.
-4. The base machine's symbol images at 390 by 844 at device pixel ratio 2. Check: each symbol image's source width against its drawn device size; change only if a symbol is drawn larger than its source.
-5. The notes: the forty-first queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`, scratchpad): the base tile at 320 by 640, device pixel ratio 1, is drawn 138 device px from its 160 px source, a ratio of 0.86 (a downscale). Check: drawn size divided by source width is at most 1.0; change only if the tile is drawn larger than its 160 px source.
+2. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`): the Boost tile at 390 by 844, device pixel ratio 2, is drawn 308 device px from its 384 px source, a ratio of 0.80. Check: the source is at least the drawn device size; change only if it is not.
+3. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`): the base tile at 390 by 844, device pixel ratio 3, loads the 576 px `tile-gem-rush.webp` and is drawn 462 device px from it, a ratio of 0.80. Check: the 576 px file is loaded and covers the device size; change only if it does not.
+4. DECIDED 2026-12-03, no change (measured, `q41/measure.cjs`): the base machine's symbol images at 390 by 844, device pixel ratio 2, are 144 px sources drawn at 114 device px (a ratio of 0.79), and the coin is a vector. Check: each symbol image's source width against its drawn device size; change only if a symbol is drawn larger than its source.
+5. DONE 2026-12-03 (this line): the forty-first queue's notes check; the forty-second queue is written below.
+
+### Queue, forty-second (2026-12-03)
+Written when the forty-first queue closed. Twelve queues have found no art defect. Every upscale check in the last two queues was a downscale, so the sources are sized for their drawn sizes at the widths tested. The forty-second queue checks the remaining images the lobby and the Boost route draw, in device pixels, the same way.
+
+1. The Boost machine's symbol images at 390 by 844, device pixel ratio 2. Check: each symbol's source width against its drawn device size, with the `measure.cjs` pattern; change only if a symbol is drawn larger than its source.
+2. The base Paytable's icon images at 390 by 844, device pixel ratio 2. Check: each icon's source width against its drawn device size; change only if an icon is drawn larger than its source.
+3. The Boost tile at 320 by 640, device pixel ratio 3. Check: the loaded source covers the drawn device size; change only if it does not.
+4. The lobby hero image (the lobby's largest picture) at 390 by 844, device pixel ratio 2. Check: its natural width against its drawn device size; change only if it is drawn larger than its source.
+5. The notes: the forty-second queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
