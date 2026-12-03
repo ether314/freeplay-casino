@@ -15,7 +15,9 @@
 //   EXPO=1.2                     set the hero's tone-mapping exposure for this run (a trial)
 //   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
 //   GLOW=0.3                    set the diamond's glow under 600 px for this run (a trial; the committed value is 0.6)
-//   RUBYGLOW=0.9                set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
+//   DTILT=-0.7                  set the diamond's x tilt for this run (a trial; the committed value is -0.45) (ZN5)
+//   COINX=0.85                  set the coin's base x tilt for this run (a trial; the committed value is 1.0) (ZO5)
+//   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
@@ -60,6 +62,9 @@ if (process.env.LIGHT) {
   served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
 }
 if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
+// DTILT (ZN5) replaces the diamond's x tilt (committed -0.45); COINX (ZO5) replaces the coin's base x tilt (committed 1.0).
+if (process.env.DTILT) served = once(served, 'diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);', `diamond.rotation.set(${Number(process.env.DTILT)}, t * 0.9 * k, 0.1);`);
+if (process.env.COINX) served = once(served, 'coin.rotation.x = 1.0 + Math.sin(t * 0.7) * 0.08 * k;', `coin.rotation.x = ${Number(process.env.COINX)} + Math.sin(t * 0.7) * 0.08 * k;`);
 // The ruby's orbit: the committed line is ruby.position.set(x, y, z) with x = cos * 1.0, y = sin * 0.4 - 0.4 and z = sin * 0.8 + z0, where z0 is
 // the depth offset (0.3 at YE5; 0.6 from ZG5). The line is found by its shape, so a trial works whatever z0 is committed.
 // RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset

@@ -19280,3 +19280,7 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9am-4 (Vision): the "Player-favored" chip, when chosen, keeps the jump strip's caption consistent ("Player-favored" in both). Check: the jump caption text. Files: none unless it fails.
 5. UI-V9am-5 (Vision): the lobby still passes `node tools/ui/name-check.cjs` after the search changes. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9am-1.
+## UI-W280 results
+
+- W280-1 Keyboard audit at 1280 px, 281 screens (Tab through each, every visible control reached, every focused control outlined): clean. Pass; no code change.
+- Next: UI-W281-1, the landscape check on the chance games (`node tools/ui/landscape-check.cjs`, background, one wait on its pid). Check: no sideways scroll, no main action button below the viewport, and no dialog whose Close cannot be reached; each finding recorded and fixed or accepted with its reason.
