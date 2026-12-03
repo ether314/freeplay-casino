@@ -17400,3 +17400,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W240-1.
 
+## UI-W240 results
+
+- W240-1 Roulette history after one spin at 320: not measured. A Red bet and Spin did not produce a result in 4 s, and the strip is empty at rest (0 by 0). Tried: `button[aria-label="Bet on Red"]` then the Spin button. The next pass checks the bet and spin selectors in js/games/roulette.js before measuring.
+- W240-2 Keno pay row at 320: 7 children, no text past its box. Pass.
+- W240-3 Lottery number cells at 320: 52 cells, at least 50 px tall. Pass.
+- W240-4 Lobby tile ENTER label at 390: 16 px. Pass.
+- W240-5 Wheel contrast at 320: `audit.cjs contrast` measures 390 and 1280 only, so 320 is not measured. The header colour is unchanged by W231-1 and passed at 390. Recorded as covered at 390; 320 is a gap in the tool, not a layout fault.
+
+## Section UI-W241: next queue (each with its check)
+
+1. Roulette spin selectors: find the bet and spin control labels in js/games/roulette.js, then re-run W240-1 (history strip at 320 after one spin). Check: `rl-history` scrollWidth equals clientWidth at 320.
+2. Contrast tool width: add 320 to the contrast audit's widths, or record why not. Check: `audit.cjs contrast --ids wheel` reports 320 screens too, and is clean.
+3. Vision: the Keno history (recent draws) strip at 320 has no sideways scroll. Check: scrollWidth equals clientWidth on that strip after a draw.
+4. Vision: the Lottery number cells keep one size across rows at 320 (max minus min height under 2 px). Check: measurement of `.lt-num` heights.
+5. Vision: the lobby ENTER label contrast on the tile gradient (contrast audit lobby is clean at 390 and 1280). Check: already covered by W236-3; record and close.
+
+- Next: UI-W241-1.
+
