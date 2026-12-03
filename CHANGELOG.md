@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel's table header fits two lines at 320 px
+
+"Pays on your stake" wrapped to three lines on the narrowest phones. The header's letter-spacing eases on screens 340 px wide and under, so it sits on two lines, as it does at 360 px.
+
 ## UI lane: the Progress page sits on the phone's 16 px gutter, and the lobby's 3D hero clears "the"
 
 The Progress cards were 32 px in from each phone edge; they now sit on the 16 px gutter the other screens use. On phones up to 420 px the 3D hero's gem and coin rise 4 px inside their card, so they no longer touch "the" in the title.
