@@ -22093,3 +22093,12 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
 - Next: UI-W340-1.
 >>>>>>> origin/main
+
+## UI-W343 results (2026-12-03)
+- W343-1 no-match line (`.no-match`, typed "zzzzqq") at 390 px: 2 measured, lowest 12.16:1, highest 12.35:1. Pass. At 1280 px: lowest 13.06:1, highest 13.12:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W344: queue (each with its check)
+1. "Clear search" button (`.no-match-clear`) in hover at 390 px after a no-match search (`--type zzzzqq --hover`). Check: lowest at least 4.5:1.
+2. "Clear search" button (`.no-match-clear`) at rest at 1280 px after a no-match search. Check: lowest at least 4.5:1.
+- Next: UI-W344-1.
