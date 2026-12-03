@@ -13947,3 +13947,13 @@ Next: UI-W117-1 (the lobby tap sizes at 1280 px).
 - UI-W115 item 4 DONE (standing): `name-check`: 280 tiles, 0 mismatches, both page headings name their routes (exit 0).
 - UI-W115 item 5 DONE (standing): `title-check`: 280 game routes name their game, 0 mismatches (exit 0).
 - Section UI-W115 closed (all five items run, all clean).
+
+## Section UI-W116: the next Vision list (2026-12-03)
+
+UI-W115 is closed (all five items clean). Five new Vision items, each with its check:
+  1. Tile frames at 1280 by 800 (the desktop lobby): `node tools/ui/tile-art.cjs --widths 1280`, exit 0.
+  2. Tile titles at 1024 px: `node tools/ui/text-widows.cjs --widths 1024 --ids lobby`, 0 one-word last lines.
+  3. Lobby tap sizes at 1024 px: `node tools/ui/tap-size.cjs --width 1024 lobby`, 0 under 44 px (desktop taps are recorded, not a fault, UI-W94).
+  4. Lobby small text at 320 px: `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby`, 0.
+  5. Lobby keyboard pass at 1024 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 1024`, exit 0.
+Next: UI-W116-1 (tile frames at 1280 px).
