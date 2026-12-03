@@ -40,7 +40,13 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
     const el = p.locator(`[data-tc="${i}"]`);
     const info = await el.evaluate(e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { text: e.textContent.trim().slice(0, 36), color: cs.color, clip: cs.backgroundClip + cs.webkitBackgroundClip, box: { x: r.left, y: r.top, w: r.width, h: r.height } }; });
     if (info.box.w < 2 || info.box.h < 2) continue;
-    if (hover) { await el.hover({ timeout: 4000 }).catch(() => {}); if (hoverWait) await p.waitForTimeout(hoverWait); }
+    if (hover) {
+      await el.hover({ timeout: 4000 }).catch(() => {});
+      if (hoverWait) await p.waitForTimeout(hoverWait);
+      // UI-W371-1: hovering can scroll or lift the element, so the sampled box is read again after the hover
+      const bb = await el.boundingBox().catch(() => null);
+      if (bb) info.box = { x: bb.x, y: bb.y, w: bb.width, h: bb.height };
+    }
     if (/rgba\(0, 0, 0, 0\)/.test(info.color) || /text/.test(info.clip)) { rows.push({ exempt: true, line: info.text }); continue; }
     await el.evaluate(e => { e.style.color = 'transparent'; e.style.textShadow = 'none'; });
     const png = await p.screenshot({ clip: { x: info.box.x, y: info.box.y, width: info.box.w, height: info.box.h } });
