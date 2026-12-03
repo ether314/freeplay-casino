@@ -16882,3 +16882,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Keno pay row at 1280 on one line (measured). Check: recorded line count; no change.
 
 - Next: UI-W222-1.
+
+## UI-W195b result (2026-12-03): blurb search works; count agrees
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search "bonus" (a word in blurbs, not names): 3 tiles, count "3 games match “bonus”". "dice" 68. "lottery" 0 (no-match line, count hidden). The search covers blurbs and the count agrees with the tiles. Clean; no change.
+- 2. Name-first order: decided no change; the lobby's order is the catalogue order, and a re-sort would hide the catalogue's grouping. Recorded.
+
+## Section UI-W196b: next queue (2026-12-03)
+1. Vision: the lobby search count line reads "N games match" for the Table games filter too (after choosing Table games, "dice" reads 115-table count). Check: probe Table games + "dice" count equals the visible tiles.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W196b-1.
