@@ -1022,6 +1022,11 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+  /* R1 (ui block 1015 queue): the sticky bet panel covered the status line under the wheel at first view. Here the status line
+     moves above the wheel, and the result and history follow the wheel as before (display: contents lifts the side column's items). */
+  .game.roulette .rl-side { display: contents; }
+  .game.roulette .rl-top { gap: 14px; margin-top: 24px; }
+  .game.roulette .rl-msg { order: -1; text-align: center; }
 }
 /* Keno (block 995 item 5): the 80-number board is about 810 px tall at 390 px, so Play sat 1409 to 1469 px down. On phones up to 560 px only the bet
    line (½, 2× and Play) sticks to the bottom edge; the pays row and the chips scroll with the board. The panel's box is dropped (display: contents) so
