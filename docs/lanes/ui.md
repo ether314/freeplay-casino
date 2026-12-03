@@ -20246,3 +20246,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cb-4 (Vision): the dialog is announced as a dialog with a name (`aria-label` set to its title). Check: `role=dialog` has `aria-label`. Files: js/ui.js only if it fails (shared helper: note it in cross-lane.md if changed).
 5. UI-V9cb-5 (Vision): `node tools/ui/dialog-widows.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cb-1.
+
+## UI-V9cb results (2026-12-03): all pass, no code
+- V9cb-1: the dialog's Close button is 46 px tall at 390 (the other dialog buttons are 46 px, and "Turn off" is 70 px). Pass.
+- V9cb-2: the dialog body text is 16 px at 390. Pass.
+- V9cb-3: Escape closes the dialog and a click on the backdrop closes it. Pass.
+- V9cb-4: the dialog has `role="dialog"` and `aria-label="Your numbers"`. Pass.
+- V9cb-5: `dialog-widows.cjs` exit 0. Pass.
+- Next: UI-V9cc (the UI-V9cb queue is done).
+
+## Section UI-V9cc: next queue (2026-12-03)
+1. UI-V9cc-1 (Vision): the "Your numbers" dialog's first focus is on its first button (the focus trap starts there). Check: after opening, `document.activeElement` is inside `.modal`. Files: none unless it fails.
+2. UI-V9cc-2 (Vision): Tab inside the dialog wraps (the focus trap). Check: from the last button, Tab goes to the first. Files: js/ui.js only if it fails (shared helper: cross-lane note).
+3. UI-V9cc-3 (Vision): the dialog's close returns focus to "Your numbers" (the opener). Check: `focus-return.cjs` exit 0. Files: none unless it fails.
+4. UI-V9cc-4 (Vision): the lobby audit at 390 stays clean after the dialog probes (no leftover modal). Check: `audit --ids lobby --widths 390` exit 0. Files: none unless it fails.
+5. UI-V9cc-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 (repeat of 3 after the lobby changes). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cc-1.
