@@ -13371,6 +13371,20 @@ Weekly figure: not visible; five-hour figure: not visible.
   4. Desktop tap sizes (under 44 px above 768 px) and the gem swap cells at 320 px: recorded decisions, not bugs.
 - Next: UI-W91-1: the re-run of the standing set (UI-W88) after the next games push; the page-route name check (a new tool option) is the Vision item to build when there is time.
 
+- UI-W87 item 5 DONE: `focus-return --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). UI-W87 closed (items 1 to 5).
+
+## Section UI-W88: the consistency checks on the 280 routes (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `name-check.cjs`: 280 headings compared, 271 exact and 9 by containment, 0 mismatches (exit 0).
+- 2. DONE: `title-check.cjs`: 280 game titles name their tile, 0 mismatches (exit 0).
+- 3. DONE: `return-text.cjs --lobby`: 280 tiles, 254 state a return, 239 compared with the screen header, 5 compared with the note, 0 mismatches (exit 0). FINDING: 12 screens state no return anywhere on the screen (the tool lists them, e.g. `wrath` tile 99%); recorded for item 5.
+- Vision (each with its check):
+  4. `return-text.cjs --paytable`: check exit 0 and the count of paytables that disagree with their note.
+  5. The 12 screens with no return on the screen (from item 3): decide per screen whether the header or the Paytable states the return; record the decision per route; fix the copy only where the header is the one place a player looks, with `return-text.cjs` clean after.
+- Next: UI-W88-4: `return-text.cjs --paytable` (exit code and mismatch count).
+
 ## Section UI-W91: the name check covers the two page routes (2026-12-03)
 
 - DONE: `tools/ui/name-check.cjs` now also checks the arcade and progress pages: each page's `.pg-head h2` must name its route ("Arcade" names arcade; "Your progress" names progress). Before this, the tool compared 0 headings for those two routes (UI-W43-5). Full run: 280 tiles, 280 headings compared (271 exact, 9 by containment), 0 mismatches, both page routes named (exit 0). `--ids arcade,progress` now checks the two pages (exit 0).
@@ -13387,3 +13401,17 @@ Next: UI-W92-1: a changelog-free tool change, so the commit names the tool. Re-r
 - Section UI-W92 closed.
 
 Next: UI-W93-1: the standing set again after the next merge that changes a game file; until then the lane's open items are the owner decisions in the UI-W90 list.
+
+## Section UI-W93: the dice fold at 844 px height (2026-12-03)
+
+- Checked the one candidate that would change a games file: the dice Roll at 851 px (7 over) at 900 to 1366 px. The existing short-height rule (css/app.css line 252, zoom 0.8 below 760 px height) does not apply at 844 px, so a zoom at 844 would be a new rule that changes the board's size on every desktop. DECISION: not made (UI-W54 decision stands); the owner's answer on desktop fold decides it.
+- Blocked, recorded as the owner's question, not a bug: the lane has no UI-owned item left that changes a player-visible layout without an owner decision (phone height, board order, dice desktop fold). The standing set (UI-W88, UI-W92) stays the lane's work until one of those is answered or a game file changes.
+- Section UI-W93 closed.
+
+Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that changes a game file.
+
+## Section UI-W94: the four open layout items are now person-only (2026-12-03)
+
+- Written to REVIEW.md (person-only, not blocking): board order on phones; phone height; dice Roll on desktop; accepted limits (desktop taps above 768 px, gem swap cells at 320 px).
+- Decisions the lane holds until the owner answers, per "Blocked items: resolve them yourself" (kind 2): keep the board order as it is; keep the phone-height counts recorded; keep the dice Roll unchanged (no new zoom rule); keep both accepted limits. Each is recorded with its alternative above.
+- Section UI-W94 closed. Standing set: UI-W92 (re-run after the next game-file merge).
