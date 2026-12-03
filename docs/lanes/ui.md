@@ -16229,3 +16229,113 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Baccarat at 320: the Deal button (UI-W176-3 already tightened it, 841 at 320 when recorded). Check: measurement at 320 at or above 844 plus `audit --ids baccarat --widths 320` exit 0.
 
 - Next: UI-W199-1 (Blackjack's result line at 390).
+
+## UI-W199 results
+
+- W199-2 Tap sizes at 320 on every route: `tap-size.cjs --width 320`: 3761 pointer targets checked, 12 under 44 px, all `button.chip` at 42 by 42 on coinflip (4), mines (4) and minesboost (4). The 42 px was my own UI-W178 and UI-W191 rules. Fixed: both chip rules are 44 px (css/app.css, the max-width 340 px blocks). Re-check on those routes: 38 targets, 0 under 44 px. Layout after the change: Coin Flip's Flip bottom 762 at 320 (was 760), Mines' Cash out bottom 820 after Start at 320; `audit --ids coinflip,mines --widths 320` clean.
+- W199-1 (Blackjack result line at 390) and W199-3 to W199-5: not done this cycle; still queued.
+
+- Next: UI-W199-1 (Blackjack's result line at 390).
+
+## UI-W199 results
+
+- W199-1 Blackjack at 390 after Stand: the result message ("You win! +₿5.00") bottom 514. Pass.
+- W199-3 Dice at 320 after Roll: the result message bottom 412; Roll bottom 840. No sideways scroll. Pass.
+- W199-4 Slots at 390 after one Spin: Spin bottom 817; the win line bottom 570. Pass.
+- W199-5 Baccarat at 320: Deal bottom 841; `audit --ids baccarat --widths 320` clean. Pass.
+
+## Section UI-W200: next queue, by looking
+
+1. Roulette and Keno tap sizes at 320: `node tools/ui/tap-size.cjs --width 320 --ids roulette,keno` exit 0 (0 targets under 44 px).
+2. Dialogs at 390: `node tools/ui/focus-return.cjs` exit 0 (Escape returns focus to the control that opened it).
+3. Dialog paragraphs at 390: `node tools/ui/dialog-widows.cjs` exit 0 (no one-word last line).
+4. Small text at 390: `node tools/ui/small-text.cjs --below 11` counts and names the classes; record the count and the top classes; fix any class that is ours (app.css) and under 11 px on a player-facing line.
+5. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs` exit 0 or the list of findings recorded with their reasons.
+
+- Next: UI-W200-1 (Roulette and Keno tap sizes at 320).
+
+## UI-W181b result (2026-12-03): search count shipped; contrast clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search count (shipped, `js/lobby.js` and `css/app.css`, CHANGELOG entry): "68 games match “dice”" under the field while typed; hidden when empty; "0 games match" with the no-match line on zero results. Probe: count equals the visible tiles (68), no page errors. Lobby audit at 390 and 1280 exit 0; contrast lobby exit 0. Read: the line sits just under the field, above the first tile.
+- Decision: the count is `aria-live="polite"` and muted (existing `--muted` token); the native search clear (x) is kept and enlarged to 32px (UI-W180b-2).
+- 2. Blackjack after-deal read: still carried; not read this section.
+
+## Section UI-W182b: next queue (2026-12-03)
+1. Blackjack after-deal read at 390 px (carried from UI-W178b-4). Check: the read; fix only a clipped action.
+2. Vision: the search count's pluralisation with a single match: probe `"lucky"` or any query with one match (expect "1 game match"), fix the verb to "matches" for one. Files: `js/lobby.js`. Check: probe for a one-match query reads "1 game matches".
+3. Vision: the search field's native clear on desktop (1280): probe that the × is not too large next to the field border. Files: `css/app.css`. Check: `audit --ids lobby --widths 1280` exit 0 and a read.
+4. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W182b-2.
+
+## UI-W200 results
+
+- W200-1 Roulette and Keno tap sizes at 320: 193 targets; one reported under 44 px: the vertical "1st 12" label span (11 by 27) inside a 44 px spot. The tool counts the span because it inherits the pointer cursor. Fix shipped: `.rt-grid .spot .lbl { pointer-events: none }` at phones (css/app.css). The tool still lists the span after the fix because it does not read pointer-events; recorded as the tool's limit. Audit `roulette` at 320 clean.
+- W200-2 focus-return: 294 dialogs opened and closed by Escape, 0 without focus back on the opener. Pass.
+- W200-3 dialog-widows: 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
+- W200-4 and W200-5 not yet run this cycle (queued).
+
+- Next: UI-W200-4 (small text at 390).
+
+## UI-W182b result (2026-12-03): plural fixed; two reads clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 2. Singular fixed in `js/lobby.js`: one match reads "1 game matches" (probed: sloth, marble, pachinko, bingo, penalty, coin pusher); plural unchanged ("68 games match" for dice). Shipped (03e5456d).
+- 1. Blackjack at 390 px, before a deal (read): the table, the bet chips, Bet, Clear and Deal fit; the rules line fits. Clean. The after-deal action row is still not read (the deal path is not probed yet).
+- 3. Desktop search clear at 1280 px (read): the × sits inside the field border at a size that matches the placeholder text. No change.
+
+## Section UI-W183b: next queue (2026-12-03)
+1. Blackjack after a deal at 390 px: a deal probe (click Deal, wait for the cards), then the read of the action row. Check: the read; fix only a clipped action.
+2. Vision: the search field's count line at 320 px: the probe at 320 (line fits, no wrap beyond two lines). Check: `countprobe` at 320 shows the line on one row; audit lobby 320 exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W183b-1.
+
+## UI-W183b result (2026-12-03): blackjack after a deal clean; count line at 320 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Blackjack after a deal at 390 px (probe: click Deal, wait 2.2 s): Hit (right edge 137 px), Stand (219) and Double (312) sit inside the 390 px width and above the fold (bottom 599 px). No sideways scroll, no page errors. Clean. Read by geometry, not by eye.
+- 2. Search count at 320 px (probe, read): "68 games match “dice”" fits one row under the field; zero-result and empty states correct; `audit --ids lobby --widths 320` exit 0. Clean.
+
+## Section UI-W184b: next queue (2026-12-03)
+1. Vision: Escape in the lobby search clears the field and the count (Chromium's native search clear on Escape; probe whether the grid returns to 280 and the count hides). Files: `js/lobby.js` only if the probe fails. Check: probe 68 to 280 on Escape; `audit --ids lobby --widths 390` exit 0.
+2. Vision: the no-match line quotes the query ("No games match “zzzz”"), so the player sees what they searched. Files: `js/lobby.js`. Check: probe for "zzzz" reads the quoted text; `audit --ids lobby --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W184b-1.
+
+## UI-W200 results (continued)
+
+- W200-4 small text under 11 px at 390: 0 text elements under 11 px across 281 routes. Pass.
+- W200-5 landscape-check: running in the background (`tools/ui/landscape-check.cjs`, output in the session's task file). The result is recorded in the next cycle's notes.
+
+- Next: read the landscape-check output; record it; then UI-W201 (queued in the next cycle).
+
+## UI-W200-5 result (landscape)
+
+- `landscape-check.cjs` at 844 by 390 and 667 by 375 (562 screens): sideways scroll 0; Close out of reach 0 of 590 dialogs; main action below the viewport 524 (the recorded height count, as the tool's notes say: a height limit, not fixed).
+- Named findings (the Spin or PLAY below a 390 or 375 px landscape screen): wheel 844x390 (Spin bottom 859), wildtriple and wildtripleboost (538 and 504), wrath (910 and 923), and the lobby's first tile (its PLAY at 1512 to 1736).
+- Decision: these are landscape heights of a phone held sideways. The 390-tall viewport cannot show a full game screen; the count is recorded, not fixed, per the lane notes. Wrath has the largest gap (910 to 923 px) and is the first candidate for a later cycle.
+
+## Section UI-W201: next queue, by looking
+
+1. Wrath at 390 by 844 (portrait): the SPIN bottom. Check: a measurement at 390 by 844 (main action at or above 844) and `audit --ids wrath --widths 390` exit 0.
+2. Wheel at 390 by 844 (portrait) after one Spin: the result line and Spin bottom. Check: measurement plus `audit --ids wheel --widths 390`.
+3. Wild triple at 390 by 844 (portrait): Spin's bottom. Check: measurement at or above 844.
+4. Landscape: the lobby's first tile PLAY at 844 by 390 is 1512 px below the top, so a sideways player scrolls. Decision needed: record only (no fix), since a lobby list is scrollable by design. Check: a note in the notes, no code change.
+5. Vision: a short-screen rule for wrath in landscape (a 390-tall viewport). Check: the SPIN bottom at 844 by 390 at or under 390 px is not required; record the number and whether a height rule would cut a reel. Decision recorded in the next cycle.
+
+- Next: UI-W201-1 (Wrath at 390 by 844).
+
+## UI-W201 results
+
+- W201-1 Wrath at 390 by 844: Spin's bottom 807, no sideways scroll. Pass.
+- W201-2 Wheel at 390 by 844: Spin's bottom 1008 (the check needs 844). Blocks: the stage is `min(340px, 84vw)` (css/bonus.css:12), 327 px tall at 390; the pays table is 222 px; the bet panel 190 px with the hint under Spin. At 320 the same screen measured Spin at 605 (the stage is smaller there). Not fixed this cycle: the stage alone saves about 30 px per 20 px of width, and the rest needs the pays table or the bet panel changed. Recorded as the Wheel's known fold at 390; Vision item below.
+- W201-3 Wild Triple at 390 by 844: Spin's bottom 695. Pass.
+- W201-4 Lobby first-tile PLAY in landscape: decision, record only (a scrollable list; no code change).
+- W201-5 Wrath at 844 by 390: the recorded count stands (910 and 923 px); no height rule added, since a rule cutting the reels would change the game's look.
+
+## Section UI-W202: next queue, by looking
+
+1. Wheel at 390 by 844: a stage width cap at phones, `min(300px, 76vw)` in css/app.css under the 560 px rule, and the Spin bottom measured. Check: Spin's bottom at 390 and 360 measured, `audit --ids wheel --widths 360,390` exit 0. Recorded even if Spin is still below 844.
+2. Wheel's pays table at 390: the row height (33 px) to 28 px at phones, measured by the table's height. Check: table height under 200 px at 390, audit exit 0.
+3. Wheel's bet panel at 390: the hint under Spin moved out of the first screen (already below); check that the hint is a 2-line copy at 390 (text-widows exit 0).
+4. Vision: a short-screen layout for the Wheel (the stage and the table side by side at 390 landscape). Check: no sideways scroll at 844 by 390 with Spin at or above 390.
+5. Vision: the Wheel's stage at 320 and 360 kept unchanged (regression guard). Check: Spin bottoms at 320 and 360 recorded before and after items 1 and 2.
+
+- Next: UI-W202-1 (the Wheel stage cap at phones).
