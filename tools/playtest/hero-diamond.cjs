@@ -80,14 +80,16 @@ if (process.env.ENVI) served = once(served, 'scene.environment = heroEnvironment
 // the depth offset (0.3 at YE5; 0.6 from ZG5). The line is found by its shape, so a trial works whatever z0 is committed.
 // RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset
 // (without RUBYZ the committed z0 is kept). The old orbit before YE5 is RUBYX=-0.2,1.0 RUBYY=-0.6,0.5 RUBYZ=0.
-const orbitLine = /ruby\.position\.set\(Math\.cos\(t \* 0\.7 \+ 3\) \* (?:1\.0|rubyAmp), Math\.sin\(t \* 0\.9 \+ 2\) \* 0\.4 - 0\.4, Math\.sin\(t \* 0\.7 \+ 3\) \* 0\.8 \+ ([0-9.]+)\);/;
+const orbitLine = /ruby\.position\.set\(Math\.cos\(t \* 0\.7 \+ 3\) \* (1\.0|rubyAmp), Math\.sin\(t \* 0\.9 \+ 2\) \* 0\.4 - 0\.4, Math\.sin\(t \* 0\.7 \+ 3\) \* 0\.8 \+ ([0-9.]+)\);/;
 const orbitFound = served.match(orbitLine);
 if (!orbitFound) throw new Error('hero3d.js: the ruby position line is not as expected');
 if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
-  const [rxc, rxa] = (process.env.RUBYX || '0,1.0').split(',').map(Number);
+  // without RUBYX the file's own x swing is kept (orbitFound[1]: 1.0, or rubyAmp, which is 0.9 from 230 px up). Before ZAW5 the default was 1.0,
+  // so a RUBYZ-only trial at a desktop width silently ran the full swing, not the committed one.
+  const xExpr = process.env.RUBYX ? (() => { const [rxc, rxa] = process.env.RUBYX.split(',').map(Number); return `Math.cos(t * 0.7 + 3) * ${rxa} + (${rxc})`; })() : `Math.cos(t * 0.7 + 3) * ${orbitFound[1]}`;
   const [ryc, rya] = (process.env.RUBYY || '-0.4,0.4').split(',').map(Number);
-  const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : Number(orbitFound[1]);
-  served = served.replace(orbitLine, `ruby.position.set(Math.cos(t * 0.7 + 3) * ${rxa} + (${rxc}), Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
+  const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : Number(orbitFound[2]);
+  served = served.replace(orbitLine, `ruby.position.set(${xExpr}, Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.9;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
