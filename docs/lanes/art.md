@@ -3707,8 +3707,8 @@ Written when the sixth queue closed. Each item names its check; the premise is c
 
 1. DECIDED 2026-12-03, no change: the base Gem Rush at 390 px, 2x with Turbo on (`k1/k1-turbo-slots-390.png`, scratchpad; `aria-pressed` is true). The pill's bright gold fill and light ring read clearly as on against the purple stage, apart from the darker Auto pill beside it. Observed, not changed: pressing Turbo adds a line of text under the row ("Turbo is on. Rounds go faster…") that pushes the TOTAL BET block down; that layout is the ui lane's, so it is handed over here. Item 2 is next.
 2. DECIDED 2026-12-03, no change: the Boost route and the base at 1280 px, 2x mid-spin (`k2/k2-slotsboost-a.png` and `k2/k2-slots-a.png`, scratchpad). Both show the same diagonal glass glare across the reels, over the copper and purple stages alike, so the glass reads as one pane on both routes. Item 3 is next.
-3. The Boost "Paytable" top row at 390 px, 2x: whether the copper tint and the bold multiplier read together. Premise: T72-A recorded the 1280 px read only. Check: a 2x capture of the Paytable's top row at 390 px, read by eye.
+3. DECIDED 2026-12-03, no change: the Boost Paytable's top row at 390 px, 2x (`k3/k3-paytable-top-390.png`, scratchpad). The copper tint and the bold white multipliers read together, and the top prize (×26550.79) stays in the base's gold, as T72-A decided at desktop width. Item 4 is next.
 4. The lobby's Boost tile ENTER pill at 390 px, 2x: whether its copper fill holds its label's contrast. Check: `audit.cjs contrast --ids slotsboost` clean at 390 px (the existing contrast check), and a 2x crop read by eye.
 5. The notes: the seventh queue is the last section; the next session starts its item 1. Check: `tail -n 1 docs/lanes/art.md` is the seventh queue's last line.
 
-Items 1 and 2 are decided; item 3 is next.
+Items 1 to 3 are decided; item 4 is next.
