@@ -18571,3 +18571,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9j-5 (Vision): the lobby search's `aria-controls` target exists at every width (the id is on the grid even with zero tiles). Check: zero matches → `#game-tiles` exists. Files: none unless it fails.
 - Next: UI-V9j-1.
 
+## UI-V9j results (2026-12-03): all pass, no code
+- V9j-1: "dice" match count at 320 px: 288 = 288, not hidden, no overflow. Pass.
+- V9j-2: the marked "Dice" in "Dice Climb" at 320 px: one line (mark 21 px inside a 23 px title), the word is not split. Pass.
+- V9j-3: Slots + "zzzz" → Clear search → the Slots chip stays on. Pass.
+- V9j-4: "Your numbers" open, "/" pressed → focus stays on the dialog button, search empty. Pass (the modal guard works).
+- V9j-5: zero matches → `#game-tiles` exists. Pass.
+
+## Section UI-V9k: next queue (2026-12-03, from the Vision list: the widths between phone and desktop)
+1. UI-V9k-1 (Vision): the search placeholder at 768 px has no "(press /)" hint (the hint is for 1024 px and up; 768 is a touch width). Check: placeholder at 768 is "Search N games". Files: none unless it fails.
+2. UI-V9k-2 (Vision): the search field spans the lobby column at 768 px (no narrow field). Check: field box width at 768 is at least 60% of the viewport. Files: css/app.css only if it fails.
+3. UI-V9k-3 (Vision): the count line at 1024 px sits under the field without a gap larger than 24 px. Check: the gap between the field bottom and the count top at 1024. Files: css/app.css only if it fails.
+4. UI-V9k-4 (Vision): the arrow keys work on a 1024 px grid (three or four columns). Check: ArrowDown from tile 0 goes to the tile in the column below. Files: none unless it fails.
+5. UI-V9k-5 (Vision): the no-match line at 1024 px is one line (no widow on the second line). Check: `node tools/ui/text-widows.cjs --widths 1024` has no lone word in the no-match line. Files: none unless it fails.
+- Next: UI-V9k-1.
+
