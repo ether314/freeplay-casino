@@ -10893,3 +10893,15 @@ Next: UI-V41-1.
 - 2026-12-03: UI-V41-3 read (slots Paytable at 390 px): the table fits, values aligned, "Crown (wild)" wraps to two lines, the note fades under Close (scroll cue). No change.
 - 2026-12-03: UI-V41-4 PASS: keyboard audit on lobby clean (exit 0); dialog-widows exit 0 (294 dialogs, 0 one-word last lines).
 - 2026-12-03: UI-V41-5: ship with the smoke test (see the ship line). Section UI-V41 closed.
+
+## Section UI-V42: the Jump back in chips at desktop and tablet widths (from UI-V41-1)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Seed four recent games (the `freeplay.recent` list, then reload) and read the Jump back in chips at 1280 by 800 (screenshot). Check: a written reading; chips on one row or a tidy two-row grid; no clipped name.
+2. The same at 1024 by 768. Check: a written reading; `audit.cjs --ids lobby --widths 768,1024` exit 0.
+3. If the chips need a rule, change `.jump-list` or `.jump-chip` in app.css only. Check: items 1 and 2 re-read.
+4. `audit.cjs keyboard --ids lobby` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V42-1.
