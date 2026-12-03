@@ -112,6 +112,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On phones 560 px wide and shorter than 900 px, the bet line on Dice, Dice Boost, Baccarat and Baccarat Boost sits on one row (the bet label, the amount, the tool buttons and the main button). Roll and Deal are in view at 390 by 844 px (Dice folded at 1024 px before the earlier changes and 890 px after them; Baccarat at 895 px before this change). The audit at 320, 360 and 390 px is clean.
 
+## UI lane: Lucky Numbers' Draw button is in view on phones
+
+- On phones 560 px wide and shorter than 900 px, Lucky Numbers has smaller draw balls, a shorter draw strip, shorter action buttons and a tighter gap between its blocks. Draw moves from 876 px to 0 px below the fold at 390 by 844 px (it was 32 px below). The number grid keeps its 44 px cells. The audit at 320, 360 and 390 px is clean.
+
 ## UI lane: Mines' Start button is in view on phones
 
 - On phones 560 px wide and shorter than 900 px, the Mines and Mines Boost grid is 264 px wide, so its cells are 44 px (the tap minimum) and the Start button is in view at 390 by 844 px (it was 38 px below the fold). Phone screens use a 10 px gap between the screen's blocks.
