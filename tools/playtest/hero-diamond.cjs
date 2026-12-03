@@ -14,13 +14,15 @@
 //   GLB=/path/gem-diamond.glb    serve this diamond GLB instead of the committed one (a trial; the repo is not changed)
 //   EXPO=1.2                     set the hero's tone-mapping exposure for this run (a trial)
 //   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
-//   GLOW=0.3                    set the diamond's glow under 600 px for this run (a trial; the committed value is 0.6)
+//   GLOW=0.3                    set the diamond's glow at every width for this run (a trial; the committed value is 0.6 under 230 px and 0.05 from 230 px up) (ZR5)
 //   DTILT=-0.7                  set the diamond's x tilt for this run (a trial; the committed value is -0.45) (ZN5)
 //   COINX=0.85                  set the coin's base x tilt for this run (a trial; the committed value is 1.0) (ZO5)
+//   ENVI=2.4                    set the scene's environment intensity (scene.environmentIntensity) for this run (a trial; the committed value is 2.4, it was 1 before ZS5; material.envMapIntensity has no effect here) (ZS5)
 //   RUBYGLOW=0.9               set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
+//   DSTEP=1                     with DSWEEP=1, sample every 1 s from 8 to 12 s instead of every 2 s over the turn (ZT5)
 //   DSWEEP=1                    the diamond's sd and the coin's luma at each time, every 2 s from 0 to 20 s, with their mean, minimum
 //                               and maximum over the turn (ZI5). Each time is measured as the default run is, at that pose.
 //   MODEL=ruby                  measure the ruby instead (art lane, round 255, item YA5): its diameter in CSS px (from its area, and the
@@ -61,10 +63,12 @@ if (process.env.LIGHT) {
   const [x, y, z] = (process.env.LIGHT_POS || '-4,3,-2').split(',').map(Number);
   served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
 }
-if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
+if (process.env.GLOW) served = once(served, 'const glow = w < 230 ? 0.6 : 0.05;', `const glow = ${Number(process.env.GLOW)};`);
 // DTILT (ZN5) replaces the diamond's x tilt (committed -0.45); COINX (ZO5) replaces the coin's base x tilt (committed 1.0).
 if (process.env.DTILT) served = once(served, 'diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);', `diamond.rotation.set(${Number(process.env.DTILT)}, t * 0.9 * k, 0.1);`);
 if (process.env.COINX) served = once(served, 'coin.rotation.x = 1.0 + Math.sin(t * 0.7) * 0.08 * k;', `coin.rotation.x = ${Number(process.env.COINX)} + Math.sin(t * 0.7) * 0.08 * k;`);
+// ENVI (ZS5) sets the scene's environment intensity (committed 1, the default). The models have no envMap, so the renderer reads scene.environmentIntensity, not material.envMapIntensity (the old 3.2 loop in js/hero3d.js did nothing: ENVI=0 gave an identical render)
+if (process.env.ENVI) served = once(served, 'scene.environmentIntensity = 2.4;', `scene.environmentIntensity = ${Number(process.env.ENVI)};`);
 // The ruby's orbit: the committed line is ruby.position.set(x, y, z) with x = cos * 1.0, y = sin * 0.4 - 0.4 and z = sin * 0.8 + z0, where z0 is
 // the depth offset (0.3 at YE5; 0.6 from ZG5). The line is found by its shape, so a trial works whatever z0 is committed.
 // RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset
@@ -84,7 +88,7 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
-const BASELINES = { '390x844x2': { sd: 14.49, luma: 148.4 }, '1280x800x1': { sd: 25.54, luma: 236.6 } };
+const BASELINES = { '390x844x2': { sd: 15.19, luma: 151.9 }, '1280x800x1': { sd: 24.37, luma: 244.4 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {
@@ -278,7 +282,9 @@ server.listen(0, '127.0.0.1', async () => {
     if (process.env.DSWEEP === '1') {
       // the diamond's sd and the coin's luma at each time from 0 to 20 s, each time measured as the default run is at that pose (ZI5)
       const rows = [];
-      for (let t = 0; t <= 20; t += 2) {
+      // DSTEP=1 (ZT5) samples every 1 s from 8 to 12 s instead, to time a spike that a 2 s step may miss
+      const T0 = process.env.DSTEP === '1' ? 8 : 0, T1 = process.env.DSTEP === '1' ? 12 : 20, DT = process.env.DSTEP === '1' ? 1 : 2;
+      for (let t = T0; t <= T1; t += DT) {
         await page.evaluate((s) => { window.__heroT = s; }, t);
         const f1 = await shot(''), d1 = await shot('diamond'), c1 = await shot('coin'), r1 = await shot('ruby');
         const f2 = await shot(''), d2 = await shot('diamond'), c2 = await shot('coin'), r2 = await shot('ruby');

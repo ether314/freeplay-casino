@@ -37,6 +37,8 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
         const innerPointer = (el) => { for (let a = el; a && a !== document.body; a = a.parentElement) { if (getComputedStyle(a).cursor === 'pointer') return a; } return null; };
         for (const e of document.querySelectorAll('body *')) {
           if (e.closest('[aria-hidden="true"], .topbar, .skip-link')) continue;
+          // a label or icon inside a link or button is part of that control, not a target of its own (UI-W285-2)
+          if (e.parentElement && e.parentElement.closest('a[href], button, [role="button"]')) continue;
           if (getComputedStyle(e).cursor !== 'pointer') continue;
           const rc = e.getBoundingClientRect();
           if (rc.width === 0 || rc.height === 0) continue;
