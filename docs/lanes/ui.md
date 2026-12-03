@@ -12328,3 +12328,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `audit.cjs --ids lobby --widths 390` standing guard. Check: clean.
 
 Next: UI-W25-1.
+
+### UI-W25 readings (2026-12-03)
+
+- 1. PASS: `name-check.cjs --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`: 9 tiles, 9 exact, 0 mismatches (exit 0). The arcade's nine route ids are the ones `arcade-hud` prints.
+- 2. DONE (tool): `title-check.cjs --ids` added (route ids, as name-check does). `--ids keno`: 1 route, exit 0. Default run unchanged: 280 game routes, 280 titles naming the game, exit 0.
+- 3. PASS: `sr-names.cjs --ids keno` (the option already existed): 1 route, clean (exit 0).
+- 4. DONE (tool): `focus-return.cjs --ids` added, the same filter as sr-names. `--ids keno`: 1 route, 1 dialog, 0 focus failures (exit 0). Default run unchanged (not re-run in full this pass; the filter only applies when the flag is given).
+- 5. NOT RUN this pass: `audit.cjs --ids lobby --widths 390` (carried to UI-W26).
+- Section UI-W25 closed for items 1 to 4.
+
+## Section UI-W26: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `focus-return.cjs` full default run (the flag change above must not alter the default; confirm). Check: 294 dialogs, 0 focus failures.
+2. Vision: `audit.cjs --ids lobby --widths 390` (UI-W25-5). Check: clean.
+3. Vision: `sr-names.cjs` full default run at 390 px (standing guard). Check: exit 0.
+4. Vision: `title-check.cjs --ids` on the nine arcade routes. Check: 9 tiles, exit 0.
+5. Vision: `arcfilter.cjs` standing guard. Check: exit 0.
+
+Next: UI-W26-1.
