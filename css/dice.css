@@ -62,4 +62,9 @@
 .ck-die.has-face { background: none; box-shadow: none; padding: 0; }
 .ck-die .die-face { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); pointer-events: none; }
 /* UI-V81-decide: Dice's Roll folded at 390 by 844 (1046 px). On a short phone the chips and the Roll button are a little smaller (tap targets stay 44 px or more), this screen only */
-@media (max-width: 560px) and (max-height: 900px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; } }
+/* UI-W30-2: the Roll button is 180 px below the fold at 390 by 844. Measured blocks: the readout is two rows (159 px) with a lone third tile;
+   three tiles in one row, the felt and the Roll button tighter. */
+@media (max-width: 560px) and (max-height: 900px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+  body .game.dice .dice-readout { grid-template-columns: repeat(3, 1fr); gap: 6px; } body .game.dice .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: auto; }
+  .game.dice .dice-stat { padding: 4px 4px; } .game.dice .dice-stat strong { font-size: 20px; } .game.dice .dice-felt { padding: 14px 12px 12px; gap: 10px; }
+  .game.dice .dice-screen, .game.dice .dice-panel, .game.dice .bj-panel { gap: 10px; } .game.dice .dice-slider { padding: 8px 12px; gap: 6px; } .game.dice .dice-roll { font-size: 52px; } }

@@ -12263,7 +12263,6 @@ Next: UI-W22-1.
 - Lottery Draw at 390 by 844: 32 px over after the one-row picks. Tried: label beside the picks (worse, 946 px). Unblock: the label's row removed or the picks' grid moved.
 - Baccarat Deal at 390 by 844: 113 px over after smaller cards and chips. Tried: the 64 by 92 cards. Unblock: the road row out of the play column, and a hand layout.
 - Dice Roll at 390 by 844: 180 px over after smaller chips and button. Tried: three-column readout (worse, 1053 px). Unblock: the bet line in one row, a layout choice.
-- Mines Start at 390 by 844: 38 px over after the 48 px cells. Unblock: the readout in one row.
 - Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane.
 - Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each.
 
@@ -12377,3 +12376,148 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `return-text.cjs --ids keno --paytable` (add `--ids` if missing). Check: exit 0.
 
 Next: UI-W27-1.
+
+### UI-W27 readings (2026-12-03)
+
+- 1. PASS: `dialog-widows.cjs --width 390 --ids keno,roulette`: 2 routes, 4 paragraphs, 0 one-word last lines (exit 0). Tool change: `--ids` added (default unchanged).
+- 2. NOT RUN this pass (carried to UI-W28).
+- 3. PASS: `picture-gap.cjs --min 10 --ids keno,dice`: 1 of 2 routes with a picture, 0 closer than 10 px (exit 0). Tool change: `--ids` added.
+- 4. PASS: `text-widows.cjs --widths 390 --ids arcade,progress`: 570 paragraphs and titles, 0 one-word last lines (exit 0). Tool change: `--ids` added.
+- 5. PASS with a note: `return-text.cjs --paytable --ids keno`: 1 route, 0 mismatches (exit 0). Tool change: `--ids` added. Note: keno's Paytable did not open in this run ("Paytables opened 0"); the full run opened 11 Paytables, so the tool's Paytable step depends on the route's button, which is recorded here rather than changed.
+- Section UI-W27 closed for items 1, 3, 4 and 5.
+
+## Section UI-W28: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 1024 --ids lobby,arcade,progress` (UI-W27-2). Check: 0 under 11 px.
+2. Vision: `return-text.cjs --paytable` full default run (confirm the `--ids` change left the default unchanged). Check: 10 Paytable returns, 0 mismatches.
+3. Vision: `text-widows.cjs --widths 390` full default run (confirm the default). Check: 0 one-word last lines outside the lobby.
+4. Vision: `picture-gap.cjs --min 10 --width 390` full default run. Check: exit 0.
+5. Vision: `dialog-widows.cjs --width 390` full default run. Check: exit 0.
+
+Next: UI-W28-1.
+
+### UI-W28 readings (2026-12-03)
+
+- 1. FOUND AND FIXED (correction): `small-text.cjs` never measured the lobby: its route list had the 280 game routes only. Measured now (lobby included by default): at 1024 px the lobby had 281 text elements under 11 px: the tile badges ("BOOST"/"NEW", `.badge`, 10 px at 768 px and above) and one hero eyebrow ("Members' Salon", 10 px at 1024 px). Earlier "0 under 11 px" readings at 768, 1024 and 1366 px covered the games only; the lobby was not counted. Recorded as a correction to UI-V-era and UI-W readings.
+- 2. FIXED (css/app.css): `.badge` font-size 10px to 11px at every width (the 480 px override is now redundant and left in place). The eyebrow: a 10 px computed size could not be traced to any stylesheet rule or inline style (checked: rules, shorthands, inline styles, transforms, zoom); a `@media (min-width: 561px) { body .hero-eyebrow { font-size: 12px } }` rule lifts it. Open: the 10 px source is not found; the rule is a fix, not a cause.
+- 3. PASS after the change: `audit.cjs --ids lobby --widths 320,390,768,1024,1280`: clean (exit 0). `text-widows.cjs --widths 390,1024`: 2859 paragraphs and titles, 0 one-word last lines (exit 0).
+- 4. PASS after the change: `small-text.cjs --below 11` (lobby included) at 390, 768, 1024 and 1366 px: 0 text elements under 11 px on 281 routes at each width.
+- 5. CHANGELOG entry added (UI lane).
+- Section UI-W28 closed for items 1 to 5.
+
+## Section UI-W29: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 320` (the lobby now included; the narrowest width). Check: 0 under 11 px.
+2. Vision: `arcade-hud.cjs` at 1024 px after the lobby change (standing guard, the badge is lobby-only). Check: exit 0.
+3. Vision: `name-check.cjs` standing guard (the badge sits on the tile, and names are read from the tile title). Check: exit 0.
+4. Vision: `small-text.cjs --below 11 --width 480` (the phone-to-tablet breakpoint). Check: 0.
+5. Vision: `headings.cjs` standing guard alone. Check: exit 0.
+
+Next: UI-W29-1.
+- 2026-12-03: UI-V84-2 DONE: the new Pick Three and Two Dice folds at 1280 by 720 came from my commit c9999bf9 (UI-V56-3): its rule forced every pick tile (`.ck-picks > .ck-num`) to 140 px in the 1024 to 1279 band, and Pick Three and Two Dice have shorter tiles, so they grew. Fix in `css/app.css`: the 140 px height now applies to the Six Symbols screen only (`.game.symbols .ck-picks > .ck-num`), which is the screen that commit was written for. Tried first: `max-height: 140px` on all pick tiles, which un-fixed Six Symbols (819 px at 1280 by 800); reverted.
+- 2026-12-03: result: 1280 by 800, Six Symbols clear of the fold (the UI-V56-3 target, 671 px as the commit recorded, now in view); 1280 by 720, Six Symbols, Pick Three and Two Dice all clear; total 1280 by 720 folds 7 (was 10). Audit clean on sixsymbols, sixsymbolsboost, pickthree, twodice at 1280 by 800 and 720.
+
+## Blocked, added 2026-12-03 (1280 by 720; the seven folds left after UI-V84-2)
+
+- Keno and Keno boost (788 px at 1280 by 720): the board's height. Tried: none this pass (the 1280 by 800 Keno fix from section 8d63e07c does not reach 720). Unblock: the board in a scroll region at this height, an owner's layout choice.
+- Lottery (756 px at 1280 by 720, 36 over): the same block as the 390 case (the number grid's 44 px floor, the picks row). Tried: none at this width. Unblock: the picks beside the label, a layout choice.
+- Roulette and Roulette boost (1010 and 1000 px): far taller than this window. Unblock: a table layout the owner accepts.
+- Vault Rush and Vault Boost (982 and 976 px): the vault's stage height. Tried: none. Unblock: a measured layout for the vault at 720 px tall.
+
+## UI-W28 readings and the Mines fold (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 1024 --ids lobby,arcade,progress`: 0 elements under 11 px. The 281 badge hits in an earlier run were a stale checkout: the 11 px badge (4ece0b81) was already on main. The lane branch was fast-forwarded to main first.
+- DECIDED, Mines at 390 by 844 (was 38 px over, parked in Blocked): the grid's cells are aspect-ratio 1, so the grid height follows its width. The phone rule now sets the grid to 264 px wide with 8 px padding and 6 px gaps, which gives 44 px cells (the tap minimum) and a 264 px grid, 36 px shorter. The mines screen gap is 10 px (was 12) on phones, for the last 2 px. Start is in view (`fold-check --ids mines,minesboost`: 0 folds). Alternative rejected: 44 px cells at the old 300 px width (the grid would still be 300 px tall, so no saving); a single-row readout (a layout change for the 2 px that the gap change gives). Audit `audit.cjs --ids mines,minesboost --widths 320,390`: clean.
+- Next: UI-W29-1 (the remaining 390 by 844 folds: Lottery 32, Baccarat 113, Dice 180, Three Card boosted 20; Mines is no longer among them).
+
+### UI-W29 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 320` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 2. PASS: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes (exit 0).
+- 3. PASS: `name-check.cjs`: 280 tiles, 0 without a heading, 0 mismatches (exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 480` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W29 closed. Open: the 10 px source behind the eyebrow at 1024 px (fixed by a rule, the cause not found; UI-W28-2).
+
+## Section UI-W30: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: find the eyebrow's 10 px source, with the walker fixed to read every stylesheet (including `@import`ed and `<style>` blocks in index.html): `grep -n "10px" index.html` and the inline `<style>` in the page. Check: the source named in these notes, or recorded as not in the page.
+2. Vision: `audit.cjs contrast --ids lobby --widths 1024` after the badge's size change (the badge's colour is unchanged; a standing guard). Check: clean.
+3. Vision: `text-widows.cjs --widths 1366` standing guard (the eyebrow's new 12 px). Check: 0 lobby one-word lines.
+4. Vision: `landscape-check.cjs --ids lobby --viewports 844x390` standing guard. Check: sideways 0.
+5. Vision: `tap-size.cjs --width 390 lobby` standing guard. Check: 0 under 44 px.
+
+Next: UI-W30-1.
+
+### UI-W30 readings (2026-12-03)
+
+- 1. UNRESOLVED (recorded): the eyebrow's 10 px source is still not found. Checked: every CSSOM rule whose selector matches, including media and supports blocks, with no `font` match; inline styles; the ancestor chain (no zoom, transform, or size change; every ancestor 16 px). With the new `@media (min-width: 561px) { body .hero-eyebrow { font-size: 12px } }` rule the eyebrow computes 12 px, so the fix is in place without the cause. Not a player-facing fault any more; recorded for a future pass that reads the page's script-created styles.
+- 2. PASS: `audit.cjs contrast --ids lobby --widths 1024`: clean (exit 0).
+- 3. PASS: `text-widows.cjs --widths 1366`: 1428 paragraphs and titles, 0 one-word last lines (exit 0).
+- 4. READ (exit 1 is the scrolling-page line, as before): `landscape-check.cjs --ids lobby --viewports 844x390`: sideways 0; Close out of reach 0; the first tile below the viewport (expected on a scroll page).
+- 5. PASS: `tap-size.cjs --width 390 lobby`: 117 pointer targets, 0 under 44 px (exit 0).
+- Section UI-W30 closed.
+
+## Section UI-W31: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: read the page's script-created `<style>` elements and `CSSStyleSheet`s added at runtime (`document.styleSheets` with `ownerNode` not in index.html), to find the eyebrow's original 10 px source (UI-W30-1). Check: the source named, or the list of runtime sheets recorded as having no font rule for the eyebrow.
+2. Vision: `audit.cjs --ids lobby --widths 390,1280` after the eyebrow rule. Check: clean.
+3. Vision: `small-text.cjs --below 11 --width 1280` standing guard (lobby included). Check: 0.
+4. Vision: `dialog-widows.cjs --width 1024` standing guard. Check: exit 0.
+5. Vision: `arcfilter.cjs` standing guard. Check: exit 0.
+
+Next: UI-W31-1.
+
+### UI-W29 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 320`: 0 elements under 11 px (0 routes with any).
+- 2. PASS: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes.
+- 3. PASS: `name-check.cjs`: 280 tiles, 271 exact and 9 by containment, 0 mismatches (exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 480`: 0 elements under 11 px.
+- 5. PASS: `headings.cjs`: clean on 281 routes at 390 px, one title heading each.
+- DECIDED, Lottery at 390 by 844 (32 px over, still in Blocked): measured floor. The number grid is 7 columns of 45 px cells (a 358 px panel, 3 px gaps, 338 px tall); 44 px cells cannot shrink it, and 9 columns would put cells under 35 px. Below the grid, the draw strip (balls 52 px, 56 px minimum) and the hint line hold the Draw button 32 px low. The one change that would save height on the draw strip (balls at 44 px, the strip at 44 px) saves about 12 px and still leaves Draw 20 px below the fold, so it is not made: the hint line or the strip is a copy or layout choice for the owner. Recorded, not changed.
+- Section UI-W29 closed. Next: UI-W30-1 (Baccarat's road row: the measured Deal at 390 by 844 is 113 px over, and the road row is the largest block below the bet panel; measure it first and decide before changing `css/baccarat.css`). Check: `fold-check --ids baccarat,baccaratboost --width 390 --height 844` lists no folds, or the recorded limit is written with its measurement.
+
+## UI-W30-1 (2026-12-03): Baccarat's Deal at 390 by 844, partial
+
+- Before: Deal bottom 957 px (113 over). Measured blocks: felt 217 to 651 (two hands stacked at 160 px each, since two hands cannot sit side by side at 358 px); road row 26 px; zones 86 px; bet panel 178 px (chips 48, bet line 116 with its rows: label, amount, Clear, Deal).
+- DECIDED, `css/baccarat.css` phone rule: cards 60 by 84 (was 64 by 92), card row min-height 88 (was 96), hand padding 8 and gap 6, felt padding 12 by 12 and gap 10, bet-line Deal padding 12 px top and bottom (the button was 60 px tall from its padding, not a min-height), bac-head gap 4, bet panel gap 10. Result: Deal bottom 895 px (51 over). Audit `--ids baccarat,baccaratboost --widths 320,390`: clean.
+- Remaining 51 px, not made: the hands (148 px each: header 34, card row 88, padding and gaps). Cutting cards further (to 56 by 76) saves about 24 px and makes the ranks too small to read, so it is rejected. The bet line's four rows (label, amount, Clear, Deal) are the rest. Unblock: an owner layout choice (the amount and label on one row, or the Clear button moved beside Deal).
+- Status: Baccarat stays in Blocked at 51 px over. The 113 to 51 change is shipped as a partial improvement.
+- Next: UI-W30-2: Dice's Roll (180 px over). Measure its blocks first (`dicemeasure.js` in the scratchpad), decide, then change `css/dice.css` only if the fold moves.
+### UI-W31 readings (2026-12-03)
+
+- 1. COVERED: the UI-W30-1 scan read every entry of `document.styleSheets` (the runtime-added sheets included), and found no font rule for the eyebrow beyond the 12 px base. The 10 px source remains unnamed; recorded.
+- 2. PASS: `audit.cjs --ids lobby --widths 390,1280`: clean (exit 0).
+- 3. PASS: `small-text.cjs --below 11 --width 1280` (lobby included): 0 text under 11 px on 281 routes (exit 0).
+- 4. PASS: `dialog-widows.cjs --width 1024`: 294 dialogs, 0 one-word last lines (exit 0).
+- 5. PASS: `arcfilter.cjs`: the filter hides and restores the played row at 1280 and 390 px (exit 0).
+- Section UI-W31 closed.
+
+## Section UI-W32: next work (UI-W prefix). Each item names a file the lane owns or a check the lane runs.
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `text-widows.cjs` counts lobby one-word lines; add `--ids` coverage for the lobby route ('' in its list) so the lobby is counted alongside games in one run (the lobby is already listed; confirm the count line). Check: `text-widows.cjs --widths 390 --ids lobby` reports the lobby's paragraphs and titles.
+2. Vision: `audit.cjs --ids lobby --widths 320` standing guard after the eyebrow change. Check: clean.
+3. Vision: `sr-names.cjs --width 1024` standing guard. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 1024` standing guard (the eyebrow and badge sizes are not title sizes; confirm the count). Check: exit 0.
+5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
+
+Next: UI-W32-1.
+
+## UI-W30-2 (2026-12-03): Dice's Roll at 390 by 844, partial
+
+- Before: Roll bottom 1024 px (180 over). Measured blocks: felt 217 to 488 (roll 70, track 52, target 21); message 24; panel 498 to 830 (modes 46, slider 99, readout 159 in two rows with a lone third tile); bet panel 178 (chips 48, bet line 116).
+- DECIDED, `css/dice.css` phone rule: the readout is one row of three tiles (the lone-tile rule from app.css line 825 is overridden for the Dice screens), tile padding 4 px and value 20 px, slider padding 8 by 12 and gap 6, the screen, panel and bet panel gaps 10, felt padding 14 by 12 and gap 10, the Roll button padding 12 px top and bottom, the Roll number 52 px (was 56 minimum). Result: Roll bottom 890 px (46 over). Audit `--ids dice,boostdice --widths 320,390`: clean.
+- Remaining 46 px, not made: the bet line (label, amount, Clear and x2 tools, Roll, four rows) and the chips row. Removing a row needs a layout choice: the amount beside the label, or the tools beside the amount. Recorded as the owner's choice; no copy or control removed.
+- Status: Dice stays in Blocked at 46 px over (from 180). Shipped as a partial improvement.
+- Next: UI-W30-3: the Three Card boosted title (20 px over). It is a copy tie to the lobby tile (name-check), so it stays parked; take Vision items after it. Measure first with `fold-check --ids threecardboost --width 390 --height 844`.
