@@ -18851,3 +18851,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9r-5 (Vision): the arcade and lobby pages have no sideways scroll after the search change (the full audit, background). Check: `node tools/ui/audit.cjs --report FILE` exit 0 (background, one exit wait). Files: none unless it fails.
 - Next: UI-V9r-1.
 
+## UI-V9r results (2026-12-03)
+- V9r-1: the 80-character query at 320 px → no sideways scroll. Pass.
+- V9r-2: an empty query at 320 px → no sideways scroll (the decorative `hero-rays` is clipped). Pass.
+- V9r-3: the field's scroll width (768) is its typed text; a single-line input scrolls its own text and the page does not scroll (V9r-1). Pass as the item's intent (text stays in the field's box).
+- V9r-4: "gem rush" at 320 px → "4 games match “gem rush”", inside its box. Pass.
+- V9r-5: full layout audit `node tools/ui/audit.cjs --report` → "AUDIT: clean (280 game screens and the lobby)", exit 0. Pass.
+- Next: write the UI-V9s queue (the UI-V9r queue is done).
+
