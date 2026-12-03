@@ -12350,3 +12350,30 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W26-1.
 - 2026-12-03: UI-V83-1 READ: `fold-check.cjs --width 1280 --height 720`: 10 folds (keno and kenoboost 788, lottery 749, pickthree and pickthreeboost 763, roulette and rouletteboost 1010, twodice and twodiceboost 737, vaultrush 982). No baseline at this size in these notes; recorded as a reading, not a regression. UI-V83-2 PASS: `small-text.cjs --below 13 --width 1280`: 0 elements under 13 px.
+
+## UI-V84 (2026-12-03): the 1280 by 720 folds against a valid baseline (commit 5a3a330e, the first with the height flag)
+
+- 1. DONE: baseline `fold-check.cjs --width 1280 --height 720` at 5a3a330e: 14 folds (boostdice 763, diceduel and diceduelboost 772, keno and kenoboost 912, lottery 789, roulette and rouletteboost 1010, sixsymbols and sixsymbolsboost 847, threecard and threecardboost 767, vaultboost 976, vaultrush 982). (The earlier baseline run at 96f6ff2f ignored the flags, so it is not comparable at this size.)
+- Now (1280 by 720): 10 folds. Cleared since the baseline: boostdice, diceduel, diceduelboost, sixsymbols, sixsymbolsboost, threecard, threecardboost, vaultboost, and Keno, Lottery, which moved up (keno 912 to 788, lottery 789 to 749).
+- NEW since the baseline: pickthree and pickthreeboost (763 px) and twodice and twodiceboost (737 px). Not in the baseline's list, so they fold now and did not at 5a3a330e. Cause not yet found. Next item (UI-V84-2): find the commit that moved them, with `git log -S` on the two routes' CSS, and decide whether it is the lane's change (fix in the lane's file) or another lane's (record a cross-lane note).
+
+### UI-W26 readings (2026-12-03)
+
+- 1. PASS: `focus-return.cjs` full default run: 294 dialogs, 0 focus failures (exit 0). The `--ids` change did not alter the default.
+- 2. PASS: `audit.cjs --ids lobby --widths 390`: clean (exit 0).
+- 3. PASS: `sr-names.cjs --width 390` full run: 281 routes, every visible control named (exit 0).
+- 4. PASS: `title-check.cjs --ids` on the nine arcade routes: 9 titles naming the game, 0 mismatches (exit 0).
+- 5. PASS: `arcfilter.cjs`: the filter hides and restores the played row at 1280 and 390 px (exit 0).
+- Section UI-W26 closed.
+
+## Section UI-W27: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `dialog-widows.cjs --ids keno,roulette --width 390` (the dialog paragraphs on two games, one run, to check `--ids` on this tool). Check: a count per route; add `--ids` to the tool if it is missing, default unchanged.
+2. Vision: `small-text.cjs --below 11 --width 1024 --ids lobby,arcade,progress` standing guard. Check: 0 under 11 px.
+3. Vision: `picture-gap.cjs --ids keno,dice --min 10` (add `--ids` if missing, default unchanged). Check: 2 routes, exit 0 each.
+4. Vision: `text-widows.cjs --ids arcade,progress --widths 390` (add `--ids` if missing). Check: 0 one-word last lines.
+5. Vision: `return-text.cjs --ids keno --paytable` (add `--ids` if missing). Check: exit 0.
+
+Next: UI-W27-1.
