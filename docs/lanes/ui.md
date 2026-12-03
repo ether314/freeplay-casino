@@ -12845,3 +12845,9 @@ Next: UI-W48-3: `node tools/ui/text-widows.cjs --widths 1024` on all routes; fix
 - Section UI-W48 closed.
 
 Next: UI-W50-1: write five new Vision items (the tablet width 561 to 768 px is now measured for taps; next: the Paytable Close and dialog controls at 768 px, the hero at 561 px, the tile grid at 600 px, the balance pill at 600 px, and `fold-check --width 768`), each with its check, and start the first.
+- UI-W35 Vision 5, DONE (2026-12-03): `text-widows.cjs --widths 390 --ids dice,boostdice,baccarat,baccaratboost,lottery`: 585 paragraphs and titles on 6 screens and the lobby, 0 one-word last lines (exit 0).
+- Next: Vision 3 (the contrast run in the background, with one wait) and Vision 4 (landscape phones).
+- UI-W35 Vision 3, DONE (2026-12-03): `audit.cjs contrast --ids lottery,mines,minesboost,dice,baccarat,threecard` at 390 and 1280 px: clean, 12 screens (exit 0). No colour was changed; this confirms the spacing changes left the contrast alone.
+- Next: Vision 4 (landscape phones, `landscape-check.cjs` on the band routes).
+- UI-W35 Vision 4, MEASURED and recorded (2026-12-03): `landscape-check.cjs` (its `--ids` flag does not exist, so it ran the 12 screens at 844 by 390 and 667 by 375): sideways scroll 0, dialogs' Close out of reach 0, main action below the viewport 12 (the height limit the README records; the phone-landscape height is 375 to 390 px, so a main action sits below it on every game screen). No change: the height limit is recorded, not fixed (README: "The button count is a height limit"). Note for the tool: an `--ids` flag would make the band check quicker; not added here (the tool is not the lane's).
+- UI-W35 Vision list: 1, 2, 3, 4 and 5 done. The queue is empty of unblocked items again: the next session starts from the decisions in this file.
