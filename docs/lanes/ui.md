@@ -14619,3 +14619,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
   4. Dice at 320 px: `node tools/ui/small-text.cjs --below 11 --width 320 --ids dice`; any UI-lane class under 11 px is raised or recorded as a limit.
   5. Standing after any lobby change: `full-achievements.cjs --widows` and `max-balance.cjs` (exit 0).
 - Next (after the UI-W148 queue on main): UI-W146-Q1 (roulette tap sizes at 390 px).
+
+
+## UI-W149 result (2026-12-03): all clean
+
+- Progress at 320 px: audit clean; cards stack in one column, no sideways scroll; claim buttons fit (the dimmed "Claim 30 XP" is the disabled state before a first round). No change.
+- Whack-a-Gem at 390 px: audit clean; three stat boxes, start card and rules text fit; no sideways scroll.
+- Progress tables at 390 px: audit clean; no sideways scroll.
+- Lobby search "dice" at 390 px: audit clean; 68 results (the query matches descriptions); the query and filter pills fit; results follow below.
+- Achievements list at 390 px: two columns, locked tiles dimmed by design, text wraps inside each tile.
+
+## Section UI-W150: next queue, by looking
+
+1. Arcade hub at 390 px: screenshot the mini-game tiles. Check: `audit --ids arcade --widths 390` exit 0 plus the viewport read (route id checked first with `audit list`).
+2. Stack Tower at 320 px: screenshot the start card and stat boxes. Check: `audit --ids stacktower --widths 320` exit 0 plus the viewport read (route id checked first).
+3. Whack-a-Gem at 1280 px: screenshot the start card. Check: `audit --ids whack --widths 1280` exit 0 plus the viewport read.
+4. Vault Rush at 1280 px: screenshot the machine and controls. Check: `audit --ids vaultrush --widths 1280` exit 0 plus the viewport read.
+5. Sloth at 390 px: screenshot the start card. Check: `audit --ids sloth --widths 390` exit 0 plus the viewport read (route id checked first).
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W150-1 (arcade hub at 390 px).
