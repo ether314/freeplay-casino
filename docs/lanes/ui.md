@@ -11014,4 +11014,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. The "Perfect score" and "First play" hints under each table name at 320 px. Check: a reading of which lines are one word; a fix in app.css only if a line is one word.
 5. The Progress page's "Your progress" heading and subtitle at 320 px. Check: a reading; no one-word last line.
 
-Next: UI-V47-1.
+- 2026-12-03: UI-V47-1 PASS, no change: `text-widows.cjs` lists no Arcade or Progress line at 320, 390 or 1280 px. Its only findings are three lobby tile titles at 390 and one at 1280 (the recorded limit, section 104), which is why its exit is 1.
+- 2026-12-03: UI-V47-2 PASS, no change: `small-text.cjs --below 11 --width 320` counts 0 text elements under 11 px across all 280 routes (the `--ids` option is not read by this script; it ran every route, which is still the answer).
+- 2026-12-03: UI-V47-3 PASS: `arcade-hud.cjs --widths 320,390`: nine arcade routes, no overflow and no "null" text, exit 0.
+- 2026-12-03: UI-V47-4 and UI-V47-5 PASS, no change: the hints and the Progress heading at 320 px have no one-word last line (the widow check above).
+- Section UI-V47 closed.
+
+## Section UI-V48: the Arcade page's next pass (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Arcade "Top bests" list (`ol.arcade-top`) at 390 px: the score and unit ("· 120 points") sit on one line per row. Check: a reading at 320 and 390 px; a fix in app.css only if a row breaks inside the score.
+2. Vision: the Arcade page's "Clear recent scores" and "Default order" buttons at 320 px: both on one row or cleanly stacked, with the 8 px gap kept. Check: a reading; the audit clean at 320.
+3. Vision: the Arcade table's sort headers at 1280 px: the active arrow and the header underline do not change the column width. Check: a reading of the header row's height before and after a sort.
+4. Vision: `focus-return.cjs` on the Arcade page's sort buttons (keyboard focus stays on the header after a sort). Check: exit 0.
+5. Vision: `return-text.cjs --lobby` after the copy changes of UI-V37. Check: exit 0.
+
+Next: UI-V48-1.
