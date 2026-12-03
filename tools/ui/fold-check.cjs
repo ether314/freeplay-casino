@@ -33,7 +33,8 @@ const MEASURE = `(() => {
   const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
   // Added 2026-12-03 (ui lane, block 995 item 5): Call, Launch, Drop a ball, Drop a coin and Start race were not measured, so Coin Pusher's Drop a
   // coin sat 48 px below the fold while this check reported none, and Bingo's Call and Marble Race's Start race were missed the same way.
-  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'start race', 'call', 'launch', 'drop a ball', 'drop a coin'];
+  // Added 2026-12-03 (ui lane, block 1013 item 1): Race (Dice Race and Dice Race Boost) was not measured, so those two routes were skipped.
+  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'race', 'start race', 'call', 'launch', 'drop a ball', 'drop a coin'];
   const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && ACTIONS.includes(e.textContent.trim().toLowerCase()));
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
