@@ -22,8 +22,11 @@ DEFAULT = 95
 # pictures written at a width other than their PNG's (art lane, round one hundred and forty-six, SC): the Gem Rush logo is drawn at
 # 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px.
 # The SPIN pill (spin-gem, the base route below 2.5 density) is drawn at 97 to 138 CSS px, so its 560 px PNG is written at 256 px (SE, round 146)
-VARIANTS = {"tile-gem-rush": [("-384", 384), ("-160", 160)], "crest-gem": [("-224", 224), ("-112", 112)], "coin-stack": [("-80", 80), ("-40", 40)], "blackjack-card": [("-128", 128), ("-256", 256)], "roulette-wheel": [("-256", 256)]}
+VARIANTS = {"tile-gem-rush": [("-384", 384), ("-192", 192)], "crest-gem": [("-224", 224), ("-112", 112)], "coin-stack": [("-80", 80), ("-40", 40)], "blackjack-card": [("-128", 128), ("-256", 256)], "roulette-wheel": [("-256", 256)]}
 WIDTH = {"logo-gem-rush": 480, "spin-gem": 256}
+# variants written lossless: the 1x lobby tile (154 device px) reads 30.9 dB as a q95 WebP and 45.9 dB lossless, against the 576 px source
+# (art lane, queue 187: the 1x tile now takes the 192 copy, which is lossless; the old 160 q95 copy is retired)
+LOSSLESS_VARIANTS = {"tile-gem-rush-192"}
 
 total_png = total_webp = 0
 for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
@@ -43,7 +46,11 @@ for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
         small = Image.open(src).convert("RGBA")
         small.load()
         small = small.convert("RGBa").resize((w, w * small.height // small.width), Image.LANCZOS).convert("RGBA")
-        small.save(os.path.join(MACHINE, name + suffix + ".webp"), "WEBP", quality=q, method=6)
+        out_v = os.path.join(MACHINE, name + suffix + ".webp")
+        if name + suffix in LOSSLESS_VARIANTS:
+            small.save(out_v, "WEBP", lossless=True, method=6)
+        else:
+            small.save(out_v, "WEBP", quality=q, method=6)
     a, b = os.path.getsize(src), os.path.getsize(out)
     total_png += a
     total_webp += b

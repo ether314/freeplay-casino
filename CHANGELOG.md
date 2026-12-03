@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush lobby tile is sharper on a 1x screen
+
+On a laptop or any 1x screen, the Gem Rush tile's picture is now a lossless 192 px copy instead of a lossy 160 px one, so the ring, the crown and the diamond keep their edges at its drawn size (about 154 px). The page takes 19 KB more on those screens only; phones and 2x and 3x screens are unchanged.
+
 ## UI lane: the crash cash-out choices fit one row at 320 px too
 
 At 320 px the five auto cash-out choices use slightly narrower buttons, so they sit in one row.

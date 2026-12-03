@@ -23,9 +23,8 @@ BG = (30, 20, 40, 255)
 BAR = 39.0
 # Accepted limits: copies under the bar that the art lane has decided to keep, each with its reason
 # (the lane's notes in docs/lanes/art.md hold the measurement). A limit is printed, not failed.
-ACCEPTED = {
-    'tile-gem-rush-160.webp': 'KU (2026-11-30): the Gem Rush tile is a lossy encode, accepted by the art lane; drawn at 154 px it reads about 32 dB (the 384 copy reads 43.3 dB at the same size)',
-}
+# (queue 187: the Gem Rush tile's 1x copy is now the lossless 192 px file, 45.9 dB at 154 px; the 160 px lossy limit that was here is retired)
+ACCEPTED = {}
 
 
 def load(path, size):

@@ -7370,3 +7370,11 @@ Queue, one-hundred-eighty-seventh (2026-12-03)
 Queue, one-hundred-eighty-sixth, second session (2026-12-03, claude/festive-wright-aizz9r): item 1 re-measured against a fresh truth with the same figures (sloth 41.8, envy 40.7 lossy, pride 99 lossless at 293 px; nothing under 40 dB; no change). Item 2 was run by the other session above, so my sweep was stopped before it finished and writes nothing. Item 3 corrected: the ui lane did reply on origin/main (`cross-lane.md`, 2026-12-03, the 320 px Paytable note); answered there with a measurement, no change (the table is 264 px in a 252 px box, 12 px inside the dialog on both sides, not 2 px).
 
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 187 item 1 (the lobby at 1440 by 900, 1x), running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-seventh, results (2026-12-03)
+1. Lobby at 1440 by 900, 1x: DONE, RESULT every icon at or above 39 dB (7 raster copies). Before the tile change the Gem Rush tile's 160 px copy read 31.8 dB at 154 px (the accepted limit, KU); after it, the 192 px copy reads 42.9 dB (scratchpad: `q187/lobby-1440-after.txt`).
+2. Lobby at 1536 by 864, 1x: DONE, RESULT every icon at or above 39 dB (`q187/lobby-1536-after.txt`). Same tile result as item 1.
+3. A change, not a check (the queue 161 proposal, left open since then): the 1x Gem Rush tile now takes `tile-gem-rush-192.webp`, lossless, 26,986 B (was 7,562 B lossy 160). `js/lobby.js` one attribute (a cross-lane change for the art lane, logged in `cross-lane.md`), `tools/assets/machine-webp.py` writes the 192 lossless (`LOSSLESS_VARIANTS`) and no longer the 160, `tools/playtest/win-psnr.py` loses its 160 accepted limit (`ACCEPTED` is empty), and `assets/machine/tile-gem-rush-160.webp` is removed (nothing else referenced it). The lobby's first load at 390 px, 1x: 825 KB, within the 1,120 KB budget.
+4. ui reply check: the newest ui-to-art entry in `cross-lane.md` on origin/main is the 320 px Paytable note, answered in queue 186. Nothing newer.
+
+Item 3 is the change in this ship.
