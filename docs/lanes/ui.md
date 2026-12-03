@@ -23154,3 +23154,8 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the lobby's `.jump-chip` text colour stays at 4.5:1 on its 60%-edge chip at 390 px (the edge change must not change text). Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --width 390`.
 2. Game screens: the `.numbers-btn` label stays at 4.5:1 on its fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route dice --sel ".numbers-btn" --width 390`.
 - Next: UI-W387-1.
+
+## UI-W387 results (2026-12-03)
+- 1. Jump chip text, 390 px (after visiting dice and slots): 2 measured, lowest 16.50:1. Pass; the edge change did not touch the text.
+- 2. "Your numbers" label, 390 px: 16.53:1. Pass.
+- Next section: none queued yet. The lane's next step is UI-W388: write five Vision items from the edge work (for example, the chips' edge on the bet row, the featured card's edge, the tile edge on hover) each with its check, then start the first.
