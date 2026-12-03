@@ -9207,4 +9207,15 @@ Queue, three-hundred-and-forty-fourth (2026-12-03)
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 40a7b3ac. Check: one line here.
 4. The lobby hero's backdrop banding at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png>`, then `python3 tools/playtest/band-steps.py band <out.png> --row Y:X0:X1` on two rows of the hero's dark gradient, chosen from the screenshot. Check: the step counts; any run of 3 or more levels becomes an item.
 
-Next: queue 344 item 2.
+Queue, three-hundred-and-forty-fourth, results (2026-12-03, continued)
+1. The largest picture's lossless encode: DONE, no gain (above).
+2. The Boost plate against its source: DONE, decided keep. A dry run (scratchpad, nothing written) of the script's `warm()` on `gemrush-plaque.png` (hue −18) against the shipped `gemrush-plaque-boost.webp`: 35.58 dB at width 146 (phone 1x), 33.22 at 292 (phone 2x), 35.32 at 160, 33.88 at 246, 31.00 at 492 (desktop 2x). Under 39 dB at every width. The base plate, by contrast, matches its master exactly (99 dB). So the shipped Boost plate is not what the script makes now. The three pictures side by side (`q344-plaque-sheet.png`, scratchpad: base, shifted master, shipped Boost) share the layout and the gems, and differ in the hue band and the top highlight. Decision: keep the shipped copper plate, since a re-derivation is a visible hue shift and needs a person's look. Recorded as a person-only item in REVIEW.md. Rejected: re-derive now (a visible change without a look).
+3. ui reply check: DONE. 0 new replies since 5ce4c78c: `git diff 5ce4c78c..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+4. The lobby hero's banding at 390 by 844, 2x (`q344-lobby-390-2x.png`, scratchpad): DONE. Two dark gradient rows are clean: y 120 (x 20 to 120) has 0 steps of 3 or more, largest step 2; y 260 (x 20 to 120) has 0, largest step 1. The row at y 320 (x 300 to 380) crosses the hero's picture, so its 28 steps sit at the picture's edges, not in a gradient; not counted as banding. Row choice noted for the next check.
+
+Queue, three-hundred-and-forty-fifth (2026-12-03)
+1. The lobby hero's banding at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 "" <out.png>`, then `python3 tools/playtest/band-steps.py band <out.png> --row Y:X0:X1` on two rows that lie in the hero's dark gradient at this size (pick them from the screenshot's dark left margin, and say which). Check: the step counts; a run of 3 or more levels becomes an item.
+2. The Boost plate's look, for the person-only item: `node tools/playtest/art-shot.cjs 390 844 2 slotsboost <out.png>` and `... slots <out.png>`, read the plate beside its base by eye, and write one line on the hue and the highlight (no decision: the owner decides, REVIEW.md). Check: the line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 5ce4c78c. Check: one line here.
+
+Next: queue 345 item 1.
