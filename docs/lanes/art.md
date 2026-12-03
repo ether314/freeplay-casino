@@ -5130,3 +5130,12 @@ Written when the twenty-second queue closed. Each item names its check; the prem
 Twenty-third item 2 (DONE 2026-12-03, PIL premultiplied PSNR, Vault Paytable copies at 390 by 844, 2x, 104 device px, against the 384 sources; the page takes the -192 copies, 1.85 times, over-size, bytes only, accepted by the games lane in 600eda5d): crown 48.8 dB; diamond 50.9; seven 52.7; bars 53.6; emerald 51.2; amethyst 50.8; topaz 51.1; ruby 51.8. All pass the 39 dB bar. No new item.
 
 Twenty-third item 1 (DONE 2026-12-03, shipped with the cross-lane line in cross-lane.md): the base Gem Rush Paytable's crown takes `crown-96.webp` by a plain src (`js/games/slots.js`, `payCrown` in `showPaytable`), not the srcset. Measured: crown-96 at 72 device px 46.0 dB (crown-144 at 72 px: 38.8 dB). `sprite-ratio --routes slots --cases 390x844@2,320x568@2,1280x800@1 --webgl-off`: 0 new out-of-band rows; parked 8 to 7 at 390 by 844 (crown now in band), 8 at 320 and 1280 (the 144 icons remain over-size, bytes only). The reels keep their srcset: out 0. The other seven Paytable icons still take their 144 copies, over-size, bytes only, parked. Next: twenty-third item 2 is done; item 3 repeats each run.
+
+Twenty-third item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill. Both suggestions stay open. No change.
+
+### Queue, twenty-fourth (2026-12-03)
+Written when the twenty-third queue closed. Each item names its check.
+
+1. Re-run the sprite tool on every route at 390 by 844, 2x, and 320 by 568, 2x, with WebGL off, and count the parked rows by route. Check: the counts in these notes; any new out-of-band row is fixed before the next item.
+2. The HD Gem Rush's Paytable (`gemhd`, the 3D icons) at 1280 by 800, 1x: the copies it takes for each symbol, with PSNR at the drawn size, one line each. Check: nine lines; any under 39 dB gets its own item.
+3. Item 3 of the twenty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
