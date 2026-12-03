@@ -11250,4 +11250,8 @@ Next: UI-V58-2 (lottery).
 - 2026-12-03: UI-V58-3 PARKED (Blocked-candidate, two attempts): keno's Play at 1024 by 768 px is 788 px; the fold is 768 px, so it needs 20 px. Tried: a 360 px board (828 px, its payout pills wrap onto more rows); a 340 px board (812 px); the 380 px board with a 6 px gap (782 px, still over); plus board padding 6 px and cell gap 4 px (781 px). The gap rule was removed again because it did not clear the fold. The remaining height is in the payout pills and the bet panel below the board, a layout choice for the next pass.
 - Note on `fold-check.cjs` (noise, not a fix): the `dice` route's Roll measured 773, then 769 px in two runs, and `threecard` appeared once at 777 px and not in the next run. Their contents vary between runs, so a single fold-check run is not a gate for these two; rerun before deciding.
 
-Next: UI-V58-4 (threecardboost's Deal at 1366 by 768: 777 px, 9 px over; re-measure first because the threecard reading is noisy), then UI-V58-5 (roulette stays Blocked).
+- 2026-12-03: UI-V58-4 PASS, no change: threecard and threecardboost's Deal at 1366 by 768 px ends at 767 px in both loads of each route. The earlier 777 px reading (UI-V57-3) came from a different page state; the Deal is on the edge of the fold, not over it. Recorded.
+- 2026-12-03: UI-V58-5: roulette stays Blocked (no change).
+- Section UI-V58 closed. Open in the fold work: keno's Play at 1024 by 768 (parked, UI-V58-3), roulette (Blocked, UI-V56-6).
+
+Next: write UI-V59 from the Vision list before starting its first item.
