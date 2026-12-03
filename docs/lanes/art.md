@@ -6177,3 +6177,8 @@ Written when the ninety-third queue closed. The 1x phone halo draw path and the 
 1. Reel copies at 1024 by 768, 2x (a landscape tablet): `reelv2all.cjs` with `W=1024 H=768 DPR=2`, then `reelpsnr.py` at the drawn device px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
 2. Lobby symbols at 768 by 1024, 2x (a portrait tablet): `lobby390.cjs` with `W=768 H=1024 DPR=2`, then `ptpsnr.py` at the drawn px for each tile. Check: a line per tile; any under 39 dB gets a fix or a parked line.
 3. Item 3 of ninety-third repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-fourth, results (2026-12-03)
+1. Reel copies at 1024 by 768, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px), the same size as the 1280 by 800 run. All symbols but star were measured there (45.5 to 51.0 dB). Star-288 at 206 px: 54.1 dB.
+2. Lobby symbols at 768 by 1024, 2x: carried to the next queue (not run in this pass).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
