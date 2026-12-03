@@ -7964,3 +7964,13 @@ Queue, two-hundred-and-forty-third (2026-12-03)
 1. Paytable (slots) at 1280 by 720, 1x: `SIZES=1280x720@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 2. Sins at 1280 by 720, 1x, direct check of the seven 288s at 119 px (the 720p desktop's 1x band): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-forty-third, results (2026-12-03)
+1. Paytable (slots) at 1280 by 720, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 119 px (direct, the 720p desktop's 1x band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-forty-fourth (2026-12-03)
+1. Watch-table summary: write one line per sins copy listing its lowest real-band value (233 to 260 px), so the next run reads one table, not twenty entries. Edit `docs/lanes/art.md` only (add one line under the watch table): sloth 39.2 to 39.6 (233 to 260 px), greed 40.1 to 40.4, envy 40.8 to 41.1, gluttony 41.8 to 42.1, wrath 43.3 to 43.6, lust 43.4 to 43.7, pride 51.5 to 52.8. Check: the line exists and the figures match queues 200, 209 and 211.
+2. Sins at 1680 by 1050, 1x, direct check of the seven 288s at 150 px (the large laptop's 1x band, not yet recorded at this width): `python3 -I tools/playtest/win-psnr.py 150 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
