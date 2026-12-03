@@ -6411,3 +6411,10 @@ Queue, one-hundred-tenth, results (2026-12-03)
 1. Sins at 1920 by 1080, 2x: DONE, no change. Lust (97 spins) and sloth (15 spins) drew only the 384 masters (greed, wrath, gluttony, sloth, lust at 295 to 299 px). No 288 was drawn at this width; masters are 99 dB by construction.
 2. Watch-list refresh: DONE. Values match the table to 0.1 dB: diamond-64 at 57 px 40.3, crown-64 at 57 px 40.4, diamond-96 at 88 px 39.6, crown-96 at 88 px 40.1, star-burst-288 at 206 px 40.3. No change to the table.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+3. ui reply check, repeats each run: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-eleventh (2026-12-03)
+Written when the one-hundred-tenth queue closed. Nothing is parked. The checks now repeat, so this queue builds the tool that runs them.
+1. A sweep for the win copies: `tools/playtest/win-sweep.cjs`, which runs `win-draws.cjs` at a list of sizes (the phone, tablet and desktop sizes this lane checks), collects each win picture and its drawn px, and prints `ptpsnr.py`-style PSNR for each (master from the same directory, sins from `assets/sins/win/`). Check: a run at two sizes (390 by 844 at 2x, 1024 by 768 at 1x) prints a line per file with its PSNR, and exits 1 if any copy is under 39 dB.
+2. Document the sweep in the lane notes (how to run it, its time budget, what it prints). Check: the notes name the command and the exit code.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
