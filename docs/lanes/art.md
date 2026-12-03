@@ -5082,3 +5082,9 @@ Twentieth items 1, 2 and 4 (2026-12-03, PIL, premultiplied, 39 dB bar):
 3. The base Gem Rush (`slots`) Paytable's icons at 390 by 844, 2x: the same network log, and the PSNR of the copy taken for the seven, one line. Check: one line in the notes.
 4. The desktop reel symbols at 1280 by 800, 1x: the copy each reel takes (the reel's `spriteImg`), and its PSNR at the drawn size, one line on any under 39 dB. Check: the figures in the notes.
 5. The ui lane's reply on the Vault icon column and the Vault pill: one line per run. Check: one line in the notes.
+
+Twenty-first item 1 (partly done, 2026-12-03, `q107/paynet.cjs`, the HD Paytable at 1280 by 800, 1x):
+- With WebGL on (the sprite-ratio default), the HD Paytable icons are `pt-sprite` at 68 CSS px and take the 96 copy at 1.41 times (`sprite-ratio --cases 1280x800@1`: 9 sprites, 0 out). In band.
+- With WebGL off (`--disable-webgl`), the Paytable's icons are 48 CSS px with NO `pt-sprite` class, and they request 128 or 144 copies (crown-128, diamond-144, seven-gem-144, bars-144, emerald-128, amethyst-128, topaz-128, ruby-128): 2.7 to 3.0 times, over-size, bytes only (the image is sharp, not soft).
+- The 48 px copies exist and pass at their drawn size: ruby 59.0, topaz 59.9, amethyst 59.9, emerald 59.3, diamond 61.0, bars 61.2, seven-gem 63.2, star 61.2, crown 59.7 dB. The 48 set is 19,654 bytes against 52,248 for the 128/144 set.
+- Not yet identified: the code that draws the class-less 48 px icons (it is not `spriteIcon`, which adds `pt-sprite`, and not the WebGL reel texture in `gem3d.js` near line 126). Next run: find the WebGL-off Paytable path (grep for the 48 CSS px icon, or the `.paytable img` rule in `css/app.css` and `css/scene.css`), then decide the 48 copy there; the 48 copies are the candidate, measured above. No change yet.
