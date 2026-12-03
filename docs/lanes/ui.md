@@ -17727,3 +17727,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: `audit --ids twobag,letitride,sumtoten --widths 1280` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W211b-1.
+
+## UI-W211b result (2026-12-03): crash, edgewalk, twobag, letitride, sumtoten clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids crash,crashboost,edgewalk --widths 390`: exit 0.
+- 2. `audit --ids twobag,letitride,sumtoten --widths 1280`: exit 0.
+
+## Section UI-W212b: next queue (2026-12-03)
+1. Vision: `audit --ids gemstack,gemswap,gemhd --widths 768` exit 0.
+2. Vision: `audit --ids rollflip,newhighboost,sixagainboost --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W212b-1.
