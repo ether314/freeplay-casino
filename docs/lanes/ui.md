@@ -22963,3 +22963,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Dialogs: "Your numbers" closes on a backdrop tap at 390 px. Check: probe a click outside the dialog rectangle and confirm the dialog is closed.
 5. Lobby: the recent-games jump row wraps without a lone chip on the last row at 390 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 390` (the `.jump-list` lone-pill rule).
 - Next: UI-W376-5 (jump-row lone chip at 390 px), then UI-W376-1.
+
+## UI-W376 results (2026-12-03)
+- 1. ENTER cue at 320 px: `.tile-play` is shown (display flex, opacity 1) and sits inside `.tile-info`. Pass, no change.
+- 2. Game header return line at 320 px: 13 px ("1 to 100 · 96% return"). Pass, no change.
+- 3. Search placeholder contrast at 390 px: placeholder colour rgb(217, 207, 191) on the dark field, about 11:1 by computed colours (not pixel-measured; the text-contrast tool does not read `::placeholder`). Pass by estimate, recorded as a limit.
+- 4. "Your numbers" backdrop tap at 390 px: a tap at (10, 10) closes the dialog. Pass, no change.
+- 5. Lobby jump row at 390 px: `audit --ids lobby --widths 390` clean. Pass, no change.
+
+## Section UI-W377: five more Vision items, each with its check
+1. Lobby tiles: the badge ("NEW", "PLAY") keeps 4.5:1 contrast on its fill at 390 px. Check: `node tools/ui/text-contrast.cjs --route lobby --sel ".tile .badge" --width 390`.
+2. Game screens: the "Your numbers" button keeps a 2 px focus ring at 390 px. Check: `node tools/ui/focus-return.cjs --width 390` plus a focus-outline probe on `.numbers-btn`.
+3. Lobby hero: the coin image has alt text empty and is decorative at 390 px. Check: probe `.hero-3d img` alt attribute is `""` or the element is `aria-hidden`.
+4. Game headers: the title does not wrap to three lines at 320 px. Check: probe `.game-head h1` (or the title element) height against its line-height at 320 px across dice, slots, roulette.
+5. Lobby: the search count line is readable (12px or larger) at 390 px. Check: `node tools/ui/small-text.cjs --below 12` names no `.search-count` line.
+- Next: UI-W377-4 (game title line count at 320 px), then UI-W377-2.
