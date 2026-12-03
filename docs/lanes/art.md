@@ -6334,6 +6334,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
 | `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
+| `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
@@ -6536,4 +6537,15 @@ Queue, one-hundred-twentieth (2026-12-03)
 Written when the one-hundred-nineteenth queue closed. Nothing is parked.
 1. Lobby tiles at 1920 by 1080, 1x, after a scroll: `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img SCROLL=1 node tools/playtest/paytable-sweep.cjs`, output to a file. Check: the RESULT line and the lowest image (add it to the watch table if under 41 dB).
 2. Lobby tiles at 768 by 1024, 2x, after a scroll: the same at `SIZES=768x1024@2`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-nineteenth, results (2026-12-03)
+Items 1 and 2 of this queue are closed below; the other lines are the round's entries.
+- The lobby at 1920 by 1080, 1x after a scroll (110 images): the sweep found two things. (a) `star-144.webp` at 126 px reads 40.5 dB: WATCH, now in the table. (b) `tile-gem-rush-160.webp` at 154 px reads 31.8 dB: the same lossy Gem Rush tile that KU (2026-11-30) measured at 30.8 dB and accepted; re-measured, not re-decided. Its 160 copy is 7.5 KB; a lossless 160 copy would be 24 KB and reads 62.7 dB at 160 px but only 38.7 dB at 154 px, and a 192 copy (32 KB) would read 46.3 dB at 154 px. A srcset change in `js/lobby.js` (ui lane's file) would be the fix; the lane's accepted limit stands, so none is made here. The limit is in `ACCEPTED` in `win-psnr.py`, with its reason, so the sweep prints it and does not fail on it.
+- Also the bug in `win-psnr.py` found this round: the size list lacked 144, 160, 256 and 576, so `star-144` and `tile-gem-rush-160` were read as masters (99 dB by construction). Fixed: the list is now 64, 96, 128, 144, 160, 192, 256, 288, 384, 576.
+
+Queue, one-hundred-twentieth (2026-12-03)
+Written when the one-hundred-nineteenth queue closed. Nothing is parked.
+1. Lobby tiles at 768 by 1024, 2x, after a scroll: `SIZES=768x1024@2 IDS= CLICK=0 SELECTOR=img SCROLL=1 node tools/playtest/paytable-sweep.cjs`, output to a file, exit code read directly. Check: the RESULT line, the lowest image, and any copy under 41 dB as a watch line.
+2. Win and Paytable sweep at 390 by 844, 1x (`SIZES=390x844@1 IDS=slots node tools/playtest/paytable-sweep.cjs`, then `win-sweep.cjs` at the same size): check both RESULT lines.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
