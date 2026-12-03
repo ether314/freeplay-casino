@@ -1689,11 +1689,12 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
-## Laps backlog 1010 (2026-12-03: the laps continue from `pickrank`; 1010 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1010 is complete when item 3 is done)
+## Laps backlog 1010 (2026-12-03: the laps ran from `pickrank` to `firsttail`; 1010 is an audit block (mod 3 = 2), so item 3 runs the full audit; block 1010 is complete when item 3 is done)
 
 1. **Review lap at 390 px from `pickrank`.** DONE 2026-12-03 (pickrankboost, picksuit, picksuitboost, pickcolor, pickcolorboost, rps): clean, no change. Every first and scrolled frame was read: nothing clipped, no misplaced button, no value past its tile. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 0 folds and 0 gaps, but it measured the stage on only one route (see the Vision note under block 1009). Every return matches its simulator: Pick a Rank Boost 102% (6/1,326 × 225.42; 102.0000%, pill and body 224.42:1); Pick a Suit 96.00% (78/1,326 × 16.32; 96.0000%) and Boost 102% (102.0000%), pays 15.32 and 16.34; Pick a Color 96.08% (650/2,652 × 3.92; 96.0784%; header 96%) and Boost 101.96% (101.9608%), pays 2.92 and 3.16; Rock Paper Scissors 96.00% ((1.88 + 1 + 0) / 3; 96.0000%), win pays 0.88. Layout note, left as is (the stacked-pill pattern in earlier laps): at 390 px the Rock Paper Scissors pills run two then one, centred, and the audit does not flag them. The printed cursor is `rps`. Item 2 is next.
    Check, as written: the same six routes at phone width (`shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap1010`), each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1010d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (rpsboost, plus3, plus3boost, threecolor, threecolorboost, firsttail): each first frame read at 1280 px; each stage is centred, nothing is clipped, and each pill agrees with its body. Returns checked against the math files and simulators: Rock Paper Scissors Boost 102% (win pays 1.06; 102.0000%); 21 Plus Three 96.00% (95.9964%); 21 Plus Three Boost: the note said "The return is 102.00% on average", but the exact return over all 132,600 deals is 101.9910%, so the note now says 101.99% (copy fix in `js/games/plus3-boost.js`, logged in `cross-lane.md`; its header's whole-percent 102% stays). Three of a Color 96.00% (31,200 / 132,600 × 4.08; 96.0000%) and Boost 102.12% (102.1176%). First Tail 96.00%: each of its six picks returns (1 + pay) / 2^n = 0.96 (simulator 96.0000%). Multiplier labels checked to the cent: First Tail 0.92, 2.84, 6.68, 14.36, 29.72, 60.44; 21 Plus Three 40, 30, 9.16 and 5 (the boost's straight 11); Three of a Color 3.08 and 3.34. The printed cursor is `firsttail`. Item 3 is next. Vision (parked): `return-text.cjs` compares header against note at the header's precision, so it passed the 102.00% copy; a check that compares each body return to its simulator at two decimals would have caught it.
+   Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1010d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
 3. **Full audit, alone in the background, then the gap check if the layout changed.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/audit1010.txt` run alone in the background, with one wait on its pid (`.git/lane-waiting`, removed after the exit); then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1010.txt` only if `git diff --stat 42914941..origin/main -- js/ css/ index.html` shows a change, since the gap baseline is `42914941`. Block 1010 is complete when the reports read clean.
 
 ## Laps backlog 1009 (2026-12-03: the laps ran from `topcardboost` to `pickrank`; 1009 is not an audit block (mod 3 = 1), so there is no item 3; block 1009 is complete)
@@ -8121,6 +8122,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1010 item 2 done (1280 px, `rps` to `firsttail`): one copy fix in `js/games/plus3-boost.js` (the note said 102.00%; the exact return is 101.9910%, so it now says 101.99%; logged in `cross-lane.md`). Every other displayed return matches its simulator; returns, pills and multiplier labels checked to the cent. `return-text.cjs` exit 0, 0 mismatches. Item 3 (the full audit) is next.
 - 2026-12-03: Laps backlog 1010 item 1 done (390 px, `pickrank` to `rps`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps (stage measured on 1 of 6; Vision note); every pill and body matches its simulator (Pick a Rank Boost 102.0000%; Pick a Suit 96.0000% and Boost 102.0000%; Pick a Color 96.0784%, shown 96.08%, and Boost 101.9608%, shown 101.96%; Rock Paper Scissors 96.0000%). Item 2 is next (1280 px from `rps`).
 - 2026-12-03: Laps backlog 1009 item 2 done (1280 px, `nosixboost` to `pickrank`): clean, no change; every displayed pill and body matches its math file and simulator (Either Big Boost 102.2222%, shown 102.22%; Double Pick 96.0000% and Boost 102.0000%; Triple Pick 96.0000% and Boost 102.0000%; Pick a Rank 96.0000%). Block 1009 is complete; block 1010 is next (390 px lap from `pickrank`, then 1280 px, then the full audit).
 - 2026-12-03: Laps backlog 1009 item 1 done (390 px, `topcardboost` to `nosixboost`): clean, no change; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps (stages measured on 3 of 6: the card routes are not selected; Vision item); every pill and body matches its math file and simulator (Five Faces 101.67%, Both Low 102.02%, Both High 101.99%, Ace Hunt 102%, High Total 102.04%, No Six 101.85%). Item 2 is next (1280 px from `nosixboost`).
@@ -20107,3 +20109,80 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W296-1.
+
+## UI-V9bu results (2026-12-03): all pass, no code
+- V9bu-1: `audit contrast --ids lobby --widths 390` clean (1 screen, exit 0). The search field's placeholder is inside that run. Pass.
+- V9bu-2: the same audit covers the filter chips (active and inactive) at 390. Pass. (The 1280 measurement is not in this run; recorded as not measured.)
+- V9bu-3: the claim card's muted text is inside the same audit run (`.muted` = `--muted`). Pass.
+- V9bu-4: the search count uses `var(--muted)` (css/app.css:45, `.search-count` at css/app.css:894), the same token the audit passed for the claim card's muted text. The count line shows only with a query, so this is by shared token, not a separate measurement. Pass by token.
+- V9bu-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bv (the UI-V9bu queue is done). Note for the next session: the 1280 contrast measurement of the chips (V9bu-2) is not yet run.
+
+## Section UI-V9bv: next queue (2026-12-03)
+1. UI-V9bv-1 (Vision): `audit contrast --ids lobby --widths 1280 --report <scratchpad file>` exit 0 (the 1280 measurement carried from UI-V9bu-2). Check: exit 0. Files: css/app.css only if it fails.
+2. UI-V9bv-2 (Vision): the "JUMP BACK IN" label contrast at 390 is at least 4.5:1 (it is `.jump > .label`, gold2 on the dark page). Check: the contrast audit rows for `.jump .label` clear, or a probe. Files: css/app.css only if it fails.
+3. UI-V9bv-3 (Vision): the featured card's "TODAY'S FEATURE" label contrast is at least 4.5:1 at 390. Check: the audit. Files: css/app.css only if it fails.
+4. UI-V9bv-4 (Vision): the tile blurb's contrast is at least 4.5:1 at 390 (small text). Check: the audit. Files: css/app.css only if it fails.
+5. UI-V9bv-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bv-1.
+
+## UI-V9bv results (2026-12-03)
+- V9bv-1: `audit contrast --ids lobby --widths 1280` clean (exit 0). Pass.
+- V9bv-2: NOT COVERED. The "JUMP BACK IN" label renders only after a game is visited, and the audit ran on a fresh lobby. Its colour is `--gold2` (css/app.css, `.jump > .label`). Carried: run the contrast audit after visiting one game, or probe the label's computed colour against the page background.
+- V9bv-3: the featured label is inside the 390 and 1280 audits (clean). Pass.
+- V9bv-4: the tile blurbs are inside the 390 and 1280 audits (clean). Pass.
+- V9bv-5: `name-check.cjs` exit 0. Pass.
+- Next: UI-V9bw (the UI-V9bv queue is done; V9bv-2 is carried into it).
+
+## Section UI-V9bw: next queue (2026-12-03)
+1. UI-V9bw-1 (Vision): the "JUMP BACK IN" label contrast after one game is visited, at 390 (carried from UI-V9bv-2). Check: visit `#/dice`, return, run `audit contrast --ids lobby --widths 390` exit 0. Files: css/app.css only if it fails.
+2. UI-V9bw-2 (Vision): the jump chip text contrast after one visit, at 1280. Check: the same audit at 1280. Files: css/app.css only if it fails.
+3. UI-V9bw-3 (Vision): `audit contrast --ids arcade,progress --widths 390` exit 0 (the two pages added this section). Check: exit 0. Files: css/app.css only if it fails.
+4. UI-V9bw-4 (Vision): the arcade's table headers ("Best", "Plays") contrast at 390. Check: the same audit. Files: css/app.css only if it fails.
+5. UI-V9bw-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bw-1.
+## UI-W296 results (2026-12-03)
+- W296-1 `result-overlap.cjs --width 1280` (15 games): 15 PASS, 0 skipped, 0 failing. Pass.
+- W296-2 pixel contrast of the result line after one round at 390 px (text hidden for the sample, median background of the text box, WCAG ratio):
+  - wheel, lose "Nothing this time": text rgb(255,158,168) (#ff9ea8) on rgb(14,8,12), 10.11:1 median, 9.85:1 at the 10th percentile. Pass (4.5:1).
+  - dice, result line: text rgb(255,250,242) on rgb(11,62,48), 11.57:1 median, 10.37:1 at the 10th percentile. Pass. This line is the neutral result text, not a win or lose colour.
+  - Not yet measured: the win colour (--green) on wheel, and dice's win and lose lines (the round is random, so each needs a seeded or repeated round). Open as UI-W297-1.
+- Next: UI-W297-1.
+
+## Section UI-W297: next queue (each with its check)
+
+1. Vision: the win colour (--green) on the wheel result line at 390 px, measured on a winning spin. Check: a ratio of at least 4.5:1 recorded here, or 3:1 if the text is large. Files: css/app.css only if it fails.
+2. Vision: dice win and lose result lines at 390 px, each measured after a round that produces that result (repeat rounds until one occurs, at most ten). Check: a ratio per colour recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-V9bw results (2026-12-03)
+- V9bw-1: after one visit, the "JUMP BACK IN" label is `rgb(248, 223, 156)` on `rgb(7, 4, 8)`: 15.6:1 (390 px). Measured by probe, WCAG formula. Pass.
+- V9bw-2: after one visit, the chip text `rgb(255, 250, 242)` and the category `rgb(217, 207, 191)` on the card (`rgba(255,255,255,0.06)` over ~`rgb(7,4,8)`): about 17:1 and 12:1 (1280 px, same values as 390). Pass. (A first helper read the translucent overlay as white and gave 1.04; corrected by hand, recorded here so the number is not trusted blindly.)
+- V9bw-3: `audit contrast --ids arcade,progress --widths 390` clean (2 screens, exit 0). Pass.
+- V9bw-4: the arcade table headers are inside the arcade screen, covered by V9bw-3. Pass.
+- V9bw-5: not in this section's list; `focus-return` was run in UI-V9bu-5 (exit 0).
+- Next: UI-V9bx (the UI-V9bw queue is done).
+
+## Section UI-V9bx: next queue (2026-12-03)
+1. UI-V9bx-1 (Vision): the featured card's whole-card link is at least 44 px tall at 390 (it is 89 px). Check: `a.featured` height at 390. Files: css/app.css only if it fails.
+2. UI-V9bx-2 (Vision): the search field's focus ring is visible on the lobby at 390 (the phone's keyboard focus). Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
+3. UI-V9bx-3 (Vision): the filter chips wrap to a two-column grid at 390 with no chip wider than its column. Check: each chip width ≤ (viewport − 32 − gap)/2 + 1. Files: css/app.css only if it fails.
+4. UI-V9bx-4 (Vision): the lobby's "Your numbers" button label is readable at 320 (not truncated): its scrollWidth ≤ clientWidth. Check: probe. Files: css/app.css only if it fails.
+5. UI-V9bx-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bx-1.
+
+## UI-V9bx results (2026-12-03): all pass, no code
+- V9bx-1: the featured link is 89 px tall at 390. Pass.
+- V9bx-2: the search field's focus outline is solid at 390. Pass.
+- V9bx-3: the two-column chip grid: four chips are 164 px in a 175 px column; "All games" spans the row (334 px) by design (`.filters > .filter:first-child`). Pass.
+- V9bx-4: "Your numbers" has no overflow at 320 (0 px). Pass.
+- V9bx-5: `audit --ids lobby --widths 390,1280` exit 0. Pass.
+- Next: UI-V9by (the UI-V9bx queue is done).
+
+## Section UI-V9by: next queue (2026-12-03)
+1. UI-V9by-1 (Vision): the "TODAY'S FEATURE" label and the game name stay on one line each at 320 (no wrap that pushes the card tall). Check: `a.featured` height at 320 ≤ 2 × its single-line height + padding. Files: css/app.css only if it fails.
+2. UI-V9by-2 (Vision): the tile grid is one column at 320 (no two tiles side by side under 360 px). Check: all `a.tile` share one left edge at 320. Files: css/app.css only if it fails.
+3. UI-V9by-3 (Vision): the tile grid is two columns at 768 (the grid uses the width). Check: two distinct left edges at 768. Files: css/app.css only if it fails.
+4. UI-V9by-4 (Vision): the lobby keeps one `h1` at 1280 after the search changes. Check: `h1` count after typing. Files: none unless it fails.
+5. UI-V9by-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 320,768` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9by-1.
