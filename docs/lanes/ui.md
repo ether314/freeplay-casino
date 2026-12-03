@@ -13458,3 +13458,10 @@ Next: UI-W91-3: `text-widows --widths 844 --ids keno,roulette,wheel` (the landsc
 - UI-W91 item 3 DONE: `text-widows --widths 844 --ids keno,roulette,wheel`: 579 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W91 item 5 DONE: `focus-return --width 375`: 294 dialogs, 0 not opened, 0 focus failures (exit 0).
 - UI-W91 closed (items 1 to 5). Next: write the next Vision list (UI-W92) and start its first item.
+
+## Section UI-W92: the hero card at 320 by 568 (2026-12-03)
+
+- 1. MEASURED (`scratchpad hero320.js`, read only): at 320 by 568 the hero card runs 139 to 676 px (537 px tall, taller than the screen), the progress card 702 to 1267 px, the first tile top at 1576 px, and the page's scroll width is 320 (no sideways scroll). At 390 by 844: hero 139 to 615, progress 641 to 1187, first tile 1490 px. The audit at 320 px is clean (UI-W80 and UI-W86), so no hero text is clipped.
+- 2. DECIDED: no change. The hero is the owner's 2026-11-29 choice, and the games' distance from the top at a phone height is the progress card, which is the owner's open decision (UI-W37 item 1, Person-only note in REVIEW.md). Rejected here: shrinking the hero further (it would cut copy the owner chose, and it would not bring a tile above the fold).
+- Section UI-W92 item 1 closed. UI-W37 second list item 3 is done.
+- Next: UI-W92-2: the Vision list for the next pass (write five items with checks), then start the first.
