@@ -10841,3 +10841,15 @@ Next: UI-V38-1.
 - 2026-12-03: UI-V38-3 PASS: keyboard audit clean on lobby and progress, exit 0.
 - 2026-12-03: UI-V38-4 PASS: whole-lobby smoke (GAMES=all, strict) exit 0, 281 routes "errors": "none".
 - 2026-12-03: UI-V38-5 notes-only ship. Section UI-V38 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V39 from the audit results and the Vision list.
+
+## Section UI-V39: the Progress and Arcade pages, read at phone and desktop widths (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The Progress page's "Daily chest" card at 1280 by 800: its list of game lines runs long in one column (UI-V37-1). Check: a measurement of the card's height against the bonus card beside it; one CSS rule (for example, `align-items: start` on the card row, so the short card is not stretched) if it reduces the gap; `audit.cjs --ids progress --widths 390,1280` exit 0.
+2. The Arcade page at 390 by 844 read by eye (screenshot): the table's columns, the sort headers and the checkbox row. Check: a written reading; no change without a decision.
+3. The Arcade page at 1280 by 800 read by eye: the table's column widths against the page's width. Check: a written reading; no change without a decision.
+4. `audit.cjs keyboard --ids progress,arcade` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,progress,arcade` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V39-1.
