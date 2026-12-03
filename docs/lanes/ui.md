@@ -19065,3 +19065,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ac-5: on a fresh page, "/" with no prior click → focus on the search field. Pass.
 - Next: write UI-V9ad (the UI-V9ac queue is done).
 
+## Section UI-V9ad: next queue (2026-12-03: the lobby cards beyond the search)
+1. UI-V9ad-1 (Vision): the "Your progress" card at 1280 px keeps its two columns with no widow in either column. Check: `text-widows.cjs --widths 1280` one-word last lines 0 (the card's lines are in the count). Files: none unless it fails.
+2. UI-V9ad-2 (Vision): the hero's "Welcome to the House" title is one h1 with no clipping at 1280. Check: scroll ≤ client width for the h1. Files: css/app.css only if it fails.
+3. UI-V9ad-3 (Vision): the "Daily tokens collected" card's right column at 1024 px does not overflow its box. Check: `.claim` scrollWidth ≤ clientWidth at 1024. Files: css/app.css only if it fails.
+4. UI-V9ad-4 (Vision): the header's "Session ₿0.00" pill does not wrap at 390 px. Check: its height ≤ one line + padding (≤ 34 px). Files: css/app.css only if it fails.
+5. UI-V9ad-5 (Vision): the header's balance "₿100.00" chip keeps its gold colour contrast (contrast audit covers the lobby; re-run after the search changes in the background). Check: `node tools/ui/audit.cjs contrast --report FILE` exit 0. Files: css/app.css only if it fails.
+- Next: UI-V9ad-1.
+
