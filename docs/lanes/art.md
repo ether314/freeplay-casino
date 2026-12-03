@@ -6834,3 +6834,13 @@ Queue, one-hundred-forty-fourth (2026-12-03)
 1. Paytable at 320 by 568, 2x: `SIZES=320x568@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 36 px.
 2. Win sweep at 768 by 1024, 1x (slots): `SIZES=768x1024@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-fourth, results (2026-12-03)
+1. Paytable at 320 by 568, 2x: DONE. 8 raster icons. The icons draw at 56 px and are the 96 copies (not the 64 copies at 36 px this item's text assumed). Lowest diamond-96 at 48.3 dB, highest bars-96 at 53.1 dB.
+2. Win sweep at 768 by 1024, 1x (slots): DONE. 10 copies drawn, RESULT every copy at or above 39 dB; lowest emerald-halo-128 at 41.3 dB (125 px), not on the watch list.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-fifth (2026-12-03)
+1. Lobby at 390 by 844, 3x, after a 400 px scroll: `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each raster copy at or above 39 dB, and any at 0.9 times or less of its copy's size named.
+2. Win sweep at 390 by 844, 3x (slots): `SIZES=390x844@3 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
