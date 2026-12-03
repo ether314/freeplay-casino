@@ -18914,3 +18914,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9u-5: no page errors at 390 or 1280 px on `#/` (the lobby). Pass.
 - Next: write UI-V9v (the UI-V9u queue is done).
 
+## Section UI-V9v: next queue (2026-12-03)
+1. UI-V9v-1 (Vision): the claim state of the "Daily tokens collected" card. The probe in UI-V9s-2 found no claim button in the collected state; the next run sets the allowance state (see the card's code in js/lobby.js) and measures the button at 390 (≥ 44 px). Check: the claim button height at 390 in the claimable state. Files: js/lobby.js only if it fails.
+2. UI-V9v-2 (Vision): the "Today's pick" pill and the lobby's pick tile keep the same size at 320 and 390 px. Check: `.pg-pick` height equal at both widths (±2 px). Files: css/app.css only if it fails.
+3. UI-V9v-3 (Vision): the lobby's "Achievements, chip history and settings" button label does not wrap to a third line at 320 px. Check: the button's height ≤ 2 lines at 320. Files: css/app.css only if it fails.
+4. UI-V9v-4 (Vision): the arcade "Arcade: every mini-game" button keeps its label inside its box at 390 px. Check: scrollWidth ≤ clientWidth for the button. Files: css/app.css only if it fails.
+5. UI-V9v-5 (Vision): the lobby's "Level 1 · Newcomer" progress line at 320 px does not overflow. Check: the element's scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+- Next: UI-V9v-1.
+
