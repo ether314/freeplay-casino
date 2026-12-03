@@ -18165,3 +18165,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Standing: `node tools/lane/ship.cjs --smoke horses,baccarat,roulette,dice,lobby` after each section.
 
 - Next: UI-W271-1.
+
+## UI-W216b result (2026-12-03): lucky and whack at 390, sloth group at 1024 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids lucky5boost,luckyseven,whack --widths 390`: exit 0.
+- 2. `audit --ids sloth,slothboost,gemswapboost --widths 1024`: exit 0.
+
+## Section UI-W217b: next queue (2026-12-03)
+1. Vision: `audit --ids marbles,pachinko,coinpusher --widths 390` exit 0 (routes not yet covered at phone width in these notes; a missing id is named by the audit and recorded).
+2. Vision: `audit --ids penalty,bingo,stacktower --widths 1280` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W217b-1.
