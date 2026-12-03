@@ -12475,3 +12475,13 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `arcfilter.cjs` standing guard. Check: exit 0.
 
 Next: UI-W31-1.
+
+### UI-W29 readings (2026-12-03)
+
+- 1. PASS: `small-text.cjs --below 11 --width 320`: 0 elements under 11 px (0 routes with any).
+- 2. PASS: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes.
+- 3. PASS: `name-check.cjs`: 280 tiles, 271 exact and 9 by containment, 0 mismatches (exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 480`: 0 elements under 11 px.
+- 5. PASS: `headings.cjs`: clean on 281 routes at 390 px, one title heading each.
+- DECIDED, Lottery at 390 by 844 (32 px over, still in Blocked): measured floor. The number grid is 7 columns of 45 px cells (a 358 px panel, 3 px gaps, 338 px tall); 44 px cells cannot shrink it, and 9 columns would put cells under 35 px. Below the grid, the draw strip (balls 52 px, 56 px minimum) and the hint line hold the Draw button 32 px low. The one change that would save height on the draw strip (balls at 44 px, the strip at 44 px) saves about 12 px and still leaves Draw 20 px below the fold, so it is not made: the hint line or the strip is a copy or layout choice for the owner. Recorded, not changed.
+- Section UI-W29 closed. Next: UI-W30-1 (Baccarat's road row: the measured Deal at 390 by 844 is 113 px over, and the road row is the largest block below the bet panel; measure it first and decide before changing `css/baccarat.css`). Check: `fold-check --ids baccarat,baccaratboost --width 390 --height 844` lists no folds, or the recorded limit is written with its measurement.
