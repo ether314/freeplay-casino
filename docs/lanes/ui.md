@@ -21125,3 +21125,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the pickthree "Draw" disabled-state label (a disabled control's text is exempt in the audit only when it is not the only cue; measure it and record). Check: lowest recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W310-1.
+
+## UI-W310 results (2026-12-03)
+- W310-1 toast after a dice roll: no toast element appears. The only status text is the result line (`.dice-message`), already measured in W296 and W298. Recorded as absent, not as a pass.
+- W310-2 disabled labels: pickthree's disabled "Draw" measured 2.99:1 (gold gradient, dark text, `button:disabled { opacity: 0.5 }` in css/app.css).
+  - Decision: change the shared rule to `opacity: 0.75`. Disabled controls stay visibly dimmer than enabled ones (enabled is 1.0). Rejected: 0.5 (fails at 2.99:1), and a separate text colour for disabled controls (it would need a colour per button background, and the gradient buttons have no single one).
+  - After the change: pickthree disabled "Draw" 5.50:1 (pass); keno disabled "Play" 5.31:1 (pass); keno "Clear" 17.14:1.
+  - Not yet swept: every other game's disabled buttons. Queued below.
+- This is a shared visual change (every disabled button in the lobby and games). No layout moves; the opacity alone changes.
+
+## Section UI-W311: next queue (each with its check)
+
+1. Vision: sweep every route's disabled buttons with `text-contrast.cjs --sel ".game button:disabled"` (route list from `audit.cjs list`), at 390 px, in the background. Check: every disabled label at least 4.5:1, or the lowest recorded here and the next step named.
+2. Vision: re-run `audit.cjs --ids dice,pickthree,keno --widths 390` to confirm no layout change from the opacity edit. Check: exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W311-1.
