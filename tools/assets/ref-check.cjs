@@ -92,6 +92,24 @@ for (const name of sym3Names) {
 console.log(`lobby symbols: ${sym3Names.size} sym3 names, ${sym3Checked} copies checked, ${sym3Missing.length} missing`);
 missing.push(...sym3Missing);
 
+// Dice (round twenty-nine, item 4): the lobby's die(face) copies (-128, -192, -288) for faces 1 to 6, and the dice game's
+// faceUrl(n, px) copies: the base, -192 and -256 for faces 1 to 6, and -128 only for the faces in HAS_128 (the rest fall back to -192).
+const diceSrc = fs.readFileSync(path.join(ROOT, 'js/dice-faces.js'), 'utf8');
+const has128 = [...((diceSrc.match(/HAS_128 = new Set\(\[([^\]]*)\]/) || [])[1] || '').matchAll(/\d+/g)].map(m => Number(m[0]));
+const diceMissing = [];
+let diceChecked = 0;
+if (!has128.length) diceMissing.push('no HAS_128 faces found in js/dice-faces.js (the parse failed; fix the check)');
+const dieCheck = (file) => { diceChecked++; if (!fs.existsSync(path.join(ROOT, file))) diceMissing.push(`${file}  (dice copy)`); };
+for (let n = 1; n <= 6; n++) {
+  for (const s of ['-128', '-192', '-288']) dieCheck(`assets/dice/die-${n}${s}.webp`);
+  dieCheck(`assets/dice/face-${n}.webp`);
+  dieCheck(`assets/dice/face-${n}-192.webp`);
+  dieCheck(`assets/dice/face-${n}-256.webp`);
+  if (has128.includes(n)) dieCheck(`assets/dice/face-${n}-128.webp`);
+}
+console.log(`dice: faces 1 to 6, ${diceChecked} copies checked, ${diceMissing.length} missing`);
+missing.push(...diceMissing);
+
 console.log(`ref-check: ${found.size} literal art paths named in ${files.length} source files; ${dynamic.length} built at run time (not checked)`);
 if (verbose) for (const d of dynamic) console.log(`  dynamic: ${d}`);
 if (missing.length) {
