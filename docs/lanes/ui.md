@@ -17053,3 +17053,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W228-1, -2, -3: queued for the next cycle as written above.
 
 - Next: UI-W228-1 (progress grid at 1280, selector from the `.pg-card-top` parent).
+
+## UI-W198b result (2026-12-03): whole-lobby smoke test clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`: 281 route entries, every one `"errors": "none"`, no duplicates. The run took about 12 minutes (longer than the 6 minutes in the lane notes, because the route list has grown past 142). Clean.
+
+## Section UI-W199b: next queue (2026-12-03)
+1. Vision: record the current route count in the lane notes (281, from the run above) so the next smoke check's time is known. Check: the number is in the notes; no code.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W199b-1.
