@@ -1689,9 +1689,13 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 964 (2026-12-03: the laps continue from `plus3`, the cursor the 1280 px lap printed; the full audit is not due in this block because 964 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
 ## Laps backlog 963 (2026-12-03: the laps continue from `doublepick`, the cursor the 1280 px lap printed; the full audit is not due in this block because 963 is 0 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `doublepick`.** DONE 2026-12-03 (doublepickboost, triplepick, triplepickboost, pickrank, pickrankboost, picksuit): clean, no change. The earlier 390 px reviews are the Double Pick Boost and Triple Pick routes in blocks 27, 74, 169, 192, 239, 309, 426, 496, 566, 706, 753, 776, 823, 846, 893, 916 and 940; the Triple Pick Boost and Pick a Rank routes in blocks 51, 74, 121, 169, 216, 239, 286, 309, 356, 403, 426, 473, 496, 543, 566, 753, 823, 893 and 940; and the Pick a Rank Boost and Pick a Suit routes in blocks 51, 121, 145, 169, 216, 286, 356, 403, 473, 543, 730, 753, 800, 823, 870, 893 and 940. Each first screen was read at 390 px. Double Pick Boost: 102% matches (1 roll in 36 at 35.72:1); the six face selectors, the two pills stacked one per row, the chips, the Roll muted until a face is chosen, and the paragraph. Triple Pick: 96.00% matches (1 in 216 at 206.36:1); the three dice, the pills stacked, the chips, Roll and the four-line paragraph. Triple Pick Boost: 102% matches (1 in 216 at 219.32:1). Pick a Rank: 96.00% matches (6 of 1,326 pairs, 1 in 221, at 211.16:1); the rank selectors in two rows, the two card backs, the pills stacked, the chips and Deal. Pick a Rank Boost: 102% matches (1 in 221 at 224.42:1). Pick a Suit: 96.00% matches (78 of 1,326 pairs, 1 in 17, at 15.32:1); the four suit selectors in one row, the pills stacked, the chips and Deal. The second frame of each route is the page scrolled down, as in item 1 of block 962; it was not read in this pass. The printed cursor is `picksuit`.
+
+2. **Review lap at 1280 px from `picksuit`.** DONE 2026-12-03 (picksuitboost, pickcolor, pickcolorboost, rps, rpsboost, plus3): clean, no change. The earlier 1280 px reviews are the Pick a Suit Boost and Pick a Color routes in blocks 27, 74, 169, 192, 239, 309, 426, 496, 566, 706, 753, 776, 823, 846, 893, 916 and 940; the Pick a Color Boost and Rock Paper Scissors routes in blocks 51, 74, 121, 169, 216, 239, 286, 309, 356, 403, 426, 473, 496, 543, 566, 753, 823, 893 and 940; and the Rock Paper Scissors Boost and 21 Plus Three routes in blocks 51, 121, 145, 169, 216, 286, 356, 403, 473, 543, 730, 753, 800, 823, 870, 893 and 940. Each first frame was read at 1280 px. Pick a Suit Boost: 102% matches (78 of 1,326 pairs, 1 in 17, at 16.34:1). Pick a Color: 96% matches (650 of 2,652 ordered pairs at 2.92:1; the paragraph gives 96.08%). Pick a Color Boost: 101.96% matches (650 of 2,652 at 3.16:1). Rock Paper Scissors: 96.00% matches ((1.88 + 1 + 0) / 3) at Win 0.88:1. Rock Paper Scissors Boost: 102.00% matches at Win 1.06:1. 21 Plus Three: the six pills (40×, 30×, 9.16×, 5×, stake back for a pair, lose for high card) match the paragraph's payouts. A gap run was due, because covered files (`css/app.css`, `js/games/slots.js`) changed since `b3f340fc`: clean, 249 with a line under a stage and 31 with no line (`DONE exit=0`) on `29e486be`. Baseline now `29e486be`. The printed cursor is `plus3`.
 
 ## Laps backlog 962 (2026-12-03: the laps continue from `aceorkingboost`, the cursor the 1280 px lap printed; the full audit is due in this block because 962 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
@@ -7837,6 +7841,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 963 item 2 done: 1280 px lap from `picksuit` clean, no change; gap clean on `29e486be` (249 with a line, 31 with no line), baseline now `29e486be`; cursor `plus3`.
 - 2026-12-03: Laps backlog 963 item 1 done: 390 px lap from `doublepick` clean, no change; cursor `picksuit`.
 - 2026-12-03: Laps backlog 962 item 3 done: full audit clean on `e9e8458e` (280 layout, 564 contrast, 281 keyboard, 9 arcade HUD), exit 0; the parked Blackjack item is unchanged. Next full audit at block 965.
 - 2026-12-03: Laps backlog 962 item 2 done: 1280 px lap from `bothlowboost` clean, no change; no covered change since `b3f340fc`, so no gap run. Cursor `doublepick`.
@@ -17214,3 +17219,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W232-1 Wheel contrast at 390 and 1280: `audit.cjs contrast --ids wheel` clean (2 screens). Pass.
 - W232-2 Lobby tile press: the transform at rest is none, and while the mouse is down it is matrix(0.985, 0, 0, 0.985, 0, -1). Added `.tile:active` in css/app.css. Lobby audit at 390 exit 0. Pass.
 - Next: UI-W232-3 (Blackjack bet panel measurement at 390).
+- W232-3 Blackjack at 390: felt 217 to 530, bet panel 546 to 673, Deal 620 to 673 (in view). Gap felt to panel 16 px, inside 8 to 24. Pass.
+- W232-4 Keno drawn-ball pop: `.kn-cell.drawn.hit` animates with knPop, and the global `prefers-reduced-motion` rule in css/app.css sets every animation to 0.01 ms. Covered. Pass; no change.
+- W232-5 Lobby filters: `.filters` is `flex-wrap: wrap`, so it wraps to rows and never scrolls sideways. The queue's premise (a horizontal scroll) is wrong; wrapping is the design. Decision: keep; no change.
+
+## Section UI-W233: next queue (each with its check)
+
+1. Blackjack felt to bet panel gap at 320 by 844 (measured): the gap is 8 to 24 px. Check: the measurement script (felt bottom, panel top) prints a gap in range.
+2. Lobby filter bar at 320: at most two rows of filters. Check: count the distinct `offsetTop` values of `.filters .filter` at 320; two or fewer.
+3. Mines cells at 390: each cell at least 44 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids mines` reports no cell under 44 px.
+4. Coin Flip pick buttons at 320 by 844: the buttons' bottoms under 844 at scroll 0. Check: `fold-check.cjs` lists no coinflip entry at 390, and the 320 measurement is recorded.
+5. Vision: the Dice felt's corner radius matches the lobby tile radius (22 px on the tile, computed style compare). Check: `getComputedStyle` on the felt equals the design token, or the decision to keep it is recorded.
+
+- Next: UI-W233-1.
+
