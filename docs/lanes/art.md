@@ -6338,6 +6338,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
 | `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
 | `diamond-144.webp` (lobby tile) | 127 px (1280 by 800, 1x, after a scroll) | 40.5 | 2026-12-03 | keep; the lobby 144 copies at 1x read 40.5 to 45.8 dB |
+| `diamond-144.webp` (lobby tile) | 130 px (390 by 844, 1x, after a scroll) | 39.9 | 2026-12-03 | keep (passes, closest value on the list); the same copy at 127 px reads 40.5 |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
@@ -6584,4 +6585,15 @@ Queue, one-hundred-twenty-third (2026-12-03)
 Written when the one-hundred-twenty-second queue closed. Nothing is parked.
 1. Lobby at 390 by 844, 1x, after a scroll: `SIZES=390x844@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line, the lowest image, and any under 41 dB on the watch table.
 2. Lobby at 1366 by 768, 2x, after a scroll: `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-third, results (2026-12-03)
+1. Lobby at 390 by 844, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (14 raster, 5 vector). Lowest diamond-144 at 130 px, 39.9 dB (added to the watch table).
+2. Lobby at 1366 by 768, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 56 vector). Lowest die-2-192 at 218 px, 41.1 dB; no watch line.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-twenty-fourth (2026-12-03)
+Written when the one-hundred-twenty-third queue closed. Nothing is parked. The watch table has the closest copies; the next check is whether any of them moves.
+1. Re-measure the watch table in one run (the six closest copies at their drawn px): `ptpsnr.py` (or `win-psnr.py`) on `diamond-64.webp` at 57, `crown-64.webp` at 57, `diamond-96.webp` at 88, `crown-96.webp` at 88, `star-burst-288.webp` at 206, `diamond-144.webp` at 130. Check: each value matches its table line to 0.1 dB, or the table is corrected.
+2. Lobby at 1920 by 1080, 2x, after a scroll: `SIZES=1920x1080@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
