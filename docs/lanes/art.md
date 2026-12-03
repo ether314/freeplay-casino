@@ -3806,8 +3806,8 @@ Written when the sixteenth queue closed. Each item names its check; the premise 
 
 1. RECORDED 2026-12-03, no change, a finding for the ui lane (`y1/y1-paytable-1280.png`, scratchpad): the base Gem Rush's Paytable at 1280 px, 2x. The crown row is tinted, the top prize (×26352.19) is gold, and the multipliers are whole. The star note's gold rule and its second line fade toward the Close bar, so the line reads dimmer at its end. I cannot tell from one still whether the fade is intended. Handed to the ui lane for `check-contrast.cjs` on the note's faded line (no repo change here). Item 2 is next.
 2. DECIDED 2026-12-03, no change (`y2/y2-gem3d-numbers-390.png`, scratchpad): the 3D Gem Rush's "Your numbers" dialog at 390 px, 2x. The rows align and the wrapped session value reads. The note's last line runs under the Close bar, the shared design T77-A decided, and the note's text fades at its foot, the same shared fade item 1 hands to the ui lane. Item 3 is next.
-3. The Gem Rush Boost reel window at 1280 px, 2x, at rest: the copper frame and the glass at desktop width. Check: a 2x capture, read by eye; no symbol cut at the window's edges.
+3. DECIDED 2026-12-03, no change (`y3/y3-boost-reels-1280.png`, scratchpad, the reel element only): the Gem Rush Boost reel window at rest at 1280 px, 2x. Every symbol sits whole in its row, the crown and the gold bars are crisp, and the glass sheen crosses the reels without hiding them. The first capture read the backdrop because the machine was still drawing at 1500 ms; the recapture waited 3 s and took the reel element, so the frame is not in this crop. Item 4 is next.
 4. The Gem Rush lobby tile for the base game at 1280 px, 2x: the POPULAR badge and the frame. Check: a 2x capture of the tile, read by eye; the badge and title sit inside the tile.
 5. The notes: the seventeenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are closed; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are closed; items 4 and 5 are open, item 4 is next.
