@@ -13128,3 +13128,7 @@ Next: UI-W70-1: write five new Vision items (the lobby's tile hover on desktop, 
 - Section UI-W70 closed for item 1.
 
 Next: UI-W71-1: add a `--width` option to `audit.cjs contrast` only if it is missing (check `grep -n width tools/ui/audit.cjs`), then run `audit contrast --ids lobby --width 1024` and record. If the option exists, run it directly.
+- UI-W71-1 DONE: `audit contrast --ids lobby --widths 1024`: clean on 1 screen at 1024 px (exit 0). The `--widths` option already exists (no tool change needed), so the 1024 px contrast read is available for any route.
+- Section UI-W71 closed for item 1.
+
+Next: UI-W71-2: `audit contrast --ids arcade,dice --widths 1024` (the page and a board at the laptop width), record, then ship.
