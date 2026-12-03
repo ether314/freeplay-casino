@@ -1,3 +1,7 @@
+## UI lane: the recently played strip fits its column on a small phone
+
+At 480 px and narrower, a long game name in "Jump back in" can no longer push its chip past the column.
+
 ## UI lane: a screen reader reads the game name, not "ENTER"
 
 Each game tile reads its name and description; the "ENTER" cue is hidden from screen readers.

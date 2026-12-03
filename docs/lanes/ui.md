@@ -19672,3 +19672,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9be-4 (Vision): the "Free play" tiles keep their `FREE` cue (or equivalent) visible at 390. Check: the arcade tile text contains "Free play". Files: none unless it fails.
 5. UI-V9be-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/return-text.cjs --lobby` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9be-1.
+
+## UI-V9be results (2026-12-03)
+- V9be-1: check rewritten: the header balance (`.bal-num`) is the gold gradient text (`--gold-text`, css/app.css:124) by design, with transparent colour and background clip, so the computed colour is not the test. The claim card's amount was not found by my selector; not measured. Pass for the header by design; the claim card's amount colour is recorded as not measured.
+- V9be-2: `.featured` contains no inner link (it is the one `a.featured`). Pass.
+- V9be-3: FIXED. At 320 px with three recent games the strip overflowed by 4 px (a nowrap chip name wider than its grid column at ≤ 480 px). Change: `.jump-list > .jump-chip { max-width: 100% }` and `.jump-list > .jump-chip > span { overflow-wrap: anywhere; min-width: 0 }` (css/app.css). After: overflow 0. Lobby audit `--ids lobby --widths 320,390` exit 0. Pass after the fix.
+- V9be-4: the arcade tile reads "FREE PLAY" with "Free play · no tokens · stack the gems". Pass.
+- V9be-5: `name-check.cjs` exit 0, `return-text.cjs --lobby` exit 0. Pass.
+- Next: UI-V9bf (the UI-V9be queue is done).
+
+## Section UI-V9bf: next queue (2026-12-03)
+1. UI-V9bf-1 (Vision): the jump strip at 390 with three recent games fits (overflow 0). Check: probe at 390. Files: css/app.css only if it fails.
+2. UI-V9bf-2 (Vision): the jump strip at 1280 keeps its chips on one line (the desktop layout is not the phone grid). Check: all chips share one top at 1280. Files: css/app.css only if it fails.
+3. UI-V9bf-3 (Vision): the claim card's amount colour matches the header balance's gold (both from `--gold-text` or both brass). Check: computed `background-image` or colour on the claim amount against `.bal-num`. Files: css/app.css only if it fails.
+4. UI-V9bf-4 (Vision): the lobby still audits clean at 1024 px. Check: `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0. Files: none unless it fails.
+5. UI-V9bf-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bf-1.
