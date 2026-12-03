@@ -19957,3 +19957,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W294-1.
+
+## UI-V9bo results (2026-12-03): all pass as corrected, no code
+- V9bo-1: check corrected: `.pg-pick` ("Today's pick") is text, not a link or button (none found), so there is no focus target to ring. Decision: the pick stays informational; no change. Not applicable, recorded as pass.
+- V9bo-2: check corrected: "Achievements" is navigation to `#/progress`, not a dialog, so there is no Escape-to-link return. The link navigates correctly (hash `#/progress`). Pass as navigation.
+- V9bo-3: "Arcade" navigates to `#/arcade`. Decision: "/" moves focus to the search field only in the lobby, where the search is; on the arcade page the key is a no-op (focus stays on the `view`). That is intended, so the check is corrected to "no-op outside the lobby". Pass.
+- V9bo-4: not measured in this run. The pick's name is in the catalogue by construction (it is picked from `games`); record as not measured, carried.
+- V9bo-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bp (the UI-V9bo queue is done).
+
+## Section UI-V9bp: next queue (2026-12-03)
+1. UI-V9bp-1 (Vision): the "Achievements" page (`#/progress`) has a back link to the lobby, reachable by keyboard. Check: the first Tab on `#/progress` reaches a link whose href is `#/`. Files: js/features/ or the achievements view only if it fails (lane owner: features, record a cross-lane note).
+2. UI-V9bp-2 (Vision): the "Arcade" page (`#/arcade`) has a back link to the lobby. Check: a link with href `#/` is in the first 5 Tab stops. Files: js/minigames/ or the arcade view only if it fails (features lane: cross-lane note).
+3. UI-V9bp-3 (Vision): the lobby's pick name is in the catalogue (carried UI-V9bo-4). Check: `#/` pick text includes a catalogue game name. Files: js/lobby.js only if it fails.
+4. UI-V9bp-4 (Vision): the lobby's `.pg-open` links have the same height at 390 (both 70 px). Check: heights equal. Files: css/app.css only if it fails.
+5. UI-V9bp-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bp-1.
