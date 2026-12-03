@@ -14710,3 +14710,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Mines at 1280 px: viewport read of the grid and controls. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W152-1 (Stack Tower at 1280 px).
+
+
+## UI-W152 result (2026-12-03)
+
+- Stack Tower at 1280 px: audit clean; stat boxes and start card centred.
+- Dice at 1280 px: audit clean; table, odds, stat boxes and chips fit; Roll at the fold edge (1280 by 800 viewport), fine on a desktop.
+- Vault Key at 1280 px: audit clean; cards, odds pills, bet row and Deal fit.
+- Lobby at 768 px: audit clean; hero and daily-tokens cards side by side, progress card follows. Known limit (UI-W136/137): the 3D coin touches the top of "the" in "Welcome to the House" at 768 px; the fixes tried clipped the 3D art, so it stays.
+- Mines at 1280 px: audit clean; multiplier and profit, grid, mine count, chips and Start fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W153: next queue, by looking
+
+1. Sloth at 320 px: viewport read. Check: `audit --ids sloth --widths 320` exit 0 plus the viewport read.
+2. Vault Boost at 390 px: viewport read. Check: `audit --ids vaultboost --widths 390` exit 0 plus the viewport read.
+3. Whack-a-Gem at 320 px: viewport read. Check: `audit --ids whack --widths 320` exit 0 plus the viewport read.
+4. Progress at 768 px: viewport read of the progress cards. Check: `audit --ids progress --widths 768` exit 0 plus the viewport read.
+5. Lobby at 1024 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the viewport read.
+
+- Next: UI-W153-1 (Sloth at 320 px).
