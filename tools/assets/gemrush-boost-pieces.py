@@ -27,9 +27,9 @@ ALPHA_MIN = 200  # the opaque pixels of the picture
 
 # (gold source, Boost output, hue shift in degrees, target range for the gold band's mean hue after the shift)
 JOBS = [
-    # Stale source (art lane, 2026-12-03, queue 334 item 2): the shipped Boost frame was made from the 1024 px gold webp, not from this 624 px
-    # PNG (it matches the shifted webp at 43 dB and the shifted PNG at 26 dB). Running this entry writes a 624 px frame; do not run it.
-    ("gemrush-frame.png", "gemrush-frame-boost.webp", -14.0, (14.0, 24.0)),  # gold (about 35) to bronze-orange (about 20)
+    # The source is the shipped 1024 px gold webp, which the shipped Boost frame was made from (art lane, queue 334 item 2: 43.1 dB; the
+    # 624 px PNG gives 26 dB). A run re-encodes the shipped Boost frame at about 43 dB of itself, so do not run this script without a look.
+    ("gemrush-frame.webp", "gemrush-frame-boost.webp", -14.0, (14.0, 24.0)),  # gold (about 35) to bronze-orange (about 20)
     ("spin-gem.png", "spin-gem-boost.webp", -18.0, (14.0, 26.0)),  # gold (about 38) to copper (about 20); -14 left it orange-gold (about 24)
     ("spin-gem-784.png", "spin-gem-boost-784.webp", -18.0, (14.0, 26.0)),  # the 784 px copy of the SPIN, the same shift
     ("gemrush-plaque.png", "gemrush-plaque-boost.webp", -18.0, (14.0, 26.0)),  # the title plaque's gold ring (round-sixty-six item RL); its ruby and emerald bezels are outside the gold band and keep their hue
