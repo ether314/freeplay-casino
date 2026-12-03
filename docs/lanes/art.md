@@ -7302,3 +7302,5 @@ Queue, one-hundred-eighty-second (2026-12-03)
 1. Win sweep at 2560 by 1440, 2x (slots): `SIZES=2560x1440@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; the masters it draws named as masters (99 dB by construction, now lossless for the halos), and any copy under 39 dB named.
 2. Star burst's 384 master (`star-burst.webp`, lossy, 39.95 dB at 293 px against its PNG intermediate): if a star win draws at 293 px or above, the master is the one lossy star file left. Decide with the same rule as the halos: a lossless 384 from the rebuilt intermediate (`gemrush-burst.sh`'s recipe in scratch) and its bytes, measured against its truth. Check: the dB against the truth at 293 px and the bytes; if under 40 dB, the lossless master replaces it and the script writes it lossless (one line in `tools/assets/gemrush-burst.sh`, a rebuild note in the cross-lane log if the chooser needs nothing).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 182 item 1, running now (results follow in the next ship).
