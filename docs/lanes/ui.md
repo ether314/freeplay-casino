@@ -23064,3 +23064,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the jump chips' edge at rest reaches 3:1 (read `border` and `box-shadow` and `background-image`, not `border` alone). Check: probe `.jump-chip` after visiting dice and slots, blended over the backdrop.
 2. Game screens: the header back link's edge is read with the same three properties before any change. Check: the same probe on `.game-head a.back`.
 - Next: UI-W381-1 (jump chip edge, three-property probe).
+
+## UI-W381 results (2026-12-03)
+- 1. Jump chip edge, 1280 px: 1 px gold at 28% (`--line`), about 1.77:1 on the estimated dark backdrop (no shadow, no gradient). Fixed: `.jump-chip` border now gold at 60% in `css/app.css`, about 4.12:1 by the same estimate. Scoped to the chip, as for the search field (UI-W379-3). Same colour-only change, no size change.
+- 2. Back link edge: no border at rest, and its text is the only boundary. The check's edge requirement does not apply to a text link. Pass by that reading, no change. (Read `border`, `box-shadow` and `background-image` together, per the correction above; the back link has none of them.)
+
+## Section UI-W382: next items
+1. Lobby: the other `--line` rules that draw a control's edge (`.filter`, `.btn`, `.pill`) reach 3:1 at rest. Check: probe each `border-color` blended over the backdrop, and fix any below 3:1 by scoping the colour to that rule, as above.
+2. Lobby: the tile frame's `--line` rule (if any) reaches 3:1 at rest. Check: probe `.tile-info` and `.tile-frame` border, `box-shadow` and `background-image`.
+- Next: UI-W382-1 (control edges at rest).
