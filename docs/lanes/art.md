@@ -5796,3 +5796,19 @@ Written when the sixty-sixth queue closed. Each item names its check.
 2. The halo 192 set's bytes against the bytes it replaced: 332 KB of new 192 copies, and the 288 rung no longer used for the eight halos. Check: one line with the bytes per halo and the decision (keep, or move the four WIN_128 halos' 192 out if the 128 always wins at their widths).
 3. The Gem Rush halos at 1920 by 1080, 1x and 1280 by 800, 1x (the 1x desktops at 146 and 103 CSS px): the file each draws and PSNR at its drawn size (the 384 at 146 px, the 192 at 103 px). Check: a line per halo per width; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the sixty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-sixth item 1 ship (DONE 2026-12-03, shipped 4c258519 with `--smoke slots,slotsboost,dice,lobby`); the probe names are in that item.
+
+Sixty-sixth item 2 (DECIDED 2026-12-03, decision: keep all eight 192 copies): the 332 KB of 192 copies (about 41 KB each, lossless). The four WIN_128 halos use their 192 copy at the 1920 by 1080, 1x width (146 px, above their 128 copy), and the other four at 103 and 146 px. Without them, the 288 rung would be the only copy below 384, and it fails at 206 px. The rejected option was to drop the 192 set and keep the 288 rung (36 to 40 dB at 206 px, the fault). Bytes are fetched only when the symbol wins.
+
+Sixty-sixth item 3 (DONE 2026-12-03, the 192 copy at 146 px, the 1920 by 1080, 1x width): amethyst 50.1 dB, emerald 50.2, topaz 50.0, ruby 52.0, crown 49.7, diamond 47.2, bars 52.3, seven 52.1. All pass. The 1280 by 800, 1x width (103 px) was measured in the sixty-sixth round at 51.0 to 54.3 dB. No change.
+
+Sixty-sixth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-eighth (2026-12-03)
+Written when the sixty-seventh queue closed. Each item names its check.
+
+1. The sins' glows at 1366 by 768, 2x (the sins' 288 rung at 206 px, the same fault as the halos): spin one sin at that width and measure the glow file drawn at its size (`sinwin.cjs` at `W=1366 H=768 DPR=2`). Check: the file and the PSNR; any under 39 dB gets a 192 copy for the sins (the same rung as the halos) or a parked line.
+2. The win glows at 390 by 844, 2x for the star burst and the crown at 107 and 124 px (the 288 rung, not changed): the PSNR recorded in sixty-fourth item 2 (43.8 and 43.0) stays the figure; re-check after the sixty-sixth ladder change. Check: one line confirming the file drawn and the PSNR.
+3. The Gem Rush and sins' win ladders' transfer cost on a 2x desktop win (the 384 master is now the largest file a win downloads per symbol): the bytes of each master, against the bytes of the 288 rung it replaced. Check: one line in these notes with the bytes and the decision.
+4. Item 4 of the sixty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
