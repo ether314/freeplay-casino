@@ -3795,10 +3795,10 @@ Written when the fourteenth queue closed. Each item names its check; the premise
 ### Queue, sixteenth (2026-12-03)
 Written when the fifteenth queue closed. Each item names its check; the premise is checked before any change.
 
-1. The 3D Gem Rush at rest at 1280 px, 2x: whether partial symbols show at the drum's top and bottom edges, as at 320 px (item 4 of the fifteenth queue). Check: a 2x capture at rest, read by eye, with the base Gem Rush at 1280 px, 2x beside it for comparison; the difference is named or cleared.
+1. DECIDED 2026-12-03, no change (`x1/x1-gem3d-1280.png` and `x1-slots-1280.png`, scratchpad): the 3D Gem Rush at rest at 1280 px, 2x, beside the base machine. The difference is named: the flat base shows three clean bands, while the 3D drum shows the neighbouring symbols at the window's top and bottom edges, as a curved drum does at this tilt. The middle row is centred in the window on the 3D drum, so the drum is at rest, not misaligned. Item 2 is next.
 2. The Gem Rush Boost reel window at 320 px, 2x, at rest: the copper frame and the glass at the narrow width. Check: a 2x capture, read by eye; no symbol cut at the window's edges.
 3. The base Gem Rush's Turbo pill pressed at 320 px, 2x: whether the TOTAL BET block moves (the ui-lane shift measured at 390 px in the thirteenth queue, item 3). Check: `aria-pressed` and the block's y before and after, recorded as numbers.
 4. The Gem Rush Boost MEGA WIN at 320 px, 2x: the copper crest and the crossing at the narrowest width. Check: `node tools/playtest/bigwin-shot.cjs <dir> 320 640 2 slotsboost`, read by eye; the crossing named if the amount crosses the lower gold rule.
 5. The notes: the sixteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 5 are open; item 1 is next.
+Item 1 is decided; items 2 to 5 are open, item 2 is next.
