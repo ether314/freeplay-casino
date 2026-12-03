@@ -1,3 +1,7 @@
+## UI lane: a very long search no longer scrolls the lobby sideways
+
+The search messages break a long unbroken query so the page does not scroll sideways on a phone.
+
 ## UI lane: the lobby search names the game grid
 
 The search field is linked to the list of games it filters, so a screen reader can tell what a query searches.
@@ -97,6 +101,10 @@ At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On sc
 ## UI lane: Roulette's chips stay on one row at 320 px
 
 At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
+
+## Art lane: the lobby hero's ruby is a little larger and stays on the card
+
+The red ruby in the lobby hero is about 45 percent bigger, so it reads at a phone width. Its turn is re-centred on the coin, so it stays inside the hero's edges through a full turn. It now passes in front of the coin for about as much of the turn as before, and behind it for the rest.
 
 ## Art lane: the lobby hero's gold coin turns to face you
 

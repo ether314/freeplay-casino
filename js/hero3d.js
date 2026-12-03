@@ -67,8 +67,9 @@ export async function mountHero3D(container) {
   const coin = normalised(THREE, coinModel, 2.0);
   scene.add(coin);
   const diamond = normalised(THREE, diamondModel, 0.95);
-  const ruby = normalised(THREE, rubyModel, 0.7);
-  // at 320 px the ruby is about 12 CSS px and sank into the maroon card; a red glow of its own keeps it readable as a spark (art lane, 2026-11-25)
+  const ruby = normalised(THREE, rubyModel, 0.95);
+  // at 320 px the ruby was about 9 CSS px and sank into the maroon card; a red glow of its own keeps it readable as a spark (art lane, 2026-11-25).
+  // At 0.95 it is about 13 CSS px (art lane, round 255, YE5)
   ruby.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6; } });
   // the diamond is pale and translucent, so at 320 px its glint is lost on the maroon card; a cool glow of its own keeps it a bright glint (art lane, 2026-11-25)
   diamond.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xbfd8ff); o.material.emissiveIntensity = 0.6; } });
@@ -105,8 +106,9 @@ export async function mountHero3D(container) {
     diamond.position.set(Math.cos(t * 0.8) * 0.7 - 0.05, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
-    // a smaller orbit, centred a little left, so the ruby's edge stays clear of the canvas's left edge (at -0.35 it grazed that edge on 1 frame in 150 at 1280 px, 2026-11-24)
-    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0 - 0.2, Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
+    // the ruby's orbit (art lane, round 255, YE5): at 0.95 it is centred on the coin and a little toward the camera, so it is in front of the coin's
+    // plane for more of the turn. The sweep (tools/playtest/hero-diamond.cjs, SWEEP=1) keeps its edges clear at 320 and 1280 px over 20 seconds
+    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.3);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
   };
