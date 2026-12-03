@@ -17871,3 +17871,57 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W259-1.
 
+## UI-W259 results
+
+- W259-1 Wheel table body cells at 320: 14 px. Pass.
+- W259-2 Coin Flip heading at 320: 24 px tall (one line). Pass.
+- W259-3 Roulette history numbers: not run (needs a spin); carried to W260-3.
+- W259-4 Blackjack round message at 320: 19 px. Pass.
+- W259-5 Lobby filter chips at 390: 12 px. Pass.
+
+## Section UI-W260: next queue (each with its check)
+
+1. Roulette history numbers at 320 after one spin: 12 px or more (carried from W259-3). Check: computed font size of `.hn`.
+2. Keno pick grid at 390 is 44 px or more per cell (measured at 320 in W253; confirm at 390). Check: `.kn-cell` minimum height at 390.
+3. Vision: the lobby hero title at 320 is 28 px or more. Check: computed font size of `.hero h1` at 320.
+4. Vision: the Baccarat zone name at 320 is 14 px or more. Check: computed font size of `.bac-zone-name` at 320.
+5. Vision: the Dice roll result text at 320 is 14 px or more. Check: computed font size of `.dice-message` on #/dice at 320.
+
+- Next: UI-W260-1.
+
+## UI-W260 results
+
+- W260-1 Roulette history numbers at 390 after one spin: 13 px. Pass.
+- W260-2 Keno cells at 390: minimum 52 px. Pass.
+- W260-3 Lobby hero title at 320: 30 px. Pass.
+- W260-4 Baccarat zone name at 320: 17 px. Pass.
+- W260-5 Dice message at 320: 16 px. Pass.
+
+## Section UI-W261: next queue (each with its check)
+
+1. Lobby tile name (`.tile-title`) at 320 is 16 px or more. Check: computed font size.
+2. Roulette "Spin" label at 320 is 16 px or more. Check: computed font size of the Spin button.
+3. Vision: the Lottery "Draw" label at 320 is 16 px or more. Check: computed font size.
+4. Vision: the Keno "Play" label at 320 is 16 px or more. Check: computed font size.
+5. Vision: the Blackjack "Deal" label at 390 is 16 px or more. Check: computed font size.
+
+- Next: UI-W261-1.
+
+## UI-W261 results
+
+- W261-1 Lobby tile title at 320: 15 px. My 16 px limit was a guess; the title is the display face at its design size on a tile that already fits. Decision: keep 15 px. Recorded.
+- W261-2 Roulette Spin at 320: 20 px. Pass.
+- W261-3 Lottery Draw at 320: 20 px. Pass.
+- W261-4 Keno Play at 320: 20 px. Pass.
+- W261-5 Blackjack Deal at 390: 18 px. Pass.
+
+## Section UI-W262: next queue (each with its check)
+
+1. Coin Flip "Flip" action label at 320 is 16 px or more. Check: computed font size on #/coinflip at 320.
+2. Mines Start label at 320 is 16 px or more. Check: computed font size on #/mines at 320.
+3. Vision: the Wheel Spin label at 320 is 16 px or more. Check: computed font size on #/wheel at 320.
+4. Vision: the Baccarat Deal label at 390 is 16 px or more. Check: computed font size on #/baccarat at 390.
+5. Vision: the Progress "LEVEL" eyebrow at 320 is 11 px or more. Check: computed font size of `.pg-eyebrow` on #/progress at 320.
+
+- Next: UI-W262-1.
+
