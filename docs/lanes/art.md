@@ -7421,3 +7421,8 @@ Queue, one-hundred-ninety-first (2026-12-03)
 1. Lobby at 1024 by 768, 1x, after a 400 px scroll (a landscape tablet at 1x, not yet in the lobby sweep set; the lazy tiles need the scroll): `SIZES=1024x768@1 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named, and the Gem Rush tile's copy and dB named.
 2. Lobby at 768 by 1024, 1x, after a 400 px scroll (a portrait tablet at 1x; 2x is measured): `SIZES=768x1024@1 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: the same as item 1.
 3. ui reply check, repeats each run: 0 new ui-to-art entries on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-first, results (2026-12-03)
+1. Lobby at 1024 by 768, 1x, after a 400 px scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q191-lobby-1024x768x1.txt`, scratchpad). The Gem Rush tile at 154 px is the 192 copy at 46.3 dB; the lowest is the die at 41.7 dB.
+2. Lobby at 768 by 1024, 1x, after a 400 px scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q191-lobby-768x1024x1.txt`, scratchpad). The tile is the 192 copy at 46.3 dB; the lowest is the die at 41.7 dB.
+3. ui reply check: 0 new ui-to-art entries on origin/main.
