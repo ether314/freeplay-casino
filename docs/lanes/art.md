@@ -4087,10 +4087,19 @@ Written when the forty-sixth queue closed. Seventeen queues have found no art de
 ### Queue, forty-eighth (2026-12-03)
 Written when the forty-seventh queue closed. Eighteen queues have found no art defect. The containment test has passed at every width and device pixel ratio the lane has used. The lane's art is sized and placed correctly at the points it has measured, so the next queues test the one thing the earlier queues did not: that the art still reads when the page is scrolled, which is where the dialogs and the lobby's second row sit.
 
-1. The base tile's POPULAR badge after the lobby is scrolled to its second row at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after `scrollIntoViewIfNeeded`; change only if it spills.
-2. The Boost tile's BOOSTED badge after the lobby is scrolled at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
-3. The base Paytable's Crown icon after the Paytable dialog is scrolled to its foot at 390 by 844, device pixel ratio 2. Check: the icon's bounding box inside its row after the scroll; change only if it spills.
-4. The 3D tile's art after the lobby is scrolled to its second row at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
-5. The notes: the forty-eighth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m48.cjs`, scratchpad): without a search, the lobby's base tile is not found by the selectors used, so the POPULAR badge cannot be scrolled and measured this way. The search-based containment reads (forty-sixth and forty-seventh queues) stand. Check: the badge's bounding box inside its tile after `scrollIntoViewIfNeeded`; change only if it spills.
+2. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m48.cjs`): without a search, the Boost tile's selector found a tile with no BOOSTED text match, so the badge is not measured after scroll here. The search-based read stands. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m48.cjs`): the base Paytable's Crown icon (34 to 70 by 30 to 66 px) sits inside its row (34 to 356 by 25 to 71 px) after the Paytable scroller moves to its foot (scrollTop 104) at 390 by 844, device pixel ratio 2. Check: the icon's bounding box inside its row after the scroll; change only if it spills.
+4. RECORDED 2026-12-03, a measurement limit, no art change (`q46/m48.cjs`): the 3D lobby tile art (`.art-3d`) is not found in the full lobby without a search at 320 by 640, so it is not scrolled and measured this way. Check: the art's bounding box inside its tile; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-eighth queue's notes check; the forty-ninth queue is written below.
+
+### Queue, forty-ninth (2026-12-03)
+Written when the forty-eighth queue closed. Nineteen queues have found no art defect. Items 1, 2 and 4 of the forty-eighth could not be measured without a search, so the forty-ninth queue measures the same tiles through the search, then scrolls the page, which is how a player reaches them.
+
+1. The base tile's POPULAR badge after a search for "Gem Rush", with the page scrolled to the tile, at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after the scroll; change only if it spills.
+2. The Boost tile's BOOSTED badge after a search for "Gem Rush Boost", with the page scrolled to the tile, at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
+3. The 3D tile's art after a search for "Gem Rush 3D", with the page scrolled to the tile, at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. The base Paytable's Crown icon at 320 by 640, device pixel ratio 3, with the scroller at its foot. Check: the icon's bounding box inside its row; change only if it spills.
+5. The notes: the forty-ninth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
