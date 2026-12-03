@@ -7380,3 +7380,13 @@ Queue, one-hundred-eighty-eighth (2026-12-03)
 2. The old 160 tile copy (`tile-gem-rush-160.webp`, 7,562 B, lossy): grep for its name (`grep -rn "tile-gem-rush-160" js css index.html tools`). If only the lobby's old `src` referenced it and that is gone, the file is unrequested: remove it (`git rm`), note its bytes. Check: the grep output and the file gone, or a line saying it is still requested by name and kept.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 187 item 1 (the lobby at 1440 by 900, 1x), running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-eighth, results (2026-12-03)
+1. The lobby's smoke test for the tile change: DONE inside the ship (\`--smoke dice,slots\`, exit 0, afaf830f).
+2. \`tile-gem-rush-160.webp\` (7,562 B, lossy): the grep found only the accepted-limit entry in \`tools/playtest/win-psnr.py\`. DONE: the file is removed, and the entry is retired in the tool (the ACCEPTED dict is empty now, with a comment). The 1x tile is the 192 copy (46.3 dB at 154 px).
+3. ui reply check on origin/main: 0 replies (run in this session's ship).
+
+Queue, one-hundred-eighty-ninth (2026-12-03)
+1. Re-run the lobby sweep at 320 by 568, 2x, after the tile change (the narrow 2x phone's first screen, which the tile reaches at 2x from its 384 copy): \`SIZES=320x568@2 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs\`. Check: RESULT line; the tile's 384 copy (38.7 dB earlier at 1x, 2x is the 384) and the rest at or above 39.
+2. The sins' 165 px band (the 288s), re-run once with the lossless envy and pride: \`IDS=slots,lust SIZES=390x844@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs\` in the background, one wait for exit. Check: RESULT line; each envy and pride copy against 39 dB.
+3. ui reply check, repeats each run: 0 replies, or the number found, on origin/main. Check: one line here.
