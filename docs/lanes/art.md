@@ -7346,3 +7346,12 @@ Queue, one-hundred-eighty-fifth (2026-12-03)
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 
 Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 185 item 2, running now (results follow in the next ship).
+
+Queue, one-hundred-eighty-fifth, results (2026-12-03)
+2. Win sweep at 1920 by 1080, 1x (slots and lust, a 540 s run in the background, waited on once): DONE. RESULT every copy at or above 39 dB. The envy 288 at 160 to 168 px reads 42.2 to 42.4 dB against the lossy envy master (the copy is now lossless, so this is the master's error, as in the halo decision; against the truth the lossless copy reads 55 dB). The crown 288 at 160 to 161 px reads 51.6 to 51.8 dB.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eighty-sixth (2026-12-03)
+1. The sins' masters: the five not re-encoded (sloth, gluttony, greed, wrath, lust) are over 40 dB against their truth at 165 px, but the envy master (lossy) reads 40.7 dB at 293 px and the sloth master 41.8. Re-measure each sin's master at 293 px against its truth (the `/q185/<sin>-truth-384.png` files), and the sins' 288 at 165 px, to confirm nothing else is under 40 dB. Check: one line per sin with the two values; a change only where one is under 40 dB (the lossless file from the truth, with its bytes recorded).
+2. Win sweep at 1280 by 720, 1x, slots and lust (a 720p 1x sin draw, not yet in the sweep set): `IDS=slots,lust SIZES=1280x720@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs` in the background, one wait for exit (it runs longer than the foreground limit for two routes). Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
