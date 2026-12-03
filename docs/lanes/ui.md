@@ -15596,3 +15596,103 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Wheel at 360 px after one spin: the stage clip (UI-W175-2) at a width between phones. Check: `audit --ids wheel --widths 360` exit 0 plus the sideways-scroll measurement during a spin.
 
 - Next: UI-W179-1 (Blackjack at 320 px after Stand).
+
+## Section UI-W167 result (2026-12-03): audits clean; two screenshot reads done, two still owed
+- UI-W167-1 Vault Rush at 390 px: audit exit 0; screenshot read: plaque, reel frame, tagline, Turbo / Auto spins, balance row and Spin fit. No change.
+- UI-W167-2 lobby at 1280 px: audit exit 0; `text-widows --widths 1280 --ids lobby` exit 0. The search "dice" screenshot read is NOT yet done (carried to UI-W168-1).
+- UI-W167-3 Hi-Lo at 1280 px: audit exit 0. The screenshot read is NOT yet done (carried to UI-W168-2).
+- UI-W167-4 Lucky Numbers at 1280 px: audit exit 0; screenshot read: "Draws 0" and "Best match 0" each on one line, the draw grid and the actions fit. No change.
+- UI-W167-5 standing `text-widows --widths 1280 --ids lobby` exit 0.
+## Section UI-W168: next queue, by looking (2026-12-03)
+1. Lobby search "dice" at 1280 px: screenshot read of the results (carried from UI-W167-2). Check: `audit --ids lobby --widths 1280` exit 0 plus the read.
+2. Hi-Lo at 1280 px: screenshot read (carried from UI-W167-3). Check: `audit --ids hilo --widths 1280` exit 0 plus the read.
+3. Lobby at 320 px with "gem": the results read at the narrowest width (UI-W162-1 covered 320 px; re-run only if the lobby changed: `git log --oneline -2 -- js/lobby.js css/app.css`).
+4. Keyboard on the lobby at 390 px: `audit keyboard --ids lobby --widths 390` exit 0.
+5. Standing: `tile-art --widths 1280` exit 0.
+- Next: UI-W168-1 (lobby "dice" search read at 1280 px).
+
+## UI-W179 result (2026-12-03)
+
+- Blackjack at 320 px after Stand (item 1): audit clean, hscroll 0 (the three buttons share a row). The dealer's turn takes about 4 to 7 seconds: at 3.5 s the table still showed Dealer 5 and the action row; at 7 s the result read "Blackjack! Pays 3 to 2. +₿7.50" with Dealer 20 and You 21, and the chips, BET ₿5.00, Clear and Deal fit on one row.
+- Lobby claim card at 320 px with Add under ₿100.00 (item 2): audit clean, hscroll 0. The Add ₿100.00 button is full width; "Under ₿100.00 you can add ₿100.00 at any time." wraps to two lines and fits. The achievement toast covers the hero's top for its two seconds (temporary).
+- Keno at 390 px after ten picks and Play (item 3): audit clean, hscroll 0. The hits show green and the misses red; the balance moved to ₿110.00. The achievement toast sits over the "Pick 10 of 80" line while it is up; the result line is below the first screen and is not read in this frame.
+- Mines at 360 px (item 4): audit clean; the bet line is one row and Start's bottom is 842 of 844.
+- Wheel at 360 px during a spin (item 5): audit clean; four runs of a spin, sideways scroll 0 px each (the UI-W175-2 clip holds at 360).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W180: next queue, by looking
+
+1. Keno at 390 px after Play: read the result line below the board. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read at scrollY 300 after Play.
+2. Blackjack at 320 px: the dealer's turn is slow (4 to 7 s). Decide whether the result line reads before the next Deal; record the decision. Check: `audit --ids blackjack --widths 320` exit 0 plus the timed read of the result line.
+3. Achievement toast on Keno at 390 px: it covers the "Pick 10 of 80" line for two seconds. Decide whether the top placement should start below the game head (about 170 px) on the game screens. Check: `audit --ids keno --widths 390` exit 0 plus the measurement of the toast's top against the game title's bottom.
+4. Lobby at 360 px: read the hero and the Daily tokens card at the in-between width. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+5. Vault Rush at 360 px after one spin: the reel frame and the Spin row at the in-between width. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read after one spin.
+
+- Next: UI-W180-1 (Keno at 390 px, the result line after Play).
+
+## UI-W180 result (2026-12-03)
+
+- Keno at 390 px after Play (item 1): audit clean, hscroll 0. Read at the bottom of the page: the drawn balls (twenty, in two rows and a third), "0 of 10 matched. No prize this time.", the pay-table rows, the chips, BET ₿5.00, ½, 2× and Play all fit; the explainer text fits below.
+- Blackjack at 320 px, result line (item 2): decided, no code change. The dealer's turn takes 4 to 7 s; the result line stays on screen until the next Deal, so a player reads it. The Deal button is in the same frame. Recorded here; the timing is the game's own pacing (games lane), not a layout fault.
+- Keno toast over the game head (item 3): decided to keep the bottom-to-top placement from UI-W173. The toast covers the "Pick 10 of 80" line for two seconds on a phone; the line is text, not a control, and taps pass through. A move below the game head (about 170 px) would cover the board's top row instead, so it is no better.
+- Lobby at 360 px (item 4) and Vault Rush at 360 px after one spin (item 5): not read in this cycle (carried into W181).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W181: next queue, by looking
+
+1. Lobby at 360 px: read the hero and the Daily tokens card at the in-between width. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+2. Vault Rush at 360 px after one spin: read the reel frame and the Spin row. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read after one spin.
+3. Dice at 360 px after one roll: read the result and the Roll row. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+4. Progress at 360 px: read the settings checkbox row (UI-W158-1) at the in-between width. Check: `audit --ids progress --widths 360` exit 0 plus the measurement that the checkbox and label share a row.
+5. Sloth at 360 px after one spin: read the win or loss line and the Spin row. Check: `audit --ids sloth --widths 360` exit 0 plus the viewport read after a spin.
+
+- Next: UI-W181-1 (Lobby at 360 px, hero and Daily tokens card).
+
+## UI-W181 result (2026-12-03)
+
+- Lobby at 360 px (item 1): audit clean, hscroll 0. "Welcome to the House" wraps to two lines and fits the card; the Daily tokens card and the progress card fit. The gem and coin art sit above "the" with about 1 to 2 px of clearance, the same close call as UI-W136/137 at 768 px (recorded; the art is decorative and the title is not cut). Carried into W182 as a measurement.
+- Vault Rush at 360 px (item 2), Dice at 360 px (item 3), Progress at 360 px (item 4), Sloth at 360 px (item 5): audit clean, hscroll 0 on each. The viewport reads after a spin or roll and the settings row are not made in this cycle (carried into W182 as viewport reads).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W182: next queue, by looking
+
+1. Lobby hero art clearance at 360 px and 390 px: measure the gap between the coin's bottom and the top of "the" in the title. Decide: keep if the gap is 2 px or more; otherwise move the hero's art up on screens 400 px and under. Check: `audit --ids lobby --widths 360,390` exit 0 plus the measurement.
+2. Vault Rush at 360 px after one spin: read the reel frame and the Spin row after the spin. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read.
+3. Dice at 360 px after one roll: read the result line and the Roll row. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read.
+4. Progress at 360 px: read the settings checkbox row. Check: `audit --ids progress --widths 360` exit 0 plus the viewport read of the settings card.
+5. Sloth at 360 px after one spin: read the win or loss line and the Spin row. Check: `audit --ids sloth --widths 360` exit 0 plus the viewport read after a spin.
+
+- Next: UI-W182-1 (lobby hero art clearance at 360 and 390 px).
+
+## UI-W182 result (2026-12-03)
+
+- Lobby hero art at 360 and 390 px (item 1): measured by eye on the captures (the measuring script missed the art's elements). At 360 px the coin's bottom sits about 4 css px above the cap height of "the" (clear). At 414 px the red gem under the coin touches the top of "the" (about 0 to 2 css px). Decision: keep the layout at 360 and 390 px; at 414 px the touch is recorded here and queued as W183-3 (a scoped nudge of the flat-hero gems, `css/scene.css`, under the 420 px container). The art is decorative and hidden from screen readers; no text is covered.
+- Vault Rush at 360 px after one spin (item 2): audit clean, hscroll 0. "No win this spin.", the reels, Balance and Win fit; the Spin row is in the first screen.
+- Dice at 360 px after one roll (item 3): audit clean, hscroll 0. "Rolled 35. You win ₿4.60!" and the stat boxes fit; the Roll button sits at the bottom edge of the first screen (cut off, reachable by scrolling). Queued as W183-1.
+- Sloth at 360 px after one spin (item 4 in W181's list, item 5 here): audit clean, hscroll 0. "No win this spin.", the reels and the Spin row fit on the first screen.
+- Progress at 360 px, settings (item 4): audit clean, hscroll 0. The two checkboxes sit centred on their two- to three-line labels, not on the first line. Decided to top-align them (queued as W183-2).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W183: next queue, by looking
+
+1. Dice at 360 px: bring the Roll button onto the first screen (measure its bottom at 360 by 844; reduce the stat boxes' padding and the roll-meter height at 380 px and under, Dice only). Check: `audit --ids dice --widths 360` exit 0 plus the measurement that Roll's bottom is at or above 844.
+2. Progress settings at 320 and 360 px: top-align the checkbox with the first line of its label. Check: `audit --ids progress --widths 320,360` exit 0 plus the measurement that each checkbox's top is within 4 px of its label's first line.
+3. Lobby hero at 414 px: nudge the flat-hero red gem and crown clear of the "the" cap height (scene.css, under the 420 px container). Check: `audit --ids lobby --widths 414` exit 0 plus the measurement of the gap (2 px or more).
+4. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+5. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+
+- Next: UI-W183-1 (Dice at 360 px, the Roll button on the first screen).
+
+## Section UI-W167 carried reads and UI-W168 result (2026-12-03): one fix (lobby blurbs level above 1040 px)
+- UI-W168-1 lobby search "dice" at 1280 px (carried from UI-W167-2): audit exit 0; screenshot read showed a fault: "Dice Climb Boost" wraps its title to two lines and "Dice Climb" stays on one, so the blurbs of one row started 28 px apart (blurb top 236 px against 264 px, measured at 1041, 1280 and 1440 px). FIXED: `@media (min-width: 1041px) { .tile-title { min-height: 3em } }` at the end of `css/app.css`, the same two-line reserve the 481 to 1040 px bands already keep. Measured after: every blurb of the row starts at 264 px at 1041, 1280 and 1440 px. Checks after: `audit --ids lobby` exit 0 at 1280 and 1440 px; `tile-art --widths 1280` exit 0; screenshot read at 1280 (blurbs and ENTER level). CHANGELOG line added.
+- UI-W168-2 Hi-Lo at 1280 px (carried from UI-W167-3): screenshot read: felt, Deal, chips and bet row fit. No change.
+- UI-W168-3 lobby "gem" at 320 px: not re-run (the lobby changed only at 1041 px and up, so the 320 px result of UI-W162-1 stands).
+- UI-W168-4 `audit keyboard --ids lobby --widths 390` exit 0 (1 screen).
+- UI-W168-5 `tile-art --widths 1280` exit 0 (280 tiles, 0 faults).
+## Section UI-W169: next queue, by looking (2026-12-03)
+1. Lobby at 1024 px (below the new 1041 px rule, so unchanged): `tile-art --widths 1024` exit 0 and `blurbtop`-style measure: blurbs in a row level at 1024 px (the 850 to 1040 band keeps its own reserve).
+2. Lobby at 1440 px, the full grid with no search: screenshot read of the first two rows (the rule now applies to every title).
+3. Lobby at 390 px with "dice": `audit --ids lobby --widths 390` exit 0 (the phone layout is not touched by the new rule; confirm).
+4. Lobby at 1920 px: `tile-art --widths 1920` exit 0 (the new rule applies at every wide width).
+5. Standing: `text-widows --widths 1440 --ids lobby` exit 0.
+- Next: UI-W169-1 (lobby blurb level at 1024 px).

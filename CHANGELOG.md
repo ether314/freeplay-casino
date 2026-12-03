@@ -1,3 +1,7 @@
+## UI lane: lobby tile blurbs line up in a row above 1040 px
+
+On desktop widths a tile whose title wraps to two lines no longer pushes its blurb below the blurbs of its row-mates. Each title keeps room for two lines, as it already does on tablets.
+
 ## UI lane: Mines' Start and Cash out sit on the first screen at 320 px
 
 At 320 px the bet line took three rows and pushed Start 70 px below the screen edge. Now the stake and the ½, 2× and Clear buttons share one row, and Start / Cash out takes the row below at full width. Phones 341 px and wider are unchanged.

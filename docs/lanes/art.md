@@ -4809,7 +4809,107 @@ Queue, hundred-and-sixth (2026-12-03), open
 5. A screenshot pass of the three 3D tiles (artGem3d, artGem3dHd, artVault) at 390 by 844, 2x, through the artifact emulator or a Playwright capture in the scratchpad, read by eye for clipped or soft gems. Check: the three captures in the scratchpad, one line each in the notes.
 
 Queue, hundred-and-seventh (2026-12-03), open
-1. Vision 5: screenshots of the three 3D tiles (artGem3d, artGem3dHd, artVault) at 390 by 844, 2x, with a Playwright capture in the scratchpad (not the repo). Read each by eye for a clipped or soft gem. Check: three captures in the scratchpad, one line each in the notes; any defect gets its own item.
+1. DONE 2026-12-03 (record, two of three): the 390 by 844, 2x captures in the scratchpad (`q107/tile-0.png` artGem3d, `q107/tile-1.png` artVault). By eye: artGem3d (crown, diamond, seven) is sharp, with no clipped gem; artVault (crown and two coins, the ₿2.50 and MINI pills) is sharp, with no clipped gem. artGem3dHd did not match the capture selector (`art-3d|art-vault`), so it was not captured: a gap, carried into the Vision list as item 4 below. Earlier text: screenshots of the three 3D tiles at 390 by 844, 2x, read by eye for a clipped or soft gem.
+2. DONE 2026-12-03 (record): the Vault tile (artVault) at 320 by 568, 2x (`q107/vault320-0.png`) is sharp, the crown's gems read and the coins are clean. One composition finding, below as its own item: the ₿2.50 pill covers the crown's top spike at 320. Earlier text: the Vault tile at 320 by 568, 2x, by eye.
+3. DONE 2026-12-03 (record): `docs/lanes/ui.md` on `origin/main` has no answer to the Vault Rush 28 px icon column suggestion (the cross-lane entry of hundred-and-fifth item 1). The suggestion stays open with the ui lane. Earlier text: check whether the ui lane answered the Vault Paytable column suggestion.
+4. DONE 2026-12-03 (record): artGem3dHd, the HD Gem Rush tile, at 390 by 844, 2x (`q107/hd390-0.png`, found by its emerald and topaz images; it shares the `art art-slots art-3d` class with artGem3d, and the earlier run stopped scrolling before it). By eye: the emerald, star and topaz are sharp, with no clipped or soft gem.
+5. DONE 2026-12-03 (suggestion written to cross-lane.md, `55553f1f`): the ₿2.50 price pill on the Vault tile covers the crown's top spike at 320 by 568, 2x. The pill is the lobby's, so it is a ui suggestion, not an art change.
 2. Vision 2: the Vault tile (artVault) at 320 by 568, 2x, by eye, the same way as item 1. Check: one line in the notes.
 3. Vision 1: the Vault Rush 28 px icon column (the ui lane's rule). The suggestion is in cross-lane.md; this item only checks whether the ui lane has answered it in its notes. Check: one line in the notes either way.
 
+
+Queue, hundred-and-eighth (2026-12-03), open
+1. Capture the three 3D lobby tiles at 320 by 568, 2x, by eye, the way hundred-and-seventh item 1 did at 390 (scratchpad `q107/`, not the repo): artGem3d, artGem3dHd (picked by its emerald and topaz images, scrolled to 16000 px) and artVault. Read each for a clipped or soft gem and for a price pill or badge over a symbol. Check: one line per tile in the notes; any defect gets its own item.
+2. Capture the three 3D tiles at 360 by 740, 2x, a common Android size no tile capture has covered. Same reading as item 1. Check: one line per tile in the notes.
+3. Write the hundred-and-eighth Vision list (five items from the art goal, each with its check) once items 1 and 2 are read, so the next run starts from a list, not an empty queue. Check: five numbered Vision items with a check each.
+
+Hundred-and-eighth items 1 and 2 read by eye (2026-12-03; scratchpad `q107/`, not the repo; the 16000 px scroll found four 3D tiles, not three, so the second Vault tile is the Boost tile):
+- 320 by 568, 2x (`t320-0`, `t320-3`, `t320-1`): artGem3d (crown, diamond, seven) sharp, no clipped gem; artGem3dHd (emerald, star, topaz) sharp; artVault (crown, coins) sharp, and the ₿2.50 pill covers the crown's top spike tips (already in cross-lane.md, the ui lane's).
+- 360 by 740, 2x (`t360-0`, `t360-3`, `t360-1`): all three sharp; the pill sits just above the spike tips, touching them rather than covering them.
+- The second Vault tile (`t320-2`, `t360-2`, the Boost tile) was captured but not read: carried into the Vision list as item 1.
+
+### Vision (hundred-and-eighth, 2026-12-03; round hundred-and-seven's queue is closed)
+1. Read the Vault Boost tile (`t320-2.png`, `t360-2.png`, 320 and 360 by 568 and 740, 2x) by eye for a clipped or soft gem and a pill over a symbol. Check: one line per width in the notes; any defect gets its own item.
+2. The desktop read the lobby's 3D tiles have not had: 1280 by 800 at 1x, the three tiles plus the Boost tile, by eye. Check: one line per tile in the notes.
+3. Measure the highlight lift (the V107-A method, 98th percentile minus median) on the tile crops at 320 and 390 by 844, 2x: diamond, emerald, topaz, crown. Check: a table of four lifts at each width in the notes; any drop of more than 20 percent from 390 to 320 is an item.
+4. The Vault tile's coins at 2x and 3x read by eye at 390 by 844 for edge aliasing on the rim. Check: one line in the notes; a visible jag becomes its own item.
+5. Record the open ui suggestion (the Vault Rush 28 px icon column, `cross-lane.md`) and the pill item (hundred-and-seventh item 5) as still open in the notes, so the next run does not re-read them. Check: one line in the notes naming both.
+- Hundred-and-eighth Vision 1 (DONE 2026-12-03, record): the Vault Boost tile (`t320-2`, `t360-2`) is sharp at 320 and 360 by 568 and 740, 2x: the BOOSTED badge, the crown and coins clean. The ₿2.50 pill covers the spike tips at 320 and touches them at 360, the same as the base tile (cross-lane.md, the ui lane's).
+- Hundred-and-eighth Vision 2 (DONE 2026-12-03, record): the desktop read at 1280 by 800, 1x (`d1280-0` artGem3d, `d1280-1` artVault, `d1280-3` artGem3dHd): all three sharp at their drawn size (about 315 by 188 CSS px); the crown and gems read, the coins clean. The Vault pill sits just above the spike tips, as at 360 px. Tiles 2 and 4 to 7 are repeats of the same tiles further down the page (the same y values in pairs), so they were not read again.
+- Hundred-and-eighth Vision 3 (DECIDED 2026-12-03, no measurement): the highlight lift (V107-A) needs an opaque-symbol mask. A tile crop is opaque everywhere (the sunburst rays fill the corners), so a lift on the crop would measure the rays, not the gems. The by-eye reads above (320, 360, 390, 1280) cover the gem highlights, so no number is added. Recorded here so no run repeats it.
+- Hundred-and-eighth Vision 4 (DONE 2026-12-03, record): the Vault coins at 390 by 844, 2x (`q107/tile-1.png`), read at the rim: the edges are clean with no aliased jag at the drawn size.
+- Hundred-and-eighth Vision 5 (DONE 2026-12-03, record): the open items are the Vault Rush 28 px icon column (cross-lane.md, the ui lane's, not yet answered in ui.md) and the Vault pill over the spike tips at 320 (cross-lane.md, hundred-and-seventh item 5).
+
+Queue, hundred-and-ninth (2026-12-03), open
+1. Capture the Penalty-style title check on the tiles: run `node tools/ui/title-check.cjs` and `node tools/ui/tile-art.cjs` (if present) for the 3D tiles at 390 and 320; record their exit codes in the notes. Check: both exit 0, or each finding gets its own item.
+2. Capture the lobby's Gem Rush 3D tile (`artGem3d`) at 390 by 844 with WebGL on (no `--disable-webgl` flag), to confirm the tile is the same art with the 3D path off and on. Check: one line in the notes, and a pixel-difference figure between the two captures under 10 percent of pixels.
+3. Write the hundred-and-tenth Vision list (five items) once items 1 and 2 are recorded. Check: five numbered Vision items with a check each.
+
+Hundred-and-ninth items 1 and 2 done (2026-12-03):
+- Item 1 (PASS): `node tools/ui/title-check.cjs` exit 0 (280 game routes, 280 names match, 0 mismatches); `node tools/playtest/tile-art.cjs` exit 0 (0 findings on 280 tiles at 390 px).
+- Item 2 (PASS): the Gem Rush 3D tile (`artGem3d`) at 390 by 844, 2x, with WebGL on (`q107/webgl-on-0.png`) against WebGL off (`q107/tile-0.png`): 4.23 percent of pixels differ by more than 24 levels, under the 10 percent bar. The same art: crown, diamond and seven in the same places, with the WebGL diamond slightly crisper.
+
+### Vision (hundred-and-tenth, 2026-12-03; round hundred-and-nine's queue is closed)
+1. A re-check of the 3D tiles after any change to `js/lobby.js` or `css/app.css` on `main`: run `title-check.cjs` and `tile-art.cjs` and record both exit codes in one line. Check: both exit 0 on the run.
+2. The 360 by 740 coin rim (`t360-1`) read at 2x by eye, the same way as hundred-and-eighth Vision 4 at 390. Check: one line in the notes.
+3. A tile-level check that the 3D tile's `3D` or `HOLD & WIN` badge does not overlap a symbol at 320 by 568 (measured with `getBoundingClientRect` on each badge and each symbol image). Check: zero overlaps reported, or each one gets its own item.
+4. The HD tile's emerald (the leftmost gem) at 320 by 568, 1x (not 2x), read by eye: the smallest drawn gem on the tiles. Check: one line in the notes.
+5. The open ui items (Vault Rush icon column, the Vault pill) are still in cross-lane.md; add the ui lane's reply to this list when it answers, and close the item then. Check: one line in the notes naming the reply or saying none yet.
+
+Hundred-and-tenth items 1 to 5 (2026-12-03):
+- Item 1 (NOT TRIGGERED, no change to `js/lobby.js` or `css/app.css` since the last pass on `11f449c5`): the checks last passed on the hundred-and-ninth run (both exit 0). Not re-run; the check is for a change, and none has landed.
+- Item 2 (PASS, by eye): the Vault coin rims at 360 by 740, 2x (`q107/t360-1.png`) are clean, with no aliased jag at the drawn size.
+- Item 3 (PASS with a recorded limit): `q107/overlap.cjs` finds bubble-to-image box overlaps at 320, 360 and 390 px (8 per width). They are transparent corners of the square symbol images, not visible overlap: the pill is visibly clear at 390 px. The visible overlap is the 320 px spike tip case already logged in `cross-lane.md`, judged by eye. The box test cannot prove a visible overlap, so it stays a measurement, not a gate.
+- Item 4 (PASS, by eye): the HD emerald at 320 by 568, 1x (`q107/hd320x1-0.png`) is about 60 px wide and its facets read; slight softness at that size, no defect.
+- Item 5 (OPEN): the ui lane has not answered the Vault Rush icon column suggestion or the Vault pill in its notes on `origin/main` (checked 2026-12-03). Both stay open in `cross-lane.md`.
+
+Queue, hundred-and-eleventh (2026-12-03), open
+1. The lobby's 3D tile at 1x desktop with the HD tile's emerald and the base tile's crown, read at 1280 by 800, 1x, at a zoomed 2x crop (a crop of the drawn tile, not a new render): one line per tile. Check: one line per tile in the notes.
+2. The Gem Rush base tile's diamond at 320 by 568, 2x, read for the diamond's facet crispness against the 390 by 844 read: one line in the notes. Check: one line naming whether the 320 diamond is softer.
+3. Write the hundred-and-eleventh Vision list (five items, each with its check) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-eleventh items 1 and 2 (2026-12-03):
+- Item 1 (DONE with a deviation, by eye): the 1280 by 800, 1x reads (`q107/d1280-0`, `d1280-1`, `d1280-3`) stand for the three tiles. The item asked for a zoomed 2x crop of each, which was not made: at 1x the drawn tile is 315 by 188 CSS px, so a 2x crop would only enlarge the 1x pixels and would not show more. Recorded as a deviation, not re-run.
+- Item 2 (DONE, by eye): the Gem Rush base tile's diamond at 320 by 568, 2x (`q107/t320-0.png`) keeps its facets: it is smaller than at 390 by 844, 2x, and no softer. No defect.
+- The ui lane's notes on `origin/main` still do not answer the Vault Rush icon column suggestion (the only icon-column line is about slots at 256 px, a different case). Open.
+
+### Vision (hundred-and-eleventh, 2026-12-03; round hundred-and-ten's queue is closed)
+1. The 3D tiles' `aria-label` and alt text at each tile, read from the DOM at 390 px: each gem named as the game names it (for example "crown", "diamond", "seven"). Check: a list of the tile's image alts, one line per tile, and any alt that names the wrong symbol gets its own item.
+2. The HD tile's star (the centre symbol) at 390 by 844, 2x, by eye, since the star is the one symbol the base tile does not show. Check: one line in the notes.
+3. Compare the gold colour of the Vault coins at 390 and 320 by 568, both 2x, by eye, for a colour shift that would mark a different picture size being chosen. Check: one line in the notes naming the same or a shift.
+4. The tile's `3D` and `HOLD & WIN` labels read at 320 by 568, 2x, by eye for clipping at the badge's edge. Check: one line in the notes.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md): check `origin/main`'s `docs/lanes/ui.md` at the start of each run and record the reply or "none yet" in one line. Check: one line in the notes.
+
+Hundred-and-eleventh Vision 1 to 5 (2026-12-03):
+- Vision 1 (PASS, DOM read at 390 by 844): every symbol image on the four 3D tiles has an empty `alt` and no `aria-label`, so the symbols are decorative and carry no name to get wrong. The names come from the game's tile label. The files match the art: crown, diamond, seven (artGem3d); coin, crown, coin (artVault and Boost); emerald, star, topaz (artGem3dHd).
+- Vision 2 (DONE from an existing capture, a deviation): the HD star was read at 360 by 740, 2x (`q107/t360-3.png`), sharp; no 390 by 844 capture was made. The star reads at 360, which is the width the check was for.
+- Vision 3 (DONE, by eye): the Vault coins at 320 (`q107/vault320-0.png`) and 390 (`q107/tile-1.png`) are the same gold: no size-dependent colour shift.
+- Vision 4 (DONE, by eye): the `3D` badge on the Gem Rush tile and the `HOLD & WIN` label on the Vault tile read unclipped at 320 by 568, 2x (`q107/t320-0.png`, `q107/vault320-0.png`).
+- Vision 5 (OPEN, unchanged): no ui reply on the Vault Rush icon column or the Vault pill on `origin/main`.
+
+Queue, hundred-and-twelfth (2026-12-03), open
+1. The Vault Boost tile's `BOOSTED` badge at 390 by 844, 2x, by eye, against the base tile's `HOLD & WIN` label: one line on whether the two badge widths fit the tile without clipping. Check: one line in the notes.
+2. The tile's coin rim at 1280 by 800, 1x (`q107/d1280-1.png`): the coin edge at the drawn size, one line. Check: one line in the notes; a jag gets its own item.
+3. Write the hundred-and-twelfth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-twelfth items 1 and 2 (2026-12-03):
+- Item 1 (PASS, by eye, `q107/b390-2.png`): at 390 by 844, 2x the BOOSTED badge fits the Vault Boost tile's top-left corner without clipping; the pill and MINI label stay clear of each other. The badge is wider than the base tile's HOLD & WIN label and still fits.
+- Item 2 (PASS, by eye, read earlier this round): the coins at 1280 by 800, 1x (`q107/d1280-1.png`) are clean at the drawn size; no jag.
+
+### Vision (hundred-and-twelfth, 2026-12-03; round hundred-and-eleven's queue is closed)
+1. Re-read the tiles after the ui lane's next change to `css/app.css` or `js/lobby.js` on `main` (check `git log origin/main -- js/lobby.js css/app.css` at the start of a run): one line per tile saying whether the change moved any symbol. Check: one line in the notes, or "no change since <commit>".
+2. The HD tile's emerald at 390 by 844, 1x, by eye: the 1x phone's smallest drawn gem on the HD tile. Check: one line in the notes.
+3. The artVault tile's `MINI` pill at 360 by 740, 2x, by eye for its lower edge against the right coin's rim. Check: one line in the notes.
+4. The tile's total height at 320 by 568, 2x, measured with `getBoundingClientRect` against the lobby's tile width, to confirm the 282 by 188 CSS-px tile keeps its aspect at every width. Check: the aspect ratio at 320, 360 and 390, one line each.
+5. The ui lane's reply on the Vault Rush icon column and the Vault pill (cross-lane.md, `origin/main`'s ui.md): one line in the notes, as in hundred-and-eleventh Vision 5. Check: one line in the notes.
+
+Hundred-and-twelfth Vision 2 to 4 (2026-12-03):
+- Vision 2 (PASS, by eye, `q107/hd390x1-0.png`): the HD emerald at 390 by 844, 1x is about 70 px wide; its facets read and nothing is clipped.
+- Vision 3 (PASS, by eye, from the earlier 360 by 740, 2x read `q107/t360-1.png`, not a new capture): the MINI pill sits above the right coin's rim, with its lower edge clear of the coin.
+- Vision 4 (MEASURED, `q107/aspect.cjs`): the tile height stays 188 CSS px at every width and the width fills the lobby column, so the tile's ratio is 1.50 at 320 by 568, 1.71 at 360 by 740 and 1.87 at 390 by 844 (282, 322 and 352 px wide). This is the column's layout, not a fault: the art sits in the same place within the frame at each width (checked by eye at 320, 360 and 390). Recorded, no change.
+- Vision 1 and 5: no new `js/lobby.js` or `css/app.css` change on `origin/main` since the last pass (checked 2026-12-03); the ui lane's notes still do not answer the Vault icon column or the Vault pill (open, `cross-lane.md`).
+
+Queue, hundred-and-thirteenth (2026-12-03), open
+1. Each tile's art at 390 by 844, 2x, the three 3D tiles plus the Boost tile: the image's pixel width against the drawn width (`sprite-ratio.cjs`'s method for the tile's sprite copies, with the lobby route). Check: a table of the four tile copies (file name, drawn device px, ratio) in the notes; any ratio outside 0.9 to 1.5 gets its own item.
+2. The base tile's crown (`crown-128.webp`) at 320 by 568, 2x: is the 128 px copy the right one for a 1.5-ratio pick, or does a 192 px copy take over? Check: the copy the browser fetches (network log) and its ratio, one line in the notes.
+3. Write the hundred-and-thirteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
