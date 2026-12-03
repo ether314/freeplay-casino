@@ -20679,3 +20679,14 @@ Each item names its files and its check. Measure first; change CSS only where th
 - V9cq-4: the count line had no fade. `css/app.css` now fades `.search-count:not([hidden])` in over 0.2 s (keyframes `search-count-in`). The global reduced-motion rule sets the animation to 0.01 ms, so reduced motion gets no fade. Measured: animation name applied normally and under reduced motion. The duration was checked by the global rule, not by a direct measurement. Pass.
 - Next: UI-V9cq-5 (tap-size exit 0).
 >>>>>>> origin/main
+- V9cq-5: `tap-size.cjs` exit 0 (3450 targets, 0 under 44 px; the empty summary lines are empty lists). Pass.
+- UI-V9cq section done and shipped. Its two changes are in CHANGELOG.md.
+
+## Section UI-V9cr: next queue (2026-12-03)
+Each item names its files and its check. Measure first; change CSS only where the check fails.
+1. UI-V9cr-1: the `.tile-pick` pill keeps ≥ 4.5:1 contrast at 390. Check: `audit contrast --ids lobby`. Files: css/app.css only if it fails.
+2. UI-V9cr-2: the `.claim p` text keeps ≥ 4.5:1 contrast at 320 on its gradient. Check: `audit contrast --ids lobby`. Files: css/app.css only if it fails.
+3. UI-V9cr-3: the `.featured` card's hover lift is off under reduced motion. Check: computed transform on hover with reduced motion. Files: css/app.css only if it fails.
+4. UI-V9cr-4: the `.no-match` text is centred and has no one-word last line at 390. Check: `text-widows.cjs`. Files: css/app.css only if it fails.
+5. UI-V9cr-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
+- Next: UI-V9cr-1.
