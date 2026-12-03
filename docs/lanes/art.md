@@ -3778,9 +3778,9 @@ Written when the twelfth queue closed. Each item names its check; the premise is
 Written when the thirteenth queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change, premise corrected (`v1/v1-gem-family-390.png`, scratchpad): the Gem Rush results under a "Gem Rush" lobby search at 390 px, 2x. The tiles stack in one column at phone width, not side by side. The base tile reads whole: the POPULAR badge, the gold frame, the crown, the diamond and the ruby ornament, with the title and ENTER button inside the card. The 3D tile sits below the fold at this scroll; its art was read at 390 px in the twelfth queue (item 4). Item 2 is next.
-2. The base Gem Rush Paytable's top row at 320 px, 2x (the gold top prize and the bold multipliers): `k3`-style capture, read by eye. Check: the top row's multipliers are whole, and the top prize reads in gold.
-3. The base Gem Rush at 1280 px, 2x, the MEGA WIN card at rest (no win state): the card's crest and title. Check: a read of the card's crest and title at desktop width, or a recorded limit if the card needs a real reel win.
+2. DECIDED 2026-12-03, no change (`v2/v2-paytable-top-320.png`, scratchpad): the base Gem Rush Paytable's top row at 320 px, 2x. The crown row keeps its copper tint, the multipliers are bold and whole, and the top prize (×26352.19) reads in gold inside the table's right edge. The star note under the table runs beneath the floating Close bar, the shared design. Item 3 is next.
+3. DECIDED 2026-12-03, no change, the crossing recorded (`v3/mega-1280.png`, scratchpad; a forced win, since a MEGA card exists only on a win): the base Gem Rush's MEGA WIN at 1280 by 800, 2x. The title, crest and ribbon read clearly, and the amount (₿145.00) crosses the ribbon's lower gold rule, the same known crossing handed to the ui lane (no repo change here). Item 4 is next.
 4. The 3D Gem Rush's Paytable crown row at 390 px, 2x: the crown's symbol and its multiplier. Check: a 2x capture of the Paytable's first row, read by eye.
 5. The notes: the fourteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Item 1 is decided; items 2 to 5 are open, item 2 is next.
+Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
