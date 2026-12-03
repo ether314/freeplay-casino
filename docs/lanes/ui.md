@@ -11348,4 +11348,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1280` after any change. Check: exit 0.
 
 - 2026-12-03: UI-V61-1 read and decided, no change: at 1280 px the lobby's 280 tiles are three to a row, so the last row holds one tile (93 full rows and a lone tile). Tried: four to a row (`repeat(4, minmax(0, 1fr))`, 239 px tiles, 70 full rows): the titles wrap onto three lines ("Odd / Three / Boost") and the blurbs get cramped (screenshot `v61-tiles4-b.png`). Decision: keep three to a row; a lone last tile costs less than cramped tiles on every desktop screen. The lone tile is a count fact: it changes with the number of games, not with the layout.
-- Next: UI-V61-2 (the Arcade table's Last five at 1280 px).
+- 2026-12-03: UI-V61-2 PASS, no change: the Arcade's Last five cells at 1280 px are one text line each (after seeding three plays: "90 · 120 (avg 105)" and "80 (avg 80)" both fit in 153 px).
+- 2026-12-03: UI-V61-3 PASS, no change: the lobby search placeholder "Search games" is 111 px wide inside the 328 px of usable width (360 px input less 16 px padding each side).
+- 2026-12-03: UI-V61-4 PASS, no change: the Progress level card at 1280 px reads as a column: LEVEL label, the large 1, Newcomer, the bar, the XP line (`v61-level-1280.png`).
+- 2026-12-03: UI-V61-5 PASS: `audit.cjs --ids lobby,arcade,progress --widths 1280` clean (no CSS change in this section).
+- Section UI-V61 closed. Next: write UI-V62 from the Vision list before starting its first item.
