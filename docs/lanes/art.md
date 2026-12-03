@@ -8424,3 +8424,13 @@ Queue, two-hundred-and-eighty-ninth (2026-12-03)
 1. Paytable (slots) at 1280 by 800, 1x, re-run after main's latest changes (queue 251 ran it once): `SIZES=1280x800@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 2. Sins at 1280 by 800, 1x, direct check of the seven 288s at 119 px (the 16:10 laptop's 1x low-end band, not on record at this width): `python3 -I tools/playtest/win-psnr.py 119 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-eighty-ninth, results (2026-12-03)
+1. Paytable (slots) at 1280 by 800, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. The seven sins' 288s at 119 px (direct, the 16:10 laptop's 1x low-end band): DONE, all at or above 39 dB. Lowest sloth 42.2; greed 42.5.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninetieth (2026-12-03)
+1. Stop after this section: the art lane's queue has run every common width at 1x and 2x for the lobby, the slots Paytable and the sins since queue 185. The next work is the Vision list, so queue 290 is the first Vision item: a fresh, honest re-measurement of the one open risk, sloth-win-288 between 233 and 260 px (39.2 to 39.6 dB, the only real-band copy within 1 dB of the bar), by a truth rebuild, not the lane's copy-against-master method: rebuild the sloth 384 from `tools/assets/render-svg.cjs` and `tools/assets/sins-halos.sh` steps in scratchpad, resize it to 233, 245 and 260 px with the same Lanczos RGBa path, and compare the shipped `sloth-win-288.webp` against it. Check: three numbers recorded; if any is under 39 dB, record a decision (rebuild sloth 288 lossless from the truth) and make the change in `tools/assets/sins-halos.sh` (sloth's 288 is already lossless, so the decision is the 288 source, not its encoding).
+2. Lobby at 1366 by 768, 2x, re-run after main's latest changes (queue 274 ran it once): `SIZES=1366x768@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
