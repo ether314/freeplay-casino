@@ -18900,3 +18900,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9u-5 (Vision): the lobby loads without console errors on `#/` at 390 and 1280. Check: the page error list is empty at both widths. Files: none unless it fails.
 - Next: UI-V9u-1.
 
+## UI-V9u results (2026-12-03)
+- V9u-1: "Your numbers" closed with its button → focus returns to "Your numbers". Pass.
+- V9u-2: the featured link's Enter → `#/gembreaker` (its href). Pass.
+- V9u-3: recorded only (UI-V9e-2 measured the ENTER hint inside the tile at 390). No code.
+- V9u-4: partial. The selected chip (`.filter.on`) differs from the others by a brighter border colour and a gold fill; the font weight is the same (600). Decision: keep it. The fill is a strong cue at a glance, and a weight or underline change is a visual decision the lane has not taken. Recorded for the owner to redirect if wanted; no code.
+- V9u-5: no page errors at 390 or 1280 px on `#/` (the lobby). Pass.
+- Next: write UI-V9v (the UI-V9u queue is done).
+
