@@ -20849,3 +20849,20 @@ The tap-size check cannot see pseudo-elements, so the 32 px search clear button 
 1. Vision: the five games with one outcome reached in W300-1 (wheel, keno, mines, horses, bingo): run `result-contrast.cjs --ids <game> --tries 25` one at a time, recording each reached outcome's ratio. Check: each reached outcome at least 4.5:1, recorded here.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W301-1.
+
+## UI-V9cw results (2026-12-03): tool fixed, all pass
+- V9cw-1: `tools/ui/tap-size.cjs` now reads the declared size of `::-webkit-search-cancel-button` from the stylesheet rules (getComputedStyle does not return it). Negative test: with the old 32 px rule the tool reports `input.game-search cancel-button 32x32`; with the current 44 px rule it reports nothing. Pass.
+- V9cw-2: the summary line names the count of clear buttons checked ("search clear buttons checked 1"). Pass.
+- V9cw-3: full `tap-size.cjs` exit 0 (3441 targets, 1 clear button checked, 0 under 44 px). Pass.
+- V9cw-4: `audit --ids lobby --widths 320,390` exit 0. Pass.
+- V9cw-5: `audit keyboard` exit 0 (281 screens). Pass.
+- Recorded limit: the tool reads declared sizes for pseudo-elements, so a size set by a rule that a media query changes is read as the last declared value.
+
+## Section UI-V9cx: next queue (2026-12-03)
+Each item names its files and its check.
+1. UI-V9cx-1: the tap-size tool checks each `input[type=search]` for its cancel button only once per route; a route with two search fields reports both. Check: a route with two search fields gives two counts. Files: tools/ui/tap-size.cjs. (Shared tooling.)
+2. UI-V9cx-2: `tools/ui/tap-size.cjs` runs its per-route pass with a `--json` option that writes the findings as JSON. Check: `--json FILE` writes a parseable file with the findings. Files: tools/ui/tap-size.cjs.
+3. UI-V9cx-3: `tap-size.cjs` exit 0 after 1 and 2. Check: exit 0.
+4. UI-V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Check: exit 0.
+5. UI-V9cx-5: `keyboard` audit exit 0. Check: exit 0.
+- Next: UI-V9cx-1.
