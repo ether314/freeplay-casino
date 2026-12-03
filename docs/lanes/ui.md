@@ -19828,6 +19828,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bk-5 (Vision): `node tools/ui/audit.cjs keyboard --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bk-1.
 
+## UI-V9bk results (2026-12-03): all pass, no code
+- V9bk-1: the first tile stays at 1509 px before and after the claim card renders. Pass.
+- V9bk-2: the featured card has no `img` (the check holds with nothing to label). Pass.
+- V9bk-3: the tiles have no `img` (decorative art is CSS, not `img`). Pass.
+- V9bk-4: no `img` without `alt` or `aria-hidden` in the lobby (0; the lobby has one `img`, which has alt). Pass.
+- V9bk-5: `audit keyboard` exit 0. Pass.
+- Next: UI-V9bl (the UI-V9bk queue is done).
+
+## Section UI-V9bl: next queue (2026-12-03)
+1. UI-V9bl-1 (Vision): the lobby's single `img` (the one with alt) names what it shows, not the file name. Check: its `alt` is a phrase, not a path or `.svg`. Files: js/lobby.js or index.html only if it fails.
+2. UI-V9bl-2 (Vision): the page has a skip link to the tiles (`.skip-link`). Check: the first Tab on load lands on the skip link and it targets `#game-tiles` or the lobby's main. Files: index.html or js/lobby.js only if it fails.
+3. UI-V9bl-3 (Vision): the skip link is visible when focused at 390. Check: the skip link's box is on screen with focus. Files: css/app.css only if it fails.
+4. UI-V9bl-4 (Vision): the lobby's `main` landmark exists once. Check: `document.querySelectorAll('main').length === 1`. Files: index.html only if it fails.
+5. UI-V9bl-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bl-1.
 ## UI-W290 results
 
 - W290-1 Keno result line after one Quick pick and draw at 320 px ("3 of 10 matched. No prize this…"): 0 overlaps. Pass. (The bet is placed by Quick pick, which enables Play; a chip alone does not.)
