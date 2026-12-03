@@ -1834,12 +1834,12 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - MG3 (DECIDED 2026-12-03, no change): the hero's three models at 320 by 568 and 2x with WebGL on, eight frames (`mg3-320-sheet.png`, scratchpad). The coin stays readable in every frame, and the ruby touches "to" in frames 1, 5, 6 and 7, the same pattern as LB2 and the person-only REVIEW item. The diamond is the pale top, as before.
 - MH3 (Vision, queue): the flat hero (no WebGL) at 768 by 1024 and 2x, by eye. Check: the flat gems read as art at tablet size with the copy clear; no change if they do.
 - MH3 (DECIDED 2026-12-03, no change): the flat hero at 768 by 1024 and 2x with WebGL off (`mh3-nogl-768x1024-2x.png`, scratchpad). The card is about 380 CSS px wide in a two-column layout; the gems are dimmed behind the copy by design, the crown and the coin still read, and the title and body are clear.
-- MI3 (Vision, queue): the flat hero's copy at 768 by 1024 and 2x with WebGL off, measured for contrast with the audit switch (`AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 768`). Check: the audit is clean, or each finding is named with its cause.
+- MI3 (DONE 2026-12-03, PASS): `AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 768` is clean (1 screen at 768 px). The flat hero's copy at that width passes with WebGL off.
 - MJ3 (Vision, queue): the hero's copy line length at 1280 by 800 and 2x (the desktop column), by eye. Check: the copy wraps into two or three lines without a one-word last line; no change if it does not.
 - MK3 (Vision, queue): the Gem Rush 3D tile's seven at 320 by 568 and 2x, by eye for its red and gold edge. Check: the seven reads sharp at its drawn size; no change unless soft.
 - ML3 (Vision, queue): the hero's coin at the 1x desktop (1366 by 768, LG3's card) against the flat coin sprite at the same size, by eye. Check: both read as gold; the difference is recorded with the figures.
 - MM3 (Vision, queue): the hero's coin top at 390 by 844 and 2x with WebGL on, for the bronze read (LE3), against the flat coin's gold at the same size. Check: the difference is recorded; no change unless the 3D coin reads dark in most frames.
-Started now: MI3, measured first (the audit's contrast at 768 with WebGL off, by the command above).
+Started now: MJ3, measured first (the hero's copy line length at 1280 by 800 and 2x, `kw-1024-1.png` and the desktop frames of `li3-1280-sheet.png` as the reads).
 
 Round two hundred and forty-nine (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the open item JG (blocked since round 186) is the lobby's symbol copies on 2x phones 320 px wide and narrower, where the 288 px copy is about 1.5 times what a symbol draws. Round 186's block said the browser ignored a 192 px candidate in the lobby. This round measures the real markup, and the candidate works. Codes JG3, JG4, JG5, JG6 and JG7 (checked unused). Items:
 - JG3 (DONE 2026-12-01, the measurement): at 320 by 568 and 2x every visible symbol drew 189 to 194 device px and took the 288 copy (1.5 times: bytes only). At 360, 390, 412 and 430 px at 2x the symbols draw 213 to 255 device px, and the 288 copy is in band. The picks were read from the page with a scratch probe (`jg-probe.cjs`, scratchpad); the committed `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` is the repeatable form, and it was run after the change (see JG6). (The item's wording was: the lobby's symbol picks at 2x across the narrow phones, read from the page, not the file names.)
@@ -4446,3 +4446,12 @@ Items 1 is closed; item 2 is next, then item 3 closes the queue.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 3 are closed; the seventy-ninth queue is closed. Next: the eightieth queue, written from the Vision list in the next run.
+
+Queue, eightieth (2026-12-03)
+Written when the seventy-ninth queue closed, so the next run starts from a queue.
+
+1. The base Gem Rush Paytable at 1280 by 800, 2x (after the Paytable link): a look at the crown row, the star note and the Close button for any static art defect, as the 3D Paytable was read in the seventy-ninth queue. Check: a named capture, decided either way.
+2. The Boost Paytable at 390 by 844, 3x: a look at the copper Paytable title, the crown row and the rule note for any static defect. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
