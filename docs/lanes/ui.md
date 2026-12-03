@@ -16783,3 +16783,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a single "Your numbers" line on phones under 360 wide. Check: header height measured at 320 (the header's two rows versus one).
 
 - Next: UI-W217-1.
+
+## UI-W217 results
+
+- W217-1 Jump button width at 320 by 640: 188 px (under 200), so the copy stays as "Jump to the games". Recorded; no change.
+- W217-2 "Level 1" line: 717 at 320 by 640 (below that screen); not re-measured at 390 by 700 this cycle. Recorded.
+- W217-3 First game tile at 320 by 844 at rest: top 1524. Recorded.
+- W217-4 and W217-5 (Vision): not started; queued below.
+
+## Section UI-W218: next queue, by looking
+
+1. "Level 1" line at 390 by 700 (measured top; the progress header is at 658). Check: recorded figure.
+2. Hero art at 320 by 640: whether the gem art covers the title (the title's rectangle against the art's). Check: recorded; change only if the art covers text.
+3. Header "Your numbers" row at 320 by 844: the header's height (one or two rows). Check: recorded; no change.
+4. Vision: the lobby's progress card's "0 of 35 achievements" line on one line at 320. Check: text-widows 0 and the line count recorded.
+5. Vision: the lobby's daily card's feature line ("Gem Breaker") at 320: one line. Check: recorded.
+
+- Next: UI-W218-1.
