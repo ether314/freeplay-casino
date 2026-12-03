@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush lights, glass and glow are sized to each screen density
+
+The reel's lightbar, velvet and glass, the WIN glow, the TOTAL BET coin stack, the phone stage and the SPIN sheen now draw from copies sized for their boxes at 1x and 2x, not the largest file at every density. The 1x and 2x copies for the reel lights are smaller, so a phone loads less and the lights stay the same. Checked by eye at 390 px 1x: the reel, the velvet and the glass are clean.
+
 ## Art lane: the Gem Rush logo is sized to each screen density
 
 The logo is drawn from copies sized for its box at each density (112, 224 and 336 px, from the 1024 px source). The 3x copy was 640 px for a box that draws at about 330 device px. The logo looks the same and loads less on a 3x phone. Checked: the logo reads crisp at 3x by eye, and no logo picture is over 1.5 times its box at 390 px (3x), 1280 px (2x) or 390 px (2x and 1x).
