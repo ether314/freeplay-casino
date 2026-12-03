@@ -16933,3 +16933,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Roulette history chips (the last numbers) on one line at 320 (measured). Check: recorded line count; `audit --ids roulette --widths 320` exit 0.
 
 - Next: UI-W224-1.
+
+## UI-W224 results
+
+- W224-1 Hero title at 390 by 844: two lines. Pass.
+- W224-2 "Your numbers" button at 390: 44 px tall; `tap-size --width 390 --ids lobby`: 120 targets, 0 under 44 px. Pass.
+- W224-3 Wheel pays table at 1280 by 800: the header cells are one line each (30 px rows). Pass.
+- W224-4 (the achievement toast against "Your numbers" at 390): not run; queued.
+- W224-5 Roulette history at 320: two chips, one row (the count is low because this run spun twice). Pass for one row; the full row of ten is not measured.
+
+## Section UI-W225: next queue, by looking
+
+1. Achievement toast against "Your numbers" at 390 by 844: trigger a toast (a spin on Slots gives "Achievement unlocked" once) and measure the toast's rectangle against the button's. Check: no overlap, or the overlap recorded.
+2. Roulette history at 320 with ten results: the chips' line count (measured after ten spins at minimum bet). Check: at most two rows; `audit --ids roulette --widths 320` exit 0.
+3. Blackjack at 1280 by 800: the table's bet panel and Deal bottom (measured). Check: at or under 800; `audit --ids blackjack --widths 1280` exit 0.
+4. Vision: the lobby's hero at 1280 by 800 height (the desktop hero's art overlap, measured). Check: overlap recorded; no change unless the art covers the title.
+5. Vision: the Coin Flip hint copy at 1280 (line count). Check: text-widows 0 at 1280.
+
+- Next: UI-W225-1.
