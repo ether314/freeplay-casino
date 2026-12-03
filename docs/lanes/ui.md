@@ -13197,3 +13197,20 @@ Next: UI-W76-1: write five new Vision items (the game headers' back link hover o
 - Section UI-W76 closed for the four lift rules.
 
 Next: UI-W77-1: write five new Vision items (the ten colour-only hover rules: decide whether a sticky tap state matters on those controls at 390 px, with a probe on one, `.step`), and start the first.
+
+## Section UI-W77: colour-only hover and keyboard focus (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DECISION (from UI-W76): the ten colour-, brightness- and underline-only `:hover` rules stay as they are. A sticky tap there is a small colour change that clears on the next tap; it does not move anything, so it is not worth a media-query churn.
+- 2. CHECKED: the `.step` control is not on keno (the probe found none). The focus outline on the controls of the board screens is already covered by the keyboard passes (UI-W69 on six boards, UI-W70 on three more), so no new probe is needed.
+- Section UI-W77 closed.
+
+Vision (each with its check):
+  1. `audit keyboard --ids lottery,gem3d,slotsboost` (the lottery and the two boost boards not yet in a keyboard pass): check clean.
+  2. `tap-size --width 390 lottery` (the lottery numbers' 42 px grid already noted): check 0 under 44 px or a recorded decision.
+  3. `text-widows --widths 390 --ids lottery,slotsboost`: check 0 one-word last lines.
+  4. `audit contrast --ids lottery --widths 320`: check clean.
+  5. `fold-check --width 390 --ids lottery,slotsboost`: check the main action's fold (recorded if below).
+
+Started: item 1 (UI-W78-1).
