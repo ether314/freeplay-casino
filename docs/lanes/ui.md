@@ -22223,3 +22223,12 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Confirm the coin's opacity-0.55 placement is legible: the title's text contrast with the coin behind it at 390 px, as the pixel-based contrast audit reads it. Check: `audit contrast --ids lobby` exit 0 (run it; recorded here).
 2. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
 - Next: UI-W346-1.
+
+## UI-W346 results (2026-12-03)
+- 1. `audit contrast --ids lobby`: exit 0, "clean (2 screens at 390, 1280 px)". The coin behind the title is legible at 0.55 opacity by the pixel-based measure. Pass.
+
+## Section UI-W347: next queue (each with its check)
+1. Run the full layout audit once more after this session's CSS changes (keno static rule, UI-W336): `node tools/ui/audit.cjs --widths 320,390`. Check: exit 0, recorded here.
+2. The keno short-screen rule at 390 by 700 (the same phone width, shorter): the bet line static, the board uncovered. Check: probe recorded here (cover 0).
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W347-1.
