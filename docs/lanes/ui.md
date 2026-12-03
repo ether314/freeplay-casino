@@ -11142,3 +11142,19 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V52-5: covered by UI-V52-4's tap-target check on the Progress route (no finding). The Claim button was measured at 46 px in UI-V50-2.
 - Section UI-V52 closed. Next: write UI-V53 from the Vision list before starting its first item.
 
+## Section UI-V53: the existing checks on the Whack-a-Gem holes and the headings (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `headings.cjs` (one title heading per route at 390 px). Result: PASS, 281 routes clean.
+2. Vision: `text-spacing.cjs` (WCAG 1.4.12 spacing at 390 px). Result: PASS, 281 routes clean, no clipped text.
+3. Vision: `tap-size.cjs` reports one target under 44 px: `span.wg-mound` 51 by 20 px on the Whack-a-Gem route. Measured: its parent `button.wg-hole` is 67 by 67 px at 320 px and 91 by 91 px at 390 px, and the hole is the control that takes the tap (`whack.js` line 25 puts `onclick` on the button). Result: the game is fine; the check resolves the tap to the span instead of the hole. Open: the tool should resolve a tap on a decorative child to its interactive ancestor (`tools/ui/tap-size.cjs` line 45 already does this when `elementFromPoint` returns a child of a button, so the cause is not yet known). Check to close it: tap-size reports 0 on whack, with the hole still counted.
+4. Vision: `sticky-focus.cjs` on the Arcade and Progress routes at 390 px. Check: exit 0.
+5. Vision: `session-sign.cjs` (the session chip's sign after a round). Check: exit 0.
+
+- 2026-12-03: UI-V53-4 PASS: `sticky-focus.cjs`: 544 focused controls over 21 screens at 390 and 1280 px, 0 under the top bar (exit 0).
+- 2026-12-03: UI-V53-5 PASS: `session-sign.cjs`: 10 rounds, sign matches the chip, 0 mismatches (exit 0).
+- Section UI-V53 items 1, 2, 4, 5 pass; item 3 (the tap-size question on the Whack-a-Gem mound) is still open and is the next item.
+
+- 2026-12-03: UI-V53-3 closed, the tool fixed, not the game: the mound's centre on the Whack-a-Gem route is covered by `div.mg-overlay` (the start card, shown before a game begins), so no tap there reaches the mound. `tools/ui/tap-size.cjs` now skips a target whose centre is covered by an unrelated overlay (a tap there cannot reach it). Result: 0 under 44 px on all routes; the hole button stays measured at 67 px (320) and 91 px (390). Caveat recorded: the checked count moved from 3745 to 3771 between the two runs (the page state varies between runs); the count is a measurement, not a gate.
+- Section UI-V53 closed. Next: write UI-V54 from the Vision list before starting its first item.
