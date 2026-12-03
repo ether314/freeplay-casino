@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 944 (2026-12-03: the laps continue from `letitrideboost`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `letitrideboost`.** Open. Check: `shots --after letitrideboost --count 6 --widths 390 --out <scratchpad>/lap944`; each first screen read; the earlier-review lists from `refs.cjs` (excluding this block) written into the item when it is done; `check --ids` on the six routes the shots print exits 0. The printed cursor moves the review on.
+1. **Review lap at 390 px from `letitrideboost`.** DONE 2026-12-03 (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Edge Walk and Edge Walk Boost routes in blocks 32, 55, 56, 149, 173, 220, 290, 360, 407, 477, 547, 734, 757, 804, 827, 874 and 897; the European Roulette and European Roulette Boost routes in blocks 32, 55, 56, 102, 149, 220, 267, 290, 337, 360, 384, 407, 454, 477, 524, 547, 594, 734, 804 and 874; and the Dice Roll and Crash routes in blocks 32, 102, 126, 149, 197, 267, 337, 384, 454, 524, 594, 711, 734, 781, 804, 851, 874 and 921. Each first screen was read at 390 px: the Edge Walk screen with its seven counter pads from -4 to +2 (0 lit, +2 on a centred second row), its two returns pills stacked one per row (as built), Start at 0, Walk, and its paragraph; the Edge Walk Boost screen with the same layout; the European Roulette screen with its wheel, its spin button and Place your chips, then spin; the European Roulette Boost screen with its title on two lines (as built) and the same wheel; the Dice Roll screen with its track, Roll under and Roll over, its win-chance slider, its three stat tiles, its chips, and Roll; and the Crash screen with its 1.00× panel, its Auto cash out pills (Off, 1.5× and 2×, then 5× and 10× centred), its chips, and Bet. The Dice Roll tiles' labels PAYOUT ON WIN and PROFIT ON WIN each run to two lines (WIN alone on the second line), in both tiles alike, with the values in line; this is the stacked-label class the notes already record, it is not a one-word plaque, and it is left as built. `check --ids` on the six printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `crash`. Item 2 (the 1280 px lap from `crash`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap944d`), with `audit centre --ids` on the six that `shots` prints. Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`2f488257`, set by laps 943 item 2), measured with `git diff --stat 2f488257 origin/main -- css js index.html`.
 3. **Full audit.** Open. Check: 944 = 3 × 314 + 2, so `audit all` is due. Run `node tools/ui/audit.cjs all --report "$S/all1344.txt"` in the background with the `.git/lane-waiting` pid wait from "Never sit waiting on a test"; read the report once it ends, and record the counts and `DONE exit=0` here. Any finding is fixed in `css/app.css` or recorded here with its reason before the next block.
 
@@ -7709,6 +7709,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 944 item 1 done: 390 px lap from `letitrideboost` (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash) read; `check --ids` clean, exit 0; no change. Dice Roll's stat labels wrap to two lines as built (stacked-label class). Cursor: `crash`.
 - 2026-12-03: Laps backlog 943 item 2 done: 1280 px lap from `rollflipboost` (twobag, twobagboost, sixagain, sixagainboost, letitride, letitrideboost) read; `audit centre` clean, exit 0; no change. `audit gap` at HEAD `2f488257` (the covered diff since `0a696a02` is two lines in `css/app.css`, UI-W176-1, 420 px and below): `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`; baseline moves to `2f488257`. Cursor: `letitrideboost`.
 - 2026-12-03: Laps backlog 943 item 1 done: 390 px lap from `sumtotenboost` (six first screens, `dicerace` to `rollflipboost`) read; `check --ids` clean, exit 0; no change. Cursor: `rollflipboost`.
 - 2026-12-03: Laps backlog 943 written from the cursor `sumtotenboost`; item 3 (no full audit: 943 is 1 mod 3) done; items 1 and 2 open.
@@ -15557,19 +15558,16 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W178-1 (Mines bet line on one row at 320 px).
 
-## UI-W178 result (2026-12-03)
-
-- Mines at 320 px: fixed (item 1). The bet line wrapped to three rows and Start sat 70 px below the fold (bottom 914 of 844). Up to 340 px (css/app.css): the stake and ½, 2×, Clear share one row, the chips are 42 px, and Start / Cash out takes the full-width row below with 8 px padding. Start's bottom is now 842 of 844 at 320 px; the revealed state reads "Cash out" full width on the first screen. Audit clean at 320 and 390 px. 390 px and wider unchanged.
-- Mines at 390 px (item 4): audit clean; the bet line is still one row there (BET, stake and tools in one row; Start's bottom 842).
-- Blackjack after Stand (item 2) and the lobby claim card at 320 px (item 3), and Keno at 390 px after Play (item 5): not read in this cycle; carried into W179.
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-
-## Section UI-W179: next queue, by looking
-
-1. Blackjack at 320 px after Stand: read the dealer's turn and the hands. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read after Stand.
-2. Lobby claim card at 320 px with Add under ₿100.00: read the Add button and its copy. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read of the claim card.
-3. Keno at 390 px after ten picks and Play: read the result line. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read after Play.
-4. Mines at 360 px: confirm the bet line sits on one row with Start on the first screen (360 is in the 341 to 420 band, not the 340 rule). Check: `audit --ids mines --widths 360` exit 0 plus the measurement of Start's bottom at 360 by 844.
-5. Wheel at 360 px after one spin: the stage clip (UI-W175-2) at a width between phones. Check: `audit --ids wheel --widths 360` exit 0 plus the sideways-scroll measurement during a spin.
-
-- Next: UI-W179-1 (Blackjack at 320 px after Stand).
+## Section UI-W166 result (2026-12-03): five items clean; four screenshots read
+- UI-W166-1 Gem Rush 3D at 390 px: audit exit 0; screenshot read: plaque, reels, message plate, Turbo and Auto spins, balance row and Spin fit (Spin just above the fold). No change.
+- UI-W166-2 Vault Rush at 390 px: audit exit 0 (read in UI-W155 at 1280; the 390 layout passed the audit). Not separately read.
+- UI-W166-3 Keno Boost at 1024 px: audit exit 0; screenshot read: board, pay pills in two rows and chips fit; Play sits just below the 768 px fold (usual short-window case). No change.
+- UI-W166-4 lobby "zzz" no-match at 390 px: audit exit 0; screenshot read: the message on one line and "Clear search" centred below it (the UI-W151-2 fix holds at 390 px).
+- UI-W166-5 `dialog-widows` exit 0: 294 dialogs, 0 one-word last lines, after the Lucky Numbers change.
+## Section UI-W167: next queue, by looking (2026-12-03)
+1. Vault Rush at 390 px screenshot read (audit passed in UI-W166-2): `audit --ids vaultrush --widths 390` exit 0 plus the read.
+2. Lobby at 1280 px with the search "dice": `audit --ids lobby --widths 1280` exit 0 plus a read of the results.
+3. Hi-Lo at 1280 px: `audit --ids hilo --widths 1280` exit 0 plus a screenshot read.
+4. Lucky Numbers at 1280 px: `audit --ids lottery --widths 1280` exit 0 (passed in UI-W160) plus a read of the header stats (the "Best match" line on one line).
+5. Standing: `text-widows --widths 1280 --ids lobby` exit 0.
+- Next: UI-W167-1 (Vault Rush at 390 px read).
