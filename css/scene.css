@@ -283,7 +283,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .machine-gem-rush .logo { background-image: url('../assets/machine/logo-gem-rush-896.webp'); } }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
-.machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+.machine-gem-rush .reels { background: image-set(url('../assets/machine/reel-velvet-320.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
 .machine-gem-rush .reels { position: relative; }
 .machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x) center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }

@@ -11796,3 +11796,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `dialog-widows.cjs --width 320`. Check: exit 0.
 
 Next: UI-W2-1.
+- 2026-12-03: 390 by 844 folds now 12 of 280 (fold-check, run this pass): baccarat, baccaratboost (1037), boostdice (1036), keno and kenoboost (1469), lottery (902), mines and minesboost (961), roulette (1795), rouletteboost (1824), threecardboost (864), wheel (1008).
+- 2026-12-03: threecardboost (20 px over) cause found, not changed: the title 'Three Card Poker Boost' (`js/games/threecard-boost.js` line 9) is too wide to sit beside the back link at 390 px, so the title drops to its own line and the header is 96 px tall (the plain screen's is 66). The fix is a shorter title, a games-lane copy decision, and the title must still match the lobby tile for `name-check.cjs`; recorded as a cross-lane question, no change.
+- 2026-12-03: UI-V80 Lottery re-check, decision recorded: the Lottery is already at its spacing floor (`css/app.css` lines 922 to 923: panel padding 10 px, grid gap 4 px; the cells stay 44 px by the tap rule). Picks in one row saves about 42 px and leaves about 16 px over, which needs the picks on the label's row (a layout change). Not made; the owner's option is that layout change, recorded as a known limit.
