@@ -3903,10 +3903,19 @@ Written when the twenty-sixth queue closed. Each item names its check; the premi
 ### Queue, twenty-eighth (2026-12-03)
 Written when the twenty-seventh queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Gem Rush 3D Paytable at 390 px, 2x, at its foot: the Star row and the return note above Close. Check: "modal wide" set to its foot at 390 by 844, read by eye.
-2. The Gem Rush Boost Auto spins dialog at 1280 px, 2x: the chips, the cost note and Start. Check: a 2x capture at 1280 by 800 with the dialog open, read by eye.
-3. The base Gem Rush's Turbo pill pressed at 1280 px, 2x: the TOTAL BET y before and after, recorded as numbers (the page scroll reported with them). Check: `aria-pressed` and the y values at 1280 by 800.
-4. The Gem Rush Boost lobby tile at 1280 px, 2x, at rest: the BOOSTED badge and frame. Check: `ah3`-style capture without the hover; the badge sits inside the tile.
-5. The notes: the twenty-eighth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q28/q28-gem3d-paytable-foot-390.png`, scratchpad): the Gem Rush 3D Paytable at its foot, 390 by 844 at 2x. The Star (anywhere) row wraps to two lines and reads cleanly; the Star note and the return note clear Close, and Close sits fully inside the dialog (Close top 734, modal bottom clear). Check: "modal wide" set to its foot at 390 by 844, read by eye.
+2. DECIDED 2026-12-03, no change (`q28/q28-boost-auto-1280.png`, scratchpad): the Boost Auto spins dialog at 1280 by 800, 2x. The chips, the cost note, the bonus checkbox, Start and Cancel all sit inside the dialog with no clipping. Check: a 2x capture at 1280 by 800 with the dialog open, read by eye.
+3. DECIDED 2026-12-03, no change (`q28/q28-turbo-1280.png`, scratchpad): Turbo on the base Gem Rush at 1280 by 800. TOTAL BET top moves 665.3 to 666.3 px (1 px), page scroll stays 0, `aria-pressed` goes false to true. The 21 px shift from the phone width stays a ui-lane note in `cross-lane.md`; nothing here needs a change at 1280. Check: `aria-pressed` and the y values at 1280 by 800.
+4. DECIDED 2026-12-03, no change (`q28/q28-boost-tile-rest-1280.png`, scratchpad): the Gem Rush Boost lobby tile at 1280 by 800, 2x, at rest. The BOOSTED badge sits inside the tile's top-left corner, clear of the frame (badge 89 px wide, tile 315 px wide). Check: a capture without the hover; the badge sits inside the tile.
+5. DONE 2026-12-03 (this line): the twenty-eighth queue's notes check; the twenty-ninth queue is written below.
+
+### Queue, twenty-ninth (2026-12-03)
+Written when the twenty-eighth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush slots route at 320 by 640, 2x, with the MEGA WIN card open: the amount line against the ribbon's lower rule (the known ui-lane handoff). Check: `node tools/playtest/bigwin-shot.cjs <dir> 320 640 2 slots`, read the amount's bottom against the rule by eye.
+2. The Gem Rush Boost route at 390 by 844, 2x, with Turbo pressed: the reel window's top and bottom edges against the frame, read by eye. Check: `node tools/playtest/bigwin-shot.cjs <dir> 390 844 2 slotsboost` plus a Turbo press in a scratch capture; `broken-images.cjs --width=390 slotsboost` exits 0.
+3. The base Gem Rush lobby tile at 320 by 640, 2x, hovered: the lift and frame clearance (base hover lift 282 to 286 px at 320 is measured). Check: a hover capture at 320 by 640 with the tile's bounding box before and after.
+4. The 3D Gem Rush drum at 1280 by 800, 2x, after a spin: the drum's edge symbols, read by eye for the curved-drum reading. Check: a 2x capture at 1280 by 800 of the `gem3d` route after the spin label returns to SPIN.
+5. The notes: the twenty-ninth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
