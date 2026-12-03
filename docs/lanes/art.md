@@ -6659,3 +6659,14 @@ Written when the one-hundred-twenty-eighth queue closed. Nothing is parked.
 1. Phone lobby above the fold (390 by 844, 2x): the phone's first screen is one image, so the Gem Rush tile and the dice are below it. Check: a measurement of the phone's tile row after a scroll of a set height (e.g. 400 px), in `paytable-sweep.cjs` as `SCROLL_PX` (a fixed scroll instead of the full wheel), so the next session can see the tiles at their first-screen position. Check: the RESULT line at that scroll.
 2. Lobby at 1024 by 768, 2x, after a scroll: `SIZES=1024x768@2 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-twenty-ninth, results (2026-12-03)
+1. Phone lobby at its first screen after a fixed 400 px scroll (`SCROLL_PX=400`, new in `paytable-sweep.cjs`): DONE. 5 images on the screen: crown 213 px 48.6 dB, seven 213 px 53.0, diamond 252 px 45.1, the Gem Rush tile 384 at 308 px 39.8 (the watch row), and the coin SVG (skipped). RESULT every icon at or above 39 dB. Dice are not on this screen at 400 px.
+2. Lobby at 1024 by 768, 2x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 44 vector). Lowest die-2-192 at 218 px, 41.1 dB; the Gem Rush tile is not on that screen.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirtieth (2026-12-03)
+Written when the one-hundred-twenty-ninth queue closed. Nothing is parked.
+1. Phone lobby dice: the dice are below the first screen at 400 px; find the scroll at which the dice first show (try `SCROLL_PX=600` and `SCROLL_PX=800`). Check: the RESULT line at the scroll where the dice show; the dice's PSNR is in the watch table if under 41 dB (they read 40.3 to 42.3 at the full scroll).
+2. Lobby at 1366 by 768, 1x, after a scroll: `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
