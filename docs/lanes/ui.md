@@ -11080,4 +11080,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V50-1 PASS (via the widow check run earlier this pass): no Progress line listed at 390 px.
 - 2026-12-03: UI-V50-4: `landscape-check.cjs` exit 1 is the recorded height limit (526 main buttons below the viewport on game screens, and the lobby's first tile); sideways scroll 0; neither the Arcade nor the Progress route is listed. Dialogs: 590 opened, Close out of reach 0.
 - 2026-12-03: UI-V50-5 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game titles name their game, 0 mismatches).
-- UI-V50-2 and UI-V50-3 still open: next, UI-V50-2 (the Claim 30 XP label and its left edge at 320 px).
+- 2026-12-03: UI-V50-2 PASS, no change: "Claim 30 XP" is one text line at 320 and 390 px; the button runs 49 to 202 px (153 px wide, 46 px tall), inside the 16 px gutter.
+- 2026-12-03: UI-V50-3 PASS, no change: the same reading as UI-V46-2 (the "No scores yet" cell wraps to three lines at 390 px; the table does not overflow).
+- Section UI-V50 closed. Next: write UI-V51 from the Vision list before starting its first item.
