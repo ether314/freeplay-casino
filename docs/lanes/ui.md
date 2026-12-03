@@ -23317,3 +23317,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the tile caption order (name, then blurb) in the tile's text. Check: probe `a.tile` textContent order on the first tile.
 2. Lobby: the roulette and other chips' `aria-pressed` is not needed on the other games (only roulette has a selected chip). Check: grep `'.sel'` chip classes across `js/games` and list which games set a selected chip.
 - Next: UI-W396-1.
+
+## UI-W396 results (2026-12-03)
+- 1. Tile text order: name ("Gem Rush"), then blurb ("5 reels · 10 lines · wild & scatter"), and the ENTER cue is `aria-hidden`. Pass, no change.
+- 2. Selected-chip pattern: roulette is the only bet-chip row with a selected chip (`' sel'`). `js/games/gemswap.js` also uses `sel`, but for the gem chosen to swap, not a bet chip, so it is out of scope here. Pass, no change.
+
+## Section UI-W397: five more Vision items, each with its check
+1. Lobby: the tile's `aria-hidden` ENTER cue has no focusable child. Check: probe `.tile-play` for focusable descendants (none).
+2. Game screens: the "Your numbers" dialog's close button has an accessible name ("Close"). Check: probe the dialog's close button name on dice.
+3. Lobby: the featured card's link names the game. Check: probe `a.featured` accessible text includes "Gem Breaker".
+4. Game screens: the Paytable dialog on slots restores focus to the Paytable button (already checked by focus-return; re-check after the roulette edit). Check: `node tools/ui/focus-return.cjs --width 390`.
+5. Lobby: the search field has an accessible name (a label or aria-label). Check: probe `input.game-search` accessible name (not only the placeholder).
+- Next: UI-W397-5 (search field accessible name).
