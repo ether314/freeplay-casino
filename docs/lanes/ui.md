@@ -14711,3 +14711,79 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Mines at 1280 px: viewport read of the grid and controls. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W152-1 (Stack Tower at 1280 px).
+
+
+## UI-W152 result (2026-12-03)
+
+- Stack Tower at 1280 px: audit clean; stat boxes and start card centred.
+- Dice at 1280 px: audit clean; table, odds, stat boxes and chips fit; Roll at the fold edge (1280 by 800 viewport), fine on a desktop.
+- Vault Key at 1280 px: audit clean; cards, odds pills, bet row and Deal fit.
+- Lobby at 768 px: audit clean; hero and daily-tokens cards side by side, progress card follows. Known limit (UI-W136/137): the 3D coin touches the top of "the" in "Welcome to the House" at 768 px; the fixes tried clipped the 3D art, so it stays.
+- Mines at 1280 px: audit clean; multiplier and profit, grid, mine count, chips and Start fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W153: next queue, by looking
+
+1. Sloth at 320 px: viewport read. Check: `audit --ids sloth --widths 320` exit 0 plus the viewport read.
+2. Vault Boost at 390 px: viewport read. Check: `audit --ids vaultboost --widths 390` exit 0 plus the viewport read.
+3. Whack-a-Gem at 320 px: viewport read. Check: `audit --ids whack --widths 320` exit 0 plus the viewport read.
+4. Progress at 768 px: viewport read of the progress cards. Check: `audit --ids progress --widths 768` exit 0 plus the viewport read.
+5. Lobby at 1024 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the viewport read.
+
+- Next: UI-W153-1 (Sloth at 320 px).
+
+
+## UI-W153 result (2026-12-03): all clean
+
+- Sloth at 320 px: audit clean; reel frame, caption, Turbo/Auto and the balance/Spin panel fit.
+- Vault Rush Boost at 390 px: audit clean; the title fits one line in its plate.
+- Whack-a-Gem at 320 px: audit clean; stat boxes, start card and rules text fit.
+- Progress at 768 px: audit clean; two even columns of cards.
+- Lobby at 1024 px: audit clean; hero and daily-tokens cards side by side, the 3D coin clears the title at this width.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W154: next queue, by looking
+
+1. Mines at 768 px: viewport read. Check: `audit --ids mines --widths 768` exit 0 plus the viewport read.
+2. Keno at 768 px: viewport read. Check: `audit --ids keno --widths 768` exit 0 plus the viewport read.
+3. Roulette at 768 px: viewport read. Check: `audit --ids roulette --widths 768` exit 0 plus the viewport read.
+4. Gem Swap at 1280 px: viewport read. Check: `audit --ids gemswap --widths 1280` exit 0 plus the viewport read.
+5. Vault Key at 768 px: viewport read. Check: `audit --ids vaultkey --widths 768` exit 0 plus the viewport read.
+
+- Next: UI-W154-1 (mines at 768 px).
+
+## Section UI-W150 result (2026-12-03): items 1 to 5 clean; three standing checks run
+- UI-W150-1 achievements filter taps at 320 px (`tap-size --width 320 progress`): exit 0; 7 targets, 0 under 44 px.
+- UI-W150-2 lobby tile frames at 1024 px (`tile-art --widths 1024`): exit 0; 280 tiles, 0 faults.
+- UI-W150-3 Progress at 360 px (`audit --ids progress --widths 360`): exit 0; no sideways scroll.
+- UI-W150-4 dialogs (`dialog-widows`): exit 0; 294 dialogs, 0 one-word last lines.
+- UI-W150-5 Whack-a-Gem at 390 px (`audit --ids whackagem --widths 390`): exit 0 (main's UI-W149-2 recorded the same).
+- Standing: `focus-return` exit 0 (294 dialogs closed by Escape, 0 focus losses).
+- Standing: `landscape-check --ids roulette,wheel,dice`: sideways 0, dialogs with Close out of reach 0; main action below the 390 or 375 px height on 6 screens. That is the recorded height limit (UI-W109 item 4), not a new fault.
+- Header at 600 to 820 px: "Your numbers" alone on a second row (header 105 px tall). Recorded and decided (UI-W135 item 5); from 900 px it is one row. Measured again: no change.
+## Section UI-W151: next queue, by looking (2026-12-03)
+1. Title sizes per width (`title-sizes.cjs`, running in the background at the time of writing): at most two title font sizes per width. Check: exit 0; record the counts.
+2. Lobby "no match" state at 320 px: type "zzz" in the search, screenshot the message and the Clear button. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+3. Lobby search at 1440 px with "slot": screenshot the results. Check: `audit --ids lobby --widths 1280` exit 0 (1440 is not in the audit list, so the 1280 check covers the grid) plus the read.
+4. Contrast on the roulette status line after `text-wrap: balance` (no colour change, so this is a confirmation): `audit contrast --ids roulette --report <scratch file>` exit 0.
+5. Phone Paytable of Roulette at 320 px: open it and check the Close and the table. Check: `dialog-widows` (already exit 0) plus a viewport read.
+- Next: UI-W151-1 (title sizes; result arrives by background notification).
+
+## UI-W154 result (2026-12-03): all clean
+
+- Mines at 768 px: audit clean; grid, multiplier and profit, and the Start row fit.
+- Keno at 768 px: audit clean; board and pick controls fit.
+- Roulette at 768 px: audit clean; wheel, table and chips show at the top of the viewport. The action row sits below the fold at 768 px height, which is expected on a tablet held upright.
+- Gem Swap at 1280 px: audit clean; board, score and Hint and New board sit centred in one column.
+- Vault Key at 768 px: audit clean; both card rows, odds pills, chip tray and Deal fit inside the gutter.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W155: next queue, by looking
+
+1. Sloth at 768 px: viewport read. Check: `audit --ids sloth --widths 768` exit 0 plus the viewport read.
+2. Stack Tower at 768 px: viewport read. Check: `audit --ids stack --widths 768` exit 0 plus the viewport read.
+3. Whack-a-Gem at 768 px: viewport read. Check: `audit --ids whack --widths 768` exit 0 plus the viewport read.
+4. Blackjack at 1024 px: viewport read of the table. Check: `audit --ids blackjack --widths 1024` exit 0 plus the viewport read.
+5. Baccarat at 1280 px: viewport read of the Banker and Player hands. Check: `audit --ids baccarat --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W155-1 (Sloth at 768 px).
