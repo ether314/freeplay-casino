@@ -21961,3 +21961,16 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 2. Keno at 390 by 844: the 75 px cover is a recorded limit at heights above 760. Check: a probe at 390 by 844 with the sticky line measuring the board's visible rows, recorded here as a decision (keep sticky, or make static).
 3. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` after each change.
 - Next: UI-W337-1.
+
+## UI-W337 results (2026-12-03), decisions, no code change
+- 1. Roulette at 320 by 700: the sticky dock (top 444) covers 161 px of the wheel (`.wheel-wrap`, 317 to 605), 56% of it. Decision: keep the dock sticky. Making it static would put Spin below the number board, off the first screen. Shrinking the wheel cannot clear it: the sticky dock sits about 127 px below the wheel's top, so the wheel would need to be under 127 px tall, too small to play. Recorded limit; the wheel is 44% visible and Spin is visible at all times. Owner may choose a different trade-off; not queued.
+- 2. Keno at 390 by 844 (height above 760, so the static rule does not apply): sticky, covers 75 px of the board's bottom row on first view. Decision: keep sticky at this height. The rule covers only the screens that are short; taller phones have room for the board above the dock.
+- 3. Smoke after the keno change: `ship.cjs --smoke keno,roulette,dice,slots,crash` exit 0 (shipped 5809db69).
+
+## Section UI-W338: next queue (each with its check)
+1. Lobby at 320 by 568 (the shortest common phone): tiles above the fold and the Sound/Your numbers buttons still reachable. Check: `fold-check`-style probe, count recorded here.
+2. Game head at 320 by 568: the back link and title visible without scrolling. Check: both rects inside the viewport, recorded here.
+3. Dice at 390 by 844: the roll button above the fold (lane standard). Check: fold-check, recorded here (it should already pass; a fail is a finding).
+4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
+5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
+- Next: UI-W338-1.
