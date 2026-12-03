@@ -22121,3 +22121,13 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 - Next: UI-W344-1.
 =======
 >>>>>>> origin/main
+
+## UI-W344 results (2026-12-03)
+- W344-1 "Clear search" (`.no-match-clear`) in hover at 390 px after a no-match search: 1 measured, 10.56:1 on rgb(37,31,27). Pass.
+- W344-2 "Clear search" at rest at 1280 px: 1 measured, 11.70:1 on rgb(26,21,24). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W345: queue (each with its check)
+1. Run `node tools/ui/focus-return.cjs` at 390 px (exit 1 on any). Check: exit 0; if not, fix the control named in its output and record it.
+2. Run `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` (each exits 1 on a mismatch). Check: both exit 0.
+- Next: UI-W345-1.
