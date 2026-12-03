@@ -21006,3 +21006,15 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 2. Vision: the header's sound and "Your numbers" controls at 390 px. Check: each label at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W304-1.
+
+## Section UI-V9db results (2026-12-03)
+- V9db-1: full `audit contrast` exit 0: clean on 564 screens at 390 and 1280 px. Pass.
+
+## Section UI-V9dc: next queue (2026-12-03)
+The checks run this cycle pass. The next items are the checks not yet run in this cycle, plus the person-only landscape decision in REVIEW.md.
+1. UI-V9dc-1: `audit --ids lobby --widths 360,768,1024` exit 0 (in-between and tablet widths). Check: exit 0. Files: none unless it fails.
+2. UI-V9dc-2: `audit keyboard` exit 0 after UI-V9dc-1. Check: exit 0.
+3. UI-V9dc-3: `node tools/ui/focus-return.cjs` exit 0 at the tablet width 768 (the check runs at 390 by default; a `--width` option is added only if the tool has none). Check: exit 0.
+4. UI-V9dc-4: `node tools/ui/landscape-check.cjs --viewports 320x568` rows match the recorded limits (UI-V9cz-1). Check: no new row. Files: none unless it fails.
+5. UI-V9dc-5: record each result here, and queue the next Vision section from whatever fails.
+- Next: UI-V9dc-1.
