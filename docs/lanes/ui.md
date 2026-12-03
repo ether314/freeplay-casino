@@ -14730,3 +14730,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Lobby at 1024 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 1024` exit 0 plus the viewport read.
 
 - Next: UI-W153-1 (Sloth at 320 px).
+
+
+## UI-W153 result (2026-12-03): all clean
+
+- Sloth at 320 px: audit clean; reel frame, caption, Turbo/Auto and the balance/Spin panel fit.
+- Vault Rush Boost at 390 px: audit clean; the title fits one line in its plate.
+- Whack-a-Gem at 320 px: audit clean; stat boxes, start card and rules text fit.
+- Progress at 768 px: audit clean; two even columns of cards.
+- Lobby at 1024 px: audit clean; hero and daily-tokens cards side by side, the 3D coin clears the title at this width.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W154: next queue, by looking
+
+1. Mines at 768 px: viewport read. Check: `audit --ids mines --widths 768` exit 0 plus the viewport read.
+2. Keno at 768 px: viewport read. Check: `audit --ids keno --widths 768` exit 0 plus the viewport read.
+3. Roulette at 768 px: viewport read. Check: `audit --ids roulette --widths 768` exit 0 plus the viewport read.
+4. Gem Swap at 1280 px: viewport read. Check: `audit --ids gemswap --widths 1280` exit 0 plus the viewport read.
+5. Vault Key at 768 px: viewport read. Check: `audit --ids vaultkey --widths 768` exit 0 plus the viewport read.
+
+- Next: UI-W154-1 (mines at 768 px).
