@@ -14126,3 +14126,18 @@ UI-W125 passes with no new fault. Five new Vision items, each with its check:
   4. Arcade keyboard focus at 390 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 390`, exit 0.
   5. Lobby title sizes after any heading change: `node tools/ui/name-check.cjs`, exit 0.
 Next: UI-W126-1 (the progress layout at 320 px).
+- UI-W126 item 1 DONE: `audit --ids progress --widths 320`: clean (exit 0).
+- UI-W126 item 2 DONE: `audit keyboard --ids gemswap --widths 320`: clean (exit 0).
+- UI-W126 item 3 DONE: `text-widows --widths 320 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W126 item 4 DONE: `audit keyboard --ids arcade --widths 390`: clean (exit 0).
+- UI-W126 item 5 DONE: `name-check`: 280 tiles, 0 mismatches; both page headings name their routes (exit 0).
+
+## Section UI-W127: the next Vision list (2026-12-03)
+
+UI-W126 passes with no new fault. Five new Vision items, each with its check:
+  1. Arcade layout at 1280 px: `node tools/ui/audit.cjs --ids arcade --widths 1280`, exit 0.
+  2. Progress tap sizes at 320 px: `node tools/ui/tap-size.cjs progress --width 320`, 0 under 44 px.
+  3. Lobby contrast at 320 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 320`, exit 0.
+  4. Gem Swap layout at 1280 px: `node tools/ui/audit.cjs --ids gemswap --widths 1280`, exit 0.
+  5. Lobby small text at 1280 px: `node tools/ui/small-text.cjs --below 11 --width 1280 --ids lobby`, 0 visible hits.
+Next: UI-W127-1 (the arcade layout at 1280 px).
