@@ -13963,12 +13963,25 @@ UI-W117 passes with no new fault. Five new Vision items, each with its check:
   5. Lobby hero at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids lobby`, 0 one-word last lines.
 Next: UI-W118-1 (the lobby tap sizes at 1280 px).
 
-<<<<<<< HEAD
 UI-W115 is closed (all five items clean). Five new Vision items, each with its check:
   1. Tile frames at 1280 by 800 (the desktop lobby): `node tools/ui/tile-art.cjs --widths 1280`, exit 0.
   2. Tile titles at 1024 px: `node tools/ui/text-widows.cjs --widths 1024 --ids lobby`, 0 one-word last lines.
   3. Lobby tap sizes at 1024 px: `node tools/ui/tap-size.cjs --width 1024 lobby`, 0 under 44 px (desktop taps are recorded, not a fault, UI-W94).
   4. Lobby small text at 320 px: `node tools/ui/small-text.cjs --below 11 --width 320 --ids lobby`, 0.
   5. Lobby keyboard pass at 1024 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 1024`, exit 0.
-=======
->>>>>>> origin/main
+- UI-W118 item 1 MEASURED, decided (no change): `tap-size lobby --width 1280`: 386 targets, 5 under 44 px, all five the lobby's filter pills (`button.filter`, 36 px tall, 112 to 196 px wide). The 44 px tap rule in this lane applies to phones (REVIEW.md); desktop pointers are fine at 36 px, which meets the 24 px WCAG AA minimum. Decision: the desktop pills stay at 36 px. The phone-width lobby measure (UI-W113 item 3) has 0 under 44 px.
+- UI-W118 item 2 DONE: `tap-size arcade --width 320`: 21 pointer targets, 0 under 44 px (exit 0).
+- UI-W118 item 3 DONE: `audit keyboard --ids progress --widths 320`: clean (exit 0).
+- UI-W118 item 4 DONE: `dialog-widows`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- UI-W118 item 5 DONE: `text-widows --widths 320 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
+- Tool note: `tap-size` takes route ids as plain arguments and `--width N` for the width; the `--ids` flag used in earlier entries was read as an unknown id and the route filter still applied. Measurements above are unaffected.
+
+## Section UI-W119: the next Vision list (2026-12-03)
+
+UI-W118 passes. Five new Vision items, each with its check:
+  1. Lobby filter pills at 1280 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 1280`, exit 0 (the pills' focus outline).
+  2. Lobby filter pills at 390 px: `node tools/ui/tap-size.cjs lobby --width 390`, 0 under 44 px (confirm the pills meet the phone rule).
+  3. Progress tap sizes at 1280 px: `node tools/ui/tap-size.cjs progress --width 1280`, no target under 24 px (WCAG AA).
+  4. Gem Swap layout at 1280 px: `node tools/ui/audit.cjs --ids gemswap --widths 1280`, exit 0.
+  5. Arcade title sizes: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
+Next: UI-W119-1 (the lobby filter pills' focus outline at 1280 px).
