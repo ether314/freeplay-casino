@@ -388,7 +388,7 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
     );
   };
 
