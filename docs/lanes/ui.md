@@ -21925,3 +21925,12 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 2. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` (keno added).
 3. Then re-run `audit --ids keno --widths 320`, recorded here.
 - Next: UI-W336-1.
+## UI-W337 results (2026-12-03)
+- W337-1 lobby tile titles in hover at 1280 px: 280 measured, lowest 13.72:1 (Blackjack), highest 13.90:1. Pass.
+- W337-2 lobby tile titles in hover at 390 px: 280 measured, lowest 13.33:1 (Same Color Pair Boost), highest 14.25:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W338: queue (each with its check)
+1. Lobby tile captions (`.tile-blurb`) in hover at 390 px. Check: lowest at least 4.5:1.
+2. Lobby tile captions (`.tile-blurb`) at 320 px at rest, the narrowest phone width. Check: lowest at least 4.5:1.
+- Next: UI-W338-1.
