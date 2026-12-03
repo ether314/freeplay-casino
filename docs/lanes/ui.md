@@ -21238,3 +21238,6 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dh-1: dice (`#/dice`) at 390x844, screenshot: the whole game fits one screen (table, roll mode, win chance, stats, chips, bet and Roll). Clean.
 - V9dh-2 (polish candidate, not changed): the stat labels wrap unevenly ("PAYOUT ON WIN" and "PROFIT ON WIN" take two lines, "MULTIPLIER" one). The values stay aligned and nothing clips, so it is recorded, not fixed. A later section may give the three labels one line each at 390 px (`arcade-hud.cjs` style check).
 - Next: UI-V9di, the same screenshot review of one more game (roulette) at 390, then the queue is re-written from what it shows.
+- V9dh-4 (slots and crash review, UI-V9di): slots at 390 looks complete (reels, message, Turbo and Auto spins, balance and win, Spin). Clean.
+- UI-V9di-1: crash at 390 had the Auto cash out choices in 3 + 2 rows (the label took the first row's width). The label now takes its own line on phones (`css/app.css`, beside `.crash-autos`), so the five choices sit in one row at 390 px. Measured: 1 row at 390, 2 rows at 320 (five 58 px minimum chips do not fit in 320 px: recorded, not changed), no sideways scroll. `audit --ids crash --widths 320,390` exit 0. Pass.
+- Next: UI-V9dj, the same phone review of the cards and the Wheel routes, then the queue is rewritten from what it shows.
