@@ -14492,3 +14492,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W145-1 (Vault Rush at 320 px).
+
+
+## Section UI-W145 result (2026-12-03): queue done, all clean
+
+- Vault Rush at 320 px: audit clean; title wraps inside its plate, reels, Turbo/Auto and the bet panel fit. No change.
+- Roulette at 320 px: audit clean; layout, chips, total bet, actions and Spin fit. No change.
+- Keno Boost at 390 px: audit clean; board, pay pills in centred rows, chips and Play fit. No change.
+- Wheel at 1280 px: audit clean; wheel, chance table, chips and Spin fit. No change.
+- Blackjack at 1280 px: audit clean; table, chips, bet line and Deal fit. No change.
+
+## Section UI-W146: next queue, by looking
+
+1. Blackjack at 768 px: screenshot the table and bet line. Check: `audit --ids blackjack --widths 768` exit 0 plus the screenshot read.
+2. Baccarat at 768 px: screenshot the hands and zones (games lane file, read only). Check: `audit --ids baccarat --widths 768` exit 0 plus the screenshot read.
+3. Vault Key at 320 px: screenshot the card rows and odds pills. Check: `audit --ids vaultkey --widths 320` exit 0 plus the screenshot read.
+4. Lobby tile grid at 390 px, default "All games": screenshot the tiles. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+5. Dice at 390 px, "Roll over" selected: screenshot the table and stats. Check: `audit --ids dice --widths 390` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W146-1 (blackjack at 768 px).
