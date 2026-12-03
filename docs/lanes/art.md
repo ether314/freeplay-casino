@@ -3797,8 +3797,8 @@ Written when the fifteenth queue closed. Each item names its check; the premise 
 
 1. DECIDED 2026-12-03, no change (`x1/x1-gem3d-1280.png` and `x1-slots-1280.png`, scratchpad): the 3D Gem Rush at rest at 1280 px, 2x, beside the base machine. The difference is named: the flat base shows three clean bands, while the 3D drum shows the neighbouring symbols at the window's top and bottom edges, as a curved drum does at this tilt. The middle row is centred in the window on the 3D drum, so the drum is at rest, not misaligned. Item 2 is next.
 2. DECIDED 2026-12-03, no change (`x2/x2-boost-reels-320.png`, scratchpad): the Gem Rush Boost reel window at rest at 320 px, 2x. The gems, the crown, the star and the 7 sit whole in their rows, the copper frame holds, and the glass sheen crosses the symbols without hiding them. Item 3 is next.
-3. The base Gem Rush's Turbo pill pressed at 320 px, 2x: whether the TOTAL BET block moves (the ui-lane shift measured at 390 px in the thirteenth queue, item 3). Check: `aria-pressed` and the block's y before and after, recorded as numbers.
+3. DECIDED 2026-12-03, no change, recorded as numbers (`x3/x3-slots-turbo-320.png` is not read; the figures are the check, `x3.cjs`): the base Gem Rush's Turbo pill at 320 by 640. `aria-pressed` reads true, and the TOTAL BET block moves from y 773 to 794 CSS px, a 21 px shift. The 3D machine moved 47 px at 390 px (thirteenth queue, item 3), so the shift depends on the phone's height and on whether the Turbo click scrolls the page first; the ui lane owns the layout fix. Item 4 is next.
 4. The Gem Rush Boost MEGA WIN at 320 px, 2x: the copper crest and the crossing at the narrowest width. Check: `node tools/playtest/bigwin-shot.cjs <dir> 320 640 2 slotsboost`, read by eye; the crossing named if the amount crosses the lower gold rule.
 5. The notes: the sixteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
+Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
