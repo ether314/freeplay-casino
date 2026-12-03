@@ -12948,3 +12948,11 @@ Next: UI-W54-3: write five new Vision items for the game screens at 1024 px and 
   5. `contrast --ids dice,roulette` (background): text on the boards at 390 and 1280 px. Check: clean.
 
 Started: item 1 (UI-W55-1).
+- UI-W55-1 CONFIRMED: `fold-check --width 1024 --ids dice,boostdice` reproduces the figures (dice and boostdice below the fold; exit 1). Recorded, unchanged (UI-W54 decision).
+- UI-W55-2 DONE: `audit --ids dice,roulette --widths 1024`: exit 0.
+- UI-W55-3 MEASURED: `tap-size --width 1024 dice roulette`: 116 targets, 5 under 44 px: `a.back` 68x24 x2 (the game header's back link, dice) and `button.btn` 40x42, 47x42, 68x42 (dice and roulette). Same decision as UI-W53-3: the 44 px rule is the phone and tablet rule (to 768 px), so desktop sizes are recorded, not changed. The `.btn` controls are 42 px, 2 px under; the phone rule sets `.btn` to 44 px at 560 px and below.
+- UI-W55-4 DONE: `text-widows --widths 1024 --ids dice,roulette,boostdice`: 579 measured, 0 one-word last lines.
+- UI-W55-5 DONE: `contrast --ids dice,roulette`: clean on 4 screens at 390 and 1280 px.
+- Section UI-W55 closed (1024 px board screens).
+
+Next: UI-W56-1: write five new Vision items for the phone-width board screens (dice, roulette, slots at 390 px: `fold-check`, `tap-size`, `landscape-check` and `small-text` on those three), each with its check, and start the first.
