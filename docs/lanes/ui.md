@@ -12656,3 +12656,4 @@ Section UI-W35 closed.
 - Started: UI-W39-1 (item 1 above).
 
 Next: UI-W39-1: `node tools/ui/text-widows.cjs --widths 1280` on all routes; record the count; if any one-word line appears, fix it in css/app.css or the render join, then ship.
+- UI-W32 Vision 1, PARTIAL (2026-12-03): the band rule (`css/app.css`, phones 560 px wide and 760 px tall or less: chip gap 6 px, bet-line main button 10 px top and bottom) takes `fold-check --width 360 --height 740` from 95 to 91 folds. Audit `--ids dice,baccarat,keno,crash,lottery --widths 320,360,390`: clean. The check's target (under 60) is not reached by this rule alone; the remaining folds are the screens' own blocks (Keno, Lottery, Mines and the bet panels), which Vision items 2 to 5 cover one by one.
