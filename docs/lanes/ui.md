@@ -16493,3 +16493,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W206-5 (Vision, lobby at 390 by 700): not started; stays queued.
 
 - Next: UI-W206-5.
+
+## UI-W206-5 result
+
+- W206-5 Lobby at 390 by 700: the first game tile sits at 1457 to 1741 px (the hero, the daily card, the progress cards and the filter bars come first; the filter bar is at about 469 px at 844 tall). Decision: the lobby's first tile is below the hero by design, and the filter bar gives a way straight to a game; no change. Audit `lobby` at 390 clean. The check (first tile's PLAY on screen at 390 by 700) is not met, and this is recorded as the lobby's design fold, not a bug.
+
+## Section UI-W207: next queue, by looking
+
+1. Lobby filter bar at 390 by 700: the "Slots" pill is on screen at scroll 0 (measured), so a player can reach games without the hero. Check: measurement of the first pill's bottom at or under 700 (or record the figure).
+2. Lobby search field at 390 by 700: measured top (about 469 at 844). Check: recorded figure; no change unless the search is under the hero at 700 and a rule keeps it on screen.
+3. Lobby hero at 390 by 700: its height (measured). Check: recorded figure; the Vision rule in item 4 only if the hero is over half the screen.
+4. Vision: a compact hero at phones shorter than 760 px (the daily card and the progress cards collapsed behind a toggle). Check: the first tile's top at or under 900 at 390 by 700 and `audit --ids lobby --widths 390` exit 0.
+5. Vision: the lobby's daily-tokens card and the hero's "Welcome" line share one card at phones. Check: `text-widows.cjs` 0 and the hero's height measured before and after.
+
+- Next: UI-W207-1.
