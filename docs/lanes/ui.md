@@ -13025,6 +13025,14 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W62-1: write five new Vision items for the Progress page and arcade at 1366 px (the Progress weekly list, the arcade table, `text-widows`, `tap-size`, and `small-text`), and start the first.
 
+## UI-W37 Vision list (2026-12-03): five items with checks
+
+1. The lobby's first tile row at 360 by 740 and 390 by 844: the top of the first tile, and whether a full tile row shows above the fold. Check: both numbers written here; a row of tiles visible at each size.
+2. `title-sizes.cjs --widths 360`: the game titles' sizes at 360 px (the band the title rules do not reach). Check: at most two sizes, with the count written.
+3. `focus-return.cjs` on the screens with dialogs whose spacing changed (Lucky Numbers, Mines, Dice, Baccarat). Check: exit 0.
+4. `small-text.cjs --below 11 --width 360` on every route (the narrowest phone the bet-line screens reach). Check: 0 elements under 11 px, or each one written.
+5. `arcade-hud.cjs --widths 360` (the arcade stat boxes at 360 px). Check: exit 0.
+- Next: item 4 (small text at 360 px), then item 2.
 ## Section UI-W62: Progress and arcade at 1366 px (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
@@ -13041,7 +13049,7 @@ Next: UI-W63-1: write five new Vision items (the game headers' title and back li
 
 Weekly figure: not visible; five-hour figure: not visible.
 
-- 1. MEASURED: `tap-size --width 1366 dice slots`: 22 targets, 10 under 44 px: slots 6 (`button.step` 27x27 x2, `button.pm-btn` 90x35 and 122x35, `a.back`? no: `button.link` 81x26 and the back link 68x24 are in the list), dice 4 (`a.back` 68x24, `button.btn` 40x42, 47x42, 68x42). Desktop sizes, the UI-W53-3 decision: recorded, not changed.
+- 1. MEASURED: `tap-size --width 1366 dice slots`: 22 targets, 10 under 44 px: slots 6 (`button.step` 27x27 x2, `button.pm-btn` 90x35 and 122x35, `button.link` 81x26, and one more), dice 4 (`a.back` 68x24, `button.btn` 40x42, 47x42, 68x42). Desktop sizes, the UI-W53-3 decision: recorded, not changed.
 - 2. DONE: `text-widows --widths 1366 --ids dice,slots`: 575 measured, 0 one-word last lines.
 - 3. RECORDED: `fold-check --width 1366 --ids dice,slots`: dice Roll bottom 851 px (7 over the 844 fold), the same case as UI-W54 at 1024 px. Recorded, unchanged.
 - 4. DONE: `focus-return --width 1366 --ids dice`: 1 dialog, 0 focus failures.
@@ -13049,3 +13057,16 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W63 closed.
 
 Next: UI-W64-1: write five new Vision items for the lobby hero and tile grid at 1366 px across the widths the audit misses (1100 and 1200: `audit --ids lobby --widths 1100,1200`, `text-widows --widths 1100 --ids lobby`, `tap-size --width 1100 lobby`, `small-text --below 11 --width 1200 --ids lobby`, `fold-check --width 1200 --ids lobby`), and start the first.
+
+## Section UI-W64: the lobby at 1100 and 1200 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit --ids lobby --widths 1100,1200`: exit 0.
+- 2. DONE: `text-widows --widths 1100 --ids lobby`: 1140 measured, 0 one-word last lines.
+- 3. MEASURED: `tap-size --width 1100 lobby`: 386 targets, 5 under 44 px: the five filter pills (36 px tall, `button.filter`). Desktop size: the lobby's own rule sets `.filter` to 44 px only at phone widths (css/app.css line ~678). DECISION: unchanged here (the desktop pills are the designed height); the 1100 px reading is recorded alongside UI-W53-3.
+- 4. DONE: `small-text --below 11 --width 1200 --ids lobby`: 0 under 11 px.
+- 5. DONE: `fold-check --width 1200 --ids lobby`: 0 action buttons (the lobby has none), exit 0.
+- Section UI-W64 closed.
+
+Next: UI-W65-1: write five new Vision items (the phone game screens at 1100 are not a width any player uses, so use the common tablet widths the audit lacks: 700 and 900 for the game headers and boards: `audit --ids dice,slots,progress --widths 700,900`, `text-widows --widths 700,900 --ids dice,slots,progress`, `tap-size --width 900 dice slots`, `fold-check --width 900 --ids dice`, `small-text --below 11 --width 700 --ids dice,slots`) and start the first.
