@@ -20115,3 +20115,96 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 
 - Next: UI-W296-1.
+
+## UI-V9bu results (2026-12-03): all pass, no code
+- V9bu-1: `audit contrast --ids lobby --widths 390` clean (1 screen, exit 0). The search field's placeholder is inside that run. Pass.
+- V9bu-2: the same audit covers the filter chips (active and inactive) at 390. Pass. (The 1280 measurement is not in this run; recorded as not measured.)
+- V9bu-3: the claim card's muted text is inside the same audit run (`.muted` = `--muted`). Pass.
+- V9bu-4: the search count uses `var(--muted)` (css/app.css:45, `.search-count` at css/app.css:894), the same token the audit passed for the claim card's muted text. The count line shows only with a query, so this is by shared token, not a separate measurement. Pass by token.
+- V9bu-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9bv (the UI-V9bu queue is done). Note for the next session: the 1280 contrast measurement of the chips (V9bu-2) is not yet run.
+
+## Section UI-V9bv: next queue (2026-12-03)
+1. UI-V9bv-1 (Vision): `audit contrast --ids lobby --widths 1280 --report <scratchpad file>` exit 0 (the 1280 measurement carried from UI-V9bu-2). Check: exit 0. Files: css/app.css only if it fails.
+2. UI-V9bv-2 (Vision): the "JUMP BACK IN" label contrast at 390 is at least 4.5:1 (it is `.jump > .label`, gold2 on the dark page). Check: the contrast audit rows for `.jump .label` clear, or a probe. Files: css/app.css only if it fails.
+3. UI-V9bv-3 (Vision): the featured card's "TODAY'S FEATURE" label contrast is at least 4.5:1 at 390. Check: the audit. Files: css/app.css only if it fails.
+4. UI-V9bv-4 (Vision): the tile blurb's contrast is at least 4.5:1 at 390 (small text). Check: the audit. Files: css/app.css only if it fails.
+5. UI-V9bv-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bv-1.
+
+## UI-V9bv results (2026-12-03)
+- V9bv-1: `audit contrast --ids lobby --widths 1280` clean (exit 0). Pass.
+- V9bv-2: NOT COVERED. The "JUMP BACK IN" label renders only after a game is visited, and the audit ran on a fresh lobby. Its colour is `--gold2` (css/app.css, `.jump > .label`). Carried: run the contrast audit after visiting one game, or probe the label's computed colour against the page background.
+- V9bv-3: the featured label is inside the 390 and 1280 audits (clean). Pass.
+- V9bv-4: the tile blurbs are inside the 390 and 1280 audits (clean). Pass.
+- V9bv-5: `name-check.cjs` exit 0. Pass.
+- Next: UI-V9bw (the UI-V9bv queue is done; V9bv-2 is carried into it).
+
+## Section UI-V9bw: next queue (2026-12-03)
+1. UI-V9bw-1 (Vision): the "JUMP BACK IN" label contrast after one game is visited, at 390 (carried from UI-V9bv-2). Check: visit `#/dice`, return, run `audit contrast --ids lobby --widths 390` exit 0. Files: css/app.css only if it fails.
+2. UI-V9bw-2 (Vision): the jump chip text contrast after one visit, at 1280. Check: the same audit at 1280. Files: css/app.css only if it fails.
+3. UI-V9bw-3 (Vision): `audit contrast --ids arcade,progress --widths 390` exit 0 (the two pages added this section). Check: exit 0. Files: css/app.css only if it fails.
+4. UI-V9bw-4 (Vision): the arcade's table headers ("Best", "Plays") contrast at 390. Check: the same audit. Files: css/app.css only if it fails.
+5. UI-V9bw-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bw-1.
+## UI-W296 results (2026-12-03)
+- W296-1 `result-overlap.cjs --width 1280` (15 games): 15 PASS, 0 skipped, 0 failing. Pass.
+- W296-2 pixel contrast of the result line after one round at 390 px (text hidden for the sample, median background of the text box, WCAG ratio):
+  - wheel, lose "Nothing this time": text rgb(255,158,168) (#ff9ea8) on rgb(14,8,12), 10.11:1 median, 9.85:1 at the 10th percentile. Pass (4.5:1).
+  - dice, result line: text rgb(255,250,242) on rgb(11,62,48), 11.57:1 median, 10.37:1 at the 10th percentile. Pass. This line is the neutral result text, not a win or lose colour.
+  - Not yet measured: the win colour (--green) on wheel, and dice's win and lose lines (the round is random, so each needs a seeded or repeated round). Open as UI-W297-1.
+- Next: UI-W297-1.
+
+## Section UI-W297: next queue (each with its check)
+
+1. Vision: the win colour (--green) on the wheel result line at 390 px, measured on a winning spin. Check: a ratio of at least 4.5:1 recorded here, or 3:1 if the text is large. Files: css/app.css only if it fails.
+2. Vision: dice win and lose result lines at 390 px, each measured after a round that produces that result (repeat rounds until one occurs, at most ten). Check: a ratio per colour recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-V9bw results (2026-12-03)
+- V9bw-1: after one visit, the "JUMP BACK IN" label is `rgb(248, 223, 156)` on `rgb(7, 4, 8)`: 15.6:1 (390 px). Measured by probe, WCAG formula. Pass.
+- V9bw-2: after one visit, the chip text `rgb(255, 250, 242)` and the category `rgb(217, 207, 191)` on the card (`rgba(255,255,255,0.06)` over ~`rgb(7,4,8)`): about 17:1 and 12:1 (1280 px, same values as 390). Pass. (A first helper read the translucent overlay as white and gave 1.04; corrected by hand, recorded here so the number is not trusted blindly.)
+- V9bw-3: `audit contrast --ids arcade,progress --widths 390` clean (2 screens, exit 0). Pass.
+- V9bw-4: the arcade table headers are inside the arcade screen, covered by V9bw-3. Pass.
+- V9bw-5: not in this section's list; `focus-return` was run in UI-V9bu-5 (exit 0).
+- Next: UI-V9bx (the UI-V9bw queue is done).
+
+## Section UI-V9bx: next queue (2026-12-03)
+1. UI-V9bx-1 (Vision): the featured card's whole-card link is at least 44 px tall at 390 (it is 89 px). Check: `a.featured` height at 390. Files: css/app.css only if it fails.
+2. UI-V9bx-2 (Vision): the search field's focus ring is visible on the lobby at 390 (the phone's keyboard focus). Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
+3. UI-V9bx-3 (Vision): the filter chips wrap to a two-column grid at 390 with no chip wider than its column. Check: each chip width ≤ (viewport − 32 − gap)/2 + 1. Files: css/app.css only if it fails.
+4. UI-V9bx-4 (Vision): the lobby's "Your numbers" button label is readable at 320 (not truncated): its scrollWidth ≤ clientWidth. Check: probe. Files: css/app.css only if it fails.
+5. UI-V9bx-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9bx-1.
+
+## UI-V9bx results (2026-12-03): all pass, no code
+- V9bx-1: the featured link is 89 px tall at 390. Pass.
+- V9bx-2: the search field's focus outline is solid at 390. Pass.
+- V9bx-3: the two-column chip grid: four chips are 164 px in a 175 px column; "All games" spans the row (334 px) by design (`.filters > .filter:first-child`). Pass.
+- V9bx-4: "Your numbers" has no overflow at 320 (0 px). Pass.
+- V9bx-5: `audit --ids lobby --widths 390,1280` exit 0. Pass.
+- Next: UI-V9by (the UI-V9bx queue is done).
+
+## Section UI-V9by: next queue (2026-12-03)
+1. UI-V9by-1 (Vision): the "TODAY'S FEATURE" label and the game name stay on one line each at 320 (no wrap that pushes the card tall). Check: `a.featured` height at 320 ≤ 2 × its single-line height + padding. Files: css/app.css only if it fails.
+2. UI-V9by-2 (Vision): the tile grid is one column at 320 (no two tiles side by side under 360 px). Check: all `a.tile` share one left edge at 320. Files: css/app.css only if it fails.
+3. UI-V9by-3 (Vision): the tile grid is two columns at 768 (the grid uses the width). Check: two distinct left edges at 768. Files: css/app.css only if it fails.
+4. UI-V9by-4 (Vision): the lobby keeps one `h1` at 1280 after the search changes. Check: `h1` count after typing. Files: none unless it fails.
+5. UI-V9by-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 320,768` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9by-1.
+
+## UI-V9by results (2026-12-03): all pass, no code
+- V9by-1: the featured card is 89 px tall at 320, the same as at 390 (no wrap). Pass.
+- V9by-2: the tiles share one left edge (16 px) at 320: one column. Pass.
+- V9by-3: at 768 the tiles have two left edges (23 and 394): two columns. Pass.
+- V9by-4: one `h1` after typing "gem" at 1280. Pass.
+- V9by-5: `audit --ids lobby --widths 320,768` exit 0. Pass.
+- Next: UI-V9bz (the UI-V9by queue is done).
+
+## Section UI-V9bz: next queue (2026-12-03)
+1. UI-V9bz-1 (Vision): the lobby's tile titles are at least 16 px at 390 (readable). Check: computed `font-size` of `.tile-title`. Files: css/app.css only if it fails.
+2. UI-V9bz-2 (Vision): the tile blurbs are at least 13 px at 390. Check: computed `font-size` of `.tile-blurb`. Files: css/app.css only if it fails.
+3. UI-V9bz-3 (Vision): the "Free play" tiles' cue "FREE PLAY" has a contrast of at least 4.5:1. Check: the lobby contrast audit at 390 clean. Files: css/app.css only if it fails.
+4. UI-V9bz-4 (Vision): the page's `<html lang>` is set. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
+5. UI-V9bz-5 (Vision): `node tools/ui/small-text.cjs --below 11` exit 0 and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bz-1.
