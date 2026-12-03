@@ -14557,13 +14557,30 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - UI-W145-5 Blackjack at 1280 px: audit clean; table, bet row and Deal fit above the fold. No change.
 - Next: UI-W146 (Vision: the lobby's "The Gaming Floor" heading at 1024 by 768 sits below the fold; decide whether the hero should shrink at short desktop heights; measure first).
 
-## Section UI-W146: decisions from the UI-W145 pass, and the next queue (2026-12-03)
 
+## UI-W147 items 2 to 5 result (2026-12-03): all clean
+
+- Lobby tile grid at 1280 px: audit clean; three even columns, aligned tiles, badges and buttons in line (a real 1280 px viewport was read).
+- Keno at 1280 px: audit clean; 10-by-8 board, pay pills in two even rows, chips and Play fit.
+- Roulette at 1280 px: audit clean; wheel, full betting table, chips and action row fit.
+- Gem Rush at 390 px: audit clean; reel frame, win-line caption, Turbo and Auto, balance/bet/Spin panel fit.
+
+## Section UI-W148: next queue, by looking
+
+1. Mines at 390 px: screenshot the grid and mine-count row. Check: `audit --ids mines --widths 390` exit 0 plus the screenshot read.
+2. Dice at 320 px: screenshot the readout (three stat boxes now share a line) and the Roll row. Check: `audit --ids dice --widths 320` exit 0 plus the screenshot read and the value-top measure (equal within 2 px).
+3. Lobby tile grid at 320 px: capture one grid viewport. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+4. Progress page at 1280 px: screenshot the progress cards. Check: `audit --ids progress --widths 1280` exit 0 plus the screenshot read.
+5. Baccarat at 390 px: screenshot the hands, zones and Deal (games lane file, read only). Check: `audit --ids baccarat --widths 390` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W148-1 (mines at 390 px).
+
+## Section UI-W146: decisions from the UI-W145 pass, and the next queue (2026-12-03)
 - UI-W146-1 DECIDED (no change): the lobby's "Two From the Bag" / "Two From the Bag Boost" tile heights (REVIEW.md, UI lane item). At 390 px the tiles stack one per row, so the heights do not break a row. Measured: 320 px 320 and 320; 390 px 284 and 310 (stacked); 768 px and 1280 px both level. Reserving two title lines on phones would add 26 px to every single-line tile on a long list. REVIEW.md item annotated with this decision.
 - UI-W146-2 CHECKED (clean): `audit keyboard --ids roulette,lobby --widths 390` exit 0 (2 screens); `title-check` exit 0 (280 game routes, 0 mismatches); `name-check` exit 0.
 - UI-W146-3 RECORDED LIMIT, not new: `fold-check --ids wheel,roulette,kenoboost` shows Spin at 1008 px, 1795 px and Play at 1469 px on a 390 by 844 phone. These are the scroll-by-decision limits of UI-W109 item 5. No change.
 - Cross-lane note for the art lane (`docs/lanes/cross-lane.md`): the Lucky Wheel's thin top segments (4.5x and 12x) crowd their labels at some rotations. Wheel art is the art lane's.
-- Usage: weekly figure: not visible; five-hour figure: not visible.
 - UI-W146-4 DECIDED (no change): the art lane's note on the Paytable Close (cross-lane, 2026-12-03, `#/gem3d` and `#/slots` at 320 by 640). Reproduced: at scroll top, Close sits at 540 to 586 px over the last paragraph (the rule note runs 479 to 575 px on gem3d). Scrolled to the bottom, the last text ends at 506 px on both, above Close, with no overlap. So the text is reachable by scrolling and the footer is the sticky-action pattern (`.modal-actions`, css/app.css line 495). Rejected: a Close that scrolls with the content, which would push it out of view on a 640 px phone with a long Paytable.
 - Queue (each item has its check):
   1. Roulette at 390 px tap sizes: `node tools/ui/tap-size.cjs --width 390 roulette`, exit 0 for every bet cell at 44 px; if one is short, fix it in `css/app.css` and re-run.
@@ -14571,4 +14588,4 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
   3. Lucky Wheel keyboard focus at 1280 px: `node tools/ui/audit.cjs keyboard --ids wheel,blackjack --widths 1280` exit 0.
   4. Dice at 320 px: `node tools/ui/small-text.cjs --below 11 --width 320 --ids dice`; any UI-lane class under 11 px is raised or recorded as a limit.
   5. Standing after any lobby change: `full-achievements.cjs --widows` and `max-balance.cjs` (exit 0).
-- Next: UI-W146-Q1 (roulette tap sizes at 390 px).
+- Next (after the UI-W148 queue on main): UI-W146-Q1 (roulette tap sizes at 390 px).
