@@ -6341,3 +6341,8 @@ Written when the one-hundred-fifth queue closed. The 1x phone halo draw path and
 1. Star burst at 1920 by 1080, 2x (the master case): `IDS=slots W=1920 H=1080 DPR=2 TARGET=star-burst MAX_MS=260000 node tools/playtest/win-draws.cjs` (seen once before at the master, 293 px, 99 dB by construction). Check: a second sighting; if the 288 is drawn at a width of 206 px or above, it is a copy to measure.
 2. Star burst 288 at 1366 by 768, 2x (the watch item at 206 px, 40.3 dB): re-measure with `ptpsnr.py 206 star-burst-288.webp` in a second run to confirm the watch value. Check: the PSNR; record if it moves.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixth, results (2026-12-03)
+1. Star burst at 1920 by 1080, 2x (second sighting): DONE, no change. SEEN after 22 spins: `star-burst.webp` (the master) at 293 device px (three times). 99 dB by construction.
+2. Star 288 at 1366 by 768, 2x (the watch item): DONE. Re-measured in a second run (12 spins, `star-burst-288.webp` at 206 px, three times): 40.3 dB again, the same value. Watch item kept on the list.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
