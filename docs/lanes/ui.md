@@ -22701,3 +22701,13 @@ Lowest across the measured routes: 12.48:1. No change.
 2. Vision: the lobby's `.hero-card` text and button at 1280 px in hover (`--route lobby --sel ".hero p" --hover --width 1280`). Check: lowest recorded, at least 4.5:1.
 3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W362-1.
+
+## UI-W362 results (2026-12-03)
+- 1. `audit contrast --ids lobby`: exit 0, "clean (2 screens at 390, 1280 px)". Pass.
+- 2. Hero copy (`.hero p`) in hover at 1280 px: 2 measured, lowest 14.15:1. Pass.
+
+## Section UI-W363: next queue (each with its check)
+1. Vision: a final full-audit confirmation for the day (`node tools/ui/audit.cjs --widths 320,390`, about two minutes in the foreground). Check: exit 0, recorded here.
+2. Vision: the keyboard audit (`node tools/ui/audit.cjs keyboard`) after the day's changes. Check: exit 0, recorded here.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W363-1.
