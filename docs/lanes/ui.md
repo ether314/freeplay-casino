@@ -13902,3 +13902,13 @@ UI-W114 passes with no new fault. Five new Vision items, each with its check:
   4. Progress route layout at 390 px: `node tools/ui/audit.cjs --ids progress --widths 390`, exit 0.
   5. Lobby return figures at 390 px: `node tools/ui/return-text.cjs --paytable`, exit 0.
 Next: UI-W115-1 (the arcade stat boxes at 1280 px).
+
+<<<<<<< HEAD
+UI-W114 is closed (all five items clean). Five new Vision items, each with its check:
+  1. Tile frames at 1366 px (laptop, four columns): `node tools/ui/tile-art.cjs --widths 1366`, exit 0.
+  2. Tile titles at 1366 px: `node tools/ui/text-widows.cjs --widths 1366 --ids lobby`, 0 one-word last lines.
+  3. Lobby tap sizes at 768 px: `node tools/ui/tap-size.cjs --width 768 lobby`, 0 under 44 px.
+  4. Lobby name check after any tile change: `node tools/ui/name-check.cjs`, exit 0.
+  5. Lobby title-check after any tile change: `node tools/ui/title-check.cjs`, exit 0.
+=======
+>>>>>>> origin/main
