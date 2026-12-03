@@ -5260,3 +5260,14 @@ Thirtieth item 1 (DONE 2026-12-03, `lobby320.cjs`, the lobby's sprite tiles at 3
 - Hero gems: crown-128 at 122 px 39.1 dB (passes, marginal; the hero's own 124 px hint; no change).
 - Coin-128 at 97 and 106 px: flat art, not judged by the sprite tool.
 Checks: `sprite-ratio --routes lobby --cases 320x568@1,320x568@2,390x844@1,1280x800@1 --webgl-off`: exit 0, 3 parked, 0 new rows.
+
+Thirtieth item 2 (DECIDED 2026-12-03, no change to the sizes): the lobby crown at 1280 by 800, 1x (WebGL off) keeps the 128 copy. The 96 copy is 1.16 times the drawn 83 px and reads 41.9 dB there, which passes the bar but is the softer of the two; the 128 reads 48.6 dB at 1.55 times (bytes only). Sharpness wins over bytes here, and the cost is a few KB on one tile. The sizes stay the ui lane's to change; this item recorded the choice.
+
+Thirtieth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-first (2026-12-03)
+Written when the thirtieth queue closed. Each item names its check.
+
+1. The hero's crown (`g2`, 124 px hint) at 320 by 568 and 360 by 740, 1x: the copy it takes and the PSNR at its drawn size (the 122 px reading was 39.1 dB). Check: the figures here; a fix only if it is under 39 dB at a width a player sees.
+2. The lobby tiles at 390 by 844, 2x, WebGL on: the copy each sprite tile takes and PSNR at its drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+3. Item 3 of the thirtieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
