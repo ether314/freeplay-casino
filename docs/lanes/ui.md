@@ -17341,6 +17341,25 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W237-1.
 
+## UI-W237 results
+
+- W237-1 Lobby tile art at 320: 280 frames, all 188 px tall. Pass.
+- W237-2 "Your numbers" on #/dice at 390: 358 by 44 px. Pass.
+- Next: UI-W237-3 (balance pill on one line at 320).
+- W237-3 Balance pill at 320: 38 px tall with a 24 px line, one line. Pass.
+- W237-4 Coin icon (`.coin-ico`, infinite bob): the global reduced-motion rule in css/app.css sets every animation to 0.01 ms and one iteration. Covered. Pass.
+- W237-5 "The Gaming Floor" heading at 390: h2 39 px tall, one line. Pass.
+
+## Section UI-W238: next queue (each with its check)
+
+1. Lobby filter chip counts stay on the chip at 320 (no wrapped count). Check: each `.filter` at 320 has a height of 44 px or less per chip row (single line of text).
+2. Game screen title at 320 fits one line on wheel (measured). Check: `title-sizes.cjs` shows at most two sizes per width and the heading is one line.
+3. Keno board tap cells at 320 are 36 px or more. Check: `tap-size.cjs --width 320 --ids keno`; a recorded decision if a cell is under 44 px with the board fixed.
+4. Vision: the progress card level number is legible at 320 (font size 16 px or more). Check: computed font size of `.pg-level` at 320.
+5. Vision: the toast's close button has a 44 px target on phones. Check: measure the toast dismiss control at 390 after a toast appears.
+
+- Next: UI-W238-1.
+
 ## UI-W204b result (2026-12-03): Clear search target confirmed
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `tap-size --width 390 --ids lobby`: exit 0, no target under 44 px. The no-match "Clear search" button measures 138 by 46 px. Clean; no change (it already had its target from UI-W151).
