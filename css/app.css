@@ -193,6 +193,8 @@ body .ck-num:active:not(:disabled), body .sb-bet:active:not(:disabled), body .bg
 body .hr-pick:active:not(:disabled) { transform: translateY(2px); }
 /* UI-W294-3: at 320 px the Wheel's result line wraps to three lines (48 px) and its box runs 2 px into the chip row (result-overlap check). At 340 px and below it is 14 px, two lines. */
 @media (max-width: 340px) { body .game.wheel-game .dice-message { font-size: 14px; } }
+/* Win and lose result lines sit on a dark band: the lit felt at desktop width made the green win 4.38:1 (UI-W326) */
+body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8, 6, 10, 0.55); }
 .tile:active { transform: translateY(-1px) scale(0.985); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); transition-duration: 0.08s; } /* UI-W232-2: a touch press gives a visible answer before the route changes */
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
 

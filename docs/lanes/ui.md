@@ -1689,10 +1689,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 1039 (2026-12-03: the laps run from `coinflip`; 1039 is not an audit block (mod 3 = 1), so there is no item 3; block 1039 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `coinflip`.** NEXT. Check, as written: `shots --after coinflip --count 6 --widths 390 --out <scratchpad>/lap1039`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1039d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+
+The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
+
 ## Laps backlog 1038 (2026-12-03: the laps run from `slotsboost`; 1038 is not an audit block (mod 3 = 0), so there is no item 3; block 1038 is complete when items 1 and 2 are done)
 
 1. **Review lap at 390 px from `slotsboost`.** DONE (2026-12-03). Shots: `shots --after slotsboost --count 6 --widths 390` for vaultboost, pride, greed, wrath, envy and sloth; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. The Paytable dialogs were opened and read at 390 px (no page errors). Seven Sins (pride, greed, wrath, envy, sloth): the rungs match `PAYTABLE` and the dialog says "Long-run return is 99%" (`simulate-slots-exact`: 99.0000% for the default machines); every rung and the star scatter (×2, ×12, ×60) is a whole cent at the ₿5.00 stake (line bet ₿0.50). Vault Rush Boost 3D (vaultboost): the rungs match `BOOST_PAYTABLE`, and "about 102%" matches `simulate-holdwin` (102.0880%, Monte Carlo 101.63% ± 0.51). Its Hold & Win text read the base figures (GRAND ×257, where the boost pays ×265.07): fixed in `js/games/vault3d.js` (cross-lane, shipped as 28e770cf, merged as b989951e); the Boost now reads "0.52× and 10.31×", "MINI ×20.63, MINOR ×51.57, MAJOR ×154.71" and "GRAND, ×265.07", and the flat Vault Rush text (the `vaultrush` route, same file) is unchanged. Eleven of the Boost's line rungs pay a fraction of a cent at ₿5.00 (the same sub-cent question as Gem Rush Boost, already in `cross-lane.md`). Cursor for item 2: `sloth`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1038d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from `sloth`.** DONE (2026-12-03). Shots: `shots --after sloth --count 6 --widths 1280` for gluttony, lust, girls, gemhd, boostdice and coinflip; each first frame read. Gluttony, Lust and Pretty Girls: the Paytable rungs match `PAYTABLE` (read in the dialog at 390 px, the text does not depend on width), the dialog says 99% (`simulate-slots-exact`: 99.0000%), and the rungs are whole cents at the ₿5.00 stake. Gem Rush 3D HD (gemhd): the dialog says 101%, matching `GEM_PAYTABLE` (`simulate-slots-exact`: 101.0000%). Its five-of-a-kind rungs read as whole numbers (×3137 for ×3137.12, ×26352 for ×26352.19), a display rounding that put the top rungs up to ten cents out at ₿5.00; fixed in `js/games/gem3d.js` line 614 (cross-lane, shipped as ee01a5f8): the values now show to two decimals. This reverses the whole-number choice of UI-W101 for these rungs. The widest value still fits the 320 px dialog, with about 2 px to spare, and `audit --ids gemhd --widths 320,390` is clean; a tighter fit, recorded here. Boost Dice: the header reads 102%, the multiplier 2.04× (102 ÷ 50, exact), a ₿10.20 payout and +₿5.20 profit on ₿5.00 (whole cents); `simulate-bonus`: 101.991% to 102.000% across chances and modes. Coin Flip: "Right call pays 2.04× · 102% return", ₿10.20 on a ₿5.00 right call; `simulate-bonus`: 102.000%. The Gem Rush sub-cent rungs (eight on Gem Rush, eleven on the Boosts) stay logged in `cross-lane.md` for the games lane. Block 1038 is complete. Cursor for the next block: `coinflip`.
 
 The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
 
@@ -8320,6 +8327,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1038 item 2 done (1280 px `sloth` to `coinflip`): six first frames read; the Seven Sins, Pretty Girls and Gem Rush 3D HD returns match `simulate-slots-exact`, Boost Dice and Coin Flip match `simulate-bonus`; the Gem Rush 3D HD top rungs were rounded to whole numbers, now shown to two decimals in `gem3d.js` (cross-lane, `ee01a5f8`; fits 320 px, tightly). Block 1038 complete; block 1039 (laps from `coinflip`) is next.
 - 2026-12-03: Laps backlog 1038 item 1 done (390 px `slotsboost` to `sloth`): twelve frames read; Seven Sins and Vault Rush Boost paytable dialogs read at 390 px, returns match `simulate-slots-exact` and `simulate-holdwin`; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Vault Rush Boost's Hold & Win text fixed in `vault3d.js` (cross-lane, `b989951e`). Cursor `sloth`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1037 item 3 done: full audit `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; `DONE exit=0`); the diff under `js`, `css` and `index.html` since 3155891d showed a change, so `audit gap` ran: `GAP: clean` (exit 0). Block 1037 complete; block 1038 (laps from `slotsboost`) is next.
 - 2026-12-03: Laps backlog 1037 item 2 done (1280 px `edgewalkboost` to `slotsboost`): six first frames read; returns and pays match `simulate-roulette`, `simulate-dice`, `simulate-crash` and `simulate-slots-exact`; the Boost's column label read 2:1 for a 2.15:1 pay, fixed in `roulette.js` (cross-lane, `fa193908`); eleven Gem Rush Boost rungs pay a fraction of a cent at ₿5.00, logged for the games lane. Cursor `slotsboost`; item 3 (full audit) is next.
@@ -21638,3 +21646,30 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - 3. Landscape 844 by 390: `.jump-floor` is `display: none` at this width by design (shown only at widths up to 560 px), so there is no strip to overlap the first tile. Not applicable as written. Recorded; the check should run at 390 by 844 landscape-narrow if it is wanted (not queued).
 
 - Next: UI-W327-4 (the `.no-match` colour, 4.5:1) and UI-W327-5 (filter chip overflow at 320).
+
+## UI-W327 results, items 4 and 5 (2026-12-03)
+- 4. `.no-match` ("No games match ... Clear search") at 390 px, 16px: text `rgb(217, 207, 191)` on `rgb(7, 4, 8)`, 13.23:1. Pass.
+- 5. `button.filter` at 320 by 700: 5 chips, none with horizontal overflow (scrollWidth minus clientWidth is 0 on each). Pass.
+
+## Section UI-W328: next queue (each with its check)
+1. Lobby tile focus ring (`a.tile:focus-visible`) at 390 px: outline colour against the tile's background, at least 3:1. Check: ratio recorded here (computed-colour method, as UI-W323-1).
+2. Game head back link (`.game-head a.back`) at 320 px: its tap target is at least 44 by 44 px. Check: `tap-size.cjs` or a direct rect check, recorded here. Files if it fails: css/app.css.
+3. Dialog close buttons (`.dlg .close`, the Paytable and "Your numbers") at 320 px: at least 44 by 44 px. Check: rect measured on both dialogs, recorded here.
+4. Roulette spin/bet line: the number of visible controls in the sticky dock at 390 px that are under 44 px tall. Check: count recorded here; fix only a control the lane owns (css/app.css).
+5. Lobby hero (`.hero`) at 1280 by 800: the claim card and the hero title do not overlap (no intersecting rects). Check: intersection test, recorded here.
+- Next: UI-W328-1.
+
+## UI-W328 results (2026-12-03)
+- 1. Lobby tile focus ring (`a.tile:focus-visible`) at 390 px: 3px outline `rgb(255, 255, 255)` on `rgb(7, 4, 8)`, 20.39:1. Pass.
+- 2. Game back link (`.game-head a.back`) at 320 px: 68 by 44 px, so the tap target is 44 px tall. Pass.
+- 3. "Your numbers" dialog at 320 px: every visible button is at least 46 px tall (Close 95 by 46). Pass. The Paytable dialog was not measured this round; the queue does not add it, so it stays unrecorded.
+- 4. Not measured this round (sticky dock controls under 44 px). Carried to UI-W329.
+- 5. Hero at 1280 by 800: the text lines are inside `.hero-card`, which is the hero panel itself, not a collision. Screenshot checked (`w328-hero-1280.png`). Pass. No change.
+
+## Section UI-W329: next queue (each with its check)
+1. Carried from UI-W328-4: count the visible controls in the sticky dock (`.bj-panel`) at 390 px under 44 px tall, on roulette, keno and baccarat. Check: count recorded here; fix only a control the lane owns (css/app.css).
+2. The Paytable dialog's Close button at 320 px, 44 px or taller. Check: rect recorded here (the opener is the Paytable control on each game).
+3. Keyboard: the Escape key closes "Your numbers" and returns focus to its opener, at 320 px (the focus-return tool covers 390 only). Check: `tools/ui/focus-return.cjs --width 320` exits 0, recorded here.
+4. The lobby's `.featured` card: its title's contrast on its background at 390 px. Check: ratio recorded here (computed-colour method).
+5. Roulette's `.rl-top` at 320 by 700: the wheel's bounding box is inside the viewport's width (no horizontal overflow). Check: `scrollWidth` no greater than `clientWidth` on the page, recorded here.
+- Next: UI-W329-1.
