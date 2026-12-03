@@ -23383,3 +23383,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: probe the element order after the H2 "The Gaming Floor" (filters, then tiles). Check: the order of `h2` followed by `.filters` and `#game-tiles` in the DOM.
 2. Game screens: confirm the spin result message is a live region (the message line speaks the result). Check: probe `.dice-message` or the game's message element for `aria-live` on roulette (`.msg` or the result line).
 - Next: UI-W399-1.
+
+## UI-W399 results (2026-12-03)
+- 1. Lobby order after the H2: the next element is `.filters`, then the tile grid. Pass.
+- 2. Roulette live regions: `rl-result` is `aria-live="polite"` (the spin result), and a shared `live-region` is polite. Pass; the spin result is spoken.
+
+## Section UI-W400: five more Vision items, each with its check
+1. Lobby: the tile grid's `#game-tiles` is announced as the filtered list (its count or label). Check: probe `#game-tiles` for an `aria-label` or `aria-labelledby`.
+2. Game screens: the bet chip row has a group name (`role="group"` with a label). Check: probe `.chips` on roulette for `role` and `aria-label`.
+3. Lobby: the skip link is the first focusable element. Check: the first `Tab` lands on `.skip-link` on load.
+4. Game screens: the back link's `href` is the lobby route (`#/`). Check: probe `.game-head a.back` href on dice.
+5. Lobby: each filter tab's count is in its name (e.g. "Slots · 20"). Check: probe `button.filter` text on the Slots tab.
+- Next: UI-W400-2 (chip row group name).
