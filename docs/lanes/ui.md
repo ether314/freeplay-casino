@@ -22024,3 +22024,13 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 1. Lobby "Recent" row or search box text (`.search input, .search`) at rest at 390 px, if present (`--sel ".search input, .search"`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
 2. Lobby tokens card text (`.tokens, .tokens *` with leaf filter) at 390 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
 - Next: UI-W341-1.
+
+## UI-W341 results (2026-12-03)
+- W341-1 `.search-count, .search-row` at rest at 390 px: NOMATCH. The search count renders only while a query is typed, so the rest state has none. Selector corrected in the next section.
+- W341-2 lobby claim card (`.claim p, .claim span, .claim-title, .claim button`) at 390 px: 4 measured, 1 exempt, lowest 12.36:1, highest 14.38:1. Pass. (The tokens card in the lobby is `.claim`; there is no `.tokens` class.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W342: queue (each with its check)
+1. Add a `--type "<text>"` option to tools/ui/text-contrast.cjs that fills the first matching input (`.game-search`) before measuring. Check: `--route lobby --width 390 --type blackjack --sel ".search-count"` prints PASS with at least one measured line.
+2. Measure `.search-count` while a query is typed, at 390 and 1280 px. Check: lowest at least 4.5:1.
+- Next: UI-W342-1.
