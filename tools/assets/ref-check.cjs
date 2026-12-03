@@ -1,0 +1,82 @@
+// Checks that every literal art path the code names exists on disk (art lane, 2026-12-03). The rendered checks
+// (broken-images.cjs, picture-sizes.cjs) only see the copies a route asks for at the widths they test; a copy that
+// a rule names but no route requests at the tested sizes (the 96 px `seven-gem` was one) goes unseen. This reads the
+// source text instead.
+// Usage: node tools/assets/ref-check.cjs [--verbose]   (run from the repo root). Exit 1 on any missing file.
+// Paths built at run time (a template with ${...}, or a string concatenation) cannot be resolved by reading the text;
+// they are counted and listed with --verbose, so a reader can see what is not covered.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const SOURCES = ['css', 'js', 'index.html'];
+const EXT = /\.(webp|png|svg|glb|jpg|jpeg|mp3|ogg|wav|json)$/;
+
+function walk(p, out) {
+  const full = path.join(ROOT, p);
+  if (!fs.existsSync(full)) return out;
+  const st = fs.statSync(full);
+  if (st.isFile()) { if (/\.(js|cjs|css|html)$/.test(full)) out.push(full); return out; }
+  for (const f of fs.readdirSync(full)) walk(path.join(p, f), out);
+  return out;
+}
+
+const files = SOURCES.flatMap(s => walk(s, []));
+const verbose = process.argv.includes('--verbose');
+const found = new Map();   // literal path -> first file that names it
+const dynamic = [];        // runtime-built paths, not checked
+const PATTERN = /assets\/[A-Za-z0-9_.\/${}()+-]+/g;
+
+for (const file of files) {
+  const text = fs.readFileSync(file, 'utf8');
+  let m;
+  while ((m = PATTERN.exec(text))) {
+    let raw = m[0].replace(/[.,;:]+$/, '');
+    if (!EXT.test(raw)) continue;
+    const rel = path.relative(ROOT, file);
+    // a template (${...}), a concatenation, or a comment's placeholder (`face-N.webp`, `die-N.png`) is not a literal path
+    if (/[${}()+]/.test(raw) || /-N[.-]/.test(raw)) { dynamic.push(`${raw}  (${rel})`); continue; }
+    if (!found.has(raw)) found.set(raw, rel);
+  }
+}
+
+const missing = [];
+for (const [p, src] of found) {
+  if (!fs.existsSync(path.join(ROOT, p))) missing.push(`${p}  (named in ${src})`);
+}
+
+// Gem Rush (round twenty-eight, item 2): the reel's copies are built at run time from the names in js/games/slots.js.
+// Read the names from the source (the module is not imported) and check every copy `spriteImg` and the win pictures can request.
+const slotsSrc = fs.readFileSync(path.join(ROOT, 'js/games/slots.js'), 'utf8');
+// the reel's symbols: spriteImg's copies (the sharp five also take -128); the win pictures: only the -288 copy is requested
+const gemNames = new Set();
+const gemSprites = slotsSrc.match(/const GEM_SPRITES = (\{[^}]*\})/);
+if (gemSprites) for (const [, name] of gemSprites[1].matchAll(/:\s*'([^']+)'/g)) gemNames.add(name);
+const winNames = new Set();
+const winPictures = slotsSrc.match(/\{ crown: 'crown-halo'[^}]*\}/);
+if (winPictures) for (const [, name] of winPictures[0].matchAll(/:\s*'([^']+)'/g)) winNames.add(name);
+const SHARP_AT_1X = (slotsSrc.match(/SHARP_AT_1X = new Set\(\[([^\]]*)\]/) || [])[1] || '';
+const sharp = new Set([...SHARP_AT_1X.matchAll(/'([^']+)'/g)].map(m => m[1]));
+const gemMissing = [];
+let gemChecked = 0;
+if (!gemNames.size || !winNames.size) gemMissing.push('no Gem Rush names found in js/games/slots.js (the parse failed; fix the check)');
+const gemCheck = (name, sizes, what) => {
+  const base = `assets/symbols-3d/webp/${name}`;
+  for (const s of sizes) {
+    gemChecked++;
+    if (!fs.existsSync(path.join(ROOT, `${base}${s}.webp`))) gemMissing.push(`${base}${s}.webp  (${what} ${name})`);
+  }
+};
+for (const name of gemNames) gemCheck(name, ['', '-96', '-144', '-192', '-288', ...(sharp.has(name) ? ['-128'] : [])], 'Gem Rush sprite');
+for (const name of winNames) gemCheck(name, ['-288'], 'Gem Rush win picture');
+console.log(`gem rush: ${gemNames.size} sprite names and ${winNames.size} win pictures, ${gemChecked} copies checked, ${gemMissing.length} missing`);
+missing.push(...gemMissing);
+
+console.log(`ref-check: ${found.size} literal art paths named in ${files.length} source files; ${dynamic.length} built at run time (not checked)`);
+if (verbose) for (const d of dynamic) console.log(`  dynamic: ${d}`);
+if (missing.length) {
+  console.log(`MISSING ${missing.length}:`);
+  for (const m of missing) console.log(`  ${m}`);
+  process.exit(1);
+}
+console.log('ok: every literal path exists');
