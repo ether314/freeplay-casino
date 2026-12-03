@@ -7739,11 +7739,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: U2 clean: under-11 px text at 320 px is 0 on all 280 routes (the wheel's 74 elements from UI-T320 were fixed by the J1 to K2 changes). Audit clean on wheel. The UI-T320 limit is closed.
 - 2026-12-03: U4 done: the Edge Walk Boost note is now in docs/lanes/cross-lane.md for the games lane (the title's wording is theirs). Non-lobby widows at 600 px: 1, the same title.
 - 2026-12-03: queue empty after U1 to U5; the next five (V1 to V5) are written below. V1 is next.
-- 2026-12-03: queue, next five (each with its check; V1 is next):
+- 2026-12-03: V2 clean: under-13 px text at 390 px is 0. V3 clean: dialog widows at 1280 are 0 (294 dialogs). V4 clean: arcade stat boxes at 1280 are fine on 9 routes.
+- 2026-12-03: queue, next five (each with its check; V1 is next, then V5):
   - V1: the 600 px non-lobby widow count (`text-widows.cjs --widths 600`): 1 (Edge Walk Boost, games lane). Check: unchanged; no new non-lobby widow at 600, 390 or 320 px.
-  - V2: small text at 390 px by 844 (`small-text.cjs --below 13 --width 390`) after the U1 and S changes. Check: 0.
-  - V3: dialog widows at 1280 (`dialog-widows.cjs --width 1280`). Check: exit 0.
-  - V4: arcade stat boxes at 1280 (`arcade-hud.cjs --widths 1280`). Check: exit 0.
+  - V2 (clean, see the log): small text at 390 px by 844 (`small-text.cjs --below 13 --width 390`) after the U1 and S changes. Check: 0.
+  - V3 (clean, see the log): dialog widows at 1280 (`dialog-widows.cjs --width 1280`). Check: exit 0.
+  - V4 (clean, see the log): arcade stat boxes at 1280 (`arcade-hud.cjs --widths 1280`). Check: exit 0.
   - V5 (Vision): the lobby's tile titles at 1024 (`text-widows.cjs --widths 1024`). Check: the lobby count is recorded; fix any lone-word title in the 961 to 1100 px band with a band rule like U1's.
 
   - U1 (done, see the log): the lobby's three title widows at 600 px (T2, a recorded limit). Look for a lobby title size in the 561 to 700 px band that leaves no lone word on a tile title, keeping the two-sizes rule for the lobby's titles. Check: `text-widows.cjs --widths 600` lobby count is 0 or lower than 3, and `title-sizes.cjs --widths 600` still shows at most two sizes.
