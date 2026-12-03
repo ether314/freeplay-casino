@@ -17311,6 +17311,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W236-1.
 
+## UI-W203b result (2026-12-03): one more reduced-motion lift fixed
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Grep of the lobby's hover lifts outside the hover and reduced-motion blocks: one hit, `.jump-chip:hover` (1px lift). Fixed (a25f9407): a reduced-motion override. Lobby audit 390 exit 0. CHANGELOG entry added. The tile lifts were already covered (UI-W202b).
+
+## Section UI-W204b: next queue, five Vision items (2026-12-03)
+1. Lobby: the empty-search "Clear search" button gets the 32px target like the field's clear (check: `tap-size --width 390 --ids lobby` shows no target under 44 px, and the no-match button stays 46px tall).
+2. Lobby: the filter chips show the count of visible games under the active search, not the catalogue total (decision first: record whether it helps; if yes, change `renderFilters` text; check: a probe reads the Slots chip count with "dice" typed).
+3. Lobby: the lobby hero's "Daily tokens" card text stays on one line at 1024 px (check: `text-widows --widths 1024 --ids lobby` exit 0 and a measure of the card's text lines).
+4. Lobby: the count line's `aria-live` is cleared on route change so it does not re-announce on return (check: the probe in UI-W186b (return) shows the line hidden and no announcement text).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W204b-1.
+
 ## UI-W236 results
 
 - W236-1 Lobby hero at 1280 by 800: card 276 px, 0.34 of the viewport height, under 0.45. Pass.
@@ -17328,4 +17340,3 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby section heading "The Gaming Floor" has one line at 390 (measured). Check: its height is one line (under 40 px).
 
 - Next: UI-W237-1.
-
