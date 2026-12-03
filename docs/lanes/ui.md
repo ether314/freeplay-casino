@@ -1008,6 +1008,8 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
+- UI-V56-6 roulette (`fold-check --width 1280 --height 800`: Spin at 1000 px, 200 px below the fold; the boosted twin too). Tried (2 attempts, evidence in the UI-V56 log): (1) spacing only, `.rl-top` margins 12 px and `.rt-wrap` padding 0: Spin 938 px; (2) the same plus a 280 px wheel (`.rl-top` columns 280 px): Spin 868 px. About 68 px short; the rest needs the `.rt-wrap` table to shrink, a third layout change. Resolves with: a decision on the table's height at 1280 by 800 (a smaller cell at that window only), which the lane makes in its next pass (it is a layout choice, not a person-only item).
+
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
   tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
 - Section 24, item 1 (the Blackjack contrast flake, runs `all556`, `all610`, `all736` and `all771`): Tried: the layer diagnostic (the top element, its background and opacity; now also its box and the sample point); a throwaway 50:1 run; a browser probe of the 3D canvas against the Deal button at 1280 by 800 and 900 px (24 samples, the canvas never over the button); and eight heavy routes at once. Evidence: the full run names the canvas on top of four of the five lines, yet the probes and three isolated runs stay clean. Unblocked by: one full run whose report shows the canvas box over the text, or a page state the probes do not reach.
