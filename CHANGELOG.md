@@ -1,3 +1,7 @@
+## UI lane: the lobby's jump chips stay still for reduced motion
+
+The jump chips no longer lift on hover for players who ask for less motion.
+
 ## UI lane: a keyboard-focused tile holds still for reduced motion
 
 Players who ask the system for less motion no longer see the keyboard focus lift on game tiles. The white focus ring stays.
