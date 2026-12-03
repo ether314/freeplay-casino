@@ -9184,4 +9184,15 @@ Queue, three-hundred-and-forty-second (2026-12-03)
 2. The banding check on the slots backdrop at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 slots <out.png>`): read two rows of the brown backdrop (x 20 to 60 at y 300, and at y 700) and count the neighbour steps of 3 or more levels, as queue 341 item 1 did. Check: the step counts per row; a run of 3 or more levels becomes an item that names the backdrop's file.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since d797fc32. Check: one line here.
 
-Next: queue 342 item 1.
+Queue, three-hundred-and-forty-second, results (2026-12-03)
+1. The Pretty Girls lobby tile at 390 by 844, 2x (`q342-girls-tile-crop.png`, scratchpad): DONE, sharp. The three heroines and the crowned queen in the gold medallion read clearly; the NEW badge sits on the tile.
+2. The banding check on the slots backdrop: PREMISE WRONG, not measured. The slots panel is purple with sun rays, which are hard-edged by design, and not the brown gradient the Vault Rush check (queue 341 item 1) used. The rows I sampled (x 40 to 120) crossed the page header and the reels, so their counts mean nothing. The gradient check stays with the Vault Rush backdrop.
+3. ui reply check: DONE. 0 new replies since d797fc32: `git diff d797fc32..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-third (2026-12-03)
+1. DONE in this commit: `tools/playtest/band-steps.py` (new, shared tooling; nothing existing changed). It has two modes: `band` counts the neighbouring steps of N levels or more along rows (exit 1 if any), and `edge` prints the colour profile of a picture's outer edge inward. Checks: `band` on the Vault Rush backdrop rows (y 300 and 600, x 150 to 240) gives 0 steps and exit 0; a positive control (a ramp with 4-level steps) gives 14 steps and exit 1; `edge` on the shipped frame's right side finds the dark red (125, 6, 0) 4 to 6 px inside the boundary, and on the 624 px render finds none.
+2. The Lust tile at 320 by 568, 2x: `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png> 'a.tile[href="#/lust"]'`, read by eye (the rose, the eye and the bags). Check: one line.
+3. The Boost frame's script source: the entry in `tools/assets/gemrush-boost-pieces.py` (the one with the comment not to run it) reads the 624 px `gemrush-frame.png`. It should read the shipped 1024 px `gemrush-frame.webp`, which the shipped Boost frame came from (queue 334 item 2: 43.1 dB). Check: a dry run in the scratchpad, not the repo, with the script's own `warm()` on the webp against `gemrush-frame-boost.webp` at full size, 39 dB or more; the script is not run, since a run would rewrite the shipped Boost frame.
+4. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since the commit that ships this queue. Check: one line here.
+
+Next: queue 343 item 2.
