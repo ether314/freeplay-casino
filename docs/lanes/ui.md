@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 941 (2026-12-03: the laps continue from `firsttail`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `firsttail`.** Open. Check: `shots --after firsttail --count 6 --widths 390 --out <scratchpad>/lap941`; take the six routes from the `shots` output (its printed order, not the folder listing), not from older notes. Each first screen is read; `check --ids` on the same six exits 0. The printed cursor is where item 2 starts.
+1. **Review lap at 390 px from `firsttail`.** DONE 2026-12-03 (firsttailboost, coinpattern, coinpatternboost, walk, walkboost, wheel): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the First Tail Boost and Coin Pattern routes in blocks 52, 122, 146, 170, 217, 287, 357, 404, 474, 544, 731, 754, 801, 824, 871 and 894; the Coin Pattern Boost and Random Walk routes in blocks 52, 99, 122, 146, 217, 264, 287, 334, 357, 381, 404, 451, 474, 521, 544, 591, 731, 801 and 871; and the Random Walk Boost and Lucky Wheel routes in blocks 29, 99, 146, 194, 264, 334, 381, 451, 521, 591, 708, 731, 778, 801, 848, 871 and 918. Each first screen was read: the First Tail Boost frame with its six flip numbers and six coins on two rows, its six flip pills in two columns with none alone, and Flip; the Coin Pattern frame with its eight pattern buttons in two rows of four, its three coins, its two pills stacked (as built), and Flip; the Coin Pattern Boost frame with its title on its own line under the Lobby link (as built), and the same grid and pills; the Random Walk frame with its four step buttons on one row, its three walk slots, its two pills side by side, the third pill centred alone (the odd-count rule at `css/app.css:745`), and Walk; the Random Walk Boost frame with the same layout under its title on its own line; and the Lucky Wheel frame with its wheel inside the gutter, its payout table, and the table header wrapping to `STAKE` on its own line, the wrap already recorded as built. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `wheel`. Item 2 (the 1280 px lap from `wheel`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Open. Check: the same bar at desktop width, with `audit centre` on the six that `shots` prints after the cursor item 1 prints. Then `audit gap` only when a covered file in `css/`, `js/` or `index.html` changed since the last gap baseline (`05bba030`, set by laps 940 item 2), measured with `git diff --stat 05bba030 origin/main -- css js index.html`.
 3. **Full audit, alone (laps 941 is 3 × 313 + 2, so the full run is due).** Open. Run `node tools/ui/audit.cjs all --report <scratchpad>/all1341.txt` in the background with the `.git/lane-waiting` pid wait from "Never sit waiting on a test", and read the report once when it ends. Any finding is fixed in `css/app.css` or recorded here with its reason before the block ends.
 
@@ -7691,6 +7691,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 941 item 1 done: 390 px lap from `firsttail` (six first screens, `firsttailboost` to `wheel`) read; `check --ids` clean, exit 0; no change. Cursor: `wheel`.
 - 2026-12-03: Laps backlog 941 written from the cursor `firsttail` (full audit due in item 3).
 - 2026-12-03: Laps backlog 940 item 2 done: 1280 px lap from `rps` (six routes, `rpsboost` to `firsttail`) read; `audit centre` clean, exit 0; `audit gap` at `05bba030`: 248 with a line, 32 with no line (31 at `6a068aab`; the lobby hero width change is a candidate, not confirmed). Gap baseline: `05bba030`. Cursor: `firsttail`.
 - 2026-12-03: Laps backlog 940 item 1 done: 390 px lap from `pickrank` (six first screens, `pickrankboost` to `rps`) read; `check --ids` clean, exit 0; no change. Cursor: `rps`.
@@ -15368,6 +15369,25 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Wheel at 390 px after one spin: read the spin state on a phone. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read after the spin.
 
 - Next: UI-W174-1 (achievement toast at 1280 px on Dice).
+
+## UI-W174 result (2026-12-03)
+
+- Toast at 1280 px on Dice (item 1): audit clean. The bottom-centre toast covers 41% of the Roll button (Roll at x 733 to 849, toast at x 459 to 821). Decision: keep the bottom position on desktop. It is under the 50% line set in UI-W173, and the toast has pointer-events none.
+- Toast at 768 px on Dice (item 2): audit clean. The bottom toast covers 42% of Roll. Decision: keep the tablet band at the bottom, for the same reason.
+- Toast at 390 px, first second (item 3): decision: keep `top: 128px`. The toast covers the "Dice Roll" title and the "← Lobby" link for its two seconds. Those are text and a link, not the action; taps pass through, so the Lobby link still works under the toast.
+- Lobby at 320 px at scrollY 0 (item 4): audit clean, hscroll 0. The Welcome card (the coin and gem art stay clear of "the"), Daily tokens collected (wraps to two lines, fits), Today's feature and the progress card fit.
+- Lucky Wheel at 390 px after one spin (item 5): audit clean, hscroll 0. The spin control is enabled and the segment table, bet row and footer fit. The page scrolled to Spin, so the wheel and the result line are above the frame: partly read (carried into W175).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W175: next queue, by looking
+
+1. Lucky Wheel at 390 px after one spin, with the wheel and its result line in one frame: scroll to the wheel (not to Spin) before reading. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read after the spin.
+2. Lobby at 390 px after one "Add" to the purse: read the "+₿ in tokens" toast at its top position. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+3. Blackjack at 320 px after one deal: read the hands and the bet row. Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read after a deal.
+4. Baccarat at 320 px after one deal: read the two hands and the three bet zones. Check: `audit --ids baccarat --widths 320` exit 0 plus the viewport read.
+5. Dice Paytable at 320 px: open the Paytable and read the dialog. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read of the open dialog.
+
+- Next: UI-W175-1 (Wheel at 390 px with the wheel and result in one frame).
 
 ## Section UI-W161 result (2026-12-03): all five items clean
 - UI-W161-1 Chip history on Progress at 1280 px: `audit --ids progress --widths 1280` exit 0 (UI-W160-3); screenshot read of the section with an empty ledger: filters, the empty line and Settings fit. A long ledger at phone widths was measured in UI-W122. No change.
