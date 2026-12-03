@@ -11061,4 +11061,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 2026-12-03: UI-V49-4 PASS: `fold-check.cjs` prints no Arcade or Progress route (it lists only the routes it flags). UI-V49-5 PASS: `picture-gap.cjs --min 10`: 101 pictures, 0 closer than 10 px, exit 0.
 
-Next: UI-V49-1 (the Progress top row's card bottoms at 1024 and 1280 px), then UI-V49-2 and UI-V49-3.
+- 2026-12-03: UI-V49-1 PASS, no change: at 1024 and 1280 px the level card and the daily card both run 217 to 410 px (192 px tall), so the top row's bottoms match.
+- 2026-12-03: UI-V49-2 PASS, no change: at 1280 px the chest card's only button, "Open the chest", sits at 568 px; the card runs to 1060 px because the chest list follows the button (about 490 px of list), so the button does not float.
+- 2026-12-03: UI-V49-3 PASS, no change: the subtitle at 1280 px is 63 characters on one line (under 70).
+- Section UI-V49 items 1 to 5 checked. The next section is for the next pass: write UI-V50 from the Vision list.
