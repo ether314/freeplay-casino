@@ -4201,8 +4201,9 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, fifty-ninth (2026-12-03)
 Written when the fifty-eighth queue closed. Three open items, each with a check, drawn from the same premise: whether the phone stage's art has any facet that reads as a square corner on the other Gem Rush machine.
 
-1. The Boost machine's stage at 390 by 844, 3x (`#/slotsboost`): the copper stage raster's top-left, read for any straight-edged facet at the frame's rounded corner, as item 4 of the fifty-seventh queue did for the base. Check: a 40 CSS px clip at the frame's top-left corner, counted for pink, and read by eye.
-2. The base Gem Rush's stage at 390 by 844, 3x (`#/slots`): the same clip, as the control for item 1. Check: the same count, so the two machines are compared on the same method.
-3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DONE 2026-12-03, no pink on either machine's outer stage corner: at 390 by 844, 3x, a 44 CSS px clip at the stage's top-left (16, 195) holds 0 pink pixels on `#/slotsboost` and 0 on `#/slots` (`q28/q57/stages/`, script `q28/q57/stages.cjs`). Scope: the clip is the outer corner, not the inner drum corner where the crystal facet sat at 320 px, so the inner corner on the flat machines is item 2's check.
+2. The inner drum corner on the flat base (`#/slots`) at 390 by 844, 3x: the inner corner's offset in the stage (about 35 by 135 CSS px from the stage's top-left, where the crystal facet sat on the 3D machine at 320 px) counted for pink in a 40 CSS px clip. Check: the count on `#/slots` and `#/slotsboost` at the same offset, against the 3D machine's zero at 390 (fifty-sixth queue, item 4). Decided either way, with the count in the note.
+3. The 3D drum's bulb ring (`.frame::before`, the bulb-ring image) at 320 by 640, 3x: read the ring's top-edge clip for blur or a soft edge at 3x. Check: a 3x clip of the ring's top edge, read by eye; decided either way with the clip named.
+4. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 3 are open; item 1 is next.
+Items 2 to 4 are open; item 2 is next.
