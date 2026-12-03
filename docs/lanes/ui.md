@@ -13146,3 +13146,7 @@ Next: UI-W72-1: write five new Vision items for the desktop lobby hover (the til
 - Section UI-W72 item 1 closed.
 
 Next: UI-W72-2: the same hover probe at 390 px is not meaningful (no hover on touch), so instead check that the tile lift does not push the tile outside its grid cell at 1024 px: hover the last tile in the grid and compare its box with its neighbour (`getBoundingClientRect`), then record.
+- UI-W72-2 DONE (probe `hover2.cjs` in the scratchpad): hovering each of the 280 lobby tiles at 1024 px, the lifted tile overlapped 0 sibling tiles. The lift stays inside its grid gap.
+- Section UI-W72 closed.
+
+Next: UI-W73-1: write five new Vision items (reduced-motion check on the lobby hero, read-only, feel lane's motion.css; the hero copy's contrast at 390; the lobby's first-paint blank-tile check; the game header's back link hover; the tile hover on touch devices, which should not stick) and start the first.
