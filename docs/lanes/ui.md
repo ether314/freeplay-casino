@@ -13296,3 +13296,10 @@ Next: UI-W86-1: `audit --ids arcade,progress --widths 320` (the table layout at 
 - Section UI-W86 closed. The UI lane's standing checks are clean at every width and on every route the tools cover.
 
 Next: UI-W87-1: write five new Vision items. The honest next candidates are the owner's and the other lanes' decisions (the roulette and keno board order, the phone-height question, the dice Roll fold), so the lane's own next work is measurement of copy that changes with other lanes' pushes: a re-run of `text-widows --widths 320,390` on every route after the games lane's next merge, and a re-run of the full keyboard pass. Start the first.
+
+## Section UI-W86: the arcade and progress tables at 320 px (2026-12-03)
+
+- 1. DONE: `audit --ids arcade,progress --widths 320`: clean (exit 0; 2 game screens and the lobby). The arcade table and the progress rows lay out without sideways scroll, undersized taps or clipped dialogs at 320 px.
+- Section UI-W86 closed.
+
+Next: UI-W87-1: write five new Vision items from the lane goal (the phone-width screens with the fewest checks at 320 px: the three Keno and Roulette-family boards, the Vault cabinet, the Wheel, and the lobby's filter row), each with its check, and start the first.
