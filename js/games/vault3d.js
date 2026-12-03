@@ -29,7 +29,9 @@ function paytable(pay = PAYTABLE, name = 'Vault Rush 3D') {
       h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
       h('p', { class: 'muted', text: `Line values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild.` }),
       h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between 0.5× and 10× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${GRAND} your bet.` }),
-      h('p', { class: 'honest', text: 'Same math as the flat Vault Rush: long-run return is about 99%, so on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.' }),
+      h('p', { class: 'honest', text: pay === BOOST_PAYTABLE
+        ? 'Same machine as the flat Vault Rush, on the boosted table: long-run return is about 102%, so on average the game pays back about ₿102 for every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.'
+        : 'Same math as the flat Vault Rush: long-run return is about 99%, so on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.' }),
     ),
     actions: [{ label: 'Close', value: true, primary: true }],
   });
