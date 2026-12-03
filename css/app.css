@@ -1038,3 +1038,6 @@ body .bac-zone-odds { text-wrap: balance; }
    it holds for any tile count and filter. */
 /* UI-W38: the lobby has three tile columns from about 845 px (measured: 840 px gives two, 850 px gives three; the grid needs 790 px). With 280 tiles the third column leaves the last tile alone; centre it in the middle column. Two columns hold an even count, so no rule there. */
 @media (min-width: 845px) { .tiles > a.tile:last-child:nth-child(3n+1) { grid-column: 2; } }
+/* UI-W98: the hero card is 243 px tall on a phone (34 px top and bottom padding, a 230 px minimum), so the games start below a tall banner. On a phone it has 22 px padding and no
+   minimum height; its copy is unchanged and the text column keeps its width. Desktop is unchanged. */
+@media (max-width: 560px) { .hero-card { padding: 22px 20px; min-height: 0; } }

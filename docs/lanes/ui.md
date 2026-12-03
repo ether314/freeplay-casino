@@ -13554,3 +13554,10 @@ Next: write the UI-W97 Vision list. The remaining open items are owner decisions
 - 2. TRIED (attempt 2): half width, 14 px labels, 10 px padding: the card 1196 px, the first tile 1499 px (worse than 1490). Reverted. The labels ("Achievements, chip history and settings"; "Arcade: every mini-game and what to try next") wrap to three lines in half a 358 px card.
 - 3. PARKED (two failed attempts, rule 1 of Blocked items): the card's height is its copy (about 14 lines of `small` text plus two buttons at 70 px). A shorter card is a features-lane change to the content (`js/features/progress.js`: fewer lines or a shorter pair of labels), not a UI-lane CSS change. Options for that lane, with the figures: (a) shorten the two button labels to one line each at 390 px, stacked (about 44 px each, saves about 52 px); (b) move the "Week XP" and "Most played" lines into the card's top row (saves about 45 px). Neither is taken here.
 - Section UI-W97 closed as parked. The owner decision in REVIEW.md still stands; the card's height is unchanged at 546 px.
+
+## Section UI-W98: the hero card on phones (2026-12-03)
+
+- 1. MEASURED: the hero card was 243 px tall at 390 by 844 (34 px top and bottom padding, 230 px minimum height). The first tile was at 1490 px (1576 at 320 by 568).
+- 2. DONE: `css/app.css` phone rule (560 px and under): padding 22 px 20 px, no minimum height. The first tile is now at 1466 px at 390 by 844 (1524 at 320 by 568). The hero copy is unchanged.
+- 3. CHECK: `audit --ids lobby --widths 320,390`: clean. `text-widows --ids lobby --widths 390,320`: 0 one-word last lines of 2280. `text-spacing --ids lobby`: clean. No sideways scroll (scroll width equals the viewport).
+- Section UI-W98 closed. Next: the Daily tokens claim (215 px at 390), section UI-W99.
