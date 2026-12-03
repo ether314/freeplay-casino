@@ -14404,3 +14404,23 @@ The states the audits never saw (UI-W120, UI-W121) are the gap. Five new Vision 
   4. The lobby with the daily claim already taken and every tile's "Best" pill set at 390 px: the pills stay inside their tiles (`tile-art --widths 390` after the state is set).
   5. The lobby search with a 30-character query at 320 px: the field does not push the filters off the screen (`fold-check --width 320 --ids lobby`).
 Next: UI-W122-1 (the chip history with a full ledger at 320 px).
+
+
+## Section UI-W142 result (2026-12-03): queue done, all clean
+
+- Keno 320 px: audit clean; five-column board, no lone cell, pay pills and Play fit. No change.
+- Vault Boost 320 px: audit clean; reels, balance panel and Spin fit. The intro wraps to three lines, normal wrapping. No change.
+- Vault Key 390 px: audit clean; card rows, odds pills, chips and Deal fit. No change.
+- Achievements: lives on the Progress page, already looked at 320 and 390 px (earlier section). Covered, no new check.
+- Lobby search "slot" at 390 px: two tiles, the query and clear control fit, the pills stay visible. The sticky header only overlaps in the full-page capture. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible (the session cannot read the usage display, so it works as usual).
+
+## Section UI-W143: next queue, by looking
+
+1. Lobby empty search at 390 px: type "zzz", screenshot the "No games match" message and Clear search. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+2. Lobby search results at 1280 px: type "slot", screenshot the grid. Check: `audit --ids lobby --widths 1280` exit 0 plus the screenshot read.
+3. Blackjack at 320 px: screenshot the felt, bet line and Deal. Check: `audit --ids blackjack --widths 320` exit 0 plus the screenshot read.
+4. Baccarat at 320 px: screenshot the zones and Deal (games lane file, read only; a fault goes to cross-lane.md). Check: `audit --ids baccarat --widths 320` exit 0 plus the screenshot read.
+5. Gem Swap at 768 px: screenshot the board and controls. Check: `audit --ids gemswap --widths 768` exit 0 plus the screenshot read.
+
+- Next: UI-W143-1 (lobby empty search at 390 px).
