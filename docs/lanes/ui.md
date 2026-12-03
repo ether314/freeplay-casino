@@ -13517,3 +13517,5 @@ Vision (each with its check):
   4. Focus order on the lobby's search field at 390 px: `audit keyboard --ids lobby` after any search-field change; check exit 0 (no change yet).
   5. The Gem Swap win text at 320 px (its readout after a match): check the readout is one line; record it if it wraps.
 Next: UI-W95-1 (Vision item 1).
+- UI-W95 item 2 DONE: `audit --widths 320` on every route (280 game screens and the lobby): clean (exit 0). The audit's clipped-dialog check covers the Paytable dialogs, so none is clipped at 320 px.
+Next: UI-W95-3 (Vision item 3): the chip row of the 10 most used games at 320 px (one line each).
