@@ -12805,3 +12805,6 @@ Next: UI-W46-2: `node tools/ui/tap-size.cjs --width 390 lobby` (covers the sound
 - UI-W46-2 DONE: `tap-size --width 390 lobby`: 117 pointer targets, 0 under 44 px (exit 0). UI-W46 closed.
 
 Next: UI-W47-1: write five new Vision items from the lane goal and start the first. Candidates to write up with checks: the game headers' Lobby link at 320 px (tap size and whether the title wraps under it), the topbar balance pill at 320 px (one-word and fit), the Paytable dialog's Close button at 1024 px, the tile badge's contrast on the lobby (`contrast` on lobby), and the progress 'Your numbers' dialog at 1280 px (`focus-return` plus `dialog-widows`).
+- UI-W35 Vision 1, DONE (2026-12-03): tablet portrait, `fold-check --width 768 --height 1024` (full run): 0 folds of 262 action buttons. No change needed.
+- UI-W35 Vision 2, DONE (2026-12-03): `audit.cjs keyboard --ids dice,boostdice,baccarat,baccaratboost` (the bet-line screens changed in UI-W31-1): clean, 4 screens, exit 0.
+- Next: Vision 3 (the contrast run after the spacing changes, in the background with one wait), then Vision 4 (landscape phones) and Vision 5 (the widow scan).
