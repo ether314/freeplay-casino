@@ -12699,3 +12699,6 @@ Next: UI-W40-3: write the next five Vision items from the lane goal (phone width
 - UI-W40-3 MEASURED: `title-sizes --widths 320,390,1280`: at most 2 title sizes per width (320: 22px and 22.4px; 390: 26px and 22.4px; 1280: 26px and 30.4px), so the two-size rule holds. 17, 16 and 15 routes have no visible `.game-head h1` (slot, boost and gem screens with their own header), a recorded count, not a failure. Exit 0.
 
 Next: UI-W41-1: write five new Vision items (phone width first) with their checks, put the first in the queue, and start it: the arcade name column at 320 px (UI-W37-0 option b: the join is already in place, so re-measure the blurb cell at 320 px after the join and record it).
+- UI-W41-1 DONE: the arcade blurb cell at 320 px after the join: `text-widows --widths 320 --ids arcade` shows 0 one-word last lines, so the UI-W37-0 item is closed.
+
+Next: UI-W41-2: write five new Vision items from the lane goal (phone width first), each with its check, and start the first in the same turn.
