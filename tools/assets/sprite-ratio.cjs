@@ -86,10 +86,17 @@ server.listen(0, '127.0.0.1', async () => {
           // thirty-second queue, item 1: the narrow 2x lobby tiles take the 288 copy (lobby.js, sym3's default sizes); seven-288 at 189 px is 1.52 times,
           // sharp (54 dB), bytes only, like the crown above.
           || (routeId === 'lobby' && c.label === '320x568@2' && (x.name === 'crown-288.webp' || x.name === 'seven-288.webp'))
+          // thirty-third queue, item 2: the hero's diamond takes the 384 master on 2x phones (lobby.js `heroGems`, 158 px hint); the art tile at 200
+          // device px reuses that master through the shared URL, 1.92 times, bytes only (the same reuse family as the rows above).
+          || (routeId === 'lobby' && c.label === '320x568@2' && x.name === 'diamond.webp')
           // twenty-ninth queue, item 2 (art lane, 2026-12-03): the lobby's crown at 1280 by 800, 1x with WebGL off is drawn at 83 device px, and its
           // sizes say 124 px, so the 128 copy is 1.55 times (sharp: 48.6 dB at 83 px; the 96 copy reads 41.9 dB). Bytes only, accepted; the sizes
           // belong to the ui lane's lobby (js/lobby.js), so this is a recorded limit rather than a change.
           || (routeId === 'lobby' && c.label === '1280x800@1' && x.name === 'crown-128.webp')
+          // forty-seventh queue, item 1 (art lane, 2026-12-03): the same hero crown at 1920 by 1080, 1x with WebGL off is drawn at 83 device px: the 128 copy
+          // is 1.55 times and reads 48.6 dB. The 96 copy would be in band at 1.16 times and read 42.5 dB, but the shared crown srcset cannot take it (the
+          // 320 px tiles fail at 36 dB, see js/lobby.js `s96`), so it would need the hero's own srcset in the ui lane's file. Bytes only (4.7 KB), accepted.
+          || (routeId === 'lobby' && c.label === '1920x1080@1' && x.name === 'crown-128.webp')
           // thirtieth queue, item 1 (art lane, 2026-12-03): the hero's diamond now takes diamond-192 at 155 px (lobby.js, the 1x narrow-phone hint), and
           // the art tile at 100 px reuses that file through the shared URL: 1.92 times, sharp (45.5 dB at 155 px for the 192 copy). Bytes only, a
           // recorded limit of the same-URL reuse (see the hero crown and the 320 by 568 2x crown above).

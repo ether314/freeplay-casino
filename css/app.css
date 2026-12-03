@@ -1,4 +1,4 @@
-/* Body serif for the lobby's prose (SIL OFL, assets/fonts/EB-GARAMOND-OFL.txt): the lede and the daily card, set large enough to read. */
+
 @font-face {
   font-family: 'EB Garamond';
   src: url('../assets/fonts/eb-garamond-400.woff2') format('woff2');
@@ -13,7 +13,7 @@
   font-style: italic;
   font-display: swap;
 }
-/* Display type: Cinzel (SIL OFL, assets/fonts/CINZEL-OFL.txt), an engraved casino face for titles, plaques and buttons. */
+
 @font-face {
   font-family: 'Cinzel';
   src: url('../assets/fonts/cinzel-600.woff2') format('woff2');
@@ -26,7 +26,7 @@
   font-weight: 700;
   font-display: swap;
 }
-/* Lilita One is kept for the canvas lettering in a few games (blackjack's felt, the pachinko and marble boards). */
+
 @font-face {
   font-family: 'Lilita One';
   src: url('../assets/fonts/lilita-one.woff2') format('woff2');
@@ -35,7 +35,7 @@
 }
 
 :root {
-  /* the casino floor after hours: ink and oxblood, with brass for the metal and a green felt accent */
+
   --bg0: #070408;
   --bg1: #150b0f;
   --bg2: #26131a;
@@ -66,7 +66,7 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   line-height: 1.5;
-  /* a spotlight from above, a green felt glow in the corner and a faint diamond carpet pattern */
+
   background:
     repeating-linear-gradient(45deg, rgba(255, 240, 220, 0.018) 0 1px, transparent 1px 26px),
     repeating-linear-gradient(-45deg, rgba(255, 240, 220, 0.018) 0 1px, transparent 1px 26px),
@@ -74,7 +74,7 @@ body {
     radial-gradient(760px 520px at 100% 100%, rgba(13, 74, 54, 0.4) 0%, transparent 60%),
     radial-gradient(640px 460px at 0% 88%, rgba(120, 80, 26, 0.18) 0%, transparent 60%),
     linear-gradient(180deg, var(--bg1), var(--bg0));
-  background-attachment: scroll; /* spans the whole page, so long pages have no hard edge */
+  background-attachment: scroll;
 }
 html { background: var(--bg0); }
 #app { position: relative; z-index: 1; }
@@ -91,7 +91,6 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .honest { border-left: 3px solid var(--gold); padding: 8px 12px; background: rgba(247, 201, 72, 0.08); border-radius: 6px; color: var(--gold2); font-size: 14px; }
 .gold-text { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* ---------- buttons ---------- */
 .btn { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 10px 18px; font-weight: 800; transition: transform 0.12s, filter 0.12s, box-shadow 0.12s; }
 @media (hover: hover) { .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); } }
 .btn-primary { font-family: var(--display); font-weight: 700; letter-spacing: 0.08em; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 8px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
@@ -100,22 +99,19 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .btn.big { padding: 14px 28px; font-size: 20px; }
 .link { background: none; border: 0; color: var(--gold2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- top bar ---------- */
-/* the toasts' live region: no box of its own, so the toasts lay out as they did (section 109) */
 .live-region { display: contents; }
-/* the screen takes focus when it opens (js/main.js route()): no ring on that programmatic focus (section 110) */
+
 .view:focus, .view h1:focus { outline: none; }
-/* forced colours (Windows high contrast) drop the backgrounds: the lobby's game tiles, the filter tabs and the buttons would lose their edges, so they get a
-   system-colour border (section 116) */
+
 @media (forced-colors: active) {
   .tile, .filter, .btn, .btn-spin, .icon-btn, .pill, .game-search, .skip-link, .game-head a.back { border: 1px solid ButtonText; }
   body .chip { border: 1px solid ButtonText; }
   a, .brand { text-decoration: underline; }
   .tile:focus-visible, .filter:focus-visible, .btn:focus-visible, .icon-btn:focus-visible, .chip:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
-/* a control brought into view (Tab, Shift+Tab, a jump) lands below the sticky top bar, not under it (section 112) */
+
 html { scroll-padding-top: 140px; }
-/* the skip link is the first control on the page: off screen until a keyboard player reaches it (section 108) */
+
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; background: #f6d46a; color: #1a0f08; font: 800 15px/1.2 var(--display, sans-serif); text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
 .skip-link:focus { top: 8px; outline: 3px solid #fff; outline-offset: 2px; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px clamp(16px, 3vw, 28px); background: linear-gradient(180deg, rgba(38, 18, 24, 0.96), rgba(12, 6, 9, 0.94)); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, #8c5b14 15%, #f4d686 50%, #8c5b14 85%, transparent) 1; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
@@ -139,18 +135,16 @@ html { scroll-padding-top: 140px; }
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 16px 28px; }
 .footer p { margin: 4px 0; }
 
-/* ---------- lobby ---------- */
 .hero { position: relative; display: grid; grid-template-columns: 1fr 310px; gap: 18px; align-items: stretch; margin-bottom: 26px; }
 .hero-card { container-type: inline-size; position: relative; overflow: hidden; padding: 34px 32px; min-height: 230px; border-radius: 22px; border: 2px solid rgba(218, 178, 98, 0.6); background: radial-gradient(circle at 82% 36%, rgba(176, 34, 56, 0.5), transparent 55%), radial-gradient(circle at 0% 100%, rgba(13, 74, 54, 0.45), transparent 50%), linear-gradient(135deg, #2c0f16, #1a0b10 55%, #0c0608); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(227, 180, 94, 0.08); }
-/* a marquee: a ring of small bulbs just inside the card's edge, twinkling (the global reduced-motion rule stops the twinkle) */
-/* the progress card (minigames.css sets its violet panel; this two-class rule wins over it) */
+
 .view .pg-card { background: linear-gradient(180deg, rgba(227, 180, 94, 0.07), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.78); border: 1px solid rgba(218, 178, 98, 0.36); }
 .hero-card::before { content: ''; position: absolute; inset: 8px; z-index: 3; border-radius: 16px; border: 4px dotted rgba(255, 226, 150, 0.85); pointer-events: none; animation: bulbs 1.4s ease-in-out infinite alternate; }
 @keyframes bulbs { to { opacity: 0.45; } }
 .hero-rays { position: absolute; width: 640px; height: 640px; right: -150px; top: -300px; background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 234, 176, 0.2) 10deg, rgba(255, 234, 176, 0.05) 26deg, transparent 40deg); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 80%); mask-image: linear-gradient(180deg, #000 0%, transparent 80%); }
 .hero-text { position: relative; z-index: 2; max-width: 56%; }
 .hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
-/* above 560 px the eyebrow keeps its 12px size: a 10px computed size was measured at 1024 px, from a source not found in the stylesheets */
+
 @media (min-width: 561px) { body .hero-eyebrow { font-size: 12px; } }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
 .hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
@@ -173,40 +167,38 @@ html { scroll-padding-top: 140px; }
 .claim-title { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0.05em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .section-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; }
 .section-title { position: relative; padding-bottom: 10px; text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.12em; margin-right: auto; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* a brass hairline under the section title, fading out to the right: the look of a gilded panel edge */
+
 .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 96px; height: 1px; background: linear-gradient(90deg, #e3b45e, rgba(227, 180, 94, 0)); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filter { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.08), rgba(255, 240, 220, 0.02)); border-radius: 99px; padding: 7px 18px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
 .filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c 84%, #f8e2a0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); transition: transform 0.2s, box-shadow 0.2s; }
-/* keyboard focus keeps the card's own rounded corners (the global focus ring would square them off) */
-/* keyboard focus: a white ring on a dark halo, so it shows on every tile colour (gold blended into the gold tile border) */
+
 .tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); }
 @media (hover: hover) { .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(227, 180, 94, 0.28); } }
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
-/* tiles in a row share one height: the info panel fills whatever the frame leaves, so no gold gap shows under short blurbs */
+
 .tile { display: flex; flex-direction: column; }
 .tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #2a161d, #120a0d); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: start; gap: 2px 10px; align-items: center; }
-.tile-title { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; color: var(--gold2); text-wrap: balance; } /* a long title ("Scratch Card Boost") left "Boost" alone on its second line in 48 of 52 wrapping titles at 390 px; balanced wrapping splits the words evenly */
-/* U1 (UI lane): at 561 to 700 px wide the 19 px lobby tile titles leave a lone word on a second line for three tiles ("Over Fourteen Boost"); 18 px fits them on full lines. */
+.tile-title { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; color: var(--gold2); text-wrap: balance; }
+
 @media (min-width: 561px) and (max-width: 700px) { .tile-title { font-size: 18px; } }
-/* at 480px and below the lobby's tile titles are 17px: at 19px, 13 three-word titles ("Coin Streak Boost") still left one word alone on the last line at 390px; at 17px, 3 do */
+
 @media (max-width: 480px) {
   .tile-title { font-size: 17px; }
 }
-/* the narrowest phones (320px): nine lobby titles took three lines at 17px; at 15px only one does (European Roulette Boost) */
+
 @media (max-width: 359px) { .tile-title { font-size: 15px; } }
-.tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; text-wrap: pretty; } /* two lines reserved, so every PLAY button lines up */
+.tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); } }
-/* the PLAY button hangs from the first line of the title, not the middle of the block: a title that wraps (European Roulette at 1024 px)
-   no longer pushes its PLAY button 12 to 25 px below the buttons in the rest of its row */
+
 .tile-play { align-self: start; }
 .badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 11px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
 .shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%); transform: translateX(-120%); }
 @media (hover: hover) { .tile:hover .shine { transform: translateX(120%); transition: transform 0.9s ease; } }
-.art-slot { height: 188px; } /* the place of a tile's art until it nears the screen (js/lobby.js, section 120) */
+.art-slot { height: 188px; }
 .art { position: relative; height: 188px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 110%, rgba(0, 0, 0, 0.4), transparent 60%); pointer-events: none; }
 .art-rays { position: absolute; width: 520px; height: 520px; left: 50%; top: 50%; margin: -260px 0 0 -260px; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.2) 0 7deg, transparent 7deg 20deg); -webkit-mask-image: radial-gradient(circle, #000 0 10%, transparent 62%); mask-image: radial-gradient(circle, #000 0 10%, transparent 62%); animation: spin 50s linear infinite; }
@@ -239,48 +231,44 @@ html { scroll-padding-top: 140px; }
 .mini-wheel::after { content: ''; position: absolute; inset: 29%; border-radius: 50%; background: radial-gradient(circle, #ffe27a 0 20%, #2a1a52 22%); border: 3px solid #c8921a; }
 @media (hover: hover) { .tile:hover .mini-wheel { transform: rotate(240deg); } }
 
-/* ---------- shared game chrome ---------- */
 .game-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .game-head h1:not(.sr) { font-family: var(--display); font-size: 26px; margin-right: auto; }
-/* a long game title that wraps (European Roulette Boost, Rock Paper Scissors Boost) left one word alone on its last line at 390 px; balanced wrapping splits it evenly */
+
 .game-head h1:not(.sr) { text-wrap: balance; }
-/* S1 (UI lane): at 561 to 700 px wide the 26 px game titles wrap to a second line that is one word for 12 games ("Top Die / Boost"); 23 px keeps
-   them on one or two full lines. Other widths are not changed. */
+
 @media (min-width: 561px) and (max-width: 700px) { .game-head h1:not(.sr) { font-size: 23px; } }
-/* S3 (UI lane): on a short desktop window (760 px high and less) the dice, Dice Duel and Three Card Poker screens put Roll or Deal 43 to 52 px below the
-   720 px fold at 1280. A 0.8 zoom brings them in view (the Roll ends at about 640 px). Phones and taller windows are not changed. */
+
 @media (min-width: 901px) and (max-height: 760px) { .game.dice, .game.diceduel, .game.threecard { zoom: 0.8; } }
-/* UI-V78-1: the Dice Duel's phone screen folded at 390 by 844 (Roll bottom 923 px). Its chips, dice and stat boxes are smaller on a phone, this screen only */
+
 @media (max-width: 560px) and (max-height: 900px) { .game.diceduel .chip { width: 48px; height: 48px; font-size: 13px; } .game.diceduel .ck-dice .ck-die { width: 52px !important; height: 52px !important; font-size: 38px !important; } .game.diceduel .dice-stat { padding: 6px; gap: 2px; } .game.diceduel .dice-stat strong { font-size: 20px; } .game.diceduel .dice-message { padding: 0; } .game.diceduel .ck-dice { margin: 0; } body .game.diceduel .ck-pays.ck-pays { display: flex; flex-wrap: nowrap; gap: 6px; } }
-/* the zoomed text of those screens (labels, odds pills, bet buttons, chips) draws at 10 to 13 px at 0.8: 16.4 px CSS reads 13.1 px */
+
 @media (min-width: 901px) and (max-height: 760px) { .game.dice :is(.dice-target, .label, .muted, .hint, .back, .dice-mode, .dice-message, .ck-pay, .dice-scale span, .btn, .chip), .game.diceduel :is(.label, .muted, .hint, .back, .dice-message, .ck-pay, .btn, .chip), .game.threecard :is(.label, .muted, .hint, .back, .dice-message, .btn, .chip, .ck-pay) { font-size: 16.4px; } }
-/* at 320 px a "Boost" title (Dice Thirteen Boost, Over Fourteen Boost) wrapped with the word "Boost" alone on its second line; 22px fits the title in two even lines */
+
 @media (max-width: 360px) { .game-head h1:not(.sr) { font-size: 22px; } }
 .game-head .sr + .link, .game-head .sr ~ .link { margin-left: auto; }
 .game-head a.back { color: var(--gold2); font-weight: 800; }
-/* "← Lobby" kept to one line: at 600px a long title ("European Roulette Boost") squeezed the link to a 68px column, so "Lobby" sat alone under the arrow in 22 games. The title wraps instead. */
+
 .game-head a.back { white-space: nowrap; flex: 0 0 auto; }
 .game-head a.back:hover { text-decoration: underline; }
-/* the subtitle wraps onto a narrow phone header: keep a second word on the last line ("Single zero ·" / "35:1" was the common case) */
+
 .game-head > .small { text-wrap: balance; }
-/* Bingo centres its column (.bingo sets justify-items: center), so its header shrink-wrapped to 306px at 390 px and "← Lobby" sat 26px in from the 16px gutter the board and stats use; the header takes the column's full width */
+
 .bingo > .game-head { width: 100%; }
-/* the game's note paragraph (the hint under the controls) keeps at least two words on its last line */
+
 .game p.hint { text-wrap: pretty; }
-.game.keno p.hint, .game.mines p.hint { text-wrap: balance; } /* two-line hints that pretty leaves a lone word on (section 104) */
-/* the notes under a game's title and the arcade rules: no lone word on the last line (section 104) */
+.game.keno p.hint, .game.mines p.hint { text-wrap: balance; }
+
 p.muted, .mg-rules, .honest { text-wrap: balance; }
-.pg-page p, .pg-page .muted.small { text-wrap: balance; } /* UI-W36: the Progress lines and the Arcade blurbs left one word alone at 390 px; balance splits them (copy unchanged, features files untouched) */
-/* Q4 (UI lane): a long dialog paragraph (the Vault Rush Hold & Win rules) left one word alone on its last line at 320 px under balance; pretty keeps two words there */
+.pg-page p, .pg-page .muted.small { text-wrap: balance; }
+
 .modal p.muted { text-wrap: pretty; }
-.mg-overlay p { text-wrap: balance; } /* the start card's text of the arcade games */
+.mg-overlay p { text-wrap: balance; }
 .bet-stepper { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .bet-amount { font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; min-width: 4.4ch; text-align: center; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .step { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(247, 201, 72, 0.6); background: linear-gradient(180deg, #3a2390, #1a0f4a); font-family: var(--display); font-size: 20px; line-height: 1; color: var(--gold2); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5); }
 .step:hover { filter: brightness(1.3); }
 .step:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
 
-/* ---------- slot stage + cabinet ---------- */
 .stage { position: relative; overflow: hidden; padding: 28px clamp(8px, 3vw, 28px) 30px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
 .stage.gem { background: radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
 .stage.vault { background: radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
@@ -290,11 +278,9 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .cabinet { position: relative; max-width: 780px; margin: 0 auto; }
 .plaque { position: relative; z-index: 3; width: max-content; max-width: 92%; margin: 0 auto -18px; text-align: center; padding: 8px 40px 14px; border-radius: 18px 18px 6px 6px; background: linear-gradient(180deg, #fff1b0, #d9a21b 35%, #8a5200 60%, #e9b92f); box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55); }
 .plaque::before { content: ''; position: absolute; inset: 4px; border-radius: 14px 14px 4px 4px; background: linear-gradient(180deg, #2a1763, #150c38); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8); }
-/* Vault Rush Boost 3D's title has 19 characters against 13 on Vault Rush 3D, so it is set at 0.68 of the base logo size: the
-   same width, one line at every width (it wrapped to two lines, a 75 px plaque, and pushed the Spin below the 390 by 844 px fold).
-   The 4.4vw cap keeps it on one line at 320 px. */
+
 .machine-vault-rush-boost .plaque .logo { font-size: min(calc(clamp(26px, 5.4vw, 44px) * 0.68), 4.4vw); }
-/* Gem Rush 3D HD's title has 14 characters against 11 on Gem Rush 3D: at 390 px it wrapped to two lines (a 75 px plaque), so it is set smaller (section 125) */
+
 .machine-gem-rush-hd .plaque .logo { font-size: min(calc(clamp(26px, 5.4vw, 44px) * 0.78), 5vw); }
 .logo { position: relative; display: block; text-wrap: balance; font-family: var(--display); font-size: clamp(26px, 5.4vw, 44px); letter-spacing: 0.1em; line-height: 1.1; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(90, 54, 0, 0.6); filter: drop-shadow(0 3px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 16px rgba(247, 201, 72, 0.5)); }
 .frame { position: relative; padding: 22px 16px 16px; border-radius: 26px; background: linear-gradient(145deg, #fff1b0, #d9a21b 28%, #7a4b00 52%, #e9b92f 78%, #fff0a8); box-shadow: 0 0 0 3px #3a2200, 0 22px 44px rgba(0, 0, 0, 0.6), 0 0 50px rgba(247, 201, 72, 0.22); }
@@ -332,7 +318,6 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .btn-spin:disabled { animation: none; filter: saturate(0.5) brightness(0.8); opacity: 1; }
 @keyframes idleglow { 0%, 100% { box-shadow: 0 7px 0 #8a5200, 0 12px 28px rgba(247, 201, 72, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(160, 90, 0, 0.45); } 50% { box-shadow: 0 7px 0 #8a5200, 0 12px 44px rgba(255, 226, 138, 0.8), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(160, 90, 0, 0.45); } }
 
-/* ---------- Hold & Win ---------- */
 .cabinet.bonus .frame { background: linear-gradient(145deg, #fff1b0, #e9a21b 28%, #8a4b00 52%, #ffc93a 78%, #fff0a8); }
 .hw-wrap { padding: 10px; background: radial-gradient(ellipse at 50% 0%, #6a3a08, #1c0e08 75%); }
 .hw-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 4px 8px; }
@@ -342,7 +327,7 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .dot { width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); transition: background 0.2s, box-shadow 0.2s; }
 .dot.on { background: radial-gradient(circle at 35% 30%, #fff6c8, var(--gold)); box-shadow: 0 0 12px rgba(247, 201, 72, 0.95); }
 .hw-total { font-family: var(--display); font-size: 26px; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* minmax(0, 1fr): the four plaques share the card's width, so a long value (the Grand plaque's ₿1,250.00 at 320 px) cannot grow a plaque past the card (art lane, round one hundred and twelve, V112-B); js/coin-fit.js sizes the value to its plaque */
+
 .hw-jackpots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
 .jp-plaque { display: flex; flex-direction: column; align-items: center; padding: 4px 4px 5px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.3); background: linear-gradient(180deg, #4a3a7a, #241a4a); transition: box-shadow 0.25s, transform 0.25s; }
 .jp-name { font-family: var(--display); font-size: 12px; letter-spacing: 0.12em; color: #fff; }
@@ -351,7 +336,7 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .jp-plaque.jp-minor { border-color: #ff4fa3; background: linear-gradient(180deg, #b81f6f, #52103a); }
 .jp-plaque.jp-major { border-color: #ff5d6c; background: linear-gradient(180deg, #c81d2c, #5a0a14); }
 .jp-plaque.jp-grand { border-color: #ffe27a; background: linear-gradient(180deg, #d99a12, #6a3c00); }
-/* a bevelled plaque: a light top edge and a shaded lower edge, as the minted coins have (art lane, round one hundred and twenty, V120-A); the win glow on .jp-plaque.hit still overrides it */
+
 .jp-plaque { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.4); }
 .jp-plaque.hit { transform: scale(1.08); box-shadow: 0 0 22px rgba(255, 226, 138, 0.95); animation: winpop 0.9s ease-in-out infinite; }
 .hw-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -360,24 +345,23 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 .hw-coin { width: 86%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-family: var(--display); color: #3a2000; background: radial-gradient(circle at 35% 28%, #fffbe0, #ffd84a 45%, #f0a516 75%, #b8780a); border: 3px solid #fff0b8; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), inset 0 -4px 8px rgba(160, 90, 0, 0.5), inset 0 3px 4px rgba(255, 255, 255, 0.8); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
 .hw-coin .amt { font-size: clamp(12px, 2.6vw, 19px); }
-/* a jackpot coin's value at the default ₿5.00 bet (₿100.00, ₿250.00, ₿750.00) must fit its coin: at 320 px it fits only at this size (36 to 37 px of a 37 px coin). Bets from ₿10 show eight characters that still run over the coin edge: a known limit, measured by tools/playtest/vaultrush-bonus.cjs (art lane, round-sixty-seven item RP) */
+
 .hw-cell[class*="jp-"] .hw-coin .amt { font-size: clamp(9px, 3vw, 13px); }
 .hw-coin .jp { font-size: clamp(8px, 1.6vw, 11px); letter-spacing: 0.1em; }
-/* a base coin is a minted gold face with a bevelled, reeded rim and a plain centre for its value (tools/assets/hw-coin-face.py, art lane, round one hundred and fifteen, V115-A); the jackpot coins keep their coloured discs */
+
 .hw-cell:not([class*="jp-"]) .hw-coin { background: image-set(url('../assets/machine/hw-coin-face-128.webp') 1x, url('../assets/machine/hw-coin-face-192.webp') 2x) center / 100% 100% no-repeat; }
-/* phones up to 390 px wide at 2x (not 3x: a 360 px phone at 3x draws the coin at 129 device px, where the 96 px copy was 0.74 times) draw the coin at 73 to 96 device px: the 128 px copy measures 41.5, 40.3 and 40.1 dB at 73, 91 and 96 device px (art lane, round 193, item ET; tools/assets/coin-faces-psnr.py). The 96 px copy measured 38.4 dB at 91 px on a 375 px phone, under the bar, so the 128 px copy (0.9 KB more) takes its place */
+
 @media (max-width: 390px) and (min-resolution: 2dppx) and (max-resolution: 2.49dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-128.webp'); } }
-/* a 2x window 481 px wide or more draws the coin 125 to 250 device px (250 is the cap, at 1920 and 2560 wide): the 192 px copy is 0.77 to 0.90 times it above 213 px and measures 37.0 to 38.3 dB, so these take the 256 px copy (hw-coin-face-256.webp, quality 84, 39.4 dB at 250 px; tools/assets/hw-coin-face-256.py, art lane, rounds 185 and 217) */
+
 @media (min-width: 481px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-256.webp'); } }
-/* round 200, HP: a 2x window 481 to 600 CSS px wide and under 500 px high (568 by 320) draws the coin 125 to 162 device px: the 192 px face reads 1.19 to 1.54 times there, the 256 px face 1.58 to 2.05 times. The 600 px cap keeps the sideways 2x phone (844 by 390) on the 256 px face, 0.97 times */
+
 @media (min-width: 481px) and (max-width: 600px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-height: 500px) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-192.webp'); } }
-/* a 3x screen wider than a portrait phone draws the coin 300 device px and more (a sideways phone at 354): the 192 px face the 3x candidate falls back to is 0.54 times that there, so those screens take the 384 px face (art lane, round 196, item GM) */
-/* round 203, ZK: a 3x phone 360 CSS px wide or less draws the coin at 110 to 130 device px: the 192 px face reads 1.48 to 1.75 times there, the 144 px face 1.10 to 1.31 times (`hw-coin-face-144.webp`). The 390 px phone draws 144 to 164 device px and keeps the 192 face (1.17 to 1.33 times), since the 144 face reads 0.88 times at 164 */
+
 @media (max-width: 360px) and (min-resolution: 2.5dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-144.webp'); } }
 @media (min-width: 481px) and (min-resolution: 2.5dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face.webp'); } }
-/* a 1x window under 500 px high (a sideways phone, a short window) draws the coin 76 to 118 device px: the 128 px face measures 38.9 dB at 118 px, the 144 px face 40.1 dB (art lane, round 198, item GV; tools/assets/hw-coin-face-144.py) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-144.webp'); } }
-/* round 200, HQ: a 1x window 600 CSS px wide or less and 500 px high or less (568 by 320) draws the coin 63 to 81 device px: the 96 px face reads 1.19 to 1.52 times there, the 144 px face 1.78 to 2.29 times. The sideways 1x phone (844 by 390) is wider than 600 px and keeps the 144 px face */
+
 @media (max-resolution: 1.49dppx) and (max-width: 600px) and (max-height: 500px) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-96.webp'); } }
 .hw-cell.pop .hw-coin { animation: coinpop 0.5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes coinpop { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
@@ -385,20 +369,19 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .hw-cell.jp-minor .hw-coin { background: radial-gradient(circle at 35% 28%, #fff0f8, #ff6cb4 45%, #d12c82 75%, #7a1048); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
 .hw-cell.jp-major .hw-coin { background: radial-gradient(circle at 35% 28%, #fff0f0, #ff7a86 45%, #d12c3a 75%, #7a0a14); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
 
-/* ---------- big win overlay ---------- */
 .bw { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(20, 8, 60, 0.45), rgba(7, 4, 26, 0.9)); animation: fadein 0.3s; cursor: pointer; }
 .bw.out { opacity: 0; transition: opacity 0.5s; }
 .bw-rays { position: absolute; width: 190vmax; height: 190vmax; left: 50%; top: 50%; margin: -95vmax 0 0 -95vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 223, 110, 0.5) 0 6deg, transparent 6deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 0 6%, transparent 38%); mask-image: radial-gradient(circle, #000 0 6%, transparent 38%); animation: spin 18s linear infinite; }
 .bw-glow { position: absolute; width: 70vmin; height: 70vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 138, 0.55), transparent 65%); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
 .bw-inner { position: relative; text-align: center; padding: 0 16px; }
-/* the MEGA WIN ribbon (art lane, 2026-11-29): a crimson banner with gold edges behind the title (tools/assets/gemrush-ribbon.py); the title sits above it */
+
 .bw-inner::before { content: ''; position: absolute; left: -6%; right: -6%; top: 50%; height: 118%; transform: translateY(-50%); background: image-set(url('../assets/machine/ribbon.webp') 1x, url('../assets/machine/ribbon-1280.webp') 2x, url('../assets/machine/ribbon-1280.webp') 3x) center / 100% 100% no-repeat; z-index: 0; pointer-events: none; }
-/* a desktop screen at 2x or more draws the ribbon about 2.1 times its 1024 px copy (CJ, round one hundred and seventy-three): the 2240 px copy (ribbon-2240.webp, 47.5 dB at 2194 device px) is used there only, so phones do not download it */
+
 @media (min-width: 901px) and (min-resolution: 2.5dppx) { .bw-inner::before { background-image: url('../assets/machine/ribbon-2240.webp'); } }
-/* a phone at 2x draws the ribbon about 621 device px: the 640 px copy (ribbon-640.webp, 4 KB, 41 dB at that size; tools/assets/ribbon-640.py, art lane, round 184, HJ) is 1.03 times it, where the 1280 px copy was 2.06 times */
+
 @media (max-width: 480px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { .bw-inner::before { background-image: url('../assets/machine/ribbon-640.webp'); } }
-/* a desktop or tablet at 2x (901 px wide or more) draws the ribbon about 1427 to 1497 device px (the banner is 668 CSS px): the 1280 px copy is 43 dB at that size (bar 39), so 2x screens take it (art lane, round 186, item JH; round 187, item JL). The 2240 px copy is for 2.5x and up (the banner is then about 2000 device px) */
+
 @media (min-width: 901px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { .bw-inner::before { background-image: url('../assets/machine/ribbon-1280.webp'); } }
 .bw-title { position: relative; z-index: 1; }
 .bw-amount { position: relative; z-index: 1; }
@@ -409,7 +392,6 @@ body.shake #app { animation: shake 0.5s; }
 @keyframes shake { 0%, 100% { transform: none; } 15% { transform: translate(-7px, 4px) rotate(-0.4deg); } 30% { transform: translate(6px, -5px) rotate(0.4deg); } 45% { transform: translate(-5px, -3px); } 60% { transform: translate(5px, 4px); } 80% { transform: translate(-2px, 1px); } }
 .fx-canvas { position: fixed; inset: 0; z-index: 75; pointer-events: none; }
 
-/* ---------- tables: shared ---------- */
 .bj-panel { max-width: 780px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 14px; align-items: center; }
 .bet-line { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .chips { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
@@ -422,10 +404,9 @@ body.shake #app { animation: shake 0.5s; }
 .chip.c500 { --chip: #c1202f; }
 .chip.c1000 { --chip: #15803d; }
 .chip.c5000 { --chip: #6d28d9; }
-/* L4 (UI lane): a phone held sideways is 390 px or less high, and the 60 px chips push the main bet button below the fold on the short table games.
-   At 430 px high and less (landscape phones), the chips are 40 px. Desktop and portrait phones are not changed. */
+
 @media (orientation: landscape) and (max-height: 430px) { .chip { width: 40px; height: 40px; font-size: 12px; } }
-/* M1 (UI lane): on the same phones the blackjack panel's gaps are tighter, so its Deal ends inside 390 px (391 before) */
+
 @media (orientation: landscape) and (max-height: 430px) { .bj-panel { margin-top: 8px; gap: 8px; } }
 .felt { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); position: relative; max-width: 780px; margin: 0 auto; padding: 26px 20px 22px; border-radius: 32px; border: 10px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 70px rgba(0, 0, 0, 0.45), 0 0 0 3px #2a1608; display: grid; gap: 14px; }
 .felt::before { content: 'BLACKJACK PAYS 3 TO 2'; position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--display); font-size: 15px; letter-spacing: 0.34em; color: rgba(255, 226, 138, 0.28); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); pointer-events: none; }
@@ -450,7 +431,6 @@ body.shake #app { animation: shake 0.5s; }
 .bj-message.win { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 12px rgba(247, 201, 72, 0.7)); }
 .bj-message.lose { color: #ffc2c8; }
 
-/* ---------- roulette ---------- */
 .rl-top { display: grid; grid-template-columns: minmax(250px, 350px) 1fr; gap: 30px; align-items: center; max-width: 840px; margin: 44px auto 24px; }
 .wheel-wrap { position: relative; width: 100%; aspect-ratio: 1; }
 .wheel-wrap::before { content: ''; position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(circle, transparent 0 58%, #2a1608 59%, #7a4b22 66%, #c8924a 72%, #5a3414 84%, #2a1608 100%); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6); }
@@ -471,8 +451,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .hn.black { background: #14121c; border: 1px solid var(--line); }
 .hn.green { background: #0e8a4a; }
 .rt-wrap { max-width: 880px; margin: 0 auto; overflow-x: auto; padding: 6px 2px 12px; }
-/* Q1 (UI lane): on a tablet held upright (481 to 899 px wide, 921 px high and taller) the roulette wheel is 350 px and its Spin ends at 1053 px, below
-   the 1024 px window. A 300 px wheel with a 24 px top margin ends the Spin at about 980 px. Phones and shorter tablets are not changed. */
+
 @media (min-width: 481px) and (max-width: 899px) and (min-height: 921px) { .rl-top { margin-top: 24px; grid-template-columns: 300px 1fr; } }
 .rt-grid { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); display: grid; grid-template-columns: 56px repeat(12, minmax(42px, 1fr)) 64px; grid-template-rows: repeat(3, 54px) 44px 44px; gap: 3px; min-width: 660px; padding: 12px; border-radius: 18px; border: 8px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 70%) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.35); }
 .spot { position: relative; border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, 0.7); background: rgba(0, 0, 0, 0.12); color: #fff; font-family: var(--display); font-size: 17px; display: grid; place-items: center; padding: 0; transition: background 0.1s, box-shadow 0.15s, transform 0.1s; }
@@ -484,14 +463,13 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .spot.hit { box-shadow: 0 0 0 3px var(--gold), 0 0 22px rgba(255, 226, 138, 1); z-index: 2; animation: winpop 0.9s ease-in-out infinite; }
 .spot .stack { position: absolute; right: 2px; bottom: 2px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 99px; background: radial-gradient(circle at 35% 30%, #fffbe0, var(--gold)); color: #3a2000; font-family: var(--display); font-size: 12px; display: grid; place-items: center; border: 1px solid var(--gold3); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
 
-/* ---------- modals, toasts ---------- */
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(7, 4, 6, 0.8); backdrop-filter: blur(7px); animation: fadein 0.15s; }
 .modal { width: min(470px, 100%); max-height: 90vh; overflow: auto; border-radius: 22px; padding: 26px; border: 2px solid transparent; background: linear-gradient(180deg, #2a1419, #120a0d) padding-box, linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c) border-box; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65); }
 .modal.wide { width: min(640px, 100%); }
 .modal h2 { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.05em; text-wrap: balance; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .modal-body p { margin: 0 0 12px; }
 .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
-/* A tall dialog scrolls, and its buttons stay in reach at the foot. */
+
 .modal-actions { position: sticky; bottom: -26px; margin: 18px -26px -26px; padding: 16px 26px 26px; background: linear-gradient(180deg, rgba(18, 10, 13, 0), #120a0d 38%); }
 .lock-timer { font-family: var(--display); font-size: 34px; margin: 8px 0 14px; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .numbers table, .paytable table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
@@ -509,10 +487,10 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .paytable td:nth-child(2) { text-align: left; }
 .paytable img { width: 48px; height: 48px; display: block; }
 .paytable img.pt-sprite { width: 68px; height: 68px; object-fit: contain; margin: -10px 0; }
-/* phones: the paytable has five columns, so the icons and type shrink to fit inside the dialog */
+
 @media (max-width: 480px) {
   .modal:has(.paytable) { padding: 20px 16px; }
-  /* the sticky button row cancels the dialog padding, so it has to match the padding above */
+
   .modal:has(.paytable) .modal-actions { margin: 18px -16px -20px; padding: 16px 16px 20px; bottom: -20px; }
   .paytable table { font-size: 13px; }
   .paytable td, .paytable th { padding: 3px 4px; }
@@ -521,13 +499,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable img { width: 40px; height: 40px; }
   .paytable img.pt-sprite { width: 52px; height: 52px; margin: -6px 0; }
 }
-/* between 481 and 899 px the five chips wrap as four and one ("Free play" alone, 760 to 850 px); the same two-column grid as the phones
-   keeps every row full. From 900 px all five fit on one row. */
+
 @media (min-width: 481px) and (max-width: 899px) {
   .filters { display: grid; grid-template-columns: 1fr 1fr; }
   .filters > .filter:first-child { grid-column: 1 / -1; }
-  /* the filter bar and the search field fill the column like the tiles below (their parent sized them to content: the chips ended
-     at 418 px and the search at 378 px while the tiles ran to 582 px at 600 px wide; UI lane, H1) */
+
   .filters, body .game-search { width: 100%; }
 }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
@@ -552,42 +528,38 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .card .ctr { font-size: 30px; }
   .felt::before { font-size: 11px; }
 }
-/* keyboard focus: a clear gold ring, shown only for keyboard users (mouse clicks do not show it) */
+
 :focus-visible { outline: 3px solid var(--gold2); outline-offset: 3px; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-/* the tile rays turn for 50 seconds; with motion reduced they stay still (section 107: 256 were still running) */
+
 @media (prefers-reduced-motion: reduce) {
-  .art-rays, .hero-card::before, .hero-gems .sym, body .art-3d .sym.c, .btn-spin { animation: none; } /* .btn-spin: the idle glow (section 111) */
+  .art-rays, .hero-card::before, .hero-gems .sym, body .art-3d .sym.c, .btn-spin { animation: none; }
 }
-/* the lobby tiles do not lift on hover or sweep their shine when motion is reduced: the gold frame and glow still show the hover */
+
 @media (prefers-reduced-motion: reduce) {
   .tile:hover { transform: none; }
   .tile:hover .shine { transform: translateX(-120%); }
 }
 
-/* the tightest phones: smaller paytable values so the boosted machines' decimal prizes stay inside the dialog */
 @media (max-width: 360px) {
   .paytable th:first-child, .paytable td:first-child { display: none; }
   .modal { padding: 16px 12px; }
   .modal-actions { margin: 18px -12px -16px; padding: 16px 12px 16px; bottom: -16px; }
   .paytable table { margin: 0 -6px; width: calc(100% + 12px); }
-  /* the cell rules carry body: the 560px block after this one sets 4px and 13px at the same specificity, and it comes later, so these
-     would lose. With the gem paytables' symbol pictures back at 360px (scene.css), Slots Boost's table was 300px in a 276px dialog at 320px (UI lane, 2026-11-29). */
+
   body .paytable th, body .paytable td { padding: 3px 2px; }
   body .paytable td { font-size: 12px; }
 }
-/* narrow phones: "Your numbers" wraps onto two lines instead of running past its button */
+
 @media (max-width: 400px) {
   .topbar .icon-btn { white-space: normal; line-height: 1.15; text-align: center; }
   .topbar { gap: 6px; }
   .topbar .pill { font-size: 15px; }
 }
-/* coin games (Triple Heads, Majority Coins, Double Heads) show their coins in the same row as the dice: 170px coins do not fit a phone */
-/* the coin games set each coin's size and face font inline, so these need !important */
-/* sized for four coins (Quad Heads) plus the inline gap, so the row fits 320px */
+
 @media (max-width: 560px) {
   .ck-dice .coin3d { width: 64px !important; height: 64px !important; }
   .ck-dice .coin-face { font-size: 28px !important; }
@@ -596,16 +568,16 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .ck-dice .coin3d { width: 56px !important; height: 56px !important; }
   .ck-dice .coin-face { font-size: 24px !important; }
 }
-/* star pair: five tiles set inline at 64px need 360px, so on narrow phones they share the row instead */
+
 @media (max-width: 400px) {
   .sp-board { grid-template-columns: repeat(5, minmax(0, 64px)) !important; gap: 8px !important; }
   .sp-board .sp-tile { width: 100% !important; height: auto !important; aspect-ratio: 1; }
 }
-/* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
+
 @media (max-width: 640px) {
   .brand-name { display: none; }
 }
-/* narrow hero card: let the text use the full width and fade the floating gems behind it */
+
 @container (max-width: 620px) {
   .hero-gems { opacity: 0.2; width: 80%; }
   .hero-eyebrow { font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
@@ -614,22 +586,15 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .hero-text { max-width: none; }
 }
 
-/* tablets and narrow laptops: when the top bar is too wide for one row, "Your numbers" drops to a second row */
 @media (max-width: 900px) {
   .topbar { flex-wrap: wrap; row-gap: 6px; }
   .icon-btn.numbers-btn { order: 9; margin-left: auto; }
 }
-/* small phones: keep the top bar inside the screen. "Your numbers" drops to a second row, so it stays reachable. */
-/* roulette on tablets and small laptops: the wide table is scaled down; phones get their own vertical table below */
+
 @media (min-width: 561px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
-/* R1 (UI lane): the table is zoomed to 0.7 in this band, so the 17 px numbers draw at 11.9 px and the 14 px outside labels at 9.8 px; 18.6 px and
-   18.6 px CSS read 13 px on screen */
+
 @media (min-width: 561px) and (max-width: 700px) { .rt-grid .spot .lbl, .rt-grid .spot.outside { font-size: 18.6px; } }
-/* roulette on phones (560px and narrower): a vertical table with 44px cells, nothing scaled. Left to right: the three dozens, the
-   numbers 1 2 3 / 4 5 6 / ... in three columns, and the six even-money bets. "0" sits on top and the three "2:1" column bets at
-   the bottom. The game places every spot inline with grid-column and grid-row, so these rules need !important. The numbers are
-   not placed by number: they flow into the free cells in page order (dense packing), and nth-child picks their column
-   (children 2 to 37 arrive as 3, 2, 1, 6, 5, 4 ...; the zero is child 1; then 2:1 x3, dozens x3, the six even-money bets). */
+
 @media (max-width: 560px) {
   .rt-wrap { overflow-x: hidden; padding: 6px 0 12px; }
   .rt-grid { zoom: 1; min-width: 0; max-width: 440px; margin: 0 auto; padding: 8px; border-width: 5px; gap: 4px; grid-auto-flow: row dense; grid-template-columns: minmax(48px, 0.9fr) repeat(3, minmax(44px, 1fr)) minmax(48px, 0.9fr); grid-template-rows: 48px repeat(12, 46px) 46px; }
@@ -652,14 +617,14 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .rt-grid .spot:nth-child(47) { grid-column: 5 !important; grid-row: 8 / span 2 !important; }
   .rt-grid .spot:nth-child(48) { grid-column: 5 !important; grid-row: 10 / span 2 !important; }
   .rt-grid .spot:nth-child(49) { grid-column: 5 !important; grid-row: 12 / span 2 !important; }
-  /* the dozens run up the side, so their text reads from the bottom to the top */
+
   .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43) { writing-mode: vertical-rl; transform: rotate(180deg); }
 @media (hover: hover) {   .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43):hover { transform: rotate(180deg); } }
 }
 @media (max-width: 560px) {
   #net { display: none; }
   .topbar { flex-wrap: wrap; row-gap: 6px; }
-  /* on phones "Your numbers" is a full-width brass-trimmed strip under the balance, not a lone button at the right */
+
   .icon-btn.numbers-btn { order: 9; flex: 1 0 100%; margin-left: 0; padding: 7px 12px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-align: center; border-color: rgba(227, 180, 94, 0.5); }
   .topbar .brand-name { font-size: 20px; }
   .topbar .crown-ico { width: 24px; height: 24px; }
@@ -667,54 +632,48 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .brand-name { font-size: 23px; }
   .crown-ico { width: 28px; height: 28px; }
   .topbar { gap: 8px; }
-  /* game headers on phones: the subtitle ("Single zero · 35:1") gets its own full-width line under the title, not a narrow column
-     that wraps to three lines and starts a line with a dot */
+
   .game-head { flex-wrap: wrap; row-gap: 2px; }
   .game-head > .small { flex: 1 0 100%; order: 3; text-align: left; }
-  /* keep the hero eyebrow on one line and the filter chips to two short rows */
-  /* 11px, the floor for small caps; the tracking is tighter so the pill still fits the copy at 320 px */
+
   .hero-eyebrow { font-size: 11px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 6px; }
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
-  /* the filter chips wrap into a two-column grid with "All games" on a line of its own, so the four others fill two rows and no
-     chip is left alone on the last row (the flex wrap left "Free play" alone at 390 px) */
+
   .filters { display: grid; grid-template-columns: 1fr 1fr; }
   .filters > .filter:first-child { grid-column: 1 / -1; }
   .filter { text-wrap: balance; }
-  /* UI-W139 item 4: "Player-favored · 127" broke at its hyphen at 390 px and stretched its grid row to 53 px. One line at 12 px, 0.04em
-     tracking at 361 px and up: every chip is 44 px tall at 390 px and none overflows; at 320 px the label still breaks at its hyphen (recorded limit, UI-W139) */
-  /* after text-wrap above: that shorthand resets the wrap mode and would undo nowrap */
-  @media (min-width: 361px) { .filter { white-space: nowrap; font-size: 12px; letter-spacing: 0.04em; } } /* 361 px and up only: two one-line labels need 2 x 164 px, which does not fit the 288 px row at 320 px */
-  /* the lobby's ENTER buttons: 42px at 320 px (the audit measures tap targets at 390 px only), so 44px on every phone */
+
+  @media (min-width: 361px) { .filter { white-space: nowrap; font-size: 12px; letter-spacing: 0.04em; } }
+
   .tile-play { min-height: 44px; display: flex; align-items: center; justify-content: center; }
-  /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */
+
   .icon-btn, .btn, .brand { min-height: 44px; }
   .icon-btn { min-width: 44px; }
-  /* minigames and the other small pickers: 44px targets on phones (their own stylesheets set 36 to 40px); lottery numbers stay at 42px, a 44px grid would not fit 320px */
+
   body .mg-back { min-height: 44px; display: inline-flex; align-items: center; }
   body .mb-pick { width: 44px; height: 44px; }
   .step { width: 44px; height: 44px; }
-  /* paytable on phones: smaller symbols and tighter cells so the last column stays inside the dialog */
+
   .paytable img { width: 36px; height: 36px; }
   .paytable th, .paytable td { padding: 3px 4px; }
   .paytable td { font-size: 13px; }
   .crash-autos .crash-auto { min-height: 44px; }
-  /* keno: 80 numbers in 8 columns (not 10) on large phones; narrower phones get fewer columns, see the keno block after this one */
+
   body .kn-board { grid-template-columns: repeat(8, 1fr); }
-  /* chuck-a-luck: three dice must fit a 360px phone (16px gutters) */
+
   .ck-dice .ck-die { width: 92px; height: 92px; font-size: 70px; }
-  /* four dice (six count) set their own inline size, so this needs !important on the tightest phones */
+
   .ck-dice .ck-die { width: 60px !important; height: 60px !important; font-size: 44px !important; }
-/* the tightest phones (320px): lucky five's grid and five-card deal's cards are set inline, so these use !important */
+
 @media (max-width: 340px) {
   .lk-grid { grid-template-columns: repeat(5, 50px) !important; gap: 6px !important; }
   .lk-cell { width: 50px !important; height: 50px !important; }
-  /* every nowrap card row (five-card games and similar): narrower slots and cards on the tightest phones */
+
   .hl-row[style*="nowrap"] .hl-slot { width: 54px !important; }
   .hl-row[style*="nowrap"] .hl-card { transform: scale(0.45); }
 }
-/* the hero eyebrow at 320 to 360 px: 11px, on two lines in a rounded box, so it clears the hero coin. It stayed 10px on one line, and the
-   one line is wider than the card at 320 px; a two-line pill is a design choice (see ui.md, Section 2, item 5). */
+
 @media (max-width: 360px) {
   .hero-eyebrow { font-size: 11px; letter-spacing: 0.04em; white-space: normal; line-height: 1.35; border-radius: 14px; padding: 4px 12px; text-align: center; max-width: 100%; text-wrap: balance; }
 }
@@ -725,142 +684,112 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .game-head a.back, .link { min-height: 44px; }
 }
 
-/* keno on phones: 80 numbers at 44px or more. The board is the screen width minus 32px of gutters and 24px of its own
-   padding and border, with 5px gaps. 7 columns reach 44px from 394px wide, 6 from 345px, 5 below that, so the board
-   grows taller and the page scrolls down (never sideways). */
 @media (max-width: 480px) { body .kn-board { grid-template-columns: repeat(7, 1fr); } }
 @media (max-width: 393px) { body .kn-board { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 344px) { body .kn-board { grid-template-columns: repeat(5, 1fr); } }
-/* keno numbers on phones: the cells are 44px and more, so the numbers can be 14px (the game's own clamp gives 10px at 390) */
+
 @media (max-width: 480px) { body .kn-cell { font-size: 14px; } }
-/* the small caps labels (BET, BALANCE, TOTAL BET) are 11px on desktop; on phones they go to 13px (section 99: 12px was the phone floor) */
+
 @media (max-width: 768px) { .label { font-size: 13px; } }
-/* the level in Cinzel, like the other lobby headings (minigames.css sets its sans face; this two-class rule wins) */
+
 .view .pg-card .pg-level { font-family: var(--display); font-weight: 700; letter-spacing: 0.05em; }
-/* the progress card's top row (YOUR PROGRESS and the level) squeezed onto two lines at 320 px: the row wraps when it must, and the level stays on one line */
+
 @media (max-width: 480px) {
   .pg-card-top { flex-wrap: wrap; row-gap: 2px; }
   .pg-level { white-space: nowrap; }
 }
-/* below 290 px (the 256 px reflow check) the level may wrap, so it stays inside the card */
+
 @media (max-width: 289px) { .pg-level { white-space: normal; } body .dice-roll { min-width: 0; padding-left: 12px; padding-right: 12px; } }
-/* the progress card's "Today's pick" link is inline, so at 1024 px the first action button ran onto its line with no gap: the link takes its own line */
+
 .pg-card a.pg-pick { display: flex; align-items: center; min-height: 44px; text-wrap: pretty; }
-/* the progress card's two wide buttons: their two lines are balanced, so no single word is left alone on the second line */
-.pg-card .btn { text-wrap: balance; } /* a full 44px tap row, so the "Today's pick" link is easy to hit on a phone */
-/* the two buttons under the progress card are inline, so they touched at 1440 px: a gap to the right and below */
+
+.pg-card .btn { text-wrap: balance; }
+
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
-/* UI-V34-2: the "The Gaming Floor" heading sat 14 px under the progress card, too close to read as a new section; 24 px at every width */
+
 .lobby > .section-head { margin-top: 24px; }
-/* UI-V30-2: on a desktop the lobby's progress card spans the whole width while its lines fill the left half (1280 px).
-   Two columns under the level and the XP bar use the width; the DOM order, and so the tab order, is unchanged. */
+
 @media (min-width: 900px) {
   .lobby > .pg-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
   .lobby > .pg-card > .pg-card-top, .lobby > .pg-card > .pg-bar { grid-column: 1 / -1; }
   .lobby > .pg-card > .pg-open { justify-self: start; }
-  .lobby > .pg-card > .pg-pick { grid-column: 1 / -1; } /* the two buttons below then share one row, in the same order as the tab order */
-  .lobby > .pg-card > .pg-latest:empty { display: none; } /* an empty line still took a grid row with its margins: a 10 px gap above "Next" (UI-V32-1) */
+  .lobby > .pg-card > .pg-pick { grid-column: 1 / -1; }
+  .lobby > .pg-card > .pg-latest:empty { display: none; }
 }
-/* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
+
 .win-lines { text-wrap: balance; }
-/* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */
+
 body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
-/* the face-tab row (Four Faces, Three Faces, Five Faces, Two Faces) sat flush on the picture below it: a 10px gap */
+
 body .ck-picks + .ck-screen { margin-top: 10px; }
-/* the blackjack 3D table is 4:3 and 900 px wide at most, so on a 900 px tall screen the Deal button sat 49 px below the fold: the table's width
-   is also limited by the height left for the header and the bet panel (about 300 px) */
+
 body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin-left: auto; margin-right: auto; }
-/* blackjack's 3D table on phones: a little taller than 4:3 (16:14), so the table is not small beside the bet controls; Deal stays above the
-   fold with about 200 px to spare on a 844 px phone (REVIEW.md, blackjack on a phone) */
+
 @media (max-width: 480px) { body .felt.is3d { aspect-ratio: 16 / 14; } }
-/* the ladder's rung list sat flush on the message below it (gap 0): a 10px gap, as under the game pictures */
+
 body .lad-rung { margin-bottom: 10px; }
-/* Gem Stack's play area: a drag on it panned the page by 165 px in a touch test. The game takes taps only, so the area takes no pan or zoom
-   gesture (other canvas games share .gs-screen; only Gem Stack is changed here) */
+
 body .game.gemstack .gs-screen { touch-action: none; }
-/* the lobby tiles at 900 to 1180 px are about 300 px wide: the PLAY button and the side padding leave the title 159 px, so seven titles
-   ran to three lines ("European Roulette Boost"); a little less padding gives the title room for two */
+
 @media (min-width: 900px) {
   .tile-info { padding-left: 12px; padding-right: 12px; }
   .tile-play { padding: 8px 12px; }
 }
-/* the lobby has three columns from 850 px, so the tiles are about 256 to 268 px there: the title gets the full width and PLAY goes under the
-   blurb, and each title keeps room for two lines so the blurbs and the PLAY buttons stay level in a row */
+
 @media (min-width: 850px) and (max-width: 1040px) {
   .tile-info { grid-template-columns: 1fr; }
   .tile-title { min-height: 3em; }
   .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
 }
-/* Between 481 and 849px the lobby tile's PLAY sits beside its title, which left the title a narrow column: at 600px 108 of the 185
-   wrapping titles had one word alone on a third line. PLAY moves under the blurb (as it already does from 850px), and the title has the
-   whole tile. */
+
 @media (min-width: 481px) and (max-width: 849px) {
   .tile-info { grid-template-columns: 1fr; }
   .tile-title { min-height: 3em; }
   .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
   .tile-blurb { min-height: 4em; }
 }
-/* the Mines grid is square and 380 px wide at most: on a screen shorter than about 900 px it is also limited by the height left for the
-   controls below it (its Start button was 68 px below a 768 px screen) */
+
 body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
-/* the game prompt under the picture (.dice-message, shared by the dice, card and coin games) left one word alone on its last line in 45 of 220
-   games at 390 px ("rank.", "Pick a face."); balanced wrapping leaves none */
+
 .dice-message { text-wrap: balance; }
-/* The odds pills under a game (.ck-pays: First Tail, 21 Plus Three, Bell Bonus and about thirty more) wrapped to a lone pill on the
-   last row at 390 px (rows of 2, 3, 1; or 2, 1), and at 600 px (Five Card Deal's last row was one pill). From three pills up, a phone or
-   small tablet (768 px and below) gets two columns sized to their labels, centred; an odd last pill sits centred across both. Two-pill
-   boxes keep their stacked look. Labels that do not fit a column wrap inside it. */
+
 @media (max-width: 768px) {
   body .ck-pays:has(> .ck-pay:nth-child(3)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 8px; }
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay:last-child:nth-child(odd) { grid-column: 1 / -1; }
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay { text-wrap: balance; text-align: center; }
 }
-/* The arcade stat values (.mg-stat strong, Score, Time, Best) are 24px in three columns. "0 of 204" (Echo, Memory, Strike's best)
-   wrapped to two lines at 390 px, so that tile was twice as tall as the others. At 480 px and below the value stays on one line
-   and scales with the width. The value's size and the tile padding are set so the longest value fits (tools/ui/arcade-hud.cjs). */
+
 @media (max-width: 480px) {
   body .mg-stat strong { white-space: nowrap; font-size: clamp(0.8rem, 4.1vw, 1.5rem); }
-  /* "120 of 120" (Gem Pairs' score) ran 8px to 13px past its tile at 320 and 390 px with 5vw and 6px side padding: the value is 4.1vw now
-     and the tile's side padding is 2px, so the longest value fits its tile at every phone width (measured with a Range). */
+
   body .mg-stat { padding-left: 2px; padding-right: 2px; }
 }
-/* The arcade frame leaves the Time value empty for a game without a timer (Gem Catch, Lockpick and others), so the Time tile looked
-   broken beside Score and Best (0). An empty value shows a dash, which reads as "no timer". A timed game (Whack-a-Gem) sets its own time. */
+
 body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
-/* Dice Roll's readout (.dice-readout) has three tiles and two columns at 560 px and below, so Profit on win sat alone on the last row.
-   The odd tile spans both columns. */
+
 @media (max-width: 560px) {
   body .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-/* Keno's pay row (.kn-pays, seven pays) wrapped to a lone pill: Keno Boost at 1024 px and wider put "4 hits" alone on the second row
-   (882px of pills in a 780px row). From 481 px, four pills to a row, centred, so seven make 4 and 3. (At phone width the rows are
-   2, 3, 2 and need no change.) */
+
 @media (min-width: 481px) {
   body .kn-pays:has(> :nth-child(7)) > * { flex: 0 0 calc(25% - 5px); }
 }
-/* 481 to 899 px: the longest pill ("10 hits · 1,144,860.51×") needs about 190 px, and a quarter of a 600 px row is about 135 px, so it broke
-   onto two lines. Here each pill takes its own width on one line, and the row wraps between pills (UI lane, I3). */
+
 @media (min-width: 481px) and (max-width: 899px) {
   body .kn-pays > .kn-pay { flex: 0 0 auto; white-space: nowrap; }
 }
-/* A pick row's label ("YOUR SYMBOL", "YOUR NUMBER", "YOUR TOTAL") was a flex item in the same wrapping row as its picks, so on a
-   wrapped row the label shifted its picks: Six Symbols' first row (label and four picks) sat 55px right of centre at 1024 to 1440px.
-   The label takes its own full-width line; the picks centre beneath it. */
+
 body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
-/* Repeat Roll's and Top Die's six picks (.rr-picks, .td-picks) left one pick alone on the last row at 1024 px and wider (5 and 1, and
-   Top Die at 1280px): three to a row from 961 px. At 600 px and below the rows were already 3, 3 and 2, 2, 2. */
+
 @media (min-width: 961px) {
   body :is(.rr-picks, .td-picks):has(> :nth-child(6)) > * { flex: 0 0 calc(33.333% - 6px); }
 }
-/* L2 (UI lane): on a phone the six picks stack one to a row (six rows, 316 px), which pushes Top Die's Roll below the 844 px fold. In two columns they take
-   three rows (about 162 px): the Roll button moves from 877 to about 715 px at 390 px wide. The inline flex style is overridden with !important. */
+
 @media (max-width: 560px) {
   body .td-picks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
   body .td-picks > .td-pick { white-space: normal; text-wrap: balance; }
 }
-/* The pick rows of Lucky Numbers (.lt-picks, six numbers) and Marble Race (.mb-picks, five marbles) are flex rows that wrap beside the
-   stat block at 390 px: five numbers and one, four marbles and one. At 480 px and below they are grids: the numbers in two rows of
-   three, the marbles in one row of five (44px each, the audit's tap size), or two rows of three and two below 360 px. */
+
 @media (max-width: 480px) {
   body .lt-picks { display: grid; grid-template-columns: repeat(3, 36px); justify-content: end; }
   body .mb-picks { display: grid; grid-template-columns: repeat(5, 44px); gap: 6px; justify-content: end; }
@@ -868,24 +797,21 @@ body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
 @media (max-width: 359px) {
   body .mb-picks { grid-template-columns: repeat(3, 44px); }
 }
-/* Dice Roll on a short laptop screen (about 820 px tall or less, 900 px wide or more): the roll number and the gaps are tighter, so the Roll
-   button is above the fold at 1366 by 768 (it was 77 px below). Taller screens keep the game's own sizes. */
+
 @media (min-width: 900px) and (max-height: 820px) {
   body .dice-roll { font-size: 56px; }
   body .dice .dice-felt { gap: 8px; padding: 10px 18px 8px; }
   body .dice-screen { gap: 6px; }
 }
-/* the Sic Bo bet labels ("Small 4–10") broke after the dash, leaving "10" alone: each label stays on one line in its cell */
+
 .sb-bet { white-space: nowrap; }
-/* keno's top row on phones: the count has a line of its own, and Clear and Quick pick share the line below (Clear used to wrap alone) */
+
 @media (max-width: 480px) {
   .kn-top > :first-child { flex-basis: 100%; }
 }
-/* the last small text on phones: horse numbers, baccarat odds, pachinko bin labels and the wheel's table headers are 12px
-   (they were 10 and 11px); the game sets some of these in its own stylesheet, so these rules are a little more specific */
-/* horse numbers sit on the horse badges at every width: 13px */
+
 body .hr-track .hr-lane .hr-horse { font-size: 13px; }
-/* a road cell's odds ("pays 0.95 to 1") wrapped the "1" alone onto its own line: balance the two lines */
+
 body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 768px) {
   body .bac-zone-odds { font-size: 13px; }
@@ -893,39 +819,33 @@ body .bac-zone-odds { text-wrap: balance; }
   body .wheel-table th { font-size: 13px; }
   body .dice-scale { font-size: 13px; }
 }
-/* the same three labels were 12px on desktop at zoom 1.0 (AA5): 13px, as on phones */
+
 @media (min-width: 769px) {
   body .bac-zone-odds, body .pc-label, body .dice-scale { font-size: 13px; }
 }
-/* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
+
 @media (max-width: 480px) { .badge { font-size: 11px; } }
-/* the toast on phones: it is centred with left: 50% and no width, so on a 320 px screen it had 160 px and wrapped into a tall oval over the
-   game's controls. On phones it spans the screen within the 16px gutters, and its corners are a rounded box, not a pill. */
+
 @media (max-width: 480px) {
-  /* UI-W173-3: at a phone width the toast sits under the top bar, not over the bet row: at 390 px it covered 100% of the Roll button (73% at 320) */
+
   .toast { left: 16px; right: 16px; top: 128px; bottom: auto; transform: none; text-align: center; border-radius: 16px; white-space: normal; }
 }
-/* the mini-game intro card (Lockpick, Pick a Rank and the rest) sits on a scrim over the game. At 82% the game's controls showed through the
-   card's title and copy, so the scrim is 94%: the game beneath reads as inactive, and the card's words stand clear of it. */
+
 .mg .mg-overlay { background: rgba(14, 6, 28, 0.97); }
-/* while a mini-game's intro card is open, the board's own status line ("12 digs. 3 gems hidden ...") is hidden too: the game is not running yet */
+
 .mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p { visibility: hidden; }
-/* the lock's digit boxes are part of the board: hidden while the intro card is open, so none show above or below it */
+
 .mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden; }
-/* the dice faces to pick in Double Pick and Triple Pick: no game stylesheet styles them, so they are tiles here. The chosen face
-   has aria-pressed="true" (the game sets it), and a phone tile is 52px, over the 44px tap target. */
+
 .dp-face { width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border-radius: 14px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
 .dp-face:hover { border-color: var(--gold2); }
 .dp-face[aria-pressed='true'] { border-color: var(--gold2); background: linear-gradient(180deg, #fff3b0, #f2b01e); color: #3a2000; box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.45), 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (max-width: 480px) { .dp-face { width: 52px; height: 52px; font-size: 30px; } }
-/* the rank buttons in Pick a Rank: unstyled by the game (26 by 30 px), so they get the same tile as the dice faces. The chosen rank
-   has aria-pressed="true". 44px is the tap target on phones; 13 ranks wrap onto two rows. */
+
 .pr-rank { min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 12px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-family: var(--display); font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
 .pr-rank:hover { border-color: var(--gold2); }
 .pr-rank[aria-pressed='true'] { border-color: var(--gold2); background: linear-gradient(180deg, #fff3b0, #f2b01e); color: #3a2000; box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.45), 0 4px 10px rgba(0, 0, 0, 0.4); }
 
-/* lottery on phones: numbers at 44px or more. The panel shrinks its padding and gaps first, so 7 columns still fit a 390px
-   phone (inner width = screen - 32px gutters - 24px panel padding and border; 7 columns need 332px, 6 need 284px, 5 need 236px). */
 @media (max-width: 440px) {
   body .lt-panel { padding: 10px; border-width: 2px; }
   body .lt-grid { gap: 4px; }
@@ -934,47 +854,42 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 387px) { body .lt-grid { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 339px) { body .lt-grid { grid-template-columns: repeat(5, 1fr); } }
 
-/* "Jump back in": the last few games opened on this device. */
 .jump { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
 .jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
 .jump-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
 .jump-chip:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em;  white-space: nowrap; } /* UI-V41-1: "Whack-a-Gem" broke after "Whack-a-" at 390 px, leaving "Gem" alone */
+.jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em;  white-space: nowrap; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-/* the strip's heading (JUMP BACK IN) in the display face, like the lobby's other small headings (TODAY'S FEATURE) */
+
 .jump > .label { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: var(--gold2); }
-/* the Jump back in chips on phones: a two-column grid, and a lone chip (one or three recent games) spans the row, so no chip is left
-   alone on the last row (the flex wrap left 'Keno' alone at 320 and 390 px; REVIEW.md, Jump back in) */
+
 @media (max-width: 480px) {
   .jump-list { display: grid; grid-template-columns: 1fr 1fr; }
   .jump-list > .jump-chip { min-width: 0; }
   .jump-list > .jump-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
-/* Lobby: search, the per-filter counts' spacing, and a visible keyboard focus on the game tiles. */
 .search-row { display: flex; margin: -4px 0 16px; }
 .game-search { width: min(360px, 100%); padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-/* UI-W180b-3: the count under the field while a search is typed (hidden attribute still hides it) */
+
 .search-count { margin: -8px 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
-/* UI-W180b-2: the field's clear (x) is a 32px target with a visible cross, not the browser's 14px glyph (phone tap size) */
+
 .game-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 32px; height: 32px; margin-right: -8px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 2.5l7 7M9.5 2.5l-7 7' stroke='%23e8dcc4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
 .no-match { text-align: center; margin: 24px 0; }
-.no-match .no-match-clear { display: block; margin: 12px auto 0; } /* UI-W151-2: "Clear search" is its own centred line, not inline mid-sentence (at 320 px "search." was stranded beside it) */
-/* keyboard focus on a filter chip: a white ring, so it stays apart from the brass plate of the chip that is on (its border is the same brass) */
+.no-match .no-match-clear { display: block; margin: 12px auto 0; }
+
 .filter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* Rendered 3D symbols on the tiles: the PNGs have more empty space around them than the vector art, so they are drawn a little larger. */
 .art .sym.sym3d { width: 108px; }
 .art-slots .sym.sym3d.c { width: 124px; }
 .art-slots .sym.sym3d.l, .art-slots .sym.sym3d.r { width: 92px; }
 .art-vault .sym.sym3d.c { width: 116px; }
 .art-vault .sym.sym3d.l, .art-vault .sym.sym3d.r { width: 92px; }
 
-/* ---------- the play-money page (the footer's link on every screen) and the footer link ---------- */
-.footer a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 12px; color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; letter-spacing: 0.12em; font-family: var(--display); font-weight: 600; } /* a 44px tap target, so the play-money link is easy to hit on a phone */
+.footer a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 12px; color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; letter-spacing: 0.12em; font-family: var(--display); font-weight: 600; }
 .pm-page { max-width: 640px; margin: 28px auto 0; padding: 40px clamp(20px, 5vw, 44px); border-radius: 22px; border: 1px solid rgba(218, 178, 98, 0.5); background: linear-gradient(180deg, rgba(227, 180, 94, 0.08), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.8); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
 .pm-title { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 40px); letter-spacing: 0.08em; margin-bottom: 14px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pm-lede { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: #f1e7d6; margin: 0 0 20px; text-wrap: pretty; }
@@ -983,128 +898,113 @@ body .bac-zone-odds { text-wrap: balance; }
 .pm-list li::marker { color: var(--gold); }
 .pm-back { display: inline-flex; margin-top: 26px; text-decoration: none; text-wrap: balance; }
 
-/* "The Gaming Floor" fits one line at 320 and 360 px at 22px; at 26px "Floor" was left alone on a second line at 320 px */
 @media (max-width: 360px) { .section-title { font-size: 22px; letter-spacing: 0.08em; } }
 
-/* tablets and small laptops: the top bar's buttons are at least 36px tall (they were 34px for the menu button at 1024 px) */
 @media (min-width: 561px) and (max-width: 1100px) { .topbar .icon-btn { min-height: 36px; } }
-/* Keno's pay pills were 12px, the smallest text on the phone screens (small-text.cjs --below 13: 50 elements, 7 each on keno and kenoboost).
-   At phone widths they are 13px; the pills keep their rows (the audit's lone-pill check covers .kn-pays). */
+
 @media (max-width: 768px) {
   body .kn-pay { font-size: 13px; }
 }
-/* the same pills on desktop were 12px at zoom 1.0 (AA3): 13px, as on phones */
+
 @media (min-width: 769px) {
   body .kn-pay { font-size: 13px; }
 }
-/* the volume slider is a native range input (16 px tall by default): a 44 px box makes the whole row a tap target (UI-V10-4); the track stays centred */
+
 .snd-panel input[type="range"] { height: 44px; margin: 0; cursor: pointer; }
 
-/* UI-V15-2: the progress and arcade pages' small links, sort headers and the arcade's "Play today's pick" button: the hit area is 44 px tall at phone widths; the padding that makes it is cancelled by a matching negative margin, so the layout does not move (page heights unchanged) */
 @media (max-width: 768px) {
   .pg-page td a, .pg-page p a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
-  .pg-page .arcade-sort { min-width: 44px; } /* UI-V37-5: the sort headers were 36 and 42 px wide at 390 px, under the 44 px tap target */
+  .pg-page .arcade-sort { min-width: 44px; }
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
-/* UI-V39-2: the pick button sat about 4 px under its callout and 4 px above "0 picks claimed." The phone block's tap padding is kept; the margin gives 10 px either side of the visible button. */
+
 @media (max-width: 768px) { .pg-page a.arcade-play-pick { display: inline-block; margin-block: -5px; } }
 }
 @media (min-width: 769px) { .pg-page a.arcade-play-pick { display: inline-block; margin-block: 10px; } }
-/* UI-V39-1: on the Progress page's two columns the Daily bonus card was stretched to the Daily chest card's height (637 px for about 200 px of content). Top-aligned at 700 px and wider; the chest card keeps its height. */
+
 @media (min-width: 700px) { .pg-page .pg-daily:not(.pg-chest) { align-self: start; } }
-/* UI-V16-1: on the Arcade page the two action buttons, "Clear recent scores" and "Default order", sat flush with no gap at 1280 px: an 8 px gap between them */
+
 .pg-page .arcade-clear { margin-right: 8px; }
-/* UI-V45-2 / UI-V46-1: at phone width the Arcade table's Plays column is about 37 px, so "First play: +15 XP" breaks onto four lines. A 5.6em minimum on that column gives two lines (measured at 390 px) and the table still fits its wrapper. Scoped to the Arcade rows. */
+
 @media (min-width: 390px) and (max-width: 480px) { .pg-page tr[data-id] > td:nth-child(3) { min-width: 5.6em; } }
-/* UI-V46-4: the Arcade filter label ("Only games I have not played yet") left "yet" alone on its last line at 320 px. Its box is inline-block so balanced wrapping can split the words evenly. */
+
 .pg-page .arcade-filter { display: inline-block; text-wrap: balance; }
-/* UI-V56-3: on a 1280 by 800 laptop window the Sixsymbols pick tiles (154 px tall, two rows) pushed the Roll button to 847 px, below the fold. At 1024 px and wider, in a window 860 px tall or less, the pick tiles are 140 px tall: Roll ends at 671 px (measured). */
+
 @media (min-width: 1024px) and (max-height: 860px) { .game.symbols .ck-picks > .ck-num { height: 140px; } }
-/* UI-V56-6: on a 1280 by 800 laptop window Keno's Play button sat at 912 px. At 1024 px and wider, in a window 860 px tall or less, the Keno screen is 380 px wide with an 8 px gap: Play ends at 788 px (measured). */
+
 @media (min-width: 1024px) and (max-height: 860px) { body .kn-screen { width: min(380px, 100%); gap: 8px; } }
-/* UI-V58-1: Dice Duel's Roll sat 772 px down in a 1024 by 768 window (4 px below the fold). At 1024 px and wider, 800 px tall or less, the 84 px dice are 80 px (other games' dice, such as Pick Three's 72 px, are not touched): Roll ends at 764 px (measured). */
+
 @media (min-width: 1024px) and (max-height: 800px) { body .game .ck-die[style*="width:84px"] { width: 80px !important; height: 80px !important; font-size: 60px !important; } }
-/* UI-V58-2: Lottery's Draw sat 789 px down in a 1024 by 768 window (21 px below the fold). At 1024 px and wider, 780 px tall or less, the number panel is 340 px wide (from 380 px): its seven-column grid is shorter, and Draw ends at 749 px (measured; 360 px gives 769 px, still over). */
+
 @media (min-width: 1024px) and (max-height: 780px) { body .lt-panel { width: min(340px, 100%); } }
-/* UI-V48-2: at phone width the two Arcade buttons stack on the left edge and touched (0 px between them at 320 and 390 px). An 8 px gap below the first one matches the desktop gap. */
+
 @media (max-width: 768px) { .pg-page .arcade-clear { margin-bottom: 8px; } }
-/* UI-W32 band (phones 560 px wide and 760 px tall or less, e.g. 360 by 740): the bet chips and the main action button take less height,
-   on every game screen. The chips keep their 48 px tap size; only the button padding and the chip gap change. */
+
 @media (max-width: 560px) and (max-height: 760px) {
   .game .chips { gap: 6px; }
   .game .bet-line > .btn-primary { padding-top: 10px; padding-bottom: 10px; }
 }
 
-/* UI-W49: the Lobby back link on the mini-game and progress screens is 36 px tall at 561 to 768 px (tablet), under the 44 px target; the phone rule above stops at 560 px */
 @media (min-width: 561px) and (max-width: 768px) { body .mg-back { min-height: 44px; display: inline-flex; align-items: center; } }
-/* UI-W37 Vision 1: on phones the Daily tokens claim is 242 px under the hero, and the games start at 1518 px. Its padding, gaps and the
-   paragraph size are tightened on phones only (the claim keeps its copy, its link and its 13 px-plus text). */
+
 @media (max-width: 560px) {
   .claim { padding: 16px; gap: 6px; }
   .claim p { font-size: 16px; margin: 0 0 4px; }
   .featured { padding-top: 10px; }
 }
-/* UI-W37 second list, item 2: the lobby's tile grid has three columns from 1024 px up, and 280 tiles leave the last tile alone on the last
-   row (a widow). A lone last tile (the nth-child 3n+1 position) moves to the middle column, so it sits centred under the grid. Position-based:
-   it holds for any tile count and filter. */
-/* UI-W38: the lobby has three tile columns from about 845 px (measured: 840 px gives two, 850 px gives three; the grid needs 790 px). With 280 tiles the third column leaves the last tile alone; centre it in the middle column. Two columns hold an even count, so no rule there. */
+
 @media (min-width: 845px) { .tiles > a.tile:last-child:nth-child(3n+1) { grid-column: 2; } }
-/* UI-W98: the hero card is 243 px tall on a phone (34 px top and bottom padding, a 230 px minimum), so the games start below a tall banner. On a phone it has 22 px padding and no
-   minimum height; its copy is unchanged and the text column keeps its width. Desktop is unchanged. */
+
 @media (max-width: 560px) { .hero-card { padding: 22px 20px; min-height: 0; } }
-/* UI-W119: a full achievements list on a phone is 35 one-column rows (3953 px at 390 px). Two columns of 150 px minimum
-   halve it and keep each row's name and text readable; wider screens keep the features lane's 200 px columns. */
+
 @media (max-width: 560px) { body .pg-achs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
-/* UI-W120: achievement rows balance their lines; the full list had 19 one-word last lines at 320 px and 3 at 390 px before this */
+
 .pg-ach, .pg-ach .muted, .pg-ach strong, .pg-ach span { text-wrap: balance; }
-/* UI-W122: at 320 px the chip ledger (293 px) and the daily table (259 px) were wider than their 256 px wrapper, so a
-   phone needed a sideways swipe inside the table to read "Balance after". Tighter cells and type only at 360 px and under. */
+
 @media (max-width: 560px) { body .pg-table th, body .pg-table td { padding-left: 4px; padding-right: 4px; } }
 @media (max-width: 360px) {
   body .pg-table { font-size: 0.7rem; }
   body .pg-table th, body .pg-table td { padding: 6px 1px; }
 }
-/* UI-W122: the arcade table's "Last five" column holds five scores. At a phone width a score of seven digits could not
-   wrap, so the table (334 px in a 256 px wrapper at 320 px) needed a sideways swipe. Long scores may now break inside the cell. */
+
 @media (max-width: 560px) { body .pg-table td:last-child { overflow-wrap: anywhere; } }
-/* UI-W158-1: at a phone width the settings label (long text) wrapped below its checkbox, 28 px lower than the box. The label takes the
-   row's free width, so it sits beside the checkbox at 320 and 390 px. css/minigames.css loads later, so this rule is made more specific. */
+
 body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }
-@media (min-width: 361px) and (max-width: 560px) { body .gs-stat-right .gs-best { white-space: nowrap; } } /* UI-W158-2: at 361 to 560 px "Best match 0" and "Draws 0" keep their value on the label's line (Lucky Numbers); at 320 px the header has no room, so it keeps the wrap (nowrap there overflowed by 54 px) */
-/* UI-W175-2: the Lucky Wheel's spin layer is turned by a transform, and its rotated box reaches 424 px at 390 px (the stage's right edge is 343 px), so the page scrolled sideways for the length of a spin (34 px). The stage clips it, with 24 px for the pointer and the shadow. */
+@media (min-width: 361px) and (max-width: 560px) { body .gs-stat-right .gs-best { white-space: nowrap; } }
+
 body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
-/* UI-W176-1: at 320 px Blackjack's Hit, Stand and Double wrapped, so Double sat alone on a second row. At 420 px and under the three big buttons share one row (390 px wrapped too) (their padding and font drop a step, this screen only). */
+
 @media (max-width: 420px) { .game.blackjack .bj-panel > .bet-line { flex-wrap: nowrap; gap: 8px; } .game.blackjack .bj-panel > .bet-line > .btn.big { padding: 12px 10px; font-size: 18px; } }
-/* UI-W178-1: at 320 px Mines' bet line took three rows (BET and the stake, then ½ 2× Clear, then Start) and Start sat 70 px below the fold. Up to 340 px the stake and the three tools share one row, and Start takes the row below at full width. Mines only. */
+
 @media (max-width: 340px) { .game.mines .chips .chip { width: 44px; height: 44px; font-size: 12px; } .game.mines .bet-line { gap: 6px; } .game.mines .dice-bet-tools { gap: 4px; } .game.mines .dice-bet-tools .btn { padding: 8px 6px; } .game.mines .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }
-/* UI-W183-1: at 360 px (and 320) Dice's Roll sat 33 px below the first screen (bottom 877 of 844; 390 px fits). Up to 380 px the felt top, the slider, the mode buttons and the stat boxes take a step tighter. Dice only. */
+
 @media (max-width: 380px) and (max-height: 900px) { body .game.dice .dice-felt { padding-top: 8px; gap: 8px; } body .game.dice .dice-slider { padding: 6px 10px; gap: 4px; } body .game.dice .dice-mode { padding-top: 6px; padding-bottom: 6px; } body .game.dice .dice-stat { padding: 4px 4px; } body .game.dice .chip { width: 44px; height: 44px; font-size: 12px; } body .game.dice .btn.big { padding-top: 10px; padding-bottom: 10px; } body .game.dice .dice-screen { gap: 4px; } body .game.dice .dice-roll { padding-top: 4px; padding-bottom: 4px; } }
-/* UI-W168-1: above 1040 px the lobby tile keeps two title lines reserved, as the 481 to 1040 px bands already do. At 1280 px "Dice Climb Boost" wraps to two lines and "Dice Climb" to one, so their blurbs started 28 px apart in one row. Measured after: the blurbs of a row start level at 1041, 1280 and 1440 px. */
+
 @media (min-width: 1041px) { .tile-title { min-height: 3em; } }
-/* UI-W184-1: the settings checkboxes sat centred on their labels, so on a two- or three-line label the box was 28 to 40 px below the first line (320 and 360 px). The box now lines up with the first line; the label keeps its text. css/minigames.css loads later, so these are more specific. */
+
 body label.pg-setting { align-items: flex-start; }
 body label.pg-setting > input[type='checkbox'] { margin-top: 3px; }
-/* UI-W185-1: at 414 px the 3D hero's red gem under the coin touched the top of "the" in "Welcome to the House" (about 0 to 2 css px). On a phone 421 px and under the 3D layer rises 4 px inside its card (the card clips the rest). */
+
 @container (max-width: 420px) { .hero-card.has3d .hero-3d { top: -4px; } }
-/* UI-W185-2: the Progress page's own 16 px padding was added to the view's 16 px gutter, so its cards sat 32 px in from a 360 px phone's edges, not the 16 px gutter REVIEW.md asks for. On phones the page takes the view's gutter only. css/minigames.css sets the padding; this is more specific. */
+
 @media (max-width: 560px) { body .pg-page { padding-left: 0; padding-right: 0; } }
-/* UI-W189-2: at 320 px the Lucky Wheel's "Pays on your stake" header wrapped to three lines (71 px row; two lines at 360 px). Up to 340 px the header's letter-spacing and side padding ease, so it sits on two lines. Wheel only. */
+
 @media (max-width: 340px) { body .wheel-table th { letter-spacing: 0.06em; padding-left: 6px; padding-right: 6px; } }
-/* UI-W191-1: at 320 px Coin Flip's bet line took three rows (BET and the stake, then ½ 2× Clear, then Flip), and Flip sat at the bottom edge. Up to 340 px the stake and the three tools share one row, the chips are 42 px, and Flip takes the row below at full width (as Mines, UI-W178). Coin Flip only. */
+
 @media (max-width: 340px) { body .game.coinflip .chips .chip { width: 44px; height: 44px; font-size: 12px; } body .game.coinflip .bj-panel > .bet-line { gap: 6px; } body .game.coinflip .dice-bet-tools { gap: 4px; } body .game.coinflip .dice-bet-tools .btn { padding: 8px 6px; } body .game.coinflip .bj-panel > .bet-line > .btn-primary { flex: 1 0 100%; padding-top: 8px; padding-bottom: 8px; } }
-/* UI-W193-1: the Arcade's "Only games I have not played yet" label was 24 px tall, under the 44 px tap rule. The label now gives a 44 px target, with the box still on its first line. */
+
 body label:has(> input.arcade-unplayed) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
-/* UI-W194-5: the Progress filters "Locked only" and "Unlocked only" were 24 px tall, under the 44 px tap rule. Every checkbox label takes the 44 px floor; the settings rows keep their own layout (pg-setting). */
+
 body label:has(> input[type='checkbox']) { min-height: 44px; }
 body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex; align-items: center; gap: 8px; }
-/* UI-W196-1: on a phone the Roulette Spin sat 1181 px down at 320 and 1795 px at 390 (below the board). The bet panel (chips, total, Spin) now stays on the screen's bottom edge while the board is read, so Spin is on the first screen. The background is opaque: a see-through top edge let board numbers show through, and the full audit's contrast check failed on them at 390 px (laps 953). Phones only. */
+
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
 }
-/* UI-W200-1: at 320 px the vertical "1st 12" / "2nd 12" / "3rd 12" labels inside the Roulette spots were the tap target (11 by 27 px), not their 44 px spot. The label passes taps through to its spot. */
+
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
-/* UI-W202-1: at 390 px the Lucky Wheel stage was 327 px tall (min(340px, 84vw)), pushing Spin to 1008 px. On phones up to 560 px the stage is capped at 300 px, or 76vw, so the Spin row moves up. The wheel keeps its round shape (aspect-ratio 1). */
+
 @media (max-width: 560px) { body .wheel-stage { width: min(300px, 76vw); } }
-/* UI-W202-2: the Lucky Wheel's pays table was 222 px tall at 390 px (six rows at 6 px padding). On phones up to 560 px the rows take 4 px, so the table is shorter and Spin moves up with it. */
+
 @media (max-width: 560px) { body .wheel-table th, body .wheel-table td { padding-top: 4px; padding-bottom: 4px; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */
 @media (max-width: 560px) { .game.wheel-game .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
@@ -1120,3 +1020,7 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 /* UI-W208-5: the "Jump to the games" button shows only on short phones (up to 560 px wide, 760 px tall), where the games sit far below the hero. */
 .jump-floor { display: none; }
 @media (max-width: 560px) and (max-height: 760px) { .jump-floor { display: inline-flex; margin: 0 auto 12px; min-height: 44px; } }
+/* UI-W211-3: at 390 by 700 Dice's Roll sat at 827, below the screen. The UI-W183-1 tightening (up to 380 px wide) now also covers a 390 px phone that is 760 px tall or shorter. */
+@media (min-width: 381px) and (max-width: 420px) and (max-height: 760px) { body .game.dice .dice-felt { padding-top: 8px; gap: 8px; } body .game.dice .dice-slider { padding: 6px 10px; gap: 4px; } body .game.dice .dice-mode { padding-top: 6px; padding-bottom: 6px; } body .game.dice .dice-stat { padding: 4px 4px; } body .game.dice .chip { width: 44px; height: 44px; font-size: 12px; } body .game.dice .btn.big { padding-top: 10px; padding-bottom: 10px; } body .game.dice .dice-screen { gap: 4px; } body .game.dice .dice-roll { padding-top: 4px; padding-bottom: 4px; } }
+/* UI-W215-5: on short phones (up to 560 px wide, 760 px tall) the progress card's header sat at 678 px at 390 by 700, under the fold. The hero's bottom margin and the Jump button's bottom margin are tighter there, so the header sits under 660. */
+@media (max-width: 560px) and (max-height: 760px) { .hero { margin-bottom: 14px; } .jump-floor { margin-bottom: 4px; } }

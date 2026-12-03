@@ -1,3 +1,18 @@
+## UI lane: the lobby's progress card starts higher on short phones
+
+On phones up to 560 px wide and 760 px tall the gap under the hero and under the Jump button is smaller, so the "Your progress" card starts 20 px higher (its header is at 658 px at 390 by 700, was 678).
+
+## UI lane: a search with no result shows one message
+
+With no match, the lobby shows only "No games match “zzzz”. Clear search", not a count line as well. Screen readers announce that line.
+
+## UI lane: Dice's Roll is 36 px higher on short 390 px phones
+
+On a 390 px phone up to 760 px tall, Dice's felt, slider, stat boxes and Roll button take the same tighter spacing that 320 and 360 px phones already had. Roll sits at 791 px (was 827); it is still below a 700 px screen, and that is recorded.
+## UI lane: the search placeholder names the number of games
+
+The lobby's search field reads "Search 280 games", so the player sees how many games it covers.
+
 ## UI lane: a "Jump to the games" button on short phones
 
 On phones up to 560 px wide and 760 px tall the games sit well below the hero and the progress cards. A "Jump to the games" button now sits above them and scrolls to The Gaming Floor. It shows only on those short phones; the page address does not change.
@@ -113,6 +128,13 @@ The "No games match that search." message keeps its text on one line, and the Cl
 ## UI lane: the roulette status line wraps in balance
 
 The "Place your chips, then spin." line no longer leaves "spin." alone on its last line at 320 px.
+
+## Art lane: the stylesheet's comments are no longer served
+
+- **The change**: the comments in `css/app.css` are removed (39 KB of its 118 KB raw; 16 KB less after gzip). No rule, value or order changed.
+- **The effect**: the dice route loads 253 KB, under its 260 KB budget, which had been exceeded at 266 KB.
+- **Checked**: `tools/playtest/computed-style-diff.cjs` (new) finds no changed computed style on ten routes at 390 and 1280 px (2492 elements). The layout audit is clean on the lobby, dice, slots and blackjack. The whole-lobby smoke test is run before the push.
+- **Not checked**: the ui lane's own screens beyond these routes (the computed-style check covers the ten listed).
 
 ## Art lane: the Gem Rush Boost SPIN sheen is drawn from copies sized to its button
 

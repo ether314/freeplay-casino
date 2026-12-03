@@ -17,7 +17,10 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald', 'topaz']);
 // ninety-fifth queue, item 2 (art lane, cross-lane change for the ui lane): the 96 px copy leads the srcset, so a 320 px 1x phone's gold 7 (95 device px)
 // takes it at 1.01 times, not the 144 px copy at 1.52. `coin` is a flat SVG-style file with no 96 px copy, so it keeps its list.
-const s96 = (n) => (['coin', 'emerald', 'topaz'].includes(n) ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
+// thirty-ninth queue, item 2 (art lane, 2026-12-03): the 96 copies of the crown and the diamond fail the 39 dB bar at the 1x 320 tile widths they
+// are picked for: crown-96 36.0 dB at 95 device px, diamond-96 35.4 dB at 100 px. Their 128 and 144 copies read 46.7 dB (crown at 95) and 45.6 dB
+// (diamond at 100), so the 96 copies leave the list for them. The seven keeps its 96 copy (42.8 dB at 95 px).
+const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n) ? '' : `assets/symbols-3d/webp/${n}-96.webp 96w, `);
 // thirty-second queue, item 1 (art lane, 2026-12-03): on a 2x phone from 320 to 360 wide the art tiles draw 189 to 200 device px, and the 192 copy
 // sits just off that size: crown 38.4 dB at 190, diamond 37.4 dB at 200, seven 42.5 dB at 190 (the bar is 39). The 288 copies read 50 to 54 dB at
 // the same sizes. The narrow 2x band (100 CSS px, 200 device) sends these tiles to 288. Wider screens keep the 96 CSS px default.
@@ -34,7 +37,10 @@ const threeDPlanned = () => webglAvailable() && canAffordHero3D();
 // thirtieth queue, item 1 (art lane, 2026-12-03): on a 1x phone at 320 to 360 wide the diamond draws 155 device px (its CSS width is 150 px), and the
 // 130 px hint sent it to the 144 copy, 35.1 dB there, upscaled. The 1x narrow-phone hint is 156 px, which sends it to 192 (45.5 dB at 155 px).
 // Other screens keep the 130 px hint, so the 2x copy does not grow.
-const heroGems = () => [sym3('diamond', 'g1', '(max-resolution: 1.49dppx) and (max-width: 360px) 156px, 130px'), sym3('crown', 'g2', '124px'), sym3('coin', 'g3', '108px'), sym3('seven', 'g4', '93px')];
+// thirty-third queue, item 2 (art lane, 2026-12-03): the hero diamond is drawn at 155 to 158 CSS px on every phone width (its CSS width is 150 px),
+// so a 2x phone draws 315 device px, and the 288 copy there reads 37.8 dB (upscaled; the bar is 39). The 2x phone hint (158 px) sends it to the
+// 384 master. The 1x narrow-phone hint (156 px) sends a 1x phone to 192 (45.5 dB at 155 px). Wider screens keep the 130 px hint.
+const heroGems = () => [sym3('diamond', 'g1', '(min-resolution: 1.5dppx) and (max-width: 600px) 158px, (max-resolution: 1.49dppx) and (max-width: 600px) 156px, 130px'), sym3('crown', 'g2', '124px'), sym3('coin', 'g3', '108px'), sym3('seven', 'g4', '93px')];
 // the cards in the hero art are decoration: hidden from screen readers, and exempt from the contrast audit like any art
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED', doubleaceboost: 'BOOSTED', twinboost: 'BOOSTED', samesuitboost: 'BOOSTED', bothblackboost: 'BOOSTED', over14boost: 'BOOSTED', luckysevenboost: 'BOOSTED', thirteenboost: 'BOOSTED', pairparityboost: 'BOOSTED', twinorsuitboost: 'BOOSTED', samecolorboost: 'BOOSTED', oddthreeboost: 'BOOSTED', flushthreeboost: 'BOOSTED', alldiffboost: 'BOOSTED', risingboost: 'BOOSTED', diceduelboost: 'BOOSTED', sixcountboost: 'BOOSTED', facesboost: 'BOOSTED', aces5boost: 'BOOSTED', fivecardboost: 'BOOSTED', dragontigerboost: 'BOOSTED', hiloboost: 'BOOSTED', scratchboost: 'BOOSTED', plinkoboost: 'BOOSTED', kenoboost: 'BOOSTED', minesboost: 'BOOSTED', crashboost: 'BOOSTED', rouletteboost: 'BOOSTED', crapsboost: 'BOOSTED', baccaratboost: 'BOOSTED', sicboboost: 'BOOSTED', threecardboost: 'BOOSTED', repeatrollboost: 'BOOSTED', topdieboost: 'BOOSTED', blackjackboost: 'BOOSTED', diceclimbboost: 'BOOSTED', sumtotenboost: 'BOOSTED', diceraceboost: 'BOOSTED', newhighboost: 'BOOSTED' };
@@ -246,7 +252,8 @@ export function mount(root, ctx) {
   const search = h('input', {
     class: 'game-search',
     type: 'search',
-    placeholder: 'Search games',
+    // UI-W191b-1: the placeholder names the scope (the catalogue size)
+    placeholder: `Search ${games.length} games`,
     'aria-label': 'Search games',
     oninput: (e) => {
       query = e.target.value.trim().toLowerCase();
@@ -257,7 +264,7 @@ export function mount(root, ctx) {
   const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; renderTiles(); search.focus(); } });
   // UI-W184b-2: the line names the search it found nothing for
   const noMatchText = h('span', { text: 'No games match that search. ' });
-  const noMatch = h('p', { class: 'muted no-match', hidden: true }, noMatchText, clearSearch);
+  const noMatch = h('p', { class: 'muted no-match', hidden: true, 'aria-live': 'polite' }, noMatchText, clearSearch);
   // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
   const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
 
@@ -307,7 +314,8 @@ export function mount(root, ctx) {
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
     noMatchText.textContent = query ? `No games match “${query}”. ` : 'No games match that search. ';
-    countLine.hidden = !query;
+    // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
+    countLine.hidden = !query || shown.length === 0;
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${query}”` : '';
   }
 

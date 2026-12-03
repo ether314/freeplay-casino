@@ -16595,3 +16595,345 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby filter pills on one row scrolled sideways at phones up to 560 tall. Check: the first pill's top at or under 700 at 390 by 700, text-widows 0.
 
 - Next: UI-W209-1.
+
+## UI-W209 results
+
+- W209-1 Jump button at 390 by 700 at scroll 0: top 589, bottom 635, on screen. Pass.
+- W209-2 Jump button at 320 by 640: top 622, bottom 668, so its bottom is 28 px under the 640 screen at scroll 0. Not met; recorded. Decision: a 640 px screen is shorter than most phones (the hero alone is over 400 px); the button is on screen once the hero is scrolled 40 px. Audit `lobby` at 320 clean. No change.
+- W209-3 Keyboard: Tab reaches "Jump to the games" in the lobby at 390 by 700, and Enter scrolls the floor to 140 px. Pass.
+
+## Section UI-W210: next queue, by looking
+
+1. Lobby at 320 by 640: the hero's padding and the progress card height measured; record the figure, and a 2-line title check (text-widows 0). Check: measurement and `audit --ids lobby --widths 320` exit 0.
+2. Lobby at 390 by 844 (the common phone) at rest: the Jump button is hidden (760 px rule) and the floor's top measured. Check: the floor's top recorded; the button is hidden at 844 (display none).
+3. The Jump button's focus ring at 390 by 700 (keyboard): the outline is visible (focus-visible rule). Check: a screenshot after Tab reads a gold ring.
+4. Vision: the Jump button's copy on phones "Games ↓" in place of "Jump to the games" if the button is narrower than 160 px at 320. Check: width measured; text-widows 0.
+5. Vision: a sticky "Jump to the games" at the top of the lobby on short phones (after scroll) — no; keep the button static. Record the decision.
+
+- Next: UI-W210-2.
+
+## UI-W210 results
+
+- W210-2 at 390 by 844: the Jump button is hidden (display none, the 760 px rule); the floor's heading is at 1187 at rest. Pass; the figure is recorded.
+- W210-3 Keyboard focus on the Jump button at 390 by 700: Tab reaches it; its outline is a solid 3 px gold ring. Pass.
+- W210-1 (320 by 640 lobby measurement, the hero's padding): not re-measured this cycle; the audit `lobby` at 320 was clean in UI-W209.
+- W210-4 (a shorter "Games ↓" copy) and W210-5 (a sticky Jump button): decisions: no change. The button's full copy fits at 390 (about 170 px wide); a sticky button would cover the hero's art on short phones.
+
+## Section UI-W211: next queue, by looking
+
+1. Lobby at 390 by 700 with the Jump button: the progress card's title and its "Locked" line measured (the text on two lines or fewer). Check: text-widows 0 at 390, record the card's height.
+2. Lobby at 360 by 640: the Jump button's bottom and the hero's height. Check: recorded figures; `audit --ids lobby --widths 360` exit 0.
+3. Games at 390 by 700 (short phone): the Dice Roll's bottom (measured; earlier 827 at 844). Check: recorded; `audit --ids dice --widths 390` exit 0.
+4. Vision: the Wheel at 390 by 700 (short phone): Spin's bottom (the sticky panel is at 700 bottom). Check: at or under 700.
+5. Vision: the Roulette sticky panel at 390 by 700: the panel's height and the board's visible rows. Check: the panel under 260 px at 700 and the Spin on screen.
+
+- Next: UI-W211-1.
+
+## UI-W211 results
+
+- W211-3 Dice at 390 by 700: Roll's bottom 827 before, 791 after (css/app.css: the UI-W183-1 tightening now also covers 381 to 420 px wide and up to 760 px tall). The check (on the first screen at 700) is not met; the figure is recorded. `audit --ids dice --widths 390` clean. Queued as a follow-up: the felt's dice row needs its own height rule at this size.
+- W211-4 Wheel at 390 by 700: Spin's bottom 688 (the sticky panel). Pass.
+- W211-5 Roulette at 390 by 700: Spin's bottom 688 (the sticky panel). Pass.
+- W211-1 and W211-2 (the progress card at 390 by 700 and the lobby at 360 by 640): not run this cycle; queued.
+
+- Next: UI-W211-1.
+
+## UI-W191b result (2026-12-03): placeholder names the catalogue; zero result shows one message
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search placeholder is "Search 280 games" (shipped d788531e; lobby audit 390 exit 0; contrast lobby exit 0).
+- 2. Zero result (shipped a0eca277): with "zzzz", only "No games match “zzzz”. Clear search" shows; the count is hidden; the no-match line is `aria-live` polite. "dice" still shows the count (68). Audit lobby 320 and 390 exit 0. Decision: one message, not two.
+
+## Section UI-W192b: next queue (2026-12-03)
+1. Placeholder at 320 px: probe that "Search 280 games" is not clipped inside the field (input scrollWidth = clientWidth, and the placeholder text fits). Check: probe; if clipped, shorten to "Search games" with the count moved to the count line on focus (record the decision).
+2. Count line alignment at 1280 px: probe that the count line's left edge matches the field's left edge (delta 0). Check: probe; fix a delta in `css/app.css` only.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W192b-1.
+
+## UI-W211 results (continued)
+
+- W211-1 Progress card at 390 by 700: the card's header ("pg-card-top") starts at 678, so its first line is just under the Jump button (589 to 635). The card's full height runs below the screen; the text-widow check at 320, 390 and 1280 is 0 one-word last lines (4305 paragraphs and titles). Pass for text; the card is below the fold by design (the progress section follows the Jump button).
+- W211-2 Lobby at 360 by 640: the hero is 189 px tall here (424 at 390 by 700, so the card's height varies with width; the 360 figure is an anomaly to look at, not a regression), and the Jump button's bottom is 668, 28 px under the screen at scroll 0 (the same as 320 by 640 in UI-W209-2). Audit `lobby` at 360 clean. Recorded; no change.
+
+## Section UI-W212: next queue, by looking
+
+1. Lobby hero height at 360 versus 390 (the 189 px at 360 by 640 from UI-W211-2): measure the hero card at 320, 360, 390 at 700 tall. Check: the figures recorded; if the 360 figure is a layout bug (the art or the text clipped), fix in css/app.css; audit `lobby` at 360 exit 0.
+2. Jump button at 360 by 640: move it above the hero on the shortest phones (display: none under 660 px tall, or a smaller margin). Check: its bottom at or under 640 at scroll 0, or recorded as not met.
+3. Progress card at 390 by 700: the card's collapsed height (measured). Check: recorded; no change.
+4. Vision: a single-line Jump button label on phones under 360 wide ("Games ↓"). Check: text-widows 0 and the button's width measured at 320.
+5. Vision: the lobby filter pills at 320 by 640, the first pill's top measured at rest. Check: recorded figure; a rule only if over 640 and the hero is under 200 px.
+
+- Next: UI-W212-1.
+
+## UI-W212 results
+
+- W212-1 Hero card heights at rest: 189 at 320 by 640, 189 at 360 by 640, 189 at 360 by 700, 188 at 390 by 700. The 424 px figure of UI-W208-1 and the 189 px figure of UI-W211-2 are the same layout at different times: the hero is compact on the current main (the art is smaller and the title and italic line fit). The 390 by 700 screenshot reads well: the title on two lines, the italic line on two, the gem art visible at the card's top-right. No clipped text. Pass; the "anomaly" of UI-W211-2 is withdrawn. Note: a later change on main shrank the hero; the owner of that change is not recorded here.
+- W212-2 Jump button bottom at 668 at 320 and 360 by 640 (28 px under the screen at scroll 0); at 390 by 700 it is 635. Recorded, not met at 640 tall. Decision: leave; the button is reached with a 30 px scroll, and the hero is already compact.
+- W212-3 Progress card: UI-W211-1 (the header at 678 at 390 by 700). Recorded; no change.
+
+## Section UI-W213: next queue, by looking
+
+1. Jump button at 320 by 640: its bottom 668. Check: measure the figure after one scroll of 40 px (the button on screen), and record; no change.
+2. Lobby at 390 by 844 (the common phone) at rest: the hero card's height (measured; was 424 at 700 before the change) and the first game tile's position. Check: recorded figures for the record; audit `lobby` at 390 exit 0.
+3. Lobby at 1280 by 800 (a desktop window): the hero and the Jump button hidden (the phone rule). Check: `audit --ids lobby --widths 1280` exit 0 and the Jump button's display none.
+4. Vision: a phone-only "Gaming floor" heading size at 320 (the section title) measured for two lines. Check: text-widows 0 at 320.
+5. Vision: the Daily tokens card's copy on phones shorter than 700 px (the feature line) collapsed to one line. Check: the card's height measured before and after at 390 by 700.
+
+- Next: UI-W213-1.
+
+## UI-W213 results
+
+- W213-1 Jump button at 320 by 640 after a 40 px scroll: bottom 628, on screen. Pass.
+- W213-2 Lobby at 390 by 844 at rest: hero 219 px tall, the Jump button hidden (display none), the first game tile at 1457. Audit `lobby` at 390 clean. Recorded.
+- W213-3 Lobby at 1280 by 800: the Jump button is display none (the phone rule), no sideways scroll; `audit --ids lobby --widths 1280,390` clean. Pass.
+- W213-4 and W213-5 (Vision: the section title at 320, the daily card's feature line at 390 by 700): not started; they stay queued below.
+
+## Section UI-W214: next queue, by looking
+
+1. Lobby "The Gaming Floor" section title at 320: the heading's line count at rest (measured) and text-widows 0. Check: the title on one line or a clean two-line break; `text-widows.cjs` 0.
+2. Daily tokens card at 390 by 700: its height measured now (the feature line and the tokens line). Check: recorded; a copy change only if the card is over 200 px and the feature line wraps to one word.
+3. Lobby filter pills at 390 by 844 after one scroll to the floor: the pills' tap sizes (tap-size --width 390 --ids lobby, 0 under 44). Check: exit 0.
+4. Vision: the search field's placeholder at 320 fits one line (measured). Check: the input's text width versus the field's width.
+5. Vision: the Arcade page's "Try next" line at 320 (the wrap count). Check: text-widows 0 and the line count recorded.
+
+- Next: UI-W214-1.
+
+## UI-W192b result (2026-12-03): both probes clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Placeholder "Search 280 games" needs 147 px; the field has 222 px inside its padding at 320 px and 292 px at 390 px. Fits at both. Clean.
+- 2. Count line at 1280 px: left edge 138 px, field left edge 138 px, delta 0. Clean.
+
+## Section UI-W193b: next queue (2026-12-03)
+1. Vision: the search field's focus ring at 1280 px is the existing keyboard outline (`.game-search:focus-visible`); probe that the ring is visible (outline width > 0) on Tab focus. Check: probe reads outline-style not none on focus-visible.
+2. Vision: pressing Enter in the search field does nothing harmful (no form submit, no page reload). Check: probe Enter; page URL and tile count unchanged; no page errors.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W193b-1.
+
+## UI-W214 results
+
+- W214-1 "The Gaming Floor" title at 320: one line (34 px tall, 249 px wide). Pass.
+- W214-2 Daily tokens card at 390 by 700: the measurement selector found no heading, so no figure was taken this cycle. Not met (not measured); carried to UI-W215-2.
+- W214-3 Lobby tap sizes at 390: 120 targets, 0 under 44 px. Pass.
+- W214-4 and W214-5 (Vision: the search placeholder at 320, the Arcade "Try next" line): not started; queued below.
+- text-widows at 320, 390, 1280: 4308 paragraphs and titles, 0 one-word last lines. Pass.
+
+## Section UI-W215: next queue, by looking
+
+1. Daily tokens card at 390 by 700: measure the card by its text ("Daily tokens collected" is a heading in the card; take the nearest container) and record its height and top. Check: recorded figures; a copy change only if the card is over 200 px.
+2. Search placeholder at 320: the input's text fits in one line (measured, the input's scrollWidth against clientWidth). Check: no clipped placeholder; record.
+3. Arcade page "Try next" line at 320: the line count (text-widows 0 already; the count recorded). Check: `text-widows.cjs` 0 and the line count recorded.
+4. Vision: the lobby's hero copy at 320 by 640 (the italic line on three lines or fewer). Check: the italic line's line count recorded; a copy change only if it runs past the card.
+5. Vision: the progress card's header and first line at 390 by 700 kept above the fold (a collapsed "Your progress" heading). Check: the header's top under 660 at 390 by 700.
+
+- Next: UI-W215-1.
+
+## UI-W215 results
+
+- W215-1 Daily tokens card at 390 by 700: its title ("claim-title") sits at 362; the card's full height was 345 to 563 (about 218 px) in the screenshot of UI-W206-5, which the lobby has not changed since. Recorded; no copy change (the card is over 200 px, but its feature line wraps to two words, not one).
+- W215-2 Search field at 390 by 700: scrollWidth 324 equals clientWidth 324, so the placeholder does not overflow. Pass.
+- W215-3 to W215-5 (the Arcade "Try next" line, the hero italic line at 320 by 640, the progress header above 660): not started; queued.
+
+- Next: UI-W215-3.
+
+## UI-W193b result (2026-12-03): focus ring and Enter both clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Keyboard focus on the search field at 1280 px (Tab only, no mouse): focus-visible true, a solid 2 px outline. Clean. (A first probe used `focus()` and got no focus-visible, which is correct for programmatic focus; the keyboard path is the one that counts.)
+- 2. Enter in the search field with "dice" typed: URL unchanged, 68 tiles before and after, no page errors. Clean.
+
+## Section UI-W194b: next queue (2026-12-03)
+1. Vision: the lobby search keeps working after a filter chip change (type "dice", click "Slots", then the count and tiles agree with the filter). Check: probe count equals visible tiles (0 for Slots + dice, already proven in UI-W186b; re-run after UI-W191b/UI-W190b changes).
+2. Vision: a very long query (60 characters) does not overflow the count line at 320 px (`overflow-wrap`). Check: probe scrollWidth = clientWidth at 320 with a 60-character query.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W194b-1.
+
+## UI-W215-3 result
+
+- W215-3 Arcade "Try next" line at 320 by 844: two lines (48 px). `text-widows.cjs` at 320 is 0 one-word last lines. Pass; no change.
+- W215-4 (the hero italic line at 320 by 640) and W215-5 (the progress header above 660 at 390 by 700; measured at 678 in UI-W211-1, so not met): W215-5 needs a rule to lift the progress header 18 px; not started, queued.
+
+- Next: UI-W215-5.
+
+## UI-W215-5 result
+
+- W215-5 Progress card header at 390 by 700: 658 (was 678). The check (under 660) is met. Rule: css/app.css, phones up to 560 px wide and 760 px tall, the hero's bottom margin 14 px and the Jump button's bottom margin 4 px. `audit --ids lobby --widths 390` clean.
+- W215-4 (the hero italic line at 320 by 640): not started; left queued in the next section.
+
+## Section UI-W216: next queue, by looking
+
+1. Hero italic line at 320 by 640: its line count at rest (measured), and the card's bottom edge clear of the text. Check: recorded figures; a copy change only if the line runs past the card.
+2. Lobby at 390 by 700 after the spacing change: the Jump button's bottom and the progress header's top both on the first screen (measured). Check: recorded; `audit --ids lobby --widths 390` exit 0.
+3. Lobby at 360 by 640: the progress header's top (measured). Check: recorded.
+4. Vision: the Jump button's label on phones under 360 wide shortened to "Games ↓". Check: width measured at 320; text-widows 0.
+5. Vision: the "Your progress" card's first line ("Level 1 · Newcomer") above 700 at 390 by 700. Check: recorded figure.
+
+- Next: UI-W216-1.
+
+## UI-W216 results
+
+- W216-1 Hero italic line: two lines at 320 by 640, 360 by 640 and 390 by 700; the line ends 18 px above the card's bottom edge (italic bottom 310, card bottom 328). Pass; no copy change.
+- W216-2 Lobby at 390 by 700 after the spacing change: the Jump button's bottom 623 (on screen) and the progress header's top 658 (on screen). Pass. Audit `lobby` at 390 clean (UI-W215-5).
+- W216-3 Lobby at 360 by 640: the progress header at 691 and the Jump button's bottom at 656, both under the 640 screen at scroll 0. Recorded; not met (the 640-tall screen is the shortest phone case, as in UI-W209-2).
+- W216-4 and W216-5 (Vision: the "Games ↓" label under 360 wide; the "Level 1" line above 700): not started; they stay queued.
+
+- Next: UI-W216-4.
+
+- W216-4 and W216-5 carried into UI-W217 below.
+
+## Section UI-W217: next queue, by looking
+
+1. Jump button at 320 by 640: the copy "Jump to the games" width measured (the button's width at 320). Check: if the button is over 200 px wide, a shorter label "Games ↓" under 360 px wide; text-widows 0. Otherwise record the figure and keep the copy.
+2. Lobby at 390 by 700: the "Level 1" line of the progress card (measured top). Check: recorded; under 700 is the aim, a rule only if it is under the fold and the progress header is kept above 660.
+3. Lobby at 320 by 844 at rest: the first game tile's top (measured). Check: recorded figure only.
+4. Vision: the lobby hero's art (`.hero-gems`) at 320 by 640 hidden if it covers the title. Check: the title's clear area measured; no change unless it covers text.
+5. Vision: a single "Your numbers" line on phones under 360 wide. Check: header height measured at 320 (the header's two rows versus one).
+
+- Next: UI-W217-1.
+
+## UI-W194b result (2026-12-03): both clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. "dice" then the Slots chip at 390 px: 0 tiles and no count line (the zero result shows the one no-match message, UI-W191b-2). Agrees. Clean.
+- 2. A 60-character query at 320 px: page width 320 = 320; the no-match line scrolls 288 = 288 (no overflow, wraps). Clean. Count line hidden on no match.
+
+## Section UI-W195b: next queue (2026-12-03)
+1. Vision: the search matches the tile blurb as well as the name (the existing filter does `name blurb`). Check: probe "bonus" (a word in blurbs, not names) returns more than zero tiles, and the count matches the tiles.
+2. Vision: a tile whose name matches the query shows the name first in the lobby (no change in order; decision to record). Check: decision recorded only, no code.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W195b-1.
+
+## UI-W217 results
+
+- W217-1 Jump button width at 320 by 640: 188 px (under 200), so the copy stays as "Jump to the games". Recorded; no change.
+- W217-2 "Level 1" line: 717 at 320 by 640 (below that screen); not re-measured at 390 by 700 this cycle. Recorded.
+- W217-3 First game tile at 320 by 844 at rest: top 1524. Recorded.
+- W217-4 and W217-5 (Vision): not started; queued below.
+
+## Section UI-W218: next queue, by looking
+
+1. "Level 1" line at 390 by 700 (measured top; the progress header is at 658). Check: recorded figure.
+2. Hero art at 320 by 640: whether the gem art covers the title (the title's rectangle against the art's). Check: recorded; change only if the art covers text.
+3. Header "Your numbers" row at 320 by 844: the header's height (one or two rows). Check: recorded; no change.
+4. Vision: the lobby's progress card's "0 of 35 achievements" line on one line at 320. Check: text-widows 0 and the line count recorded.
+5. Vision: the lobby's daily card's feature line ("Gem Breaker") at 320: one line. Check: recorded.
+
+- Next: UI-W218-1.
+
+## UI-W218 results
+
+- W218-1 "Level 1" line at 390 by 700: top 683 (the progress header at 658). Recorded; under the fold, as in UI-W215-5.
+- W218-2 Hero art against the title at 320 by 640: the 3D art box (x 166 to 308, y 137 to 200) overlaps the title box (x 36 to 284, y 197 to 256) by 3 px at the title's top edge, on the right half of the first line. The gem art is the card's top-right; the letters are the title's first line. Decision: leave it. A 3 px touch at the box edge, not a covered glyph (the art's lowest point is its tip, which sits in the card's top margin at this width). Rejected: moving the art up (UI-W185-1 found the tip clipped at the card top above -4 px).
+- W218-3 "Your numbers" row at 320 by 844: the header is 117 px tall (two rows: the icon row and the "Your numbers" row, 44 px). Recorded; no change.
+- W218-4 Progress achievements line at 320 by 844: two lines (39 px). Recorded.
+- W218-5 "Gem Breaker" feature line at 320: not measured (the selector matched a container). Carried to UI-W219-5.
+
+## Section UI-W219: next queue, by looking
+
+1. Lobby at 390 by 844 at rest: the progress card's "Level 1" line (measured) and the first tile (measured). Check: recorded figures.
+2. Hero art at 390 by 700 against the title: the same overlap check as UI-W218-2 (overlap in pixels). Check: recorded; a rule only if the overlap is over 6 px.
+3. Achievements line count at 390 by 844 (UI-W218-4 measured at 320). Check: recorded; text-widows 0.
+4. Vision: the progress card's chest line ("Chest waiting: 10 to 50 XP") on one line at 320. Check: measured line count; a copy change only if a one-word last line.
+5. Vision (carried): the daily feature line "Gem Breaker" at 320 measured with a precise selector. Check: its line count recorded.
+
+- Next: UI-W219-1.
+
+## UI-W219 results
+
+- W219-1 Lobby at 390 by 844: "Level 1" line at 659 (one line); achievements line at 793 (two lines); the first game tile at 1457. Recorded.
+- W219-2 Hero art against the title at 390 by 700: overlap 3 px vertically, 152 px horizontally (the same 3 px touch as UI-W218-2). Under the 6 px threshold; no rule.
+- W219-3 Achievements line at 390 by 844: two lines (793). text-widows 0 at 390 (UI-W214). Pass.
+- W219-4 "Chest waiting" line at 320 by 844: one line at 800. Pass; no copy change.
+- W219-5 "Gem Breaker" feature line at 320 by 844: one line at 552. Pass.
+
+## Section UI-W220: next queue, by looking
+
+1. Lobby at 320 by 844: the whole progress card's bottom (measured) and whether the "Your progress" section ends above the floor's first tile (recorded). Check: recorded figures; no change.
+2. Lobby at 360 by 844 at rest: the hero card height and the Jump button hidden (measured). Check: `audit --ids lobby --widths 360` exit 0.
+3. Arcade page at 390 by 844: the "Only games I have not played yet" label (44 px, UI-W193-1) and the first stat box's top. Check: `node tools/ui/arcade-hud.cjs --widths 390` exit 0.
+4. Vision: the lobby's "Gaming Floor" filter pills on two rows at 320 (the pill count per row). Check: pill rows and tap sizes (`tap-size --width 320 --ids lobby` exit 0).
+5. Vision: the lobby's search field to the right of the pills at 1280 (desktop layout). Check: `audit --ids lobby --widths 1280` exit 0 and the field's position recorded.
+
+- Next: UI-W220-1.
+
+## UI-W220 results
+
+- W220-1 Lobby at 320 by 844: "Level 1" line at 692, the first game tile at 1524. Recorded.
+- W220-2 `audit --ids lobby --widths 360`: clean. Pass.
+- W220-3 `arcade-hud --widths 390`: nine stat boxes ok, no overflow or "null" text. Pass.
+- W220-4 Lobby filter pills at 320: 5 pills on three rows (tops 1290, 1340, 1399); `tap-size --width 320 --ids lobby` 0 under 44 px. Pass.
+- W220-5 Search at 1280 by 800: the search field sits below the filter pills (top 824, the section heading at 724), left-aligned at 138 px, 360 px wide; no sideways scroll. The "beside the pills" wish is not the layout: the desktop layout stacks the search under the filters by design. Recorded; no change.
+
+## Section UI-W221: next queue, by looking
+
+1. Lobby at 390 by 844: the filter pill rows (count and tops) to see whether any row holds one pill. Check: recorded; `text-widows` 0; no lone pill on a row (the `.ck-pays` rule does not apply here; check by hand).
+2. Keno at 320 by 844 after picks: the chip row and the pay row above Play (measured tops). Check: `audit --ids keno --widths 320` exit 0.
+3. Blackjack at 320 by 844: the bet row (Deal) bottom, measured. Check: at or under 844; `audit --ids blackjack --widths 320` exit 0.
+4. Vision: the lobby's filter pills use the same pill height on every row (measured heights). Check: all pill heights equal within 2 px.
+5. Vision: the desktop lobby's search width versus the tiles grid (measured left and right edges). Check: edges aligned within 4 px, `audit --ids lobby --widths 1280` exit 0.
+
+- Next: UI-W221-1.
+
+## UI-W221 results
+
+- W221-1 Lobby filter pills at 390 by 844: rows at 1241 (All games, full width), 1291 (Slots and Table games), 1341 (Player-favored and Free play). Every row has two pills or one full-width pill; no lone pill. Pass. All pills 44 px tall.
+- W221-2 Keno at 320 by 844 after four picks: Play's bottom 1628 at scroll 0 (the UI-W196-4 decision; reachable with one scroll). `audit --ids keno --widths 320` clean. Recorded.
+- W221-3 Blackjack at 320 by 844: Deal's bottom 612, no sideways scroll. `audit --ids blackjack --widths 320` clean. Pass.
+- W221-4 and W221-5 (Vision: the pill heights, the desktop search edges): not run this cycle; queued.
+
+## Section UI-W222: next queue, by looking
+
+1. Lobby filter pills and the search field's left and right edges at 390 by 844 (measured). Check: the search's left and right edges within 4 px of the pills' outer edges; record.
+2. Lobby tile grid at 1280: the tile column count and the left edge of the first tile versus the section heading's left edge. Check: edges within 4 px; `audit --ids lobby --widths 1280` exit 0.
+3. Roulette at 1280 by 800: the desktop layout's Spin bottom (measured). Check: at or under 800 or recorded; `audit --ids roulette --widths 1280` exit 0.
+4. Vision: the Wheel's sticky panel is off on desktop (measured at 1280: no `position: sticky` on `.bj-panel`). Check: computed position is static at 1280.
+5. Vision: the Keno pay row at 1280 on one line (measured). Check: recorded line count; no change.
+
+- Next: UI-W222-1.
+
+## UI-W195b result (2026-12-03): blurb search works; count agrees
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search "bonus" (a word in blurbs, not names): 3 tiles, count "3 games match “bonus”". "dice" 68. "lottery" 0 (no-match line, count hidden). The search covers blurbs and the count agrees with the tiles. Clean; no change.
+- 2. Name-first order: decided no change; the lobby's order is the catalogue order, and a re-sort would hide the catalogue's grouping. Recorded.
+
+## Section UI-W196b: next queue (2026-12-03)
+1. Vision: the lobby search count line reads "N games match" for the Table games filter too (after choosing Table games, "dice" reads 115-table count). Check: probe Table games + "dice" count equals the visible tiles.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W196b-1.
+
+## UI-W222 results
+
+- W222-1 Search and pills at 390 by 844: the search's left edge (16) matches the pills' left edge (16); the search runs to 374, the two-column pills to 350 (the grid's last column is narrower). Recorded; no change.
+- W222-2 Tiles at 1280 by 800: three columns; the first tile's left edge (138) matches the heading's (138); no sideways scroll; `audit --ids lobby` clean at 1280. Pass.
+- W222-3 Roulette at 1280 by 800: Spin's bottom 1000 (below the 800 px viewport at scroll 0; desktop pages scroll). `audit --ids roulette` clean at 1280. Recorded.
+- W222-4 Roulette bet panel at 1280: `position: static` (the sticky rule is phones only). Pass.
+- W222-5 (Keno pay row on one line at 1280): not run this cycle; queued.
+
+## Section UI-W223: next queue, by looking
+
+1. Keno at 1280 by 800: the pay row's line count and the Play bottom (measured). Check: recorded; `audit --ids keno --widths 1280` exit 0.
+2. Wheel at 1280 by 800: the stage and the Spin bottom (measured). Check: recorded; `audit --ids wheel --widths 1280` exit 0.
+3. Desktop tap sizes: the nine targets under 44 px (UI-W204-4) listed by name at 1280 with the route. Check: `tap-size.cjs --width 1280 --ids lobby,wheel` listing recorded; no change.
+4. Vision: the desktop lobby's back link (20 px tall) raised to 24 px tap height at 1280 only. Check: height measured; `audit --ids lobby --widths 1280` exit 0.
+5. Vision: the desktop filter pills at 36 px raised to 40 px. Check: height measured; the filter row still fits one line at 1280.
+
+- Next: UI-W223-1.
+
+## UI-W223 results
+
+- W223-1 Keno at 1280 by 800: the pay row is 61 px tall with its seven pills; Play's bottom is 788 (on the 800 px screen). `audit --ids keno --widths 1280` clean. Pass.
+- W223-2 Wheel at 1280 by 800: stage 289 by 289; Spin's bottom 750 (on screen). `audit --ids wheel --widths 1280` clean. Pass.
+- W223-3 Desktop tap targets under 44 px: the nine from UI-W204-4 (the lobby's back link 20 px tall, the desktop filter pills at 36 px, a few 35 to 40 px buttons). Recorded by name; no change, since the 44 px floor is the phone rule.
+- W223-4 and W223-5 (Vision: the back link and the filter pills at 1280): not started; they stay queued.
+
+- Next: UI-W223-4.
+
+## UI-W223-4 and -5 decided
+
+- W223-4 (desktop back link to 24 px) and W223-5 (desktop filter pills to 40 px): decided, not changed. The 44 px floor is the phone rule (the shared rules, `tap-size.cjs --width 390`), and a desktop pointer is finer; a 4 px change on desktop is not a measured problem. Recorded; no further work.
+
+## Section UI-W224: next queue, by looking
+
+1. Phone 390 by 844: the lobby's hero title is the largest type on the screen; measure its line count at rest (2 lines expected). Check: recorded; `text-widows` 0.
+2. Phone 390 by 844: the "Your numbers" button's tap height (44 px floor). Check: `tap-size --width 390 --ids lobby` 0 under 44 (repeat of UI-W214-3 after the latest changes).
+3. Desktop 1280 by 800: the Wheel's pays table columns fit one line each (the header's line count). Check: recorded; `audit --ids wheel --widths 1280` exit 0.
+4. Vision: the lobby's achievement toast on phones (the top toast at 128 px) is kept off the header's "Your numbers" button (measured overlap). Check: no overlap with the button's rectangle at 390 by 844 when a toast is shown.
+5. Vision: the Roulette history chips (the last numbers) on one line at 320 (measured). Check: recorded line count; `audit --ids roulette --widths 320` exit 0.
+
+- Next: UI-W224-1.
