@@ -5224,3 +5224,18 @@ Written when the twenty-seventh queue closed. Each item names its check.
 1. The Vault Rush and HD Gem Rush Paytables at 390 by 844, 1x, WebGL off: the copies the icons take (36 CSS px phone rule) and PSNR at the drawn size, one line per name. Check: one line each; any under 39 dB gets its own item.
 2. The base Gem Rush boost reel (`slotsboost`) at 1280 by 800, 1x: the copies the reel takes and PSNR at 103 device px, one line per name. Check: the figures in these notes; any under 39 dB gets a fix or its own item.
 3. Item 3 of the twenty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Twenty-eighth item 1 (DONE 2026-12-03, `pt1x.cjs`, the Paytable icons at 390 by 844, 1x, WebGL off):
+- Vault Rush: the icons are the flat SVGs (`crown.svg` and so on) at 36 CSS px. That is the WebGL-off Vault path: flat art, not a sprite, so the sprite ratio and PSNR do not apply to it. Decision: no change. The WebGL-on Vault Paytable draws the 192 copies (see twenty-third item 2).
+- HD Gem Rush: the copies at 36 device px, PSNR: crown-96 50.6 dB (2.67 times, bytes only); diamond-64 47.5; seven-gem-64 50.7; bars-64 51.1; emerald-64 49.1; amethyst-64 48.4; topaz-64 48.3; ruby-64 48.5. All pass the bar; the crown's 96 copy is over-size, bytes only, and is the Paytable crown's copy from twenty-third item 1 (the games lane's `payCrown`, a plain src, WebGL on and off alike).
+
+Twenty-eighth item 2 (DONE 2026-12-03, `reelboost.cjs`, `slotsboost` reels at 1280 by 800, 1x, 103 device px, WebGL on): the reels take bars-128, the sharp set's 128 copies, and diamond-144, seven-gem-144 and star-144. PSNR: crown-128 45.1 dB; emerald-128 46.4; topaz-128 46.5; ruby-128 47.0; amethyst-128 46.3; bars-128 49.1; diamond-144 45.2; seven-gem-144 42.5; star-144 42.3. All pass. No change.
+
+Twenty-eighth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, twenty-ninth (2026-12-03)
+Written when the twenty-eighth queue closed. Each item names its check.
+
+1. The Paytables of the other slot games with an icon row (any route in `GAMES` whose name carries a Paytable and a `.paytable img` row, in the games lane's files), at 390 by 844, 2x, WebGL on: the copy each row takes and PSNR at the drawn size, one line per route. Check: a line per route; any row under 39 dB gets a fix or its own item.
+2. The lobby's symbol art at 1x 390 by 844 and 1280 by 800, WebGL off: the copy each lobby tile takes and PSNR at the drawn size, one line per route family. Check: the figures in these notes; any under 39 dB gets its own item.
+3. Item 3 of the twenty-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
