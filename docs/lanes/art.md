@@ -4422,3 +4422,12 @@ Written when the seventy-seventh queue closed: a look at the lobby at 390 by 844
 Items 1 and 2 are closed; item 3 closes the queue. The lane's look at the product (the screens, the tiles and the 3D machine) has found no static art defect in this queue. The open items remain the ui questions (the Close overlap at 320 px, the Paytable note) and the two decided questions above.
 
 Next: the seventy-ninth queue, to be written from the Vision list in the next run.
+
+Queue, seventy-ninth (2026-12-03)
+Written when the seventy-eighth queue closed, so the next run starts from a queue, not from the Vision list.
+
+1. DECIDED 2026-12-03, no static defect: the 3D Paytable at 1280 by 800, 2x (`q28/q77/pt-3d-1280.png`). The symbol icons are crisp, the multipliers fit their columns, and the Close button sits clear of the rule note at desktop width. The Close overlap is only at 320 px (fifty-seventh queue), already logged for the ui lane.
+2. The Boost lobby tile at 390 by 844, 3x (after a search for "Gem Rush Boost"): a look at the tile art for any static defect, as the base tile was read in the seventy-eighth queue. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 is closed; item 2 is next, then item 3 closes the queue.
