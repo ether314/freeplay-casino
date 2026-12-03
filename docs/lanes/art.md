@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round thirty-one, 2026-12-03; round thirty is closed: items 1 to 5 done or covered)
 
-1. (QUEUED) Three-coin tier of the TOTAL BET stack: step the bet (`coin/tiers.cjs`, scratchpad) until the three-coin copy shows, capture it at 390 by 844, 2x, and read it beside the one-coin and full stacks. Check: a crop read by eye; a flat tier gets its source, otherwise no change.
+1. (DECIDED 2026-12-03, no change) Three-coin tier read by eye at 390 by 844, 2x (`coin/bets-up.png`, scratchpad): it shows at ฿10.00, a 2-to-3-coin stack whose top face is flatter than the glossy tops at ฿25.00 and ฿50.00. At 30 px the missing highlight is a pixel or two, so it reads as the same coin family. Decided: no change. Rejected: adding a sheen straight to `coin-stack-3.webp` with no PNG source, because the next `machine-webp.py` run would erase it (round eight, item 4). Original item: step the bet (`coin/tiers.cjs`, scratchpad) until the three-coin copy shows, capture it at 390 by 844, 2x, and read it beside the one-coin and full stacks. Check: a crop read by eye; a flat tier gets its source, otherwise no change.
 2. (DONE 2026-12-03, PASS) Gem3D route sharpness: `check-sharpness.cjs --dpr=2 --width=390 gem3d` finds 0 raster images on the route and 1 canvas, none soft; exit 0. Original item: Gem3D route sharpness at 390 by 844, 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=390 gem3d`. Check: exit 0, no soft raster image named.
 3. (DONE 2026-12-03, PASS) Gem Rush at 768 by 1024: `check-contrast.cjs --width=768 --height=1024 slots` gives 17 text elements, 0 under, exit 0. Original item: Gem Rush at 768 by 1024 (the portrait tablet): `node tools/assets/check-contrast.cjs --width=768 --height=1024 slots`. Check: exit 0, 0 text elements under the threshold.
 4. (DONE 2026-12-03, PASS) Lobby tiles at 320 px: `tile-art.cjs --width=320` gives 0 findings on 280 tiles, exit 0 (the flag is `--width`, the same form as the other checks). Original item: Gem Rush lobby tile at 320 px: `node tools/playtest/tile-art.cjs --width=320` (or its nearest flag). Check: 0 findings; if the flag differs, record the right form in the notes.
 5. (DONE 2026-12-03, PASS) `broken-images.cjs --dpr=3` on slots, slotsboost, gemhd and gem3d at 320 and 390 px: no broken image on any of the 8 screens, exit 0. Original item: Gem Rush at 3x on the phone: `node tools/playtest/broken-images.cjs --dpr=3 slots slotsboost gemhd gem3d`. Check: exit 0, no broken image at 320 or 390 px.
 
-Round thirty-one: items 2 to 5 done; item 1 (the three-coin tier) is queued. Next: item 1.
+Round thirty-one is closed: items 2 to 5 pass and item 1 is decided (no change).
 
 ### Vision (round thirty, 2026-12-03; round twenty-nine is closed: items 1 to 5 done or decided)
 
