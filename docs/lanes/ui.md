@@ -10895,3 +10895,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V41-1.
+- 2026-12-03: UI-V41-1 read and fixed: the lobby's Jump back in chips at 390 px broke "Whack-a-Gem" after "Whack-a-" (with "Gem" alone). The chip name is `white-space: nowrap` (app.css, `.jump-name`); the category label still wraps to two lines, which is acceptable. Audit `lobby` at 320 and 390 clean (exit 0). Seeding note for the next reader: the lobby reads `freeplay.recent` (RECENT_KEY in js/lobby.js), and the page must reload after the seed.
+- 2026-12-03: UI-V41-2 read (Your numbers at 390 px): labels and values align in two columns; the "This session" value wraps as "₿0.00 · 0 rounds ·" then "1s" (figure, not prose; left as is). The note's fade under Close is the recorded scroll cue. No change.
+- 2026-12-03: UI-V41-3 read (slots Paytable at 390 px): the table fits, values aligned, "Crown (wild)" wraps to two lines, the note fades under Close (scroll cue). No change.
+- 2026-12-03: UI-V41-4 PASS: keyboard audit on lobby clean (exit 0); dialog-widows exit 0 (294 dialogs, 0 one-word last lines).
+- 2026-12-03: UI-V41-5: ship with the smoke test (see the ship line). Section UI-V41 closed.

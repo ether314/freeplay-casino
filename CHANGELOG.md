@@ -84,6 +84,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the lobby's "Jump back in" names stay on one line on phones
+
+"Whack-a-Gem" broke after "Whack-a-" with "Gem" alone on the next line. The game names in the Jump back in chips now stay on one line; the lobby is checked at 320 and 390 px.
+
 ## UI lane: "Play today's pick" has room above and below it on the Arcade page
 
 The button sat against the line above and the line below it. It now has about 9 px of space on a phone and about 24 px on a desktop, and its phone tap target is unchanged.
