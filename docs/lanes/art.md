@@ -3771,7 +3771,16 @@ Written when the twelfth queue closed. Each item names its check; the premise is
 1. DECIDED 2026-12-03, no change, the crossing recorded (`u1/mega-390-gem3d.png`, scratchpad; `bigwin-shot.cjs` prints "banner in DOM at capture: true"): the 3D route's MEGA WIN at 390 px, 2x. The crest, the two-line title and the ribbon read clearly, and the amount (₿145.00) crosses the ribbon's lower gold rule, the same crossing the flat card shows at this width, handed to the ui lane (no repo change here). Item 2 is next.
 2. DECIDED 2026-12-03, no change (`u2/u2-boost-reels-390.png`, scratchpad, read by eye): the Gem Rush Boost reel window at rest at 390 px, 2x. The gems, gold bars and 7 read sharp against the copper frame, the glass sheen crosses them without hiding them, and no symbol is cut at the window's edges. Original item: the Gem Rush Boost reel window at rest at 390 px, 2x (the copper frame over the glass): a capture of the window with the reels still, read by eye. Check: the symbols and the copper frame read sharp; nothing is cut at the window's edges.
 3. DECIDED 2026-12-03, no change, the ui-lane shift measured again (`u3/u3-gem3d-turbo-spin-390.png`, scratchpad): the 3D Gem Rush with Turbo on at 390 px, 2x, 350 ms into a spin. The drum reads as turning (symbols cut at the window's top and bottom, the frame still), Turbo shows pressed, and the SPIN button shows its busy dots. Turbo moves the TOTAL BET block down 47 CSS px (851 to 898 px, `u3.cjs`), the known shift handed to the ui lane (no repo change here). Item 4 is next.
-4. The base Gem Rush at 320 px, 2x, lobby hover: the lifted base tile's art and badge, read by eye. Check: the picture and the NEW badge stay inside the tile at the hover size.
-5. The notes: the thirteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+4. DECIDED 2026-12-03, no change, premise corrected (`u4/u4-base-tile-hover-320.png`, scratchpad): the base Gem Rush lobby tile on hover at 320 px, 2x. The tile carries a POPULAR badge, not NEW (the queue assumed NEW; the lobby's own text says POPULAR). The card lifts from 282 to 286 px wide, and the gold frame, crown, diamond and badge all sit inside the tile. The ruby ornament at the frame's top-right corner overhangs the frame by design and is not clipped. Item 5 is next.
+5. DONE 2026-12-03 (this line): the thirteenth queue's notes check, `tail -n 1` is this queue's last line; the fourteenth queue is written below.
 
-Items 1 to 3 are decided; item 4 is next.
+### Queue, fourteenth (2026-12-03)
+Written when the thirteenth queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Gem Rush family in the lobby at 390 px, 2x: the base, Boost and 3D tiles side by side under a "Gem Rush" search. Check: a 2x capture of the search results, read by eye: each tile's art, badge and title sit inside its tile, and the three read as one family.
+2. The base Gem Rush Paytable's top row at 320 px, 2x (the gold top prize and the bold multipliers): `k3`-style capture, read by eye. Check: the top row's multipliers are whole, and the top prize reads in gold.
+3. The base Gem Rush at 1280 px, 2x, the MEGA WIN card at rest (no win state): the card's crest and title. Check: a read of the card's crest and title at desktop width, or a recorded limit if the card needs a real reel win.
+4. The 3D Gem Rush's Paytable crown row at 390 px, 2x: the crown's symbol and its multiplier. Check: a 2x capture of the Paytable's first row, read by eye.
+5. The notes: the fourteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are open; item 1 is next.
