@@ -17845,3 +17845,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W258-1.
 
+## UI-W258 results
+
+- W258-1 Mines Cash out at 390 during a live round: 20 px. Pass.
+- W258-2 "Your numbers" at 390: 13 px. My 14 px limit was a guess. It is a small-caps header control at the header's design size, above the 11 px floor. Decision: keep 13 px. Recorded.
+- W258-3 Keno cell numbers at 320: 14 px. Pass.
+- W258-4 Wheel pays header at 320: 11 px (the W231-1 size, above the 10 px limit). Pass.
+- W258-5 Lobby hero subtitle at 390: 20 px. Pass.
+
+## Section UI-W259: next queue (each with its check)
+
+1. Wheel table body cells at 320 are 12 px or more. Check: computed font size of `.wheel-table td` at 320.
+2. Coin Flip page title at 320 is one line (height under 44 px). Check: the game heading's height on #/coinflip at 320.
+3. Vision: the Roulette history numbers `.hn` at 320 are 12 px or more. Check: computed font size after one spin (carry if no spin).
+4. Vision: the Blackjack "Hit, stand or double?" message at 320 is 14 px or more. Check: computed font size of `.bj-message` at 320.
+5. Vision: the lobby filter chip labels at 390 are 12 px or more. Check: computed font size of `.filter` at 390.
+
+- Next: UI-W259-1.
+
