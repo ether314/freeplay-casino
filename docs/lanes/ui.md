@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 931 (2026-12-03: the laps continue from `topcard`, the cursor the 1280 px lap printed; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
-1. **Review lap at 390 px from `topcard`.** Check: the six first screens from `shots --after topcard --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+1. **Review lap at 390 px from `topcard`.** DONE 2026-12-03 (pairparity, pairparityboost, oddtotal, luckyseven, luckysevenboost, twinorsuit): clean, no change. Each was reviewed at 390 px in an earlier block, and the full lists from the parser are: the Pair Parity and Pair Parity Boost routes in blocks 42, 112, 136, 160, 207, 277, 347, 394, 464, 534, 721, 744, 791, 814, 861 and 884; the Odd Total and Lucky Seven Cards routes in blocks 42, 89, 112, 136, 207, 254, 277, 324, 347, 394, 441, 464, 511, 534, 581, 721, 791 and 861; and the Lucky Seven Cards Boost and Twin or Suit routes in blocks 19, 89, 136, 184, 207, 254, 324, 371, 441, 511, 581, 698, 721, 768, 791, 838, 861 and 908 (Twin or Suit also in block 371). Each first screen was read: the Pair Parity frame with two card backs, the Both odd or both even and Mixed pills, the chip row, and Deal inside the gutter; the Pair Parity Boost frame with the same layout and its pill values; the Odd Total frame with two dice in the stage, the Odd total and Even total pills, the chip row, and Roll inside the gutter; the Lucky Seven Cards frame with two card backs, the Values total 7 and Otherwise pills, the chip row, and Deal inside the gutter; the Lucky Seven Cards Boost frame with its title on two lines as built, and the same layout; and the Twin or Suit frame with two card backs, the Same rank or same suit and Neither pills, the chip row, and Deal inside the gutter. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `twinorsuit`. Item 2 (the 1280 px lap from `twinorsuit`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`), unless the diff check in the sweep rule shows nothing it covers changed, measured from the last sweep baseline (`9fd5d722`, set by laps 930 item 2).
 3. **No full audit in this block.** Laps 931 is 1 mod 3 (931 = 3 × 310 + 1), so the full `audit all` is not due. The next full run is in laps 932 (932 = 3 × 310 + 2), where it is item 3 again.
 
@@ -7629,6 +7629,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 931 item 1 done: 390 px lap from `topcard` (six first screens, `pairparity` to `twinorsuit`) read; `check --ids` clean, exit 0; no change. Cursor: `twinorsuit`.
 - 2026-12-03: Laps backlog 930 item 2 done: 1280 px lap from `samesuit` (six screens, `samesuitboost` to `topcard`) read; `audit centre` clean, exit 0; `audit gap` ran because three covered files changed on `main` since `e32ffdfd` (`css/app.css`, `css/dice.css`, `js/features/progress.js`): `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)`, `DONE exit=0`; no change. Sweep baseline now `9fd5d722`. Cursor: `topcard`.
 - 2026-12-03: Laps backlog 930 item 1 done: 390 px lap from `aces5boost` (six first screens, `thirteen` to `samesuit`) read; `check --ids` clean, exit 0; no change. Cursor: `samesuit`.
 - 2026-12-03: Laps backlog 929 item 3 done: full `audit all` (`all1329`) exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. Next full run: laps 932.
@@ -14638,3 +14639,39 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W150-1 (arcade hub at 390 px).
+
+1. **Review lap at 390 px from `topcard`.** Check: the six first screens from `shots --after topcard --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+## Section UI-W146 queue result (2026-12-03): Q1 to Q4 clean; UI-W149-5 clean
+- UI-W146-Q1 Roulette tap sizes at 390 px: `tap-size --width 390 roulette` exit 0; 104 pointer targets, 0 under 44 px.
+- UI-W146-Q2 Lobby tile frames at 1440 px: `tile-art --widths 1440` exit 0; 280 tiles, 0 faults.
+- UI-W146-Q3 Keyboard at 1280 px, Lucky Wheel and Blackjack: `audit keyboard --ids wheel,blackjack --widths 1280` exit 0 (2 screens).
+- UI-W146-Q4 Small text on Dice at 320 px: `small-text --below 11 --width 320 --ids dice` exit 0; 0 text under 11 px.
+- UI-W146-Q5 not triggered: no lobby change this cycle.
+- UI-W149-5 (taken here so the two sessions do not run the same check): Progress at 390 px, the achievements filter row ("Locked only", "Unlocked only") and the first cards: audit `--ids progress --widths 390` exit 0; screenshot read: the labels and card titles wrap cleanly; no change.
+## Section UI-W150: next queue, by looking (2026-12-03)
+1. Achievements filter checkboxes at 320 px: `tap-size --width 320 progress` exit 0 for the two filter labels.
+2. Lobby tile grid at 1024 px: `tile-art --widths 1024` exit 0.
+3. Chip history table on Progress at 360 px: `audit --ids progress --widths 360` exit 0 plus the scrollWidth measure (equals the width).
+4. Dialogs at 320 px: `dialog-widows` exit 0 (the Paytable and "Your numbers" dialogs).
+5. Whack-a-Gem start card at 390 px: `audit --ids whackagem --widths 390` exit 0 plus a screenshot read (only if main's UI-W149-2 has not already recorded it; check the notes first).
+- Next: UI-W150-1 (achievements filter tap sizes at 320 px).
+
+
+## UI-W150 result (2026-12-03)
+
+- Item 1, arcade hub at 390 px: NOT RUN. The audit route list has no arcade hub id (the hub is reached from Progress, "Arcade: every mini-game"). Replaced in UI-W151 with routes that exist. Not a fault, a route gap.
+- Stack Tower at 320 px: audit clean; start card and three stat boxes fit; no sideways scroll.
+- Whack-a-Gem at 1280 px: audit clean; stat boxes and start card centred; no sideways scroll.
+- Vault Rush at 1280 px: audit clean; machine, balance/bet/Spin bar and decorative coin stacks clear of the controls.
+- Sloth at 390 px: audit clean; reel frame, caption, Turbo/Auto, balance and Spin fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W151: next queue, by looking
+
+1. Stack Tower at 390 px: viewport read of the start card. Check: `audit --ids stack --widths 390` exit 0 plus the viewport read.
+2. Sloth at 1280 px: viewport read of the machine and controls. Check: `audit --ids sloth --widths 1280` exit 0 plus the viewport read.
+3. Keno Boost at 320 px: viewport read of the board and pays. Check: `audit --ids kenoboost --widths 320` exit 0 plus the viewport read.
+4. Mines at 320 px: viewport read of the grid and controls. Check: `audit --ids mines --widths 320` exit 0 plus the viewport read.
+5. Vault Boost at 1280 px: viewport read of the machine and controls. Check: `audit --ids vaultboost --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W151-1 (Stack Tower at 390 px).
