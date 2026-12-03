@@ -11,6 +11,7 @@ const route = opt('--route', 'lobby');
 const sel = opt('--sel', '');
 const width = Number(opt('--width', '390'));
 const hover = args.includes('--hover'); // hover each element before sampling (desktop hover state, UI-W318)
+const hoverWait = Number(opt('--hover-wait', '0')); // UI-W368-1: ms to wait after the hover before sampling (lets a 0.9 s shine sweep finish)
 const { chromium } = require('playwright');
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum(a), lum(b)); return (hi + 0.05) / (lo + 0.05); };
@@ -37,7 +38,7 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
     const el = p.locator(`[data-tc="${i}"]`);
     const info = await el.evaluate(e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { text: e.textContent.trim().slice(0, 36), color: cs.color, clip: cs.backgroundClip + cs.webkitBackgroundClip, box: { x: r.left, y: r.top, w: r.width, h: r.height } }; });
     if (info.box.w < 2 || info.box.h < 2) continue;
-    if (hover) await el.hover({ timeout: 4000 }).catch(() => {});
+    if (hover) { await el.hover({ timeout: 4000 }).catch(() => {}); if (hoverWait) await p.waitForTimeout(hoverWait); }
     if (/rgba\(0, 0, 0, 0\)/.test(info.color) || /text/.test(info.clip)) { rows.push({ exempt: true, line: info.text }); continue; }
     await el.evaluate(e => { e.style.color = 'transparent'; e.style.textShadow = 'none'; });
     const png = await p.screenshot({ clip: { x: info.box.x, y: info.box.y, width: info.box.w, height: info.box.h } });
