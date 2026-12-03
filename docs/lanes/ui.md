@@ -14200,3 +14200,13 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
 - Measured after the change: the canvas is 151 to 224 px tall at 390 px (card 139 to 358), inside the dotted frame (inner edge at 151 px); the gem's top is whole. At 320 px the gem is whole and clear of the title.
 - Trade-off recorded: at 390 px the coin touches the top of "the" in "Welcome to the" (at 55% opacity). That is the placement the earlier V4 note already accepted: the coin sits up and to the right of the title's first line. A taller canvas (40%) showed the whole gem but covered "the" more; rejected.
 - Checks: `audit --ids lobby --widths 320,390`: clean (exit 0). `audit contrast --ids lobby --widths 390`: clean (exit 0).
+
+## Section UI-W132: the queue, by looking (2026-12-03)
+
+The measurement sweeps have no open fault. UI-W131 came from looking at a screenshot (the phone hero's gem cut at the top), so the next queue is screenshot review, each item a screen looked at as a player would, a fault fixed in a UI file, and the check that proves it.
+  1. Progress route at 390 px: screenshot, then read the card's spacing and the achievement list's first screen. Check: `audit --ids progress --widths 390` exit 0 plus the screenshot read.
+  2. Arcade at 390 px: screenshot the hub, the first two mini-game cards. Check: `audit --ids arcade --widths 390` exit 0 plus the screenshot read.
+  3. Dice game at 390 px: screenshot the table with a bet placed (the first screen). Check: `audit --ids dice --widths 390` exit 0 plus the screenshot read.
+  4. Gem Swap at 1280 px: screenshot the board. Check: `audit --ids gemswap --widths 1280` exit 0 plus the screenshot read.
+  5. Lobby at 1366 by 768: screenshot the first screen. Check: `audit --ids lobby --widths 1366` exit 0 plus the screenshot read.
+Next: UI-W132-1 (the progress route at 390 px, screenshot).
