@@ -21318,3 +21318,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
   2. UI-V9dn-2: `audit --ids roulette --widths 320,390` exit 0 after 1. Check: exit 0.
   3. UI-V9dn-3: `audit keyboard` exit 0 after 1. Check: exit 0.
 - Next: UI-V9dn-1.
+
+## UI-W314 results (2026-12-03)
+- W314-1 lobby disabled buttons: none (`button:disabled` matches nothing on the lobby). Recorded as none.
+- W314-2 full disabled sweep after the vault fix (281 routes, background): 60 routes pass, 0 fail, 220 have no disabled buttons. Lowest 5.21:1. The two vault routes (vaultkey, vaultkeyboost) now pass (previously failed at 3.90:1). Blocked item resolved.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W315: next queue (each with its check)
+
+1. Vision: the Freeplay banner and "Daily tokens" claim button text at 390 px via `text-contrast.cjs` (probe the claim button's selector first). Check: lowest recorded here.
+2. Vision: the game screens' main action buttons at 390 px (`.game .btn-primary`), pixel-sampled: each label at least 4.5:1. Check: lowest per game recorded here, with the route list used.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W315-1.
