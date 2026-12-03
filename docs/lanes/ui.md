@@ -11300,4 +11300,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `focus-return.cjs` after the UI-V58 changes (the dialogs are unchanged, so a rerun confirms it). Check: exit 0.
 5. Vision: `fold-check.cjs --width 1280 --height 800` and `--width 1024 --height 768`, and record the counts beside the UI-V56 to V58 numbers (keno and roulette, recorded). Check: a count per size and no new route.
 
-Next: UI-V59-3.
+
+- 2026-12-03: UI-V59-3 PASS: `return-text.cjs --paytable`: 256 headers, 10 Paytable returns checked, 0 mismatches (exit 0).
+- 2026-12-03: UI-V59-4 PASS: `focus-return.cjs`: 294 dialogs closed by Escape, 0 without focus back on the opener (exit 0).
+- 2026-12-03: UI-V59-5: `fold-check.cjs --width 1280 --height 800`: 2 folds (roulette and rouletteboost, Blocked), down from 6 before UI-V56. `--width 1024 --height 768` (UI-V58-3 readings): keno and kenoboost (parked), roulette and rouletteboost (Blocked), and one dice or threecard reading that varies between runs.
+- Section UI-V59 closed. Next: write UI-V60 from the Vision list before starting its first item.
+
+## Section UI-V60: the next pass on the fold and the Paytables (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: keno's Play at 1024 by 768 (parked, UI-V58-3): measure the payout pill rows and the bet panel's height below the board, and record which one is the block. Check: a written measurement of each block; no code change unless one block alone clears 20 px with the audit clean on keno at 320, 390 and 1024.
+2. Vision: roulette's table at 1280 by 800 (Blocked, UI-V56-6): a decision on the table's cell height at that window only; try one value and record it. Check: `fold-check.cjs --width 1280 --height 800` no longer lists roulette, or the attempt is recorded as the second failure.
+3. Vision: the Paytable dialogs at 320 px: the title and the first paragraph stay inside the 16 px gutter. Check: `dialog-widows.cjs` exit 0 and a measured left edge.
+4. Vision: `small-text.cjs --below 11 --width 1024` (tablet landscape, a width the lane has not measured). Check: a count per class; a fix only if a player-read line is under 11 px.
+5. Vision: `text-widows.cjs` at 1024 px (the widths the lane has not checked). Check: a written list; a fix only for a game-screen line.
+
+Next: UI-V60-4 (the 1024 small-text count), then UI-V60-5, then UI-V60-1 and UI-V60-2 (the fold work, parked in the Blocked section).
