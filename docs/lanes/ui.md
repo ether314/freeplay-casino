@@ -14541,3 +14541,10 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W147-1 (dice stat boxes at 390 px).
+
+
+## UI-W147 item 1 result (2026-12-03): dice stat values aligned
+
+- Dice at 390 px: "Payout on win" and "Profit on win" wrap to two lines; their values sat a few px lower than "Multiplier". Fix: `.game.dice .dice-stat .label` gets a min-height of 2.5em, bottom-aligned, in the phone block of css/dice.css (2 lines, games lane file, minimal change).
+- Measured value tops: 662, 662, 662 at 320 and 390 px (were uneven). Audit clean at 390 px; fold check reports no dice problem; screenshot read.
+- Next: UI-W147-2 (lobby tile grid at 1280 px).
