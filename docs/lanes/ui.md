@@ -21181,3 +21181,20 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - UI-V9df-1 (tried, reverted): a smaller headline and tagline in short landscape left the hero at 276 px and the games at 677 px. The claim card in the right column sets the hero height, not the text. Reverted. No change.
 - Finding: the claim card (title, copy, COLLECT, Add, and the featured game) is the height driver at 844x390. Shrinking it is a content decision (which of those to move), not a padding fix. Recorded for a person to judge with the compact-hero item in REVIEW.md.
 - Next: the lane's queue has no unblocked code item for landscape. The next Vision items are the games' own screens at 844x390 (the BELOW rows, 525), which the rules keep as recorded limits.
+
+## UI-W311 results (2026-12-03)
+- W311-1 disabled-button sweep, every route (`text-contrast.cjs --sel ".game button:disabled, main button:disabled"`, 281 routes, background): 58 routes have disabled buttons and pass (lowest 5.21:1); 220 have none; 2 fail: vaultkey and vaultkeyboost.
+- Failing: the disabled `.vk-door` buttons ("?", lavender rgb(157,150,201) at opacity 0.55, lowest 3.90:1 on the vault's brown background).
+- Tried (two attempts, evidence):
+  1. `body .vk-card:disabled, body .vk-door:disabled { opacity: 0.9 }`: the lowest stayed 3.90:1 on rgb(76,58,51). The door's opacity does not set the measured pixels, so the override did nothing for the door.
+  2. Reverted both overrides. Only the shared 0.75 change stays.
+- Blocked (for the lane's Blocked list): vaultkey and vaultkeyboost doors. Unblock: find what paints the brown behind the door (likely the scene's background image or an overlay in css/scene.css, `.game.vaultkey .vk-doors`) before changing the door's own style. Parked; it does not block the lane.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- W311-2 (audit on dice, pickthree, keno at 390 px after the opacity change): next.
+
+## Section UI-W312: next queue (each with its check)
+
+1. Vision: run `node tools/ui/audit.cjs --ids dice,pickthree,keno --widths 390` (foreground, time limit 3 minutes). Check: exit 0.
+2. Vision: the vault doors blocked item: read css/scene.css around `.game.vaultkey .vk-doors` and find the brown source. Check: the source named here, and a measured door ratio at least 4.5:1 or the next step recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W312-1.
