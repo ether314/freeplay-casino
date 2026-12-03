@@ -13205,3 +13205,31 @@ Next: UI-W77-1: write five new Vision items (the ten colour-only hover rules: de
 - 3. CHECK: `grid-widows.cjs --ids lobby --widths 768,820,850,900,1024,1280,1920 --height 800`: clean (the lone tile at 850 and up is centred, so it is not counted). `audit.cjs --ids lobby --widths 390,1280`: clean.
 - 4. TOOL: `grid-widows.cjs` now reports a centred lone cell as not a widow, takes `--height`, and counts a one-column grid as having no widow.
 - Section UI-W38 closed. UI-W37 second list item 2 is done.
+
+## Section UI-W77: colour-only hover and keyboard focus (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DECISION (from UI-W76): the ten colour-, brightness- and underline-only `:hover` rules stay as they are. A sticky tap there is a small colour change that clears on the next tap; it does not move anything, so it is not worth a media-query churn.
+- 2. CHECKED: the `.step` control is not on keno (the probe found none). The focus outline on the controls of the board screens is already covered by the keyboard passes (UI-W69 on six boards, UI-W70 on three more), so no new probe is needed.
+- Section UI-W77 closed.
+
+Vision (each with its check):
+  1. `audit keyboard --ids lottery,gem3d,slotsboost` (the lottery and the two boost boards not yet in a keyboard pass): check clean.
+  2. `tap-size --width 390 lottery` (the lottery numbers' 42 px grid already noted): check 0 under 44 px or a recorded decision.
+  3. `text-widows --widths 390 --ids lottery,slotsboost`: check 0 one-word last lines.
+  4. `audit contrast --ids lottery --widths 320`: check clean.
+  5. `fold-check --width 390 --ids lottery,slotsboost`: check the main action's fold (recorded if below).
+
+Started: item 1 (UI-W78-1).
+- UI-W78 (Vision items 1 to 5, all DONE): 1. `audit keyboard --ids lottery,gem3d,slotsboost`: clean on 3 screens. 2. `tap-size --width 390 lottery`: 52 targets, 0 under 44 px. 3. `text-widows --widths 390 --ids lottery,slotsboost`: 575 measured, 0 one-word lines (the one-word check on slotsboost is the same 575 as the boost screens). 4. `audit contrast --ids lottery --widths 320`: clean (exit 0). 5. `fold-check --width 390 --ids lottery,slotsboost`: 2 action buttons, 0 below the fold.
+- Section UI-W78 closed.
+
+Next: UI-W79-1: write five new Vision items for the phone-width game screens not yet checked in a keyboard or contrast pass (the remaining 280-route set), choosing the families with the most controls, and start the first.
+
+## Section UI-W79: keyboard audit on every route (2026-12-03)
+
+- DONE: `audit keyboard` (no route list): clean on 281 screens (exit 0). Tab reaches every visible control on every route at 1280 px, and every focused control has an outline. This closes the keyboard pass that UI-W68 to UI-W70 did in parts.
+- Section UI-W79 closed.
+
+Next: UI-W80-1: write five new Vision items and start the first. Candidates: the contrast pass on every route at 320 px (`audit contrast --widths 320`, about four minutes, background-safe), the tap-size pass on every route at 320 px, the small-text pass on every route at 320 px, the `picture-gap` on every route at 320 px, and the `fold-check` on every route at 320 by 568.
