@@ -44,7 +44,8 @@ const server = http.createServer((req, res) => {
 });
 
 const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) => {
-  const name = e.currentSrc.split('/').pop();
+  // fifty-sixth queue (art lane): the Paytable's icons carry a `?pt` query (their own URLs); strip it, or those rows go unjudged
+  const name = e.currentSrc.split('/').pop().split('?')[0];
   const m = name.match(/-(\d+)\.webp$/);
   const file = name.endsWith('.webp') ? (m ? +m[1] : 384) : null;
   const drawn = e.getBoundingClientRect().width * dpr;
@@ -97,6 +98,9 @@ server.listen(0, '127.0.0.1', async () => {
           // is 1.55 times and reads 48.6 dB. The 96 copy would be in band at 1.16 times and read 42.5 dB, but the shared crown srcset cannot take it (the
           // 320 px tiles fail at 36 dB, see js/lobby.js `s96`), so it would need the hero's own srcset in the ui lane's file. Bytes only (4.7 KB), accepted.
           || (routeId === 'lobby' && c.label === '1920x1080@1' && x.name === 'crown-128.webp')
+          // forty-ninth queue, item 3 (art lane, 2026-12-03): the same hero crown at 1366 by 768, 1x with WebGL off draws 83 device px too, so the
+          // 128 copy is 1.55 times here as well (bytes only, the reasoning above).
+          || (routeId === 'lobby' && c.label === '1366x768@1' && x.name === 'crown-128.webp')
           // thirtieth queue, item 1 (art lane, 2026-12-03): the hero's diamond now takes diamond-192 at 155 px (lobby.js, the 1x narrow-phone hint), and
           // the art tile at 100 px reuses that file through the shared URL: 1.92 times, sharp (45.5 dB at 155 px for the 192 copy). Bytes only, a
           // recorded limit of the same-URL reuse (see the hero crown and the 320 by 568 2x crown above).

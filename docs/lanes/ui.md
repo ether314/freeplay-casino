@@ -1689,6 +1689,22 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 959 (2026-12-03: the laps continue from `dicerunboost`, the cursor the 1280 px lap printed; the full audit is due in this block because 959 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `dicerunboost`.** DONE 2026-12-03 (cardrunboost, acefirst, acefirstboost, starpair, starpairboost, lowthreeboost): clean, no change. The earlier 390 px reviews are the Card Run Boost and Ace First routes in blocks 23, 70, 165, 188, 235, 305, 375, 422, 492, 562, 702, 749, 772, 819, 842, 889 and 912; the Ace First Boost route in blocks 47, 70, 117, 165, 235, 282, 305, 352, 375, 399, 422, 469, 492, 539, 562, 749, 819 and 889; the Star Pair route in blocks 47, 70, 117, 165, 235, 282, 305, 352, 399, 422, 469, 492, 539, 562, 749, 819 and 889; and the Star Pair Boost and Low Three Boost routes in blocks 47, 117, 141, 165, 212, 282, 352, 399, 469, 539, 726, 749, 796, 819, 866, 889 and 936. Each first screen was read at 390 px. Card Run Boost: three card backs in the striped design, the two pills in one row, the chips, Deal and the paragraph; 102% matches the header and the paragraph (704 of 22,100 at 31.02:1). Ace First and Ace First Boost: three card backs, the first two pills in one row and the third centred on its own row (the layout the audit passes), the chips, Deal and the paragraph; 96.00% and 101.98% match (the first two pills at 3:1 and 3.25:1, the third at 4.33:1 and 4.66:1). Star Pair and Star Pair Boost: ten tiles in two rows of five, the two pills in one row and "No star" centred below, the chips, Deal and the paragraph; 96.00% and 102.00% match (6× and 6.9× for two stars, 1.2× for one). Low Three Boost: three dice, the two pills in one row, the chips, Roll and the paragraph; 101.92% matches (35 of 216 at 5.29:1). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault. The printed cursor is `lowthreeboost`.
+
+## Laps backlog 958 (2026-12-03: the laps continue from `headsred`, the cursor the 1280 px lap printed; the full audit is not due in this block because 958 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `headsred`.** DONE 2026-12-03 (tailseven, aceorking, bothlow, bothhigh, sevenoreleven, samehalf): clean, no change. The earlier 390 px reviews are the Tails and Even and Ace or King routes in blocks 2, 22, 69, 164, 187, 234, 304, 374, 421, 491, 561, 701, 748, 771, 818, 841, 888 and 911; the Both Low route in blocks 2, 46, 69, 116, 164, 234, 281, 304, 351, 374, 398, 421, 468, 491, 538, 561, 748, 818 and 888; the Both High route in blocks 2, 46, 69, 116, 164, 234, 281, 304, 351, 398, 421, 468, 491, 538, 561, 748, 818 and 888; and the Seven or Eleven and Same Half routes in blocks 46, 116, 140, 164, 211, 281, 351, 398, 468, 538, 725, 748, 795, 818, 865, 888 and 935. Each first screen was read at 390 px. Tails and Even: the coin and the die, the two odds pills stacked one per row (the recorded decision), the chips, Play and the paragraph; 96% matches (3 of 12 at 2.84:1). Ace or King: one card back, the two pills in one row, the chips, Draw and the paragraph; 96% matches (8 of 52 at 5.24:1). Both Low: two card backs, the two pills in one row, the chips, Deal and the paragraph; 96% matches (380 of 2,652 at 5.7:1). Both High: two card backs, the two pills in one row, the chips, Deal and the paragraph; 95.93% matches the header and the paragraph (240 of 2,652 at 9.6:1). Seven or Eleven: the dice box, the two pills in one row, the chips, Roll and the paragraph; 96% matches (8 of 36 at 3.32:1). Same Half: the dice box, the two pills in one row, the chips, Roll and the paragraph; 96% matches (18 of 36 at 0.92:1). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault. The printed cursor is `samehalf`.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (coinmatch3, exactlytwo, lowthree, dicerun, cardrun, dicerunboost): clean, no change. The earlier 1280 px reviews are the Coin Match Three and Exactly Two routes in blocks 2, 22, 69, 164, 187, 234, 304, 374, 421, 491, 561, 701, 748, 771, 818, 841, 888 and 911; the Low Three route in blocks 2, 46, 69, 116, 164, 234, 281, 304, 351, 374, 398, 421, 468, 491, 538, 561, 748, 818 and 888; the Dice Run route in blocks 2, 46, 69, 116, 164, 234, 281, 304, 351, 398, 421, 468, 491, 538, 561, 748, 818 and 888; and the Card Run and Dice Run Boost routes in blocks 46, 116, 140, 164, 211, 281, 351, 398, 468, 538, 725, 748, 795, 818, 865, 888 and 935. Each first screen was read at 1280 px. Coin Match Three: three coins, the two pills in one row, the chips, Flip and the paragraph; 96% matches (2 of 8 at 2.84:1). Exactly Two: three coins, the two pills in one row, the chips, Flip and the paragraph; 96% matches (3 of 8 at 1.56:1). Low Three: three dice, the two pills in one row, the chips, Roll and the paragraph; 96.09% matches the paragraph (35 of 216 at 4.93:1). Dice Run: three dice, the two pills in one row, the chips, Roll and the paragraph; 96.00% matches (24 of 216 at 7.64:1). Card Run: three card backs in the striped design, the two pills in one row, the chips, Deal and the paragraph; 96.01% matches (704 of 22,100 at 29.14:1). Dice Run Boost: the header and the paragraph both say 102% (8.18:1 on 24 of 216). The covered-file check, `git diff --stat c77a28d9 origin/main -- css js index.html`, printed nothing, so no gap run was due and the gap baseline stays `c77a28d9`. The printed cursor is `dicerunboost`.
+
+## Laps backlog 957 (2026-12-03: the laps continue from `bothblackboost`, the cursor the 1280 px lap printed; the full audit is not due in this block because 957 is 0 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `bothblackboost`.** DONE 2026-12-03 (pickcoin, pickcoinboost, pickcard, pickcardboost, facepick, twofaces): clean, no change. The earlier 390 px reviews are the Pick a Coin and Pick a Coin Boost routes in blocks 21, 68, 163, 186, 233, 303, 373, 420, 490, 560, 700, 747, 770, 817, 840, 887 and 910; the Pick a Card and Pick a Card Boost routes in blocks 45, 68, 115, 163, 233, 280, 303, 350, 373, 397, 420, 467, 490, 537, 560, 747, 817 and 887; and the Face Pick and Two Faces routes in blocks 45, 115, 139, 163, 210, 280, 350, 397, 467, 537, 724, 747, 794, 817, 864, 887 and 934. Each first screen was read at 390 px. Pick a Coin and Boost: three hidden coins, the two pills in one row, the chips, Play and the paragraph; 96% and 102% match. Pick a Card and Boost: four hidden cards, the two pills in one row, the chips, Play and the paragraph; 96% and 102% match (2.84:1 and 3.08:1). Face Pick: the six face buttons, the die, the two pills stacked one per row (the recorded decision), the chips, Roll and the paragraph; 96% matches. Two Faces: two faces selected, the two pills stacked one per row (the recorded decision), the chips, Roll and the paragraph; 96% matches. The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault. The printed cursor is `twofaces`.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (threefaces, fourfaces, facepickboost, fivefaces, headshigh, headsred): clean, no change. The earlier 1280 px reviews are the Three Faces and Four Faces routes in blocks 21, 68, 163, 186, 233, 303, 373, 420, 490, 560, 700, 747, 770, 817, 840, 887 and 910; the Face Pick Boost route in blocks 45, 68, 115, 163, 233, 280, 303, 350, 373, 397, 420, 467, 490, 537, 560, 747, 817 and 887; the Five Faces route in blocks 45, 68, 115, 163, 233, 280, 303, 350, 397, 420, 467, 490, 537, 560, 747, 817 and 887; and the Heads and High and Heads and Red routes in blocks 45, 115, 139, 163, 210, 280, 350, 397, 467, 537, 724, 747, 794, 817, 864, 887 and 934. Each first screen was read at 1280 px. Three Faces: three faces selected, the two pills in one row (0.92:1), the chips, Roll and the paragraph; 96% matches. Four Faces: four faces selected, 96% matches (0.44:1). Face Pick Boost: the face row, the two pills in one row (5.12:1), the chips, Roll; the header says Player-favored · 102%, and the paragraph's 102% matches. Five Faces: 95.83% matches the paragraph. Heads and High: the coin and the die, the two pills in one row (2.84:1), the chips, Play; 96% matches. Heads and Red: the coin and the card, the two pills in one row (2.84:1), the chips, Play; 96% matches. Gap run on `c77a28d9`: `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)`, `DONE exit=0`. The covered files had changed since the gap baseline `0f0b8c85` (the art lane's comment removal in the served `css/app.css`, `66bd6daf`, and the lobby's own changes), so the run was due. The gap baseline is now `c77a28d9`. The printed cursor is `headsred`.
+
 ## Laps backlog 956 (2026-12-03: the laps continue from `doubleace`, the cursor the 1280 px lap printed; the full audit is due in this block because 956 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `doubleace`.** DONE 2026-12-03 (doubleaceboost, quadheads, quadheadsboost, flushthree, flushthreeboost, loneoneboost): clean, no change. The earlier 390 px reviews are the Double Ace Boost and Quad Heads routes in blocks 20, 67, 162, 185, 232, 302, 372, 419, 489, 559, 699, 746, 769, 816, 839, 886 and 909 (the Quad Heads route in the same blocks as Double Ace Boost); the Quad Heads Boost route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 372, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Flush Three route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Flush Three Boost and Lone One Boost routes in blocks 44, 114, 138, 162, 209, 279, 349, 396, 466, 536, 723, 746, 793, 816, 863, 886 and 933. Each first screen was read at 390 px. Double Ace Boost: two backs, the two odds pills in one row, the chips, Deal and the paragraph; 102% matches. Quad Heads and Boost: four coins, the two pills in one row, the chips, Flip and the paragraph; 96% and 102% match. Flush Three and Boost: three backs, the two pills in one row, the chips, Deal and the paragraph; 96% matches (its 96.02% rounds to 96%), and 102% matches (101.98% rounds to 102%). Lone One Boost: three dice, the two pills stacked one per row (the recorded decision), the chips, Roll and the paragraph; 102% matches (102.08%). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault.
@@ -7793,7 +7809,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 959 item 1 done: 390 px lap from `dicerunboost` clean, no change; cursor `lowthreeboost`.
+- 2026-12-03: Laps backlog 958 item 2 done: 1280 px lap from `samehalf` clean, no change; no covered change since `c77a28d9`, so no gap run. Cursor `dicerunboost`.
+- 2026-12-03: Laps backlog 958 item 1 done: 390 px lap from `headsred` clean, no change; cursor `samehalf`.
 - 2026-12-03: Laps backlog 956 item 3 first run FAILED: `audit all` on `0f0b8c85` exit 1, three contrast findings on Blackjack at 390 px ("Deal", "₿50", "Place your bet"); the isolated contrast check on those routes is clean; a second full run failed the same three lines on blackjackboost; parked in the Blocked section (two failed full runs; the isolated contrast check on the same routes is clean).
+- 2026-12-03: Laps backlog 957 item 2 done: 1280 px lap from `twofaces` clean, no change. Gap clean: 249 with a line under a stage, 31 with no line (`DONE exit=0`) on `c77a28d9`. Baseline now `c77a28d9`; cursor `headsred`.
+- 2026-12-03: Laps backlog 957 item 1 done: 390 px lap from `bothblackboost` clean, no change; cursor `twofaces`.
 - 2026-12-03: Laps backlog 956 item 2 done: 1280 px lap from `loneoneboost` clean, no change; cursor `bothblackboost`.
 - 2026-12-03: Laps backlog 956 item 1 done: 390 px lap from `doubleace` clean, no change; cursor `loneoneboost`.
 - 2026-12-03: Laps backlog 955 item 2 done: 1280 px lap from `eitherbig` clean, no change. Gap clean: 249 with a line under a stage, 31 with no line (`DONE exit=0`) on `73c89112`. Baseline now `73c89112`; cursor `doubleace`.
@@ -16947,6 +16968,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W197b-1.
 
+## UI-W197b result (2026-12-03): search text survives a filter change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. "dice" then Slots: field "dice", 0 tiles, no count (no-match). Then Table games: field "dice", 34 tiles, "34 games match “dice”". The text persists and the count follows the filter. Clean; no change.
+
+## Section UI-W198b: next queue (2026-12-03)
+1. Standing: the whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`) once after these search changes; record the result. Check: exit 0 or the failing route named with its reason.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W198b-1.
+
 ## UI-W224 results
 
 - W224-1 Hero title at 390 by 844: two lines. Pass.
@@ -16964,3 +16994,37 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Coin Flip hint copy at 1280 (line count). Check: text-widows 0 at 1280.
 
 - Next: UI-W225-1.
+
+## UI-W225 results
+
+- W225-1 Achievement toast against "Your numbers" at 390 by 844: the toast sits at 128 to 198 px, the button at 62 to 106 px; no overlap (22 px clear). Pass.
+- W225-3 Blackjack at 1280 by 800: Deal's bottom 774 (on screen); `audit --ids blackjack --widths 1280` clean. Pass.
+- W225-2 (Roulette history with ten results at 320): not run; queued below.
+- W225-4 and W225-5 (Vision: the desktop hero overlap at 1280 by 800; the Coin Flip hint at 1280): not started; queued below.
+
+## Section UI-W226: next queue, by looking
+
+1. Roulette history at 320 with ten spins at the minimum bet: the chips' rows (measured). Check: at most two rows; `audit --ids roulette --widths 320` exit 0.
+2. Desktop hero at 1280 by 800: the art against the title (overlap measured in pixels). Check: recorded; a rule only if over 6 px.
+3. Coin Flip hint at 1280 by 800: the copy's line count (measured). Check: `text-widows` 0 at 1280 (the tool runs 320, 390, 1280).
+4. Vision: the lobby's progress card at 1280 by 800 kept to one column (measured column count). Check: one column; recorded.
+5. Vision: the Keno history (the last numbers) at 390 kept to one row (measured). Check: recorded row count.
+
+- Next: UI-W226-1.
+
+## UI-W226 results
+
+- W226-1 Roulette history at 320 after ten spins: six chips in one row (the chip rule keeps it to one row at 320). `audit --ids roulette --widths 320` clean. Pass.
+- W226-2 Desktop hero at 1280 by 800: the 3D art and the title overlap by 97 px vertically but 0 px horizontally (the art sits in the right column, the title in the left). No glyph is covered. Pass; no change.
+- W226-3 Coin Flip hint line count at 1280: carried from the `text-widows` run (0 one-word last lines at 320, 390 and 1280). Pass.
+- W226-4 and W226-5 (Vision): not run; queued below.
+
+## Section UI-W227: next queue, by looking
+
+1. Lobby progress card at 1280 by 800: the column count (measured). Check: one column; recorded.
+2. Keno history at 390 by 844 after several spins: the row count (measured). Check: one row; recorded.
+3. Desktop Coin Flip at 1280 by 800: the Flip button's bottom (measured). Check: at or under 800; `audit --ids coinflip --widths 1280` exit 0.
+4. Vision: the Wheel's table at 390 with the sticky panel's overlap of its last row (measured overlap in pixels). Check: recorded; a rule only if the last row is fully hidden at scroll 0.
+5. Vision: Lucky Numbers history or board rows at 1280 kept on one screen (the Draw bottom measured). Check: at or under 800.
+
+- Next: UI-W227-3.
