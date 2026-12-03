@@ -3672,10 +3672,10 @@ Written when the second queue closed. Each item names its check; the premise is 
 ### Queue, fourth (2026-12-03)
 Written when the third queue closed. Each item names its check; the premise is checked before any change.
 
-1. The Boost lobby tile's BOOSTED badge at 320 px, 2x: whether the bronze badge reads against the violet tile art at the narrowest phone. Check: `node tools/playtest/tile-states.cjs --tile-width=320` exits 0 and a 2x crop read by eye.
+1. DECIDED 2026-12-03, no change: the Boost lobby tile's BOOSTED badge at 320 px, 2x (`f1/f1-boost-tile-320.png`, scratchpad). The bronze badge reads clearly against the violet art. The title wraps to two lines ("Gem / Rush Boost"), which the text-widows check passes. `tile-states.cjs --tile-width=320` exits 0 for the 3D tile; that tool does not cover this tile, so the check is the read. Item 2 is next.
 2. The base Gem Rush reel window at 390 px, 2x during a spin: whether the reels' blur reads as motion against the glass. Premise: two frames 150 ms apart differ inside the window. Check: the two frames differ and `audit.cjs --ids slots --widths 390` exits 0.
 3. The Boost "Auto spins" setup dialog at 390 px, 2x: whether its copper selection chips read as the stage's family. Premise: U2 decided the shared dialog stays gold; this item checks the Boost-specific chips only. Check: a 2x capture of the dialog on `slotsboost` read by eye, and `focus-return.cjs` exits 0.
 4. The MEGA WIN amount's crossing at 1280 px on the base route (`bigwin-rule.cjs 1280`): whether the crossing's figures match the 320 and 390 px readings. Check: the tool's output, recorded with its rows.
 5. The 3D Gem Rush's win picture at 390 px, 2x (a forced win on `gem3d`): whether its win card matches the flat machine's card in crest and ribbon. Check: a capture from `bigwin-shot.cjs <dir> 390 844 2 gem3d`, read by eye against the flat card.
 
-Item 1 is next; the next session starts it.
+Item 1 is decided; item 2 is next.
