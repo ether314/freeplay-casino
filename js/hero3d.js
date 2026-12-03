@@ -77,6 +77,8 @@ export async function mountHero3D(container) {
   diamond.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xbfd8ff); o.material.emissiveIntensity = 0.6; } });
   scene.add(diamond, ruby);
 
+  // the ruby's x swing, set by the hero's width in the resize callback below (art lane, round 255, ZAV5)
+  let rubyAmp = 1;
   const stopFit = fitToContainer(container, renderer, (w, h) => {
     camera.aspect = w / h;
     // a wide canvas (a phone's, 142 by 81 px) is limited by its height, so the camera comes closer there: the three models fill about 60 percent of it,
@@ -90,6 +92,9 @@ export async function mountHero3D(container) {
     // by about 20 percent: 27.80 against 23.12 at 1280 (twice), 27.99 against 23.37 at 1024
     const glow = w < 230 ? 0.6 : 0.05;
     diamond.traverse((o) => { if (o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity = glow; });
+    // the ruby's x swing is 0.9 on a desktop: at 1024 by 768 (a hero of 254 px) the full swing touched the picture's left and right edges at 0, 14 and 18 s, 7 to 9 px,
+    // so the ruby was cut off there; at 0.9 the edges are clear at 1024 and 1280 (coin coverage 7 percent on average, from 6). A phone and a tablet keep 1.0, where the sweep is clear
+    rubyAmp = w < 230 ? 1 : 0.9;
   });
   const t0 = performance.now();
   let raf = 0;
@@ -114,7 +119,7 @@ export async function mountHero3D(container) {
     // the ruby's orbit (art lane, round 255, YE5): at 0.95 it is centred on the coin and a little toward the camera, so it is in front of the coin's
     // plane for more of the turn. The sweep (tools/playtest/hero-diamond.cjs, SWEEP=1) keeps its edges clear at 320 and 1280 px over 20 seconds.
     // The depth offset is 0.6 (art lane, round 255, ZG5; it was 0.3): in front of the coin for 79 percent of its footprint at both widths, against 66 and 67
-    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.6);
+    ruby.position.set(Math.cos(t * 0.7 + 3) * rubyAmp, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.6);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
   };
