@@ -23126,3 +23126,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W372: queue (each with its check)
 1. Re-measure the tile titles in hover with the fixed tool, in the background: `--width 320 --hover --hover-wait 1500 --sel ".tile-title"`. Check: lowest at least 4.5:1, with the lowest tile named.
 - Next: UI-W372-1.
+
+## UI-W384-2 result (2026-12-03)
+- Disabled `.btn` on roulette at 390 px (Undo, Clear, Repeat last): opacity 0.75 dims the whole button, so the 60% edge is about 2.4:1 over the backdrop, and the label is dimmed too. WCAG exempts inactive (disabled) components from the 3:1 and text contrast rules, so the dim is correct and no change is needed. This closes the UI-W383 limit: a disabled button reads as disabled by its dimmed fill, edge and label together.
+- Measurement (by computed colours, estimated backdrop): not pixel-measured.
+
+## Section UI-W385: next items (queued, not yet started)
+1. Lobby: the lobby's `.btn` buttons (not on game screens) keep the same 60% edge at 1280 px. Check: probe the first visible `.btn` on the lobby at 1280 px.
+2. Game screens: the `.btn-subtle` buttons stay exempt (no edge by design). Check: the `.btn-subtle` border stays `transparent` on dice.
+- Next: UI-W385-1.
