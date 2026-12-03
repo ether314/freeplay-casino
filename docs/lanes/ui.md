@@ -11481,3 +11481,14 @@ Next: UI-V66-1.
 - 5. PASS: `title-check.cjs` and `name-check.cjs` exit 0 after the UI-V65 tool edits.
 - Section UI-V66 closed. Next: write UI-V67 from the Vision list before starting its first item.
 
+## Section UI-V67: the 1366 by 768 laptop width, on the checks the lane runs at other widths (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 1366` on the 280 routes. Check: a count per class; a fix only if a player-read line is under 11 px.
+2. Vision: `text-widows.cjs --widths 1366`. Check: no game-screen one-word last line.
+3. Vision: `arcade-hud.cjs --widths 1366`. Check: exit 0.
+4. Vision: `sr-names.cjs --width 1366`. Check: exit 0.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1366`. Check: exit 0.
+
+Next: UI-V67-1.
