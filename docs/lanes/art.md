@@ -8818,3 +8818,14 @@ Queue, three-hundred-and-twentieth, results (2026-12-03, this session)
 3. The Vault Rush Boost coins (route `vaultboost`) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>`. Check: one line for the coins and the crown.
 4. The arcade tiles' pictures (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x, scrolled to the arcade row by selector (find the tile selectors in `js/main.js`). Check: one line per tile.
 5. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twentieth, results, closed (2026-12-03, this session)
+3. The Vault Rush Boost coins (route `vaultboost`, the 3D machine's title reads VAULT RUSH BOOST 3D) at 390 by 844, 2x: DONE, no fault. The gems, the 7 and the gold bars are crisp at 2x; the coins' edges are clean (zoom: `vaultboost-reel-zoom.png`, scratchpad); the ₿ on the coins reads faintly, as already on record (REVIEW.md, the coin's ₿ item).
+4. The arcade tiles (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x, each scrolled into view by selector: DONE, no fault. Gem Stack's tower, Gem Breaker's bricks and paddle, and Gem Swap's gem grid read clearly, and the captions and ENTER are clear (sheet: `arcade/contact.png`, scratchpad).
+5. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-first (2026-12-03)
+1. The 3D HD machine (route `gemhd`, "Gem Rush 3D HD") at 390 by 844, 2x, read by eye, close enough to read the rendered gems: `node tools/playtest/art-shot.cjs 390 844 2 gemhd <out.png>`. Check: one line; a blurred or clipped gem gets its own item with the size it draws at.
+2. The Gem Rush Boost lobby tile (route `slotsboost`) at 390 by 844, 2x, scrolled to the tile by selector `a.tile[href="#/slotsboost"]`: the tile's picture, its crest (`crest-gem-boost-224.webp`) and its caption. Check: one line for the picture, one for the crest, one for the caption.
+3. The arcade row at 320 by 568, 1x (the small copies): the three arcade tiles by selector, as item 4 of queue 320 did at 2x. Check: one line per tile; a soft or clipped picture gets its own item.
+4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
