@@ -16165,3 +16165,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - Items 3 to 5 are Vision items; they stay queued for the next cycle.
 
 - Next: UI-W197-3 (the Keno pay row at phone widths).
+
+## UI-W197-3 dropped
+
+- Dropped: the Keno pay row only served the sticky Keno panel, which was reverted in UI-W196-4. The Keno pay row stays as it was. Items 4 and 5 (the Wheel result line, the Roulette panel height) were Vision items for the same sticky idea; they are dropped with it.
+
+## Section UI-W198: next queue, by looking
+
+1. Blackjack at 390 after Stand: the dealer's total and the result line on screen. Check: `audit --ids blackjack --widths 390` exit 0 plus a measurement of the result line's bottom at or above 844.
+2. Baccarat at 390 after Deal: Deal's bottom at or above 844 (UI-V81 and UI-W30-1 earlier). Check: `audit --ids baccarat --widths 390` exit 0 plus the measurement.
+3. Dice at 390 after Roll: the result line and the Roll button's bottom at or above 844. Check: `audit --ids dice --widths 390` exit 0 plus the measurement.
+4. Slots at 320: Spin's bottom at or above 844. Check: `audit --ids slots --widths 320` exit 0 plus the measurement.
+5. Tap sizes on the lobby at 320: every visible tile link at least 44 px tall. Check: `node tools/ui/tap-size.cjs` (or the lobby's tap measurement) exit 0 at 320.
+
+- Next: UI-W198-1 (Blackjack's result line at 390).
