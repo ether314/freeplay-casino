@@ -1691,6 +1691,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 965 (2026-12-03: the laps continue from `stack`, the cursor the 1280 px lap printed; the full audit is due in this block because 965 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
+1. **Review lap at 390 px from `stack`.** DONE 2026-12-03 (reaction, catch, echo, strike, lockpick, dig): clean, no change. The earlier 390 px reviews are the Quick Draw and Gem Catch routes in blocks 6, 29, 76, 171, 194, 241, 311, 428, 498, 568, 708, 755, 778, 825, 848, 895, 918 and 942; the Gem Echo and High Striker routes in blocks 6, 53, 54, 76, 123, 171, 218, 241, 288, 311, 358, 405, 428, 475, 498, 545, 568, 755, 825, 895 and 942; and the Lockpick and Gem Dig routes in blocks 30, 53, 54, 123, 147, 171, 218, 288, 358, 405, 475, 545, 732, 755, 802, 825, 872, 895 and 942. Each first screen was read at 390 px: Quick Draw's Score, Round 1 of 5 and Best boxes with the start card and Start in view; Gem Catch's Score, Lives (3 lives) and Best boxes; Gem Echo's Score and Best boxes (0 of 204 fits its box) and Round 1 of 8; High Striker's Score, Swing 1 of 5 and Best 0 of 150; Lockpick's two boxes; and Gem Dig's Score, Digs left 12 and Best 0 of 90. None of the six has an odds row, so the odds check does not apply. The second frames (page scrolled) were not read in this pass. The printed cursor is `dig`.
+
 ## Laps backlog 964 (2026-12-03: the laps continue from `plus3`, the cursor the 1280 px lap printed; the full audit is not due in this block because 964 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `plus3`.** DONE 2026-12-03 (plus3boost, threecolor, threecolorboost, firsttail, firsttailboost, coinpattern): clean, no change. The earlier 390 px reviews are the 21 Plus Three Boost and Three of a Color routes in blocks 5, 28, 75, 170, 193, 240, 310, 427, 497, 567, 707, 754, 777, 824, 847, 894, 917 and 941; the Three of a Color Boost and First Tail routes in blocks 5, 52, 75, 122, 170, 217, 240, 287, 310, 357, 404, 427, 474, 497, 544, 567, 754, 824, 894 and 941; and the First Tail Boost and Coin Pattern routes in blocks 52, 122, 146, 170, 217, 287, 357, 404, 474, 544, 731, 754, 801, 824, 871, 894 and 941. Each first screen was read at 390 px. 21 Plus Three Boost: 102.00% matches; the six pills in a two-column grid (40×, 30×, 11×, 5×, stake back, lose) match the paragraph's payouts. Three of a Color: 96.00% matches (all one color, 4 in 17, at 3.08:1). Three of a Color Boost: 102.12% matches (3.34:1). First Tail: 96.00% matches (each pick returns 96.00%; flip six 60.44:1); the six flip pills in two columns. First Tail Boost: 102.00% matches (flip six 64.28:1). Coin Pattern: 96.00% matches (6.68:1 on one pattern in eight); the eight patterns in two rows of four. The second frame of each route is the page scrolled down, as in item 1 of block 962; it was not read in this pass. The printed cursor is `coinpattern`.
@@ -7847,6 +7849,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 965 item 1 done: 390 px lap from `stack` clean, no change; cursor `dig`.
 - 2026-12-03: Laps backlog 964 item 2 done: 1280 px lap from `coinpattern` clean, no change; gap clean on `84de36c0` (249 with a line, 31 with no line), baseline now `84de36c0`; cursor `stack`.
 - 2026-12-03: Laps backlog 964 item 1 done: 390 px lap from `plus3` clean, no change; cursor `coinpattern`.
 - 2026-12-03: Laps backlog 963 item 2 done: 1280 px lap from `picksuit` clean, no change; gap clean on `29e486be` (249 with a line, 31 with no line), baseline now `29e486be`; cursor `plus3`.
@@ -17286,3 +17289,22 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: check the same reduced-motion rule for the other lift in the lobby (the game-card hover on the filter chips, if any). Check: grep the lobby's hover transforms outside `(hover: hover)` and reduced-motion blocks; probe any without a reduced-motion override.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W203b-1.
+
+## UI-W235 results
+
+- W235-1 Text widows at 320 (281 screens and the lobby): 0 one-word last lines in 4308 paragraphs and titles, the wheel's status line included. Pass.
+- W235-2 Lobby hero at 1280 by 720: title bottom 255, first tile top 886, overlap 0 px; hero card bottom 359. Pass.
+- W235-3 Keno cell hover at 1280: game cells have no hover transform, and the hovered cell sits 12 px inside the board padding. Pass.
+- W235-4 Mines cells at 390: 25 cells, all 44.0 px wide, spread 0. Pass.
+- W235-5 Jump button at 1280 by 800: display none (phone only). Pass.
+
+## Section UI-W236: next queue (each with its check)
+
+1. Lobby hero art on desktop 1280 by 800: the hero card is at most 45% of the viewport height (measured). Check: `.hero-card` height / 800 at or under 0.45, else a recorded decision.
+2. Lobby tile blurb text is not clipped at 390 (scrollHeight equals clientHeight on each `.tile-blurb`). Check: a measurement across all tiles, zero clipped.
+3. Lobby contrast: `audit.cjs contrast --ids lobby` (background, one wait) lists no tile badge or pill line.
+4. Vision: the filter chips' focus outline is visible at 390 after Tab (the outline width is at least 2 px). Check: computed `outline-width` on the focused `.filter` is at least 2 px.
+5. Vision: the "Your numbers" button at 390 is 44 px or more tall on the lobby (tap-size). Check: `tap-size.cjs --width 390 --ids lobby` reports no 44 px failures for that button.
+
+- Next: UI-W236-1.
+
