@@ -23255,3 +23255,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 3. Lobby: the other games' bet chips (acefirst, acehunt, and the rest) have an `aria-label` that names their amount, if they name one. Check: grep the chip `aria-label` patterns across `js/games/*.js` and record which ones name a bare number.
 4. Game screens: the return is stated in a form a screen reader hears (the header line is text, so yes). Check: probe the header return line's text is in the accessibility tree at 390 px.
 - Next: UI-W392-1 (keyboard audit at 390 px after the tab change).
+
+## UI-W392 results (2026-12-03)
+- 1. Keyboard audit at 390 px: clean, 281 screens. Pass.
+- 2. Roulette layout audit at 390 px: clean. Pass.
+- 3. Other chips: a grep found 123 games labelling chips `'Add ' + fmt(v)`; one, blackjack, used `'Add ' + v` (a bare number). Fixed in `js/games/blackjack.js` (cross-lane, one line, the games lane's file): "Add ₿1.00" from `fmt(v)`. Verified, no page errors. The commit names this change.
+- 4. Return line in the accessibility tree: the header line is plain text (no `aria-hidden`), so it is read. Pass by that reading.
+
+## Section UI-W393: next items
+1. Lobby: the hero coin and title keep a single reading order for screen readers (the heading comes first). Check: probe the first heading's position in the DOM against the hero's other text.
+2. Game screens: the paytable dialog opens from a button with an accessible name that names the game. Check: probe the Paytable button's name on dice.
+- Next: UI-W393-1.

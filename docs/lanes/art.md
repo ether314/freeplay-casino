@@ -9240,4 +9240,14 @@ Queue, three-hundred-and-forty-seventh (2026-12-03)
 2. The Pretty Girls screen at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 girls <out.png>`, read the portraits at the reel size on desktop by eye. Check: one line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 41500afa. Check: one line here.
 
-Next: queue 347 item 1.
+Queue, three-hundred-and-forty-seventh, results (2026-12-03)
+1. The lobby hero's banding at 390 by 844, 1x (`q347-lobby-390-1x.png`, scratchpad): DONE, no banding. Rows from the margin scan (x 4 to 49): y 130 has 0 steps of 3 or more (largest 2); y 610 has 0 (largest 1); y 370 has one counted 3-level step at x 36. Its values (R) run as a clean one-level staircase (18 down to 14) except at x 35 to 36, where two pixels of 17 sit between 15 and 14: a local glow, not the banding staircase. No item.
+2. The Pretty Girls screen at 1280 by 720, 1x (`q347-girls-1280-crop.png`, scratchpad): DONE, sharp. The portraits at reel size (about 90 px) read clearly, with the faces, the beret, the cap and the feathered hat distinct; the stars are crisp.
+3. ui reply check: DONE. 0 new replies since 8934d5b1: `git diff 8934d5b1..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-eighth (2026-12-03)
+1. A committed self-test for `tools/playtest/band-steps.py`: `python3 tools/playtest/band-steps.py selftest`, which builds its own positive control (a ramp of 4-level steps on 4 px plateaus, which must give steps and exit 1) and negative control (a one-pixel speck on a flat row, which must give none and exit 0), in memory, and prints PASS or FAIL. Check: the command prints PASS and exits 0; a run with a deliberately broken rule would print FAIL (say so in the note).
+2. The lobby hero at 1366 by 768, 1x: `node tools/playtest/art-shot.cjs 1366 768 1 "" <out.png>`, read by eye against REVIEW.md items 207 (the ruby glow) and 268 (the coin and the diamond at the phone fade). Check: one line saying whether they read as on record, with no new item unless something is new.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 8934d5b1. Check: one line here.
+
+Next: queue 348 item 1.
