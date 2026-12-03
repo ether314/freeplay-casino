@@ -16369,3 +16369,8 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: the search field keeps its text when a game is entered and the player returns to the lobby (or it clears; decide and record). Check: probe enter a game and go back via the "Lobby" link; record the state; if the text is lost, keep it and record.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W186b-1.
+
+- W202-2 Wheel pays table rows at phones up to 560 px: padding 4 px top and bottom (css/app.css). Table height 222 to 198 px; Spin's bottom 953 at 390 (was 977), 930 at 360, 948 at 320. `audit --ids wheel --widths 320,360,390` clean. The check (table under 200 px) is met; Spin at or above 844 is not: the remaining 110 px are the bet panel and the stage. Note: UI-W195-1 recorded Spin at 605 at 320 measured after a spin; a static measurement today gives 948, so the post-spin layout differs, and the 605 figure is not a static fold.
+- W202-3 (the hint under Spin at 390): not started; stays queued.
+
+- Next: UI-W202-3.
