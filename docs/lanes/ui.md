@@ -7696,7 +7696,19 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: M1 done: on landscape phones (430 px high and less) the blackjack panel's top margin and gap are 8 px (`css/app.css`). Fresh load at 844 by 390: Deal bottom 373 px (was 391), in view. Audit clean on blackjack and blackjackboost. Next: M2.
 - 2026-12-03: M2 part done (tooling): `landscape-check.cjs` opens a fresh page per route and waits 1000 ms before measuring (was one shared page and 400 ms). At 844 by 390 blackjackboost now reads in view (no longer listed). At 667 by 375 it still reads 684 px under the check's six parallel pages, while a single fresh page measures 358 px in view (`m4` run, scratchpad), so the remaining reading is a load-timing artifact of parallel pages, not a screen fault. Count: 526 main actions below the viewport. Open: give the check one page at a time for the 667 by 375 route, or wait for the 3D table to settle before the read.
 - 2026-12-03: M3 clean: `picture-gap.cjs --min 10` exits 0 (100 pictures, 0 closer than 10 px). M4 clean: `arcade-hud.cjs --widths 320,390` exits 0 (9 routes, no overflow or null), and `--control` passes its positive control. M5 clean: `return-text.cjs --lobby` exits 0 (254 tiles stating a return, 0 mismatches) and `--paytable` exits 0 (10 Paytable returns, 0 mismatches). The 'no return on screen' lines are informational, not failures.
-- 2026-12-03: queue, next five (each with its check; N1 is next):
+- 2026-12-03: N1 clean: keyboard audit (background, pid waited): `KEYBOARD: clean (281 screens)`, `DONE exit=0`.
+- 2026-12-03: N2 clean: full audit (background, pid waited): `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`.
+- 2026-12-03: N3 clean: under-13 px text 0 at 1440 by 900 and 0 at 1920 by 1080.
+- 2026-12-03: N4 clean: `title-check.cjs` exits 0 (280 tab titles, 0 mismatches); title sizes at 1366 show two sizes (26px on 255, 30.4px on 9).
+- 2026-12-03: N5 clean: under-11 px text 0 at 320 px.
+- 2026-12-03: queue empty after N1 to N5; five new items written (Vision-sourced) below. P1 is next.
+- 2026-12-03: queue, next five (each with its check; P1 is next):
+  - P1: under-13 px text at 320 px (`small-text.cjs --below 13 --width 320`). Find the worst class and fix it in its own file, keeping the 16px gutter. Check: the count drops, and `audit.cjs --widths 320` is clean on the route.
+  - P2: tablet portrait at 768 by 1024 (`small-text.cjs --below 13 --width 768 --height 1024`). Check: 0, or each class fixed in its own band rule.
+  - P3: small phone at 320 by 568 (`fold-check.cjs` with a 320 by 568 viewport if it takes one, else `small-text.cjs --height 568 --width 320` for the sizes). Check: the main button count does not rise, and the audit is clean at 320.
+  - P4: smallest landscape (`landscape-check.cjs --viewports 568x320`). Pick one route where the main action can move up a few pixels. Check: the route drops off the list, and the blackjack boost check (M2) still reads in view at 844 by 390.
+  - P5: text widows at 768 (`text-widows.cjs --widths 768`): paragraphs and game hints only, not lobby titles. Check: the non-title count is 0, and the audit is clean on the touched screens.
+
   - N1: keyboard audit in the background (`node tools/ui/audit.cjs keyboard --report FILE`, one explicit pid wait). Check: clean, or each unreachable or unoutlined control fixed in its own file.
   - N2: the full audit in the background (`node tools/ui/audit.cjs all --report FILE`, about eight minutes, one pid wait). Check: `ALL: clean`, `DONE exit=0`.
   - N3: desktop sizes at 1440 by 900 and 1920 by 1080: `small-text.cjs --below 13` at each. Check: 0 elements at both, or each class fixed in its own band rule with the Spin or Start still in view.
