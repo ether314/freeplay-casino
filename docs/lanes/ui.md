@@ -21793,3 +21793,18 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the Paytable close ring and the dialog text at 390 px in hover (the Close button, `--hover --open Paytable --sel "[role=dialog] button"`). Check: lowest recorded, at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W332-1.
+
+## UI-W333 results (2026-12-03)
+- 1. Keyboard audit (`audit keyboard`, 281 screens at 1280): exit 0, "clean". Pass.
+- 2. Layout audit (`audit --widths 320,390`): exit 0, "clean (280 game screens and the lobby)". Pass.
+- 3. Landscape check (`landscape-check.cjs`): exit 1 by design (rows print), 526 "below" and 2 lobby rows, the same recorded limits as before. Not grown. Pass.
+- 4. Keno bet line at 320 by 700: 3 controls, 0 under 44 px, line 75 px tall. Pass.
+- 5. Lobby contrast (`audit contrast --ids lobby`): exit 0, "clean (2 screens at 390, 1280 px)". Pass.
+
+## Section UI-W334: next queue (each with its check)
+1. `node tools/ui/return-text.cjs`: each game's header return ("102% return") against its note. Check: exit 0, or each mismatch recorded with the copy fix (a copy change in the game's file, named in the commit).
+2. `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`: heading and browser-tab names against the lobby tile names. Check: both exit 0, or each mismatch recorded.
+3. `node tools/ui/dialog-widows.cjs` at 390 px: paragraphs in "Your numbers" and each Paytable whose last line is one word. Check: exit 0, or each widow recorded with its fix.
+4. `node tools/ui/focus-return.cjs --width 390`: focus back on the opener after Escape at 390 px. Check: exit 0, recorded here.
+5. `node tools/ui/small-text.cjs --below 11`: visible text under 11px at 390 px on every route. Check: the count recorded here (a measurement, exit 0).
+- Next: UI-W334-1.
