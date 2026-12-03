@@ -18181,3 +18181,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W271-1 Horses and Blackjack controls at 390: Horses ghost buttons (½, 2×, Clear) change while pressed (matrix 0, -1). Blackjack ghost buttons change (matrix 0, -1). Blackjack Deal sinks 2 px (matrix 0, 2) on a fresh read; an earlier single-shot probe read "none" and was not repeated as a fix, so this is recorded as a pass on the second measurement. Pass, no change.
 - Next queue: none open in UI-W271. Vision items for the next section: a Roulette skip control to Spin (games-lane file, cross-lane note first).
+
+## UI-W272 results
+
+- W272-1 Press sweep: `tools/ui/press-sweep.cjs` presses each visible enabled control on each route at 390 px, releases off the control (no click, no state change), and reports any control whose transform and shadow do not change. Covered controls and text links styled as links are skipped and counted. A full run over all routes is in progress; its gaps go in the next results block.
+- W272-2 Lobby category filters: no press state (sweep gap). Fixed in css/app.css: `body .filter:active:not(:disabled)` sinks 2 px. Sweep on roulette, slots, lobby: 0 gaps.
+- Next: read the full sweep report and fix each real gap as its own item (W272-3 onward).
