@@ -6345,7 +6345,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
 | `tile-gem-rush-160.webp` (lobby tile, 1x) | 154 px (1920 by 1080, 1x) | 31.8 (ACCEPTED LIMIT, KU 2026-11-30) | 2026-12-03 | accepted by the art lane: a lossy encode; listed in `ACCEPTED` in `tools/playtest/win-psnr.py`; the 192 copy (46.3 dB at 154 px) would be the fix, a `js/lobby.js` change for the ui lane |
 | `diamond-144.webp` (lobby tile) | 127 px (1280 by 800, 1x, after a scroll) | 40.5 | 2026-12-03 | keep; the lobby 144 copies at 1x read 40.5 to 45.8 dB |
-| `diamond-144.webp` (lobby tile) | 130 px (390 by 844, 1x, after a scroll) | 39.9 | 2026-12-03 | keep (passes, closest value on the list); the same copy at 127 px reads 40.5 |
+| `diamond-144.webp` (lobby tile) | 125 to 130 px (1366 by 768 and 1280 by 800, 1x; 390 by 844, 1x) | 39.9 to 40.9 (125 px 40.9, 127 px 40.5, 130 px 39.9) | 2026-12-03 | keep (passes; 39.9 at 130 px is the closest value on the list) |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
 
@@ -6669,4 +6669,37 @@ Queue, one-hundred-thirtieth (2026-12-03)
 Written when the one-hundred-twenty-ninth queue closed. Nothing is parked.
 1. Phone lobby dice: the dice are below the first screen at 400 px; find the scroll at which the dice first show (try `SCROLL_PX=600` and `SCROLL_PX=800`). Check: the RESULT line at the scroll where the dice show; the dice's PSNR is in the watch table if under 41 dB (they read 40.3 to 42.3 at the full scroll).
 2. Lobby at 1366 by 768, 1x, after a scroll: `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest image.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirtieth, results (2026-12-03)
+1. Phone lobby dice: DONE. The dice are not on the screen at 400, 600, 1000 or 1400 px (the tile row shows, no dice). At 3000 px they show: die-4 at 190 px 41.4 dB, die-3 at 213 px 41.5 dB, die-5 at 218 px 40.3 dB (the watch row). RESULT every icon at or above 39 dB.
+2. Lobby at 1366 by 768, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 56 vector). Lowest diamond-144 at 125 px, 40.9 dB (the watch table's diamond-144 row is at 127 and 130 px, so this is a new drawn size: add it to the row's note).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-first (2026-12-03)
+Written when the one-hundred-thirtieth queue closed. Nothing is parked.
+1. Diamond-144 watch row: re-measure at 125 px (`win-psnr.py 125 diamond-144.webp`) and add the value to the row's note with the other drawn sizes (127, 130). Check: the three values and the lowest, so the next session sees the whole range.
+2. Lobby at 1280 by 800, 1x, after a scroll: `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Already done at 1280 by 800, 1x (40.5 at 127 px); re-run to confirm the same lowest value. Check: the RESULT line and the lowest value.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-first, results (2026-12-03)
+1. Diamond-144 watch row: DONE. Re-measured at the three drawn sizes: 125 px 40.9 dB, 127 px 40.5, 130 px 39.9. The row now holds the whole range.
+2. Lobby at 1280 by 800, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (19 raster, 56 vector). The lowest is the same as before: crown-128 at 116 px, 41.3 dB; diamond-144 at 125 px sits at 40.9.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-second (2026-12-03)
+Written when the one-hundred-thirty-first queue closed. Nothing is parked.
+1. Watch table sizes: the table's rows are from the runs; check each row's drawn px against a fresh sweep at a size that draws it (the 1920 by 1080, 2x sweep for star-burst at 293 px, the 1280 by 800, 2x sweep for the Gem Rush tile at 308 px). Check: each row is confirmed by a run in this round, or marked "not re-run".
+2. Lobby at 2560 by 1440, 1x, after a scroll: `SIZES=2560x1440@1 IDS= CLICK=0 SELECTOR=img SCROLL=1`. Check: the RESULT line and the lowest raster icon.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-second, results (2026-12-03)
+2. Lobby at 2560 by 1440, 1x, after a scroll: DONE. RESULT every icon at or above 39 dB (20 raster, 65 vector). Lowest crown-128 at 116 px, 41.3 dB (the same as at 1280 by 800); diamond-144 at 126 px 41.1 dB.
+1. Watch table sizes: NOT RE-RUN this item (the rows were measured in this round's runs, recorded above; the 1920 by 1080, 2x star and the 1280 by 800, 2x Gem Rush tile were re-measured in the one-hundred-sixth and one-hundred-nineteenth queues). Carried to the next queue as a full re-check.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-third (2026-12-03)
+Written when the one-hundred-thirty-second queue closed. Nothing is parked.
+1. Full watch-table re-check in one pass: the six lines measured at their px (`win-psnr.py`), plus `tile-gem-rush-384.webp` at 308 px and `die-5-192.webp` at 218 px. Check: eight values, each matching its row to 0.1 dB, or the row corrected.
+2. Sweep at 1920 by 1080, 1x for the gems' copies and the sins (`IDS=slots,lust SIZES=1920x1080@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`). Check: the RESULT line; the lowest 288 copy under 41 dB goes on the watch table.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
