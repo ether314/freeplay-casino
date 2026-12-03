@@ -6398,6 +6398,11 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `diamond-96.webp` | 88 px (320 by 568, 2x) | 39.6 | 2026-12-03 | keep; a 128 copy measures 47.7 dB (proposal in cross-lane.md) |
 | `crown-96.webp` | 88 px (320 by 568, 2x) | 40.1 | 2026-12-03 | keep (same as diamond) |
 | `star-288.webp` | 206 px (1366 by 768, 2x) | 40.3 | 2026-12-03 | keep; the 384 master is the only other copy; games-lane decision |
+| `crown-64.webp` | 60 px (1280 by 720, 1.25) | 39.6 | 2026-12-03 | keep; the 96 copy reads 49.0 at 60 px, but the 96 costs 3.9 KB more on every 1x Paytable open (the 64 reads 45.6 at 48 px), and `sizes` cannot split 1.25 from 2x |
+| `amethyst-64.webp` | 60 px (1280 by 720, 1.25) | 39.8 | 2026-12-03 | keep (same as crown; the 96 reads 49.4 at 60 px) |
+| `emerald-64.webp` | 60 px (1280 by 720, 1.25) | 40.0 | 2026-12-03 | keep (same as crown; the 96 reads 50.3 at 60 px) |
+| `topaz-64.webp` | 60 px (1280 by 720, 1.25) | 40.2 | 2026-12-03 | keep (same as crown; the 96 reads 50.2 at 60 px) |
+| `ruby-64.webp` | 60 px (1280 by 720, 1.25) | 40.8 | 2026-12-03 | keep (same as crown; the 96 reads 50.4 at 60 px) |
 | `envy-win-288` (sin) | 162 to 164 px (1920 by 1080, 1x) | 40.6 to 40.7 | 2026-12-03 sweep | keep (passes) |
 | `envy-288` (sin) | 165 to 167 px | 40.6 to 40.7 | earlier window, not re-measured | keep |
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
