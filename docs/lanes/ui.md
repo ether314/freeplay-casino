@@ -17979,3 +17979,23 @@ The last queues were font-size reads that pass by construction. This queue start
 
 - Next: UI-W265-1.
 
+## UI-W265 results
+
+- W265-1 Roulette Spin keyboard focus at 390: 3 px solid outline (gold), focus-visible. Pass. (Spin is disabled with no bet, so the check places one red bet first; a disabled button cannot take focus.)
+- W265-2 Keno pop under reduced motion after one draw: `knPop` runs at 0.01 ms. Pass.
+- W265-3 Touch hover: the tile lift is inside `@media (hover: hover)` (css/app.css, the tile hover rule), so touch devices never get the lift and a tap leaves no stuck hover. Pass by construction; verified by reading the rule.
+- W265-4 Blackjack contrast at 390 and 1280: clean (2 screens). Pass.
+- W265-5 Roulette contrast at 320: clean (1 screen). Pass.
+
+All five W265 items pass. Visible-problem items found no new fault this cycle.
+
+## Section UI-W266: next queue (each with its check)
+
+1. Tab order on Roulette reaches the bet spots and Spin in a sensible order (no focus trap, no skipped Spin). Check: a Tab walk on #/roulette at 390 records the first 40 stops and Spin appears in them.
+2. Keno picks announce their state: each `.kn-cell` has `aria-pressed` that flips on a pick. Check: after one pick, the attribute is `true`.
+3. Vision: the Lottery number cells expose `aria-pressed` after a pick. Check: after one pick, `aria-pressed` is `true` on that `.lt-num`.
+4. Vision: the Coin Flip Heads and Tails buttons have a visible pressed state after a click (transform or shadow differs from rest). Check: computed transform or box-shadow changes during :active.
+5. Vision: the lobby filter chip `.on` state is announced (`aria-pressed` or `aria-selected`). Check: the selected chip has one of those attributes set to true.
+
+- Next: UI-W266-1.
+
