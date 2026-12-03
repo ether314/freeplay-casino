@@ -6900,3 +6900,13 @@ Queue, one-hundred-forty-eighth (2026-12-03)
 1. Win sweep at 1920 by 1080, 1x (slots): `SIZES=1920x1080@1 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 2. Paytable at 1366 by 768, 1x (slots): `SIZES=1366x768@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 or 64 copy drawn.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-forty-eighth, results (2026-12-03)
+1. Win sweep at 1920 by 1080, 1x (slots): DONE. 8 copies at 146 to 158 px, RESULT every copy at or above 39 dB; star-burst-288 at 146 px reads 42.2 dB, the watch row's value.
+2. Paytable at 1366 by 768, 1x (slots): DONE. 8 raster icons at 48 px, all at or above 39 dB; the values equal the 768 by 1024 run (lowest diamond-64 at 45.2 dB).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-forty-ninth (2026-12-03)
+1. Win sweep at 1440 by 900, 2x (slots, a size not yet in the sweep set): `SIZES=1440x900@2 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+2. Paytable at 1440 by 900, 2x (slots): `SIZES=1440x900@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copies at 48 CSS px (96 device px).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
