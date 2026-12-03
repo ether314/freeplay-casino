@@ -14985,21 +14985,35 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W162-1 (Vault Key at 390 px).
 
-## Section UI-W154 result (2026-12-03): five items clean, five screenshots read
+## UI-W162 result (2026-12-03): all clean
 
+- Vault Key at 390 px: audit clean; both card rows, odds pills, chips, bet row and Deal fit.
+- Gem Swap at 390 px: audit clean; board, Hint and New board, and the instruction line fit. Base state only: the selection state after one tap is not yet read (carried into W163).
+- Progress at 1280 px: audit clean; level, challenge, chest and bonus cards sit in two columns.
+- European Roulette at 1280 px: audit clean; wheel, chip button and the full table fit.
+- Dice Roll at 320 px: audit clean; roll display, odds slider, the three stat boxes (labels wrap to two lines) and the chip row fit. The Roll button sits at the fold, which is expected.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W163: next queue, by looking
+
+1. Gem Swap at 390 px after one tap on a gem: viewport read of the selected-gem state. Check: `audit --ids gemswap --widths 390` exit 0 plus a viewport read taken after one tap.
+2. Sloth at 320 px: viewport read of the reels and Spin row. Check: `audit --ids sloth --widths 320` exit 0 plus the viewport read.
+3. Mines at 1280 px: viewport read. Check: `audit --ids mines --widths 1280` exit 0 plus the viewport read.
+4. Keno at 1024 px: viewport read of the board and Play row. Check: `audit --ids keno --widths 1024` exit 0 plus the viewport read.
+5. Vault Boost at 390 px: viewport read of the reels and Spin row. Check: `audit --ids vaultboost --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W163-1 (Gem Swap selection state at 390 px).
+
+## Section UI-W154 result (2026-12-03): five items clean, five screenshots read
 - UI-W154-1 Bingo at 390 px: audit exit 0; screenshot read: call board, FREE cell and the status line fit; "Quickest bingo" wraps in its box. No change.
 - UI-W154-2 Scratch Card at 320 px: audit exit 0; the 3 by 3 card, chips and Bet row fit. No change.
 - UI-W154-3 Plinko at 768 px: audit exit 0; board, nine bins and Drop fit. No change.
 - UI-W154-4 Wheel at 390 px: audit exit 0; `fold-check --ids wheel` reports Spin at 1008 px, the recorded limit (UI-W109 item 5), no new fold.
 - UI-W154-5 High-Low Boost at 1280 px: audit exit 0; table, Deal and bet row fit. No change.
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-
 ## Section UI-W155: next queue, by looking (2026-12-03)
-
 1. Mines Boost at 320 px: `audit --ids minesboost --widths 320` exit 0 plus a screenshot read.
 2. Keno Boost at 768 px: `audit --ids kenoboost --widths 768` exit 0 plus a screenshot read.
 3. Vault Rush at 1280 px: `audit --ids vaultrush --widths 1280` exit 0 plus a screenshot read.
 4. Lobby at 390 px, the first two tile rows: `fold-check --ids lobby --width 390` prints the recorded first-tile position (UI-W98); no new change.
 5. Progress at 390 px, Chip history table: `audit --ids progress --widths 390` exit 0 plus the scrollWidth read.
-
 - Next: UI-W155-1 (Mines Boost at 320 px).
