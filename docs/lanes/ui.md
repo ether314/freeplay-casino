@@ -19633,3 +19633,14 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bc-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9bc-3.
 
+
+- W286-2 resolved (pass). Cause: the earlier runs used forced clicks on the bet, which did not register. A plain click on a spot enables Spin (checked: no page errors). Spin stays disabled after a spin because the bets are cleared, which is by design (`spinBtn.disabled = busy || total() === 0`). Measured after one spin at 320 px, with the strip scrolled into view: strip 375 to 405 px, Spin 576 to 628 px, no overlap; one result in the history; no sideways scroll. Pass.
+- Lesson for the next check: use plain clicks on the bet controls; `force: true` is for the animated spot only.
+
+## Section UI-W287: next queue (each with its check)
+
+1. Vision: Roulette, Dice and Blackjack at 320 px after one round: the result text does not overlap a control. Check: a bounding-box overlap measurement on each result line against the nearest button.
+2. Vision: the Keno pick grid at 390 px has the Play button reachable in one scroll. Check: fold-check already records Play at 1469 px; measure the scroll count to Play and record it as the decision.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W287-1.
