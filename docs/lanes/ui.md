@@ -16427,3 +16427,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W204-1 (Wheel at 320, Spin at or under 900) and W204-5 (sticky Spin for the Wheel): not started; queued.
 
 - Next: UI-W204-1.
+
+## UI-W204-1 result
+
+- W204-1 Wheel at 320: the bet line stays on one row up to 340 px (the BET caption hidden, the Spin and tool padding a step tighter; css/app.css). Spin's bottom 828 (was 932), no sideways scroll, `audit --ids wheel --widths 320` clean. Pass (check: at or under 900). Decision: the BET caption is hidden on this screen at 320 only; the amount still shows the bet. Rejected: a smaller Spin (the 44 px rule keeps it), and a shorter pays table (already at 198 px).
+- W204-5 (sticky Spin for the Wheel): not started; stays queued.
+
+- Next: UI-W204-5.
