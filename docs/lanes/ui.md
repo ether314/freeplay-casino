@@ -15657,6 +15657,25 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W182-1 (lobby hero art clearance at 360 and 390 px).
 
+## UI-W182 result (2026-12-03)
+
+- Lobby hero art at 360 and 390 px (item 1): measured by eye on the captures (the measuring script missed the art's elements). At 360 px the coin's bottom sits about 4 css px above the cap height of "the" (clear). At 414 px the red gem under the coin touches the top of "the" (about 0 to 2 css px). Decision: keep the layout at 360 and 390 px; at 414 px the touch is recorded here and queued as W183-3 (a scoped nudge of the flat-hero gems, `css/scene.css`, under the 420 px container). The art is decorative and hidden from screen readers; no text is covered.
+- Vault Rush at 360 px after one spin (item 2): audit clean, hscroll 0. "No win this spin.", the reels, Balance and Win fit; the Spin row is in the first screen.
+- Dice at 360 px after one roll (item 3): audit clean, hscroll 0. "Rolled 35. You win ₿4.60!" and the stat boxes fit; the Roll button sits at the bottom edge of the first screen (cut off, reachable by scrolling). Queued as W183-1.
+- Sloth at 360 px after one spin (item 4 in W181's list, item 5 here): audit clean, hscroll 0. "No win this spin.", the reels and the Spin row fit on the first screen.
+- Progress at 360 px, settings (item 4): audit clean, hscroll 0. The two checkboxes sit centred on their two- to three-line labels, not on the first line. Decided to top-align them (queued as W183-2).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W183: next queue, by looking
+
+1. Dice at 360 px: bring the Roll button onto the first screen (measure its bottom at 360 by 844; reduce the stat boxes' padding and the roll-meter height at 380 px and under, Dice only). Check: `audit --ids dice --widths 360` exit 0 plus the measurement that Roll's bottom is at or above 844.
+2. Progress settings at 320 and 360 px: top-align the checkbox with the first line of its label. Check: `audit --ids progress --widths 320,360` exit 0 plus the measurement that each checkbox's top is within 4 px of its label's first line.
+3. Lobby hero at 414 px: nudge the flat-hero red gem and crown clear of the "the" cap height (scene.css, under the 420 px container). Check: `audit --ids lobby --widths 414` exit 0 plus the measurement of the gap (2 px or more).
+4. Keno at 360 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 360` exit 0 plus the viewport read.
+5. Roulette at 360 px after one red chip: read the table and the bet row. Check: `audit --ids roulette --widths 360` exit 0 plus the viewport read.
+
+- Next: UI-W183-1 (Dice at 360 px, the Roll button on the first screen).
+
 ## Section UI-W167 carried reads and UI-W168 result (2026-12-03): one fix (lobby blurbs level above 1040 px)
 - UI-W168-1 lobby search "dice" at 1280 px (carried from UI-W167-2): audit exit 0; screenshot read showed a fault: "Dice Climb Boost" wraps its title to two lines and "Dice Climb" stays on one, so the blurbs of one row started 28 px apart (blurb top 236 px against 264 px, measured at 1041, 1280 and 1440 px). FIXED: `@media (min-width: 1041px) { .tile-title { min-height: 3em } }` at the end of `css/app.css`, the same two-line reserve the 481 to 1040 px bands already keep. Measured after: every blurb of the row starts at 264 px at 1041, 1280 and 1440 px. Checks after: `audit --ids lobby` exit 0 at 1280 and 1440 px; `tile-art --widths 1280` exit 0; screenshot read at 1280 (blurbs and ENTER level). CHANGELOG line added.
 - UI-W168-2 Hi-Lo at 1280 px (carried from UI-W167-3): screenshot read: felt, Deal, chips and bet row fit. No change.
