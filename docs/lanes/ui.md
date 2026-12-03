@@ -23196,3 +23196,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W373: queue (each with its check)
 1. Re-measure the tile captions in hover with the fixed tool at 320 px, in the background (`--width 320 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1 with the lowest tile named.
 - Next: UI-W373-1.
+
+## UI-W389 results (2026-12-03)
+- 1. Back link hover, 390 px: text-decoration changes from none to underline (colour unchanged). Pass, a non-colour change.
+- 2. Jump chip press, 390 px: pressed moves up 1 px and the fill goes from 6% to 14% white. Pass.
+- 3. Bet chip press, 390 px: the chip scales to 1.06 on press (`matrix(1.06, …)`). Pass.
+- 4. Filter selected state: the selected tab changes weight (600 to 800) and edge (28% to full gold), beyond colour. Its selected state is exposed as `role="tab"` with `aria-selected="true"` (`aria-pressed` was the wrong attribute to check). Pass.
+- 5. Search placeholder on focus: rejected. The placeholder stays fully visible on focus (opacity 1, same colour), so the hint remains readable while typing. Clearing it would remove the hint the player reads. Recorded as a decision, no change.
+
+## Section UI-W390: five more Vision items, each with its check
+1. Lobby: the filter tabs can be moved between with the arrow keys (role=tab pattern). Check: probe ArrowRight on the first `button.filter` moves focus to the second.
+2. Game screens: the "Your numbers" dialog's title is announced (has `aria-labelledby` or a heading). Check: probe the dialog's accessible name at 390 px.
+3. Lobby: tile links have an accessible name that includes the game's name. Check: probe `a.tile` `aria-label` or text content for the first 5 tiles.
+4. Game screens: the header title is a level-1 or level-2 heading. Check: probe `.game-head h1, .game-head h2` exists on dice.
+5. Lobby: the search count is announced politely (`aria-live`). Check: probe `.search-count` `aria-live` attribute.
+- Next: UI-W390-1 (arrow keys on the filter tabs).
