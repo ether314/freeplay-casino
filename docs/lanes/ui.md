@@ -18282,3 +18282,32 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 1. Vision: mark the blurb match too (the blurb is the second line; same helper). Check: probe "bonus" marks the blurb text in a tile; `contrast --ids lobby` exit 0. Decide after the probe whether it reads calmly; record either way.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W223b-1.
+
+## UI-W223b result (2026-12-03): blurb marks decided no
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Blurb matches stay unmarked. Reason: a common word such as "bonus" or "dice" appears in many blurbs, so marking them would mark most second lines of the grid and crowd it. The name mark (UI-W222b) already shows the match on the title. Decision recorded; no code.
+
+## Section UI-W224b: next queue (2026-12-03)
+1. Vision: the no-match line's query quote uses the query as typed (not lowercased): check the probe "DICE" reads "No games match “DICE”" for zero results, or "68 games match “DICE”" for a match.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W224b-1.
+
+## UI-W224b result (2026-12-03): query shown as typed
+- Decision: `queryShown` keeps the trimmed query as typed for the two messages; `query` stays lowercased for matching and marks. Rejected: lowercasing only the display (would lose the typed case).
+- Probe: "DICE" → "68 games match “DICE”"; "ZZZZ" → "No games match “ZZZZ”. Clear search"; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-W225b-1 (Vision list to be refilled before the next section).
+
+## UI-V9-1 result (2026-12-03): the "/" key moves to the search
+- Decision: "/" focuses `input.game-search` from anywhere on the lobby, but not while a field has focus or a `.modal-backdrop` is open. The listener removes itself once the lobby is replaced. Rejected: a visible hint chip (clutter on a phone; the shortcut is for desktop keyboards).
+- Probe: "/" from the page focuses `game-search`; typing "dice" fills it; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+
+## Section UI-V9b: next queue (2026-12-03, from the Vision list)
+1. UI-V9b-1 (Vision): a search typed and then a game opened keeps the search on return, or clears it on purpose. Check: probe "dice", open the dice tile, go back by history; record which the lobby does and make it match the decision. Files: js/lobby.js.
+2. UI-V9b-2 (Vision): Enter in the search opens the one game shown when the search leaves exactly one match. Check: probe "keno" (one match) and press Enter, the route is `#/keno`; a multi-match query does nothing on Enter.
+3. UI-V9b-3 (Vision): the search field has a visible label on desktop widths (the placeholder vanishes on type). Check: at 1280 px the field has a text label or an aria-only label is confirmed; record the decision. Files: css/app.css only if a label is added.
+4. UI-V9b-4 (Vision): the count line says "No games" when the active filter has no games in the search, without the no-match button. Check: probe a filter chip plus a query that matches only other categories; the no-match text names the search and the category. Files: js/lobby.js.
+5. UI-V9b-5 (Vision): the lobby's "/" shortcut is named in the empty-search placeholder on desktop widths only (1024+). Check: placeholder text at 1280 px reads "Search 281 games (press /)" and phone widths keep the short placeholder; audit clean at 390.
+- Next: UI-V9b-1.
+
