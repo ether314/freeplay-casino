@@ -13771,3 +13771,8 @@ The UI-W107 list passes with no change. Five new Vision items, each with its che
   4. Picture gaps on the lobby and the progress route: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
   5. Focus return on Paytable and "Your numbers" dialogs at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
 Next: UI-W108-1 (the progress card's keyboard focus at 390 px).
+
+<<<<<<< HEAD
+- UI-W107 (ui lane, measured): `audit keyboard --widths 390` across all 281 screens: clean (exit 0). Every visible control is reached by Tab at phone width and shows a focus style. This is the first full keyboard pass at 390 px; the earlier full pass was at 1280 px.
+=======
+>>>>>>> origin/main
