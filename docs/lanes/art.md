@@ -7392,3 +7392,13 @@ Queue, one-hundred-eighty-ninth (2026-12-03)
 3. ui reply check, repeats each run: 0 replies, or the number found, on origin/main. Check: one line here.
 
 Queue, one-hundred-eighty-seventh, second session (2026-12-03, claude/festive-wright-aizz9r): items 1 and 2 re-checked after the tile change on main: 1440 by 900 and 1536 by 864, 1x, every icon at or above 39 dB; the tile's 154 px copy is the 192 px file (42.9 dB against the 576 px webp master, `paytable-sweep.cjs`). The 1x tile change (item 3) was made on main by another art session before this one shipped, so this session's copy of that change was dropped and main's `js/lobby.js`, `tools/playtest/win-psnr.py`, CHANGELOG entry and 192 file are kept. Only `tools/assets/machine-webp.py` differs from main: it writes `tile-gem-rush-192.webp` lossless (`LOSSLESS_VARIANTS`, 26,986 B from the same source) and no longer writes the retired 160 copy. That script output is not byte-identical to main's 32,306 B copy; the script already did not reproduce several shipped machine pictures byte for byte, so the shipped file is kept.
+
+Queue, one-hundred-eighty-ninth, results (2026-12-03)
+1. Lobby at 320 by 568, 2x, after a 400 px scroll: DONE. Tile at 276 px reads 40.3 dB (384 copy); RESULT every icon at or above 39 dB, 1 raster checked, 1 vector skipped.
+2. Sins and slots at 390 by 844, 2x (background, one wait): DONE. RESULT every copy at or above 39 dB; the 288s at 126 to 130 px read 42.2 to 45.1 dB (greed 42.2 to 42.3, envy 43.3, wrath 45.1).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-ninetieth (2026-12-03)
+1. Lobby at 1920 by 1080, 2x, no scroll (a full-HD 2x first screen, not yet measured): `SIZES=1920x1080@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the tile's 384 copy at 2x is the one to watch).
+2. Win sweep at 1920 by 1080, 1x, slots and lust (the sins at full HD 1x, a size not yet run for the sins): `IDS=slots,lust SIZES=1920x1080@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, in the background with one wait for exit. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
