@@ -22550,3 +22550,15 @@ Every measured row is at least 4.5:1. The gradient-filled headings are exempt un
 3. Vision: `audit contrast` after this session's changes (the keno static rule, UI-W336, has no colour change, so this is a confirmation): `node tools/ui/audit.cjs contrast --ids lobby,keno`. Check: exit 0, recorded here.
 4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
 - Next: UI-W356-1.
+
+## UI-W356 results (2026-12-03)
+- 1. Result colours at 320 px: sic bo 7.96:1 or better, hi-lo 8.21:1 or better, craps 6.72:1 or better. All pass.
+- 2. Lobby at 320 px: `.jump-chip` (after `--visit dice,slots`) 2 measured, lowest 16.50:1; `.featured` 17.92:1. Pass.
+- 3. `audit contrast --ids lobby,keno`: exit 0, "clean (4 screens at 390, 1280 px)". Pass.
+
+## Section UI-W357: next queue (each with its check)
+1. Vision: the lobby's `.tile-blurb` at 320 px (the caption at the phone's narrowest width; 390 was measured in UI-W351 only through hover at 1280 in UI-W347a). Check: lowest recorded, at least 4.5:1.
+2. Vision: the Paytable dialogs at 320 px for slots and gem3d (`--open Paytable --hover`). Check: lowest per game recorded.
+3. Vision: the game screen headers' return line ("102% return") at 390 px, colour only (the copy is checked by return-text, the colour by this). Check: lowest recorded, at least 4.5:1.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`; marker scan before every commit.
+- Next: UI-W357-1.
