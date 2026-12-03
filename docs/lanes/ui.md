@@ -13884,3 +13884,6 @@ Next: UI-W114-1 (tile frames at 768 px).
 - UI-W114 item 1 DONE: `tile-art --widths 768,1024`: 560 tiles, every frame inside its tile, 0 faults (exit 0). Covers item 2 too (1024 is in the same run).
 - UI-W114 item 4 DONE: `text-widows --widths 768 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 Next: UI-W114-3 and -5 (320 px frames; the 1024 px blurbs).
+- UI-W114 item 3 DONE: `tile-art --widths 320 --min 0`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
+- UI-W114 item 5 DONE: `small-text --below 11 --width 1024 --ids lobby`: 0 under 11 px on the lobby (exit 0).
+- Section UI-W114 closed (all five items run, all clean).
