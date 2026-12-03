@@ -13598,3 +13598,6 @@ Next: UI-W100-3 (the tile grid's columns at 390 and 320).
 - UI-W100 item 3 DECIDED (no change, by arithmetic): the tile grid is `minmax(min(250px, 100%), 1fr)` with a 20 px gap, so two columns need 520 px of grid width. A 390 px phone has 358 px of content, so every phone is one column at 320, 360 and 390 px. A two-column phone grid would need tiles under 250 px, which the 44 px tap and the tile art do not allow. Not changed.
 - UI-W100 item 4 DONE: the Gem Swap readout at 1280 by 800: all five messages are one line (exit 0).
 Next: UI-W100-5 (the keyboard pass after the lobby's CSS changes; none made in this queue, so the pass is `audit keyboard --ids lobby` once more).
+- UI-W100 item 5 DONE: `audit keyboard --ids lobby`: clean (exit 0).
+- Section UI-W100 closed (items 2 to 5 done or decided; item 1 is the features-lane cross-lane note still to write: the card's two open labels and the 1466 px figure).
+Next: write the cross-lane note for item 1 in docs/lanes/cross-lane.md (the features lane reads it), then the next queue.
