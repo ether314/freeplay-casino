@@ -4398,3 +4398,16 @@ Written when the seventy-fifth queue closed. Two open items on the lobby's Gem R
 Items 1 and 2 are closed; item 3 closes the queue. The lobby tile is at 1.25 to 1.39 times its drawn size at every width measured, inside the rule.
 
 Next: the seventy-seventh queue, to be written from the lane's Vision list in the next run. The lane's open items are the ui lane's questions (the Close overlap at 320 px, the "Gem Rush 3D HD" tile), which need a ui-lane answer before the art lane acts.
+
+Queue, seventy-seventh (2026-12-03)
+Written from the lane goal when the seventy-sixth queue closed (the sizing sweep was complete, and the ui questions had no answer). Each item is a look or a decision, with its check named.
+
+1. DECIDED 2026-12-03, no change: the "Gem Rush 3D HD" tile question (fifty-third queue). The art lane makes no tile for it: the card is a ui-lane entry, the lobby's other Gem Rush tiles are art, and no answer is in `cross-lane.md`. The card stays a text card; the decision is the art lane's to keep until the owner says otherwise.
+2. DECIDED 2026-12-03, no static defect: the base Gem Rush at 390 by 844, 2x (`q28/q77/slots-390.png`): the plaque, the bulb ring, the five reels, the Turbo and Auto pills and the SPIN read cleanly.
+3. DECIDED 2026-12-03, no static defect: the Boost Gem Rush at 390 by 844, 2x (`q28/q77/slotsboost-390.png`, and the later capture `slotsboost-390-late.png`, cropped to `boost-reels-crop.png`). The first capture showed a small crown in the top row of one reel; the later capture, after the reels had moved, showed a faded seven at the top of another. Both are mid-motion frames of the reel, not a fixed asset fault.
+4. DECIDED 2026-12-03, no change: the 3D Gem Rush at 1280 by 800, 2x (`q28/q77/gem3d-390.png`, a desktop capture despite the name): the crystals, the plaque, the bulb ring, the drum and the controls are clean, with no pink facet or square edge.
+5. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 4 are closed; item 5 closes the queue.
+
+Next: the seventy-eighth queue, from the same look at the lobby at 390 by 844, 2x (the tiles, the search results and the first-load tile sizes), to be written in the next run.
