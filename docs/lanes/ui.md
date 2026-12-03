@@ -12605,7 +12605,11 @@ Section UI-W35 closed.
 - Check: `text-widows.cjs --widths 390 --ids arcade,progress` prints 0 one-word last lines, and `text-widows.cjs --widths 390 --ids lobby` still 0.
 - Next: UI-W36-1: find where the Arcade and Progress lines render, apply the join, run the check above, then ship with `node tools/lane/ship.cjs --smoke arcade,progress,dice,slots`.
 
-Next: UI-W36-1.
+- UI-W36-1 DONE: `.pg-page p, .pg-page .muted.small { text-wrap: balance }` in css/app.css (the features files are untouched, so no cross-lane line was needed). `text-widows --widths 390 --ids arcade,progress`: 683 measured, 0 one-word last lines (was 7). `--ids lobby`: 0. Rejected: rewording the copy (features lane's choice) and a non-breaking space in the features files (cross-lane edit when balance does the job).
+
+- UI-W36-2 (measured after the rule): `text-widows --widths 320,1366 --ids arcade,progress`: 2 one-word lines remain: 320 px Arcade "Crack the three-digit code in ten guesses", 1366 px Progress "Play five different mini-games." The rule did not fix these two, so the check is not yet passing at those widths.
+
+Next: UI-W37-1: find why `balance` leaves those two lines alone (the Arcade blurb sits in a table cell, and the Progress line may be a `.small` that the rule misses). Fix in css/app.css, then rerun the same two-width check and `--widths 390` until all three are 0, then `audit.cjs --ids lobby,arcade,progress --widths 320`.
 ## UI-W31-1 (2026-12-03): the bet line on one row (Dice and Baccarat), a decision made by the lane
 - Decision: the bet line on phones is one row, not two. Its children at 390 px are the bet label (32 px), the amount (67), the tool buttons (156) and the main button (84 to 116). They fit one 358 px row once the gap is 6 px, the tool buttons have 8 px side padding and the main button has 12 px. The alternative I rejected: hiding the bet label on phones (it is the only word for the amount, and removing copy is not a layout fix).
 - Measured: Dice bet line 112 px (two rows) to 56 px (one row); Dice's Roll at 390 by 844 now 0 folds (was 890 after UI-W30-2). Baccarat's bet line 112 px to 56 px; Baccarat's Deal now 0 folds (was 895).
