@@ -19441,3 +19441,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9au-4 (Vision): the tile grid is a list or has `role` so a screen reader counts the games. Check: `#game-tiles` role or element type exposes the count. Files: js/lobby.js only if it fails.
 5. UI-V9au-5 (Vision): `node tools/ui/audit.cjs keyboard --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9au-1.
+
+## UI-V9au results (2026-12-03)
+- V9au-1: the jump chip reads "Dice Roll Table" (name, then category). Pass.
+- V9au-2: decision: the featured card and the tile for "Gem Breaker" share a name. The featured card has its own "TODAY'S FEATURE" label read first, so the two are distinct entries; no change. Pass.
+- V9au-3: FIXED. The "ENTER" cue on each tile was read as part of the name. Change: `aria-hidden="true"` on `.tile-play` (js/lobby.js). textContent still includes the word (the DOM keeps it, for sight); the attribute removes it from the accessibility tree. Lobby audit at 390 exit 0. Pass.
+- V9au-4: decision: `#game-tiles` stays a plain container. Its children are links, which screen readers list and count when Tab moves through them. Changing it to a list would need wrapper elements in every tile. No change. Pass.
+- V9au-5: `audit keyboard` exit 0. Pass.
+- Next: UI-V9av (the UI-V9au queue is done).
+
+## Section UI-V9av: next queue (2026-12-03)
+1. UI-V9av-1 (Vision): the tile's blurb has a non-breaking space before its last word (already set), and the title too; verify no orphan at 320 with `node tools/ui/text-widows.cjs --widths 320`. Check: exit 0 or recorded limits. Files: js/lobby.js only if it fails.
+2. UI-V9av-2 (Vision): the `.tile` hover/focus lift does not shift layout (no visible jump) at 1280. Check: the tile's bounding box is unchanged after focus. Files: css/app.css only if it fails.
+3. UI-V9av-3 (Vision): the "JUMP BACK IN" heading is not read twice (its `.label` is not also an `aria-hidden` duplicate). Check: the heading text appears once in the accessibility text. Files: js/lobby.js only if it fails.
+4. UI-V9av-4 (Vision): the lobby's `aria-live` regions (count, no-match, live-region) do not duplicate on a page load. Check: `document.querySelectorAll('[aria-live]')` count is stable across two loads. Files: js/lobby.js only if it fails.
+5. UI-V9av-5 (Vision): `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9av-1.
