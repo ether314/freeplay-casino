@@ -7423,3 +7423,30 @@ Queue, one-hundred-ninety-second (2026-12-03)
 1. Sins at 390 by 844, 1x (the phone's 1x copies, not yet run): `IDS=lust SIZES=390x844@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any sin copy under 39 dB named, and a 288 copy line present (if none draws, say so).
 2. Lobby at 1440 by 900, 2x, no scroll (the laptop's 2x first screen, not yet measured): `SIZES=1440x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+1. Lobby at 1920 by 1080, 2x, no scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q190-lobby-1920x1080x2.txt`, scratchpad). The Gem Rush tile at 308 px is the 384 copy at 39.8 dB, the closest on this screen (0.8 dB above the bar; a lossless 384 would add to every 2x screen's first load, so not changed).
+2. Win sweep at 1920 by 1080, 1x, slots and lust: DONE, RESULT every copy at or above 39 dB (25 copies drawn, `q190-winsweep-1920x1080x1.txt`, scratchpad). The sins reach the 165 px band here (162 to 164 px): the sloth 288 reads 41.2 dB and the pride 288 54.5 dB against their masters; the lossy sloth master is the limit, as in queue 185. Nothing changed.
+3. ui reply check: 0 new ui-to-art entries on origin/main (`cross-lane.md`); the newest is the 320 px Paytable note, answered in queue 186.
+
+Queue, one-hundred-ninety-first (2026-12-03)
+1. Lobby at 1024 by 768, 1x, after a 400 px scroll (a landscape tablet at 1x, not yet in the lobby sweep set; the lazy tiles need the scroll): `SIZES=1024x768@1 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named, and the Gem Rush tile's copy and dB named.
+2. Lobby at 768 by 1024, 1x, after a 400 px scroll (a portrait tablet at 1x; 2x is measured): `SIZES=768x1024@1 IDS= CLICK=0 SELECTOR=img SCROLL_PX=400 node tools/playtest/paytable-sweep.cjs`. Check: the same as item 1.
+3. ui reply check, repeats each run: 0 new ui-to-art entries on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-first, results (2026-12-03)
+1. Lobby at 1024 by 768, 1x, after a 400 px scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q191-lobby-1024x768x1.txt`, scratchpad). The Gem Rush tile at 154 px is the 192 copy at 46.3 dB; the lowest is the die at 41.7 dB.
+2. Lobby at 768 by 1024, 1x, after a 400 px scroll: DONE, RESULT every icon at or above 39 dB (7 raster copies, `q191-lobby-768x1024x1.txt`, scratchpad). The tile is the 192 copy at 46.3 dB; the lowest is the die at 41.7 dB.
+3. ui reply check: 0 new ui-to-art entries on origin/main.
+
+Vision (hundred-and-nineteenth, 2026-12-03; from the hundred-and-eighteenth list, item 2: the lobby's symbols at 1x 320)
+1. DONE, PASS, no change: the lobby at 320 by 568, 1x, after a full scroll (`SCROLL=1`): 14 raster copies, every one at or above 39 dB (`v118-lobby-320x568x1-full.txt`, scratchpad). The crown's 128 copy reads 46.8 dB at 96 px, the diamond's 144 copy 48.5 dB at 99 px, the seven's 96 copy 42.8 dB at 95 px. The lowest is the die-5 128 copy at 40.8 dB at 109 px, 1.8 dB above the bar; no change.
+2. Check the die-5 copy at 109 px against its 384 master in PIL, the same method as the table. Check: one figure in this block; under 39 dB means a lossless 128 for the die-5 (a new copy, its bytes recorded).
+3. A new check, not yet in the sweep set: the lobby at 1280 by 800, 1x, after a full scroll (the desktop 1x, the widest common 1x). Check: RESULT line; any raster copy under 39 dB named.
+4. The Gem Rush HD paytable's 192 copies at 390 by 844, 2x (the 104 device px draw in the HD table, already at 170 KB of icons): read whether the 144 copy would pass there (the bytes are paid only when the Paytable opens). Check: one dB figure per icon at 104 px in the notes; no change unless one is under 39.
+5. The ui reply check, one line per run. Check: one line here.
+
+Vision (hundred-and-nineteenth), results (2026-12-03)
+2. DONE by the sweep: the die-5 128 copy at 109 px reads 40.8 dB against its master (`win-psnr.py`, the same method as the PIL check; the sweep's table is `v118-lobby-320x568x1-full.txt`). Above 39 dB, so no lossless copy is needed.
+3. DONE, PASS, no change: the lobby at 1280 by 800, 1x, after a full scroll: 19 raster copies, every one at or above 39 dB, 56 vector icons skipped (`v119-lobby-1280x800x1-full.txt`, scratchpad). Lowest: the die-5 at 40.8 dB (109 px), the die-4 at 41.2 (107 px). The Gem Rush tile is the 192 copy at 46.3 dB at 154 px.
+
+Vision (hundred-and-nineteenth), item 4 (DONE, a change, cross-lane for the games lane): the HD and Vault Paytables at 390 by 844, 2x took the 192 copies (104 device px, 1.85 times). The 144 copies are lossless now (commit 0d4518ea, after the 18th Vision 3 band was set when they were lossy at 34 to 36 dB), and they read 47.6 to 52.2 dB at 104 px in the browser (`v119-after-144-390x844x2.txt`, scratchpad), against 48.8 to 53.6 on the 192. Change: `js/games/gem3d.js` `spriteIcon`, `dev > 120 ? 192`, `dev > 90 ? 144` (was `dev > 90 ? 192`). Saves about 64 KB on opening the Paytable at a 2x phone. Other bands unchanged (`paytable-sprites.cjs`: 14 Paytables, 0 failing). Smoke: `ship.cjs --smoke gemhd,gem3d,vaultrush,dice,blackjack` passed. CHANGELOG entry under the art lane.
+Open question for the record: the 18th Vision 3 figures (144 at 34 to 36 dB) came from the lossy copies, so they do not contradict the lossless 144s now.

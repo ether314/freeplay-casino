@@ -1689,10 +1689,25 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 1040 (2026-12-03: the laps run from `dragontigerboost`; 1040 is an audit block (mod 3 = 2), so it has item 3; block 1040 is complete when items 1, 2 and 3 are done)
+
+1. **Review lap at 390 px from `dragontigerboost`.** DONE (2026-12-03). Shots: `shots --after dragontigerboost --count 6 --widths 390` for chuckaluck, chuckaluckboost, horses, horsesboost, baccarat and baccaratboost; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. Chuck-a-Luck: the pills 1:1, 2:1 and 11.36:1 match `chuck-rules.js` (`PROFIT`) and the 96% matches `simulate-chuck` (96.0000%); the Boost's 2.88:1, 11.12:1 and 102% match `BOOST_PROFIT` and the simulator (102.0000%). Horse Race: 96% and 102% match `horses-math.js` (5.76 and 6.12 times the stake) and `simulate-horses`. Baccarat: the header's "98.9% best bet" is the Banker's 98.9360% (`simulate-baccarat`); the base tie's "85.9%" is 85.8830%; the Boost's Player 1.07 to 1 (101.89%), Banker 1.02 to 1 (102.15%) and Tie 9.69 to 1 (102.01%) match the simulator's 101.8949%, 102.1450% and 102.0099%. Layout note, measured by eye at 390 px and not changed here: the three Baccarat zone buttons do not line up, because the Banker's label takes three lines in both variants and the Player's takes two, so the odds lines sit at different heights. It is an open item below. Cursor for item 2: `baccaratboost`.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1040d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+3. **The full `audit all`, and `audit gap` when the diff calls for it.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1040.txt` run in the background, with its pid in `.git/lane-waiting` and one wait for its exit (never polled), and the report read once: `ALL: clean` and `DONE exit=0`. Then `git diff --stat 3155891d..origin/main -- js css index.html`; if it shows a change, `node tools/ui/audit.cjs gap --report <scratchpad>/gap1040.txt` must exit 0 with `GAP: clean`; if it shows nothing, write that it was skipped.
+
+The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 to 3 here, the lane keeps at least three open items. One more is open from item 1 of this block: the Baccarat zone odds lines, which sit at different heights. Measure first (`shots` at 390 and 1280 px of `baccarat` and `baccaratboost`, the zone row), then align the zone labels in the lane's own stylesheet; no rule before the measurement.
+
+## Laps backlog 1039 (2026-12-03: the laps run from `coinflip`; 1039 is not an audit block (mod 3 = 1), so there is no item 3; block 1039 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `coinflip`.** DONE (2026-12-03). Shots: `shots --after coinflip --count 6 --widths 390` for hilo, hiloboost, scratch, scratchboost, plinko and plinkoboost; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. Hi-Lo and Hi-Lo Boost: the headers read 96% and 102%, and `simulate-hilo` gives 96.0000% and 102.0000% at every rank and call. But `payoutFor` in `js/games/hilo-math.js` floors each win to the whole cent, which takes the shipped return below the figure: over the playable calls, Hi-Lo averages 95.77% at ₿1 (single calls from 95.38% to 96.00%) and 95.96% at ₿5; Hi-Lo Boost averages 101.84% at ₿1 and 101.96% at ₿5. The simulator calls `odds()` directly, so it cannot see the floor. Decision: the copy stays, since the average rounds to the 96% and 102% it shows, and the rounding goes to the games lane (cross-lane log, 2026-12-03, `hilo-math.js`). Rejected: rewording the copy here, because the payout is the games lane's to change. Scratch Card and Scratch Card Boost: the headers read 96% and 102%; the pays read 1.5×, 3×, 10× and 50×, and 1.58×, 3.21×, 10.65× and 53.1×, matching `scratch-math.js` (`simulate-scratch`: 96.0000% and 102.0000%); every pay is a whole cent at a whole-₿ stake. Plinko and Plinko Boost: the bin pills read 6.08×, 2.0×, 1.10×, 1.0× and 0.40× (96%), and 6.43×, 2.12×, 1.15×, 1.07× and 0.43× (102%), matching `plinko-math.js` (`simulate-plinko`: 96.0000% and 102.0000%); at ₿5.00 every bin is a whole cent (6.43× pays ₿32.15, 0.43× pays ₿2.15). Cursor for item 2: `plinkoboost`.
+2. **Review lap at 1280 px from `plinkoboost`.** DONE (2026-12-03). Shots: `shots --after plinkoboost --count 6 --widths 1280` for mines, minesboost, keno, kenoboost, dragontiger and dragontigerboost; each first frame read. Mines: the Boost's header reads "102% return", but the base header had no return, while its note states 96%. The base header now reads "Reveal safe cells · 96% return", mirroring the Boost (cross-lane change for the games lane, `js/games/mines.js`, one line; checked by `audit --ids mines,minesboost` at 390 and 1280, clean, and `return-text` on all 280 routes, 0 mismatches). Mines' multiplier labels show two decimals; the profit label and the cash-out use the same `Math.round` cent, so the profit shown is the cent paid, and a label times ₿5.00 can differ from it by a cent. Keno: the pills match `keno-math.js` and `simulate-keno` (96.0000% and 102.0000%); at ₿5.00 every pill is a whole cent (10 hits pays ₿5,724,302.55 base and ₿6,082,071.30 Boost; 4 hits pays ₿5.00 and ₿5.35). Dragon Tiger: 96% matches `simulate-dragon` (96.1538%); Dragon Tiger Boost reads "1.13 to 1" and "102.15%", matching `dragontiger-math.js` and the simulator (102.1538%); a tie returns half the stake, a whole cent at a whole-₿ stake. Cursor for block 1040: `dragontigerboost`.
+
+The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
+
 ## Laps backlog 1038 (2026-12-03: the laps run from `slotsboost`; 1038 is not an audit block (mod 3 = 0), so there is no item 3; block 1038 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `slotsboost`.** NEXT. Check, as written: `shots --after slotsboost --count 6 --widths 390 --out <scratchpad>/lap1038`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1038d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+1. **Review lap at 390 px from `slotsboost`.** DONE (2026-12-03). Shots: `shots --after slotsboost --count 6 --widths 390` for vaultboost, pride, greed, wrath, envy and sloth; the first and scrolled frame of each read. `audit --ids` on the six: clean, exit 0. `fold-check` on the six: 0 folds, 0 gaps. The Paytable dialogs were opened and read at 390 px (no page errors). Seven Sins (pride, greed, wrath, envy, sloth): the rungs match `PAYTABLE` and the dialog says "Long-run return is 99%" (`simulate-slots-exact`: 99.0000% for the default machines); every rung and the star scatter (×2, ×12, ×60) is a whole cent at the ₿5.00 stake (line bet ₿0.50). Vault Rush Boost 3D (vaultboost): the rungs match `BOOST_PAYTABLE`, and "about 102%" matches `simulate-holdwin` (102.0880%, Monte Carlo 101.63% ± 0.51). Its Hold & Win text read the base figures (GRAND ×257, where the boost pays ×265.07): fixed in `js/games/vault3d.js` (cross-lane, shipped as 28e770cf, merged as b989951e); the Boost now reads "0.52× and 10.31×", "MINI ×20.63, MINOR ×51.57, MAJOR ×154.71" and "GRAND, ×265.07", and the flat Vault Rush text (the `vaultrush` route, same file) is unchanged. Eleven of the Boost's line rungs pay a fraction of a cent at ₿5.00 (the same sub-cent question as Gem Rush Boost, already in `cross-lane.md`). Cursor for item 2: `sloth`.
+2. **Review lap at 1280 px from `sloth`.** DONE (2026-12-03). Shots: `shots --after sloth --count 6 --widths 1280` for gluttony, lust, girls, gemhd, boostdice and coinflip; each first frame read. Gluttony, Lust and Pretty Girls: the Paytable rungs match `PAYTABLE` (read in the dialog at 390 px, the text does not depend on width), the dialog says 99% (`simulate-slots-exact`: 99.0000%), and the rungs are whole cents at the ₿5.00 stake. Gem Rush 3D HD (gemhd): the dialog says 101%, matching `GEM_PAYTABLE` (`simulate-slots-exact`: 101.0000%). Its five-of-a-kind rungs read as whole numbers (×3137 for ×3137.12, ×26352 for ×26352.19), a display rounding that put the top rungs up to ten cents out at ₿5.00; fixed in `js/games/gem3d.js` line 614 (cross-lane, shipped as ee01a5f8): the values now show to two decimals. This reverses the whole-number choice of UI-W101 for these rungs. The widest value still fits the 320 px dialog, with about 2 px to spare, and `audit --ids gemhd --widths 320,390` is clean; a tighter fit, recorded here. Boost Dice: the header reads 102%, the multiplier 2.04× (102 ÷ 50, exact), a ₿10.20 payout and +₿5.20 profit on ₿5.00 (whole cents); `simulate-bonus`: 101.991% to 102.000% across chances and modes. Coin Flip: "Right call pays 2.04× · 102% return", ₿10.20 on a ₿5.00 right call; `simulate-bonus`: 102.000%. The Gem Rush sub-cent rungs (eight on Gem Rush, eleven on the Boosts) stay logged in `cross-lane.md` for the games lane. Block 1038 is complete. Cursor for the next block: `coinflip`.
 
 The open queue stays under block 1033 (the Ace First pill row and the Coin Match Three Boost title), with the other `×` pills queued in block 1034 item 1 (`cherryscatter`, `fourdice`, `longestrun` and `vaultkey`). With items 1 and 2 here, the lane keeps at least three open items.
 
@@ -8320,6 +8335,11 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1040 item 1 done (390 px `dragontigerboost` to `baccaratboost`): twelve frames read; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps; every return and pill matches its math and simulator (Chuck-a-Luck, Horse Race, Baccarat). One layout note is recorded as an open item (the Baccarat zone odds lines sit at different heights). Cursor `baccaratboost`; item 2 (1280 px) is next.
+- 2026-12-03: Laps backlog 1039 item 2 done (1280 px `plinkoboost` to `dragontigerboost`): six first frames read; the base Mines header now states its 96% return, as its note and the Boost's header do (cross-lane, `js/games/mines.js`, one line); Keno, Keno Boost, Dragon Tiger and Dragon Tiger Boost match their math and simulators. Block 1039 complete; block 1040 (laps from `dragontigerboost`, with the full audit as item 3) is next.
+- 2026-12-03: Laps backlog 1039 item 1 done (390 px `coinflip` to `plinkoboost`): twelve frames read; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Plinko and Scratch pills, pays and headers match their math and simulators. Hi-Lo's headers match `simulate-hilo`, but the shipped payout floors each win to the cent and lands 0.04 to 0.23 points under the figure shown at ₿1 and ₿5; the games-lane question is in cross-lane.md, and nothing is changed here. Cursor `plinkoboost`; item 2 (1280 px) is next.
+- 2026-12-03: Laps backlog 1038 item 2 done (1280 px `sloth` to `coinflip`): six first frames read; the Seven Sins, Pretty Girls and Gem Rush 3D HD returns match `simulate-slots-exact`, Boost Dice and Coin Flip match `simulate-bonus`; the Gem Rush 3D HD top rungs were rounded to whole numbers, now shown to two decimals in `gem3d.js` (cross-lane, `ee01a5f8`; fits 320 px, tightly). Block 1038 complete; block 1039 (laps from `coinflip`) is next.
+- 2026-12-03: Laps backlog 1038 item 1 done (390 px `slotsboost` to `sloth`): twelve frames read; Seven Sins and Vault Rush Boost paytable dialogs read at 390 px, returns match `simulate-slots-exact` and `simulate-holdwin`; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Vault Rush Boost's Hold & Win text fixed in `vault3d.js` (cross-lane, `b989951e`). Cursor `sloth`; item 2 (1280 px) is next.
 - 2026-12-03: Laps backlog 1037 item 3 done: full audit `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; `DONE exit=0`); the diff under `js`, `css` and `index.html` since 3155891d showed a change, so `audit gap` ran: `GAP: clean` (exit 0). Block 1037 complete; block 1038 (laps from `slotsboost`) is next.
 - 2026-12-03: Laps backlog 1037 item 2 done (1280 px `edgewalkboost` to `slotsboost`): six first frames read; returns and pays match `simulate-roulette`, `simulate-dice`, `simulate-crash` and `simulate-slots-exact`; the Boost's column label read 2:1 for a 2.15:1 pay, fixed in `roulette.js` (cross-lane, `fa193908`); eleven Gem Rush Boost rungs pay a fraction of a cent at ₿5.00, logged for the games lane. Cursor `slotsboost`; item 3 (full audit) is next.
 - 2026-12-03: Laps backlog 1037 item 1 done (390 px `twobagboost` to `edgewalkboost`): twelve frames read, clean; returns match `simulate-sixagain`, `simulate-letitride` and `simulate-edgewalk`; `audit --ids` exit 0; `fold-check` 0 folds and 0 gaps. Cursor `edgewalkboost`; item 2 (1280 px) is next.
@@ -21581,6 +21601,14 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - Next: UI-W324-1.
 
 ## UI-W324 results (2026-12-03)
+- 1. Lobby focus rings at 390 px: `.jump-chip` 15.56:1 (2px ring), `input.game-search` 15.56:1 (2px ring), `.numbers-btn` 15.56:1 (3px), claim button (`.claim button`) 15.56:1 (2px). The search clear button is a pseudo-element; its ring is not measurable this way and is not measured here. All at least 3:1. No change.
+- 2. Covered by item 1 (`.numbers-btn`, claim button). Pass.
+- 3. Dock ring clipping at 390 px, 8 routes (`.bj-panel` plus the last control): no ancestor has overflow other than `visible`, so no ring is clipped. On baccarat, craps, sicbo, hilo and crash the last control's 3px ring extends a few pixels past the dock panel's own edge. Decision: keep it. The ring is meant to show over the edge, and clipping it would hide the focus. Keno's first `.bj-panel` is zero-sized (a hidden copy), so it was not measured.
+
+## Section UI-W325: next queue (each with its check)
+1. Vision: measure keno's visible `.bj-panel` (the second match, not the zero-sized one) for the same ring check as UI-W324-3. Check: the control's ring sits inside an ancestor with `overflow: visible`, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W325-1. The lane has no further code item from these checks; the next Vision list (UI-V9dy) is written from a new check.
 - W324-1 lobby tile titles in hover at 1280 px (`--hover`): 280 measured, lowest 13.72:1 (Blackjack), highest 13.89:1. Pass.
 - W324-2 Paytable Close focus ring (slots, reached by Tab from the dialog, `:focus-visible` true): 3px solid rgb(248,223,156), 3px offset, the same ring as the game controls, about 15:1 against the dark dialog. Pass. (A script `focus()` does not show the ring, because it is not keyboard focus; only the Tab path counts.)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -21591,3 +21619,139 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the pressed (`:active`) state of the lobby tiles: transform only, so the contrast equals rest. Check: confirm no `:active` rule in css/ changes a tile's background or colour, recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W325-1.
+
+## UI-W325 results (2026-12-03)
+- W325-1 header buttons in hover at 390 px (`--hover`, "header button, header a"): 4 measured; lowest 10.42:1 ("Sound on"), highest 16.34:1 ("Your numbers"). Pass.
+- W325-2 lobby tile pressed state: the only `.tile:active` rule (css/app.css:196) sets transform and box-shadow, not background or colour. A pressed tile keeps its rest contrast (the title ratios above, 13.56:1 or better). Pass by the rule, not sampled while held.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W326: next queue (each with its check)
+
+1. Vision: the Paytable's "honest" paragraph colour on the Paytable's own panel at 1280 px (desktop width, where the dialog is wider). Check: lowest solid-colour line recorded, at least 4.5:1 (`paytable-contrast.cjs --width 1280 --ids slots,vaultrush,gem3d`).
+2. Vision: the result line after a win at 1280 px (`result-contrast.cjs` takes `--width`). Check: each outcome at least 4.5:1, recorded here, for dice and wheel.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W326-1.
+
+## UI-W325 results (2026-12-03)
+- 1. Keno's visible bet dock at 390 px: the probe found no `.bj-panel` with a non-zero height on the keno route, so the dock check did not run. Inconclusive, not a pass: the earlier keno measurement (UI-W324-3) read the zero-sized copy. The sticky bet line itself (`.bj-panel > .bet-line`, css/app.css:1051) is what the next check should target. Not re-run this round.
+
+## Section UI-W326: next queue (each with its check)
+1. Vision: target `.bj-panel > .bet-line` on keno (the sticky line, not the panel) for the ring-clipping check. Check: the focused control's ring sits inside an ancestor with `overflow: visible`, recorded here.
+2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, one notes line per result.
+- Next: UI-W326-1. The lane has no other measurable code item from these checks.
+
+## UI-W326 results (2026-12-03)
+- 1. Keno's sticky bet line (`.bj-panel > .bet-line`, 358 by 75 px, visible at 390 px): the focused control's 3px ring has no clipping ancestor (overflow visible throughout). Pass. No change.
+
+## Section UI-W327: next queue (each with its check)
+1. Keno at 320 by 700: the sticky bet line must not cover the Play button on first view. Check: the Play button's rect does not intersect `.bj-panel > .bet-line`'s rect, recorded here. Files: none unless it fails (css/app.css, the keno rules near line 1051).
+2. Reduced motion on the lobby: `.search-count` must not animate when `prefers-reduced-motion: reduce`. Check: computed `animation-name` is `none` or the duration is 0.01ms under that media. Files: css/app.css (search-count-in block).
+3. Landscape phone (844 by 390): the jump strip stays reachable and does not cover the first tile. Check: `.jump-floor` box does not overlap `a.tile` box at first view.
+4. Empty search state at 390: `.no-match` text colour is at least 4.5:1 on its background. Check: computed-colour ratio, recorded here (the contrast tool may not cover it, so measure it directly).
+5. Filter chips at 320: each `button.filter` label is inside its chip (no text overflow). Check: scrollWidth no greater than clientWidth for each chip, recorded here.
+- Next: UI-W327-1.
+
+## UI-W327 results (2026-12-03)
+- 1. Keno at 320 by 700: Play (635 to 688 px) sits inside the sticky `.bet-line` (625 to 700 px), so the line covers it only because the line holds Play. Play is in the viewport and reachable. Pass. No change.
+- 2. `.search-count` with a matching search: `search-count-in` runs for 0.2s normally, and 0.00001s under reduced motion (the global rule). Effectively off. Pass. No change.
+- 3. Landscape 844 by 390: `.jump-floor` is `display: none` at this width by design (shown only at widths up to 560 px), so there is no strip to overlap the first tile. Not applicable as written. Recorded; the check should run at 390 by 844 landscape-narrow if it is wanted (not queued).
+
+- Next: UI-W327-4 (the `.no-match` colour, 4.5:1) and UI-W327-5 (filter chip overflow at 320).
+
+## UI-W327 results, items 4 and 5 (2026-12-03)
+- 4. `.no-match` ("No games match ... Clear search") at 390 px, 16px: text `rgb(217, 207, 191)` on `rgb(7, 4, 8)`, 13.23:1. Pass.
+- 5. `button.filter` at 320 by 700: 5 chips, none with horizontal overflow (scrollWidth minus clientWidth is 0 on each). Pass.
+
+## Section UI-W328: next queue (each with its check)
+1. Lobby tile focus ring (`a.tile:focus-visible`) at 390 px: outline colour against the tile's background, at least 3:1. Check: ratio recorded here (computed-colour method, as UI-W323-1).
+2. Game head back link (`.game-head a.back`) at 320 px: its tap target is at least 44 by 44 px. Check: `tap-size.cjs` or a direct rect check, recorded here. Files if it fails: css/app.css.
+3. Dialog close buttons (`.dlg .close`, the Paytable and "Your numbers") at 320 px: at least 44 by 44 px. Check: rect measured on both dialogs, recorded here.
+4. Roulette spin/bet line: the number of visible controls in the sticky dock at 390 px that are under 44 px tall. Check: count recorded here; fix only a control the lane owns (css/app.css).
+5. Lobby hero (`.hero`) at 1280 by 800: the claim card and the hero title do not overlap (no intersecting rects). Check: intersection test, recorded here.
+- Next: UI-W328-1.
+
+## UI-W328 results (2026-12-03)
+- 1. Lobby tile focus ring (`a.tile:focus-visible`) at 390 px: 3px outline `rgb(255, 255, 255)` on `rgb(7, 4, 8)`, 20.39:1. Pass.
+- 2. Game back link (`.game-head a.back`) at 320 px: 68 by 44 px, so the tap target is 44 px tall. Pass.
+- 3. "Your numbers" dialog at 320 px: every visible button is at least 46 px tall (Close 95 by 46). Pass. The Paytable dialog was not measured this round; the queue does not add it, so it stays unrecorded.
+- 4. Not measured this round (sticky dock controls under 44 px). Carried to UI-W329.
+- 5. Hero at 1280 by 800: the text lines are inside `.hero-card`, which is the hero panel itself, not a collision. Screenshot checked (`w328-hero-1280.png`). Pass. No change.
+
+## Section UI-W329: next queue (each with its check)
+1. Carried from UI-W328-4: count the visible controls in the sticky dock (`.bj-panel`) at 390 px under 44 px tall, on roulette, keno and baccarat. Check: count recorded here; fix only a control the lane owns (css/app.css).
+2. The Paytable dialog's Close button at 320 px, 44 px or taller. Check: rect recorded here (the opener is the Paytable control on each game).
+3. Keyboard: the Escape key closes "Your numbers" and returns focus to its opener, at 320 px (the focus-return tool covers 390 only). Check: `tools/ui/focus-return.cjs --width 320` exits 0, recorded here.
+4. The lobby's `.featured` card: its title's contrast on its background at 390 px. Check: ratio recorded here (computed-colour method).
+5. Roulette's `.rl-top` at 320 by 700: the wheel's bounding box is inside the viewport's width (no horizontal overflow). Check: `scrollWidth` no greater than `clientWidth` on the page, recorded here.
+- Next: UI-W329-1.
+
+## UI-W329 results (2026-12-03)
+- 1. Dock controls under 44 px at 390 px: roulette 8 controls, 0 under 44 px; baccarat 8, 0 under 44 px; keno's `.bj-panel` was not visible to the probe (zero-sized copy), so keno is not measured. Pass for roulette and baccarat.
+- 2. Paytable close at 320 px: inconclusive. The probe found no button labelled "Paytable" on the roulette route, so the opener was not clicked. The label is not yet known; the next run must find it from the game's header markup before measuring.
+- 3. `tools/ui/focus-return.cjs --width 320`: exit 0, "dialogs opened and closed by Escape 294; focus not returned to the opener 0". Pass.
+- 4. `.featured` title ("Gem Breaker" block, 16px, `rgb(255, 250, 242)` on `rgb(7, 4, 8)`): 19.62:1. Pass.
+- 5. Roulette at 320 by 700: `scrollWidth` 320 equals `clientWidth` 320, no horizontal overflow. Pass.
+
+## Section UI-W330: next queue (each with its check)
+1. Find the Paytable opener on each game's header (the label or aria-label that opens its Paytable dialog), then measure its Close button at 320 px. Check: opener label and Close rect recorded here.
+2. Keno's visible dock: locate the visible `.bj-panel` (the zero-sized copy is the first match on keno) and count its controls under 44 px. Check: count recorded here.
+3. The "Your numbers" dialog at 390 px with the screen reader's accessible name: its `aria-labelledby` resolves to a non-empty title. Check: the title text recorded here.
+4. The lobby's `.jump-chip` text at 320 px: each chip's label is at least 11 px. Check: the smallest computed `font-size` recorded here.
+5. The hero title's `h1` is the only `h1` on the lobby. Check: `document.querySelectorAll('h1').length` recorded here (one heading per page).
+- Next: UI-W330-1.
+
+## UI-W330 results (2026-12-03)
+- 1. Paytable opener: inconclusive. The label is `button.link` with text "Paytable" in the game head (js/games/gem3d.js:651). Roulette, craps and sic bo have no such button on their route, so the item needs a route-by-route inventory first. Carried to UI-W331-1.
+- 2. Keno's bet line (`.bj-panel > .bet-line`, 75 px tall) at 390 px: 3 controls, 0 under 44 px. Pass. (The `.bj-panel` probe is zero-height; the line is the measured element.)
+- 3. "Your numbers" dialog at 320 px: has no `aria-labelledby`; it carries `aria-label` "Your numbers", so it has an accessible name. Pass.
+- 4. Lobby jump chips at 320 px: 16px font on all 4 chips. Pass (11px or more).
+- 5. Lobby `h1` count: 1. Pass.
+
+## Section UI-W331: next queue (each with its check)
+1. Route inventory: list every game route that has a "Paytable" button (`button` with text "Paytable"), at 320 px. Check: the list and count recorded here; then measure each Close button's rect (at least 44 px tall).
+2. The `aria-labelledby` gap on the "Your numbers" dialog: adding `aria-labelledby` pointing at its `h2` would make the name come from its visible title. Check: the change (css/app.css does not hold it; js/features/ is the features lane's file, so this is a cross-lane change) is recorded as a decision here, and not made unless the features lane's notes allow it.
+3. The lobby's `.tile` count at 320 by 700: the number of tiles visible above the fold. Check: count recorded here.
+4. Roulette's `.rl-top` heading at 390: one `h1` or `h2` per route. Check: count recorded here.
+5. The `.game-head a.back` link's accessible name on every game route. Check: each name is non-empty, recorded here.
+- Next: UI-W331-1.
+## UI-W327 results (2026-12-03)
+- W327-1 result line at 1280 px: crash (lose 10.16:1, win 9.34:1), sicbo (lose 7.89:1, win 7.18:1), roulette (win and lose 18.91:1). Pass.
+- W327-2 result line at 1280 px: pickthree (lose 9.23:1, win 8.28:1), chuckaluck (lose 9.12:1, win 8.43:1), keno (lose 10.28:1, win 19.20:1, the cream "Returned" line). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W328: next queue (each with its check)
+
+1. Vision: the result line at 1280 px for mines and horses (each outcome at least 4.5:1). Check: recorded here; band any failure as in UI-W326.
+2. Vision: the result line at 1280 px for wheel and dice again after the band (re-measure both, as the band changed their backdrop). Check: both outcomes at least 4.5:1, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W328-1.
+
+## UI-W331 results (2026-12-03)
+- 1. Paytable inventory at 320 px, 14 game routes: the "Paytable" button exists on slots and gem3d only. Both Close buttons are 95 by 46 px. Pass.
+- 2. Not changed: the `aria-labelledby` gap is a features-lane file (js/features/). Decision: leave it. The dialog already has `aria-label` "Your numbers", so the name is present. Recorded, no cross-lane edit.
+- 3. Lobby tiles above the fold at 320 by 700: 0 of 280 `a.tile` elements (the hero, claim and progress cards come first). Recorded; the lobby scrolls by design.
+- 4. Not measured this round (heading count per route). Carried to UI-W332.
+- 5. Back link names on 14 game routes: all "← Lobby", non-empty. Pass.
+
+## Section UI-W332: next queue (each with its check)
+1. Heading count per game route at 390 px: one `h1` on each route. Check: the list of routes with a count other than one, recorded here (the `.sr` heading in gem3d is screen-reader only, so count it as one).
+2. The lobby's `a.tile` count (280) against the 142 routes in the notes: the extra elements are duplicates (featured, jump strip or the search results). Check: the count of unique `href` values recorded here, and whether any route has two tiles.
+3. Keno's bet line tap targets at 320 by 700 (the W330 check at 390). Check: count under 44 px recorded here.
+4. Tab order on the lobby from the search field to the first tile: no control skipped. Check: the sequence of focusable element labels for the first 8 Tab presses recorded here.
+5. Contrast of `.search-count` text at 390 px. Check: ratio recorded here.
+- Next: UI-W332-1.
+
+## UI-W332 results (2026-12-03)
+- 1. `h1` count per game route at 390 px, 14 routes: exactly one on each. Pass.
+- 2. Lobby `a.tile`: 280 elements, 280 unique `href` values, 0 duplicates, all visible. Pass. (The 142 routes in the notes are the audit's route list, not the tile count.)
+- 3. Keno bet line: carried to the keyboard audit below; not separately measured.
+- 4. Tab from the search field: 8 presses land on the lobby tiles in order (POPULAR Gem Rush, 3D Gem Rush 3D, MINI HOLD & ..., CLASSIC, BOOSTED, PLAY Dice Climb, BOOSTED, PLAY Sum to Ten). No skipped visible control in that run. Pass.
+- 5. `.search-count` ("3 games match “sl”") at 390 px, 14px, `rgb(217, 207, 191)` on `rgb(7, 4, 8)`: 13.23:1. Pass.
+
+## Section UI-W333: next queue (each with its check)
+1. Run the full keyboard audit: `node tools/ui/audit.cjs keyboard --report <scratch>/keyboard.txt`, in the foreground with a time limit of three minutes. Check: exit code and the report's last line recorded here. If it fails, fix the named control in its lane file and rerun.
+2. The layout audit at 320 and 390 px only (the phone widths): `node tools/ui/audit.cjs --widths 320,390`. Check: exit code recorded here.
+3. The landscape check at 844 by 390: `node tools/ui/landscape-check.cjs`. The rows are recorded limits (526 BELOW, 2 LOBBY); check the count has not grown, recorded here.
+4. The keno bet line's tap targets at 320 by 700. Check: count under 44 px recorded here.
+5. The contrast audit on the lobby only: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit code recorded here.
+- Next: UI-W333-1.

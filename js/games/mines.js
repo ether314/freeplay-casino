@@ -26,7 +26,7 @@ export function mount(root, ctx) {
   return mountMines(root, ctx, {
     rtp: RTP,
     title: 'Mines',
-    subtitle: 'Reveal safe cells · cash out any time',
+    subtitle: 'Reveal safe cells · 96% return',
     note: 'Every safe cell raises the multiplier, and every mine ends the round. Cash out whenever you like. Each cash-out point returns 96% of the stake on average.',
   });
 }
