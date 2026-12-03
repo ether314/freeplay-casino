@@ -1689,12 +1689,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 975 (2026-12-03: the laps continue from `risingboost`; 975 is not an audit block, so there is no item 3)
+
+1. **Review lap at 390 px from `wildtripleboost`.** DONE 2026-12-03 (bellbonus, bellbonusboost, stardouble, stardoubleboost, rising, risingboost): clean, no change. The earlier 390 px reviews are the bellbonus route in blocks 16, 86, 133, 181, 204, 251, 321, 438, 508, 578, 695, 718, 765, 788, 835, 858, 905 and 928; the bellbonusboost route in the same blocks with 368 added; the stardouble and stardoubleboost routes in blocks 16, 63, 86, 181, 228, 251, 298, 321, 368, 438, 485, 508, 555, 578, 695, 765, 835 and 905; and the rising and risingboost routes in blocks 16, 63, 158, 181, 228, 298, 368, 485, 555, 695, 742, 765, 812, 835, 882, 905 and 952. Each first frame and each scrolled second frame was read at 390 px. Bell Bonus: `tools/simulate-bellbonus.mjs` gives 96.0275% with the free spin, matching the 96.03% header and copy; Bell Bonus Boost gives 101.9996% with the 3.57 first-reel cherry (header 102%, copy 102.00%). Star Double: `tools/simulate-stardouble.mjs` gives 96.1750%, matching the 96.18% header and copy; Star Double Boost gives 102.0000% (102% header and copy). Rising Three: `tools/simulate-rising.mjs` gives 95.9373% over the 132,600 ordered draws, matching the 95.94% header and copy; Rising Three Boost gives 102.0110% (header 102%, copy 102.01%), and its 13.80% of draws is 18,304 of 132,600. The pills match the PAY and BOOST_PAY values in `js/games/bellbonus-math.js`, `stardouble-math.js` and `rising-math.js`. The scrolled second frames of rising and risingboost show the subtitle just under the top bar; that is the scroll position after the page moves to Deal, not a fault. Covered-file check: `css/app.css` gained a two-line press-state rule since the last baseline (UI-W270-2, the Horses picks), so `audit gap` ran clean at `28b906d2`: `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)`. The gap baseline is now `28b906d2`. The printed cursor is `risingboost`.
+2. **Review lap at 1280 px from `risingboost`.** DONE 2026-12-03 (twin, twinboost, tworeel, tworeelboost, neighbour, neighbourboost): clean, no change. The earlier 1280 px reviews are the twin and twinboost routes in blocks 16, 86, 133, 181, 204, 251, 321, 438, 508, 578, 695, 718, 765, 788, 835, 858, 905 and 928 (twinboost also in 368); the tworeel and tworeelboost routes in blocks 16, 63, 86, 181, 228, 251, 298, 321, 368, 415, 438, 485, 508, 555, 578, 695, 765, 835 and 905; and the neighbour and neighbourboost routes in blocks 16, 63, 158, 181, 228, 298, 368, 415, 485, 555, 695, 742, 765, 812, 835, 882, 905 and 952. Each first frame was read at 1280 px. Twin Cards: `tools/simulate-twin.mjs` gives 96.0000% and 102.0000% (pays 15.32 and 16.34; 156 of 2,652 ordered pairs match), matching the 96% and 102% headers and copy. Twin Reels: `tools/simulate-tworeel.mjs` gives 96.0000% and 102.0000% (36, 16, 5 and 1 to 1; 38, 18, 5.5 and 1 to 1 in the boost), matching the headers and copy. Neighbor Dice: `tools/simulate-neighbour.mjs` gives 96.1111% (copy 96.11%, pill 2.46:1) and 101.9444% (copy 101.94%, pill 2.67:1). The pills match `js/games/twin-math.js`, `tworeel-math.js` and `neighbour-math.js`. Covered-file check: no line in `css/`, `js/` or `index.html` changed since the gap baseline `28b906d2` (origin/main is at `6d8db0e6`, and its changes are outside those files), so no gap run. The printed cursor is `neighbourboost`.
+
 ## Laps backlog 974 (2026-12-03: the laps continue from `pickthree`; 974 is an audit block, so item 3 runs the full audit)
 
 1. **Review lap at 390 px from `sixcount`.** DONE 2026-12-03 (sixcountboost, coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree): clean, no change. The earlier 390 px reviews are the sixcountboost and coinstreak routes in blocks 15, 85, 132, 180, 203, 250, 320, 437, 507, 577, 694, 717, 764, 787, 834, 857, 904 and 927; the coinstreakboost and diceduel routes in blocks 15, 62, 85, 180, 227, 250, 297, 320, 367, 414, 437, 484, 507, 554, 577, 694, 764, 834 and 904; and the diceduelboost and pickthree routes in blocks 15, 62, 157, 180, 227, 297, 367, 414, 484, 554, 694, 741, 764, 811, 834, 881, 904 and 951. Each first frame and each scrolled second frame was read at 390 px. Six Count Boost: the 102% header and copy match `js/games/sixcount-math.js` (BOOST_PAY 0.28, 1.77, 9.61 and 53.22): (500 × 1.28 + 150 × 2.77 + 20 × 10.61 + 54.22) / 1,296 = 102.00%. Coin Streak and Coin Streak Boost: the 96% and 102% headers match `js/games/coinstreak-math.js` (multiplier 0.96 ÷ 0.5^k, rungs 1.92 to 30.72; boost 1.02 ÷ 0.5^k, rungs 2.04 to 32.64). Dice Duel and Dice Duel Boost: 575 wins, 575 losses and 146 pushes in 1,296 pairs give 96.01% at 0.91 and 102.22% at 1.05, matching `js/games/diceduel-math.js` and the copy. Pick Three of Ten: the pills (two match 4:1, three match 9.2:1) and the 96% match `js/games/pickthree-math.js`: (21 × 5 + 1 × 10.2) / 120 = 96%. The header reads "96% return" with no descriptor, where the other games name their format. That is the games lane's copy in `js/games/pickthree.js`, so it is recorded here and not changed. The printed cursor is `pickthree`.
 
 2. **Review lap at 1280 px from `pickthree`.** DONE 2026-12-03 (pickthreeboost, doubles, acehunt, suithunt, wildtriple, wildtripleboost): clean, no change. Each first frame was read at 1280 px, and the scrolled second frame of suithunt too; its title sits just under the top bar and is clear of it. Checked against the math: Pick Three of Ten Boost's pills (4.25 and 11.15 to 1) and its 102% match `js/games/pickthree-math.js`, where (21 × 5.25 + 1 × 12.15) / 120 = 102%. Lucky Doubles: 6 of 36 pairs are doubles, and 6 × 5.76 / 36 = 96%. Ace Hunt: 4 of 52 cards are aces at 11.5 to 1, so 4 × 12.5 / 52 = 96.15%; the header's 96% is that figure at header precision. Suit Hunt: 13 of 52 cards match at 2.84 to 1, so 13 × 3.84 / 52 = 96%. Crown Wild Triple: the pills (720, 270, 54, 27 and 14 to 1) and the 95.90% header and copy match `js/games/wildtriple-math.js`, and `tools/simulate-wildtriple.mjs`, run in this lap, gives 95.9000% over all 8,000 stops. Crown Wild Triple Boost: the same simulator gives 102.0070% with the 17.94 cherry pay, matching the 102% header and the copy's 102.01%. The note chip "Crowns stand in for any symbol" sits on its own centred line under the pays on both wild screens. It is a note, not a pay, and it is left as it is. Covered-file check: `git diff 0ed4b9f2 origin/main -- css js index.html` shows two lines in `css/app.css` (UI-W269-3, a press state for the Baccarat zones, a 2 px sink on `:active`), so `audit gap` ran at `c6f2038f`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The no-line count sits in the known run-to-run range (30 to 33). The gap baseline is now `c6f2038f`. The printed cursor is `wildtripleboost`.
-3. **Full audit, alone (laps 974 is 3 × 324 + 2, so the full run is due).** Run `node tools/ui/audit.cjs all --report <scratchpad>/all974.txt` in the background, with the `.git/lane-waiting` wait from "Never sit waiting on a test". Read the report once it ends; any finding is fixed in `css/app.css` or recorded in this file with its reason before the next item. PENDING: the result is recorded here when the run ends.
+3. **Full audit, alone (laps 974 is 3 × 324 + 2, so the full run is due).** DONE 2026-12-03: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, run in the background at `ab6dbd78` with the `.git/lane-waiting` wait, about eight minutes. Command: `node tools/ui/audit.cjs all --report <scratchpad>/all974.txt`. No finding, so no fix and no new entry in `KNOWN_LIMITS`. The printed cursor is `wildtripleboost`, and laps 975 starts there.
 
 ## Laps backlog 973 (2026-12-03: the laps continue from `ladderboost`; 973 is not an audit block, so there is no item 3)
 
@@ -7915,6 +7920,10 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Laps backlog 969 item 1 done: 390 px lap from `coinflip` clean, no change; return-text 0 mismatches; cursor `plinkoboost`.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 975 item 2 done: 1280 px lap from `risingboost` clean, no change; Twin Cards, Twin Reels and Neighbor Dice returns checked by their simulators (96.0000%, 102.0000%, 96.1111%, 101.9444%); no covered file changed since `28b906d2`, so no gap run; cursor `neighbourboost`.
+- 2026-12-03: Laps backlog 975 item 1 done: 390 px lap from `wildtripleboost` clean, no change; Bell Bonus, Star Double and Rising Three returns checked by their simulators (96.0275%, 96.1750%, 95.9373%, and the boosts at 101.9996%, 102.0000%, 102.0110%); `css/app.css` gained UI-W270-2 (Horses press state), so `audit gap` ran clean at `28b906d2` (249 with a line, 31 without) and is the new baseline; the lane branch was fast-forwarded to `origin/main` and pushed, because the stop hook counted five other-lane commits that were already on main; cursor `risingboost`.
+- 2026-12-03: Laps backlog 974 item 3 done: full audit clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, at `ab6dbd78`; no finding; cursor `wildtripleboost`. Laps 975 (390 px lap from `wildtripleboost`) is next.
 - 2026-12-03: Laps backlog 974 item 2 done: 1280 px lap from `pickthree` clean, no change; Pick Three Boost, Lucky Doubles, Ace Hunt and Suit Hunt returns recomputed from the odds; Crown Wild Triple and its Boost checked by `tools/simulate-wildtriple.mjs` (95.9000% and 102.0070%); `css/app.css` gained two lines (Baccarat press state), so `audit gap` ran clean at `c6f2038f` and is the new baseline; cursor `wildtripleboost`. Item 3 (full audit) is next.
 - 2026-12-03: Laps backlog 974 item 1 done: 390 px lap from `sixcount` clean, no change; Six Count Boost, Coin Streak, Dice Duel and Pick Three checked against their math files; Pick Three's bare "96% return" header recorded for the games lane; cursor `pickthree`.
 - 2026-12-03: Laps backlog 973 item 2 done: 1280 px lap from `ladderboost` clean, no change; pays and returns checked against the overunder, samecolor, sixcount and lucky5 files; no covered file changed since `0ed4b9f2`, so no gap run; cursor `sixcount`.
@@ -18181,6 +18190,61 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W271-1 Horses and Blackjack controls at 390: Horses ghost buttons (½, 2×, Clear) change while pressed (matrix 0, -1). Blackjack ghost buttons change (matrix 0, -1). Blackjack Deal sinks 2 px (matrix 0, 2) on a fresh read; an earlier single-shot probe read "none" and was not repeated as a fix, so this is recorded as a pass on the second measurement. Pass, no change.
 - Next queue: none open in UI-W271. Vision items for the next section: a Roulette skip control to Spin (games-lane file, cross-lane note first).
+
+## UI-W217b result (2026-12-03): marbles, pachinko, coinpusher at 390 and penalty, bingo, stacktower at 1280 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids marbles,pachinko,coinpusher --widths 390`: exit 0 (every id resolved).
+- 2. `audit --ids penalty,bingo,stacktower --widths 1280`: exit 0.
+
+## Section UI-W218b: next queue (2026-12-03)
+1. Vision: `audit --ids pokerdice,jackpotwheel,bingoboost --widths 390` exit 0 (a missing id is named and recorded).
+2. Vision: `audit --ids penaltyboost,stacktowerboost,marblesboost --widths 1024` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W218b-1.
+
+## UI-W218b result (2026-12-03): pokerdice, jackpotwheel, bingoboost at 390 and three boosts at 1024 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids pokerdice,jackpotwheel,bingoboost --widths 390`: exit 0 (every id resolved).
+- 2. `audit --ids penaltyboost,stacktowerboost,marblesboost --widths 1024`: exit 0.
+
+## Section UI-W219b: next queue (2026-12-03)
+1. Vision: `audit --ids keno,kenoboost,wheel --widths 320` exit 0 (the Keno and wheel routes at the narrowest width).
+2. Vision: `audit --ids roulette,rouletteboost,dice --widths 1440` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W219b-1.
+
+## UI-W219b result (2026-12-03): keno and wheel at 320, roulette and dice at 1440 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids keno,kenoboost,wheel --widths 320`: exit 0.
+- 2. `audit --ids roulette,rouletteboost,dice --widths 1440`: exit 0.
+
+## Section UI-W220b: next queue (2026-12-03)
+1. Vision: `audit --ids blackjack,crash,sumtoten --widths 320` exit 0.
+2. Vision: `audit --ids lobby --widths 1440` exit 0 (standing lobby check at the widest desktop width).
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W220b-1.
+
+## UI-W220b result (2026-12-03): blackjack, crash, sumtoten at 320 and the lobby at 1440 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids blackjack,crash,sumtoten --widths 320`: exit 0.
+- 2. `audit --ids lobby --widths 1440`: exit 0.
+
+## Section UI-W221b: next queue (2026-12-03)
+1. Vision: `audit --ids diceclimb,newhigh,twobag --widths 768` exit 0.
+2. Vision: `audit --ids rollflip,letitride,edgewalk --widths 1024` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W221b-1.
+
+## UI-W221b result (2026-12-03): three routes at 768 and three at 1024 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids diceclimb,newhigh,twobag --widths 768`: exit 0.
+- 2. `audit --ids rollflip,letitride,edgewalk --widths 1024`: exit 0.
+- Note: the audit sweeps across routes at widths are now clean at every width the notes cover. Further sweeps add little; the lane's next gains are feature items.
+
+## Section UI-W222b: next queue, one feature item (2026-12-03)
+1. Vision: highlight the matched text in a tile's name during a search (a `<mark>` around the query in `tile-title`). Files: `js/lobby.js`, `css/app.css`. Check: probe "dice" finds a `<mark>` in a matching tile whose text is "Dice Climb"; `audit --ids lobby --widths 390` exit 0; `contrast --ids lobby` exit 0 (the mark colour is checked).
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W222b-1.
 
 ## UI-W272 results
 
