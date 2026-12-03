@@ -14111,3 +14111,18 @@ Next: UI-W125-1 (the arcade layout at 320 px).
 - UI-W118 item 4 DONE: `small-text --below 11 --width 1280 --ids lobby`: 0 under 11 px (exit 0).
 - UI-W118 item 5 DONE: `focus-return --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus lost (exit 0).
 - Section UI-W118 closed (all five clean, no change).
+- UI-W125 item 1 DONE: `audit --ids arcade --widths 320`: clean (exit 0).
+- UI-W125 item 2 DONE: `audit keyboard --ids progress --widths 390`: clean (exit 0).
+- UI-W125 item 3 DONE: `tap-size lobby --width 1280`: 386 targets; the only 5 under 44 px are the decided desktop filter pills (UI-W118 item 1), no others (exit 0).
+- UI-W125 item 4 DONE: `title-sizes`: 2 sizes per width at 320, 390 and 1280 px (exit 0).
+- UI-W125 item 5 DONE: `focus-return --width 320`: 294 dialogs, 0 failures (exit 0).
+
+## Section UI-W126: the next Vision list (2026-12-03)
+
+UI-W125 passes with no new fault. Five new Vision items, each with its check:
+  1. Progress layout at 320 px: `node tools/ui/audit.cjs --ids progress --widths 320`, exit 0.
+  2. Gem Swap keyboard focus at 320 px: `node tools/ui/audit.cjs keyboard --ids gemswap --widths 320`, exit 0.
+  3. Lobby lone words at 320 px: `node tools/ui/text-widows.cjs --widths 320 --ids lobby`, 0 one-word last lines.
+  4. Arcade keyboard focus at 390 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 390`, exit 0.
+  5. Lobby title sizes after any heading change: `node tools/ui/name-check.cjs`, exit 0.
+Next: UI-W126-1 (the progress layout at 320 px).
