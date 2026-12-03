@@ -21781,3 +21781,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the lobby's tile captions (`.tile-blurb`) at 1280 px. Check: lowest recorded, at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W331-1.
+
+## UI-W331 results (2026-12-03)
+- W331-1 lobby header controls in hover at 1280 px: 4 measured, lowest 10.98:1 ("Sound on"), highest 18.11:1 ("Freeplay"). Pass.
+- W331-2 lobby tile captions (`.tile-blurb`) at 1280 px: 280 measured, lowest 12.18:1, highest 12.34:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W332: next queue (each with its check)
+
+1. Vision: the lobby's tile captions in hover at 1280 px (`--hover --sel .tile-blurb`). Check: lowest recorded, at least 4.5:1.
+2. Vision: the Paytable close ring and the dialog text at 390 px in hover (the Close button, `--hover --open Paytable --sel "[role=dialog] button"`). Check: lowest recorded, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W332-1.
