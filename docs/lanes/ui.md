@@ -19664,3 +19664,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9bd-5 (Vision): `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bd-1.
 
+## UI-V9bd results (2026-12-03): all pass, no code
+- V9bd-1: the "Daily tokens" heading is 22 px and the card's body text 16 px at 390. Pass. (A first selector read the featured label instead; the measured heading is the claim's own.)
+- V9bd-2: the claim card has its own background (rgba(14, 8, 10, 0.8)) and a 1 px gold border, distinct from the page. Pass.
+- V9bd-3: COLLECT text #2b1700 on the brass gradient (#e8b865 to #fbe9b0): about 9.4:1 by my calculation from the computed colours, above 4.5:1. Pass.
+- V9bd-4: the featured card's top is at 537 px at 390 with the claim shown (≤ 844). Pass.
+- V9bd-5: `audit contrast --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9be (the UI-V9bd queue is done).
+
+## Section UI-V9be: next queue (2026-12-03)
+1. UI-V9be-1 (Vision): the lobby's "Daily tokens" card shows its purse amount in the same brass colour as the header balance (one vocabulary for money). Check: computed colour of the card's amount and the header's balance. Files: css/app.css only if it fails.
+2. UI-V9be-2 (Vision): the featured card's link is a single tab stop (no second link inside it). Check: count `a` elements inside `.featured`. Files: js/lobby.js only if it fails.
+3. UI-V9be-3 (Vision): the lobby's recent-chip strip has no more than one horizontal scroll at 320 (it wraps, does not scroll). Check: `.jump-list` scrollWidth ≤ clientWidth at 320. Files: css/app.css only if it fails.
+4. UI-V9be-4 (Vision): the "Free play" tiles keep their `FREE` cue (or equivalent) visible at 390. Check: the arcade tile text contains "Free play". Files: none unless it fails.
+5. UI-V9be-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/return-text.cjs --lobby` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9be-1.
