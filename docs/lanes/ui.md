@@ -20125,3 +20125,16 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bv-4 (Vision): the tile blurb's contrast is at least 4.5:1 at 390 (small text). Check: the audit. Files: css/app.css only if it fails.
 5. UI-V9bv-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bv-1.
+## UI-W296 results (2026-12-03)
+- W296-1 `result-overlap.cjs --width 1280` (15 games): 15 PASS, 0 skipped, 0 failing. Pass.
+- W296-2 pixel contrast of the result line after one round at 390 px (text hidden for the sample, median background of the text box, WCAG ratio):
+  - wheel, lose "Nothing this time": text rgb(255,158,168) (#ff9ea8) on rgb(14,8,12), 10.11:1 median, 9.85:1 at the 10th percentile. Pass (4.5:1).
+  - dice, result line: text rgb(255,250,242) on rgb(11,62,48), 11.57:1 median, 10.37:1 at the 10th percentile. Pass. This line is the neutral result text, not a win or lose colour.
+  - Not yet measured: the win colour (--green) on wheel, and dice's win and lose lines (the round is random, so each needs a seeded or repeated round). Open as UI-W297-1.
+- Next: UI-W297-1.
+
+## Section UI-W297: next queue (each with its check)
+
+1. Vision: the win colour (--green) on the wheel result line at 390 px, measured on a winning spin. Check: a ratio of at least 4.5:1 recorded here, or 3:1 if the text is large. Files: css/app.css only if it fails.
+2. Vision: dice win and lose result lines at 390 px, each measured after a round that produces that result (repeat rounds until one occurs, at most ten). Check: a ratio per colour recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
