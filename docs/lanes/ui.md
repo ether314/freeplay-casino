@@ -17154,3 +17154,8 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W230-2 Wheel pays header at 390: two lines, 48 px high (table bottom 703). Fix on phones 341 to 560 px: last header nowrap, tracking 0.04em, so 28 px and table bottom 683. At 320 the nowrap version overflowed the table by 17 px, so the 340 px and under rule drops nowrap (tracking 0.02em); 320 still wraps to 48 px, table bottom 694, above the panel at 702. Decision: accept the 320 wrap. Audit `--ids wheel --widths 320,390` exit 0.
 - Next: UI-W230-3 (Keno Play below the fold check).
+
+## UI-W230-3 result
+
+- W230-3 Keno Play at 390 after ten picks: top 1409, bottom 1469, enabled. Below the fold at scroll 0, as recorded in UI-W228 (Play sits under the board by design; one scroll reaches it). Decision: keep; no one-line change moves it up without shrinking the board. Recorded.
+- Next: UI-W230-4 (Lucky Numbers first Quick pick at 320 by 844, via fold-check).
