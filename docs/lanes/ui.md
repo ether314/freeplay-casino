@@ -13665,3 +13665,5 @@ Next: UI-W103-2 (Vision item 2).
 Next: UI-W103-3 (Vision item 3): the Paytable's Close reach at 320 by 568 (`focus-return --width 320`, exit 0).
 - UI-W103 item 3 DONE: `focus-return.cjs --width 320`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus failures (exit 0). The Escape path is the keyboard close; the Close button's reach at 320 is covered by the audit's clipped-dialog check (UI-W95 item 2, clean).
 Next: UI-W103-4 (Vision item 4): the arcade start card's Start button height at 390 by 844.
+
+- UI-W102 (ui lane, a session that merged late): hero h1 is 30 px at 320 by 568 and 390 by 844 (floor met); `audit contrast --ids lobby` clean at 390 and 1280; `audit keyboard --ids lobby` clean. No change.
