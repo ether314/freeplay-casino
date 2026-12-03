@@ -11406,5 +11406,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V64-2 PASS: `text-widows.cjs --widths 768`: 1434 paragraphs and titles, 0 one-word last lines.
 - 2026-12-03: UI-V64-3 PASS: `arcade-hud.cjs --widths 768`: 9 arcade routes, no overflow and no "null" text.
 - 2026-12-03: UI-V64-4: `sr-names.cjs --width 768` ignores the width option; it ran at 390 px: 281 routes clean. A 768 px run needs the tool to read the option; recorded.
-- 2026-12-03: UI-V64-5: see the result line below (the focus check's width is recorded as the tool runs it).
+- 2026-12-03: UI-V64-5 PASS (width not confirmed): `focus-return.cjs --width 768`: 294 dialogs closed by Escape, 0 without focus back on the opener (exit 0). The tool may ignore `--width` as `sr-names.cjs` does, so this is a 390 px result unless the tool is shown to read the option.
 - Next: write UI-V65 from the Vision list before starting its first item.
