@@ -11043,4 +11043,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 2026-12-03: UI-V48-4 PASS: `focus-return.cjs`: 294 dialogs closed by Escape, 0 without focus back on the opener. UI-V48-5 PASS: `return-text.cjs --lobby`: 0 mismatches across 239 headers and 5 notes (exit 0; the "NO RETURN ON SCREEN" line for the Wrath tile is an existing informational line, not a failure).
 
-Next: UI-V48-1 (the Top bests list at 320 and 390 px), then UI-V48-2 and UI-V48-3.
+- 2026-12-03: UI-V48-1 PASS, no change: the Top bests rows ("High Striker · 150 points", "Whack-a-Gem · 120 points", "Gem Pairs · 80 points") are one line each at 320 and 390 px.
+- 2026-12-03: UI-V48-2 FIXED: the two buttons touched (0 px apart) when stacked at 320 and 390 px. `css/app.css`: `@media (max-width: 768px) { .pg-page .arcade-clear { margin-bottom: 8px; } }`. Measured after: 8 px apart at 320 and 390. Audit clean on arcade and progress at 320, 390, 768; keyboard clean.
+
+- 2026-12-03: UI-V48-3 PASS, no change: at 1280 px the header row is 39 px before and after a sort, and the five column widths (316, 141, 138, 127, 124 px) do not change when "Best ▼" appears.
+- Section UI-V48 closed.
+
+## Section UI-V49: the Progress page at tablet and desktop widths (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Progress page's two-column top row (`.pg-top`) at 1024 px: the level card and the challenge card end at about the same height. Check: a measured bottom edge for each card at 1024 and 1280 px; a fix in `css/minigames.css` only with the features lane's note, otherwise a reading.
+2. Vision: the Progress page's daily chest card at 1280 px: the button sits on the card's bottom padding, not floating. Check: a reading and a measured gap from the button to the card bottom.
+3. Vision: the Progress page's heading and subtitle at 1280 px: the subtitle's measure stays under 70 characters. Check: a reading of the character count per line from the text-widows script's line data.
+4. Vision: `fold-check.cjs` on the Progress route at 390 by 844: the main action button is above the fold. Check: exit 0 or a reading.
+5. Vision: `picture-gap.cjs --min 10` on the arcade and progress routes. Check: exit 0.
+
+Next: UI-V49-1.
