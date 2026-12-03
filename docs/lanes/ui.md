@@ -15737,3 +15737,19 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 320 px: `audit --ids lobby --widths 320` exit 0 (after UI-W169, the search state is covered; the no-search state is the check).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W170-1.
+
+## UI-W170 result (2026-12-03): four checks clean, no change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `text-widows --widths 1024 --ids lobby`: exit 0 (no lone-word title).
+- 2. `audit --ids lobby --widths 1024`: exit 0.
+- 3. `small-text --below 11 --width 390 --ids lobby`: 0 text elements under 11 px, 0 CSS-size under 11 px. Recorded; nothing to fix.
+- 4. `audit --ids lobby --widths 320`: exit 0.
+- Item 5 (ship): this notes commit ships with the next section.
+
+## Section UI-W171: next queue, by looking (2026-12-03)
+1. Game screens at 1024 px: `audit --ids dice,slots,roulette --widths 1024` exit 0 (the tablet width the game screens are least checked at).
+2. Game screens at 1024 px: `text-widows --widths 1024 --ids dice,slots,roulette` exit 0.
+3. Game screens at 1024 px: `tap-size` on the same three routes; record the count under 44 px. Check: 0, or each one named in the notes with its reason.
+4. Lobby at 768 px: `audit --ids lobby --widths 768` exit 0 (the 768 px band between phone and tablet).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W171-1.
