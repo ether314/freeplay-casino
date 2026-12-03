@@ -23484,3 +23484,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Focus rings on the new landscape rule: `node tools/ui/focus-return.cjs` at 844 by 390 is not in the tool, so add a `--width` option or record that focus-return runs at 390 only. Check: the option exists and focus-return exits 0 at 844 by 390.
 5. Picture gap on phone game screens: `node tools/ui/picture-gap.cjs --min 10` exits 1 when a game's picture is closer than 10 px to its neighbours. Check: exit 0, or each closer game recorded with its figure.
 - Next: second-set item 1.
+
+## UI-W404 results (2026-12-03)
+- 1. Jump list name: none before. Fixed in `js/lobby.js`: `.jump-list` is `role="group"`, `aria-label="Recently played"`. Verified; lobby audit at 390 px clean. Pass after.
+- 2. No-match line: `aria-live="polite"`. Pass.
+- 3. TOTAL BET label and value: not linked with `aria-labelledby`, but the label and value follow each other in the DOM, so they are read together. Pass by reading order; no change.
+- 4. Paytable close on slots: "Close". Pass.
+
+## Section UI-W405: five more Vision items, each with its check
+1. Lobby: the jump list's chips name their game and category (verified UI-W398). Re-check after the group role. Check: `.jump-chip` names unchanged.
+2. Game screens: the bet chip group in every game with a chip row. Check: count `.chips` rows without `role` across `js/games/*.js`, then fix the rest in one line each (cross-lane, named in commits).
+3. Lobby: the tile grid's group name ("Games") is read before its first tile. Check: probe the first tile's position under `#game-tiles` with its label.
+4. Game screens: the header back link's name is "← Lobby" (arrow read as a direction, accepted in UI-W395). Re-check with `aria-hidden` only if the arrow is a separate span. Check: probe the back link's innerHTML.
+5. Lobby: the filter tabs' `aria-selected` follows a click (not only the rendered class). Check: click the second tab and probe its `aria-selected`.
+- Next: UI-W405-2 (count chip rows without a group role).
