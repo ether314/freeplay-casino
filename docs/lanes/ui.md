@@ -16559,3 +16559,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W190b-1.
+
+## UI-W190b result (2026-12-03): count line is not in the tab order
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Probe at 390 px with "dice" typed: the count is a plain `<p>` with no tabindex and is not focusable. The keyboard audit (UI-W189b) already passes. Clean; no change.
+
+## Section UI-W191b: next queue (2026-12-03)
+1. Vision: the lobby search field's placeholder ("Search games") shows the number of games it searches, so the player knows the scope ("Search 280 games"). Files: `js/lobby.js`. Check: probe the placeholder at 390 reads "Search 280 games"; `audit --ids lobby --widths 390` exit 0; `contrast` lobby exit 0 (the placeholder is covered by the muted token).
+2. Vision: the count line says "No games" (not "0 games match") when a search matches nothing, so the zero case reads as a result, not a number. Check: probe "zzzz" reads the line hidden (the no-match line already speaks); decide and record.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W191b-1.
