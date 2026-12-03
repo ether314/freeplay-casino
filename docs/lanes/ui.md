@@ -19236,3 +19236,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ak-5 (Vision): the lobby's `.featured` card keeps its top border (the gold rule) at 1280 px. Check: computed `border-top-style` is solid at 1280. Files: none unless it fails.
 - Next: UI-V9ak-1.
 
+
+## UI-V9ak results (2026-12-03)
+- V9ak-1: grep of js/games/, index.html, js/main.js for the British list → 22 lines: code identifiers (`COLOURS`, `sameColour`, `mountSameColour`), comments, state keys (`centre` in penalty.js). The one visible string, "to the middle" (penalty.js), is already American. Pass; no edits to js/games/ (games lane).
+- V9ak-2: `.jump-chip` right edge 175 px at 320 with one recent chip (limit 304). Pass.
+- V9ak-3: `.game-search` left 16 = `.filters` left 16 at 390. Pass.
+- V9ak-4: "The Gaming Floor" heading scrollWidth 249 = clientWidth 249 at 320. Pass.
+- V9ak-5: `.featured` border-top-style solid at 1280. Pass.
+- Next: UI-V9al (the UI-V9ak queue is done).
+
+## Section UI-V9al: next queue (2026-12-03)
+1. UI-V9al-1 (Vision): the lobby's search-count line is announced once per change, not per keystroke burst (aria-live polite is on `.search-count`; the count updates only when the shown set changes). Check: count the live-region text changes for typing "gem" slowly vs quickly; list any repeat. Files: js/lobby.js only if it fails.
+2. UI-V9al-2 (Vision): the filter chip "Free play" count matches the number of arcade tiles shown when that filter is active (no off-by-one from the hidden tiles). Check: for each filter, chip count = `.tile` count. Files: js/lobby.js only if it fails.
+3. UI-V9al-3 (Vision): Escape in the search field with an empty query blurs the field (keyboard users are not trapped). Check: focus leaves `.game-search` after Escape. Files: js/lobby.js only if it fails.
+4. UI-V9al-4 (Vision): the `.no-match` "Clear search" button is ≥ 44 px tall at 390. Check: measure the button. Files: css/app.css only if it fails.
+5. UI-V9al-5 (Vision): the lobby's `/` shortcut does not fire while a dialog is open (`.modal-backdrop` present). Check: open "Your numbers", press "/", search stays unfocused. Files: none unless it fails.
+- Next: UI-V9al-1.
