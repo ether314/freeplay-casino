@@ -13562,3 +13562,13 @@ Next: write the UI-W97 Vision list. The remaining open items are owner decisions
 - 3. CHECK: `audit --ids lobby --widths 320,390`: clean. `text-widows --ids lobby --widths 390,320`: 0 one-word last lines of 2280. `text-spacing --ids lobby`: clean. No sideways scroll (scroll width equals the viewport).
 - Section UI-W98 closed. Next: the Daily tokens claim (215 px at 390), section UI-W99.
 - UI-W98 item 4 MEASURED, DECIDED (no change): the Daily tokens claim at 390 by 844 is 215 px: title 33 px, the paragraph 43 px (two lines), the "Today's feature" link 89 px (label, 22 px name, a 13 px blurb). The link's name and blurb are copy and size already set for phones; shrinking the name to 20 px saves 2 px, not worth a change. Recorded.
+
+## Section UI-W99: the next queue (2026-12-03)
+
+Queue, each with its check:
+  1. Lobby hero copy on phones: the eyebrow and title sizes at 320 px (`title-sizes.cjs --widths 320`): check at most two sizes.
+  2. The lobby's search row at 320 px: the search field and the filters row heights (`fold-check` covers the game buttons, not this row): record the first tile's top; check no lone filter pill (as UI-W93).
+  3. The arcade table at 390 px: the sort headers are 44 px wide (UI-V37-5); check the row heights at 390 with `tap-size --width 390 progress`.
+  4. Landscape phone (844 by 390) on the lobby: `landscape-check --ids lobby --viewports 844x390`: record the first tile's top; no change unless a tile is unreachable.
+  5. Gem Swap readout at 390 (the 2-line messages from UI-W95): check the board still fits above the fold at 390 by 844 (`fold-check --ids gemswap`).
+Next: UI-W99-1.
