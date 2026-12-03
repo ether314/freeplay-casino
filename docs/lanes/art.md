@@ -5312,3 +5312,16 @@ Written when the thirty-third queue closed. Each item names its check.
 1. The hero's `g1` and `g2` at 390 by 844, 1x, WebGL off (the 1x phone, hero visible): the copy each takes and PSNR at the drawn size, one line each. Check: two lines; any under 39 dB gets a fix.
 2. The desktop lobby art tiles at 1280 by 800, 1x, WebGL on: the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
 3. Item 3 of the thirty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Thirty-fourth item 1 (FIXED 2026-12-03, `hero-off1.cjs`, the hero gems at 390 by 844, 1x, WebGL off): the hero's diamond (g1) took diamond-144 at 157 device px, upscaled, 34.6 dB (UNDER the bar; the 192 copy reads 45.1 dB). The 1x hint covered only 320 to 360 px, so a 390 wide 1x phone got the 144 copy. FIXED: the 1x hint now runs to 600 px wide (`heroGems`, cross-lane line in cross-lane.md), so the diamond takes diamond-192 at 156.8 device px. The hero crown (g2, crown-128 at 121 device px) reads 40.4 dB (passes, margin 1.4 dB; the 192 copy reads 48.0 dB). The hero coin (g3) is flat art and the hero seven (g4, seven-96 at 94.6 device px) is not in the item. Checks: `sprite-ratio --routes lobby --cases 390x844@1,320x568@1,390x844@2,320x568@2,1280x800@1 --webgl-off`: exit 0, 5 parked, 0 new.
+
+Thirty-fourth item 2 (DONE 2026-12-03, `lobby1280.cjs`, the desktop lobby art tiles at 1280 by 800, 1x, WebGL on; PIL premultiplied PSNR at the drawn size): crown-128 at 107 px 43.8 dB; crown-128 at 116 px 41.3 dB; diamond-144 at 126 px 41.1 dB; emerald-128 at 107 px 45.3 dB; topaz-128 at 107 px 45.8 dB; seven-144 at 107 px 41.4 dB; star-144 at 126 px 40.5 dB. The coin is flat art, not judged. All pass; the lowest is star at 40.5 dB. No change.
+
+Thirty-fourth item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, thirty-fifth (2026-12-03)
+Written when the thirty-fourth queue closed. Each item names its check.
+
+1. The hero's g1 and g2 at 1280 by 800, 1x, WebGL off (the desktop flat hero, where the hero gems draw at the desktop's own size): the copy each takes and PSNR at the drawn size, one line each. Check: two lines; any under 39 dB gets a fix.
+2. The lobby tiles at 768 by 1024, 2x, WebGL on (the tablet lobby): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix or its own item.
+3. Item 3 of the thirty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
