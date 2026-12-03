@@ -16633,3 +16633,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W211-1 and W211-2 (the progress card at 390 by 700 and the lobby at 360 by 640): not run this cycle; queued.
 
 - Next: UI-W211-1.
+
+## UI-W191b result (2026-12-03): placeholder names the catalogue; zero result shows one message
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search placeholder is "Search 280 games" (shipped d788531e; lobby audit 390 exit 0; contrast lobby exit 0).
+- 2. Zero result (shipped a0eca277): with "zzzz", only "No games match “zzzz”. Clear search" shows; the count is hidden; the no-match line is `aria-live` polite. "dice" still shows the count (68). Audit lobby 320 and 390 exit 0. Decision: one message, not two.
+
+## Section UI-W192b: next queue (2026-12-03)
+1. Placeholder at 320 px: probe that "Search 280 games" is not clipped inside the field (input scrollWidth = clientWidth, and the placeholder text fits). Check: probe; if clipped, shorten to "Search games" with the count moved to the count line on focus (record the decision).
+2. Count line alignment at 1280 px: probe that the count line's left edge matches the field's left edge (delta 0). Check: probe; fix a delta in `css/app.css` only.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W192b-1.
