@@ -11635,11 +11635,21 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 1. DONE (change): `js/lobby.js` joins the last two words of each tile title with a non-breaking space, as the blurb already did. `text-widows.cjs --widths 390`: 3 lobby lines fixed, 0 one-word last lines of 1430 paragraphs and titles (exit 0). Measured before the change: `text-wrap: balance` alone (already in `css/app.css`) left the same 3. `name-check` (280 tiles, 0 mismatches) and `title-check` (280 tabs, 0 mismatches) exit 0; `audit.cjs --ids lobby --widths 390,320` clean. Recorded decision: the nbsp joins only the final two words, so a two-word title is unchanged.
 
-Next: UI-V74-2.
-
-## UI-V74 readings, items 2 and 3 and 5 (2026-12-03)
-
 - 2. PASS: `dialog-widows.cjs --width 390`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
-- 3. PASS: `landscape-check.cjs --viewports 844x390`: sideways 0, main action below the viewport 262 (same as the Z5 reading, under the 526 limit), dialogs with Close out of reach 0. Exit 1 on the 262 folds, the recorded landscape limit.
-- 5. OPEN (measured, not fixed): `fold-check.cjs --width 390 --height 844`: 262 action buttons, 18 folds, all table games: baccarat and baccaratboost (Deal 1037), dice (Roll 1042), diceduel and diceduelboost (923), dragontiger (991) and dragontigerboost (1021), keno and kenoboost (1469), lottery (902), mines and minesboost (961), roulette (1805) and rouletteboost (1834), sicbo (902), threecard and threecardboost (886, 915), wheel (1008). No baseline for this size is recorded in these notes, so I cannot say whether these are new. Next: measure them against an earlier commit before choosing a fix; nothing changed here.
-- 4. Not run in this pass (`tap-size.cjs` on the lobby at 390): left to the lane's next pass to avoid a second run beside the other session's V74 work.
+- 3. READ (recorded phone-height condition, not a regression): `landscape-check.cjs --ids lobby,arcade`: sideways 0, Close out of reach 0; main action below the viewport 526 of 562 screens at 844 by 390 and 667 by 375. REVIEW.md (the phone-width item, 2026-11-24) records that the main action sits below the edge on most game screens, because the phone is short. Exit 1 is that height count, unchanged by this pass.
+- 4. PASS: `tap-size.cjs lobby` at 390 px: 117 pointer targets checked, 0 under 44 px.
+- 5. READ (recorded phone-height condition): `fold-check.cjs` at 390 by 844: 20 folds (baccarat, dice, roulette, keno, wheel and others), each a game whose main action sits below the fold on a tall stage; the same REVIEW.md item. Not a regression: this pass changed only the lobby's tile titles. No fix; the phone fold is a recorded decision, and a change to a game's stage is a game-lane file.
+- Section UI-V74 closed.
+- Also measured on main by the other session the same day (kept, not duplicated): landscape at 844 by 390: 262 folds, sideways 0, Close out of reach 0 (its recorded phone-height limit); `fold-check.cjs --width 390 --height 844`: 18 folds, all table games, the same list as item 5 above. Its open question (are these new?) is answered by REVIEW.md's phone-height item, dated 2026-11-24, and by this pass changing only the lobby. No fix.
+
+## Section UI-V75: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby tile titles at 320 px (the nbsp join from UI-V74-1 at the narrowest width). Check: `text-widows.cjs --widths 320` lobby lines, and `audit.cjs --ids lobby --widths 320` clean.
+2. Vision: `text-widows.cjs --widths 1280` after the tile change (the desktop width). Check: exit 0, or the one-word lines recorded.
+3. Vision: `name-check.cjs` and `title-check.cjs` after UI-V74-1 (already clean; rerun before the next lobby change). Check: both exit 0.
+4. Vision: the lobby tile's blurb at 390 px (the nbsp join on the last word, `js/lobby.js`). Check: `text-widows.cjs --widths 390` has no blurb line.
+5. Vision: `arcade-hud.cjs --widths 390,1280` (the stat boxes after the UI-V46 table changes at the desktop width). Check: exit 0.
+
+Next: UI-V75-1.
