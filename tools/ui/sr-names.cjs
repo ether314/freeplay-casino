@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => {
 let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 ids = ['lobby', ...ids];  // the lobby is the root route, not in the audit's list
-if (arg('--ids')) { const want = new Set(arg('--ids').split(',')); ids = ids.filter((id) => want.has(id)); }
+if (arg('--ids')) { ids = arg('--ids').split(',').map((x) => (x.trim() === 'lobby' ? '' : x.trim())); } // the named routes, page routes included
 
 const NAMES = `(() => {
   const out = [];
