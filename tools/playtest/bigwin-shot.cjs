@@ -1,0 +1,45 @@
+// Screenshots the MEGA WIN card on Gem Rush at 390 by 844, 2x (art lane, round twenty-one item 3, 2026-12-03). A round that returns
+// thirty times the stake goes through the store (placeBet, payout, finishRound), as a real round does, and the page is captured once the
+// card has settled. Read the heap, the ribbon and the amount by eye: this writes the pictures and checks nothing else.
+// Usage: node tools/playtest/bigwin-shot.cjs <out-dir>   (about 15 seconds). Serves the repo on a free port for the run only.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+const OUT = path.resolve(process.argv[2] || '.');
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  try {
+    fs.mkdirSync(OUT, { recursive: true });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const page = await context.newPage();
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.evaluate(async () => {
+      const S = await import('/js/store.js');
+      S.placeBet(500);
+      S.payout(500 * 30);
+      S.finishRound();
+    });
+    await page.waitForTimeout(3000);
+    const file = path.join(OUT, 'mega-390.png');
+    await page.screenshot({ path: file });
+    console.log(`wrote ${file}`);
+    await context.close();
+  } catch (e) {
+    console.log(JSON.stringify({ fatal: e.message }));
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
