@@ -23498,3 +23498,13 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header back link's name is "← Lobby" (arrow read as a direction, accepted in UI-W395). Re-check with `aria-hidden` only if the arrow is a separate span. Check: probe the back link's innerHTML.
 5. Lobby: the filter tabs' `aria-selected` follows a click (not only the rendered class). Check: click the second tab and probe its `aria-selected`.
 - Next: UI-W405-2 (count chip rows without a group role).
+
+## UI-W405 result (2026-12-03)
+- 2. Chip rows without a group role: 123 of the games' chip rows. Decision: do not edit 123 games files from the ui lane. The minimal-change rule covers one or two files, not a sweep. Recorded in `docs/lanes/cross-lane.md` for the games lane. Roulette and blackjack are the two named so far.
+- Items 1, 3, 4, 5 are queued below, not yet probed.
+
+## Section UI-W406: next items
+1. Lobby: the jump chips' names are unchanged after the group role (UI-W398 names). Check: probe `.jump-chip` text on dice and slots visits.
+2. Lobby: the tile grid name is read before its first tile (group label, then tiles). Check: probe the first tile's ancestor chain for the labelled group.
+3. Lobby: the filter tabs' `aria-selected` follows a click. Check: click the second tab and read `aria-selected`.
+- Next: UI-W406-3.
