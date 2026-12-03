@@ -8996,3 +8996,24 @@ Written when the three-hundred-and-twenty-ninth queue closed. Each item names it
 1. The 2x reel copies (`9bed37a6`): the 128 lossless set that now draws the sharp symbols on 2x phones, against the lossy 144 set it replaced (both in the tree at `19e22bc3`, read with `git show`). Measure each symbol at the 2x phone's drawn cell (114 device px, 57 CSS px) with the RGBa Lanczos method of `tools/playtest/win-psnr.py`, against the symbol master in `assets/symbols-3d/webp/`. Check: a line per symbol with both PSNRs and the bytes saved. If a lossy 144 clears 43 dB at 114 px, record it as a candidate decision for queue 331 (not a change now).
 2. The Gem Rush and Boost plaques at 1280 by 720, 1x (the 288 copy at its 160 px box), read by eye at that size. Check: one line each.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
+
+Queue, three-hundred-and-twenty-fourth, results (2026-12-03)
+1. Lobby at 768 by 1024, DPR 2: DONE. RESULT every icon at or above 39 dB (6 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 308 px, 39.8 dB, the known watch row).
+2. Paytable (slots) at 768 by 1024, DPR 2: DONE. RESULT every icon at or above 39 dB (8 raster; lowest 59.8 dB, crown-96).
+3. Sins win sweep at 768 by 1024, DPR 2 (IDS=lust, 4 copies drawn): DONE. RESULT every copy at or above 39 dB, but the 288 did not draw: only the masters (253 to 258 px). Passes without a 288 measurement, as at 2x in queue 319.
+
+Queue, three-hundred-and-twenty-fifth (2026-12-03)
+1. Phone lobby raster selector (the gap found in queue 323 item 1): the `SELECTOR=img` run at 390 by 844, DPR 3 found only the coin SVG. Find the selector the lobby's tile pictures use (`grep -n "srcset" js/lobby.js`, and the tile's class), then `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=<that selector> node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line with the raster count; any copy under 39 dB named. If the selector still finds nothing, name the reason here.
+2. Paytable (slots) at 320 by 568, DPR 2 (the smallest phone): `SIZES=320x568@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Lobby at 1024 by 768, DPR 1 (the 1x desktop sweep, not run on the rebuilt files): `SIZES=1024x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+
+Queue, three-hundred-and-thirtieth, results, closed (2026-12-03, this session).
+1. The 2x reel copies (`9bed37a6`): DONE, keep the lossless 128 set. At the 2x phone's 114 px cell, the lossy 144 set (the tree at `19e22bc3`) reads 33.7 to 39.1 dB (five of six under the bar: crown 34.3, amethyst 35.4, emerald 33.7, topaz 34.3, ruby 34.3, bars 39.1); the lossless 128 set reads 42.3 to 46.1 dB. High-quality lossy 128 copies (WebP q90 and q95 from the master, RGBa Lanczos) read 32.6 to 37.9 dB, so they fail too. Lossless is the only route under 39 dB here; the +28.4 KB is the cost of the bar. Decided, no change (queue 330 item 1).
+2. The Gem Rush and Boost plaques at 1280 by 720, 1x (the 288 copy at its 160 px box): DONE, both read clean by eye (`q330-plaques-1280x720-1x.png`, scratchpad).
+3. ui reply check: 0 new replies on origin/main since the last check.
+
+Queue, three-hundred-and-thirty-first (2026-12-03)
+Written when the three-hundred-and-thirtieth queue closed. Each item names its check.
+1. The machine's large pictures against their masters: `assets/machine/gemrush-frame.webp` (38 KB; master `gemrush-frame.png`), `gemrush-frame-boost.webp` (37 KB; the Boost frame is derived from `gemrush-frame.png`, so measure it against a bronze master only if one exists, else record it as has-no-master), `gemrush-plaque.webp` (45 KB; master `gemrush-plaque.png`), `gemrush-plaque-boost.webp` (45 KB). All four are lossy WebP today. Measure each webp against its PNG master at the master's native size with the RGBa Lanczos method, and say how each is drawn (9-slice border at 24 px, the slice at 98 or 57). Check: a line per picture with its PSNR and bytes; a picture under 39 dB at its drawn size gets a decision in queue 332, not a change now.
+2. `stage-gem-portrait.webp` (59 KB, the phone stage; master in `assets/machine/`, its PNG source per round 2026-12-02 item 3): the same measure as item 1, at its drawn size at 390 by 844, 2x. Check: one line with its PSNR and bytes.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
