@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel's bet panel has a solid background on phones
+
+The Wheel's bet panel had a see-through top edge, so the pays table's numbers showed between the chips as the table scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
+
 ## UI lane: the Lucky Wheel's Spin stays on the phone's first screen
 
 On phones up to 560 px the Wheel's bet panel (chips, bet line and Spin) sticks to the bottom edge while the wheel and the pays table are read. Spin is on the first screen at 320 and 390 px (bottom 830 and 832).
