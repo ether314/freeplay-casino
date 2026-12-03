@@ -17964,3 +17964,18 @@ The last queues were font-size reads that pass by construction. This queue start
 
 - Next: UI-W264-1.
 
+## UI-W264 results
+
+- W264-2 Reduced motion on Roulette and Keno at rest (emulated `reducedMotion: 'reduce'`): no element on either screen has a running animation. The spin and the ball pop are only triggered by play; the global reduced-motion rule in css/app.css shortens them to 0.01 ms. Pass for the rest state; the play-state check is carried to W265-2.
+- W264-1, -3, -4, -5: carried to W265 in the same order.
+
+## Section UI-W265: visible problems first (each with its check)
+
+1. Keyboard focus on Spin (Roulette) at 390: outline at least 2 px on `focus-visible`. Check: Tab to Spin, read `outline-width`.
+2. Reduced motion during play: the Keno pop (`.kn-cell.drawn.hit`) runs at 0.01 ms after one draw with reduced motion emulated. Check: after a draw, `animationDuration` is 0.01 ms or `animationName` is none.
+3. Touch: a tapped lobby tile does not keep the hover lift (`hover: none` emulation). Check: transform after the tap returns to `none`.
+4. Vision: Blackjack card rank text contrast at 390 passes the audit. Check: `audit.cjs contrast --ids blackjack`.
+5. Vision: the Roulette zero spot label is readable at 320 (contrast). Check: `audit.cjs contrast --ids roulette --widths 320`.
+
+- Next: UI-W265-1.
+
