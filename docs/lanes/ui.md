@@ -19041,3 +19041,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ab-5 (Vision): the search count and no-match lines are not both announced for one change (only the visible one is polite-announced). Check: UI-V9d-4 covers it; re-check after UI-V9z. Files: none unless it fails.
 - Next: UI-V9ab-1.
 
+## UI-V9ab results (2026-12-03)
+- V9ab-1: the tile's badge appears once ("POPULAR" on Gem Rush). Pass.
+- V9ab-2: no tile image lacks alt or aria-hidden. Pass.
+- V9ab-3: fix. The featured link's three spans ran together in its text ("TODAY'S FEATUREGem Breaker"). Change: a space text node between the spans in js/lobby.js `featured()`. The link is a grid, which ignores whitespace-only text, so the layout does not change. After: "TODAY’S FEATURE Gem Breaker …". Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- V9ab-4: the "Your numbers" dialog's aria-label equals its h2. Pass.
+- V9ab-5: decision from UI-V9d-4 still holds (one message per change); not re-measured this run. Open for the next queue.
+- Next: UI-V9ac (write the queue; the V9ab queue is done after V9ab-5 is re-checked).
+

@@ -1,3 +1,7 @@
+## UI lane: the featured game reads as a phrase
+
+A screen reader now reads "Today's feature" and the game name as separate words.
+
 ## UI lane: the lobby search suits a phone keyboard
 
 The search field's keyboard action reads Search on a phone, browsers do not offer old queries, and game names are not spell-checked.
