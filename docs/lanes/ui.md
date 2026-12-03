@@ -11856,3 +11856,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-W4-1.
 - 2026-12-03: UI-V81-5 reading: `fold-check.cjs --width 320 --height 568`: 259 folds of 263 buttons measured; the recorded figure was 258 of 262, so one more fold than the note says. The new route is not named here. Recorded as the phone-height limit, not changed.
+- 2026-12-03: UI-V81-3 decision (Keno, Roulette, Wheel at 390 by 844; Roll or Spin bottom 1469, 1795 and 1008 px): the excess is 164 to 951 px, far beyond the size and spacing rules this lane uses, so no code change; each needs an owner-accepted layout (keno's board in a scroll region, the roulette table as a scrolling panel, the wheel's table in a second column). Recorded as known limits. No change made.
+- 2026-12-03: UI-V81-4 decision (Baccarat's road row, 26 px): moving the road row out of the play column alone saves 26 px of a 193 px excess, so it does not close the fold by itself. Recorded; no change.
+- 2026-12-03: UI-V81 is closed for this pass (1, 2, 5 done or recorded; 3 and 4 decided above). The next section waits on the owner's layout choices listed in the notes.
