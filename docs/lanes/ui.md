@@ -22795,3 +22795,18 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Lobby's `.search-count` at 1280 px with `--type sl`. Check: lowest recorded, at least 4.5:1.
 5. The lobby's `.featured` at 1280 px in hover. Check: `text-contrast.cjs --route lobby --sel ".featured" --hover --width 1280`, lowest recorded, at least 4.5:1.
 - Next: UI-W367-1.
+
+## UI-W367 results (2026-12-03)
+- 1. Hi-lo calls in hover at 390 px: 2 measured, lowest 17.62:1. Pass.
+- 2. Craps Roll in hover at 390 px: 10.27:1. Pass.
+- 3. Lobby `.tile-title` in hover at 1280 px: 280 measured, lowest 13.72:1. Pass.
+- 4. Lobby `.search-count` at 1280 px: 12.97:1. Pass.
+- 5. Lobby `.featured` in hover at 1280 px: 17.92:1. Pass.
+
+## Section UI-W368: five more Vision items, each with its check
+1. Lobby `.hero p` at 1280 px in hover after the store is seeded unclaimed (the claim card's presence changes the backdrop). Check: `text-contrast.cjs --route lobby --sel ".hero p" --hover --width 1280` with the store seeded (via a `--visit`-style seed, or a note that the tool does not seed; if it does not, record the limit), lowest recorded.
+2. Lobby `.claim p` at 390 px with the store seeded unclaimed. Check: lowest recorded, at least 4.5:1.
+3. Tile `.tile-blurb` in hover at 390 px. Check: `text-contrast.cjs --route lobby --sel ".tile-blurb" --hover --width 390`, lowest recorded, at least 4.5:1.
+4. Header controls (`header button, header a`) at 320 px, not hover. Check: `text-contrast.cjs --route lobby --sel "header button, header a" --width 320`, lowest recorded, at least 4.5:1.
+5. The dice route's `span.muted.small` return line in hover at 390 px. Check: `text-contrast.cjs --route dice --sel "span.muted.small" --hover --width 390`, lowest recorded, at least 4.5:1.
+- Next: UI-W368-1.
