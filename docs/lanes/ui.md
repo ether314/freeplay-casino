@@ -11449,3 +11449,14 @@ Next: UI-V65-1.
 - 5. PASS: the default runs are unchanged: `dialog-widows.cjs` 294 dialogs, 0 one-word last lines; `sr-names.cjs` 281 routes at 390 px, clean.
 - Section UI-V65 closed. Next: write UI-V66 from the Vision list before starting its first item.
 
+## Section UI-V66: the 768 px checks, now that the tools read their width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `dialog-widows.cjs --width 768` (the Paytable and "Your numbers" paragraphs at the tablet width). Check: exit 0.
+2. Vision: `focus-return.cjs --width 1024` (a laptop width, the dialogs' focus). Check: exit 0.
+3. Vision: `sr-names.cjs --width 1024`. Check: exit 0.
+4. Vision: `audit.cjs contrast --ids lobby --widths 768` (the lobby's contrast at the tablet width). Check: exit 0.
+5. Vision: `title-check.cjs` and `name-check.cjs` (the names do not depend on width; a rerun after the UI-V65 tool edits confirms they still parse and pass). Check: both exit 0.
+
+Next: UI-V66-1.
