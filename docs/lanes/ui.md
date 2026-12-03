@@ -23159,3 +23159,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 1. Jump chip text, 390 px (after visiting dice and slots): 2 measured, lowest 16.50:1. Pass; the edge change did not touch the text.
 - 2. "Your numbers" label, 390 px: 16.53:1. Pass.
 - Next section: none queued yet. The lane's next step is UI-W388: write five Vision items from the edge work (for example, the chips' edge on the bet row, the featured card's edge, the tile edge on hover) each with its check, then start the first.
+
+## Section UI-W388: five more Vision items, each with its check
+1. Game screens: the bet row's chips keep their white ring visible at 320 px. Check: probe `.chip` background-image at 320 px on roulette.
+2. Lobby: the featured card's edge (`rgba(247, 201, 72, 0.25)`) reaches 3:1 at rest at 390 px, or the card is identified by its fill. Check: the blended-edge calculation as in UI-W379-3, recorded either way.
+3. Lobby: the tile's hover state keeps its edge visible. Check: probe `.tile-frame` border and shadow on hover at 390 px.
+4. Game screens: `.btn` hover keeps an edge of at least 3:1. Check: probe `.btn:hover` border at 390 px on dice.
+5. Lobby: the hero coin image keeps alt "" (decorative) at 390 px. Check: probe `.hero-3d` or `.coin-ico` alt attribute.
+- Next: UI-W388-4 (`.btn` hover edge at 390 px on dice).
