@@ -18176,3 +18176,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 2. Vision: `audit --ids penalty,bingo,stacktower --widths 1280` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W217b-1.
+
+## UI-W271 results
+
+- W271-1 Horses and Blackjack controls at 390: Horses ghost buttons (½, 2×, Clear) change while pressed (matrix 0, -1). Blackjack ghost buttons change (matrix 0, -1). Blackjack Deal sinks 2 px (matrix 0, 2) on a fresh read; an earlier single-shot probe read "none" and was not repeated as a fix, so this is recorded as a pass on the second measurement. Pass, no change.
+- Next queue: none open in UI-W271. Vision items for the next section: a Roulette skip control to Spin (games-lane file, cross-lane note first).
+
+## UI-W217b result (2026-12-03): marbles, pachinko, coinpusher at 390 and penalty, bingo, stacktower at 1280 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids marbles,pachinko,coinpusher --widths 390`: exit 0 (every id resolved).
+- 2. `audit --ids penalty,bingo,stacktower --widths 1280`: exit 0.
+
+## Section UI-W218b: next queue (2026-12-03)
+1. Vision: `audit --ids pokerdice,jackpotwheel,bingoboost --widths 390` exit 0 (a missing id is named and recorded).
+2. Vision: `audit --ids penaltyboost,stacktowerboost,marblesboost --widths 1024` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W218b-1.
