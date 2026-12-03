@@ -11059,4 +11059,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `fold-check.cjs` on the Progress route at 390 by 844: the main action button is above the fold. Check: exit 0 or a reading.
 5. Vision: `picture-gap.cjs --min 10` on the arcade and progress routes. Check: exit 0.
 
-Next: UI-V49-1.
+- 2026-12-03: UI-V49-4 PASS: `fold-check.cjs` prints no Arcade or Progress route (it lists only the routes it flags). UI-V49-5 PASS: `picture-gap.cjs --min 10`: 101 pictures, 0 closer than 10 px, exit 0.
+
+Next: UI-V49-1 (the Progress top row's card bottoms at 1024 and 1280 px), then UI-V49-2 and UI-V49-3.
