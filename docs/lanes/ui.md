@@ -12659,3 +12659,12 @@ Next: UI-W39-1: `node tools/ui/text-widows.cjs --widths 1280` on all routes; rec
 - UI-W32 Vision 1, PARTIAL (2026-12-03): the band rule (`css/app.css`, phones 560 px wide and 760 px tall or less: chip gap 6 px, bet-line main button 10 px top and bottom) takes `fold-check --width 360 --height 740` from 95 to 91 folds. Audit `--ids dice,baccarat,keno,crash,lottery --widths 320,360,390`: clean. The check's target (under 60) is not reached by this rule alone; the remaining folds are the screens' own blocks (Keno, Lottery, Mines and the bet panels), which Vision items 2 to 5 cover one by one.
 - UI-W32 Vision 4, MEASURED, parked as a layout choice (2026-12-03): Mines at 360 by 740: Start bottom 834 px (94 over). Blocks: readout 67, grid 264, message 24, modes 46, chips row 48 (664 to 712), a two-row bet line (BET, amount, ½, 2×, Clear at 726 to 770), Start 782 to 834. One row is not possible at 328 px (label 32 + amount 67 + tools 156 + Start 126 + gaps). Unblock: the bet panel redesigned for short phones (the owner's layout choice); not changed here.
 - UI-W32 Vision 5, RESOLVED by the band rule (2026-12-03): Cherry Scatter at 360 by 740: Spin bottom 738 px (was 746 before the band rule), so it is in view. Dice Duel (857 px) not yet measured.
+
+### UI-W39 readings (2026-12-03, cont.)
+
+- 1. DONE: `text-widows --widths 1280` on all routes: 1431 paragraphs and titles, 0 one-word last lines (exit 0).
+- 2. DONE: `small-text --below 11 --width 1280` (lobby included): exit 0, no text under 11 px reported.
+- 5. DONE: `focus-return --width 1024 --ids arcade,progress,lobby`: 3 dialogs opened and closed by Escape, 0 focus failures (exit 0).
+- Remaining Vision: 3 (`tap-size --width 1280` on lobby, arcade, progress) and 4 (headings, three runs).
+
+Next: UI-W39-3: `node tools/ui/tap-size.cjs --width 1280 lobby arcade progress` (route ids; lobby is ''), record the count, fix any lane-owned control under 44 px, then ship.
