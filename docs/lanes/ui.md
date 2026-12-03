@@ -16135,3 +16135,7 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a sticky action row for Lucky Numbers (lottery) at phone widths, measured against its Draw button. Check: Draw on screen at 320 and `audit --ids lottery --widths 320` exit 0.
 
 - Next: UI-W196-1 (sticky Spin row for Roulette at phone widths).
+
+## UI-W196 result
+
+- W196-1 Roulette at 320 and 390 with a red bet, scrolled to 500: the bet panel is sticky at the bottom (css/app.css, phones up to 560 px), Spin's bottom is 832, no sideways scroll. `audit --ids roulette --widths 320,390` clean. Trade-off, recorded: the panel is about 260 px tall, so it covers roughly the board's lower third while it sticks; the board scrolls behind it and the cells are reached by scrolling up, as on any sticky action bar. Rejected: a shorter panel (the 44 px rule keeps the chips and Spin at their size), and a sticky Spin alone (the chips are needed on the same screen).
