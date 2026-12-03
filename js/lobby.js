@@ -267,6 +267,16 @@ export function mount(root, ctx) {
   // UI-W184b-2: the line names the search it found nothing for
   const noMatchText = h('span', { text: 'No games match that search. ' });
   const noMatch = h('p', { class: 'muted no-match', hidden: true, 'aria-live': 'polite' }, noMatchText, clearSearch);
+  // UI-V9-1: "/" moves to the search from anywhere on the lobby, the common shortcut. Not while a field has focus or a dialog is open,
+  // and the listener removes itself once the lobby has been replaced.
+  const slashKey = (e) => {
+    if (!search.isConnected) return document.removeEventListener('keydown', slashKey);
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target?.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('.modal-backdrop')) return;
+    e.preventDefault();
+    search.focus();
+  };
+  document.addEventListener('keydown', slashKey);
   // UI-W180b-3: a polite count under the field while a search is typed ("68 games match “dice”")
   const countLine = h('p', { class: 'search-count', 'aria-live': 'polite', hidden: true });
 
