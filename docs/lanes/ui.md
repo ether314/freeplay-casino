@@ -13887,3 +13887,18 @@ Next: UI-W114-3 and -5 (320 px frames; the 1024 px blurbs).
 - UI-W114 item 3 DONE: `tile-art --widths 320 --min 0`: 280 tiles, every frame inside its tile, 0 faults (exit 0).
 - UI-W114 item 5 DONE: `small-text --below 11 --width 1024 --ids lobby`: 0 under 11 px on the lobby (exit 0).
 - Section UI-W114 closed (all five items run, all clean).
+- UI-W114 item 1 DONE: the lobby art panel (`.art-slot`) sits 3 px inside each of 280 tiles at 1280 by 800 (measured; the tile border, by design). No change.
+- UI-W114 item 2 DONE: `audit --ids lobby --widths 1280`: clean (exit 0).
+- UI-W114 item 3 DONE: `tap-size --ids progress`: 127 pointer targets, 0 under 44 px (exit 0).
+- UI-W114 item 4 DONE: `focus-return --width 320`: 294 dialogs, 0 failures (exit 0).
+- UI-W114 item 5 DONE: `audit keyboard --ids lobby --widths 320`: clean (exit 0).
+
+## Section UI-W115: the next Vision list (2026-12-03)
+
+UI-W114 passes with no new fault. Five new Vision items, each with its check:
+  1. Arcade stat boxes at 1280 px: `node tools/ui/arcade-hud.cjs --widths 1280`, exit 0.
+  2. Gem Swap route focus visibility at 390 px: `node tools/ui/audit.cjs keyboard --ids gemswap --widths 390`, exit 0.
+  3. Lobby title tile sizes at 1280 px: `node tools/ui/title-sizes.cjs`, at most two sizes per width (rerun on any heading change).
+  4. Progress route layout at 390 px: `node tools/ui/audit.cjs --ids progress --widths 390`, exit 0.
+  5. Lobby return figures at 390 px: `node tools/ui/return-text.cjs --paytable`, exit 0.
+Next: UI-W115-1 (the arcade stat boxes at 1280 px).
