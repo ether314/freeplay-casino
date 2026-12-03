@@ -8886,3 +8886,13 @@ Queue, three-hundred-and-twenty-first (2026-12-03)
 1. Lobby at 1280 by 800, DPR 2 (the 2x desktop size): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
 2. Paytable (slots) at 1280 by 800, DPR 2: `SIZES=1280x800@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
 3. Sins 288 copies at 260 px on the rebuilt files (direct): `for s in envy greed wrath pride lust gluttony sloth; do python3 -I tools/playtest/win-psnr.py 260 $s-win-288.webp; done`. Check: seven lines, each at or above 39 dB; the lowest named here.
+
+Queue, three-hundred-and-twenty-first, results (2026-12-03)
+1. Lobby at 1280 by 800, DPR 2: DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 308 px, 39.8 dB, the known watch row).
+2. Paytable (slots) at 1280 by 800, DPR 2: DONE. RESULT every icon at or above 39 dB (8 raster; lowest 59.8 dB, crown-96 at 96 px).
+3. Sins 288 copies at 260 px on the rebuilt files (direct): DONE, all seven at or above 39 dB: envy 44.1, greed 46.5, wrath 48.4, pride 46.3, lust 49.6, gluttony 48.9, sloth 44.9.
+
+Queue, three-hundred-and-twenty-second (2026-12-03)
+1. Lobby at 1440 by 900, DPR 2 (the 2x MacBook size): `SIZES=1440x900@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 1440 by 900, DPR 2: `SIZES=1440x900@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Sins win sweep at 1440 by 900, DPR 1.5 (between the 1.25 and 2 classes, not yet swept on the rebuilt files): `IDS=lust SIZES=1440x900@1.5 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
