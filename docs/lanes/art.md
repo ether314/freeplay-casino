@@ -4165,4 +4165,31 @@ Written when the fifty-fifth queue closed. Item 2 of the fifty-fifth is the firs
 4. The same corner at 390 by 844, device pixel ratio 3, on the 3D machine: check whether the square corner appears there too. Check: a capture of the corner at 390, read for the pink square; recorded.
 5. The notes: the fifty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are done; items 3 to 5 are open; item 3 is next.
+3. DONE 2026-12-03: the 3D Paytable at 320 by 640, device pixel ratio 3 (`q28/q56/item3/paytable-320.png`). No pink square. Its only images are the nine 28 px symbol SVGs (no stage raster), so the corner cannot appear there. RECORDED: the Close button covers the last line of the rule note in that capture (the note scrolls under it); a containment item for the ui lane, not an art defect.
+4. DONE 2026-12-03: the 3D machine's frame corner at 390 by 844, device pixel ratio 3 (`q28/q56/item4/`, a 40 CSS px clip from the frame's top-left). Zero pink pixels, base and with the drum canvas hidden. RECORDED: the check covers the frame's corner only; the stage art was not counted at 390.
+5. DONE 2026-12-03: the fifty-sixth queue is closed; the fifty-seventh is written below it.
+
+Queue, fifty-seventh (2026-12-03)
+Written when the fifty-sixth queue closed. Round sixty-nine is closed (T69-G to T69-K decided), and the pink corner is traced to the ui lane's stage raster. The fifty-seventh queue takes the open items that are in the art lane's files, and records the two that belong to other lanes.
+
+1. DECIDED 2026-12-03, no change: the drum symbol texture is large enough at every width checked (`q28/q57/widths.cjs`). The texture band is chosen from the 3D scene's width (`.scene3d`, `sizeFor` in `js/games/gem3d.js`): reel device px = scene CSS width × dpr ÷ 5, and a symbol plane is 0.94 of the cell, about 0.92 of a reel. Measured: 320 by 640 at 3x, reel 131 px, symbol 121, texture 192; 390 at 3x, 171 and 157, texture 192; 768 at 2x, 250 and 230, texture 288; 1024 and 1280 at 2x, 206 and 189, texture 288; 1440 at 2x, 234 and 216, texture 288; 1920 at 2x, 293 and 269, texture 288. Every texture is at or above its symbol. The 384 band starts at a reel of 301 device px, so the first symbol above 384 would need a reel of about 417, a scene wider than any width measured. `symbolTexture` in `js/three-kit.js` (art-owned) sets the drum's symbol textures. Premise: whether a texture is smaller than its drawn size in device pixels. Check: read each drum symbol's texture width and the drawn width in device pixels at both widths; a texture below its drawn width is a defect and is raised here, not changed in the same pass.
+2. The base Gem Rush's idle glint (Vision NN, round fifty-nine): the premise is whether the idle reels already move anywhere. Premise check first: a computed animation on one idle `.machine-gem-rush .strip img` at base, read in the browser. The rule belongs to the feel lane's `css/motion.css`, so if the premise holds, log it in `cross-lane.md` and do not change the file. Check: the computed animation list on one symbol, and whether the idle reels show any motion.
+3. The 3D Paytable's Close button against the rule note at 320 by 640 (item 3 above): read the note's last line's box against the Close box with the scroller at its top. Check: the boxes overlap or not; if they do, a containment line for the ui lane in `cross-lane.md`, with the capture named.
+4. The ui lane's stage raster (`assets/machine/stage-gem-portrait*.webp`): at the start of this queue, read `cross-lane.md` for a ui-lane reply to the pink-corner line. Check: a reply or a changed raster, or no reply; the result is written here either way.
+5. The notes: the fifty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+2. DECIDED 2026-12-03, premise false, no change: the base reels already have an idle glint. One symbol's `.machine-gem-rush .strip img` carries `gr-idle-glint` on a 9 s cycle at 390 by 844, 2x (`q28/q57/idle.cjs`); no motion rule is needed. The rule that makes it is in `css/motion.css`, the feel lane's file.
+3. DONE 2026-12-03, a repeat logged for the ui lane: at 320 by 640, 3x, the 3D Paytable's rule note runs from 479 to 575 px and the Close button from 540 to 586 px, so Close covers the note's last line at scroll top (`q28/q57/close.cjs`). The same overlap is logged for the base Paytable on phone in `cross-lane.md` (the 2026-12-02 entry); this one is the 3D Paytable. No art change; logged in `cross-lane.md`.
+4. DECIDED 2026-12-03, no change: the ui lane has not replied to the pink-corner line, so the raster was read directly. `assets/machine/stage-gem-portrait.webp` (780 by 1200) has pink crystal faces in its top-left (`q28/q57/stage-2x-topleft.png`): the pink is a gem's flat facet in the stage art, not a clipping edge. Decision: it is part of the art, and the "square corner" is that facet seen against the frame's rounded rim. If the owner reads it as a defect, the change is a raster edit, which is art's and needs a decision on the crystal's shape.
+5. The notes: the fifty-seventh queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 5 are closed. Queue fifty-eighth is written below.
+
+Queue, fifty-eighth (2026-12-03)
+Written when the fifty-seventh queue closed. Three open items, each with a check.
+
+1. The desktop stage raster's top-left at 1280 by 800, 2x (the non-portrait stage): look for any straight-edged pink facet against the frame's rounded corner, as item 4 did at phone width. Check: a crop of the stage's top-left corner at 1280 by 800, 2x, read for a square facet; decided either way.
+2. The 3D Paytable's rule note at 390 by 844, 3x: whether Close covers the note's last line there too. Check: `q28/q57/close.cjs` at 390 by 844; recorded beside item 3 of the fifty-seventh queue.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 to 3 are open; item 1 is next.
