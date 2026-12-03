@@ -820,6 +820,12 @@ body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
 @media (min-width: 961px) {
   body :is(.rr-picks, .td-picks):has(> :nth-child(6)) > * { flex: 0 0 calc(33.333% - 6px); }
 }
+/* L2 (UI lane): on a phone the six picks stack one to a row (six rows, 316 px), which pushes Top Die's Roll below the 844 px fold. In two columns they take
+   three rows (about 162 px): the Roll button moves from 877 to about 715 px at 390 px wide. The inline flex style is overridden with !important. */
+@media (max-width: 560px) {
+  body .td-picks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+  body .td-picks > .td-pick { white-space: normal; text-wrap: balance; }
+}
 /* The pick rows of Lucky Numbers (.lt-picks, six numbers) and Marble Race (.mb-picks, five marbles) are flex rows that wrap beside the
    stat block at 390 px: five numbers and one, four marbles and one. At 480 px and below they are grids: the numbers in two rows of
    three, the marbles in one row of five (44px each, the audit's tap size), or two rows of three and two below 360 px. */

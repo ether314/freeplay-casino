@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush phone stage has soft gem-coloured light pools on its floor
+
+The phone's Gem Rush stage now shows a soft pool of light under each crystal cluster on the floor's top edge, in that cluster's own glass colour (rose under the left, green-teal under the right), as the crystals' light would fall. The wall and the horizon are unchanged.
+
 # Changelog
 
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
@@ -190,6 +194,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 ## UI lane: the Lucky Wheel's table headers on tall desktops
 
 - On desktop screens 921 px high and taller, the Lucky Wheel's table headers are a little larger (13 px, up from 11 px), so every text element on the desktop screens reads at 13 px or more at 1280 by 1024 and 1080.
+
+## UI lane: Top Die's picks on a phone
+
+- On a phone, Top Die's six picks sit in two columns instead of one, so the Roll button is in view at 390 by 844 without a scroll. Each pick's label balances over two lines.
 
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
