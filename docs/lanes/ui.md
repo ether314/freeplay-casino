@@ -14163,3 +14163,9 @@ Next: UI-W128-1 (the lobby tap sizes at 390 px).
 - UI-W128 item 5 DONE: `dialog-widows`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
 
 Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap. The lane's Vision list is now a repeat sweep; the next list (UI-W129) will target a different kind of measure in the next cycle.
+
+## Section UI-W129: tap-size takes --ids (2026-12-03)
+
+- Found: `tools/ui/tap-size.cjs` read `--ids a,b` as a route named `--ids`, so the earlier `--ids` runs of this lane measured the named routes only by accident (the route filter still applied). Fixed in the tool: `--ids a,b` and the positional form are both accepted, and the value is not counted twice. Checked: `--ids gemswap --width 390` and `gemswap --width 390` both give 76 targets, 0 under 44 px.
+- Shared tooling, one commit, the lane's own tool (`tools/ui/`). Existing options unchanged (`--width`, positional ids, no ids = every route).
+- Next: UI-W129-2, the same `--ids` check on `small-text.cjs` (its width flag is `--width`; confirm it also reads the ids it is given).
