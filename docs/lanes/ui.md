@@ -12143,3 +12143,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
 
 Next: UI-W17-1.
+
+### UI-W17 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby,arcade,progress --widths 390`: clean (exit 0).
+- 2. PASS: `arcfilter.cjs`: the played row hides when ticked and returns when unticked, at 1280 and 390 px (exit 0).
+- 3. PASS: `return-text.cjs --lobby`: 254 tiles state a return, 0 mismatches (exit 0).
+- 4. PASS: `name-check.cjs`: 280 headings compared, 0 without a heading, 0 mismatches (exit 0).
+- 5. PASS: `headings.cjs` alone: clean (exit 0).
+- Section UI-W17 closed. The standing guards are green; the next section needs a real finding or a person's answer to REVIEW.md.
+
+## Section UI-W18: next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's first-tile position on a short phone (REVIEW.md person-only question): measure where the first tile starts at 320 by 568 and 390 by 844 and record the figures in REVIEW.md's item, for the person to decide. Check: the figures are in REVIEW.md; no layout change.
+2. Vision: the Progress page's "Today's challenge" claim button, measured in its claimable state at 320 px (UI-W10-1 at 390 px). Check: `audit.cjs contrast` figures written by hand from computed colours.
+3. Vision: the arcade's "Today's pick" copy (UI-W9-1): a short written option list for the owner in REVIEW.md, no copy change. Check: REVIEW.md lists it as a person-only item.
+4. Vision: the keno and roulette parked items: re-check after any game-lane change to their files (a standing guard, read only). Check: `fold-check.cjs --width 1280 --height 800` lists only roulette.
+5. Vision: the one-word lobby titles at 320 and 390 px (the section 104 limit, now 0). Check: `text-widows.cjs --widths 320,390` lobby count 0.
+
+Next: UI-W18-1.
