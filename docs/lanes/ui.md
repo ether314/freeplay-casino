@@ -16624,3 +16624,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Roulette sticky panel at 390 by 700: the panel's height and the board's visible rows. Check: the panel under 260 px at 700 and the Spin on screen.
 
 - Next: UI-W211-1.
+
+## UI-W211 results
+
+- W211-3 Dice at 390 by 700: Roll's bottom 827 before, 791 after (css/app.css: the UI-W183-1 tightening now also covers 381 to 420 px wide and up to 760 px tall). The check (on the first screen at 700) is not met; the figure is recorded. `audit --ids dice --widths 390` clean. Queued as a follow-up: the felt's dice row needs its own height rule at this size.
+- W211-4 Wheel at 390 by 700: Spin's bottom 688 (the sticky panel). Pass.
+- W211-5 Roulette at 390 by 700: Spin's bottom 688 (the sticky panel). Pass.
+- W211-1 and W211-2 (the progress card at 390 by 700 and the lobby at 360 by 640): not run this cycle; queued.
+
+- Next: UI-W211-1.
