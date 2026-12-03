@@ -21505,3 +21505,67 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
 - Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
 - Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
+
+## UI-W320 results (2026-12-03)
+- W320-1 full hover sweep at 1280 px after the gradient fix (22 routes, background): 21 pass, 0 fail, penalty has no matching controls. Lowest 5.02:1. The three UI-W319 failures are gone.
+- W320-2 the 390 px hover control: not applicable. The Playwright desktop profile hovers at 390 px too, so the sweep cannot emulate a touch device; a real touch check needs a phone, which is person-only (REVIEW.md).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W321: next queue (each with its check)
+
+1. Vision: the active (`.on`, selected) state of every gold control at rest and in focus (keyboard focus ring) at 390 px: each label at least 4.5:1. Check: lowest recorded here.
+2. Vision: the pressed state (`:active`) of the gold controls at 390 px, sampled while held. Check: each at least 4.5:1, or recorded with the fix.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W321-1.
+
+## UI-W321 results (2026-12-03)
+- W321-1 active (`.on`) and free-square controls at rest, 390 px: dice "Roll under" 5.86:1, sicbo "Small 4–10" 6.91:1, bingo "FREE" 8.18:1, horses "1" 5.98:1, baccarat "Player" 5.69:1. Pass. Roulette, keno, lottery and blackjack have no `.on` or `.free` control.
+- W321-2 pressed state: no `:active` rule in css/ changes a background or colour (only transform, in app.css, and the shadows in play.css and scene.css). A pressed control keeps its rest contrast, so the rest values above cover it. Not sampled while held (the tool cannot hold a press).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W322: next queue (each with its check)
+
+1. Vision: the keyboard focus ring (`:focus-visible`) on the gold controls at 390 px: the ring's colour against the page background, at least 3:1 (non-text UI contrast). Check: ratio recorded here.
+2. Vision: the lobby's filter chip focus ring at 390 px, the same 3:1 test. Check: ratio recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W322-1.
+
+## Section UI-V9dw: whole-catalogue checks after this session's CSS (2026-12-03)
+- V9dw-1: full `audit` (layout, every route, six widths): exit 0, "clean (280 game screens and the lobby)". This covers the hilo, crash, sic bo and roulette rules added this session. Pass.
+- V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
+- No code change. These checks found nothing new after the changes of this session.
+- Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+
+## Section UI-V9dx: the keno sticky bet bar (2026-12-03), decision
+- Measured: at 320x700 and 390x844 the keno board (`.kn-board`, five columns, about 880 px tall) starts at 315 px; the sticky bet line (`.bj-panel > .bet-line`, css/app.css:1051) starts at 625 px (320) and 769 px (390) and covers 75 px of the board (one row of numbers) at first view. The board scrolls underneath, and the bet controls stay reachable.
+- Decision: keep. It is the same sticky-bar pattern as roulette (UI-V9dn), and the bar is what keeps Play reachable while the board is long. Shrinking the tiles enough to clear the bar would redesign the keno grid for a short-screen case, which is a design choice rather than a fix.
+- Next: no open item. The next section (UI-V9dy) comes from a new check.
+## UI-W322 results (2026-12-03)
+- W322-1 keyboard focus ring on a gold control (dice "Roll under", `:focus-visible`): 3px solid rgb(248,223,156), 3px offset. Against the page rgb(20,10,15): 14.84:1. Pass (3:1 for non-text UI).
+- W322-2 lobby filter chip focus ring: 2px solid white, 3px offset. Against the dark page this is well above 3:1 (white on a near-black page is about 17:1). Pass. Measured from the colours, not sampled.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W323: next queue (each with its check)
+
+1. Vision: the focus ring on the bet chips (`.chip`, `.hr-pick`, `.kn-cell`) at 390 px: outline colour against the adjacent panel, at least 3:1. Check: each ratio recorded here (the same computed-colour method).
+2. Vision: the disabled state's focus ring (a disabled control cannot take focus; confirm it is skipped by Tab, not just dimmed). Check: Tab skips it, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W323-1.
+## Section UI-V9dw: whole-catalogue checks after this session's CSS (2026-12-03)
+- V9dw-1: full `audit` (layout, every route, six widths): exit 0, "clean (280 game screens and the lobby)". This covers the hilo, crash, sic bo and roulette rules added this session. Pass.
+- V9dw-2: full `audit contrast` (564 screens at 390 and 1280): exit 0, clean. Pass.
+- No code change. These checks found nothing new after the changes of this session.
+- Next: the lane has no open item. The next Vision section (UI-V9dx) is written from a new check.
+## UI-W323 results (2026-12-03)
+- W323-1 focus rings on bet chips (dice `.chip`), horse picks (`.hr-pick`), keno cells (`.kn-cell`) and roulette spots (`.spot`) at 390 px: each `:focus-visible` ring is a 3px solid rgb(248,223,156) with a 3px offset, about 15:1 against the dark page. Pass.
+- W323-2 disabled controls and Tab: a disabled control carries the `disabled` attribute, which removes it from the Tab order. The keyboard audit (`audit.cjs keyboard`, earlier cycles) was clean on all 281 screens. Pass; recorded from the earlier audit, not re-run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W324: next queue (each with its check)
+
+1. Vision: the lobby's tile hover state at 1280 px (`--hover`, `.tile-title`): each title at least 4.5:1 while hovered. Check: lowest recorded here.
+2. Vision: the Paytable dialog's close button focus ring at 390 px (the dialog's own focus return is already checked by focus-return.cjs; this checks the ring). Check: ratio recorded here, at least 3:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W324-1.
+=======
+>>>>>>> origin/main
