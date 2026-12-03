@@ -14796,3 +14796,58 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Baccarat at 1280 px: viewport read of the Banker and Player hands. Check: `audit --ids baccarat --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W155-1 (Sloth at 768 px).
+
+## UI-W155 result (2026-12-03): all clean
+
+- Sloth at 768 px: audit clean; reel frame, caption, Turbo and Auto spins, and the balance and Spin panel fit.
+- Stack Tower at 768 px: audit clean; stat boxes and start card centred.
+- Whack-a-Gem at 768 px: audit clean; stat boxes, start card and rules text fit.
+- Blackjack at 1024 px: audit clean; table, labels, chip tray, bet row and Deal fit. Rules text sits at the fold at this height.
+- Baccarat at 1280 px: audit clean; both felts, the road, the three bet buttons and the bet row fit. Banker zone alignment is a games-lane item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W156: next queue, by looking
+
+1. Lobby at 390 px, search open with "slot": viewport read of the results. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+2. Progress at 390 px, scrolled to Chip history: viewport read. Check: `audit --ids progress --widths 390` exit 0 plus the viewport read.
+3. Vault Rush at 1024 px: viewport read. Check: `audit --ids vaultrush --widths 1024` exit 0 plus the viewport read.
+4. Gem Swap at 320 px: viewport read of the board and buttons. Check: `audit --ids gemswap --widths 320` exit 0 plus the viewport read.
+5. Keno at 1280 px: viewport read. Check: `audit --ids keno --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W156-1 (lobby search results at 390 px).
+
+## Section UI-W151 result (2026-12-03): items 1 and 2 done; one fix
+- UI-W151-1 title sizes (`title-sizes`, background run): exit 0; 2 title sizes at 390 px (26px on 253 routes, 22.4px on 9) and 2 at 1280 px (26px on 254, 30.4px on 9). 18 and 17 routes have no visible `.game-head h1` (arcade and 3D routes using their own heads, recorded in the tool's output); no change.
+- UI-W151-2 lobby "no match" at 320 px: FIXED. "Clear search" sat inline in the sentence, leaving "search." beside it. Now `.no-match .no-match-clear { display: block; margin: 12px auto 0 }` (css/app.css): the message is one line and the button is centred beneath it. Checks: `audit --ids lobby` exit 0 at 320, 390 and 1280 px; `keyboard --ids lobby --widths 390` exit 0; `text-widows --widths 320,390 --ids lobby` exit 0. CHANGELOG line added.
+- Next: UI-W151-3 (lobby search "slot" at 1280 px, screenshot).
+
+## UI-W156 result (2026-12-03): all clean
+
+- Lobby search "slot" at 390 px: audit clean; two result cards (Gem Rush Boost, Sloth) fill the column, ENTER buttons fit.
+- Progress at 390 px: audit clean; top of page read (level, challenge, chest cards fit). The Chip history block was not scrolled to in this read, so it is not yet checked at 390 px.
+- Vault Rush at 1024 px: audit clean; reels, gold frame, Turbo and Auto spins, balance and Spin panel fit.
+- Gem Swap at 320 px: audit clean; board, score, Hint and New board and the rules text fit.
+- Keno at 1280 px: audit clean; board, odds rows, chips and Play fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W157: next queue, by looking
+
+1. Progress at 390 px, scrolled to Chip history: viewport read. Check: `audit --ids progress --widths 390` exit 0 plus a viewport read at the Chip history block (scroll the block into view).
+2. Lobby at 320 px: viewport read of the hero and the first tiles. Check: `audit --ids lobby --widths 320` exit 0 plus the viewport read.
+3. Mines at 1024 px: viewport read. Check: `audit --ids mines --widths 1024` exit 0 plus the viewport read.
+4. Dice at 768 px: viewport read. Check: `audit --ids dice --widths 768` exit 0 plus the viewport read.
+5. Achievements at 320 px: viewport read of the badge list. Check: `audit --ids achievements --widths 320` exit 0 plus the viewport read (if the achievements route id is missing from `audit.cjs list`, record it as a route gap and use the Progress route's Achievements button instead).
+
+- Next: UI-W157-1 (Progress Chip history at 390 px).
+
+## Section UI-W151 queue complete (2026-12-03): items 3 and 4 clean
+- UI-W151-3 lobby search "slot" at 1280 px: audit `--ids lobby --widths 1280` exit 0; two results, filters and search field fit; screenshot read.
+- UI-W151-4 contrast on the roulette status line: `audit contrast --ids roulette` exit 0 (390 and 1280 px).
+- UI-W151-5 (covered by the dialog check run in UI-W150-4): `dialog-widows` exit 0.
+## Section UI-W152: next queue, by looking (2026-12-03)
+1. Lobby search "slot" at 768 px: `audit --ids lobby --widths 768` exit 0 plus a screenshot read.
+2. Progress at 768 px: `audit --ids progress --widths 768` exit 0 plus a screenshot read.
+3. Keno at 768 px: `audit --ids keno --widths 768` exit 0 plus a screenshot read.
+4. Hi-Lo at 390 px: `audit --ids hilo --widths 390` exit 0 plus a screenshot read.
+5. Crash at 1024 px: `audit --ids crash --widths 1024` exit 0 plus a screenshot read.
+- Next: UI-W152-1 (lobby search "slot" at 768 px).
