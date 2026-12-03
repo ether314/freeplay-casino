@@ -4211,8 +4211,17 @@ Items 2 to 4 are closed; item 4 closes the queue.
 Queue, sixtieth (2026-12-03)
 Written when the fifty-ninth queue closed. Two open items, each with a check, on the bulb ring that the fifty-ninth queue could not read at its top edge.
 
-1. The bulb ring's left edge at 320 by 640, 3x: a 34 by 40 CSS px clip at the frame's left edge, at the frame's middle height, where the plaque does not cover the ring. Check: the clip is read by eye for blur or a soft edge at 3x; decided either way, with the clip named.
-2. The same left-edge clip at 390 by 844, 3x. Check: the same read, so the two widths are compared on one method.
+1. DECIDED 2026-12-03, no change: the bulb ring's left edge at 320 by 640, 3x (a 40 CSS px clip at x 0, y frame top plus 70, `q28/q57/ringleft/ring-left.png`). The gold band reads as a clean edge with no visible blur at this size.
+2. DECIDED 2026-12-03, no change: the same clip at 390 by 844, 3x (`q28/q57/ringleft390/ring-left.png`). The gold edge is crisp at this width too.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 3 are open; item 1 is next.
+Items 1 and 2 are closed; item 3 closes the queue. The sixtieth queue has no open art defect: the lane's checks have covered the pink corner, the sizes, the Paytable and the ring. The sixty-first queue is written below.
+
+Queue, sixty-first (2026-12-03)
+Written when the sixtieth queue closed. The art lane has no open defect. The items below are premise-first Vision entries from the lane goal (the Gem Rush machine's own art), each with a check that can fail.
+
+1. The desktop bulb ring at 1280 by 800, 2x (`#/gem3d`): the top-right corner of the frame's ring, clipped at 40 CSS px, read by eye for a soft edge at 2x. Premise: the ring is drawn at the frame's 1x or 2x copy at desktop; the check is whether the 2x copy's edge is crisp. Check: the clip is named, read by eye, and decided either way.
+2. The base machine's gem reel symbols at 390 by 844, 3x: the crispness of the 192 px copy in the reel, against the 384 px copy at 2x. Premise: the reel uses the 192 px copy on a phone (the sizing sweep, fifty-seventh queue, item 1). Check: a 3x clip of one centre symbol, read by eye for softness at its drawn size; decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
