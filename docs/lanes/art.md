@@ -3666,6 +3666,16 @@ Written when the second queue closed. Each item names its check; the premise is 
 2. DECIDED 2026-12-03, no change: the base MEGA WIN card at 1280 px, 2x (`t2/mega-1280.png`, scratchpad). The gold crest reads clearly on the red ribbon, and the copper crest of item 1 reads the same way on Boost, so the two cards match in contrast. The amount (₿145.00) crosses the lower gold rule, the known crossing handed to the ui lane. Item 3 is next.
 3. DECIDED 2026-12-03, no change: the "Your numbers" dialog on Boost at 390 px, 2x (`t3/t3-numbers-boost-390.png`, scratchpad). It is the shared dialog, so its gold title and note stay gold, as T69-B and U2 decided for the shared note. The note's last line scrolls under the floating Close bar, the design T77-A decided for the Paytable. `node tools/ui/focus-return.cjs` exits 0: 294 dialogs open and close by Escape, none loses focus. Item 4 is next.
 4. DECIDED 2026-12-03, no change: the lobby's Gem Rush ENTER pill at 320 px, 2x. Its label sits on one line (`t4/t4-tiles-320.png`, scratchpad). `node tools/ui/text-widows.cjs` exits 0: 4,308 paragraphs and titles measured, 0 one-word last lines. Boost's ENTER was read at 320 px in T76-C and fits on one line too. Item 5 is next.
-5. The Boost SPIN in its busy state (the copper picture dimmed) at 320 px: whether the dimmed copper still reads as the SPIN. Premise: T75-B recorded the 390 px read only. Check: a 2x capture at 320 px during a spin, read by eye, recorded.
+5. DECIDED 2026-12-03, no change: the Boost SPIN in its busy state at 320 px, 2x (`t5/t5-busy-a.png`, scratchpad). The dimmed copper pill with its dark "…" dots reads as a control that is busy, not a broken one, the same read T75-B recorded at 390 px. The third queue is closed.
 
-Item 1 is decided; item 2 is next.
+
+### Queue, fourth (2026-12-03)
+Written when the third queue closed. Each item names its check; the premise is checked before any change.
+
+1. The Boost lobby tile's BOOSTED badge at 320 px, 2x: whether the bronze badge reads against the violet tile art at the narrowest phone. Check: `node tools/playtest/tile-states.cjs --tile-width=320` exits 0 and a 2x crop read by eye.
+2. The base Gem Rush reel window at 390 px, 2x during a spin: whether the reels' blur reads as motion against the glass. Premise: two frames 150 ms apart differ inside the window. Check: the two frames differ and `audit.cjs --ids slots --widths 390` exits 0.
+3. The Boost "Auto spins" setup dialog at 390 px, 2x: whether its copper selection chips read as the stage's family. Premise: U2 decided the shared dialog stays gold; this item checks the Boost-specific chips only. Check: a 2x capture of the dialog on `slotsboost` read by eye, and `focus-return.cjs` exits 0.
+4. The MEGA WIN amount's crossing at 1280 px on the base route (`bigwin-rule.cjs 1280`): whether the crossing's figures match the 320 and 390 px readings. Check: the tool's output, recorded with its rows.
+5. The 3D Gem Rush's win picture at 390 px, 2x (a forced win on `gem3d`): whether its win card matches the flat machine's card in crest and ribbon. Check: a capture from `bigwin-shot.cjs <dir> 390 844 2 gem3d`, read by eye against the flat card.
+
+Item 1 is next; the next session starts it.
