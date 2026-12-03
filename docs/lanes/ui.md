@@ -21756,3 +21756,16 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. The keno bet line's tap targets at 320 by 700. Check: count under 44 px recorded here.
 5. The contrast audit on the lobby only: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit code recorded here.
 - Next: UI-W333-1.
+
+## UI-W329 results (2026-12-03)
+- W329-1 lobby at 1280 px: `.hero p` lowest 14.15:1; `.hero-eyebrow` 15.12:1; `button.filter` lowest 9.30:1 (the active gold "All games · 280"); `.featured-blurb` 12.36:1; `p.muted` lowest 11.98:1. Pass.
+- W329-2 "Your numbers" dialog at 1280 px (dice; `text-contrast.cjs --open "Your numbers"`): 12 measured lines, lowest 8.94:1 (Close, dark on gold), highest 18.07:1. Pass.
+- `text-contrast.cjs` gained `--open "Label"` (clicks the button whose text contains the label before measuring). An earlier attempt at this edit broke the file; it was restored from git and the option re-added with a single clean edit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W330: next queue (each with its check)
+
+1. Vision: the "Your numbers" dialog at 390 px with `--open` (the same method as W329-2 at the phone width). Check: lowest recorded, at least 4.5:1.
+2. Vision: the slots Paytable's dialog via `--open "Paytable"` (the Paytable is not a dialog with `[role=dialog]` on every game, so probe first). Check: the lowest recorded, cross-checked against paytable-contrast.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W330-1.

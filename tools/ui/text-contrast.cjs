@@ -21,6 +21,9 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
   const p = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
   await p.goto('http://127.0.0.1:8765/#/' + route, { waitUntil: 'load' });
   await p.waitForTimeout(1200);
+  // --open "Label": click the button whose text contains the label first (for example, a dialog)
+  const openLabel = opt('--open', '');
+  if (openLabel) { await p.locator('button').filter({ hasText: openLabel }).first().click({ timeout: 8000 }); await p.waitForTimeout(700); }
   const n = await p.evaluate(s => { const els = [...document.querySelectorAll(s)].filter(e => e.offsetParent && e.textContent.trim()); els.forEach((e, i) => e.setAttribute('data-tc', String(i))); return els.length; }, sel);
   if (!n) { console.log(`NOMATCH ${route} ${sel}`); await browser.close(); process.exit(2); }
   const rows = [];
