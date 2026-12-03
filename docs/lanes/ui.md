@@ -20586,3 +20586,4 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cn-4 (Vision): the search field's tap target is ≥ 44 px at 320. Check: height. Files: css/app.css only if it fails.
 5. UI-V9cn-5 (Vision): `node tools/ui/tap-size.cjs` if present, else `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cn-1.
+- UI-V9cn-5 (re-checked 2026-12-03): `tap-size.cjs` checked 3451 pointer targets, 0 under 44 px, exit 0. The empty "by size and kind" and "by route" lines are empty lists because there were no findings, so this is a pass.
