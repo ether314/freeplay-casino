@@ -2,7 +2,7 @@
 // The rule is part of the ribbon picture: a gold band across the ribbon. When it runs through the amount's own digits, the amount
 // is cut across by the rule (recorded as a ui handoff in docs/lanes/cross-lane.md, four notes so far). This measures it in device pixels
 // at 2x and exits 1 while the rule crosses the amount, so it can be checked after a ui change.
-// Usage: node tools/playtest/bigwin-rule.cjs [width ...]     (default 320 390 1280; height 844; route slots; 2x)
+// Usage: [ROUTE=slotsboost] node tools/playtest/bigwin-rule.cjs [width ...]   (default 320 390 1280; height 844; route slots, or ROUTE; 2x)
 // It drives the same win as bigwin-shot.cjs (a 30 times payout), waits 1.2 s, then reads the screenshot's pixels in the browser.
 // Exit 0 when no rule row lies inside the amount's digits at any width; exit 1 and name each width that crosses.
 const http = require('http');
@@ -21,6 +21,7 @@ const server = http.createServer((req, res) => {
 });
 const WIDTHS = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [320, 390, 1280];
 const HEIGHT = 844, DPR = 2;
+const ROUTE = process.env.ROUTE || 'slots';
 
 // the pixel reader is Python (Pillow, as the asset tools use): the screenshot and the amount's device box go to it as files
 function measure(pngPath, box) {
@@ -36,7 +37,7 @@ function measure(pngPath, box) {
   for (const VW of WIDTHS) {
     const context = await browser.newContext({ viewport: { width: VW, height: HEIGHT }, deviceScaleFactor: DPR });
     const page = await context.newPage();
-    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     await page.evaluate(async () => {
       const S = await import('/js/store.js');
@@ -58,7 +59,7 @@ function measure(pngPath, box) {
     const top = creamRows[0], bot = creamRows[creamRows.length - 1];
     const rule = gold.map((f, y) => (f > 0.5 ? y : -1)).filter(y => y >= 0);
     const inside = rule.filter(y => top !== undefined && y > top + 4 && y < bot - 4);
-    const line = `${VW}px: digits rows ${top}-${bot}, rule rows ${rule.length ? rule[0] + '-' + rule[rule.length - 1] : 'none'}, rule inside the digits: ${inside.length} rows`;
+    const line = `${ROUTE} ${VW}px: digits rows ${top}-${bot}, rule rows ${rule.length ? rule[0] + '-' + rule[rule.length - 1] : 'none'}, rule inside the digits: ${inside.length} rows`;
     console.log(line);
     if (inside.length) failed.push(line);
     await context.close();
