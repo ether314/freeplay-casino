@@ -13174,3 +13174,9 @@ Next: UI-W74-1: write five new Vision items and start the first: the lobby's fir
 4. Vision: the lobby's skip link order after any change to the lobby's DOM (none in this pass). Check: `audit.cjs keyboard --ids lobby` exits 0.
 5. Vision: the progress card on phones (owner decision, recorded above): if the owner has not decided, write the two options and their keyboard cost once more, measured. Check: the note holds both options with a measured figure each.
 - Next: item 2 (the lobby's tile widows at 390 and 320 px).
+## Section UI-W74: first paint of the lobby at 390 px (2026-12-03)
+
+- 1. DONE (probe `paint.cjs`, read only): sampling every 100 ms for 800 ms after the DOM loads, all 280 tiles are present and visible at each sample. No blank tile period.
+- Section UI-W74 closed for item 1.
+
+Next: UI-W74-2: the lobby tile's touch behaviour (hover should not stick after a tap): on a touch-emulated context at 390 px, tap one tile and check that its computed transform is back to `none` 500 ms later. Record, then ship.
