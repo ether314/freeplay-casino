@@ -17363,3 +17363,9 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 ## UI-W204b result (2026-12-03): Clear search target confirmed
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. `tap-size --width 390 --ids lobby`: exit 0, no target under 44 px. The no-match "Clear search" button measures 138 by 46 px. Clean; no change (it already had its target from UI-W151).
+
+## UI-W204b result (2026-12-03): decision and two checks
+- Weekly figure: not visible; five-hour figure: not visible.
+- 2. Filter chip counts under a search: decided no change. The chips are navigation and keep catalogue totals; the count line already reports the visible results. Changing the chips would also change their widths at 320 px. Recorded.
+- 3. `text-widows --widths 1024 --ids lobby`: exit 0, 0 one-word last lines of 1140 measured. The Daily tokens card's text has no widow. Clean; the check is the widow count, not a fixed line count.
+- 4. Count line on return from a game: already hidden (UI-W186b's probe). Clean.
