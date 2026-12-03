@@ -17553,3 +17553,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W245-1.
 
+## UI-W245 results
+
+- W245-1 Keno drawn balls after a draw: still not run; open in the queue.
+- W245-2 Mines chips at 320: 4 chips, one row, 44 px. Pass.
+- W245-3 Coin Flip chips at 320: 4 chips, one row, 44 px. Pass.
+- W245-4 Wheel chips at 320: 4 chips, one row, 44 px. Pass.
+- W245-5 Lottery actions at 320: Quick pick, Clear and Draw wrapped (Draw alone on its own row, 60 px lower). Fixed (UI-W245-5 in css/app.css): 12 px side padding at 340 px and under. Now all three on one row (tops 1088, widths 109 + 68 + 91 with 10 px gaps = 288). Audit `--ids lottery --widths 320,390` exit 0. At 390 and 1280 the buttons were already on one row.
+
+## Section UI-W246: next queue (each with its check)
+
+1. Keno drawn balls after one ten-pick draw at 390: `.kn-drawn` height at or under 120 px (carried from W244-1 and W245-1).
+2. Lottery action row at 390: three buttons on one row (tops equal). Check: a measurement on #/lottery at 390.
+3. Vision: the Dice roll button row at 320 is one row. Check: the buttons' tops are equal at 320 on #/dice.
+4. Vision: the Blackjack Hit, Stand and Deal buttons at 320 share one row. Check: their tops are equal at 320 on #/blackjack once a round is dealt (Deal first).
+5. Vision: the Baccarat Player, Banker and Tie zones at 320 share one row. Check: `.bac-zone` tops are equal at 320 on #/baccarat.
+
+- Next: UI-W246-1.
+
