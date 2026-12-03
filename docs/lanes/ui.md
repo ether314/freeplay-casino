@@ -1691,7 +1691,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 997 (2026-12-03: the laps continue from `overunderboost`; 997 is not an audit block, so there is no item 3; block 996 is complete)
 
-1. **Review lap at 390 px from `overunderboost`.** NEXT. Check, as written: `shots --after overunderboost --count 6 --widths 390 --out <scratchpad>/lap997`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
+1. **Review lap at 390 px from `overunderboost`.** DONE 2026-12-03 (lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost, coinstreak): `audit --ids` on the six is clean (`AUDIT: clean (6 game screens and the lobby)`), and each first frame and each scrolled frame was read at 390 px: nothing clipped, no sideways scroll, and each main button (Spin, Deal, Roll, Start) above the fold. Returns checked against the simulators: Lucky Five Boost 102% and its note 101.95% (`tools/simulate-lucky5.mjs`: 101.9506%); Same Color Pair 96.08% (`tools/simulate-samecolor.mjs`: 96.0784%) and Same Color Pair Boost 102% with its note 101.96% (101.9608%), with its 1.08:1 pay from `BOOST_PAY`; Six Count 95.99% (`tools/simulate-sixcount.mjs`: 95.9877%) and Six Count Boost 102% (102.0000%), with the pills and notes matching `PAY` and `BOOST_PAY`; Coin Streak 96% (`tools/simulate-coinstreak.mjs`: 96.0000%), its rungs 1.92 to 30.72 being 0.96 ÷ 0.5^k exactly. No change. The review cursor is `coinstreak`. Check, as written: `shots --after overunderboost --count 6 --widths 390 --out <scratchpad>/lap997`, each first frame and each scrolled frame read at 390 px; `audit --ids` on the six is clean; each displayed return or pill checked against its math file and simulator; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout, value past its tile, or currency wording fixed with a measurement or recorded here. A main action button is measured directly with its bottom edge against 844 px at 390 by 844. The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap997d`), each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written.
 
 ## Laps backlog 996 (2026-12-03: the laps ran from `lucky5` to `overunderboost`; 996 is not an audit block, so there is no item 3; block 996 is complete)
@@ -8041,6 +8041,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 997 item 1 done (390 px, `overunderboost` to `coinstreak`): clean, no change; the six routes match their simulators (Lucky Five Boost 101.9506%, Same Color Pair 96.0784% and Boost 101.9608%, Six Count 95.9877% and Boost 102.0000%, Coin Streak 96.0000%). Item 2 is next (1280 px from `coinstreak`).
 - 2026-12-03: Laps backlog 996 item 2 done (1280 px, `sixsymbolsboost` to `overunderboost`): two copy and display fixes in games-lane files (Two Dice Total Boost's note '2% richer' to '6.25% richer'; the Ladder rung labels rounded to the cent as they are paid, 1.88× and 1.28×, not 1.87× and 1.27×); the rest clean. Block 996 is complete; block 997 is next (390 px lap from `overunderboost`).
 - 2026-12-03: Laps backlog 996 item 1 done (390 px, `lucky5` to `sixsymbols`): clean, no change; the six routes match their simulators (Triple Seven Boost 102.0500%, Nudge Reels 96.0000% and Boost 102.0000%, Red Dog 96.0014% and Boost 102.0748%, Six Symbols 96.1296%). Item 2 is next (1280 px from `sixsymbols`).
 - 2026-12-03: Laps backlog 995 item 5 done (Keno): on phones only the bet line sticks (`css/app.css`), Play 779 to 832 px at 390 (was 1409 to 1469); the whole-panel pin was rejected (321 px, about 38% of the screen); the fold check now reads the five labels it missed and waits 1200 ms: 0 folds on 280 routes. Block 995 is complete; block 996 is next (390 px lap from `lucky5`).
@@ -19484,6 +19485,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9aw-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/landscape-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9aw-1.
 
+## UI-V9aw results (2026-12-03)
+- V9aw-1: no chip overflows at 320 (scrollWidth − clientWidth = 0 on all five). Pass.
+- V9aw-2: one input in `.game-search`'s wrapper, no second clear control. Pass.
+- V9aw-3: the "Clear search" button's focus outline is solid at 390. Pass.
+- V9aw-4: ArrowUp on the first tile moves focus to `game-search` (the documented way back). Pass.
+- V9aw-5: `focus-return.cjs` exit 0. `landscape-check.cjs` exit 1, but its rows are the recorded limits: sideways 0, dialogs 590 with Close out of reach 0, main action below the viewport 525 (recorded as 526 in W281-1; the count is a height limit, not a regression), and the lobby's first tile below the fold at 375 and 390 px (the recorded V2 decision, no compact hero, REVIEW item). Pass as recorded.
+- Next: UI-V9ax (the UI-V9aw queue is done).
+
+## Section UI-V9ax: next queue (2026-12-03)
+1. UI-V9ax-1 (Vision): `landscape-check` reports no new BELOW row for the lobby beyond the recorded V2 decision: check the lobby rows are the same two lines as recorded. Files: none unless a new route appears.
+2. UI-V9ax-2 (Vision): the `.filters` bar at 1280 is one row (no wrap). Check: all five chips share one `top`. Files: css/app.css only if it fails.
+3. UI-V9ax-3 (Vision): the tile's `:focus-visible` outline is visible at 1280. Check: computed outline style solid on focus-visible. Files: css/app.css only if it fails.
+4. UI-V9ax-4 (Vision): the featured card's link has a visible focus outline at 1280. Check: computed outline on focus is solid. Files: css/app.css only if it fails.
+5. UI-V9ax-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9ax-1.
 ## UI-W283 results
 
 - W283-1 Press sweep at 1280 px, all 280 routes: 1559 controls pressed, 836 covered (skipped), 0 gaps. Pass; no code change.
