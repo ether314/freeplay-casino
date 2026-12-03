@@ -8818,3 +8818,49 @@ Queue, three-hundred-and-twentieth, results (2026-12-03, this session)
 3. The Vault Rush Boost coins (route `vaultboost`) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>`. Check: one line for the coins and the crown.
 4. The arcade tiles' pictures (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x, scrolled to the arcade row by selector (find the tile selectors in `js/main.js`). Check: one line per tile.
 5. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twentieth, results, closed (2026-12-03, this session)
+3. The Vault Rush Boost coins (route `vaultboost`, the 3D machine's title reads VAULT RUSH BOOST 3D) at 390 by 844, 2x: DONE, no fault. The gems, the 7 and the gold bars are crisp at 2x; the coins' edges are clean (zoom: `vaultboost-reel-zoom.png`, scratchpad); the ₿ on the coins reads faintly, as already on record (REVIEW.md, the coin's ₿ item).
+4. The arcade tiles (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x, each scrolled into view by selector: DONE, no fault. Gem Stack's tower, Gem Breaker's bricks and paddle, and Gem Swap's gem grid read clearly, and the captions and ENTER are clear (sheet: `arcade/contact.png`, scratchpad).
+5. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-first (2026-12-03)
+1. The 3D HD machine (route `gemhd`, "Gem Rush 3D HD") at 390 by 844, 2x, read by eye, close enough to read the rendered gems: `node tools/playtest/art-shot.cjs 390 844 2 gemhd <out.png>`. Check: one line; a blurred or clipped gem gets its own item with the size it draws at.
+2. The Gem Rush Boost lobby tile (route `slotsboost`) at 390 by 844, 2x, scrolled to the tile by selector `a.tile[href="#/slotsboost"]`: the tile's picture, its crest (`crest-gem-boost-224.webp`) and its caption. Check: one line for the picture, one for the crest, one for the caption.
+3. The arcade row at 320 by 568, 1x (the small copies): the three arcade tiles by selector, as item 4 of queue 320 did at 2x. Check: one line per tile; a soft or clipped picture gets its own item.
+4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twenty-first, results, closed (2026-12-03, this session)
+1. The 3D HD machine (route `gemhd`) at 390 by 844, 2x: DONE, no fault. The rendered gems, the 7 and the stars are crisp. The plaque reads GEM RUSH, the family name as on the base machine; the machine's copy says "Real 3D drum reels", so the 3D is visible. DECIDED, no change: the HD distinction is in the tile's name and copy, not the plaque (unlike BOOST, which was a product name the plaque had to carry).
+2. The Gem Rush Boost lobby tile (`slotsboost`, scrolled by selector) at 390 by 844, 2x: DONE, no fault. The picture, the BOOSTED badge, the copper crest and the caption ("Gem Rush Boost", two lines, ENTER clear) all read. `boost-tile-390x844-2x.png`, scratchpad.
+3. The arcade row at 320 by 568, 1x: DONE, no fault. Gem Stack, Gem Breaker and Gem Swap read clearly, with captions and ENTER inside their tiles (`arc1x/contact.png`, scratchpad).
+4. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-second (2026-12-03)
+1. The blackjack card copies against their masters at the drawn sizes (the notes' rule: `blackjack-card-128.webp` at 1x, the 330 px copy at 2x and 3x, `image-set`): find the master first (`find assets -iname 'blackjack-card*'`; if it is an SVG or a PNG, render or read it at 384 px and treat it as the truth), then measure with the same method as the win pictures (RGBa Lanczos, composited over (30, 20, 40), at the drawn px: 1x at 128 CSS px, 2x at 256 device px). Check: one line per copy; any copy under 39 dB is a candidate, and the decision (lossless copy, or keep with the margin) goes in the notes.
+2. The Gem Rush 3D reels (route `gem3d`) at 320 by 568, 1x, the smallest phone: `node tools/playtest/art-shot.cjs 320 568 1 gem3d <out.png>`, read by eye. Check: one line; a blurred gem or a clipped symbol gets its own item with the draw size.
+3. The Vault Rush 3D (route `vaultrush`) lobby tile at 320 by 568, 1x, scrolled to it by selector `a.tile[href="#/vaultrush"]`: the picture, the ₿2.50 badge and the MINI pill, read by eye. Check: one line per element.
+4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twenty-second, results, closed (2026-12-03, this session)
+1. The blackjack card copies against their master (`assets/machine/blackjack-card.png`, 440 by 584; the sizes in the old note, 330 px, are out of date: the files on disk are 128, 136, 256 and the 330 by 438 full card): DONE, no change. Against the master resampled to each copy's own size: `-128` 52.4 dB (5.0 KB), `-136` 50.7 dB (5.4 KB), `-256` 51.3 dB (20.4 KB), the full card 51.2 dB (36.0 KB). All far above the bar, so no copy is a candidate. Method: RGBa Lanczos, composited over (30, 20, 40), the win tool's method.
+2. The 3D Gem Rush reels (route `gem3d`) at 320 by 568, 1x: DONE, no fault. Read by eye at 1x and enlarged 4x (`gem3d-320-reel-zoom.png`, scratchpad): the hearts, rubies, coins, emeralds and the star are clean at 1x, soft only as the 4x zoom enlarges them; no clipping; the drum's partial symbols are the drum's. The sheen streak is the machine's own.
+3. The Vault Rush tile (`vaultrush`) at 320 by 568, 1x, scrolled by selector: DONE, no fault. The coins, the crown, the ₿2.50 badge and the MINI pill read; the badge sits over the crown's top point (intended, as on the 2x tile). `q322-2-3.png`, scratchpad.
+4. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-third (2026-12-03)
+1. The base Gem Rush machine (route `slots`) at 320 by 568, 1x, the smallest phone: `node tools/playtest/art-shot.cjs 320 568 1 slots <out.png>`, read by eye, the plaque and the reel cells. Check: one line for the plaque, one for the reels.
+2. A sin (route `lust`) at 320 by 568, 1x: `node tools/playtest/art-shot.cjs 320 568 1 lust <out.png>`, read by eye, the seal and the halo cell. Check: one line.
+3. The lobby hero at 320 by 568, 1x, read by eye: the coin, the copy and the buttons, with no new fault against REVIEW.md lines 207 and 268 (the known person-only items). Check: one line.
+4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twenty-third, results, closed (2026-12-03, this session). Sheet: `q323-sheet.png` (scratchpad).
+1. The base Gem Rush machine (`slots`) at 320 by 568, 1x: DONE, no art fault. The plaque reads GEM RUSH and the reel cells are legible; the 7 on the bottom row is the smallest cell content and reads.
+2. A sin (`lust`) at 320 by 568, 1x: DONE, no art fault. The seal (a heart in a gold ring) reads on the middle reel, and the pink lips and eyes stay distinct at this size.
+3. The lobby hero at 320 by 568, 1x: DONE, a KNOWN ITEM AT A NEW WIDTH. The coin reads as a pale smudge beside the copy and the diamond does not separate from the card. That is REVIEW.md line 268 (the 55 percent fade, a person-only decision); the entry now names 320 by 568 as well, so the owner's decision covers the smallest phone. No art change: the fade is the ui lane's rule.
+4. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-fourth (2026-12-03)
+1. The hero coin's contrast at 320 by 568, 1x and at 390 by 844, 2x, as numbers, for the owner's decision in REVIEW.md line 268: screenshot both (`node tools/playtest/art-shot.cjs <w> <h> <dpr> "" <out.png>`), crop the coin's rim and face and a patch of the card beside it with no coin (find the coin's box with the hero's DOM: `.hero` or its canvas, measured by `getBoundingClientRect` in a short script in the scratchpad), and report the mean luma of each and their ratio (relative luminance contrast, WCAG style). Check: two ratios in one line in the notes and in the REVIEW.md entry; no code change.
+2. The lobby at 360 by 640, 1x (the common Android width, not yet on record for the lobby hero or the tiles): `node tools/playtest/art-shot.cjs 360 640 1 "" <out.png>` and a scrolled read of one tile by selector (`a.tile[href="#/gemstack"]`). Check: one line for the hero, one for the tile.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

@@ -22879,3 +22879,20 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. Lobby `.jump-chip` in hover at 390 px after `--visit dice,slots`. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 390`, lowest recorded, at least 4.5:1.
 5. Lobby `.claim p` in hover at 390 px with `--unclaimed`. Check: `text-contrast.cjs --route lobby --sel ".claim p" --hover --unclaimed --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W371-1.
+
+## UI-W371 results (2026-12-03)
+- 1. Filter chips in hover at 320 px: 5 measured, lowest 9.47:1. Pass.
+- 2. Search count in hover at 390 px: 12.50:1. Pass.
+- 3. Progress card copy in hover at 390 px: 8 measured, lowest 11.87:1. Pass.
+- 4. Jump chips in hover at 390 px: 2 measured, lowest 13.56:1. Pass.
+- 5. Claim copy in hover at 390 px, unclaimed: 2 measured, lowest 14.05:1. Pass.
+
+## Section UI-W372: next step
+Every item in the queue up to UI-W371 is measured and recorded, with no failure and no page change since the last code fix (keno, UI-W336). The contrast Vision list is now close to exhausted: the remaining lobby selectors repeat the same copy at other widths.
+The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (covers 56% of the wheel) and keno's dock at 390 by 844 (covers 75 px). Both are recorded with their reasons.
+1. Vision: game screens' Tab order at 320 px, so the bet controls come before Play in reading order. Check: `node tools/ui/audit.cjs keyboard --report FILE` with no finding on dice, slots and roulette at 320 px.
+2. Vision: lobby tile grid at 768 px, so tiles fill the row without a lone last tile. Check: `node tools/ui/audit.cjs --ids lobby --widths 768` with no finding on the lone-tile rule.
+3. Vision: reduced-motion path for the hero coin's entrance on the lobby. Check: the coin has no transform animation under `prefers-reduced-motion: reduce` (probe with Playwright, reducedMotion 'reduce', computed `animation-name` is `none`).
+4. Vision: the "Your numbers" dialog's close button at 320 px sits at least 44 px from the dialog edge. Check: `node tools/ui/focus-return.cjs` plus a probe for the close button's bounding box at 320 px.
+5. Vision: the lobby's search field shows a visible focus ring at 1280 px in dark mode. Check: `node tools/ui/audit.cjs keyboard --report FILE` with no finding on `input.game-search`, plus a dark-mode focus-outline probe.
+- Next: UI-W372-1 (Vision item 1, the game Tab order at 320 px).
