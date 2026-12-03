@@ -14067,3 +14067,10 @@ UI-W122 passes with the desktop decision above. Five new Vision items, each with
   4. Arcade keyboard focus at 320 px: `node tools/ui/audit.cjs keyboard --ids arcade --widths 320`, exit 0.
   5. Lobby title sizes at 390 px: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
 Next: UI-W123-1 (the Gem Swap back link at 390 px).
+
+UI-W117 is closed (all five clean). Five new Vision items, each with its check:
+  1. Tile frames at 768 px: `node tools/ui/tile-art.cjs --widths 768`, exit 0.
+  2. Tile titles at 1280 px: `node tools/ui/text-widows.cjs --widths 1280 --ids lobby`, 0 one-word last lines.
+  3. Lobby keyboard pass at 390 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390`, exit 0.
+  4. Lobby small text at 1280 px: `node tools/ui/small-text.cjs --below 11 --width 1280 --ids lobby`, 0.
+  5. Paytable focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
