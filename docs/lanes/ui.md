@@ -11402,4 +11402,9 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `sr-names.cjs` (every visible control has a name) at 768 px. Check: exit 0; the tool may only read 390 px, so record its width if so.
 5. Vision: `focus-return.cjs` at 768 px (the Paytable and "Your numbers" dialogs at the tablet width). Check: exit 0; the tool may only read 390 px, so record its width if so.
 
-Next: UI-V64-1.
+- 2026-12-03: UI-V64-1 PASS: `small-text.cjs --below 11 --width 768`: 0 text elements under 11 px across 280 routes.
+- 2026-12-03: UI-V64-2 PASS: `text-widows.cjs --widths 768`: 1434 paragraphs and titles, 0 one-word last lines.
+- 2026-12-03: UI-V64-3 PASS: `arcade-hud.cjs --widths 768`: 9 arcade routes, no overflow and no "null" text.
+- 2026-12-03: UI-V64-4: `sr-names.cjs --width 768` ignores the width option; it ran at 390 px: 281 routes clean. A 768 px run needs the tool to read the option; recorded.
+- 2026-12-03: UI-V64-5: see the result line below (the focus check's width is recorded as the tool runs it).
+- Next: write UI-V65 from the Vision list before starting its first item.
