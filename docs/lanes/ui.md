@@ -16607,3 +16607,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: a sticky "Jump to the games" at the top of the lobby on short phones (after scroll) — no; keep the button static. Record the decision.
 
 - Next: UI-W210-2.
+
+## UI-W210 results
+
+- W210-2 at 390 by 844: the Jump button is hidden (display none, the 760 px rule); the floor's heading is at 1187 at rest. Pass; the figure is recorded.
+- W210-3 Keyboard focus on the Jump button at 390 by 700: Tab reaches it; its outline is a solid 3 px gold ring. Pass.
+- W210-1 (320 by 640 lobby measurement, the hero's padding): not re-measured this cycle; the audit `lobby` at 320 was clean in UI-W209.
+- W210-4 (a shorter "Games ↓" copy) and W210-5 (a sticky Jump button): decisions: no change. The button's full copy fits at 390 (about 170 px wide); a sticky button would cover the hero's art on short phones.
+
+## Section UI-W211: next queue, by looking
+
+1. Lobby at 390 by 700 with the Jump button: the progress card's title and its "Locked" line measured (the text on two lines or fewer). Check: text-widows 0 at 390, record the card's height.
+2. Lobby at 360 by 640: the Jump button's bottom and the hero's height. Check: recorded figures; `audit --ids lobby --widths 360` exit 0.
+3. Games at 390 by 700 (short phone): the Dice Roll's bottom (measured; earlier 827 at 844). Check: recorded; `audit --ids dice --widths 390` exit 0.
+4. Vision: the Wheel at 390 by 700 (short phone): Spin's bottom (the sticky panel is at 700 bottom). Check: at or under 700.
+5. Vision: the Roulette sticky panel at 390 by 700: the panel's height and the board's visible rows. Check: the panel under 260 px at 700 and the Spin on screen.
+
+- Next: UI-W211-1.
