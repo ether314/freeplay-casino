@@ -114,22 +114,26 @@ function measure({ fulls, nods, nocs, nors }) {
 // Runs in the page for MODEL=ruby: the ruby's footprint with the coin and the diamond left out (its true size, whatever hides it at
 // this pose), its diameter in CSS px, its mean colour distance from the card, and the share of that footprint where the ruby is seen
 // in front of the other models (full against the frame without the ruby).
-function measureRuby({ alone, card, full, nor, dpr }) {
+// Each composite comes twice (two sets of shots across the run), and only pixels steady across both shots count (ZF5, as ZE5 did for the diamond).
+function measureRuby({ alone, alone2, card, card2, full, full2, nor, nor2, dpr }) {
   return new Promise((resolve, reject) => {
     const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
-    Promise.all([load(alone), load(card), load(full), load(nor)]).then(([a, c, f, b]) => {
+    Promise.all([alone, alone2, card, card2, full, full2, nor, nor2].map(load)).then(([a, a2, c, c2, f, f2, b, b2]) => {
       const w = a.naturalWidth, h = a.naturalHeight;
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       const g = cv.getContext('2d', { willReadFrequently: true });
       const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
-      const A = read(a), C = read(c), F = read(f), B = read(b);
+      const A = read(a), A2 = read(a2), C = read(c), C2 = read(c2), F = read(f), F2 = read(f2), B = read(b), B2 = read(b2);
       const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
       const idx = [];
-      for (let i = 0; i < w * h; i++) if (differs(A, C, i * 4)) idx.push(i);
+      for (let i = 0; i < w * h; i++) { const k = i * 4; if (differs(A, C, k) && !differs(A, A2, k) && !differs(C, C2, k)) idx.push(i); }
       const n = idx.length;
       if (!n) return resolve({ n: 0 });
+      // the share in front of the other models: of the steady footprint, the pixels steady in the full frame and the frame without the ruby
+      // that differ between those two
+      const cand = idx.filter((i) => { const k = i * 4; return !differs(F, F2, k) && !differs(B, B2, k); });
       let seen = 0;
-      for (const i of idx) if (differs(F, B, i * 4)) seen++;
+      for (const i of cand) if (differs(F, B, i * 4)) seen++;
       let dist = 0;
       for (const i of idx) { const k = i * 4; dist += Math.sqrt((A[k] - C[k]) ** 2 + (A[k + 1] - C[k + 1]) ** 2 + (A[k + 2] - C[k + 2]) ** 2); }
       let cx = 0, cy = 0; for (const i of idx) { cx += i % w; cy += Math.floor(i / w); } cx /= n; cy /= n;
@@ -139,7 +143,7 @@ function measureRuby({ alone, card, full, nor, dpr }) {
       const core = idx.filter((i) => (i % w - cx) ** 2 + (Math.floor(i / w) - cy) ** 2 <= (2 * r) ** 2);
       let x0 = w, x1 = -1, y0 = h, y1 = -1;
       for (const i of core) { const x = i % w, y = Math.floor(i / w); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      resolve({ n, seenShare: +(seen / n).toFixed(2), strays: n - core.length, diamCss: +((2 * r) / dpr).toFixed(1), coreW: +((x1 - x0 + 1) / dpr).toFixed(1), coreH: +((y1 - y0 + 1) / dpr).toFixed(1), dist: +(dist / n).toFixed(1) });
+      resolve({ n, seenShare: +(seen / Math.max(1, cand.length)).toFixed(2), strays: n - core.length, diamCss: +((2 * r) / dpr).toFixed(1), coreW: +((x1 - x0 + 1) / dpr).toFixed(1), coreH: +((y1 - y0 + 1) / dpr).toFixed(1), dist: +(dist / n).toFixed(1) });
     }).catch(reject);
   });
 }
@@ -167,25 +171,6 @@ function edgeHit({ full, nor }) {
         }
       }
       resolve({ hits, side });
-    }).catch(reject);
-  });
-}
-
-// Runs in the page for SWEEP=1: the share of the ruby's footprint (the ruby alone against the card) in front of the other models, that is
-// the pixels where the full hero differs from the hero without the ruby.
-function seenShare({ alone, card, full, nor }) {
-  return new Promise((resolve, reject) => {
-    const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
-    Promise.all([load(alone), load(card), load(full), load(nor)]).then(([a, c, f, b]) => {
-      const w = a.naturalWidth, h = a.naturalHeight;
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const g = cv.getContext('2d', { willReadFrequently: true });
-      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
-      const A = read(a), C = read(c), F = read(f), B = read(b);
-      const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
-      let n = 0, seen = 0;
-      for (let i = 0; i < w * h; i++) { const k = i * 4; if (!differs(A, C, k)) continue; n++; if (differs(F, B, k)) seen++; }
-      resolve({ n, seen: n ? seen / n : 0 });
     }).catch(reject);
   });
 }
@@ -227,8 +212,13 @@ server.listen(0, '127.0.0.1', async () => {
         // the share of the ruby's footprint in front of the other models at this time (YE5: the orbit must not hide it more)
         const al = await shot('others');
         const cd = await shot('all');
-        const sv = await page.evaluate(seenShare, { alone: al, card: cd, full: f, nor: n });
-        at.push({ t, hits: e.hits, side: e.side, seen: sv.seen });
+        // a second set of the same four shots, later in the time, so that the share counts only steady pixels (ZF5)
+        const f2 = await shot('');
+        const n2 = process.env.SWEEPCTRL === '1' ? await shot('') : await shot('ruby');
+        const al2 = await shot('others');
+        const cd2 = await shot('all');
+        const sv = await page.evaluate(measureRuby, { alone: al, alone2: al2, card: cd, card2: cd2, full: f, full2: f2, nor: n, nor2: n2, dpr: 1 });
+        at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0 });
       }
       await page.evaluate(() => { window.__hide = ''; window.__heroT = 2.5; });
       const bad = at.filter((a) => a.hits > 0);
@@ -247,9 +237,13 @@ server.listen(0, '127.0.0.1', async () => {
       const rc = await shot('all');
       const rf = await shot('');
       const rn = await shot('ruby');
+      const alone2 = await shot('others');
+      const rc2 = await shot('all');
+      const rf2 = await shot('');
+      const rn2 = await shot('ruby');
       if (process.env.SAVE) for (const [name, d] of [['alone', alone], ['card', rc], ['full', rf], ['nor', rn]]) fs.writeFileSync(path.join(process.env.SAVE, `${w}x${h}-${name}.png`), Buffer.from(d.split(',')[1], 'base64'));
       await page.evaluate(() => { window.__hide = ''; });
-      const q = await page.evaluate(measureRuby, { alone, card: rc, full: rf, nor: rn, dpr });
+      const q = await page.evaluate(measureRuby, { alone, alone2, card: rc, card2: rc2, full: rf, full2: rf2, nor: rn, nor2: rn2, dpr });
       const op = await page.evaluate(() => getComputedStyle(document.querySelector('.hero-3d')).opacity);
       const lab = `${w}x${h} ${dpr}x`;
       if (!q.n) { missing++; console.log(`${lab}: the ruby's footprint was not found`); }

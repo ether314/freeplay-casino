@@ -1689,10 +1689,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 989 (2026-12-03: the laps continue from `slots`; 989 is an audit block, so item 3 runs the full audit)
+
+1. **Review lap at 390 px from `slots`.** DONE 2026-12-03 (gem3d, vaultrush, blackjack, blackjackboost, diceclimb, diceclimbboost): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: gem3d and vaultrush in blocks 30, 100, 147, 195, 265, 335, 382, 452, 522, 592, 709, 732, 779, 802, 849, 872, 919 and 942; blackjack and blackjackboost in blocks 7, 77, 100, 195, 242, 265, 312, 335, 382, 429, 452, 499, 522, 569, 592, 709, 779, 849, 919 and 943; diceclimb and diceclimbboost in blocks 7, 77, 172, 195, 242, 312, 429, 499, 569, 709, 756, 779, 826, 849, 896, 919, 943 and 966. Each first frame and each scrolled frame was read at 390 px. `audit --ids` on the six exits 0 (6 game screens and the lobby). Returns checked: Gem Rush 3D and Vault Rush 3D state their return in the Paytable copy, not on the first frame. Gem Rush 3D uses `GEM_PAYTABLE` (101%, `js/games/gem3d.js`; `tools/simulate-slots-exact.mjs` gives 101.0000%). Vault Rush 3D uses `PAYTABLE` (about 99%, `js/games/vaultrush.js`; the same simulator gives 99.0000% for the default machines). Blackjack prints 99.10% (`js/games/blackjack.js`; `tools/simulate-blackjack.mjs` gives 99.0993%, Monte Carlo 99.1034%). Blackjack Boost prints 101.99% under its 102% header (`js/games/blackjack-boost.js`; the simulator gives 101.9892% at the 2.20 to 1 naturals). Dice Climb's pills (0.44, 1.16, 2.24, 3.86 and 6.29 to 1) and its 96% copy match `tools/simulate-diceclimb.mjs` (96.0000% each). Dice Climb Boost's pills (0.53, 1.3, 2.44, 4.16 and 6.75 to 1) and its 101.93% to 102.22% copy match the simulator (101.9259% to 102.2222%). The gold edge of the Vault Rush cabinet beside the Balance panel, at the foot of its scrolled frame, is the machine's side art, not a clipped control. The review cursor is `diceclimbboost`.
+2. **Review lap at 1280 px from `diceclimbboost`, the cursor item 1 leaves.** DONE 2026-12-03 (sumtoten, sumtotenboost, dicerace, diceraceboost, newhigh, newhighboost): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: sumtoten and sumtotenboost in blocks 30, 100, 147, 195, 265, 335, 382, 452, 522, 592, 709, 732, 779, 802, 849, 872, 919 and 942; dicerace and diceraceboost in blocks 7, 77, 100, 195, 242, 265, 312, 335, 382, 429, 452, 499, 522, 569, 592, 709, 779, 849, 919 and 943; newhigh and newhighboost in blocks 7, 77, 172, 195, 242, 312, 429, 499, 569, 709, 756, 779, 826, 849, 896, 919, 943 and 966. Each first frame was read at 1280 px. Sum to Ten: the four chances (1/6, 11/24, 5/18 and 7/72, which the simulator gives as 16.6667%, 45.8333%, 27.7778% and 9.7222%) and the pick returns (96.0000%, 95.7917%, 96.1111% and 95.9583%) match its copy, 95.79% to 96.11% (`tools/simulate-sumtoten.mjs`). Sum to Ten Boost's picks give 102.0000%, 102.2083%, 101.9444% and 101.9861%, the copy's 101.94% to 102.21%. Dice Race: you win 66.09% (the exact 66.0891%); its picks give 95.8292% and 95.9678%, the copy's 95.83% to 95.97% (`tools/simulate-dicerace.mjs`). Dice Race Boost's picks give 101.7772% and 102.0718%, the copy's 101.78% to 102.07%. New High: the fourth die beats the high on 25 in 144 (17.3611%; the simulator counts 225 of 1296 rolls), and its picks give 96.0069% and 95.8611%, the copy's 95.86% to 96.01% (`tools/simulate-newhigh.mjs`). New High Boost's picks give 102.0833% and 101.6458%, the copy's 101.65% to 102.08%. Every header and pill matches. The review cursor is `newhighboost`.
+3. **Full audit, alone in the background.** Run `node tools/ui/audit.cjs all --report <scratchpad>/audit989.txt` alone, with the `.git/lane-waiting` wait, and read the report once it ends. Then `node tools/ui/audit.cjs gap --report <scratchpad>/gap989.txt` only if `git diff --stat b1389e38..origin/main -- css js index.html` shows a covered file changed. Record both results and their exit codes.
+
 ## Laps backlog 988 (2026-12-03: the laps continue from `walk`; 988 is not an audit block, so there is no item 3)
 
 1. **Review lap at 390 px from `walk`.** DONE 2026-12-03 (walkboost, wheel, whack, stack, reaction, catch): clean, no change. The earlier 390 px reviews are the blocks `refs.cjs 390` lists: walkboost and wheel in blocks 29, 99, 146, 194, 264, 334, 381, 451, 521, 591, 708, 731, 778, 801, 848, 871, 918 and 941; whack and stack in blocks 6, 29, 76, 99, 194, 241, 264, 311, 334, 381, 428, 451, 498, 521, 568, 591, 708, 778, 848, 918 and 942; reaction (Quick Draw) and catch (Gem Catch) in blocks 6, 29, 76, 171, 194, 241, 311, 428, 498, 568, 708, 755, 778, 825, 848, 895, 918, 942 and 965. Each first frame and each scrolled frame was read at 390 px. Random Walk Boost: BOOST_PAY 1.72 gives 3/8 × 2.72 = 102%, and 7.16 gives 1/8 × 8.16 = 102% (copy 102.00%; `tools/simulate-walk.mjs` gives 102.0000% for each end). Lucky Wheel: the segments (45% 0×, 40% 1.25×, 10% 2.2×, 4% 4.5×, 1% 12×) return 0.40 × 1.25 + 0.10 × 2.2 + 0.04 × 4.5 + 0.01 × 12 = 102%, which is the header's 102% and the body's 102%; `js/games/wheel.js` computes the same RTP, 1.02. There is no `tools/simulate-wheel.mjs`, so this figure rests on that RTP line and on the segment table the screen prints, which matches `SEGMENTS`. Whack-a-Gem, Stack Tower, Quick Draw and Gem Catch are arcade games with no return figure, so there is nothing to check against a simulator; their stat boxes are the arcade HUD check's business. `audit --ids` at 390 px is clean on the six (6 game screens and the lobby). The review cursor is `catch`.
-2. **Review lap at 1280 px from `catch`, the cursor item 1 leaves.** NEXT. Check: the same bar at desktop width, with `shots --after catch --count 6 --widths 1280` on the six.
+2. **Review lap at 1280 px from `catch`, the cursor item 1 leaves.** DONE 2026-12-03 (echo, strike, lockpick, dig, memory, slots): clean, no change. The earlier 1280 px reviews are the blocks `refs.cjs 1280` lists: echo and strike in blocks 29, 99, 146, 194, 264, 334, 381, 451, 521, 591, 708, 731, 778, 801, 848, 871, 918 and 941; lockpick and dig in blocks 6, 76, 99, 194, 241, 264, 311, 334, 381, 428, 451, 498, 521, 568, 591, 708, 778, 848, 918 and 942; memory and slots in blocks 6, 76, 171, 194, 241, 311, 428, 498, 568, 708, 755, 778, 825, 848, 895, 918, 942 and 965. Each first frame was read at 1280 px. Gem Echo, High Striker, Lockpick, Gem Dig and Gem Pairs state no return: their headers show none, and their copy has no return figure (`js/minigames/echo.js`, `strike.js`, `lockpick.js`, `dig.js`, `memory.js` and `frame.js` checked). Gem Rush (`slots`): the Paytable reads "Long-run return is 101%" (`js/games/slots.js`, the `GEM_PAYTABLE` branch), and `tools/simulate-slots-exact.mjs` gives 101.0000% for Gem Rush; `return-text --paytable` reports 0 mismatches across the 10 paytable returns it checks. The Gem Rush pill, "Match 3 or more from the left on any of 10 lines.", states no return. The review cursor is `slots`.
 
 ## Laps backlog 987 (2026-12-03: the laps continue from `pickcolor`; 987 is not an audit block, so there is no item 3)
 
@@ -7989,6 +7995,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 989 item 2 done: 1280 px lap from `diceclimbboost` clean, no change; Sum to Ten, Sum to Ten Boost, Dice Race, Dice Race Boost, New High and New High Boost pills and returns checked by their simulators (each within the copy's range; the copy's own percentages match); cursor `newhighboost`. Block 989 item 3, the full audit alone, is next.
+- 2026-12-03: Laps backlog 989 item 1 done: 390 px lap from `slots` clean, no change; Gem Rush 3D (101%), Vault Rush 3D (99%), Blackjack (99.10%), Blackjack Boost (101.99%), Dice Climb (96%) and Dice Climb Boost (101.93% to 102.22%) returns checked by their simulators (101.0000%, 99.0000%, 99.0993%, 101.9892%, 96.0000% each, 101.9259% to 102.2222%); `audit --ids` at 390 px is clean on the six (6 game screens and the lobby); cursor `diceclimbboost`. Block 989 item 2 (1280 px lap from `diceclimbboost`) is next; item 3, the full audit, follows it.
+- 2026-12-03: Laps backlog 988 item 2 done: 1280 px lap from `catch` clean, no change; Gem Rush's Paytable return 101% matches `simulate-slots-exact.mjs` (101.0000%), and `return-text --paytable` reports 0 mismatches; Gem Echo, High Striker, Lockpick, Gem Dig and Gem Pairs state no return; cursor `slots`. Block 989 (an audit block) item 1, the 390 px lap from `slots`, is next; item 3 is the full audit.
 - 2026-12-03: Laps backlog 988 item 1 done: 390 px lap from `walk` clean, no change; Random Walk Boost returns checked by the walk simulator (102.0000% for each end); Lucky Wheel's 102% checked by its segment table and its RTP line (no simulator file exists for the wheel); Whack-a-Gem, Stack Tower, Quick Draw and Gem Catch state no return; `audit --ids` at 390 px is clean on the six; cursor `catch`. Block 988 item 2 (1280 px lap from `catch`) is next.
 - 2026-12-03: Laps backlog 987 item 2 done: 1280 px lap from `threecolor` clean, no change; Three of a Color Boost, First Tail, First Tail Boost, Coin Pattern, Coin Pattern Boost and Random Walk returns checked by their simulators (102.1176%, 96.0000%, 102.0000%, 96.0000%, 102.0000%, 96.0000%); cursor `walk`. Block 988 (not an audit block) item 1, the 390 px lap from `walk`, is next.
 - 2026-12-03: Laps backlog 987 item 1 done: 390 px lap from `pickcolor` clean, no change; Pick a Color Boost, Rock Paper Scissors, Rock Paper Scissors Boost, 21 Plus Three, 21 Plus Three Boost and Three of a Color returns checked by their simulators (101.9608%, 96.0000%, 102.0000%, 95.9964%, 101.9910%, 96.0000%); `audit --ids` at 390 px is clean on the six; the body of 21 Plus Three Boost says 102.00% where the math gives 101.99% at two decimals, noted to the games lane in `cross-lane.md`; cursor `threecolor`. Block 987 item 2 (1280 px lap from `threecolor`) is next.
@@ -18949,4 +18958,110 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9w-4 (Vision): the claim card's copy does not widow at 320 px (`text-widows.cjs --widths 320` for the lobby's card text). Check: the claim paragraph's last line has more than one word, or the tool reports 0 one-word lines overall. Files: none unless it fails.
 5. UI-V9w-5 (Vision): the toast from COLLECT is announced (it sits in the polite live region). Check: after COLLECT, `.live-region` contains the toast text. Files: none unless it fails.
 - Next: UI-V9w-1.
+
+## UI-V9w results (2026-12-03): all pass, no code
+- V9w-1: the Add button (top-up, balance ₿20.00 in the probe) is 46 px tall at 390. Pass.
+- V9w-2: COLLECT has a solid 3 px focus ring on Tab. Pass.
+- V9w-3: COLLECT at the full balance → the title reads "Daily tokens collected" and the toast says the purse already has more than the daily amount; no page errors. Pass.
+- V9w-4: `text-widows.cjs --widths 320` → "one-word last lines 0" over 1429 paragraphs and titles. Pass.
+- V9w-5: the toast text sits in `.live-region` (the polite region). Pass.
+
+## Section UI-V9x: next queue (2026-12-03)
+1. UI-V9x-1 (Vision): the top-up "Add" button's helper line ("Under ₿100.00 you can add ₿…") does not overflow at 320 px. Check: the `.muted.small` helper's scrollWidth ≤ clientWidth at 320 with the balance under the daily amount. Files: css/app.css only if it fails.
+2. UI-V9x-2 (Vision): the toast from COLLECT leaves the screen after its timeout (the toast removes itself; no leftover node after 3 s). Check: `.live-region .toast` count is 0 after 3 s. Files: none unless it fails.
+3. UI-V9x-3 (Vision): the "Your purse is topped up" copy does not widow at 390 px (lobby text widows at 390). Check: `text-widows.cjs --widths 390` one-word last lines 0. Files: none unless it fails.
+4. UI-V9x-4 (Vision): the lobby's claim card keeps a 16 px side gutter at 320 px. Check: the card's left edge ≥ 16 px. Files: css/app.css only if it fails.
+5. UI-V9x-5 (Vision): the claim card's COLLECT button is reachable by keyboard before the featured link (DOM order). Check: Tab order places COLLECT before `a.featured` in the claimable state. Files: none unless it fails.
+- Next: UI-V9x-1.
+
+## UI-V9x results (2026-12-03): all pass, no code
+- V9x-1: the top-up helper line at 320 px (balance under the daily amount): scroll 307 = client 307. Pass.
+- V9x-2: after COLLECT, no toast remains in `.live-region` after 3.3 s. Pass.
+- V9x-3: `text-widows.cjs --widths 390` → "one-word last lines 0" over 1430 paragraphs and titles. Pass.
+- V9x-4: the claim card at 320 px: 16 px gutter left and right. Pass.
+- V9x-5: COLLECT comes before `a.featured` in the DOM and so in the Tab order. Pass.
+
+## Section UI-V9y: next queue (2026-12-03)
+1. UI-V9y-1 (Vision): the "Today's feature" card's blurb wraps without a widow at 320 px (`text-widows.cjs --widths 320` covers it: rerun and read the lobby line). Check: one-word last lines 0. Files: none unless it fails.
+2. UI-V9y-2 (Vision): the progress card's "Next:" line is not clipped at 320 px. Check: its scrollWidth ≤ clientWidth. Files: css/app.css only if it fails.
+3. UI-V9y-3 (Vision): the "Your progress" bar has an accessible name or value (role progressbar or a text equivalent). Check: the bar has `role="progressbar"` with aria-valuenow, or the text line beside it states the level. Files: js/lobby.js only if it fails.
+4. UI-V9y-4 (Vision): the hero's decorative coin art is aria-hidden. Check: the coin's SVG/img has aria-hidden or alt="". Files: js/lobby.js or css only if it fails.
+5. UI-V9y-5 (Vision): the chip counts (e.g. "Slots · 20") read sensibly to a screen reader (the "·" separator does not read as a word). Check: the chip's accessible name equals its text; record the decision. Files: none unless it fails.
+
+
+
+## UI-W274 results
+
+- W274-1 Press sweep at 390 px, all 280 routes, after the chance-game fix: 1633 controls pressed, 761 covered (skipped), 0 gaps. Pass.
+- Next: UI-W275-1, the press sweep at 768 px (`node tools/ui/press-sweep.cjs --width 768 --report <file>`, background, one wait on its pid). Fix any gap it reports as one rule per class, then re-sweep only those routes.
+
+## UI-V9y results (2026-12-03)
+- V9y-1: `text-widows.cjs --widths 320` → "one-word last lines 0" over 1433 paragraphs and titles. Pass.
+- V9y-2: the "Next:" line at 320 px: scroll 254 = client 254. Pass.
+- V9y-3: no `role="progressbar"` on the progress bar. Decision: the bar is decorative here, because the level ("Level 1 · Newcomer") and "25 XP to level 2" are printed as text beside it. The bar lives in js/features/progress.js, which the features lane owns; a role would be a request to that lane, not a ui change. Recorded; no code.
+- V9y-4: the hero canvas is `aria-hidden="true"`. Pass.
+- V9y-5: the chip accessible names equal their visible text ("All games · 280"). Decision: keep; the middle dot reads as a pause, and the count is the useful part. No code.
+
+## Section UI-V9z: next queue (2026-12-03)
+1. UI-V9z-1 (Vision): the Escape key on the lobby with no search text and no dialog does nothing harmful (no focus jump to the body from the tiles). Check: focus a tile, press Escape: focus stays on the tile (the tile handler only acts on the search). Files: js/lobby.js only if it fails.
+2. UI-V9z-2 (Vision): the search field's `enterkeyhint` is "search" on phones (the keyboard's action key reads Search). Check: attribute present on `input.game-search`. Files: js/lobby.js (one attribute) if it fails.
+3. UI-V9z-3 (Vision): the search field's `autocomplete="off"` so the browser does not offer old queries as suggestions. Check: attribute present. Files: js/lobby.js if it fails.
+4. UI-V9z-4 (Vision): the search field is `spellcheck="false"` (game names are not prose). Check: attribute present. Files: js/lobby.js if it fails.
+5. UI-V9z-5 (Vision): the lobby search keeps its focus after an ArrowUp/ArrowDown round trip (field → first tile → field). Check: focus returns to the field with the query intact. Files: none unless it fails.
+- Next: UI-V9z-1.
+
+## UI-V9z results (2026-12-03)
+- Change: `enterkeyhint="search"`, `autocomplete="off"`, `spellcheck="false"` on the search field (js/lobby.js). Decision: these are plain attributes, with no effect on matching.
+- V9z-1: superseded. Escape on a tile returns focus to the search by decision UI-V9f-3, so the item's old expectation (focus stays on the tile) is withdrawn.
+- V9z-2, -3, -4: the three attributes are present on `input.game-search` ("search", "off", "false"). Pass.
+- V9z-5: field → ArrowDown → ArrowUp returns focus to the field with "dice" intact; no page errors. Pass.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: write UI-V9aa (the UI-V9z queue is done).
+
+## Section UI-V9aa: next queue (2026-12-03)
+1. UI-V9aa-1 (Vision): the lobby's `<h1>` is the only h1 on the page (one level-one heading). Check: `document.querySelectorAll('h1').length === 1` at 390. Files: js/lobby.js or index.html only if it fails.
+2. UI-V9aa-2 (Vision): the game tiles' heading order is sensible (the section heading "The Gaming Floor" is an h2). Check: the section title's tag is h2. Files: js/lobby.js only if it fails.
+3. UI-V9aa-3 (Vision): every tile link has an accessible name that includes the game name (no bare "ENTER"). Check: each `a.tile` accessible name (its aria-label or text) contains its title. Files: js/lobby.js only if it fails.
+4. UI-V9aa-4 (Vision): the skip link ("Skip to games") moves focus into the game grid when activated. Check: activate it, `document.activeElement` is inside `#game-tiles` or the first tile. Files: index.html or js/lobby.js only if it fails.
+5. UI-V9aa-5 (Vision): the lobby's `lang` attribute is set on the html element. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
+- Next: UI-V9aa-1.
+
+## UI-V9aa results (2026-12-03): all pass, no code
+- V9aa-1: one h1 ("Welcome to the House"). Pass.
+- V9aa-2: "The Gaming Floor" is an H2. Pass.
+- V9aa-3: a tile's accessible name is its text ("POPULAR Gem Rush 5 reels · …"), which includes the title. Pass.
+- V9aa-4: the skip link (Enter) moves focus to a tile inside `#game-tiles`. Pass.
+- V9aa-5: `<html lang="en">`. Pass.
+
+## Section UI-V9ab: next queue (2026-12-03)
+1. UI-V9ab-1 (Vision): the tile's `POPULAR` / `3D` / `HOLD & WIN` badges are read as part of the name without repetition issues (no duplicated words). Check: the tile text has each badge once. Files: none unless it fails.
+2. UI-V9ab-2 (Vision): the lobby's images (tile art) have alt text or are aria-hidden. Check: every `img` in the tiles has an alt attribute (may be empty when decorative). Files: js/lobby.js or js/wheelart.js only if it fails.
+3. UI-V9ab-3 (Vision): the featured link's text is not split into three unrelated fragments for a screen reader ("TODAY'S FEATURE", name, blurb read as one phrase). Check: the link's text content contains the name. Files: none unless it fails.
+4. UI-V9ab-4 (Vision): the "Your numbers" dialog title is read as the dialog name (aria-label). Check: the dialog's aria-label equals its h2. Files: none unless it fails.
+5. UI-V9ab-5 (Vision): the search count and no-match lines are not both announced for one change (only the visible one is polite-announced). Check: UI-V9d-4 covers it; re-check after UI-V9z. Files: none unless it fails.
+- Next: UI-V9ab-1.
+
+## UI-V9ab results (2026-12-03)
+- V9ab-1: the tile's badge appears once ("POPULAR" on Gem Rush). Pass.
+- V9ab-2: no tile image lacks alt or aria-hidden. Pass.
+- V9ab-3: fix. The featured link's three spans ran together in its text ("TODAY'S FEATUREGem Breaker"). Change: a space text node between the spans in js/lobby.js `featured()`. The link is a grid, which ignores whitespace-only text, so the layout does not change. After: "TODAY’S FEATURE Gem Breaker …". Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- V9ab-4: the "Your numbers" dialog's aria-label equals its h2. Pass.
+- V9ab-5: decision from UI-V9d-4 still holds (one message per change); not re-measured this run. Open for the next queue.
+- Next: UI-V9ac (write the queue; the V9ab queue is done after V9ab-5 is re-checked).
+
+## Section UI-V9ac: next queue (2026-12-03)
+1. UI-V9ac-1 (Vision): the search count line updates on each keystroke without losing focus or the caret. Check: type "dice" one character at a time, the field keeps focus and the value is "dice". Files: none unless it fails.
+2. UI-V9ac-2 (Vision): a paste into the search field runs the filter (the input event fires on paste). Check: `fill` (which emits input) shows the count; a paste simulated with a clipboard-equivalent input event filters. Files: none unless it fails.
+3. UI-V9ac-3 (Vision): the search's clear (×) native button works by mouse (click it at 390 → value empty, 280 tiles). Check: click the native cancel button position; value empty after. Files: css/app.css only if it fails.
+4. UI-V9ac-4 (Vision): the filter chips' counts stay the catalogue totals while a query is set (decision UI-W204b). Check: "dice" + All → "All games · 280" still. Files: none unless it fails.
+5. UI-V9ac-5 (Vision): the lobby loads with the search field focusable by the `/` key on a fresh page with no prior click. Check: fresh load, press "/", focus is the field. Files: none unless it fails.
+- Next: UI-V9ac-1.
+
+## UI-V9ac results (2026-12-03): all pass, no code
+- V9ac-1: "/" then typing "dice" one key at a time → focus stays in the field, value "dice", count "68 games match “dice”". Pass.
+- V9ac-2: an input event carrying "pride" (the paste path) → "1 game matches “pride”". Pass.
+- V9ac-3: a click on the native clear button (16 px in from the right edge) → value "", 280 tiles. Pass.
+- V9ac-4: with a query set, the All chip still reads "All games · 280" (UI-W204b decision). Pass.
+- V9ac-5: on a fresh page, "/" with no prior click → focus on the search field. Pass.
+- Next: write UI-V9ad (the UI-V9ac queue is done).
 
