@@ -10982,4 +10982,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. `audit.cjs --ids arcade,progress --widths 320,390` and the keyboard audit on the same routes after any change. Check: exit 0.
 5. Ship with `ship.cjs --smoke arcade,progress,dice,slots` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
-Next: UI-V45-1.
+- 2026-12-03: UI-V45-1 PASS: headers at 390 px (default, and after clicking Best) do not overlap; "Best ▼" shows its arrow on the active column (the arrow appears only on the sorted column, by design). Screenshots: `v45-hdr-390.png`, `v45-hdr-sort-390.png`.
+- 2026-12-03: UI-V45-2 PASS: names read whole at 390 px ("Stack Tower", "Gem Pairs", "Quick Draw", "Gem Catch"; "Whack-a-Gem" wraps on two lines without a cut). The Plays column's "First play: +15 XP" took four lines: fixed in UI-V46-1.
+- 2026-12-03: UI-V45-3 PASS: Progress chest card at 390 px: heading, text and button are spaced evenly (`v45-chest-390.png`).
+- 2026-12-03: UI-V45-4 PASS: `audit.cjs --ids arcade,progress --widths 320,390` clean; keyboard audit on the same routes clean.
+- 2026-12-03: UI-V45-5: ships with UI-V46-1 (CSS changed).
+- Section UI-V45 closed.
+
+## Section UI-V46: the Arcade table's Plays column at phone width (Vision, from UI-V45-2)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. DONE: the Arcade table's Plays column at 390 to 480 px takes a 5.6em minimum (`css/app.css`, the rule after `.pg-page .arcade-clear`). Measured: the first-play note goes from 4 lines to 2 at 390 px; the table is 324 px in a 326 px wrapper; at 414 px 348 in 350. Rejected: a minimum from 360 px (the table is 294 px natural at 360 and overflows its 296 px wrapper with any minimum); a copy change to the note (a features-lane string). Check: the layout audit clean at 320, 360, 390, 414 (done).
+2. Vision: the Arcade table's "No scores yet" cell wraps to three lines at 390 px. Check: a reading; a fix only if a cell wraps to more than two lines at 390 without the table overflowing its wrapper (measure with the same probe as UI-V46-1).
+3. Vision: the Arcade table at 320 px is already 291 px in a 256 px wrapper (it scrolls inside its wrapper). Check: a reading of whether the wrapper's scroll is marked (a visible edge) or whether the Game column can give 24 px back at 320 px without a name wrapping to more than three lines.
+4. Vision: `tools/ui/arcfilter.cjs` at 320 px, the "Show unplayed only" row. Check: the checkbox and its label sit inside the 16 px gutter and the count line stays on one row.
+
+- 2026-12-03: UI-V46-2 PASS, no change: at 390 px the Last five cell "No scores yet" wraps to three lines ("No / scores / yet"); the table is 324 px in a 326 px wrapper, so nothing overflows and the check's fix condition (more than two lines and an overflow) is not met. Recorded as a reading.
+- 2026-12-03: UI-V46-3 recorded limit, no change: at 320 px the Arcade table is 291 px in a 256 px wrapper, which has `overflow-x: auto`, so the table scrolls inside its own box and the page does not. The page-level audit is clean. Rejected: giving the Game column 35 px back (names would wrap to four lines on the 320 px phone, a worse trade than a scroll inside the table).
+
+Next: UI-V46-4 (the filter row at 320 px, `arcfilter.cjs` plus a 320 px screenshot). Then write UI-V47 from the Vision list.

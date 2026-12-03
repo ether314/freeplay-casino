@@ -84,6 +84,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the Arcade table's "First play" note has two lines at 390 to 480 px
+
+At phone widths between 390 and 480 px the Arcade table's Plays column was about 37 px wide, so "First play: +15 XP" broke onto four lines. That column now has a minimum width of 5.6em at those widths, and the note takes two lines. Below 390 px the table is left as it was: any minimum there pushes the table past its wrapper at 360 px. The Arcade and Progress routes pass the layout audit at 320, 360, 390 and 414 px, and the keyboard audit is clean.
+
 ## UI lane: the lobby's "Jump back in" names stay on one line on phones
 
 "Whack-a-Gem" broke after "Whack-a-" with "Gem" alone on the next line. The game names in the Jump back in chips now stay on one line; the lobby is checked at 320 and 390 px.
