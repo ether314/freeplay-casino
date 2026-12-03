@@ -103,6 +103,13 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round eighteen, 2026-12-03; round seventeen is closed except item 5, the desktop pools, which stays blocked)
+
+1. (DONE 2026-12-03, PASS) Sharpness at 3x on the phone: `check-sharpness.cjs --dpr=3 slots` reads 9 raster images at 390 px, none soft. Check: the run is clean.
+2. (DONE 2026-12-03, PASS) Sharpness at 2x on the desktop: `check-sharpness.cjs --dpr=2 --width=1280 slots` reads 7 raster images, none soft. Check: the run is clean.
+3. (QUEUED) The broken-image check at 3x: extend `tools/playtest/broken-images.cjs` with a `--dpr` flag and run it at 320 px and 3x, where the reel copies change (the 144 px file). Check: no broken image on slots at 320 px, 3x.
+4. (BLOCKED, round seventeen item 5) The desktop floor pools. Tried: none new. The 2x source render (Blender, the desktop stage) is not in the repo, so the desktop chain cannot be re-run. Unblock: render the 2x source from `tools/assets/gemrush-stage.py`, then the chain.
+
 ### Vision (round sixteen, 2026-12-02; queue written from the phone pools, not started beyond item 1)
 
 1. (CHECKED 2026-12-02, no change) The pools on the Boost phone route: `slotsboost` at 390 by 844, 2x (`caustic/boost-390.png`, scratchpad). The first screen shows the cabinet and controls only; the stage's floor, where the pools sit, is below the fold on this route, so the pools cannot be read there. Decision: no change on the Boost route; the pools show on the base route's floor when it is scrolled. Check if revisited: a full-page 2x shot of `slotsboost` at 390 px.
