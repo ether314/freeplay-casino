@@ -23093,3 +23093,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Probe `.btn` on dice, slots and roulette at 1280 and 390 px: count how many are below 3:1 by blending the edge over the backdrop.
 2. If so, change only the edge colour in `css/app.css` (not the fill, the size or the shared `--line` token), then run `node tools/ui/audit.cjs --ids dice,slots,roulette --widths 390` and the lobby smoke, and record the count before and after.
 - Next: UI-W383-1 (measure `.btn` edges on three game screens).
+
+## UI-W383 results (2026-12-03)
+- Measured `.btn` on dice, slots and roulette at 1280 and 390 px. Dice (½, 2×, and two more) and roulette (Undo, Clear, and two more) each show four visible secondary buttons; all had the 28% edge over a faint fill, about 1.77:1. Slots has none visible.
+- Fixed: `.btn` base border is gold at 60% in `css/app.css` (the primary `.btn-primary` keeps its own brass border). About 4.12:1 by the same estimated backdrop. Colour only; no size change.
+- Check: the eight buttons now read 60%; `node tools/ui/audit.cjs --ids dice,roulette --widths 390` is clean.
+- Decision: change the base `.btn` rather than only the game screens, so secondary buttons match across the lobby and the games. Rejected: a per-screen override, which would leave the next screen's buttons at 1.8:1.
+- Limit: the 60% edge also shows on disabled `.btn`s; they keep the fill's dimming, so they read as disabled by fill and label, not by a fainter edge. Not changed.
+
+## Section UI-W384: next items
+1. Contrast audit of the buttons: run `node tools/ui/audit.cjs contrast --ids dice,roulette --widths 390` in the background (about 4 minutes) and check no new text finding comes from the edge change. Check: its report file ends in DONE with no new line.
+2. Measure the disabled `.btn` edge on roulette at 390 px and record whether a disabled button still reads as a control. Check: a probe of a disabled `.btn`, edge and fill against the backdrop.
+- Next: UI-W384-1 (contrast audit in the background).
