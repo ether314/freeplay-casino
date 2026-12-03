@@ -17720,3 +17720,13 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W252-1.
 
+## UI-W210b result (2026-12-03): Boost variants and newer routes clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids diceboost,rouletteboost,blackjackboost --widths 390`: exit 0.
+- 2. `audit --ids newhigh,sixagain,lucky5boost --widths 1024`: exit 0.
+
+## Section UI-W211b: next queue (2026-12-03)
+1. Vision: `audit --ids crash,crashboost,edgewalk --widths 390` exit 0 (routes not in UI-W208b or UI-W210b).
+2. Vision: `audit --ids twobag,letitride,sumtoten --widths 1280` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W211b-1.

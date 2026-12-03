@@ -26,6 +26,8 @@ The art files come in copies so that a picture is never drawn much larger than i
 
 Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), the non-halo sins' 288 rung at 1366 by 768, 2x. Two `sinwin2.cjs` runs (6 and 2 spins, 7 wins) drew halo wins only (topaz, crown, emerald); no crown, diamond or seven win appeared. Would unblock: a probe that keeps spinning until a non-halo sin wins, or a forced win in a scratch page.
 
+Blocked (2026-12-03): Tried: eighty-sixth item 1 (eighty-fifth item 2), the star burst at 390 by 844, 2x. Two `sinwin.cjs` runs (9 and 7 spins) drew halo wins only (topaz-halo-128, emerald-halo-128 at 114 px); no star burst appeared. Would unblock: a probe that spins until a star shows, as with the 1920 star.
+
 Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
 
 
@@ -6075,3 +6077,24 @@ Written when the eighty-fourth queue closed. Item 1 of eighty-fourth is parked.
 1. Watch item at the phone widths: the sins' glow copies at 390 by 844, 1x (the 1x phone's win picture, `sinwin2.cjs` with `W=390 H=844 DPR=1`). Check: the file drawn and its device px; measure each with `ptpsnr.py` at the drawn size against the 39 dB bar.
 2. Star burst at 390 by 844, 2x: find a `star-burst-*` drawn at a phone width (`sinwin.cjs` with `W=390 H=844 DPR=2`). Check: the file and the PSNR at the drawn size, or a line saying no star burst showed in the run.
 3. Item 3 of eighty-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-fifth, results (2026-12-03)
+1. Sin win copies at 390 by 844, 1x: DONE, no change. `sinwin2.cjs` (13 spins) drew `star-burst-288.webp` at 65 device px three times; `ptpsnr.py 65` gives 46.6 dB against `star-burst.webp`.
+2. Star burst at 390 by 844, 2x: NO STAR BURST in the run (9 spins). The win drawn was `topaz-halo-128.webp` at 114 device px; `ptpsnr.py 114` gives 44.2 dB against `topaz-halo.webp`. Pass. The star burst at this width is not confirmed; carried to the next queue.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-sixth (2026-12-03)
+Written when the eighty-fifth queue closed. The non-halo 288 probe and the 2x star burst at 1920 stay in the Blocked note.
+1. Star burst at 390 by 844, 2x (carried from eighty-fifth item 2): `sinwin.cjs` with `W=390 H=844 DPR=2 IDS=slots CAP=120`, run until a star burst is drawn. Check: the file name and PSNR at the drawn size with `ptpsnr.py`, or the line "no star burst" with the spin count.
+2. Halo 128 copies at phone widths: measure `emerald-halo-128.webp`, `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the sizes they are drawn (`sinwin2.cjs` names them when they win). Check: a line per copy, each at or above 39 dB.
+3. Item 3 of eighty-fifth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+1. Star burst at 390 by 844, 2x: PARKED (see the Blocked note at the top); two runs, halos only.
+2. Halo 128 copies at phone widths (partial): `emerald-halo-128.webp` drawn at 114 device px in the second run above; measured with `ptpsnr.py 114` (see the line below). `ruby-halo-128.webp` and `amethyst-halo-128.webp` not drawn yet.
+   Measured: `emerald-halo-128.webp` at 114 px, 43.8 dB against `emerald-halo.webp`. Pass.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-seventh (2026-12-03)
+Written when the eighty-sixth queue was partly closed. The star burst at 390 by 844, 2x stays parked.
+1. Eighty-sixth item 2 (rest): `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the drawn px. Check: run `sinwin.cjs` with `W=390 H=844 DPR=2` until each wins, then `ptpsnr.py` at the drawn size; a line per copy at or above 39 dB.
+2. Halo 64 copies at 23 px (the lobby's smallest halo): `sinwin2.cjs` with `W=320 H=568 DPR=1`, the 64 copy drawn at its px. Check: PSNR of each copy drawn, with the bar at 39 dB.
+3. Item 3 of eighty-sixth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
