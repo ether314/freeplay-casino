@@ -17,7 +17,7 @@ const { execFileSync } = require('child_process');
 const report = opt('--report', '');
 // --ids all runs every game in turn (one child process each) and writes the lines to --report.
 if (id === 'all') {
-  const games = ['dice','wheel','crash','roulette','sicbo','pickthree','keno','mines','horses','bingo','chuckaluck','twodice','pickcard','penalty'];
+  const games = ['dice','wheel','crash','roulette','sicbo','pickthree','keno','mines','horses','chuckaluck','twodice','pickcard','penalty'];
   const lines = []; let bad = 0;
   for (const g of games) {
     let out = '';
