@@ -23341,3 +23341,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Filter pills at 320 px: the 11.5 px label is the smallest text in the lobby. Check: `small-text.cjs --below 12 --width 320` lists only the pill class, so the rule can stay as it is or move to 12 px with the fit check.
 5. Result-line contrast at 1280 px for crash, mines, keno and horses (the games not yet re-measured at 1280). Check: `result-contrast.cjs --ids <game> --width 1280 --tries 16` exits 0 for each.
 - Next: Vision item 5 (cheapest, measurement only), then item 3.
+
+## UI-W397 results (2026-12-03)
+- 1. Tile ENTER cue: no focusable descendant (0). Pass.
+- 2. "Your numbers" close button name: "Close". Pass.
+- 3. Featured link text: "TODAY'S FEATURE Gem Breaker Free play · breakout…", so it names the game. Pass.
+- 4. `focus-return.cjs --width 390`: 294 dialogs opened and closed by Escape, none lost focus. Pass.
+- 5. Search field name: `aria-label="Search games"`. Pass.
+
+## Section UI-W398: five more Vision items, each with its check
+1. Lobby: the lobby's `h2` "The Gaming Floor" is followed by the filter tabs, so the heading structure leads into the games. Check: probe the element order after the H2.
+2. Game screens: the header title is the page's only H1 (the `sr` heading on slots is an H1 too; check it is not duplicated). Check: count H1 on dice and slots.
+3. Lobby: each jump-chip link names the game and its category. Check: probe `.jump-chip` text after visiting dice and slots.
+4. Game screens: the bet-line total ("TOTAL BET") is a live region so a bet change is announced. Check: probe `aria-live` on the total's element on roulette.
+5. Lobby: the hero copy paragraph is not announced twice (no duplicate hidden text). Check: probe duplicate visible-and-hidden text in `.hero`.
+- Next: UI-W398-4 (TOTAL BET live region).
