@@ -17076,3 +17076,14 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: record the current route count in the lane notes (281, from the run above) so the next smoke check's time is known. Check: the number is in the notes; no code.
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W199b-1.
+
+## UI-W199b result (2026-12-03): route count recorded; full tap-size sweep clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Route count: 281 entries, recorded in UI-W198b (the lane notes' old 142 figure is out of date).
+- 2. Full sweep, `tools/ui/tap-size.cjs --width 390` (every route): 3775 pointer targets checked, 0 under 44 px. Clean; no change. (Earlier three-route sample at 390 px was also 0.)
+
+## Section UI-W200b: next queue (2026-12-03)
+1. Vision: the tile hover state on desktop (1280 px): a tile lifts and its ENTER button brightens on hover. Files: `css/app.css`. Check: probe hover on a tile changes its transform or shadow (computed style differs); `audit --ids lobby --widths 1280` exit 0; a screenshot read of the hover.
+2. Vision: keyboard focus on a tile shows the same lift as hover (focus-visible parity). Files: `css/app.css`. Check: keyboard-tab to a tile; computed style matches hover; `keyboard --ids lobby` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W200b-1.
