@@ -11887,3 +11887,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `landscape-check.cjs --viewports 1280x800`, recorded count (not a gate). Check: sideways 0.
 
 Next: UI-W5-1.
+- 2026-12-03: UI-V82-4 PASS: `arcade-hud.cjs --widths 320`: no overflow or null text on 9 arcade routes at 320 px (exit 0).
+- 2026-12-03: UI-V82-5 PASS: `sr-names.cjs --width 320`: 281 routes at 320 px, every visible control has a name (exit 0).
+- Section UI-V82 closed: all five read-only checks pass at 320 px (dialogs, picture gaps, title sizes, arcade stats, names). The 320 by 568 fold count (259 of 263) is recorded in UI-V81-5, not fixed.
