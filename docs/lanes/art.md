@@ -6397,3 +6397,10 @@ Queue, one-hundred-ninth, results (2026-12-03)
 2. Win draws at 1024 by 768, 1x: DONE, no change. No star in 63 spins. Drawn at 103 device px: bars-halo-192 54.2, crown-halo-192 51.9, amethyst-halo-128 47.8 dB (all pass).
 1. Win draws at 390 by 844, 2x (phone, sins and star): carried to the next queue.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Win draws at 390 by 844, 2x: DONE, no change. Slots (10 spins): star-burst-288 at 110 and 114 px (43.6, 43.5 dB); crown-halo-192 at 114 and 115 px (51.6, 51.5); emerald-halo-128 at 114 px (43.8); ruby-halo-128 at 114 px (46.2); amethyst-halo-128 at 114 px (44.3). Lust (93 spins, no lust-win drawn; the sins' 288 copies drawn at 122 to 128 px): wrath 45.2 and 45.1, sloth 42.2, greed 42.4, gluttony 43.7, envy 41.6 and pride 41.9 dB. All pass.
+
+Queue, one-hundred-tenth (2026-12-03)
+Written when the one-hundred-ninth queue closed. Nothing is parked.
+1. Win draws at 1920 by 1080, 2x for the sins (the masters): `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Done before (masters at 295 to 302 px): check for any 288 drawn at that width; if one is, measure it at its px.
+2. Watch-list refresh: re-measure the watch-list copies in one run (`ptpsnr.py 57 diamond-64.webp crown-64.webp`, `ptpsnr.py 88 diamond-96.webp crown-96.webp`, `ptpsnr.py 206 star-burst-288.webp`). Check: the table's dB values match these numbers to 0.1 dB, or the table is corrected.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
