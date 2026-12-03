@@ -13672,3 +13672,15 @@ Next: UI-W103-5 (Vision item 5): the dice message's lines at 320 by 568 (`text-w
 - UI-W103 item 5 DONE: `text-widows --widths 320 --ids dice`: 573 paragraphs and titles, 0 one-word last lines (exit 0).
 - Section UI-W103 closed (items 1 to 5; item 1 is the lobby's claim link at 1280 by 800, reachable by Tab: the keyboard pass UI-W102 covers the lobby at 1280, clean).
 Next: write UI-W104 with five new items. The queue has no open measured faults; the parked items (progress card, Paytable Star row) wait on the features and art lanes.
+
+## Section UI-W104: the next queue (2026-12-03)
+
+Checked first: the desktop progress card already has two columns at 900 px and up (`css/app.css`, UI-V30-2), so its 315 px height at 1280 by 800 is the two-column layout, not a missed rule.
+
+Queue, each with the figure it must move and its check:
+  1. The desktop hero at 1280 by 800 (`.hero`, 276 px tall, 83 to 359): try a shorter hero text block (the `.hero p` line count at 1280 by 800), measure the first tile top (886 px now). Check: the first tile moves up at least 20 px, `audit --ids lobby --widths 1280` exit 0, `text-widows --ids lobby --widths 1280` 0 one-word lines. Revert if not.
+  2. The hero gems at 390 by 844 against the hero text: check no gem overlaps the h1 or the paragraph (bounding boxes of `.hero-gems .sym` against `.hero-text`). Check: 0 overlaps; record if any.
+  3. The desktop filter pills (36 px tall at 1280): decide whether the 44 px rule applies to pointer-only desktops (it does not, UI-W93); record the decision and no change.
+  4. The progress card's two-column rows at 1280 by 800: measure the taller column; check the card's height does not grow past 320 px when a player has the most content (the `pg-achs` list). Record the figures.
+  5. Keyboard order after any item 1 change: `audit keyboard --ids lobby` exit 0.
+Next: UI-W104-1 (the desktop hero's paragraph).
