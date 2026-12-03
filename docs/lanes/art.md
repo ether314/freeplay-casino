@@ -6406,3 +6406,8 @@ Written when the one-hundred-ninth queue closed. Nothing is parked.
 1. Win draws at 1920 by 1080, 2x for the sins (the masters): `IDS=lust,sloth TARGET='(lust|sloth)-win' W=1920 H=1080 DPR=2 MAX_MS=220000 node tools/playtest/win-draws.cjs`. Done before (masters at 295 to 302 px): check for any 288 drawn at that width; if one is, measure it at its px.
 2. Watch-list refresh: re-measure the watch-list copies in one run (`ptpsnr.py 57 diamond-64.webp crown-64.webp`, `ptpsnr.py 88 diamond-96.webp crown-96.webp`, `ptpsnr.py 206 star-burst-288.webp`). Check: the table's dB values match these numbers to 0.1 dB, or the table is corrected.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-tenth, results (2026-12-03)
+1. Sins at 1920 by 1080, 2x: DONE, no change. Lust (97 spins) and sloth (15 spins) drew only the 384 masters (greed, wrath, gluttony, sloth, lust at 295 to 299 px). No 288 was drawn at this width; masters are 99 dB by construction.
+2. Watch-list refresh: DONE. Values match the table to 0.1 dB: diamond-64 at 57 px 40.3, crown-64 at 57 px 40.4, diamond-96 at 88 px 39.6, crown-96 at 88 px 40.1, star-burst-288 at 206 px 40.3. No change to the table.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
