@@ -16304,3 +16304,19 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W200-5 landscape-check: running in the background (`tools/ui/landscape-check.cjs`, output in the session's task file). The result is recorded in the next cycle's notes.
 
 - Next: read the landscape-check output; record it; then UI-W201 (queued in the next cycle).
+
+## UI-W200-5 result (landscape)
+
+- `landscape-check.cjs` at 844 by 390 and 667 by 375 (562 screens): sideways scroll 0; Close out of reach 0 of 590 dialogs; main action below the viewport 524 (the recorded height count, as the tool's notes say: a height limit, not fixed).
+- Named findings (the Spin or PLAY below a 390 or 375 px landscape screen): wheel 844x390 (Spin bottom 859), wildtriple and wildtripleboost (538 and 504), wrath (910 and 923), and the lobby's first tile (its PLAY at 1512 to 1736).
+- Decision: these are landscape heights of a phone held sideways. The 390-tall viewport cannot show a full game screen; the count is recorded, not fixed, per the lane notes. Wrath has the largest gap (910 to 923 px) and is the first candidate for a later cycle.
+
+## Section UI-W201: next queue, by looking
+
+1. Wrath at 390 by 844 (portrait): the SPIN bottom. Check: a measurement at 390 by 844 (main action at or above 844) and `audit --ids wrath --widths 390` exit 0.
+2. Wheel at 390 by 844 (portrait) after one Spin: the result line and Spin bottom. Check: measurement plus `audit --ids wheel --widths 390`.
+3. Wild triple at 390 by 844 (portrait): Spin's bottom. Check: measurement at or above 844.
+4. Landscape: the lobby's first tile PLAY at 844 by 390 is 1512 px below the top, so a sideways player scrolls. Decision needed: record only (no fix), since a lobby list is scrollable by design. Check: a note in the notes, no code change.
+5. Vision: a short-screen rule for wrath in landscape (a 390-tall viewport). Check: the SPIN bottom at 844 by 390 at or under 390 px is not required; record the number and whether a height rule would cut a reel. Decision recorded in the next cycle.
+
+- Next: UI-W201-1 (Wrath at 390 by 844).
