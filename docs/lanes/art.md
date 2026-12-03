@@ -9099,3 +9099,14 @@ Queue, three-hundred-and-thirty-sixth (2026-12-03)
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 089ce717. Check: one line here.
 
 Next: queue 336 item 1.
+
+Queue, three-hundred-and-twenty-seventh, results (2026-12-03)
+1. Paytable (slots) at 1280 by 800, DPR 1: DONE. RESULT every icon at or above 39 dB (8 raster; lowest crown-64 at 48 px, 45.6 dB).
+2. Lobby at 1280 by 800, DPR 1: DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest crown-128 at 116 px, 41.3 dB).
+3. Sins win sweep at 1280 by 800, DPR 1 (IDS=lust, 6 copies drawn): DONE. RESULT every copy at or above 39 dB (288s at 119 to 120 px, lowest 50.7 dB).
+Note: queues 318 to 327 were all measurements with no file change. The phone lobby at 3x is the one size where the lobby draws masters (320 to 385 device px, 384 master above the 288 band), so the next cycle makes the first real file change for it.
+
+Queue, three-hundred-and-twenty-eighth (2026-12-03): a copy for the phone lobby's 3x band
+1. Measure the cost: the byte sizes of the six lobby masters (`assets/symbols-3d/webp/{crown,seven,coin,diamond,emerald,...}.webp`, 384 px) and of their 288 copies, and the PSNR of a candidate 336 px copy (Lanczos on RGBa, lossless method 6, as the 144 copy) against the master at 320, 352 and 385 device px. Check: a table in these notes, one line per symbol, with bytes and the three PSNR values; the decision (encode or not) written under it.
+2. If item 1's copies hold 39 dB at 320 to 385 px: encode `assets/symbols-3d/webp/<name>-336.webp` for the six symbols, and add `<name>-336.webp 336w` to the lobby's srcset between the 288 and 384 candidates in `js/lobby.js` line 29 (ui lane, cross-lane: one line in `docs/lanes/cross-lane.md`, commit prefix `cross-lane change for the ui lane:`). Check: `SIZES=390x844@3 IDS= CLICK=0 SCROLL=1 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` shows copies (not masters) at 320 to 385 px, every icon at or above 39 dB; `node tools/lane/ship.cjs --smoke lobby,dice,slots` after the change.
+3. If the copies miss the bar or the bytes do not pay (the 384 master is under 1.3 times the 336 size): record the decision and the rejected option in these notes, and take the next item from the Vision list.
