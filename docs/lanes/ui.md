@@ -14462,3 +14462,23 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 - Section UI-W122: all five items run and clean; the two open content decisions (seven-digit scores; a long chip ledger at 320 px) are in REVIEW.md or the notes.
 
 - UI-W122 DECISIONS (ui lane, made here, not waiting on the owner): (1) a seven-digit arcade score at 320 px, and (2) a long chip ledger with four-digit balances at 320 px, both keep the table's own sideways scroll inside its wrapper. The page never scrolls sideways (measured), and hiding a column would hide money or scores on the narrowest phones: a content change this lane does not make. The two REVIEW.md items stay for the owner to overrule, but no work waits on them.
+
+
+## Section UI-W144 result (2026-12-03): queue done, all clean
+
+- Lobby search "slot" at 320 px: audit clean; two results, query field and filters fit. No change.
+- Gem Rush (slots) at 768 px: audit clean; reels, Turbo and Auto, and the balance/bet/Spin bar fit. The coin stack on the bet box is decoration. No change.
+- Dice at 1024 px: audit clean; table, odds slider, three stat boxes, chips and Roll fit. No change.
+- Mines at 768 px: audit clean; grid, mine-count row, chips and Start fit. No change.
+- Lobby at 1024 px with search "slot": audit clean; two results left-aligned in the three-column grid, third column empty by design. No change.
+
+## Section UI-W145: next queue, by looking
+
+1. Vault Rush at 320 px: screenshot the reels and controls. Check: `audit --ids vaultrush --widths 320` exit 0 plus the screenshot read.
+2. Roulette at 320 px: screenshot the layout and bet row. Check: `audit --ids roulette --widths 320` exit 0 plus the screenshot read.
+3. Keno Boost at 390 px: screenshot the board and pays. Check: `audit --ids kenoboost --widths 390` exit 0 plus the screenshot read.
+4. Wheel at 1280 px: screenshot the wheel and table. Check: `audit --ids wheel --widths 1280` exit 0 plus the screenshot read.
+5. Blackjack at 1280 px: screenshot the table and bet line. Check: `audit --ids blackjack --widths 1280` exit 0 plus the screenshot read.
+
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W145-1 (Vault Rush at 320 px).
