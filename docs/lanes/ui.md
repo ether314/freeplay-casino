@@ -15622,3 +15622,21 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Vault Rush at 360 px after one spin: the reel frame and the Spin row at the in-between width. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read after one spin.
 
 - Next: UI-W180-1 (Keno at 390 px, the result line after Play).
+
+## UI-W180 result (2026-12-03)
+
+- Keno at 390 px after Play (item 1): audit clean, hscroll 0. Read at the bottom of the page: the drawn balls (twenty, in two rows and a third), "0 of 10 matched. No prize this time.", the pay-table rows, the chips, BET ₿5.00, ½, 2× and Play all fit; the explainer text fits below.
+- Blackjack at 320 px, result line (item 2): decided, no code change. The dealer's turn takes 4 to 7 s; the result line stays on screen until the next Deal, so a player reads it. The Deal button is in the same frame. Recorded here; the timing is the game's own pacing (games lane), not a layout fault.
+- Keno toast over the game head (item 3): decided to keep the bottom-to-top placement from UI-W173. The toast covers the "Pick 10 of 80" line for two seconds on a phone; the line is text, not a control, and taps pass through. A move below the game head (about 170 px) would cover the board's top row instead, so it is no better.
+- Lobby at 360 px (item 4) and Vault Rush at 360 px after one spin (item 5): not read in this cycle (carried into W181).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W181: next queue, by looking
+
+1. Lobby at 360 px: read the hero and the Daily tokens card at the in-between width. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+2. Vault Rush at 360 px after one spin: read the reel frame and the Spin row. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read after one spin.
+3. Dice at 360 px after one roll: read the result and the Roll row. Check: `audit --ids dice --widths 360` exit 0 plus the viewport read after a roll.
+4. Progress at 360 px: read the settings checkbox row (UI-W158-1) at the in-between width. Check: `audit --ids progress --widths 360` exit 0 plus the measurement that the checkbox and label share a row.
+5. Sloth at 360 px after one spin: read the win or loss line and the Spin row. Check: `audit --ids sloth --widths 360` exit 0 plus the viewport read after a spin.
+
+- Next: UI-W181-1 (Lobby at 360 px, hero and Daily tokens card).
