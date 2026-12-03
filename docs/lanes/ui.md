@@ -20935,3 +20935,8 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 4. UI-V9cz-4: `text-widows.cjs` 0 one-word last lines. Check: exit 0. Files: none unless it fails.
 5. UI-V9cz-5: write the next Vision section from the output of 1 to 4 if any item fails; otherwise record the pass and the next audit to run.
 - Next: UI-V9cz-1.
+
+## UI-W302-1 results (2026-12-03)
+- `result-contrast.cjs --ids all --tries 10 --report` (13 games, bingo left out): every reached outcome at least 4.5:1. Lowest: sicbo's win 5.11:1, sicbo's lose 5.59:1, dice's win 5.64:1. Other pairs run 8.25:1 to 19.35:1. One game reached a single outcome in ten tries: twodice (its lose line 9.80:1; its win line 9.01:1 was measured in W299-3).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W302-2 (the "Your numbers" dialog text).
