@@ -13112,3 +13112,11 @@ Next: UI-W68-2: `audit keyboard --ids arcade,progress` (the page routes' focus o
 - Section UI-W68 items 2 and 3 closed. Items 1, 4 and 5 stay as Vision items (they need a tool option or a read in the feel lane).
 
 Next: UI-W69-1: a keyboard pass on the game screens with the most controls: `audit keyboard --ids dice,slots,keno` (background if it runs long; it takes about two minutes), record, then ship.
+- UI-W69-1 DONE: `audit keyboard --ids dice,slots,keno`: clean on 3 screens (exit 0).
+- Section UI-W69 closed for item 1.
+
+Next: UI-W69-2: `audit keyboard --ids roulette,mines,threecard` (the three other board families), record, then ship.
+- UI-W69-2 DONE: `audit keyboard --ids roulette,mines,threecard`: clean on 3 screens (exit 0).
+- Section UI-W69 closed (keyboard pass on six board screens: dice, slots, keno, roulette, mines, threecard).
+
+Next: UI-W70-1: write five new Vision items (the lobby's tile hover on desktop, and the focus rings on the boost screens) and start the first with `audit keyboard --ids vaultboost,gem3d,girls`.
