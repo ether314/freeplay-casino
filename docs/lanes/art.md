@@ -109,6 +109,14 @@ Each has its check; take the first one with no block.
 2. (CHECKED 2026-12-03, no change) The desktop pools on both routes at 1280 by 800 (`caustic/desk-both.png`, scratchpad): the base stage shows a lighter floor under each cluster in its glass colour, and the Boost stage (the same picture, warm by CSS) shows the same pools in its pink-red. The control bar covers most of the floor at this size, so the pools show only at the sides; that is the layout's, not art's, and nothing needs to change in the picture.
 3. (DECIDED 2026-12-03, no change) The raw HD render (`stage-hd.png`, scratchpad) is not needed: the desktop pictures are already shaded and carry the pools, and rebuilding from the raw render would mean re-doing bloom, grade, vignette and the contact shadows for no visible gain. Kept in scratch only; not committed (it is 6 MB and reproducible from `tools/assets/gemrush-stage.py hd`). Original item: The desktop HD render (`stage-hd.png`, scratchpad) is the raw render; if a future look needs the chain from the raw render, the chain is bloom, grade, vignette (the GIMP scripts), then the encodes. Not started.
 
+### Vision (round twenty-six, 2026-12-03; round twenty-five built the desktop floor pools and closed)
+
+1. (DONE 2026-12-03, PASS, no change) The desktop pools at 1440 by 900, the most common desktop size (`caustic/desk-1440.png`, scratchpad): the floor shows at the sides of the cabinet, and each cluster has a lighter floor under it in its glass colour. The read is good; nothing to change.
+2. (DONE 2026-12-03, PASS) Contrast at 1440 px: `check-contrast.cjs --width=1440 slots` clean (every measured text element meets the threshold).
+3. (QUEUED) Desktop pools at 1024 by 768 (landscape tablet): capture and read the floor at the sides. Check: a capture is read by eye; no change unless the pools are cut or read as a blob.
+4. (QUEUED) Phone Boost floor (the pools' hidden case): decided earlier (no change); re-check only if the Boost phone layout changes.
+5. (QUEUED) Desktop stage weight at 1280 by 800, 2x (`weight.cjs --width=1280 --dpr=2 slots`): record the bytes against the 1x and 2x budgets; no change unless one exceeds its budget.
+
 ### Vision (round twenty-four, 2026-12-03; round twenty-three is closed: all five items pass)
 
 1. (DONE 2026-12-03, NOT art: a ui-lane recorded limit) Text widows at 320 px (`text-widows.cjs`): 94 one-word last lines, all on lobby tile titles (for example "Over Fourteen Boost", "Three Card Poker"), which section 104 records as the lobby's three-word titles limit. None on a Gem Rush screen. Check: no Gem Rush screen in the list (passes).
