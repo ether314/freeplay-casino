@@ -4329,8 +4329,17 @@ Items 1 and 2 are closed; item 3 closes the queue.
 Queue, seventy-second (2026-12-03)
 Written when the seventy-first queue closed. Three open items. The first is a browser check of a decision made from the code alone (sixty-fourth queue, item 2).
 
-1. The 3D Paytable's sprite icon at 320 by 640, 3x: the file the browser loads (`currentSrc`) and the drawn device pixels, read in the browser rather than from the rule. Premise: `spriteIcon` takes `-192` for 156 device px (`js/games/gem3d.js` line 44), a ratio of 1.23. Check: the loaded file and the ratio against the rule, decided with the file named.
-2. The same icon at 390 by 844, 3x, read in the browser. Check: the loaded file and the ratio, decided the same way.
+1. DECIDED 2026-12-03, premise false (`q28/q72/pticon.cjs`): the 3D Paytable has no `img.pt-sprite` at 320 or 390 px at 3x. Its icons are the 28 px symbol SVGs (`assets/symbols/*.svg`, seen in the fifty-seventh queue's capture), so the `spriteIcon` rule in `js/games/gem3d.js` line 44 does not run on this route. The sixty-fourth queue's item 2 was decided from that rule and is moot for this route; it is not reopened.
+2. DECIDED 2026-12-03, premise false: the same icon at 390 by 844, 3x has no sprite either (the same check, item 1). Closed with item 1.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 and 2 are open; item 1 is next.
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-third (2026-12-03)
+Written when the seventy-second queue closed. It checks the sixty-fourth queue's shipped change (the 144 px drum texture, 6ce9fda1) by eye, since the change was verified only by its loaded requests and the arithmetic.
+
+1. DECIDED 2026-12-03, no change: the 3D drum at 320 by 640, 3x after the 144 px change (`q28/q73/drum144/drum-320.png`, `q28/q57/drum.cjs`): five reels render with crisp gems, the crown, the sevens and the gold bars, and the page raises no error. No visible softness at this size. The change stands.
+2. The same drum at 390 by 844, 3x (the 192 band, unchanged by the change), as the control for item 1. Check: the drum reads with the same crispness; decided either way, with the capture named.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 2 and 3 are open; item 2 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
