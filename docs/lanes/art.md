@@ -7231,3 +7231,13 @@ Queue, one-hundred-seventy-fifth (2026-12-03)
 1. Remove the five unrequested 192 halo copies (`ruby`, `topaz`, `amethyst`, `emerald`, `bars`): grep first, `grep -rn "ruby-halo-192\|topaz-halo-192\|amethyst-halo-192\|emerald-halo-192\|bars-halo-192" js css index.html tools` (expected: only the tool docs in tools/playtest/win-psnr.py). If only docs match, `git rm` the five files and note the bytes (about 214 KB). Check: the grep output and the five files gone.
 2. Win sweep at 1280 by 720, 2x, until a gem halo draws (the 288 slot at 191 px): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 halo line at 191 px reads 40 dB or more against its (now lossless) master.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventy-fifth, results (2026-12-03)
+1. Removed the five unrequested halo 192 copies (ruby, topaz, amethyst, emerald, bars; 217,276 B). The grep found no reference in js, css, index.html or tools (not even a documentation example). DONE.
+2. Win sweep at 1280 by 720, 2x, after the gem change: not yet run; see queue 176.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-seventy-sixth (2026-12-03)
+1. Win sweep at 1280 by 720, 2x, until a gem halo draws (the 288 slot at 191 px): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; every 288 halo line at 191 px reads 40 dB or more against its (lossless) master.
+2. Halo masters against their truth, after the change: the masters are now lossless, so each should read 99 dB by construction; check one master per gem with the truth from scratch (`ruby` at 234 px): the file in the repo against `/q174/ruby-truth-384.png`. Check: the dB value, expected 99 or more (exact).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
