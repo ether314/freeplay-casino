@@ -7061,3 +7061,17 @@ Queue, one-hundred-sixty-first (2026-12-03)
 1. Lobby at 1920 by 1080, 1x, no scroll: `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table (the 1x Gem Rush tile at 1920 is a known row: 31.8 at 154 px on 1366, and it is drawn at a different size here, so measure it too).
 2. Check the 192 tile copy against the lobby's 1x and 2x sizes: at 1920 by 1080 1x the tile draws near 154 px; at 390 by 844 2x it draws at 308 px (the 384 copy). Measure `tile-gem-rush-192.webp` at 1366 by 768 at 2x (the 192 copy would be upscaled: 1.25 times the 154 CSS px at 2x would be 308 px, so it is not a candidate there). Check: the dB value of the 192 copy at 1920 1x's drawn width, from item 1, so the proposal's scope is written down.
 3. ui reply check, repeats each run:  replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixtieth, results (2026-12-03)
+1. (Item 1 above: the new 192 tile copy, 46.4 dB at 154 px.)
+2. Scope of the 192 tile proposal (queue 161 item 2): the tile draws at 154 px on both the 1366 by 768 and the 1920 by 1080 1x screens (the 1920 lobby run: 12 images, 7 raster checked, the tile at 154 px reads 31.8 dB, the accepted limit). On 2x phones it draws at 308 px from the 384 copy, which is not part of the proposal.
+3. ui reply check on origin/main: 0 replies.
+4. Lobby at 1920 by 1080, 1x (queue 160 item 2, now run): DONE, every icon at or above 39 dB except the accepted Gem Rush tile limit (31.8 at 154 px).
+
+Queue, one-hundred-sixty-first, results (2026-12-03)
+1. Lobby at 1920 by 1080, 1x: DONE (above).
+
+Queue, one-hundred-sixty-second (2026-12-03)
+1. Asset reference check: `node tools/assets/check-assets.cjs` (the art lane's own check on the assets folders; exit code read directly, not through a pipe). Check: exit 0; any missing file or broken reference named in the notes and fixed.
+2. Reference check for the copies: `node tools/assets/ref-check.cjs` if it exists, otherwise the notes name the check that covers the `symbols-3d/webp` copies. Check: exit 0; the new copies (crown-halo-128, tile-gem-rush-192, the nine 144 copies, star-burst-288) named as unreferenced by design where no code requests them yet.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
