@@ -5652,3 +5652,19 @@ Written when the fifty-sixth queue closed. Each item names its check.
 2. The phone 1x Paytable icons (8 parked rows, 1.78 times, bytes only): decide whether the 64 copy is the least bytes that passes at 36 px, or whether a 48 copy is worth adding (no 48 copies exist; a new file would be a new art file). Check: the decision line in these notes with the PSNR of each parked icon at 36 px (the 64 copies read 47.5 to 51.1 dB), and the byte count of the 64 files.
 3. The base Paytable's Vault and HD routes at 1920 by 1080, 2x (vaultrush, gemhd): the copy each icon takes and whether the `sizes` fallback leaks the same way (the Vault icons are flat SVG, so only the HD route's sprites). Check: a line per route with the sprite-ratio exit code, and any new out-of-band row fixed or parked with its reason.
 4. Item 4 of the fifty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-seventh item 1 (DONE 2026-12-03, shipped 000b1f07 with `--smoke slots,slotsboost,dice,lobby`): exit 0.
+
+Fifty-seventh item 2 (DONE 2026-12-03, decision: keep the 64 copies, no 48 files): the eight 64 icon files total 27,836 bytes (about 3.5 KB each; bars 2.5 KB, diamond 2.4 KB, seven-gem 2.9 KB, the rest 3.7 to 4.2 KB). The phone 1x icons draw 36 px and take them at 1.78 times, with PSNR 47.5 to 51.1 dB (crown-64 48.9). A 48 copy would save about 1 KB per icon on phones only, and needs eight new art files, so the rejected option is a 48 set. The 1.78 rows stay parked as bytes only.
+
+Fifty-seventh item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes gemhd,vaultrush,gem3d,vaultboost --cases 1920x1080@2`): exit 0; gemhd 9 sprites, vaultrush 8, vaultboost 8, all at 1.41 (in band); 0 out of band; gem3d 0 sprites (WebGL on hides the flat sprites). No change.
+
+Fifty-seventh item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-eighth (2026-12-03)
+Written when the fifty-seventh queue closed. Each item names its check.
+
+1. The base Gem Rush reels at 1920 by 1080, 1x (the 1x desktop reels): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080, 1x, then `reelpsnr.py`; list all eight symbols, not the first 40 entries). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The sins' Paytables (`js/games/sins.js`, their own copies): the sprite-ratio sweep on the sin routes at 390 by 844, 2x (`--routes greed,pride,wrath,envy,sloth,gluttony,lust --cases 390x844@2`). Check: exit 0 and a line naming each out-of-band or parked row; any new out-of-band row is fixed in the games lane's file (cross-lane line) or parked with its reason.
+3. The Paytable's `?pt` URLs at 1920 by 1080, 1x (the Gem Rush icons at 48 device px, the 64 copies): the copy each takes and the PSNR (`ptslots1366x1b.cjs` at 1920 by 1080, 1x, then `ptpsnr.py` at 48 px). Check: a line per icon; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the fifty-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
