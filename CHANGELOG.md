@@ -1,3 +1,7 @@
+## UI lane: Lottery numbers answer a press
+
+The Lottery number cells sink 2 px while pressed, like the other picks.
+
 ## UI lane: the two-option picks answer a press
 
 Coin Flip's Heads and Tails, and the Dice mode buttons, now sink 2 px while they are pressed, so a tap reads as a press before the choice changes. Hover is unchanged.
