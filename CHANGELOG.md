@@ -1,3 +1,7 @@
+## UI lane: the crash cash-out choices fit one row at 320 px too
+
+At 320 px the five auto cash-out choices use slightly narrower buttons, so they sit in one row.
+
 ## UI lane: the crash cash-out choices fit in one row on a phone
 
 On a phone the "Auto cash out" label takes its own line, so Off, 1.5×, 2×, 5× and 10× sit in one row instead of three and two.

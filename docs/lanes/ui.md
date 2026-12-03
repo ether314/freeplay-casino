@@ -21298,3 +21298,13 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. UI-V9dl-2: `audit --ids baccarat --widths 320,390` exit 0 after 1. Check: exit 0.
 3. UI-V9dl-3: `audit keyboard` exit 0 after 1. Check: exit 0.
 - Next: UI-V9dl-1.
+
+## Section UI-V9dl results (2026-12-03): decision, no code
+- UI-V9dl-1: the three zone buttons are 87 px tall at 390 and 75 px at 320 (equal: the grid stretches them, `.bac-zones` css/baccarat.css:25). The Banker odds text "pays 0.95 to 1" wraps to two lines at 320 and 390, with `text-wrap: balance` already on. Forcing it to one line needs a smaller font for that one label, which would make the three odds lines unequal in size. Decision: keep. Pass by measurement (heights equal).
+- UI-V9dl-2: `audit --ids baccarat --widths 320,390` exit 0. Pass.
+- UI-V9dl-3: `audit keyboard` exit 0 (281 screens). Pass.
+- Section UI-V9dl done. Next: the lane has no open code item from the phone review. The next section will be written when a new check surfaces one (the queue is kept non-empty by the rules: the next Vision section is UI-V9dm).
+
+## Section UI-V9dm: the crash choices at 320 (2026-12-03)
+- UI-V9dm-1: at 320 px the five auto cash-out choices were two rows (the 58 px minimum). A rule at 340 px and below sets a 50 px minimum and 8 px padding, so they are one row (`css/app.css`, beside the 390 px rule). Measured: 1 row at 320 and at 390, no sideways scroll. `audit --ids crash --widths 320,390` exit 0. Pass. Touch height stays 44 px (the existing rule).
+- Next: UI-V9dn (a fresh check to choose from; see the lane notes).
