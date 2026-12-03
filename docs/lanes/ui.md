@@ -7716,7 +7716,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: queue empty after Q1 to Q5; five new items written below. R1 is next.
 - 2026-12-03: R1 done: under-13 px text at 600 px was 98 elements on 2 routes (roulette and rouletteboost; the table zoomed to 0.7). `css/app.css`, in the 561 to 700 px band: the spot numbers and outside labels go to 18.6 px CSS (13 px on screen). Under-13 px at 600 px: 0. Audit clean on roulette and rouletteboost; a 600 px screenshot reads cleanly.
 - 2026-12-03: R2 measured, recorded limit: `fold-check.cjs --width 600 --height 900` gives 14 folds of 260 buttons. The closest are slots and slotsboost (SPIN at 901 to 907 px) and the vault and gem stages (923 to 925 px). Trimming the Gem Rush HUD's margin and padding in the 561 to 700 band moved slotsboost the wrong way (901 to 905 px), so the change was reverted. Recorded as a height limit: the cabinet's content is taller than a 900 px window at that width.
-- 2026-12-03: queue, next five (each with its check; R3 is next):
+- 2026-12-03: R3 clean: `return-text.cjs --paytable` exits 0 (10 Paytable returns, 0 mismatches) and `name-check.cjs` exits 0 (280 tiles, 0 mismatches).
+- 2026-12-03: R4 recorded: `text-widows.cjs --widths 600` has 12 one-word last lines outside the lobby, all game titles that wrap to a second line at 600 px ("Bell Bonus Boost", "Three Card Poker", "Top Die Boost" and nine more). They are the title case of the lobby limit (section 104): balanced already, and the fix would be a smaller title size, which the two-sizes rule limits. Recorded as a limit.
+- 2026-12-03: R5 clean: `dialog-widows.cjs --width 600` exits 0 (294 dialogs, 602 paragraphs, 0 one-word last lines).
+- 2026-12-03: queue empty after R1 to R5 (R2 a recorded limit); five new items (S1 to S5) written below. S1 is next.
+- 2026-12-03: queue, next five (each with its check; S1 is next):
+  - S1: the game-title widows at 600 px (12 titles, R4): measure the title font sizes at 600 (`title-sizes.cjs --widths 600`) and try a 561 to 700 px title size that keeps two sizes per width. Check: the widow count drops, and `title-sizes.cjs --widths 600` still shows at most two sizes.
+  - S2: small text at a short desktop window (`small-text.cjs --below 13 --width 1280 --height 720`) was 0 after K2. Re-run it after the R changes. Check: 0.
+  - S3: fold at the short desktop window (`fold-check.cjs` cannot take 1280 wide, so measure the main buttons with `landscape-check.cjs --viewports 1280x720`). Check: the count is recorded and any route that moves under 720 with no new rule is fixed.
+  - S4: background contrast audit after the Q and R colour and size changes (`node tools/ui/audit.cjs contrast --report FILE`, one pid wait). Check: `CONTRAST: clean`, `DONE exit=0`.
+  - S5 (Vision): picture gaps at 600 px (`picture-gap.cjs --min 10 --width 600`). Check: exit 0.
+
   - R1 (done, see the log): small text at 600 px (`small-text.cjs --below 13 --width 600`): the 561 to 700 px band, which has its own zoom rules. Check: 0, or each class fixed in its own band rule with the main button in view.
   - R2 (measured, recorded limit, see the log): fold at 600 by 900 (`fold-check.cjs --width 600 --height 900`). Check: the count is recorded and every route that can move under 900 without a new layout rule is fixed, else recorded.
   - R3: return text and name check after the Q changes (`return-text.cjs --paytable` and `name-check.cjs`). Check: both exit 0.
