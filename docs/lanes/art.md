@@ -7583,3 +7583,13 @@ Queue, two-hundred-and-fifth (2026-12-03)
 1. Lobby at 390 by 844, 2x, no scroll (the phone's first screen at 2x; the dice are not on screen at this width, so the check is the tile and crests): `SIZES=390x844@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 1366 by 768, 1x (the laptop's 1x sins, not yet run at this size): `IDS=lust SIZES=1366x768@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-fifth, results (2026-12-03)
+1. Lobby at 390 by 844, 2x: DONE, nothing to measure. RESULT: no raster icons on these routes (1 vector icon, skipped). Same finding as queue 196 item 1: the phone's lobby shows no dice at this width.
+2. Sins at 1366 by 768, 1x: DONE. RESULT every copy at or above 39 dB; 22 lines, the 288s at 119 px (pride 55.2, wrath 45.3, envy 43.6; the lowest is the envy at 43.6 dB).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-sixth (2026-12-03)
+1. Sins at 1280 by 720, 1x (the 720p desktop at 1x, not yet run for the sins at this size): `IDS=lust SIZES=1280x720@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
+2. Lobby at 1366 by 768, 1x, is done (queue 185); replaced by the Paytable at 1280 by 720, 1x for the sins' machine screen, `CLICK=1 SELECTOR=.paytable-open` is not a known selector, so use the lobby at 1920 by 1080, 1x as the last full-HD 1x lobby check not yet recorded for the tile's 192 copy: `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
