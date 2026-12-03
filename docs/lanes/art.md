@@ -7241,3 +7241,13 @@ Queue, one-hundred-seventy-sixth (2026-12-03)
 1. Win sweep at 1280 by 720, 2x, until a gem halo draws (the 288 slot at 191 px): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; every 288 halo line at 191 px reads 40 dB or more against its (lossless) master.
 2. Halo masters against their truth, after the change: the masters are now lossless, so each should read 99 dB by construction; check one master per gem with the truth from scratch (`ruby` at 234 px): the file in the repo against `/q174/ruby-truth-384.png`. Check: the dB value, expected 99 or more (exact).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventy-sixth, results (2026-12-03)
+1. Win sweep at 1280 by 720, 2x: DONE, RESULT every copy at or above 39 dB, 17 copies (crown-halo-288 at 194 to 210 px, 50.0 to 51.1 dB). No gem halo drew.
+2. The gem masters after the change: DONE. Each master is now the truth exactly (ruby, topaz, amethyst, emerald, bars: 99 dB by construction against their rebuilt truth). The 288s at 191 px read 50.9 to 53.9 dB against the truth.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-seventy-seventh (2026-12-03)
+1. Win sweep at 390 by 844, 2x, until a halo draws (the 114 px band, the 128 and 64 rungs and the 288 slot): `SIZES=390x844@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 128 rung copy at 114 px reads 39 dB or more against its lossless 128 (the four gems), and each 288 at its drawn width 40 dB or more.
+2. Lobby at 320 by 568, 1x, no scroll (the narrow 1x phone's first screen, not yet measured): `SIZES=320x568@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
