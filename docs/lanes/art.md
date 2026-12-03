@@ -3879,7 +3879,7 @@ Written when the twenty-fourth queue closed. Each item names its check; the prem
 1. DECIDED 2026-12-03, no change, the crossing recorded (`ah1/mega-320.png`, scratchpad): the base Gem Rush's MEGA WIN at 320 by 640, 2x. The title wraps to two lines, the crest holds on the ribbon, and the amount (₿145.00) crosses the lower gold rule: the known 320 px crossing, handed to the ui lane (no repo change here). Item 2 is next.
 2. DECIDED 2026-12-03, no change (`ah2/ah2-gem3d-paytable-foot-320.png`, scratchpad; "modal wide" set to its foot): the 3D Gem Rush's Paytable at 320 by 640, 2x. The Star row wraps onto two lines without clipping, the cyan star note and its rule read, and the return note sits whole above Close (Close top at 540 px, last row bottom at 190 px). Item 3 is next.
 3. DECIDED 2026-12-03, no change (`ah3/ah3-boost-hover-1280.png`, scratchpad): the Gem Rush Boost lobby tile at 1280 px, 2x, on hover, after the search "Gem Rush Boost". The card lifts from 315 to 320 px wide, the BOOSTED badge sits inside the top-left corner, and the copper frame, crown, diamond and ruby ornament are whole. Item 4 is next.
-4. The base Gem Rush reel window at 1280 px, 2x, after Turbo is pressed: the reel box before and after, as numbers. Check: `ac1.cjs`-style reel box at 1280 by 800; the page scrollY recorded beside it (the Turbo click may scroll the page, as at 320 px).
+4. DECIDED 2026-12-03, no change, recorded as numbers (`ah4.cjs`, scratchpad): the base Gem Rush reel window at 1280 by 800, 2x, before and after Turbo. The reel box is identical both times (x 383, y 212.1, 514 by 308.4 CSS px), and the page did not scroll (scrollY 0 both times), so at desktop width Turbo moves nothing. Item 5 is next.
 5. The notes: the twenty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Items 1 to 3 are decided; items 4 and 5 are open, item 4 is next.
+Items 1 to 4 are decided; item 5 (the notes check) is open and next.
