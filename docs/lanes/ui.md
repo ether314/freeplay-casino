@@ -10947,3 +10947,5 @@ Why: the progress card, the pick button, the jump chips and the arcade sort head
 5. Notes-only ship (no code change expected); any finding is fixed in its own section. Check: exit 0.
 
 Next: UI-V44-1.
+- 2026-12-03: UI-V44-1 PASS: full default layout audit clean (280 game screens and the lobby), exit 0, DONE.
+- 2026-12-03: UI-V44-2 PASS: full keyboard audit clean (281 screens), exit 0. UI-V44-3 PASS: full contrast audit clean (564 screens at 390 and 1280 px), exit 0. (The background wrapper that ran them reported exit 1 after both had exited 0; the audit logs are the record.)
