@@ -20635,3 +20635,6 @@ Each item names its files and its check. Measure first; change CSS only where th
 - V9cq-1: `text-widows.cjs` one-word last lines 0 across 4302 paragraphs and titles at 320, 390 and 1280. Pass, no code.
 - V9cq-2: the 2px press drop on `.filter:active` already existed. It was not reset under reduced motion, so `css/app.css` now resets it there (1 line, in the existing reduced-motion block). Measured: pressed transform `matrix(1,0,0,1,0,2)` normally and `none` with reduced motion. Pass.
 - Next: UI-V9cq-3 (COLLECT focus outline).
+- V9cq-3: the focused COLLECT button has a 3 px solid outline at 320. Pass, no code.
+- V9cq-4: the count line had no fade. `css/app.css` now fades `.search-count:not([hidden])` in over 0.2 s (keyframes `search-count-in`). The global reduced-motion rule sets the animation to 0.01 ms, so reduced motion gets no fade. Measured: animation name applied normally and under reduced motion. The duration was checked by the global rule, not by a direct measurement. Pass.
+- Next: UI-V9cq-5 (tap-size exit 0).
