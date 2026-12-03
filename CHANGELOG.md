@@ -1,3 +1,7 @@
+## UI lane: the crash cash-out choices fit in one row on a phone
+
+On a phone the "Auto cash out" label takes its own line, so Off, 1.5×, 2×, 5× and 10× sit in one row instead of three and two.
+
 ## UI lane: on a phone held sideways, the games come before the progress card
 
 On a short landscape phone the lobby's games start about 450 px higher, so they are nearer the top. The progress card now sits below the games in that layout only; portrait is unchanged. The keyboard order follows the screen.

@@ -677,6 +677,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable th, .paytable td { padding: 3px 4px; }
   .paytable td { font-size: 13px; }
   .crash-autos .crash-auto { min-height: 44px; }
+  /* UI-V9di-1: on a phone the label takes its own line, so the five cash-out choices sit in one row instead of 3 + 2 */
+  .crash-autos .label { flex-basis: 100%; text-align: center; }
 
   body .kn-board { grid-template-columns: repeat(8, 1fr); }
 

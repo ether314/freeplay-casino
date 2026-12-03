@@ -21249,6 +21249,9 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9dh-1: dice (`#/dice`) at 390x844, screenshot: the whole game fits one screen (table, roll mode, win chance, stats, chips, bet and Roll). Clean.
 - V9dh-2 (polish candidate, not changed): the stat labels wrap unevenly ("PAYOUT ON WIN" and "PROFIT ON WIN" take two lines, "MULTIPLIER" one). The values stay aligned and nothing clips, so it is recorded, not fixed. A later section may give the three labels one line each at 390 px (`arcade-hud.cjs` style check).
 - Next: UI-V9di, the same screenshot review of one more game (roulette) at 390, then the queue is re-written from what it shows.
+- V9dh-4 (slots and crash review, UI-V9di): slots at 390 looks complete (reels, message, Turbo and Auto spins, balance and win, Spin). Clean.
+- UI-V9di-1: crash at 390 had the Auto cash out choices in 3 + 2 rows (the label took the first row's width). The label now takes its own line on phones (`css/app.css`, beside `.crash-autos`), so the five choices sit in one row at 390 px. Measured: 1 row at 390, 2 rows at 320 (five 58 px minimum chips do not fit in 320 px: recorded, not changed), no sideways scroll. `audit --ids crash --widths 320,390` exit 0. Pass.
+- Next: UI-V9dj, the same phone review of the cards and the Wheel routes, then the queue is rewritten from what it shows.
 
 ## UI-W311-2 and UI-W312 results (2026-12-03)
 - W311-2 layout audit `--ids dice,pickthree,keno --widths 390`: clean, exit 0. Pass.
@@ -21261,3 +21264,22 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: the disabled sweep's other 220 routes have no disabled buttons: confirm by running `text-contrast.cjs` with `.game button:disabled` on the lobby's own disabled buttons (if any). Check: lowest recorded.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W313-1.
+
+## UI-W313 results (2026-12-03)
+- W313-1 the vault door paint: the door's inline style (js/games/vaultkey.js line 17, DOOR_OFF) sets `opacity:.55` and text `#6a648e`. Inline opacity beats any stylesheet rule, so the earlier override could never apply. The sampled brown is the vault art showing through the 55%-opacity door.
+- Fix (cross-lane change for the games lane, logged in docs/lanes/cross-lane.md): text #bdb6ea, opacity .85. `text-contrast.cjs` on vaultkey and vaultkeyboost: lowest 6.96:1 (pass). The Blocked item for the vault doors is resolved.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W313-2.
+
+## Section UI-W314: next queue (each with its check)
+
+1. Vision: the lobby's disabled buttons, if any (`text-contrast.cjs --route lobby --sel "button:disabled"`). Check: lowest recorded here, or "none" recorded.
+2. Vision: a full-route disabled sweep again after the vault change, in the background, to confirm the 281-route list has no fails. Check: fails 0, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W314-1.
+
+## Section UI-V9dj: phone review of the Wheel and blackjack (2026-12-03)
+- V9dj-1: Lucky Wheel at 390x844: the wheel, the pointer, the segment odds table and the bet bar all fit one screen with no overlap. Clean, no change.
+- V9dj-2: Blackjack at 390x844: the dealer and player labels, the table, the chips, Clear and Deal, and the rules text all in order. Clean, no change.
+- Review status: lobby, dice, roulette, slots, crash, Wheel and blackjack reviewed at 390. Remaining un-reviewed families: baccarat, hilo, mines, plinko (next section).
+- Next: UI-V9dk, the phone review of baccarat, plinko, mines and hilo.
