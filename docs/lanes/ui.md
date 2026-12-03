@@ -22384,3 +22384,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 1. Vision: result-line contrast at 1280 px for the same three games (`node tools/ui/result-contrast.cjs --ids <game> --width 1280`). Check: each exits 0.
 2. Vision: the lobby tile hover at 320 px, the narrowest width (same method as W352-1). Check: no sideways scroll and no clipped tile edge.
 - Next: UI-W353-1.
+
+## UI-W353 results (2026-12-03)
+- W353-1 result-line contrast at 1280 px: dice lowest 7.42:1 (win), sicbo lowest 7.18:1 (win). Both exit 0.
+- W353-2 lobby tile hover at 320 px: no sideways scroll (320 = 320), tile starts at x 13.8 under hover scale. Lobby audit at 320 px clean. Pass, same decision as W352-1: keep the hover lift.
+- Note: this log has duplicate headings (W346 to W352) from merges that kept both sides. Their content is kept, not deleted, because it may be another session's record; a later cycle can merge them.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W354: queue (each with its check)
+1. Vision: the lane notes' duplicate headings are reconciled into one block per section, keeping every distinct line. Check: `grep -c "^## UI-W3" docs/lanes/ui.md` shows no heading repeated with the same text.
+- Next: UI-W354-1.
