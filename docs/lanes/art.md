@@ -4844,3 +4844,14 @@ Queue, hundred-and-ninth (2026-12-03), open
 1. Capture the Penalty-style title check on the tiles: run `node tools/ui/title-check.cjs` and `node tools/ui/tile-art.cjs` (if present) for the 3D tiles at 390 and 320; record their exit codes in the notes. Check: both exit 0, or each finding gets its own item.
 2. Capture the lobby's Gem Rush 3D tile (`artGem3d`) at 390 by 844 with WebGL on (no `--disable-webgl` flag), to confirm the tile is the same art with the 3D path off and on. Check: one line in the notes, and a pixel-difference figure between the two captures under 10 percent of pixels.
 3. Write the hundred-and-tenth Vision list (five items) once items 1 and 2 are recorded. Check: five numbered Vision items with a check each.
+
+Hundred-and-ninth items 1 and 2 done (2026-12-03):
+- Item 1 (PASS): `node tools/ui/title-check.cjs` exit 0 (280 game routes, 280 names match, 0 mismatches); `node tools/playtest/tile-art.cjs` exit 0 (0 findings on 280 tiles at 390 px).
+- Item 2 (PASS): the Gem Rush 3D tile (`artGem3d`) at 390 by 844, 2x, with WebGL on (`q107/webgl-on-0.png`) against WebGL off (`q107/tile-0.png`): 4.23 percent of pixels differ by more than 24 levels, under the 10 percent bar. The same art: crown, diamond and seven in the same places, with the WebGL diamond slightly crisper.
+
+### Vision (hundred-and-tenth, 2026-12-03; round hundred-and-nine's queue is closed)
+1. A re-check of the 3D tiles after any change to `js/lobby.js` or `css/app.css` on `main`: run `title-check.cjs` and `tile-art.cjs` and record both exit codes in one line. Check: both exit 0 on the run.
+2. The 360 by 740 coin rim (`t360-1`) read at 2x by eye, the same way as hundred-and-thirteenth Vision 4 at 390. Check: one line in the notes.
+3. A tile-level check that the 3D tile's `3D` or `HOLD & WIN` badge does not overlap a symbol at 320 by 568 (measured with `getBoundingClientRect` on each badge and each symbol image). Check: zero overlaps reported, or each one gets its own item.
+4. The HD tile's emerald (the leftmost gem) at 320 by 568, 1x (not 2x), read by eye: the smallest drawn gem on the tiles. Check: one line in the notes.
+5. The open ui items (Vault Rush icon column, the Vault pill) are still in cross-lane.md; add the ui lane's reply to this list when it answers, and close the item then. Check: one line in the notes naming the reply or saying none yet.
