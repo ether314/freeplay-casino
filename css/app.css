@@ -1045,3 +1045,6 @@ body .bac-zone-odds { text-wrap: balance; }
 /* UI-W98: the hero card is 243 px tall on a phone (34 px top and bottom padding, a 230 px minimum), so the games start below a tall banner. On a phone it has 22 px padding and no
    minimum height; its copy is unchanged and the text column keeps its width. Desktop is unchanged. */
 @media (max-width: 560px) { .hero-card { padding: 22px 20px; min-height: 0; } }
+/* UI-W119: a full achievements list on a phone is 35 one-column rows (3953 px at 390 px). Two columns of 150 px minimum
+   halve it and keep each row's name and text readable; wider screens keep the features lane's 200 px columns. */
+@media (max-width: 560px) { body .pg-achs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }

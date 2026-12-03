@@ -14339,3 +14339,13 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. Slots at 320 px: screenshot the reels and the Spin button. Check: `audit --ids slots --widths 320` exit 0 plus the screenshot read.
   5. Vault Rush at 390 px: screenshot the vault and its controls. Check: `audit --ids vaultrush --widths 390` exit 0 plus the screenshot read.
 - Next: UI-W141-1 (the wheel at 390 px).
+
+## Section UI-W119: the progress card with a full achievements list (2026-12-03)
+
+The blocked figure (waiting on a features-lane fixture) is now measured without one: a probe in the browser sets `st.achievements` to all 35 ids in `freeplay.v1` (the same shape the game saves), then reloads the progress page.
+- Before: the list is one column on phones. 390 by 844: 35 rows of 101 px, list 3953 px tall. 320 by 568: 4129 px. 1280 by 800: four columns, list 1360 px.
+- Change (`css/app.css`, end of file, UI-W119): on screens up to 560 px, `body .pg-achs` uses `repeat(auto-fill, minmax(120px, 1fr))`. Two columns fit at 320 (250 px of 256 px). The features lane's 200 px columns stay on wider screens; `css/minigames.css` is not edited.
+- After: 390 by 844: two columns, list 2840 px. 320 by 568: two columns, list 3550 px. 1280 by 800: unchanged at four columns, 1360 px.
+- Checks: `text-widows --widths 320,390 --ids progress` 0 one-word last lines (1298 measured); `audit --ids progress,lobby --widths 320,390` clean; `tap-size --width 320 progress` 7 targets, 0 under 44 px; `small-text --below 11 --width 320 --ids progress` 0.
+- Decision, rejected alternative: a 150 px minimum (the first try) gives two columns at 390 but one column at 320, because 2 × 150 + gap does not fit 256 px. 120 px is the smallest that gives two columns at 320; the row text wraps more, and the widows check still passes.
+- The probe is not yet committed as a check. Next: commit it under `tools/ui/` as `full-achievements.cjs` so the measurement survives the session.
