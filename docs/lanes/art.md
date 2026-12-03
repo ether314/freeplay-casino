@@ -5602,3 +5602,19 @@ Written when the fifty-third queue closed. Each item names its check.
 2. The reels at 1280 by 800, 1x (the 1x laptop width the reel check has not covered): the copy each reel takes and its PSNR at the drawn size (`reelv2.cjs`, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
 3. The sprite-ratio sweep of the base slots routes at 390 by 844, 1x (`--routes slots,slotsboost --cases 390x844@1`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
 4. Item 4 of the fifty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Fifty-fourth item 1 (DONE 2026-12-03, `hero-off2x.cjs` at 1920 by 1080, 2x, WebGL off, then `ptpsnr.py`): diamond-288 at 202 px 50.6 dB; crown-288 at 164 px 51.0; coin-288 at 174 px 52.8; seven-192 at 146 px 50.5. All pass. No change.
+
+Fifty-fourth item 2 (DONE 2026-12-03, `reelv2.cjs` at 1280 by 800, 1x, then `ptpsnr.py` at 103 px; all eight symbols take the 128 or 144 copy, in band at 1.25 to 1.40): bars-128 49.1 dB, emerald-128 46.4, ruby-128 47.0, crown-128 45.1, amethyst-128 46.3, topaz-128 46.5, diamond-144 45.2, seven-gem-144 42.5, star-144 42.3. All pass. No change.
+
+Fifty-fourth item 3 (DONE 2026-12-03, `sprite-ratio.cjs --routes slots,slotsboost --cases 390x844@1`): exit 0; 0 out of band, 16 known parked rows (the base Paytable icons), 0 new.
+
+Fifty-fourth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, fifty-fifth (2026-12-03)
+Written when the fifty-fourth queue closed. Each item names its check.
+
+1. The reels at 1920 by 1080, 2x (the widest desktop at the density the reels draw most often): the copy each symbol takes and its PSNR at the drawn size (`reelv2.cjs` at 1920 by 1080 and 2x, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line with its reason.
+2. The base Gem Rush Paytable at 1920 by 1080, 2x (the desktop Paytable icons at the density the Paytable draws most often): the copy each icon takes and its PSNR (`ptslots1366x2.cjs` at 1920 by 1080, then `ptpsnr.py`). Check: a line per icon; any under 39 dB gets a fix in js/games/slots.js (games lane, cross-lane line) or a parked line with its reason.
+3. The sprite-ratio sweep of the lobby at 1920 by 1080, 2x with WebGL on (`--routes lobby --cases 1920x1080@2`): exit 0, and a line in these notes naming each parked row. Check: exit 0; any new out-of-band row is fixed or parked with its reason.
+4. Item 4 of the fifty-fourth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
