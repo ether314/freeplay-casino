@@ -6727,3 +6727,14 @@ Written when the one-hundred-thirty-fourth queue closed. Nothing is parked.
 1. Sweep at 1024 by 768, 1x (slots and lust): `IDS=slots,lust SIZES=1024x768@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
 2. Sweep at 1280 by 800, 2x (slots and lust): `IDS=slots,lust SIZES=1280x800@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-thirty-fifth, results (2026-12-03)
+1. Sweep at 1024 by 768, 1x (slots and lust): DONE. RESULT every copy at or above 39 dB, 13 copies. Lowest the halo-128 amethyst at 103 px (47.8 dB).
+2. Sweep at 1280 by 800, 2x (slots and lust): DONE. RESULT every copy at or above 39 dB, 32 copies. Lowest star-burst-288 at 206 px (40.3 dB, the watch row).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-thirty-sixth (2026-12-03)
+Written when the one-hundred-thirty-fifth queue closed. Nothing is parked.
+1. Sweep at 768 by 1024, 1x (slots, lust): `IDS=slots,lust SIZES=768x1024@1 MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line and the lowest 288 copy.
+2. Paytable sweep at 390 by 844, 2x for the sin routes, to confirm the vector count (`IDS=pride,lust SIZES=390x844@2 node tools/playtest/paytable-sweep.cjs`). Check: the RESULT line says no raster icons.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
