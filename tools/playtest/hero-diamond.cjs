@@ -26,6 +26,8 @@
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5. From ZAY5 the diamond and the coin are checked the same way
 //                               (their own pixels, steady across the repeated shots), and exit 1 when either touches the edge too.
+//   SWEEPSAVE=dir               with SWEEP=1: save the four composites (full, full again, without the diamond, without the coin) at each time that
+//                               a model reaches the rim, to look at them (ZBC5)
 //   DSTEP=1                     with DSWEEP=1, sample every 1 s from 8 to 12 s instead of every 2 s over the turn (ZT5)
 //   DSWEEP=1                    the diamond's sd and the coin's luma at each time, every 2 s from 0 to 20 s, with their mean, minimum
 //                               and maximum over the turn (ZI5). Each time is measured as the default run is, at that pose.
@@ -98,7 +100,8 @@ served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hi
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
-const BASELINES = { '320x568x2': { sd: 15.91, luma: 146.1 }, '390x844x2': { sd: 14.49, luma: 148.4 }, '768x1024x2': { sd: 13.62, luma: 149 }, '1280x800x1': { sd: 25.54, luma: 236.6 } };
+// 1024 and 1920 were added on 2026-12-03 (ZBA5), so every desktop width the hero is drawn at has a guard.
+const BASELINES = { '320x568x2': { sd: 15.91, luma: 146.1 }, '390x844x2': { sd: 14.49, luma: 148.4 }, '768x1024x2': { sd: 13.62, luma: 149 }, '1280x800x1': { sd: 25.54, luma: 236.6 }, '1024x768x1': { sd: 25.89, luma: 236.5 }, '1920x1080x2': { sd: 22.27, luma: 234.4 } };
 
 // Runs in the page: finds the footprints from the three composites and returns the figures.
 function measure({ fulls, nods, nocs, nors }) {
@@ -208,7 +211,9 @@ function edgeHit({ full, nor }) {
 // differ between the full hero and the hero without that model, and that are LIGHTER with the model in: the diamond and the coin are lighter than the
 // card they cover. A pixel counts only if it is lighter with the model in by more than twice the flicker measured at that pixel (and by more than 12
 // levels): the card's edge and the lobby's sparkles change between identical shots by up to 25 levels (ZE5). At 320 px at 6 s a dark band of 343 rim
-// pixels (luma 57 or less) was darker with the diamond in, so it is not a model, and the light test drops it.
+// pixels (luma 57 or less) was darker with the diamond in, so it is not a model, and the light test drops it. Later (ZBC5) the flags at 320 px were a
+// top-row brightening of one or two CSS px that appears only with both the diamond and the coin in view (hiding either removes it, and the two single-model
+// frames agree exactly on the rim); it reaches up to 34 levels, but the pixels stay dark (luma 20 to 34), so the rule also asks for luma 90 or more.
 function edgeSteady({ full, full2, nor, nor2 }) {
   return new Promise((resolve, reject) => {
     const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
@@ -227,7 +232,8 @@ function edgeSteady({ full, full2, nor, nor2 }) {
         // the card's top edge flickers between identical shots by 10 to 25 levels (ZE5; at 390 px, 4 s: 65 rim pixels differed between two full shots),
         // so a pixel must be lighter with the model in by more than twice the flicker measured at it, and by more than 12 levels
         const flick = Math.max(Math.abs(lum(A, k) - lum(A2, k)), Math.abs(lum(B, k) - lum(B2, k)));
-        if (diff(A, B, k) > 12 && lum(A, k) - lum(B, k) > Math.max(12, 2 * flick)) {
+        // a model's pixel is light (the coin is gold and the diamond white: at least luma 90 in the full hero), so a dark change on the rim is not counted
+        if (diff(A, B, k) > 12 && lum(A, k) - lum(B, k) > Math.max(12, 2 * flick) && lum(A, k) >= 90) {
           hits++;
           if (y < 2) side.top++; if (y >= h - 2) side.bottom++; if (x < 2) side.left++; if (x >= w - 2) side.right++;
         }
