@@ -24,6 +24,8 @@ The art files come in copies so that a picture is never drawn much larger than i
 - **Lobby hero (3D)**: `assets/3d/coin-gold.glb` and the two gems, quantized (`tools/assets/quantize-glb.py`); the hero renders its own pixel ratio (`js/three-kit.js`).
 - **Gem Rush 3D reel textures**: sized to the reel in `js/games/gem3d.js` (192, 288 or 384 px).
 
+Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
+
 
 
 ## Goal
@@ -5992,3 +5994,60 @@ Written when the seventy-eighth queue closed. Each item names its check.
 2. The sins' Paytables: the sin routes have no `.paytable` raster in the sprite sweep at load; check whether a sin Paytable exists and what it draws (`sinimgs.cjs` after opening the Paytable). Check: one line naming the files drawn and whether any raster is out of band.
 3. The lobby's art tiles at 1920 by 1080, 1x with WebGL on (the 3D hero's fallback tiles): the copy each takes and PSNR at the drawn size (`lobby390.cjs` with W=1920 H=1080 at 1x, then `ptpsnr.py`). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
 4. Item 4 of the seventy-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-ninth item 1 (DONE 2026-12-03, `ptslots390x2.cjs` at 390 by 844, 2x: the eight icons take their 96 `?pt` copies at 36 CSS px = 72 device px; PSNR from the seventy-second-round measurement at 72 px, the same files): crown-96 46.0 dB, diamond-96 46.0, seven-gem-96 49.2, bars-96 49.9, emerald-96 47.4, amethyst-96 46.8, topaz-96 47.7, ruby-96 47.8. All pass. No change.
+
+Seventy-ninth item 2 (DONE 2026-12-03, `sinpt.cjs`, which opens each sin's Paytable and lists `.paytable img`): every sin's Paytable draws 8 SVG symbols (`sins/<name>.svg`, `sins/lust.svg`, and so on). No raster, so no band or PSNR check applies. No change.
+
+Seventy-ninth item 3 (DONE 2026-12-03, `lobby1920x1.cjs` at 1920 by 1080, 1x, WebGL on): coin-128 at 109 px 44.9 dB; crown-128 at 107 px 43.8 and at 116 px 41.3; diamond-144 at 124 px 41.3; emerald-128 at 107 px 45.3; seven-144 at 107 px 41.4; star-144 at 126 px 40.5; topaz-128 at 107 px 45.8. All pass; the tightest is star at 40.5 dB. No change.
+
+Seventy-ninth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, eightieth (2026-12-03)
+Written when the seventy-ninth queue closed. Each item names its check.
+
+1. The lobby's art tiles at 1280 by 800, 2x (the 2x laptop tiles, WebGL on): the copy each tile takes and PSNR at the drawn size (`lobby390.cjs` with W=1280 H=800). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+2. The hero gems at 1280 by 800, 1x, WebGL off (the 1x flat hero on a laptop): the copy each takes and PSNR at the drawn size (`hero-off1.cjs` with W=1280 H=800). Check: a line per gem; any under 39 dB gets a fix or a parked line.
+3. The star burst at 1920 by 1080, 2x (the win glow, 293 to 322 device px, the 384 master by the ladder): confirm the master is drawn and no 288 is picked there. Check: one line with the file name from a spin probe (`sinwin.cjs` with `IDS=slots W=1920 H=1080 DPR=2`).
+4. Item 4 of the seventy-ninth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Eightieth item 1 (DONE 2026-12-03, `lobby390.cjs` at 1280 by 800, 2x): the device sizes are identical to the 1366 by 768, 2x run (coin 218, crown 213 and 232, diamond 249, emerald 213, seven 213, star 251, topaz 213), so the PSNRs stand (coin 50.7, crown 48.6 and 46.8, diamond 45.3, emerald 49.8, seven 53.0, star 50.7, topaz 50.0). All pass. No change.
+
+Eightieth item 2 (DONE 2026-12-03, `hero-off1.cjs` at 1280 by 800, 1x, WebGL off): diamond-144 at 101 px, crown-128 at 82, coin-128 at 87, seven-96 at 72, the same sizes as the 1920 by 1080, 1x run (45.8, 48.6, 48.9, 49.0 dB). All pass. No change.
+
+Eightieth item 3 (PARTLY DONE 2026-12-03, `sinwin.cjs` on the base machine at 1920 by 1080, 2x, 4 spins): the halos draw their masters (crown-halo.webp at 319 px, seven-halo.webp and emerald-halo.webp at 293 px). The star burst did not show in this run, so its file at this width is not confirmed; carried into the eighty-first queue.
+
+Eightieth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, eighty-first (2026-12-03)
+Written when the eightieth queue closed. Each item names its check.
+
+1. The star burst at 1920 by 1080, 2x (carried from eightieth item 3): spin until the star shows (`sinwin.cjs` with `IDS=slots CAP=120`, a few runs if needed) and confirm the file is `star-burst.webp` (the master) at 293 to 322 px. Check: the file name; if the 288 is drawn there, its PSNR at the drawn size.
+2. The Gem Rush Paytable at 1920 by 1080, 1x (the `?pt` 64 copies at 48 device px): the PSNR of each icon (seventy-fourth-round: the 64 copies read 45.2 to 48.7 dB at 48 px, measured at 1920 1x). Check: a line per icon; re-confirm the file names from `ptslots1920x1.cjs` and that none is under 39 dB.
+3. The reels at 390 by 844, 1x (the 1x phone's 57 px reel, the 64 copies): the copy each symbol takes and PSNR (`reelv2all.cjs` at 390 by 844, 1x, then `reelpsnr.py` at 57). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Queue, eighty-first, results (2026-12-03)
+1. Star burst at 1920 by 1080, 2x: NOT DONE this run. Four `sinwin.cjs` spins (7 spins, the cap of 120 not reached) showed topaz-halo.webp at 293 px (146 CSS px) three times and crown-halo.webp at 317 px (158 CSS px) once; no star burst appeared. Left in the queue for another run.
+2. Gem Rush Paytable at 1920 by 1080, 1x: not run this window; carried forward.
+3. Reels at 390 by 844, 1x (57 px, 64 copies, `reelv2all.cjs` then `reelpsnr.py` at 57): all nine pass, no change. bars 44.7, emerald 42.6, ruby 43.2, crown 40.4, diamond 40.3, amethyst 42.5, topaz 43.2, seven-gem 45.4, star 45.0 dB. Watch items: diamond-64 (40.3) and crown-64 (40.4), both near the 39 dB bar.
+4. ui lane reply check on origin/main docs/lanes/ui.md: 0 replies on the Vault icon column or the ₿2.50 pill. The one hit for ₿2.50 is an unrelated count-up note (2026-12-02), not a reply.
+2. Gem Rush Paytable at 1920 by 1080, 1x (`ptslots1920x1.cjs`, then `ptpsnr.py 48` on the nine `-64` copies): all pass, 45.2 to 48.7 dB (crown 45.6, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7, star 48.1). DONE, no change. Note: the probe prints 48 CSS px copies with `?pt`.
+
+Queue, eighty-second (2026-12-03)
+Written when the eighty-first queue closed. Item 1 is parked in the Blocked note at the top of this file.
+1. Sin win glow at 1920 by 1080, 1x: `sinwin.cjs` with `W=1920 H=1080 DPR=1 IDS=slots`, then `ptpsnr2.py` on each drawn file. Check: every drawn file named and at or above 39 dB at its drawn size.
+2. Watch items at 57 px (390 by 844, 1x): crown-64 (40.4 dB) and diamond-64 (40.3 dB). Check: re-measure with `reelpsnr.py 57`. If either is still under 41 dB, record the decision (keep, since both pass 39 dB) in this file; a new copy needs a `slots.js` change, so it goes to cross-lane first.
+3. Item 4 of the eightieth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line here (0 replies at 2026-12-03).
+
+Queue, eighty-second, results (2026-12-03)
+1. Sin win glow at 1920 by 1080, 1x: DONE, no change. `sinwin.cjs` (54 spins) drew `star-burst-288.webp` at 121 px three times; `ptpsnr.py 121` gives 43.2 dB against `star-burst.webp`. Halos were not drawn in this run.
+   Blocked note: the 2x star burst at 1920 by 1080 is still unseen (see the Blocked note at the top).
+2. Watch items at 57 px, 390 by 844, 1x: re-measured crown-64 40.4 dB and diamond-64 40.3 dB. Decision: KEEP, no change. Both pass the 39 dB bar; a new copy would need a `slots.js` change, which is not justified by a margin above the bar.
+3. ui reply check: 0 replies on the Vault icon column on origin/main docs/lanes/ui.md (2026-12-03).
+
+Queue, eighty-third (2026-12-03)
+Written when the eighty-second queue closed. The 2x star burst stays in the Blocked note.
+1. The sins' 288 rung at 1366 by 768, 2x: the sins' 288 rung was not drawn at 1366 2x last window (the master was). Run `sinwin2.cjs` with `W=1366 H=768 DPR=2 IDS=slots` and log the `currentSrc`, `sizes` and `srcset` of each win. Check: name the file drawn and the rule it follows (the smallest candidate at or above the drawn width), and write the rule here. If the rule gives 288 and the browser drew 384, record the reason (the width at which `sizes` makes it choose 384).
+2. The halo 192 set at 1920 by 1080, 2x: `sinwin.cjs` with `W=1920 H=1080 DPR=2`, watching for a halo win that draws a 192 copy. Check: any 192 copy drawn at 146 px or above is measured with `ptpsnr.py`, and the PSNR is recorded.
+3. Item 3 of the eighty-second queue repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
