@@ -5976,3 +5976,19 @@ Written when the seventy-seventh queue closed. Each item names its check.
 2. The lobby's hero gems at 390 by 844, 2x with WebGL off (the 2x phone's flat hero, `hero-off2x.cjs` at 390 by 844): the copy each takes and PSNR at the drawn size. Check: a line per gem; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
 3. The Gem Rush reels at 1366 by 768, 1x (the laptop's 1x reels, 103 px): the copy each symbol takes and PSNR (`reelv2all.cjs` at 1366 by 768, 1x, then `reelpsnr.py`). Check: a line per symbol; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the seventy-seventh queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Seventy-eighth item 1 (DONE 2026-12-03, `sinwin.cjs` on `#/pride` at 390 by 844, 1x, 4 spins): wrath-win-288.webp at 67 device px (1.0 times at the 57 px band; the drawn cell is 67), 46.9 dB. Pass.
+
+Seventy-eighth item 2 (DONE 2026-12-03, `hero-off2x.cjs` at 390 by 844, 2x, WebGL off): diamond.webp (the master) at 315 px, 99 dB by construction; crown-288 at 238 px 46.3 dB; coin-288 at 215 px 51.0 dB; seven-192 at 184 px 44.4 dB. All pass. No change.
+
+Seventy-eighth item 3 (DONE 2026-12-03, `reelv2all.cjs` at 1366 by 768, 1x, then `ptpsnr.py` at 103 px): bars-128 49.1 dB, emerald-128 46.4, ruby-128 47.0, crown-128 45.1, amethyst-128 46.3, topaz-128 46.5, diamond-144 45.2, seven-gem-144 42.5, star-144 42.3. All pass. No change.
+
+Seventy-eighth item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, seventy-ninth (2026-12-03)
+Written when the seventy-eighth queue closed. Each item names its check.
+
+1. The Gem Rush Paytable at 390 by 844, 2x (the `?pt` 96 copies at 72 device px, the 2x phone): PSNR of each icon's copy at 72 px (`ptslots390x2.cjs`, then `ptpsnr.py`). Check: a line per icon; any under 39 dB gets a fix or a parked line with its reason.
+2. The sins' Paytables: the sin routes have no `.paytable` raster in the sprite sweep at load; check whether a sin Paytable exists and what it draws (`sinimgs.cjs` after opening the Paytable). Check: one line naming the files drawn and whether any raster is out of band.
+3. The lobby's art tiles at 1920 by 1080, 1x with WebGL on (the 3D hero's fallback tiles): the copy each takes and PSNR at the drawn size (`lobby390.cjs` with W=1920 H=1080 at 1x, then `ptpsnr.py`). Check: a line per tile; any under 39 dB gets a fix in js/lobby.js (ui lane, cross-lane line) or a parked line.
+4. Item 4 of the seventy-eighth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
