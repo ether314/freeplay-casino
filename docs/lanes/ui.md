@@ -23292,3 +23292,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 ## Section UI-W375: queue (each with its check)
 1. Vision: check the lane notes' newest result blocks for a hover figure recorded before the fix, and mark each one "re-measured" or "not re-measured" in a single line. Check: every hover-state block from UI-W331 onward carries one of the two marks.
 - Next: UI-W375-1.
+
+## UI-W394 results (2026-12-03)
+- 1. Paytable control: dice has none (no "Paytable" text or dialog in `js/games/dice.js` or `js/ui.js`), so UI-W393-2's premise was wrong for dice. The Paytable control found is on slots: a button with text "Paytable".
+- 2. Its accessible name is "Paytable" (no `aria-label`), which says what it opens. Pass, no change.
+
+## Section UI-W395: five more Vision items, each with its check
+1. Slots: the Paytable dialog's title names the game (not only "Paytable"). Check: probe the dialog's first heading on slots after opening it.
+2. Lobby: the tile's caption (`.tile-blurb`) is read after the tile name by screen readers, in that order. Check: probe the tile's `textContent` order.
+3. Game screens: the back link's accessible name is "← Lobby", which says it returns to the lobby, but its arrow may be read aloud. Check: probe `.game-head a.back` accessible name; if the arrow is read, use `aria-hidden` on the arrow span (one line).
+4. Lobby: the "Clear search" button's name is unambiguous at 390 px. Check: probe the `.no-match-clear` name after typing `zzzz`.
+5. Game screens: the bet chips' pressed (selected) chip announces as selected. Check: probe `.chip.sel` for `aria-pressed` or `aria-checked` on roulette.
+- Next: UI-W395-3 (back link accessible name).
