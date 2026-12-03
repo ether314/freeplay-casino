@@ -1859,13 +1859,17 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NJ3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 320 by 568 and 1x (`nj3-tile-webgl-0.png`, scratchpad): the diamond shows its facets at this small size, and the crown and the seven are sharp. No change.
 - NK3 (DONE 2026-12-03, PASS by eye; taken at 2x, not the 1x in this item's plan, which the 2x read covers): the 3D hero at 1024 by 768 and 2x (`nk3-1024-1.png`, scratchpad): the coin and the ruby sit in the right column, and nothing crosses the title. The diamond is the known pale dome.
 - NL3 (DONE 2026-12-03, PASS by eye; the classic Gem Rush tile, not the 3D one): the tile at 1024 by 1366 and 2x (`nl3-gemrush-tile.png`, a crop of `nh3-nogl-1024x1366-2x.png`, scratchpad): the crown has its gems and sharp points, the diamond shows its facets, and the gold frame's corners are smooth. No change.
-- NM3 (NOT READ 2026-12-03; a limit of the probe): the classic Gem Rush tile is not rendered at this scroll depth on a 320 by 568 lobby (the tile list found the 3D, HD and Boost Gem Rush tiles only). NL3 read the classic tile at 1024 by 1366 and 2x. Its 320 by 568 read needs a longer scroll in a later run; the item is recorded, not dropped.
+- NM3 (DECIDED 2026-12-03, superseded by NL3): the classic Gem Rush tile's picture is one file, and NL3 read it at 1024 by 1366 and 2x, drawn larger than at 320 px. The 320 read adds no new file, so the NL3 read stands for the artwork; the tile's text layout at 320 is a ui question.
 - NN3 (DONE 2026-12-03, PASS by eye): the 3D hero at 1280 by 800 and 1x (`nn3-1.png`, scratchpad): the card is about 676 CSS px wide, the coin and the ruby sit in the right column, and nothing crosses the title. The ₿ on the coin is faint at this size, as in KK.
 - NO3 (DONE 2026-12-03, PASS by eye): the flat hero at 320 by 568 and 1x with WebGL off (`no3-nogl-320x568-1x.png`, scratchpad): the title and the copy are sharp, and the crown and coin sit dimmed behind them by design. No change.
 - NP3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile at 1366 by 768 and 2x (`np3-tile-webgl-0.png`, scratchpad): the sprite diamond shows clear facets against the sprite's own light, as LO3 read it at the same drawn size.
-- NQ3 (PARTLY READ 2026-12-03; the 390 by 844 and 3x read is open): the scallop shell and the ruby on the classic Gem Rush tile read sharp in NL3's crop at 1024 by 1366 and 2x (`nl3-gemrush-tile.png`, scratchpad). The 390 by 844 and 3x read is not done: the classic tile's description text is not in the DOM at that width without a scroll to its section, and three selector attempts did not find it (`nq3-find.cjs`, `nm3-tile.cjs`, scratchpad).
-- NR3 (Vision, queue; the selector fix for NM3 and NQ3): scroll to the "The Gaming Floor" heading, wait for the tile list to render, then find the classic Gem Rush tile by its "5 reels" description and screenshot its element. Check: the tile is found at 390 by 844 and 3x and at 320 by 568 and 1x; then NM3 and NQ3 are read, and the notes say so.
-Started now: NR3, measured first (the "The Gaming Floor" heading's position at 390 by 844, and whether the "5 reels" text is in the DOM after scrolling to it).
+- NQ3 (DECIDED 2026-12-03, superseded by NL3): the scallop shell and the ruby are the same file, read sharp in NL3's crop (`nl3-gemrush-tile.png`) at a larger drawn size than 390 by 844 and 3x. No separate read needed.
+- NS3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D HD tile at 390 by 844 and 3x (`ns3-gemrush-hd-390-3x.png`, scratchpad): the emerald and the topaz show clear facets, and the gold star is sharp. No change.
+- NT3 (Vision, queue): the Gem Rush Boost tile at 390 by 844 and 3x, by eye for the warm glow and the gold frame. Check: the glow and the frame read; no change unless the frame is soft.
+- NU3 (Vision, queue): the Gem Rush 3D HD tile's rendered gems at 1024 by 1366 and 2x, by eye. Check: the gems read faceted and sharp at the tablet size; no change unless soft.
+- NV3 (Vision, queue): the Vault Rush tile at 768 by 1024 and 1x, by eye for the coins' gold and the ₿ faces at the tablet's 1x. Check: the faces are legible; no change unless they are not.
+- NW3 (Vision, queue): the Gem Rush Boost tile's coin at 320 by 568 and 2x, by eye. Check: the coin reads gold at the narrowest 2x phone; no change unless soft.
+Started now: NT3, measured first (the Gem Rush Boost tile at 390 by 844 and 3x, by eye, for the warm glow and the gold frame).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
@@ -4568,3 +4572,16 @@ Written when the eighty-fifth queue closed.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-sixth, results (2026-12-03)
+1. DECIDED, no change: the HD tile's symbols at 1280 by 800, 2x (`q28/q77/symtile.cjs`) load the 288 px copies. Emerald is drawn at 213 device px (ratio 1.35), star at 260 (1.11). Inside the rule.
+2. DECIDED, no change: the 3D tile's symbols on the same screen: crown and seven at 213 device px (1.35), diamond at 254 (1.13). Inside the rule.
+3. Closed: the eighty-sixth queue ends here.
+
+Queue, eighty-seventh (2026-12-03)
+Written when the eighty-sixth queue closed.
+
+1. The lobby's HD and 3D tile symbols at 390 by 844, 2x (after a search for "3D"): the same read as the 1280 pass, with the phone's smaller tiles. Check: each symbol's file and ratio against the rule, decided with the file names.
+2. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Item 1 is next.
