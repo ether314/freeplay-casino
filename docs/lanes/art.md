@@ -6788,3 +6788,14 @@ Written when the one-hundred-thirty-ninth queue closed. Nothing is parked.
 1. Sins' Paytable at 1920 by 1080, 1x (the vector check at a desktop size): `IDS=lust,sloth SIZES=1920x1080@1 node tools/playtest/paytable-sweep.cjs`. Check: the RESULT line (expected: no raster icons).
 2. Gem Rush watch row re-run at 390 by 844, 2x: `ptpsnr.py 114 emerald-halo-128.webp` and `topaz-halo-128.webp` (the 114 px copies in the watch-free halo set, measured at 43.8 and 44.2 dB earlier) against the sweep's values. Check: the values match to 0.1 dB.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fortieth, results (2026-12-03)
+1. Sin Paytables at 1920 by 1080, 1x (lust and sloth): DONE. RESULT no raster icons (16 vector icons).
+2. Halo 128 copies at 114 px: DONE. `emerald-halo-128` 43.8 dB and `topaz-halo-128` 44.2 dB, the same values as the earlier runs (matched to 0.1 dB).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-forty-first (2026-12-03)
+Written when the one-hundred-fortieth queue closed. Nothing is parked.
+1. Win sweep at 1920 by 1080, 2x for the gems and the sins with the masters (`IDS=slots,lust SIZES=1920x1080@2 MAX_MS=150000 node tools/playtest/win-sweep.cjs`): expect masters by construction. Check: the RESULT line, and any 288 copy measured at its px.
+2. Lobby at 1280 by 800, 1x, without a scroll (the first screen at a laptop size): `SIZES=1280x800@1 IDS= CLICK=0 SELECTOR=img`. Check: the RESULT line and the count (the phone's first screen had one image; the laptop's may show more).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
