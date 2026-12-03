@@ -6376,6 +6376,8 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `diamond-144.webp` (lobby tile) | 125 to 130 px (1366 by 768 and 1280 by 800, 1x; 390 by 844, 1x) | 39.9 to 40.9 (125 px 40.9, 127 px 40.5, 130 px 39.9) | 2026-12-03 | keep (passes; 39.9 at 130 px is the closest value on the list) |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
 | `star-burst-288.webp` | 146 px (1920 by 1080, 1x) | 42.2 | 2026-12-03 | keep (passes; the 288 is the drawn rung at 146 px) |
+| `star-burst-288.webp` (now lossless, 2026-12-03) | 202 px (1440 by 900, 2x) | 41.8 (was 40.4 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1; +14,600 B) |
+| `star-burst-288.webp` (now lossless, 2026-12-03) | 234 px (1440 by 900, 2x) | 40.8 (was 39.6 lossy) | 2026-12-03 | keep (lossless re-encode, item 150.1) |
 | `tile-gem-rush-384.webp` | 276 px (320 by 568, 2x, after a 400 px scroll) | 40.3 | 2026-12-03 | keep (passes; a second drawn size of the lobby tile, near the bar) |
 
 Closed in this round (no longer on the list): the lobby star tile at 126 px (57.2 dB, was 40.5 at 1920 1x).
@@ -6923,4 +6925,14 @@ Queue, one-hundred-forty-ninth, results (2026-12-03)
 Queue, one-hundred-fiftieth (2026-12-03)
 1. `star-burst-288.webp` at 234 px (1440 by 900, 2x): the closest passing copy (39.6 dB). Find its source: there is no PNG for star-burst in `assets/symbols-3d/` (only `star.png`, the star symbol). If its master is lossy, record it as a source limit. If a lossless 288 can be made from a PNG render, re-encode and re-measure at 234 px. Check: the value at 234 px and its bytes; a change in `assets/symbols-3d/webp/` only.
 2. Win sweep at 1280 by 800, 2x (slots, not yet in the sweep set): `SIZES=1280x800@2 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fiftieth, results (2026-12-03)
+1. `star-burst-288.webp` at 234 px: DONE, a change. The burst is made by `tools/assets/gemrush-burst.sh` from `star.png` and a glow; its 288 copy was lossy (`-quality 90`) from a 384 intermediate the script does not keep. The same pipeline, rebuilt in scratch with a lossless 288, reads 40.8 dB at 234 px (was 39.6) and 41.8 at 202 px (was 40.4). Committed as the lossless 288: 30,196 B (was 15,596 B, +14,600 B), paid only on a star win at these sizes. The script's 288 line is now lossless; the 384 master is unchanged (still lossy, and it passes at its sizes). Note: `star-burst.webp` (384) is lossy with an alpha channel and has no PNG in the repo except its inputs, so its own re-encode would need the script to keep the intermediate; not done. Check: 234 and 202 px values (done, above); RESULT of `SIZES=1440x900@2 IDS=slots node tools/playtest/win-sweep.cjs` (exit 0, every copy at or above 39 dB; that spin drew no star, so the burst is measured by its direct PSNR, not by the sweep).
+2. Win sweep at 1280 by 800, 2x (slots): `SIZES=1280x800@2 IDS=slots MAX_MS=150000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-first (2026-12-03)
+1. Win sweep at 1280 by 800, 2x (the item above) run until a star win draws: `SIZES=1280x800@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`, then one line per star copy in the watch table. Check: a star copy drawn and measured, or a line saying none drew in 300 s.
+2. Win sweep at 1920 by 1080, 2x (slots, star burst at its 1920 size): `SIZES=1920x1080@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; the star burst row if one draws.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
