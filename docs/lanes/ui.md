@@ -23464,3 +23464,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby: the empty-state "No games match" line is announced (`aria-live` polite). Check: probe `.no-match` aria-live after typing `zzzz`.
 5. Game screens: the Paytable dialog's close control is named "Close" (as "Your numbers" is). Check: probe the close button name on slots' Paytable.
 - Next: UI-W404-2 (jump list name).
+## UI-W375-3 result (2026-12-03): Vision item 3, phone landscape lobby
+- Measured at 844 by 390: header 105 px, hero 276 px (127 to 402), filter pills 123 px, first tile at 677 px.
+- Check as written (first tile at or above 500 px) is not reachable by padding alone: the best variant tested gives 649 px. Decision: take the partial gain (about 28 px), no hiding of the hero or filters, which would change content.
+- Change: css/app.css, a landscape rule (orientation landscape, max-height 430 px) that trims hero margin to 12 px and card padding to 10 px. Portrait is untouched.
+- Result: first tile at 651 px. `landscape-check.cjs`: sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 (same as before). `audit.cjs --ids lobby --widths 390`: clean. Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 4 (small-text check of the filter pills at 320 px), then the rest of the Vision list.
