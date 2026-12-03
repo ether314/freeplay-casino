@@ -11746,3 +11746,6 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: the total 390 by 844 folds after items 1 to 4. Check: the count is recorded; no route added to the list.
 
 Next: UI-V80-1.
+- 2026-12-03: UI-V80-1 decision: side-by-side hands REJECTED for Baccarat at 390 px. A hand can hold three cards (`.bac-card` 76 px wide at this width); two hands in a row leave each hand about 165 px, which fits three cards only at about 45 px wide, too small to read a rank. No change made. The remaining option is the layout-level one already noted (the road row out of the play column, about 26 px), which alone does not close the 193 px gap.
+- 2026-12-03: UI-V80-2 decision: Mines' bet-panel-in-one-row rejected as a route to the fold: even with the cells at 48 px, the readout and the chips shrunk, the Start button stays about 27 px below the fold (UI-V79-7). Recorded as a known limit; no change.
+- Next: UI-V80-3 (Dice Duel's payout pills, a copy change, cross-lane note first) and UI-V80-4 (Lottery picks), then the V80-5 count.
