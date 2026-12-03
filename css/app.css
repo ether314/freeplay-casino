@@ -1052,7 +1052,11 @@ body .bac-zone-odds { text-wrap: balance; }
 .pg-ach, .pg-ach .muted, .pg-ach strong, .pg-ach span { text-wrap: balance; }
 /* UI-W122: at 320 px the chip ledger (293 px) and the daily table (259 px) were wider than their 256 px wrapper, so a
    phone needed a sideways swipe inside the table to read "Balance after". Tighter cells and type only at 360 px and under. */
+@media (max-width: 560px) { body .pg-table th, body .pg-table td { padding-left: 4px; padding-right: 4px; } }
 @media (max-width: 360px) {
-  body .pg-table { font-size: 0.72rem; }
-  body .pg-table th, body .pg-table td { padding: 6px 3px; }
+  body .pg-table { font-size: 0.7rem; }
+  body .pg-table th, body .pg-table td { padding: 6px 1px; }
 }
+/* UI-W122: the arcade table's "Last five" column holds five scores. At a phone width a score of seven digits could not
+   wrap, so the table (334 px in a 256 px wrapper at 320 px) needed a sideways swipe. Long scores may now break inside the cell. */
+@media (max-width: 560px) { body .pg-table td:last-child { overflow-wrap: anywhere; } }
