@@ -3814,9 +3814,9 @@ Written when the sixteenth queue closed. Each item names its check; the premise 
 Written when the seventeenth queue closed. Each item names its check; the premise is checked before any change.
 
 1. DECIDED 2026-12-03, no change (`z1/m3-boost-hover-390.png`, scratchpad; `audit.cjs --ids lobby --widths 390` exit 0, "AUDIT: clean"): the Gem Rush Boost lobby tile at 390 px, 2x, on hover. The BOOSTED badge sits inside the top-left corner, the copper frame, crown and diamond are whole, and the card lifts from 352 to 357 px wide. Item 2 is next.
-2. The Gem Rush Boost Paytable at 1280 px, 2x: the copper note and the top row. Check: a 2x capture of the dialog, read by eye; the top prize stays gold.
+2. DECIDED 2026-12-03, no change (`z2/z2-boost-paytable-1280.png`, scratchpad): the Gem Rush Boost Paytable at 1280 px, 2x. The crown row is copper-tinted, the top prize (×26550.79) is gold, and the multipliers are whole. The copper note's rule and its second line fade toward the Close bar, the same fade item 1 of the seventeenth queue hands to the ui lane. Item 3 is next.
 3. The base Gem Rush at 320 px, 2x, the MEGA WIN card at rest: a limit check, since a MEGA card exists only on a win. Check: the limit recorded, or a forced capture read by eye (`bigwin-shot.cjs <dir> 320 640 2 slots`).
 4. The 3D Gem Rush's Auto spins dialog at 320 px, 2x: the chips and the note. Check: a 2x capture, read by eye; the note's last line is not cut to a single word.
 5. The notes: the eighteenth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
-Item 1 is decided; items 2 to 5 are open, item 2 is next.
+Items 1 and 2 are decided; items 3 to 5 are open, item 3 is next.
