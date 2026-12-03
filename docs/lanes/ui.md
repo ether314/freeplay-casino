@@ -16760,3 +16760,15 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W216-4 and W216-5 (Vision: the "Games ↓" label under 360 wide; the "Level 1" line above 700): not started; they stay queued.
 
 - Next: UI-W216-4.
+
+- W216-4 and W216-5 carried into UI-W217 below.
+
+## Section UI-W217: next queue, by looking
+
+1. Jump button at 320 by 640: the copy "Jump to the games" width measured (the button's width at 320). Check: if the button is over 200 px wide, a shorter label "Games ↓" under 360 px wide; text-widows 0. Otherwise record the figure and keep the copy.
+2. Lobby at 390 by 700: the "Level 1" line of the progress card (measured top). Check: recorded; under 700 is the aim, a rule only if it is under the fold and the progress header is kept above 660.
+3. Lobby at 320 by 844 at rest: the first game tile's top (measured). Check: recorded figure only.
+4. Vision: the lobby hero's art (`.hero-gems`) at 320 by 640 hidden if it covers the title. Check: the title's clear area measured; no change unless it covers text.
+5. Vision: a single "Your numbers" line on phones under 360 wide. Check: header height measured at 320 (the header's two rows versus one).
+
+- Next: UI-W217-1.
