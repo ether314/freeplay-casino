@@ -14339,3 +14339,21 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. Slots at 320 px: screenshot the reels and the Spin button. Check: `audit --ids slots --widths 320` exit 0 plus the screenshot read.
   5. Vault Rush at 390 px: screenshot the vault and its controls. Check: `audit --ids vaultrush --widths 390` exit 0 plus the screenshot read.
 - Next: UI-W141-1 (the wheel at 390 px).
+
+## Section UI-W141 result (2026-12-03): queue done, all clean
+
+- Wheel 390 px: audit clean; screenshot read, segments, chance table, chips and Spin all fit. No change.
+- Keno 390 px: audit clean; board (80 cells, last row of two), pay pills and Play fit. No change.
+- Roulette 390 px: audit clean; wheel, layout, chips and Spin fit. No change.
+- Slots 320 px: audit clean; reels, balance panel and Spin fit at the narrowest width. No change.
+- Vault Rush 390 px: audit clean; reels, bet panel and Spin fit. A gold ledge at the card's lower-left is decoration, not a fault.
+
+## Section UI-W142: next queue, by looking
+
+1. Keno at 320 px: screenshot the board and pay pills. Check: `audit --ids keno --widths 320` exit 0 plus the screenshot read.
+2. Vault Boost at 320 px: screenshot the reels and controls. Check: `audit --ids vaultboost --widths 320` exit 0 plus the screenshot read.
+3. Vault Key at 390 px: screenshot the key reels and bet panel. Check: `audit --ids vaultkey --widths 390` exit 0 plus the screenshot read.
+4. Achievements dialog at 390 px: open it, screenshot, check the close target. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+5. Lobby search results at 390 px: type a query, screenshot the filtered tiles. Check: `audit --ids lobby --widths 390` exit 0 plus the screenshot read.
+
+- Next: UI-W142-1 (keno at 320 px).
