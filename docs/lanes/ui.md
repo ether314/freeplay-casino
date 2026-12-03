@@ -12419,3 +12419,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` standing guard alone. Check: exit 0.
 
 Next: UI-W29-1.
+- 2026-12-03: UI-V84-2 DONE: the new Pick Three and Two Dice folds at 1280 by 720 came from my commit c9999bf9 (UI-V56-3): its rule forced every pick tile (`.ck-picks > .ck-num`) to 140 px in the 1024 to 1279 band, and Pick Three and Two Dice have shorter tiles, so they grew. Fix in `css/app.css`: the 140 px height now applies to the Six Symbols screen only (`.game.symbols .ck-picks > .ck-num`), which is the screen that commit was written for. Tried first: `max-height: 140px` on all pick tiles, which un-fixed Six Symbols (819 px at 1280 by 800); reverted.
+- 2026-12-03: result: 1280 by 800, Six Symbols clear of the fold (the UI-V56-3 target, 671 px as the commit recorded, now in view); 1280 by 720, Six Symbols, Pick Three and Two Dice all clear; total 1280 by 720 folds 7 (was 10). Audit clean on sixsymbols, sixsymbolsboost, pickthree, twodice at 1280 by 800 and 720.
