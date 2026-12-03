@@ -19,6 +19,8 @@
 //   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
+//   DSWEEP=1                    the diamond's sd and the coin's luma at each time, every 2 s from 0 to 20 s, with their mean, minimum
+//                               and maximum over the turn (ZI5). Each time is measured as the default run is, at that pose.
 //   MODEL=ruby                  measure the ruby instead (art lane, round 255, item YA5): its diameter in CSS px (from its area, and the
 //                               box of its core), and its mean colour distance from the card, over the card alone (the coin and the
 //                               diamond left out of the frame that counts it).
@@ -240,6 +242,31 @@ server.listen(0, '127.0.0.1', async () => {
       else console.log(`${lab}: the ruby stays clear of the hero's edge at every 2 s from 0 to 20 s (${at.length} times)`);
       const seenMean = at.reduce((q, a) => q + a.seen, 0) / at.length, seenMin = Math.min(...at.map((a) => a.seen));
       console.log(`  the ruby is in front of the other models for ${(seenMean * 100).toFixed(0)} percent of its footprint on average over the times (lowest ${(seenMin * 100).toFixed(0)} percent)`);
+      if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
+      await ctx.close();
+      continue;
+    }
+    if (process.env.DSWEEP === '1') {
+      // the diamond's sd and the coin's luma at each time from 0 to 20 s, each time measured as the default run is at that pose (ZI5)
+      const rows = [];
+      for (let t = 0; t <= 20; t += 2) {
+        await page.evaluate((s) => { window.__heroT = s; }, t);
+        const f1 = await shot(''), d1 = await shot('diamond'), c1 = await shot('coin'), r1 = await shot('ruby');
+        const f2 = await shot(''), d2 = await shot('diamond'), c2 = await shot('coin'), r2 = await shot('ruby');
+        await page.evaluate(() => { window.__hide = ''; });
+        rows.push({ t, r: await page.evaluate(measure, { fulls: [f1, f2], nods: [d1, d2], nocs: [c1, c2], nors: [r1, r2] }) });
+      }
+      await page.evaluate(() => { window.__heroT = 2.5; });
+      const lab = `${w}x${h} ${dpr}x`;
+      const ok = rows.filter((x) => x.r.n);
+      if (ok.length < rows.length) missing++;
+      for (const x of rows) console.log(`${lab}: t ${x.t} s: ${x.r.n ? `diamond sd ${x.r.sd}, centre RGB ${x.r.centre.join(', ')}` : "the diamond's footprint was not found"}, coin luma ${x.r.coinLuma}`);
+      if (ok.length) {
+        const sds = ok.map((x) => x.r.sd), lumas = rows.map((x) => x.r.coinLuma);
+        const mean = sds.reduce((a, b) => a + b, 0) / sds.length;
+        const lo = ok[sds.indexOf(Math.min(...sds))], hi = ok[sds.indexOf(Math.max(...sds))];
+        console.log(`  diamond sd mean ${mean.toFixed(2)}, minimum ${lo.r.sd} (at ${lo.t} s), maximum ${hi.r.sd} (at ${hi.t} s); coin luma ${Math.min(...lumas)} to ${Math.max(...lumas)}`);
+      }
       if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
       await ctx.close();
       continue;
