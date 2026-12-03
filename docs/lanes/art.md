@@ -8909,3 +8909,13 @@ Written when the three-hundred-and-twenty-fourth queue closed. Each item names i
 2. Both Gem Rush plaques at 320 by 568, 1x: the copy the browser takes for `slots` and `slotsboost` (the `.logo` background-image, read in a short script in the scratchpad), and its PSNR against the master (`assets/machine/logo-gem-rush.png` and `assets/machine/logo-gem-rush-boost.png`). Measure it with the RGBa Lanczos method of `tools/playtest/win-psnr.py` at the drawn device width (the element's width times the device pixel ratio). Check: a line per plaque with the copy's name and PSNR; under 39 dB gets a fix or a parked line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and its copy in `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
 4. The Boost plaque's landscape copy at 844 by 390, 3x (the sideways phone, where the `(min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px)` rule in `css/scene.css` picks the 896 copy; not yet on record): the copy the browser takes and its PSNR at the drawn device width, as in item 2, and a read by eye of the word BOOST. Check: one line; under 39 dB gets a fix or a parked line.
+
+Queue, three-hundred-and-twenty-second, results (2026-12-03)
+1. Lobby at 1440 by 900, DPR 2: DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 308 px, 39.8 dB, the known watch row).
+2. Paytable (slots) at 1440 by 900, DPR 2: DONE. RESULT every icon at or above 39 dB (8 raster; lowest 59.8 dB, crown-96).
+3. Sins win sweep at 1440 by 900, DPR 1.5 (IDS=lust, 3 copies drawn): DONE. RESULT every copy at or above 39 dB (greed-win-288 at 178 px 49.3 dB; envy-win-288 at 179 and 180 px 47.7 and 47.4 dB).
+
+Queue, three-hundred-and-twenty-third (2026-12-03)
+1. Lobby at 390 by 844, DPR 3 (the phone size the lobby is judged at): `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 390 by 844, DPR 3: `SIZES=390x844@3 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Sins win sweep at 390 by 844, DPR 3 (IDS=lust): `IDS=lust SIZES=390x844@3 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew (at 3x the master is the likely draw, as at 2x in queue 319).
