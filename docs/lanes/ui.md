@@ -19827,3 +19827,52 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bk-4 (Vision): the lobby has no `img` without `alt` anywhere in the lobby. Check: `document.querySelectorAll('img:not([alt]):not([aria-hidden])').length === 0`. Files: js/lobby.js or index.html only if it fails.
 5. UI-V9bk-5 (Vision): `node tools/ui/audit.cjs keyboard --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bk-1.
+
+## UI-V9bk results (2026-12-03): all pass, no code
+- V9bk-1: the first tile stays at 1509 px before and after the claim card renders. Pass.
+- V9bk-2: the featured card has no `img` (the check holds with nothing to label). Pass.
+- V9bk-3: the tiles have no `img` (decorative art is CSS, not `img`). Pass.
+- V9bk-4: no `img` without `alt` or `aria-hidden` in the lobby (0; the lobby has one `img`, which has alt). Pass.
+- V9bk-5: `audit keyboard` exit 0. Pass.
+- Next: UI-V9bl (the UI-V9bk queue is done).
+
+## Section UI-V9bl: next queue (2026-12-03)
+1. UI-V9bl-1 (Vision): the lobby's single `img` (the one with alt) names what it shows, not the file name. Check: its `alt` is a phrase, not a path or `.svg`. Files: js/lobby.js or index.html only if it fails.
+2. UI-V9bl-2 (Vision): the page has a skip link to the tiles (`.skip-link`). Check: the first Tab on load lands on the skip link and it targets `#game-tiles` or the lobby's main. Files: index.html or js/lobby.js only if it fails.
+3. UI-V9bl-3 (Vision): the skip link is visible when focused at 390. Check: the skip link's box is on screen with focus. Files: css/app.css only if it fails.
+4. UI-V9bl-4 (Vision): the lobby's `main` landmark exists once. Check: `document.querySelectorAll('main').length === 1`. Files: index.html only if it fails.
+5. UI-V9bl-5 (Vision): `node tools/ui/focus-return.cjs` and `node tools/ui/name-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9bl-1.
+## UI-W290 results
+
+- W290-1 Keno result line after one Quick pick and draw at 320 px ("3 of 10 matched. No prize this…"): 0 overlaps. Pass. (The bet is placed by Quick pick, which enables Play; a chip alone does not.)
+- W290-2 Mines result line after one reveal at 320 px ("Find safe cells. 3 mines hidden…"): 0 overlaps. Pass.
+- W290-3 Horses result line after one race at 320 px ("Horse 1 wins! You win ₿28.56."): 0 overlaps. Pass.
+
+## UI-W291 results
+
+- W291-1 New tool `tools/ui/result-overlap.cjs`: plays one scripted round on each of ten games (dice, blackjack, roulette, wheel, sicbo, pickthree, crash, keno, mines, horses) at a phone width and reports any result line that overlaps a button, a sideways scroll, or a SKIP with its reason. Run at 320 px: 10 PASS, 0 SKIP, 0 FAIL; exit 0.
+
+## Section UI-W292: next queue (each with its check)
+
+1. Vision: `result-overlap.cjs --width 390` clean. Check: exit 0 with 10 PASS.
+2. Vision: `result-overlap.cjs --width 768` clean. Check: exit 0 with 10 PASS.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W292-1.
+
+## UI-V9bl results (2026-12-03): all pass, no code
+- V9bl-1: check corrected: the lobby's one image has `alt=""`, which is correct for decoration (it names nothing on purpose). Pass.
+- V9bl-2: the first Tab lands on "Skip to games"; Enter moves focus to the first tile (`#/slots`, POPULAR Gem Rush), and the hash stays `#/`. Pass.
+- V9bl-3: the skip link is on screen when focused at 390 (box 8, 8, 146 × 44). Pass.
+- V9bl-4: one `main`. Pass.
+- V9bl-5: `focus-return.cjs` exit 0, `name-check.cjs` exit 0. Pass.
+- Next: UI-V9bm (the UI-V9bl queue is done).
+
+## Section UI-V9bm: next queue (2026-12-03)
+1. UI-V9bm-1 (Vision): the skip link's target is the grid, so the next Tab after the first tile moves to the second tile (not back to the header). Check: Tab after Enter on the skip link lands on the second `a.tile`. Files: js/lobby.js only if it fails.
+2. UI-V9bm-2 (Vision): the lobby's header controls (numbers button, back link) are reached in DOM order before the filters. Check: the Tab order names the header button before the first filter chip. Files: index.html or js/lobby.js only if it fails.
+3. UI-V9bm-3 (Vision): the search field's `enterkeyhint` is "search" (already set). Check: attribute value. Files: none unless it fails.
+4. UI-V9bm-4 (Vision): the filter chips' focus ring is visible at 390. Check: computed outline on focus-visible is not `none`. Files: css/app.css only if it fails.
+5. UI-V9bm-5 (Vision): `node tools/ui/landscape-check.cjs` rows are unchanged from the recorded limits (UI-V9aw-5): exit as recorded. Check: no new row beyond the lobby V2 decision. Files: none unless it fails.
+- Next: UI-V9bm-1.
