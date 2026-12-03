@@ -13538,3 +13538,5 @@ Vision (each with its check):
 Next: UI-W96-1 (Vision item 1).
 - UI-W96 item 1 MEASURED, DECIDED (recorded limit, no change): `fold-check --width 320 --height 568` on dice (Roll bottom 884 px), baccarat (Deal 889 px), keno (Play 1620 px) and roulette (Spin 1801 px): all four main actions are below the 568 px fold. The gap is 316 to 1233 px, the same height limit as the bet-panel screens at 360 by 740 (UI-V81 and UI-W30). A 568 px screen (the smallest phone this lane tracks) cannot show a bet panel above a board of this size at the 44 px tap minimum, so these stay scroll-by-decision. Exit 1 is that fold count only.
 Next: UI-W96-2 (Vision item 2): `arcade-hud.cjs --widths 320`.
+- UI-W96 item 2 DONE: `arcade-hud.cjs --widths 320`: no overflow or null text on the 9 arcade routes (exit 0).
+Next: UI-W96-3 (Vision item 3): `focus-return.cjs --width 1280`.
