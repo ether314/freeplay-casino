@@ -17606,3 +17606,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W247-1.
 
+## UI-W247 results
+
+- W247-1 Keno pick cells at 320: 80 cells, 48.8 px square at rest and after ten picks (no change). Pass.
+- W247-2 Blackjack Deal at 390 after a round ended: visible, enabled, bottom 672. Pass. (The first matching Deal in the DOM is hidden; the check takes the visible one.)
+- W247-3 Dice Roll at 390: bottom 827, in view. Pass.
+- W247-4 Coin Flip Heads and Tails at 320: both 140 px wide. Pass.
+- W247-5 Baccarat Deal at 320: bottom 841, in view (under 844). Pass.
+
+## Section UI-W248: next queue (each with its check)
+
+1. Blackjack Deal at 320 after a round: bottom under 844 (visible, enabled). Check: the W247-2 script at 320.
+2. Roulette total-bet text at 320 does not overlap the chip row (vertical gap at least 0 px). Check: `.bet-line` label bottom at or above the chip row top.
+3. Mines Start button at 320 at scroll 0: bottom under 844. Check: a measurement on #/mines at 320.
+4. Vision: the Keno Play button at 320 after ten picks: reachable with one scroll (its top is under 1600 px and it is enabled). Check: measurement.
+5. Vision: the Lottery Draw button at 320 at scroll 0: bottom under 844. Check: a measurement on #/lottery at 320.
+
+- Next: UI-W248-1.
+
