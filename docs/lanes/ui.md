@@ -17171,3 +17171,8 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: Blackjack's Deal at 320 by 844 (measured). Check: `fold-check.cjs` lists no blackjack at 320.
 
 - Next: UI-W231-1.
+
+## UI-W231 results
+
+- W231-1 Wheel pays header at 320: was two lines (48 px, table bottom 694). Now 11 px on one line (28 px high, table bottom 674) at 340 px and under, nowrap. Audit `--ids wheel --widths 320` exit 0. Pass. The 11 px size is the floor of the small-text rule, so it does not count as small text.
+- Next: UI-W231-2 (Roulette Spin bottom at scroll 0 once the board is in view).
