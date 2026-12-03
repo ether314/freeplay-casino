@@ -19384,3 +19384,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ar-4 (Vision): the lobby's "Clear search" button is reachable by Tab after a no-match result. Check: press Tab from the field, focus lands on `.no-match-clear`. Files: js/lobby.js only if it fails.
 5. UI-V9ar-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 and `node tools/ui/small-text.cjs --below 11` exits 0. Check: both exit codes. Files: none unless it fails.
 - Next: UI-V9ar-1.
+
+## UI-V9ar results (2026-12-03)
+- V9ar-1: FIXED. With "Slots" and "gem", the count read "3 games match “gem”" (no chip named). Change: the count line adds " in <category>" when a chip is on (js/lobby.js, same wording as the no-match line). After: "3 games match “gem” in Slots". Pass.
+- V9ar-2: decision: the tile's accessible name is "Gem Rush 5 reels · 10 lines · wild & scatter ENTER"; "5 reels" is the slot cue. The category is conveyed by the description, so no code change. Pass.
+- V9ar-3: FIXED. `input.game-search` had no `aria-describedby`. Change: the count line has `id="search-count"` and the field has `aria-describedby="search-count"`. After: the field's description is "3 games match “gem” in Slots". Pass.
+- V9ar-4: Tab from the field after a no-match result lands on `.no-match-clear`. Pass.
+- V9ar-5: `focus-return.cjs` exit 0, `small-text.cjs --below 11` exit 0. Pass.
+- Next: UI-V9as (the UI-V9ar queue is done).
+
+## Section UI-V9as: next queue (2026-12-03)
+1. UI-V9as-1 (Vision): the count line is not read twice: with `aria-live` on it and `aria-describedby` on the field, a typed query announces once. Check: the count line changes once per keystroke (the same MutationObserver probe as UI-V9al-1). Files: js/lobby.js only if it fails.
+2. UI-V9as-2 (Vision): the no-match line and the count line never show together. Check: at a no-match, `.search-count` is hidden (`hidden` attribute). Files: js/lobby.js only if it fails.
+3. UI-V9as-3 (Vision): at 320 px the longer count line ("12 games match “gem” in Table games") wraps without sideways scroll. Check: `scrollWidth ≤ clientWidth` on the page at 320. Files: css/app.css only if it fails.
+4. UI-V9as-4 (Vision): the field's description is cleared when the count line is hidden (no stale "0 games match" read). Check: `aria-describedby` text is empty or the field has no description when the query is empty. Files: js/lobby.js only if it fails.
+5. UI-V9as-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9as-1.
