@@ -9,7 +9,7 @@
 // Route notes: `slots` and `slotsboost` open the Paytable first, then read the reels (img[data-sym]) and the Paytable icons.
 // The lobby is read after a scroll, so its lazy tiles are loaded.
 // Parked: the base and Boost Paytable icons (slots, slotsboost) are out of band at every width (docs/lanes/art.md, Blocked, 2026-12-03).
-// They print as `parked` and do not fail the run (the base Paytable icons; with --webgl-off the HD Paytable icons; the lobby crown at 320 by 568 2x); any other out-of-band row exits 1. Hidden rows (zero width) are not judged.
+// They print as `parked` and do not fail the run (the base Paytable icons; with --webgl-off the HD Paytable icons); any other out-of-band row exits 1. Hidden rows (zero width) are not judged.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -93,9 +93,6 @@ server.listen(0, '127.0.0.1', async () => {
         // 320 by 568 2x crown takes the 288 copy from the hero (1.52 times, the accepted limit in docs/lanes/art.md). All three park, bytes only.
         const isParked = (x) => (parkedRoute && x.inPaytable)
           || (WEBGL_OFF && (routeId === 'gem3d' || routeId === 'gemhd') && x.inPaytable)
-          // thirty-second queue, item 1: the narrow 2x lobby tiles take the 288 copy (lobby.js, sym3's default sizes); seven-288 at 189 px is 1.52 times,
-          // sharp (54 dB), bytes only, like the crown above.
-          || (routeId === 'lobby' && c.label === '320x568@2' && (x.name === 'crown-288.webp' || x.name === 'seven-288.webp'))
           // thirty-third queue, item 2: the hero's diamond takes the 384 master on 2x phones (lobby.js `heroGems`, 158 px hint); the art tile at 200
           // device px reuses that master through the shared URL, 1.92 times, bytes only (the same reuse family as the rows above).
           || (routeId === 'lobby' && c.label === '320x568@2' && x.name === 'diamond.webp')

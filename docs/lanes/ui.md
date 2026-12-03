@@ -23540,8 +23540,36 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: second-set item 4 (focus-return at 844 by 390; add a width option if needed).
 
+## UI-W407 results (2026-12-03)
+- 1. Clear button and message: in different containers. The message text already says "Clear search", and the button is a focusable control with that name. Pass by reading; no change.
+- 2. Roulette H1: "European Roulette". Pass.
+- 3. Lobby heading order: H1, then H2. Pass.
+- 4. Bet line live regions: none (regression guard holds). Pass.
+- 5. Count line position: after the search field. Pass.
+
+## Section UI-W408: five more Vision items, each with its check
+1. Lobby: the lobby's H2 "The Gaming Floor" names the list it introduces (already so). Check: heading text unchanged and followed by the filter group.
+2. Game screens: the back link is the first focusable element on each game (before the Paytable and numbers buttons). Check: first `Tab` on dice lands on `.game-head a.back`.
+3. Lobby: the featured card is not a duplicate of a tile in the accessibility tree. Check: count of links to `#/gem-breaker` (or the featured game) on the lobby.
+4. Game screens: the Paytable dialog's title is an H2 or named by `aria-labelledby`. Check: probe the dialog's first heading on slots.
+5. Lobby: the empty filter state (a category with no games) does not occur; if it does, it names itself. Check: probe each category count is above zero.
+- Next: UI-W408-2 (back link first focus on dice).
 ## UI-W377 results (2026-12-03): second Vision set, item 4
 - focus-return.cjs gained `--height N` (default 844; shared tooling, UI lane). Parses.
 - `--width 844 --height 390`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: second-set item 5 (picture gap, `picture-gap.cjs --min 10`).
+
+## UI-W408 results (2026-12-03)
+- 2. First Tab on dice: the skip link, which is correct (bypass links come first). Pass by design.
+- 3. Featured card duplicate: two links to `#/gembreaker` (the featured card and its tile). Decision: keep. The card is the feature's entry point for sighted players, and the tile is the same game in the grid. Recorded; no change.
+- 4. Paytable dialog heading on slots: H2. Pass.
+- 5. Category counts: 280, 20, 115, 127, 18 (all above zero). Pass.
+
+## Section UI-W409: five more Vision items, each with its check
+1. Lobby: the duplicate featured link (UI-W408-3) gets an `aria-label` that says "Featured: Gem Breaker" so it is distinct in a links list. Check: probe `a.featured` accessible name starts with "Featured".
+2. Game screens: the skip link on game screens targets the game's main content. Check: Enter on the skip link moves focus into the game area.
+3. Lobby: each category count (filter) is announced with its name (already in the tab text). Check: UI-W400-5 holds.
+4. Game screens: the Paytable dialog opens with focus on its first control or heading. Check: `document.activeElement` after opening is inside the dialog.
+5. Lobby: the lobby's tile links are reachable in one Tab each (no nested focus traps). Check: keyboard audit at 390 px clean (`node tools/ui/audit.cjs keyboard --widths 390`).
+- Next: UI-W409-1.
