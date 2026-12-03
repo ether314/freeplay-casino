@@ -13561,3 +13561,4 @@ Next: write the UI-W97 Vision list. The remaining open items are owner decisions
 - 2. DONE: `css/app.css` phone rule (560 px and under): padding 22 px 20 px, no minimum height. The first tile is now at 1466 px at 390 by 844 (1524 at 320 by 568). The hero copy is unchanged.
 - 3. CHECK: `audit --ids lobby --widths 320,390`: clean. `text-widows --ids lobby --widths 390,320`: 0 one-word last lines of 2280. `text-spacing --ids lobby`: clean. No sideways scroll (scroll width equals the viewport).
 - Section UI-W98 closed. Next: the Daily tokens claim (215 px at 390), section UI-W99.
+- UI-W98 item 4 MEASURED, DECIDED (no change): the Daily tokens claim at 390 by 844 is 215 px: title 33 px, the paragraph 43 px (two lines), the "Today's feature" link 89 px (label, 22 px name, a 13 px blurb). The link's name and blurb are copy and size already set for phones; shrinking the name to 20 px saves 2 px, not worth a change. Recorded.
