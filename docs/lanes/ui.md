@@ -23073,3 +23073,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the other `--line` rules that draw a control's edge (`.filter`, `.btn`, `.pill`) reach 3:1 at rest. Check: probe each `border-color` blended over the backdrop, and fix any below 3:1 by scoping the colour to that rule, as above.
 2. Lobby: the tile frame's `--line` rule (if any) reaches 3:1 at rest. Check: probe `.tile-info` and `.tile-frame` border, `box-shadow` and `background-image`.
 - Next: UI-W382-1 (control edges at rest).
+
+## UI-W382 results (2026-12-03)
+- Edges read with `border`, `box-shadow` and `background-image` together, at 1280 px.
+- `.filter` (full-strength gold), `.pill` (55%), `.featured` (decorative card, not a control): pass, no change.
+- `.tile-info`, `.tile-frame`, `.search-count`: no border at rest; the art or text identifies them. Pass by that reading.
+- `.numbers-btn` (the "Your numbers" button): fill is a faint white overlay, so its 28% gold edge was its only boundary, about 1.77:1. Fixed: `.icon-btn.numbers-btn` border now 60% gold in `css/app.css`, about 4.12:1 on the estimated backdrop. Scoped to this button; other `.icon-btn`s unchanged. At 390 px the existing phone rule sets 50% (about 3.1:1), which still clears 3:1.
+- Found, not changed: `.btn` (secondary buttons, used across the game screens) has the same 28% edge over a faint fill, about 1.77:1. Its change touches every game screen, so it is its own section, UI-W383.
+- Found, pre-existing, not changed: "Your numbers" is 38 px tall at 1280 px (below the 44 px tap rule, which applies at phone widths). Recorded for a later check.
+
+## Section UI-W383: secondary button edges (`.btn`)
+1. Probe `.btn` on dice, slots and roulette at 1280 and 390 px: count how many are below 3:1 by blending the edge over the backdrop.
+2. If so, change only the edge colour in `css/app.css` (not the fill, the size or the shared `--line` token), then run `node tools/ui/audit.cjs --ids dice,slots,roulette --widths 390` and the lobby smoke, and record the count before and after.
+- Next: UI-W383-1 (measure `.btn` edges on three game screens).

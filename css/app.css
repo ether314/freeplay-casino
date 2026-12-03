@@ -131,6 +131,8 @@ html { scroll-padding-top: 140px; }
 .net.down { color: var(--red); }
 .pill:has(.net) { padding: 4px 14px; font-size: 13px; }
 .icon-btn { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 800; }
+/* UI-W382-1: "Your numbers" has only a faint fill, so its edge is its boundary; at 28% gold it is about 1.8:1. Other icon buttons are unchanged. */
+.icon-btn.numbers-btn { border-color: rgba(218, 178, 98, 0.6); }
 @media (hover: hover) { .icon-btn:hover { filter: brightness(1.2); } }
 
 .view { max-width: 1060px; margin: 0 auto; padding: 22px clamp(16px, 3vw, 28px) 30px; min-height: 70vh; }
