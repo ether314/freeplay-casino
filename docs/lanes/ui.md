@@ -17172,6 +17172,11 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W231-1.
 
+## UI-W231 results
+
+- W231-1 Wheel pays header at 320: was two lines (48 px, table bottom 694). Now 11 px on one line (28 px high, table bottom 674) at 340 px and under, nowrap. Audit `--ids wheel --widths 320` exit 0. Pass. The 11 px size is the floor of the small-text rule, so it does not count as small text.
+- Next: UI-W231-2 (Roulette Spin bottom at scroll 0 once the board is in view).
+
 ## UI-W201b result (2026-12-03): decision, no change
 - Weekly figure: not visible; five-hour figure: not visible.
 - 1. ENTER inside a tile: the tile is one `<a>` with no inner focusable element; ENTER is a `<span>` with tabindex -1 (probe). There is no separate focus target, so the tile's focus ring is the only focus indicator, and it is already shown (UI-W200b). Decision: no change.
