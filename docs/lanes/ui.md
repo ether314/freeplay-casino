@@ -13114,3 +13114,19 @@ Next: UI-W68-2: `audit keyboard --ids arcade,progress` (the page routes' focus o
 Next: UI-W69-1: a keyboard pass on the game screens with the most controls: `audit keyboard --ids dice,slots,keno` (background if it runs long; it takes about two minutes), record, then ship.
 - UI-W37 item 2, DONE (2026-12-03): `title-sizes.cjs --widths 360`: 280 routes, 16 without a visible title (the art-titled screens, as before); 2 sizes: 22 px (255 routes) and 22.4 px (9 routes). At most two sizes, exit 0.
 - Next: item 1 (the lobby's first tile row at 360 by 740 and 390 by 844).
+- UI-W69-1 DONE: `audit keyboard --ids dice,slots,keno`: clean on 3 screens (exit 0).
+- Section UI-W69 closed for item 1.
+
+Next: UI-W69-2: `audit keyboard --ids roulette,mines,threecard` (the three other board families), record, then ship.
+- UI-W69-2 DONE: `audit keyboard --ids roulette,mines,threecard`: clean on 3 screens (exit 0).
+- Section UI-W69 closed (keyboard pass on six board screens: dice, slots, keno, roulette, mines, threecard).
+
+Next: UI-W70-1: write five new Vision items (the lobby's tile hover on desktop, and the focus rings on the boost screens) and start the first with `audit keyboard --ids vaultboost,gem3d,girls`.
+
+## Section UI-W70: focus on the boost, 3D and girls screens (2026-12-03)
+
+- 1. DONE: `audit keyboard --ids vaultboost,gem3d,girls`: clean on 3 screens (exit 0).
+- Vision items written for the next pass: the lobby's tile hover state on desktop (a hover read with `tap-size`-style probes, not run yet); the focus rings on the boost screens (done in item 1); the reduced-motion check on the lobby hero (read only, a feel-lane file); a contrast read at 1024 px (needs a `--width` option on `audit contrast`, not yet present); the game header's back link focus (covered by item 1's keyboard pass).
+- Section UI-W70 closed for item 1.
+
+Next: UI-W71-1: add a `--width` option to `audit.cjs contrast` only if it is missing (check `grep -n width tools/ui/audit.cjs`), then run `audit contrast --ids lobby --width 1024` and record. If the option exists, run it directly.
