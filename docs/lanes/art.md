@@ -5429,3 +5429,16 @@ Written when the forty-second queue closed. Each item names its check.
 1. The lobby tiles at 1024 by 768, 2x, WebGL on (a 2x small desktop): the copy each tile takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
 2. The base and Boost Gem Rush reels at 1024 by 768, 1x, WebGL on: the copy each symbol takes and PSNR at the drawn size, one line per family. Check: the figures here; any under 39 dB gets a fix.
 3. Item 3 of the forty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Forty-third item 1 (DONE 2026-12-03, `lobby390.cjs` at 1024 by 768, 2x, WebGL on): the tiles take 288 copies at 213 to 245 device px. Earlier measurements cover crown at 213 px (48.6 dB), crown at 232 px (46.8 dB) and seven at 213 px (53.0 dB). New today: diamond-288 at 240 px 46.4 dB; emerald-288 at 213 px 49.8 dB; topaz-288 at 213 px 50.0 dB; star-288 at 245 px 51.1 dB. All pass. No change.
+
+Forty-third item 2 (DONE 2026-12-03, covered, `reelv2.cjs` and `reelboost.cjs` at 1024 by 768, 1x, WebGL on): the reels draw 102.8 device px, the same as the 1280 by 800, 1x reels, and take the same copies (128 for the sharp set, 144 for diamond, seven-gem and star). Those copies were measured at 103 px in the twenty-eighth item 2 (crown-128 45.1 dB; emerald 46.4; topaz 46.5; ruby 47.0; amethyst 46.3; bars-128 49.1; diamond-144 45.2; seven-gem 42.5; star-144 42.3), all passing. No change.
+
+Forty-third item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, forty-fourth (2026-12-03)
+Written when the forty-third queue closed. Each item names its check.
+
+1. The Vault art tiles and Gem Rush 3D art tiles at 1280 by 800, 2x, WebGL on (the desktop 2x): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix.
+2. The hero gems at 1280 by 800, 2x, WebGL off (the desktop flat hero at 2x): the copy each takes and PSNR at the drawn size. Check: the figures here; any under 39 dB gets a fix.
+3. Item 3 of the forty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
