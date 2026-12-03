@@ -7760,7 +7760,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Y2 clean on a sample: `audit.cjs --widths 667 --height 375` on 12 table routes (dice, diceduel, threecard, blackjack, blackjackboost, baccarat, roulette, rouletteboost, keno, wheel, marbles, crash): clean. The full 280-route run at that height is not yet done.
 - 2026-12-03: Y3 clean: arcade stat boxes at 390 (9 routes). Y4 clean: lobby return text (254 tiles stating a return, 0 mismatches; the informational lines are not failures).
 - 2026-12-03: Y5 clean: `audit.cjs --ids dice,diceduel,threecard,boostdice --widths 1280 --height 720` is clean (the zoom band of S3).
-- 2026-12-03: queue, next five (Y2's full 280-route run at 667 by 375 still open; it is the next item to run):
+- 2026-12-03: Y2 full run clean: `audit.cjs --widths 667 --height 375` (background, pid waited): `AUDIT: clean (280 game screens and the lobby)`. The sideways tap targets and layout pass on every route.
+- 2026-12-03: queue empty after Y1 to Y5 (all done). The next five (Z1 to Z5) are written below. Z1 is next.
+- 2026-12-03: queue, next five (each with its check; Z1 is next):
+  - Z1: the sideways audit at 844 by 390 on every route (`audit.cjs --widths 844 --height 390`, background, one pid wait). Check: clean, or each finding fixed in its own file.
+  - Z2: the whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, background, one pid wait; about six minutes). Check: exit 0, recorded in the log.
+  - Z3: the title check (`title-check.cjs`) and name check (`name-check.cjs`) after the S and U changes. Check: both exit 0.
+  - Z4: the lobby widows at 1280 (`text-widows.cjs --widths 1280`, lobby entries). Check: the count is recorded and not higher than 33.
+  - Z5 (Vision): the sideways landscape check after the W3 limit (`landscape-check.cjs --viewports 844x390`). Check: the count is recorded and not higher than 526.
   - Y1 (done, see the log): the full audit in the background (`node tools/ui/audit.cjs all --report FILE`, one pid wait). Check: `ALL: clean`, `DONE exit=0`.
   - Y2 (sample clean; full 280-route run still open): the audit at 667 by 375 for every table route (`audit.cjs --widths 667 --height 375`). Check: clean, or each finding fixed in its own file.
   - Y3 (done, see the log): the arcade stat boxes at 390 after the X changes (`arcade-hud.cjs --widths 390`). Check: exit 0.
