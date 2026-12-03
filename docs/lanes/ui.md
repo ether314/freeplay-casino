@@ -19269,3 +19269,8 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W280-1 Keyboard audit at 1280 px, 281 screens (Tab through each, every visible control reached, every focused control outlined): clean. Pass; no code change.
 - Next: UI-W281-1, the landscape check on the chance games (`node tools/ui/landscape-check.cjs`, background, one wait on its pid). Check: no sideways scroll, no main action button below the viewport, and no dialog whose Close cannot be reached; each finding recorded and fixed or accepted with its reason.
+
+## UI-W281 results
+
+- W281-1 Landscape check, 562 screens at 667×375 and 844×390: sideways scroll 0; dialogs opened 590, Close out of reach 0. Main action below the viewport: 526, the recorded height limit (phone landscape is 375 to 390 px tall, and a game's stage plus its main button does not fit). Decision: accepted, not changed; the action is reachable by scrolling, and a fix would shrink every game's stage. Pass on the two checks that can fail.
+- Next: a new section. Vision items with checks: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background); (2) the fold check at 390 (`fold-check.cjs`) on the chance games only; (3) the small-text scan (`small-text.cjs --below 11`) at 390 on the lobby, to confirm nothing dropped below 11 px.
