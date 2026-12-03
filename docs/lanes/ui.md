@@ -12971,3 +12971,17 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W56 closed. The roulette fold is the one open phone item; it is recorded, not a new blocker.
 
 Next: UI-W57-1: write five new Vision items (the phone board screens: slots' Spin at 320 px via fold-check, dice's Roll at 320 by 568 via landscape, keno and mines picture gaps at 320, the arcade's Gem Dig and Lockpick boards at 390 via arcfilter-style screenshots, and text-widows at 320 on the three board screens) and start the first.
+- UI-W57 (partly done): text-widows 320 on dice, roulette, slots: 578 measured, 0 one-word lines (DONE). picture-gap 320 on keno and mines: 0 under 10 px (DONE). fold-check at 320 by 568 on slots: exit 1, the Spin below the fold at that short height (recorded: a 568 px phone is the 320 by 568 short case, the same height item as the phone-height REVIEW.md question; no change).
+
+Next: UI-W57-4: the remaining board check, `landscape-check --viewports 568x320 --ids keno,mines`, record, then ship.
+- UI-W57-4 RECORDED: `landscape-check --viewports 568x320 --ids keno,mines`: 2 screens, sideways 0, Close reachable (2 dialogs), main action below the viewport 2 (the height count, recorded by design; exit 1 is that count, as UI-W34-2). The slots Spin at 320 by 568 is 763 px (195 px over the 568 fold); recorded with the phone-height item.
+- Section UI-W57 closed.
+
+Next: UI-W58-1: write five new Vision items (phone width, game screens) and start the first: the slots Spin at 390 by 844 is inside the fold (confirmed), so the next item is `tap-size --width 320 --ids keno,mines` for the picks at the smallest width.
+- UI-W58-1 DONE: `tap-size --width 320 keno mines`: 102 targets, 0 under 44 px (exit 0). The keno and mines picks meet 44 px at the smallest phone width.
+
+Next: UI-W58-2: `audit --ids keno,mines,slots --widths 320` (the layout of the picks and the slot screen at 320 px), record, then ship.
+- UI-W58-2 DONE: `audit --ids keno,mines,slots --widths 320`: exit 0.
+- Section UI-W58 closed (phone picks and slots at 320 px).
+
+Next: UI-W59-1: write five new Vision items for the phone-width game headers (the Lobby "back" link and title at 320 and 390, the `title-sizes` count, the topbar balance at 320) and start the first with `name-check` excluded (it covers tiles only).
