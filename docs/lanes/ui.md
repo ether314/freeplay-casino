@@ -14089,3 +14089,18 @@ UI-W123 passes with no new fault. Five new Vision items, each with its check:
   4. Gem Swap layout at 390 px: `node tools/ui/audit.cjs --ids gemswap --widths 390`, exit 0.
   5. Progress small text at 390 px: `node tools/ui/small-text.cjs --below 11 --width 390 --ids progress`, 0 visible hits.
 Next: UI-W124-1 (the lobby layout at 1280 px).
+- UI-W124 item 1 DONE: `audit --ids lobby --widths 1280`: clean (exit 0).
+- UI-W124 item 2 DONE: `text-widows --widths 390 --ids progress`: 649 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W124 item 3 DONE: `text-widows --widths 390 --ids arcade`: 604 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W124 item 4 DONE: `audit --ids gemswap --widths 390`: clean (exit 0).
+- UI-W124 item 5 DONE: `small-text --below 11 --width 390 --ids progress`: 0 text elements under 11 px (exit 0).
+
+## Section UI-W125: the next Vision list (2026-12-03)
+
+UI-W124 passes with no new fault. Five new Vision items, each with its check:
+  1. Arcade layout at 320 px: `node tools/ui/audit.cjs --ids arcade --widths 320`, exit 0.
+  2. Progress keyboard focus at 390 px: `node tools/ui/audit.cjs keyboard --ids progress --widths 390`, exit 0.
+  3. Lobby tap sizes at 1280 px with the decided desktop pills (UI-W118): `node tools/ui/tap-size.cjs lobby --width 1280`, the five pills stay the only targets under 44 px.
+  4. Gem Swap title sizes: `node tools/ui/title-sizes.cjs`, at most two sizes per width.
+  5. Lobby focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
+Next: UI-W125-1 (the arcade layout at 320 px).
