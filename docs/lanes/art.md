@@ -5286,3 +5286,16 @@ Written when the thirty-first queue closed. Each item names its check.
 3. Item 3 of the thirty-first queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
 
 Thirty-second item 1 (DONE 2026-12-03, `lobby320x2.cjs`, the lobby's sprite tiles at 320 by 568, 2x, WebGL on; PIL premultiplied PSNR at the drawn size, the coin is flat art and not judged): the art tiles drew 189 to 200 device px and took the 192 copies: crown-192 at 190 px 38.4 dB (UNDER the bar; at its native 192 px 48.9 dB), diamond-192 at 200 px 37.4 dB (UNDER), seven-192 at 190 px 42.5 dB. The 192 copy is exact only at 192; at 189 to 193 px it reads 37.6 to 40.1 dB. FIXED: `sym3`'s default sizes gains a narrow 2x band (100 CSS px, 200 device), which sends these tiles to 288: crown-288 at 190 px 50.0 dB (and 50.2 at 189), diamond-288 at 200 px 51.1 dB, seven-288 at 190 px 54.0 dB. The lobby's 2x 390 tiles keep their 288 copies (lobby390: 43.8 to 53.0 dB, thirty-first item 2). Cost: about 19 KB per tile, on 320 to 360 wide 2x phones only. Checks: the sprite tool, six cases on the lobby, exit 0, 2 parked, 0 new.
+
+Thirty-second item 2 (DONE 2026-12-03, the hero crown's margin): the crown draws 121.8 device px at 320 by 568 and at 360 by 740, 1x, rounded to 122 px for the measure (the browser rounds the device width the same way). crown-128 at 122 px: 39.1 dB, passes with 0.1 dB to spare. The 192 copy at 122 px: 47.6 dB. No change to the hero's `g2` hint (124 px). The margin is thin: the next resample or encoder change re-opens this; a fix is then the `g2` hint at 130 px, which sends the crown to 192.
+
+Thirty-second item 3 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+Caveat from thirty-second item 1 (for the next re-measure): a copy measured at a width other than its own size reads 1 to 2 dB below that size's exact match on fine detail (the 192 crown: 48.9 dB at 192 px, 37.6 to 40.1 dB at 188 to 193). Every margin recorded here as a pass is at the drawn width, so a pass is a pass; a figure near 39 dB is the one to re-measure first.
+
+### Queue, thirty-third (2026-12-03)
+Written when the thirty-second queue closed. Each item names its check.
+
+1. The Gem Rush 3D art tiles and the Vault art tiles at 390 by 844, 1x, WebGL on (the 57 to 96 CSS px art tiles): the copy each takes and PSNR at the drawn size, one line per tile. Check: a line per tile; any under 39 dB gets a fix (the next 288 band) or its own item.
+2. The hero's `g1` and `g2` at 390 by 844, 2x, WebGL on (the hero's explicit sizes): the copy each takes and PSNR at the drawn size. Check: two lines here; any under 39 dB gets a fix.
+3. Item 3 of the thirty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
