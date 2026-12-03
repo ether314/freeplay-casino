@@ -21009,8 +21009,6 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 2. Vision: the same for vaultrush, fivecard and gem3d (one line each). Check: lowest ratio per game recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W303-2 item 1.
-=======
->>>>>>> origin/main
 
 ## UI-W303-2 results (2026-12-03)
 - `tools/ui/paytable-contrast.cjs --ids slots,vaultrush,gem3d` (new, committed with this section): all three pass. Slots 40 solid lines, vaultrush 40, gem3d 44; lowest 8.94:1 (the Close button, on gold) in all three; highest 17.84:1; one gradient-filled line exempt in each.
@@ -21039,7 +21037,6 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 ## UI-W304-1 results (2026-12-03)
 - Lobby filter chips (`button.filter`, 5 visible) at 390 px, pixel-sampled: lowest 9.47:1 (the active gold "All games · 280" chip), highest 16.98:1. Pass.
 - Next: UI-W304-2 (header controls at 390 px).
-=======
 ## Section UI-V9db results (2026-12-03)
 - V9db-1: full `audit contrast` exit 0: clean on 564 screens at 390 and 1280 px. Pass.
 
@@ -21051,7 +21048,6 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. UI-V9dc-4: `node tools/ui/landscape-check.cjs --viewports 320x568` rows match the recorded limits (UI-V9cz-1). Check: no new row. Files: none unless it fails.
 5. UI-V9dc-5: record each result here, and queue the next Vision section from whatever fails.
 - Next: UI-V9dc-1.
->>>>>>> origin/main
 
 ## UI-W304-2 results (2026-12-03)
 - Header controls at 390 px (4 controls: Sound on, the menu control, Freeplay, Your numbers), pixel-sampled: lowest 11.18:1 ("Sound on"), highest 16.59:1. Pass.
@@ -21063,3 +21059,54 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 2. Vision: each game's header return line ("102% return") at 390 px, pixel-sampled: each at least 4.5:1 (the lobby-wide check). Check: lowest recorded here.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W305-1.
+
+## Section UI-V9dc results (2026-12-03)
+- V9dc-1: `audit --ids lobby --widths 360,768,1024` exit 0. Pass.
+- V9dc-2: `audit keyboard` exit 0 (281 screens). Pass.
+- V9dc-3: `focus-return.cjs --width 768` exit 0 (294 dialogs, 0 focus losses). Pass.
+- V9dc-4: `landscape-check.cjs --viewports 320x568` exit 1 with 255 BELOW rows (the recorded height limit, line 502) and one LOBBY row: the first tile starts at 1548 px on a 568 px viewport. The notes record the lobby first-tile decision for 844x390 and 667x375 (UI-V9ax-1), not for 320x568. It is the same class (games below the fold on a short viewport) and is covered by the compact-hero person-only item in REVIEW.md. Recorded here as a known row, not a new fix.
+- Next: the lane's queue is empty of unblocked code items. The next section depends on the person-only compact-hero decision in REVIEW.md; until then the lane runs the audits above on each change.
+## UI-W305 results (2026-12-03)
+- W305-1 lobby tile titles (`.tile-title`, 280 at 390 px, via the new `tools/ui/text-contrast.cjs --route lobby --sel .tile-title`): lowest 13.56:1 (Dice Duel Boost), highest 13.72:1. Pass.
+- W305-2 header return line (`.game .muted.small`) on 14 games at 390 px: every game passes; lowest 12.45:1 (pickcard "One in four · 96% return"), highest 12.73:1 (dice). Slots, vaultrush and gem3d do not match this selector and are not measured (queued below).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W306: next queue (each with its check)
+
+1. Vision: find the header return line on slots, vaultrush and gem3d (their markup differs: probe for the "return" text in each page), then measure it with `text-contrast.cjs`. Check: a ratio per game recorded here, at least 4.5:1.
+2. Vision: the lobby's section headings (any `h2` or `.section-title` at 390 px) with `text-contrast.cjs`. Check: lowest recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W306-1.
+
+## UI-W306 results (2026-12-03)
+- W306-1 header return line on slots, vaultrush, gem3d: none of the three shows "return" at rest. Their return figure is in the Paytable text ("Long-run return is 99%…"), which `paytable-contrast.cjs` already measures: all pass (lowest 8.94:1). Decision: the Paytable text is the measured line for these games; no header line exists.
+- W306-2 lobby section headings: one heading (`h2`), gradient-filled and exempt. Nothing else to measure. Recorded as exempt.
+
+## Section UI-W307: next queue (each with its check)
+
+1. Vision: the lobby hero's subtitle and the "Freeplay" banner text at 390 px via `text-contrast.cjs` (find the selector by probing the lobby's hero first). Check: lowest recorded here, at least 4.5:1.
+2. Vision: each game's Paytable "honest" paragraph (`.honest`) at 390 px, across the five Paytable games. Check: lowest per game recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W307-1.
+
+## UI-W307 results (2026-12-03)
+- W307-1 lobby hero and related text at 390 px (`text-contrast.cjs`): `.hero p` lowest 13.77:1; `.hero-eyebrow` 15.16:1; `.featured-blurb` 12.36:1; `.label` 13.95:1; `p.muted` lowest 11.87:1; `.claim-title` exempt (gradient). Pass.
+- W307-2 Paytable "honest" paragraphs: they are dialog lines, already measured by `paytable-contrast.cjs` (slots, vaultrush, gem3d: every solid line at least 8.94:1). Covered; no new measurement.
+
+## Section UI-W308: next queue (each with its check)
+
+1. Vision: the lobby's bottom navigation or tab bar (if present) at 390 px via `text-contrast.cjs`. Probe the selector first. Check: lowest recorded here.
+2. Vision: the Lottery, Blackjack and Baccarat game pages' header return lines (`.game .muted.small`), which were not in W305-2. Check: each at least 4.5:1, recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W308-1.
+
+## UI-W308 results (2026-12-03)
+- W308-1 bottom navigation: the lobby has none (the selectors `nav a`, `.tabbar button`, `.bottom-nav button` match nothing). Not applicable.
+- W308-2 header return lines: lottery 12.61:1 (lowest), blackjack 12.49:1, baccarat 12.73:1. Pass.
+
+## Section UI-W309: next queue (each with its check)
+
+1. Vision: the lobby search field's placeholder text at 390 px, pixel-sampled (placeholder colour via `::placeholder`, sampled with the same method). Check: at least 4.5:1, recorded here.
+2. Vision: a toast (`.toast`) after a bet at 390 px, if one appears, via `text-contrast.cjs`. Check: at least 4.5:1, or the toast's absence recorded.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W309-1.
