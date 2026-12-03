@@ -15966,3 +15966,17 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 390 px after a "Free play" filter: `audit --ids lobby --widths 390` exit 0 (filter state is not covered by the default audit; record the click path).
 5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W176b-1.
+
+## UI-W191 result
+
+- UI-W191-1 done: Coin Flip at 320 px, the bet line on one row (css/app.css, max-width 340 px). Flip bottom 760 at 320 (was about 844), 796 at 360. Audits `coinflip` at 320 and 360 exit 0. Decision: the Mines rule (UI-W178) reused, not a new layout.
+
+## Section UI-W192: next queue, by looking
+
+1. Vault Rush at 390 px after one spin: the Spin row and the win or loss line (viewport read). Check: `audit --ids vaultrush --widths 390` exit 0 plus the viewport read after the spin.
+2. Lobby at 390 px with the filter bar (viewport read). Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read at the filter bar.
+3. Mines at 320 px after one reveal: Cash out's bottom at or above 844. Check: `audit --ids mines --widths 320` exit 0 plus the measurement.
+4. Keno at 320 px: the board's last rows after scrolling to 400. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read.
+5. Coin Flip copy under Flip at 320 px sits below the first screen. Check: measure the copy's top; if it is below 844, tighten the copy's spacing in css/app.css under the same 340 px rule.
+
+- Next: UI-W192-1 (Vault Rush at 390 px after one spin).
