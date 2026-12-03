@@ -19161,10 +19161,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 ## UI-V9ah results (2026-12-03): all pass, no code
 - V9ah-1: opening "Gem Rush" from the lobby (Enter on the first tile) → its h1 sits at 161 px of an 844 px viewport. Pass.
 - V9ah-2: "← Lobby" returns with "All games · 280" selected. Pass.
-- V9ah-3: not measured this run (focus after the back link). Open for the next queue.
+- V9ah-3: Enter on "← Lobby" → focus on the first game tile ("Dice Roll") inside the grid, not on the body. Pass.
 - V9ah-4: the recently played jump strip shows "Gem Rush" after the visit (`.jump-chip`, lobby.js line ~507). Pass.
 - V9ah-5: `document.title` at `#/gem…` route: "Gem Rush · Freeplay". Pass.
-- Next: UI-V9ah-3 (open).
+- Next: write UI-V9ai (the UI-V9ah queue is done).
 
 
 
@@ -19172,3 +19172,12 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 - W275-1 Press sweep at 768 px, all 280 routes: 1563 controls pressed, 832 covered (skipped), 0 gaps. Pass; no code change.
 - Next: UI-W276-1, the layout audit across all routes at 768 px (`node tools/ui/audit.cjs --widths 768`, one background run with a wait on its pid). Check: exit 0, or each finding recorded and fixed as one rule per class.
+
+## Section UI-V9ai: next queue (2026-12-03)
+1. UI-V9ai-1 (Vision): the game screen's "Your numbers" button (header) opens the dialog at 390 px and its Close returns focus to it (focus-return covers it: run `node tools/ui/focus-return.cjs`, exit 0). Check: exit 0. Files: none unless it fails.
+2. UI-V9ai-2 (Vision): the lobby's jump strip (recent games) chips are ≥ 44 px tall at 390. Check: `.jump-chip` height at 390 with one recent game. Files: css/app.css only if it fails.
+3. UI-V9ai-3 (Vision): the jump strip's label names what it is for a screen reader (it should not read as "Recently played" if the text differs). Check: the strip's heading text. Files: js/lobby.js only if it fails.
+4. UI-V9ai-4 (Vision): the jump chips' category text ("Slots", "Table", "Free play", "Player-favoured") matches the filter chip names (one vocabulary). Check: recorded decision (the jump uses "Table", the filter "Table games"). Decide and record. Files: js/lobby.js only if the decision is to match.
+5. UI-V9ai-5 (Vision): the game screen title check (`node tools/ui/title-check.cjs`) still exits 0 after the search changes. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ai-1.
+
