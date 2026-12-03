@@ -8853,3 +8853,14 @@ Queue, three-hundred-and-twenty-third (2026-12-03)
 2. A sin (route `lust`) at 320 by 568, 1x: `node tools/playtest/art-shot.cjs 320 568 1 lust <out.png>`, read by eye, the seal and the halo cell. Check: one line.
 3. The lobby hero at 320 by 568, 1x, read by eye: the coin, the copy and the buttons, with no new fault against REVIEW.md lines 207 and 268 (the known person-only items). Check: one line.
 4. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-twenty-third, results, closed (2026-12-03, this session). Sheet: `q323-sheet.png` (scratchpad).
+1. The base Gem Rush machine (`slots`) at 320 by 568, 1x: DONE, no art fault. The plaque reads GEM RUSH and the reel cells are legible; the 7 on the bottom row is the smallest cell content and reads.
+2. A sin (`lust`) at 320 by 568, 1x: DONE, no art fault. The seal (a heart in a gold ring) reads on the middle reel, and the pink lips and eyes stay distinct at this size.
+3. The lobby hero at 320 by 568, 1x: DONE, a KNOWN ITEM AT A NEW WIDTH. The coin reads as a pale smudge beside the copy and the diamond does not separate from the card. That is REVIEW.md line 268 (the 55 percent fade, a person-only decision); the entry now names 320 by 568 as well, so the owner's decision covers the smallest phone. No art change: the fade is the ui lane's rule.
+4. ui reply check on origin/main: 0 replies.
+
+Queue, three-hundred-and-twenty-fourth (2026-12-03)
+1. The hero coin's contrast at 320 by 568, 1x and at 390 by 844, 2x, as numbers, for the owner's decision in REVIEW.md line 268: screenshot both (`node tools/playtest/art-shot.cjs <w> <h> <dpr> "" <out.png>`), crop the coin's rim and face and a patch of the card beside it with no coin (find the coin's box with the hero's DOM: `.hero` or its canvas, measured by `getBoundingClientRect` in a short script in the scratchpad), and report the mean luma of each and their ratio (relative luminance contrast, WCAG style). Check: two ratios in one line in the notes and in the REVIEW.md entry; no code change.
+2. The lobby at 360 by 640, 1x (the common Android width, not yet on record for the lobby hero or the tiles): `node tools/playtest/art-shot.cjs 360 640 1 "" <out.png>` and a scrolled read of one tile by selector (`a.tile[href="#/gemstack"]`). Check: one line for the hero, one for the tile.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
