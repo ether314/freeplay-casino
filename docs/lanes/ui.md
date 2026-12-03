@@ -18540,3 +18540,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9h-5 (Vision): the tile grid keeps focus on the same tile after a filter chip press is re-rendered with the same tile visible. Check: focus a tile, press Enter on the "All games" chip (the same list), the focused tile is still the one focused before, or the decision is recorded. Files: js/lobby.js.
 - Next: UI-V9h-1.
 
+## UI-V9h results (2026-12-03): all pass, no code
+- V9h-1: Tab to "Clear search" at 390 px → outline solid 3 px. Pass.
+- V9h-2: `.search-count` and `.no-match` both aria-live polite. Pass.
+- V9h-3: the field at 390 px: client width 324 = scroll width 324, no clipped placeholder. Measured at 390 only; the 320 px width is not measured here and is open for a later run.
+- V9h-4: "a/b" typed in the field → value "a/b", focus stays in the field. Pass.
+- V9h-5: moot. A chip press moves focus to the chip (UI-V9d-1), so a tile's focus cannot survive a chip press; no code.
+
+## Section UI-V9i: next queue (2026-12-03, from the Vision list)
+1. UI-V9i-1 (Vision): the search field's width at 320 px (UI-V9h-3's open measure). Check: at 320 px, client width equals scroll width on the field. Files: css/app.css only if it fails.
+2. UI-V9i-2 (Vision): the count line text is not clipped at 320 px when a long query is typed. Check: type a 30-character query at 320; the count line's scrollWidth is within its box (no horizontal scroll). Files: css/app.css only if it fails.
+3. UI-V9i-3 (Vision): the no-match line wraps at 320 px without a lone word on its last line. Check: `node tools/ui/text-widows.cjs` at 320 reports no lone word in the no-match line. Files: none unless it fails.
+4. UI-V9i-4 (Vision): the lobby search keeps its typed text when the window is resized across 1024 px (the placeholder hint updates on reload only; the text is kept). Check: type "dice", resize 1280 → 390 in the page, the field value is still "dice". Files: none unless it fails.
+5. UI-V9i-5 (Vision): the "Clear search" button's name is the visible text (no separate aria-label that differs). Check: the button's accessible name equals "Clear search". Files: js/lobby.js only if it differs.
+- Next: UI-V9i-1.
+
