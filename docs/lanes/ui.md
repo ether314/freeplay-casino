@@ -15603,3 +15603,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Keyboard on the lobby at 390 px: `audit keyboard --ids lobby --widths 390` exit 0.
 5. Standing: `tile-art --widths 1280` exit 0.
 - Next: UI-W168-1 (lobby "dice" search read at 1280 px).
+
+## Section UI-W167 carried reads and UI-W168 result (2026-12-03): one fix (lobby blurbs level above 1040 px)
+
+- UI-W168-1 lobby search "dice" at 1280 px (carried from UI-W167-2): audit exit 0; screenshot read showed a fault: "Dice Climb Boost" wraps its title to two lines and "Dice Climb" stays on one, so the blurbs of one row started 28 px apart (blurb top 236 px against 264 px, measured at 1041, 1280 and 1440 px). FIXED: `@media (min-width: 1041px) { .tile-title { min-height: 3em } }` at the end of `css/app.css`, the same two-line reserve the 481 to 1040 px bands already keep. Measured after: every blurb of the row starts at 264 px at 1041, 1280 and 1440 px. Checks after: `audit --ids lobby` exit 0 at 1280 and 1440 px; `tile-art --widths 1280` exit 0; screenshot read at 1280 (blurbs and ENTER level). CHANGELOG line added.
+- UI-W168-2 Hi-Lo at 1280 px (carried from UI-W167-3): screenshot read: felt, Deal, chips and bet row fit. No change.
+- UI-W168-3 lobby "gem" at 320 px: not re-run (the lobby changed only at 1041 px and up, so the 320 px result of UI-W162-1 stands).
+- UI-W168-4 `audit keyboard --ids lobby --widths 390` exit 0 (1 screen).
+- UI-W168-5 `tile-art --widths 1280` exit 0 (280 tiles, 0 faults).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W169: next queue, by looking (2026-12-03)
+
+1. Lobby at 1024 px (below the new 1041 px rule, so unchanged): `tile-art --widths 1024` exit 0 and `blurbtop`-style measure: blurbs in a row level at 1024 px (the 850 to 1040 band keeps its own reserve).
+2. Lobby at 1440 px, the full grid with no search: screenshot read of the first two rows (the rule now applies to every title).
+3. Lobby at 390 px with "dice": `audit --ids lobby --widths 390` exit 0 (the phone layout is not touched by the new rule; confirm).
+4. Lobby at 1920 px: `tile-art --widths 1920` exit 0 (the new rule applies at every wide width).
+5. Standing: `text-widows --widths 1440 --ids lobby` exit 0.
+
+- Next: UI-W169-1 (lobby blurb level at 1024 px).
