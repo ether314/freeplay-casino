@@ -23266,3 +23266,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the hero coin and title keep a single reading order for screen readers (the heading comes first). Check: probe the first heading's position in the DOM against the hero's other text.
 2. Game screens: the paytable dialog opens from a button with an accessible name that names the game. Check: probe the Paytable button's name on dice.
 - Next: UI-W393-1.
+
+## UI-W373-1 result (2026-12-03)
+- Tile captions in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 12.08:1 ("Player-favored · reveal safe cells" on rgb(28,15,20)), highest 12.34:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W374: queue (each with its check)
+1. Re-measure the hover-state figures recorded before the tool fix (`--hover`, no wait, at the widths they were first measured): lobby header controls (`header button, header a`, 1280 px, UI-W331-1) and lobby filter pills (`.filters .filter`, 390 px, UI-W335-1). Check: each re-measured lowest is at least 4.5:1; a changed figure is recorded beside the old one.
+- Next: UI-W374-1.
