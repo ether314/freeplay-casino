@@ -5054,3 +5054,10 @@ Eighteenth Vision 3 (DONE 2026-12-03, a live defect, fixed as a cross-lane chang
 3. The 192 Paytable copies at 390 by 844, 2x: the bytes against the 144 they replace, summed over the HD table's nine rows, one line. Check: the total in the notes.
 4. The first-screen image total at 1280 by 800, 1x (the desktop first screen): the same method as the 390 and 320 totals, one line. Check: the total and image count in the notes.
 5. The ui lane's reply on the Vault icon column and the Vault pill (`origin/main`'s ui notes): one line per run. Check: one line in the notes.
+
+Nineteenth items 1 to 4 (2026-12-03):
+- Item 1 (DONE, PIL, 52 device px, the 64 copy, 39 dB bar): crown 44.4, emerald 43.9, topaz 44.2 dB (pass). Coin: no 64 copy exists, but the Vault Paytable has no coin row (sprite-ratio at 390 by 844, 1x counts 8 sprites, the eight non-coin symbols), so no coin icon is requested; not a defect. Checked, not changed.
+- Item 2 (DONE, PIL, 68 device px, the 96 copy): ruby 48.9, topaz 48.8, amethyst 47.9, emerald 48.8, diamond 46.2, bars 50.9, seven 49.0, star 51.0, crown 47.4 dB, all pass.
+- Item 3 (DONE, bytes): the HD table's nine icons total 52,154 bytes at the 144 copies and 170,486 at the 192 copies, +118 KB. It is paid only when the Paytable opens (not on the first screen), and it is the cost of the Vision 3 fix; the 128 copies would pass for five of the nine but do not exist for diamond, seven or bars, so a cheaper mixed band is a games-lane decision for later, recorded here.
+- Item 4 (DONE, `q107/firstscreen1280.cjs`, 1280 by 800, 1x, no scroll): 12 image responses, 110,553 bytes, 10 of them symbol copies.
+- Item 5 (OPEN, unchanged): no ui reply on the Vault icon column or the Vault pill.
