@@ -6195,3 +6195,10 @@ Queue, ninety-fifth, results (2026-12-03)
 1. Paytable at 768 by 1024, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
 2. Paytable at 1280 by 800, 2x: DONE, no change. The same 96 copies at 96 device px, so the numbers in item 1 hold.
 3. ui reply check: 0 replies on origin/main (2026-12-03).
+3. ui reply check, ninety-fifth repeats: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-sixth (2026-12-03)
+Written when the ninety-fifth queue closed. The sweeps of copies at drawn sizes are now all passing, so the next items check something other than PSNR. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Diamond 128 copy, a decision for the games lane (see the ninetieth note): write a one-line proposal in `docs/lanes/cross-lane.md` under the art lane's heading, with the 47.7 dB figure at 88 px and the 39.6 dB figure for the 96 now drawn. Check: the line exists on main after the ship; no `slots.js` edit.
+2. Bytes per symbol set: measure the total size of the 288, 384 and halo 192 sets (`du -cb` on the files in `assets/symbols-3d/webp/`) and write the figures here. Check: three totals, and a note on which set a phone loads on a win (the 288 and 384 are the reel's; the halo 192 is fetched only on a win).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
