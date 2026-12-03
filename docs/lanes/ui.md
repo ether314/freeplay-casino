@@ -12037,3 +12037,25 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `dialog-widows.cjs --width 390` standing guard. Check: exit 0.
 
 Next: UI-W12-1.
+
+### UI-W12 readings (2026-12-03)
+
+- 1. PASS: `headings.cjs` three runs in a row: clean each time (281 routes at 390 px).
+- 1. PASS: `name-check.cjs` three runs in a row: 280 headings compared, 0 without a heading, 0 mismatches each time (exit 0). Both flake fixes hold.
+- 2. PASS: `text-widows.cjs --widths 390`: 1431 paragraphs and titles, 0 one-word last lines outside the lobby (exit 0).
+- 3. PASS: `return-text.cjs --paytable`: 10 Paytable returns checked, 0 mismatches (exit 0).
+- 4. PASS: `tap-size.cjs --width 390` (all routes): 3771 pointer targets checked, 0 under 44 px (exit 0).
+- 5. PASS: `dialog-widows.cjs --width 390`: 294 dialogs, 0 one-word last lines (exit 0).
+- Section UI-W12 closed.
+
+## Section UI-W13: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs contrast --ids arcade --widths 1366` (the laptop width's Arcade text, after the copy and table work). Check: clean.
+2. Vision: `arcade-hud.cjs --widths 320` (the narrowest width's stat boxes). Check: exit 0.
+3. Vision: `picture-gap.cjs --min 10 --width 320`. Check: exit 0.
+4. Vision: `fold-check.cjs --width 320 --height 568` (the smallest phone's main action, a recorded count, not a gate). Check: the count is recorded; no route added.
+5. Vision: `small-text.cjs --below 11 --width 320` standing guard. Check: 0 player-read text under 11 px.
+
+Next: UI-W13-1.
