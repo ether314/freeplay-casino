@@ -13795,3 +13795,14 @@ Next: UI-W109-1 (the arcade HUD at 320 and 390 px).
 - UI-W109 item 2 DONE: `return-text --lobby`: 254 tiles state a return, 239 compared with the header, 5 with the note, 0 mismatches (exit 0). Next: UI-W109-3 (`sr-names`).
 - UI-W109 item 3 DONE: `sr-names`: 281 routes at 390 px, every visible control has a name (exit 0). Next: UI-W109-4 (`landscape-check --viewports 568x320`).
 - UI-W109 item 4 MEASURED (my check had no exit-0 target; the tool exits 1 on the height limit): `landscape-check --viewports 568x320`: 281 screens, sideways scroll 0, dialogs opened 295 with Close out of reach 0; main action below the 320 px height 263 (the recorded height limit, not a sideways fault). The lobby's first tile sits 1381 px down at this height (the progress card and hero come first, a recorded limit). No change. Next: UI-W109-5 (`fold-check`).
+- UI-W109 item 5 DONE: `fold-check` at 390 by 844: 262 action buttons, 5 fold (keno, kenoboost, roulette, rouletteboost, wheel), all recorded scroll-by-decision limits; none on the arcade or progress routes; gaps above the stage outside the band 0. The tool exits 1 on those recorded folds, so this is a measured pass for item 5, not a new fault.
+
+## Section UI-W110: the next Vision list (2026-12-03)
+
+The UI-W109 list is measured with no new fault. Five new Vision items, each with its check:
+  1. Lobby tile hover on touch: the lift is for `(hover: hover)` only; `node tools/ui/audit.cjs --ids lobby --widths 390` stays clean and no tile holds a hover state after a tap (a computed read after `tap`).
+  2. Keno and roulette Play buttons: the fold is a recorded limit; confirm the button's own tap size and text at 390 px with `tap-size --ids keno,roulette`, 0 under 44 px.
+  3. Lobby search field at 390 px: `audit keyboard --ids lobby --widths 390` covers it; add a check that the field's label and placeholder do not clip (`text-widows --widths 390 --ids lobby`, 0 lone words).
+  4. Wheel Spin reach: the Spin button folds at 1008 px; measure the stage gap above it with `fold-check` and record whether the gap is inside 8 to 24 px.
+  5. Reduced-motion progress route: `prefers-reduced-motion: reduce` keeps the progress card's button states; a computed read of `.pg-open` transition at 390 px in both modes.
+Next: UI-W110-1 (the lobby tile hover on touch).
