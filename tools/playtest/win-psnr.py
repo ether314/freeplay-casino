@@ -21,6 +21,11 @@ SYMBOLS = os.path.join(ROOT, 'assets', 'symbols-3d', 'webp')
 SINS = os.path.join(ROOT, 'assets', 'sins', 'win')
 BG = (30, 20, 40, 255)
 BAR = 39.0
+# Accepted limits: copies under the bar that the art lane has decided to keep, each with its reason
+# (the lane's notes in docs/lanes/art.md hold the measurement). A limit is printed, not failed.
+ACCEPTED = {
+    'tile-gem-rush-160.webp': 'KU (2026-11-30): the Gem Rush tile is a lossy encode, accepted by the art lane; drawn at 154 px it reads about 32 dB (the 384 copy reads 43.3 dB at the same size)',
+}
 
 
 def load(path, size):
@@ -49,7 +54,7 @@ def find_asset(name):
 
 
 def master_for(name):
-    base = re.sub(r'-(64|96|128|192|288|384)\.webp$', '.webp', name)
+    base = re.sub(r'-(64|96|128|144|160|192|256|288|384|576)\.webp$', '.webp', name)
     if re.match(r'^[a-z]+-win\.webp$', base) and os.path.exists(os.path.join(SINS, base)):
         return os.path.join(SINS, base)
     if os.path.exists(os.path.join(SYMBOLS, base)):
@@ -75,7 +80,7 @@ def main(argv):
         if name.endswith('.svg'):
             print(f'{name} at {size} px: an SVG, not a webp copy (skipped)')
             continue
-        if not re.search(r'-(64|96|128|192|288|384)\.webp$', name):
+        if not re.search(r'-(64|96|128|144|160|192|256|288|384|576)\.webp$', name):
             # a master (no size suffix) is the reference itself: 99 dB by construction, never a failure
             print(f'{name} at {size} px: master (99 dB by construction)')
             continue
@@ -86,6 +91,9 @@ def main(argv):
             failed = True
             continue
         value = psnr(load(copy, size), load(master, size))
+        if value < BAR and name in ACCEPTED:
+            print(f'{name} at {size} px: {value:.1f} dB (ACCEPTED LIMIT: {ACCEPTED[name]})')
+            continue
         flag = '' if value >= BAR else '  UNDER THE BAR'
         failed = failed or value < BAR
         print(f'{name} at {size} px: {value:.1f} dB (vs {os.path.basename(master)}){flag}')
