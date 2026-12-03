@@ -7460,3 +7460,13 @@ Queue, one-hundred-ninety-third (2026-12-03)
 1. Lobby at 2560 by 1440, 2x, no scroll (the largest 2x first screen, not yet measured): `SIZES=2560x1440@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named (the tile's 384 copy at 308 px is the one to watch).
 2. Win sweep at 1280 by 720, 2x, sins only (the 288 sins at a common 2x size, not yet run for the sins at this width): `IDS=lust SIZES=1280x720@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 copy line at 190 to 240 px reads 39 dB or more, or a line saying no 288 drew.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-ninety-third, results (2026-12-03)
+1. Lobby at 2560 by 1440, 2x: DONE. RESULT every icon at or above 39 dB (12 raster icons, 1 vector skipped). Lowest: the Gem Rush tile's 384 copy at 308 px, 39.8 dB (the watch row); die-5-192 at 218 px 40.3; die-4-192 at 213 px 40.8.
+2. Sins at 1280 by 720, 2x: DONE. RESULT every copy at or above 39 dB, but NO COPY MEASURED: 16 lines, all masters (envy, greed and the rest at 208 to 214 px, 99 dB by construction). The sins' 288s did not draw at this size.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-ninety-fourth (2026-12-03)
+1. The sins' 288s need a draw that picks the copy: a headless probe that forces the 288 slot rather than spinning for it. Write `tools/playtest/sin-copy-probe.cjs` (new, committed) that opens the sins' win picture at 1280 by 720, 2x, and checks which `<img>` the page chose (its `srcset` and `currentSrc`). Check: the probe prints the chosen file per sin at 212 px; each copy named in the output is compared with `python3 -I tools/playtest/win-psnr.py 212 <copy>`. Done when the probe runs in under two minutes and the lines are in the watch table.
+2. Lobby at 1280 by 800, 2x, after the 2560 run (the common 16:10 laptop at 2x, not yet run for this lobby): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
