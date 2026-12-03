@@ -17092,3 +17092,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Wheel's stage at 252 px checked for the wheel's pointer clipping at 390 (a screenshot read). Check: the pointer visible.
 
 - Next: UI-W229-1.
+
+## UI-W229 results (checks run, no visual change needed)
+
+- W229-1 Wheel Spin at 390 by 844, scroll 0, 252 px stage: Spin bottom 832 (top 772). At 320: bottom 830. Pass (under 844).
+- W229-2 Roulette sticky panel: at scroll 0 the grid sits below the fold (grid bottom 1575) and the panel is not yet stuck, so no overlap. While the board scrolls past, the panel (272 px tall) covers up to 340 px of spots at scroll 600 and 90 px at 900, then releases at 1100. Decision: keep. The panel is the reason Spin is reachable without scrolling to the bottom, and the board is scrollable past it. Recorded; no change.
+- W229-3 Dice Roll at 390 by 844: bottom 827, felt bottom 456. Audit `--ids dice --widths 390` exit 0. Pass.
+- W229-4 Keno pay row at 390: bottom 1321, Play top 1409 (no overlap at scroll 0; the pay row is not sticky). Pass.
+- W229-5 Wheel pointer at 390 and 320 (2x screenshot read): pointer, all five segments and the 12x label visible; wheel round. Pass.
+
+## Section UI-W230: next queue (each with its check)
+
+1. Roulette phone panel height: measure the sticky panel's height (272 px at 390) and list which controls are in it. Check: the panel is 240 px or less with every control still at 44 px or more (`tap-size.cjs --width 390 --ids roulette`), or record why it stays.
+2. Wheel pays table header: "PAYS ON YOUR STAKE" wraps to two lines at 390. Check: one line or a recorded reason (`text-widows.cjs`, no new widows).
+3. Keno Play at 390 after a full pick of ten: the Play button's bottom under 844 at scroll 0 (measured after the picks). Check: recorded; a fix only if it is below the fold and a one-line change moves it up.
+4. Vision: the Lucky Numbers screen at 320 by 844: the first Quick pick button's bottom. Check: `fold-check.cjs` lists no Lucky Numbers entry.
+5. Vision: the Dice felt's last row against Roll at 320 by 844 (overlap in px). Check: overlap 0 or recorded.
+
+- Next: UI-W230-1.
