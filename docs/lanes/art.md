@@ -119,13 +119,13 @@ Each has its check; take the first one with no block.
 
 ### Vision (round thirty-four, 2026-12-03; round thirty-three is closed: items 1 to 5 done, item 5 with a ui handoff)
 
-1. (QUEUED) Gem Rush at 1440 by 900 phone-landscape check is not covered: `node tools/ui/landscape-check.cjs --viewports 844x390 slots gem3d`. Check: no picture cut by the viewport; the SPIN height limit is the recorded one, not a new art issue.
+1. (DONE 2026-12-03, PASS, recorded limit) Phone landscape at 844 by 390 on the Gem Rush routes: no sideways scroll on `slots`, `slotsboost`, `gemhd` or `gem3d`; SPIN sits below the viewport at 958, 958, 1006 and 1020 px, the round-eleven height limit, not a new issue. `landscape-check.cjs` runs every route whatever routes are named (its route arguments are not read), and its exit 1 is the recorded count of 262 main-action limits. Original item: a phone-landscape check on the Gem Rush routes at 844 by 390.
 2. (QUEUED) Gem Rush big win at 768 by 1024 (the portrait tablet): `node tools/playtest/bigwin-shot.cjs <dir> 768 1024`. Check: a read by eye, no halo cut; the ribbon handoff is the only known item.
 3. (QUEUED) Gem Rush halo copies at the win picture's size: `ref-check.cjs` checks the -288 copy; check the 3x phone draws it at most 1.5 times its box with `picture-sizes.cjs` on the Gem Rush route. Check: no picture over 1.5 times its drawn size.
 4. (QUEUED) Gem Rush phone weight after the round thirty-three breakdown: the fonts (30 KB) are the lobby's and the game's shared font files; record whether they load on the Gem Rush route. Check: a note in this section with the answer, no change.
 5. (QUEUED) Gem Rush route at 1024 by 768 landscape tablet, 2x: `node tools/assets/check-sharpness.cjs --dpr=2 --width=1024 slots`. Check: exit 0, no soft raster image named.
 
-Round thirty-four: queue open (items 1 to 5). Next: item 1.
+Round thirty-four: item 1 is done; items 2 to 5 are queued. Next: item 2.
 
 ### Vision (round thirty-three, 2026-12-03; round thirty-two is closed: items 1 to 5 pass)
 
