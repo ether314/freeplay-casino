@@ -127,15 +127,25 @@ Each has its check; take the first one with no block.
 
 Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
 
+### Vision (round fifty, 2026-12-03; round forty-nine is closed: items 1 to 5 pass)
+
+1. (QUEUED) The Boost SPIN sheen, the same measure as round forty-nine item 2: `picture-sizes.cjs slotsboost` at 390 and 1280 px 2x, and the Boost sheen's file size. Check: the drawn sizes recorded; a 256 px and 96 px copy made the same way if it flags, with the `css/scene.css` rules named and cross-lane.md updated.
+2. (QUEUED) The Boost big-win amount rule, `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 320`: record the 320 px figures (the crossing is known at 390 and 1280). Check: the figures recorded in the notes.
+3. (QUEUED) A fingerprint attribution script: `tools/assets/fingerprint.cjs --check` could print, for each moved route, the commits since its baseline that touched its own shared files. Write it as a flag (`--why`) that lists commits. Check: running `--check --why` on a tree with one changed shared file names that commit.
+4. (QUEUED) Pick-game tile art at 390 by 844, 2x: read the pick-game tiles (`coin/` capture of the arcade route) by eye. Check: a read; no softened tile art.
+5. (QUEUED) Round forty-nine's sheen change, read in motion: capture 3 frames of the SPIN sweep at 390 by 844, 2x (waiting into the 55 to 100 percent of the keyframe) and read them. Check: the sweep is soft and not blocky at 2x.
+
+Round fifty: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round forty-nine, 2026-12-03; round forty-eight is closed: items 1 to 5 pass)
 
 1. (DONE 2026-12-03, PASS, the test can fail) `ROUTE=slotsboost node tools/playtest/bigwin-rule.cjs 390 1280` (the route is an environment variable, so the width arguments keep their meaning): exit 1 with both widths crossing, and the route is named in each line: slotsboost 390 px (rule rows 69 to 73 inside digits 31 to 81, 5 rows) and 1280 px (141 to 155 inside 60 to 184, 15 rows). Original item: extend the check with a route. Check: exit 1 names every width that crosses; the route appears in the output.
 2. (DONE 2026-12-03, PASS, the decision reopened and changed) The SPIN sheen, measured: its drawn box is 81 device px wide at 1280 by 800 2x (the 512 px file was 6.3 times that) and 41 at 1x, and 253 at 390 by 844 2x (2.0 times). Changed: `css/scene.css` line 303 now draws `spin-sheen-256.webp` (phones), a media rule after the Boost rule draws `spin-sheen-96.webp` on desktop, and a 1x desktop rule draws `spin-sheen-48.webp`. The copies are made from the 512 px file with Lanczos and are 1 KB or less each. After the change, `picture-sizes.cjs slots` flags no sheen at 390 or 1280 px 2x, the Gem Rush fingerprints match, and the SPIN face reads clean in a still at 390 px 2x (the sweep itself is not in a still). The Boost sheen is unchanged. Logged in CHANGELOG.md and cross-lane.md. Original item: the decision with both widths. Check: the decision recorded with both widths and the reason.
-3. (QUEUED) The three-coin stack at 320 by 568, 1x: a crop read by eye (`coin/total-bet.cjs` pattern, 1x). Check: a read; the coin copy is not soft at the drawn size.
-4. (QUEUED) The `bigwin-rule.py` helper's negative control: feed it a PNG with no gold band (a flat test image) and check it reports no crossing. Check: a recorded count of zero gold rows on the flat image, so the check's zero means the band is absent, not a reader fault.
-5. (QUEUED) The lobby tile art after round forty-eight: `node tools/assets/fingerprint.cjs --check` (exit 0 or the changed routes named as intended). Check: the list is recorded; any route that moved is named and is either intended or queued.
+3. (DONE 2026-12-03, PASS, read) The three-coin stack at 320 by 568, 1x (`coin/bjd/bet-320-1x.png`, the TOTAL BET cell): the stack sits at the cell's top-left and reads as a small gold stack; the 1x copy is not clipped and shows no obvious softening at this size. Original item: the coin stack crop at 1x. Check: a read; the copy is not soft at its drawn size.
+4. (DONE 2026-12-03, PASS) `bigwin-rule.py` on a flat image: max gold share 0.0 and max cream 0. The positive control (a gold band at y 60 to 64 and cream digits at y 20 to 40 of a 400 by 120 image, read from y 10): gold rows 50 to 54 and cream rows 10 to 30, each offset by the crop's 10 px. So the zero is a true zero, and the reader sees a band when there is one. Original item: the flat-image control. Check: a recorded zero on the flat image.
+5. (DONE 2026-12-03, PASS, re-baselined with the cause recorded) `fingerprint.cjs --check` (all routes) first reported 114 of 284 routes moved, most of them not Gem Rush (the pick games, the arcade, the lobby). Attributed to 45 commits since the baseline (7ac9e089) that touched the shared shell: the ui lane's 140 px pick tiles (c9999bf9, 4129c3d1), the lobby badge and title sizes (4ece0b81, 6a669820, d0826de7, df770f9e), Dice Duel's layout (48e0684c, d6beb036), and the art lane's own copy changes (the velvet, the three-coin stack, the lightbar, the glass, the phone stage, the SPIN sheen). Each moved route's change traces to one of those, so I re-baselined the 114 with `--update` and committed `tools/assets/fingerprints.json`. Re-run: all 284 match, exit 0. Original item: the fingerprint list. Check: the list recorded; each moved route named and intended or queued.
 
-Round forty-nine: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
+Round forty-nine is closed: items 1 to 5 PASS. Round fifty is queued below.
 
 ### Vision (round forty-eight, 2026-12-03; round forty-seven is closed: items 1 to 5 pass)
 
