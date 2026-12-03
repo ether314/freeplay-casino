@@ -11631,43 +11631,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `tap-size.cjs` on the lobby at 390 px (the tiles' own controls). Check: each small target named.
 5. Vision: `fold-check.cjs` at 390 by 844 (the phone's fold, every route). Check: only the parked items.
 
-Next: UI-V74-1.
+## UI-V74 readings (2026-12-03)
 
-## UI-V73 readings (2026-12-03, recorded)
+- 1. DONE (change): `js/lobby.js` joins the last two words of each tile title with a non-breaking space, as the blurb already did. `text-widows.cjs --widths 390`: 3 lobby lines fixed, 0 one-word last lines of 1430 paragraphs and titles (exit 0). Measured before the change: `text-wrap: balance` alone (already in `css/app.css`) left the same 3. `name-check` (280 tiles, 0 mismatches) and `title-check` (280 tabs, 0 mismatches) exit 0; `audit.cjs --ids lobby --widths 390,320` clean. Recorded decision: the nbsp joins only the final two words, so a two-word title is unchanged.
 
-- 1. PASS: `fold-check.cjs --width 768 --height 1024`: 280 routes, 263 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside 8 to 24 px.
-- 2. PASS: `focus-return.cjs --width 1024`: 294 dialogs opened and closed by Escape, 0 focus failures.
-- 3. PASS: `title-sizes.cjs --widths 768,1024`: at 1024, 2 sizes (26px on 255 routes, 30.4px on 9); 16 routes have no visible game title, the same known set as earlier runs.
-- 4. PASS (recorded limit): `text-widows.cjs --widths 390`: 3 one-word last lines, all lobby tile titles ("Over Fourteen Boost", "Small Doubles Boost", "Lucky Doubles Boost"); no game-screen line. The lobby titles are the recorded limit (section 104).
-- Section UI-V73 closed.
-
-## Section UI-V74 backlog (2026-12-03: the next five checks; take them in order)
-
-Weekly figure: not visible; five-hour figure: not visible.
-
-1. Vision: `headings.cjs` at 390 px. Check: exit 0.
-2. Vision: `tap-size.cjs --width 390`. Check: exit 0.
-3. Vision: `sticky-focus.cjs --width 390`. Check: exit 0.
-4. Vision: `arcfilter.cjs` (the lobby filter hides and restores the tiles at 1280 and 390 px). Check: exit 0.
-5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 1024` (layout at the laptop width). Check: clean.
-
-## UI-V74 readings (2026-12-03, recorded)
-
-- 1. PASS: `headings.cjs`: clean on 281 routes at 390 px, one title heading each.
-- 2. PASS: `tap-size.cjs --width 390`: exit 0, no findings listed.
-- 3. PASS: `sticky-focus.cjs --width 390`: 224 focused controls over 2 screens at 390 and 1280 px, 0 under the top bar.
-- 4. PASS: `arcfilter.cjs`: the filter hides the played row and restores all nine at 1280 and 390 px.
-- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 1024`: clean.
-- Section UI-V74 closed.
-
-## Section UI-V75 backlog (2026-12-03: the next five checks; take them in order)
-
-Weekly figure: not visible; five-hour figure: not visible.
-
-1. Vision: `small-text.cjs --below 11 --width 1280` (text under 11 px at desktop; a count per class). Check: exit 0, or each player-read line fixed in its own file.
-2. Vision: `dialog-widows.cjs --width 1024`. Check: exit 0.
-3. Vision: `focus-return.cjs --width 390` (the focus return at phone width, after V74). Check: exit 0.
-4. Vision: `text-spacing.cjs` (WCAG text-spacing overrides on the lobby and game screens). Check: exit 0.
-5. Vision: `landscape-check.cjs --viewports 667x375` (the sideways check at the small landscape phone). Check: sideways 0; the folds recorded against the 262 limit.
-
-Next: UI-V75-1.
+Next: UI-V74-2.

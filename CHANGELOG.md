@@ -88,6 +88,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: lobby tile titles no longer leave one word alone on the last line
+
+- The last two words of each lobby tile title are kept together (`js/lobby.js`), so a three-word name such as "Over Fourteen Boost" wraps as "Over" and "Fourteen Boost", not "Over Fourteen" and "Boost". At 390 px the one-word last lines go from 3 to 0. Names and tab titles are unchanged (`name-check` and `title-check` clean).
+
 ## UI lane: the Arcade filter label breaks in two balanced lines at 320 px
 
 "Only games I have not played yet" left "yet" alone on its last line at 320 px. The filter label is now an inline-block with balanced wrapping, so it breaks as "Only games I / have not played yet". The filter check passes at 390 and 1280 px, and the layout and keyboard audits are clean on the Arcade and Progress pages.
