@@ -20391,3 +20391,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9ci-4 (Vision): the featured link's hover lift is guarded by `(hover: hover)` too. Check: the rule is inside the guard. Files: css/app.css only if it fails.
 5. UI-V9ci-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ci-1.
+
+## UI-V9ci results (2026-12-03): all pass, no code
+- V9ci-1: the tile's "ENTER" cue is visible without hover at 390 (display, visibility and opacity all show it). Pass.
+- V9ci-2: the tile lift (`.tile:hover`, css/app.css:181) is inside `@media (hover: hover)`. Pass.
+- V9ci-3: `prefers-reduced-motion: reduce` sets `.tile:hover` to `transform: none` (css/app.css:560). Pass.
+- V9ci-4: the featured card has no lift; its hover is an underline (css/app.css:164), which is harmless on a sticky touch hover. Pass as designed.
+- V9ci-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9cj (the UI-V9ci queue is done).
+
+## Section UI-V9cj: next queue (2026-12-03)
+1. UI-V9cj-1 (Vision): the featured card's underline on hover is not the only cue: its focus ring is visible on keyboard focus at 390. Check: `a.featured` computed outline on focus-visible is not none. Files: css/app.css only if it fails.
+2. UI-V9cj-2 (Vision): the tiles' `:focus-visible` ring is at least 2 px at 390. Check: computed outline width on a focused tile. Files: css/app.css only if it fails.
+3. UI-V9cj-3 (Vision): the reduced-motion rule keeps the focus ring for tiles (the ring is not motion). Check: under `prefers-reduced-motion` the tile's outline is still solid. Files: css/app.css only if it fails.
+4. UI-V9cj-4 (Vision): the "Your numbers" button has a hover state inside `(hover: hover)`. Check: the rule guard in css/app.css. Files: css/app.css only if it fails.
+5. UI-V9cj-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cj-1.
