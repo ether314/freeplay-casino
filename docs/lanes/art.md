@@ -4411,3 +4411,14 @@ Written from the lane goal when the seventy-sixth queue closed (the sizing sweep
 Items 1 to 4 are closed; item 5 closes the queue.
 
 Next: the seventy-eighth queue, from the same look at the lobby at 390 by 844, 2x (the tiles, the search results and the first-load tile sizes), to be written in the next run.
+
+Queue, seventy-eighth (2026-12-03)
+Written when the seventy-seventh queue closed: a look at the lobby at 390 by 844, 2x.
+
+1. DECIDED 2026-12-03, no static defect: the lobby's top (`q28/q77/lobby-390.png`). The hero's pink gem sits on the dashed border and reads as intended; the greeting, the daily card and the progress card are clean.
+2. DECIDED 2026-12-03, no static defect: the lobby's search for "Gem" (`q28/q77/lobby-tiles-390.png`). The base Gem Rush tile (its crown, diamond and ring art) and the 3D tile (crown, diamond and seven) both render crisp at phone width.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue. The lane's look at the product (the screens, the tiles and the 3D machine) has found no static art defect in this queue. The open items remain the ui questions (the Close overlap at 320 px, the Paytable note) and the two decided questions above.
+
+Next: the seventy-ninth queue, to be written from the Vision list in the next run.
