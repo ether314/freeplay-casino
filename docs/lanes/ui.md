@@ -23267,3 +23267,29 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the hero coin and title keep a single reading order for screen readers (the heading comes first). Check: probe the first heading's position in the DOM against the hero's other text.
 2. Game screens: the paytable dialog opens from a button with an accessible name that names the game. Check: probe the Paytable button's name on dice.
 - Next: UI-W393-1.
+
+## UI-W393 results (2026-12-03)
+- 1. Lobby reading order: `H1 "Welcome to the House"` comes first, then `H2 "The Gaming Floor"`. Pass.
+- 2. Paytable button name on dice: no button on dice has "Paytable" in its text or aria-label, so the probe found nothing. Not resolved: the Paytable control is not labelled that on dice, and I have not yet found which control opens it. Open as UI-W394-1, so the next run finds the control before judging its name.
+
+## Section UI-W394: the Paytable control
+1. Find which control opens the Paytable on dice (grep `js/games/dice.js` and `js/ui.js` for the dialog it opens, then the button that calls it). Check: a probe that opens the Paytable on dice and reports the opener's accessible name.
+2. If the name does not say "Paytable" or the game, record it and fix the label in its file (one line). Check: the same probe reads the new name.
+- Next: UI-W394-1.
+## UI-W373-1 result (2026-12-03)
+- Tile captions in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 12.08:1 ("Player-favored · reveal safe cells" on rgb(28,15,20)), highest 12.34:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W374: queue (each with its check)
+1. Re-measure the hover-state figures recorded before the tool fix (`--hover`, no wait, at the widths they were first measured): lobby header controls (`header button, header a`, 1280 px, UI-W331-1) and lobby filter pills (`.filters .filter`, 390 px, UI-W335-1). Check: each re-measured lowest is at least 4.5:1; a changed figure is recorded beside the old one.
+- Next: UI-W374-1.
+
+## UI-W374-1 result (2026-12-03)
+- Lobby header controls in hover at 1280 px (UI-W331-1): re-measured lowest 10.98:1 ("Sound on"), same as before. Pass.
+- Lobby filter pills in hover at 390 px (UI-W335-1 hover family): re-measured lowest 9.47:1 ("All games · 280"), same as before. Pass.
+- These two were not affected by the stale-box fix, because their boxes did not move on hover.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W375: queue (each with its check)
+1. Vision: check the lane notes' newest result blocks for a hover figure recorded before the fix, and mark each one "re-measured" or "not re-measured" in a single line. Check: every hover-state block from UI-W331 onward carries one of the two marks.
+- Next: UI-W375-1.
