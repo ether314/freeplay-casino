@@ -17159,6 +17159,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W230-3 Keno Play at 390 after ten picks: top 1409, bottom 1469, enabled. Below the fold at scroll 0, as recorded in UI-W228 (Play sits under the board by design; one scroll reaches it). Decision: keep; no one-line change moves it up without shrinking the board. Recorded.
 - Next: UI-W230-4 (Lucky Numbers first Quick pick at 320 by 844, via fold-check).
+- W230-4 Lucky Numbers at 390: `fold-check.cjs` lists only keno and kenoboost below the fold (Play bottom 1469), no Lucky Numbers entry. Pass.
+- W230-5 Dice at 320 by 844: Roll 789 to 841 (in view), felt bottom 434, no overlap, no sideways scroll. Pass.
+
+## Section UI-W231: next queue (each with its check)
+
+1. Wheel pays header at 320: still two lines (48 px). Check: `node tools/ui/text-widows.cjs` shows no new widow, and the header is one line at 320 without overflow (`audit --ids wheel --widths 320`), or record that the wrap stays.
+2. Roulette sticky panel at 390: the Spin button's bottom at scroll 0 once the board is in view (measured). Check: `tap-size.cjs --width 390 --ids roulette` shows no new target under 44 px from this change.
+3. Lottery at 390 by 844: the Draw button's bottom position (measured). Check: `fold-check.cjs` lists lottery only if it is below 844; a one-line fix if so.
+4. Vision: keno's board at 390 with the ten-pick Play below it: the gap between the board and the pay row (measured). Check: gap 8 to 24 px or recorded, `picture-gap.cjs --min 8`.
+5. Vision: Blackjack's Deal at 320 by 844 (measured). Check: `fold-check.cjs` lists no blackjack at 320.
+
+- Next: UI-W231-1.
 
 ## UI-W201b result (2026-12-03): decision, no change
 - Weekly figure: not visible; five-hour figure: not visible.
