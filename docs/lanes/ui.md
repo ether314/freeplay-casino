@@ -14323,3 +14323,19 @@ Next: UI-W132-1 (the progress route at 390 px, screenshot).
   4. The top bar at 768 px (the header wrap, decided in UI-W135): look at a 2-row header against a 1-row header; decide to keep. Check: `audit --ids lobby --widths 768` exit 0.
   5. The lobby hero at 1024 by 768 (the desktop band with the coin beside the copy): screenshot, read the coin clearance. Check: heroph-style overlap read 0 px at 1024.
 - Next: UI-W140-5 (the lobby hero at 1024 by 768).
+- UI-W140 item 3 DECIDED (no change): the 320 px "Player-favored" chip keeps its hyphen break. Changing the label means editing the shared category text in `js/main.js` (games and features lanes read it) for a 320 px case only; the 390 px phone fix (UI-W139 item 4) covers the common width. Recorded as a limit.
+- UI-W140 item 4 DONE: `audit --ids lobby --widths 768`: clean (exit 0). The two-row header at 768 px is the decided wrap (UI-W135).
+- UI-W140 item 5 LOOKED and measured (lobby at 1024 by 768): the gem renders whole in the desktop band; the coin sits clear of the copy, 0 px overlap at 1024, 1280 and 1366 px (`heroov.js`).
+- UI-W140 is closed. Next: write the UI-W141 queue from the lane goal in the next cycle; the screen looks in this queue found two real faults (UI-W131 hero gem, UI-W139 filter chip) and they were the only ones fixed.
+
+## Section UI-W141: the queue, by looking (2026-12-03)
+
+- LOOKED (Your numbers at 390 px, `$S/numbers-390.png`): clean. The "This session" value wraps to two lines ("₿0.00 · 0 rounds · / 2s"), right aligned, readable; no change. The note fades under Close by design (sticky actions).
+- LOOKED (blackjack at 390 px): clean. Felt, shoe, chips and Deal fit; the DEALER and YOU labels sit at the table's sides as designed.
+- Queue, each a screen looked at as a player would, a fault fixed in a UI file, and the check that proves it:
+  1. Wheel at 390 px: screenshot the wheel and its Spin button. Check: `audit --ids wheel --widths 390` exit 0 plus the screenshot read.
+  2. Keno at 390 px: screenshot the board and the Play button. Check: `audit --ids keno --widths 390` exit 0 plus the screenshot read.
+  3. Roulette at 390 px: screenshot the layout and the bet row. Check: `audit --ids roulette --widths 390` exit 0 plus the screenshot read.
+  4. Slots at 320 px: screenshot the reels and the Spin button. Check: `audit --ids slots --widths 320` exit 0 plus the screenshot read.
+  5. Vault Rush at 390 px: screenshot the vault and its controls. Check: `audit --ids vaultrush --widths 390` exit 0 plus the screenshot read.
+- Next: UI-W141-1 (the wheel at 390 px).
