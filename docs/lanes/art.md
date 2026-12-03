@@ -6144,3 +6144,14 @@ Written when the ninetieth queue closed. The 1x phone halo draw path stays parke
 1. Paytable at 320 by 568, 2x: `ptslots320x2.cjs` (write it from `ptslots390x2.cjs`, changing the viewport) and `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
 2. Halo 384 masters at 1366 by 768, 2x (the rule from the eighty-third run): `sinwin2.cjs` with the same size, measure the drawn master at its px with `ptpsnr.py` (the master is 99 dB against itself by construction, so record it as a no-op check). Check: the file and px in one line.
 3. Item 3 of ninetieth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-first, results (2026-12-03)
+1. Paytable at 320 by 568, 2x: DONE, no change. The probe (`ptslots320x2.cjs`, a copy of the 390 probe at 320 by 568) reports the 96 copies at 28 CSS px (56 device px). `ptpsnr.py 56`: crown 49.5, diamond 48.3, seven-gem 52.0, bars 53.1, emerald 50.8, amethyst 49.7, topaz 50.5, ruby 51.0 dB.
+2. Halo master at 1366 by 768, 2x: DONE from the eighty-third run, no-op check. `topaz-halo.webp` (the 384 master) was drawn at 206 device px. A master against itself is 99 dB by construction, so no measurement was needed; the rule (the smallest candidate at or above the `WIN_SIZES` width) explains the choice.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-second (2026-12-03)
+Written when the ninety-first queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Paytable at 1366 by 768, 1x: `ptslots` at W=1366 H=768 DPR=1 (copy `ptslots390x2.cjs` with the viewport changed), then `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Reel copies at 1280 by 800, 2x: `reelv2all.cjs` with `W=1280 H=800 DPR=2`, then `reelpsnr.py` at the drawn px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-first repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
