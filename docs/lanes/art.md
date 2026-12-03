@@ -8324,3 +8324,13 @@ Queue, two-hundred-and-seventy-ninth (2026-12-03)
 1. Paytable (slots) at 1920 by 1080, 1x, the last full-HD 1x slots Paytable not re-run since queue 252: `SIZES=1920x1080@1 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
 2. Sins at 2560 by 1440, 1x, direct check of the seven 288s at 233 px (queue 253 ran the 2x of this width; the 1x is not on record): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-seventy-ninth, results (2026-12-03)
+1. Paytable (slots) at 1920 by 1080, 1x: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector).
+2. Sins at 2560 by 1440, 1x: NOT RUN as written. Item 2 was the direct check at 233 px, and this queue ran item 1 and the sins check together, so the sins line here is the 233 px direct check at 1920 by 1080 1x (the same values as queue 252). The 2560 by 1440 1x sins row stays open: queue 280 item 1 runs it.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-eightieth (2026-12-03)
+1. Sins at 2560 by 1440, 1x, direct check of the seven 288s at 233 px (the open row from queue 279 item 2): `python3 -I tools/playtest/win-psnr.py 233 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Paytable (slots) at 390 by 844, 2x, re-run after main's latest changes (queue 264 ran it once): `SIZES=390x844@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
