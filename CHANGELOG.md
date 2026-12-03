@@ -2,6 +2,10 @@
 
 The search field's clear button was the browser's 14px glyph. It is now a 32px target with a clear cross, and it clears the search as before (68 tiles back to 280 in the probe).
 
+## UI lane: Roulette's Spin stays on the phone's first screen
+
+On phones the bet panel (chips, total and Spin) sits under the 3-by-12 board, so Spin was 1181 px down at 320 px and 1795 px at 390 px. The panel now stays on the bottom edge of the screen while the board is read, so Spin is in view. Phones 560 px wide and under only; the board is still scrollable behind it.
+
 ## UI lane: every checkbox label on the phone has a 44 px tap area
 
 The Progress page's "Locked only" and "Unlocked only" filters were 24 px tall, and the Arcade's filter was too. Each checkbox label is now at least 44 px tall, with the box on its first line. The settings rows keep their own layout.
