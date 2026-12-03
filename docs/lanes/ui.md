@@ -1692,7 +1692,14 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Laps backlog 1044 (2026-12-03: the laps run from `sixcount`; 1044 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1044 is complete when items 1 and 2 are done)
 
 1. **Review lap at 390 px from `sixcount`.** DONE (2026-12-03). `shots --after sixcount --count 6 --widths 390` covered sixcountboost, coinstreak, coinstreakboost, diceduel, diceduelboost and pickthree; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Six Count Boost 102% (`simulate-sixcount` 102.0000%); Coin Streak 96% (`simulate-coinstreak` 96.0000% at each cash-out point) and its Boost 102% (102.0000%); Dice Duel 96% (copy 96.01%, `simulate-diceduel` 96.0069%) and its Boost 102% (copy 102.22%, 102.2184%); Pick Three of Ten 96% (`simulate-pickthree` 96.0000%). Pills and rungs against the math files: Six Count Boost 0.28, 1.77, 9.61 and 53.22 to 1; Coin Streak 1.92 to 30.72 (Boost 2.04 to 32.64); Dice Duel 0.91 and 1.05 to 1; Pick Three 4 and 9.2 to 1. Every one of these is an exact cent at ₿5.00. The YOU plaque in Dice Duel sits on the table's top rim, centred and not clipped; no change. Cursor for item 2: `pickthree`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1044d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`pickthree`).** DONE (2026-12-03). `shots --after pickthree --count 6 --widths 1280` covered pickthreeboost, doubles, acehunt, suithunt, wildtriple and wildtripleboost; each first frame read; `audit --ids --widths 1280` exit 0 (clean) and `fold-check` 0 folds and 0 gaps. Returns against the simulators: Pick Three of Ten Boost 102% (`simulate-pickthree` 102.0000%); Lucky Doubles 96% (`simulate-doubles` 96.0000%); Ace Hunt 96% in its header and 96.15% in its copy (96.1538%); Suit Hunt 96% (96.0000%); Crown Wild Triple 95.90% (`simulate-wildtriple` 95.9000%) and its Boost 102% in the header with 102.01% in its copy (102.0070%). Labels at a ₿5.00 stake, against the cent: Pick Three Boost 4.25 and 11.15 to 1 (₿21.25 and ₿55.75 of profit); Lucky Doubles 4.76 (₿23.80); Ace Hunt 11.5 (₿57.50); Suit Hunt 2.84 (₿14.20); Crown Wild Triple 720, 270, 54, 27 and 14 to 1 (₿3,600, ₿1,350, ₿270, ₿135 and ₿70); Crown Wild Triple Boost's cherries 17.94 to 1 (₿89.70). All exact, and each pay is the one its math file states (`pickthree-math.js`, `doubles-math.js`, `acehunt-math.js`, `suithunt-math.js`, `wildtriple-math.js`). No stage looked off-centre in the frames, so nothing was measured and no change was made. Cursor for block 1045 (a lap block): `wildtripleboost`.
+
+## Laps backlog 1045 (2026-12-03: the laps run from `wildtripleboost`; 1045 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1045 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `wildtripleboost`.** NEXT. Check, as written: `shots --after wildtripleboost --count 6 --widths 390 --out <scratchpad>/lap1045`, every first and scrolled frame read; `audit --ids` exit 0 and `fold-check` 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator; each label checked against the cent it pays at the ₿5.00 stake. Any stage that looks off-centre is measured before a rule is written. Record the cursor the shots print for item 2.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1045d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+
+## Laps backlog 1044 (2026-12-03: the laps run from `sixcount`; 1044 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1044 is complete when items 1 and 2 are done)
 
 ## Laps backlog 1043 (2026-12-03: the laps run from `reddog`; 1043 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1043 is complete when item 3 is recorded)
 
@@ -8356,6 +8363,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1044 item 2 done (1280 px `pickthree` to `wildtripleboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; no change. Block 1044 complete; block 1045 (laps from `wildtripleboost`) is next.
 - 2026-12-03: Laps backlog 1044 item 1 done (390 px `sixcount` to `pickthree`): six frames read, audit and fold-check clean; every return matches its simulator; pills and rungs are exact cents at ₿5.00; no change.
 - 2026-12-03: Laps backlog 1043 item 3 done: full `audit all` clean (layout 280, contrast 564, keyboard 281, arcade HUD 9) and `audit gap` clean (280 screens at 1280 px, after 12 changed files on main); block 1043 complete; block 1044 (laps from `sixcount`) is next.
 - 2026-12-03: Laps backlog 1043 item 2 done (1280 px `ladderboost` to `sixcount`): six first frames read, audit clean; every return matches its simulator; every label is an exact cent at ₿5.00 apart from the Ladder rung finding already logged; no change.
@@ -21974,6 +21982,23 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
 5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
 - Next: UI-W338-1.
+
+## UI-W338 results (2026-12-03)
+- 1. Lobby at 320 by 568: 0 of the tiles fully above the fold (the hero and progress card come first, by design). The Sound button at top 10 px and "Your numbers" at top 62 px, both in view. Pass for the header controls; the tiles are below the hero as designed.
+- 2. Game head (dice) at 320 by 568: back link and title both in view. Pass.
+- 3. Dice roll button at 390 by 844: top 466, bottom 512, above the fold. Pass.
+- 4. Crash at 320 by 700: the Bet button is at 711 to 763 px, below the 700 px viewport, so it is off the first screen. This is the known fold limit at 320 by 700 (recorded in UI-V9dr), not a new finding. Recorded; no change.
+- 5. Keno's bet line at 560 and 561 px (700 tall): static at both. The sticky rule is `max-width: 560px`, so at 561 the line is static already; the edge is consistent. Pass. No change.
+
+Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it are above.
+
+## Section UI-W339: next queue (each with its check)
+1. Crash's Bet button on the 320 by 700 first screen: decide whether the sticky dock's Bet line should go static on short screens, like keno's. Check: its bottom is inside the viewport at first view after the change, or recorded as the same limit.
+2. Sound and "Your numbers" hit targets at 320 by 568 (the header): at least 44 px. Check: rects recorded here.
+3. The lobby hero's `h1` font size at 320 by 568 (readable): at least 24px. Check: computed size recorded here.
+4. Gem Rush 3D (`gem3d`) at 390 by 844: the first action button above the fold. Check: rect recorded here.
+5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
+- Next: UI-W339-1.
 ## UI-W339 results (2026-12-03)
 - W339-1 lobby filter chips at rest at 320 px: 5 measured, lowest 9.47:1, highest 16.98:1. Pass.
 - W339-2 lobby tile titles at rest at 320 px: 280 measured, lowest 13.43:1, highest 13.72:1. Pass.
@@ -21983,7 +22008,6 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 1. Lobby hero text (`.hero h1, .hero p`) at rest at 390 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
 2. Lobby hero text (`.hero h1, .hero p`) at rest at 1280 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
 - Next: UI-W340-1.
-=======
 ## UI-W336 result (2026-12-03), decision shipped
 - Change: css/app.css, new rule `@media (max-width: 560px) and (max-height: 760px) { .game.keno .bj-panel > .bet-line { position: static; } }` after the keno dock block.
 - Before (320 by 700): bet line sticky at top 625, covering 75 px of the board's bottom row on first view.
@@ -21998,8 +22022,6 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 2. Keno at 390 by 844: the 75 px cover is a recorded limit at heights above 760. Check: a probe at 390 by 844 with the sticky line measuring the board's visible rows, recorded here as a decision (keep sticky, or make static).
 3. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` after each change.
 - Next: UI-W337-1.
->>>>>>> origin/main
-=======
 
 ## UI-W337 results (2026-12-03), decisions, no code change
 - 1. Roulette at 320 by 700: the sticky dock (top 444) covers 161 px of the wheel (`.wheel-wrap`, 317 to 605), 56% of it. Decision: keep the dock sticky. Making it static would put Spin below the number board, off the first screen. Shrinking the wheel cannot clear it: the sticky dock sits about 127 px below the wheel's top, so the wheel would need to be under 127 px tall, too small to play. Recorded limit; the wheel is 44% visible and Spin is visible at all times. Owner may choose a different trade-off; not queued.
@@ -22013,7 +22035,6 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
 5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
 - Next: UI-W338-1.
->>>>>>> origin/main
 
 ## UI-W340 results (2026-12-03)
 - W340-1 lobby hero text at rest at 390 px: 2 measured, 1 exempt (gradient-filled title), lowest 13.77:1, highest 14.38:1. Pass.
