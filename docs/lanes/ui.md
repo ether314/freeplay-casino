@@ -12101,3 +12101,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `tap-size.cjs --width 1280 lobby` standing guard. Check: 0 under 44 px on lobby tiles, or the list recorded.
 
 Next: UI-W15-1.
+
+### UI-W15 readings (2026-12-03)
+
+- 1. DECISION (recorded, no change): keep the phone-height condition. About 260 game main actions sit below the fold at 320 by 568, 390 by 844 and 667 by 375, because the stage is tall. REVIEW.md (2026-11-24) already holds the person-only question "is that acceptable, or should the hero be shorter on a short screen". Alternatives rejected for now: (a) shrinking every game's stage, which changes game-lane files and every game's screenshot review; (b) a sticky bottom action bar on all game screens, which would cover the stage on those 260 screens and needs a per-game review first. Option (b) is the candidate for a future ui section if the person answers that the fold is not acceptable. The lobby hero's height on a short screen is the same question and is also person-only.
+- 2. READ by eye (scratch screenshot `w5--390.png`, lobby at 390 px): the hero, the daily tokens card and the progress card read top to bottom; nothing is cut off. The session chip is hidden at 390 px (it is `display: none` there and shown at 1280 px, measured), so there is no sign text to check at that width; the net is shown in "Your numbers". No change.
+- 3. PASS: `audit.cjs contrast --ids lobby --widths 320`: clean (exit 0).
+- 4. PASS: `picture-gap.cjs --min 10 --width 390`: 101 pictures, none closer than 10 px (exit 0).
+- 5. RECORDED (not a gate): `tap-size.cjs --width 1280 lobby`: 386 pointer targets, 5 under 44 px, all the lobby's filter buttons (36 px tall, 112 to 196 px wide). Same desktop-width case as UI-W6-1; at 390 px the lobby has 0 under 44 px. No change.
+- Section UI-W15 closed.
+
+## Section UI-W16: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs contrast --ids arcade,progress --widths 320` standing guard at the narrowest width. Check: clean.
+2. Vision: `dialog-widows.cjs --width 1280` standing guard. Check: exit 0.
+3. Vision: `focus-return.cjs --width 1280` standing guard. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 320` (at most two title sizes). Check: exit 0.
+5. Vision: `text-widows.cjs --widths 320` standing guard. Check: no game-screen one-word line.
+
+Next: UI-W16-1.
