@@ -7075,3 +7075,13 @@ Queue, one-hundred-sixty-second (2026-12-03)
 1. Asset reference check: `node tools/assets/check-assets.cjs` (the art lane's own check on the assets folders; exit code read directly, not through a pipe). Check: exit 0; any missing file or broken reference named in the notes and fixed.
 2. Reference check for the copies: `node tools/assets/ref-check.cjs` if it exists, otherwise the notes name the check that covers the `symbols-3d/webp` copies. Check: exit 0; the new copies (crown-halo-128, tile-gem-rush-192, the nine 144 copies, star-burst-288) named as unreferenced by design where no code requests them yet.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-second, results (2026-12-03)
+1. `node tools/assets/check-assets.cjs`: DONE, exit 0. 178 paths exist; the lobby and 283 routes load with no failed request.
+2. `node tools/assets/ref-check.cjs`: DONE, exit 0. Gem Rush 9 sprite names and 9 win pictures, 60 copies, none missing; lobby symbols 32 copies, none missing; dice 39 copies, none missing; 166 literal art paths in 461 source files, every one present (33 built at run time, not checked).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-third (2026-12-03)
+1. Paytable at 2560 by 1440, 1x (slots, a QHD desktop not yet in the sweep set): `SIZES=2560x1440@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copy at 48 px.
+2. Win sweep at 2560 by 1440, 1x (slots): `SIZES=2560x1440@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
