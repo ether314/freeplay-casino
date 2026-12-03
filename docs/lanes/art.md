@@ -4150,10 +4150,19 @@ Written when the fifty-third queue closed. Twenty-four queues have found no art 
 ### Queue, fifty-fifth (2026-12-03)
 Written when the fifty-fourth queue closed. Twenty-five queues have found no art defect. The open question for the ui lane (whether "Gem Rush 3D HD" should show art) still stands, and the art lane is not making that tile without an answer. The fifty-fifth queue reads the machines and tiles at the widest desktop width at device pixel ratio 3, which the lane has not captured at that density.
 
-1. The Boost machine at 320 by 640, device pixel ratio 3, before any spin. Check: a capture read by eye for the frame and symbol edges; change only if a defect shows.
-2. The 3D machine at 320 by 640, device pixel ratio 3, before any spin. Check: the same read, for the drum's edges; change only if a defect shows.
-3. The base tile after a search at 1280 by 800, device pixel ratio 3, at rest. Check: the tile's art read by eye; change only if a defect shows.
-4. The Boost tile after a search at 1280 by 800, device pixel ratio 3, at rest. Check: the tile's art and BOOSTED badge read by eye; change only if a defect shows.
-5. The notes: the fifty-fifth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (`q55/q55-boost-machine-320.png`, scratchpad): the Boost machine at 320 by 640, device pixel ratio 3, before any spin. The window's edges, the symbols and the frame are clean. Check: a capture read by eye for the frame and symbol edges; change only if a defect shows.
+2. DEFECT FOUND 2026-12-03, cause not yet isolated, no change made (`q55/q55-3d-machine-320.png` and `q55/crop-tl.png`, scratchpad): at 320 by 640, device pixel ratio 3, a small pink square corner shows at the drum's top-left, in the blue bezel gap just inside the black rounded rim (about 6 to 7 CSS px square, at roughly x 51 to 57, y 330 to 336). The drum canvas is 51 to 270 by 330 to 480 px, inside the `.frame` box (27 to 293 by 306 to 504 px, radius 26 px). Two tests: a 10 px and a 14 px `border-radius` on the drum canvas leave the pink corner in place (`q55/test/compare.png`), and hiding the `canvas.ambient` leaves it too (`q55/test/compare2.png`). So neither the canvas's square corner nor the ambient canvas is the source. The next queue isolates it. Check: the pink corner gone at 320 by 640, device pixel ratio 3, with no clipping of the drum.
+3. DECIDED 2026-12-03, no change (`q54/q54-base-1280.png` and `q55/q55-base-1280.png`, scratchpad): the base tile after a search at 1280 by 800, device pixel ratio 3. The POPULAR badge sits inside the top-left corner; the gold frame, crown, diamond and ruby are sharp. Check: the tile's art read by eye; change only if a defect shows.
+4. DECIDED 2026-12-03, no change (`q55/q55-boost-1280.png`, scratchpad): the Boost tile after a search at 1280 by 800, device pixel ratio 3. The BOOSTED badge sits inside the top-left corner; the orange frame, crown and diamond are sharp. Check: the tile's art and BOOSTED badge read by eye; change only if a defect shows.
+5. DONE 2026-12-03 (this line): the fifty-fifth queue's notes check; the fifty-sixth queue is written below.
+
+### Queue, fifty-sixth (2026-12-03)
+Written when the fifty-fifth queue closed. Item 2 of the fifty-fifth is the first real visual defect the sweeps found: a small square corner that does not follow the frame's rounded rim. The fifty-sixth queue isolates its source before any change, so the fix goes to the right file (art-lane or another lane's, logged in `cross-lane.md`).
+
+1. Isolate the pink corner: hide the drum canvas (`display: none`) at 320 by 640, device pixel ratio 3, and capture the corner. Check: whether the pink square remains; if it does, the source is a DOM element behind the canvas (the `.frame` or the stage), not the canvas.
+2. If the source is the `.frame` or its stage: list the elements whose box covers the corner point (51, 330) CSS px with `document.elementsFromPoint`, and read each one's background and border. Check: the element that paints pink at that point; no change until it is named.
+3. The 3D Paytable at 320 by 640, device pixel ratio 3, with the drum behind it: check whether the same pink corner appears on any other 3D view (the Paytable's drum illustration). Check: the same corner in the Paytable; recorded, not changed.
+4. The same corner at 390 by 844, device pixel ratio 3, on the 3D machine: check whether the square corner appears there too. Check: a capture of the corner at 390, read for the pink square; recorded.
+5. The notes: the fifty-sixth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
