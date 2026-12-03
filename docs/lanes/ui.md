@@ -21631,3 +21631,17 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. Empty search state at 390: `.no-match` text colour is at least 4.5:1 on its background. Check: computed-colour ratio, recorded here (the contrast tool may not cover it, so measure it directly).
 5. Filter chips at 320: each `button.filter` label is inside its chip (no text overflow). Check: scrollWidth no greater than clientWidth for each chip, recorded here.
 - Next: UI-W327-1.
+
+## UI-W326 results (2026-12-03)
+- W326-1 Paytable at 1280 px (`paytable-contrast.cjs --width 1280`): slots 40 lines, vaultrush 40, gem3d 44; lowest 8.94:1 (Close) in all three; all pass.
+- W326-2 result line at 1280 px: dice FAILED: win "Rolled 42. You win ₿5.52!" 4.38:1 on rgb(23,80,58), and lose "Rolled 56. Not this time." 4.73:1. The lit felt behind the line is lighter at desktop width.
+- Fix (css/app.css, UI-owned): a dark band behind only `.dice-message.win` and `.dice-message.lose`, rgba(8,6,10,.55). Rejected: darkening the felt (a larger change to the whole table) and a text-shadow (the sampler excludes shadows, so it would not show the fix honestly).
+- After the fix: dice at 1280 px win 7.42:1, lose 8.07:1 (pass); dice at 390 px lose 8.76:1 (pass). Layout audit `--ids dice,wheel --widths 390`: clean. Wheel at 1280 px: win 9.34:1, lose 10.11:1 before the band (pass; the band only darkens further).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W327: next queue (each with its check)
+
+1. Vision: the result line at 1280 px for crash, roulette and sicbo (the same width check). Check: each outcome at least 4.5:1, recorded here; fix any failure with a band as in UI-W326.
+2. Vision: the result line at 1280 px for pickthree, keno and chuckaluck. Check: as item 1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W327-1.
