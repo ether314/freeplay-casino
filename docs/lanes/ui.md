@@ -12016,3 +12016,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `audit.cjs --ids lobby --widths 390` standing guard. Check: clean.
 
 Next: UI-W11-1.
+
+### UI-W11 readings (2026-12-03)
+
+- 1. PASS: `sr-names.cjs --width 768`: 281 routes, every visible control named (exit 0).
+- 2. PASS: `title-check.cjs`: 280 game tab titles name their game, 0 mismatches (exit 0).
+- 3. PASS: `focus-return.cjs --width 1024`: 294 dialogs, 0 focus failures (exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 1366`: 0 text elements under 11 px on 280 routes.
+- 5. PASS: `audit.cjs --ids lobby --widths 390`: clean (exit 0).
+- Section UI-W11 closed.
+
+## Section UI-W12: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `headings.cjs` and `name-check.cjs` run back to back, three times each, to confirm both flake fixes hold under the same load. Check: three clean runs of each.
+2. Vision: `text-widows.cjs --widths 390` standing guard. Check: no game-screen one-word line.
+3. Vision: `return-text.cjs --paytable` standing guard. Check: exit 0.
+4. Vision: `tap-size.cjs --width 390` (the full route list; the default 390 run, now with the option). Check: each small target named; no change unless a lane-owned control is under 44 px.
+5. Vision: `dialog-widows.cjs --width 390` standing guard. Check: exit 0.
+
+Next: UI-W12-1.
