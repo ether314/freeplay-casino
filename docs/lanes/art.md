@@ -5736,3 +5736,19 @@ Written when the sixty-second queue closed. Each item names its check.
 2. Sloth's own machine (the carried sixty-second item 2): the spin probe on `#/sloth` at 390 by 844, 2x. Check: the spin count and the glow files it shows; PSNR for any new glow file.
 3. The Gem Rush reel's win glows (the halo, crown, star, seven, `gemrush-*.sh` pictures on the base machine): the same glow check as the sins, at 390 by 844, 2x and 1366 by 768, 1x. Check: one line per glow file per width with its PSNR; any under 39 dB gets a fix or a parked line.
 4. Item 4 of the sixty-second queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-second item 1 and sixty-third item 1 (DONE 2026-12-03, `sinwin.cjs` at 1920 by 1080, 1x, `CAP=40`): spins needed: pride 1, greed 3, wrath 6. Glows drawn: sloth-win-288 at 150 to 158 px (sloth's glow on pride's and wrath's machines), envy-win-288 at 153 to 155 px. PSNR: sloth 41.5 dB at 150, 41.4 at 152, 41.3 at 158; envy 40.9 at 153 and 155. All pass. The ratio is 1.82 to 1.92 (bytes only, not judged at this width because the glow is set on a win, not at load).
+
+Sixty-third item 2 (DONE 2026-12-03, `sinwin.cjs` on `#/sloth` at 390 by 844, 2x): one spin; sloth-win-288 at 133 to 137 px. Earlier measured at 135 and 140 px (41.8 and 41.7 dB). Pass.
+
+Sixty-third item 3 (DONE 2026-12-03, base Gem Rush, the halos and the star burst; `sinwin.cjs` with the halo pattern): at 390 by 844, 2x (114 device px) the halos drawn at 288 read emerald 38.8 dB (FAIL), topaz 38.8 (FAIL), ruby 39.3 (tight), amethyst 39.7 (tight), crown 43.6 (at 125 px 43.1), seven 47.3, diamond 44.1, bars 42.5; the star burst at 130 px reads 42.8. FIX (games lane, cross-lane line): 128 copies for the four failing or tight halos, `emerald-halo-128.webp`, `topaz-halo-128.webp`, `ruby-halo-128.webp`, `amethyst-halo-128.webp`, lossless from their 384 masters (`<name>-halo.webp`), Lanczos on premultiplied RGBa. They read 43.8 (emerald), 44.2 (topaz), 46.2 (ruby), 44.3 (amethyst) at 114 px, ratio 1.12. The win picture block takes their srcset (`WIN_128` in js/games/slots.js). Verified in the probe: a 2x phone win draws emerald-halo-128 and ruby-halo-128 at 114 px. At 1366 by 768, 1x (103 px cells): amethyst-128 47.8 dB, ruby-128 49.0; the crown's 288 glow at 111 and 113 px reads 43.8 and 43.6 (passes; its 1.1 times is out of band but pass). The 128 copies cost about 5 KB more each than the 288 (20 KB against 15 KB), and download only when their symbol wins; the rejected alternative was to keep the 288 at 114 px (fails at 38.8).
+
+Sixty-third item 4 (run check, 2026-12-03): origin/main's `docs/lanes/ui.md` still has no reply on the Vault icon column or the ₿2.50 pill.
+
+### Queue, sixty-fourth (2026-12-03)
+Written when the sixty-third queue closed. Each item names its check.
+
+1. Ship the halo fix (sixty-third item 3, the 128 copies and `WIN_128`) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0.
+2. The other Gem Rush glows at 1366 by 768, 1x and 1920 by 1080, 2x: the glow files drawn (the halos at 288 or 128, the star burst) and their PSNR at the drawn size. Check: a line per glow file per width; any under 39 dB gets a fix (a 128 copy and a `WIN_128` entry, as above) or a parked line with its reason.
+3. The sin glows' ratio at 1920 by 1080, 1x (1.82 to 1.92, bytes only): decide whether a 192 or 128 copy of each sin win glow is worth adding (the glows are downloaded only on a win, and the largest is 288 at 150 to 158 px). Check: the byte count of a 192 copy of one glow and its PSNR at 158 px; the decision line in these notes.
+4. Item 4 of the sixty-third queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.

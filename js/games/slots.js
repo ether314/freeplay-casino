@@ -25,6 +25,9 @@ const GEM_WIN_PICTURES = Object.fromEntries(
   ),
 );
 
+// the halos that also have a 128 px copy (`<name>-128.webp`), for the 114 device px cell of a 2x phone (sixty-third queue, item 1)
+const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo']);
+
 // the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
 export const WIN_WASH = { crown: '200, 150, 255', star: '120, 240, 255', /* a star win is teal, as its tag and its stars are (round-forty-four OD, OH) */ seven: '190, 40, 80', cherry: '255, 80, 110', lemon: '255, 150, 60', grape: '160, 100, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
 let washTimer = 0;
@@ -275,6 +278,11 @@ export function mount(root, ctx) {
             if (picture) {
               cell.removeAttribute('srcset');
               cell.src = picture;
+              // sixty-third queue, item 1 (art lane): at 390 by 844, 2x the halo draws 114 device px, and four halos read under 40 dB there at 288
+              // (emerald and topaz 38.8, ruby 39.3, amethyst 39.7). Their 128 copies read 43.8 to 46.2 dB at 114 px (the ratio is 1.12), so the win
+              // picture takes the 128 copy for those four and the 288 for the rest. The copies are lossless, from the 384 masters.
+              const name = picture.split('/').pop().replace('-288.webp', '');
+              if (WIN_128.has(name)) cell.srcset = `${picture.replace('-288.webp', '-128.webp')} 128w, ${picture} 288w`;
             }
           }
         }
