@@ -11373,3 +11373,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: UI-V62-4 reading (recorded limit): `landscape-check.cjs --viewports 667x375`: sideways scroll 0; 262 main buttons below the 375 px viewport (the phone-held-sideways height limit); the five games are in the list (chuckaluck 650 px, diceduel 822 px, keno 913 px, lottery 829 px, sixsymbols 1021 px). Dialogs 295, Close in reach 0.
 - 2026-12-03: UI-V62-5 PASS: `picture-gap.cjs --min 10`: 101 pictures, 0 closer than 10 px.
 - Section UI-V62 closed. Next: write UI-V63 from the Vision list before starting its first item.
+
+## Section UI-V63: the Progress and Arcade pages at 1024 px, the width the lane has not read (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs --ids arcade,progress --widths 1024` (a tablet-landscape width the page audit has not covered on these two routes). Check: exit 0.
+2. Vision: the Progress top row at 1024 px: the level card and the daily card sit side by side with matching bottoms (measured at 1024 in UI-V49-1). Check: a re-measure after any change; a reading only.
+3. Vision: the Arcade filter row at 1024 px: the checkbox label and the count line share one row. Check: a measured top per element; a fix only if they wrap apart.
+4. Vision: `text-widows.cjs --widths 1024` for the Arcade and Progress paragraphs. Check: no one-word last line on either route.
+5. Vision: `contrast` audit on arcade and progress at 1024 px (the contrast audit covers 390 and 1280 only). Check: a note of whether 1024 adds anything; run `audit.cjs contrast --ids arcade,progress` if the tool accepts a width, otherwise record that it does not.
+
+Next: UI-V63-1.
