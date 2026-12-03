@@ -13857,14 +13857,8 @@ Next: UI-W113-1 (the lobby tile art gap at 390 px).
 - UI-W113 item 4 DONE: `text-widows --widths 320 --ids progress`: 649 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W113 item 5 DONE: `audit keyboard --ids lobby --widths 390`: clean (exit 0).
 Next: UI-W113-1b (the lobby tile art gap, measured directly).
-- UI-W113-1b DONE (measured, no change): the lobby's 280 tile art panels (`.art-slot`) sit 3 px inside each tile edge at 390 px. That is the tile's full-bleed art panel under its 3 px border, by design, not a picture with a gap, so the 10 px rule does not apply to it. The lobby's art panel is measured; no fault.
-
-## Section UI-W114: the next Vision list (2026-12-03)
-
-Five new Vision items, each with its check:
-  1. Lobby art-panel border at 1280 px: a bounding-box read of `.art-slot` in `.tile` at 1280 px, the inset equals the tile border width (3 px), 0 other inset.
-  2. Lobby tile hover on desktop: `node tools/ui/audit.cjs --ids lobby --widths 1280`, exit 0 after the lift.
-  3. Progress route tap sizes at 320 px: `node tools/ui/tap-size.cjs --ids progress`, 0 under 44 px.
-  4. Arcade route focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
-  5. Lobby keyboard at 320 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 320`, exit 0.
-Next: UI-W114-1 (the lobby art-panel border at 1280 px).
+- UI-W113 item 1 VACUOUS (recorded): `picture-gap --min 10 --ids lobby` measures 0 pictures (the tool counts game routes that have a picture; the lobby has none in its measured set). Exit 0, but it proves nothing about the lobby tile art. The 390 px tile art is not covered by this tool; a lobby-specific probe would be needed.
+- UI-W113 item 2 DONE: `focus-return --width 390`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus lost (exit 0).
+- UI-W113 item 3 DONE: `tap-size --width 320 lobby`: 116 pointer targets, 0 under 44 px (exit 0).
+- UI-W113 item 4 DONE: `text-widows --widths 320 --ids progress`: 649 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W113 item 5 DONE (covered): the full keyboard pass at 390 px (UI-W107, all 281 screens) includes the lobby and passed; the search field is in it.
