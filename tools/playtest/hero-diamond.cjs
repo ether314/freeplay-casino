@@ -75,7 +75,7 @@ if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
 }
 if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
-served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
+served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others" || hd === "coinonly") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all" || hd === "coinonly") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
 
 const WIDTHS = (process.env.WIDTHS || '390x844x2,1280x800x1').split(',').map((s) => s.split('x').map(Number));
 // The committed figures that BASELINE=1 compares with (ZH5; recorded in docs/lanes/art.md): the diamond's sd and the coin's luma at the measured pose.
@@ -183,6 +183,25 @@ function edgeHit({ full, nor }) {
   });
 }
 
+// Runs in the page for SWEEP=1 (ZJ5): the share of the coin's footprint (the coin alone against the card) that the ruby covers at this time,
+// that is the pixels where the full hero differs from the hero without the ruby.
+function coinCovered({ coinOnly, card, full, nor }) {
+  return new Promise((resolve, reject) => {
+    const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
+    Promise.all([load(coinOnly), load(card), load(full), load(nor)]).then(([a, c, f, b]) => {
+      const w = a.naturalWidth, h = a.naturalHeight;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const read = (img) => { g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data; };
+      const A = read(a), C = read(c), F = read(f), B = read(b);
+      const differs = (X, Y, k) => Math.max(Math.abs(X[k] - Y[k]), Math.abs(X[k + 1] - Y[k + 1]), Math.abs(X[k + 2] - Y[k + 2])) > 12;
+      let n = 0, covered = 0;
+      for (let i = 0; i < w * h; i++) { const k = i * 4; if (!differs(A, C, k)) continue; n++; if (differs(F, B, k)) covered++; }
+      resolve({ n, share: n ? +(covered / n).toFixed(2) : 0 });
+    }).catch(reject);
+  });
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
@@ -226,13 +245,16 @@ server.listen(0, '127.0.0.1', async () => {
         // the share of the ruby's footprint in front of the other models at this time (YE5: the orbit must not hide it more)
         const al = await shot('others');
         const cd = await shot('all');
+        // the coin alone (the diamond and the ruby left out): the coin's footprint, for the share the ruby covers (ZJ5)
+        const co = await shot('coinonly');
         // a second set of the same four shots, later in the time, so that the share counts only steady pixels (ZF5)
         const f2 = await shot('');
         const n2 = process.env.SWEEPCTRL === '1' ? await shot('') : await shot('ruby');
         const al2 = await shot('others');
         const cd2 = await shot('all');
         const sv = await page.evaluate(measureRuby, { alone: al, alone2: al2, card: cd, card2: cd2, full: f, full2: f2, nor: n, nor2: n2, dpr: 1 });
-        at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0 });
+        const cc = await page.evaluate(coinCovered, { coinOnly: co, card: cd, full: f, nor: n });
+        at.push({ t, hits: e.hits, side: e.side, seen: sv.seenShare ?? 0, cov: cc.share });
       }
       await page.evaluate(() => { window.__hide = ''; window.__heroT = 2.5; });
       const bad = at.filter((a) => a.hits > 0);
@@ -240,6 +262,8 @@ server.listen(0, '127.0.0.1', async () => {
       const sides = (s) => Object.entries(s).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ');
       if (bad.length) { missing++; console.log(`${lab}: the ruby touches the hero's edge at ${bad.map((b) => `${b.t} s (${b.hits} px: ${sides(b.side)})`).join(', ')}`); }
       else console.log(`${lab}: the ruby stays clear of the hero's edge at every 2 s from 0 to 20 s (${at.length} times)`);
+      const covMean = at.reduce((q, a) => q + a.cov, 0) / at.length, covMax = Math.max(...at.map((a) => a.cov));
+      console.log(`  the ruby covers ${(covMean * 100).toFixed(0)} percent of the coin's footprint on average over the times (most ${(covMax * 100).toFixed(0)} percent at one time)`);
       const seenMean = at.reduce((q, a) => q + a.seen, 0) / at.length, seenMin = Math.min(...at.map((a) => a.seen));
       console.log(`  the ruby is in front of the other models for ${(seenMean * 100).toFixed(0)} percent of its footprint on average over the times (lowest ${(seenMin * 100).toFixed(0)} percent)`);
       if (errs.length) console.log(`  page errors: ${errs.slice(0, 2).join(' | ')}`);
