@@ -15850,3 +15850,18 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Coin Flip at 360 px after one flip: the coin, the result line and the Flip row. Check: `audit --ids coinflip --widths 360` exit 0 plus the viewport read (if the route id differs, use `list`).
 
 - Next: UI-W188-1 (Blackjack at 320 px at rest after a deal).
+
+## UI-W173b result (2026-12-03): all four checks clean; one screenshot read
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids roulette --widths 768`: exit 0.
+- 2. `fold-check` (390 by 844): five folds, the recorded ones (keno, kenoboost, roulette, rouletteboost, wheel). Slots is not among them. Slots at 1024 by 768: the SPIN button's bottom is at 717 px, inside the 768 px viewport. No change.
+- 3. Dice at 1024 by 768 (screenshot read): the odds panel, the bet chips, the bet row and ROLL all sit inside the viewport, and ROLL's bottom edge is about 735 px. No clipped control. Clean.
+- 4. `picture-gap --min 10 --width 1024`: 100 pictures, 0 closer than 10 px, exit 0.
+
+## Section UI-W174b: next queue, by looking (2026-12-03)
+1. Dice at 320 px: `audit --ids dice --widths 320` exit 0, and a screenshot read of the Roll row. Check: exit 0 plus the read; no change unless a control is clipped.
+2. Slots at 390 px: `audit --ids slots --widths 390` exit 0 (a standing check on the most-played phone route).
+3. Roulette at 1024 px: read where "Your numbers" sits in the header and record the decision (one row or two). Check: the decision is recorded; no change unless it overlaps.
+4. Lobby at 1280 by 720 (the first screen): `audit --ids lobby --widths 1280` exit 0 and a screenshot read of the first screen. Check: exit 0 plus the read; any tile cut off at the fold is recorded, not fixed (the fold is a decision).
+5. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W174b-1.
