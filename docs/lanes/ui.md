@@ -13245,7 +13245,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W80 items 1 to 3 closed.
 
 Next: UI-W81-1: `node tools/ui/tap-size.cjs --width 320` on every route (no route ids; about several minutes, so run it in the foreground with a long timeout), record the count and the families, then ship.
+
+## Section UI-W81: tap targets at 320 px on every route (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED (`tap-size.cjs --width 320`, every route, 3761 targets): one under 44 px: `button.gw-cell` 38 by 38 on Gem Swap (six columns in the 288 px board).
+- 2. DECIDED: a rule at 340 px and under only (`css/gemswap.css`): board padding 4 px, border 2 px, grid gap 2 px. Rejected: a full-width board (it breaks the 16 px gutter); a five-column board (it changes the game's layout at every width). 360 px and wider are unchanged.
+- 3. CHECK: `tap-size.cjs --width 320 gemswap`: 76 targets, 0 under 44 px. `audit.cjs --ids gemswap --widths 320,390`: clean.
+- Section UI-W81 closed.
+
+Next: UI-W81-2: `tap-size.cjs --width 360` on every route (the 320 px fix must not reach 360: check that gemswap's cells stay at or above 44 px there too).
+
 - UI-W81-1 MEASURED: `tap-size --width 320` on every route: 3750 targets, 5 under 44 px: `gemswap` `button.gw-cell` 38x38 (the swap grid's cells), `roulette` `span.lbl` 11x27 (a label inside the board, not a control), and `crashboost` `button.crash-auto` (3 readings at 58x44: the width is fine and the height is at the 44 px line, so the reading is the tool's rounding at the edge, not a shortfall). DECISION: the gem swap cells are an accepted limit with the lottery's precedent: a 44 px grid cannot fit a 320 px board of that many cells, so the cells stay 38 px, recorded as a limit, not a fix. The roulette label is not a control. Recorded; no change.
+- UI-W81 SUPERSEDES the gem cell limit above: a measured fit exists at 340 px and under (padding 4, border 2, gap 2 px in `css/gemswap.css`): `tap-size --width 320 gemswap` gives 76 targets, 0 under 44 px. The 320 px cells are no longer a limit.
 - Section UI-W81 closed for item 1.
 
 Next: UI-W82-1: `node tools/ui/fold-check.cjs --width 320 --height 568` on every route (the short-phone case, expected to list the known roulette and slots height items), record the list, then ship.
