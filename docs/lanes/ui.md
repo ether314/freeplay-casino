@@ -12248,3 +12248,21 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
 
 Next: UI-W22-1.
+
+## UI-V81 decisions, taken without waiting (2026-12-03: the other session's note that a lane decides, records and continues)
+
+- DECIDED, Lottery (`css/lottery.css`, phone rule at 560 px wide and 900 tall or less): picks on one row, panel padding 8 px, grid gap 3 px. Draw 902 to 876 px. Still 32 px over. Tried: the label beside the picks in one row, Draw 946 px, worse; reverted. PARKED under Blocked: the last 32 px need the label to leave its own row (a layout change beyond the spacing floor). Audit clean.
+- DECIDED, Baccarat (`css/baccarat.css`, same band): cards 64 by 92 px, chips 48 px, hand padding 8 px. Deal 1037 to 957 px. Still 113 over. PARKED under Blocked: the two hands and the zones need the road row out of the play column and a hand layout the owner has not chosen. Audit clean on `baccarat`, `baccaratboost`.
+- DECIDED, Dice (`css/dice.css`, same band): chips 48 px, Roll button min-height 48 px (taps stay 44 px or more). Roll 1046 to 1024 px. Still 180 over. The three-column readout was tried earlier and reverted (1053 px). PARKED under Blocked: the bet line and readout need a layout change. Audit clean on `dice`, `boostdice`.
+- DECIDED, Mines (`css/mines.css`): kept the 882 px change from UI-V81-1. Still 38 over. PARKED under Blocked: the readout's two rows are the rest.
+- DECIDED, Three Card boosted title: NOT shortened. The title matches the lobby tile name, and `name-check.cjs` compares the two (heading to tile, exact or by containment), so a shorter title breaks the check. PARKED under Blocked: Tried: keep the title; the two-line header costs 20 px (864 px). The fix is a copy change that must also change the tile in `js/main.js`, a games-lane decision.
+- DECIDED, Keno, Roulette, Wheel (1469, 1795, 1008 px): too tall for the lane's size rules; no change. PARKED under Blocked with the block heights: each needs a layout the owner has not chosen (keno's board scrolling region, roulette's table as a scroll panel, the wheel's table in a second column). Tried: none (the excess is 164 to 951 px, beyond the size rules).
+
+## Blocked (UI lane; each with the evidence)
+
+- Lottery Draw at 390 by 844: 32 px over after the one-row picks. Tried: label beside the picks (worse, 946 px). Unblock: the label's row removed or the picks' grid moved.
+- Baccarat Deal at 390 by 844: 113 px over after smaller cards and chips. Tried: the 64 by 92 cards. Unblock: the road row out of the play column, and a hand layout.
+- Dice Roll at 390 by 844: 180 px over after smaller chips and button. Tried: three-column readout (worse, 1053 px). Unblock: the bet line in one row, a layout choice.
+- Mines Start at 390 by 844: 38 px over after the 48 px cells. Unblock: the readout in one row.
+- Three Card boosted title (`js/games/threecard-boost.js`): 20 px over from a two-line header. Tried: none (a shorter title breaks `name-check.cjs`). Unblock: a copy decision and the tile name, in the games lane.
+- Keno, Roulette, Wheel: 164 to 951 px over. Unblock: an owner-accepted phone layout for each.

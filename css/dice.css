@@ -61,3 +61,5 @@
    gives way to the picture: no cream card behind it, and the die carries its own shadow. Art lane, 2026-11-29. */
 .ck-die.has-face { background: none; box-shadow: none; padding: 0; }
 .ck-die .die-face { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); pointer-events: none; }
+/* UI-V81-decide: Dice's Roll folded at 390 by 844 (1046 px). On a short phone the chips and the Roll button are a little smaller (tap targets stay 44 px or more), this screen only */
+@media (max-width: 560px) and (max-height: 900px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; } }
