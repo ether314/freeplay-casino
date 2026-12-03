@@ -22014,3 +22014,13 @@ The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet li
 5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
 - Next: UI-W338-1.
 >>>>>>> origin/main
+
+## UI-W340 results (2026-12-03)
+- W340-1 lobby hero text at rest at 390 px: 2 measured, 1 exempt (gradient-filled title), lowest 13.77:1, highest 14.38:1. Pass.
+- W340-2 lobby hero text at rest at 1280 px: 2 measured, 1 exempt, lowest 14.15:1, highest 14.56:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W341: queue (each with its check)
+1. Lobby "Recent" row or search box text (`.search input, .search`) at rest at 390 px, if present (`--sel ".search input, .search"`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+2. Lobby tokens card text (`.tokens, .tokens *` with leaf filter) at 390 px. Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
+- Next: UI-W341-1.
