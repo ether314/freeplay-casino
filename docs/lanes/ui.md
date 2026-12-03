@@ -12227,3 +12227,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `landscape-check.cjs --viewports 844x390 --ids lobby` (the lobby held sideways, the recorded height figure). Check: sideways 0; figure recorded.
 
 Next: UI-W21-1.
+
+### UI-W21 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids lobby,arcade,progress --widths 320`: clean (exit 0).
+- 2. PASS: `dialog-widows.cjs --width 320`: 294 dialogs, 0 one-word last lines (exit 0).
+- 3. PASS: `text-widows.cjs --widths 768`: 1434 paragraphs and titles, 0 one-word last lines (exit 0).
+- 4. PASS: `title-check.cjs`: 280 game titles name their game, 0 mismatches (exit 0).
+- 5. READ (recorded, not a gate): `landscape-check.cjs --viewports 844x390 --ids lobby`: sideways 0; Close out of reach 0; main action below the viewport 262. Tool note: `--ids` did not limit the run; the report still covered 281 screens. Recorded for a future tool fix; not changed in this pass.
+- Section UI-W21 closed.
+
+## Section UI-W22: tool fix and next work (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `landscape-check.cjs`: make `--ids` limit the routes checked (as the audit's `--ids` does), so the lobby-only run in UI-W21-5 reports only the lobby. Check: `landscape-check.cjs --ids lobby --viewports 844x390` reports 1 screen; the full run still reports 281.
+2. Vision: `fold-check.cjs --ids` (confirm whether it honours `--ids`; if not, add it the same way). Check: `--ids keno` reports one route.
+3. Vision: `small-text.cjs --ids` (the same check). Check: `--ids lobby` reports one route.
+4. Vision: `audit.cjs --ids lobby --widths 1280` standing guard. Check: clean.
+5. Vision: `headings.cjs` alone standing guard. Check: exit 0.
+
+Next: UI-W22-1.
