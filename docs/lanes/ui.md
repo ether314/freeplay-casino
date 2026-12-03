@@ -21496,3 +21496,15 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - V9du-3 keno: the board, the quick-pick and clear controls, the bet bar: clean. Polish candidate, not changed: the pay pills wrap 4 + 3 rather than evenly.
 - Not looked at at desktop: blackjack (sideways scroll 0 only); queued with the next desktop pass.
 - Next: UI-V9dv, the desktop review of blackjack, baccarat and sic bo at 1280 by 800.
+
+## UI-W320 results (2026-12-03)
+- W320-1 full hover sweep at 1280 px after the gradient fix (22 routes, background): 21 pass, 0 fail, penalty has no matching controls. Lowest 5.02:1. The three UI-W319 failures are gone.
+- W320-2 the 390 px hover control: not applicable. The Playwright desktop profile hovers at 390 px too, so the sweep cannot emulate a touch device; a real touch check needs a phone, which is person-only (REVIEW.md).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W321: next queue (each with its check)
+
+1. Vision: the active (`.on`, selected) state of every gold control at rest and in focus (keyboard focus ring) at 390 px: each label at least 4.5:1. Check: lowest recorded here.
+2. Vision: the pressed state (`:active`) of the gold controls at 390 px, sampled while held. Check: each at least 4.5:1, or recorded with the fix.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W321-1.
