@@ -13806,3 +13806,4 @@ The UI-W109 list is measured with no new fault. Five new Vision items, each with
   4. Wheel Spin reach: the Spin button folds at 1008 px; measure the stage gap above it with `fold-check` and record whether the gap is inside 8 to 24 px.
   5. Reduced-motion progress route: `prefers-reduced-motion: reduce` keeps the progress card's button states; a computed read of `.pg-open` transition at 390 px in both modes.
 Next: UI-W110-1 (the lobby tile hover on touch).
+- UI-W110 item 1 DONE (touch, 390 by 844, `hasTouch` context): `(hover: hover)` is false; no tile has a transform at rest; a tap navigates to the game (`#/slots`). The lift is hover-only as intended. No change. Next: UI-W110-2 (`tap-size --ids keno,roulette`).
