@@ -19018,3 +19018,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: write UI-V9aa (the UI-V9z queue is done).
 
+## Section UI-V9aa: next queue (2026-12-03)
+1. UI-V9aa-1 (Vision): the lobby's `<h1>` is the only h1 on the page (one level-one heading). Check: `document.querySelectorAll('h1').length === 1` at 390. Files: js/lobby.js or index.html only if it fails.
+2. UI-V9aa-2 (Vision): the game tiles' heading order is sensible (the section heading "The Gaming Floor" is an h2). Check: the section title's tag is h2. Files: js/lobby.js only if it fails.
+3. UI-V9aa-3 (Vision): every tile link has an accessible name that includes the game name (no bare "ENTER"). Check: each `a.tile` accessible name (its aria-label or text) contains its title. Files: js/lobby.js only if it fails.
+4. UI-V9aa-4 (Vision): the skip link ("Skip to games") moves focus into the game grid when activated. Check: activate it, `document.activeElement` is inside `#game-tiles` or the first tile. Files: index.html or js/lobby.js only if it fails.
+5. UI-V9aa-5 (Vision): the lobby's `lang` attribute is set on the html element. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
+- Next: UI-V9aa-1.
+
