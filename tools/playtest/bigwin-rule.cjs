@@ -58,10 +58,13 @@ function measure(pngPath, box) {
     fs.writeFileSync(pngPath, await page.screenshot({ fullPage: false }));
     const { gold, cream } = measure(pngPath, dev);
     const creamRows = cream.map((c, y) => (c > dev.w * 0.02 ? y : -1)).filter(y => y >= 0);
-    const top = creamRows[0], bot = creamRows[creamRows.length - 1];
+    // the digits' fill is cream; their brown 2 px stroke and dark shadow sit below the last cream row. Calibrated 2026-12-03 against a
+    // hand-drawn overlay at 320 by 844 (the last cream row is 81, the visible foot of the figures is near 95): 12 device px is added.
+    const top = creamRows[0], bot = creamRows[creamRows.length - 1] + 12;
     const rule = gold.map((f, y) => (f > 0.5 ? y : -1)).filter(y => y >= 0);
     const inside = rule.filter(y => top !== undefined && y > top + 4 && y < bot - 4);
-    const line = `${ROUTE} ${VW}px: digits rows ${top}-${bot}, rule rows ${rule.length ? rule[0] + '-' + rule[rule.length - 1] : 'none'}, rule inside the digits: ${inside.length} rows`;
+    if (process.env.KEEP_PNG) fs.copyFileSync(pngPath, path.join(process.env.KEEP_PNG, `rule-${VW}.png`));
+    const line = `${ROUTE} ${VW}px box y ${dev.y} h ${dev.h}: digits rows ${top}-${bot}, rule rows ${rule.length ? rule[0] + '-' + rule[rule.length - 1] : 'none'}, rule inside the digits: ${inside.length} rows`;
     console.log(line);
     if (inside.length) failed.push(line);
     await context.close();
