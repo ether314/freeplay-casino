@@ -11911,3 +11911,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: the Arcade's "Today's pick" copy note (UI-W5-3). Check: a decision recorded in this file, with the alternative rejected; no copy change without it.
 
 Next: UI-W6-1.
+
+### UI-W6 readings (2026-12-03)
+
+- 1. DONE (tool change): `tools/ui/tap-size.cjs` takes `--width N` (default 390), so the tap check runs at other widths; the route arguments are unchanged. Run at 1024 px on `arcade progress`: 45 pointer targets, 5 under 44 px: the Arcade's back link `a.mg-back` (87 by 36 px, twice) and three inline text links (113 by 20, 164 by 20, 119 by 16 px). Decision, recorded: the 44 px rule is for touch at phone widths (the audit checks 320 and 390 px only). Enlarging every desktop text link to 44 px would change inline copy for mouse users; rejected. No CSS change. The back link is a candidate for a touch-only rule if a phone check ever flags it; at 390 px it measures 0 under 44 px.
+- 2. PASS: `audit.cjs --ids lobby --widths 1024,1366`: clean (exit 0).
+- 3. PASS: `name-check.cjs` (exit 0) and `title-check.cjs` (280 titles naming the game, exit 0).
+- 4. PASS: `small-text.cjs --below 11 --width 390`: 0 text elements under 11 px on 280 routes.
+- 5. DONE (decision, UI-W5-3): the "Today's pick" copy note is recorded as a copy decision for the owner; no change without that wording decision.
+- Section UI-W6 closed.
+
+## Section UI-W7: lane backlog (UI-W prefix)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tap-size.cjs --width 320 arcade progress lobby` (the narrowest phone width, with the new option). Check: exit 0 for each route at 320 px.
+2. Vision: `tap-size.cjs --width 768 lobby` (the tablet width's lobby tiles). Check: the list is recorded; a touch-only rule is added only if a tile is under 44 px at 768 px.
+3. Vision: `tap-size.cjs --width 1366 arcade` (the laptop width). Check: the list is recorded, as UI-W6-1.
+4. Vision: `focus-return.cjs --width 768` standing guard. Check: exit 0.
+5. Vision: `headings.cjs` standing guard alone. Check: exit 0.
+
+Next: UI-W7-1.
