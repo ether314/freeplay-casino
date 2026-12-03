@@ -11693,3 +11693,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `headings.cjs` after the tile-title change (the lobby's heading structure). Check: exit 0.
 
 Next: UI-V77-1.
+
+## UI-V78 (2026-12-03): the Dice Duel's phone fold (own item, from the 390 by 844 measurement)
+
+- 1. PARTIAL: `css/app.css` (the phone rule for `.game.diceduel` at 560 px wide and 900 px tall): chips 48 px, dice 52 px, stat boxes tighter. Roll bottom 923 px to 875 px at 390 by 844; still 31 px over the fold. Audit clean at 320 and 390 on `diceduel` and `diceduelboost`. Measured breakdown before the change: chips 60 px, each dice row 60 px, each stat box about 75 px, the payout list two rows (67 px). Left: the 31 px, which needs a layout decision (the two stat boxes side by side, or the payout list in one row). Decision: leave it for the next pass, since the stat row already has its labels at 16.4 px and shrinking more breaks the label size rule.
+- New folds seen in the same run (not from this change, which matches only `.game.diceduel`): `boostdice` Roll bottom 1036 px and `sicboboost` Roll bottom 902 px, at 390 by 844. They were not in the earlier 390 by 844 run (2 folds more than before). Recorded for the next pass; not yet traced to a commit.
