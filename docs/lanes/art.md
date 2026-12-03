@@ -103,6 +103,14 @@ Each has its check; take the first one with no block.
 4. (DECIDED 2026-12-03, no change) Boost phone route, the floor read at 390 by 844, 2x (`caustic/boost-floor-crop.png`, scratchpad): the control panel covers the stage floor on this route, so no floor shows between the Turbo row and the panel, and the pools cannot be read. The Boost stage is a red card with its light shafts; the pools belong to the base route. Original item: Boost phone route: scroll the stage floor into view and capture it (the Boost route's first screen does not show the floor), to read its pools by eye. Check: a 2x crop of the floor on `slotsboost` at 390 px.
 5. (QUEUED) Desktop floor pools: still blocked (the 2x source render). Next step: a Blender re-render of the 2x source, not started.
 
+### Vision (round twenty-one, 2026-12-03; round twenty is closed: its five checks all pass)
+
+1. (QUEUED) Keyboard reach on the Gem Rush routes: `node tools/ui/audit.cjs keyboard --report <scratch>/kb.txt` (about two minutes, in the background with one wait). Check: no Gem Rush control is unreachable by Tab, and no focused control lacks an outline.
+2. (QUEUED) Landscape phone on the Gem Rush routes: `landscape-check.cjs --viewports 844x390,667x375` (round eleven's SPIN height limit is recorded; check that no art picture is cut by the viewport).
+3. (QUEUED) The big-win card at 390 by 844, 2x: `bigwin.cjs` capture, read the heap and the ribbon by eye after the phone pools (no art change expected).
+4. (QUEUED) The Gem Rush Paytable at 320 px: `dialog-widows.cjs --width=320` on the Gem Rush Paytable only. Check: 0 one-word last lines.
+5. (QUEUED) Whole-lobby smoke test on the art-owned routes: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the background, at most once every few hours. Check: no page error.
+
 ### Vision (round twenty, 2026-12-03; round nineteen is closed: its five checks all pass)
 
 1. (DONE 2026-12-03, PASS) Fold check at 390 by 844: `fold-check.cjs` measures 280 routes and lists 19 folds, none of them a Gem Rush route (slots, slotsboost, gemhd, gem3d); the 19 are other lanes' games (baccarat, dice, dragontiger and so on), which the games and ui lanes own. Gaps above the stage: 0 outside the band. Check: no Gem Rush route in the fold list.
