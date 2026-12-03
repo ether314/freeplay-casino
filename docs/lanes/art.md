@@ -7241,3 +7241,16 @@ Queue, one-hundred-seventy-sixth (2026-12-03)
 1. Win sweep at 1280 by 720, 2x, until a gem halo draws (the 288 slot at 191 px): `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; every 288 halo line at 191 px reads 40 dB or more against its (lossless) master.
 2. Halo masters against their truth, after the change: the masters are now lossless, so each should read 99 dB by construction; check one master per gem with the truth from scratch (`ruby` at 234 px): the file in the repo against `/q174/ruby-truth-384.png`. Check: the dB value, expected 99 or more (exact).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventy-sixth, results (2026-12-03)
+1. DONE, PASS: `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs` on the merged tree (7d2770df, which holds the halo removal 160f664a): 3 copies drawn, RESULT every copy at or above 39 dB. `amethyst-halo-288.webp` at 191 px 50.9 dB, `crown-halo-288.webp` 51.0, `ruby-halo-288.webp` 51.5, all against their own masters (`q176-winsweep-merged.txt`, scratchpad). The bar in the item (40 dB or more) is met by all three.
+2. Open: the halo masters against their truth (item 2 above).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-seventy-seventh (2026-12-03)
+Written after queue 176 item 1 passed. Queue 176 item 2 stays open with it.
+1. Win sweep at 1920 by 1080, 1x until a crown draws: `SIZES=1920x1080@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line says every copy is at or above 39 dB, and each drawn 288 halo is named with its dB at its drawn px.
+2. Win sweep at 390 by 844, 2x until a crown draws: `SIZES=390x844@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the same RESULT line and naming, at the phone width.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Started now: the one-hundred-seventy-seventh queue at the end of this file (item 1 is next; item 2 follows; item 3 repeats each run). Queue 176 item 2 is open alongside it.
