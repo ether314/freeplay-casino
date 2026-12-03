@@ -14788,3 +14788,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Baccarat at 1280 px: viewport read of the Banker and Player hands. Check: `audit --ids baccarat --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W155-1 (Sloth at 768 px).
+
+## UI-W155 result (2026-12-03): all clean
+
+- Sloth at 768 px: audit clean; reel frame, caption, Turbo and Auto spins, and the balance and Spin panel fit.
+- Stack Tower at 768 px: audit clean; stat boxes and start card centred.
+- Whack-a-Gem at 768 px: audit clean; stat boxes, start card and rules text fit.
+- Blackjack at 1024 px: audit clean; table, labels, chip tray, bet row and Deal fit. Rules text sits at the fold at this height.
+- Baccarat at 1280 px: audit clean; both felts, the road, the three bet buttons and the bet row fit. Banker zone alignment is a games-lane item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W156: next queue, by looking
+
+1. Lobby at 390 px, search open with "slot": viewport read of the results. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read.
+2. Progress at 390 px, scrolled to Chip history: viewport read. Check: `audit --ids progress --widths 390` exit 0 plus the viewport read.
+3. Vault Rush at 1024 px: viewport read. Check: `audit --ids vaultrush --widths 1024` exit 0 plus the viewport read.
+4. Gem Swap at 320 px: viewport read of the board and buttons. Check: `audit --ids gemswap --widths 320` exit 0 plus the viewport read.
+5. Keno at 1280 px: viewport read. Check: `audit --ids keno --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W156-1 (lobby search results at 390 px).
