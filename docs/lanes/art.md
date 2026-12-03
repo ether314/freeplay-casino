@@ -8897,6 +8897,7 @@ Queue, three-hundred-and-twenty-second (2026-12-03)
 2. Paytable (slots) at 1440 by 900, DPR 2: `SIZES=1440x900@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
 3. Sins win sweep at 1440 by 900, DPR 1.5 (between the 1.25 and 2 classes, not yet swept on the rebuilt files): `IDS=lust SIZES=1440x900@1.5 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
 
+
 Queue, three-hundred-and-twenty-fourth, results, closed (2026-12-03, this session). Sheet: `q324-360-sheet.png` (scratchpad).
 1. The hero coin's contrast, as numbers, for REVIEW.md line 268: DONE. Method: the coin's gold pixels are the mask R at least 150, R above G above B, and R minus B at least 80, inside the `.hero-3d` box. Each is measured against the median of the `.hero-card` outside that box, by WCAG relative luminance. At 320 by 568, 1x: 3.58:1 (298 gold pixels, median (166,109,16) against the card's (58,26,28)). At 390 by 844, 2x: 6.54:1 (1,695 pixels, median (194,160,78) against (53,23,27)). The 320 sample is small. The brightest-10% measure is not used: it picked the pale diamond, not the coin. No code change. Recorded in REVIEW.md line 268.
 2. The lobby at 360 by 640, 1x: DONE, no new fault. The hero's coin and diamond sit as a faded pale smudge beside the MEMBERS' SALON badge, the known item of REVIEW.md line 268 at a new width. The tile `a.tile[href="#/gemstack"]` reads clean (the stack, the ENTER button and the FREE PLAY tag all clear). Sheet: `q324-360-sheet.png`.
@@ -8909,3 +8910,34 @@ Written when the three-hundred-and-twenty-fourth queue closed. Each item names i
 2. Both Gem Rush plaques at 320 by 568, 1x: the copy the browser takes for `slots` and `slotsboost` (the `.logo` background-image, read in a short script in the scratchpad), and its PSNR against the master (`assets/machine/logo-gem-rush.png` and `assets/machine/logo-gem-rush-boost.png`). Measure it with the RGBa Lanczos method of `tools/playtest/win-psnr.py` at the drawn device width (the element's width times the device pixel ratio). Check: a line per plaque with the copy's name and PSNR; under 39 dB gets a fix or a parked line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and its copy in `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
 4. The Boost plaque's landscape copy at 844 by 390, 3x (the sideways phone, where the `(min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px)` rule in `css/scene.css` picks the 896 copy; not yet on record): the copy the browser takes and its PSNR at the drawn device width, as in item 2, and a read by eye of the word BOOST. Check: one line; under 39 dB gets a fix or a parked line.
+
+Queue, three-hundred-and-twenty-second, results (2026-12-03)
+1. Lobby at 1440 by 900, DPR 2: DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest tile-gem-rush-384 at 308 px, 39.8 dB, the known watch row).
+2. Paytable (slots) at 1440 by 900, DPR 2: DONE. RESULT every icon at or above 39 dB (8 raster; lowest 59.8 dB, crown-96).
+3. Sins win sweep at 1440 by 900, DPR 1.5 (IDS=lust, 3 copies drawn): DONE. RESULT every copy at or above 39 dB (greed-win-288 at 178 px 49.3 dB; envy-win-288 at 179 and 180 px 47.7 and 47.4 dB).
+
+Queue, three-hundred-and-twenty-third (2026-12-03)
+1. Lobby at 390 by 844, DPR 3 (the phone size the lobby is judged at): `SIZES=390x844@3 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+2. Paytable (slots) at 390 by 844, DPR 3: `SIZES=390x844@3 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
+3. Sins win sweep at 390 by 844, DPR 3 (IDS=lust): `IDS=lust SIZES=390x844@3 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew (at 3x the master is the likely draw, as at 2x in queue 319).
+
+Queue, three-hundred-and-twenty-fifth, results, closed (2026-12-03, this session). Screenshots in the scratchpad (`q325-*.png`).
+1. The lobby hero at 360 by 640, 2x: DONE, no new fault. The coin and diamond read as the faded smudge of REVIEW.md lines 207 and 268, as at 1x in queue 324 item 2.
+2. Both plaques at 320 by 568, 1x: FOUND UNDER THE BAR, FIXED (decision below). The plaque draws 146 by 36 device px on a phone (`.logo`, `width: 5.6em`: 145.6 CSS px at 320, 360, 390 and 414 wide), but the 1x candidate was the 112 copy, drawn 1.3 times too large: base 28.7 dB, Boost 29.9 dB (RGBa Lanczos at the drawn size, the `win-psnr.py` method). Queue 320 item 2 measured each copy at its own size rather than at its box, so it passed. After the fix, 288 at 146 by 36 reads 48.9 dB (Boost 49.9).
+3. ui reply check: 1 reply on origin/main, as queue 324 item 3 recorded (`docs/lanes/cross-lane.md` line 434, UI-W146-4). No new reply since.
+4. The Boost plaque at 844 by 390, 3x: DONE. Drawn at 739 by 185 device px; the 896 copy reads 51.3 dB; BOOST reads at half size (`q325-boost-844x390-half.png`).
+
+DECIDED (2026-12-03, queue 325 item 2; a cross-lane change for the ui lane, `css/scene.css` lines 282 to 287): the Gem Rush plaques (the base `slots` and the Boost `slotsboost`) draw copies sized to their box. 1x: 288 (base 23 KB, Boost 18 KB). 2x and 3x: 512 (base 44 KB, Boost 37 KB). Wide screens (2.5x and up, 600 px and up: a sideways phone, a tablet or a desktop): 896, unchanged. The six 112, 224 and 336 copies are deleted; nothing references them. The check is committed as `tools/playtest/logo-psnr.py` (exit 0):
+- 288 at 146, 160 and 246 device px: 48.9, 49.3 and 44.1 dB (Boost 49.9, 49.4 and 44.4).
+- 512 at 291, 320, 464 and 493: 52.0, 51.6, 46.0 and 43.8 (Boost 52.1, 52.0, 45.8 and 43.8). At the 3x phone's 437 by 109: 47.4 (Boost 47.3).
+- 896 at 739: 51.2 (Boost 51.3).
+Every copy clears 43.8 dB at its box, against the 39 dB bar.
+Bytes: base +18 KB at 1x (5.2 to 23.2), +28 KB at 2x (15.9 to 43.6), +14 KB at 3x portrait (30.0 to 43.6). The 2x `slots` page was 544 KB against the 770 KB budget (round 35, item 5), so by the copy sizes alone it is about 572 KB (not re-measured).
+Rejected: (a) keep the 112, 224 and 336 copies and call the plaque soft (under the bar: a player-facing fault); (b) one 896 copy at every density (109 KB on every 1x open, six times the 146 px box at 1x); (c) shrink the plaque to the copies (a layout change for the ui lane, and the plaque is the machine's title); (d) 256 at 1x (39.9 dB at 246 px: a pass at the bar, a watch row; 288 reads 44.1).
+Why it was missed: round 34's check ("no logo picture over 1.5 times its box", round 34 item 3) measured over-size only, never under-size, and its boxes (90, 179 and 269 device px, queue 320 item 2) no longer match the page. The 1.5-times over-size guard now flags 288 at 1x on a phone (2.0 times the 146 px box). That guard is a bytes guard; the bar is the rule this decision keeps.
+
+Queue, three-hundred-and-twenty-sixth (2026-12-03)
+Written when the three-hundred-and-twenty-fifth queue closed. Each item names its check.
+1. The plaques in the page at 390 by 844 (2x and 3x) and at 1920 by 1080 (1x and 2x): the copy each density draws (by DPR and the media rules in `css/scene.css`; `tools/playtest/logo-box.cjs` reads the boxes) and its PSNR at the drawn box (`python3 tools/playtest/logo-psnr.py`, which covers the boxes measured so far). Check: one line per plaque and density; under 39 dB gets a fix or a parked line.
+2. The lobby hero at 1280 by 720, 1x, read by eye against REVIEW.md lines 207 and 268 (this item changes nothing). Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.

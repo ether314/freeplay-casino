@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush plaques are sharp on phones and desktops
+
+The Gem Rush and Gem Rush Boost plaques were drawn larger than their copies, so on a phone the lettering read soft: about 29 dB against the master, where the bar is 39. Each screen size now loads a copy that fits its plaque, so the gold edges and the BOOST lettering stay crisp. A 1x phone loads about 18 KB more for the plaque, and a 2x or 3x phone about 14 to 28 KB more.
+
 ## Art lane: the Gem Rush logo is sharper on every screen
 
 The logo on the Gem Rush machine was a lossy copy that read a little soft at each density (34 to 37 dB against its master). Its copies at 1x, 2x, 3x and on the large landscape phones are now lossless, so the gold edges and the bevel stay crisp. Each screen loads one copy, so the cost is about 2 KB on a 1x phone, 8 KB on a 2x and 18 KB on a 3x.
