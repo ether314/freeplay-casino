@@ -7161,3 +7161,13 @@ Queue, one-hundred-sixty-ninth (2026-12-03)
 1. Win sweep at 1680 by 1050, 2x (slots, a size not yet in the sweep set): `SIZES=1680x1050@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 2. Paytable at 1680 by 1050, 2x (slots): `SIZES=1680x1050@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-ninth, results (2026-12-03)
+1. Win sweep at 1680 by 1050, 2x: DONE, RESULT every copy at or above 39 dB, but NO COPY MEASURED: 9 copies at 293 to 300 px, all masters (the crown, emerald, seven, bars, amethyst, ruby, topaz, star masters). The crown master is the one under the bar against its truth (38.3 to 38.9 dB at 191 to 209 px, decision above), so on 2x desktops at this size a crown win is drawn from the sub-bar master. The budget decision (lossless crown 384 at 80.7 KB, was 33.9 KB; lossless 288 at 80.5 KB) is still open.
+2. Paytable at 1680 by 1050, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-seventieth (2026-12-03)
+1. The crown master against its truth at 293 px (the 2x desktop draw): rebuild the truth in scratch (the shine script's halo image, already in `/q166/c/truth-384.png`, or rerun `shine288.py`) and measure the committed `crown-halo.webp` at 293 px with the same function as the queue 166 measurement. Check: the dB value. Record it in the budget decision above; no change.
+2. Win sweep at 1600 by 900, 2x (slots, a size not yet in the sweep set): `SIZES=1600x900@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
