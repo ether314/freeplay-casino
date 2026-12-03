@@ -20,6 +20,9 @@ const GAMES = {
   wheel: { setup: [], action: [['click', '.game.wheel-game button|spin'], ['wait', 9000]], msg: '.dice-message' },
   crash: { setup: [['click', '.game button|₿1'], ['click', '.game button|1.5×'], ['wait', 300]], action: [['click', '.game button|bet'], ['wait', 12000]], msg: '.crash-message' },
   roulette: { setup: [['click', '.spot[data-key="red"]'], ['wait', 300]], action: [['click', 'button|spin'], ['wait', 35000]], msg: '.rl-msg' },
+  sicbo: { setup: [['click', '.sb-bet'], ['wait', 200]], action: [['click', '.game button|roll'], ['wait', 6000]], msg: '.dice-message' },
+  pickthree: { setup: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['wait', 200]], action: [['click', '.game button|draw'], ['wait', 6000]], msg: '.dice-message' },
+  keno: { setup: [['click', '.game button|quick pick'], ['wait', 200]], action: [['click', '.game button|play'], ['wait', 9000]], msg: '.dice-message' },
 };
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -52,7 +55,7 @@ async function step(page, [kind, arg]) {
       const el = page.locator(game.msg).filter({ hasText: /\S/ }).first();
       if (!(await el.count())) { await page.close(); continue; }
       const info = await el.evaluate(e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { text: e.textContent.trim().slice(0, 48), color: getComputedStyle(e).color, box: { x: r.left, y: r.top, w: r.width, h: r.height } }; });
-      const outcome = /no win|not this time|before you cashed|lost/i.test(info.text) ? 'lose' : 'win';
+      const outcome = /no win|no prize|not this time|before you cashed|lost|loses|lose\b/i.test(info.text) ? 'lose' : 'win';
       const key = outcome + ' ' + info.color;
       if (seen.has(key)) { await page.close(); continue; }
       await el.evaluate(e => { e.style.color = 'transparent'; e.style.textShadow = 'none'; });
