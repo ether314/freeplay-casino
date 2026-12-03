@@ -15004,6 +15004,25 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 
 - Next: UI-W163-1 (Gem Swap selection state at 390 px).
 
+## UI-W163 result (2026-12-03): all clean
+
+- Gem Swap at 390 px after one tap: audit clean; the selected gem shows a gold ring, nothing else moves, and the instruction line and buttons fit.
+- Sloth at 320 px: audit clean; reel frame, caption, Turbo and Auto spins, and the Spin panel fit.
+- Mines at 1280 px: audit clean; multiplier and profit, grid, mine-count buttons, chips and Start fit.
+- Keno at 1024 px: audit clean; header, Quick pick and Clear, the 80-number board, the odds rows and Play fit.
+- Vault Rush Boost at 390 px: audit clean; title plate, reels, Turbo and Auto spins, and the Spin panel fit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W164: next queue, by looking
+
+1. Blackjack at 390 px after Deal (cards dealt): viewport read of the dealt hand. Check: `audit --ids blackjack --widths 390` exit 0 plus a viewport read taken after one Deal.
+2. Baccarat at 390 px after Deal: viewport read of the Player and Banker hands. Check: `audit --ids baccarat --widths 390` exit 0 plus the viewport read after Deal.
+3. Dice at 390 px after one roll: viewport read of the result state. Check: `audit --ids dice --widths 390` exit 0 plus a viewport read after one roll.
+4. Lobby at 768 px: viewport read of the tile grid. Check: `audit --ids lobby --widths 768` exit 0 plus the viewport read.
+5. Wheel at 390 px: viewport read of the wheel and the bet row. Check: `audit --ids wheel --widths 390` exit 0 plus the viewport read.
+
+- Next: UI-W164-1 (Blackjack at 390 px after Deal).
+
 ## Section UI-W154 result (2026-12-03): five items clean, five screenshots read
 - UI-W154-1 Bingo at 390 px: audit exit 0; screenshot read: call board, FREE cell and the status line fit; "Quickest bingo" wraps in its box. No change.
 - UI-W154-2 Scratch Card at 320 px: audit exit 0; the 3 by 3 card, chips and Bet row fit. No change.
