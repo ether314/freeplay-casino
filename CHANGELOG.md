@@ -1,3 +1,7 @@
+## Art lane: the big-win crest clears the title on phones
+
+On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). The desktop card is unchanged.
+
 ## UI lane: the lobby's progress card starts higher on short phones
 
 On phones up to 560 px wide and 760 px tall the gap under the hero and under the Jump button is smaller, so the "Your progress" card starts 20 px higher (its header is at 658 px at 390 by 700, was 678).
