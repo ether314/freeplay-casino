@@ -11,7 +11,7 @@ import { UP_EDGE, DOWN_EDGE, PICKS, MULTIPLES, walk, returnFor } from './edgewal
 const CHIPS = [100, 500, 1000, 5000];
 const STEP_MS = 260;
 // Track cells are sized inline, because the cell styles in css/ belong to the other lanes.
-const CELL = 'min-width:48px;height:48px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-size:18px;font-weight:700;background:#2a2740;color:#b9b4d8;box-shadow:inset 0 0 0 2px #433e66;';
+const CELL = 'width:44px;min-width:0;height:48px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-size:18px;font-weight:700;background:#2a2740;color:#b9b4d8;box-shadow:inset 0 0 0 2px #433e66;';
 const EDGE = CELL + 'background:#3b2f10;color:#ffd76a;box-shadow:inset 0 0 0 2px #e0a92a;';
 const HERE = CELL + 'background:#f4f1e8;color:#1b1630;box-shadow:0 6px 14px rgba(0,0,0,.4);';
 const label = (p) => (p > 0 ? `+${p}` : `${p}`);
@@ -39,7 +39,7 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
   for (let p = DOWN_EDGE; p <= UP_EDGE; p++) {
     cells.push({ p, el: h('div', { class: 'ew-cell', style: p === UP_EDGE || p === DOWN_EDGE ? EDGE : CELL, text: label(p), 'aria-label': `Position ${label(p)}` }) });
   }
-  const track = h('div', { class: 'ew-track', style: 'display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0' }, cells.map((c) => c.el));
+  const track = h('div', { class: 'ew-track', style: 'display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;margin:14px 0' }, cells.map((c) => c.el));
   const flipText = h('div', { class: 'muted small', text: 'Start at 0' });
   const pickBtns = PICKS.map((k) => h('button', { class: 'btn btn-ghost ew-pick', type: 'button', 'aria-pressed': 'false', 'aria-label': LABEL[k], text: `${LABEL[k]} · returns ${multiples[k]}×`, onclick: () => choose(k) }));
   const message = h('div', { class: 'dice-message', text: 'Pick the edge the walk reaches first, set your stake, then walk.' });

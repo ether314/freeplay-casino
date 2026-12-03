@@ -6402,6 +6402,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `crown-halo-64.webp` | 63 px (390 by 844, 1x; the crown has no 128 rung) | 39.0 | 2026-12-03 | keep (passes exactly at the bar; queue 156 item 1 checks a 128 copy) |
 | `crown-halo-128.webp` (new, lossless) | 63 px (390 by 844, 1x) | 47.2 | 2026-12-03 | keep (a lossless 128 rung; the chooser change is proposed in cross-lane.md) |
 | `diamond-halo-192.webp` at 191 px (1280 by 720, 2x) | 36.1 (sub-pixel shift; the 192 grid fails at any width but 192) | 2026-12-03 | parked by the chooser change: the diamond now takes `diamond-halo-288.webp` (lossless, 43.5 at 191, 42.9 at 206) |
+| `crown-halo-192.webp` | 205 and 209 px (1280 by 720, 2x) | 40.0 and 39.4 | 2026-12-03 | keep (passes; 209 px is 0.4 dB above the bar, the closest crown copy in the table) |
 | `tile-gem-rush-160.webp` (the 1x tile, lossy) | 154 px (1366 by 768, 1x) | 31.8 (accepted limit) | 2026-12-03 | the 192 copy reads 46.4 dB at 154 px (`tile-gem-rush-192.webp`, new); the srcset change is a ui-lane proposal in cross-lane.md |
 | `star-burst.webp` (384 master, lossy) | 293 px (1920 by 1080, 2x) | 39.95 vs its PNG intermediate | 2026-12-03 | keep (passes only just; the master is drawn, not a copy; a lossless 384 is the next fix if it fails) |
 | `crown-halo-192.webp` / `topaz-halo-192.webp` | 206 px (1280 by 800, 2x; the chooser takes 384 here) | 39.9 / 39.5 | 2026-12-03 | keep the chooser's 384 pick (a 192 copy would pass by 0.5 dB only) |
@@ -7109,4 +7110,16 @@ Queue, one-hundred-sixty-fourth, results (2026-12-03)
 Queue, one-hundred-sixty-fifth (2026-12-03)
 1. Win sweep at 1280 by 720, 2x, until a diamond draws: `SIZES=1280x720@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: the RESULT line; a diamond-halo-288 line at 191 px reads 40 dB or more. If no diamond draws in 300 s, record that and re-run the direct check: `python3 -I tools/playtest/win-psnr.py 191 <the committed 288 with the master beside it>` (the 43.5 dB scratch value).
 2. Paytable at 1280 by 720, 2x (slots, 96 copies at 48 CSS px): `SIZES=1280x720@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixty-fourth, closed (2026-12-03): the diamond fix is shipped (a7f04957, cross-lane change for the games lane), and queue 165 item 1 re-ran the 1280 by 720 2x sweep: RESULT every copy at or above 39 dB, 13 copies, no diamond drawn in 300 s (the direct check is the scratch value, 43.5 dB at 191 px, against the committed 288). The crown halo 192 copies at 193, 195, 205 and 209 px read 41.6, 40.5, 40.0 and 39.4 dB; the 209 px row is the closest crown copy in the watch table. The star burst at 190 and 191 px reads 42.2 dB. Other copies: emerald-halo-192 39.8, amethyst-halo-192 40.4, topaz-halo-192 40.1 at 191 px (all on the watch list as the 192 family near the bar; no change).
+
+Queue, one-hundred-sixty-fifth, results (2026-12-03)
+1. Win sweep at 1280 by 720, 2x: DONE, RESULT every copy at or above 39 dB (13 copies; no diamond drawn; see above).
+2. Paytable at 1280 by 720, 2x: DONE. 8 icons at 96 px, all at 59.8 dB or higher (lowest ruby-96 at 59.9, the same as the other 2x desktops).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-sixty-sixth (2026-12-03)
+1. The diamond's 288 copy at its drawn widths, with the chooser's new slot, from a real draw: `SIZES=1366x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs` (a size where the diamond's 288 is the chosen rung, if one draws). Check: a `diamond-halo-288.webp` line and its dB at the drawn width (40 or more), or a line saying none drew in 300 s.
+2. The crown halo 192 at 209 px (the closest crown copy in the table, 39.4 dB): measure the crown halo 384 master at 209 px against the copy the browser draws there, to see whether the chooser's 192 pick is still the right one at 205 to 209 px: `python3 -I tools/playtest/win-psnr.py 209 /home/user/freeplay-casino/assets/symbols-3d/webp/crown-halo-192.webp` (the 39.4 value re-read at its own draw width), then the 288 rung for the crown if it is needed (a lossless 288 from the crown's shine script, scratch only). Check: the dB values; a decision recorded (keep 192, or propose the crown's 288 to the games lane).
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
