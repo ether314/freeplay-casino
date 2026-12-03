@@ -16077,3 +16077,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 ## UI-W194 result
 
 - W194-5 checkbox tap areas at 320: Progress's "Locked only" and "Unlocked only" were 24 px, now 44 px; the Arcade's filter is 44 px (UI-W193-1). The settings rows (96 and 72 px) are unchanged. The rule is one line in css/app.css (`body label:has(> input[type='checkbox'])`, with the pg-setting rows excluded from the flex layout). Progress at 390 px: both filters sit on one row, no sideways scroll. `audit --ids progress --widths 320,390` clean.
+
+## UI-W194 results (the rest)
+
+- W194-1 Keno's Play below the board at 360 (bottom 1455 after picks): decision, leave. The 80-cell board has to be read before a pick is confirmed, and its rows already sit at the 44 px floor, so no CSS shrink reaches the first screen. Rejected: a sticky Play bar (a js/games change, not a layout rule). Recorded in Vision.
+- W194-2 Roulette at 320 after one chip and a red bet: audit `roulette,wheel` at 320 clean. Spin bottom 1181 (below the fold). The 3×12 board is about 650 px at the 44 px row floor, so no CSS rule reaches the first screen. Decision, as Keno: the board comes first and Spin sits below it. Vision: a sticky Spin bar at 320 for Roulette and Keno (a js change, not queued).
+- W194-3 Wheel at 320: audit `wheel` clean with Roulette above (exit 0). The viewport read after a spin is not done; queued below.
+- W194-4 and W194-5: W194-5 done (see above). W194-4 (lobby search no-match) not done; queued below.
+
+## Section UI-W195: next queue, by looking
+
+1. Wheel at 320 after one Spin: the result line and the table header. Check: viewport read plus `audit --ids wheel --widths 320` exit 0.
+2. Lobby search at 320 with "zzz": the no-match line. Check: `audit --ids lobby --widths 320` exit 0 plus a viewport read after typing into `.game-search`.
+3. Roulette at 390 (not 320): measure the Spin bottom against 844. Check: a measurement; if it is at or below 844, record it, otherwise record the figure as the known fold.
+4. Blackjack's Double at 360 after Deal: the Double button only appears on the first two cards. Check: `audit --ids blackjack --widths 360` exit 0 plus a measurement.
+5. Vision (from the W194 decisions): a sticky Spin or Play bar at 320 for Roulette and Keno. Check: `fold-check.cjs` shows both within 844 at 320 without hiding a board cell.
+
+- Next: UI-W195-1 (Wheel at 320 after one Spin).
