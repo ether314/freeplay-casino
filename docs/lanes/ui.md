@@ -14787,3 +14787,10 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Baccarat at 1280 px: viewport read of the Banker and Player hands. Check: `audit --ids baccarat --widths 1280` exit 0 plus the viewport read.
 
 - Next: UI-W155-1 (Sloth at 768 px).
+
+## Section UI-W151 result (2026-12-03): items 1 and 2 done; one fix
+
+- UI-W151-1 title sizes (`title-sizes`, background run): exit 0; 2 title sizes at 390 px (26px on 253 routes, 22.4px on 9) and 2 at 1280 px (26px on 254, 30.4px on 9). 18 and 17 routes have no visible `.game-head h1` (arcade and 3D routes using their own heads, recorded in the tool's output); no change.
+- UI-W151-2 lobby "no match" at 320 px: FIXED. "Clear search" sat inline in the sentence, leaving "search." beside it. Now `.no-match .no-match-clear { display: block; margin: 12px auto 0 }` (css/app.css): the message is one line and the button is centred beneath it. Checks: `audit --ids lobby` exit 0 at 320, 390 and 1280 px; `keyboard --ids lobby --widths 390` exit 0; `text-widows --widths 320,390 --ids lobby` exit 0. CHANGELOG line added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W151-3 (lobby search "slot" at 1280 px, screenshot).

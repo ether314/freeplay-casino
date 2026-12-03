@@ -957,6 +957,7 @@ body .bac-zone-odds { text-wrap: balance; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .no-match { text-align: center; margin: 24px 0; }
+.no-match .no-match-clear { display: block; margin: 12px auto 0; } /* UI-W151-2: "Clear search" is its own centred line, not inline mid-sentence (at 320 px "search." was stranded beside it) */
 /* keyboard focus on a filter chip: a white ring, so it stays apart from the brass plate of the chip that is on (its border is the same brass) */
 .filter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
