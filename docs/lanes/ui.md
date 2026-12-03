@@ -13303,3 +13303,8 @@ Next: UI-W87-1: write five new Vision items. The honest next candidates are the 
 - Section UI-W86 closed.
 
 Next: UI-W87-1: write five new Vision items from the lane goal (the phone-width screens with the fewest checks at 320 px: the three Keno and Roulette-family boards, the Vault cabinet, the Wheel, and the lobby's filter row), each with its check, and start the first.
+
+- UI-W87-1 DONE: `text-widows --widths 320,390` on every route after the latest merges: 2865 measured, 0 one-word last lines (exit 0). The copy from the other lanes' pushes stays clean at both phone widths.
+- Section UI-W87 item 1 closed.
+
+Next: UI-W87-2: the full keyboard pass on every route after the latest merges: `audit keyboard` (about two minutes; foreground), record, then ship.
