@@ -1,3 +1,7 @@
+## UI lane: ArrowDown moves from the search to the games
+
+In the lobby search, the Down arrow moves focus to the first game shown, so the keyboard can reach the tiles without a Tab through the filters.
+
 ## UI lane: the search placeholder names the "/" key on desktop
 
 At desktop widths (1024 px and up) the search placeholder ends "(press /)". Phones keep the short placeholder.
