@@ -11088,4 +11088,21 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `landscape-check.cjs` on the Arcade and Progress routes at 844 by 390. Check: no sideways scroll and no main button below the viewport on these two routes.
 5. Vision: `name-check.cjs` and `title-check.cjs` on the Arcade and Progress routes. Check: exit 0.
 
-Next: UI-V50-1.
+- 2026-12-03: UI-V50-1 PASS (via the widow check run earlier this pass): no Progress line listed at 390 px.
+- 2026-12-03: UI-V50-4: `landscape-check.cjs` exit 1 is the recorded height limit (526 main buttons below the viewport on game screens, and the lobby's first tile); sideways scroll 0; neither the Arcade nor the Progress route is listed. Dialogs: 590 opened, Close out of reach 0.
+- 2026-12-03: UI-V50-5 PASS: `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game titles name their game, 0 mismatches).
+- 2026-12-03: UI-V50-2 PASS, no change: "Claim 30 XP" is one text line at 320 and 390 px; the button runs 49 to 202 px (153 px wide, 46 px tall), inside the 16 px gutter.
+- 2026-12-03: UI-V50-3 PASS, no change: the same reading as UI-V46-2 (the "No scores yet" cell wraps to three lines at 390 px; the table does not overflow).
+- Section UI-V50 closed. Next: write UI-V51 from the Vision list before starting its first item.
+
+## Section UI-V51: the lobby's Jump back in and the hero at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the lobby's "Jump back in" chips at 320 px: each chip's name stays on one line, and the chip row keeps its 16 px gutter. Check: a measured line count per `.jump-name` and the left edge of the first chip at 320 px.
+2. Vision: the lobby hero's subtitle at 320 px: no one-word last line. Check: `text-widows.cjs` lists no lobby hero line at 320 px.
+3. Vision: the lobby's "The Gaming Floor" heading and its first tile at 320 px: the gap from the heading to the first tile is between 16 and 32 px. Check: a measured gap at 320 px.
+4. Vision: `small-text.cjs --below 11 --width 320` counts no text under 11 px on the lobby. Check: the count is 0 on the lobby route.
+5. Vision: `focus-return.cjs` and `sr-names.cjs` on the lobby's Jump back in chips. Check: exit 0 for both.
+
+Next: UI-V51-1.
