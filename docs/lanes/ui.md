@@ -13181,3 +13181,11 @@ Next: UI-W74-2: the lobby tile's touch behaviour (hover should not stick after a
 - Section UI-W75 closed.
 
 Next: UI-W76-1: write five new Vision items (the game headers' back link hover on touch, the Paytable button's hover on touch, the progress and arcade table rows' hover, the keno and roulette cell hover, and the `@media (hover: hover)` coverage of every `:hover` rule in app.css, counted by a grep), and start the last (the coverage count).
+
+## Section UI-W76: the other hover rules that lift on touch (2026-12-03)
+
+- 1. COUNTED: 14 `:hover` rules in css/app.css were not limited to hover devices. Four of them move the element (`.btn:hover` lift, `.chip:hover` lift, `.spot:hover` lift, and `.rt-grid .spot` rotate), so a tap left them lifted: now wrapped in `@media (hover: hover)`. The other ten change colour, brightness or underline only; a sticky tap there is a small, harmless state, recorded and left.
+- 2. DONE: `audit --ids lobby,dice,keno --widths 390`: exit 0.
+- Section UI-W76 closed for the four lift rules.
+
+Next: UI-W77-1: write five new Vision items (the ten colour-only hover rules: decide whether a sticky tap state matters on those controls at 390 px, with a probe on one, `.step`), and start the first.

@@ -93,7 +93,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 
 /* ---------- buttons ---------- */
 .btn { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 10px 18px; font-weight: 800; transition: transform 0.12s, filter 0.12s, box-shadow 0.12s; }
-.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); }
+@media (hover: hover) { .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); } }
 .btn-primary { font-family: var(--display); font-weight: 700; letter-spacing: 0.08em; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 8px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
 .btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 #6b4510, 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
 .btn-subtle { background: transparent; border-color: transparent; color: var(--muted); font-weight: 600; }
@@ -415,7 +415,7 @@ body.shake #app { animation: shake 0.5s; }
 .chips { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .chip { --chip: #2563eb; position: relative; width: 60px; height: 60px; border-radius: 50%; border: 0; padding: 0; font-family: var(--display); font-size: 16px; color: #fff; background: radial-gradient(circle, var(--chip) 0 56%, #fff 57% 61%, var(--chip) 62% 100%); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4), 0 12px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(0, 0, 0, 0.18), inset 0 2px 4px rgba(255, 255, 255, 0.5); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); transition: transform 0.12s; }
 .chip::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(#fff 0 14deg, transparent 14deg 45deg); -webkit-mask-image: radial-gradient(circle, transparent 0 74%, #000 75% 100%); mask-image: radial-gradient(circle, transparent 0 74%, #000 75% 100%); opacity: 0.9; pointer-events: none; }
-.chip:hover { transform: translateY(-4px) scale(1.06); }
+@media (hover: hover) { .chip:hover { transform: translateY(-4px) scale(1.06); } }
 .chip:active { transform: translateY(2px); }
 .chip.sel { outline: 3px solid var(--gold); outline-offset: 4px; }
 .chip.c100 { --chip: #2563eb; }
@@ -476,7 +476,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (min-width: 481px) and (max-width: 899px) and (min-height: 921px) { .rl-top { margin-top: 24px; grid-template-columns: 300px 1fr; } }
 .rt-grid { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); display: grid; grid-template-columns: 56px repeat(12, minmax(42px, 1fr)) 64px; grid-template-rows: repeat(3, 54px) 44px 44px; gap: 3px; min-width: 660px; padding: 12px; border-radius: 18px; border: 8px solid transparent; background: var(--noise), radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 70%) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.35); }
 .spot { position: relative; border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, 0.7); background: rgba(0, 0, 0, 0.12); color: #fff; font-family: var(--display); font-size: 17px; display: grid; place-items: center; padding: 0; transition: background 0.1s, box-shadow 0.15s, transform 0.1s; }
-.spot:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+@media (hover: hover) { .spot:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); } }
 .spot.red { background: linear-gradient(180deg, #d92b3c, #a3182a); }
 .spot.black { background: linear-gradient(180deg, #26222f, #0e0c14); }
 .spot.green { background: linear-gradient(180deg, #0c7a44, #0a6a3a); }
@@ -654,7 +654,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .rt-grid .spot:nth-child(49) { grid-column: 5 !important; grid-row: 12 / span 2 !important; }
   /* the dozens run up the side, so their text reads from the bottom to the top */
   .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43) { writing-mode: vertical-rl; transform: rotate(180deg); }
-  .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43):hover { transform: rotate(180deg); }
+@media (hover: hover) {   .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43):hover { transform: rotate(180deg); } }
 }
 @media (max-width: 560px) {
   #net { display: none; }
