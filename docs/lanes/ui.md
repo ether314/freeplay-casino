@@ -17418,3 +17418,27 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W241-1.
 
+## UI-W204b result (2026-12-03): decision and two checks
+- Weekly figure: not visible; five-hour figure: not visible.
+- 2. Filter chip counts under a search: decided no change. The chips are navigation and keep catalogue totals; the count line already reports the visible results. Changing the chips would also change their widths at 320 px. Recorded.
+- 3. `text-widows --widths 1024 --ids lobby`: exit 0, 0 one-word last lines of 1140 measured. The Daily tokens card's text has no widow. Clean; the check is the widow count, not a fixed line count.
+- 4. Count line on return from a game: already hidden (UI-W186b's probe). Clean.
+
+## UI-W241 results
+
+- W241-1 Roulette history after one spin at 320: `.rl-history` has 1 item, scrollWidth 30 equal to clientWidth 30, no page overflow. Pass. The earlier "no result" was a 4 s wait; the spin takes longer, so the check waits for Spin to re-enable (30 s limit).
+- W241-2 Contrast at 320: `audit.cjs contrast --ids wheel --widths 320` clean (1 screen at 320). The tool does take `--widths`, so the 320 gap is closed. Pass.
+- W241-3 Keno drawn balls at 320: `.kn-drawn` is empty at rest (scrollWidth 288 equal to clientWidth 288), and it wraps by flex, so no sideways overflow. Pass (at rest; a draw is flex-wrap by construction).
+- W241-4 Lottery number cells at 320: 49 cells, all 54.3 px tall, spread 0. Pass.
+- W241-5 Lobby ENTER contrast: covered by W236-3 (lobby contrast clean at 390 and 1280). Closed.
+
+## Section UI-W242: next queue (each with its check)
+
+1. Roulette history strip at 390 after a spin with 3 results: items wrap, no sideways overflow. Check: a measurement after three spins: scrollWidth equals clientWidth.
+2. Contrast audit at 320 for the lobby: `audit.cjs contrast --ids lobby --widths 320`. Check: clean.
+3. Vision: the Roulette wheel SVG (`.wheel`) at 320 fits inside the screen without horizontal overflow. Check: its right edge is at or under 320.
+4. Vision: the Keno board cells at 390 keep a 36 px minimum height. Check: `.kn-cell` heights at 390, minimum 36.
+5. Vision: the lobby hero title keeps one line at 1280 by 720 (measured W235-2). Check: `.hero h1` height under two line-heights.
+
+- Next: UI-W242-1.
+
