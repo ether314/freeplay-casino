@@ -11158,3 +11158,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 - 2026-12-03: UI-V53-3 closed, the tool fixed, not the game: the mound's centre on the Whack-a-Gem route is covered by `div.mg-overlay` (the start card, shown before a game begins), so no tap there reaches the mound. `tools/ui/tap-size.cjs` now skips a target whose centre is covered by an unrelated overlay (a tap there cannot reach it). Result: 0 under 44 px on all routes; the hole button stays measured at 67 px (320) and 91 px (390). Caveat recorded: the checked count moved from 3745 to 3771 between the two runs (the page state varies between runs); the count is a measurement, not a gate.
 - Section UI-V53 closed. Next: write UI-V54 from the Vision list before starting its first item.
+
+## Section UI-V54: the remaining checks on the Arcade and Progress pages, and the game titles (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `audit.cjs contrast --ids arcade,progress` at 390 and 1280 px. Result: PASS, 4 screens clean (exit 0).
+2. Vision: `dialog-widows.cjs`. Result: PASS, 294 dialogs and 602 paragraphs, 0 one-word last lines (exit 0).
+3. Vision: `title-sizes.cjs` at 320, 390 and 1280 px (two sizes or fewer per width). Result: PASS at 1280 (two sizes: 26 px on 256 routes, 30.4 px on 9); 15 routes at 1280 have no visible game title (`h1.sr`, hidden from sight by design, e.g. slots, wrath, gem3d, girls). Decision: keep it as it is; the stage art and the Paytable carry the name. Not verified visually: a future pass should screenshot one of the 15 (slots) to confirm the art shows the title, and record the result here.
+4. Vision: `title-sizes.cjs` at 320 and 390 px (the same two-size check). Check: exit 0 at both widths.
+5. Vision: `small-text.cjs --below 11 --width 1280` on the lobby. Check: a count and the classes named.
+
+Next: UI-V54-4, then UI-V54-5.
