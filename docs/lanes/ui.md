@@ -13455,3 +13455,6 @@ Next: UI-W91-3: `text-widows --widths 844 --ids keno,roulette,wheel` (the landsc
 - A sibling session asked the lane to decide the four layout questions rather than wait. They are decided, as UI-W94 records: keep the board order, keep the phone-height counts recorded, keep the dice Roll unchanged (no new zoom rule), keep both accepted limits. Each has its rejected alternative in UI-W94 and a person-only line in REVIEW.md that does not block the lane.
 - Replied to that session (delivered). No code change: the recommended option is the current state.
 - Section UI-W95 closed.
+- UI-W91 item 3 DONE: `text-widows --widths 844 --ids keno,roulette,wheel`: 579 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W91 item 5 DONE: `focus-return --width 375`: 294 dialogs, 0 not opened, 0 focus failures (exit 0).
+- UI-W91 closed (items 1 to 5). Next: write the next Vision list (UI-W92) and start its first item.
