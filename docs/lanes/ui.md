@@ -21884,3 +21884,23 @@ Every check in UI-W334 passes. No code change was needed.
 1. Lobby filter chips in hover at 390 px (`--route lobby --width 390 --hover --sel ".filters .filter"`). Check: lowest at least 4.5:1.
 2. Disabled buttons at 1280 px on blackjack, where a rest state exists (`--route blackjack --width 1280 --sel "button:disabled"`). Check: lowest at least 4.5:1, or NOMATCH recorded as no rest-state control.
 - Next: UI-W335-1.
+
+## UI-W335 results (2026-12-03)
+- W335-1 lobby filter chips in hover at 390 px: 5 measured, lowest 9.47:1 (rgb(227,187,112)), highest 16.98:1. Pass.
+- W335-2 blackjack `button:disabled` at 1280 px: NOMATCH, so no disabled control at rest on that route. Recorded, not a pass or a fail.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W336: queue (each with its check)
+1. Paytable body text for vaultrush in hover at 390 px (`--route vaultrush --width 390 --hover --open Paytable --sel "[role=dialog] p, [role=dialog] li, [role=dialog] span"`). Check: lowest at least 4.5:1.
+2. Paytable body text for gem3d in hover at 390 px (same selector, `--route gem3d`). Check: lowest at least 4.5:1.
+- Next: UI-W336-1.
+
+## UI-W336 results (2026-12-03)
+- W336-1 vaultrush Paytable body text in hover at 390 px: 3 measured, lowest 12.03:1, highest 12.75:1. Pass.
+- W336-2 gem3d Paytable body text in hover at 390 px: 3 measured, lowest 12.16:1, highest 14.19:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W337: queue (each with its check)
+1. Lobby tile titles (`.tile-title`) in hover at 1280 px. Check: lowest at least 4.5:1.
+2. Lobby tile titles (`.tile-title`) in hover at 390 px. Check: lowest at least 4.5:1.
+- Next: UI-W337-1.
