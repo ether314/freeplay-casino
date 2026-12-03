@@ -11530,8 +11530,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `picture-gap.cjs --min 10` (the gap above and below each game's picture at 390 px). Check: exit 0.
 5. Vision: `text-widows.cjs --widths 768` (the one-word last lines at the tablet width). Check: no game-screen line.
 
-Next: UI-V69-1.
+## UI-V69 readings (2026-12-03)
 
-Next: UI-V69-1.
+- UI-V69-1 PARKED (no new attempt): keno's Play at 1366 by 768 is 788 px bottom, the same as at 1024 by 768, where two rounds of fixes failed (UI-V60-1). Same geometry, same result; not a third try.
+- UI-V69-2 PARKED (no new attempt): roulette's Spin is 1000 px bottom at 1366 by 768 (1010 at 1024 by 768), see UI-V56-6 / UI-V60-2.
+- UI-V69-3 read: `landscape-check.cjs --viewports 1366x768`: sideways 0; dialogs 295, Close out of reach 0; main action below the viewport 4 (keno, kenoboost, roulette, rouletteboost: the parked items). The lobby's first tile lies below the fold at 768 px tall, expected on a scrolling page. Exit 1 only on the parked items.
+- UI-V69-4 PASS: `picture-gap.cjs --min 10`: 101 pictures, none closer than 10 px (exit 0).
+- UI-V69-5 PASS: `text-widows.cjs --widths 768`: 1428 paragraphs and titles, 0 one-word last lines (exit 0).
+- Section UI-V69 closed (the two parked items carry the Blocked list).
 
+## Section UI-V70: lane backlog from the Vision list (Vision)
 
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `tap-size.cjs` on the Arcade and Progress screens at 390 px, after the UI-V46 table changes. Check: each small target named; fix only a lane-owned control under 44 px in `css/app.css`.
+2. Vision: `small-text.cjs --below 11 --width 768` (the tablet width). Check: 0 player-read text under 11 px.
+3. Vision: `arcfilter.cjs` (the arcade's unplayed filter at 1280 and 390 px). Check: exit 0.
+4. Vision: `headings.cjs` (one h1 per screen, no skipped levels). Check: exit 0.
+5. Vision: `audit.cjs keyboard --report FILE` (in the background). Check: no finding on the lobby and Arcade.
+
+Next: UI-V70-1.
