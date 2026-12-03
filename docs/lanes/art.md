@@ -3719,7 +3719,7 @@ Written when the seventh queue closed. Each item names its check; the premise is
 1. DECIDED 2026-12-03, no change: the base Gem Rush's STOP at 320 px, 2x during an auto run (`m1/m1-stop-slots-320.png`, scratchpad; the SPIN reads STOP with `is-stop`). The white label on the red pill is clearly legible at the narrowest phone. Item 2 is next.
 2. DECIDED 2026-12-03, no change: the base Gem Rush Paytable at 320 px, 2x (`m2/m2-paytable-top-320.png`, scratchpad). The gold top row and its prize fit, and the widest multiplier clears the right edge. Two columns sit close (×12.24 and ×396.86), but nothing overlaps. `dialog-widows.cjs` exits 0: 294 dialogs, 602 paragraphs, 0 one-word last lines. Item 3 is next.
 3. DECIDED 2026-12-03, no change: the Boost lobby tile on hover at 390 px, 2x (`m3/m3-boost-hover-390.png`, scratchpad). The card lifts from 352 to 357 px wide, and the BOOSTED badge stays inside the tile's top-left corner with the frame and picture whole. Item 4 is next.
-4. The 3D Gem Rush's TOTAL BET cell at 390 px, 2x: whether its stack and steppers match the flat machine's cell. Check: a 2x capture of the bet cell on `gem3d`, read by eye against the base cell (`h2/h2-bet5-cell-slots-320.png`).
+4. DECIDED 2026-12-03, no change: the 3D Gem Rush's TOTAL BET cell against the base's at 390 px, 2x, both at ₿5 (`m4/m4-bet-gem3d-390.png` and `m4-bet-slots-390.png`, scratchpad). The cells match in size, placement, steppers and figure. The 3D stack reads a little brighter gold than the base's muted tan, the same stack family, so nothing is changed. Item 5 is the notes check.
 5. The notes: the eighth queue is the last section; the next session starts item 1. Check: `tail -n 1 docs/lanes/art.md` is the eighth queue's last line.
 
-Items 1 to 3 are decided; item 4 is next.
+Items 1 to 4 are decided; item 5 is next.
