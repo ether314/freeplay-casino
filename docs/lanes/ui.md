@@ -12860,3 +12860,17 @@ Next: UI-W50-1: write five new Vision items (the tablet width 561 to 768 px is n
 4. Three Card Boost's header (title on its own row under the Lobby link, 390 px): measure the title width against the header's free width and record whether a two-line balanced title beside the link fits (no new font size: `title-sizes.cjs` counts sizes). Check: `title-sizes.cjs --widths 390` still shows two sizes at most, and the header height is written.
 5. A cross-check of the notes: count the open Blocked entries against the decisions in this file, and move each decided entry out of Blocked. Check: no entry under "Blocked" is also recorded as DECIDED in the same file (grep both).
 - Next: item 5 (a notes-only tidy is allowed as a step when the others need measuring), then item 1.
+## Section UI-W50: tablet checks at 768 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `fold-check --width 768 --ids lobby,arcade,progress`: 0 action buttons below the fold, exit 0.
+- 2. DONE: `focus-return --width 768 --ids arcade,progress,lobby`: 3 dialogs, 0 focus failures, exit 0.
+- Remaining from the UI-W50 candidates (not yet run): the hero at 561 px (`audit --ids lobby --widths 561`), the tile grid at 600 px (`audit --ids lobby --widths 600`), and the balance pill at 600 px (`text-widows --widths 600 --ids lobby`).
+
+Next: UI-W50-3: `node tools/ui/audit.cjs --ids lobby --widths 561,600` (the hero and the tile grid at the tablet edge), record, then ship.
+- UI-W50-3 DONE: `audit --ids lobby --widths 561,600`: exit 0 (hero and tile grid at the tablet edge).
+- UI-W50-4 DONE: `text-widows --widths 600 --ids lobby`: 0 one-word last lines (balance pill and tile titles).
+- Section UI-W50 closed.
+
+Next: UI-W51-1: write five new Vision items (phone and desktop) and start the first.
