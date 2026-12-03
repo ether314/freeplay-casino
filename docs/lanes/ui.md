@@ -20811,3 +20811,20 @@ The tap-size check cannot see pseudo-elements, so the 32 px search clear button 
 4. UI-V9cw-4: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
 5. UI-V9cw-5: `keyboard` audit exit 0 after the section. Check: exit 0.
 - Next: UI-V9cw-1.
+## UI-W300-1 results (2026-12-03)
+- `result-contrast.cjs --ids all --tries 10 --report` (14 games, one child process each): every measured outcome at least 4.5:1, lowest 5.12:1 (sicbo win). Report: `/tmp/rc-all.txt` (not committed; the numbers are above and in the W299 notes).
+- Games with only one outcome reached in ten tries: wheel (win only), keno (lose only), mines (neutral line only; three click timeouts), horses (lose only), bingo (neutral line only). Not failures: the tool exits 1 for them. Their other outcome is either random at this sample size or appears only at the end of a card (bingo). The next step is more tries for wheel, horses and keno, one page per try.
+- Usage: weekly figure: not visible; five-hour figure: not visible (this session cannot read the usage display).
+- Next: UI-W300-2 (lobby tile captions).
+=======
+- UI-V9cu-4 and -5: the lobby audit (320, 390) and the keyboard audit (281 screens) both pass after UI-V9cv. Done.
+
+## Section UI-V9cw: tap-size tool blind spot (2026-12-03)
+The tap-size check cannot see pseudo-elements, so the 32 px search clear button passed unseen (UI-V9cv-1). Each item names its files and its check.
+1. UI-V9cw-1: `tools/ui/tap-size.cjs` reads the computed size of `input[type=search]::-webkit-search-cancel-button` and reports it when under 44 px. Check: on the pre-UI-V9cv CSS (width 32px) the tool reports the field; on the current CSS it reports nothing. Files: tools/ui/tap-size.cjs (shared tooling, the ui lane may improve it).
+2. UI-V9cw-2: the tool's output reports the pseudo-element count it checked. Check: the summary line names the count. Files: tools/ui/tap-size.cjs.
+3. UI-V9cw-3: `tap-size.cjs` exit 0 on the current build after 1 and 2. Check: exit 0.
+4. UI-V9cw-4: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
+5. UI-V9cw-5: `keyboard` audit exit 0 after the section. Check: exit 0.
+- Next: UI-V9cw-1.
+>>>>>>> origin/main
