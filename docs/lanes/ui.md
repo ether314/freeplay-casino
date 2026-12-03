@@ -20875,3 +20875,28 @@ Each item names its files and its check.
 4. UI-V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Check: exit 0.
 5. UI-V9cx-5: `keyboard` audit exit 0. Check: exit 0.
 - Next: UI-V9cx-1.
+
+## UI-V9cx results (2026-12-03)
+- V9cx-1: the tool's loop already visits every `input[type=search]` on each route, so a route with two fields is counted twice. No change needed; no route in the list has two (the lobby has one). Pass by reading the code.
+- V9cx-2: `--json FILE` writes the findings; the file parses (checked 21, clear buttons 1, under 44: 0 on the lobby). Pass.
+- V9cx-3: full `tap-size.cjs` exit 0 (3450 targets, 1 clear button, 0 under 44 px). Pass.
+- V9cx-4: `audit --ids lobby --widths 320,390` exit 0. Pass.
+- V9cx-5: `audit keyboard` exit 0 (281 screens). Pass.
+- Section UI-V9cx done. Next section needed.
+
+## UI-W301-1 results (2026-12-03)
+- mines: neutral "Find safe cells…" 19.35:1; "A mine! You lose ₿6.00." 10.25:1. Pass.
+- keno: "5 of 10 matched! You win ₿10.00." --green 9.42:1; "1 of 10 matched. No prize this time." 10.25:1. Pass.
+- wheel: "2.2×! You win ₿6.00." --green 9.34:1; "Nothing this time. The wheel keeps spinning." #ff9ea8 10.11:1. Pass. (The lose line was labelled win: the regex lacked "nothing this". Fixed in this section.)
+- horses: "Horse 1 wins! You win ₿28.56." 9.41:1; "Horse 4 wins. Not this time." 10.24:1. Pass.
+- bingo: only the neutral call line ("N34 is on your card.") in 25 tries, 19.51:1. Blocked (see below).
+
+## Blocked (for the lane's Blocked list)
+- Tried: bingo's win and lose lines are shown only at the end of a card (25 calls did not reach either). Two attempts (10 and 25 tries) gave the same single neutral colour. Unblock: a scripted round that plays a whole card (call until the card ends), or reading the end-of-card message from the game's code. Parked; it does not block the lane.
+
+## Section UI-W302: next queue (each with its check)
+
+1. Vision: `result-contrast.cjs --ids all` with bingo removed from its list (its end-of-card line needs the card-end round above), run in the background with --report: every reached outcome at least 4.5:1, recorded here. Check: exit 0 with the report recorded.
+2. Vision: the lobby's "Your numbers" dialog text at 390 px, pixel-sampled: each text line at least 4.5:1. Check: lowest ratio recorded here.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+- Next: UI-W302-1.
