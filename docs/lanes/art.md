@@ -7613,3 +7613,13 @@ Queue, two-hundred-and-eighth (2026-12-03)
 1. Lobby at 1440 by 900, 1x (the laptop's 1x first screen, recorded in queue 187; re-run after the lobby's 2026 changes on main): `SIZES=1440x900@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 2. Sins at 1280 by 720, 2x, direct check at 260 px (the sloth row's nearest real-band size): `python3 -I tools/playtest/win-psnr.py 260 sloth-win-288.webp` and the other six sins. Check: all seven at or above 39 dB; sloth's line recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-eighth, results (2026-12-03)
+1. Lobby at 1440 by 900, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: crown-128 at 116 px 41.3; diamond-144 at 127 px 41.7.
+2. The sins' 288s at 260 px (direct): DONE, all seven at or above 39 dB, none UNDER. Lowest sloth 39.2 dB (the watch row, unchanged from queue 200); greed 40.1.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-ninth (2026-12-03)
+1. Sloth's 288 at the one size it is nearest the bar, a direct check at 245 px (between the 233 and 260 px lines already on record, to see whether the dip is real or only a grid effect): `python3 -I tools/playtest/win-psnr.py 245 sloth-win-288.webp`. Check: a value at or above 39 dB; the three values (233, 245, 260) recorded as one line in the watch table.
+2. Lobby at 1366 by 768, 1x, re-run after main's latest lobby changes (the laptop's 1x first screen): `SIZES=1366x768@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
