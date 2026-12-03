@@ -6485,3 +6485,15 @@ Written when the one-hundred-fifteenth queue closed. Nothing is parked.
 1. Sweep at 1366 by 768, 2x for the sins (`IDS=lust,sloth SIZES=1366x768@2 MAX_MS=150000`): record the RESULT line. The sins' masters were drawn here earlier (237 to 242 px), so expect the masters, by construction.
 2. Sweep at 390 by 844, 1x for the sins and the reels (`IDS=slots,lust SIZES=390x844@1 MAX_MS=150000`): record the RESULT line and each copy under 41 dB as a watch line.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-sixteenth, results (2026-12-03)
+1. Sins at 1366 by 768, 2x: DONE, no change. 23 wins drew only masters at 237 to 243 device px (envy, gluttony, greed, lust, pride, sloth, wrath). Masters are 99 dB by construction.
+   BUG FOUND AND FIXED: the first sweep of this route reported the masters as "missing" copies and exited 1. `win-psnr.py` took a master (no size suffix) for a copy. Fixed: a name with no `-64/-96/-128/-192/-288` suffix is now printed as a master (99 dB by construction) and never fails. A missing copy still fails.
+2. Sweep at 390 by 844, 1x (slots and lust): DONE. RESULT: every copy at or above 39 dB. 15 copies: crown-halo-64 at 57 and 59 px (43.2, 42.8 dB), ruby-halo-64 44.3, emerald-halo-64 43.3, amethyst-halo-64 43.8, star-burst-288 at 57 px 47.3, sins 288 at 61 to 65 px 44.3 to 45.5 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, one-hundred-seventeenth (2026-12-03)
+Written when the one-hundred-sixteenth queue closed. Nothing is parked.
+1. Sweep at 1024 by 768, 2x (landscape tablet, `SIZES=1024x768@2 IDS=slots MAX_MS=150000`): record the RESULT line; each copy under 41 dB as a watch line.
+2. Sweep at 1920 by 1080, 2x (slots, `SIZES=1920x1080@2 IDS=slots MAX_MS=150000`): record the RESULT line; the star master at 293 px is by construction.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

@@ -54,6 +54,10 @@ def main(argv):
     size = int(argv[0])
     failed = False
     for name in argv[1:]:
+        if not re.search(r'-(64|96|128|192|288)\.webp$', name):
+            # a master (no size suffix) is the reference itself: 99 dB by construction, never a failure
+            print(f'{name} at {size} px: master (99 dB by construction)')
+            continue
         copy = copy_for(name)
         master = master_for(name)
         if not os.path.exists(copy) or not os.path.exists(master):
