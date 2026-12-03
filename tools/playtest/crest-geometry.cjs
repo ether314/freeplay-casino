@@ -1,7 +1,9 @@
 // The big-win crest's ring against the title (art lane, round 253, item WH5; the measurement behind item VY5). The crest is a
 // CSS pseudo-element lifted by --crest-lift; its opaque ring fills a fixed share of its box (measured on the crest copy each
 // width loads, alpha at 8 or more). This prints, for each width, where the ring's visible bottom sits against the title's
-// box top, and exits 1 when the ring reaches the title at a phone width (420 px or less). Headless, about a minute.
+// box top, and exits 1 when the ring reaches the title at any width measured here (phones, tablets and desktop; the desktop
+// cases were added in art lane round 253, item WJ5). The title's box top sits above its ink, so a gap of 0 or more here also
+// clears the letters. Headless, about a minute.
 //
 // Usage: node tools/playtest/crest-geometry.cjs            (run from the repo root; CONTROL=1 forces the old -62% lift, which must fail)
 // A positive gap means the ring ends above the title's box; a negative gap means the ring reaches into it.
@@ -21,7 +23,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 // [width, height, device pixel ratio, Boost (copper crest)]: the phone copies, the 2x and 1x phones, and one desktop width
-const CASES = [[320, 568, 2, false], [320, 568, 2, true], [390, 844, 2, false], [390, 844, 2, true], [390, 844, 1, false], [1280, 800, 1, false]];
+const CASES = [[320, 568, 2, false], [320, 568, 2, true], [390, 844, 2, false], [390, 844, 2, true], [390, 844, 1, false], [421, 900, 1, false], [768, 900, 1, false], [1280, 800, 1, false]];
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
@@ -39,12 +41,14 @@ server.listen(0, '127.0.0.1', async () => {
       m.winBanner('BIG WIN', 250, null, null);
       [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
       const bw = [...document.querySelectorAll('.bw.gem-tier')].pop();
-      // the title starts about 17 px lower at 1x and settles within half a second: wait until its top holds still
+      // the title starts about 17 px lower at 1x and its entrance transform runs for up to about 2.5 s there (art lane, WJ5): wait
+      // until the transform is back to none and the top holds still, so a half-settled title is never measured
       let last = null, still = 0;
-      for (let i = 0; i < 60 && still < 3; i++) {
+      for (let i = 0; i < 90 && still < 3; i++) {
         await new Promise((res) => setTimeout(res, 100));
-        const top = bw.querySelector('.bw-title').getBoundingClientRect().top;
-        still = top === last ? still + 1 : 0;
+        const t = bw.querySelector('.bw-title');
+        const top = t.getBoundingClientRect().top;
+        still = top === last && getComputedStyle(t).transform === 'none' ? still + 1 : 0;
         last = top;
       }
       const inner = bw.querySelector('.bw-inner');
@@ -75,13 +79,13 @@ server.listen(0, '127.0.0.1', async () => {
     if (!r.visibleBottom && r.visibleBottom !== 0) { console.log(`${label} FAIL the crest image did not load (${r.copy})`); failed++; await ctx.close(); continue; }
     const gap = r.titleTop - r.visibleBottom;
     const phone = w <= 420;
-    const bad = phone && gap < 0;
+    const bad = gap < 0;
     if (bad) failed++;
-    console.log(`${label} copy ${r.copy} px, ring ends at ${(r.bottomFrac * 100).toFixed(1)}%, lift ${(r.lift * 100).toFixed(1)}%, gap to title ${gap.toFixed(1)} px ${bad ? 'FAIL' : 'ok'}${phone ? '' : ' (desktop: reported only)'}`);
+    console.log(`${label} copy ${r.copy} px, ring ends at ${(r.bottomFrac * 100).toFixed(1)}%, lift ${(r.lift * 100).toFixed(1)}%, gap to title ${gap.toFixed(1)} px ${bad ? 'FAIL' : 'ok'}${phone ? '' : ' (wider than a phone)'}`);
     await ctx.close();
   }
   await browser.close();
   server.close();
-  console.log(failed ? `${failed} check(s) failed` : 'the crest clears the title at every phone width');
+  console.log(failed ? `${failed} check(s) failed` : 'the crest clears the title at every width measured');
   process.exit(failed ? 1 : 0);
 });
