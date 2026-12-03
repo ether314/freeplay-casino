@@ -42,7 +42,8 @@ const NAMES = `(() => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const WIDTH = Number(arg('--width')) || 390;
+  const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
   const rows = [];
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
@@ -51,7 +52,7 @@ const NAMES = `(() => {
   }
   await b.close();
   srv.close();
-  const report = rows.length ? rows.join('\n') : `SR-NAMES: clean (${ids.length} routes at 390 px, every visible control has a name)`;
+  const report = rows.length ? rows.join('\n') : `SR-NAMES: clean (${ids.length} routes at ${WIDTH} px, every visible control has a name)`;
   console.log(report);
   if (arg('--report')) fs.writeFileSync(arg('--report'), report + '\n');
   process.exit(rows.length ? 1 : 0);
