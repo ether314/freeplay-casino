@@ -4851,7 +4851,7 @@ Hundred-and-ninth items 1 and 2 done (2026-12-03):
 
 ### Vision (hundred-and-tenth, 2026-12-03; round hundred-and-nine's queue is closed)
 1. A re-check of the 3D tiles after any change to `js/lobby.js` or `css/app.css` on `main`: run `title-check.cjs` and `tile-art.cjs` and record both exit codes in one line. Check: both exit 0 on the run.
-2. The 360 by 740 coin rim (`t360-1`) read at 2x by eye, the same way as hundred-and-thirteenth Vision 4 at 390. Check: one line in the notes.
+2. The 360 by 740 coin rim (`t360-1`) read at 2x by eye, the same way as hundred-and-eighth Vision 4 at 390. Check: one line in the notes.
 3. A tile-level check that the 3D tile's `3D` or `HOLD & WIN` badge does not overlap a symbol at 320 by 568 (measured with `getBoundingClientRect` on each badge and each symbol image). Check: zero overlaps reported, or each one gets its own item.
 4. The HD tile's emerald (the leftmost gem) at 320 by 568, 1x (not 2x), read by eye: the smallest drawn gem on the tiles. Check: one line in the notes.
 5. The open ui items (Vault Rush icon column, the Vault pill) are still in cross-lane.md; add the ui lane's reply to this list when it answers, and close the item then. Check: one line in the notes naming the reply or saying none yet.
