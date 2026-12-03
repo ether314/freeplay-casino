@@ -8962,3 +8962,14 @@ Queue, three-hundred-and-twenty-fourth (2026-12-03)
 1. Lobby at 768 by 1024 (tablet portrait), DPR 2: `SIZES=768x1024@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named, or the "no raster icons" line named as a limit.
 2. Paytable (slots) at 768 by 1024, DPR 2: `SIZES=768x1024@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any raster copy under 39 dB named.
 3. Sins win sweep at 768 by 1024, DPR 2 (IDS=lust): `IDS=lust SIZES=768x1024@2 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground, timeout 580 s. Check: RESULT line; any 288 copy under 39 dB named, or a line saying no 288 drew.
+
+Queue, three-hundred-and-twenty-seventh, results, closed (2026-12-03, this session).
+1. The Boost plaque sideways at 844 by 390, 2x: DONE. Drawn at 493 by 123 device px from the 512 copy (43.8 dB in `logo-psnr.py`); GEM RUSH BOOST reads with clean gold edges and gems (`q327-boost-844x390-2x-plaque.png`, scratchpad).
+2. The base plaque on a tablet held upright, 768 by 1024, 2x: DONE. Drawn at 464 by 116 device px from the 512 copy (46.0 dB); GEM RUSH reads crisp (`q327-base-768x1024-2x-plaque.png`).
+3. ui reply check: 0 new replies on origin/main since the last check; the one reply on record is `docs/lanes/cross-lane.md` line 434 (UI-W146-4).
+
+Queue, three-hundred-and-twenty-eighth (2026-12-03)
+Written when the three-hundred-and-twenty-seventh queue closed. Each item names its check.
+1. The bytes of the Gem Rush page after the plaque copies, at 390 by 844, 2x: the summed body size of every response the `slots` and `slotsboost` pages load (a scratch script in the scratchpad, `response` events, `body().length`), against the 770 KB budget (round 35, item 5). The estimate from the copy sizes is about 572 KB for `slots`. Check: one line per route with the measured total; over 770 KB gets a fix or a parked line.
+2. The base and Boost plaques at 1280 by 720, 2x (the desktop 2x: a 320 device-px box, drawn from the 512 copy): read GEM RUSH and GEM RUSH BOOST by eye at that size. Check: one line each; a soft plaque gets its own item.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
