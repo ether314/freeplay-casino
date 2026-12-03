@@ -20708,3 +20708,11 @@ Each item names its files and its check. Measure first; change CSS only where th
 4. UI-V9cr-4: the `.no-match` text is centred and has no one-word last line at 390. Check: `text-widows.cjs`. Files: css/app.css only if it fails.
 5. UI-V9cr-5: `audit --ids lobby --widths 320,390` exit 0 after the section. Check: exit 0.
 - Next: UI-V9cr-1.
+
+## UI-V9cr results (2026-12-03): all pass, no code
+- V9cr-1: `audit contrast --ids lobby` clean at 390 and 1280 (covers the `.tile-pick` pill). Pass.
+- V9cr-2: `.claim p` is #f1e7d6 on the dark claim gradient (about 15:1 against the near-black backdrop, computed). The contrast audit covers 390 and 1280 only, so 320 is not pixel-measured. Pass by computation; recorded as such.
+- V9cr-3: `.featured` has no hover lift (only an underline), so there is no motion to switch off. Pass.
+- V9cr-4: `text-widows.cjs` one-word last lines 0 at 320, 390 and 1280 (from UI-V9cq-1). Pass.
+- V9cr-5: `audit --ids lobby --widths 320,390` clean, exit 0. Pass.
+- Section UI-V9cr done with no code change. Next: UI-V9cs (to be written next).

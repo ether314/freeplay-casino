@@ -62,7 +62,7 @@ async function step(page, [kind, arg]) {
       const el = page.locator(game.msg).filter({ hasText: /\S/ }).first();
       if (!(await el.count())) { await page.close(); continue; }
       const info = await el.evaluate(e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { text: e.textContent.trim().slice(0, 48), color: getComputedStyle(e).color, box: { x: r.left, y: r.top, w: r.width, h: r.height } }; });
-      const outcome = /no win|no prize|not this time|before you cashed|lost|loses|lose\b/i.test(info.text) ? 'lose' : 'win';
+      const outcome = /no win|no prize|not this|not this time|before you cashed|lost|loses|lose\b|saved!|was blank/i.test(info.text) ? 'lose' : 'win';
       const key = outcome + ' ' + info.color;
       if (seen.has(key)) { await page.close(); continue; }
       await el.evaluate(e => { e.style.color = 'transparent'; e.style.textShadow = 'none'; });
