@@ -20461,3 +20461,70 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cl-4 (Vision): the lobby's tiles have no `:active` scale that sticks on touch. Check: grep `.tile:active`. Files: css/app.css only if it fails.
 5. UI-V9cl-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cl-1.
+
+## UI-V9cl results (2026-12-03)
+- V9cl-1: FIXED. `.step:hover` (css/app.css:286) and `.btn-spin:hover` (:333) were unguarded. Both now inside `(hover: hover)`. Audit `--ids lobby,dice,slots,progress --widths 390` exit 0. Pass after the fix.
+- V9cl-2: FIXED. `.dp-face:hover` (:858) and `.pr-rank:hover` (:863) were unguarded. Both now inside `(hover: hover)`. Same audit, exit 0. Pass after the fix.
+- V9cl-3: the back link's keyboard focus ring is solid 3 px on `#/dice`. Pass.
+- V9cl-4: no `:active` scale on the tiles; `.tile:active` does not exist (the `:active` rules are for buttons, chips and cells with `:not(:disabled)`). Pass.
+- V9cl-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9cm (the UI-V9cl queue is done).
+
+## Section UI-V9cm: next queue (2026-12-03)
+1. UI-V9cm-1 (Vision): every remaining `:hover` rule in css/app.css is inside `(hover: hover)` or is an underline/text change only (grep the list again). Check: grep for `:hover` lines not in a `hover: hover` guard, excluding underline rules. Files: css/app.css only if one is found.
+2. UI-V9cm-2 (Vision): `.game-head a.back:hover` (:269) underline does not shift layout. Check: its box is unchanged on hover. Files: none unless it fails.
+3. UI-V9cm-3 (Vision): `.jump-chip` tap state after a tap on touch is not lifted (the guard works). Check: a touch emulation tap on a chip leaves no raised transform. Files: none unless it fails.
+4. UI-V9cm-4 (Vision): the lobby still passes `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs`. Check: both exit codes. Files: none unless it fails.
+5. UI-V9cm-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,320` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cm-1.
+## UI-W298-3 results (2026-12-03)
+- Roulette win: "9 red. You win ₿10.00." in cream (--text) on rgb(16,8,12), 19.03:1. Pass. Roulette's win and lose lines share one colour, so the win is no longer a colour change: the lose line "33 black. No win this time." is also 19.03:1.
+- The result-contrast tool now keys its sample on outcome and colour, so a win and a lose that share a colour are both measured. Before this change, the dedupe on colour alone hid the roulette win.
+- Next: UI-W298-3 item 2 (dice, wheel, crash as one check).
+## UI-V9ci results (2026-12-03): all pass, no code
+- V9ci-1: the tile's "ENTER" cue is visible without hover at 390 (display, visibility and opacity all show it). Pass.
+- V9ci-2: the tile lift (`.tile:hover`, css/app.css:181) is inside `@media (hover: hover)`. Pass.
+- V9ci-3: `prefers-reduced-motion: reduce` sets `.tile:hover` to `transform: none` (css/app.css:560). Pass.
+- V9ci-4: the featured card has no lift; its hover is an underline (css/app.css:164), which is harmless on a sticky touch hover. Pass as designed.
+- V9ci-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9cj (the UI-V9ci queue is done).
+
+## Section UI-V9cj: next queue (2026-12-03)
+1. UI-V9cj-1 (Vision): the featured card's underline on hover is not the only cue: its focus ring is visible on keyboard focus at 390. Check: `a.featured` computed outline on focus-visible is not none. Files: css/app.css only if it fails.
+2. UI-V9cj-2 (Vision): the tiles' `:focus-visible` ring is at least 2 px at 390. Check: computed outline width on a focused tile. Files: css/app.css only if it fails.
+3. UI-V9cj-3 (Vision): the reduced-motion rule keeps the focus ring for tiles (the ring is not motion). Check: under `prefers-reduced-motion` the tile's outline is still solid. Files: css/app.css only if it fails.
+4. UI-V9cj-4 (Vision): the "Your numbers" button has a hover state inside `(hover: hover)`. Check: the rule guard in css/app.css. Files: css/app.css only if it fails.
+5. UI-V9cj-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cj-1.
+
+## UI-V9cj results (2026-12-03)
+- V9cj-1: the featured card's focus outline is solid on keyboard focus (normal and reduced motion). Pass.
+- V9cj-2: the tile's focus ring is solid, 3 px. Pass.
+- V9cj-3: under `prefers-reduced-motion: reduce` the tile's focus ring is still solid 3 px. Pass.
+- V9cj-4: FIXED. `.icon-btn:hover { filter: brightness(1.2) }` (css/app.css:132) was not guarded, so a tap left the top-bar buttons brighter on touch. Change: wrapped in `@media (hover: hover)`. After: lobby audit at 390 exit 0, `focus-return` exit 0. Pass after the fix.
+- V9cj-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9ck (the UI-V9cj queue is done).
+
+## Section UI-V9ck: next queue (2026-12-03)
+1. UI-V9ck-1 (Vision): the `.btn:hover` rules (if any) sit inside `(hover: hover)`, so a tap does not leave a button lit. Check: grep `.btn:hover` in css/app.css and confirm each is guarded. Files: css/app.css only if it fails.
+2. UI-V9ck-2 (Vision): the `.filter:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9ck-3 (Vision): the `.jump-chip:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+4. UI-V9ck-4 (Vision): the `.featured:hover` rule (the underline) does not lift or scale. Check: grep shows no transform in `.featured:hover`. Files: none unless it fails.
+5. UI-V9ck-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ck-1.
+
+## UI-V9ck results (2026-12-03)
+- V9ck-1: `.btn:hover` (css/app.css:95) is inside `(hover: hover)`. Pass. Note: `.btn-spin:hover` (css/app.css:333) and `.step:hover` (:286) are not guarded; they are game-screen buttons (games lane), with a brightness change only. Recorded for the next queue, not changed here.
+- V9ck-2: there is no `.filter:hover` rule. Pass (nothing to guard).
+- V9ck-3: FIXED. `.jump-chip:hover` (css/app.css:877) lifted by 1 px and lightened with no guard, so a tap left it raised on touch. Change: wrapped in `@media (hover: hover)`; the reduced-motion rule (878) is kept. After: lobby audit at 390, 1280 and 320 exit 0. Pass after the fix.
+- V9ck-4: `.featured:hover` (css/app.css:164) is an underline only, no transform. Pass.
+- V9ck-5: `audit --ids lobby --widths 1280` exit 0 (run with 390 and 320 above). Pass.
+- Next: UI-V9cl (the UI-V9ck queue is done).
+
+## Section UI-V9cl: next queue (2026-12-03)
+1. UI-V9cl-1 (Vision): the game-screen hover rules `.btn-spin:hover` and `.step:hover` (css/app.css:333, :286) are inside `(hover: hover)`, so a tap does not leave a game button lit. Check: grep. Files: css/app.css only if it fails (the games lane owns the game screens, but the rule is in app.css, which is this lane's).
+2. UI-V9cl-2 (Vision): `.dp-face:hover` and `.pr-rank:hover` (css/app.css:858, :863) border changes are inside `(hover: hover)`. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9cl-3 (Vision): `.game-head a.back:hover` (css/app.css:269) has a visible focus ring as well (the keyboard path). Check: focus outline on the back link. Files: css/app.css only if it fails.
+4. UI-V9cl-4 (Vision): the lobby's tiles have no `:active` scale that sticks on touch. Check: grep `.tile:active`. Files: css/app.css only if it fails.
+5. UI-V9cl-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cl-1.
