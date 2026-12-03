@@ -19073,3 +19073,11 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ad-5 (Vision): the header's balance "₿100.00" chip keeps its gold colour contrast (contrast audit covers the lobby; re-run after the search changes in the background). Check: `node tools/ui/audit.cjs contrast --report FILE` exit 0. Files: css/app.css only if it fails.
 - Next: UI-V9ad-1.
 
+## UI-V9ad results (2026-12-03): all pass, no code
+- V9ad-1: `text-widows.cjs --widths 1280` → "one-word last lines 0" over 1436 paragraphs and titles. Pass.
+- V9ad-2: the hero h1 at 1280 px: scroll 365 = client 365. Pass.
+- V9ad-3: `.claim` at 1024 px: scroll 308 = client 308. Pass.
+- V9ad-4: at 390 px the "Session" pill is `display: none` (hidden on phones by design); the visible balance pill is 38 px, one line. Pass.
+- V9ad-5: `contrast` audit → "CONTRAST: clean (564 screens at 390, 1280 px)". Pass.
+- Next: write UI-V9ae (the UI-V9ad queue is done).
+
