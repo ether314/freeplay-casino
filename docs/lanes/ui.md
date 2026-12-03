@@ -20342,3 +20342,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cf-4 (Vision): Escape on a tile returns focus to the search field. Check: focus is `game-search`. Files: js/lobby.js only if it fails.
 5. UI-V9cf-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cf-1.
+
+## UI-V9cf results (2026-12-03): all pass, no code
+- V9cf-1: the search field is 46 px tall at 390, and there is no custom clear control (the browser's native one only). Pass.
+- V9cf-2: Enter with "gem" (two or more matches) leaves the hash at `#/`. Pass.
+- V9cf-3: ArrowDown from the field moves focus to a tile. Pass.
+- V9cf-4: Escape on a tile returns focus to the search field. Pass.
+- V9cf-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9cg (the UI-V9cf queue is done).
+
+## Section UI-V9cg: next queue (2026-12-03)
+1. UI-V9cg-1 (Vision): the lobby's first-visit state (no claim collected, no recent games) shows the search, chips and grid with no empty jump strip. Check: `.jump` absent on a fresh context at 390. Files: none unless it fails.
+2. UI-V9cg-2 (Vision): the lobby's featured card is the same game on a reload of the same day (the daily pick is stable). Check: the featured link's href is identical across two loads. Files: js/lobby.js only if it fails.
+3. UI-V9cg-3 (Vision): the page title is unchanged after a filter click (the title does not flip to a filter name). Check: `document.title` before and after a chip click. Files: none unless it fails.
+4. UI-V9cg-4 (Vision): the lobby route name (`#/`) returns the same tile order after a reload. Check: first 5 tile hrefs equal across two loads. Files: js/lobby.js only if it fails.
+5. UI-V9cg-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cg-1.
