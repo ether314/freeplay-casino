@@ -21006,3 +21006,7 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 2. Vision: the header's sound and "Your numbers" controls at 390 px. Check: each label at least 4.5:1.
 3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
 - Next: UI-W304-1.
+
+## UI-W304-1 results (2026-12-03)
+- Lobby filter chips (`button.filter`, 5 visible) at 390 px, pixel-sampled: lowest 9.47:1 (the active gold "All games · 280" chip), highest 16.98:1. Pass.
+- Next: UI-W304-2 (header controls at 390 px).
