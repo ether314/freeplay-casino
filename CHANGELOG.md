@@ -108,6 +108,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: lobby tile widow
+
+- The lobby's last tile sits in the middle column when three tile columns leave it alone (about 845 px and wider), so it no longer hangs at the left edge.
+
 ## UI lane: lobby tiles lift only on devices that can hover
 
 A tapped lobby tile on a phone kept its lift and glow until the next tap, because the hover rules applied to touch screens too. The lift and glow now apply only where the device can hover (a mouse or a trackpad), so a tap leaves the tile flat. Desktop hover is unchanged. The same applies to the lifting buttons, chips and board spots, which also stay flat after a tap on a phone.
