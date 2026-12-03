@@ -23,7 +23,7 @@ let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'li
   .split('\n').map((s) => s.trim()).filter(Boolean);
 // --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
 const idsFilter = process.argv.includes('--ids') ? new Set(process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim())) : null;
-if (idsFilter) ids = ids.filter((id) => idsFilter.has(id));
+if (idsFilter) ids = [...idsFilter].map((x) => (x === 'lobby' ? '' : x)); // the named routes, page routes included
 // --widths 1024 (a comma list) replaces the default set with routes at those widths, for the tablet band (UI lane, U2).
 const widthArg = process.argv.indexOf('--widths');
 const JOBS = widthArg > -1
