@@ -16800,3 +16800,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby's daily card's feature line ("Gem Breaker") at 320: one line. Check: recorded.
 
 - Next: UI-W218-1.
+
+## UI-W218 results
+
+- W218-1 "Level 1" line at 390 by 700: top 683 (the progress header at 658). Recorded; under the fold, as in UI-W215-5.
+- W218-2 Hero art against the title at 320 by 640: the 3D art box (x 166 to 308, y 137 to 200) overlaps the title box (x 36 to 284, y 197 to 256) by 3 px at the title's top edge, on the right half of the first line. The gem art is the card's top-right; the letters are the title's first line. Decision: leave it. A 3 px touch at the box edge, not a covered glyph (the art's lowest point is its tip, which sits in the card's top margin at this width). Rejected: moving the art up (UI-W185-1 found the tip clipped at the card top above -4 px).
+- W218-3 "Your numbers" row at 320 by 844: the header is 117 px tall (two rows: the icon row and the "Your numbers" row, 44 px). Recorded; no change.
+- W218-4 Progress achievements line at 320 by 844: two lines (39 px). Recorded.
+- W218-5 "Gem Breaker" feature line at 320: not measured (the selector matched a container). Carried to UI-W219-5.
+
+## Section UI-W219: next queue, by looking
+
+1. Lobby at 390 by 844 at rest: the progress card's "Level 1" line (measured) and the first tile (measured). Check: recorded figures.
+2. Hero art at 390 by 700 against the title: the same overlap check as UI-W218-2 (overlap in pixels). Check: recorded; a rule only if the overlap is over 6 px.
+3. Achievements line count at 390 by 844 (UI-W218-4 measured at 320). Check: recorded; text-widows 0.
+4. Vision: the progress card's chest line ("Chest waiting: 10 to 50 XP") on one line at 320. Check: measured line count; a copy change only if a one-word last line.
+5. Vision (carried): the daily feature line "Gem Breaker" at 320 measured with a precise selector. Check: its line count recorded.
+
+- Next: UI-W219-1.
