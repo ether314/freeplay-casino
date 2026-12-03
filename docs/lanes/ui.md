@@ -19656,3 +19656,4 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bd-4 (Vision): the `.claim` card does not push the featured card below the fold at 390 on an uncollected day. Check: `featured` top ≤ 844 at 390 with the claim visible. Files: none unless it fails (record as a limit if it fails, the lobby decision).
 5. UI-V9bd-5 (Vision): `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --report <scratchpad file>` exit 0 (background, one wait on its pid). Check: exit 0. Files: none unless it fails.
 - Next: UI-V9bd-1.
+
