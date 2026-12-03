@@ -11316,4 +11316,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `small-text.cjs --below 11 --width 1024` (tablet landscape, a width the lane has not measured). Check: a count per class; a fix only if a player-read line is under 11 px.
 5. Vision: `text-widows.cjs` at 1024 px (the widths the lane has not checked). Check: a written list; a fix only for a game-screen line.
 
-Next: UI-V60-4 (the 1024 small-text count), then UI-V60-5, then UI-V60-1 and UI-V60-2 (the fold work, parked in the Blocked section).
+- 2026-12-03: UI-V60-4 PASS: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px across all 280 routes (CSS size 0).
+- 2026-12-03: UI-V60-5 PASS: `text-widows.cjs --widths 1024`: 1428 paragraphs and titles, 0 one-word last lines.
+- 2026-12-03: UI-V60-3 NOT RUN as written: `dialog-widows.cjs` measures 390 px only (its header says so); a 320 px run needs a width option in the tool. Recorded; the dialog check at 390 px stays clean (UI-V59 and earlier).
+- Next: UI-V60-1 and UI-V60-2 (the parked fold work: keno's payout pills and bet panel, roulette's table), each a measurement before any change.
