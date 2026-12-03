@@ -11390,3 +11390,15 @@ Weekly figure: not visible; five-hour figure: not visible.
 - UI-V63-2: measured at 1024 px in UI-V49-1 (both top-row cards end at 410 px); not re-measured here because no CSS changed.
 - UI-V63-5 NOT RUN as written: `audit.cjs contrast` measures 390 and 1280 px only; a 1024 contrast run needs a width option in the tool. Recorded.
 - Section UI-V63 closed. Next: write UI-V64 from the Vision list before starting its first item.
+
+## Section UI-V64: the tablet width, 768 px, on the checks the lane runs at phone and desktop (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `small-text.cjs --below 11 --width 768` on the 280 routes. Check: a count per class; a fix only if a player-read line is under 11 px.
+2. Vision: `text-widows.cjs --widths 768`. Check: a written list; no game-screen one-word last line.
+3. Vision: `arcade-hud.cjs --widths 768` (the nine arcade stat boxes). Check: exit 0 (the tool's default widths are 320 and 390).
+4. Vision: `sr-names.cjs` (every visible control has a name) at 768 px. Check: exit 0; the tool may only read 390 px, so record its width if so.
+5. Vision: `focus-return.cjs` at 768 px (the Paytable and "Your numbers" dialogs at the tablet width). Check: exit 0; the tool may only read 390 px, so record its width if so.
+
+Next: UI-V64-1.
