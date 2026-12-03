@@ -19025,3 +19025,18 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9aa-5 (Vision): the lobby's `lang` attribute is set on the html element. Check: `document.documentElement.lang` is non-empty. Files: index.html only if it fails.
 - Next: UI-V9aa-1.
 
+## UI-V9aa results (2026-12-03): all pass, no code
+- V9aa-1: one h1 ("Welcome to the House"). Pass.
+- V9aa-2: "The Gaming Floor" is an H2. Pass.
+- V9aa-3: a tile's accessible name is its text ("POPULAR Gem Rush 5 reels · …"), which includes the title. Pass.
+- V9aa-4: the skip link (Enter) moves focus to a tile inside `#game-tiles`. Pass.
+- V9aa-5: `<html lang="en">`. Pass.
+
+## Section UI-V9ab: next queue (2026-12-03)
+1. UI-V9ab-1 (Vision): the tile's `POPULAR` / `3D` / `HOLD & WIN` badges are read as part of the name without repetition issues (no duplicated words). Check: the tile text has each badge once. Files: none unless it fails.
+2. UI-V9ab-2 (Vision): the lobby's images (tile art) have alt text or are aria-hidden. Check: every `img` in the tiles has an alt attribute (may be empty when decorative). Files: js/lobby.js or js/wheelart.js only if it fails.
+3. UI-V9ab-3 (Vision): the featured link's text is not split into three unrelated fragments for a screen reader ("TODAY'S FEATURE", name, blurb read as one phrase). Check: the link's text content contains the name. Files: none unless it fails.
+4. UI-V9ab-4 (Vision): the "Your numbers" dialog title is read as the dialog name (aria-label). Check: the dialog's aria-label equals its h2. Files: none unless it fails.
+5. UI-V9ab-5 (Vision): the search count and no-match lines are not both announced for one change (only the visible one is polite-announced). Check: UI-V9d-4 covers it; re-check after UI-V9z. Files: none unless it fails.
+- Next: UI-V9ab-1.
+
