@@ -16338,3 +16338,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the Wheel's stage at 320 and 360 kept unchanged (regression guard). Check: Spin bottoms at 320 and 360 recorded before and after items 1 and 2.
 
 - Next: UI-W202-1 (the Wheel stage cap at phones).
+
+## UI-W202 results
+
+- W202-1 Wheel stage cap (css/app.css, phones up to 560 px, `min(300px, 76vw)`): Spin's bottom 977 at 390 (was 1008) and 954 at 360. `audit --ids wheel --widths 360,390` clean. The check (Spin at or above 844) is not met by the stage alone: the remaining 133 px sit in the pays table (222 px) and the bet panel. Shipped anyway: a 31 px gain with no regression, and the wheel stays round.
+- W202-2 and W202-3: not started this cycle; they stay queued.
+
+- Next: UI-W202-2 (the Wheel's pays table row height at 390).

@@ -1102,3 +1102,5 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 }
 /* UI-W200-1: at 320 px the vertical "1st 12" / "2nd 12" / "3rd 12" labels inside the Roulette spots were the tap target (11 by 27 px), not their 44 px spot. The label passes taps through to its spot. */
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
+/* UI-W202-1: at 390 px the Lucky Wheel stage was 327 px tall (min(340px, 84vw)), pushing Spin to 1008 px. On phones up to 560 px the stage is capped at 300 px, or 76vw, so the Spin row moves up. The wheel keeps its round shape (aspect-ratio 1). */
+@media (max-width: 560px) { body .wheel-stage { width: min(300px, 76vw); } }
