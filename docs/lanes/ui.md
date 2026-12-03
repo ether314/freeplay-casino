@@ -12421,3 +12421,10 @@ Weekly figure: not visible; five-hour figure: not visible.
 Next: UI-W29-1.
 - 2026-12-03: UI-V84-2 DONE: the new Pick Three and Two Dice folds at 1280 by 720 came from my commit c9999bf9 (UI-V56-3): its rule forced every pick tile (`.ck-picks > .ck-num`) to 140 px in the 1024 to 1279 band, and Pick Three and Two Dice have shorter tiles, so they grew. Fix in `css/app.css`: the 140 px height now applies to the Six Symbols screen only (`.game.symbols .ck-picks > .ck-num`), which is the screen that commit was written for. Tried first: `max-height: 140px` on all pick tiles, which un-fixed Six Symbols (819 px at 1280 by 800); reverted.
 - 2026-12-03: result: 1280 by 800, Six Symbols clear of the fold (the UI-V56-3 target, 671 px as the commit recorded, now in view); 1280 by 720, Six Symbols, Pick Three and Two Dice all clear; total 1280 by 720 folds 7 (was 10). Audit clean on sixsymbols, sixsymbolsboost, pickthree, twodice at 1280 by 800 and 720.
+
+## Blocked, added 2026-12-03 (1280 by 720; the seven folds left after UI-V84-2)
+
+- Keno and Keno boost (788 px at 1280 by 720): the board's height. Tried: none this pass (the 1280 by 800 Keno fix from section 8d63e07c does not reach 720). Unblock: the board in a scroll region at this height, an owner's layout choice.
+- Lottery (756 px at 1280 by 720, 36 over): the same block as the 390 case (the number grid's 44 px floor, the picks row). Tried: none at this width. Unblock: the picks beside the label, a layout choice.
+- Roulette and Roulette boost (1010 and 1000 px): far taller than this window. Unblock: a table layout the owner accepts.
+- Vault Rush and Vault Boost (982 and 976 px): the vault's stage height. Tried: none. Unblock: a measured layout for the vault at 720 px tall.
