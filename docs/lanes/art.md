@@ -117,7 +117,15 @@ Each has its check; take the first one with no block.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
 5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
 
-Round twenty-eight: queue closed (items 1, 2, 4 and 5 done; item 3, the coin-stack tier copies, is still queued). Next: item 3.
+### Vision (round twenty-nine, 2026-12-03; round twenty-eight is closed)
+
+1. (DECIDED 2026-12-03, no change) Coin-stack tier copies `coin-stack-1` and `-3` (round twenty-eight item 3): they have no PNG source, so they carry no sheen; the full stack's sheen is in `coin-stack.png`. Decided: leave them source-less and recorded here, since the sheen is invisible at the 30 px icon size (round eight, item 4). Checked: `shot.cjs ... 390 844 slots` (`coin/slots.png`, scratchpad) shows the TOTAL BET panel below the fold at 390 by 844, so the stack cannot be read by eye in the first screen; a read needs a scroll capture (item 2 below). Rejected: adding a PNG source for the tiers (it would add a file with no visible gain).
+2. (QUEUED) Scroll capture of the TOTAL BET stack at 390 by 844, 2x: scroll the panel into view, capture it, and read the tier copies by eye next to the full stack. Check: a crop read by eye; a tier that reads flat beside the others gets its source (item 1's rejected option); otherwise no change.
+3. (QUEUED) Lobby symbol run-time names: `js/lobby.js` builds `assets/symbols-3d/webp/${n}-144.webp` (and -128, -192, -288, the base) from its symbol list. Extend `tools/assets/ref-check.cjs` to read that list and check each copy. Check: the new section lists 0 missing and the negative test (a hidden copy) exits 1.
+4. (QUEUED) Dice run-time names: `js/lobby.js` builds `assets/dice/die-${face}-{128,192,288}.webp` for faces 1 to 6. Extend `ref-check.cjs` the same way. Check: 0 missing; negative test exits 1.
+5. (QUEUED) Gem Rush win heap copies: `coin-pile-140`, `-s-72`, `-m-112` (and the teal and Boost variants) are named in `js/`. Confirm each named copy exists with `ref-check.cjs`, and add the heap names to its Gem Rush section. Check: 0 missing; the negative test exits 1.
+
+Round twenty-eight: queue closed (items 1, 2, 4 and 5 done; item 3 decided, no change). Next: round twenty-nine item 2.
 
 ### Vision (round twenty-six, 2026-12-03; round twenty-five built the desktop floor pools and closed)
 
