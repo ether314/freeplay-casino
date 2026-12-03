@@ -21405,6 +21405,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - UI-V9dq-1: High-Low at 320x700: the two card slots (124 px + 18 px gap = 266 px) wrapped one above the other, so the Deal button started at 697 px, below the 700 px fold. Fixed with a 340 px rule (`css/app.css`): slots 112 px, cards 104 px, gap 10 px, and the felt's padding and gap tightened. Deal now sits at 469 to 529 px at 320x700; at 390x844 it is unchanged (503 to 563 px). Sideways scroll 0. `audit --ids hilo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
 - Lesson recorded: `css/hilo.css` loads after `css/app.css`, so a rule with equal specificity in app.css loses to it. The fix uses `body .hilo .hl-felt` for that reason.
 - Section UI-V9dq done. The 320 review of every game screen is now complete (roulette's wheel is the recorded limit in UI-V9dn).
+
+## Section UI-V9dr: the fold at 320 by 700 px (2026-12-03), a recorded limit
+- `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
+- The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
+- Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
 ## UI-W318 results (2026-12-03)
 - `text-contrast.cjs` gained `--hover` (hovers each measured element before sampling) and `LIST_LOW=1` (lists every line below 4.5:1).
 - W318-1 roulette buttons in hover at 1280 px, before the change: lowest 4.08:1 on "2nd 12₿0" (rgb(77,137,117)). The `.spot:hover` overlay (rgba(255,255,255,.24), css/app.css line 475) lightened the spot under its white text.
@@ -21423,4 +21428,11 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 - UI-V9dq-1: High-Low at 320x700: the two card slots (124 px + 18 px gap = 266 px) wrapped one above the other, so the Deal button started at 697 px, below the 700 px fold. Fixed with a 340 px rule (`css/app.css`): slots 112 px, cards 104 px, gap 10 px, and the felt's padding and gap tightened. Deal now sits at 469 to 529 px at 320x700; at 390x844 it is unchanged (503 to 563 px). Sideways scroll 0. `audit --ids hilo --widths 320,390` exit 0; `audit keyboard` exit 0. Pass.
 - Lesson recorded: `css/hilo.css` loads after `css/app.css`, so a rule with equal specificity in app.css loses to it. The fix uses `body .hilo .hl-felt` for that reason.
 - Section UI-V9dq done. The 320 review of every game screen is now complete (roulette's wheel is the recorded limit in UI-V9dn).
+>>>>>>> origin/main
+=======
+
+## Section UI-V9dr: the fold at 320 by 700 px (2026-12-03), a recorded limit
+- `fold-check.cjs --width 320 --height 700`: 275 action buttons measured; 238 end below the 700 px fold; 0 stage gaps outside the band.
+- The lane's first-screen standard is 390 by 844 px (the tool's default), where the count is 0. A 320 by 700 screen is a shorter phone than that standard, and most game screens are tall stacks (a board, a panel, then the rules text), so the 238 are the same class as the landscape limit in UI-V9cz-1. Decision: recorded as a limit, not fixed route by route. The one case that was a real defect at this size (High-Low, UI-V9dq-1) is fixed.
+- Next: the lane has no open code item. The next Vision section (UI-V9ds) is written when a new check finds one.
 >>>>>>> origin/main
