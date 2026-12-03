@@ -16252,3 +16252,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs` exit 0 or the list of findings recorded with their reasons.
 
 - Next: UI-W200-1 (Roulette and Keno tap sizes at 320).
+
+## UI-W200 results
+
+- W200-1 Roulette and Keno tap sizes at 320: 193 targets; one reported under 44 px: the vertical "1st 12" label span (11 by 27) inside a 44 px spot. The tool counts the span because it inherits the pointer cursor (its own caveat). Fix shipped: `.rt-grid .spot .lbl { pointer-events: none }` at phones (css/app.css), so a tap goes to the spot. The tool still lists the span after the fix, because it does not read pointer-events; this is recorded as the tool's limit, not a missed target. Audit `roulette` at 320 clean.
+- W200-2 focus-return: 294 dialogs opened and closed by Escape, 0 without focus back on the opener. Pass.
+- W200-3 dialog-widows: 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
+- W200-4 and W200-5 not yet run this cycle (queued).
+
+- Next: UI-W200-4 (small text at 390).
