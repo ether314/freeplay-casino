@@ -23580,3 +23580,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Second Vision set complete (items 1 to 5 done: 1, 2, 3, 4 and 5 in UI-W376 and UI-W377 and here).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: a third Vision set, to be written from the lane goal before the next run starts.
+
+## Vision items written from the lane goal (third set, 2026-12-03), each with its check
+1. Game screens without a visible `.game-head h1` (slots, vaultrush, gem3d and the sins; 14 to 16 per width, from title-sizes). Check: each has one visible heading naming the game (`name-check.cjs` already passes via their own headings), or a recorded reason per route.
+2. Focus rings at a phone held sideways: `keyboard.cjs`-style Tab walk at 844 by 390. Check: `node tools/ui/audit.cjs keyboard` is extended with `--height` the way focus-return got it (UI-W377), and it exits 0 at 844 by 390.
+3. Landscape result lines: the result line of each game at 844 by 390 is not covered by a button (`result-overlap.cjs` at height 390). Check: `result-overlap.cjs` gets a `--height` option and exits 0 for all games at 844 by 390.
+4. Lobby filter pills at 844 by 390: the pills' row is 123 px at that size (three rows). Check: the filter row fits in two rows at 844 by 390 (measured), without a change to the 390 px portrait layout.
+5. Tile hover shine (`.tile:hover .shine`) under reduced motion is parked (UI-W375-1). Check: the reduced-motion rule is also covered in `audit.cjs keyboard` (no new motion at any width), recorded with a measurement.
+- Next: third-set item 4 (the landscape filter row, measured first).
