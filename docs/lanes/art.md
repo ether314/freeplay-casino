@@ -129,13 +129,13 @@ Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs`
 
 ### Vision (round fifty-one, 2026-12-03; round fifty is closed: items 1 to 5 pass)
 
-1. (QUEUED) The Gem Rush MEGA WIN amount's fix, offered as a measured proposal: a css-only change that moves the amount's line up or the ribbon's lower rule down (a test in `bigwin-rule.cjs` says how far), tried in a scratch stylesheet (not the repo), then measured with `bigwin-rule.cjs` at 320, 390 and 1280. Check: exit 0 in the scratch style at all three widths; the proposed rule written into the ui lane's cross-lane note; no repo change.
+1. (PARTIAL 2026-12-03, NOT PASSED; the proposal is not accepted) A scratch fix for the amount (`STYLE=` in `bigwin-rule.cjs`, now an option; the scratch files are in the scratchpad, not the repo). One lift of 12 CSS px clears 390 px only (rule rows 93 to 98, 0 inside the digits) and still crosses at 320 and 1280. Three width-specific lifts (-20 px at 320, -12 px at 390, -24 px at 1280) read as clear to the check at all three widths (0 rows each). But the 320 px capture with that lift (`scratchpad/fixB-shots/mega-320.png`) shows the amount still on the ribbon's lower gold line, which the check does not report. So the check is unreliable for a lifted amount: the cream threshold likely takes in the ribbon's own highlight, and the digit span is wrong. Next: calibrate the reader on a hand-cut crop of the amount and the rule (the rows read by eye against the screenshot), then re-run the three widths. Nothing is proposed to the ui lane until that agrees. Original item: the measured proposal. Check: exit 0 in the scratch style at all three widths, and the picture agrees with the number.
 2. (QUEUED) The Gem Rush reel symbols at 1x phones, the games lane's `sizes` note (round thirty-five item 7): re-measure with `WIDTH=390 DPR=1 picture-sizes.cjs slots` and record the drawn sizes. Check: the list recorded; the games lane's note is either still true or closed in cross-lane.md.
 3. (QUEUED) The pick-game art's contrast: `node tools/assets/check-contrast.cjs --width=390 pickthree` (and `dice` for comparison). Check: exit 0, or each failing line named with its measured ratio.
 4. (QUEUED) A fingerprint re-check after round fifty-one: `fingerprint.cjs --check --why` on the Gem Rush routes. Check: all four match, or each moved route's commits listed with `--why`.
 5. (QUEUED) A self-review of the art lane's notes: count the open PARTIAL or QUEUED items in `docs/lanes/art.md` and close any whose check has already passed in an earlier round, recording the round that passed it. Check: the count before and after recorded; no item closed without its evidence named.
 
-Round fifty-one: queue open (items 1 to 5). Next: item 1.
+Round fifty-one: item 1 PARTIAL (the calibration is next, a measurement fix, not a ui proposal). Items 2 to 5 queued. Next: item 1's calibration, then item 2.
 
 ### Vision (round fifty, 2026-12-03; round forty-nine is closed: items 1 to 5 pass)
 
