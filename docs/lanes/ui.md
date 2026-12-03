@@ -17382,3 +17382,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W239-1.
 
+## UI-W239 results
+
+- W239-1 Lobby filter chips at 320: each label's text box sits inside its chip (negative overflow on both axes). Pass.
+- W239-2 Progress at 390: the XP bar (`.pg-bar`) is inside `.pg-level-box`'s parent `.pg-top`, so the 10 px "overlap" was nesting, not a collision. Pass.
+- W239-3 Keno cells at 1280 by 800: 80 cells, all square within 1 px. Pass.
+- W239-4 Roulette history strip (`.rl-history`): not in the DOM at rest on #/roulette (it appears after the first spin), so there is nothing to measure at 320. Recorded; the check runs after a spin in the next pass.
+- W239-5 Lobby hero images: none in the hero at rest, so no missing alt text. Pass.
+
+## Section UI-W240: next queue (each with its check)
+
+1. Roulette history strip at 320 after one spin: scrollWidth equals clientWidth (no sideways overflow). Check: spin once on #/roulette at 320, then measure `.rl-history`.
+2. Keno pay row at 320: no text runs past its box (overflow measured as in W239-1). Check: range measurement over `.kn-pays` children at 320.
+3. Lottery number grid at 320: the numbers are at least 36 px tall. Check: `tap-size` or a measurement of the grid cells at 320.
+4. Vision: the lobby tile `ENTER` label is at least 12 px at 390. Check: computed `font-size` of `.tile-play` at 390.
+5. Vision: the Wheel's table header contrast after the 11 px change (W231-1). Check: `audit.cjs contrast --ids wheel` clean at 320 too.
+
+- Next: UI-W240-1.
+
