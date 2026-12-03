@@ -907,7 +907,7 @@ body .bac-zone-odds { text-wrap: balance; }
 .jump-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
 .jump-chip:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; }
+.jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em;  white-space: nowrap; } /* UI-V41-1: "Whack-a-Gem" broke after "Whack-a-" at 390 px, leaving "Gem" alone */
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 /* the strip's heading (JUMP BACK IN) in the display face, like the lobby's other small headings (TODAY'S FEATURE) */
 .jump > .label { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: var(--gold2); }
