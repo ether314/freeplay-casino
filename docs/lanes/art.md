@@ -9184,4 +9184,27 @@ Queue, three-hundred-and-forty-second (2026-12-03)
 2. The banding check on the slots backdrop at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 slots <out.png>`): read two rows of the brown backdrop (x 20 to 60 at y 300, and at y 700) and count the neighbour steps of 3 or more levels, as queue 341 item 1 did. Check: the step counts per row; a run of 3 or more levels becomes an item that names the backdrop's file.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since d797fc32. Check: one line here.
 
-Next: queue 342 item 1.
+Queue, three-hundred-and-forty-second, results (2026-12-03)
+1. The Pretty Girls lobby tile at 390 by 844, 2x (`q342-girls-tile-crop.png`, scratchpad): DONE, sharp. The three heroines and the crowned queen in the gold medallion read clearly; the NEW badge sits on the tile.
+2. The banding check on the slots backdrop: PREMISE WRONG, not measured. The slots panel is purple with sun rays, which are hard-edged by design, and not the brown gradient the Vault Rush check (queue 341 item 1) used. The rows I sampled (x 40 to 120) crossed the page header and the reels, so their counts mean nothing. The gradient check stays with the Vault Rush backdrop.
+3. ui reply check: DONE. 0 new replies since d797fc32: `git diff d797fc32..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-third (2026-12-03)
+1. DONE in this commit: `tools/playtest/band-steps.py` (new, shared tooling; nothing existing changed). It has two modes: `band` counts the neighbouring steps of N levels or more along rows (exit 1 if any), and `edge` prints the colour profile of a picture's outer edge inward. Checks: `band` on the Vault Rush backdrop rows (y 300 and 600, x 150 to 240) gives 0 steps and exit 0; a positive control (a ramp with 4-level steps) gives 14 steps and exit 1; `edge` on the shipped frame's right side finds the dark red (125, 6, 0) 4 to 6 px inside the boundary, and on the 624 px render finds none.
+2. The Lust tile at 320 by 568, 2x: `node tools/playtest/art-shot.cjs 320 568 2 "" <out.png> 'a.tile[href="#/lust"]'`, read by eye (the rose, the eye and the bags). Check: one line.
+3. The Boost frame's script source: the entry in `tools/assets/gemrush-boost-pieces.py` (the one with the comment not to run it) reads the 624 px `gemrush-frame.png`. It should read the shipped 1024 px `gemrush-frame.webp`, which the shipped Boost frame came from (queue 334 item 2: 43.1 dB). Check: a dry run in the scratchpad, not the repo, with the script's own `warm()` on the webp against `gemrush-frame-boost.webp` at full size, 39 dB or more; the script is not run, since a run would rewrite the shipped Boost frame.
+4. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since the commit that ships this queue. Check: one line here.
+
+Queue, three-hundred-and-forty-third, results (2026-12-03)
+1. `tools/playtest/band-steps.py`: DONE, shipped in 40a7b3ac (checks in the queue 343 item 1 text).
+2. The Lust tile at 320 by 568, 2x (`q343-lust-tile-crop.png`, scratchpad): DONE, sharp. The tile draws a rose with its leaves, a blue star badge and a gold ring; the queue's note of eyes and bags was wrong, and the picture reads clearly.
+3. The Boost frame's script source: DONE. The entry in `tools/assets/gemrush-boost-pieces.py` now reads the shipped 1024 px `gemrush-frame.webp`, and its comment says a run re-encodes the shipped Boost frame, so do not run it without a look. Dry run (scratchpad, the script's own `warm()` on the webp, nothing written): the Boost frame sits 43.10 dB from the shifted shipped gold at full size, 46.17 dB at the 2x corner and 48.91 dB at the 1x corner; the hue assertion passes. The script is still not run.
+4. ui reply check: DONE. 0 new replies since 757124d0: `git diff 757124d0..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-forty-fourth (2026-12-03)
+1. The largest picture's lossless encode, measured: `gemrush-plaque.webp` (131,588 bytes, 480 by 480) is already the best of the lossless settings tried. Method 6 re-encodes it to the same 131,588 bytes with identical pixels (max difference 0); method 4 is 131,986 bytes and changes the pixels (max difference 172); method 6 with `exact` is 131,690 bytes (identical pixels). No change. Check: done; the file stays.
+2. The Boost plaque against the base plaque's source: `gemrush-plaque-boost.webp` is written by `tools/assets/gemrush-boost-pieces.py` from the 480 px master `gemrush-plaque.png` (hue shift −18 degrees). Check: a dry run (scratchpad, nothing written) of the script's `warm()` on that PNG against the shipped `gemrush-plaque-boost.webp` at the drawn sizes (146 by 36 CSS px on a phone, so 292 device px at 2x; 160 to 246 CSS px on desktop, at 1x): 39 dB or more at each, or a line naming the gap.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 40a7b3ac. Check: one line here.
+4. The lobby hero's backdrop banding at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png>`, then `python3 tools/playtest/band-steps.py band <out.png> --row Y:X0:X1` on two rows of the hero's dark gradient, chosen from the screenshot. Check: the step counts; any run of 3 or more levels becomes an item.
+
+Next: queue 344 item 2.
