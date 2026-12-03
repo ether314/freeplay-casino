@@ -13432,3 +13432,15 @@ Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that chang
 Next: UI-W90-4: the arcade table's keyboard pass (`audit keyboard --ids arcade,progress`, check clean).
 - UI-W90 item 4 DONE: `audit keyboard --ids arcade,progress`: clean on 2 screens (exit 0).
 Next: UI-W90-5: `landscape-check --ids keno,roulette,wheel,vault` (the playing-surface screens at 844 by 390 and 667 by 375), check no sideways scroll and record the height-limit lines.
+- UI-W90 item 5 DONE: `landscape-check --ids keno,roulette,wheel,vault`: 8 screens at 2 phone sizes, sideways scroll 0, dialogs' Close out of reach 0, main action below the viewport 6 (keno, roulette and wheel at 667 by 375 and 844 by 390). Exit 1 is that height count only: the playing surface of these three boards is taller than a landscape phone, the scroll-by-decision family in UI-W83. No change.
+- UI-W90 closed (items 1 to 5).
+
+## Section UI-W91: the next Vision list (2026-12-03)
+
+Vision (each with its check):
+  1. `fold-check --width 375 --height 667 --ids arcade,progress`: record each main action's fold (the arcade and progress screens at the iPhone 8 height); check every line recorded.
+  2. `small-text --below 11 --width 375 --ids arcade,progress`: check 0 visible text under 11 px, or a recorded class.
+  3. `text-widows --widths 844 --ids keno,roulette,wheel`: the landscape one-word check on the playing-surface copy; check 0 one-word last lines.
+  4. `dialog-widows --width 375`: check exit 0 (every dialog's paragraphs at 375 px).
+  5. `focus-return --width 375`: check exit 0 (every dialog returns focus to its opener at 375 px).
+Next: UI-W91-1 (Vision item 1).
