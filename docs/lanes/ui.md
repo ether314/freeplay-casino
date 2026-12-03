@@ -23188,3 +23188,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby: the filter chips show a selected state distinct from rest by more than colour alone (a border or weight change). Check: probe `button.filter[aria-pressed=true]` against rest for a non-colour change (font-weight or outline).
 5. Lobby: the search field's placeholder changes to none on focus so the cursor is not competing with it. Check: probe `input.game-search:focus` placeholder colour and `::placeholder` opacity.
 - Next: UI-W389-1 (back link hover state at 390 px).
+## UI-W372-1 result (2026-12-03)
+- Tile titles in hover with a 1500 ms wait at 320 px, fixed tool: 280 measured, lowest 13.43:1 ("Mines Boost" on rgb(37,20,26)), highest 13.77:1. Pass. The earlier Gem Dig figure (7.01:1) was the same stale-box artifact; it is withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W373: queue (each with its check)
+1. Re-measure the tile captions in hover with the fixed tool at 320 px, in the background (`--width 320 --hover --hover-wait 1500 --sel ".tile-blurb"`). Check: lowest at least 4.5:1 with the lowest tile named.
+- Next: UI-W373-1.

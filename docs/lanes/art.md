@@ -9133,3 +9133,25 @@ Queue, three-hundred-and-twenty-ninth (2026-12-03)
 1. Band check at 1280 by 720, DPR 1.5, all three parts: `SIZES=1280x720@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s (one size per call). Check: the script's last line is `ART BANDS: every part at or above 39 dB` and exit 0.
 2. Band check at 1920 by 1080, DPR 1.25, all three parts: `SIZES=1920x1080@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1. The crown-64 watch row (39.6 dB) is in this run; name any part under the bar.
 3. Band check at 390 by 844, DPR 3, the lobby part only (phone 3x; masters expected, a limit): `SIZES=390x844@3 ONLY=lobby tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0 and the RESULT line; the count of raster masters is recorded here as the limit of queue 325.
+
+Queue, three-hundred-and-thirty-seventh, results (2026-12-03)
+1. The Gem Swap tile's two dim cells: DONE, intended, no change. The tile is built in `js/lobby.js` (`artGemSwap`, line 136), which gives the cells at index 3 and 7 the class `dim` (`i % 4 === 3`); `css/gemswap.css` line 22 sets that class to opacity 0.35. Index 3 is the lemon (middle-left) and index 7 the cherry (bottom-middle), the two cells that read dim on screen. A deliberate faded cell, kept. The look is from code, not from the picture, so no art source is involved.
+2. The arcade tiles at 320 by 568, 2x (`q337-tile-<id>-320-2x.png`, crops `q337-tile-<id>-crop.png`, scratchpad): DONE. Gem Stack, sharp, the three blocks and the peaks are clean. Gem Breaker, sharp, the bricks, paddle and ball are clean. Gem Swap, sharp, the gems read with their highlights and the dim cells read as item 1 says.
+3. ui reply check: DONE. 0 new replies: `git diff 0726ed64..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-eighth (2026-12-03)
+1. The Gem Swap tile against its game board: the tile's cells come from the symbol files in `assets/symbols/` (the names in `js/lobby.js` line 136). Screenshot the game at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 gemswap <out.png>`) and compare the symbols on the board with the tile's. Check: one line saying whether the same symbols appear in both; a mismatch becomes an item that names the file.
+2. The Gem Stack game screen at 390 by 844, 2x (`node tools/playtest/art-shot.cjs 390 844 2 gemstack <out.png>`), read by eye: the blocks, the base and the background. Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a52250b2. Check: one line here.
+
+Queue, three-hundred-and-thirty-eighth, results (2026-12-03)
+1. The Gem Swap tile against its game board: DONE. The board (`q338-gemswap-390-2x.png`, scratchpad) shows the same five drawn gems as the tile: heart, diamond, emerald, topaz and amethyst. The tile's file names are fruit words for gem pictures (`cherry` is the heart, `lemon` the topaz, `grape` the amethyst, `bell` the emerald). That is an internal naming matter with no player-visible fault, so no change.
+2. The Gem Stack game screen at 390 by 844, 2x (`q338-gemstack-390-2x.png`, crop `q338-gemstack-crop.png`): DONE, sharp. The falling block's highlight, the aurora, the mountains and the base line read cleanly.
+3. ui reply check: DONE. 0 new replies: `git diff a52250b2..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-ninth (2026-12-03)
+1. The Gem Breaker game screen at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 gembreaker <out.png>`, read by eye (the bricks, the paddle and the ball). Check: one line.
+2. The Gem Breaker and Gem Stack screens at 1280 by 720, 1x: `node tools/playtest/art-shot.cjs 1280 720 1 gembreaker <out.png>` and the same for `gemstack`, read by eye. Check: one line per game.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since a8237e09. Check: one line here.
+
+Next: queue 339 item 1.
