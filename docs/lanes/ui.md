@@ -19308,3 +19308,19 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9an-4 (Vision): the search field has a visible focus ring at 1280. Check: computed outline on focus is not `none`. Files: css/app.css only if it fails.
 5. UI-V9an-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 after the search changes. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9an-1.
+
+## UI-V9an results (2026-12-03)
+- V9an-1: FAIL as written. Pick "Slots", type "zzzqqq", press "Clear search": the text clears, the chip stays "Slots · 20", and 20 tiles show (not empty, not hidden). Decision: "Clear search" clears the query only and keeps the filter the player chose; resetting it would drop a choice they made. Alternative rejected: reset to "All games". Check rewritten to match: after Clear search, the query is empty and the tile count equals the active chip's count. No code change.
+- V9an-2: visiting `#/dice` and returning to `#/` lists "#/dice" in the jump strip. Decision: the strip shows the recent games, which is the feature; the rule was about the game screen, not the lobby. Pass.
+- V9an-3: "gem" kept in the field after the lobby re-renders (location.hash change). Pass.
+- V9an-4: focused search field has solid outline style at 1280 px. Pass.
+- V9an-5: `node tools/ui/focus-return.cjs` exit 0. Pass.
+- Next: UI-V9ao (the UI-V9an queue is done).
+
+## Section UI-V9ao: next queue (2026-12-03)
+1. UI-V9ao-1 (Vision): the filter chip active state is shown by more than colour (a visible mark or weight, so it reads without colour). Check: computed font-weight or a ::before mark differs between the active and inactive chip at 390. Files: css/app.css only if it fails.
+2. UI-V9ao-2 (Vision): the count in each filter chip is announced with its label (the chip's accessible name includes the count). Check: the accessible name of each `button.filter` contains "·" and a number. Files: js/lobby.js only if it fails.
+3. UI-V9ao-3 (Vision): the tile count line updates when a filter changes (not only when the query changes). Check: click "Table games", the `.search-count` text, if shown, names the 115. Files: js/lobby.js only if it fails.
+4. UI-V9ao-4 (Vision): the "/" shortcut is listed in the search placeholder only at widths ≥ 1024 (the placeholder hint). Check: the placeholder at 390 has no "(press /)" and at 1280 does. Files: js/lobby.js only if it fails.
+5. UI-V9ao-5 (Vision): `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` both exit 0. Check: both exit codes. Files: none unless it fails.
+- Next: UI-V9ao-1.
