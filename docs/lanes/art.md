@@ -8941,3 +8941,14 @@ Written when the three-hundred-and-twenty-fifth queue closed. Each item names it
 1. The plaques in the page at 390 by 844 (2x and 3x) and at 1920 by 1080 (1x and 2x): the copy each density draws (by DPR and the media rules in `css/scene.css`; `tools/playtest/logo-box.cjs` reads the boxes) and its PSNR at the drawn box (`python3 tools/playtest/logo-psnr.py`, which covers the boxes measured so far). Check: one line per plaque and density; under 39 dB gets a fix or a parked line.
 2. The lobby hero at 1280 by 720, 1x, read by eye against REVIEW.md lines 207 and 268 (this item changes nothing). Check: one line.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
+
+Queue, three-hundred-and-twenty-sixth, results, closed (2026-12-03, this session).
+1. The plaques in the page at 390 by 844 (2x and 3x) and 1920 by 1080 (1x and 2x): DONE, every box is a row of `tools/playtest/logo-psnr.py`. 390 by 844 at 2x draws 291 by 73 device px (the 512 copy, 52.0 dB base, 52.1 Boost); at 3x 437 by 109 (512, 47.4 and 47.3). 1920 by 1080 at 1x draws 246 by 62 (the 288 copy, 44.1 and 44.4); at 2x 493 by 123 (512, 43.8 and 43.8). The box is 145.6 CSS px on a phone and 246.4 on a 1920 screen (scratch read `q326-logo-box.cjs`, scratchpad).
+2. The lobby hero at 1280 by 720, 1x, read by eye: DONE, no new fault. The coin's ₿ face reads at a glance and the ruby's glint shows. The diamond is a pale flat stone over the coin's upper-left rim: the known desktop item of REVIEW.md line 208, not a new fault (`q326-hero-1280x720-1x.png`, scratchpad).
+3. ui reply check: 0 new replies on origin/main since the last check (`docs/lanes/cross-lane.md`); the one reply on record is line 434 (UI-W146-4), accepted.
+
+Queue, three-hundred-and-twenty-seventh (2026-12-03)
+Written when the three-hundred-and-twenty-sixth queue closed. Each item names its check.
+1. The Boost plaque on a sideways phone at 844 by 390, 2x: the 2x copy (512, the 2.5x media rule does not apply at 2x) is drawn at 493 by 123 device px, the box `logo-psnr.py` already checks at 43.8 dB. Read the plaque by eye at that size for BOOST and for the edges. Check: one line; a soft edge gets its own item.
+2. The base plaque on a tablet held upright, 768 by 1024, 2x: the box is 232 CSS px, 464 device px, drawn from the 512 copy (46.0 dB in `logo-psnr.py`). Read GEM RUSH by eye at that size. Check: one line.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 (and `docs/lanes/ui.md`, UI-W146-4). Check: one line here.
