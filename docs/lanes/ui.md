@@ -19876,3 +19876,16 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9bm-4 (Vision): the filter chips' focus ring is visible at 390. Check: computed outline on focus-visible is not `none`. Files: css/app.css only if it fails.
 5. UI-V9bm-5 (Vision): `node tools/ui/landscape-check.cjs` rows are unchanged from the recorded limits (UI-V9aw-5): exit as recorded. Check: no new row beyond the lobby V2 decision. Files: none unless it fails.
 - Next: UI-V9bm-1.
+
+## UI-W292 results
+
+- W292-1 `result-overlap.cjs --width 390`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
+- W292-2 `result-overlap.cjs --width 768`: 10 PASS, 0 SKIP, 0 FAIL, clean. Pass.
+
+## Section UI-W293: next queue (each with its check)
+
+1. Vision: the same ten-game round check at 1280 px, to keep desktop result lines clear. Check: `result-overlap.cjs --width 1280` clean with 10 PASS.
+2. Vision: add the remaining games to `result-overlap.cjs` (the next games with a result line and a control: bingo, penalty, chuckaluck, twodice, pickcard), each a scripted round. Check: the tool lists them as PASS or SKIP with a reason at 320 px.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+- Next: UI-W293-1.
