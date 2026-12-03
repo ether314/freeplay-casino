@@ -7020,3 +7020,13 @@ Queue, one-hundred-fifty-seventh (2026-12-03)
 1. Win sweep at 1280 by 800, 1x (slots): `SIZES=1280x800@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 2. Paytable at 1920 by 1080, 2x (slots, the 96 copies at 48 CSS px): `SIZES=1920x1080@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-seventh, results (2026-12-03)
+1. Win sweep at 1280 by 800, 1x (slots): DONE. 5 copies at 103 px (crown-halo-192 51.9, diamond-halo-192 51.0, bars-halo-192 54.2, emerald-halo-128 47.4, amethyst-halo-128 47.8), RESULT every copy at or above 39 dB.
+2. Paytable at 1920 by 1080, 2x (slots): DONE. 8 icons at 96 px, all at 59.8 dB or higher; the values equal the 1440 by 900 and 1024 by 768 runs at 2x.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-eighth (2026-12-03)
+1. Lobby at 1280 by 800, 2x, no scroll (the lobby's first screen at a 2x laptop, not yet measured): `SIZES=1280x800@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named in the watch table.
+2. Win sweep at 1024 by 768, 1x (slots, the tablet's landscape 1x, a size the sweep has run before but not with the lossless star burst): `SIZES=1024x768@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
