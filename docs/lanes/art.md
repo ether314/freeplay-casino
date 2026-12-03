@@ -6190,3 +6190,8 @@ Written when the ninety-fourth queue closed. The 1x phone halo draw path and the
 1. Gem Rush Paytable at 768 by 1024, 2x (a portrait tablet): copy `ptslots390x2.cjs` with the viewport at 768 by 1024, then `ptpsnr.py` at the drawn device px for each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
 2. Gem Rush Paytable at 1280 by 800, 2x: copy `ptslots390x2.cjs` with the viewport at 1280 by 800, then `ptpsnr.py` at the drawn device px. Check: a line per icon, the same bar.
 3. Item 3 of ninety-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-fifth, results (2026-12-03)
+1. Paytable at 768 by 1024, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
+2. Paytable at 1280 by 800, 2x: DONE, no change. The same 96 copies at 96 device px, so the numbers in item 1 hold.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
