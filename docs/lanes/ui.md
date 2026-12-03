@@ -21814,3 +21814,8 @@ The checks run this cycle pass. The next items are the checks not yet run in thi
 4. `node tools/ui/focus-return.cjs --width 390`: focus back on the opener after Escape at 390 px. Check: exit 0, recorded here.
 5. `node tools/ui/small-text.cjs --below 11`: visible text under 11px at 390 px on every route. Check: the count recorded here (a measurement, exit 0).
 - Next: UI-W334-1.
+
+## UI-W332-1 result (2026-12-03)
+- Lobby tile captions (`.tile-blurb`) in hover at 1280 px: 280 measured, lowest 12.22:1 (rgb(26,14,18), "6 decks · pays 3:2 · double down"), highest 12.43:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-W332-2 (Paytable Close button and dialog text in hover at 390 px).
