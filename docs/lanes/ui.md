@@ -13328,6 +13328,10 @@ Next: UI-W87-2 (Vision item 2): `tap-size.cjs --width 320 keno roulette vault wh
 
 Next: UI-W88-1: the standing re-check set after each games push is `text-widows --widths 320,390`, `audit keyboard`, `fold-check --width 390`, and `tap-size --width 390` (all routes). Run it as UI-W88 and record the counts against UI-W81, UI-W83 and UI-W87. Start with `tap-size --width 390` on every route.
 
+- UI-W87 item 2 DONE: `tap-size.cjs --width 320 keno roulette vault wheel`: 319 targets, 1 under 44 px: `span.lbl` 11x27 on roulette. DECIDED: the same label as UI-W81-1 above (a text label inside the board, the pointer cursor inherited from its parent), not a control. No change.
+- UI-W87 item 3 DONE: `text-widows --widths 320 --ids keno,roulette,vault,wheel`: 1149 paragraphs and titles, 0 one-word last lines (exit 0).
+Next: UI-W87-4 (Vision item 4): `audit keyboard` on lobby, vault and wheel, check every visible control reachable with an outline.
+
 ## Section UI-W88: the standing re-check set after the games pushes (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
@@ -13343,3 +13347,10 @@ Next: UI-W88-4: `fold-check --width 390` on every route, compare to the UI-W83 c
 - Section UI-W88 closed.
 
 Next: UI-W89-1: write five new Vision items and start the first. The honest lane backlog is now the standing re-check set (UI-W88) on a schedule the lane runs after each games push, plus the owner-facing decisions already in REVIEW.md. Propose the first new visual item: a before-and-after screenshot pair of the lobby tile hover on desktop (the lift from UI-W72), for the owner to see, saved to the scratchpad.
+
+## Section UI-W89: the hover before and after, for the owner to see (2026-12-03)
+
+- 1. DONE: screenshots at 1280 px, the first lobby tile at rest and hovered, saved in the scratchpad (tile-rest.png and tile-hover.png, `shot.cjs`). They show the lift and the brass glow from UI-W72. Not committed (the scratchpad is not the repo).
+- Section UI-W89 closed.
+
+Next: UI-W90-1: re-run the standing set (UI-W88) after the next games push, and between pushes, write the lane's next Vision items from the lane goal with checks; start the first.
