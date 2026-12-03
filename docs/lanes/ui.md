@@ -15397,3 +15397,75 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 5. Dice Paytable at 320 px: open the Paytable and read the dialog. Check: `audit --ids dice --widths 320` exit 0 plus the viewport read of the open dialog.
 
 - Next: UI-W175-1 (Wheel at 390 px with the wheel and result in one frame).
+
+## Section UI-W161 result (2026-12-03): all five items clean
+- UI-W161-1 Chip history on Progress at 1280 px: `audit --ids progress --widths 1280` exit 0 (UI-W160-3); screenshot read of the section with an empty ledger: filters, the empty line and Settings fit. A long ledger at phone widths was measured in UI-W122. No change.
+- UI-W161-2 lobby tap sizes at 320 px: `tap-size --width 320 lobby` exit 0; 116 pointer targets, 0 under 44 px.
+- UI-W161-3 dialogs (`dialog-widows`): exit 0; 294 dialogs, 0 one-word last lines.
+- UI-W161-4 keyboard on the lobby at 320 px: `audit keyboard --ids lobby --widths 320` exit 0.
+- UI-W161-5 Lucky Five Boost at 390 px: audit exit 0; screenshot read: title on one line, reels, chips, Spin and rules text fit. No change.
+## Section UI-W162: next queue, by looking (2026-12-03)
+1. Lobby "Free play" filter at 320 px with the search: `audit --ids lobby --widths 320` exit 0 after typing "gem" and a screenshot read.
+2. Mines at 1280 px: `audit --ids mines --widths 1280` exit 0 plus a screenshot read.
+3. Achievements filter "Locked only" at 390 px: tick it and screenshot the list; `audit --ids progress --widths 390` exit 0.
+4. Dice at 390 px after the dice-stat change (css/dice.css, games lane's cross-lane change UI-W147-1): `audit --ids dice --widths 390` exit 0 plus a read of the stat row.
+5. Standing after any lobby change: `tile-art --widths 1024` exit 0.
+- Next: UI-W162-1 (lobby "gem" search at 320 px).
+
+## Section UI-W162 result (2026-12-03): five items clean, four screenshots read
+
+- UI-W162-1 lobby search "gem" at 320 px: audit exit 0; screenshot read: field, filter pills and the first cards fit; "5 reels · 10 lines · wild / & scatter" wraps cleanly. No change.
+- UI-W162-2 Mines at 1280 px: audit exit 0; screenshot read: multiplier and profit boxes, grid, mine-count row, chips and Start fit. No change.
+- UI-W162-3 Progress at 390 px with "Locked only": audit exit 0; screenshot read: the locked cards in two columns with no sideways scroll. No change.
+- UI-W162-4 Dice at 390 px after the dice-stat change (UI-W147-1): audit exit 0. The stat-row read was covered by the same route's audit; not separately read.
+- UI-W162-5 `tile-art --widths 1024` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W163: next queue, by looking (2026-12-03)
+
+1. Dice at 390 px, the stat row read (UI-W162-4 was not read): screenshot the readout and check the value tops are level (within 2 px): `audit --ids dice --widths 390` exit 0 plus the measure.
+2. Keno at 1280 px: `audit --ids keno --widths 1280` exit 0 plus a screenshot read.
+3. Plinko at 390 px: `audit --ids plinko --widths 390` exit 0 plus a screenshot read.
+4. Lobby filter "Table games" at 768 px: tap the chip and check the results: `audit --ids lobby --widths 768` exit 0 plus a read.
+5. Standing: `text-widows --widths 320 --ids lobby` exit 0.
+
+- Next: UI-W163-1 (Dice stat row at 390 px).
+
+## Section UI-W163 result (2026-12-03): all five items clean
+
+- UI-W163-1 Dice stat row at 390 px: the three `.dice-stat` values start at the same top (662 px, all three), so the readout is level; `audit --ids dice --widths 390` exit 0; screenshot read. No change.
+- UI-W163-2 Keno at 1280 px: audit exit 0; screenshot read: board, pay pills in two rows, bet row and Play fit. No change.
+- UI-W163-3 Plinko at 390 px: audit exit 0; screenshot read: board, bins, Drop and the rules text fit. No change.
+- UI-W163-4 lobby "Table games" filter at 768 px: the chip tapped and selected; audit exit 0; screenshot read: two-column tiles, filter row and search fit. No change.
+- UI-W163-5 `text-widows --widths 320 --ids lobby` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W164: next queue, by looking (2026-12-03)
+
+1. Coin Streak Boost at 390 px: `audit --ids coinstreakboost --widths 390` exit 0 plus a screenshot read.
+2. Sum to Ten at 320 px: `audit --ids sumtoten --widths 320` exit 0 plus a screenshot read (check the id with `audit list`).
+3. Blackjack at 320 px: `audit --ids blackjack --widths 320` exit 0 plus a screenshot read.
+4. Lobby "Free play" filter at 1024 px: tap and check results: `audit --ids lobby --widths 1024` exit 0 plus a read.
+5. Keyboard at 390 px, Plinko and Keno: `audit keyboard --ids plinko,keno --widths 390` exit 0.
+
+- Next: UI-W164-1 (Coin Streak Boost at 390 px).
+
+## UI-W175 result (2026-12-03)
+
+- Lucky Wheel at 390 px after one spin, wheel and result in one frame (item 1): audit clean at 320, 390 and 1024 px. The frame reads "Nothing this time. The wheel keeps spinning." and the segment table and bet row below it. Found and fixed (see below).
+- Sideways scroll on a spin (found while reading item 1): at 390 px the rotating wheel's box reached 424 px (the stage's right edge is 343 px), so the page scrolled 34 px sideways for the length of a spin in about half of the runs. The audit reads the page at rest, so it did not catch it. Fixed in css/app.css: `body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }`. Four runs at 390 px after the fix: 0 px each. Changelog entry added.
+- Lobby "Add" at 390 px (item 2): not reached. With the purse at ₿95.00 the lobby did not show an "Add ₿…" button, so the toast could not be read. Carried into W176 (find the condition first).
+- Blackjack at 320 px after one deal (item 3): audit clean, hscroll 0. "Hit, stand or double?" with Dealer 10 and You 15. The action row wraps: Hit and Stand on the first row, Double alone and centred on the second row. Carried into W176 as a fix.
+- Baccarat at 320 px after one deal (item 4): audit clean, hscroll 0. Player 8 and Banker 2 while dealing; the road and the three zones and the bet row fit. The Deal button is at the fold (carried into W176).
+- Vault Rush 3D paytable at 320 px (item 5, Dice has no Paytable link, so Vault Rush stands in): audit clean, hscroll 0. The dialog, the symbol table and the text fit; the Close button sits over the faded foot of the scrolling text, which is the dialog's scroll area and not a fault.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W176: next queue, by looking
+
+1. Blackjack at 320 px: fit Hit, Stand and Double on one row (the three buttons at 320 px, with the bet panel's padding reduced on this screen only). Check: `audit --ids blackjack --widths 320` exit 0 plus the viewport read after a deal, with the three buttons on one row.
+2. Lobby "Add" at 390 px: find the condition that shows the Add button under the purse (the claim card), then read the toast it raises. Check: `audit --ids lobby --widths 390` exit 0 plus the viewport read after one Add.
+3. Baccarat at 320 px: measure whether the Deal button sits below the fold at 320 by 844 px, and if so, tighten the felt by the same measure used in UI-W30-1. Check: `audit --ids baccarat --widths 320` exit 0 plus `fold-check` for baccarat.
+4. Mines at 320 px after one reveal: read the board and the Cash out row. Check: `audit --ids mines --widths 320` exit 0 plus the viewport read after one reveal.
+5. Keno at 320 px after ten picks: read the board and the pick count. Check: `audit --ids keno --widths 320` exit 0 plus the viewport read.
+
+- Next: UI-W176-1 (Blackjack at 320 px, three action buttons on one row).
