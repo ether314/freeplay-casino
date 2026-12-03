@@ -1,6 +1,41 @@
 ## UI lane: the chance-game picks answer a press
 
 The number, card and coin picks, the Sic Bo bets, the Bingo cells, the Crash auto-cash-out and the penalty zones sink 2 px while they are pressed, like the other picks.
+## UI lane: Escape clears the lobby search
+
+Escape clears a typed search and keeps the focus in the field. Escape in an empty field leaves the field, so the keys for the lobby work again.
+
+## UI lane: the arrow keys move between games
+
+With a game tile focused, the Left and Right arrows move to the neighbouring game, and stop at the first and last game.
+
+## UI lane: ArrowDown moves from the search to the games
+
+In the lobby search, the Down arrow moves focus to the first game shown, so the keyboard can reach the tiles without a Tab through the filters.
+
+## UI lane: the search placeholder names the "/" key on desktop
+
+At desktop widths (1024 px and up) the search placeholder ends "(press /)". Phones keep the short placeholder.
+
+## UI lane: the no-match line names the category
+
+When a search has no result inside a category chip, the line says which category it searched ("No games match “zzzz” in Slots.").
+
+## UI lane: Enter in the search opens the one game shown
+
+When a search leaves exactly one game, Enter opens it. With more than one game shown, Enter does nothing.
+
+## UI lane: the "/" key moves to the lobby search
+
+Pressing "/" anywhere on the lobby moves the cursor to the game search. It does nothing while a field has focus or a dialog is open.
+
+## UI lane: the search messages show the query as typed
+
+The no-match line and the match count quote the search as typed ("DICE"), not in lower case.
+
+## UI lane: the search marks the matched part of a game name
+
+While a search is typed, the matching part of each game's name is marked in gold, so the player sees why each game is listed.
 
 ## UI lane: the Horses picks answer a press
 
@@ -38,9 +73,9 @@ At 320 px Quick pick, Clear and Draw wrapped, leaving Draw alone on a row. On sc
 
 At 320 px the four chips wrapped three and one, which made the bet panel 346 px tall. They are 52 px with an 8 px gap on screens 340 px and narrower, so the panel is 264 px and Spin stays on the first screen. Taps stay 52 px.
 
-## Art lane: the big-win crest clears the title on phones
+## Art lane: the big-win crest clears the title at every width
 
-On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). The desktop card is unchanged.
+On phones up to 420 px wide the Gem Rush big-win crest sits 14 to 17 px higher, so its gold ring no longer covers the top of "BIG WIN" (at 320 px it covered about 9 px of the letters). On tablets and desktops, 421 px and wider, the same ring covered the top of the letters by 8 to 14 px; it now sits 4 to 12 px clear. The rest of the card is unchanged.
 
 ## UI lane: the lobby's jump chips stay still for reduced motion
 
