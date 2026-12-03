@@ -17143,3 +17143,56 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W230-1 Roulette sticky panel at 390: 272 px tall. Controls: chips 60 px, Undo, Clear and Repeat last 46 px, Spin 60 px, total line 36 px. Reaching 240 px needs chips 44 px (saves 16) and the tool row at 40 px, which breaks the 44 px tap rule. Decision: keep 272 px; the panel is the first-screen Spin. Recorded; no change.
 - Next: UI-W230-2.
+
+## UI-W200b result (2026-12-03): keyboard focus lifts tiles like hover
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Desktop hover (probe, mouse on the first tile, 500 ms wait): transform matrix(1.015, ..., -6px), the existing rule at app.css:179. Confirmed; no change.
+- 2. Keyboard focus parity (shipped 1c3aa869): `.tile:focus-visible` takes the same lift. Probe after Tab: transform matrix(1.014, ..., -5.76px) with focus-visible true; screenshot read at 1280: the lifted tile, white ring intact. `audit keyboard --ids lobby` exit 0; `audit --ids lobby --widths 1280` exit 0.
+- Note: reading a transform straight after focus gives the identity matrix; the 0.2 s transition has to finish first. The probe waits 500 ms.
+
+## Section UI-W201b: next queue (2026-12-03)
+1. Vision: the tile's ENTER button shows its focus ring when the tile is keyboard-focused, not only when the button itself is focused (parity with the tile ring). Files: `css/app.css`. Check: keyboard focus on a tile, screenshot read; `keyboard --ids lobby` exit 0.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W201b-1.
+
+## UI-W230 results
+
+- W230-2 Wheel pays header at 390: two lines, 48 px high (table bottom 703). Fix on phones 341 to 560 px: last header nowrap, tracking 0.04em, so 28 px and table bottom 683. At 320 the nowrap version overflowed the table by 17 px, so the 340 px and under rule drops nowrap (tracking 0.02em); 320 still wraps to 48 px, table bottom 694, above the panel at 702. Decision: accept the 320 wrap. Audit `--ids wheel --widths 320,390` exit 0.
+- Next: UI-W230-3 (Keno Play below the fold check).
+
+## UI-W230-3 result
+
+- W230-3 Keno Play at 390 after ten picks: top 1409, bottom 1469, enabled. Below the fold at scroll 0, as recorded in UI-W228 (Play sits under the board by design; one scroll reaches it). Decision: keep; no one-line change moves it up without shrinking the board. Recorded.
+- Next: UI-W230-4 (Lucky Numbers first Quick pick at 320 by 844, via fold-check).
+- W230-4 Lucky Numbers at 390: `fold-check.cjs` lists only keno and kenoboost below the fold (Play bottom 1469), no Lucky Numbers entry. Pass.
+- W230-5 Dice at 320 by 844: Roll 789 to 841 (in view), felt bottom 434, no overlap, no sideways scroll. Pass.
+
+## Section UI-W231: next queue (each with its check)
+
+1. Wheel pays header at 320: still two lines (48 px). Check: `node tools/ui/text-widows.cjs` shows no new widow, and the header is one line at 320 without overflow (`audit --ids wheel --widths 320`), or record that the wrap stays.
+2. Roulette sticky panel at 390: the Spin button's bottom at scroll 0 once the board is in view (measured). Check: `tap-size.cjs --width 390 --ids roulette` shows no new target under 44 px from this change.
+3. Lottery at 390 by 844: the Draw button's bottom position (measured). Check: `fold-check.cjs` lists lottery only if it is below 844; a one-line fix if so.
+4. Vision: keno's board at 390 with the ten-pick Play below it: the gap between the board and the pay row (measured). Check: gap 8 to 24 px or recorded, `picture-gap.cjs --min 8`.
+5. Vision: Blackjack's Deal at 320 by 844 (measured). Check: `fold-check.cjs` lists no blackjack at 320.
+
+- Next: UI-W231-1.
+
+## UI-W231 results
+
+- W231-1 Wheel pays header at 320: was two lines (48 px, table bottom 694). Now 11 px on one line (28 px high, table bottom 674) at 340 px and under, nowrap. Audit `--ids wheel --widths 320` exit 0. Pass. The 11 px size is the floor of the small-text rule, so it does not count as small text.
+
+- W231-2 Roulette Spin at 390: top 772, bottom 832 at scroll 0 and 700; 695 to 755 at 1100. In view at every scroll position (sticky). Pass.
+- W231-3 Lottery Draw at 390: 768 to 824, and `fold-check` does not list lottery. Pass.
+- W231-4 Keno gap between the board and the pay row at 390: board to drawn balls 12 px, drawn to message 12 px, message to pays 16 px. All inside 8 to 24. Pass.
+- W231-5 Blackjack Deal at 320: 559 to 612, no sideways scroll. Pass.
+
+## Section UI-W232: next queue (each with its check)
+
+1. Wheel pays table text contrast: the muted header and segment colours at 390 and 320 px. Check: `node tools/ui/audit.cjs contrast --report` (background, one wait) lists no Wheel line; fix the colour in css/bonus.css or css/app.css only if it fails.
+2. Lobby tile press feedback on touch: a tile shows a visible pressed state (a transform or shadow change on :active). Check: computed style of `.game-tile:active` (or the tile class) differs from rest in a Playwright test; audit clean.
+3. Blackjack bet panel at 390: the Deal/Hit row bottoms and the bet line's gap (measured). Check: `picture-gap.cjs --min 8` and `fold-check.cjs` show no blackjack entry.
+4. Vision: Keno's drawn-ball row gets a short settle animation under reduced-motion rules (check: `prefers-reduced-motion` media query present and animation disabled under it, `grep` in css/app.css).
+5. Vision: the lobby filter bar at 390 scrolls horizontally without a visible scrollbar (check: `scrollbar-width: none` on the bar and no sideways page scroll at 320 and 390).
+
+- Next: UI-W232-1.
+
