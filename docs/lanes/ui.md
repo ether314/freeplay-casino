@@ -22747,3 +22747,12 @@ The day's Vision list is complete: every contrast, return-line, Paytable, and la
 4. The lobby's `.jump-chip` in hover at 1280 px after `--visit dice,slots`. Check: `text-contrast.cjs --route lobby --sel ".jump-chip" --visit dice,slots --hover --width 1280`, lowest recorded, at least 4.5:1.
 5. Roulette's spin button (`button.btn-primary`) in hover at 390 px. Check: `text-contrast.cjs --route roulette --sel "button.btn-primary" --hover --width 390`, lowest recorded, at least 4.5:1.
 - Next: UI-W365-1 (start in the next run; the tool needs the static server on 8765 during the run).
+
+## UI-W367-1 decision (2026-12-03)
+- The tile hover lift (css/app.css line 181) does not tint the caption. The likely cause of the 6.08:1 arcade caption is the `.tile:hover .shine` sweep (line 219, 0.9 s), which passes a highlight across the tile while `--hover` samples the caption. Not verified yet: text-contrast samples straight after the hover.
+- Decision: no CSS change now. UI-W368 measures after the sweep ends, to confirm or refute the cause.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W368: queue (each with its check)
+1. Add `--hover-wait MS` to tools/ui/text-contrast.cjs (waits after the hover before sampling; default 0, so existing runs are unchanged). Check: `--hover --hover-wait 1500 --route lobby --width 320 --sel ".tile-blurb"` runs and reports a lowest figure; if it is at least 7:1, the sweep is the cause, recorded in notes.
+- Next: UI-W368-1.
