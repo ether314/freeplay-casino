@@ -1870,11 +1870,11 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NV3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 768 by 1024 and 1x (`nv3-vault-768-1x.png`, scratchpad): the coins read gold, and their ₿ faces are legible at this small size. No change.
 - NW3 (DONE 2026-12-03, PASS by eye): the Gem Rush Boost tile at 320 by 568 and 2x (`nw3-boost-320-2x.png`, scratchpad): the copper frame, the crown, the diamond, the shell and the ruby all read clearly. No change.
 - NX3 (DONE 2026-12-03, PASS by eye; the Dice Climb tile, which is the dice picture on the lobby): the tile at 390 by 844 and 2x (`nx3-dice-390-2x.png`, scratchpad): the die's pips read as dots and its edges are sharp. No change.
-- NY3 (Vision, queue): the blackjack tile at 390 by 844 and 2x, by eye for the card faces and the 3D card bodies behind them (round 190's blackjack picture). Check: the faces read and the card edges are sharp; no change unless soft.
+- NY3 (DONE 2026-12-03, PASS by eye): the Blackjack tile at 390 by 844 and 2x (`ny3-blackjack-390-2x.png`, scratchpad): the ace and the king faces are sharp, the card edges are clean, and the chip stack reads well. No change.
 - NZ3 (Vision, queue): the roulette tile at 390 by 844 and 2x, by eye for the wheel's pockets and the 576 px wheel's sharpness at its drawn size. Check: the pockets' numbers or colours read; no change unless soft.
 - OA3 (Vision, queue): the Gem Rush 3D HD tile at 320 by 568 and 1x, by eye for the gems' facets at the narrowest 1x phone. Check: the facets read at 1x; no change unless the gems are lost.
 - OB3 (Vision, queue): the classic Gem Rush tile at 1366 by 768 and 2x, by eye (the desktop read; NL3 read it at 1024 by 1366). Check: the crown, the diamond and the frame are sharp at the desktop size; no change unless soft.
-Started now: NY3, measured first (the blackjack tile at 390 by 844 and 2x, by eye, for the card faces and the card bodies).
+Started now: NZ3, measured first (the roulette tile at 390 by 844 and 2x, by eye, for the wheel's pockets).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
