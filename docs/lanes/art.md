@@ -28,6 +28,8 @@ Blocked (2026-12-03): Tried: eighty-fourth item 1 (eighty-third item 1 again), t
 
 Blocked (2026-12-03): Tried: eighty-sixth item 1 (eighty-fifth item 2), the star burst at 390 by 844, 2x. Two `sinwin.cjs` runs (9 and 7 spins) drew halo wins only (topaz-halo-128, emerald-halo-128 at 114 px); no star burst appeared. Would unblock: a probe that spins until a star shows, as with the 1920 star.
 
+Blocked (2026-12-03): Tried: eighty-eighth item 2, the halo draw path on a 1x phone. At 320 by 568, 1x, 120 spins drew no glow; at 390 by 844, 1x, the probe reported "no spin button" and 11 spins with no glow. Would unblock: a probe that finds the SPIN control at 1x phone widths (the layout differs there), or a forced win in a scratch page.
+
 Blocked (2026-12-03): Tried: eighty-first item 1, the star burst at 1920 by 1080, 2x. Two `sinwin.cjs` runs (14 spins in all) showed only halos (topaz, crown, amethyst at 293 to 317 px) and no star burst; the probe reports 7 spins per run whatever `CAP` says. Would unblock: a probe that keeps spinning until a star shows, or a forced star win in a scratch page. Not taken again until one exists.
 
 
@@ -6098,3 +6100,127 @@ Written when the eighty-sixth queue was partly closed. The star burst at 390 by 
 1. Eighty-sixth item 2 (rest): `ruby-halo-128.webp` and `amethyst-halo-128.webp` at the drawn px. Check: run `sinwin.cjs` with `W=390 H=844 DPR=2` until each wins, then `ptpsnr.py` at the drawn size; a line per copy at or above 39 dB.
 2. Halo 64 copies at 23 px (the lobby's smallest halo): `sinwin2.cjs` with `W=320 H=568 DPR=1`, the 64 copy drawn at its px. Check: PSNR of each copy drawn, with the bar at 39 dB.
 3. Item 3 of eighty-sixth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-seventh, results (2026-12-03)
+1. Ruby and amethyst halo 128 at 114 px (390 by 844, 2x): DONE by direct measure, no change. `ptpsnr.py 114`: ruby-halo-128 46.2 dB, amethyst-halo-128 44.3 dB. (The 2x run drew emerald only; the two were not drawn in the run.)
+2. Halo 64 copies at 23 px: DONE by direct measure, no change. `ptpsnr.py 23` on the eight `-halo-64` copies: topaz 52.6, emerald 52.3, ruby 52.3, amethyst 52.8, crown 53.2, diamond 49.5, seven 53.5, bars 53.4 dB. The 320 by 568, 1x win probe drew no glow in 120 spins, so the draw path was not seen.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-eighth (2026-12-03)
+Written when the eighty-seventh queue closed.
+1. Halo 192 copies at 146 px (the 1920 by 1080 halo size): `ptpsnr.py 146` on the eight `-halo-192` copies (topaz, emerald, ruby, amethyst, crown, diamond, bars, seven). Check: a line per copy; any under 39 dB gets a fix or a parked line.
+2. Halo win draw path at 390 by 844, 1x: `sinwin2.cjs` with `W=390 H=844 DPR=1`, to see which halo copy a 1x phone draws. Check: the file drawn and its px; measure it with `ptpsnr.py` at that px.
+3. Item 3 of eighty-seventh repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-eighth, results (2026-12-03)
+1. Halo 192 at 146 px: DONE, no change. `ptpsnr.py 146`: topaz 50.0, emerald 50.2, ruby 52.0, amethyst 50.1, crown 49.7, diamond 47.2, bars 52.3, seven 52.1 dB.
+2. Halo draw path at 390 by 844, 1x: PARKED (see the Blocked note at the top).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, eighty-ninth (2026-12-03)
+Written when the eighty-eighth queue closed. Item 2 of eighty-eighth is parked.
+1. Gem Rush Paytable at 390 by 844, 2x (the phone Paytable, `?pt` 48 px copies): `ptslots390x2.cjs`, then `ptpsnr.py 48` on the nine `-64` copies. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Crown and seven at 88 px (the 320 by 568, 2x watch item, diamond and crown at 39.6 and 40.1 dB): re-measure with `ptpsnr.py 88` on `diamond-64.webp` and `crown-64.webp`, and record the decision (keep if above 39 dB, as before).
+3. Item 3 of eighty-eighth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, eighty-ninth, results (2026-12-03)
+1. Paytable at 390 by 844, 2x: DONE, no change. The Paytable draws the 96 copies at 36 CSS px (72 device px). `ptpsnr.py 72`: crown 46.0, diamond 46.0, seven-gem 49.2, bars 49.9, emerald 47.4, amethyst 46.8, topaz 47.7, ruby 47.8 dB.
+2. Diamond and crown at 88 px: DONE, decision KEEP. A 64 copy at 88 px is an upscale (29.0 and 29.8 dB), but the browser never picks it there: the smallest copy at or above 88 px is the 96. Measured the 96 copies at 88 px: diamond 39.6, crown 40.1 dB. Both pass, at the bar's edge: a watch item. A 128 copy would raise the margin but needs a `slots.js` ladder change (cross-lane), which the margin does not justify.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninetieth (2026-12-03)
+Written when the eighty-ninth queue closed. The 1x phone halo draw path stays parked.
+1. Diamond 128 copy for the 88 px watch item: encode `diamond-128.webp` from the master with the same Lanczos method, then `ptpsnr.py 88` on it. Check: PSNR at 88 px. If it is 42 dB or more, write the ladder change for `slots.js` in cross-lane (a decision for the games lane, not made here).
+2. Gem Rush Paytable at 1920 by 1080, 2x: `ptslots1920x2.cjs`, then `ptpsnr.py` at the drawn px on each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+3. Item 3 of eighty-ninth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninetieth, results (2026-12-03)
+1. Diamond 128 copy for the 88 px watch item: MEASURED, no file added. Encoded in scratch from `diamond.webp` (Lanczos on RGBa, lossless method 6, 7.7 KB). At 88 px it reads 47.7 dB against the master, against 39.6 dB for the 96 copy now drawn. Decision: keep the 96 for now. It passes, and a ladder change in `slots.js` belongs to the games lane; if the games lane wants the margin, the 128 copy is measured and ready (the 47.7 dB figure above).
+2. Gem Rush Paytable at 1920 by 1080, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-first (2026-12-03)
+Written when the ninetieth queue closed. The 1x phone halo draw path stays parked.
+1. Paytable at 320 by 568, 2x: `ptslots320x2.cjs` (write it from `ptslots390x2.cjs`, changing the viewport) and `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Halo 384 masters at 1366 by 768, 2x (the rule from the eighty-third run): `sinwin2.cjs` with the same size, measure the drawn master at its px with `ptpsnr.py` (the master is 99 dB against itself by construction, so record it as a no-op check). Check: the file and px in one line.
+3. Item 3 of ninetieth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-first, results (2026-12-03)
+1. Paytable at 320 by 568, 2x: DONE, no change. The probe (`ptslots320x2.cjs`, a copy of the 390 probe at 320 by 568) reports the 96 copies at 28 CSS px (56 device px). `ptpsnr.py 56`: crown 49.5, diamond 48.3, seven-gem 52.0, bars 53.1, emerald 50.8, amethyst 49.7, topaz 50.5, ruby 51.0 dB.
+2. Halo master at 1366 by 768, 2x: DONE from the eighty-third run, no-op check. `topaz-halo.webp` (the 384 master) was drawn at 206 device px. A master against itself is 99 dB by construction, so no measurement was needed; the rule (the smallest candidate at or above the `WIN_SIZES` width) explains the choice.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-second (2026-12-03)
+Written when the ninety-first queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Paytable at 1366 by 768, 1x: `ptslots` at W=1366 H=768 DPR=1 (copy `ptslots390x2.cjs` with the viewport changed), then `ptpsnr.py` at the drawn device px. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Reel copies at 1280 by 800, 2x: `reelv2all.cjs` with `W=1280 H=800 DPR=2`, then `reelpsnr.py` at the drawn px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-first repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-second, results (2026-12-03)
+1. Paytable at 1366 by 768, 1x: DONE, no change. The Paytable draws the 64 copies at 48 CSS px (48 device px). `ptpsnr.py 48`: crown 45.6, diamond 45.2, seven-gem 48.7, bars 48.2, emerald 47.2, amethyst 47.4, topaz 47.5, ruby 47.7 dB. (Same numbers as the 1920 by 1080, 1x run.)
+2. Reel copies at 1280 by 800, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px). `ptpsnr.py 206`: diamond 50.4, ruby 51.0, topaz 50.7, bars 53.5, amethyst 50.0, crown 48.9, emerald 50.5, seven-gem 45.5 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-third (2026-12-03)
+Written when the ninety-second queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Reel copies at 800 by 1280 (a portrait tablet, 2x): `reelv2all.cjs` with `W=800 H=1280 DPR=2`, then `reelpsnr.py` at the drawn device px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+2. Lobby symbols at 1280 by 800, 2x: `lobby390.cjs` with `W=1280 H=800 DPR=2`, then `ptpsnr.py` at the drawn px for each tile. Check: a line per tile; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-second repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-third, results (2026-12-03)
+1. Reel copies at 800 by 1280, 2x: DONE, no change. The reels draw the 288 copies at 130.8 CSS px (262 device px). `ptpsnr.py 262`: diamond 43.4, emerald 45.1, amethyst 44.7, ruby 46.0, seven-gem 44.3, topaz 45.4, bars 48.9, crown 43.6 dB.
+2. Lobby symbols at 1280 by 800, 2x: DONE, no change. The tiles draw the 288 copies at 213 to 250 device px. Crown 48.6, seven 53.0, emerald 49.8, topaz 50.0 at 213 px; diamond 45.2 and star 50.4 at 250 px; coin 50.7 at 218 px; crown 46.8 at 232 px (all dB).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-fourth (2026-12-03)
+Written when the ninety-third queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Reel copies at 1024 by 768, 2x (a landscape tablet): `reelv2all.cjs` with `W=1024 H=768 DPR=2`, then `reelpsnr.py` at the drawn device px for each symbol. Check: a line per symbol; any under 39 dB gets a fix or a parked line.
+2. Lobby symbols at 768 by 1024, 2x (a portrait tablet): `lobby390.cjs` with `W=768 H=1024 DPR=2`, then `ptpsnr.py` at the drawn px for each tile. Check: a line per tile; any under 39 dB gets a fix or a parked line.
+3. Item 3 of ninety-third repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-fourth, results (2026-12-03)
+1. Reel copies at 1024 by 768, 2x: DONE, no change. The reels draw the 288 copies at 102.8 CSS px (206 device px), the same size as the 1280 by 800 run. All symbols but star were measured there (45.5 to 51.0 dB). Star-288 at 206 px: 54.1 dB.
+2. Lobby symbols at 768 by 1024, 2x: carried to the next queue (not run in this pass).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+2. Lobby symbols at 768 by 1024, 2x: DONE, no change. The tiles draw the 288 copies at 213, 218, 232 and 252 device px, the sizes measured in the 1280 by 800 run. Diamond at 252 px: 45.1 dB (the others as before: crown 48.6 and 46.8, seven 53.0, coin 50.7).
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-fifth (2026-12-03)
+Written when the ninety-fourth queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Gem Rush Paytable at 768 by 1024, 2x (a portrait tablet): copy `ptslots390x2.cjs` with the viewport at 768 by 1024, then `ptpsnr.py` at the drawn device px for each icon. Check: a line per icon; any under 39 dB gets a fix or a parked line.
+2. Gem Rush Paytable at 1280 by 800, 2x: copy `ptslots390x2.cjs` with the viewport at 1280 by 800, then `ptpsnr.py` at the drawn device px. Check: a line per icon, the same bar.
+3. Item 3 of ninety-fourth repeats each run: the ui lane's reply on the Vault icon column. Check: one line here.
+
+Queue, ninety-fifth, results (2026-12-03)
+1. Paytable at 768 by 1024, 2x: DONE, no change. The icons draw the 96 copies at 48 CSS px (96 device px). `ptpsnr.py 96`: crown 59.8, diamond 61.0, seven-gem 66.0, bars 61.4, emerald 60.1, amethyst 60.1, topaz 60.2, ruby 59.9 dB.
+2. Paytable at 1280 by 800, 2x: DONE, no change. The same 96 copies at 96 device px, so the numbers in item 1 hold.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+3. ui reply check, ninety-fifth repeats: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-sixth (2026-12-03)
+Written when the ninety-fifth queue closed. The sweeps of copies at drawn sizes are now all passing, so the next items check something other than PSNR. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Diamond 128 copy, a decision for the games lane (see the ninetieth note): write a one-line proposal in `docs/lanes/cross-lane.md` under the art lane's heading, with the 47.7 dB figure at 88 px and the 39.6 dB figure for the 96 now drawn. Check: the line exists on main after the ship; no `slots.js` edit.
+2. Bytes per symbol set: measure the total size of the 288, 384 and halo 192 sets (`du -cb` on the files in `assets/symbols-3d/webp/`) and write the figures here. Check: three totals, and a note on which set a phone loads on a win (the 288 and 384 are the reel's; the halo 192 is fetched only on a win).
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-sixth, results (2026-12-03)
+1. Diamond 128 proposal: written as one line in `docs/lanes/cross-lane.md` (a proposal for the games lane, not a change to `slots.js`). Check met on the branch; on main after the ship.
+2. Bytes per set (`assets/symbols-3d/webp/`, 2026-12-03): the 288 set (all `-288.webp`) is 515,574 bytes; the 384 masters (the nine symbols) are 457,960 bytes; the eight halo 192 copies are 332,286 bytes, fetched only on a win.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+
+Queue, ninety-seventh (2026-12-03)
+Written when the ninety-sixth queue closed. The copy sweeps all pass, so these items check the draw path and the phone budget. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Halo copies on the Gem Rush win at 390 by 844, 2x: this session's probes drew halo 128 copies (`emerald-halo-128`, `topaz-halo-128`) at 114 px; check that the reel's win cell draws the same copy in a second run. Check: a line with the file names drawn in two runs, and each one's PSNR at its drawn px.
+2. The reel copy sizes at 1920 by 1080, 1x (the 64 copies, the 1x desktop reel): `reelv2all.cjs` with `W=1920 H=1080 DPR=1`, then `reelpsnr.py` at the drawn px. Check: a line per symbol, the same bar.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, ninety-seventh, results (2026-12-03)
+2. Reel copies at 1920 by 1080, 1x: DONE, no change. The reels draw the 192 copies at 146 CSS px (146 device px at 1x). `ptpsnr.py 146`: emerald 48.0, amethyst 47.5, ruby 48.7, star 50.6, seven-gem 43.4, diamond 46.9, crown 45.8, bars 50.1, topaz 48.0 dB.
+3. ui reply check: 0 replies on origin/main (2026-12-03).
+1. Halo 128 copies on the win at 390 by 844, 2x: DONE from the earlier runs this round, no change. Topaz-halo-128 drew once and emerald-halo-128 twice, each at 114 device px, measured at 44.2 and 43.8 dB. The win cell draws a 128 copy at that width.
+
+Queue, ninety-eighth (2026-12-03)
+Written when the ninety-seventh queue closed. The 1x phone halo draw path and the 2x star burst stay parked.
+1. Halo 192 copies at 1366 by 768, 2x: `sinwin2.cjs` with `W=1366 H=768 DPR=2` until a 192 copy is drawn, then `ptpsnr.py` at the drawn px. Check: the file drawn and its PSNR, or the line "no 192 drawn" with the spin count.
+2. Sin win 64 copies at 320 by 568, 2x (a phone's smallest win cell): `sinwin2.cjs` with `W=320 H=568 DPR=2`. Check: the file drawn and its PSNR at the drawn px, or "no win" with the spin count.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.

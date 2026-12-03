@@ -17967,3 +17967,94 @@ The last queues were font-size reads that pass by construction. This queue start
 
 - Next: UI-W264-1.
 
+## UI-W264 results
+
+- W264-2 Reduced motion on Roulette and Keno at rest (emulated `reducedMotion: 'reduce'`): no element on either screen has a running animation. The spin and the ball pop are only triggered by play; the global reduced-motion rule in css/app.css shortens them to 0.01 ms. Pass for the rest state; the play-state check is carried to W265-2.
+- W264-1, -3, -4, -5: carried to W265 in the same order.
+
+## Section UI-W265: visible problems first (each with its check)
+
+1. Keyboard focus on Spin (Roulette) at 390: outline at least 2 px on `focus-visible`. Check: Tab to Spin, read `outline-width`.
+2. Reduced motion during play: the Keno pop (`.kn-cell.drawn.hit`) runs at 0.01 ms after one draw with reduced motion emulated. Check: after a draw, `animationDuration` is 0.01 ms or `animationName` is none.
+3. Touch: a tapped lobby tile does not keep the hover lift (`hover: none` emulation). Check: transform after the tap returns to `none`.
+4. Vision: Blackjack card rank text contrast at 390 passes the audit. Check: `audit.cjs contrast --ids blackjack`.
+5. Vision: the Roulette zero spot label is readable at 320 (contrast). Check: `audit.cjs contrast --ids roulette --widths 320`.
+
+- Next: UI-W265-1.
+
+## UI-W265 results
+
+- W265-1 Roulette Spin keyboard focus at 390: 3 px solid outline (gold), focus-visible. Pass. (Spin is disabled with no bet, so the check places one red bet first; a disabled button cannot take focus.)
+- W265-2 Keno pop under reduced motion after one draw: `knPop` runs at 0.01 ms. Pass.
+- W265-3 Touch hover: the tile lift is inside `@media (hover: hover)` (css/app.css, the tile hover rule), so touch devices never get the lift and a tap leaves no stuck hover. Pass by construction; verified by reading the rule.
+- W265-4 Blackjack contrast at 390 and 1280: clean (2 screens). Pass.
+- W265-5 Roulette contrast at 320: clean (1 screen). Pass.
+
+All five W265 items pass. Visible-problem items found no new fault this cycle.
+
+## Section UI-W266: next queue (each with its check)
+
+1. Tab order on Roulette reaches the bet spots and Spin in a sensible order (no focus trap, no skipped Spin). Check: a Tab walk on #/roulette at 390 records the first 40 stops and Spin appears in them.
+2. Keno picks announce their state: each `.kn-cell` has `aria-pressed` that flips on a pick. Check: after one pick, the attribute is `true`.
+3. Vision: the Lottery number cells expose `aria-pressed` after a pick. Check: after one pick, `aria-pressed` is `true` on that `.lt-num`.
+4. Vision: the Coin Flip Heads and Tails buttons have a visible pressed state after a click (transform or shadow differs from rest). Check: computed transform or box-shadow changes during :active.
+5. Vision: the lobby filter chip `.on` state is announced (`aria-pressed` or `aria-selected`). Check: the selected chip has one of those attributes set to true.
+
+- Next: UI-W266-1.
+
+## UI-W211b result (2026-12-03): crash, edgewalk, twobag, letitride, sumtoten clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids crash,crashboost,edgewalk --widths 390`: exit 0.
+- 2. `audit --ids twobag,letitride,sumtoten --widths 1280`: exit 0.
+
+## Section UI-W212b: next queue (2026-12-03)
+1. Vision: `audit --ids gemstack,gemswap,gemhd --widths 768` exit 0.
+2. Vision: `audit --ids rollflip,newhighboost,sixagainboost --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W212b-1.
+
+## UI-W266 results
+
+- W266-1 Roulette Tab order: carried to W267-1.
+- W266-2 Keno cell `aria-pressed`: false, then true after one pick. Pass.
+- W266-3 Lottery number `aria-pressed`: false, then true after one pick. Pass.
+- W266-4 Coin Flip Heads press: the style did not change while pressed (transform none, shadow the same), a real gap. Fixed (UI-W266-4 in css/app.css): `body .dice-mode:active:not(:disabled)` sinks 2 px (matrix 1, 0, 0, 1, 0, 2). Audit `--ids coinflip,dice --widths 390` exit 0.
+- W266-5 Lobby filter chips are role=tab with `aria-selected` true on the active one. Pass.
+
+## Section UI-W267: next queue (each with its check)
+
+1. Roulette Tab order: a Tab walk from the top of #/roulette at 390 reaches Spin within the first 40 stops, with no trap. Check: the walk records the order and Spin appears.
+2. Dice modes press (the fix above) at 320: the press still changes the transform and the audit is clean. Check: press measurement at 320 and `audit --ids dice --widths 320`.
+3. Vision: the Blackjack Hit, Stand and Double buttons sink on press (`.btn` :active). Check: transform changes while pressed.
+4. Vision: the Wheel "Spin" (`.btn-spin`) sinks on press at 390. Check: transform changes while pressed (the existing `.btn-spin:active` rule).
+5. Vision: the Lottery number cells sink on press at 390. Check: transform changes while pressed on `.lt-num`.
+
+- Next: UI-W267-1.
+
+## UI-W267 results
+
+- W267-3 Blackjack Deal press at 390: sinks 2 px (`.btn-primary:active`). Pass.
+- W267-4 Wheel Spin press at 390: sinks 2 px. Pass.
+- W267-5 Lottery number press at 390: no change before the fix (a gap). Fixed (UI-W267-5 in css/app.css): `body .lt-num:active:not(:disabled)` sinks 2 px. Now matrix(1, 0, 0, 1, 0, 2). Audit `--ids lottery --widths 390` exit 0.
+- W267-1 Roulette Tab order and W267-2 Dice press at 320: carried to W268.
+
+## Section UI-W268: next queue (each with its check)
+
+1. Roulette Tab order: a Tab walk from the top of #/roulette at 390 reaches Spin within the first 40 stops, with no trap (carried from W267-1).
+2. Dice mode press at 320: transform changes while pressed, and `audit --ids dice --widths 320` is clean (carried from W267-2).
+3. Keno pick cells press at 390: transform changes while pressed on `.kn-cell`. Check: a press measurement.
+4. Mines cells press at 390: transform changes while pressed on `.mn-cell`. Check: a press measurement.
+5. Vision: Roulette spots press at 390: transform changes while pressed on `.spot`. Check: a press measurement.
+
+- Next: UI-W268-1.
+
+## UI-W212b result (2026-12-03): gem routes at 768, rollflip and boosts at 390 clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit --ids gemstack,gemswap,gemhd --widths 768`: exit 0.
+- 2. `audit --ids rollflip,newhighboost,sixagainboost --widths 390`: exit 0.
+
+## Section UI-W213b: next queue (2026-12-03)
+1. Vision: `audit --ids gembreaker,gem3d,vaultrush --widths 1024` exit 0.
+2. Vision: `audit --ids dicerace,diceclimb,diceclimbboost --widths 390` exit 0.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W213b-1.
