@@ -1852,10 +1852,15 @@ Round two hundred and fifty (2026-12-01; usage: five-hour figure not visible; we
 - NC3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 320 by 568 and 1x (`nc3-tile-webgl-1.png`, scratchpad): the ₿2.50 and MINI bubbles sit above the coins, and neither covers a coin's face. No change.
 - ND3 (DONE 2026-12-03, PASS by eye): the Gem Rush 3D tile's seven at 1280 by 800 and 2x (`nd3-nd3-tile-webgl-0.png`, scratchpad): a bright red face with a clean gold edge, sharp at its drawn size. No change.
 - NE3 (Vision, queue): the hero's three models at 390 by 844 and 3x with WebGL on, for the coin's bronze read (LE3) at the 3x phone. Check: the coin reads gold at 3x; record the figures, with no change unless it reads dark in most frames.
-- NF3 (Vision, queue): the flat hero at 390 by 844 and 3x with WebGL off, by eye, for the dimmed gems at 3x. Check: the gems read as art; no change unless they are soft.
-- NG3 (Vision, queue): the lobby tile for the Hold and Win Vault Rush at 1366 by 768 and 1x, by eye (the tile at a common laptop width). Check: the coins and the crown read; no change unless the tile is soft at its drawn size.
+- NF3 (DECIDED 2026-12-03, no change): the flat hero at 390 by 844 and 3x with WebGL off (`nf3-nogl-390x844-3x.png`, scratchpad): the crown, the seven and the coin are dimmed behind the copy by design, the title and the body text are clear.
+- NG3 (DONE 2026-12-03, PASS by eye): the Vault Rush tile at 1366 by 768 and 1x (`ng3-tile-webgl-1.png`, scratchpad): the coins are gold with their ₿ faces, and the bubbles sit above the crown. No change.
+- NH3 (Vision, queue): the flat hero at 1024 by 1366 and 2x with WebGL off, by eye, for the two-column layout at tablet width. Check: the gems read as art and the title and copy are clear; no change unless a gem is soft at its drawn size.
+- NI3 (Vision, queue): the Gem Rush and Vault Rush tiles at 768 by 1024 and 2x, by eye, at the tablet width. Check: the symbols and coins read gold and sharp; no change unless soft.
+- NJ3 (Vision, queue): the Gem Rush 3D tile at 320 by 568 and 1x, by eye for the diamond and the crown at the narrowest 1x phone. Check: the facets and the gold read at the drawn size; no change unless soft.
+- NK3 (Vision, queue): the 3D hero at 1024 by 768 and 1x with WebGL on (a landscape tablet), by eye. Check: the coin and the ruby sit in the right column with nothing over the title; record the figures.
+- NL3 (Vision, queue): the Gem Rush lobby tile's crown at 320 by 568 and 2x, by eye for its gold and the gems. Check: sharp and coloured at the drawn size; no change unless soft.
+Started now: NH3, measured first (the flat hero at 1024 by 1366 and 2x with WebGL off, by eye).
 - NE3 (DECIDED 2026-12-03, no change): the hero's coin at 390 by 844 and 3x with WebGL on (`ne3-3x-2.png`, scratchpad): the coin reads gold with its ₿ face visible, a better read than the 2x frames of LE3. The diamond is the pale dome, and the ruby touches "to" in this frame, the known REVIEW item. No change.
-Started now: NF3, measured first (the flat hero at 390 by 844 and 3x with WebGL off, `ne3-3x-*` for the 3D read as the comparison).
 - MR3 (Vision, queue): the hero's three models at 1280 by 800 and 2x with WebGL on, measured for whether the diamond ever leaves the card's right column. Check: eight frames (LI3 covered the coin and the ruby); record the frame numbers.
 Started now: MN3, measured first (the eight-frame sheet at 390 by 844 and 2x, `la2-390-sheet.png`, and the first word of the copy's position in each frame).
 
@@ -4512,6 +4517,20 @@ Written when the eighty-second queue closed.
 
 1. The Boost centre reel symbol at 390 by 844, 2x (`#/slotsboost`): the loaded file and the drawn device pixels, at the lower density. Check: the ratio against the rule, decided with the file named.
 2. The lobby's 3D tile at 390 by 844, 2x (after a search for "3D"): the tile art's crispness, read by eye. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-third, results (2026-12-03)
+1. DECIDED, no change: the Boost centre symbol at 390 by 844, 2x loads `ruby-144.webp`, drawn at 57 CSS px (114 device px): a ratio of 1.26, inside the rule (`q28/q57/symboost390x2/`).
+2. DECIDED, no static defect: the lobby's 3D tile at 390 by 844, 2x (`q28/q77/lobby-3d-390x2.png`). The crown, diamond and seven render crisply. The "Gem Rush 3D HD" card below it now shows the same tile art, which was not there at the fifty-third queue. The art lane did not make it; the question in the fifty-third queue is answered on the live page, and nothing needs deciding for it here.
+3. Closed: the eighty-third queue ends here.
+
+Queue, eighty-fourth (2026-12-03)
+Written when the eighty-third queue closed.
+
+1. The Boost lobby tile at 320 by 640, 2x (after a search for "Gem Rush Boost"): the tile's loaded file and drawn device pixels at the narrowest phone, at the lower density. Check: the ratio against the rule, decided with the file named.
+2. The "Gem Rush 3D HD" tile at 390 by 844, 2x (after a search for "HD"): a look at its art for any static defect, since it is new art on the live page. Check: a named capture, decided either way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
