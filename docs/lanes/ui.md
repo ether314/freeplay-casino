@@ -13772,10 +13772,7 @@ The UI-W107 list passes with no change. Five new Vision items, each with its che
   5. Focus return on Paytable and "Your numbers" dialogs at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
 Next: UI-W108-1 (the progress card's keyboard focus at 390 px).
 
-<<<<<<< HEAD
 - UI-W107 (ui lane, measured): `audit keyboard --widths 390` across all 281 screens: clean (exit 0). Every visible control is reached by Tab at phone width and shows a focus style. This is the first full keyboard pass at 390 px; the earlier full pass was at 1280 px.
-=======
->>>>>>> origin/main
 - UI-W108 item 1 DONE: `audit keyboard --ids progress --widths 390`: clean, 1 screen (exit 0).
 - UI-W108 item 2 DONE: `text-widows --widths 320 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W108 item 3 DONE: `title-sizes`: 2 sizes at 320, 390 and 1280 px (exit 0). The 14 to 17 routes without a visible `.game-head h1` are the art-titled screens, a recorded design choice, not a fault.
@@ -13873,3 +13870,4 @@ Five new Vision items, each with its check:
   4. Arcade route focus return at 320 px: `node tools/ui/focus-return.cjs --width 320`, exit 0.
   5. Lobby keyboard at 320 px: `node tools/ui/audit.cjs keyboard --ids lobby --widths 320`, exit 0.
 Next: UI-W114-1 (the lobby art-panel border at 1280 px).
+- UI-W113 item 1 REPLACED: the vacuous `picture-gap` result is replaced by a lobby-specific check, `tools/ui/tile-art.cjs` (new, shared with the ui lane's tools). It measures each lobby tile's picture frame (`.tile-frame`) against its tile on all four sides. Run: 560 tiles at 390 and 1280 px, every frame inside its tile, 0 faults (exit 0). The frame rests 3 px inside the tile on every side, which is the tile's own border: the default `--min 0` proves inside-and-not-clipped. A `--min 4` run at 320 px fails all 280 tiles for that reason, so the 3 px is the measured rest position, not a defect. The tile's art is lazy-loaded; the check reads the frame, not the art inside it.
