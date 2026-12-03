@@ -15299,3 +15299,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby search "dice" at 768 px: `audit --ids lobby --widths 768` exit 0 plus a read of the results.
 5. Standing after the `lottery` change: `audit --ids lottery --widths 1280` exit 0.
 - Next: UI-W160-1 (Gem Stack at 390 px; check the id first).
+
+## Section UI-W160 result (2026-12-03): five audits clean, four screenshots read
+
+- UI-W160-1 Gem Stack at 390 px (route id `gemstack`): audit exit 0; screenshot read: height and best boxes, the tower and the frame fit. No change.
+- UI-W160-2 Bingo at 1280 px: audit exit 0; screenshot read: call board, ball and the auto-dab checkbox fit. No change.
+- UI-W160-3 Progress at 1280 px: audit exit 0; screenshot read: four cards in two columns, challenge and chest copy fit. Observation (no change): the challenge copy breaks "(mini-" / "games"; a hyphen break in another lane's copy, the same as UI-W153-5 and UI-W156-4.
+- UI-W160-4 lobby search "dice" at 768 px: audit exit 0 (the lobby at 768 px also exit 0); screenshot read: the filter pills, search field and the two-column results fit; the "Dice Race Boost" blurb starts a line with "· 102% return" (cosmetic, no change).
+- UI-W160-5 `audit --ids lottery --widths 1280` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W161: next queue, by looking (2026-12-03)
+
+1. Chip history table on Progress at 1280 px: `audit --ids progress --widths 1280` exit 0 (passed in UI-W160-3) plus a read of the chip history section (scroll to it).
+2. Tap sizes on the lobby at 320 px for the filter pills: `tap-size --width 320 lobby` exit 0.
+3. Dialogs at 1280 px: `dialog-widows` exit 0 (standing, after the lottery change).
+4. Keyboard on the lobby at 320 px: `audit keyboard --ids lobby --widths 320` exit 0.
+5. Lucky Five Boost at 390 px: `audit --ids lucky5boost --widths 390` exit 0 plus a screenshot read.
+
+- Next: UI-W161-2 (lobby filter tap sizes at 320 px).
