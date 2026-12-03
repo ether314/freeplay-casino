@@ -16297,3 +16297,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 2. Vision: the no-match line quotes the query ("No games match “zzzz”"), so the player sees what they searched. Files: `js/lobby.js`. Check: probe for "zzzz" reads the quoted text; `audit --ids lobby --widths 390` exit 0.
 3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W184b-1.
+
+## UI-W200 results (continued)
+
+- W200-4 small text under 11 px at 390: 0 text elements under 11 px across 281 routes. Pass.
+- W200-5 landscape-check: running in the background (`tools/ui/landscape-check.cjs`, output in the session's task file). The result is recorded in the next cycle's notes.
+
+- Next: read the landscape-check output; record it; then UI-W201 (queued in the next cycle).
