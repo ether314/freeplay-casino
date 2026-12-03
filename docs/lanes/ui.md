@@ -12307,3 +12307,8 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 390` standing guard. Check: clean.
 
 Next: UI-W24-1.
+
+## UI-V83 readings (2026-12-03: the Vision list's desktop checks)
+
+- 1. READ: `fold-check.cjs --width 1280 --height 720`: 263 buttons measured, 10 folds: keno and kenoboost (788 px), lottery (749), pickthree and pickthreeboost (763), roulette and rouletteboost (1010), twodice and twodiceboost (737), vaultrush (982). No baseline at this size in these notes, so the list is recorded as the reading, not called a regression. Next: name the ones that moved, from a baseline commit (the same method as UI-V74-5).
+- 2. PASS: `small-text.cjs --below 13 --width 1280`: 0 text elements under 13 px on 280 routes.
