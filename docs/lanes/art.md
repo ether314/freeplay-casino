@@ -115,7 +115,9 @@ Each has its check; take the first one with no block.
 2. (DONE 2026-12-03, PASS) Gem Rush run-time names: `ref-check.cjs` now reads `GEM_SPRITES` and the win pictures from `js/games/slots.js` and checks every copy `spriteImg` and the win pictures request: 9 sprite names (59 copies with the sharp five's `-128`) and 9 win pictures at `-288`, 0 missing, exit 0. A first run flagged 27 halo copies at 96, 144 and 192 px; those were my error (the win pictures are requested at `-288` only), and the check now splits the two sets. Negative test: one copy (`bars-144.webp`) moved aside, the check named it and exited 1; restored, git shows no change to it. Also recorded in `art-howto.md` step 7 (item 4 below).
 3. (QUEUED) Coin-stack tier copies `coin-stack-1` and `-3` have no PNG source, so they have no sheen (round nine, item 4). Decide: either add their PNG source and the sheen, or record them as source-less in `docs/lanes/art.md` only. Check: the 30 px icon read at 390 px, by eye, and `check-contrast.cjs slots` clean.
 4. (DONE 2026-12-03, PASS) Recorded `ref-check.cjs` in `docs/lanes/art-howto.md` step 7, with its exit code and when to run it. Check: the doc names the command and its exit code (done).
-5. (QUEUED) Gem Rush route weight after round twenty-five's desktop pools: `weight.cjs --width=390 --dpr=2 slotsboost` against the phone budget, recorded as bytes in this section. Check: the figure is recorded and under the phone budget (770 KB).
+5. (DONE 2026-12-03, PASS) Boost phone weight: `weight.cjs --width=390 --dpr=2 slotsboost` gives 537 KB over 89 requests (other art 242 KB, js 139 KB, css 86 KB), exit 0. The phone budget is 770 KB, so the margin is 233 KB. Check: recorded, under 770 KB (done).
+
+Round twenty-eight: queue closed (items 1, 2, 4 and 5 done; item 3, the coin-stack tier copies, is still queued). Next: item 3.
 
 ### Vision (round twenty-six, 2026-12-03; round twenty-five built the desktop floor pools and closed)
 
