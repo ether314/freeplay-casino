@@ -255,7 +255,8 @@ export function mount(root, ctx) {
     class: 'game-search',
     type: 'search',
     // UI-W191b-1: the placeholder names the scope (the catalogue size)
-    placeholder: `Search ${games.length} games`,
+    // UI-V9b-5: on desktop widths the placeholder names the "/" key (a phone has no such key)
+    placeholder: `Search ${games.length} games${matchMedia('(min-width: 1024px)').matches ? ' (press /)' : ''}`,
     'aria-label': 'Search games',
     oninput: (e) => {
       queryShown = e.target.value.trim();

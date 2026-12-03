@@ -18330,3 +18330,16 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
 - Next: UI-V9b-5.
 
+## UI-V9b-5 result (2026-12-03): the placeholder names the "/" key on desktop
+- Decision: the hint is added only at 1024 px and up, read once at mount. Rejected: a hint at every width (a phone has no "/" key) and a live update on resize (the placeholder is read at mount; a resize across 1024 px is rare and a reload fixes it).
+- Probe: 390 px "Search 280 games"; 1280 px "Search 280 games (press /)"; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+
+## Section UI-V9c: next queue (2026-12-03, from the Vision list)
+1. UI-V9c-1 (Vision): ArrowDown in the search moves focus to the first visible tile. Check: probe focuses `.tile` after ArrowDown; Escape-free; audit clean at 390. Files: js/lobby.js.
+2. UI-V9c-2 (Vision): Arrow Left and Right move between tiles in the grid (the roving pattern, with Enter opening). Check: focus moves tile to tile across a row; the end of a row does not wrap to the next row's start. Files: js/lobby.js.
+3. UI-V9c-3 (Vision): Escape in an empty search blurs the field, so the lobby keys (Space, arrows) work again. Check: after Escape the field is not the active element; a non-empty search is cleared by Escape instead. Files: js/lobby.js.
+4. UI-V9c-4 (Vision): the lobby's count line reads "Showing N games" when a category chip is on and the search is empty. Check: probe "Slots" shows "Showing 20 games" (no query); the line is hidden with no chip and no query. Files: js/lobby.js, css/app.css only if the line needs a rule.
+5. UI-V9c-5 (Vision): the search keeps a focus outline at 390 px after a tap (keyboard parity for taps). Check: the keyboard audit is clean on the lobby; the tap leaves no outline on a mouse click (focus-visible rule). Files: css/app.css.
+- Next: UI-V9c-1.
+
