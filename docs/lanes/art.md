@@ -6975,3 +6975,13 @@ Queue, one-hundred-fifty-third (2026-12-03)
 1. Win sweep at 1440 by 900, 1x (slots, the 1x laptop the lobby table does not yet list for wins): `SIZES=1440x900@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
 2. Paytable at 1440 by 900, 1x (slots): `SIZES=1440x900@1 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 64 copies at 48 px.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-fifty-third, results (2026-12-03)
+1. Win sweep at 1440 by 900, 1x (slots): DONE. 6 copies at 117 to 119 px, RESULT every copy at or above 39 dB; lowest emerald-halo-128 and amethyst-halo-128 at 43.4 and 43.5 dB.
+2. Paytable at 1440 by 900, 1x (slots): DONE. 8 icons at 48 px, all at or above 39 dB (lowest diamond-64 at 45.2 dB), the same values as the 768 by 1024 and 1366 by 768 runs.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-fifty-fourth (2026-12-03)
+1. Paytable at 1024 by 768, 2x (slots, a tablet at 2x, not yet in the sweep set): `SIZES=1024x768@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the copy drawn (64 at 48 px, or 96 at 96 px).
+2. Win sweep at 1024 by 768, 2x (slots): `SIZES=1024x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; any copy under 39 dB named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
