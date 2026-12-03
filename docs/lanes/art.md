@@ -8756,3 +8756,14 @@ Queue, three-hundred-and-nineteenth (2026-12-03)
 1. Paytable (slots) at 1440 by 900, DPR 1.25 (1800 by 1125 device; the 64 band at this width is not on record): `SIZES=1440x900@1.25 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any 64 copy under 39 dB named.
 2. The seven sins' 288s at 183 px (the 1440 by 900 halo at 1.25: 146 CSS px, 183 device px): `python3 -I tools/playtest/win-psnr.py 183 <the seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, three-hundred-and-nineteenth, results (2026-12-03, this session)
+1. Paytable (slots) at 1440 by 900, DPR 1.25: DONE. RESULT every icon at or above 39 dB (8 raster, 0 vector). The numbers are the same as at 1280 by 720 at 1.25 (queue 316 item 1), to the decimal: the Paytable icon's band follows the device pixel ratio, not the viewport width. Do not repeat a Paytable sweep at a second width with the same DPR; the one-width result stands for the band.
+2. The seven sins' 288s at 183 px (1440 by 900 at 1.25): DONE. RESULT all seven at or above 39 dB. Lowest envy 47.4; sloth 48.2, greed 49.4, pride 49.1, gluttony 50.6, wrath 50.9, lust 51.2.
+3. ui reply check on origin/main: 0 replies.
+
+Vision (hundred-and-twentieth), results (2026-12-03, this session)
+2. Lobby crests (`assets/machine/crest-gem*.webp`): DECIDED, no change (premise true). Every copy's opaque fill is 67 percent of its picture (the 384 master 66.7; the 224 copies 67.0; the 112 copies 67.9), centred within 1.8 percent, and no copy's ink touches its edge, so none is clipped. Measured in this session by the one-line script in this block's history (a PIL alpha bounding box; the fill is the box's larger side over the picture's larger side).
+3. Sin seals (`assets/sins/*-seal.svg`): DECIDED, premise false, no change. The seal is the sins' `star` reel symbol (`js/games/sins.js` line 39) and ships as an SVG, so a vector draws at any size and there is no raster copy at 48 px to measure (the Paytable sweep skips SVG icons for this reason).
+4. The lobby at 1024 by 768, 2x (`lobby-1024x768-2x.png`, scratchpad): PARTLY DONE. The hero reads with the known faults only: the translucent diamond over the coin's upper left and the ruby's red at the rim (REVIEW items at lines 207 and 268, person-only). The four game tiles sit below the fold, so they are not read yet: next run, `node tools/playtest/art-shot.cjs 1024 768 2 "" <out.png>` after a scroll to the floor (add the scroll to the shot tool first, as an optional fifth-argument y offset), then one line per tile.
+5. Not run yet (the next Vision item after item 4): a win picture at 390 by 844, 2x, read by eye.
