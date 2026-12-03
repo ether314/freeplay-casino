@@ -23541,3 +23541,8 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog's title is an H2 or named by `aria-labelledby`. Check: probe the dialog's first heading on slots.
 5. Lobby: the empty filter state (a category with no games) does not occur; if it does, it names itself. Check: probe each category count is above zero.
 - Next: UI-W408-2 (back link first focus on dice).
+## UI-W377 results (2026-12-03): second Vision set, item 4
+- focus-return.cjs gained `--height N` (default 844; shared tooling, UI lane). Parses.
+- `--width 844 --height 390`: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: second-set item 5 (picture gap, `picture-gap.cjs --min 10`).
