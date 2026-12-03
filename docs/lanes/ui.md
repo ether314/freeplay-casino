@@ -12820,3 +12820,6 @@ Next: UI-W47-3: `node tools/ui/tap-size.cjs --width 1024 lobby arcade progress` 
 - UI-W47 closed.
 
 Next: UI-W48-1: write five new Vision items from the lane goal, each with its check, and start the first. Keep the Vision list non-empty at all times.
+- UI-W35 Vision 1, DONE (2026-12-03): tablet portrait, `fold-check --width 768 --height 1024` (full run): 0 folds of 262 action buttons. No change needed.
+- UI-W35 Vision 2, DONE (2026-12-03): `audit.cjs keyboard --ids dice,boostdice,baccarat,baccaratboost` (the bet-line screens changed in UI-W31-1): clean, 4 screens, exit 0.
+- Next: Vision 3 (the contrast run after the spacing changes, in the background with one wait), then Vision 4 (landscape phones) and Vision 5 (the widow scan).
