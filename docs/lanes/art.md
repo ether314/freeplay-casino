@@ -4474,3 +4474,17 @@ Written when the eightieth queue closed. Three open looks, each a named capture.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
+
+Queue, eighty-first, results (2026-12-03)
+1. DECIDED, no static art defect: the base reels at 1280 by 800, 2x (`q28/q77/slots-390.png`, a desktop capture despite the name; the phone capture of the same route was overwritten by it, so the phone base look is the seventy-seventh queue's record). Gems, stars and sevens are crisp; the frame and the bulbs are intact.
+2. DECIDED, no static art defect: the Boost reels at 1280 by 800, 2x (`q28/q77/slotsboost-1280.png`). The copper frame, the gems, the stars and the crown are crisp.
+3. Closed: the eighty-first queue ends here.
+
+Queue, eighty-second (2026-12-03)
+Written when the eighty-first queue closed.
+
+1. The base Gem Rush reel at 390 by 844, 3x (`#/slots`): the centre symbol's loaded file and drawn device pixels, as the other reel reads were taken. Check: the ratio against the 1-to-1.5 rule, decided with the file named.
+2. The base Gem Rush frame's bulb ring at 390 by 844, 2x: a look at the ring's gold edge for softness at the phone density. Check: a named capture, decided either way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
