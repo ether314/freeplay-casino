@@ -1689,11 +1689,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 963 (2026-12-03: the laps continue from `doublepick`, the cursor the 1280 px lap printed; the full audit is not due in this block because 963 is 0 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
 ## Laps backlog 962 (2026-12-03: the laps continue from `aceorkingboost`, the cursor the 1280 px lap printed; the full audit is due in this block because 962 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `aceorkingboost`.** DONE 2026-12-03 (headsredboost, justonebigboost, anypairboost, topcardboost, fivefacesboost, bothlowboost): clean, no change. The earlier 390 px reviews are the Heads and Red Boost and Just One Big Boost routes in blocks 4, 26, 73, 168, 191, 238, 308, 425, 495, 565, 705, 752, 775, 822, 845, 892, 915 and 939; the Any Pair Boost and Top Card Boost routes in blocks 4, 50, 73, 120, 168, 215, 238, 285, 308, 355, 402, 425, 472, 495, 542, 565, 752, 822, 892 and 939; and the Five Faces Boost and Both Low Boost routes in blocks 50, 120, 144, 168, 215, 285, 355, 402, 472, 542, 729, 752, 799, 822, 869, 892 and 939. Each first screen was read at 390 px. Heads and Red Boost: coin and card, the title on its own line under the Lobby link, the two pills stacked one per row (the recorded decision), the chips, Play and the paragraph; 102% matches (one in four at 3.08:1). Just One Big Boost: the title on the Lobby line, the two pills in one row, the chips, Roll and the paragraph; 102.22% matches (16 of 36 at 1.3:1). Any Pair Boost: the title on the Lobby line, the two pills in one row, the chips, Roll and the paragraph; 102.22% matches (96 of 216 at 1.3:1). Top Card Boost: one card back, the two pills in one row, the chips, Draw and the paragraph; 102.15% matches (16 of 52 at 2.32:1). Five Faces Boost: one die, the six face selectors with five chosen (the glyph class), the two pills stacked one per row (the recorded decision), the chips, Roll and the paragraph; 101.67% matches (5 of 6 at 0.22:1). Both Low Boost: two card backs, the two pills in one row, the chips, Deal and the paragraph; 102.02% matches (380 of 2,652 at 6.12:1). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault. The printed cursor is `bothlowboost`.
 
 2. **Review lap at 1280 px from `bothlowboost`.** DONE 2026-12-03 (bothhighboost, acehuntboost, hightotalboost, nosixboost, eitherbigboost, doublepick): clean, no change. The earlier 1280 px reviews are the Both High Boost and Ace Hunt Boost routes in blocks 4, 26, 73, 168, 191, 238, 308, 425, 495, 565, 705, 752, 775, 822, 845, 892, 915 and 939; the High Total Boost and No Six Boost routes in blocks 4, 50, 73, 120, 168, 215, 238, 285, 308, 355, 402, 425, 472, 495, 542, 565, 752, 822, 892 and 939; and the Either Big Boost and Double Pick routes in blocks 50, 120, 144, 168, 215, 285, 355, 402, 472, 542, 729, 752, 799, 822, 869, 892 and 939. Each first frame was read at 1280 px. Both High Boost: 101.99% matches (240 of 2,652 ordered pairs at 10.27:1). Ace Hunt Boost: 102% matches at the header's precision (4 of 52 at 12.26:1). High Total Boost: 102.04% matches (20 of 216 at 10.02:1). No Six Boost: 101.85% matches (125 of 216 at 0.76:1). Either Big Boost: 102.22% matches (20 of 36 at 0.84:1). Double Pick: 96% matches (1 in 36 at 33.56:1); its Roll button is muted until a face is chosen, as the screen says. The gap run is not due: no covered file changed since `b3f340fc`. The printed cursor is `doublepick`.
+
+3. **Full audit.** DONE 2026-12-03 on `e9e8458e`: `node tools/ui/audit.cjs all` printed `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` and `DONE exit=0`. The parked Blackjack contrast item stays in the Blocked section, unchanged. The next full audit is due in block 965 (2 mod 3).
 
 ## Laps backlog 961 (2026-12-03: the laps continue from `twofacesboost`, the cursor the 1280 px lap printed; the full audit is not due in this block because 961 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
@@ -7831,6 +7835,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 962 item 3 done: full audit clean on `e9e8458e` (280 layout, 564 contrast, 281 keyboard, 9 arcade HUD), exit 0; the parked Blackjack item is unchanged. Next full audit at block 965.
 - 2026-12-03: Laps backlog 962 item 2 done: 1280 px lap from `bothlowboost` clean, no change; no covered change since `b3f340fc`, so no gap run. Cursor `doublepick`.
 - 2026-12-03: Laps backlog 962 item 1 done: 390 px lap from `aceorkingboost` clean, no change; cursor `bothlowboost`.
 - 2026-12-03: Laps backlog 961 item 2 done: 1280 px lap from `tailsevenboost` clean, no change. Gap clean on `b3f340fc` (248 with a line, 32 with no line); one phone-only Lucky Wheel width rule changed since `1a46848f`. Baseline now `b3f340fc`; cursor `aceorkingboost`.
@@ -17191,9 +17196,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W232-1.
 
+## UI-W201b result (2026-12-03): decision, no change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. ENTER inside a tile: the tile is one `<a>` with no inner focusable element; ENTER is a `<span>` with tabindex -1 (probe). There is no separate focus target, so the tile's focus ring is the only focus indicator, and it is already shown (UI-W200b). Decision: no change.
+
+## Section UI-W202b: next queue (2026-12-03)
+1. Vision: a tile's accessible name (the link text) reads the game name and blurb, not the decorative badges. Check: probe the first tile's accessible name (`aria-label` or text content); if it includes "POPULAR" or other badge text without need, record a decision.
+2. Vision: the tile focus ring keeps showing under reduced motion (the transform is removed, the ring must stay). Check: probe with `prefers-reduced-motion: reduce` emulation: focus-visible true and outline width 3px on the focused tile.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W202b-1.
+
 ## UI-W232 results
 
 - W232-1 Wheel contrast at 390 and 1280: `audit.cjs contrast --ids wheel` clean (2 screens). Pass.
 - W232-2 Lobby tile press: the transform at rest is none, and while the mouse is down it is matrix(0.985, 0, 0, 0.985, 0, -1). Added `.tile:active` in css/app.css. Lobby audit at 390 exit 0. Pass.
 - Next: UI-W232-3 (Blackjack bet panel measurement at 390).
-
