@@ -46,7 +46,7 @@ const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) =
   const m = name.match(/-(\d+)\.webp$/);
   const file = name.endsWith('.webp') ? (m ? +m[1] : 384) : null;
   const drawn = e.getBoundingClientRect().width * dpr;
-  return { name, file, drawn: Math.round(drawn), ratio: file ? +(file / drawn).toFixed(2) : null };
+  return { name, file, drawn: Math.round(drawn), ratio: file ? +(file / drawn).toFixed(2) : null, sizes: e.getAttribute('sizes'), srcset: (e.getAttribute('srcset') || '').split(',').map((x) => x.trim().split(' ')[1]).join(' ') };
 });
 
 server.listen(0, '127.0.0.1', async () => {
@@ -76,7 +76,7 @@ server.listen(0, '127.0.0.1', async () => {
         outCount += out.length;
         const ratios = sprites.map((x) => x.ratio);
         console.log(`${routeId} ${c.label}${WEBGL_OFF ? ' webgl-off' : ''}: sprites ${sprites.length}, min ${ratios.length ? Math.min(...ratios) : '-'}, max ${ratios.length ? Math.max(...ratios) : '-'}, out ${out.length}`);
-        for (const x of out) console.log(`   OUT ${x.name} file ${x.file} drawn ${x.drawn} ratio ${x.ratio}`);
+        out.forEach((x, i) => console.log(`   OUT ${x.name} file ${x.file} drawn ${x.drawn} ratio ${x.ratio}` + (i === 0 ? `\n     sizes "${x.sizes}"\n     candidates ${x.srcset || '(none)'}` : '')));
         await context.close();
       }
     }
