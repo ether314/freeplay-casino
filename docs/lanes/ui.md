@@ -20940,3 +20940,10 @@ Each item names its files and its check. The remaining tools, then a fresh Visio
 - `result-contrast.cjs --ids all --tries 10 --report` (13 games, bingo left out): every reached outcome at least 4.5:1. Lowest: sicbo's win 5.11:1, sicbo's lose 5.59:1, dice's win 5.64:1. Other pairs run 8.25:1 to 19.35:1. One game reached a single outcome in ten tries: twodice (its lose line 9.80:1; its win line 9.01:1 was measured in W299-3).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-W302-2 (the "Your numbers" dialog text).
+
+## UI-V9cz results (2026-12-03)
+- V9cz-1: correction to the queue: `landscape-check.cjs` exits 1 by design (its exit rule is `rows.length`). Its rows are the recorded limits: 526 BELOW rows (a height limit, UI-V9aw-5) and 2 LOBBY rows (the lobby V2 decision, UI-V9ax-1); sideways 0; dialogs 590 with Close out of reach 0. Pass as recorded.
+- V9cz-2: `fold-check.cjs` exit 0 (280 routes, 276 action buttons measured, 0 folds, 0 stage gaps outside the band). Pass.
+- V9cz-3: `title-sizes.cjs` exit 0. Pass.
+- V9cz-4: `text-widows.cjs` exit 0, 0 one-word last lines across 4302. Pass.
+- V9cz-5: all four are pass or recorded; no new Vision section needed for them. Next: the lane's next Vision list (to be written from fresh audit output).
