@@ -12774,6 +12774,18 @@ Next: UI-W44-5: `node tools/ui/fold-check.cjs --width 360 --height 740 --ids lob
 
 Next: UI-W45-1: write five Vision items from the lane goal for the game screens at 360 px (the 9 arcade mini-games' stat boxes via `arcade-hud --widths 360`, the Paytable dialogs via `dialog-widows --width 360`, the game headers via `title-check`, the picture gap via `picture-gap --width 360 --min 10`, and `return-text --paytable`), each with its check, and start the first.
 
+## UI-W35 (2026-12-03): the desktop readings, and five new Vision items
+
+- 1024 by 768 (`fold-check`, full): 4 folds of 261: Keno and Keno Boost (Play 788 px), Roulette and Roulette Boost (Spin 1010 px). All four are the playing-surface case, decided above (scroll on a short window).
+- 1280 by 800 (`fold-check`, full): 2 folds of 260: Roulette and Roulette Boost (Spin 1010 px), the same decision.
+- 1280 by 720 after UI-W34: 6 folds (Keno, Roulette and the Vault screens), all decided; Lucky Numbers in view.
+- Five new Vision items (each with its check; the first is started in this pass):
+  1. Tablet width: `fold-check --width 768 --height 1024` full run, the folds recorded by route. Check: the list is written with the count, and any route under 40 px over is noted for the next pass.
+  2. Keyboard path through the two bet-line screens changed in UI-W31-1 (Dice and Baccarat): `audit.cjs keyboard --ids dice,boostdice,baccarat,baccaratboost`. Check: exit 0.
+  3. Contrast after the Lucky Numbers and Mines spacing changes (no colour changed, so this is a confirmation): `audit.cjs contrast --ids lottery,mines,minesboost,dice,baccarat --report <scratchpad>/contrast-ui35.txt`, run in the background with one wait. Check: exit 0 or the findings recorded.
+  4. Landscape phones after the band rule: `landscape-check.cjs` on the 760-tall band routes. Check: no sideways scroll and no action button beyond the viewport on the 844 by 390 phone-landscape size, or each one recorded.
+  5. Widow scan after the bet-line change: `text-widows.cjs --widths 390 --ids dice,boostdice,baccarat,baccaratboost,lottery`. Check: 0 one-word last lines.
+- Next: Vision 1 (tablet width, 768 by 1024).
 ## Section UI-W45: game screens at 360 px (2026-12-03)
 
 Weekly figure: not visible; five-hour figure: not visible.
