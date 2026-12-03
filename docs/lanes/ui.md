@@ -13044,3 +13044,16 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W62 closed.
 
 Next: UI-W63-1: write five new Vision items (the game headers' title and back link at 1366 px across the page's game screens, `title-sizes --widths 1366` already clean at 2 sizes, so the next checks are `tap-size --width 1366 dice slots`, `text-widows --widths 1366 --ids dice,slots`, `fold-check --width 1366 --ids dice,slots`, `focus-return --width 1366 --ids dice`, and `picture-gap --width 1366 --min 10 --ids dice,slots`) and start the first.
+
+## Section UI-W63: dice and slots at 1366 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. MEASURED: `tap-size --width 1366 dice slots`: 22 targets, 10 under 44 px: slots 6 (`button.step` 27x27 x2, `button.pm-btn` 90x35 and 122x35, `a.back`? no: `button.link` 81x26 and the back link 68x24 are in the list), dice 4 (`a.back` 68x24, `button.btn` 40x42, 47x42, 68x42). Desktop sizes, the UI-W53-3 decision: recorded, not changed.
+- 2. DONE: `text-widows --widths 1366 --ids dice,slots`: 575 measured, 0 one-word last lines.
+- 3. RECORDED: `fold-check --width 1366 --ids dice,slots`: dice Roll bottom 851 px (7 over the 844 fold), the same case as UI-W54 at 1024 px. Recorded, unchanged.
+- 4. DONE: `focus-return --width 1366 --ids dice`: 1 dialog, 0 focus failures.
+- 5. DONE: `picture-gap --width 1366 --min 10 --ids dice,slots`: exit 0.
+- Section UI-W63 closed.
+
+Next: UI-W64-1: write five new Vision items for the lobby hero and tile grid at 1366 px across the widths the audit misses (1100 and 1200: `audit --ids lobby --widths 1100,1200`, `text-widows --widths 1100 --ids lobby`, `tap-size --width 1100 lobby`, `small-text --below 11 --width 1200 --ids lobby`, `fold-check --width 1200 --ids lobby`), and start the first.
