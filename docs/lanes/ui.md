@@ -15603,3 +15603,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Keyboard on the lobby at 390 px: `audit keyboard --ids lobby --widths 390` exit 0.
 5. Standing: `tile-art --widths 1280` exit 0.
 - Next: UI-W168-1 (lobby "dice" search read at 1280 px).
+
+## UI-W179 result (2026-12-03)
+
+- Blackjack at 320 px after Stand (item 1): audit clean, hscroll 0 (the three buttons share a row). The dealer's turn takes about 4 to 7 seconds: at 3.5 s the table still showed Dealer 5 and the action row; at 7 s the result read "Blackjack! Pays 3 to 2. +₿7.50" with Dealer 20 and You 21, and the chips, BET ₿5.00, Clear and Deal fit on one row.
+- Lobby claim card at 320 px with Add under ₿100.00 (item 2): audit clean, hscroll 0. The Add ₿100.00 button is full width; "Under ₿100.00 you can add ₿100.00 at any time." wraps to two lines and fits. The achievement toast covers the hero's top for its two seconds (temporary).
+- Keno at 390 px after ten picks and Play (item 3): audit clean, hscroll 0. The hits show green and the misses red; the balance moved to ₿110.00. The achievement toast sits over the "Pick 10 of 80" line while it is up; the result line is below the first screen and is not read in this frame.
+- Mines at 360 px (item 4): audit clean; the bet line is one row and Start's bottom is 842 of 844.
+- Wheel at 360 px during a spin (item 5): audit clean; four runs of a spin, sideways scroll 0 px each (the UI-W175-2 clip holds at 360).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W180: next queue, by looking
+
+1. Keno at 390 px after Play: read the result line below the board. Check: `audit --ids keno --widths 390` exit 0 plus the viewport read at scrollY 300 after Play.
+2. Blackjack at 320 px: the dealer's turn is slow (4 to 7 s). Decide whether the result line reads before the next Deal; record the decision. Check: `audit --ids blackjack --widths 320` exit 0 plus the timed read of the result line.
+3. Achievement toast on Keno at 390 px: it covers the "Pick 10 of 80" line for two seconds. Decide whether the top placement should start below the game head (about 170 px) on the game screens. Check: `audit --ids keno --widths 390` exit 0 plus the measurement of the toast's top against the game title's bottom.
+4. Lobby at 360 px: read the hero and the Daily tokens card at the in-between width. Check: `audit --ids lobby --widths 360` exit 0 plus the viewport read at scrollY 0.
+5. Vault Rush at 360 px after one spin: the reel frame and the Spin row at the in-between width. Check: `audit --ids vaultrush --widths 360` exit 0 plus the viewport read after one spin.
+
+- Next: UI-W180-1 (Keno at 390 px, the result line after Play).
