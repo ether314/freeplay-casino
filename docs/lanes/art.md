@@ -5106,3 +5106,5 @@ Twenty-first, the base Gem Rush Paytable (`slots`, parked under Blocked, 2026-12
 
 Twenty-first item 4 (DONE 2026-12-03, PIL premultiplied PSNR, reel copies at 103 device px, 1280 by 800, 1x, WebGL off, against the 384 sources; bar 39 dB, all pass):
 - crown-128 45.1 dB; emerald-128 46.4; topaz-128 46.5; ruby-128 47.0; amethyst-128 46.3; seven-gem-144 42.5; bars-144 40.1 (the lowest, 1.1 dB clear of the bar); star-144 42.3; diamond-144 45.2. None under 39 dB, so no new item. The 144 copies are the over-size reel copies (1.40 times); the reels take the 128 and 144 copies as the reel band asks.
+
+Twenty-first item 5 (2026-12-03, run check): origin/main's `docs/lanes/ui.md` has no reply on the Vault Rush 28 px icon column (cross-lane.md, hundred-and-fifth item 1) or on the ₿2.50 price pill over the crown at 320 by 568 (cross-lane.md, hundred-and-seventh item 5). The only matches are unrelated lines. Both suggestions stay open in `docs/lanes/cross-lane.md`; no change here.
