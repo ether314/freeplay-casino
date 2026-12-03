@@ -16109,3 +16109,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 3. Vision: the lobby search results count line ("N games") under the field, at every width. Files: `js/lobby.js`, `css/app.css`. Check: the probe reads the count for "dice" (matches the tile count) and `audit --ids lobby --widths 390,1280` exit 0.
 4. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W180b-2.
+
+## UI-W195 results
+
+- W195-1 Wheel at 320 after one Spin: Spin's bottom 605, no sideways scroll. The result line ("1.25×: You win ₿1.25.") is partly covered by the achievement toast for a few seconds (the phone toast's place from UI-W173-3, top 128 px). Decision: leave, it is transient and the toast auto-dismisses; a bottom toast would cover Spin again (UI-W173-3's reason). Pass with a recorded trade-off.
+- W195-2 Lobby search "zzz" at 320: "No games match that search." and a Clear search button on screen; no sideways scroll. The category pill "Player-favored · 127" breaks at the hyphen ("Player-" / "favored"). Nit, recorded; a nowrap would not fit at 320.
+- W195-3 Roulette at 390: Spin's bottom is 1795 (below the fold, more than at 320's 1181). Same decision as UI-W194-2 (board first, Spin below). The gap is larger at 390 than at 320, so the sticky-Spin idea in Vision now has the stronger case.
+- W195-4 Blackjack at 360 after Deal: Hit, Stand and Double all at bottom 573; Double 85 px wide, no sideways scroll. `audit --ids blackjack --widths 360` clean. Pass.
+
+## Section UI-W196: next queue, by looking
+
+1. Roulette at 320 and 390: a sticky Spin row (a `position: sticky` bet line under the board) at phone widths, measured so Spin is on the screen while the board is read. Check: Spin's bottom at or above 844 at 320 and 390, the board's last row still reachable (scroll), and `audit --ids roulette --widths 320,390` exit 0. Files: css/app.css (the rule) and no js change.
+2. Lobby category pills at 320: stop "Player-favored" breaking at the hyphen by a non-breaking hyphen in the label (the pill's copy, in js/lobby.js or the lobby's list). Check: the pill reads "Player-favored · 127" on two lines split at the space, measured, and `audit --ids lobby --widths 320` exit 0.
+3. Wheel's result toast at 320: the toast's place is recorded as a trade-off (UI-W195-1). Check: nothing new unless a second toast place reaches Spin.
+4. Keno at 320 and 360: a sticky Play row, the same rule as item 1 (measure before and after).
+5. Vision: a sticky action row for Lucky Numbers (lottery) at phone widths, measured against its Draw button. Check: Draw on screen at 320 and `audit --ids lottery --widths 320` exit 0.
+
+- Next: UI-W196-1 (sticky Spin row for Roulette at phone widths).
