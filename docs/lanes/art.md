@@ -4096,10 +4096,19 @@ Written when the forty-seventh queue closed. Eighteen queues have found no art d
 ### Queue, forty-ninth (2026-12-03)
 Written when the forty-eighth queue closed. Nineteen queues have found no art defect. Items 1, 2 and 4 of the forty-eighth could not be measured without a search, so the forty-ninth queue measures the same tiles through the search, then scrolls the page, which is how a player reaches them.
 
-1. The base tile's POPULAR badge after a search for "Gem Rush", with the page scrolled to the tile, at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after the scroll; change only if it spills.
-2. The Boost tile's BOOSTED badge after a search for "Gem Rush Boost", with the page scrolled to the tile, at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
-3. The 3D tile's art after a search for "Gem Rush 3D", with the page scrolled to the tile, at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
-4. The base Paytable's Crown icon at 320 by 640, device pixel ratio 3, with the scroller at its foot. Check: the icon's bounding box inside its row; change only if it spills.
-5. The notes: the forty-ninth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+1. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`, scratchpad): after the search and a scroll to the tile, the POPULAR badge (29 to 117 by 408 to 435 px) sits inside its tile (19 to 371 by 398 to 586 px) at 390 by 844, device pixel ratio 2. Check: the badge's bounding box inside its tile after the scroll; change only if it spills.
+2. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): after the search and a scroll, the BOOSTED badge (491 to 582 by 386 to 413 px) sits inside its tile (482 to 798 by 376 to 564 px) at 1280 by 800, device pixel ratio 1. Check: the same test; change only if it spills.
+3. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): after the search and a scroll, the 3D tile's art fills its tile exactly (19 to 301 by 296 to 484 px) at 320 by 640, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. DECIDED 2026-12-03, no change (measured, `q46/m49.cjs`): the base Crown icon (28 to 56 px wide) sits inside its row (28 to 293 px wide) at 320 by 640, device pixel ratio 3, with the Paytable scroller at its foot. At the foot the scroller has moved the row above the viewport (top at -140 px), which is the scroller working, not a defect: the check is containment within the row, which holds. Check: the icon's bounding box inside its row; change only if it spills.
+5. DONE 2026-12-03 (this line): the forty-ninth queue's notes check; the fiftieth queue is written below.
+
+### Queue, fiftieth (2026-12-03)
+Written when the forty-ninth queue closed. Twenty queues have found no art defect. The containment and sizing checks pass at every point the lane has measured, through the search and at the Paytable's foot. The fiftieth queue is the last of the containment sweep: it checks the badges and icons at the one width the sweep has not used (768 by 1024, the tablet width the audit uses), then the lane's notes are closed for the sweep.
+
+1. The base tile's POPULAR badge after a search, at 768 by 1024, device pixel ratio 2. Check: the badge's bounding box inside its tile; change only if it spills.
+2. The Boost tile's BOOSTED badge after a search, at 768 by 1024, device pixel ratio 2. Check: the same test; change only if it spills.
+3. The 3D tile's art after a search, at 768 by 1024, device pixel ratio 2. Check: the art's bounding box inside its tile; change only if it spills.
+4. The base Paytable's Crown icon at 768 by 1024, device pixel ratio 2, with the scroller at its foot. Check: the icon's bounding box inside its row; change only if it spills.
+5. The notes: the fiftieth queue's last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 to 5 are open; item 1 is next.
