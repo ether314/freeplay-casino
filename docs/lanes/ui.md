@@ -16427,3 +16427,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 1. Vision: the count line's colour contrast at 320 px on the lobby (the contrast audit covers 390 and 1280 only). Check: `audit contrast --ids lobby` at 320 if the tool takes a width, else record "390 and 1280 only, the same token as the placeholder".
 2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W188b-1.
+
+## UI-W204 results
+
+- W204-2 tap sizes at 390 for dice, mines, coinflip, baccarat, wheel: 66 targets, 0 under 44 px. Pass.
+- W204-3 tap sizes at 390 for the lobby: 120 targets, 0 under 44 px. Pass.
+- W204-4 tap sizes at 1280 for the lobby and the Wheel: 384 targets, 9 under 44 px (the desktop filter pills, the lobby's back link at 20 px tall, and a few 36 px buttons). Decision: the 44 px floor is the phone rule (REVIEW.md, the lane's shared rules); desktop pointers are finer, so these are recorded, not changed. The phone rules do not reach desktop, as this check shows.
+- W204-1 (Wheel at 320, Spin at or under 900) and W204-5 (sticky Spin for the Wheel): not started; queued.
+
+- Next: UI-W204-1.
