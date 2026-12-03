@@ -15,7 +15,7 @@
 //   LIGHT=2.0 LIGHT_POS=-4,3,-2  add a second directional light of this intensity from this place (a trial)
 //   GLOW=0.3                    set the diamond's glow under 600 px for this run (a trial; the committed value is 0.6)
 //   RUBYGLOW=0.9                set the ruby's red emissive intensity for this run (a trial; the committed value is 0.6)
-//   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.7 in js/hero3d.js; YD5)
+//   RUBYSCALE=0.9               set the ruby's normalised size for this run (a trial; the committed value is 0.95 in js/hero3d.js since YE5; 0.7 before)
 //   SWEEP=1                     with MODEL unset: the ruby's pixels on the outermost two rows or columns of the hero, every 2 s from 0 to 20 s
 //                               (the ruby must not touch the canvas edge); exits 1 when it does. YD5.
 //   MODEL=ruby                  measure the ruby instead (art lane, round 255, item YA5): its diameter in CSS px (from its area, and the
@@ -54,21 +54,16 @@ if (process.env.LIGHT) {
   served = once(served, 'scene.add(key);', `scene.add(key); { const l = new THREE.DirectionalLight(0xfff0e0, ${Number(process.env.LIGHT)}); l.position.set(${x}, ${y}, ${z}); scene.add(l); }`);
 }
 if (process.env.GLOW) served = once(served, 'const glow = w < 600 ? 0.6 : 0.15;', `const glow = ${Number(process.env.GLOW)};`);
-if (process.env.RUBYX) {
-  // the ruby's horizontal orbit: centre and amplitude, as "centre,amplitude" (the committed values are -0.2 and 1.0; YE5)
-  const [c, a] = process.env.RUBYX.split(',').map(Number);
-  served = once(served, 'Math.cos(t * 0.7 + 3) * 1.0 - 0.2', `Math.cos(t * 0.7 + 3) * ${a} + (${c})`);
+// The ruby's orbit: the committed line is ruby.position.set(x, y, z) with x = cos * 1.0, y = sin * 0.4 - 0.4 and z = sin * 0.8 + 0.3 (YE5).
+// RUBYX, RUBYY and RUBYZ replace it: RUBYX and RUBYY as "centre,amplitude" (x = cos * amplitude + centre), RUBYZ as the depth offset.
+// The old orbit before YE5 is RUBYX=-0.2,1.0 RUBYY=-0.6,0.5 RUBYZ=0.
+if (process.env.RUBYX || process.env.RUBYY || process.env.RUBYZ !== undefined) {
+  const [rxc, rxa] = (process.env.RUBYX || '0,1.0').split(',').map(Number);
+  const [ryc, rya] = (process.env.RUBYY || '-0.4,0.4').split(',').map(Number);
+  const rz = process.env.RUBYZ !== undefined ? Number(process.env.RUBYZ) : 0.3;
+  served = once(served, 'ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0, Math.sin(t * 0.9 + 2) * 0.4 - 0.4, Math.sin(t * 0.7 + 3) * 0.8 + 0.3);', `ruby.position.set(Math.cos(t * 0.7 + 3) * ${rxa} + (${rxc}), Math.sin(t * 0.9 + 2) * ${rya} + (${ryc}), Math.sin(t * 0.7 + 3) * 0.8 + (${rz}));`);
 }
-if (process.env.RUBYY) {
-  // the ruby's vertical orbit: centre and amplitude, as "centre,amplitude" (the committed values are -0.6 and 0.5; YE5)
-  const [c, a] = process.env.RUBYY.split(',').map(Number);
-  served = once(served, 'Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);', `Math.sin(t * 0.9 + 2) * ${a} + (${c}), Math.sin(t * 0.7 + 3) * 0.8);`);
-}
-if (process.env.RUBYZ) {
-  // the ruby's depth offset toward the camera (the committed orbit has none; YE5 trial 2)
-  served = once(served, 'Math.sin(t * 0.7 + 3) * 0.8);', `Math.sin(t * 0.7 + 3) * 0.8 + (${Number(process.env.RUBYZ)}));`);
-}
-if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.7);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
+if (process.env.RUBYSCALE) served = once(served, 'const ruby = normalised(THREE, rubyModel, 0.95);', `const ruby = normalised(THREE, rubyModel, ${Number(process.env.RUBYSCALE)});`);
 if (process.env.RUBYGLOW) served = once(served, 'o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6;', `o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = ${Number(process.env.RUBYGLOW)};`);
 served = once(served, 'renderer.render(scene, camera);', 'const hd = window.__hide; if (hd === "diamond" || hd === "all" || hd === "others") diamond.visible = false; if (hd === "coin" || hd === "all" || hd === "others") coin.visible = false; if (hd === "ruby" || hd === "all") ruby.visible = false; renderer.render(scene, camera); diamond.visible = true; coin.visible = true; ruby.visible = true; window.__rendered = (window.__rendered || 0) + 1;');
 
