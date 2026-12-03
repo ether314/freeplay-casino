@@ -19108,4 +19108,13 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - V9ae-3: the filter bar at 768 px: scroll 722 = client 722. Pass.
 - V9ae-5: decision, not a fault. At 768 px the header wraps: "Your numbers" sits on a second row at the right (top 56 px against 10–12 px for the others). The CSS does this on purpose: `.topbar { flex-wrap: wrap }` and `.icon-btn.numbers-btn { order: 9; margin-left: auto }` at `max-width: 900px` (css/app.css around line 605). The item's one-row check is withdrawn for the 561 to 900 px band. No code.
 - Next: write UI-V9af (the UI-V9ae queue is done).
+- V9ae-4 (added after the queue was written): the pick text sits inside the progress card's own text flow at 1280 px. A box-overlap probe was not usable (the container the probe found holds the pick), so the check is the 1280 px screenshot (`lobby1280.png`): nothing covers the pick line. Pass by eye; recorded as a visual check.
+
+## Section UI-V9af: next queue (2026-12-03)
+1. UI-V9af-1 (Vision): the "Your progress" bar (the thin line at the top of the card) has a visible track at 390 px (contrast of the track against the card ≥ 3:1). Check: contrast audit covers text only; measure the track's colour against the card colour by hand (both computed colours). Files: css/app.css only if it fails.
+2. UI-V9af-2 (Vision): the "Today's pick" line at 390 px keeps its gold colour readable (≥ 4.5:1 against the card). Check: contrast audit clean at 390 (covers text); record. Files: none unless it fails.
+3. UI-V9af-3 (Vision): the claim card's "Today's feature" label has no widow at 320 px. Check: `text-widows.cjs --widths 320` one-word last lines 0. Files: none unless it fails.
+4. UI-V9af-4 (Vision): the progress card's two columns collapse to one at 390 px without a gap larger than 24 px between the stacked lines. Check: measure the vertical gap between the first two lines at 390. Files: css/app.css only if it fails.
+5. UI-V9af-5 (Vision): the arcade "Arcade: every mini-game" button at 1280 keeps one line. Check: its height ≤ 2 lines (≤ 80 px). Files: css/app.css only if it fails.
+- Next: UI-V9af-1.
 
