@@ -17740,3 +17740,36 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W252-1 Lottery grid at 320: baseline grid top 365 to Draw bottom 1144 (grid to Draw 780 px), 54 px squares. Fixed (UI-W252-1 in css/app.css): 46 px squares at 340 px and under, centred in the columns. Grid to Draw now 697 px (83 px shorter); Draw bottom 1061; the action row is still one row (tops 1005). Audit `--ids lottery --widths 320,390` exit 0.
 - Next: UI-W252-2 (Progress page at 320: no sideways overflow).
+- W252-2 Progress at 320: no sideways overflow (scroll 0). Pass.
+- W252-3 Wheel stage and pays table at 1280 by 800: stage bottom 406, table top 437, overlap 0. Pass.
+- W252-4 Blackjack felt at 1280 by 800: 500 px, 0.62 of the viewport height. Over my 0.6 guess. Decision: keep; the felt is sized so the cards and the chip row fit at this height, and 480 px would cut the hand. Recorded.
+- W252-5 Hero gradient under reduced motion: the existing reduced-motion rule in css/app.css sets `.hero-card::before` to no animation. Pass.
+
+## Section UI-W253: next queue (each with its check)
+
+1. Lottery Draw at 390 after the 320 change (no regression): the Draw bottom stays under 844. Check: a measurement on #/lottery at 390.
+2. Keno pick grid at 320 after the W252 style (not changed; confirm cells are still 44 px or more). Check: `tap-size.cjs --width 320 --ids keno` shows 0 under 44.
+3. Vision: the Mines grid cells at 320 are 44 px or more with the bet panel gap change. Check: a measurement of `.mn-cell` at 320.
+4. Vision: the Roulette spot labels at 320 do not clip (scrollWidth equals clientWidth on each `.spot`). Check: a measurement on #/roulette at 320.
+5. Vision: the lobby tile titles at 320 are on one or two lines (no three-line title). Check: a measurement of `.tile-title` heights at 320: at most two lines.
+
+- Next: UI-W253-1.
+
+## UI-W253 results
+
+- W253-1 Lottery Draw at 390 after the 320 change: bottom 824. Pass.
+- W253-2 Keno tap targets at 320: 89 checked, 0 under 44 px. Pass.
+- W253-3 Mines cells at 320: 25 cells, minimum 44 by 44. Pass.
+- W253-4 Roulette spots at 320: 49 spots, none clipped (scrollWidth within clientWidth). Pass.
+- W253-5 Lobby tile titles at 320: 280 titles, at most two lines. Pass.
+
+## Section UI-W254: next queue (each with its check)
+
+1. Dice felt bottom sits above the Roll button's top at 320 by 844 (no overlap). Check: a measurement on #/dice at 320.
+2. Coin Flip coin at 320: at least 120 px and in view at scroll 0. Check: the coin's rect at 320 on #/coinflip.
+3. Lobby "The Gaming Floor" heading one line at 320. Check: its height at 320 is under 44 px.
+4. Baccarat bet zones at 390: each zone 44 px or more tall. Check: `.bac-zone` heights at 390.
+5. Progress XP bar at 390 at least 10 px tall. Check: `.pg-bar` height at 390.
+
+- Next: UI-W254-1.
+
