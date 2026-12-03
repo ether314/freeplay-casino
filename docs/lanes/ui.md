@@ -16518,3 +16518,20 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision: the lobby's daily-tokens card and the hero's "Welcome" line share one card at phones. Check: `text-widows.cjs` 0 and the hero's height measured before and after.
 
 - Next: UI-W207-1.
+
+## UI-W207 results (correction first)
+
+- Correction: UI-W206-5 and the UI-W207 queue said the lobby's filter bar sits at about 469 px. That figure was measured after `scrollIntoView` (UI-W192, UI-W195), not at rest. At rest at 390 by 700 the lobby's filter pills start at 1241 and the search at 1395.
+- W207-1 Filter pills at 390 by 700 at rest: "All games" at 1241 to 1285, below the fold. Not met; the figure is recorded.
+- W207-2 Search at 390 by 700 at rest: 1395 to 1441. Recorded.
+- W207-3 Hero at 390 by 700: 139 to 591, 452 px tall, 65% of the 700 px viewport. Recorded; this is the reason for the Vision item below.
+
+## Section UI-W208: next queue, by looking
+
+1. Lobby hero at phones up to 760 px tall: the hero's art (`.hero-3d`) and the hero's padding tighter, so the card is under 360 px at 390 by 700. Check: the hero's height measured at 390 by 700 (under 360), `audit --ids lobby --widths 390` exit 0, and the title still on two lines at most (text-widows 0).
+2. Lobby at 390 by 700 after item 1: the filter pills' top at or under 1000 at rest (measured). Check: measurement; record the figure whatever it is.
+3. Lobby at 390 by 844 at rest (portrait, the common phone): the filter pills' top, measured and recorded (the 844 baseline for item 2).
+4. Vision: the lobby's daily-tokens card and the progress card side by side at phones 390 and wider. Check: no sideways scroll and both cards' heights measured before and after.
+5. Vision: a one-line "Jump to games" link under the hero at phones shorter than 760 px. Check: the link's top on screen at 390 by 700 and its tap size (44 px) with `tap-size.cjs --width 390 --ids lobby` exit 0.
+
+- Next: UI-W208-1.
