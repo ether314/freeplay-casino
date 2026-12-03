@@ -11775,6 +11775,27 @@ Next: UI-V80-1.
 - 2026-12-03: threecard fix: `css/threecard.css` phone cards 58 by 84 px (was 62 by 90). `threecard` clear of the fold; `threecardboost` 881 to 863 px. Total 390 by 844 folds now 15. Audit clean on `threecard`, `threecardboost` at 320 and 390.
 - 2026-12-03: UI-V80-6 measured, not changed: plain Dice (`dice`, Roll bottom 1046 px, 202 px over at 390 by 844). Breakdown: the modes row 46 px, the slider 100 px, the readout two rows (75 px each, the two-column rule from `css/app.css` line 823, the lone-tile fix), the chips 60 px, the bet line 116 px. Three readout columns and 48 px chips would save about 95 px, leaving about 107 px; no partial change made. Recorded as a known limit; the owner's option is the readout in the slider's row, or the bet line in one row.
 - 2026-12-03: UI-V80-3 DONE (Dice Duel, and its boosted twin): the three payout pills on one line at 390 px. `js/games/diceduel.js` (cross-lane, logged in cross-lane.md): "Higher total · N:1" is now "Higher · N:1"; `css/app.css` (the duel's phone rule): the pill row is one line (the lone-pill grid from section 50 applies to other games, not this one). Roll bottom 875 to 837 px at 390 by 844. Folds 15 to 13. Audit clean on `diceduel`, `diceduelboost` at 320 and 390; paytable returns 0 mismatches.
+
+### UI-W1 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs --ids progress,arcade --widths 1024`: clean (exit 0).
+- 2. PASS: `sr-names.cjs --width 390`: 281 routes, every visible control named (exit 0).
+- 3. PASS: `picture-gap.cjs --min 10 --width 768`: 100 pictures, none closer than 10 px (exit 0).
+- 4. PASS: `text-widows.cjs --widths 390`: 1431 paragraphs and titles, 0 one-word last lines outside the lobby (exit 0).
+- 5. PASS: `headings.cjs` alone after the fix: clean (exit 0).
+- Section UI-W1 closed.
+
+## Section UI-W2: lane backlog (UI-W prefix; no overlap with the UI-V79/V80 phone-fold queue)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: the Arcade's table at 768 px (the tablet width's sort headers and first-play note). Check: `audit.cjs --ids arcade --widths 768` clean, and a screenshot read by eye (scratch file).
+2. Vision: the Progress page's level card at 320 px (the narrowest width). Check: `audit.cjs --ids progress --widths 320` clean.
+3. Vision: `small-text.cjs --below 11 --width 1280` (the desktop width's text). Check: 0 player-read text under 11 px.
+4. Vision: `focus-return.cjs --width 320` (the narrowest width's dialog focus). Check: exit 0.
+5. Vision: `dialog-widows.cjs --width 320`. Check: exit 0.
+
+Next: UI-W2-1.
 - 2026-12-03: 390 by 844 folds now 12 of 280 (fold-check, run this pass): baccarat, baccaratboost (1037), boostdice (1036), keno and kenoboost (1469), lottery (902), mines and minesboost (961), roulette (1795), rouletteboost (1824), threecardboost (864), wheel (1008).
 - 2026-12-03: threecardboost (20 px over) cause found, not changed: the title 'Three Card Poker Boost' (`js/games/threecard-boost.js` line 9) is too wide to sit beside the back link at 390 px, so the title drops to its own line and the header is 96 px tall (the plain screen's is 66). The fix is a shorter title, a games-lane copy decision, and the title must still match the lobby tile for `name-check.cjs`; recorded as a cross-lane question, no change.
 - 2026-12-03: UI-V80 Lottery re-check, decision recorded: the Lottery is already at its spacing floor (`css/app.css` lines 922 to 923: panel padding 10 px, grid gap 4 px; the cells stay 44 px by the tap rule). Picks in one row saves about 42 px and leaves about 16 px over, which needs the picks on the label's row (a layout change). Not made; the owner's option is that layout change, recorded as a known limit.
