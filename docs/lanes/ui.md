@@ -13772,10 +13772,7 @@ The UI-W107 list passes with no change. Five new Vision items, each with its che
   5. Focus return on Paytable and "Your numbers" dialogs at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
 Next: UI-W108-1 (the progress card's keyboard focus at 390 px).
 
-<<<<<<< HEAD
 - UI-W107 (ui lane, measured): `audit keyboard --widths 390` across all 281 screens: clean (exit 0). Every visible control is reached by Tab at phone width and shows a focus style. This is the first full keyboard pass at 390 px; the earlier full pass was at 1280 px.
-=======
->>>>>>> origin/main
 - UI-W108 item 1 DONE: `audit keyboard --ids progress --widths 390`: clean, 1 screen (exit 0).
 - UI-W108 item 2 DONE: `text-widows --widths 320 --ids lobby`: 1140 paragraphs and titles, 0 one-word last lines (exit 0).
 - UI-W108 item 3 DONE: `title-sizes`: 2 sizes at 320, 390 and 1280 px (exit 0). The 14 to 17 routes without a visible `.game-head h1` are the art-titled screens, a recorded design choice, not a fault.
