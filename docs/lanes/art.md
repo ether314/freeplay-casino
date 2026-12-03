@@ -4557,3 +4557,14 @@ Items 1 and 2 are open; item 1 is next.
 
 Queue, eighty-fifth, results (2026-12-03)
 1. DONE 2026-12-03, changed (cross-lane, logged in `cross-lane.md`): the "Gem Rush 3D HD" card draws its own tile art. `js/lobby.js` adds `artGem3dHd` (emerald, star and topaz from the existing `-192` copies), and `js/main.js` points the HD entry at it. Checked at 390 by 844, 2x: `q28/q77/hd-tile-new-390x2.png` reads as a different tile from the 3D card. The smoke test on `gemhd` runs in the ship.
+2. DECIDED, no static defect: the lobby's two Gem Rush 3D tiles at 1280 by 800, 2x after a search for "3D" (`q28/q77/lobby-3d-1280x2.png`). They read as two games now, with no clipped art.
+3. Closed: the eighty-fifth queue ends here.
+
+Queue, eighty-sixth (2026-12-03)
+Written when the eighty-fifth queue closed.
+
+1. The HD tile's art at 1280 by 800, 2x, measured for the file ratio: the HD card's emerald, star and topaz use the `-192` copies, so the drawn device pixels against the 192 px file (the lobby's tile sizing rule). Check: the ratio against the 1-to-1.5 rule, decided with the file names.
+2. The "Gem Rush 3D" tile at 1280 by 800, 2x: the crown's file ratio (the `-192` copy, as the HD card's). Check: the ratio, decided the same way.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are open; item 1 is next.
