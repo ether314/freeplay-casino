@@ -183,7 +183,7 @@ html { scroll-padding-top: 140px; }
 /* keyboard focus keeps the card's own rounded corners (the global focus ring would square them off) */
 /* keyboard focus: a white ring on a dark halo, so it shows on every tile colour (gold blended into the gold tile border) */
 .tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); }
-.tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(227, 180, 94, 0.28); }
+@media (hover: hover) { .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(227, 180, 94, 0.28); } }
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
 /* tiles in a row share one height: the info panel fills whatever the frame leaves, so no gold gap shows under short blurbs */
 .tile { display: flex; flex-direction: column; }
@@ -199,13 +199,13 @@ html { scroll-padding-top: 140px; }
 @media (max-width: 359px) { .tile-title { font-size: 15px; } }
 .tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; text-wrap: pretty; } /* two lines reserved, so every PLAY button lines up */
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
-.tile:hover .tile-play { filter: brightness(1.12); }
+@media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); } }
 /* the PLAY button hangs from the first line of the title, not the middle of the block: a title that wraps (European Roulette at 1024 px)
    no longer pushes its PLAY button 12 to 25 px below the buttons in the rest of its row */
 .tile-play { align-self: start; }
 .badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 11px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
 .shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%); transform: translateX(-120%); }
-.tile:hover .shine { transform: translateX(120%); transition: transform 0.9s ease; }
+@media (hover: hover) { .tile:hover .shine { transform: translateX(120%); transition: transform 0.9s ease; } }
 .art-slot { height: 188px; } /* the place of a tile's art until it nears the screen (js/lobby.js, section 120) */
 .art { position: relative; height: 188px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 110%, rgba(0, 0, 0, 0.4), transparent 60%); pointer-events: none; }
@@ -215,12 +215,12 @@ html { scroll-padding-top: 140px; }
 .art-slots .sym.c { width: 112px; z-index: 3; }
 .art-slots .sym.l { transform: translateX(10px) rotate(-10deg); }
 .art-slots .sym.r { transform: translateX(-10px) rotate(10deg); }
-.tile:hover .art-slots .sym.c { transform: scale(1.12) translateY(-4px); }
+@media (hover: hover) { .tile:hover .art-slots .sym.c { transform: scale(1.12) translateY(-4px); } }
 .art-vault { background: radial-gradient(circle at 50% 45%, #b8680a, #5a2f06 55%, #24120a); }
 .art-vault .sym.c { width: 108px; z-index: 3; }
 .art-vault .sym.l { transform: translateX(14px) translateY(14px) rotate(-12deg); width: 84px; }
 .art-vault .sym.r { transform: translateX(-14px) translateY(14px) rotate(12deg); width: 84px; }
-.tile:hover .art-vault .sym.c { transform: scale(1.1) translateY(-6px); }
+@media (hover: hover) { .tile:hover .art-vault .sym.c { transform: scale(1.1) translateY(-6px); } }
 .bubble { position: absolute; z-index: 4; top: 22px; font-family: var(--display); font-size: 14px; padding: 3px 11px; border-radius: 99px; color: #3a2000; background: linear-gradient(180deg, #fff3b0, #f2b01e); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); }
 .bubble.b1 { left: 30%; top: 58px; }
 .bubble.b2 { right: 20%; top: 36px; background: linear-gradient(180deg, #d9f6ff, #3ec6ff); }
@@ -230,14 +230,14 @@ html { scroll-padding-top: 140px; }
 .mini-card .ms { font-size: 34px; }
 .mini-card:nth-of-type(2) { transform: rotate(-10deg) translateX(14px); }
 .mini-card:nth-of-type(3) { transform: rotate(9deg) translateX(-14px); }
-.tile:hover .mini-card:nth-of-type(2) { transform: rotate(-16deg) translateX(4px); }
-.tile:hover .mini-card:nth-of-type(3) { transform: rotate(15deg) translateX(-4px); }
+@media (hover: hover) { .tile:hover .mini-card:nth-of-type(2) { transform: rotate(-16deg) translateX(4px); } }
+@media (hover: hover) { .tile:hover .mini-card:nth-of-type(3) { transform: rotate(15deg) translateX(-4px); } }
 .mini-chips { position: absolute; z-index: 3; right: 20%; bottom: 14px; display: flex; flex-direction: column-reverse; }
 .mini-chips i { display: block; width: 46px; height: 12px; border-radius: 50%; margin-top: -4px; background: repeating-linear-gradient(90deg, #c1202f 0 8px, #fff 8px 12px); border: 1px solid rgba(0, 0, 0, 0.4); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5); }
 .art-rl { background: radial-gradient(circle at 50% 42%, #1fa874, #0a3a2c 72%); }
 .mini-wheel { position: relative; z-index: 2; width: 138px; height: 138px; border-radius: 50%; background: repeating-conic-gradient(#c1202f 0 9.73deg, #14121c 9.73deg 19.46deg); border: 7px solid #c8921a; box-shadow: 0 0 0 3px #5a3600, 0 12px 26px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(0, 0, 0, 0.6); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
 .mini-wheel::after { content: ''; position: absolute; inset: 29%; border-radius: 50%; background: radial-gradient(circle, #ffe27a 0 20%, #2a1a52 22%); border: 3px solid #c8921a; }
-.tile:hover .mini-wheel { transform: rotate(240deg); }
+@media (hover: hover) { .tile:hover .mini-wheel { transform: rotate(240deg); } }
 
 /* ---------- shared game chrome ---------- */
 .game-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
