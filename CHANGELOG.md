@@ -219,6 +219,10 @@ From 900 px wide, the "Your progress" card lays its lines in two columns under t
 
 - On a phone held sideways (430 px high or less), the bet chips are 40 px instead of 60 px, and the blackjack panel's spacing is tighter, so the table games' bet and deal buttons sit higher on the screen (Deal at 373 px on a 390 px screen). Desktop and portrait phones are not changed.
 
+## UI lane: the roulette wheel's numbers at phone width
+
+- The numbers around the European Roulette wheel are a little larger, so they read at 13 px or more on a 320 px phone. The wheel is otherwise unchanged.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.

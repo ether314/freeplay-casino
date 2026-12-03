@@ -7702,8 +7702,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: N4 clean: `title-check.cjs` exits 0 (280 tab titles, 0 mismatches); title sizes at 1366 show two sizes (26px on 255, 30.4px on 9).
 - 2026-12-03: N5 clean: under-11 px text 0 at 320 px.
 - 2026-12-03: queue empty after N1 to N5; five new items written (Vision-sourced) below. P1 is next.
-- 2026-12-03: queue, next five (each with its check; P1 is next):
-  - P1: under-13 px text at 320 px (`small-text.cjs --below 13 --width 320`). Find the worst class and fix it in its own file, keeping the 16px gutter. Check: the count drops, and `audit.cjs --widths 320` is clean on the route.
+- 2026-12-03: P1 done: the roulette wheel's numbers at 9.2 units (`js/games/roulette.js`, cross-lane change for the games lane, logged in cross-lane.md). Under-13 px text at 320 px: 74 on 2 routes becomes 0. Audit clean on roulette and rouletteboost. Next: P2.
+- 2026-12-03: queue, next five (each with its check; P2 is next):
+  - P1 (done 2026-12-03: the roulette wheel's numbers 8 -> 9.2 units in `js/games/roulette.js`, a cross-lane change logged in cross-lane.md; under-13 px at 320 is 0; audit clean on roulette and rouletteboost; screenshot checked): under-13 px text at 320 px (`small-text.cjs --below 13 --width 320`). Find the worst class and fix it in its own file, keeping the 16px gutter. Check: the count drops, and `audit.cjs --widths 320` is clean on the route.
   - P2: tablet portrait at 768 by 1024 (`small-text.cjs --below 13 --width 768 --height 1024`). Check: 0, or each class fixed in its own band rule.
   - P3: small phone at 320 by 568 (`fold-check.cjs` with a 320 by 568 viewport if it takes one, else `small-text.cjs --height 568 --width 320` for the sizes). Check: the main button count does not rise, and the audit is clean at 320.
   - P4: smallest landscape (`landscape-check.cjs --viewports 568x320`). Pick one route where the main action can move up a few pixels. Check: the route drops off the list, and the blackjack boost check (M2) still reads in view at 844 by 390.
