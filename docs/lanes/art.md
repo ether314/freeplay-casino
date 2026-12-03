@@ -4957,3 +4957,10 @@ Hundred-and-fourteenth Vision 3 and 4 (2026-12-03):
 
 Hundred-and-fourteenth Vision 2 (DECIDED 2026-12-03, no change; a correction to the Vision list above): the seven's 192 copy would be 0.90 at 390 by 844, 2x (192 over the drawn 213 device px), not the 0.80 the list says. That is the bottom edge of the band. The sizes: `seven-192` is 12,082 bytes and `seven-288` 21,366 (+77 percent). The 192 copy has no PSNR measurement at this size, and the bar is 39 dB, so it cannot be switched on a ratio alone; the 288 copy stays.
 Hundred-and-fourteenth Vision 1 (NOT RUN this round): the 192 candidate for the 320 crown is a test that needs a new candidate set in the throwaway site, which this round did not build; the earlier `sizes` test already showed the pick does not follow `sizes`. Carried to the hundred-and-fifteenth list as a test to run, not a finding.
+
+### Vision (hundred-and-fifteenth, 2026-12-03; round hundred-and-fourteen's queue is closed, with hundred-and-fourteenth Vision 1 carried here)
+1. The 320 crown's 288 pick (1.52, the accepted limit): in the throwaway site (`q107/site`, not the repo), add a 192 candidate to the lobby crown's `srcset` only, and read which copy the browser takes at 320 by 568, 2x. Check: the picked copy and its ratio, one line; the repo changes only if the pick moves into the band and a 39 dB check on the 192 copy at 96 CSS px passes.
+2. The seven's 288 copy at 390 by 844, 2x (1.35): record the copy's PSNR at its drawn size against its own source, so the 192 question has a number if it returns. Check: one PSNR figure in the notes.
+3. The HD tile's `3D`-style labels: confirm the `HD` badge in the HD tile is 11 px at 390 by 844 (the same floor as the base badge), with `fonts.cjs` at 390. Check: one line in the notes.
+4. The Vault tile's `MINI` pill's font size at 320 by 568: the same floor check, so the bubble text is at least 11 px. Check: one line in the notes.
+5. The ui lane's reply on the Vault icon column and the Vault pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
