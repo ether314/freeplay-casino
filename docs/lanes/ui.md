@@ -16919,3 +16919,17 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W223-4 and W223-5 (Vision: the back link and the filter pills at 1280): not started; they stay queued.
 
 - Next: UI-W223-4.
+
+## UI-W223-4 and -5 decided
+
+- W223-4 (desktop back link to 24 px) and W223-5 (desktop filter pills to 40 px): decided, not changed. The 44 px floor is the phone rule (the shared rules, `tap-size.cjs --width 390`), and a desktop pointer is finer; a 4 px change on desktop is not a measured problem. Recorded; no further work.
+
+## Section UI-W224: next queue, by looking
+
+1. Phone 390 by 844: the lobby's hero title is the largest type on the screen; measure its line count at rest (2 lines expected). Check: recorded; `text-widows` 0.
+2. Phone 390 by 844: the "Your numbers" button's tap height (44 px floor). Check: `tap-size --width 390 --ids lobby` 0 under 44 (repeat of UI-W214-3 after the latest changes).
+3. Desktop 1280 by 800: the Wheel's pays table columns fit one line each (the header's line count). Check: recorded; `audit --ids wheel --widths 1280` exit 0.
+4. Vision: the lobby's achievement toast on phones (the top toast at 128 px) is kept off the header's "Your numbers" button (measured overlap). Check: no overlap with the button's rectangle at 390 by 844 when a toast is shown.
+5. Vision: the Roulette history chips (the last numbers) on one line at 320 (measured). Check: recorded line count; `audit --ids roulette --widths 320` exit 0.
+
+- Next: UI-W224-1.
