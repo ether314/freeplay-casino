@@ -18393,3 +18393,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9d-5 (Vision): ArrowUp from the first tile returns focus to the search field. Check: from tile 1, ArrowUp focuses `game-search` with the query intact. Files: js/lobby.js.
 - Next: UI-V9d-1.
 
+## UI-V9d-1 result (2026-12-03): focus stays on the chip
+- Probe before: Enter on "Slots", Space on "Table games" → focus on the body (the chips are rebuilt on each click).
+- Decision: after the rebuild, focus goes back to the chip that was pressed. A mouse click also focuses the chip, but `:focus-visible` stays false (probe), so no ring shows for a tap. Rejected: keeping the old chip nodes (a larger change to renderFilters).
+- Probe after: Enter on "Slots" → focused "Slots · 20"; Space on "Table games" → focused "Table games · 115"; mouse click on "Slots" → no focus-visible; no page errors.
+- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
+- Next: UI-V9d-2.
+

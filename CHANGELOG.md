@@ -1,3 +1,7 @@
+## UI lane: focus stays on a category chip
+
+Pressing Enter or Space on a category chip keeps the keyboard focus on that chip. It used to drop to the top of the page.
+
 ## UI lane: Escape clears the lobby search
 
 Escape clears a typed search and keeps the focus in the field. Escape in an empty field leaves the field, so the keys for the lobby work again.
