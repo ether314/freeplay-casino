@@ -4358,8 +4358,17 @@ Items 2 and 3 are closed; item 3 closes the queue.
 Queue, seventy-fourth (2026-12-03)
 Written when the seventy-third queue closed. Three open items, each a look at a drum band the 144 change did not touch, on the same method.
 
-1. The drum at 1280 by 800, 2x (the 288 band at a desktop stage width): the capture read by eye for crispness, against the 384 band's reel at 1920. Check: a capture named, read by eye, decided either way.
-2. The drum at 1920 by 1080, 2x (the 288 band at the widest common desktop, reel near the 300 px limit): the same read. Check: decided the same way.
+1. DECIDED 2026-12-03, no change: the drum at 1280 by 800, 2x (`q28/q74/drum1280/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+2. DECIDED 2026-12-03, no change: the drum at 1920 by 1080, 2x (`q28/q74/drum1920/drum-320.png`, the name from the script) is crisp on all five reels, with no page error.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventy-fifth (2026-12-03)
+Written when the seventy-fourth queue closed. Two open items, on the drum's bands at densities the lane has not yet read by eye.
+
+1. The drum at 390 by 844, 2x (a lower-density phone, the 192 band): the capture read by eye for crispness, as the 3x read was. Check: a named capture, decided either way.
+2. The drum at 768 by 1024, 2x (a tablet, the 288 band at a narrow stage): the same read. Check: decided the same way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next. The ui lane's Close overlap at 320 px (fifty-seventh queue, item 3) stays open for the ui lane.
