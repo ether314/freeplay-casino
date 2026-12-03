@@ -13392,3 +13392,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 - Section UI-W91 closed.
 
 Next: UI-W92-1: a changelog-free tool change, so the commit names the tool. Re-run the standing set (UI-W88) after the next games push.
+
+## Section UI-W92: standing set re-run after the latest merges (2026-12-03)
+
+- DONE: `text-widows --widths 320,390` on every route: 2849 measured, 0 one-word last lines (exit 0).
+- DONE: `tap-size --width 390` on every route: 3746 targets, 0 under 44 px (exit 0).
+- The route count and the target count moved slightly since UI-W88 (3774 to 3746, 2865 to 2849): other lanes removed or changed a few controls; no UI regression.
+- Section UI-W92 closed.
+
+Next: UI-W93-1: the standing set again after the next merge that changes a game file; until then the lane's open items are the owner decisions in the UI-W90 list.
+
+## Section UI-W93: the dice fold at 844 px height (2026-12-03)
+
+- Checked the one candidate that would change a games file: the dice Roll at 851 px (7 over) at 900 to 1366 px. The existing short-height rule (css/app.css line 252, zoom 0.8 below 760 px height) does not apply at 844 px, so a zoom at 844 would be a new rule that changes the board's size on every desktop. DECISION: not made (UI-W54 decision stands); the owner's answer on desktop fold decides it.
+- Blocked, recorded as the owner's question, not a bug: the lane has no UI-owned item left that changes a player-visible layout without an owner decision (phone height, board order, dice desktop fold). The standing set (UI-W88, UI-W92) stays the lane's work until one of those is answered or a game file changes.
+- Section UI-W93 closed.
+
+Next: UI-W94-1: re-run the standing set (UI-W92) after the next merge that changes a game file.
