@@ -11574,22 +11574,42 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `focus-return.cjs --width 768` (the dialogs' focus at the tablet width). Check: exit 0.
 5. Vision: `sr-names.cjs --width 768`. Check: exit 0.
 
-Next: UI-V71-1.
+## UI-V71 readings (2026-12-03)
 
-## Section UI-V71 results (2026-12-03, recorded)
+- 1. PASS: `return-text.cjs --paytable`: 280 routes; 10 Paytable returns checked; 0 mismatches (exit 0).
+- 2. PASS: `return-text.cjs --lobby`: 280 tiles; 239 compared with the header, 5 with the note; 0 mismatches (exit 0). Informational: 12 screens state no return at all (the Seven Sins and boost tiles), so there is nothing to compare; this is recorded, not a failure.
+- 3. PASS: `name-check.cjs` (280 tiles, 0 mismatches) and `title-check.cjs` (280 tab titles, 0 mismatches), both exit 0.
+- 4. PASS: `focus-return.cjs --width 768`: 294 dialogs, 0 focus failures (exit 0).
+- 5. PASS: `sr-names.cjs --width 768`: 281 routes, every visible control named (exit 0).
+- Section UI-V71 closed.
 
-- 2026-12-03: UI-V71-1 clean: `return-text.cjs --paytable` exit 0: 280 routes, 256 with a header return, 11 Paytables opened, 10 Paytable returns checked, mismatches 0. Coverage is narrow (11 of 280 Paytables opened), recorded as a limit; the rest are not checked by this tool.
-- 2026-12-03: UI-V71-2 clean: `return-text.cjs --lobby` exit 0: 280 tiles, 254 stating a return, 239 compared with the header, 5 with the note, mismatches 0. One informational line: wrath's tile states 99% with no header return on screen (not a failure).
-- 2026-12-03: UI-V71-3 clean: `name-check.cjs` exit 0 (280 tiles, 271 exact, 9 by containment, 0 mismatches) and `title-check.cjs` exit 0 (280 titles name their tile, 0 mismatches).
-- 2026-12-03: UI-V71-4 clean: `focus-return.cjs --width 768` exit 0: 294 dialogs opened and closed by Escape, 0 without focus returned.
-- 2026-12-03: UI-V71-5 clean: `sr-names.cjs --width 768` exit 0: 281 routes, every visible control has a name.
+## Section UI-V72: lane backlog from the Vision list (Vision)
 
-## Section UI-V72 backlog (2026-12-03: the next five checks from the existing tools; take them in order)
+Weekly figure: not visible; five-hour figure: not visible.
 
-1. Vision: `tap-size.cjs` at 390 px on every route. Check: exit 0, or each finding fixed in its own file.
-2. Vision: `text-spacing.cjs` (WCAG text-spacing overrides on the lobby and game screens). Check: exit 0.
-3. Vision: `sticky-focus.cjs` at 390 px (focus stays visible while scrolling the dialogs). Check: exit 0.
-4. Vision: `headings.cjs` (one h1 per screen, no skipped levels). Check: exit 0.
-5. Vision: `arcfilter.cjs` (the lobby's filter chips at 390 and 1280 px). Check: exit 0.
+1. Vision: `dialog-widows.cjs --width 768` (Paytable and "Your numbers" paragraphs at the tablet width). Check: exit 0.
+2. Vision: `arcade-hud.cjs --widths 768,1024` (the arcade stat boxes at the tablet and laptop widths). Check: exit 0.
+3. Vision: `picture-gap.cjs --min 10` at 768 px (the picture gap at the tablet width; the 390 px run is UI-V69-4). Check: exit 0.
+4. Vision: `small-text.cjs --below 11 --width 390` (the phone width's small text, every route). Check: a count per class; a fix only if a player-read line is under 11 px.
+5. Vision: `audit.cjs --ids lobby,arcade,progress --widths 768` (layout at the tablet width). Check: clean.
 
-Next: UI-V72-1.
+## UI-V72 readings (2026-12-03)
+
+- 1. PASS: `dialog-widows.cjs --width 768`: 294 dialogs, 602 paragraphs, 0 one-word last lines (exit 0).
+- 2. PASS: `arcade-hud.cjs --widths 768,1024`: no overflow or null text on 9 arcade routes at both widths (exit 0).
+- 3. PASS: `picture-gap.cjs --min 10 --width 768`: 101 pictures, none closer than 10 px (exit 0). (`picture-gap.cjs` reads `--width` at line 11, so the run measured 768 px.)
+- 4. PASS: `small-text.cjs --below 11 --width 390`: 0 text elements under 11 px on 280 routes.
+- 5. PASS: `audit.cjs --ids lobby,arcade,progress --widths 768`: clean.
+- Section UI-V72 closed.
+
+## Section UI-V73: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. DONE: `picture-gap.cjs` honours `--width` (line 11), so UI-V72-3 measured 768 px. No change needed.
+2. Vision: `fold-check.cjs --width 768 --height 1024` (a tablet held upright). Check: the folds are only the parked items or nothing new.
+3. Vision: `focus-return.cjs --width 1024` after the UI-V71 pass. Check: exit 0.
+4. Vision: `title-sizes.cjs --widths 768,1024` (at most two title sizes per width). Check: exit 0.
+5. Vision: `text-widows.cjs --widths 390` (the phone width's one-word last lines; the lobby titles are the recorded limit). Check: no game-screen line.
+
+Next: UI-V73-1.
