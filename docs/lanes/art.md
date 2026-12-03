@@ -8094,3 +8094,13 @@ Queue, two-hundred-and-fifty-sixth (2026-12-03)
 1. Sins at 320 by 568, 1x, direct check of the seven 288s at 57 px (the smallest phone's 1x band, as queue 226 used): `python3 -I tools/playtest/win-psnr.py 57 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
 2. Lobby at 320 by 568, 1x, re-run after main's latest changes (the smallest phone's lobby at 1x): `SIZES=320x568@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-fifty-sixth, results (2026-12-03)
+1. The seven sins' 288s at 57 px (direct, the smallest phone's 1x band): DONE, all at or above 39 dB. Lowest sloth 45.1; greed 45.9.
+2. Lobby at 320 by 568, 1x: DONE, nothing to measure (RESULT: no raster icons on these routes, 1 vector skipped). The phone lobby shows no dice at this width (queue 196 item 1).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-fifty-seventh (2026-12-03)
+1. Sins at 320 by 568, 2x, direct check of the seven 288s at 100 px (as queue 241 used), re-run after main's latest changes: `python3 -I tools/playtest/win-psnr.py 100 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest recorded.
+2. Paytable (slots) at 1366 by 768, 2x, re-run after main's latest changes (queue 237 ran it once): `SIZES=1366x768@2 IDS=slots CLICK=1 node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any copy under 39 dB named.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
