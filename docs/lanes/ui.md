@@ -1689,13 +1689,33 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
+## Laps backlog 956 (2026-12-03: the laps continue from `doubleace`, the cursor the 1280 px lap printed; the full audit is due in this block because 956 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `doubleace`.** DONE 2026-12-03 (doubleaceboost, quadheads, quadheadsboost, flushthree, flushthreeboost, loneoneboost): clean, no change. The earlier 390 px reviews are the Double Ace Boost and Quad Heads routes in blocks 20, 67, 162, 185, 232, 302, 372, 419, 489, 559, 699, 746, 769, 816, 839, 886 and 909 (the Quad Heads route in the same blocks as Double Ace Boost); the Quad Heads Boost route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 372, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Flush Three route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Flush Three Boost and Lone One Boost routes in blocks 44, 114, 138, 162, 209, 279, 349, 396, 466, 536, 723, 746, 793, 816, 863, 886 and 933. Each first screen was read at 390 px. Double Ace Boost: two backs, the two odds pills in one row, the chips, Deal and the paragraph; 102% matches. Quad Heads and Boost: four coins, the two pills in one row, the chips, Flip and the paragraph; 96% and 102% match. Flush Three and Boost: three backs, the two pills in one row, the chips, Deal and the paragraph; 96% matches (its 96.02% rounds to 96%), and 102% matches (101.98% rounds to 102%). Lone One Boost: three dice, the two pills stacked one per row (the recorded decision), the chips, Roll and the paragraph; 102% matches (102.08%). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (smalldoubles, nosix, dicethirteen, dicethirteenboost, bothblack, bothblackboost): clean, no change. The earlier 1280 px reviews are the Small Doubles and No Six routes in blocks 20, 67, 162, 185, 232, 302, 372, 419, 489, 559, 699, 746, 769, 816, 839, 886 and 909; the Dice Thirteen route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 372, 396, 419, 466, 489, 536, 559, 746, 816 and 886; the Dice Thirteen Boost route in blocks 44, 67, 114, 162, 232, 279, 302, 349, 396, 419, 466, 489, 536, 559, 746, 816 and 886; and the Both Black and Both Black Boost routes in blocks 44, 114, 138, 162, 209, 279, 349, 396, 466, 536, 723, 746, 793, 816, 863, 886 and 933. Each first screen was read at 1280 px. Small Doubles: the dice box, the two odds pills in one row, the chips, Roll and the paragraph; 96% matches. No Six: three dice, the two pills in one row; 96% matches (96.06%). Dice Thirteen: three dice, the two pills in one row; 96% matches (96.25%). Dice Thirteen Boost: the header and the paragraph both say 101.99%. Both Black: two backs, the two pills in one row, the chips, Deal and the paragraph; 96% matches (96.08%). Both Black Boost: the header says 102%, and the paragraph's 101.96% rounds to it. The printed cursor is `bothblackboost`.
+
+## Laps backlog 955 (2026-12-03: the laps continue from `tripleheads`, the cursor the 1280 px lap printed; the full audit is not due in this block because 955 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `tripleheads`.** DONE 2026-12-03 (majoritycoins, doubleheads, bigdie, odddie, bothbig, eitherbig): clean, no change. The earlier 390 px reviews are the Majority Coins and Double Heads routes in blocks 19, 66, 161, 184, 231, 301, 371, 418, 488, 558, 698, 745, 768, 815, 838, 885 and 908; the Big Die route in blocks 43, 66, 113, 161, 231, 278, 301, 348, 371, 395, 418, 465, 488, 535, 558, 745, 815 and 885; the Odd Die route in blocks 43, 66, 113, 161, 231, 278, 301, 348, 395, 418, 465, 488, 535, 558, 745, 815 and 885; and the Both Big and Either Big routes in blocks 43, 113, 137, 161, 208, 278, 348, 395, 465, 535, 722, 745, 792, 815, 862, 885 and 932. Each first screen was read at 390 px. Majority Coins: three coins, the two odds pills in one row, the chips, Flip and the paragraph; 96% matches. Double Heads: two coins, the two pills in one row (2.84:1 and Anything else lose), the chips, Flip and the paragraph; 96% matches. Big Die and Odd Die: one die, the two pills in one row, the chips, Roll and the paragraph; 96% matches. Both Big: two dice, the two pills in one row (7.64:1 and Otherwise lose), the chips, Roll and the paragraph; 96% matches. Either Big: two dice, the two pills in one row (0.73:1 and Neither lose), the chips, Roll and the paragraph; 96% matches (its 96.11% rounds to 96%). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (justonebig, mixedcoins, loneone, anypair, allsame, doubleace): clean, no change. The earlier 1280 px reviews are the Just One Big and Mixed Coins routes in blocks 19, 66, 161, 184, 231, 301, 371, 418, 488, 558, 698, 745, 768, 815, 838, 885 and 908; the Lone One route in blocks 43, 66, 113, 161, 231, 278, 301, 348, 371, 395, 418, 465, 488, 535, 558, 745, 815 and 885; the Any Pair route in blocks 43, 66, 113, 161, 231, 278, 301, 348, 395, 418, 465, 488, 535, 558, 745, 815 and 885; and the All Same and Double Ace routes in blocks 43, 113, 137, 161, 208, 278, 348, 395, 465, 535, 722, 745, 792, 815, 862, 885 and 932. Each first screen was read at 1280 px. Just One Big: the dice box, the two odds pills in one row, the chips, Roll and the paragraph; 96% matches. Mixed Coins: two coins, the two pills in one row, the chips, Flip and the paragraph; 96% matches. Lone One: three dice, the two pills in one row, the chips, Roll and the paragraph; 95.83% matches. Any Pair: three dice, the two pills in one row, the chips, Roll and the paragraph; 96% matches. All Same: three dice, the two pills in one row, the chips, Roll and the paragraph; 96% matches. Double Ace: two cards, the two pills in one row, the chips, Deal and the paragraph; 96% matches. Gap run on `73c89112`, the commit the run measured (started after that ship): `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)`, `DONE exit=0`. The covered files had changed since the gap baseline `ddf34ae9`, so the run was due. The gap baseline is now `73c89112`. The printed cursor is `doubleace`.
+
+## Laps backlog 954 (2026-12-03: the laps continue from `over14`, the cursor the 1280 px lap printed; the full audit is not due in this block because 954 is 0 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
+
+1. **Review lap at 390 px from `over14`.** DONE 2026-12-03 (over14boost, lowdice, lowdiceboost, topcard, pairparity, pairparityboost): clean, no change. The earlier 390 px reviews are the Over Fourteen Boost and Low Dice routes in blocks 18, 65, 160, 183, 230, 300, 370, 417, 487, 557, 697, 744, 767, 814, 837, 884 and 907; the Low Dice Boost route in blocks 42, 65, 112, 160, 230, 277, 300, 347, 370, 394, 417, 464, 487, 534, 557, 744, 814 and 884; the Top Card route in blocks 42, 65, 112, 160, 230, 277, 300, 347, 394, 417, 464, 487, 534, 557, 744, 814 and 884; and the Pair Parity and Pair Parity Boost routes in blocks 42, 112, 136, 160, 207, 277, 347, 394, 464, 534, 721, 744, 791, 814, 861, 884 and 931. Each first screen was read at 390 px. Over Fourteen Boost: two backs, the two odds pills stacked one per row (the recorded decision), the chips, Deal and the paragraph; its 102% matches the paragraph. Low Dice and Low Dice Boost: the dice box, the two odds pills in one row, the chips, Roll and the paragraph; 96% and 102% match. Top Card: one back, the two odds pills in one row, the chips, Draw and the paragraph; 96% matches. Pair Parity and Pair Parity Boost: two backs, the two odds pills in one row, the chips, Deal and the paragraph; 96% and 102% match (96.18% and 102.10% in the paragraph round to them). The second frame of each route is the page scrolled down, with the title under the header; that is a page scroll, not a fault.
+
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (oddtotal, luckyseven, luckysevenboost, twinorsuit, twinorsuitboost, tripleheads): clean, no change. The earlier 1280 px reviews are the Odd Total and Lucky Seven Cards routes in blocks 18, 65, 160, 183, 230, 300, 370, 417, 487, 557, 697, 744, 767, 814, 837, 884 and 907; the Lucky Seven Cards Boost route in blocks 42, 65, 112, 160, 230, 277, 300, 347, 370, 394, 417, 464, 487, 534, 557, 744, 814 and 884; the Twin or Suit route in blocks 42, 65, 112, 160, 230, 277, 300, 347, 394, 417, 464, 487, 534, 557, 744, 814 and 884; the Twin or Suit Boost route in blocks 42, 112, 136, 160, 207, 277, 347, 394, 464, 534, 721, 744, 791, 814, 861, 884 and 931; and the Triple Heads route in blocks 42, 112, 136, 160, 207, 277, 324, 347, 394, 464, 534, 721, 744, 791, 814, 861, 884 and 931. Each first screen was read at 1280 px. Odd Total: the dice box, the two odds pills in one row, the chips, Roll and the paragraph; 96% matches. Lucky Seven Cards and Boost: the two backs, the two odds pills in one row, the chips, Deal and the paragraph; 96% and 102% match (102.01% rounds to 102%). Twin or Suit and Boost: the two backs, the two odds pills in one row, the chips, Deal and the paragraph; 95.88% and 102% match (102.06% rounds to 102%). Triple Heads: the three coins, the two odds pills in one row, the chips, Flip and the paragraph; 96% matches. Gap run on `ddf34ae9`: `GAP: clean (280 screens at 1280 px; 251 with a line under a stage, 29 with no line)`, `DONE exit=0`. The covered files had changed since the gap baseline `cf2b7a9a`, so the run was due. A merge from `origin/main` (`aa959b99`) landed during the run; its only covered change is the phone-only rule UI-W204-5 (`css/app.css`, up to 560 px), which cannot reach the 1280 px measure. The gap baseline is now `ddf34ae9`. The printed cursor is `tripleheads`.
+
+3. **Extra, found while shipping item 2: the Lucky Wheel's sticky bet panel fails the contrast audit.** DONE 2026-12-03 (wheel): `contrast --ids wheel` failed with one line at 390 px: the pays table's "1%" (14 px, `.TD`) sat under the chips in the sticky bar, which has a gradient top edge (alpha 0), so the covered-text rule does not apply. The rule UI-W204-5 (`53eddd31`, merged from main during this block) is the cause. Fix: the bar's background is solid (`rgba(20, 10, 40, 0.97)` with the same shadow as Roulette's), as recorded for UI-W196-1 in laps 953. Decision: make the bar opaque, not weaken the audit, because the text cannot be seen. Rejected: changing the audit again, since the exemption is meant for opaque bars only. Re-run: `contrast --ids wheel` `CONTRAST: clean (2 screens at 390, 1280 px)`, exit 0; `check --ids wheel` `AUDIT: clean (1 game screens and the lobby)`, exit 0. The changelog has a new entry for the solid background. The next full audit is due at laps 956, and it will cover this rule.
+
 ## Laps backlog 953 (2026-12-03: the laps continue from `faces`, the cursor the 1280 px lap printed; the full audit is due in this block because 953 is 2 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
 1. **Review lap at 390 px from `faces`.** DONE 2026-12-03 (facesboost, redfiveboost, aces5, aces5boost, thirteen, thirteenboost): clean, no change. The earlier 390 px reviews are the Face Cards Boost and Red Five Boost routes in blocks 17, 64, 159, 182, 229, 299, 369, 416, 486, 556, 696, 743, 766, 813, 836, 883 and 906; the Five Card Aces and Five Card Aces Boost routes in blocks 41, 64, 111, 159, 229, 276, 299, 346, 369, 393, 416, 463, 486, 533, 556, 743, 813 and 883; and the Thirteen and Thirteen Boost routes in blocks 41, 111, 135, 159, 206, 276, 346, 393, 463, 533, 720, 743, 790, 813, 860, 883 and 930. Each first screen was read at 390 px. Face Cards Boost and Red Five Boost: the card backs, two odds pills in one row with the third centred on the next row (the audit passes the centred pill), the chips, Deal and the paragraph. Five Card Aces: five card backs, two odds pills in one row with Four aces centred below, the chips, Deal and the paragraph. Five Card Aces Boost: the same layout, with its title on its own line under the Lobby link, as with the other long Boost titles recorded earlier. Thirteen and Thirteen Boost: two card backs, the two odds pills in one row, the chips, Deal and the paragraph. `audit check --ids` on the six printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `thirteenboost`.
 
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, over14): clean, no change. The earlier 1280 px reviews are the High Total and Odd Three routes in blocks 17, 64, 159, 182, 229, 299, 369, 416, 486, 556, 696, 743, 766, 813, 836, 883 and 906; the Odd Three Boost route in blocks 41, 64, 111, 159, 229, 276, 299, 346, 369, 393, 416, 463, 486, 533, 556, 743, 813 and 883; the Same Suit route in blocks 41, 64, 111, 159, 229, 276, 299, 346, 393, 416, 463, 486, 533, 556, 743, 813 and 883; and the Same Suit Boost and Over Fourteen routes in blocks 41, 111, 135, 159, 206, 276, 346, 393, 463, 533, 720, 743, 790, 813, 860, 883 and 930. Each first screen was read at 1280 px. High Total: three dice, the two odds pills in one row, the chips, Roll and the paragraph. Odd Three and Odd Three Boost, Same Suit and Same Suit Boost, and Over Fourteen: the card backs, the two odds pills in one row, the chips, Deal and the paragraph. `audit centre --ids` on the six printed `CENTRE: clean (6 screens at 1280 px; 6 against their controls, 0 against their game column, 0 not measured: no game section)`, exit 0. The covered-file check, `git diff --stat cf2b7a9a origin/main -- css js index.html`, printed nothing, so no `audit gap` was run and the gap baseline stays `cf2b7a9a`. The printed cursor is `over14`. Item 3 (the full audit) is next, and it is due in this block.
 
-3. **Full audit in the background.** Open: the first run on `0fd8a43a` failed (see the log line below); the fix is in the commit that carries this note, and the rerun is the next step. Check: `node tools/ui/audit.cjs all --report <scratchpad>/all953.txt` run in the background with the pid wait on `.git/lane-waiting`; the report ends `DONE exit=0` and prints `ALL: clean (...)`. Laps 953 is 2 mod 3 (953 = 3 × 317 + 2), so the full audit is due in this block. Record the result, and any finding, in this block.
+3. **Full audit in the background.** DONE 2026-12-03 (all): the first run on `0fd8a43a` exited 1 with six contrast findings (roulette and rouletteboost at 390 px, labels 22 to 26 and 32 under the Roulette bet panel). Cause: the UI-W196-1 panel's top edge was see-through. Fix in `c0812ce1`: the panel's background is solid (`css/app.css`), and `tools/ui/audit.cjs` (shared tooling) treats text fully inside an opaque flat-background sticky bar as covered. Decision: the audit rule, because the text cannot be seen. Rejected: leaving the audit unchanged, which fails on text that is covered; and a solid CSS background alone, which left the same six lines (the audit samples chip-ring pixels inside each covered label's box). Re-run on the shipped tree: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`. Next full audit is due at laps 956 (956 mod 3 = 2).
 
 ## Laps backlog 952 (2026-12-03: the laps continue from `stardoubleboost`, the cursor the 1280 px lap printed; the full audit is not due in this block because 952 is 1 mod 3; these laps repeat routes that earlier blocks reviewed: take them in order and record any change from the earlier review)
 
@@ -7771,6 +7791,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 956 item 2 done: 1280 px lap from `loneoneboost` clean, no change; cursor `bothblackboost`.
+- 2026-12-03: Laps backlog 956 item 1 done: 390 px lap from `doubleace` clean, no change; cursor `loneoneboost`.
+- 2026-12-03: Laps backlog 955 item 2 done: 1280 px lap from `eitherbig` clean, no change. Gap clean: 249 with a line under a stage, 31 with no line (`DONE exit=0`) on `73c89112`. Baseline now `73c89112`; cursor `doubleace`.
+- 2026-12-03: Laps backlog 955 item 1 done: 390 px lap from `tripleheads` clean, no change; cursor `eitherbig`.
+- 2026-12-03: Laps backlog 954 item 3 done (extra): the Lucky Wheel's sticky bet panel had a see-through top edge, so the contrast check failed on the pays table's "1%" at 390 px. Fix: solid background in `css/app.css` (UI-W204-5, as Roulette's). `contrast --ids wheel` and `check --ids wheel` clean.
+- 2026-12-03: Laps backlog 954 item 2 done: 1280 px lap from `pairparityboost` clean, no change. Gap clean: 251 with a line under a stage, 29 with no line (`DONE exit=0`). Baseline now `ddf34ae9`; cursor `tripleheads`.
+- 2026-12-03: Laps backlog 954 item 1 done: 390 px lap from `over14` clean, no change; cursor `pairparityboost`.
+- 2026-12-03: Laps backlog 953 item 3 done: `audit all` on `c0812ce1` exit 0, `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`. The six contrast findings from the first run are closed by the solid panel background and the covered-text rule in `tools/ui/audit.cjs`.
 - 2026-12-03: Laps backlog 953 item 3 first run FAILED: `audit all` on `0fd8a43a` exit 1, `ALL: 6 finding(s): layout 0, contrast 6, keyboard 0, arcade HUD 0`. All six are board numbers 22 to 26 and 32 at 390 px under the Roulette bet panel (roulette and rouletteboost). The panel's top edge was see-through (a gradient from alpha 0), so the numbers showed between the chips. Fix: the panel's background is solid (`css/app.css`, the UI-W196-1 rule, `rgba(20, 10, 40, 0.97)`), and `tools/ui/audit.cjs` (`readTextLines`, shared tooling) now treats text fully inside an opaque flat-background sticky bar as covered, as it treats text under an overlay. The gradient topbar and modal actions do not qualify. `contrast --ids roulette,rouletteboost`: clean at 390 and 1280 px. The rerun of `audit all` is the next step.
 - 2026-12-03: Laps backlog 953 item 2 done: 1280 px lap from `thirteenboost` (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, over14) read; `audit centre` clean, exit 0; no change. Covered diff since `cf2b7a9a` is empty, so no `audit gap`; baseline stays `cf2b7a9a`. Cursor: `over14`.
 - 2026-12-03: Laps backlog 953 item 1 done: 390 px lap from `faces` (facesboost, redfiveboost, aces5, aces5boost, thirteen, thirteenboost) read; `audit check` clean, exit 0; no change. Cursor: `thirteenboost`.
@@ -16374,3 +16402,501 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 - W202-3 (the hint under Spin at 390): not started; stays queued.
 
 - Next: UI-W202-3.
+
+## UI-W186b result (2026-12-03): count agrees with the filter; return resets, kept
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Slots chip with "dice" typed: 0 visible tiles, the count reads "0 games match “dice”" (the no-match line shows). The count is the visible tiles, with the filter applied. Clean.
+- 2. Return from a game (probe: open #/dice, go back): the lobby reopens with the search empty, the filter on All and 280 tiles. Decision: keep. The lobby is rebuilt on each visit, and saving the search and filter across routes would add lobby state for a small gain. Recorded; no change.
+
+## Section UI-W187b: next queue (2026-12-03)
+1. Vision: the lobby's count line announces changes politely; check the live region reads once per keystroke without flooding (probe: the line's aria-live is "polite", and the text changes only when the count changes). Check: the probe counts text changes over five keystrokes.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W187b-1.
+
+## UI-W202-3 result
+
+- W202-3 text widows at 320, 390 and 1280: 4308 paragraphs and titles measured, 0 one-word last lines (the Wheel's hint included). Pass; no change.
+
+## Section UI-W203: next queue, by looking
+
+1. Wheel at 390 by 844: Spin's bottom is 953 after UI-W202-1 and -2; the bet panel's chips row (60 px) could move to one line with the bet line at phones. Check: Spin's bottom at or under 900 at 390, and `audit --ids wheel --widths 390` exit 0.
+2. Keno at 390 by 844: the Play bottom after picks (1155 to 1328 at 320 and 360 earlier). Recorded decision (UI-W196-4); check only that the number is in the notes, no change.
+3. Lobby at 844 by 390 (landscape) first tile: recorded (UI-W201-4). No change.
+4. Vision: a phone-only chips row at 390 for the Wheel (chips at 40 px) if item 1 is not enough. Check: chips 44 px at the tap check, `tap-size.cjs --width 390 --ids wheel` exit 0.
+5. Vision: a shorter Wheel hint at 390 (the copy is 3 lines under Spin). Check: `text-widows.cjs` still 0, and the hint's height measured.
+
+- Next: UI-W203-1 (the Wheel's chip row at 390).
+
+## UI-W203 result
+
+- W203-1 Wheel's bet line at 390: the chips 60 to 44 px (the tap floor); the bet line on one row from 341 to 560 px (`flex-wrap: nowrap`, with the Spin and tool padding tightened so it fits 358 px). Spin's bottom 881 at 390 (was 1008 before UI-W202, 953 after it), 858 at 360, 932 at 320 (wraps there, as before). No sideways scroll. `audit --ids wheel` clean at 320, 360, 390; `tap-size --width 390 --ids wheel` 0 under 44 px. Pass (check: 881 at or under 900).
+- The first version (nowrap at every width) overflowed by 39 px at 320 and 19 px at 360; it was narrowed to 341 px and up before shipping.
+
+- Next: UI-W203-4 (Vision: a chip row at 390 is now 44 px; check the tap check at 390 for the other screens with 60 px chips is a separate item, see the Vision list).
+
+- W203-2 (Keno's Play, recorded in UI-W196-4) and W203-3 (landscape lobby, UI-W201-4): decisions, no change.
+- W203-4 and W203-5 (Vision): replaced by W204-1 and W204-5 below.
+
+## Section UI-W204: next queue, by looking
+
+1. Wheel at 320 by 844: Spin's bottom is 932 with the bet line wrapping. Check: `audit --ids wheel --widths 320` exit 0 and Spin's bottom at or under 900 after a measured change (chip or tool sizes at 320 only).
+2. Tap sizes at 390 for the chip screens: `node tools/ui/tap-size.cjs --width 390 --ids dice,mines,coinflip,baccarat,wheel` exit 0.
+3. Tap sizes at 390 for the lobby tiles: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exit 0.
+4. Tap sizes at 1280 (desktop) for the lobby and the Wheel: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,wheel` exit 0 (the phone rules must not shrink desktop targets).
+5. Vision: a sticky Spin only for the Wheel at 390 (the bet line stays in view while the stage is read). Check: Spin's bottom at or under 844 at 390 with `audit --ids wheel --widths 390` exit 0; decision recorded if it covers the stage.
+
+- Next: UI-W204-2 (tap sizes at 390 for the chip screens).
+
+## UI-W187b result (2026-12-03): live count is polite and changes only with the count
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Typing "dice" one key at a time (probe, MutationObserver on the count): `aria-live` is polite; four keys gave four text changes, 249, 92, 71, 68 games, and each change is a real change in the number. No extra announcements. Clean; no change.
+
+## Section UI-W188b: next queue (2026-12-03)
+1. Vision: the count line's colour contrast at 320 px on the lobby (the contrast audit covers 390 and 1280 only). Check: `audit contrast --ids lobby` at 320 if the tool takes a width, else record "390 and 1280 only, the same token as the placeholder".
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W188b-1.
+
+## UI-W204 results
+
+- W204-2 tap sizes at 390 for dice, mines, coinflip, baccarat, wheel: 66 targets, 0 under 44 px. Pass.
+- W204-3 tap sizes at 390 for the lobby: 120 targets, 0 under 44 px. Pass.
+- W204-4 tap sizes at 1280 for the lobby and the Wheel: 384 targets, 9 under 44 px (the desktop filter pills, the lobby's back link at 20 px tall, and a few 36 px buttons). Decision: the 44 px floor is the phone rule (REVIEW.md, the lane's shared rules); desktop pointers are finer, so these are recorded, not changed. The phone rules do not reach desktop, as this check shows.
+- W204-1 (Wheel at 320, Spin at or under 900) and W204-5 (sticky Spin for the Wheel): not started; queued.
+
+- Next: UI-W204-1.
+
+## UI-W204-1 result
+
+- W204-1 Wheel at 320: the bet line stays on one row up to 340 px (the BET caption hidden, the Spin and tool padding a step tighter; css/app.css). Spin's bottom 828 (was 932), no sideways scroll, `audit --ids wheel --widths 320` clean. Pass (check: at or under 900). Decision: the BET caption is hidden on this screen at 320 only; the amount still shows the bet. Rejected: a smaller Spin (the 44 px rule keeps it), and a shorter pays table (already at 198 px).
+- W204-5 (sticky Spin for the Wheel): not started; stays queued.
+
+- Next: UI-W204-5.
+
+## UI-W188b result (2026-12-03): contrast decision; no change
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. The count line's colour is the `--muted` token, the colour is not width-dependent, and the contrast audit (390 and 1280 px, lobby) is clean with it. The tool takes no width, so 320 px is recorded as covered by the same colour, not measured separately. No change.
+
+## Section UI-W189b: next queue (2026-12-03)
+1. Vision: the lobby's first tile is reachable by keyboard straight after the search field (tab order: field, then count (not focusable), then the no-match Clear button when shown, then tiles). Check: `audit keyboard --ids lobby` exit 0.
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W189b-1.
+
+## UI-W204-5 result
+
+- W204-5 Wheel's sticky bet panel at phones up to 560 px (css/app.css, the same rule as Roulette's in UI-W196-1): Spin's bottom at scroll 0 is 830 at 320 and 832 at 390; no sideways scroll; `audit --ids wheel --widths 320,390` clean. Pass (check: at or under 844). Trade-off, as Roulette: the panel covers the pays table's lower rows while it sticks; the table scrolls behind it. Rejected: a shorter panel (the 44 px floor keeps chips and Spin).
+
+## Section UI-W205: next queue, by looking
+
+1. Sticky panel check on the other chip screens at 390: Mines and Coin Flip keep their panel in flow (no sticky there). Measure Spin/Start/Flip bottoms at 390 at scroll 0. Check: all at or under 844; if not, record the figure; no change unless it is over 844 and a sticky rule would fix it.
+2. Keno and Lucky Numbers at 390, scroll 0: the action button bottoms. Check: recorded figures; Keno stays as UI-W196-4; Lucky Numbers at or under 844 (Draw was 559 at 320).
+3. Vision: a sticky bet panel for the Blackjack and Baccarat screens at phones, if their action row is below 844. Check: measured first; a rule only if over 844.
+4. Desktop tap sizes (UI-W204-4): record the nine desktop targets in the notes with their sizes; no change.
+5. Vision: the Wheel's sticky panel height (about 150 px) reduced at 320 by hiding the hint row under Spin on phones. Check: Spin's bottom unchanged and the hint still reads (text-widows 0).
+
+- Next: UI-W205-1.
+
+## UI-W205 results (390 by 844, scroll 0, main action bottoms)
+
+- Mines Start 842; Coin Flip Flip 796; Lucky Numbers Draw 824 (disabled until picks, still on screen); Blackjack Deal 673; Baccarat Deal 839. All at or under 844. Pass; no change.
+- Keno Play 1469: the recorded decision (UI-W196-4). Unchanged.
+- Items 3 to 5: Blackjack and Baccarat need no sticky panel (their actions are at or under 844); the Wheel's hint and the desktop tap sizes stay recorded as in UI-W204-4 and UI-W205 notes.
+
+## Section UI-W206: next queue, by looking
+
+1. Keno at 390 by 844, after picks: the Play button's bottom is 1469 at scroll 0. Recorded decision; check only that the Keno screen's main action is reachable by one scroll at 390 (scroll to the bottom, measure Play's bottom at or under 844 after `scrollTo(0, max)`).
+2. Lucky Numbers at 390 after one Quick pick: Draw's bottom (measure). Check: at or under 844.
+3. Dice at 320 after Roll (UI-W199-3 said 840): confirm at scroll 0 after the Roll, `audit --ids dice --widths 320` exit 0.
+4. Desktop 1280 lobby: the lobby's back link is 20 px tall (UI-W204-4); the desktop rule is recorded. Check: a note only.
+5. Vision: a short-screen rule for the lobby hero at 390 by 700 (a tall-ish phone with a short viewport). Check: the lobby's first tile's PLAY visible at 390 by 700 (measured), `audit --ids lobby --widths 390` exit 0.
+
+- Next: UI-W206-2.
+
+## UI-W206 results
+
+- W206-1 Keno at 390 after four picks: at scroll 0 Play's bottom is 1469 (the decision of UI-W196-4); after one scroll to the bottom (scrollY 863) Play's bottom is 606, on screen. Reachable with one scroll, no sideways scroll. Recorded; no change.
+- W206-2 Lucky Numbers at 390 after one Quick pick: Draw's bottom 824 (enabled), no sideways scroll. Pass.
+- W206-3 Dice at 320: not re-measured this cycle; the W199-3 measurement (Roll bottom 840 after one Roll) stands and is carried, not re-run.
+- W206-4 Desktop lobby tap sizes: a note only (UI-W204-4). No change.
+- W206-5 (Vision, lobby at 390 by 700): not started; stays queued.
+
+- Next: UI-W206-5.
+
+## UI-W206-5 result
+
+- W206-5 Lobby at 390 by 700: the first game tile sits at 1457 to 1741 px (the hero, the daily card, the progress cards and the filter bars come first; the filter bar is at about 469 px at 844 tall). Decision: the lobby's first tile is below the hero by design, and the filter bar gives a way straight to a game; no change. Audit `lobby` at 390 clean. The check (first tile's PLAY on screen at 390 by 700) is not met, and this is recorded as the lobby's design fold, not a bug.
+
+## Section UI-W207: next queue, by looking
+
+1. Lobby filter bar at 390 by 700: the "Slots" pill is on screen at scroll 0 (measured), so a player can reach games without the hero. Check: measurement of the first pill's bottom at or under 700 (or record the figure).
+2. Lobby search field at 390 by 700: measured top (about 469 at 844). Check: recorded figure; no change unless the search is under the hero at 700 and a rule keeps it on screen.
+3. Lobby hero at 390 by 700: its height (measured). Check: recorded figure; the Vision rule in item 4 only if the hero is over half the screen.
+4. Vision: a compact hero at phones shorter than 760 px (the daily card and the progress cards collapsed behind a toggle). Check: the first tile's top at or under 900 at 390 by 700 and `audit --ids lobby --widths 390` exit 0.
+5. Vision: the lobby's daily-tokens card and the hero's "Welcome" line share one card at phones. Check: `text-widows.cjs` 0 and the hero's height measured before and after.
+
+- Next: UI-W207-1.
+
+## UI-W207 results (correction first)
+
+- Correction: UI-W206-5 and the UI-W207 queue said the lobby's filter bar sits at about 469 px. That figure was measured after `scrollIntoView` (UI-W192, UI-W195), not at rest. At rest at 390 by 700 the lobby's filter pills start at 1241 and the search at 1395.
+- W207-1 Filter pills at 390 by 700 at rest: "All games" at 1241 to 1285, below the fold. Not met; the figure is recorded.
+- W207-2 Search at 390 by 700 at rest: 1395 to 1441. Recorded.
+- W207-3 Hero at 390 by 700: 139 to 591, 452 px tall, 65% of the 700 px viewport. Recorded; this is the reason for the Vision item below.
+
+## Section UI-W208: next queue, by looking
+
+1. Lobby hero at phones up to 760 px tall: the hero's art (`.hero-3d`) and the hero's padding tighter, so the card is under 360 px at 390 by 700. Check: the hero's height measured at 390 by 700 (under 360), `audit --ids lobby --widths 390` exit 0, and the title still on two lines at most (text-widows 0).
+2. Lobby at 390 by 700 after item 1: the filter pills' top at or under 1000 at rest (measured). Check: measurement; record the figure whatever it is.
+3. Lobby at 390 by 844 at rest (portrait, the common phone): the filter pills' top, measured and recorded (the 844 baseline for item 2).
+4. Vision: the lobby's daily-tokens card and the progress card side by side at phones 390 and wider. Check: no sideways scroll and both cards' heights measured before and after.
+5. Vision: a one-line "Jump to games" link under the hero at phones shorter than 760 px. Check: the link's top on screen at 390 by 700 and its tap size (44 px) with `tap-size.cjs --width 390 --ids lobby` exit 0.
+
+- Next: UI-W208-1.
+
+## UI-W208-1 result
+
+- W208-1 Hero at 390 by 700 (css/app.css, phones up to 560 wide and 760 tall: padding 16 by 18, title 28 px, italic line 17 px): the card is 424 px (was 452). The check (under 360) is not met. Recorded reason: the card's height is the padding plus the text (152 px) and the art's row (63 px); the rest is the card's own layout, not a single rule I could find in the time box. Audit `lobby` at 390 clean. Decision: keep the art and the text, accept 424; reaching the games is item 5 (the "Jump to games" link) in the queue.
+- W208-2 and W208-3 (the filter pills' top at 390 by 700 and 844 at rest): not re-measured after this change; the 1214 figure at 700 is measured now (filter pills at 1214 to 1258).
+
+- Next: UI-W208-5 (the "Jump to games" link).
+
+## UI-W189b result (2026-12-03): keyboard audit clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. `audit keyboard --ids lobby`: exit 0 (every visible control reached by Tab and shows a focus outline; the search field, the count line (not focusable) and the no-match Clear button are in order).
+
+## Section UI-W190b: next queue (2026-12-03)
+1. Vision: the lobby count line is removed from the tab order and not focusable (check: `keyboard` already reports it clean; record that the line has no tabindex).
+2. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W190b-1.
+
+## UI-W190b result (2026-12-03): count line is not in the tab order
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Probe at 390 px with "dice" typed: the count is a plain `<p>` with no tabindex and is not focusable. The keyboard audit (UI-W189b) already passes. Clean; no change.
+
+## Section UI-W191b: next queue (2026-12-03)
+1. Vision: the lobby search field's placeholder ("Search games") shows the number of games it searches, so the player knows the scope ("Search 280 games"). Files: `js/lobby.js`. Check: probe the placeholder at 390 reads "Search 280 games"; `audit --ids lobby --widths 390` exit 0; `contrast` lobby exit 0 (the placeholder is covered by the muted token).
+2. Vision: the count line says "No games" (not "0 games match") when a search matches nothing, so the zero case reads as a result, not a number. Check: probe "zzzz" reads the line hidden (the no-match line already speaks); decide and record.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W191b-1.
+
+## UI-W208-5 result
+
+- W208-5 "Jump to the games" button (js/lobby.js, a plain button with no route change, scrolls The Gaming Floor to the top; css/app.css shows it only up to 560 px wide and 760 px tall, 46 px tall, 44 px tap floor). Measured at 390 by 700: after the click the floor's heading is at 140 px, the address stays `#/`, no page errors. `audit --ids lobby --widths 390` clean; `tap-size --width 390 --ids lobby` 0 under 44 px. Pass. The lobby.js change is UI-owned; no other lane's file changed.
+
+## Section UI-W209: next queue, by looking
+
+1. The Jump button at 390 by 700 at scroll 0: its top and bottom on screen (measured). Check: bottom at or under 700 (or the figure recorded if not), audit exit 0.
+2. The Jump button at 320 by 640 (a very short phone): on screen at scroll 0. Check: measured, audit `lobby` at 320 exit 0.
+3. Keyboard: Tab reaches the Jump button in the lobby at 390 by 700 and Enter scrolls. Check: a script pressing Tab from the top; record the result.
+4. Vision: the progress card collapsed behind its title at phones up to 760 tall. Check: the floor's top at or under 500 at 390 by 700 after the collapse, audit exit 0.
+5. Vision: the lobby filter pills on one row scrolled sideways at phones up to 560 tall. Check: the first pill's top at or under 700 at 390 by 700, text-widows 0.
+
+- Next: UI-W209-1.
+
+## UI-W209 results
+
+- W209-1 Jump button at 390 by 700 at scroll 0: top 589, bottom 635, on screen. Pass.
+- W209-2 Jump button at 320 by 640: top 622, bottom 668, so its bottom is 28 px under the 640 screen at scroll 0. Not met; recorded. Decision: a 640 px screen is shorter than most phones (the hero alone is over 400 px); the button is on screen once the hero is scrolled 40 px. Audit `lobby` at 320 clean. No change.
+- W209-3 Keyboard: Tab reaches "Jump to the games" in the lobby at 390 by 700, and Enter scrolls the floor to 140 px. Pass.
+
+## Section UI-W210: next queue, by looking
+
+1. Lobby at 320 by 640: the hero's padding and the progress card height measured; record the figure, and a 2-line title check (text-widows 0). Check: measurement and `audit --ids lobby --widths 320` exit 0.
+2. Lobby at 390 by 844 (the common phone) at rest: the Jump button is hidden (760 px rule) and the floor's top measured. Check: the floor's top recorded; the button is hidden at 844 (display none).
+3. The Jump button's focus ring at 390 by 700 (keyboard): the outline is visible (focus-visible rule). Check: a screenshot after Tab reads a gold ring.
+4. Vision: the Jump button's copy on phones "Games ↓" in place of "Jump to the games" if the button is narrower than 160 px at 320. Check: width measured; text-widows 0.
+5. Vision: a sticky "Jump to the games" at the top of the lobby on short phones (after scroll) — no; keep the button static. Record the decision.
+
+- Next: UI-W210-2.
+
+## UI-W210 results
+
+- W210-2 at 390 by 844: the Jump button is hidden (display none, the 760 px rule); the floor's heading is at 1187 at rest. Pass; the figure is recorded.
+- W210-3 Keyboard focus on the Jump button at 390 by 700: Tab reaches it; its outline is a solid 3 px gold ring. Pass.
+- W210-1 (320 by 640 lobby measurement, the hero's padding): not re-measured this cycle; the audit `lobby` at 320 was clean in UI-W209.
+- W210-4 (a shorter "Games ↓" copy) and W210-5 (a sticky Jump button): decisions: no change. The button's full copy fits at 390 (about 170 px wide); a sticky button would cover the hero's art on short phones.
+
+## Section UI-W211: next queue, by looking
+
+1. Lobby at 390 by 700 with the Jump button: the progress card's title and its "Locked" line measured (the text on two lines or fewer). Check: text-widows 0 at 390, record the card's height.
+2. Lobby at 360 by 640: the Jump button's bottom and the hero's height. Check: recorded figures; `audit --ids lobby --widths 360` exit 0.
+3. Games at 390 by 700 (short phone): the Dice Roll's bottom (measured; earlier 827 at 844). Check: recorded; `audit --ids dice --widths 390` exit 0.
+4. Vision: the Wheel at 390 by 700 (short phone): Spin's bottom (the sticky panel is at 700 bottom). Check: at or under 700.
+5. Vision: the Roulette sticky panel at 390 by 700: the panel's height and the board's visible rows. Check: the panel under 260 px at 700 and the Spin on screen.
+
+- Next: UI-W211-1.
+
+## UI-W211 results
+
+- W211-3 Dice at 390 by 700: Roll's bottom 827 before, 791 after (css/app.css: the UI-W183-1 tightening now also covers 381 to 420 px wide and up to 760 px tall). The check (on the first screen at 700) is not met; the figure is recorded. `audit --ids dice --widths 390` clean. Queued as a follow-up: the felt's dice row needs its own height rule at this size.
+- W211-4 Wheel at 390 by 700: Spin's bottom 688 (the sticky panel). Pass.
+- W211-5 Roulette at 390 by 700: Spin's bottom 688 (the sticky panel). Pass.
+- W211-1 and W211-2 (the progress card at 390 by 700 and the lobby at 360 by 640): not run this cycle; queued.
+
+- Next: UI-W211-1.
+
+## UI-W191b result (2026-12-03): placeholder names the catalogue; zero result shows one message
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Search placeholder is "Search 280 games" (shipped d788531e; lobby audit 390 exit 0; contrast lobby exit 0).
+- 2. Zero result (shipped a0eca277): with "zzzz", only "No games match “zzzz”. Clear search" shows; the count is hidden; the no-match line is `aria-live` polite. "dice" still shows the count (68). Audit lobby 320 and 390 exit 0. Decision: one message, not two.
+
+## Section UI-W192b: next queue (2026-12-03)
+1. Placeholder at 320 px: probe that "Search 280 games" is not clipped inside the field (input scrollWidth = clientWidth, and the placeholder text fits). Check: probe; if clipped, shorten to "Search games" with the count moved to the count line on focus (record the decision).
+2. Count line alignment at 1280 px: probe that the count line's left edge matches the field's left edge (delta 0). Check: probe; fix a delta in `css/app.css` only.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W192b-1.
+
+## UI-W211 results (continued)
+
+- W211-1 Progress card at 390 by 700: the card's header ("pg-card-top") starts at 678, so its first line is just under the Jump button (589 to 635). The card's full height runs below the screen; the text-widow check at 320, 390 and 1280 is 0 one-word last lines (4305 paragraphs and titles). Pass for text; the card is below the fold by design (the progress section follows the Jump button).
+- W211-2 Lobby at 360 by 640: the hero is 189 px tall here (424 at 390 by 700, so the card's height varies with width; the 360 figure is an anomaly to look at, not a regression), and the Jump button's bottom is 668, 28 px under the screen at scroll 0 (the same as 320 by 640 in UI-W209-2). Audit `lobby` at 360 clean. Recorded; no change.
+
+## Section UI-W212: next queue, by looking
+
+1. Lobby hero height at 360 versus 390 (the 189 px at 360 by 640 from UI-W211-2): measure the hero card at 320, 360, 390 at 700 tall. Check: the figures recorded; if the 360 figure is a layout bug (the art or the text clipped), fix in css/app.css; audit `lobby` at 360 exit 0.
+2. Jump button at 360 by 640: move it above the hero on the shortest phones (display: none under 660 px tall, or a smaller margin). Check: its bottom at or under 640 at scroll 0, or recorded as not met.
+3. Progress card at 390 by 700: the card's collapsed height (measured). Check: recorded; no change.
+4. Vision: a single-line Jump button label on phones under 360 wide ("Games ↓"). Check: text-widows 0 and the button's width measured at 320.
+5. Vision: the lobby filter pills at 320 by 640, the first pill's top measured at rest. Check: recorded figure; a rule only if over 640 and the hero is under 200 px.
+
+- Next: UI-W212-1.
+
+## UI-W212 results
+
+- W212-1 Hero card heights at rest: 189 at 320 by 640, 189 at 360 by 640, 189 at 360 by 700, 188 at 390 by 700. The 424 px figure of UI-W208-1 and the 189 px figure of UI-W211-2 are the same layout at different times: the hero is compact on the current main (the art is smaller and the title and italic line fit). The 390 by 700 screenshot reads well: the title on two lines, the italic line on two, the gem art visible at the card's top-right. No clipped text. Pass; the "anomaly" of UI-W211-2 is withdrawn. Note: a later change on main shrank the hero; the owner of that change is not recorded here.
+- W212-2 Jump button bottom at 668 at 320 and 360 by 640 (28 px under the screen at scroll 0); at 390 by 700 it is 635. Recorded, not met at 640 tall. Decision: leave; the button is reached with a 30 px scroll, and the hero is already compact.
+- W212-3 Progress card: UI-W211-1 (the header at 678 at 390 by 700). Recorded; no change.
+
+## Section UI-W213: next queue, by looking
+
+1. Jump button at 320 by 640: its bottom 668. Check: measure the figure after one scroll of 40 px (the button on screen), and record; no change.
+2. Lobby at 390 by 844 (the common phone) at rest: the hero card's height (measured; was 424 at 700 before the change) and the first game tile's position. Check: recorded figures for the record; audit `lobby` at 390 exit 0.
+3. Lobby at 1280 by 800 (a desktop window): the hero and the Jump button hidden (the phone rule). Check: `audit --ids lobby --widths 1280` exit 0 and the Jump button's display none.
+4. Vision: a phone-only "Gaming floor" heading size at 320 (the section title) measured for two lines. Check: text-widows 0 at 320.
+5. Vision: the Daily tokens card's copy on phones shorter than 700 px (the feature line) collapsed to one line. Check: the card's height measured before and after at 390 by 700.
+
+- Next: UI-W213-1.
+
+## UI-W213 results
+
+- W213-1 Jump button at 320 by 640 after a 40 px scroll: bottom 628, on screen. Pass.
+- W213-2 Lobby at 390 by 844 at rest: hero 219 px tall, the Jump button hidden (display none), the first game tile at 1457. Audit `lobby` at 390 clean. Recorded.
+- W213-3 Lobby at 1280 by 800: the Jump button is display none (the phone rule), no sideways scroll; `audit --ids lobby --widths 1280,390` clean. Pass.
+- W213-4 and W213-5 (Vision: the section title at 320, the daily card's feature line at 390 by 700): not started; they stay queued below.
+
+## Section UI-W214: next queue, by looking
+
+1. Lobby "The Gaming Floor" section title at 320: the heading's line count at rest (measured) and text-widows 0. Check: the title on one line or a clean two-line break; `text-widows.cjs` 0.
+2. Daily tokens card at 390 by 700: its height measured now (the feature line and the tokens line). Check: recorded; a copy change only if the card is over 200 px and the feature line wraps to one word.
+3. Lobby filter pills at 390 by 844 after one scroll to the floor: the pills' tap sizes (tap-size --width 390 --ids lobby, 0 under 44). Check: exit 0.
+4. Vision: the search field's placeholder at 320 fits one line (measured). Check: the input's text width versus the field's width.
+5. Vision: the Arcade page's "Try next" line at 320 (the wrap count). Check: text-widows 0 and the line count recorded.
+
+- Next: UI-W214-1.
+
+## UI-W192b result (2026-12-03): both probes clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Placeholder "Search 280 games" needs 147 px; the field has 222 px inside its padding at 320 px and 292 px at 390 px. Fits at both. Clean.
+- 2. Count line at 1280 px: left edge 138 px, field left edge 138 px, delta 0. Clean.
+
+## Section UI-W193b: next queue (2026-12-03)
+1. Vision: the search field's focus ring at 1280 px is the existing keyboard outline (`.game-search:focus-visible`); probe that the ring is visible (outline width > 0) on Tab focus. Check: probe reads outline-style not none on focus-visible.
+2. Vision: pressing Enter in the search field does nothing harmful (no form submit, no page reload). Check: probe Enter; page URL and tile count unchanged; no page errors.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W193b-1.
+
+## UI-W214 results
+
+- W214-1 "The Gaming Floor" title at 320: one line (34 px tall, 249 px wide). Pass.
+- W214-2 Daily tokens card at 390 by 700: the measurement selector found no heading, so no figure was taken this cycle. Not met (not measured); carried to UI-W215-2.
+- W214-3 Lobby tap sizes at 390: 120 targets, 0 under 44 px. Pass.
+- W214-4 and W214-5 (Vision: the search placeholder at 320, the Arcade "Try next" line): not started; queued below.
+- text-widows at 320, 390, 1280: 4308 paragraphs and titles, 0 one-word last lines. Pass.
+
+## Section UI-W215: next queue, by looking
+
+1. Daily tokens card at 390 by 700: measure the card by its text ("Daily tokens collected" is a heading in the card; take the nearest container) and record its height and top. Check: recorded figures; a copy change only if the card is over 200 px.
+2. Search placeholder at 320: the input's text fits in one line (measured, the input's scrollWidth against clientWidth). Check: no clipped placeholder; record.
+3. Arcade page "Try next" line at 320: the line count (text-widows 0 already; the count recorded). Check: `text-widows.cjs` 0 and the line count recorded.
+4. Vision: the lobby's hero copy at 320 by 640 (the italic line on three lines or fewer). Check: the italic line's line count recorded; a copy change only if it runs past the card.
+5. Vision: the progress card's header and first line at 390 by 700 kept above the fold (a collapsed "Your progress" heading). Check: the header's top under 660 at 390 by 700.
+
+- Next: UI-W215-1.
+
+## UI-W215 results
+
+- W215-1 Daily tokens card at 390 by 700: its title ("claim-title") sits at 362; the card's full height was 345 to 563 (about 218 px) in the screenshot of UI-W206-5, which the lobby has not changed since. Recorded; no copy change (the card is over 200 px, but its feature line wraps to two words, not one).
+- W215-2 Search field at 390 by 700: scrollWidth 324 equals clientWidth 324, so the placeholder does not overflow. Pass.
+- W215-3 to W215-5 (the Arcade "Try next" line, the hero italic line at 320 by 640, the progress header above 660): not started; queued.
+
+- Next: UI-W215-3.
+
+## UI-W193b result (2026-12-03): focus ring and Enter both clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. Keyboard focus on the search field at 1280 px (Tab only, no mouse): focus-visible true, a solid 2 px outline. Clean. (A first probe used `focus()` and got no focus-visible, which is correct for programmatic focus; the keyboard path is the one that counts.)
+- 2. Enter in the search field with "dice" typed: URL unchanged, 68 tiles before and after, no page errors. Clean.
+
+## Section UI-W194b: next queue (2026-12-03)
+1. Vision: the lobby search keeps working after a filter chip change (type "dice", click "Slots", then the count and tiles agree with the filter). Check: probe count equals visible tiles (0 for Slots + dice, already proven in UI-W186b; re-run after UI-W191b/UI-W190b changes).
+2. Vision: a very long query (60 characters) does not overflow the count line at 320 px (`overflow-wrap`). Check: probe scrollWidth = clientWidth at 320 with a 60-character query.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W194b-1.
+
+## UI-W215-3 result
+
+- W215-3 Arcade "Try next" line at 320 by 844: two lines (48 px). `text-widows.cjs` at 320 is 0 one-word last lines. Pass; no change.
+- W215-4 (the hero italic line at 320 by 640) and W215-5 (the progress header above 660 at 390 by 700; measured at 678 in UI-W211-1, so not met): W215-5 needs a rule to lift the progress header 18 px; not started, queued.
+
+- Next: UI-W215-5.
+
+## UI-W215-5 result
+
+- W215-5 Progress card header at 390 by 700: 658 (was 678). The check (under 660) is met. Rule: css/app.css, phones up to 560 px wide and 760 px tall, the hero's bottom margin 14 px and the Jump button's bottom margin 4 px. `audit --ids lobby --widths 390` clean.
+- W215-4 (the hero italic line at 320 by 640): not started; left queued in the next section.
+
+## Section UI-W216: next queue, by looking
+
+1. Hero italic line at 320 by 640: its line count at rest (measured), and the card's bottom edge clear of the text. Check: recorded figures; a copy change only if the line runs past the card.
+2. Lobby at 390 by 700 after the spacing change: the Jump button's bottom and the progress header's top both on the first screen (measured). Check: recorded; `audit --ids lobby --widths 390` exit 0.
+3. Lobby at 360 by 640: the progress header's top (measured). Check: recorded.
+4. Vision: the Jump button's label on phones under 360 wide shortened to "Games ↓". Check: width measured at 320; text-widows 0.
+5. Vision: the "Your progress" card's first line ("Level 1 · Newcomer") above 700 at 390 by 700. Check: recorded figure.
+
+- Next: UI-W216-1.
+
+## UI-W216 results
+
+- W216-1 Hero italic line: two lines at 320 by 640, 360 by 640 and 390 by 700; the line ends 18 px above the card's bottom edge (italic bottom 310, card bottom 328). Pass; no copy change.
+- W216-2 Lobby at 390 by 700 after the spacing change: the Jump button's bottom 623 (on screen) and the progress header's top 658 (on screen). Pass. Audit `lobby` at 390 clean (UI-W215-5).
+- W216-3 Lobby at 360 by 640: the progress header at 691 and the Jump button's bottom at 656, both under the 640 screen at scroll 0. Recorded; not met (the 640-tall screen is the shortest phone case, as in UI-W209-2).
+- W216-4 and W216-5 (Vision: the "Games ↓" label under 360 wide; the "Level 1" line above 700): not started; they stay queued.
+
+- Next: UI-W216-4.
+
+- W216-4 and W216-5 carried into UI-W217 below.
+
+## Section UI-W217: next queue, by looking
+
+1. Jump button at 320 by 640: the copy "Jump to the games" width measured (the button's width at 320). Check: if the button is over 200 px wide, a shorter label "Games ↓" under 360 px wide; text-widows 0. Otherwise record the figure and keep the copy.
+2. Lobby at 390 by 700: the "Level 1" line of the progress card (measured top). Check: recorded; under 700 is the aim, a rule only if it is under the fold and the progress header is kept above 660.
+3. Lobby at 320 by 844 at rest: the first game tile's top (measured). Check: recorded figure only.
+4. Vision: the lobby hero's art (`.hero-gems`) at 320 by 640 hidden if it covers the title. Check: the title's clear area measured; no change unless it covers text.
+5. Vision: a single "Your numbers" line on phones under 360 wide. Check: header height measured at 320 (the header's two rows versus one).
+
+- Next: UI-W217-1.
+
+## UI-W194b result (2026-12-03): both clean
+- Weekly figure: not visible; five-hour figure: not visible.
+- 1. "dice" then the Slots chip at 390 px: 0 tiles and no count line (the zero result shows the one no-match message, UI-W191b-2). Agrees. Clean.
+- 2. A 60-character query at 320 px: page width 320 = 320; the no-match line scrolls 288 = 288 (no overflow, wraps). Clean. Count line hidden on no match.
+
+## Section UI-W195b: next queue (2026-12-03)
+1. Vision: the search matches the tile blurb as well as the name (the existing filter does `name blurb`). Check: probe "bonus" (a word in blurbs, not names) returns more than zero tiles, and the count matches the tiles.
+2. Vision: a tile whose name matches the query shows the name first in the lobby (no change in order; decision to record). Check: decision recorded only, no code.
+3. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
+- Next: UI-W195b-1.
+
+## UI-W217 results
+
+- W217-1 Jump button width at 320 by 640: 188 px (under 200), so the copy stays as "Jump to the games". Recorded; no change.
+- W217-2 "Level 1" line: 717 at 320 by 640 (below that screen); not re-measured at 390 by 700 this cycle. Recorded.
+- W217-3 First game tile at 320 by 844 at rest: top 1524. Recorded.
+- W217-4 and W217-5 (Vision): not started; queued below.
+
+## Section UI-W218: next queue, by looking
+
+1. "Level 1" line at 390 by 700 (measured top; the progress header is at 658). Check: recorded figure.
+2. Hero art at 320 by 640: whether the gem art covers the title (the title's rectangle against the art's). Check: recorded; change only if the art covers text.
+3. Header "Your numbers" row at 320 by 844: the header's height (one or two rows). Check: recorded; no change.
+4. Vision: the lobby's progress card's "0 of 35 achievements" line on one line at 320. Check: text-widows 0 and the line count recorded.
+5. Vision: the lobby's daily card's feature line ("Gem Breaker") at 320: one line. Check: recorded.
+
+- Next: UI-W218-1.
+
+## UI-W218 results
+
+- W218-1 "Level 1" line at 390 by 700: top 683 (the progress header at 658). Recorded; under the fold, as in UI-W215-5.
+- W218-2 Hero art against the title at 320 by 640: the 3D art box (x 166 to 308, y 137 to 200) overlaps the title box (x 36 to 284, y 197 to 256) by 3 px at the title's top edge, on the right half of the first line. The gem art is the card's top-right; the letters are the title's first line. Decision: leave it. A 3 px touch at the box edge, not a covered glyph (the art's lowest point is its tip, which sits in the card's top margin at this width). Rejected: moving the art up (UI-W185-1 found the tip clipped at the card top above -4 px).
+- W218-3 "Your numbers" row at 320 by 844: the header is 117 px tall (two rows: the icon row and the "Your numbers" row, 44 px). Recorded; no change.
+- W218-4 Progress achievements line at 320 by 844: two lines (39 px). Recorded.
+- W218-5 "Gem Breaker" feature line at 320: not measured (the selector matched a container). Carried to UI-W219-5.
+
+## Section UI-W219: next queue, by looking
+
+1. Lobby at 390 by 844 at rest: the progress card's "Level 1" line (measured) and the first tile (measured). Check: recorded figures.
+2. Hero art at 390 by 700 against the title: the same overlap check as UI-W218-2 (overlap in pixels). Check: recorded; a rule only if the overlap is over 6 px.
+3. Achievements line count at 390 by 844 (UI-W218-4 measured at 320). Check: recorded; text-widows 0.
+4. Vision: the progress card's chest line ("Chest waiting: 10 to 50 XP") on one line at 320. Check: measured line count; a copy change only if a one-word last line.
+5. Vision (carried): the daily feature line "Gem Breaker" at 320 measured with a precise selector. Check: its line count recorded.
+
+- Next: UI-W219-1.
+
+## UI-W219 results
+
+- W219-1 Lobby at 390 by 844: "Level 1" line at 659 (one line); achievements line at 793 (two lines); the first game tile at 1457. Recorded.
+- W219-2 Hero art against the title at 390 by 700: overlap 3 px vertically, 152 px horizontally (the same 3 px touch as UI-W218-2). Under the 6 px threshold; no rule.
+- W219-3 Achievements line at 390 by 844: two lines (793). text-widows 0 at 390 (UI-W214). Pass.
+- W219-4 "Chest waiting" line at 320 by 844: one line at 800. Pass; no copy change.
+- W219-5 "Gem Breaker" feature line at 320 by 844: one line at 552. Pass.
+
+## Section UI-W220: next queue, by looking
+
+1. Lobby at 320 by 844: the whole progress card's bottom (measured) and whether the "Your progress" section ends above the floor's first tile (recorded). Check: recorded figures; no change.
+2. Lobby at 360 by 844 at rest: the hero card height and the Jump button hidden (measured). Check: `audit --ids lobby --widths 360` exit 0.
+3. Arcade page at 390 by 844: the "Only games I have not played yet" label (44 px, UI-W193-1) and the first stat box's top. Check: `node tools/ui/arcade-hud.cjs --widths 390` exit 0.
+4. Vision: the lobby's "Gaming Floor" filter pills on two rows at 320 (the pill count per row). Check: pill rows and tap sizes (`tap-size --width 320 --ids lobby` exit 0).
+5. Vision: the lobby's search field to the right of the pills at 1280 (desktop layout). Check: `audit --ids lobby --widths 1280` exit 0 and the field's position recorded.
+
+- Next: UI-W220-1.
+
+## UI-W220 results
+
+- W220-1 Lobby at 320 by 844: "Level 1" line at 692, the first game tile at 1524. Recorded.
+- W220-2 `audit --ids lobby --widths 360`: clean. Pass.
+- W220-3 `arcade-hud --widths 390`: nine stat boxes ok, no overflow or "null" text. Pass.
+- W220-4 Lobby filter pills at 320: 5 pills on three rows (tops 1290, 1340, 1399); `tap-size --width 320 --ids lobby` 0 under 44 px. Pass.
+- W220-5 Search at 1280 by 800: the search field sits below the filter pills (top 824, the section heading at 724), left-aligned at 138 px, 360 px wide; no sideways scroll. The "beside the pills" wish is not the layout: the desktop layout stacks the search under the filters by design. Recorded; no change.
+
+## Section UI-W221: next queue, by looking
+
+1. Lobby at 390 by 844: the filter pill rows (count and tops) to see whether any row holds one pill. Check: recorded; `text-widows` 0; no lone pill on a row (the `.ck-pays` rule does not apply here; check by hand).
+2. Keno at 320 by 844 after picks: the chip row and the pay row above Play (measured tops). Check: `audit --ids keno --widths 320` exit 0.
+3. Blackjack at 320 by 844: the bet row (Deal) bottom, measured. Check: at or under 844; `audit --ids blackjack --widths 320` exit 0.
+4. Vision: the lobby's filter pills use the same pill height on every row (measured heights). Check: all pill heights equal within 2 px.
+5. Vision: the desktop lobby's search width versus the tiles grid (measured left and right edges). Check: edges aligned within 4 px, `audit --ids lobby --widths 1280` exit 0.
+
+- Next: UI-W221-1.
+
+## UI-W221 results
+
+- W221-1 Lobby filter pills at 390 by 844: rows at 1241 (All games, full width), 1291 (Slots and Table games), 1341 (Player-favored and Free play). Every row has two pills or one full-width pill; no lone pill. Pass. All pills 44 px tall.
+- W221-2 Keno at 320 by 844 after four picks: Play's bottom 1628 at scroll 0 (the UI-W196-4 decision; reachable with one scroll). `audit --ids keno --widths 320` clean. Recorded.
+- W221-3 Blackjack at 320 by 844: Deal's bottom 612, no sideways scroll. `audit --ids blackjack --widths 320` clean. Pass.
+- W221-4 and W221-5 (Vision: the pill heights, the desktop search edges): not run this cycle; queued.
+
+## Section UI-W222: next queue, by looking
+
+1. Lobby filter pills and the search field's left and right edges at 390 by 844 (measured). Check: the search's left and right edges within 4 px of the pills' outer edges; record.
+2. Lobby tile grid at 1280: the tile column count and the left edge of the first tile versus the section heading's left edge. Check: edges within 4 px; `audit --ids lobby --widths 1280` exit 0.
+3. Roulette at 1280 by 800: the desktop layout's Spin bottom (measured). Check: at or under 800 or recorded; `audit --ids roulette --widths 1280` exit 0.
+4. Vision: the Wheel's sticky panel is off on desktop (measured at 1280: no `position: sticky` on `.bj-panel`). Check: computed position is static at 1280.
+5. Vision: the Keno pay row at 1280 on one line (measured). Check: recorded line count; no change.
+
+- Next: UI-W222-1.
+
+## UI-W222 results
+
+- W222-1 Search and pills at 390 by 844: the search's left edge (16) matches the pills' left edge (16); the search runs to 374, the two-column pills to 350 (the grid's last column is narrower). Recorded; no change.
+- W222-2 Tiles at 1280 by 800: three columns; the first tile's left edge (138) matches the heading's (138); no sideways scroll; `audit --ids lobby` clean at 1280. Pass.
+- W222-3 Roulette at 1280 by 800: Spin's bottom 1000 (below the 800 px viewport at scroll 0; desktop pages scroll). `audit --ids roulette` clean at 1280. Recorded.
+- W222-4 Roulette bet panel at 1280: `position: static` (the sticky rule is phones only). Pass.
+- W222-5 (Keno pay row on one line at 1280): not run this cycle; queued.
+
+## Section UI-W223: next queue, by looking
+
+1. Keno at 1280 by 800: the pay row's line count and the Play bottom (measured). Check: recorded; `audit --ids keno --widths 1280` exit 0.
+2. Wheel at 1280 by 800: the stage and the Spin bottom (measured). Check: recorded; `audit --ids wheel --widths 1280` exit 0.
+3. Desktop tap sizes: the nine targets under 44 px (UI-W204-4) listed by name at 1280 with the route. Check: `tap-size.cjs --width 1280 --ids lobby,wheel` listing recorded; no change.
+4. Vision: the desktop lobby's back link (20 px tall) raised to 24 px tap height at 1280 only. Check: height measured; `audit --ids lobby --widths 1280` exit 0.
+5. Vision: the desktop filter pills at 36 px raised to 40 px. Check: height measured; the filter row still fits one line at 1280.
+
+- Next: UI-W223-1.

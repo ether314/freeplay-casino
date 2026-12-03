@@ -83,7 +83,20 @@ server.listen(0, '127.0.0.1', async () => {
         // 320 by 568 2x crown takes the 288 copy from the hero (1.52 times, the accepted limit in docs/lanes/art.md). All three park, bytes only.
         const isParked = (x) => (parkedRoute && x.inPaytable)
           || (WEBGL_OFF && (routeId === 'gem3d' || routeId === 'gemhd') && x.inPaytable)
-          || (routeId === 'lobby' && c.label === '320x568@2' && x.name === 'crown-288.webp')
+          // thirty-second queue, item 1: the narrow 2x lobby tiles take the 288 copy (lobby.js, sym3's default sizes); seven-288 at 189 px is 1.52 times,
+          // sharp (54 dB), bytes only, like the crown above.
+          || (routeId === 'lobby' && c.label === '320x568@2' && (x.name === 'crown-288.webp' || x.name === 'seven-288.webp'))
+          // thirty-third queue, item 2: the hero's diamond takes the 384 master on 2x phones (lobby.js `heroGems`, 158 px hint); the art tile at 200
+          // device px reuses that master through the shared URL, 1.92 times, bytes only (the same reuse family as the rows above).
+          || (routeId === 'lobby' && c.label === '320x568@2' && x.name === 'diamond.webp')
+          // twenty-ninth queue, item 2 (art lane, 2026-12-03): the lobby's crown at 1280 by 800, 1x with WebGL off is drawn at 83 device px, and its
+          // sizes say 124 px, so the 128 copy is 1.55 times (sharp: 48.6 dB at 83 px; the 96 copy reads 41.9 dB). Bytes only, accepted; the sizes
+          // belong to the ui lane's lobby (js/lobby.js), so this is a recorded limit rather than a change.
+          || (routeId === 'lobby' && c.label === '1280x800@1' && x.name === 'crown-128.webp')
+          // thirtieth queue, item 1 (art lane, 2026-12-03): the hero's diamond now takes diamond-192 at 155 px (lobby.js, the 1x narrow-phone hint), and
+          // the art tile at 100 px reuses that file through the shared URL: 1.92 times, sharp (45.5 dB at 155 px for the 192 copy). Bytes only, a
+          // recorded limit of the same-URL reuse (see the hero crown and the 320 by 568 2x crown above).
+          || (routeId === 'lobby' && c.label === '320x568@1' && x.name === 'diamond-192.webp')
           // the HD and Vault Paytable icons at 390 by 844, 2x: the 192 copy at 104 device px, 1.85 times (games lane, 600eda5d; art notes,
           // twenty-third item 2, measured 48.8 to 53.6 dB at 104 px). Bytes only, accepted.
           || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104);

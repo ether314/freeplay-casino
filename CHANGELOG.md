@@ -1,3 +1,41 @@
+## UI lane: the lobby's progress card starts higher on short phones
+
+On phones up to 560 px wide and 760 px tall the gap under the hero and under the Jump button is smaller, so the "Your progress" card starts 20 px higher (its header is at 658 px at 390 by 700, was 678).
+
+## UI lane: a search with no result shows one message
+
+With no match, the lobby shows only "No games match “zzzz”. Clear search", not a count line as well. Screen readers announce that line.
+
+## UI lane: Dice's Roll is 36 px higher on short 390 px phones
+
+On a 390 px phone up to 760 px tall, Dice's felt, slider, stat boxes and Roll button take the same tighter spacing that 320 and 360 px phones already had. Roll sits at 791 px (was 827); it is still below a 700 px screen, and that is recorded.
+## UI lane: the search placeholder names the number of games
+
+The lobby's search field reads "Search 280 games", so the player sees how many games it covers.
+
+## UI lane: a "Jump to the games" button on short phones
+
+On phones up to 560 px wide and 760 px tall the games sit well below the hero and the progress cards. A "Jump to the games" button now sits above them and scrolls to The Gaming Floor. It shows only on those short phones; the page address does not change.
+
+## UI lane: the Lucky Wheel's bet panel has a solid background on phones
+
+The Wheel's bet panel had a see-through top edge, so the pays table's numbers showed between the chips as the table scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
+## UI lane: the lobby's hero is a little shorter on short phones
+
+On phones up to 560 px wide and 760 px tall the hero card's padding, title and italic line are tighter, so the card is 28 px shorter (452 to 424 px at 390 by 700). The art and the text stay.
+
+## UI lane: the Lucky Wheel's Spin stays on the phone's first screen
+
+On phones up to 560 px the Wheel's bet panel (chips, bet line and Spin) sticks to the bottom edge while the wheel and the pays table are read. Spin is on the first screen at 320 and 390 px (bottom 830 and 832).
+
+## UI lane: the Lucky Wheel's bet line fits on one row at 320 px
+
+At 320 px the BET caption is hidden on the Wheel and the bet line stays on one row, so Spin is on the first screen (its bottom moved from 932 to 828 px). The amount still reads as the bet.
+
+## UI lane: the Lucky Wheel's bet line fits on one row at phone widths
+
+Between 341 and 560 px the Wheel's chips are 44 px and the bet line (the amount, the half and double buttons, and Spin) stays on one row, so Spin moved up from 1008 to 881 px at 390 px. At 320 px the line still wraps.
+
 ## UI lane: the Roulette bet panel has a solid background on phones
 
 The bet panel's top edge was see-through, so board numbers showed between the chips as the board scrolled under it. The panel's background is now solid, so the numbers slide under it and do not show through.
