@@ -14186,3 +14186,9 @@ Checks are passing with no new fault on the lobby, arcade, progress and Gem Swap
   4. Arcade contrast at 390 px: `node tools/ui/audit.cjs contrast --ids arcade --widths 390`, exit 0.
   5. Lobby focus return at 390 px: `node tools/ui/focus-return.cjs --width 390`, exit 0.
 - Next: UI-W130-1 (the hero canvas at 1440 by 900).
+- UI-W130 item 1 DONE: the hero canvas against `.hero-text` at 1440 by 900: canvas 643 to 912 px, text 252 to 617 px, 0 px overlap (exit 0).
+- UI-W130 item 2 DONE: `text-widows --widths 1024 --ids progress`: 649 paragraphs and titles, 0 one-word last lines (exit 0).
+- UI-W130 item 3 DONE: `tap-size gemswap --width 320`: 76 pointer targets, 0 under 44 px (exit 0).
+- UI-W130 item 4 DONE: `audit contrast --ids arcade --widths 390`: clean (exit 0).
+- UI-W130 item 5 DONE: `focus-return --width 390`: 294 dialogs, 0 failures (exit 0).
+- UI-W130 is closed with no new fault. Next: UI-W131, a new queue to be written in the next cycle from the lane goal, with at least one item that changes a file.
