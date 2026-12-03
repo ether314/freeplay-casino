@@ -267,10 +267,11 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
             h('button', {
               class: 'chip c' + v + (v === chip ? ' sel' : ''),
               'aria-label': 'Chip ' + fmt(v), // UI-W391-2 (cross-lane, one line): the name says the amount, as the visible text does
+              'aria-pressed': v === chip ? 'true' : 'false', // UI-W395-5 (cross-lane, one line): the selected chip is announced
               text: CURRENCY + v / 100,
               onclick: (e) => {
                 chip = v;
-                e.currentTarget.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.toggle('sel', c === e.currentTarget));
+                e.currentTarget.parentElement.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('sel', c === e.currentTarget); c.setAttribute('aria-pressed', c === e.currentTarget ? 'true' : 'false'); });
               },
             }),
           ),

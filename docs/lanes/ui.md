@@ -23305,3 +23305,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby: the "Clear search" button's name is unambiguous at 390 px. Check: probe the `.no-match-clear` name after typing `zzzz`.
 5. Game screens: the bet chips' pressed (selected) chip announces as selected. Check: probe `.chip.sel` for `aria-pressed` or `aria-checked` on roulette.
 - Next: UI-W395-3 (back link accessible name).
+
+## UI-W395 results (2026-12-03)
+- 1. Slots Paytable heading: "Gem Rush paytable", which names the game. Pass.
+- 2. (Tile caption order: not probed this pass; left open as UI-W396-2.)
+- 3. Back link name: "← Lobby". The arrow is read as a direction; accepted, no change.
+- 4. "Clear search" name after a no-match query: unambiguous. Pass.
+- 5. Roulette selected chip: no `aria-pressed` before, so the active chip was not announced. Fixed in `js/games/roulette.js` (cross-lane, one line on creation and one in the click handler): `aria-pressed` is "true" on the selected chip and moves on click. Verified: before Chip ₿5.00 true; after clicking the third chip, Chip ₿10.00 true, no page errors. The commit names this change.
+
+## Section UI-W396: next items
+1. Lobby: the tile caption order (name, then blurb) in the tile's text. Check: probe `a.tile` textContent order on the first tile.
+2. Lobby: the roulette and other chips' `aria-pressed` is not needed on the other games (only roulette has a selected chip). Check: grep `'.sel'` chip classes across `js/games` and list which games set a selected chip.
+- Next: UI-W396-1.
