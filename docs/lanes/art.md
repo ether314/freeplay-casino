@@ -127,13 +127,23 @@ Each has its check; take the first one with no block.
 
 Round forty-three is closed: items 1 to 5 pass. `tools/playtest/bigwin-shot.cjs` gained its density and route arguments (shipped with round forty-four).
 
+### Vision (round fifty-three, 2026-12-03; round fifty-two is closed: items 1 to 5 pass)
+
+1. (QUEUED) The games lane's 80 px request: check whether `js/games/slots.js` now requests the `-80` copies at 1x phones (`grep -n "\-80" js/games/slots.js`). If it does, re-measure `WIDTH=390 DPR=1 picture-sizes.cjs slots` and record the drawn sizes; if not, record it as still open (no edit to the games lane's file). Check: the grep result and the measure recorded.
+2. (QUEUED) The Gem Rush MEGA WIN at 2560 by 1440 2x (the large desktop): `node tools/playtest/bigwin-shot.cjs <dir> 2560 1440 2` and a read by eye of the ribbon and the amount's rule. Check: a read; the figure recorded as the ui handoff's fourth width (or not).
+3. (QUEUED) The tablet sheen copies at 601 px (the narrowest tablet width) at 2x: `WIDTH=601 HEIGHT=1024 DPR=2 picture-sizes.cjs slots`. Check: exit 0; the drawn sheen size recorded.
+4. (QUEUED) The Boost SPIN at 390 by 844, 3x (the Boost sheen's 3x phone): `WIDTH=390 DPR=3 picture-sizes.cjs slotsboost`. Check: exit 0, or each flagged copy named with its drawn size.
+5. (QUEUED) A notes check: every `cross-lane.md` line this lane wrote in round fifty-two names a file and a round; `grep -n "round fifty-two" docs/lanes/cross-lane.md` returns them. Check: the count recorded, and any line missing its file named.
+
+Round fifty-three: queue open (items 1 to 5). Next: item 1.
+
 ### Vision (round fifty-two, 2026-12-03; round fifty-one is closed: items 2 to 5 pass; item 1 is the ui lane's decision)
 
 1. (DONE 2026-12-03, PASS, the art side; the games lane's request is open) Eight `<name>-80.webp` copies (lossless, 80 px, from the 288 px masters, Lanczos) for star, topaz, seven-gem, ruby, bars, diamond, crown and emerald: 1.40 times the 57 device px a reel symbol draws at on 1x phones (under the 1.5 bar; the 144 px copies were 2.53 times), and 39 dB or better at 57 px against the master (lowest diamond 41.1 dB). Tried and not kept: 64 px (five under 39 dB, diamond 35.2) and 72 px (diamond 38.6). Total about 37 KB. `ref-check.cjs` does not check them, since no code requests them yet; the games lane's `spriteImg` change will bring them under it. Original item: the copies and the drawn-size list. Check: the copies exist; the drawn sizes recorded for the games lane (1.40 times). The games lane's request is in cross-lane.md.
 2. (DONE 2026-12-03, PASS, changed) Gem Rush at 768 by 1024, 2x: `picture-sizes.cjs slots` exit 1 on the SPIN sheen (256 px at 2.21 times: 116 device px drawn, the phone copy applied to tablets up to 900 px). Changed: `css/scene.css`, a media rule for 601 to 900 px wide screens at 2x and above draws the 128 px copies (base and Boost; 1.10 times). Re-measured: 768 by 1024 2x exit 0, 390 by 844 2x exit 0, the Gem Rush fingerprints match. Original item: the tablet portrait picture sizes. Check: the list recorded; any copy over 1.5 times named (named and fixed).
-3. (QUEUED) The SPIN button at 1280 by 800, 1x: the new desktop 48 px copy read by eye on a crop (`coin/spin-crop.cjs` pattern at DPR 1). Check: a read; the sheen is not blocky.
-4. (QUEUED) The pick-game screens at 320 by 568, 2x: a read of Pick Three by eye. Check: a read; no cut text, no softened art.
-5. (QUEUED) A fingerprint baseline note: the re-baseline of round fifty-one (114 routes) is in `docs/lanes/art.md`; check whether any of those routes' moves were not intended, by reading two of them at 390 by 844 (`shot.cjs`). Check: two routes read and recorded as intended, or a route named as a change to revisit.
+3. (DONE 2026-12-03, PASS, read) The SPIN button at 1280 by 800, 1x (`coin/bjd/spin-1280-1x-2x.png`, scratchpad, the 48 px desktop sheen copy): the SPIN label and the gold edge read sharp; the sheen is not in a still (it moves), so the copy's size is the measured check (picture-sizes flags nothing at 1280 2x or 1x desktop). Original item: the 48 px desktop copy by eye. Check: a read; the sheen not blocky.
+4. (DONE 2026-12-03, PASS, read; layout handed to ui) Pick Three of Ten at 320 by 568, 2x (`coin/bjd/pick3-320-2x.png`): the question tiles, velvet frame and text read sharp; no softened art. Layout, for the ui lane: the number grid wraps 4, 4, 2 at 320 wide, so tiles 9 and 10 sit at the fold, below the Draw button's line. Original item: a read of Pick Three at 320 by 568, 2x. Check: a read; no cut text, no softened art.
+5. (DONE 2026-12-03, PASS, read) The round fifty-one re-baseline's intended changes, two routes at 390 by 844 (`scratchpad/fp52/arcade.png`, `rps.png`): the arcade's extra height is the new "Today's pick" and stats rows (features and ui); `rps` shows the ui lane's pick-tile change with its art clean. Layout, for the ui lane: on `rps` the "Lose · the stake" pill wraps alone onto a third row beside "Win" and "Tie" pills. Original item: two routes read and recorded. Check: two routes read and recorded as intended.
 
 Round fifty-two: items 1 and 2 DONE (PASS). Queue open: items 3 to 5. Next: item 3.
 
