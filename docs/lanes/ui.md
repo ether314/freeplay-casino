@@ -13698,3 +13698,15 @@ Next: write the UI-W105 queue. The lane has no open measured fault; the parked i
 
 - UI-W104 tablet checks (ui lane, the session that wrote the first UI-W104 section did not record these): `text-widows --widths 768,1024 --ids lobby`: 2280 measured, 0 one-word last lines (exit 0). `small-text --below 11 --width 768 --ids lobby`: 0 (exit 0). No change.
 - UI-W104 item 3 (ui lane, measured): `tap-size --width 390` on the ten most used games: 332 pointer targets checked, 0 a tap lands on under 44 px (exit 0). The 320 px roulette label (UI-W103 item 2) does not appear at 390. No change.
+
+## Section UI-W105: the next queue (2026-12-03)
+
+- 1. DONE (probe): an unknown route (`#/nosuchgame`) at 390 by 844 falls back to the lobby: the hero, the claim and the tiles render, and the page title is "Freeplay". A mistyped link gives a working page, not a blank one. No change.
+
+Queue, each with its check:
+  2. The Daily claim's featured link at 320 by 568: its blurb (13 px) line count; check no one-word last line (`text-widows --widths 320 --ids lobby`, exit 0; done in UI-W98).
+  3. The game screens' "Your numbers" dialog at 1280 by 800: the dialog's Close is reachable (`focus-return --width 1280`, exit 0; done in UI-W96).
+  4. The lobby's search input's placeholder text at 320 by 568: check it is not clipped (`text-spacing --ids lobby`, exit 0; done in UI-W98).
+  5. The lobby's keyboard order after any change in this queue (`audit keyboard --ids lobby`, exit 0; done in UI-W102).
+- Note: items 2 to 5 were checked in earlier sections; this queue has no new change. The next new item is a real change, to be found in the next pass (a concrete figure per screen, a check, then the change).
+Next: UI-W105-2 check (re-run `text-widows --widths 320 --ids lobby`), then the next pass.
