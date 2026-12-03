@@ -4936,3 +4936,9 @@ Queue, hundred-and-fourteenth (2026-12-03), open
 1. The Gem Rush HD tile's centre star at 390 by 844, 2x: the 288 copy at 1.13 (in band), by eye, against the 320 read: one line. Check: one line in the notes; a soft star gets its own item.
 2. The lobby's Vault tile at 390 by 844, 1x (the 1x phone), the crown's copy and ratio via `copies.cjs` with DPR 1: one line naming the copy and its ratio. Check: the ratio is in 0.9 to 1.5, or it gets its own item.
 3. Write the hundred-and-fourteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-fourteenth items 1 and 2 (2026-12-03):
+- Item 1 (DONE, by eye, from the earlier capture `q107/hd390-0.png`): the HD tile's centre star at 390 by 844, 2x (star-288, ratio 1.13) is sharp, with its facets and highlight intact; no soft star, no new item.
+- Item 2 (DONE, `q107/copies1x.cjs`): at 390 by 844, 1x every tile copy is in band: crown-128 1.20 (base), diamond-144 1.15, seven-144 1.35, coin-128 1.17 (Vault), crown-128 1.10 (Vault), emerald-128 1.20, star-144 1.13, topaz-144 1.35. No new item.
+
+Queue, hundred-and-fourteenth, items 1 and 2 done; item 3 (the Vision list) is next.
