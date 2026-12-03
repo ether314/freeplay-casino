@@ -7368,3 +7368,5 @@ Queue, one-hundred-eighty-seventh (2026-12-03)
 2. Lobby at 1536 by 864, 1x, no scroll (the common Windows laptop, not yet measured): `SIZES=1536x864@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; the same check as item 1.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
 Queue, one-hundred-eighty-sixth, second session (2026-12-03, claude/festive-wright-aizz9r): item 1 re-measured against a fresh truth with the same figures (sloth 41.8, envy 40.7 lossy, pride 99 lossless at 293 px; nothing under 40 dB; no change). Item 2 was run by the other session above, so my sweep was stopped before it finished and writes nothing. Item 3 corrected: the ui lane did reply on origin/main (`cross-lane.md`, 2026-12-03, the 320 px Paytable note); answered there with a measurement, no change (the table is 264 px in a 252 px box, 12 px inside the dialog on both sides, not 2 px).
+
+Claimed 2026-12-03 by the art session on claude/festive-wright-aizz9r: queue 187 item 1 (the lobby at 1440 by 900, 1x), running now (results follow in the next ship).
