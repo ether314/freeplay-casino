@@ -7963,6 +7963,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 983 gap result: `audit gap` clean at `8c5edc03` (249 with a line under a stage, 31 without), exit 0; `origin/main` is `8c5edc03` with no covered change since, so the run covers the current tree and `8c5edc03` is the new baseline. Block 983 item 3, the full audit, is next.
 - 2026-12-03: Laps backlog 983 item 2 done: 1280 px lap from `longestrunboost` clean, no change; Exactly Two Boost, Coin Match Three Boost, Double Heads Boost, Triple Heads Boost, Majority Coins Boost and Big Die Boost returns checked by their simulators (102.0000% each); cursor `bigdieboost`. Next: the gap run on the shipped tree (`js/lobby.js` changed since `17a413d5`), then block 983 item 3, the full audit.
 - 2026-12-03: Laps backlog 983 item 1 done: 390 px lap from `vaultkeyboost` clean, no change; Cherry Scatter, Cherry Scatter Boost, Four Dice Hands, Four Dice Hands Boost, Longest Run and Longest Run Boost returns checked by their simulators (96.0187%, 101.9925%, 96.0000%, 102.0000%, 96.0000%, 102.0000%); `audit --ids` at 390 px is clean on the six; cursor `longestrunboost`. Block 983 item 2 (1280 px lap from `longestrunboost`) is next.
 - 2026-12-03: Laps backlog 982 item 2 done: 1280 px lap from `acefirst` clean, no change; Ace First Boost, Star Pair, Star Pair Boost, Low Three Boost, Vault Key and Vault Key Boost returns checked by their simulators (101.9803%, 96.0000%, 102.0000%, 101.9213%, 96.0000%, 102.0000%); cursor `vaultkeyboost`. Block 983 item 1 (390 px lap from `vaultkeyboost`) is next; 983 is an audit block, so its item 3 is the full audit.
@@ -18499,10 +18500,9 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 ## UI-V9f-4 result (2026-12-03): Enter on a game opens it
 - Probe: focused "Dice Climb" tile, Enter → `#/diceclimb`. No code.
 
-## UI-V9f-5 result (2026-12-03): the chip bar is one Tab stop
-- Before: Tab from the chip after an arrow went to the next chip (every chip was a Tab stop). Fix: the selected chip has tabindex 0 and the others -1, so the arrows move between chips (and select them, as before) and Tab leaves the bar to the search field. Probe after: Tab → `game-search`.
-- Check: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 (clean).
-- Next: UI-V9f-6 (queue to be written by the next section).
+## UI-V9f-5 result (2026-12-03): chips stay Tab stops (reverted)
+- Tried: a roving tabindex on the chips (selected chip 0, others -1), so Tab leaves the bar in one stop. Result: `keyboard` audit exit 1 on the lobby at 1280 ("Tab never reaches" Slots, Table games, Player-favored, Free play). The audit's rule (every visible control is Tab-reachable) is the repo's, so the change is reverted. Decision: the chips stay Tab stops; the arrow keys still move and select between them. Item dropped.
+- Check after revert: `node tools/ui/audit.cjs keyboard --ids lobby` → "KEYBOARD: clean (1 screens)".
 
 ## Section UI-V9g: next queue (2026-12-03, from the Vision list)
 1. UI-V9g-1 (Vision): the keyboard audit on the lobby is clean after the chip tab-stop change. Check: `node tools/ui/audit.cjs keyboard --report FILE` on the lobby, exit 0 (run in the background; wait with one exit wait).
@@ -18510,5 +18510,10 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 3. UI-V9g-3 (Vision): the arrow-selected chip keeps its focus ring off on a mouse click (focus-visible stays false). Check: probe as UI-W-chip mouse check. Files: none unless it fails.
 4. UI-V9g-4 (Vision): the Home and End keys on the chip bar go to the first and last chip (the tabs pattern). Check: End on "All games" → "Free play" chip focused. Files: js/lobby.js if it fails.
 5. UI-V9g-5 (Vision): the search field's aria-controls points at the tile grid so a screen reader knows what the query filters. Check: the field has aria-controls naming the `.tiles` id. Files: js/lobby.js.
-- Next: UI-V9g-1.
+
+- Note (2026-12-03): UI-V9g-1 ran the keyboard audit with the roving tabindex in place and it failed (exit 1, four chips); the revert is below and the rerun is next.
+
+## UI-V9g-1 result (2026-12-03): keyboard audit clean after the revert
+- Keyboard audit on the lobby at 1280: clean (exit 0) with the chips as Tab stops again.
+- Next: UI-V9g-2.
 

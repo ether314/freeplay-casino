@@ -1,6 +1,6 @@
-## UI lane: Escape on a game returns to the search, and Tab leaves the category chips
+## UI lane: Escape on a game returns to the search
 
-Escape on a focused game returns focus to the lobby search, with its text kept. The category chips are now one Tab stop (the selected chip), with the arrow keys moving between the others, so Tab leaves the bar.
+Escape on a focused game returns focus to the lobby search, with its text kept.
 
 ## UI lane: Home and End go to the first and last game
 
