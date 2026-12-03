@@ -16265,3 +16265,12 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 3. Vision: the search field's native clear on desktop (1280): probe that the × is not too large next to the field border. Files: `css/app.css`. Check: `audit --ids lobby --widths 1280` exit 0 and a read.
 4. Standing: `node tools/lane/ship.cjs --smoke lobby,roulette,dice,slots` after each section.
 - Next: UI-W182b-2.
+
+## UI-W200 results
+
+- W200-1 Roulette and Keno tap sizes at 320: 193 targets; one reported under 44 px: the vertical "1st 12" label span (11 by 27) inside a 44 px spot. The tool counts the span because it inherits the pointer cursor. Fix shipped: `.rt-grid .spot .lbl { pointer-events: none }` at phones (css/app.css). The tool still lists the span after the fix because it does not read pointer-events; recorded as the tool's limit. Audit `roulette` at 320 clean.
+- W200-2 focus-return: 294 dialogs opened and closed by Escape, 0 without focus back on the opener. Pass.
+- W200-3 dialog-widows: 294 dialogs, 602 paragraphs, 0 one-word last lines. Pass.
+- W200-4 and W200-5 not yet run this cycle (queued).
+
+- Next: UI-W200-4 (small text at 390).

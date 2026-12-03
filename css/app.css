@@ -1100,3 +1100,5 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: linear-gradient(180deg, rgba(20, 10, 40, 0.0), rgba(20, 10, 40, 0.94) 14px, rgba(20, 10, 40, 0.96)); }
 }
+/* UI-W200-1: at 320 px the vertical "1st 12" / "2nd 12" / "3rd 12" labels inside the Roulette spots were the tap target (11 by 27 px), not their 44 px spot. The label passes taps through to its spot. */
+@media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
