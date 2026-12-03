@@ -16829,3 +16829,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Vision (carried): the daily feature line "Gem Breaker" at 320 measured with a precise selector. Check: its line count recorded.
 
 - Next: UI-W219-1.
+
+## UI-W219 results
+
+- W219-1 Lobby at 390 by 844: "Level 1" line at 659 (one line); achievements line at 793 (two lines); the first game tile at 1457. Recorded.
+- W219-2 Hero art against the title at 390 by 700: overlap 3 px vertically, 152 px horizontally (the same 3 px touch as UI-W218-2). Under the 6 px threshold; no rule.
+- W219-3 Achievements line at 390 by 844: two lines (793). text-widows 0 at 390 (UI-W214). Pass.
+- W219-4 "Chest waiting" line at 320 by 844: one line at 800. Pass; no copy change.
+- W219-5 "Gem Breaker" feature line at 320 by 844: one line at 552. Pass.
+
+## Section UI-W220: next queue, by looking
+
+1. Lobby at 320 by 844: the whole progress card's bottom (measured) and whether the "Your progress" section ends above the floor's first tile (recorded). Check: recorded figures; no change.
+2. Lobby at 360 by 844 at rest: the hero card height and the Jump button hidden (measured). Check: `audit --ids lobby --widths 360` exit 0.
+3. Arcade page at 390 by 844: the "Only games I have not played yet" label (44 px, UI-W193-1) and the first stat box's top. Check: `node tools/ui/arcade-hud.cjs --widths 390` exit 0.
+4. Vision: the lobby's "Gaming Floor" filter pills on two rows at 320 (the pill count per row). Check: pill rows and tap sizes (`tap-size --width 320 --ids lobby` exit 0).
+5. Vision: the lobby's search field to the right of the pills at 1280 (desktop layout). Check: `audit --ids lobby --widths 1280` exit 0 and the field's position recorded.
+
+- Next: UI-W220-1.
