@@ -23387,3 +23387,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the back link's `href` is the lobby route (`#/`). Check: probe `.game-head a.back` href on dice.
 5. Lobby: each filter tab's count is in its name (e.g. "Slots · 20"). Check: probe `button.filter` text on the Slots tab.
 - Next: UI-W400-2 (chip row group name).
+
+## UI-W375-5 result (2026-12-03): Vision item 5, result lines at 1280 px
+- crash: lose 10.16:1, win 9.34:1. Pass.
+- mines: win 19.43:1, lose 10.32:1. Pass (mines' ERROR lines are the expected round ends, recorded in UI-W360).
+- keno: lose 10.28:1, win 19.20:1. Pass.
+- horses: lose 10.28:1, win 9.45:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 3 (phone landscape lobby: first tile at 677 px at 844 by 390).
