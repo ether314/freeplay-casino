@@ -11105,4 +11105,10 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `small-text.cjs --below 11 --width 320` counts no text under 11 px on the lobby. Check: the count is 0 on the lobby route.
 5. Vision: `focus-return.cjs` and `sr-names.cjs` on the lobby's Jump back in chips. Check: exit 0 for both.
 
-Next: UI-V51-1.
+- 2026-12-03: UI-V51-1 PASS, no change: the Jump back in names (Wrath, Lucky Wheel, Crown Wild Triple) are one line each at 320 and 390 px; the first chip starts at 16 px.
+- 2026-12-03: UI-V51-2 PASS, no change: the lobby hero's subtitle is not in the `text-widows.cjs` list at 320 px (the list shows only tile titles, section 104).
+- 2026-12-03: UI-V51-3 re-scoped, not closed: the measure "heading to first tile" reads 72 px at 320 and 390 px, but the search row and the chips sit between the heading and the first tile, so 72 px is not a spacing error and the 16 to 32 px rule does not apply as written. Next time: measure heading to the search row, and the search row to the first tile, separately.
+- 2026-12-03: UI-V51-4 PASS (earlier this pass): `small-text.cjs --below 11 --width 320` counts 0 under 11 px on all routes, the lobby included.
+- 2026-12-03: UI-V51-5 PASS: `sr-names.cjs` clean (281 routes at 390 px, every visible control named). `focus-return.cjs` (run earlier this pass): 294 dialogs, 0 failures.
+
+Next: UI-V51-3 re-scoped (measure the heading-to-search gap and the search-to-tile gap separately), then write UI-V52 from the Vision list.
