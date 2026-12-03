@@ -7272,3 +7272,13 @@ Queue, one-hundred-seventy-ninth (2026-12-03)
 1. Unused-asset check for the halo family after the changes: `node tools/assets/unused-assets.cjs` and read the halo lines only (`| grep -i halo`, no pipe into the exit code: write the output to a file first). Check: the list of halo files the tool reports as unused, recorded here; any 128 or 64 rung listed as unused is named (the chooser builds them by name, so a listed one is a tool miss, not a removal).
 2. Win sweep at 1280 by 800, 1x, until a gem halo's 288 draws (the 96 to 146 px band; the 288 at 146 px is a downscale): `SIZES=1280x800@1 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 line at its drawn width 40 dB or more.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, one-hundred-seventy-ninth, results (2026-12-03)
+1. Unused-asset check: exit 1, 87 listed. The halo 64 and 128 rungs are among them (12 files): the chooser builds those names at run time (`js/games/slots.js` lines 296 and 297, `picture.replace('-288.webp', '-64.webp')`), so this is the tool's blind spot, not a removal. Nothing removed.
+2. Win sweep at 1280 by 800, 1x: DONE, RESULT every copy at or above 39 dB, 11 copies at 103 to 113 px (the 128s 46.3 and 46.5 dB, the 288s 45.9 to 55.6 dB).
+3. ui reply check on origin/main: 0 replies.
+
+Queue, one-hundred-eightieth (2026-12-03)
+1. Win sweep at 1366 by 768, 2x, after the halo change (the 206 px band, where the 288 slot now serves every halo): `SIZES=1366x768@2 IDS=slots MAX_MS=300000 node tools/playtest/win-sweep.cjs`. Check: RESULT line; each 288 at 206 px 40 dB or more.
+2. Paytable at 2560 by 1440, 2x (slots, a QHD 2x desktop, not yet in the sweep set): `SIZES=2560x1440@2 IDS=slots node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; each value to 0.1 dB against the 96 copy at 96 px.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
