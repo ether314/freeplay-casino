@@ -14767,3 +14767,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Contrast on the roulette status line after `text-wrap: balance` (no colour change, so this is a confirmation): `audit contrast --ids roulette --report <scratch file>` exit 0.
 5. Phone Paytable of Roulette at 320 px: open it and check the Close and the table. Check: `dialog-widows` (already exit 0) plus a viewport read.
 - Next: UI-W151-1 (title sizes; result arrives by background notification).
+
+## UI-W154 result (2026-12-03): all clean
+
+- Mines at 768 px: audit clean; grid, multiplier and profit, and the Start row fit.
+- Keno at 768 px: audit clean; board and pick controls fit.
+- Roulette at 768 px: audit clean; wheel, table and chips show at the top of the viewport. The action row sits below the fold at 768 px height, which is expected on a tablet held upright.
+- Gem Swap at 1280 px: audit clean; board, score and Hint and New board sit centred in one column.
+- Vault Key at 768 px: audit clean; both card rows, odds pills, chip tray and Deal fit inside the gutter.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W155: next queue, by looking
+
+1. Sloth at 768 px: viewport read. Check: `audit --ids sloth --widths 768` exit 0 plus the viewport read.
+2. Stack Tower at 768 px: viewport read. Check: `audit --ids stack --widths 768` exit 0 plus the viewport read.
+3. Whack-a-Gem at 768 px: viewport read. Check: `audit --ids whack --widths 768` exit 0 plus the viewport read.
+4. Blackjack at 1024 px: viewport read of the table. Check: `audit --ids blackjack --widths 1024` exit 0 plus the viewport read.
+5. Baccarat at 1280 px: viewport read of the Banker and Player hands. Check: `audit --ids baccarat --widths 1280` exit 0 plus the viewport read.
+
+- Next: UI-W155-1 (Sloth at 768 px).

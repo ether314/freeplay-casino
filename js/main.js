@@ -65,7 +65,7 @@ const GAMES = [
   { id: 'vaultboost', name: 'Vault Rush Boost', cat: 'bonus', blurb: 'Player-favored Hold & Win · about 102% return', mod: lazy('./games/vault-boost.js'), art: lobby.artVault },
   ...SINS.map((sin) => ({ id: sin.id, name: `${sin.name}`, cat: 'slots', blurb: `Seven Sins · ${sin.name.toLowerCase()} machine · 99% return`, mod: sinMounts[sin.id], art: lobby.artSin(sin.id) })),
   { id: 'girls', name: 'Pretty Girls', cat: 'slots', blurb: 'Heroines and a queen · 10 lines · 99% return', mod: lazy('./games/girls.js'), art: lobby.artGirls },
-  { id: 'gemhd', name: 'Gem Rush 3D HD', cat: 'slots', blurb: '3D drum reels with rendered gems · 101% return', mod: lazy('./games/gem-hd.js'), art: lobby.artGem3d },
+  { id: 'gemhd', name: 'Gem Rush 3D HD', cat: 'slots', blurb: '3D drum reels with rendered gems · 101% return', mod: lazy('./games/gem-hd.js'), art: lobby.artGem3dHd },
   { id: 'boostdice', name: 'Boost Dice', cat: 'bonus', blurb: 'Player-favored · 102% return', mod: lazy('./games/boost-dice.js'), art: lobby.artBoostDice },
   { id: 'coinflip', name: 'Coin Flip', cat: 'bonus', blurb: 'Player-favored · right call pays 2.04×', mod: lazy('./games/coinflip.js'), art: lobby.artCoinFlip },
   { id: 'hilo', name: 'High-Low', cat: 'table', blurb: 'Higher or lower · ties push · 96% return', mod: lazy('./games/hilo.js'), art: lobby.artHilo },
