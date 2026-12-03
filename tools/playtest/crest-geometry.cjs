@@ -22,8 +22,9 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
-// [width, height, device pixel ratio, Boost (copper crest)]: the phone copies, the 2x and 1x phones, and one desktop width
-const CASES = [[320, 568, 2, false], [320, 568, 2, true], [390, 844, 2, false], [390, 844, 2, true], [390, 844, 1, false], [421, 900, 1, false], [768, 900, 1, false], [1280, 800, 1, false]];
+// [width, height, device pixel ratio, Boost (copper crest)]: the phone copies, the 2x and 1x phones, the desktop widths at 1x, and the
+// 2x desktops (the 2x desktop copy is 384 px wide; art lane, round 255, item YC5)
+const CASES = [[320, 568, 2, false], [320, 568, 2, true], [390, 844, 2, false], [390, 844, 2, true], [390, 844, 1, false], [421, 900, 1, false], [768, 900, 1, false], [1280, 800, 1, false], [1280, 800, 2, false], [1920, 1080, 2, false]];
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;

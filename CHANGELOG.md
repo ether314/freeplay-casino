@@ -1,3 +1,7 @@
+## UI lane: the lobby search names the game grid
+
+The search field is linked to the list of games it filters, so a screen reader can tell what a query searches.
+
 ## UI lane: Escape on a game returns to the search
 
 Escape on a focused game returns focus to the lobby search, with its text kept.
