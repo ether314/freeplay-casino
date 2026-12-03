@@ -15043,3 +15043,22 @@ Next: UI-W122-1 (the chip history with a full ledger at 320 px).
 4. Lobby at 390 px, the first two tile rows: `fold-check --ids lobby --width 390` prints the recorded first-tile position (UI-W98); no new change.
 5. Progress at 390 px, Chip history table: `audit --ids progress --widths 390` exit 0 plus the scrollWidth read.
 - Next: UI-W155-1 (Mines Boost at 320 px).
+
+## Section UI-W155 result (2026-12-03): items 1, 2, 3 and 5 clean; item 4 not measured by that tool
+
+- UI-W155-1 Mines Boost at 320 px: audit exit 0; screenshot read: multiplier and profit boxes, grid, mine-count row and stake chips fit. No change.
+- UI-W155-2 Keno Boost at 768 px: audit exit 0; screenshot read: board, pay pills (two rows), chips and Play fit. No change.
+- UI-W155-3 Vault Rush at 1280 px: audit exit 0; screenshot read: reel frame, Turbo and Auto spins, balance bar and Spin fit. No change.
+- UI-W155-4 lobby first tile at 390 px: `fold-check --ids lobby` has no action button on the lobby, so it prints no position. The figure on record (first tile at 886 px at 1024 and 1280 px; UI-W102) stands; not re-measured here. No change.
+- UI-W155-5 Progress at 390 px: audit exit 0 (no sideways scroll, chip history table inside its wrapper).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W156: next queue, by looking (2026-12-03)
+
+1. Gem Rush at 320 px, the win heap and SPIN: `audit --ids slots --widths 320` exit 0 plus a screenshot read.
+2. Dice Duel at 390 px: `audit --ids diceduel --widths 390` exit 0 plus a screenshot read.
+3. Three Card Poker at 768 px: `audit --ids threecard --widths 768` exit 0 plus a screenshot read.
+4. Lobby filter "Free play" at 390 px: tap `Free play · 18` and screenshot the results. Check: `audit --ids lobby --widths 390` exit 0 plus the read.
+5. Keyboard pass at 390 px for Mines Boost and Keno Boost: `audit keyboard --ids minesboost,kenoboost --widths 390` exit 0.
+
+- Next: UI-W156-1 (Gem Rush at 320 px).
