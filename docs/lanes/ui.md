@@ -16226,3 +16226,10 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 5. Baccarat at 320: the Deal button (UI-W176-3 already tightened it, 841 at 320 when recorded). Check: measurement at 320 at or above 844 plus `audit --ids baccarat --widths 320` exit 0.
 
 - Next: UI-W199-1 (Blackjack's result line at 390).
+
+## UI-W199 results
+
+- W199-2 Tap sizes at 320 on every route: `tap-size.cjs --width 320`: 3761 pointer targets checked, 12 under 44 px, all `button.chip` at 42 by 42 on coinflip (4), mines (4) and minesboost (4). The 42 px was my own UI-W178 and UI-W191 rules. Fixed: both chip rules are 44 px (css/app.css, the max-width 340 px blocks). Re-check on those routes: 38 targets, 0 under 44 px. Layout after the change: Coin Flip's Flip bottom 762 at 320 (was 760), Mines' Cash out bottom 820 after Start at 320; `audit --ids coinflip,mines --widths 320` clean.
+- W199-1 (Blackjack result line at 390) and W199-3 to W199-5: not done this cycle; still queued.
+
+- Next: UI-W199-1 (Blackjack's result line at 390).
