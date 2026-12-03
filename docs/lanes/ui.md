@@ -23567,3 +23567,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog opens with focus on its first control or heading. Check: `document.activeElement` after opening is inside the dialog.
 5. Lobby: the lobby's tile links are reachable in one Tab each (no nested focus traps). Check: keyboard audit at 390 px clean (`node tools/ui/audit.cjs keyboard --widths 390`).
 - Next: UI-W409-1.
+
+## UI-W378 results (2026-12-03): second Vision set, items 1 and 5
+- Item 5, picture gap (`picture-gap.cjs --min 10`, 390 px): 100 of 280 routes have a picture; 0 closer than 10 px. Exit 0. Pass.
+- Item 1, title sizes (`title-sizes.cjs`): 390 px, 2 sizes (26 px x257, 22.4 px x9); 1280 px, 2 sizes (26 px x255, 30.4 px x9). At most two per width: pass. The routes with no visible `.game-head h1` (slots, vaultrush, gem3d, the sins, girls, sicbo and a few more, 14 to 16 per width) use their own header; recorded, not counted.
+- Second Vision set complete (items 1 to 5 done: 1, 2, 3, 4 and 5 in UI-W376 and UI-W377 and here).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: a third Vision set, to be written from the lane goal before the next run starts.
