@@ -7593,3 +7593,13 @@ Queue, two-hundred-and-sixth (2026-12-03)
 1. Sins at 1280 by 720, 1x (the 720p desktop at 1x, not yet run for the sins at this size): `IDS=lust SIZES=1280x720@1 MAX_MS=300000 node tools/playtest/win-sweep.cjs`, foreground with a timeout of 580 s. Check: RESULT line; any 288 copy line under 39 dB named, or a line saying no 288 drew.
 2. Lobby at 1920 by 1080, 1x (the last full-HD 1x lobby check, not yet recorded for the 192 tile copy): `SIZES=1920x1080@1 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
 3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
+
+Queue, two-hundred-and-sixth, results (2026-12-03)
+1. Sins at 1280 by 720, 1x: DONE. RESULT every copy at or above 39 dB; 8 lines, lowest 42.7 dB (a 288 at the drawn size).
+2. Lobby at 1920 by 1080, 1x: DONE. RESULT every icon at or above 39 dB (7 raster, 1 vector skipped). Lowest: crown-128 at 116 px 41.3; diamond-144 at 127 px 41.7.
+3. ui reply check on origin/main: 0 replies.
+
+Queue, two-hundred-and-seventh (2026-12-03)
+1. Lobby at 1280 by 720, 2x (the 720p laptop at 2x, not yet run): `SIZES=1280x720@2 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs`. Check: RESULT line; any raster copy under 39 dB named.
+2. Sins at 1280 by 720, 2x, direct check of the 288 at the sizes the 2x 720p sweep draws (about 190 to 260 px): `python3 -I tools/playtest/win-psnr.py 200 <seven sins' 288s>`. Check: all seven at or above 39 dB; the lowest named in the watch table.
+3. ui reply check, repeats each run: 0 replies on origin/main. Check: one line here.
