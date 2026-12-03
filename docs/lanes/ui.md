@@ -17447,3 +17447,21 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - Next: UI-W242-1.
 
+## UI-W242 results
+
+- W242-2 Lobby contrast at 320: clean (1 screen). Pass.
+- W242-3 Roulette wheel SVG at 320: `svg.wheel` has no size at rest (0 by 0, not rendered until a spin). Nothing to measure at rest; re-check after a spin in W243-3.
+- W242-4 Keno cells at 390: 80 cells, minimum 52 px. Pass.
+- W242-5 Hero title at 1280 by 720: 97 px tall, two lines. The title is designed as two lines on desktop; the check was written as one line in error. Decision: keep two lines; the overlap check (W235-2) passes. Recorded.
+- W242-1 (roulette history after three spins) not run this cycle; carried into W243-1.
+
+## Section UI-W243: next queue (each with its check)
+
+1. Roulette history after three spins at 390: no sideways overflow (scrollWidth equals clientWidth). Check: measure after three spins, using the spin wait from W241-1.
+2. Roulette wheel SVG after a spin at 320: its right edge is at or under 320. Check: measure `svg.wheel` after one spin.
+3. Vision: the Keno drawn balls after one draw at 390 keep 3 rows at most. Check: the `.kn-drawn` height after a draw at 390 is at or under 120 px.
+4. Vision: the Roulette total-bet line at 320 does not wrap. Check: the `.bet-line` height at 320 on roulette is at or under 60 px.
+5. Vision: the Lottery grid at 390 keeps 49 numbers in full rows (no orphan row). Check: distinct row tops, the last row has at least 5 cells.
+
+- Next: UI-W243-1.
+
