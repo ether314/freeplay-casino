@@ -1,3 +1,7 @@
+## UI lane: the selected category reads without colour
+
+The selected filter chip ("All games", "Slots" and so on) is set in a heavier weight as well as its brass fill, so it is clear without colour.
+
 ## UI lane: the recently played chips are 44 px tall, and their category uses American spelling
 
 The "Jump back in" chips are at least 44 px tall to tap, and say "Player-favored" like the filter.

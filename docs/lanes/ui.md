@@ -19332,6 +19332,21 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 - W281-1 Landscape check, 562 screens at 667×375 and 844×390: sideways scroll 0; dialogs opened 590, Close out of reach 0. Main action below the viewport: 526, the recorded height limit (phone landscape is 375 to 390 px tall, and a game's stage plus its main button does not fit). Decision: accepted, not changed; the action is reachable by scrolling, and a fix would shrink every game's stage. Pass on the two checks that can fail.
 - Next: a new section. Vision items with checks: (1) the press sweep at 1280 px (`press-sweep --width 1280`, background); (2) the fold check at 390 (`fold-check.cjs`) on the chance games only; (3) the small-text scan (`small-text.cjs --below 11`) at 390 on the lobby, to confirm nothing dropped below 11 px.
 
+## UI-V9ao results (2026-12-03)
+- V9ao-1: FIXED. The selected chip had the same weight (600) as the others and differed only by brass fill. Change: `.filter.on { font-weight: 800 }` (css/app.css). After: the selected chip is 800, the others 600. Audit `--ids lobby --widths 390` exit 0. Pass after the fix.
+- V9ao-2: each chip's accessible name reads "Slots · 20" (label, the middot, and the count). Pass.
+- V9ao-3: the count line is display:none with no query; "Table games" shows 115 tiles, equal to its chip count. Pass.
+- V9ao-4: placeholder "Search 280 games" at 390, "Search 280 games (press /)" at 1280. Pass.
+- V9ao-5: `name-check.cjs` exit 0 and `title-check.cjs` exit 0. Pass.
+- Next: UI-V9ap (the UI-V9ao queue is done).
+
+## Section UI-V9ap: next queue (2026-12-03)
+1. UI-V9ap-1 (Vision): the selected chip keeps the same width as before at 390 (the heavier weight does not wrap the label). Check: the lobby audit at 320 and 390 (`node tools/ui/audit.cjs --ids lobby --widths 320,390`) exit 0. Files: css/app.css only if it fails.
+2. UI-V9ap-2 (Vision): the chips' labels do not wrap at 320 px. Check: each `button.filter` height ≤ 44 px at 320. Files: css/app.css only if it fails.
+3. UI-V9ap-3 (Vision): the "Free play" chip's count is announced as "18" not "1 8". Check: accessible name text contains "18". Files: none unless it fails.
+4. UI-V9ap-4 (Vision): the tile grid's arrow-key navigation still moves focus at 1280 (the grid keys from UI-V9-section). Check: press ArrowRight from the first tile, focus moves to the second. Files: js/lobby.js only if it fails.
+5. UI-V9ap-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ap-1.
 ## UI-W282 results
 
 - W282-1 Fold check at 390 px: 264 action buttons measured, 2 below the fold (Keno and Keno boost, Play at 1469 px). Decision: accepted, as recorded for Keno at 320 px: the 80-cell pick grid sits above Play by design. Gaps above the stage outside the 8 to 24 px band: 0. Pass.
