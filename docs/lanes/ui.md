@@ -22339,3 +22339,13 @@ Lesson for the next section: seed the store before measuring any claim-state ele
 ## Section UI-W351: queue (each with its check)
 1. Full keyboard audit (`node tools/ui/audit.cjs keyboard --report <scratchpad>/keyboard.txt`, about two minutes). Check: exit 0, or each unreached or unfocused control recorded with its fix.
 - Next: UI-W351-1.
+
+## UI-W349 results (2026-12-03)
+- 2. Result line at 1280 px (`tools/ui/result-contrast.cjs`): roulette 2 outcome colours, all at least 4.5:1 (lowest "16 red. You win" 18.91:1 for win; lose colour in the same run). Dice 2 outcome colours, lowest "Rolled 99. Not this time." 8.07:1. Both exit 0. Pass.
+- 1. Not run this round: the lobby selector table needs a longer pass (one run per selector). Carried to UI-W350-1.
+
+## Section UI-W350: next queue (each with its check)
+1. Vision: the lobby text-contrast table: for each lobby selector in the UI-W3xx notes, run `tools/ui/text-contrast.cjs` with the server, and record the lowest per selector. Check: a table, every row at least 4.5:1.
+2. Vision: the result line for the remaining games with a result line (`result-contrast.cjs --ids <game>`), one game per run. Check: lowest per game recorded, at least 4.5:1.
+3. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W350-1.
