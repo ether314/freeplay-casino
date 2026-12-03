@@ -9088,4 +9088,25 @@ Queue, three-hundred-and-thirty-fifth (2026-12-03)
 2. The 1024 px render path: add an optional size argument to `tools/assets/gemrush-frame.py` (default 624 px, so its output is unchanged), render 1024 px into the scratchpad, and measure its PSNR against the shipped webp at the 2x corner size (501 px) and the 1x corner size (251 px). Check: the three numbers in this file, so the re-render option is priced before any decision.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 089ce717. Check: one line here.
 
-Next: queue 335 item 1.
+Queue, three-hundred-and-thirty-fifth, results (2026-12-03)
+1. The band on screen: DONE. At 390 by 844, 2x (`q333-slots-390-2x.png`, scratchpad), the band's core is (124, 24, 3) one to two device pixels wide, between the gold and the purple backdrop. At 1280 by 720, 1x (`q333-slots-1280-1x.png`), it is one device pixel, (148, 30, 7), a hairline beside the gold and the bulbs. The band is a hairline at 1x and a one- to two-pixel line at 2x. It stays under the person-only item in REVIEW.md.
+2. The 1024 px render path: DONE, decided no. `tools/assets/gemrush-frame.py` takes an optional second argument, the size in px (default 624: the default output is still 624 px). The 1024 px render (scratchpad `gemrush-frame-1024.png`) against the shipped webp: 26.6 dB at full size, 27.4 dB at the 2x corner (501 px) and 28.2 dB at the 1x corner (251 px). It is a different picture from the shipped frame at every drawn size, so option (b) of queue 332 stays a visible change.
+3. ui reply check: DONE. 0 new replies: `git diff 089ce717..origin/main -- docs/lanes/cross-lane.md` adds no lines.
+
+Queue, three-hundred-and-thirty-sixth (2026-12-03)
+1. The Vault Rush Boost coins (route `vaultboost`) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 vaultboost <out.png>` (scratchpad), read by eye. Check: one line for the coins and the crown (sharp, soft or clipped); a new item only if one is soft.
+2. The arcade tiles (Gem Stack, Gem Breaker, Gem Swap) at 390 by 844, 2x: `node tools/playtest/art-shot.cjs 390 844 2 "" <out.png> <tile selector>`, the selectors from `js/main.js` (the arcade row's ids), scrolled into view. Check: one line per tile.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` line 434 since 089ce717. Check: one line here.
+
+Next: queue 336 item 1.
+
+Queue, three-hundred-and-twenty-seventh, results (2026-12-03)
+1. Paytable (slots) at 1280 by 800, DPR 1: DONE. RESULT every icon at or above 39 dB (8 raster; lowest crown-64 at 48 px, 45.6 dB).
+2. Lobby at 1280 by 800, DPR 1: DONE. RESULT every icon at or above 39 dB (7 raster, 1 SVG skipped; lowest crown-128 at 116 px, 41.3 dB).
+3. Sins win sweep at 1280 by 800, DPR 1 (IDS=lust, 6 copies drawn): DONE. RESULT every copy at or above 39 dB (288s at 119 to 120 px, lowest 50.7 dB).
+Note: queues 318 to 327 were all measurements with no file change. The phone lobby at 3x is the one size where the lobby draws masters (320 to 385 device px, 384 master above the 288 band), so the next cycle makes the first real file change for it.
+
+Queue, three-hundred-and-twenty-eighth (2026-12-03): a copy for the phone lobby's 3x band
+1. Measure the cost: the byte sizes of the six lobby masters (`assets/symbols-3d/webp/{crown,seven,coin,diamond,emerald,...}.webp`, 384 px) and of their 288 copies, and the PSNR of a candidate 336 px copy (Lanczos on RGBa, lossless method 6, as the 144 copy) against the master at 320, 352 and 385 device px. Check: a table in these notes, one line per symbol, with bytes and the three PSNR values; the decision (encode or not) written under it.
+2. If item 1's copies hold 39 dB at 320 to 385 px: encode `assets/symbols-3d/webp/<name>-336.webp` for the six symbols, and add `<name>-336.webp 336w` to the lobby's srcset between the 288 and 384 candidates in `js/lobby.js` line 29 (ui lane, cross-lane: one line in `docs/lanes/cross-lane.md`, commit prefix `cross-lane change for the ui lane:`). Check: `SIZES=390x844@3 IDS= CLICK=0 SCROLL=1 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` shows copies (not masters) at 320 to 385 px, every icon at or above 39 dB; `node tools/lane/ship.cjs --smoke lobby,dice,slots` after the change.
+3. If the copies miss the bar or the bytes do not pay (the 384 master is under 1.3 times the 336 size): record the decision and the rejected option in these notes, and take the next item from the Vision list.
