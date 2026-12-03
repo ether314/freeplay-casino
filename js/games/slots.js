@@ -284,7 +284,15 @@ export function mount(root, ctx) {
               // is in band there (1.19 to 1.31 times). The master is `<name>.webp` or the sin's `<name>-win.webp`, the 288 name with its size dropped.
               const name = picture.split('/').pop().replace('-288.webp', '');
               const master = picture.replace('-288.webp', '.webp');
-              const ladder = [WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null, `${picture} 288w`, `${master} 384w`];
+              // sixty-sixth queue, item 1 (art lane): at 1366 by 768, 2x a halo draws 206 device px, where its 288 reads 35.6 to 40.2 dB (diamond 38.0).
+              // The Gem Rush halos (`-halo`) therefore skip the 288: their 192 copy (51 to 54 dB at 103 and 114 px) covers the sizes below 192,
+              // and anything 206 px or above takes the 384 master, which is the reference. The star burst and the sins keep the 288 rung.
+              const isHalo = name.endsWith('-halo');
+              const ladder = [
+                WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null,
+                isHalo ? `${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
+                `${master} 384w`,
+              ];
               cell.srcset = ladder.filter(Boolean).join(', ');
             }
           }

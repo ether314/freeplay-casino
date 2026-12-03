@@ -5784,3 +5784,15 @@ Written when the sixty-fifth queue closed. Each item names its check.
 2. The win glows on a 320 by 568, 2x phone (the narrowest 2x cell, about 88 device px): the copy drawn and PSNR at the drawn size (the 96 copies are not in the win ladder; the 128 copy is the smallest for the four WIN_128 halos). Check: a line per glow; any under 39 dB gets a fix or a parked line with its reason.
 3. The win glow's transfer cost: the total bytes of each halo's 288 and 384 files and the four 128 copies, against the bytes a 2x desktop win now downloads (the 384 master replaces the 288). Check: one line in these notes with the bytes and the decision (keep the ladder, or drop the 288 from the ladder where the 384 always wins).
 4. Item 4 of the sixty-fifth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
+
+Sixty-fifth item 1 and sixty-sixth item 2 (DONE 2026-12-03, `sinwin.cjs` at 320 by 568, 2x): the 128 halos draw 88 px (amethyst 50.9 dB, emerald 51.0); the crown's 288 draws 93 to 94 px (45.0 to 45.1). Pass. No change.
+
+Sixty-sixth item 1 (FOUND A FAULT, FIXED 2026-12-03, `sinwin.cjs` at 1366 by 768, 2x): the halos drew their 288 at 206 device px and read amethyst 36.4 dB, emerald 35.6, topaz 35.7, ruby 36.2, diamond 38.0; the crown's 288 at 225 px 39.8. Fix (games lane, cross-lane line): the Gem Rush halos (`-halo`) take a 192 copy below 192 px and the 384 master above it (no 288 rung). New files: `<name>-halo-192.webp` for amethyst, emerald, topaz, ruby, crown, diamond, bars, seven (lossless, from the 384 masters, 332 KB in all, fetched only when the symbol wins). The 192 copies read at 103 px: amethyst 53.1, emerald 53.6, topaz 52.7, ruby 54.3, crown 51.9, diamond 51.0, bars 54.2, seven 54.2; at 114 px 52.6 to 54.1. At 206 px they would read 36.4 to 44.9, so the ladder never offers them there. Verified in the probe: 1366 by 768, 2x draws ruby-halo.webp at 206 and crown-halo.webp at 225 (the masters); 390 by 844, 2x still draws emerald-halo-128.webp at 114. Rejected: keep the 288 rung and add a 240 copy (more files for the same gain, one size the 384 covers).
+
+### Queue, sixty-seventh (2026-12-03)
+Written when the sixty-sixth queue closed. Each item names its check.
+
+1. Ship the halo ladder (sixty-sixth item 1) with the smoke test: `node tools/lane/ship.cjs --smoke slots,slotsboost,dice,lobby`. Check: exit 0; the probe names in these notes.
+2. The halo 192 set's bytes against the bytes it replaced: 332 KB of new 192 copies, and the 288 rung no longer used for the eight halos. Check: one line with the bytes per halo and the decision (keep, or move the four WIN_128 halos' 192 out if the 128 always wins at their widths).
+3. The Gem Rush halos at 1920 by 1080, 1x and 1280 by 800, 1x (the 1x desktops at 146 and 103 CSS px): the file each draws and PSNR at its drawn size (the 384 at 146 px, the 192 at 103 px). Check: a line per halo per width; any under 39 dB gets a fix or a parked line.
+4. Item 4 of the sixty-sixth queue repeats each run: the ui lane's reply on the Vault icon column and the ₿2.50 pill. Check: one line in these notes.
