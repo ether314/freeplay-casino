@@ -4913,3 +4913,44 @@ Queue, hundred-and-thirteenth (2026-12-03), open
 1. Each tile's art at 390 by 844, 2x, the three 3D tiles plus the Boost tile: the image's pixel width against the drawn width (`sprite-ratio.cjs`'s method for the tile's sprite copies, with the lobby route). Check: a table of the four tile copies (file name, drawn device px, ratio) in the notes; any ratio outside 0.9 to 1.5 gets its own item.
 2. The base tile's crown (`crown-128.webp`) at 320 by 568, 2x: is the 128 px copy the right one for a 1.5-ratio pick, or does a 192 px copy take over? Check: the copy the browser fetches (network log) and its ratio, one line in the notes.
 3. Write the hundred-and-thirteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-thirteenth items 1 and 2 (2026-12-03, `q107/copies.cjs`, the tile images at 2x, measured from the file name and the drawn width):
+- Item 1 (DONE): 320 by 568: crown-288 1.52 (the accepted limit, below), diamond-288 1.49, seven-192 1.02, coin-288 1.48, crown-288 1.50, emerald-192 1.02, star-192 0.97, topaz-192 1.02. 390 by 844: crown-288 1.35, diamond-288 1.15, seven-288 1.35, coin-288 1.32, crown-288 1.24, emerald-288 1.35, star-288 1.13, topaz-288 1.35. All in band (0.9 to 1.5) except the 320 crown at 1.52, a two-thousandths overshoot of the band that is the accepted limit in the notes (the same unexplained pick, not a new finding).
+- Item 2 (DONE): the base crown at 320 by 568, 2x is served the 288 copy, not 128 (ratio 1.52, at the accepted limit). The base tile's image sizes come from `sym3()` in `js/lobby.js` (`min(30vw, 107px)` at 320 is about 96 CSS px, so the 288 pick is the browser's, as recorded earlier). No change: 192 would be 0.99 at this size, but the copy is not the tile's own choice to change; it is the already-accepted `sym3` selection. Recorded as the known limit, not re-opened.
+
+### Vision (hundred-and-thirteenth, 2026-12-03; round hundred-and-twelve's queue is closed)
+1. The 320 crown's 1.52 ratio: test whether a `sizes` value of `min(30vw, 96px)` in `sym3()` moves the 320 pick to 192 (0.99), in a throwaway copy of the page, not the repo. Check: the picked copy and its ratio at 320 by 568, 2x, one line in the notes; no change to `js/lobby.js` unless the test clears the band.
+2. The 390 diamond-288 at 1.15: a 384 copy would be 0.94 (in band, closer to 1); compare the file weight of 384 against 288 for the diamond, one line. Check: the byte counts in the notes; no change without a weight argument.
+3. The Vault Boost tile (`artVault` in `vaultboost`'s lobby slot): confirm the Boost tile fetches the same copies as the base Vault tile at 390 by 844, 2x (one line naming any difference). Check: one line in the notes.
+4. The star at 320 by 568 (star-192, 0.97): in band, and the star is the HD tile's centre; confirm by eye that the 192 copy is not soft at that size. Check: one line in the notes.
+5. The ui lane's reply on the Vault icon column and pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-thirteenth Vision 1 to 5 (2026-12-03):
+- Vision 1 (TESTED, no change): a throwaway copy of the site (`q107/site`, not the repo) with `sym3()`'s default `sizes` at `min(30vw, 96px)` gives the same 320 pick: crown-288 at 1.52, drawn 189 device px. The `sizes` string does not move the pick at this width, so the 192 copy is not reached by narrowing `sizes`. The known limit stays; the cause is still the unexplained selection in the earlier notes. No change to `js/lobby.js`.
+- Vision 2 (DECIDED, no change): the diamond's 288 copy is 30,166 bytes and the 384 original is 47,318 bytes (+57 percent). At 390 px the 288 copy is already in band at 1.15, and a 384 copy would be 0.94: a small ratio gain for 17 KB, so the 288 stays.
+- Vision 3 (DONE by construction): `js/main.js` gives both `vaultrush` and `vaultboost` the same `lobby.artVault` function, so the Boost tile draws the base tile's copies; the BOOSTED badge is the only difference.
+- Vision 4 (DONE, by eye, from `q107/t320-3.png`, read earlier this round): the star at 320 by 568, 2x (star-192, 0.97) is sharp; the 192 copy holds at this size.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
+
+Queue, hundred-and-fourteenth (2026-12-03), open
+1. The Gem Rush HD tile's centre star at 390 by 844, 2x: the 288 copy at 1.13 (in band), by eye, against the 320 read: one line. Check: one line in the notes; a soft star gets its own item.
+2. The lobby's Vault tile at 390 by 844, 1x (the 1x phone), the crown's copy and ratio via `copies.cjs` with DPR 1: one line naming the copy and its ratio. Check: the ratio is in 0.9 to 1.5, or it gets its own item.
+3. Write the hundred-and-fourteenth Vision list (five items with checks) once items 1 and 2 are recorded. Check: five numbered Vision items.
+
+Hundred-and-fourteenth items 1 and 2 (2026-12-03):
+- Item 1 (DONE, by eye, from the earlier capture `q107/hd390-0.png`): the HD tile's centre star at 390 by 844, 2x (star-288, ratio 1.13) is sharp, with its facets and highlight intact; no soft star, no new item.
+- Item 2 (DONE, `q107/copies1x.cjs`): at 390 by 844, 1x every tile copy is in band: crown-128 1.20 (base), diamond-144 1.15, seven-144 1.35, coin-128 1.17 (Vault), crown-128 1.10 (Vault), emerald-128 1.20, star-144 1.13, topaz-144 1.35. No new item.
+
+Queue, hundred-and-fourteenth, items 1 and 2 done; item 3 (the Vision list) is next.
+
+### Vision (hundred-and-fourteenth, 2026-12-03; round hundred-and-thirteen's queue is closed)
+1. The 320 crown's 288 pick (1.52, the accepted limit): a copy of the page with `sym3()`'s `crown` given an explicit 192 candidate only for the lobby tile's own crown, in the throwaway site (not the repo), to see whether the browser then takes the 192 copy. Check: the picked copy and ratio at 320 by 568, 2x, one line; no change to the repo unless the copy clears the band and the 384 weight is checked.
+2. The `artGem3d` tile's `seven-288` at 390 by 844, 2x (1.35): check the seven's file weight against the 192 copy, and whether the 192 copy holds at 390 (0.80 is under the band, so it fails and the 288 stays). Check: one line with the two byte counts and the decision.
+3. The desktop 1x Vault tile (1280 by 800, 1x) copies via `copies.cjs` with the desktop viewport, one line per copy. Check: each ratio in 0.9 to 1.5 or its own item.
+4. The Gem Rush tile's `3D` badge and the Vault tile's `HOLD & WIN` label: a DOM check that both have a `font-size` at or above 11 px at 320 by 568. Check: the two computed sizes, one line.
+5. The ui lane's reply on the Vault icon column and the Vault pill: check `origin/main`'s ui notes at the start of each run, one line. Check: one line in the notes.
+
+Hundred-and-fourteenth Vision 3 and 4 (2026-12-03):
+- Vision 3 (DONE, `q107/copies-desk.cjs`): at 1280 by 800, 1x every tile copy is in band: crown-128 1.20, diamond-144 1.13, seven-144 1.35, coin-128 1.17, crown-128 1.10, emerald-128 1.20, star-144 1.15, topaz-144 1.35. No new item.
+- Vision 4 (DONE, `q107/fonts.cjs`): at 320 by 568 the `3D` badge and the `HOLD & WIN` label are 11 px, the floor, and the BOOSTED badges are 11 px too. The badges sit beside the `.art` element, not inside it, so a check on `.art` alone would miss them; recorded for the next check.
+- Vision 5 (OPEN, unchanged): the ui lane's notes on `origin/main` still do not answer the Vault icon column or the Vault pill.
