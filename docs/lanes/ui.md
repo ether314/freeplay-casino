@@ -1689,10 +1689,21 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 390 px from `twinboost`.** DONE 2026-12-02 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean, no change; `check` on the six exits 0. The printed cursor is `alldiffboost`. Check, as written: `shots --after twinboost --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0. Watch for the same leading-dot wrap in any `· N:1` pill (see the 2026-12-02 log line): a wrap that starts a line with "·" is fixed with a no-break space in the game's pill text (cross-lane, logged in `cross-lane.md`).
 3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean, no change; `audit centre` on the six exits 0. The printed cursor is `aces5boost`. Check: the same bar at desktop width, with `audit centre` on the six. Then `audit gap` once, unless `git diff --stat 89f7624f..origin/main` shows nothing it covers changed.
 
-## Laps backlog 1014 (2026-12-03: the laps run from `letitrideboost`; 1014 is not an audit block (mod 3 = 0), so there is no item 3; block 1014 is complete when items 1 and 2 are done)
+## Laps backlog 1015 (2026-12-03: the laps run from `wrath` to `scratchboost`; 1015 is not an audit block (mod 3 = 1), so there is no item 3; block 1015 is complete)
 
-1. **Review lap at 390 px from `letitrideboost`.** NEXT. Check, as written: `shots --after letitrideboost --count 6 --widths 390 --out <scratchpad>/lap1014`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps, with all six action buttons measured; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1014d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written. Block 1014 is complete when items 1 and 2 are done.
+1. **Review lap at 390 px from `wrath`.** DONE 2026-12-03 (envy, sloth, gluttony, lust, girls, gemhd): clean, no change. Every first and scrolled frame was read: nothing clipped, Spin full width on each, each Total Bet row and footer intact, each tagline inside its frame. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 6 of 6 action buttons measured, 0 folds, 0 gaps, with no stage measured (the selector gap in the Vision note). Returns: Envy, Sloth, Gluttony and Lust, and Pretty Girls, run the 99% default paytable (`simulate-slots-exact`, 99.0000%, as in block 1012; Pretty Girls' lobby blurb says 99%); Gem Rush 3D (`gemhd`) runs GEM_PAYTABLE at 101% (`simulate-slots-exact` 101.0000%; its Auto note says about ₿101 for every ₿100). The printed cursor is `gemhd`. Check, as written: `shots --after wrath --count 6 --widths 390 --out <scratchpad>/lap1015`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps, with all six action buttons measured; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (boostdice, coinflip, hilo, hiloboost, scratch, scratchboost): clean, no change. Each first frame was read at 1280 px: each stage is centred, nothing is clipped, and each header agrees with its body. Returns: Boost Dice 102% (the payout is 102 ÷ the win chance: 2.04× at 50%, ₿10.20 on ₿5, the frame's readout; exact by construction at each target, and `simulate-dice` covers only the base game); Coin Flip 102% (a right call pays 2.04× at 50%, the header's figure); High-Low 96% and High-Low Boost 102% (`simulate-hilo`: 96.0000% and 102.0000% for every rank and call); Scratch Card 96% (weights sum to 1000 of 1000, `simulate-scratch` exact 96.0000%) and Scratch Card Boost 102% (its prizes 1.58×, 3.21×, 10.65× and 53.1× give exactly 102.0000%). The printed cursor is `scratchboost`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1015d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written. Block 1015 is complete when items 1 and 2 are done.
+
+Queued from block 1014 (found on the laps, not yet fixed; each is one section with its check, to be done before block 1016 starts):
+
+- R1 (ui, with a small games-lane change, logged in `docs/lanes/cross-lane.md`): at 390 px the sticky bet panel (`css/app.css`, `.game.roulette .bj-panel` inside the 560 px query) covers the wheel's lower rim, the status line (`.rl-msg`) and the result and history (`.rl-side`) from about 572 to 844 px at scroll top (`roulette-390-1`). Decision: move the status line into the dock above the chips at phone widths (the `msgEl` placement in `js/games/roulette.js`) rather than drop the sticky dock, because Spin has to stay above the fold. Check: at 390 px at scroll top, the `.rl-msg` box does not intersect the `.bj-panel` box; `fold-check` on roulette and rouletteboost, 0 folds; `audit --ids` on both, exit 0.
+- E1 (ui, with a small games-lane change, logged in `docs/lanes/cross-lane.md`): at 390 px the Edge Walk position track (`js/games/edgewalk.js` line 42, the `.ew-track` inline style with `flex-wrap:wrap`) wraps the +2 cell alone onto a second row (`edgewalk-390-2`). Decision: one row of seven cells at 390 px, with `flex-wrap:nowrap` and smaller gaps (seven cells of about 46 px fit in 358 px). DONE 2026-12-03 as a cross-lane change (`js/games/edgewalk.js` lines 14 and 42, logged in cross-lane.md): the seven cells are 44 px with a 4 px gap, on one row. Measured with a scratch check: one row at 390 px (cells 44 px, track 358 px, no sideways scroll), at 320 px (cells 38 px, no overflow) and at 1280 px. `audit --ids` on edgewalk and edgewalkboost exits 0; `fold-check` 0 folds. Check, as written: at 390 px all seven `.ew-cell` boxes share one top edge; `audit --ids` on edgewalk and edgewalkboost, exit 0.
+- A1 (art lane, not a ui change): the Gem Rush Boost reel sign reads "GEM RUSH" because the sign is one shared logo image (`tools/assets/gemrush-logo.py`). The Boost needs its own logo, as Vault Rush Boost 3D's sign already says "BOOST". Recorded here and in the block 1014 item 2 note; the art lane takes it up.
+
+## Laps backlog 1014 (2026-12-03: the laps ran from `letitrideboost` to `wrath`; 1014 is not an audit block (mod 3 = 0), so there is no item 3; block 1014 is complete)
+
+1. **Review lap at 390 px from `letitrideboost`.** DONE 2026-12-03 (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash): all six first and scrolled frames read. `audit --ids` on the six exits 0 (`AUDIT: clean (6 game screens and the lobby)`). `fold-check` on the six: 6 of 6 action buttons measured, 0 folds, one stage measured and 0 gaps outside the band. Returns, each checked against its simulator and copy: Edge Walk 96% (2/3 × 1.44 and 1/3 × 2.88; `simulate-edgewalk` gives 96.0000% on both picks); Edge Walk Boost 102% (1.53× and 3.06×; 102.0000%); Crash 96% at every cash-out (`simulate-crash`); Dice Roll 96% (96 ÷ 50 = 1.92× at roll-under 50, a ฿9.60 payout on ฿5; `simulate-dice` gives a lowest 95.991% at one target, which prints as 96%); European Roulette's copy gives a 2.7% edge (97.30%; `simulate-roulette` 97.2973%); Roulette Boost's copy states its pays (straight-up 36.74:1 at 102.0000%; even money 1.10:1 and dozens 2.15:1 at 102.1622%). Found, queued as R1 and E1 in block 1015: the bet panel covers the Roulette status line at 390 px, and the Edge Walk track wraps its +2 cell alone. The printed cursor is `crash`. Check, as written: `shots --after letitrideboost --count 6 --widths 390 --out <scratchpad>/lap1014`, each first and scrolled frame read; `audit --ids` on the six, exit 0; `fold-check` on the six, 0 folds and 0 gaps, with all six action buttons measured; each displayed return checked against its math file and simulator. The printed cursor is the one item 2 starts from.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-03 (crashboost, greed, pride, slotsboost, vaultboost, wrath): clean, with one art finding. Each first frame was read at 1280 px: each stage is centred, nothing is clipped, the Crash Boost auto cash out row holds on one line, and each header agrees with its body. Returns: Crash Boost 102% (`simulate-crash`: 102.0000% at every cash-out, reach 100% at 1.02×); Gem Rush Boost 102% (`simulate-slots-exact`, 102.0000%); Vault Rush Boost "about 102%" (line pays 69.5617% and Hold & Win 32.5263%, 102.09% in all, per `js/games/vault-boost.js`); Greed, Pride and Wrath run the 99% default paytable (`simulate-slots-exact`, 99.0000%, as in block 1012), and their screens show no return figure. `ui/name-check.cjs` on every route: 280 headings, 0 mismatches. Found for the art lane (A1): the Gem Rush Boost reel sign reads "GEM RUSH", because the sign is one shared logo image (`tools/assets/gemrush-logo.py`). Block 1014 is complete; block 1015 is next (390 px from `wrath`). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1014d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays; any stage that looks off-centre measured before a rule is written. Block 1014 is complete when items 1 and 2 are done.
 
 ## Laps backlog 1013 (2026-12-03: the laps ran from `sumtotenboost` to `letitrideboost`; 1013 is an audit block (mod 3 = 2), so item 3 ran the full audit; block 1013 is complete)
 
@@ -8143,6 +8154,10 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
 - 2026-12-03: Weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-03: Laps backlog 1015 item 2 done (1280 px `gemhd` to `scratchboost`): six first frames read; returns match (Boost Dice 102%, Coin Flip 102%, High-Low 96%, High-Low Boost 102%, Scratch Card 96%, Scratch Card Boost 102%; `simulate-scratch` and `simulate-hilo` exact). Block 1015 is complete. Queued fixes E1 and R1 come next, then block 1016 (390 px from `scratchboost`).
+- 2026-12-03: Laps backlog 1015 item 1 done (390 px `wrath` to `gemhd`): six first and scrolled frames read; `audit --ids` exit 0; `fold-check` 6 of 6 buttons, 0 folds; returns match (Seven Sins and Pretty Girls 99%; Gem Rush 3D 101%).
+- 2026-12-03: Laps backlog 1014 item 1 done (390 px `letitrideboost` to `crash`): six first and scrolled frames read; `audit --ids` exit 0; `fold-check` 6 of 6 buttons, 0 folds; returns match (Edge Walk 96%, Boost 102%; Crash 96%; Dice Roll 96%; Roulette 97.30%; Roulette Boost 102%). Found: the Roulette bet panel covers its status line at 390 px (R1) and the Edge Walk track wraps its +2 cell (E1).
+- 2026-12-03: Laps backlog 1014 item 2 done (1280 px `crash` to `wrath`): six first frames read; returns match (Crash Boost 102%, Gem Rush Boost 102%, Vault Rush Boost about 102%, Greed, Pride and Wrath 99%); `name-check` clean. Found for the art lane: the Gem Rush Boost sign reads GEM RUSH (A1). Block 1014 is complete; block 1015 is next (390 px from `wrath`).
 - 2026-12-03: Laps backlog 1013 item 3 done (full audit alone, then the gap check): `ALL: clean` exit 0; the gap ran because `css/app.css` changed (one line) since `079e72b6`, and `GAP: clean` exit 0 (280 screens at 1280 px; 249 with a line under a stage, 31 with none). Gap baseline moves to `5710c178`. Block 1013 is complete; block 1014 is next (390 px from `letitrideboost`).
 - 2026-12-03: Laps backlog 1013 items 1 and 2 done (390 px `sumtotenboost` to `rollflipboost`, 1280 px `rollflipboost` to `letitrideboost`): all 12 frames at 390 px and the 6 first frames at 1280 px read, clean, no change; `audit --ids` exit 0; returns match their simulators (Dice Race 95.83% to 95.97%; Dice Race Boost 101.78% to 102.07%; New High 95.86% to 96.01%; New High Boost 101.65% to 102.08%; Roll and Flip 95.98% and 96.13%; Roll and Flip Boost 102.05% and 101.98%; Two From the Bag 96%, Boost 101.87%; Six Again 96.25%, Boost 101.75%; Let It Ride 96.66%, Boost 101.99%). `fold-check` now measures Race: 6 of 6 action buttons, 0 folds (`tools/ui/fold-check.cjs`, shipped 68f82c46). Item 3 (the full audit) is next, then block 1014.
 - 2026-12-03: Laps backlog 1012 done (390 px `strike` to `vaultrush`, 1280 px `vaultrush` to `sumtotenboost`): all 12 frames at 390 px and the 6 first frames at 1280 px read, clean, no change; `audit --ids` exit 0; `fold-check` 0 folds (no stage measured); returns match their simulators (Gem Rush 101% and Gem Rush Boost 102.0000%; Vault Rush 99%; Blackjack Boost 101.9892% and its 101.99% copy; Dice Climb 96% and Boost 101.93% to 102.22%; Sum to Ten 95.79% to 96.11% and Boost 101.94% to 102.21%). Block 1013 is next (audit block: 390 px from `sumtotenboost`, 1280 px, then the full audit).
@@ -20392,7 +20407,103 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 5. UI-V9ci-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9ci-1.
 
+## UI-V9ci results (2026-12-03): all pass, no code
+- V9ci-1: the tile's "ENTER" cue is visible without hover at 390 (display, visibility and opacity all show it). Pass.
+- V9ci-2: the tile lift (`.tile:hover`, css/app.css:181) is inside `@media (hover: hover)`. Pass.
+- V9ci-3: `prefers-reduced-motion: reduce` sets `.tile:hover` to `transform: none` (css/app.css:560). Pass.
+- V9ci-4: the featured card has no lift; its hover is an underline (css/app.css:164), which is harmless on a sticky touch hover. Pass as designed.
+- V9ci-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9cj (the UI-V9ci queue is done).
+
+## Section UI-V9cj: next queue (2026-12-03)
+1. UI-V9cj-1 (Vision): the featured card's underline on hover is not the only cue: its focus ring is visible on keyboard focus at 390. Check: `a.featured` computed outline on focus-visible is not none. Files: css/app.css only if it fails.
+2. UI-V9cj-2 (Vision): the tiles' `:focus-visible` ring is at least 2 px at 390. Check: computed outline width on a focused tile. Files: css/app.css only if it fails.
+3. UI-V9cj-3 (Vision): the reduced-motion rule keeps the focus ring for tiles (the ring is not motion). Check: under `prefers-reduced-motion` the tile's outline is still solid. Files: css/app.css only if it fails.
+4. UI-V9cj-4 (Vision): the "Your numbers" button has a hover state inside `(hover: hover)`. Check: the rule guard in css/app.css. Files: css/app.css only if it fails.
+5. UI-V9cj-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cj-1.
+
+## UI-V9cj results (2026-12-03)
+- V9cj-1: the featured card's focus outline is solid on keyboard focus (normal and reduced motion). Pass.
+- V9cj-2: the tile's focus ring is solid, 3 px. Pass.
+- V9cj-3: under `prefers-reduced-motion: reduce` the tile's focus ring is still solid 3 px. Pass.
+- V9cj-4: FIXED. `.icon-btn:hover { filter: brightness(1.2) }` (css/app.css:132) was not guarded, so a tap left the top-bar buttons brighter on touch. Change: wrapped in `@media (hover: hover)`. After: lobby audit at 390 exit 0, `focus-return` exit 0. Pass after the fix.
+- V9cj-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9ck (the UI-V9cj queue is done).
+
+## Section UI-V9ck: next queue (2026-12-03)
+1. UI-V9ck-1 (Vision): the `.btn:hover` rules (if any) sit inside `(hover: hover)`, so a tap does not leave a button lit. Check: grep `.btn:hover` in css/app.css and confirm each is guarded. Files: css/app.css only if it fails.
+2. UI-V9ck-2 (Vision): the `.filter:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9ck-3 (Vision): the `.jump-chip:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+4. UI-V9ck-4 (Vision): the `.featured:hover` rule (the underline) does not lift or scale. Check: grep shows no transform in `.featured:hover`. Files: none unless it fails.
+5. UI-V9ck-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ck-1.
+
+## UI-V9ck results (2026-12-03)
+- V9ck-1: `.btn:hover` (css/app.css:95) is inside `(hover: hover)`. Pass. Note: `.btn-spin:hover` (css/app.css:333) and `.step:hover` (:286) are not guarded; they are game-screen buttons (games lane), with a brightness change only. Recorded for the next queue, not changed here.
+- V9ck-2: there is no `.filter:hover` rule. Pass (nothing to guard).
+- V9ck-3: FIXED. `.jump-chip:hover` (css/app.css:877) lifted by 1 px and lightened with no guard, so a tap left it raised on touch. Change: wrapped in `@media (hover: hover)`; the reduced-motion rule (878) is kept. After: lobby audit at 390, 1280 and 320 exit 0. Pass after the fix.
+- V9ck-4: `.featured:hover` (css/app.css:164) is an underline only, no transform. Pass.
+- V9ck-5: `audit --ids lobby --widths 1280` exit 0 (run with 390 and 320 above). Pass.
+- Next: UI-V9cl (the UI-V9ck queue is done).
+
+## Section UI-V9cl: next queue (2026-12-03)
+1. UI-V9cl-1 (Vision): the game-screen hover rules `.btn-spin:hover` and `.step:hover` (css/app.css:333, :286) are inside `(hover: hover)`, so a tap does not leave a game button lit. Check: grep. Files: css/app.css only if it fails (the games lane owns the game screens, but the rule is in app.css, which is this lane's).
+2. UI-V9cl-2 (Vision): `.dp-face:hover` and `.pr-rank:hover` (css/app.css:858, :863) border changes are inside `(hover: hover)`. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9cl-3 (Vision): `.game-head a.back:hover` (css/app.css:269) has a visible focus ring as well (the keyboard path). Check: focus outline on the back link. Files: css/app.css only if it fails.
+4. UI-V9cl-4 (Vision): the lobby's tiles have no `:active` scale that sticks on touch. Check: grep `.tile:active`. Files: css/app.css only if it fails.
+5. UI-V9cl-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cl-1.
 ## UI-W298-3 results (2026-12-03)
 - Roulette win: "9 red. You win ₿10.00." in cream (--text) on rgb(16,8,12), 19.03:1. Pass. Roulette's win and lose lines share one colour, so the win is no longer a colour change: the lose line "33 black. No win this time." is also 19.03:1.
 - The result-contrast tool now keys its sample on outcome and colour, so a win and a lose that share a colour are both measured. Before this change, the dedupe on colour alone hid the roulette win.
 - Next: UI-W298-3 item 2 (dice, wheel, crash as one check).
+=======
+## UI-V9ci results (2026-12-03): all pass, no code
+- V9ci-1: the tile's "ENTER" cue is visible without hover at 390 (display, visibility and opacity all show it). Pass.
+- V9ci-2: the tile lift (`.tile:hover`, css/app.css:181) is inside `@media (hover: hover)`. Pass.
+- V9ci-3: `prefers-reduced-motion: reduce` sets `.tile:hover` to `transform: none` (css/app.css:560). Pass.
+- V9ci-4: the featured card has no lift; its hover is an underline (css/app.css:164), which is harmless on a sticky touch hover. Pass as designed.
+- V9ci-5: `audit --ids lobby --widths 390` exit 0. Pass.
+- Next: UI-V9cj (the UI-V9ci queue is done).
+
+## Section UI-V9cj: next queue (2026-12-03)
+1. UI-V9cj-1 (Vision): the featured card's underline on hover is not the only cue: its focus ring is visible on keyboard focus at 390. Check: `a.featured` computed outline on focus-visible is not none. Files: css/app.css only if it fails.
+2. UI-V9cj-2 (Vision): the tiles' `:focus-visible` ring is at least 2 px at 390. Check: computed outline width on a focused tile. Files: css/app.css only if it fails.
+3. UI-V9cj-3 (Vision): the reduced-motion rule keeps the focus ring for tiles (the ring is not motion). Check: under `prefers-reduced-motion` the tile's outline is still solid. Files: css/app.css only if it fails.
+4. UI-V9cj-4 (Vision): the "Your numbers" button has a hover state inside `(hover: hover)`. Check: the rule guard in css/app.css. Files: css/app.css only if it fails.
+5. UI-V9cj-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cj-1.
+
+## UI-V9cj results (2026-12-03)
+- V9cj-1: the featured card's focus outline is solid on keyboard focus (normal and reduced motion). Pass.
+- V9cj-2: the tile's focus ring is solid, 3 px. Pass.
+- V9cj-3: under `prefers-reduced-motion: reduce` the tile's focus ring is still solid 3 px. Pass.
+- V9cj-4: FIXED. `.icon-btn:hover { filter: brightness(1.2) }` (css/app.css:132) was not guarded, so a tap left the top-bar buttons brighter on touch. Change: wrapped in `@media (hover: hover)`. After: lobby audit at 390 exit 0, `focus-return` exit 0. Pass after the fix.
+- V9cj-5: `focus-return.cjs` exit 0. Pass.
+- Next: UI-V9ck (the UI-V9cj queue is done).
+
+## Section UI-V9ck: next queue (2026-12-03)
+1. UI-V9ck-1 (Vision): the `.btn:hover` rules (if any) sit inside `(hover: hover)`, so a tap does not leave a button lit. Check: grep `.btn:hover` in css/app.css and confirm each is guarded. Files: css/app.css only if it fails.
+2. UI-V9ck-2 (Vision): the `.filter:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9ck-3 (Vision): the `.jump-chip:hover` rule (if any) is guarded. Check: grep. Files: css/app.css only if it fails.
+4. UI-V9ck-4 (Vision): the `.featured:hover` rule (the underline) does not lift or scale. Check: grep shows no transform in `.featured:hover`. Files: none unless it fails.
+5. UI-V9ck-5 (Vision): `node tools/ui/audit.cjs --ids lobby --widths 1280` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9ck-1.
+
+## UI-V9ck results (2026-12-03)
+- V9ck-1: `.btn:hover` (css/app.css:95) is inside `(hover: hover)`. Pass. Note: `.btn-spin:hover` (css/app.css:333) and `.step:hover` (:286) are not guarded; they are game-screen buttons (games lane), with a brightness change only. Recorded for the next queue, not changed here.
+- V9ck-2: there is no `.filter:hover` rule. Pass (nothing to guard).
+- V9ck-3: FIXED. `.jump-chip:hover` (css/app.css:877) lifted by 1 px and lightened with no guard, so a tap left it raised on touch. Change: wrapped in `@media (hover: hover)`; the reduced-motion rule (878) is kept. After: lobby audit at 390, 1280 and 320 exit 0. Pass after the fix.
+- V9ck-4: `.featured:hover` (css/app.css:164) is an underline only, no transform. Pass.
+- V9ck-5: `audit --ids lobby --widths 1280` exit 0 (run with 390 and 320 above). Pass.
+- Next: UI-V9cl (the UI-V9ck queue is done).
+
+## Section UI-V9cl: next queue (2026-12-03)
+1. UI-V9cl-1 (Vision): the game-screen hover rules `.btn-spin:hover` and `.step:hover` (css/app.css:333, :286) are inside `(hover: hover)`, so a tap does not leave a game button lit. Check: grep. Files: css/app.css only if it fails (the games lane owns the game screens, but the rule is in app.css, which is this lane's).
+2. UI-V9cl-2 (Vision): `.dp-face:hover` and `.pr-rank:hover` (css/app.css:858, :863) border changes are inside `(hover: hover)`. Check: grep. Files: css/app.css only if it fails.
+3. UI-V9cl-3 (Vision): `.game-head a.back:hover` (css/app.css:269) has a visible focus ring as well (the keyboard path). Check: focus outline on the back link. Files: css/app.css only if it fails.
+4. UI-V9cl-4 (Vision): the lobby's tiles have no `:active` scale that sticks on touch. Check: grep `.tile:active`. Files: css/app.css only if it fails.
+5. UI-V9cl-5 (Vision): `node tools/ui/focus-return.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cl-1.
+>>>>>>> origin/main

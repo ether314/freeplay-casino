@@ -295,7 +295,9 @@ export function mount(root, ctx) {
               const ladder = [
                 isHalo ? `${picture.replace('-288.webp', '-64.webp')} 64w` : null,
                 WIN_128.has(name) ? `${picture.replace('-288.webp', '-128.webp')} 128w` : null,
-                isHalo ? `${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
+                // art lane, queue 164 (cross-lane change): the diamond halo's 192 copy reads 36 to 37 dB at 191 to 206 px (sharp edges, a sub-pixel
+                // shift at any width but 192), so the diamond takes its lossless 288 (43 to 54 dB from 103 to 234 px) in that slot instead.
+                isHalo && name !== 'diamond-halo' ? `${picture.replace('-288.webp', '-192.webp')} 192w` : `${picture} 288w`,
                 `${master} 384w`,
               ];
               cell.srcset = ladder.filter(Boolean).join(', ');
