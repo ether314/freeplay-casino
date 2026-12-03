@@ -2,7 +2,7 @@
 // the page marks as clickable); for each small one, the element a tap at its centre would land on is checked, and the
 // innermost pointer element there is the target. A child that merely inherits the pointer cursor from a larger parent
 // can be counted here too (the roulette spans in the first run): read the list with that in mind.
-// Usage: node tools/ui/tap-size.cjs [--width N] [route ids...]    (no ids: every route; --width defaults to 390)
+// Usage: node tools/ui/tap-size.cjs [--width N] [--ids a,b] [route ids...]    (no ids: every route; --width defaults to 390)
 // Measures only; it exits 0. The lane's own controls are fixed in css/app.css; other files are handed to their lane.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -16,7 +16,9 @@ const srv = http.createServer((q, r) => {
 });
 // --width N sets the viewport (default 390); the other arguments are route ids
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
-const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width');
+// --ids a,b is accepted as well as positional ids (an earlier run took '--ids' for a route name and measured nothing extra)
+const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--ids' && all[i - 1] !== '--ids')
+  .concat(process.argv.includes('--ids') ? [process.argv[process.argv.indexOf('--ids') + 1]] : []);
 const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
