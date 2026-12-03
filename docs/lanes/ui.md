@@ -1694,10 +1694,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 1. **Review lap at 390 px from `sixcount`.** DONE (2026-12-03). `shots --after sixcount --count 6 --widths 390` covered sixcountboost, coinstreak, coinstreakboost, diceduel, diceduelboost and pickthree; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Six Count Boost 102% (`simulate-sixcount` 102.0000%); Coin Streak 96% (`simulate-coinstreak` 96.0000% at each cash-out point) and its Boost 102% (102.0000%); Dice Duel 96% (copy 96.01%, `simulate-diceduel` 96.0069%) and its Boost 102% (copy 102.22%, 102.2184%); Pick Three of Ten 96% (`simulate-pickthree` 96.0000%). Pills and rungs against the math files: Six Count Boost 0.28, 1.77, 9.61 and 53.22 to 1; Coin Streak 1.92 to 30.72 (Boost 2.04 to 32.64); Dice Duel 0.91 and 1.05 to 1; Pick Three 4 and 9.2 to 1. Every one of these is an exact cent at ₿5.00. The YOU plaque in Dice Duel sits on the table's top rim, centred and not clipped; no change. Cursor for item 2: `pickthree`.
 2. **Review lap at 1280 px from the cursor item 1 leaves (`pickthree`).** DONE (2026-12-03). `shots --after pickthree --count 6 --widths 1280` covered pickthreeboost, doubles, acehunt, suithunt, wildtriple and wildtripleboost; each first frame read; `audit --ids --widths 1280` exit 0 (clean) and `fold-check` 0 folds and 0 gaps. Returns against the simulators: Pick Three of Ten Boost 102% (`simulate-pickthree` 102.0000%); Lucky Doubles 96% (`simulate-doubles` 96.0000%); Ace Hunt 96% in its header and 96.15% in its copy (96.1538%); Suit Hunt 96% (96.0000%); Crown Wild Triple 95.90% (`simulate-wildtriple` 95.9000%) and its Boost 102% in the header with 102.01% in its copy (102.0070%). Labels at a ₿5.00 stake, against the cent: Pick Three Boost 4.25 and 11.15 to 1 (₿21.25 and ₿55.75 of profit); Lucky Doubles 4.76 (₿23.80); Ace Hunt 11.5 (₿57.50); Suit Hunt 2.84 (₿14.20); Crown Wild Triple 720, 270, 54, 27 and 14 to 1 (₿3,600, ₿1,350, ₿270, ₿135 and ₿70); Crown Wild Triple Boost's cherries 17.94 to 1 (₿89.70). All exact, and each pay is the one its math file states (`pickthree-math.js`, `doubles-math.js`, `acehunt-math.js`, `suithunt-math.js`, `wildtriple-math.js`). No stage looked off-centre in the frames, so nothing was measured and no change was made. Cursor for block 1045 (a lap block): `wildtripleboost`.
 
+## Laps backlog 1046 (2026-12-03: the laps run from `neighbourboost`; 1046 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1046 is complete when item 3 is recorded)
+
+1. **Review lap at 390 px from `neighbourboost`.** NEXT. Check, as written: `shots --after neighbourboost --count 6 --widths 390 --out <scratchpad>/lap1046`, every first and scrolled frame read; `audit --ids` exit 0 and `fold-check` 0 folds and 0 gaps; each displayed return and pill checked against its math file and simulator; each label checked against the cent it pays at the ₿5.00 stake. Any stage that looks off-centre is measured before a rule is written. Record the cursor the shots print for item 2.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1046d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+3. **Full audit in the background.** NEXT (after items 1 and 2). Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1046.txt`, started in the background with its pid written to `$(git rev-parse --absolute-git-dir)/lane-waiting` in the same shell (not inside a `&` subshell, which put the file at the root in block 1043), and one wait for its exit (never polled). The report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1046.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
+
 ## Laps backlog 1045 (2026-12-03: the laps run from `wildtripleboost`; 1045 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1045 is complete when items 1 and 2 are done)
 
 1. **Review lap at 390 px from `wildtripleboost`.** DONE (2026-12-03). `shots --after wildtripleboost --count 6 --widths 390 --out <scratchpad>/lap1045` covered bellbonus, bellbonusboost, stardouble, stardoubleboost, rising and risingboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Bell Bonus 96.03% (`simulate-bellbonus` 96.0275%) and its Boost 102% (copy 102.00%; 101.9996% with the free spin); Star Double 96.18% (`simulate-stardouble` 96.1750%, an exact half that the copy rounds up) and its Boost 102% (102.0000%); Rising Three 95.94% (`simulate-rising` 95.9373%) and its Boost 102% with 102.01% in its copy (102.0110%). Pills against the math files: Bell Bonus 200, 25 and 10 to 1 (`PAY`) and the first-reel cherry 3.26 (3.57 in the Boost); Star Double 345, 173, 35, 17 and 9 to 1 (`PAY`) and 355, 190, 36, 18 and 9.5 (`BOOST_PAY`), with "a win with a star pays 2×" as a multiplier on the win, not a profit pill; Rising Three 5.95 to 1 (`PAY`) and 6.39 (`BOOST_PAY`). At a ₿5.00 stake every label is an exact cent (for example ₿1,000 of profit at 200 to 1, ₿17.85 at 3.57, ₿47.50 at 9.5, ₿31.95 at 6.39). No stage looked off-centre at 390 px, so nothing was measured and no rule was written. One finding for the games lane, logged in `cross-lane.md`: `rising-math.js` lines 4 to 6 put the Player-favored comment above `PAY`; the values are right. No change by the ui lane. Cursor for item 2: `risingboost`.
-2. **Review lap at 1280 px from the cursor item 1 leaves (`risingboost`).** NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1045d`, each first frame read; each displayed return or pill checked against its math file and simulator, and each rung or multiplier label checked against the cent it pays at the ₿5.00 stake; any stage that looks off-centre measured before a rule is written.
+2. **Review lap at 1280 px from the cursor item 1 leaves (`risingboost`).** DONE (2026-12-03). `shots --after risingboost --count 6 --widths 1280` covered twin, twinboost, tworeel, tworeelboost, neighbour and neighbourboost; each first frame read; `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds and 0 gaps. Returns against the simulators: Twin Cards 96% (`simulate-twin` 96.0000%) and its Boost 102% (102.0000%); Twin Reels 96% (`simulate-tworeel` 96.0000%) and its Boost 102% (102.0000%); Neighbor Dice 96% (copy 96.11%, `simulate-neighbour` 96.1111%) and its Boost 102% in the header with 101.94% in its copy (101.9444%, which the header rounds as the other Boost headers do). Labels at a ₿5.00 stake, against the cent: Twin Cards 15.32 and 16.34 to 1 (₿76.60 and ₿81.70 of profit); Twin Reels 36, 16, 5 and 1 to 1 (₿180, ₿80, ₿25 and ₿5) and the Boost's 38, 18, 5.5 and 1 (₿190, ₿90, ₿27.50 and ₿5); Neighbor Dice 2.46 and 2.67 to 1 (₿12.30 and ₿13.35). All exact. One comment finding, logged in `cross-lane.md`: `twin-math.js` line 4 says "1.02 × 17 or 1.02 × 221 minus one"; 2,652 ÷ 156 = 17, so the "221" clause is wrong and the value (16.34) is right. No stage looked off-centre at 1280 px (cards, reels, and pill rows sit on the centre line), so nothing was measured and no change was made. Cursor for block 1046 (an audit block): `neighbourboost`.
 
 ## Laps backlog 1044 (2026-12-03: the laps run from `sixcount`; 1044 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1044 is complete when items 1 and 2 are done)
 
@@ -8363,6 +8369,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1045 item 2 done (1280 px `risingboost` to `neighbourboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; one comment finding for the games lane (cross-lane.md); no change. Block 1045 complete; block 1046 (an audit block, laps from `neighbourboost`, then the full audit) is next.
 - 2026-12-03: Laps backlog 1045 item 1 done (390 px `wildtripleboost` to `risingboost`): six frames and six scrolled frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; one comment finding for the games lane (cross-lane.md); no change.
 - 2026-12-03: Laps backlog 1044 item 2 done (1280 px `pickthree` to `wildtripleboost`): six first frames read, audit and fold-check clean; every return matches its simulator; every label is an exact cent at ₿5.00; no change. Block 1044 complete; block 1045 (laps from `wildtripleboost`) is next.
 - 2026-12-03: Laps backlog 1044 item 1 done (390 px `sixcount` to `pickthree`): six frames read, audit and fold-check clean; every return matches its simulator; pills and rungs are exact cents at ₿5.00; no change.
@@ -22070,6 +22077,19 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 4. Roulette's Spin button at 320 by 568 (a shorter phone than the usual 700): in view or recorded as the same limit. Check: rect recorded here.
 5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
 - Next: UI-W340-1.
+
+## UI-W340 results (2026-12-03)
+- 1. Featured card at 320 by 568: 500 to 589 px, so its top is in view and its bottom 21 px is below the fold. Its title sits at the top of the card. Recorded: the lobby scrolls by design; no change.
+- 2. Jump chips at 320 by 568: 54 px tall each (2 chips). Pass (44 px or more).
+- 3. Claim button at 320 by 568: 89 px tall, top 500. Pass.
+- 4. Roulette Spin at 320 by 568: 504 to 556 px, fully in view. Pass.
+
+## Section UI-W341: next queue (each with its check)
+1. Re-measure the lobby's featured card title alone (`a.featured` heading or the first line) at 320 by 568: the title's rect inside the viewport. Check: recorded here; if the title is in view, the 21 px is a scroll detail, not a finding.
+2. The `.claim` card at 390 by 844 and 320 by 568: the claim button stays above the fold at the common phone sizes. Check: rects recorded here.
+3. Jump strip and progress card order at 320 by 568: the strip sits above the progress card (its design order). Check: DOM order recorded here.
+4. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`.
+- Next: UI-W341-1.
 ## UI-W342 results (2026-12-03)
 - W342-1 `text-contrast.cjs --type "<text>"` added: fills `.game-search` before measuring. Parses; `--type blackjack --sel .search-count` PASS at 390 and 1280 px.
 - W342-2 `.search-count` with "blackjack" typed: 390 px lowest 13.05:1 (rgb(11,6,10), "2 games match"); 1280 px lowest 12.97:1. Pass.
@@ -22078,7 +22098,6 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 ## Section UI-W343: queue (each with its check)
 1. Empty-search message at 390 px: `--type zzzzqq` with the message's selector (check the lobby's no-result text first with `grep -n "no game" js/lobby.js`). Check: lowest at least 4.5:1, or NOMATCH recorded and the selector corrected.
 - Next: UI-W343-1.
-=======
 ## UI-W339 results (2026-12-03)
 - 1. Crash's Bet button at 320 by 700: not in a sticky dock (the dock's position is not sticky on crash), so it is ordinary content below the first screen. Recorded as the known 320 by 700 fold limit (UI-V9dr). Decision: no change; a static dock would move the button down, not up.
 - 2. Header hit targets at 320 by 568: "Sound on" 44 by 44 px, "Your numbers" 288 by 44 px. Pass.
@@ -22092,8 +22111,6 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 4. Roulette's Spin button at 320 by 568 (a shorter phone than the usual 700): in view or recorded as the same limit. Check: rect recorded here.
 5. Smoke after any change: `node tools/lane/ship.cjs --smoke <routes>`, one notes line per result.
 - Next: UI-W340-1.
->>>>>>> origin/main
-
 ## UI-W343 results (2026-12-03)
 - W343-1 no-match line (`.no-match`, typed "zzzzqq") at 390 px: 2 measured, lowest 12.16:1, highest 12.35:1. Pass. At 1280 px: lowest 13.06:1, highest 13.12:1. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -22102,3 +22119,5 @@ Ship of UI-W336 (keno short-screen static line) is `5809db69`; the notes for it 
 1. "Clear search" button (`.no-match-clear`) in hover at 390 px after a no-match search (`--type zzzzqq --hover`). Check: lowest at least 4.5:1.
 2. "Clear search" button (`.no-match-clear`) at rest at 1280 px after a no-match search. Check: lowest at least 4.5:1.
 - Next: UI-W344-1.
+=======
+>>>>>>> origin/main
