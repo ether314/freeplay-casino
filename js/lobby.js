@@ -246,8 +246,10 @@ export function mount(root, ctx) {
   let filter = 'all';
 
   // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
+  // UI-V9g-5: the search names the grid it filters (aria-controls)
   const tiles = h('div', {
     class: 'tiles',
+    id: 'game-tiles',
     onkeydown: (e) => {
       // UI-V9d-5: ArrowUp from the first tile returns to the search field, with its query intact
       // UI-V9e-1: Up and Down move to the tile in the same column of the row above or below
@@ -301,6 +303,7 @@ export function mount(root, ctx) {
     // UI-V9b-5: on desktop widths the placeholder names the "/" key (a phone has no such key)
     placeholder: `Search ${games.length} games${matchMedia('(min-width: 1024px)').matches ? ' (press /)' : ''}`,
     'aria-label': 'Search games',
+    'aria-controls': 'game-tiles',
     oninput: (e) => {
       queryShown = e.target.value.trim();
       query = queryShown.toLowerCase();
