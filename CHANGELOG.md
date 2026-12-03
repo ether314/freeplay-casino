@@ -1,3 +1,7 @@
+## UI lane: the keno bet line no longer covers the board on short phones
+
+On a phone screen up to 760 px tall (for example 320 by 700), the keno bet line no longer sticks to the bottom. Before, it covered the bottom row of the number board on first view. Now the board shows in full, and Play is one scroll away. Taller phones keep the sticky line.
+
 ## Art lane: the Paytable icons on a 2x phone load smaller copies
 
 On a 2x phone the Gem Rush 3D and Vault Rush Paytables take the 144 px copies of the symbols instead of the 192 px ones. Each icon is drawn at about 52 px, and the 144 copies read 47 to 52 dB at that size, so the table looks the same and about 64 KB less is loaded when the Paytable opens. Wider screens are unchanged.

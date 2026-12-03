@@ -1698,7 +1698,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `reddog`.** DONE (2026-12-03). `shots --after reddog --count 6 --widths 390` covered reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder and ladderboost; every first and scrolled frame read. `audit --ids` exit 0 (clean), `fold-check` 0 folds and 0 gaps. Returns against the simulators: Red Dog Boost 102% (copy 102.07%, `simulate-reddog` 102.0748%); Six Symbols 96.13% (`simulate-symbols` 96.1296%) and its Boost 102.13% (102.1296%); Two Dice Boost "about 102%" (per total 101.94% to 102.00%); Ladder 96% (per cash-out point 95.85% to 96.26%, `simulate-ladder`) and Ladder Boost 102% (101.76% to 102.40%). Pills against the math files: Red Dog Boost 5.7, 3.5, 2.2 and 1.32 to 1 (`BOOST_SAME_RANK`, `BOOST_SPREAD`); Six Symbols 1.08 and 1.2 to 1 (`PER_MATCH`). Two Dice Boost pays ₿6.12 for ₿1 on a 7 (`BOOST_NUM` 3672). Finding, checked at ₿5.00 because the Ladder screen was open (the item-2 check, recorded here once): the rung labels round to two decimals, but a cash-out pays the exact multiplier to the cent. At ₿5.00 the standard Ladder pays rung 3 ₿9.38 (1.88× would give ₿9.40) and rung 4 ₿11.72 (2.34× gives ₿11.70); Ladder Boost pays rung 1 ₿6.38 (1.28× gives ₿6.40), rung 2 ₿7.97 (1.59× gives ₿7.95), rung 3 ₿9.96 (1.99× gives ₿9.95) and rung 5 ₿15.56 (3.11× gives ₿15.55). At ₿1 they agree, so the simulator figures hold. The games lane owns the payout (`ladder-math.js`, `ladder.js`): logged in `cross-lane.md`, not changed. Cursor for item 2: `ladderboost`.
 2. **Review lap at 1280 px from the cursor item 1 leaves (`ladderboost`).** DONE (2026-12-03). `shots --after ladderboost --count 6 --widths 1280` covered overunder, overunderboost, lucky5boost, samecolor, samecolorboost and sixcount; each first frame read; `audit --ids --widths 1280` clean. Returns against the simulators: Over or Under Seven 95.83% (`simulate-overunder` 95.8333%) and its Boost 102.08% (102.0833%); Lucky Five Boost 102% in its header and 101.95% in its copy (101.9506%); Same Color Pair 96.08% (96.0784%) and its Boost 101.96% (101.9608%); Six Count 95.99% (95.9877%). Labels at a ₿5.00 stake, against the cent: Over or Under 2.3 and 2.45 total (₿11.50 and ₿12.25, exact); Same Color 1.96 and 2.08 total (₿9.80 and ₿10.40, exact); Six Count 0.2, 1.62, 9 and 50 to 1 (₿1.00, ₿8.10, ₿45.00 and ₿250.00 of profit, exact); Lucky Five Boost's pays are whole numbers (`BOOST_PAY`), so exact. The Ladder rung finding from item 1 is the only label that misses the cent at ₿5.00. No stage looked off-centre. Cursor for block 1044 (a lap block): `sixcount`.
-3. **Full audit in the background.** NEXT. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1043.txt`, started in the background with its pid written to `.git/lane-waiting` and one wait for its exit (never polled); the report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1043.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
+3. **Full audit in the background.** DONE (2026-12-03). `audit all` reports `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` with `DONE exit=0`, read from the report after one wait on the background run. The wrapper's exit 1 came from its own cleanup step (its `rm` of the stray root file was refused); the audit itself exited 0. `git diff --stat 3155891d..origin/main -- js css index.html` showed 12 files changed (including `js/lobby.js`), so `audit gap` also ran: `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)`, exit 0. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1043.txt`, started in the background with its pid written to `.git/lane-waiting` and one wait for its exit (never polled); the report ends `DONE exit=0` and reads `ALL: clean`. Also `node tools/ui/audit.cjs gap --report <scratchpad>/gap1043.txt` when `git diff --stat 3155891d..origin/main -- js css index.html` shows a change since 3155891d. Both results go in the Log.
 
 ## Laps backlog 1042 (2026-12-03: the laps run from `pachinko`; 1042 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1042 is complete when items 1 and 2 are done)
 
@@ -8356,6 +8356,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-03: Laps backlog 1043 item 3 done: full `audit all` clean (layout 280, contrast 564, keyboard 281, arcade HUD 9) and `audit gap` clean (280 screens at 1280 px, after 12 changed files on main); block 1043 complete; block 1044 (laps from `sixcount`) is next.
 - 2026-12-03: Laps backlog 1043 item 2 done (1280 px `ladderboost` to `sixcount`): six first frames read, audit clean; every return matches its simulator; every label is an exact cent at ₿5.00 apart from the Ladder rung finding already logged; no change.
 - 2026-12-03: Laps backlog 1043 item 1 done (390 px `reddog` to `ladderboost`): six frames read, audit and fold-check clean; every return matches its simulator (Red Dog Boost, Six Symbols and Boost, Two Dice Boost, Ladder and Boost); one finding logged for the games lane: the Ladder rung labels are rounded to two decimals, so at ₿5.00 the standard rungs 3 and 4 and four Boost rungs pay 1 or 2 cents off their label times the stake; no change by the ui lane.
 - 2026-12-03: Laps backlog 1042 item 2 done (1280 px `pickboxboost` to `reddog`): six first frames read, audit clean; every return matches its simulator; rungs checked at ₿5.00, with one cent of floor on Two Dice totals 6 and 8 (in the player's favour, by design); no change. Block 1042 complete; block 1043 (laps from `reddog`, then the full audit) is next.
@@ -21911,6 +21912,20 @@ Every check in UI-W334 passes. No code change was needed.
 2. Lobby tile titles (`.tile-title`) in hover at 390 px. Check: lowest at least 4.5:1.
 - Next: UI-W337-1.
 
+## UI-W335 results (2026-12-03)
+- 1. `audit all --report`: exit 0, "ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)". Pass.
+- 2. `picture-gap.cjs --min 10`: exit 0, 100 pictures, 0 closer than 10 px. Pass.
+- 3. `arcade-hud.cjs --widths 320,390`: exit 0, no overflow or null text on 9 arcade routes. Pass.
+- 4. `text-widows.cjs`: exit 0, 4298 paragraphs and titles at 320 px, 0 one-word last lines. Pass.
+- 5. `fold-check.cjs --width 390 --height 844`: exit 0, 276 action buttons measured, 0 below the fold. Pass.
+
+## Section UI-W336: a decision on the keno short-screen dock (a code item)
+The recorded limit (UI-V9dx, UI-W324-3): on keno at 320 by 700 the sticky bet line covers the board's bottom row on first view. Decision: on short screens (`max-height: 760px`, phone widths) the keno bet line stops being sticky, so the board is not covered and Play is reached by scrolling. The roulette dock is not changed in this item (it is a different layout). Rejected: moving the line markup (games lane file, a larger change).
+
+1. The change: css/app.css, the keno rule for `.game.keno .bj-panel > .bet-line` (around line 1051), inside a `@media (max-height: 760px)` block set `position: static`. Check: `node tools/ui/fold-check.cjs --width 390 --height 844` still exit 0 (the 844 height is above 760, so unchanged), and a probe at 320 by 700 shows the bet line's top below the board's bottom (no coverage on first view). Record the before and after tops here.
+2. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` (keno added).
+3. Then re-run `audit --ids keno --widths 320`, recorded here.
+- Next: UI-W336-1.
 ## UI-W337 results (2026-12-03)
 - W337-1 lobby tile titles in hover at 1280 px: 280 measured, lowest 13.72:1 (Blackjack), highest 13.90:1. Pass.
 - W337-2 lobby tile titles in hover at 390 px: 280 measured, lowest 13.33:1 (Same Color Pair Boost), highest 14.25:1. Pass.
@@ -21919,4 +21934,42 @@ Every check in UI-W334 passes. No code change was needed.
 ## Section UI-W338: queue (each with its check)
 1. Lobby tile captions (`.tile-blurb`) in hover at 390 px. Check: lowest at least 4.5:1.
 2. Lobby tile captions (`.tile-blurb`) at 320 px at rest, the narrowest phone width. Check: lowest at least 4.5:1.
+- Next: UI-W338-1.
+
+## UI-W338 results (2026-12-03)
+- W338-1 lobby tile captions in hover at 390 px: 280 measured, lowest 12.08:1, highest 12.54:1. Pass.
+- W338-2 lobby tile captions at rest at 320 px: 280 measured, lowest 12.08:1, highest 12.25:1. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-W339: queue (each with its check)
+1. Lobby filter chips (`.filters .filter`) at rest at 320 px. Check: lowest at least 4.5:1.
+2. Lobby tile titles (`.tile-title`) at rest at 320 px. Check: lowest at least 4.5:1.
+- Next: UI-W339-1.
+
+## UI-W336 result (2026-12-03), decision shipped
+- Change: css/app.css, new rule `@media (max-width: 560px) and (max-height: 760px) { .game.keno .bj-panel > .bet-line { position: static; } }` after the keno dock block.
+- Before (320 by 700): bet line sticky at top 625, covering 75 px of the board's bottom row on first view.
+- After (320 by 700): bet line static at top 1504, board bottom 1194, cover 0. Play in the document and reachable by scrolling. Pass.
+- 390 by 844 (height above 760, rule not applied): unchanged, sticky at top 769, 75 px cover. Recorded; that is the decision's scope, not a fix.
+- `audit --ids keno --widths 320,390`: exit 0, clean. `fold-check --width 390 --height 844`: exit 0.
+- Rejected: moving the line markup (a games-lane file, larger change).
+- CHANGELOG entry added under the ui heading.
+
+## Section UI-W337: next queue (each with its check)
+1. Roulette at 320 by 700: decide whether the same static rule suits its dock (the wheel is still half under the dock on first view, recorded limit). Check: probe the wheel's coverage before and after, recorded here; ship only if the cover drops to 0 and the Spin control stays reachable.
+2. Keno at 390 by 844: the 75 px cover is a recorded limit at heights above 760. Check: a probe at 390 by 844 with the sticky line measuring the board's visible rows, recorded here as a decision (keep sticky, or make static).
+3. Smoke: `node tools/lane/ship.cjs --smoke keno,roulette,dice,slots,crash` after each change.
+- Next: UI-W337-1.
+
+## UI-W337 results (2026-12-03), decisions, no code change
+- 1. Roulette at 320 by 700: the sticky dock (top 444) covers 161 px of the wheel (`.wheel-wrap`, 317 to 605), 56% of it. Decision: keep the dock sticky. Making it static would put Spin below the number board, off the first screen. Shrinking the wheel cannot clear it: the sticky dock sits about 127 px below the wheel's top, so the wheel would need to be under 127 px tall, too small to play. Recorded limit; the wheel is 44% visible and Spin is visible at all times. Owner may choose a different trade-off; not queued.
+- 2. Keno at 390 by 844 (height above 760, so the static rule does not apply): sticky, covers 75 px of the board's bottom row on first view. Decision: keep sticky at this height. The rule covers only the screens that are short; taller phones have room for the board above the dock.
+- 3. Smoke after the keno change: `ship.cjs --smoke keno,roulette,dice,slots,crash` exit 0 (shipped 5809db69).
+
+## Section UI-W338: next queue (each with its check)
+1. Lobby at 320 by 568 (the shortest common phone): tiles above the fold and the Sound/Your numbers buttons still reachable. Check: `fold-check`-style probe, count recorded here.
+2. Game head at 320 by 568: the back link and title visible without scrolling. Check: both rects inside the viewport, recorded here.
+3. Dice at 390 by 844: the roll button above the fold (lane standard). Check: fold-check, recorded here (it should already pass; a fail is a finding).
+4. Crash at 320 by 700: the cash-out button under the sticky dock covers nothing it needs. Check: the button's rect is not under the dock's top edge at first view, recorded here.
+5. The static-rule pattern on keno also at 560 by 700 (phone landscape-ish): the rule's `max-width: 560` edge. Check: probe the bet line position at 561 by 700 (rule off, sticky) and 560 by 700 (static), recorded here.
 - Next: UI-W338-1.
