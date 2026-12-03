@@ -13,6 +13,24 @@ const id = opt('--ids', 'dice');
 const width = Number(opt('--width', '390'));
 const tries = Number(opt('--tries', '8'));
 const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const report = opt('--report', '');
+// --ids all runs every game in turn (one child process each) and writes the lines to --report.
+if (id === 'all') {
+  const games = ['dice','wheel','crash','roulette','sicbo','pickthree','keno','mines','horses','bingo','chuckaluck','twodice','pickcard','penalty'];
+  const lines = []; let bad = 0;
+  for (const g of games) {
+    let out = '';
+    try { out = execFileSync('node', [__filename, '--ids', g, '--width', String(width), '--tries', String(tries)], { encoding: 'utf8', timeout: 600000 }); }
+    catch (e) { out = (e.stdout || '') + (e.message ? '' : ''); bad++; }
+    lines.push(...out.trim().split('\n').filter(Boolean));
+  }
+  lines.push(bad ? 'result-contrast all: ' + bad + ' game(s) with a failure or an unreached outcome' : 'result-contrast all: every game passes');
+  const txt = lines.join('\n');
+  console.log(txt);
+  if (report) require('fs').writeFileSync(report, txt + '\nDONE\n');
+  process.exit(bad ? 1 : 0);
+}
 
 // Setup and action per game. A setup step runs before the action on each fresh page.
 const GAMES = {
