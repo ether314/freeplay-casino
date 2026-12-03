@@ -4293,8 +4293,17 @@ Items 1 and 2 are closed; item 3 closes the queue. Every Gem Rush tile and reel 
 Queue, sixty-ninth (2026-12-03)
 Written when the sixty-eighth queue closed. The sizing sweep is complete, so the open items are the ones the lane's notes still mark as questions for the ui lane, plus the lane's own next checks. Three open items:
 
-1. The desktop Boost lobby tile at 1280 by 800, 2x (after a search for "Gem Rush Boost"): the file loaded and the drawn device pixels, as the base tile was checked. Premise: the Boost tile uses the same srcset (`js/lobby.js` `gemRushTile`). Check: the ratio against the rule, decided with the file named.
-2. The phone Boost lobby tile at 390 by 844, 3x (after a search for "Gem Rush Boost"): the same read. Check: the ratio, decided the same way.
+1. DECIDED 2026-12-03, no change: the Boost lobby tile at 1280 by 800, 2x (after a search for "Gem Rush Boost", `q28/q69/tileboost.cjs`) loads `tile-gem-rush-384.webp`, drawn at 308 device px: a ratio of 1.25, the same as the base tile.
+2. DECIDED 2026-12-03, no change: the Boost lobby tile at 390 by 844, 3x loads `tile-gem-rush.webp` (576 px), drawn at 462 device px: a ratio of 1.25.
+3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
+
+Items 1 and 2 are closed; item 3 closes the queue.
+
+Queue, seventieth (2026-12-03)
+Written when the sixty-ninth queue closed. Three open items, each a measurement on a density the sizing sweep has not yet covered.
+
+1. The base lobby tile at 390 by 844, 2x (a lower-density phone, after a search for "Gem Rush"): the file loaded and the drawn device pixels. Premise: the srcset's `2x` copy is `tile-gem-rush-384.webp`, so a 2x phone should take 384, not 576. Check: the ratio against the rule, decided with the file named.
+2. The Boost lobby tile at 320 by 640, 3x (after a search for "Gem Rush Boost"): the same read as the base tile at this width (sixty-eighth queue, item 1). Check: the ratio, decided the same way.
 3. The notes' last line. Check: `tail -n 1 docs/lanes/art.md` is this queue's last line.
 
 Items 1 and 2 are open; item 1 is next.
