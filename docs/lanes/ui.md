@@ -20259,6 +20259,22 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 4. UI-V9cb-4 (Vision): the dialog is announced as a dialog with a name (`aria-label` set to its title). Check: `role=dialog` has `aria-label`. Files: js/ui.js only if it fails (shared helper: note it in cross-lane.md if changed).
 5. UI-V9cb-5 (Vision): `node tools/ui/dialog-widows.cjs` exit 0. Check: exit 0. Files: none unless it fails.
 - Next: UI-V9cb-1.
+
+## UI-V9cb results (2026-12-03): all pass, no code
+- V9cb-1: the dialog's Close button is 46 px tall at 390 (the other dialog buttons are 46 px, and "Turn off" is 70 px). Pass.
+- V9cb-2: the dialog body text is 16 px at 390. Pass.
+- V9cb-3: Escape closes the dialog and a click on the backdrop closes it. Pass.
+- V9cb-4: the dialog has `role="dialog"` and `aria-label="Your numbers"`. Pass.
+- V9cb-5: `dialog-widows.cjs` exit 0. Pass.
+- Next: UI-V9cc (the UI-V9cb queue is done).
+
+## Section UI-V9cc: next queue (2026-12-03)
+1. UI-V9cc-1 (Vision): the "Your numbers" dialog's first focus is on its first button (the focus trap starts there). Check: after opening, `document.activeElement` is inside `.modal`. Files: none unless it fails.
+2. UI-V9cc-2 (Vision): Tab inside the dialog wraps (the focus trap). Check: from the last button, Tab goes to the first. Files: js/ui.js only if it fails (shared helper: cross-lane note).
+3. UI-V9cc-3 (Vision): the dialog's close returns focus to "Your numbers" (the opener). Check: `focus-return.cjs` exit 0. Files: none unless it fails.
+4. UI-V9cc-4 (Vision): the lobby audit at 390 stays clean after the dialog probes (no leftover modal). Check: `audit --ids lobby --widths 390` exit 0. Files: none unless it fails.
+5. UI-V9cc-5 (Vision): `node tools/ui/focus-return.cjs` exit 0 (repeat of 3 after the lobby changes). Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cc-1.
 ## UI-W297 results (2026-12-03)
 - W297-1 the win colour on the wheel result line at 390 px: "1.25×! You win ₿1.25." text rgb(47,201,138) (--green) on rgb(14,7,11), 9.34:1 median. Pass (4.5:1). The lose line is 10.11:1 (W296-2). Both pass.
 - W297-2 dice win and lose lines: Tried twice. A scripted loop (₿1 stake, then Roll, up to ten rolls, sampling each new result colour) closed the browser mid-run both times, after reading only the idle line "Set your stake and spin." (19.17:1). The cause is not known; the dice round needs a closer look. Blocked, parked in the Blocked list of the notes.
@@ -20268,3 +20284,29 @@ All five W265 items pass. Visible-problem items found no new fault this cycle.
 
 1. Vision: the dice result line after a win and after a lose at 390 px, measured with one round per call (no loop in one page): `node tools/ui/...` is not yet written, so write the sample as a short script under tools/ui/ that rolls once and samples the result line. Check: a ratio per outcome recorded here, at least 4.5:1.
 2. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-W298 results (2026-12-03)
+- W298-1 `tools/ui/result-contrast.cjs --ids dice` (one round per fresh page, pixel sample): lose "Rolled 61. Not this time." #ff9ea8 on rgb(11,63,47) 6.06:1 (pass); win "Rolled 30. You win ₿5.52!" --green on rgb(11,62,47) 5.64:1 (pass). Both pass 4.5:1. The dark green panel is the tighter background, so it is the one to watch.
+- Next: UI-W298-2.
+
+## Section UI-W298-2: next queue (each with its check)
+
+1. Vision: run `tools/ui/result-contrast.cjs --ids wheel,dice` as a shared check and record it: the two games' outcome colours pass 4.5:1. Check: exit 0.
+2. Vision: add a roulette and a crash round to the same tool (a setup per game from `tools/ui/result-overlap.cjs` ROUNDS). Check: each game's outcome colours recorded here, at least 4.5:1.
+3. Standing: `node tools/lane/ship.cjs --smoke <routes>` after each item, with one notes line per result.
+
+## UI-V9cc results (2026-12-03): all pass, no code
+- V9cc-1: on opening "Your numbers", focus is inside the dialog. Pass.
+- V9cc-2: Tab from the last button ("Close") wraps to the first button, still inside the dialog (the focus trap). Pass.
+- V9cc-3: Escape returns focus to "Your numbers" (`focus-return.cjs` exit 0). Pass.
+- V9cc-4: `audit --ids lobby --widths 390` exit 0 after the dialog probes. Pass.
+- V9cc-5: `focus-return.cjs` exit 0 (repeat). Pass.
+- Next: UI-V9cd (the UI-V9cc queue is done).
+
+## Section UI-V9cd: next queue (2026-12-03)
+1. UI-V9cd-1 (Vision): the lobby's `.no-match` line is the only live message when the list is empty (the count line hidden). Check: `.search-count` hidden and `.no-match` visible on a no-match (repeat of UI-V9am-2 after the count change). Files: js/lobby.js only if it fails.
+2. UI-V9cd-2 (Vision): the count line's new " in <category>" suffix does not break the no-match case at a chip (no "in undefined"). Check: pick "Table games", type "zzzqqq", the no-match text has no "undefined". Files: js/lobby.js only if it fails.
+3. UI-V9cd-3 (Vision): "All games" with a query has no category suffix ("N games match “gem”"). Check: count text with the All filter. Files: js/lobby.js only if it fails.
+4. UI-V9cd-4 (Vision): the "Free play" chip's category suffix reads "in Free play". Check: count text. Files: js/lobby.js only if it fails.
+5. UI-V9cd-5 (Vision): `node tools/ui/name-check.cjs` exit 0. Check: exit 0. Files: none unless it fails.
+- Next: UI-V9cd-1.
