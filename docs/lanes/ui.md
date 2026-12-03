@@ -17735,3 +17735,18 @@ Next: write UI-W193's queue from a fresh look (the W193 items come from the lobb
 
 - W252-1 Lottery grid at 320: baseline grid top 365 to Draw bottom 1144 (grid to Draw 780 px), 54 px squares. Fixed (UI-W252-1 in css/app.css): 46 px squares at 340 px and under, centred in the columns. Grid to Draw now 697 px (83 px shorter); Draw bottom 1061; the action row is still one row (tops 1005). Audit `--ids lottery --widths 320,390` exit 0.
 - Next: UI-W252-2 (Progress page at 320: no sideways overflow).
+- W252-2 Progress at 320: no sideways overflow (scroll 0). Pass.
+- W252-3 Wheel stage and pays table at 1280 by 800: stage bottom 406, table top 437, overlap 0. Pass.
+- W252-4 Blackjack felt at 1280 by 800: 500 px, 0.62 of the viewport height. Over my 0.6 guess. Decision: keep; the felt is sized so the cards and the chip row fit at this height, and 480 px would cut the hand. Recorded.
+- W252-5 Hero gradient under reduced motion: the existing reduced-motion rule in css/app.css sets `.hero-card::before` to no animation. Pass.
+
+## Section UI-W253: next queue (each with its check)
+
+1. Lottery Draw at 390 after the 320 change (no regression): the Draw bottom stays under 844. Check: a measurement on #/lottery at 390.
+2. Keno pick grid at 320 after the W252 style (not changed; confirm cells are still 44 px or more). Check: `tap-size.cjs --width 320 --ids keno` shows 0 under 44.
+3. Vision: the Mines grid cells at 320 are 44 px or more with the bet panel gap change. Check: a measurement of `.mn-cell` at 320.
+4. Vision: the Roulette spot labels at 320 do not clip (scrollWidth equals clientWidth on each `.spot`). Check: a measurement on #/roulette at 320.
+5. Vision: the lobby tile titles at 320 are on one or two lines (no three-line title). Check: a measurement of `.tile-title` heights at 320: at most two lines.
+
+- Next: UI-W253-1.
+
