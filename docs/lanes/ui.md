@@ -13233,3 +13233,19 @@ Next: UI-W79-1: write five new Vision items for the phone-width game screens not
 - Section UI-W79 closed.
 
 Next: UI-W80-1: write five new Vision items and start the first. Candidates: the contrast pass on every route at 320 px (`audit contrast --widths 320`, about four minutes, background-safe), the tap-size pass on every route at 320 px, the small-text pass on every route at 320 px, the `picture-gap` on every route at 320 px, and the `fold-check` on every route at 320 by 568.
+
+## Section UI-W80: the phone-width passes at 320 px (2026-12-03)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+- 1. DONE: `audit contrast --widths 320` (background, PID wait): clean on 282 screens (exit 0). Text on every route at 320 px passes WCAG AA on the pixels behind it.
+- Section UI-W80 item 1 closed.
+
+Vision (each with its check):
+  1. `audit tap-size --widths 320` on every route: check 0 under 44 px, or a recorded decision per control.
+  2. `small-text --below 11 --width 320` on every route: check 0 visible text under 11 px, or a recorded class.
+  3. `picture-gap --min 10 --widths 320`: check no game picture closer than 10 px to its neighbours.
+  4. `fold-check --width 320 --height 568` on every route: check each main action's fold, recorded if below.
+  5. `text-widows --widths 320`: check 0 one-word last lines on every route (the lobby's three-word titles are a recorded limit).
+
+Next: UI-W80-2: tap-size pass at 320 px on every route (Vision item 1).
