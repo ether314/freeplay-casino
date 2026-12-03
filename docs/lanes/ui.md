@@ -11672,4 +11672,23 @@ Weekly figure: not visible; five-hour figure: not visible.
 4. Vision: `picture-gap.cjs --min 10 --width 1024` (the laptop width's picture gap). Check: exit 0.
 5. Vision: `small-text.cjs --below 11 --width 1024` (laptop text size). Check: 0 player-read text under 11 px.
 
-Next: UI-V76-1.
+## UI-V76 readings (2026-12-03)
+
+- 1. PASS: `audit.cjs all` (background, one wait for its exit): layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes; "ALL: clean", exit 0.
+- 2. PASS: `return-text.cjs --paytable`: 10 Paytable returns checked, 0 mismatches (exit 0).
+- 3. PASS: `focus-return.cjs --width 390`: 294 dialogs, 0 focus failures (exit 0).
+- 4. PASS: `picture-gap.cjs --min 10 --width 1024`: 101 pictures, none closer than 10 px (exit 0).
+- 5. PASS: `small-text.cjs --below 11 --width 1024`: 0 text elements under 11 px.
+- Section UI-V76 closed.
+
+## Section UI-V77: lane backlog from the Vision list (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Vision: `title-sizes.cjs --widths 390,1280` (at most two title sizes per width). Check: exit 0.
+2. Vision: `sr-names.cjs --width 1024` (the screen-reader names at the laptop width, after UI-V76). Check: exit 0.
+3. Vision: `landscape-check.cjs --viewports 1024x768` only if it is a height-limit count (recorded, not a gate). Check: sideways 0.
+4. Vision: `dialog-widows.cjs --width 1024` (the paragraphs in dialogs at the laptop width). Check: exit 0.
+5. Vision: `headings.cjs` after the tile-title change (the lobby's heading structure). Check: exit 0.
+
+Next: UI-V77-1.
