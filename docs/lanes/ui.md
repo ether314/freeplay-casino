@@ -27126,3 +27126,11 @@ Queue, each with its files and check:
 5. The filter tab row at 320 by 568 keeps its tabs in view when one is selected by keyboard (the selected tab scrolls into view). Check: after Tab to "Player-favored · 127" and Enter, its bounding box is inside the viewport.
 - Item 1: PASS.
 - Next: sixty-first-set item 2 (filter and search together).
+
+## Sixty-first set results (2026-12-04)
+1. PASS: slash focuses the search (1280 by 800).
+2. PASS: Slots filter plus "gem" shows 3 tiles and reads "3 games match gem in Slots" (390 by 844).
+- Items 3 to 5 not yet run.
+
+## Next
+- Sixty-first-set item 3 (the query survives a trip to a game and back).
