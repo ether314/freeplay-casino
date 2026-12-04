@@ -1,3 +1,11 @@
+## Art lane: the lobby's crown is sharper on a phone at 1.5 device pixels and on a 1280 by 800 screen at 1.5
+
+The crown on the lobby's vault tile drew a 192 copy at 174 pixels on a 1280 by 800 screen at 1.5 device pixels (41.7 dB against its master, at the target). One of the two copies now draws an exact 174 copy (67.2 dB). The Save-Data sprite hero's crown on a 390 by 844 phone at 1.5 draws an exact 180 copy (67.2 dB, from 40.8 dB). The layout is unchanged.
+
+## UI lane: the Recent games chips show every label at a phone width with large text
+
+With the text size at 120 percent on a 320 px phone, the name "European Roulette" ran past its chip in the Recent row. The label now wraps inside the chip on phone widths. Desktop keeps the one-line label. The layout audit, the lobby tap sizes and the smoke test on dice, slots and arcade are clean.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 1366 by 1024 screen at 1x
 
 The crown on Gem Rush's reels drew a 154 copy resampled to 146 pixels on a 1366 by 1024 screen at 1x (40.6 dB against its master, under the 41 dB target). It now draws an exact 146 copy (66.2 dB). The layout is unchanged.
@@ -161,6 +169,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
+## Art lane: the stage backdrop is sharp on sideways phones 601 to 720 px wide at 1.25x to 1.49x
+
+The stage backdrop on Gem Rush's sideways phones drew an 800 pixel copy stretched to 2.2 times its width, reading 34.5 dB against its master, under the 41 dB target. It now draws a 1056 pixel copy (99 KB) that reads 41.3 dB at every size tested. The layout is unchanged.
 
 ## Art lane: the reel diamond fits its copy on 601 to 645 px sideways phones at 1.25x to 1.49x
 

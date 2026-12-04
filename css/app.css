@@ -952,7 +952,7 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 480px) {
   .jump-list { display: grid; grid-template-columns: 1fr 1fr; }
   .jump-list > .jump-chip { min-width: 0; max-width: 100%; }
-  .jump-list > .jump-chip > span { overflow-wrap: anywhere; min-width: 0; }
+  .jump-list > .jump-chip > span { overflow-wrap: anywhere; min-width: 0; white-space: normal; } /* UI-J582-1: .jump-name is nowrap, so "European Roulette" overflowed its chip by 41 px at 320 with a 120 percent root; the phone grid lets the label wrap */
   .jump-list > .jump-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
