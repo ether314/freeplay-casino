@@ -1386,3 +1386,9 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
   .game.roulette .wheel-wrap.is3d { width: 190px; height: 190px; }
   .game.roulette .wheel-wrap.is3d canvas { width: 190px !important; height: 190px !important; }
 }
+
+/* UI-A553-1: a pointer over an arcade row shows which game the row is */
+@media (hover: hover) {
+  .pg-arcade .pg-table tbody tr { transition: background-color 0.15s ease; }
+  .pg-arcade .pg-table tbody tr:hover { background: rgba(227, 180, 94, 0.08); }
+}
