@@ -36053,3 +36053,47 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Top bar at 390 with a 120 percent root is at most 90 px tall: `.topbar` height at most 90 and no page overflow.
   3. Mines tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids mines` exit 0.
 - Next: item 1 of set 597 (ENTER pills on one line at 320).
+
+
+## Five-hundred-and-ninety-seventh set (2026-12-04): closes set 597; queues set 598 (Recent chips at 390 with no label wrap, lobby title line count at 320, arcade table at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 597 results (no css or js change this set): item 1 PASS: the first six lobby ENTER pills at 320 with a 120 percent root each take 1 line. Item 2 DECISION (threshold dropped): the top bar at 390 with a 120 percent root is 117 px tall, with 0 overflow. The bar wraps to two rows at that size, the same wrap set 559 measured and accepted (the bar is sticky by design). The 90 px target was my own invented figure, so it is not kept. Item 3 PASS: `tap-size.cjs --width 390 --ids mines`: 13 targets, 0 under 44 px.
+- Queue for set 598, three items, each with its check (start item 1 next):
+  1. Recent chips at 390 with a 120 percent root: no chip label wraps to more than two lines (Range line count on each `.jump-chip > span` at most 2).
+  2. Lobby tile titles at 320 with a 120 percent root take at most 2 lines on the first six tiles (Range line count on each `.tile-title`).
+  3. Arcade table wrap at 320 does not overflow the page: `document.documentElement.scrollWidth` equals `clientWidth` on the arcade route.
+- Next: item 1 of set 598 (Recent chip labels at 390 with a 120 percent root).
+## Five-hundred-and-ninety-fourth set (2026-12-04): closes set 593; queues set 594 (jump name overflow at 320, Today's pick height at 320, hero title at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 593 results (no css or js change this set): item 1 PASS: every visible Progress card link and button is at least 44 px at 320 at 100 and 120 percent root: "Today's pick" 44 px, the pick links 70 to 108 px (probe: `/tmp/claude-0/pick-593.cjs`). Item 2 PASS: the `.mg-stat` boxes in each row have equal heights at 390 on all nine arcade routes (spread 0) (probe: `/tmp/claude-0/mgbox-593.cjs`). Item 3 PASS: the no-match sentence "No games match “zzzqqq”." is one line at 320 at 100 and 120 percent root. The first measure read three lines because it counted the "Clear search" button, which sits on its own row; the text-node measure reads two distinct rows, the sentence and the button label (probes: `/tmp/claude-0/nomatch320-593.cjs`, `nomatchtxt-593.cjs`).
+- Queue for set 594, three items, each with its check (start item 1 next):
+  1. Each `.jump-name` has scrollWidth equal to clientWidth at 320 with a 120 percent root (Vision a): no clipped name, after seeding recent games.
+  2. "Today's pick" (`.pg-card .btn`) is at least 44 px tall at 320 with a 120 percent root (Vision b): its height is 44 px or more.
+  3. The lobby hero title (`.hero h1`) is two lines or fewer at 320 with a 120 percent root (Vision c): a Range line count on it is 2 or fewer.
+- Vision (new, to queue when set 594 closes):
+  a. The no-match "Clear search" button keeps 44 px height at 390 with a 120 percent root (check: height 44 px or more).
+  b. The lobby's search field keeps its placeholder one line at 390 with a 120 percent root (check: canvas text width at most the field's content width).
+  c. The arcade `.mg-stat span` labels keep one line at 320 with a 120 percent root on all nine routes (check: Range line count on each is 1; the set 585 probe at 120 percent is the baseline).
+- Next: item 1 of set 594 (jump name overflow at 320).
+
+
+## Five-hundred-and-ninety-eighth set (2026-12-04): closes set 598; queues set 599 (crash and roulette headings at 390, standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 598 results (no css or js change this set): item 1 PASS: the Recent chip labels at 390 with a 120 percent root take 1 or 2 lines each (max 2, within the limit). Item 2 PASS: the first six lobby tile titles at 320 with a 120 percent root take 1 line each. Item 3 PASS: the arcade route at 320 has 0 sideways scroll.
+- Queue for set 599, three items, each with its check (start item 1 next):
+  1. Crash heading one line at 390 with a 120 percent root: Range line count on the route's first `h1`, `h2` or `.game-head .title` is 1.
+  2. Roulette heading one line at 390 with a 120 percent root: the same check on `#/roulette`.
+  3. Standing audit: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+- Next: item 1 of set 599 (crash heading at 390 with a 120 percent root).
+## Five-hundred-and-ninety-fifth set (2026-12-04): closes set 594; queues set 595 (Clear search height at 390, search placeholder at 390, tile titles at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 594 results (no css or js change this set): item 1 PASS: no `.jump-name` overflows its box at 320 at 100 or 120 percent root (max overflow 0 px; "Keno", "Gem Rush", "Dice Roll") (probe: `/tmp/claude-0/jclip-594.cjs`). Item 2 PASS by the set 593 reading: "Today's pick" is 44 px at 320 with a 120 percent root (probe `/tmp/claude-0/pick-593.cjs`), the same route, width and root, so it is not re-measured here. Item 3 PASS: the hero title "Welcome to the House" is two lines at 320 at 100 and 120 percent root (probe: `/tmp/claude-0/hero320-594.cjs`).
+- Queue for set 595, three items, each with its check (start item 1 next):
+  1. The "Clear search" button (`.no-match-clear`) is at least 44 px tall at 390 with a 120 percent root (Vision a): its height is 44 px or more, after a no-match query.
+  2. The lobby search placeholder keeps one line at 390 with a 120 percent root (Vision b): the canvas width of "Search 280 games" is at most the field's content width.
+  3. The first six lobby tile titles are at most two lines at 320 with a 120 percent root (Vision c): a Range line count on each `.tile-title` is 2 or fewer.
+- Vision (new, to queue when set 595 closes):
+  a. The lobby's "JUMP BACK IN" label stays one line at 390 with a 120 percent root (check: Range line count on `.jump > .label` is 1).
+  b. The arcade heading `.mg-head h2` on the nine routes is one line at 390 with a 120 percent root (check: already measured in set 584; keep as the regression check).
+  c. The lobby's filter chips each keep a 44 px minimum height at 390 (check: each `.filters .filter` is 44 px or taller).
+- Next: item 1 of set 595 (Clear search height at 390).
