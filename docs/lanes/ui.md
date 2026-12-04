@@ -34943,3 +34943,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids roulette --viewports 320x568,360x640,390x568` exit 0 or the new figures recorded; `node tools/ui/tap-size.cjs --ids roulette --width 360` exit 0.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, a CHANGELOG line under "## UI lane", and a line in `docs/lanes/cross-lane.md` if a games-lane file changed.
 - Next: set 527 item 1 (measure the hint and wheel positions at 360 by 640).
+
+
+## Five-hundred-and-fifty-eighth set (2026-12-04): closes set 557; queues set 558 (Vision pass 14: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 557 results: item 1 PASS: contrast on the progress route at 390 and 1280 clean. Item 2 PASS: an arcade link ("Whack-a-Gem", colour 255 226 138) on the hover tint (gold at 0.08 over the row) measures 14.55 to 1 by a WCAG calculation. Item 3 PASS: the lobby tile press still scales to 0.985 with `:active` set. Item 4 PASS: keyboard audit on the lobby clean. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 558, five items, each with its check (start item 1 next):
+  1. Lobby at 390 by 844: the hero coin (the decorative gem or coin) is not covered by the topbar when scrolled 200 px; check: a probe reads the sticky topbar box and the hero card box and confirms the topbar's bottom is at or above the hero's top after scroll.
+  2. Lobby at 1280 by 800: the tile hover lift does not push the next row's titles out of their tiles; check: a probe reads the tile's transform and the next row's top, expecting the next row's top to be at least the tile's bottom.
+  3. Keno at 1280 by 800: the number board's hover state (if any) changes the cell background; check: a probe reads a change on hover of one unmarked cell, or records that none exists.
+  4. Mines at 390 by 844: the bet dock (`.bj-panel`) is inside the viewport at load; check: a probe reads its bottom at or above 844 at load.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 558 (lobby topbar over the hero after a scroll).
