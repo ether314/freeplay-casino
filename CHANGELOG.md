@@ -1,3 +1,15 @@
+## Art lane: the Gem Rush reel crown is sharper on a 1366 by 768 screen at 1.5 device pixels
+
+The crown on Gem Rush's reels drew a 160 copy at 154 pixels on a 1366 by 768 screen at 1.5 device pixels (39.5 dB against its master, under the bar). It now draws an exact 154 copy (66.7 dB). The layout is unchanged.
+
+## Art lane: the Gem Rush reel crown is sharper on a 2560 by 1440 screen at 1.5 device pixels
+
+The crown on Gem Rush's reels drew a 224 copy at 220 pixels on a 2560 by 1440 screen at 1.5 device pixels (40.9 dB against its master, under the 41 dB target). It now draws an exact 220 copy (68.3 dB). The layout is unchanged.
+
+## UI lane: the balance in the top bar keeps its width as the digits change
+
+The coin pill grew and shrank by about 20 px on some balance changes, because the display font has no even-width figures. The balance now has a minimum width, so balances up to 88,888.88 keep one width. Nothing else moves at 320 to 390 px; the layout audit is clean on all 280 screens.
+
 ## Art lane: the lobby's dice are sharper on a 3x phone
 
 On a 390 by 844 phone at 3 device pixels, the lobby's dice drew their 288 copies upscaled to 285 to 327 pixels (40.3 to 41.0 dB against their masters). They now draw the 384 master (44.3 to 45.0 dB, about 2.3 KB more per die on 3x screens only). The layout is unchanged.

@@ -35320,3 +35320,75 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/small-text.cjs --below 11 --width 320`, the count of text under 11 px on the dialog's route. Check: the count is written in the notes (a measurement, exit 0).
 5. Any defect from item 2 becomes set 540. A clean pass ends this set with no code change.
 - Next: set 539 item 1 (`focus-return.cjs --width 320`).
+
+
+## Five-hundred-and-sixty-ninth set (2026-12-04): closes set 568; queues set 569 (search and vision list)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 568 results: item 1 PASS: keyboard focus on the back link at 1280 gives a 3 px solid gold outline (dice). Item 2 PASS: the one section title at 320 with a 120 percent root renders one line, no overflow. Item 3 CHANGED: Cinzel (loaded, not a fallback) has no tabular figures, so `tabular-nums` and `tnum` change nothing; the balance width moved 62 to 82 px for 1,111.11 against 8,888.88. Decision: give `.bal-num` a minimum width of 5.75rem (UI-B568-1, css/app.css). Rejected: a second numeral font (changes the look, a design call) and wrapping each digit in a span (heavy DOM for one number). Result: both balances give a 149 px pill at 390. Audit `--widths 320,390` clean (280 screens and the lobby). Changelog entry added.
+- Queue for set 569, three items, each with its check (start item 1 next):
+  1. Top bar at 1280 with the wider coin pill: the header still fits on one row and the pill's balance is not clipped; check: probe at 1280 by 800 with balance 88,888.88 reads the topbar height unchanged and `.bal-num` scrollWidth equal to clientWidth.
+  2. Top bar at 320 with a 12-digit balance: the accepted wrap from set 524 still holds and the pill does not overflow the viewport; check: `node tools/ui/audit.cjs --widths 320 --ids lobby` exit 0 with a 12-digit balance seeded.
+  3. Smoke test on the touched screens after the pill change: check: `GAMES=dice,slots,lobby SMOKE_JOBS=6 node tools/playtest/smoke.cjs` (run through ship.cjs).
+- Vision (five, not yet queued): see set 568 list (empty search hint, filter press state, art-slot height while loading, sound label at 1280, keno return line at 320).
+- Next: item 1 of set 569 (top bar at 1280 with the wider pill).
+
+
+## Five-hundred-and-seventieth set (2026-12-04): closes set 569; queues set 570 (top-bar checks and phone numbers)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 569 results (the css change UI-B568-1 shipped as 4064d9d9): item 1 PASS: at 1280 by 800 with ₿88,888.88 the top bar is 61 px tall, the balance is not clipped (overflow 0), the pill is 171 px and ends at 768 px, no document overflow. Item 2 PASS: at 320 by 568 with a 12-digit balance (₿9,999,999,999.99), the pill is 175 px and ends at 304 px (inside the 16 px gutter); the top bar wraps to two rows, the limit accepted in set 524; no document overflow. Note: a balance of 9,999,999,999,999 cents is shown as ₿100.00 (the store rejects it), so the largest value that can be seeded is 12 digits. Item 3: smoke run through ship.cjs with `--smoke dice,slots,arcade` (result in the ship log for this commit).
+- Changelog line corrected to 88,888.88.
+- Queue for set 570, three items, each with its check (start item 1 next):
+  1. Phone 390: the lobby's first tile ENTER still clears the 16 px gutter at 120 percent root after the top-bar change; check: probe on `.tile-play` right edge at or under 374 px.
+  2. Game-head Back link at 320: tap target 44 px tall; check: `node tools/ui/tap-size.cjs --width 320 --ids dice,keno` exit 0.
+  3. Standing audit: `node tools/ui/audit.cjs --widths 390` exit 0.
+- Vision (not yet queued): see set 568 list (empty search hint, filter press state, art-slot height while loading, sound label at 1280, keno return line at 320).
+- Next: item 1 of set 570 (ENTER gutter at 120 percent root on the lobby).
+
+
+## Five-hundred-and-seventy-first set (2026-12-04): closes set 570; queues set 571 (empty search, filter press, art-slot height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 570 results (no css or js change this set): item 1 PASS: ENTER right edge at 355 px at 390 with a 120 percent root (limit 374), no overflow. Item 2 PASS: `tap-size.cjs --width 320 --ids dice,keno`: 101 targets, 0 under 44 px (covers the Back link). Item 3 PASS: `audit.cjs --widths 390` exit 0, clean.
+- Queue for set 571, three items from the set 568 Vision list, each with its check (start item 1 next):
+  1. Empty lobby search hint at 390: when the search matches nothing, a one-line hint shows under the search row; check: probe types "zzzz" at 390 and reads a visible element under `.search-row` with text, and `tap-size.cjs` still passes.
+  2. Filter press state distinct from selected at 390: a pressed (`:active`) filter's background differs from the `.on` filter; check: probe reads the two computed backgrounds and they differ.
+  3. Art slot height stable while loading at 390: `.art-slot` keeps its height before and after the image loads; check: probe reads the slot's height at first paint and after `networkidle`; the two are equal.
+- Vision remaining (queue when set 571 closes): sound label at 1280 (`.sound-label` visible at 1280); keno return line one line at 320.
+- Next: item 1 of set 571 (empty lobby search hint at 390).
+
+### Set 539 results (2026-12-04)
+- Item 1, `focus-return.cjs --width 320`: 297 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned to the opener. Pass.
+- Item 2, read "Your numbers" at 320 by 568 (`numbers-539-320x568.png` in the scratchpad): the title, every row, the values and the "Pace this session" dash in view; no defect found. The dialog is content-sized (top 28 px, bottom 540 px, inside 568) and has no scrolling element, so the last row "Biggest single win" is complete.
+- Item 3, `dialog-widows.cjs`: 297 dialogs, 608 paragraphs, 0 one-word last lines, exit 0. Pass.
+- Item 4, INCONCLUSIVE: `small-text.cjs --below 11 --width 320` reports "0 of 284 routes" measured, so it measured nothing. A zero from that run is not a pass. Set 540 finds out why.
+- Item 5: no defect from item 2, so no set 540 from the dialog; set 540 is for item 4.
+
+## Set 540 (2026-12-04): why small-text measured 0 of 284 routes, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 539 item 4. The run was clean in form but measured no route.
+1. Read the header and the argument parsing of `tools/ui/small-text.cjs` (the `--below` and `--width` options). Check: the expected argument form is written in the notes.
+2. Run it with the same arguments as set 539 and with `--width 390`. Check: the two outputs are written in the notes (the routes measured for each).
+3. If the tool reads a different argument, correct the invocation and rerun at 320 px. If the tool has a bug (it skips every route), fix it in `tools/ui/small-text.cjs` (shared tooling: keep the existing options working and say what changed in the commit). Check: the route count is 284 at the width.
+4. Record the count of text under 11 px at 320 px, with the top classes, in the notes. Check: the count and classes are written.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,dice,slots` (shared tooling change, if any), with the commit message naming what changed.
+- Next: set 540 item 1 (read the argument parsing of `tools/ui/small-text.cjs`).
+
+### Correction to set 539 item 4 (2026-12-04): the small-text zero is a real pass
+- The set 539 note called it inconclusive. The tool's line reads "across N of routes", where N counts the routes that have small text, and 284 is the number of routes measured. So "0 across 0 of 284 routes" means 0 text elements under 11 px on all 284 routes.
+
+### Set 540 results (2026-12-04): no tool bug
+- Item 1, the argument parsing (`--below`, `--width`, `--height`, `--ids`, `--list`) is correct (`tools/ui/small-text.cjs` lines 11 to 13 and 28 to 29).
+- Item 2, `--below 11 --width 320` and `--width 390`: both report 0 text elements under 11 px and 0 of 284 routes with small text.
+- Item 3: not needed; no bug.
+- Item 4: 0 text elements under 11 px at 320 and 390 px on 284 routes; the classes and routes list is empty. Pass.
+- Item 5: no code change, so no shared-tooling commit.
+- Next: set 541 (not yet written): write five concrete items from the Vision list, before the next run.
+
+## Set 541 (2026-12-04): the lobby at 390 by 844 read and checked, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the lobby is the first screen a player sees. It was read at 360 by 640 (set 526) and at 320 by 568 earlier, but not at the common 390 by 844 size since the recent lobby changes.
+1. Read the lobby at 390 by 844 (HTTP screenshot, as in set 526, with the route `#/`). Check: the note records each defect, or "none".
+2. `node tools/ui/tap-size.cjs --ids lobby --width 390` exit 0. Check: exit 0.
+3. `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
+4. `node tools/ui/fold-check.cjs` for the lobby's main action (the "Jump to the games" button). Check: the button's bottom is at or above 844 px, or the value is recorded.
+5. Any defect from item 1 becomes set 542. A clean pass ends this set with no code change.
+- Next: set 541 item 1 (read the lobby at 390 by 844).
