@@ -31528,6 +31528,7 @@ Queue, each with its files and check:
 - Vision 172: the lobby's hero 'Play' action is reachable by Tab before the filters. Check: `keyboard` audit on `lobby` reports the hero action in Tab order before the first `.filter`.
 - Vision 173: the game screens' back link is at least 44 px tall at 390 px. Check: `tap-size` reports 0 under 44 px on `.game-head a.back` for dice, keno, mines, roulette.
 - Next: Vision 169 (dice slider thumb).
+- 2026-12-04: set 391 closed. Vision 169 PASS (dice slider 28 px tall at 390). Vision 170 PASS (tap-size keno at 390: 89 targets, 0 under 44 px). Vision 171 PASS (each roulette result message names the colour: '25 red.', '4 black.'). Vision 172 PASS (the hero feature link precedes the first filter in Tab order at 1280). Vision 173 PASS (tap-size dice, keno, mines, roulette at 390: 169 targets, 0 under 44 px, back links included).
 
 
 ## Four-hundredth set (2026-12-04): small text 0 on the lobby and two game screens; title sizes two per width
