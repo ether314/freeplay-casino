@@ -30801,3 +30801,17 @@ Queue, each with its files and check:
   4. Vision: the lobby's section title ("Gaming Floor") size at 320 px against the 11 px minimum for labels. Check: size recorded (22 px at 360 and below, from the rule on line 981).
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the progress card's open buttons as a share of the card at 390 px).
+
+## Three-hundred-and-fifty-sixth set (2026-12-04): queue closed with no change; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the progress card's open buttons at 390 px: they span 148 px of the card's 546 px (27%), two rows of 70 px with the gap. The card's height is the features lane's layout; no change.
+- Item 3, the lobby footer text at 390 px: 13 px. Pass.
+- Item 4, the section title at 390 px: 26 px (the 22 px rule applies at 360 px and below). Pass.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the tile's `.tile-play` ENTER pill at 1280 px next to a long name (a `tile-long` tile): the pill's row placement and the tile's height against a normal tile. Check: the height difference in px recorded (set 301 recorded 29 px); no change unless the difference grows past 40 px.
+  3. Vision: the lobby at 768 px (two columns): the tile grid's last row when the tile count is odd. Check: the empty cell width recorded; a change only if the lone last tile is wider than its column or leaves a gap over 40 px.
+  4. Vision: the `Play` pill's text size at 320 px (`.tile-play`). Check: size recorded (11 px or more).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 3 (the lone last tile at 768 px).
