@@ -32944,3 +32944,13 @@ Queue, each with its files and check:
 - 4, the progress card's buttons at 1280 px: both 46 px tall (the phone widths were 70 px, from two-line labels; at 1280 px the labels fit). Pass.
 - 5, the filter chips at 1280 px: five chips, all 36 px tall. Pass.
 - The Vision list is empty again. Next: set 458 writes five new items.
+
+## Four-hundred-and-fifty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's filter chips at 1280 px are one row (All, Slots, Table games, Player-favored, Free play all on one line). Check: count of distinct chip tops at 1280 px: 1.
+  2. The top bar's crown mark and sound button sit on the same centre line at 390 px. Check: the `.brand` and `.icon-btn.sound-btn` vertical centres differ by at most 2 px at 390 px.
+  3. The lobby's 'Your numbers' button is 44 px tall at 390 px and 1280 px. Check: `.numbers-btn` height at both widths is at least 44 px.
+  4. The Featured card's eyebrow 'TODAY'S FEATURE' and its name keep the gold colour on the lobby's dark background at 1280 px. Check: `audit.cjs contrast --ids lobby` exit 0 (the existing check covers it; record the run).
+  5. The lobby's search box height matches the filter chip row's height rhythm at 390 px (no more than 6 px between the chip row's bottom and the search box's top). Check: a measure of the gap at 390 px: at most 6 px.
+- Next: set 459 takes Vision item 3 (the Your numbers button's height).
