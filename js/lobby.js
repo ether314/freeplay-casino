@@ -28,8 +28,12 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 // (the parked sprite-ratio rows). The crown-256 (42 KB, 45 KB for the 288) reads 49.3 dB at 189 px, 48.0 at 200, 46.4 at 214 and 41.5 at 248 (the hero's crown, 1.03 times);
 // seven-256 (18 KB, 21 KB for the 288) reads 52.4 dB at 189 px and 46.6 at 248.
 const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)';
+// queue 378 item 2 (art lane, cross-lane change for the ui lane): the crown has no 192 candidate in its srcset (046e7984: at 1920 by 1080, 1.75x, the browser took
+// the 192 copy for a 107 CSS px sizes and drew it at 116, 37.4 dB). At 1.25x the 256 copy drew 1.77 to 1.92 times its device px on the tiles, so the 192 copy is a
+// `picture` source for 1.2 to 1.3 dppx and screens 360 px and wider (on a 320 px phone the tile is 120 device px and the 192 would be 1.6 times). 1.5x and 1.75x keep the 256.
+const sharpImg = (n, cls, sizes) => h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, ${n === 'crown' ? '' : `assets/symbols-3d/webp/${n}-192.webp 192w, `}${n === 'crown' ? 'assets/symbols-3d/webp/crown-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
-  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, ${n === 'crown' ? '' : `assets/symbols-3d/webp/${n}-192.webp 192w, `}${n === 'crown' ? 'assets/symbols-3d/webp/crown-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
+  ? (n === 'crown' ? h('picture', { style: 'display: contents' }, h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.6dppx) and (min-width: 360px)', srcset: 'assets/symbols-3d/webp/crown-192.webp' }), sharpImg(n, cls, sizes)) : sharpImg(n, cls, sizes))
   : n === 'diamond' // queue 359 item 2 (art lane, cross-lane change for the ui lane): the tile and the flat hero draw the diamond on 1x screens at 100 to 150 px, where its
     // 288 copy is 1.9 to 2.9 times. The tile takes the 136 px copy (46.9 to 39.3 dB at 100 to 130 px) and the hero the 192 px copy (46.8 dB at 150 px), on 1dppx screens only, as the
     // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
@@ -37,7 +41,8 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
     ? h('picture', { style: 'display: contents' },
       h('source', { media: '(max-resolution: 1dppx)', srcset: sizes === TILE_SIZES ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(sizes === TILE_SIZES ? {} : { sizes }) }),
       sizes === TILE_SIZES ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
-      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w, assets/symbols-3d/webp/diamond-512.webp 512w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
+      sizes === TILE_SIZES ? null : h('source', { media: '(min-resolution: 2.5dppx)', srcset: 'assets/symbols-3d/webp/diamond-512.webp' }),  // the hero's 2.5x-and-up copy (queue 368): the tiles never need more than 384
+      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
     : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
@@ -66,7 +71,7 @@ export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
 // the HD tile: its own three gems (art lane, eighty-fifth queue), so it does not read as the same tile as Gem Rush 3D
-export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c'), sym3('topaz', 'r'));
+export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c', '126px'), sym3('topaz', 'r'));  // the centre star draws 126 CSS px at 1366 and 1920 (not the 107 of the default), so at 1.75x it took the 192 copy at 0.87 (queue 378 item 2)
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));

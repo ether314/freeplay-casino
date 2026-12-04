@@ -24506,3 +24506,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change. Fourteenth set items 1 to 4 are done; item 5 is not yet written up.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fourteenth-set item 5. Queue: the wheel dock at 844 by 390 (landscape), Spin in view and the bet row inside the dock. Check: a script like UI-W401's bet-row measurement at 844 by 390, plus `result-overlap.cjs --width 844 --height 390 --ids wheel`.
+
+## UI-W411 result (2026-12-04): fourteenth Vision set, item 5 (wheel dock at 844 by 390)
+- `result-overlap.cjs --width 844 --height 390 --ids wheel`: clean, 1 pass, 0 overlaps.
+- The bet row sits inside its dock (216 to 628 px, dock 32 to 812). Page width 844.
+- Spin is NOT in view at 844 by 390: it sits at 799 to 859 px, below the 390 px viewport. The cause: the sticky bet dock is only set at max-width 560 px (css/app.css, `.game.wheel-game .bj-panel`), so in landscape the dock scrolls with the page. The wheel is already in the landscape baseline (`BELOW wheel 844x390 Spin bottom 859 px`, and 667 by 375 at 858 px), counted in the 525 height-limit baseline. So this is a recorded limit, not a new regression.
+- Decision: no change now. Queued as the first item of the fifteenth set: make the wheel's bet dock sticky in short landscape (max-height 430 px) too. Check: the wheel's rows in `landscape-check.cjs` drop out of BELOW (the count must go down, not up), and `result-overlap.cjs --width 844 --height 390 --ids wheel` stays clean.
+- Fourteenth Vision set complete (items 1 to 5).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
