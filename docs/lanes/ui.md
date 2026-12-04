@@ -35472,3 +35472,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Arcade table at 320 by 568: the Best and Plays columns do not clip (the table scrolls inside its own box, the page does not); check: a probe reads no page-level horizontal scroll and the table's own overflow is 'auto' or 'hidden' by design.
   5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0.
 - Next: item 1 of set 542 is the first of these five (hover on desktop lobby tiles).
+
+
+## Five-hundred-and-forty-first set (2026-12-04): closes set 541 item 1; the rest of set 541 stays queued (items 2 to 5)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 541 item 1 PASS: desktop lobby at 1280 by 800: hovering each of the first three tiles gives a 1.015 scale, a lift of 6 px (matrix -6) and a deeper shadow (0 22 px 50 px), against none and 0 14 px 34 px at rest. No change this set.
+- Remaining queue (set 541 items 2 to 5, each with its check, in order):
+  2. Game header at 320 by 568 on dice: the title and "102% return" line fit without clipping; check: the header's scrollWidth is no more than its clientWidth, by probe.
+  3. Lobby filter pills at 1280 by 800: the active pill differs by border or shadow as well as colour; check: the computed border or box-shadow differs for the active pill, and `node tools/ui/audit.cjs contrast --ids lobby` exits 0.
+  4. Arcade table at 320 by 568: the table scrolls inside its own box; check: no page-level horizontal scroll (a probe reads document.documentElement.scrollWidth equal to clientWidth).
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0.
+- Next: item 2 of set 541 (dice header at 320 by 568).
