@@ -30994,4 +30994,6 @@ Queue, each with its files and check:
   - Vision 92: the balance pill keeps 'Balance' spoken after a balance change. Check: after a bet, the pill's text still starts with 'Balance'.
   - Vision 93: the lobby's tile count matches the game count (every route has a tile). Check: `node tools/ui/name-check.cjs` tiles count equals the routes count minus the non-game pages.
 - Next: Vision 89.
+- 2026-12-04: Vision 89 closed by decision, not fixed: at 1024 by 768 the lobby is rows of three, and the last row holds one tile (280 tiles, 93 full rows and one). The recorded decision (set earlier) keeps the single arcade tile centred, so the check's '≥2 tiles on the last row' is not met on purpose. No change.
+- Next: Vision 90 (roulette outside-bet cell size at 1024 by 768).
 
