@@ -60,6 +60,9 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the SPIN bar has no gap at 179.5 percent scaling on landscape windows 601 to 760 px wide
+At a density of 1.795 the SPIN bar drew a copy that read 38.3 dB, under the 39 dB bar, because the copies for 1.5 to 1.79 and for 1.8 to 2.19 left 1.795 between them. The two bands now meet at 1.8, and the bar reads 45.6 dB there. The layout is unchanged.
+
 ## Art lane: the Gem Rush logo fits its box at 1.25x to 2.49x on landscape windows 601 to 760 px wide
 On a landscape phone or a window 601 to 760 px wide at 125 to 249 percent screen scaling, the logo is 227 to 572 device pixels wide. The 288 and 320 copies drew it at 0.84 to 0.88 times its box, where they read 34.5 to 37.3 dB, and the 512 read 40.3 dB at the widest end. Six new sets of copies now cover that range, one for each part of it, and the logo reads 41 dB or better at every size in its band. The layout is unchanged.
 
