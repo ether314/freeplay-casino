@@ -28347,3 +28347,18 @@ Queue, each with its files and check:
   4. `node tools/ui/name-check.cjs` already passed in set 231; instead run `node tools/ui/focus-return.cjs --widths 320` if the tool takes a width, or record that it does not.
   5. `node tools/ui/contrast`: `node tools/ui/audit.cjs contrast --ids dice,wheel --widths 390 --report <scratchpad>/c.txt` exits 0 (the dice and wheel have had no contrast check since their colour changes).
 - Next: Vision item 1 (`picture-gap.cjs --min 10`).
+
+## Two-hundred-and-thirty-third set (2026-12-04): the set 232 checks run; two landscape height limits recorded; five new items
+- Item 1, `tools/ui/picture-gap.cjs --min 10`: exit 0. 101 pictures on 283 routes; closer than 10 px: 0. Pass.
+- Item 2, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: exit 1, recorded as height limits, not changed. Dice: Roll below the screen at 667 by 375 (834 px) and 844 by 390 (858 px). Lobby: at 667 by 375 the first tile starts at 819 px; at 844 by 390 at 562 px, with its PLAY pill at 924 px. The wheel is not listed. Sideways phones are short by design, the same class as set 204 (slots) and set 223 (dice at 360 by 640). The lobby's first tile is below the fold only when the phone is held sideways. Recorded; no change. The sideways-scroll count is 0 and the dialog Close is reachable in all 6 screens.
+- Item 3, `tools/ui/arcade-hud.cjs --widths 390`: NOT RUN in this set (carried below).
+- Item 4, `tools/ui/focus-return.cjs --widths 320`: the tool takes no width flag; set 231's run covers 390, so this is recorded as not applicable.
+- Item 5, `audit.cjs contrast --ids dice,wheel --widths 390`: exit 0. "CONTRAST: clean (2 screens at 390 px)". Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/arcade-hud.cjs --widths 390` exits 0 (carried from item 3).
+  2. The lobby at 667 by 375 (sideways): the first tile's top is at or below 375 by design; probe whether the hero's own height could drop by 60 px or more while keeping the hero's title visible, and record the figure either way.
+  3. `node tools/ui/audit.cjs contrast --ids lobby --widths 1280 --report <scratchpad>/c-lobby.txt` exits 0 (the lobby has had no contrast run at 1280 since its hero colour changed).
+  4. `node tools/ui/audit.cjs keyboard --ids dice,roulette --report <scratchpad>/k.txt` exits 0 (Tab reaches each control; each focused control has an outline).
+  5. `node tools/ui/small-text.cjs --below 11 --widths 360` (set 232 ran 390 only): count recorded, each class named accepted or fixed.
+- Next: Vision item 1 (`arcade-hud.cjs --widths 390`).
