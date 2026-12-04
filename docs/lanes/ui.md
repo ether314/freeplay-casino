@@ -32149,3 +32149,11 @@ Queue, each with its files and check:
 - Set 427 item 1 (parked earlier) is now done by this change; its items 2 to 5 are checked above (2: picture gap 0; 3 and 4 by fold-check on main; 5 done by the fold check, 0 folds).
 - CHANGELOG entry under the UI lane.
 - Next: set 429. Queue (five items): (1) fold-check at 320 by 568 for mines, record the Start bottom, no change; (2) mines landscape at 844 by 390 (landscape-check --ids mines); (3) keno, dice and roulette tap sizes at 533 px; (4) keyboard audit on dice and roulette; (5) contrast audit on mines, since the bet panel moved.
+
+## Four-hundred-and-twenty-ninth set (2026-12-04): the dot-start queue, one set on
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Games reply on the no-break-space request: none (`docs/lanes/cross-lane.md` has no games entry after the 2026-12-04 dot-start line). Precedent noted: the games lane already set a no-break space before the middle dot in Crown Wild Triple's pills (2026-12-02 entry), so the ask uses a known pattern.
+- `dot-start --widths 390` on merged main: 280 screens, 2 findings (fivecardboost, unchanged). Pass as a measurement.
+- Queue item 2 (ui makes the change itself) starts after two sets without a games reply. This is set 1 of 2.
+- Vision (for later, each with a check): (a) the dot-start kind in `audit.cjs` once the pills are fixed; (b) the Five Card boost pills read as balanced pairs at 390 px (check: `shots` by eye plus the dot-start result); (c) the lobby's ENTER labels align across a 1024 px row (check: `name-check`-style measure of `.tile-play` tops); (d) the progress card's two buttons share a height at 390 px (check: `pgfold.cjs` measure equal heights); (e) the keno board lamp row fits 288 px (check: 320 px screenshot, the art lane's request in cross-lane.md).
+- Next: set 430 checks the games reply again, then takes queue item 2 if it is still open.
