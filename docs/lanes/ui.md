@@ -32029,3 +32029,14 @@ Queue, each with its files and check:
   4. Focus return: Escape returns focus to the control that opened "Your numbers" or a Paytable, on keno and mines at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids keno,mines`, exit 0.
   5. Landscape: roulette and dice at 844 by 390 px show no sideways scroll and reach their main button. Check: `node tools/ui/landscape-check.cjs --ids roulette,dice`, exit 0 or a recorded limit.
 - Next: item 1 of set 425 (Paytable return text).
+
+## Four-hundred-and-twenty-sixth set (2026-12-04): set 425 checks all pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `return-text.cjs --paytable`, 10 Paytables checked, 0 mismatches.
+- Item 2 PASS: `picture-gap.cjs --min 10`, 100 of 283 routes measured, 0 closer than 10 px.
+- Item 3 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- Item 4 PASS: `focus-return.cjs --width 390 --ids keno,mines`, 2 dialogs opened and closed by Escape, focus returned in each.
+- Item 5 PASS: `landscape-check.cjs --ids roulette,dice`, 4 screens at 2 phone sizes, 0 sideways scroll, 0 main actions below the viewport, 0 Close buttons out of reach.
+- No css or js change this set; checks only.
+- Queue is now empty: set 427 must be written next, with five items and checks, before any new work. Vision items not yet queued: lobby search clear button as a measurable target (needs a probe that reads the pseudo-element's computed size, or a tool change); mines bet line `aria-live` (games lane file, cross-lane request); keno pay row at 390 px in one line per two columns (measure first).
+- Next: write set 427 (five items), then item 1.
