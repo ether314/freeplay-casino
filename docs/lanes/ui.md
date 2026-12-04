@@ -31263,3 +31263,11 @@ Queue, each with its files and check:
   4. `prefers-reduced-transparency` (if any translucent panel is the only separator): grep the lobby's translucent borders and measure one. Check: count recorded; no change unless a panel loses its edge.
   5. `audit.cjs --ids lobby,dice --widths 320,390,1280` and the smoke run on dice, slots and roulette before each css push.
 - Next: item 2 (the search input border under "more contrast" at 390 px).
+
+## Three-hundred-and-eighty-fourth set (2026-12-04): the search box gets the more-contrast edge (UI-V380-1); the bet step border is already solid
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby search box at 390 px: `.game-search` (the wrapper carries the border, not the input) was `rgba(218, 178, 98, 0.6)` under "more contrast". Change: `body .game-search` added to the same `prefers-contrast: more` rule (the first attempt targeted the input and had no effect; corrected). Measured: `rgb(248, 223, 156)` with the preference; default unchanged.
+- Item 3, the bet step buttons on `#/slots`: `rgb(138, 82, 0)` at 2 px in both modes, already solid. No change.
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0 (run before the push).
+- Items 1, 4 and 5: item 1 no features reply; item 4 (translucent panel separators under reduced transparency) carried; item 5 runs before the push.
+- Next: item 4 (translucent separators in the lobby, counted and measured at 390 px).
