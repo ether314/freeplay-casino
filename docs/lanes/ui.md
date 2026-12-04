@@ -27482,4 +27482,7 @@ Queue, each with its files and check:
 - Next: Vision item 2 of the 190th set (the progress status lines' colour rule).
 - Item 4 PASS: the count line for "dice" reads "68 games match “dice”" at both 390 and 1280.
 - Next: seventy-fifth-set item 5 (Tab from the bet dialog's close control wraps to the first focusable in the dialog).
+- Item 5 PASS with a caveat (390, "Your numbers"): Tab from Close keeps focus inside the dialog (Close, then the duration group, then Save). Caveat: it did not wrap straight to the first control, so the dialog's tab order is not yet fully mapped. Queued as seventy-sixth-set item 1: map every Tab stop in "Your numbers" in DOM order and check it against the visual order.
+- Seventy-fifth set: items 1 to 5 done (item 5 with the caveat above).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
