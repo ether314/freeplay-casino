@@ -35072,6 +35072,22 @@ Queue, each with its files and check:
   5. Keyboard on the lobby: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`. Check: clean.
 - Next: item 1 of set 525 (lobby hero height in landscape).
 
+### Set 504 results, the rest (2026-12-04)
+- Item 2, Girls at 390 (viewport): read. No defect.
+- Item 3, Gem Rush HD at 390 (viewport): read. No defect. The "Real 3D drum reels" plaque fits.
+- Item 4, Roulette Boost at 390 (viewport): read. No defect. The title takes two lines; the new "102% return" header line fits on one.
+- Item 5, `audit.cjs --ids girls,gemhd,rouletteboost --widths 390`: clean, exit 0. Pass.
+
+## Set 505 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Tap sizes at 390 px for Girls, Gem Rush HD and Roulette Boost. Check: `node tools/ui/tap-size.cjs --ids girls,gemhd,rouletteboost --width 390` exit 0.
+  2. Tap sizes at 320 px for Roulette Boost, whose header line is new. Check: exit 0.
+  3. The Roulette Boost name is unchanged in its tab title and heading. Check: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` both exit 0.
+  4. Small text at 1280 px. Check: `node tools/ui/small-text.cjs --below 12 --width 1280` first line says 0.
+  5. Standing: `node tools/ui/audit.cjs --ids rouletteboost --widths 1280` exit 0. Check: exit 0.
+- Next: set 505 item 1 (tap sizes at 390 px for Girls, Gem Rush HD and Roulette Boost).
+
 ## Five-hundred-and-twenty-sixth set (2026-12-04): closes set 525; queues set 526 (lobby tiles in landscape)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 525 results: item 1 DECIDED, no change kept. Measured at 844 by 390, lobby: the hero is 246 px, the section head 88 px, the search row 46 px, so the first tile starts at 557 px. Each tile is 388 px tall and its PLAY button is 369 px below its top, so no tile can sit inside a 390 px fold as the lobby is built. A hero-only landscape rule (margin, padding, type, gems hidden) moved the tile 5 px (562 to 557 px) and hid the decorative gems, so it was reverted (git checkout, never committed). Items 2 (probe after item 1) dropped: nothing changed. Item 3 PASS: audit --widths 320 clean (280 screens and the lobby). Item 4 (contrast on the lobby) not needed: no colour change. Item 5 PASS: keyboard on the lobby: clean. No css or js change kept this set.
