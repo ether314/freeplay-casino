@@ -1198,3 +1198,10 @@ body .btn.btn-danger { border-color: rgba(232, 110, 90, 0.75); color: #ffb9ad; }
 @media (hover: hover) { body .btn.btn-danger:hover:not(:disabled) { border-color: #f08c78; background: rgba(232, 110, 90, 0.12); color: #ffd2c9; } }
 /* UI-W74-1: while a dialog is open, the page behind it does not scroll (a wheel over the dark backdrop used to scroll the lobby). */
 body:has(> .modal-backdrop) { overflow: hidden; }
+
+/* UI-L199-1: on phones from 380 to 560 px the wheel's bet amount ("₿10.00") sat 4 px from the ½ button, the same as the buttons' own gap. Four more pixels after the amount give it 8 px; Spin keeps about 30 px from the edge at 390. */
+@media (min-width: 380px) and (max-width: 560px) { .game.wheel-game .bet-amount { margin-right: 4px; } }
+
+/* UI-L201-1: the dice scale's middle label ("50") sat about 8 px left of the track's midpoint at 320 px, because the three labels were spaced evenly between their own edges. The middle label is now centred on 50% of the track; "0" and "100" keep their ends. */
+body .dice-scale { position: relative; }
+body .dice-scale span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }

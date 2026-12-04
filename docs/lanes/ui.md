@@ -27640,6 +27640,18 @@ Queue, each with its files and check:
 - Next: seventy-ninth set is done; the eightieth set is written from the Vision list when it is shipped.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundredth set (2026-12-04): wheel picture review with the bet dock; UI-L199-1 shipped (bet amount room)
+- Review at 390 by 844 with a bet placed: the pays table is right to the cent (₿10 stake: ₿12.50, ₿22, ₿45, ₿120 for 1.25×, 2.2×, 4.5×, 12×); the dock's chips, bet row and Spin read clearly; the RNG note wraps without a one-word last line.
+- Finding: "₿10.00" sat 4 px from the ½ button, the same as the buttons' own gap, so the amount looked jammed against its button.
+- UI-L199-1 (shipped): `css/app.css` (end of file): on 380 to 560 px, `.game.wheel-game .bet-amount { margin-right: 4px }`. Measured: amount-to-½ gap 4 → 8 px at 390 and 430; Spin's right edge gap 34 → 32 at 390. Below 380 px nothing changes (4 px at 341 and 360, where Spin's room is the limit). Audit `--ids wheel --widths 320,390,1280` clean. CHANGELOG entry added.
+- Five Vision items from this review (each with its check):
+  2. The pays table matches bet × multiplier at a second bet size (₿50): probe each pays cell against bet × multiplier.
+  3. The wheel's segment table keeps its header row above the fold at 390 by 844 when the dock is open (probe the header's top against 844).
+  4. "Play money" link under the RNG note is at least 44 px tall (probe its box).
+  5. The chips row keeps four chips on one row at 320 px with the dock open (probe the chip tops).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 (pays at a ₿50 bet).
 ## Eightieth set (2026-12-04): the row-width check where it can fail
 - One column at 320 and 480 px (280 rows). Two columns at 560, 640 and 768 px (140 rows, 2 per row). Three at 900 px (94 rows, 3 per row).
 - Row check (tiles in a row share a width within 1 px): spread 0 at 560, 640, 768 and 900 px. PASS. This is the check that can fail; it passes on every multi-column width measured.
@@ -27663,3 +27675,49 @@ Queue, each with its files and check:
 - Next: eighty-first set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-first set (2026-12-04): five Vision items with checks
+- Item 2 PASS (390): "&" matches 4 games and reads "4 games match “&”"; "dice & roll" reads as text (0 matches).
+- Item 3 PASS (390): the query "<b>dice</b>" is shown as text inside the count line, and no <b> element is created (the markup is not rendered).
+- Decision (not a defect): at zero matches the page shows both the count line ("0 games match “zzzq”", above the field) and the no-match line ("No games match “zzzq”. Clear search"). UI-W428-1 deliberately shows the count at zero, above the field, so the player sees the result while typing; the UI-W191b-2 comment that hid it is older and now stale. Kept as is. Rejected alternative: hide the count at zero, which would take the result away from the field while the player types.
+- Still to run: item 1 (Featured card reachable by Tab from the search), item 4 (a 200-character query at 320 wraps without overflow), item 5 (focus outline on a tile at 1280).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4 PASS (320 by 568): a 200-character query wraps inside a 288 px line; no sideways scroll.
+- Still to run: item 1 (Featured card by Tab) and item 5 (tile focus outline at 1280).
+- Item 1 PASS (1280): the Featured card is before the search in the Tab order; Shift+Tab from the search reaches it (after the "All games" tab, two header links and "Today's pick"). Forward Tab from the search goes to the tiles, as intended. (The first probe searched forward, so it reported false.)
+- Item 5 PASS (1280): a focused tile shows a solid 3 px outline.
+- Eighty-first set complete: items 1 to 5 pass; one decision recorded (zero-match lines).
+- Next: eighty-second set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+
+## Two-hundred-and-first set (2026-12-04): the wheel's five Vision items from the 200th set all checked
+- Vision 2, pays at a second bet size: at a ₿55 bet (carried over in browser storage), each pays cell equals bet × multiplier to the cent (0, 68.75, 121, 247.50, 660). Pass.
+- Vision 3, the segment table's header above the fold with the dock open at 390 by 844: header top at 505 px; the dock starts lower. Pass.
+- Vision 4, "Play money" link: 44 px tall, 121 px wide; still 44 px after scrolling. Pass.
+- Vision 5, chips at 320 px with the dock: four chips on one row, each at least 44 px. Pass.
+- Vision 1 (the bet amount's room): shipped as UI-L199-1 (see the 200th set).
+- Note: the bet and chip values persist in browser storage between runs; probes that read a bet must read it, not assume ₿0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue empty.
+- Next: the next session writes five Vision items from a picture review of the dice screen at 320 by 568 (the smallest phone), which has not been pictured.
+
+## Two-hundred-and-second set (2026-12-04): dice picture review at 320 by 568; UI-L201-1 shipped (the 50 label at the midpoint)
+- Review: title and back link share a line; the Your numbers button is 44 px tall; Roll under and Roll over share one row; the bar's fill and the handle read clearly; the win-chance card is cut at the fold, a scroll cue.
+- Measured: "0" and "100" sit at the track's ends (4 px in); "50" was centred about 8 px left of the midpoint (160 px), because `.dice-scale` spaced its three labels evenly between their own edges.
+- UI-L201-1 (shipped): `css/app.css` (end of file): `body .dice-scale { position: relative }` and the middle span absolutely centred at 50% (`translateX(-50%)`). Now "50" spans 150 to 170 px, centre 160. Dice.css (games lane) is unchanged. Layout audit `--ids dice --widths 320,390,1280` clean. CHANGELOG entry added.
+- Five Vision items from this review (each with its check):
+  2. Dice at 320 by 568: the Roll under and Roll over buttons are the same height (probe).
+  3. Dice at 320 by 568: the result placeholder "—" is centred in its box (probe the glyph's centre against the box's centre).
+  4. Dice at 320 by 568: the "Win if the roll is 50 or less" line fits in one line or wraps without a one-word last line (text-widows at 320).
+  5. Dice at 320 by 568: the win-chance card's 50% figure stays on the card's first row at 320 (probe its top against the card's label).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 (the Roll buttons' heights at 320 by 568).
+
+## Two-hundred-and-third set (2026-12-04): the dice review's Vision items 2 to 5 all pass at 320 by 568
+- Item 2, Roll under and Roll over heights: 46 px each. Pass.
+- Item 3, the result placeholder "—": glyph centre 160 px, box centre 160 px. Pass.
+- Item 4, "Win if the roll is 50 or less" at 320: one line. Pass.
+- Item 5, the 50% figure on the win-chance row: same row as "WIN CHANCE" (the figure is larger, so its top sits 9 px above the label's top, on a shared line). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue empty.
+- Next: the next session writes five Vision items from a picture review of the slots screen at 320 by 568 (not yet pictured at the smallest phone).
