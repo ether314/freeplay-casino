@@ -9527,7 +9527,17 @@ Queue, three-hundred-and-seventy-fifth (2026-12-04)
 2. Band check at 1680 by 1050, DPR 2 (a 16 by 10 laptop at two times, not in the band script's defaults): `SIZES=1680x1050@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 374 item 3, at 4dc8f1c3). Check: one line here.
 
-Next: queue 375 item 1.
+Queue, three-hundred-and-seventy-fifth, results (2026-12-04)
+1. Band check at 1920 by 1080, DPR 1.5: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons, sins 7 copies drawn; no failing line). Report: `q375-bands-1920x1080-15.txt` in the scratchpad.
+2. Band check at 1680 by 1050, DPR 2: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons, sins 41 copies drawn; no failing line). Report: `q375-bands-1680x1050-2x.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane line since 4dc8f1c3. The one ui change to the lobby's tiles is UI-W400 (17d16108, the tile info grid stacks at 360 px and below); it changes the title and Play button, not the picture, so the lobby sprites were re-checked at 320 by 568 and 360 by 640, DPR 2, WebGL on: exit 0, out 0, 6 sprites each (1.34 to 1.48 and 1.10 to 1.32 times). Report: `q375-sprite-narrow-after-w400.txt` in the scratchpad.
+
+Queue, three-hundred-and-seventy-sixth (2026-12-04)
+1. Sprite ratio with WebGL off at 360 by 640, DPR 2 (the narrow phone's flat fallback after UI-W400): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 360x640@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element, and any parked row named with its rule.
+2. Band check at 360 by 640, DPR 2: `SIZES=360x640@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 375 item 3, at 4dc8f1c3; the next check starts from 5c37cf7b, the head seen then). Check: one line here.
+
+Next: queue 376 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
