@@ -28733,3 +28733,11 @@ Queue, each with its files and check:
   4. The Vault Rush Hold and Win board at 1280 by 720: the board's cells are 20 px or taller (probe; the values were 13 px minimum text).
   5. `picture-gap.cjs --min 10 --widths 1280` exits 0 (the desktop width has had no picture-gap run since set 233).
 - Next: Vision item 1 (the lobby's landscape first tile: measure the hero block and the section heading at 1024 by 768).
+
+## Two-hundred-and-forty-fourth set (2026-12-04): Vision 1, landscape lobby first tile (measured, not changed)
+- Measured at 1024 by 768 and 1280 by 768: hero 276 px (83 to 359), section heading 90 px, filter row 36 px, search row 46 px, first tile top 886 px.
+- The hero's height is set by the `.claim` column (276 px, 22 px padding), not by the hero card (its content is 202 px tall). The card's padding is not the limit.
+- Tried: a rule at max-height 820 px tightening the card padding, the hero margin and the section-head top margin. It moved the tile 22 px only (886 to 864). That misses the 60 px threshold, so it was reverted (no change shipped).
+- Decision: leave the landscape lobby as recorded. The tile is below a 768 px fold in any case, and a real fix means reworking the claim column, which is not worth the change for a lobby that is scrolled to. Rejected: cutting the h1 size in landscape (it changes the hero's headline for a 22 px gain).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 2 (`audit.cjs --ids roulette,keno,wheel --widths 390`).
