@@ -29673,3 +29673,6 @@ Queue, each with its files and check:
 - The visual-review queue from sets 284 to 291 is closed: lobby, dice, Paytable (fixed in 4bfe1938), win banner, Your numbers. One real defect found and fixed in that run.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run (for example the game picture art at 320 by 568 by eye, the bet dock's button labels at 320, the keyboard focus ring on the chip row, the settings toggles' on/off state by eye, and the achievements dialog at 390 by eye).
+- Set 292, new angle (visual review of the achievements and progress page at 390 by 844): the page is clean; level card, the challenge with its Claim button and the chest sit inside the 16 px gutter. Nit: the page heading is a bold sans while the dialog heading is a gold serif. The markup is the features lane's (js/features/progress.js); logged in cross-lane.md as a note, not changed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the settings toggles' on and off states by eye (the Settings section of the Your numbers dialog at 320 by 568), then the bet dock's labels at 320.
