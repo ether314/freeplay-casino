@@ -31139,3 +31139,21 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 104 PASS: the sound toggle reads aria-pressed false after a click and after a reload (state saved). Vision 105 PASS: a Paytable scrolled to 104 px reopens at 0. Vision 106 PASS: after choosing a filter, focus stays on the filter. Vision 107 DECISION, no change: the lobby shows 3 tile columns at 1920 by 1080 (first row 3 of 280). Cause: `.view` is capped at 1060 px (`css/app.css` line 140), and four tiles at the 250 px minimum need 1060 px of grid. Keeping 250 px keeps the ENTER pill on one line (UI-L301 notes). Widening the view would change every screen; not done.
 - Open in set 313: 108 (roulette Spin name with the bet total). Next: Vision 108.
 
+
+## Three-hundred-and-seventy-eighth set (2026-12-04): the shared checks on every route pass; tile press and hero motion checked under reduced motion; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the tile press under reduced motion at 1280 px: `transform: none` held; without the preference, `scale(0.985) translateY(-1px)`. Pass; no change.
+- Item 3, the hero coin under reduced motion: `js/hero3d.js` line 112 sets the spin factor to 0 when `reducedMotion()` is on, so the coin holds still. Pass (read from the code, not measured in frames).
+- Shared checks, every route, all exit 0 (no change in this set):
+  - `tools/ui/name-check.cjs`: every game screen's heading names its tile.
+  - `tools/ui/title-check.cjs`: lobby title "Freeplay"; 280 game routes; 0 mismatches.
+  - `tools/ui/focus-return.cjs`: 297 dialogs opened and closed by Escape; 0 without focus back on the opener.
+  - `tools/ui/dialog-widows.cjs`: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 1: no features reply on the progress card. Item 4 (the progress card's `.pg-open` at reduced motion): carried; the buttons have no motion of their own.
+- Next queue (set 379): five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tools/ui/small-text.cjs --below 11` on the lobby at 390: the count of visible text under 11 px. Check: the count recorded; a change only for lobby text (the games' text is their own lane's).
+  3. `tools/ui/fold-check.cjs` on the lobby's first screen at 390 by 844: the first game tile's offset recorded (no change; placement is the features lane's).
+  4. `tools/ui/landscape-check.cjs` on the lobby at 844 by 390: sideways scroll 0 and the main button reachable. Check: result recorded.
+  5. `tools/ui/picture-gap.cjs` is a game-screen check; skip. Replace with `tools/ui/text-widows.cjs --widths 320,390,1280` after any copy change in the lobby. Check: exit 0.
+- Next: item 2 (small text on the lobby at 390 px).
