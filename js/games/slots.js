@@ -164,6 +164,13 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // 36 to 38.5 dB at 156 to 169 px (upscaled). Only the diamond.
   const DIAMOND_601_125 = '(min-resolution: 1.25dppx) and (max-resolution: 1.375dppx) and (min-width: 601px) and (max-width: 650px) and (max-height: 500px) 116px';
   const DIAMOND_601_1375 = '(min-resolution: 1.375dppx) and (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 609px) and (max-height: 500px) 107px';
+  // queue 430 item 28 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp six on a sideways window 670 to 700 wide at density 1.375 to 1.49
+  // drew their 160 copies at 1.03 to 1.1 times at 1.375x (crown 40.4, emerald 40.5 at 156 px at 700 wide) and upscaled at 1.49x (emerald, amethyst, topaz and crown 37.5 to
+  // 38.8 dB at 161 px at 670 wide). 125 px asks for 172 to 186 device px, so the 224 copy draws the reel at 1.33 to 1.49 times. Below 670 wide the 224 copy is 1.5 times
+  // or more (picture-sizes; the box is 0.162 of the width times the density). From 680 wide at 1.375x the 224 copy is 1.48 times; at 670 to 679 wide it needs 1.4x or
+  // more (1.46 to 1.48 times), and 1.375 to 1.399x there keeps the 160 copy (41.4 to 46.0 dB at 148 px on 670 wide). Only the sharp six.
+  const SHARP_1375_680 = '(min-resolution: 1.375dppx) and (max-resolution: 1.49dppx) and (min-width: 680px) and (max-width: 700px) and (max-height: 500px) 125px';
+  const SHARP_14_670 = '(min-resolution: 1.4dppx) and (max-resolution: 1.49dppx) and (min-width: 670px) and (max-width: 679px) and (max-height: 500px) 125px';
   // queue 421 item 1 (art lane, cross-lane change for the games lane, 2026-12-04): at 1.25x on a 1920 by 1080 window the sharp symbols draw 146 CSS px
   // (183 device px). The 190 px clause below was written for 1x, and at 1.25x it asked for 237 device px, so the browser took the 288 copy (1.57 times).
   // Its density is now 1x only (max 1.1 dppx), so 1.25x takes the `bands` box: 146 px at 1920 by 1080, and the 192 copies there read 40.5 to 44.7 dB
@@ -180,7 +187,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // symbols for 125 px, and their 128 copies read 39.3 to 43.0 dB there (crown 39.3, topaz 40.9, amethyst 40.4, emerald 40.3, ruby 41.6, bars 43.0). 130 px
   // takes the 144 copies (1.15 times), which read 42.9 to 47.3 dB at 125 px. Density 1.09 or less only: the 1.25x tablet keeps its 125 px request.
   const sizes = SHARP_AT_1X.has(file)
-    ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_125_SHARP_601}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
+    ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_125_SHARP_601}, ${SHARP_1375_680}, ${SHARP_14_670}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ${DIAMOND_601_125}, ${DIAMOND_601_1375}, ` : `${SIDEWAYS_125_601}, `}${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   // queue 428 item 11 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols and the diamond drop their 192 copy. At 191 device px
