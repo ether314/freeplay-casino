@@ -32120,3 +32120,20 @@ Queue, each with its files and check:
 - Set 427 item 1 (parked earlier) is now done by this change; its items 2 to 5 are checked above (2: picture gap 0; 3 and 4 by fold-check on main; 5 done by the fold check, 0 folds).
 - CHANGELOG entry under the UI lane.
 - Next: set 429. Queue (five items): (1) fold-check at 320 by 568 for mines, record the Start bottom, no change; (2) mines landscape at 844 by 390 (landscape-check --ids mines); (3) keno, dice and roulette tap sizes at 533 px; (4) keyboard audit on dice and roulette; (5) contrast audit on mines, since the bet panel moved.
+
+## Four-hundred-and-thirty-first set (2026-12-04): closes set 429; four pass, one recorded limit
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 RECORDED LIMIT, no change: `fold-check.cjs --width 320 --height 568`: mines and minesboost Start bottom at 840 px (fold 568). The mines screen is taller than a short phone; this is the height limit recorded before.
+- Item 2 PASS: `landscape-check.cjs --ids mines`, 2 screens, 0 sideways, 0 main actions below the viewport.
+- Item 3 PASS: `tap-size.cjs --width 533 --ids keno,dice,roulette`, 156 targets, 0 under 44 px.
+- Item 4 PASS: `audit.cjs keyboard --ids dice,roulette`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs contrast --ids mines,minesboost`, clean on 4 screens at 390 and 1280 px.
+- Fold check measurement note: one run at 390 by 844 reported minesboost Start at 850 px. Two later runs reported 0 folds, and a probe measured 844 px. The earlier figure is a transient measurement, so no change was made.
+- No css or js change this set.
+- Queue for set 430, five items, each with its check:
+  1. Return text on the lobby tiles: each "N% return" matches its note. Check: `node tools/ui/return-text.cjs --lobby`, exit 0.
+  2. Title sizes: at most two game-title sizes per width. Check: `node tools/ui/title-sizes.cjs`, exit 0 or a recorded list.
+  3. Names: each game heading and Paytable names its lobby tile. Check: `node tools/ui/name-check.cjs`, exit 0.
+  4. Focus return on keno and mines at 320 px. Check: `node tools/ui/focus-return.cjs --width 320 --ids keno,mines`, exit 0.
+  5. Small text on keno and mines at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,mines`, exit 0.
+- Next: item 1 of set 430 (lobby tile return text).
