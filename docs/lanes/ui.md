@@ -29656,3 +29656,7 @@ Queue, each with its files and check:
   4. Full layout audit on all routes at 390 (background, about 8 minutes): `audit.cjs --widths 390` exit 0; record the result.
   5. Contrast of odds pills at 390 on the 98 routes: `audit.cjs contrast --ids <the 98> --widths 390` exit 0.
 - Next: item 1 (odds rows below the fold at 390).
+- Set 287, keno Paytable review: keno has no Paytable button, so there is nothing to review there (the Paytable check skips it too). Recorded; no change.
+- The Paytable visual review found one real defect (set 286, shipped 4bfe1938); the numeric checks had passed the 4 px gap because they measured cell boxes, not the text. Lesson for the lane: a visual review of each dialog at the smallest width is worth doing, and the review should be paired with a text-extent measurement (Range rects), not cell boxes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: a visual review of one Paytable with a wider table (the bonus games at 320 by 568), then the win banner mid-animation.
