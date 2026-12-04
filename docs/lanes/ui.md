@@ -27327,4 +27327,8 @@ Queue, each with its files and check:
 - Next: Vision item 5 (Escape returns focus from the sound panel).
 - Item 2 PASS (390): ArrowDown from the search field reaches the grid (#/slots); ArrowLeft at the first tile stays there; ArrowRight moves on; ArrowDown moves a row. No wrap. (Shipped with 2ea8607f.)
 - Next: seventieth-set item 3 (the count line after a filter change).
+- Item 3 (count line after a filter change): already PASS from the sixty-first set item 2 ("3 games match gem in Slots"). Not re-run.
+- Item 4 (no-match line focus): covered by sixty-second item 2 (Clear search by keyboard, focus stays in the field). Not re-run.
+- Item 5 (Home on the grid): not run. Next, in the seventy-first set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
