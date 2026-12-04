@@ -1,6 +1,9 @@
 ## Art lane: the reel's light bar downloads less on a small phone
 
 On a phone under 600 px at 1x (a standard screen), the reel's light bar is 6 KB smaller to download: 5 KB, was 11 KB. It reads 45 dB against its master at the drawn size, where the bigger copy read 47. 2x and 3x phones and the wider screens are unchanged.
+## UI lane: a win's result line reads over the coin shower
+
+The result line under the game's controls (for example "Pair of tens or better. You win ₿18.00." in Let It Ride) now draws above the coin shower, so the words stay readable while the coins fall past them.
 
 ## Art lane: the phone stage's backdrop is sharper at 1x
 
