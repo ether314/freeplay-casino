@@ -28703,4 +28703,33 @@ Queue, each with its files and check:
 - Item 1 (bet row heights): ½, 2×, Clear are 44 px; Roll is 56 px. The check as written fails, by design: Roll is the primary action and is deliberately taller (the hierarchy the lane's notes call for). Decision: keep it; the check is amended to "all secondary buttons equal, primary at least 44 px". Recorded, no change.
 - Item 2 (Roll under/over widths): 175 px and 175 px. PASS.
 - Next: queue item 3 (chip row centred under the table).
+- Item 3 (chip row centre): the four chips' centre is at 195 px, the page centre at 390 px. PASS.
+- Item 4 (slider against its value): value 50 on a 1 to 98 range sits 1.7 px from the track midpoint (the thumb's inset). Within 3 px. PASS.
+- Item 5 (title against the Lobby link): both centres at 161 px; difference 0. PASS.
+- Result: the Dice Roll screen passes all five measured items at 390 px. Its layout is measured clean; no fix found. Queue is spent. Next section: a Vision item must be a player-visible change, not another measurement. Candidates not yet checked: the Roll button's gold gradient edge on the bottom (a visible lip in the screenshot); the "Roll under" selected tab's bottom shadow. Measure both before deciding.
 
+## Two-hundred-and-forty-fourth set (2026-12-04): the two visible-lip candidates, read from the CSS
+- Roll button (`.btn-primary`, css/app.css:97): a 2 px solid lower edge `0 2px 0 #6b4510` plus a soft shadow. This is the deliberate pressed-coin edge used across the primary buttons (the tile ENTER pill uses the same edge at css/app.css:222). Decision: keep. `.btn-primary:active` drops the edge and moves the button 2 px, so the press reads. No change.
+- "Roll under" selected tab (`.filter.on`-style brass fill with a bottom edge from the same primary rule): the same decision. Keep.
+- Result: both are the lane's designed 3D edge, not a defect. The Dice Roll review (sets 243 and 244) is closed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty of measurement items. Next section (must change a player-visible thing, with a check that fails before and passes after): write it from the lane goal. Candidate: the Dice Roll "Pick your odds, then roll." hint sits on the felt at 390 px and reads as a second heading under "Win if the roll is 50 or less". Decide whether to merge the two lines into one hint; check: one hint element on the felt, and `text-widows.cjs --widths 390` still 0.
+- Next: that candidate, checked against the screenshot first.
+- Candidate checked (Dice Roll felt hints): "Win if the roll is 50 or less" states the current bet; "Pick your odds, then roll." is the instruction before the first roll. They answer different questions at different moments, so both stay. Decision: keep, no change. Rejected: merging them into one line, which would lose the live win statement.
+- Lane status: no measured defect remains in the Dice Roll screen at 390 px. The queue has no open item that changes a player-visible thing. The next run needs a target from the owner (a screen, a feature, or a complaint); until then each run can only re-measure.
+
+
+## Two-hundred-and-forty-third set (2026-12-04): the set 242 queue checked, all pass; five new items
+- Item 1, the Vault Rush text at 1280 by 720 (unzoomed): 13 text elements, the smallest 13 px; none under 11 px. Pass.
+- Item 2, `landscape-check.cjs --viewports 1280x768`: exit 1, the lobby's first tile only (the recorded landscape limit). No game listed. Pass for the games.
+- Item 3, `audit.cjs contrast --ids vaultrush --widths 1280`: exit 0 ("CONTRAST: clean (1 screens at 1280 px)"). Pass.
+- Item 4, the Gem Rush Spin at 901 by 720: bottom at 679 px, visible. Pass.
+- Item 5, `dialog-widows.cjs` after sets 240 and 242: exit 0; 297 dialogs; 608 paragraphs; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby's first tile in landscape (886 px at 1024 by 768 and 1280 by 768): probe the hero block's height (467 px at 667 by 375, set 236) and whether the section heading can sit beside the filter row at landscape widths (a measurement; any change needs the tile top to drop 60 px or more and the title to stay readable).
+  2. `audit.cjs --ids roulette,keno,wheel --widths 390` exits 0 (the phone widths of the sticky-dock games after the desktop rule in set 240).
+  3. `landscape-check.cjs --viewports 844x390` (a phone held sideways, the standing check) exits 0 for the games (the lobby's recorded limit excepted).
+  4. The Vault Rush Hold and Win board at 1280 by 720: the board's cells are 20 px or taller (probe; the values were 13 px minimum text).
+  5. `picture-gap.cjs --min 10 --widths 1280` exits 0 (the desktop width has had no picture-gap run since set 233).
+- Next: Vision item 1 (the lobby's landscape first tile: measure the hero block and the section heading at 1024 by 768).
