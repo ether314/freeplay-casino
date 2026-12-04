@@ -34851,3 +34851,85 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4 pass: `tap-size.cjs --ids roulette --width 320`: 55 targets, 0 under 44 px, exit 0. `audit.cjs --ids roulette,rouletteboost --widths 320,390`: clean, exit 0.
 - Item 5: committed with the message starting `cross-lane change for the games lane:`; CHANGELOG entry "Roulette's bet line holds two rows at 320 px"; one line in `docs/lanes/cross-lane.md`.
 - Next: set 524, the 320 px wheel cover (item 3 above). Check: `sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568` exit 0.
+
+## Set 524 (2026-12-04): the 320 px wheel cover, measured and decided
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured (`wheel-524.cjs` in the scratchpad, Roulette, the sticky dock's box against the wheel's box):
+  - 320 by 568: wheel 190 px (313 to 503), dock 172 px from 396. Cover 56%.
+  - 320 by 600: wheel 190 px (313 to 503), dock from 428. Cover about 40%.
+  - 320 by 640: wheel 288 px (313 to 601, the full width), dock 198 px from 442. Cover about 55%.
+  - 320 by 667: wheel 288 px, dock from 469. Cover about 45%.
+- Decision: shrinking the wheel cannot reach 20% at 320 by 568 (it would need to be under 104 px). Making it shorter at 640 px makes the cover no better. The cover is structural: at 320 px the sticky dock sits over the lower part of the wheel, and the wheel's top starts about 313 px down the page. Recorded as a limit for 320 px, not a rule added to hide the check. The fix is a games-lane layout change (move the wheel up above the title, or stop the dock from pinning at 320 px), which I have not made.
+- The 390 px checks are unaffected: Roulette at 390 by 568 is 0% (set 517 and the sticky-cover check).
+- Next: set 525, a Vision item (the 320 px wheel is out of scope). Standing: all game screens read clean at 390 by 568; the open 320 px items are recorded above.
+
+
+## Five-hundred-and-fifty-sixth set (2026-12-04): closes set 555; queues set 556 (Vision pass 12: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 555 results: item 1 PASS: contrast on the lobby at 390 and 1280 clean (the hover tint is on the arcade and progress tables, not the lobby). Item 2 PASS: the progress route at 390 by 844: 0 of 27 `.pg-table` cells clipped. Item 3 PASS: arcade rows at 390 by 844 are 73 px tall or more (9 rows; the 44 px minimum holds). Item 4 PARTLY: at 1280 by 800 the focused control after Tab/Shift+Tab has a 2 px solid outline and `:focus-visible`, but it had no text, so I could not confirm it was a filter pill; not counted as a pass. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 556, five items, each with its check (start item 1 next):
+  1. Filter pill focus on the lobby: find the pill's element by its class (`.filter` buttons) after a `focus()` call and read the outline, so item 4 of set 555 is closed; check: outline width at least 2 px, `:focus-visible` true.
+  2. Arcade at 320 by 568: the table keeps 44 px rows and the page has no sideways scroll; check: a probe reads the page scroll width equal to the client width and the minimum row height.
+  3. Progress route at 320 by 568: the `.pg-table` wrapper scrolls inside its own box, not the page; check: a probe reads the page scroll width equal to 320.
+  4. Lobby hover tint on the game tiles (`.tile:hover`) at 1280 by 800 is unchanged by this set's table rule; check: the tile's transform on hover is still `matrix(1.015 …)`.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 556 (filter pill focus, read by its class).
+
+## Set 524 (2026-12-04): the 320 px wheel cover, measured and decided
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured (`wheel-524.cjs` in the scratchpad, Roulette, the sticky dock's box against the wheel's box):
+  - 320 by 568: wheel 190 px (313 to 503), dock 172 px from 396. Cover 56%.
+  - 320 by 600: wheel 190 px (313 to 503), dock from 428. Cover about 40%.
+  - 320 by 640: wheel 288 px (313 to 601, the full width), dock 198 px from 442. Cover about 55%.
+  - 320 by 667: wheel 288 px, dock from 469. Cover about 45%.
+- Decision: shrinking the wheel cannot reach 20% at 320 by 568 (it would need to be under 104 px). Making it shorter at 640 px makes the cover no better. The cover is structural: at 320 px the sticky dock sits over the lower part of the wheel, and the wheel's top starts about 313 px down the page. Recorded as a limit for 320 px, not a rule added to hide the check. The fix is a games-lane layout change (move the wheel up above the title, or stop the dock from pinning at 320 px), which I have not made.
+- The 390 px checks are unaffected: Roulette at 390 by 568 is 0% (set 517 and the sticky-cover check).
+- Next: set 525, a Vision item (the 320 px wheel is out of scope). Standing: all game screens read clean at 390 by 568; the open 320 px items are recorded above.
+
+## Set 525 (2026-12-04): the 320 px read-through, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the same 320 by 568 pass as set 522, on the games not yet read at that width (Keno, Crash, Slots).
+1. Read Keno at 320 by 568 (HTTP screenshot, as in set 522). Check: the note records each defect, or "none".
+2. Read Crash at 320 by 568. Check: as item 1.
+3. `node tools/ui/tap-size.cjs --ids keno,crash,slots --width 320` exit 0.
+4. `node tools/ui/audit.cjs --ids keno,crash,slots --widths 320` exit 0.
+5. Any defect from items 1 and 2 becomes set 526; a clean pass ends this set with no code change.
+- Next: set 525 item 1 (read Keno at 320 by 568).
+
+### Set 525 results (2026-12-04)
+- Item 1, read Keno at 320 by 568 (`keno-525-320x568.png`): title, return line, pick count and the 5-column board in view. One defect: the lamp at the top-right of the board (over column 5) sits on the board's edge and is cut off. This is the keno lamp row the art lane parked (cross-lane.md); recorded, not changed here.
+- Item 2, read Crash at 320 by 568 (`crash-525-320x568.png`): graph, multiplier, auto cash-out row and the chip row in view. No defect found.
+- Item 3, `tap-size.cjs --ids keno,crash,slots --width 320`: 112 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `audit.cjs --ids keno,crash,slots --widths 320`: clean, exit 0. Pass.
+- Item 5: the Keno lamp is the only defect, and it belongs to the art lane's parked item, so set 526 is not started from this set. No code change.
+- Next: nothing unblocked in set 525. Vision: write set 526 from the Keno lamp only if the art lane's parked item is released; otherwise write new items from the lane goal before the next run.
+
+## Set 526 (2026-12-04): the 360 by 640 pass, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: 360 by 640 is a common Android size no set has measured yet. Set 525's Keno lamp stays with the art lane (parked), so this set does not depend on it.
+1. `node tools/ui/tap-size.cjs --ids lobby,roulette,blackjack --width 360` exit 0.
+2. `node tools/ui/audit.cjs --ids lobby,roulette,blackjack --widths 360` exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids roulette,blackjack --viewports 360x640` exit 0; any cover is recorded with its figure.
+4. Read the lobby at 360 by 640 (HTTP screenshot, as in set 522). Check: the note records each defect, or "none".
+5. Read Roulette at 360 by 640 (HTTP screenshot). Check: as item 4.
+- Next: set 526 item 1 (tap sizes at 360 px for the lobby, Roulette and Blackjack).
+
+
+## Five-hundred-and-fifty-seventh set (2026-12-04): closes set 556; queues set 557 (Vision pass 13: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 556 results: item 1 PASS: the first lobby filter pill ("All games · 280"), focused by Tab, has a 2 px solid outline and `:focus-visible`. This closes the set 555 item 4 caveat. Item 2 PASS: arcade at 320 by 568: no sideways page scroll (320 equals 320); the smallest row is 109 px. Item 3 PASS: progress at 320 by 568: no sideways page scroll. Item 4 PASS: lobby tile hover at 1280 by 800 is unchanged: matrix scale 1.0144 and a lift of 5.8 px. Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 557, five items, each with its check (start item 1 next):
+  1. Progress route at 1280 by 800: the `.pg-table` rows get the hover tint and the cell text keeps its contrast; check: `node tools/ui/audit.cjs contrast --ids progress` exit 0, if the id is known; otherwise a probe of the cell colour against the tinted background.
+  2. Arcade at 1280 by 800: a row's hover tint does not hide the link text; check: a probe reads the link's colour and the tinted row's background, and their contrast is 4.5 to 1 or more.
+  3. Lobby game tile press at 390 by 844 (`.tile:active`, UI-W232-2): the press scale is still applied after set 553's change; check: a probe reads a transform below scale 1 while pressed.
+  4. Keyboard on the arcade at 1280 by 800: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 557 (progress route contrast).
+
+### Set 526 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids lobby,roulette,blackjack --width 360`: 84 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids lobby,roulette,blackjack --widths 360`: clean, exit 0. Pass.
+- Item 3, NOT MET, recorded: `sticky-cover.cjs --ids roulette,blackjack --viewports 360x640` reports Roulette 47% (the wheel's box, under the sticky dock). Blackjack is clean. This is the structural cover from set 524 on a taller narrow phone, not a new defect; no change made.
+- Item 4, read the lobby at 360 by 640 (`lobby-526-360x640.png`): the hero, Daily tokens, today's feature and "Jump to the games" all in view, nothing clipped. No defect found.
+- Item 5, read Roulette at 360 by 640 (`roulette-526-360x640.png`): title, subtitle, chips, TOTAL BET with Undo on one row, and Clear, Repeat last and Spin on the next. The dock covers the lower half of the wheel, the structural limit from set 524. No new defect.
+- Next: set 527 is not yet written. Standing: the structural wheel cover at narrow widths (320 by 568, 320 by 640, 360 by 640) is the one open Roulette limit, and it belongs to the games lane's layout (set 524 decision). Write set 527 from the Vision list before the next run.
