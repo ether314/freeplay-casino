@@ -25469,3 +25469,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Lobby "Play money" link at 1280 px: the header shows the link and the balance together with no overlap. Check: header children's rects do not intersect at 1280 by 800.
   5. Progress page at 1280 px: the Achievements and chip-history cards do not overflow their column. Check: `audit --ids progress --widths 1280` clean.
 - Next: the fifty-ninth set, Vision item 1 (lobby grid at 1600 px).
+
+## Fifty-ninth set (2026-12-04): Vision item 1 checked (lobby grid at 1600 px)
+- At 1600 by 900: three tile columns, and the `.tiles` grid stays 1004 px wide (the same as at 1280), so it does not stretch past about 1100 px. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixtieth set, Vision item 2 (lobby filter row at 320 px: no sideways scroll on the first screen).
