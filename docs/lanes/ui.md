@@ -28685,3 +28685,17 @@ Queue, each with its files and check:
 - Item (a), progress card gap (the probe redone on `.pg-card`, which the features lane renders with aria-label "Your progress"): above 14 px, below 24 px at 390 px. Both at or over 12 px. PASS. No change.
 - Queue is empty of unblocked items. Next section: write five new Vision items from the lobby screenshot and a game screen, each with a check, then start the first. Candidates to measure first: the lobby hero's "Jump to the games" button gap above the daily card (screenshot shows it sits close to the card); the sound toggle's gold ring at rest (decide whether to keep).
 
+## Two-hundred-and-forty-third set (2026-12-04): a look at Dice Roll at 390 px
+- Screenshot (2x, 390 by 844): title, return line, table, odds bar, Roll under/over, win chance, the three stat boxes, chips, and the bet row. No clipping, overlap or stray text found.
+- Measured: the three stat boxes are 77 px tall each and share a top (621 px). The Roll button's right edge sits 17 px from the viewport edge against the panels' 16.5 px. A 0.5 px difference, within rounding. No change.
+- Rejected: a Vision item to change the stat label wrap ("Payout on win" two lines, "Multiplier" one). The values align (stat-align passes) and the wrap is a result of the labels' length, not a fault.
+- Decision: the dice screen is clean at 390 px by these measures. The lane's remaining Vision items are small and already measured clean, so further passes add checks, not fixes.
+- Queue (five items, each with its check; a fix only if the check fails):
+  1. Measure the Roll/Clear/½/2× bet row: all four buttons the same height at 390 px (check: one height value from getBoundingClientRect, exit 0 if all equal).
+  2. Measure the Roll under/over control: both halves equal width at 390 px (check: widths equal within 1 px).
+  3. Measure the chip row: four chips centred under the table at 390 px (check: centre offset under 2 px from the table centre).
+  4. Measure the win-chance slider thumb against its 50% mark at 390 px (check: thumb centre within 3 px of the track midpoint for 50%).
+  5. Measure the title's distance from the Lobby back link (check: same baseline within 2 px).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 1.
+
