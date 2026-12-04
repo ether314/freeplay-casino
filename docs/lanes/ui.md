@@ -35663,3 +35663,19 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Game head Back link at 390 is 44 px tall: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno` exit 0.
 - Vision still open: a (confirm by probe in set 576), d (keyboard order from search to tiles, `audit.cjs keyboard --ids lobby` clean).
 - Next: item 1 of set 576 (dice slider thumb at 320).
+
+
+## Five-hundred-and-seventy-seventh set (2026-12-04): closes set 576; queues set 577 (Recent row, lobby keyboard order, standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 576 results (no css or js change this set): item 1 PASS: the visible dice slider is 266 by 44 px at 320, no overflow (the first range input in the DOM is a hidden one, so the probe selects the visible one). Item 2 PASS: hero title "Welcome to the House" is 2 lines at 320 with a 120 percent root, 0 overflow. Item 3 PASS: `tap-size.cjs --width 390 --ids dice,keno`: 101 pointer targets, 0 under 44 px (the Back links are among them).
+- Queue for set 577, three items, each with its check (start item 1 next):
+  1. Recent row shows only games that exist, at 390 (Vision a): a probe that every `.jump` tile's game id is in the catalogue; set a recent id in localStorage that is not a game and confirm it does not render.
+  2. Lobby keyboard order (Vision d): `node tools/ui/audit.cjs keyboard --ids lobby` exit 0.
+  3. Standing audit: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+- Vision (five new, to queue when set 577 closes):
+  a. Lobby ENTER pills in one row have equal width at 390 (check: probe, widths within 2 px).
+  b. The gap between "The Gaming Floor" heading and the first tile is 8 to 24 px at 390 (check: measured gap).
+  c. The game-head title is one line at 320 with a 120 percent root on dice (check: Range line count).
+  d. The lobby's Progress card keeps its rows inside its box at 390 (check: `node tools/ui/arcade-hud.cjs --widths 390` exit 0, or a probe of the card's children).
+  e. The lobby's search field keeps a visible focus outline at 390 when focused by keyboard (check: probe `:focus-visible` outline width at least 2 px).
+- Next: item 1 of set 577 (Recent row probe at 390).
