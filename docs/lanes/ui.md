@@ -25246,3 +25246,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The Add button shows only when the balance is under ₿100.00. Setting a low balance in localStorage did not stick: the store restores the daily amount on load (tried with a minimal save, and with a save dated today), so the page still reads ₿100.00.
 - Decision: do not work around the store's daily top-up. Queued as a check that plays: a bet on Roulette at 320 by 568, repeated until the balance drops under ₿100.00, then the Add button's height, width and fit (play money, a few rounds).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+## Twenty-sixth Vision set results (2026-12-04)
+- 1. Lobby contrast at 320 by 568: clean (1 screen), exit 0. Pass.
+- 2. Small text at 360 by 640, full list: 0 elements under 11 px across 284 routes. Pass.
+- 3. Focus return at 320: 297 dialogs, 0 misses, exit 0. Pass.
+- 4. Result overlap at 360 by 640: the wheel failed (1 of 22). Cause: the UI-W382-6 rule (the result line above the wheel) applied only up to 600 px tall, and 640 is just over it. Fixed (UI-W429-14, `css/app.css`): the threshold is 760 px tall, the same short-phone band as the other rules. Now clean at 360 by 640 (22 of 22), 375 by 667 (clean), and 320 by 568 (22 of 22); the wheel's layout audit at 320, 360 and 390: clean. Pass.
+- 5. Text widows at 320 with a size option: not done; carried to the next set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-seventh set (write it), beginning with the text-widows size option (item 5 above).
