@@ -35,7 +35,7 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
     // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
     // and the media rules keep it off 1.5x and 2x.
     ? h('picture', { style: 'display: contents' },
-      h('source', { media: '(max-resolution: 1dppx)', srcset: sizes === TILE_SIZES ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-192.webp' }),
+      h('source', { media: '(max-resolution: 1dppx)', srcset: sizes === TILE_SIZES ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(sizes === TILE_SIZES ? {} : { sizes }) }),
       sizes === TILE_SIZES ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
       h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w, assets/symbols-3d/webp/diamond-512.webp 512w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
     : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
