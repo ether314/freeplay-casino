@@ -26082,3 +26082,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The `.label` rule is shared (css/app.css:89: 13 px, 0.16em tracking, used by many games and the lobby). Changing it to force a line count would touch every game that uses it, for a unevenness that does not move any value or control. Decision: keep the rule; no change. The item's check is met in the form that matters (values aligned, no clipped control). Rejected: shortening the labels, which is copy owned by the games lane (js/games/dice.js).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-twenty-first set, Vision item 2 (the stat-tile label line counts across three other games at 390 px, recorded as a table).
+
+## Hundred-and-twenty-first set (2026-12-04): Vision item 2 measured (stat tile label lines at 390 px): no change
+- The first probe read `.game .label` on diceclimb, dicerace and dicerun and found only "BET": those games have no `.dice-stat` tiles. Retargeted to `.dice-stat .label` on the five games that use the tile (js/games/dice.js, mines.js, diceduel.js, twodice.js, coinflip.js).
+- Table (390 by 844, lines per label):
+  - dice: MULTIPLIER 1; PAYOUT ON WIN 2; PROFIT ON WIN 2
+  - mines: MULTIPLIER 1; PROFIT 1
+  - diceduel: YOU 1; HOUSE 1
+  - twodice: PAYS ON A WIN (FOR... 1
+  - coinflip: PAYOUT ON A RIGHT... 1
+- Decision: the only uneven pair is dice's two long labels, already decided in the hundred-and-twentieth set (keep the shared `.label` rule; copy is the games lane's). No new change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-twenty-second set, Vision item 3 (lobby hero "Welcome to the House" at 390 px: last line not one word, text-widows).
