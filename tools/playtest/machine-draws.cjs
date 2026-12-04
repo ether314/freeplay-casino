@@ -110,10 +110,13 @@ for it in items:
     nat = Image.open(copy).size
     W, H = box_for(nat, it['x'], it['dpr'], it['bw'], it['bh'], it['size'])  # 'auto' is the copy's own size, so a tiled auto layer draws at it too
     W, H = max(1, round(W)), max(1, round(H))
-    base = re.sub(r'(-\\d+)?\\.webp$', '', f)
+    stem = re.sub(r'-q\\d+\\.webp$', '.webp', f)  # a quality tag names the same picture: spin-gem-384-q95 is spin-gem-384
+    base = re.sub(r'(-\\d+)?\\.webp$', '', stem)
     png = os.path.join(REPO, 'assets', 'machine', base + '.png')
     numbered = os.path.join(REPO, 'assets', 'machine', f[:-len('.webp')] + '.png')  # a numbered copy with its own render (reel-velvet-1024.png) is measured against that render, not the unnumbered master
     if os.path.exists(numbered): png = numbered
+    cut_from = {'spin-gem-904.webp': 'spin-gem-960.png', 'spin-gem-boost-904.webp': 'spin-gem-boost-960.png'}  # the 904 SPIN faces are cut from their 960 renders (queue 407 item 9), not the 560 master
+    if f in cut_from and os.path.exists(os.path.join(REPO, 'assets', 'machine', cut_from[f])): png = os.path.join(REPO, 'assets', 'machine', cut_from[f])
     master = os.path.join(REPO, 'assets', 'machine', base + '.webp')
     if not os.path.exists(png) and f == base + '.webp':
         out.append({'f': f, 'skip': 'a master with no PNG: its own webp is the only reference, so it is not measured'}); continue
