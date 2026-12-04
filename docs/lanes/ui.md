@@ -33725,3 +33725,6 @@ Queue, each with its files and check:
   - Item 2 (tile blurbs at 390 px, at least 13 px): smallest 14 px. Pass.
   - Item 3 (featured blurb at 390 px, at least 13 px): 13 px. Pass at the floor.
   - Items 4 and 5: next (the Your numbers body text, then small-text exit 0).
+  - Item 4 (Your numbers body text at 390 px, at least 13 px): 2 paragraphs, smallest 13 px. Pass at the floor.
+  - Item 5 (small-text at 11 px): exit 0. Pass.
+- Set 480 is complete with no change. Next: write set 481's five Vision items and start the first.
