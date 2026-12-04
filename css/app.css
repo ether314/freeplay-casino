@@ -375,7 +375,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .hw-coin { width: 86%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-family: var(--display); color: #3a2000; background: radial-gradient(circle at 35% 28%, #fffbe0, #ffd84a 45%, #f0a516 75%, #b8780a); border: 3px solid #fff0b8; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), inset 0 -4px 8px rgba(160, 90, 0, 0.5), inset 0 3px 4px rgba(255, 255, 255, 0.8); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
 .hw-coin .amt { font-size: clamp(12px, 2.6vw, 19px); }
 
-.hw-cell[class*="jp-"] .hw-coin .amt { font-size: clamp(9px, 3vw, 13px); }
+/* UI-L260-1: jackpot coin amounts step down from 3vw to 2.8vw, so the largest values (₿750, ₿2500) fill about 77% of the coin at 390 px, not 81%. */
+.hw-cell[class*="jp-"] .hw-coin .amt { font-size: clamp(9px, 2.8vw, 13px); }
 .hw-coin .jp { font-size: clamp(8px, 1.6vw, 11px); letter-spacing: 0.1em; }
 
 .hw-cell:not([class*="jp-"]) .hw-coin { background: image-set(url('../assets/machine/hw-coin-face-128.webp') 1x, url('../assets/machine/hw-coin-face-192.webp') 2x) center / 100% 100% no-repeat; }

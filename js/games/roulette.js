@@ -207,6 +207,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
     if (!ctx.ensurePlayable()) return;
     const stake = total();
     if (!store.placeBet(stake)) return toast('Not enough crypto tokens for those bets.');
+    // UI-L243-1 (cross-lane change for the games lane): Spin is disabled while the wheel turns, so a keyboard player's focus falls to the page top. Remember that focus was in the game, and give it to Repeat last after the round.
+    const hadFocus = root.contains(document.activeElement);
     busy = true;
     lastBets = new Map(bets);
     msgEl.textContent = 'No more bets…';
@@ -244,6 +246,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
     placedLog.length = 0;
     busy = false;
     refresh();
+    // UI-L243-1: Repeat last is the next keyboard step after a round; focus it when the spin took focus away
+    if (hadFocus && !rebetBtn.disabled) rebetBtn.focus({ preventScroll: true });
   }
 
   root.append(

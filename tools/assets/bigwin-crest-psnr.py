@@ -17,8 +17,8 @@ from PIL import Image
 
 GROUND = (30, 20, 40)
 BAR = 39.0
-WIDTHS = {"3x phone": 422, "2x desktop": 340, "1x desktop": 170, "1x phone": 140, "2x phone": 259, "3x landscape": 510}
-TAKES = {"3x phone": "384", "2x desktop": "384", "1x desktop": "224", "1x phone": "224", "2x phone": "320", "3x landscape": "384"}
+WIDTHS = {"3x phone": 422, "2x desktop": 340, "1x desktop": 170, "1x phone": 140, "2x phone": 259, "3x landscape": 510, "2.625 phone (412 by 915)": 390, "3x small phone (360 by 800)": 388}  # the last two: queue 417 item 3
+TAKES = {"3x phone": "384", "2x desktop": "384", "1x desktop": "224", "1x phone": "224", "2x phone": "320", "3x landscape": "384", "2.625 phone (412 by 915)": "384", "3x small phone (360 by 800)": "384"}
 GOLD_LO, GOLD_HI, MIN_SAT, ALPHA_MIN = 15.0, 70.0, 0.25, 200
 BOOST_SHIFT = -18.0
 
