@@ -721,7 +721,7 @@ function soundControl() {
   const iconOn = h('span', { class: 'snd-on' }, speakerIcon(true));
   const iconOff = h('span', { class: 'snd-off' }, speakerIcon(false));
   const label = h('span', { class: 'sound-label', text: 'Sound' });
-  const toggle = h('button', { class: 'icon-btn sound-btn', type: 'button', 'aria-pressed': 'true', title: 'Turn sound on or off (press M)' }, eq, iconOn, iconOff, label);
+  const toggle = h('button', { class: 'icon-btn sound-btn', type: 'button', 'aria-label': 'Sound', 'aria-pressed': 'true' /* UI-W82-1: a constant name; the state is aria-pressed alone */, title: 'Turn sound on or off (press M)' }, eq, iconOn, iconOff, label);
   const more = h('button', { class: 'icon-btn sound-more', type: 'button', 'aria-label': 'Music, effects and volume', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Music, effects and volume' }, h('span', { 'aria-hidden': 'true', text: '⋯' }));
   const music = h('input', { type: 'checkbox' });
   const fx = h('input', { type: 'checkbox' });
