@@ -34789,3 +34789,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 2 next: move the TOTAL BET label out of the row at 320 px only (a 320 media rule in `css/app.css`, or the markup in roulette.js:286 if the rule cannot reach it). The game file is the games lane's, so this is a cross-lane change.
 - Next: set 523 item 2 (320 px layout probe after the change).
 
+
+
+## Five-hundred-and-fifty-third set (2026-12-04): closes set 552; queues set 553 (Vision pass 9: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 552 results: item 1 PASS by eye: a fresh screenshot at 390 by 844 after a deal shows the dealer's two cards on the felt and the DEALER and YOU pills clear of them. Item 2 NOT MET, a height limit: keno at 320 by 568, Play bottom at 1221 px after a 300 px scroll (the keno dock is below the fold at this height; the set 516 limit). No change. Item 3 NOT MET, a height limit: dice at 320 by 568, Roll bottom at 845 px at load (the set 460 limit). No change. Item 4 NOT MET, a design decision: the lobby at 1280 by 800 starts its first tile at 886 px, below the hero and filters. The lobby is a scrolling hero page by design; no change. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 553, five items, each with its check (start item 1 next):
+  1. Lobby at 390 by 844: the game tiles' art slots reserve their height before the picture loads (no layout shift); check: a probe reads the `.art-slot` height equal to its picture's height when loaded, within 1 px.
+  2. Lobby at 1280 by 800: the game tile titles have one line each at most widths (no three-line title that pushes its PLAY row); check: a probe counts the title lines on the first 12 tiles, expecting 2 or fewer.
+  3. Game head at 1280 by 800 for roulette: the "← Lobby" link and the title are on one row; check: a probe reads their tops equal within 2 px.
+  4. Arcade at 1280 by 800: the table's rows have a visible hover state; check: a probe reads a changed background on a row under hover.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 553 (lobby art slot heights at 390).
