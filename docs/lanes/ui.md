@@ -27816,4 +27816,6 @@ Queue, each with its files and check:
 - Item 5 PASS (390, #/dice): the first Tab stop is "Skip to games", then "Freeplay", "Sound", "Music, effects and volume", "Your numbers", and "← Lobby". The Lobby link is named.
 - Eighty-fourth set: items 1, 2 and 5 pass; items 3 and 4 still to run.
 - Next: eighty-fourth-set item 3 (Paytable first paragraph order at 390).
+- Item 3 PASS (390, Gem Rush Paytable): reading order is the heading "Gem Rush paytable" (H2), then the paragraphs.
+- Next: eighty-fourth-set item 4 (the count line after Clear search: value "" and the count hidden).
 
