@@ -1,7 +1,6 @@
-## UI lane: the Lucky Wheel's result line is clear of its bet panel on short phones
+## UI lane: the Lucky Wheel's result line is no longer under the bet panel on a short phone
 
-On a short phone (up to 760 px tall, such as 320 by 568), the wheel's bet panel covered the result line, so a win such as "4.5×! You win" was hidden under the chip row. On those phones the panel now scrolls with the page, as Keno's does, and the result shows above it. Spin is reached by scrolling there. Taller phones keep Spin pinned to the bottom, as before.
-
+On a phone 600 px tall or less (for example 320 by 568), the sticky bet panel covered the result line under the wheel. The result line now sits above the wheel on those screens, as Roulette's does, and Spin stays on screen. Taller phones are unchanged.
 ## UI lane: the progress page's section headings sit under its title
 
 The progress page's sections (challenges, achievements, games, arcade bests, chip history, settings) are second-level headings under the page title, so a screen reader hears the outline without a skipped level. They look the same.
