@@ -28880,3 +28880,9 @@ Queue, each with its files and check:
   4. Dialog widows regression: `dialog-widows.cjs` exits 0.
   5. Picture gap regression at 390: `picture-gap.cjs --min 10` exits 0.
 - Next: Vision item 1 (`audit.cjs --ids arcade --widths 390`).
+- Pattern across games (the probe over 8 games): the main action is disabled during a round, so focus fell to the page top on most of them. ONE general fix instead of per-game edits: js/ui.js (UI-L243-1) gives focus back to a control that was disabled while it held focus, once it is enabled again, and only when focus is on the page. The three per-game edits (roulette, dice, playmode) were reverted and logged in cross-lane.md.
+- Result of the 8-game probe after the ui.js fix: dice, slots, wheel, sixcount and rising keep focus; crash, mines and pickbox do not. In those three the main action stays disabled until the player's next choice (pick a tile, cash out, pick a card), so the round has not re-enabled it when the probe stops.
+- Decision (recorded, not changed): for those three, focus should go to the first control the player must use next (the first unrevealed tile, the cash-out button, the first pick). Rejected alternative: focusing the disabled control's neighbour, which would be arbitrary. That is a per-game design call, so it is the games lane's follow-up; written in the cross-lane log.
+- Whole-lobby smoke test on the ui.js change: both halves exit 0 (285 routes, no page errors). focus-return at 320: 297 dialogs, focus not returned 0.
+- Next: the games lane follow-up (crash, mines, pickbox) is not this lane's to change; the ui lane's next check is a keyboard walk of one bet dock's Tab order at 390 px for the sticky-dock games (roulette, keno).
+
