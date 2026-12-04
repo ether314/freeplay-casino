@@ -10,6 +10,7 @@ const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && arg
 const route = opt('--route', 'lobby');
 const sel = opt('--sel', '');
 const width = Number(opt('--width', '390'));
+const height = Number(opt('--height', '844')); // UI-W382-2: the viewport height (844 by 390 is a phone held sideways)
 const hover = args.includes('--hover'); // hover each element before sampling (desktop hover state, UI-W318)
 const hoverWait = Number(opt('--hover-wait', '0')); // UI-W368-1: ms to wait after the hover before sampling (lets a 0.9 s shine sweep finish)
 const { chromium } = require('playwright');
@@ -19,7 +20,7 @@ const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum
 (async () => {
   if (!sel) { console.log('need --sel'); process.exit(2); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
-  const p = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+  const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   // --unclaimed: seed the store as unclaimed today (the lobby shows its Collect card), before any page loads (UI-W368)
   if (args.includes('--unclaimed')) await p.addInitScript(() => { try { localStorage.setItem('freeplay.v1', JSON.stringify({ claimedDay: '2000-01-01', balance: 0 })); } catch (e) {} });
   // --visit a,b: open these game routes first, so the lobby shows recently played state (the jump chips, UI-W348)

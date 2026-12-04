@@ -23926,3 +23926,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Keyboard audit at 390 px (portrait, after the landscape CSS): KEYBOARD clean across 281 screens. Exit 0. Pass; the landscape rules do not reach portrait.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
+
+## UI-W383 results (2026-12-04): fifth Vision set, items 1 to 3 and 5
+- Item 1, Paytable Close buttons at 844 by 390 (slots, vaultrush, gem3d): Close at 297 to 343 px, dialog 20 to 371 px, inside the 390 px viewport. Pass.
+- Item 2, text-contrast.cjs gained `--height` (default 844; shared tooling, UI lane). At 844 by 390: lobby filter pills lowest 9.44:1, tile titles lowest 13.51:1. Both exit 0. Pass.
+- Item 3, small text at 844 by 390 (`small-text.cjs --below 11`): 0 text elements under 11 px on the lobby. The tile badges are 11 px exactly, so they are not under the limit. Pass.
+- Item 5, summary of this run's UI changes, each with its width and its figure:
+  - Filter pills on one line at 320 px (11.5 px label, 44 px tall pills): UI-W347-1, CHANGELOG entry.
+  - First tile higher on a phone held sideways: 677 to 651 px (UI-W375-3), then the pill row (UI-W378-4) takes it to 562 px, CHANGELOG entries.
+  - Play buttons 44 px tall on a phone held sideways (were 42 px on all 280): UI-W380-5, CHANGELOG entry.
+  - Result-line contrast, the lobby filters and titles all pass at 844 by 390 (UI-W381, UI-W383).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifth set is done. The next run writes a sixth set from the lane goal before starting.
