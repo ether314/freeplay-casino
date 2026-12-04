@@ -29574,3 +29574,30 @@ Queue, each with its files and check:
 - Summary: items 1 and 4 pass; items 2, 3 and 5 are recorded as decisions or not applicable. No fix shipped in this set.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue is empty of open measurable items. Next session: write five new Vision items from a fresh angle (the crash and mines flows at 390 with the sticky dock, the lobby's search field at 390 with a long query, the game picture spacing at 320 by 568, keyboard Tab order on the chip rows, and the Paytable's last line on the widest game names), each with its check, and start the first.
+- Set 277, new angle (sticky dock and cash-out taps at phone widths): crash Cash out at 390 by 844 (171 by 60 px, top 546) and at 320 by 568 (171 by 52 px, top 259): the tap at its centre lands on the button. Mines Cash out at 390 by 844 (171 by 60, top 566) and at 320 by 568 (288 by 48, top 282): the tap lands on the button. Pass; no change.
+- Note: the mines probe first picked the "3 mines" count buttons (the grid selector was too loose); the cell class is `.mn-cell`. Recorded so the next probe uses it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the lobby search field at 390 with a long query (item 2 of the new angle), then the game picture spacing at 320 by 568 (item 3).
+- Set 278, new angle items 2 to 5:
+  - Item 2, lobby search with a long query at 390 by 844: the field's right edge is 374 of 390 (16 px gutter holds); the count line is 358 px wide and wraps to two lines; no sideways scroll. Pass; no change.
+  - Item 3, game picture spacing at 320 by 568 (`picture-gap.cjs --min 10 --width 320 --height 568`): 101 pictures measured, none closer than 10 px. Pass; no change.
+  - Item 4, keyboard Tab order on dice, roulette and keno (`audit.cjs keyboard --ids dice,roulette,keno`): clean (3 screens). Pass; no change.
+  - Item 5, Paytable last line at 320 by 568: covered by set 272 (`paytable-last-line.cjs --width 320 --height 568`, clean, 14 Paytables). Pass; no change.
+- Summary: the new angle (sticky dock, cash-out taps, long query, picture gaps, keyboard, Paytable last line) passes on all items. No fix shipped in this set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue: empty of measurable open items again. Next session: write five new Vision items from a fresh angle (the crash and mines flows' keyboard focus after a cash-out at 390, the roulette board's tap targets under the bet dock at 320 by 568, the keno board's tile tap targets at 320 by 568, the dice roll button size at 320 by 568, and the slots reel stop's visible focus ring at 390), each with its check, and start the first.
+- Set 279, queued item (tap targets on roulette, keno and dice at 320 by 568; this also covers the dice roll button): `tap-size.cjs --width 320 --height 568 roulette keno dice`: 156 pointer targets checked, 0 under 44 px. Pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Still queued: keyboard focus after a cash-out (crash, mines) and the slots reel focus ring at 390. Decision: the keyboard focus after a cash-out is the games lane's follow-up already recorded in cross-lane.md (multi-step games keep focus on the next control); no change from this lane.
+- Set 280, last queued item (slots reel focus ring): `audit.cjs keyboard --ids slots,crash,mines`: clean (3 screens); every focused control has an outline. Pass; no change.
+- The queue from set 275 is now closed: items 1 to 5 and the new-angle items all pass or are recorded as decisions. No fix this set.
+- Next: the owner's choice (a new angle or a change to what counts as a finding); until then the lane writes five new Vision items from a fresh angle at the start of the next run.
+- Set 281, lobby tap targets at 320 by 568 (`tap-size.cjs --width 320 --height 568 lobby`): 17 targets, 1 search clear button checked, 0 under 44 px. Pass; no change.
+- Five new Vision items (queued with checks, start next run):
+  - Vision 21: the topbar's "Skip to games" link is visible on focus at 320 by 568. Check: `audit.cjs keyboard --ids lobby --widths 320` exits 0 and the skip link's outline is visible when focused.
+  - Vision 22: the lobby's category chips keep 44 px height at 320 by 568 after a long label. Check: `tap-size.cjs --width 320 --height 568 lobby` reports 0 under 44 px (this set measured 0; re-check after any chip label change).
+  - Vision 23: the win banner's close tap target is at least 44 px at 390 by 844. Check: a probe opens `winBanner` (js/fx.js) and measures `.bw` as a whole (the banner is tap-to-dismiss, so its box must be at least 44 px tall).
+  - Vision 24: the "Your numbers" dialog's first control receives focus when opened at 320 by 568. Check: `focus-return.cjs --width 320` exits 0 and the first control is the focused one on open.
+  - Vision 25: the lobby's tile PLAY pill is not the only cue to tap a tile at 390 by 844. Check: a decision recorded with the tile's name and blurb (already present), or a measurement that the tile's whole box is a link (`a.tile` is at least 44 px tall).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 21 (the skip link's focus outline at 320 by 568).
