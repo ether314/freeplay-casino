@@ -33779,3 +33779,16 @@ Queue, each with its files and check:
   4. Mines at 1024 by 768: the Start's bottom. Check: probe; record.
   5. Standing: `audit.cjs --widths 1024`, exit 0. Check: run it.
 - Next: item 1 of set 486 (dice's Roll at 1024 by 768).
+
+## Four-hundred-and-eighty-ninth set (2026-12-04): closes set 486; all five pass; queues set 487
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 4 PASS (measured at 1024 by 768): dice's Roll bottom 756 px, roulette's Spin 756 px, keno's Play 756 px, mines' Start 763 px. All in view.
+- Item 5 PASS: `audit.cjs --widths 1024`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 487, five items, each with its check:
+  1. Slots at 1024 by 768: the Spin's bottom. Check: probe `.btn-spin` bottom; record.
+  2. Lobby at 1024 by 768: the first tile's bottom after the first tile's row. Check: probe `.tile` bottom; record.
+  3. Keyboard on dice and mines at 1024 px. Check: `node tools/ui/audit.cjs keyboard --ids dice,mines`, exit 0.
+  4. Contrast at 1024 px is not a tool width; the 390 and 1280 result stands. Check: `node tools/ui/audit.cjs contrast --ids roulette`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 487 (slots' Spin at 1024 by 768).
