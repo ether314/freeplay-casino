@@ -985,6 +985,8 @@ body .bac-zone-odds { text-wrap: balance; }
   /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
   .pg-page p a { padding: 15px 0; margin: -15px 0; }
   .pg-page .arcade-sort { min-width: 44px; }
+  /* UI-W429-8: the arcade sort headers show a press (a 1 px sink and a brighter gold) so a tap reads as a tap, as the other controls do */
+  .pg-page .arcade-sort:active { transform: translateY(1px); color: #ffe28a; }
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
 
 @media (max-width: 768px) { .pg-page a.arcade-play-pick { display: inline-block; margin-block: -5px; } }
