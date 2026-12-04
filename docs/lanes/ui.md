@@ -27644,4 +27644,6 @@ Queue, each with its files and check:
   5. The Escape key in the search field with an empty value leaves the field (UI-V9c-3, already PASS in an earlier set; re-run after the eightieth set's changes).
 - Next: eightieth-set item 1 (gap between tiles at 560).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Eightieth item 1 PASS (560): the gap between neighbouring tiles in a row is 20 px (minimum 20). The rule is at least 12.
+- Next: eightieth-set item 2 (Featured card clear of the search field at 390 and 1280).
 
