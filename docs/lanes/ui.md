@@ -26828,3 +26828,9 @@ Queue, each with its files and check:
   5. Dice footer paragraph: centred body copy, 4 lines at 390 px. Check: last line multi-word (text-widows exits 0). Covered by the earlier widows pass; no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: queue items 3 and 4 (toggle hover edge; ½ glyph size), measured at 390 px.
+
+## Hundred-and-sixty-third set (2026-12-04): queue items 3 and 4 decided
+- Item 3 (Roll over toggle hover): passes. `.dice-mode:hover` lightens the background (css/dice.css:25). My probe had read only the border and filter, which the toggle does not change; the background change is the hover state. No change.
+- Item 4 ("½" vs "2×" glyph size): passes. Both labels render at 16 px; the look difference is the glyph, not a size bug. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty of concrete items again. Next: the hundred-and-sixty-fourth set: a phone-width review of one more game (roulette at 390 px) with five new Vision items and the first started.
