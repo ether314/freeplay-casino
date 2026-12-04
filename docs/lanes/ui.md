@@ -24567,3 +24567,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Scan of all 280 routes at 320 by 568 for buttons whose text is wider than the box: 1 hit, the Strike gauge (`.hs-gauge`, aria-hidden marker children, 99 px content in a 90 px box, overflow visible). Decorative; the marker's end overhang is by design. Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixteenth-set item 2 (game headings against the game column at 320 px).
+
+## UI-W413 result (2026-12-04): sixteenth set, items 2 to 4
+- Item 2, game headings (`.game-head h1`) against their `.game` column at 320 by 568, all routes: 0 outside the column. Clean.
+- Item 3, chips and bet amounts (`.chip`, `.bet-amount`) with content wider than the box at 320 by 568, all routes: 0. Clean.
+- Item 4, tile blurbs clipped by their box at 390 by 844 (all 280 tiles in the DOM): 0. Clean.
+- Decision: no change for any. Items 1 to 4 done. Item 5 (focus outline clipped by an overflow:hidden parent) not yet run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
