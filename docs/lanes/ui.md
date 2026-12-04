@@ -29182,3 +29182,19 @@ Queue, each with its files and check:
   4. Paytable return text: `return-text.cjs --paytable` exits 0.
   5. Lobby return text: `return-text.cjs --lobby` exits 0.
 - Next: item 1 (wheel layout at 1280).
+
+## Two-hundred-and-sixty-third set (2026-12-04): queue items 1 to 5 pass
+- Item 1, `audit.cjs --ids wheel --widths 1280`: exit 0, clean. Pass.
+- Item 2, `audit.cjs keyboard --ids roulette`: exit 0, clean. Pass.
+- Item 3, `arcade-hud.cjs --widths 1280`: exit 0; no overflow or null text on 9 arcade routes. Pass.
+- Item 4, `return-text.cjs --paytable`: exit 0; 11 Paytables opened; 10 returns checked; 0 mismatches. Pass.
+- Item 5, `return-text.cjs --lobby`: exit 0. The lobby's tile returns: 254 state a return, 240 compared with the header, 4 with the note; 0 mismatches reported in the exit code. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Note for the lane: every check since set 254 has passed with no product change. The queue is check-only; a visible change needs a measured candidate, which none of these checks has produced.
+- Queue, five items, each with its check:
+  1. Lobby tile return text at 390: `return-text.cjs --lobby` exits 0 (regression after the spacing sets).
+  2. Keno Paytable return: `return-text.cjs --paytable` exits 0 (regression).
+  3. Dice keyboard focus: `audit.cjs keyboard --ids dice` exits 0.
+  4. Slots keyboard focus: `audit.cjs keyboard --ids slots` exits 0.
+  5. Lobby keyboard focus at 1280: `audit.cjs keyboard --ids lobby` exits 0.
+- Next: item 1 (`return-text.cjs --lobby`, regression).
