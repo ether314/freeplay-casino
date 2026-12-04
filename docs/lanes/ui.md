@@ -30134,4 +30134,8 @@ Queue, each with its files and check:
   - Vision 63: the roulette chip row has an accessible group name at 1280 by 800. Check: `.game.roulette .chips` has `aria-label` (it has `role=group` and 'Bet chips' already, so this check should pass, and the item is to confirm it).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 59 (balance not clipped at 320 by 568).
+- 2026-12-04: Vision 59 PASS: balance `span.bal-num` not clipped at 320 by 568 on roulette, dice, keno, crash (scroll 66 of 66). Caveat: measured at the default ₿100.00 only; a five-digit balance is not yet measured. Vision 60 PASS: keyboard audit (which fails any focused control with no outline) is clean on roulette. Vision 62 PASS: dice bet tools ½, 2× and Clear are 44 px tall at 390 by 844. Vision 63 PASS: roulette chip row is a named group ("Bet chips", role group).
+- Vision 61 open: the lobby's loading text. Needs a load-time check (what shows before the first tile) at 390 by 844.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 61 (lobby loading text at 390 by 844).
 
