@@ -26745,5 +26745,9 @@ Queue, each with its files and check:
 2. Hit-test the result line of every game with a shower (`elementFromPoint` at the line's centre during `coinShower(110)`) across all routes. Check: the line is the hit at its centre on every route that has a `.dice-message`.
 - Next: forty-ninth-set item 1.
 
+## Forty-ninth set results
+2. PASS: `tools/ui/shower-line.cjs` (new, committed): fires the coin shower on every route with a `.dice-message` and checks the line is the pointer target at its centre. 251 routes clean. A first run flagged keno, kenoboost and pachinko only because the line sat below the fold (elementFromPoint returned null); the check now scrolls the line into view first, which is the measurement, not a fix.
+- Item 1 (the win banner and Hold & Win result lines, by screenshot) is not yet done.
+
 ## Next
-- Forty-ninth set item 1. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Forty-ninth set item 1 (screenshot the Gem Rush win banner and the Hold & Win result line under the shower, at 390 by 844). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
