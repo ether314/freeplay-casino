@@ -31914,4 +31914,5 @@ Queue, each with its files and check:
   4. Keno: the drawn result message ('N of 10 matched') is announced once after a round. Check: the message element has `aria-live` or is inside one, and is not updated while drawing.
   5. Lobby: the search result count ('No games match') is announced. Check: `.no-match` has `aria-live="polite"` (already true; re-verify).
 - Next: item 1 of set 419 (slots win text in a live region).
+- 2026-12-04: set 419 closed. Item 1 PASS (slots: the win text is in a polite region after a spin: 'No win this spin.'). Item 2 FIXED (UI-V419-1, cross-lane line): dice read each roll twice (the roll number and the result line were both polite); the roll number is no longer a live region, so the result line alone announces. Dice audit at 390: clean. Item 3 PASS (mines message polite). Item 4 PASS (keno message polite). Item 5 PASS (lobby no-match polite).
 

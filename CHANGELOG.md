@@ -1,3 +1,7 @@
+## UI lane: Dice reads each roll once
+
+A screen reader read a dice roll twice: once for the number and again in the result line. It now reads the result line only, which already names the roll. Nothing looks different.
+
 ## UI lane: Roulette announces the total bet
 
 A screen reader now hears the total bet each time it changes, as it already does on dice. Nothing looks different.
