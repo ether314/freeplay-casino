@@ -25320,3 +25320,7 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Play money at 390 by 844 (screenshot read): no overflow (scroll width 390 = client width), card and buttons clean. Finding: "For adults (18+)." printed twice (the card's last bullet and the footer on every screen). Decision: remove the card's bullet in `js/lobby.js` (ui lane file), keep the footer. Rejected: removing the footer, which every screen needs. Check: `audit --ids play-money,lobby --widths 320,390` clean (it is).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-second set: the lobby at 320 by 568 (first screen), measured tile tap sizes.
+
+## Forty-second set (2026-12-04): lobby first screen at 320 by 568 (measured)
+- Lobby at 320 by 568: no sideways scroll (scroll width 320 = client width), 280 tiles in the grid, and no visible filter pill, search field or tile PLAY target under 44 px tall. Clean. No change.
+- Next: the forty-third set, the Vision item "tap size of the Your numbers and Paytable close buttons at 320 by 568", measured with the same probe pattern before any change.
