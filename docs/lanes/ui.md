@@ -30532,3 +30532,10 @@ Queue, each with its files and check:
 - Changelog entry added (UI lane, top of CHANGELOG.md).
 - Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (shine over the title) and item 5 (featured focus ring) carried to the next set; item 4 ran above.
 - Next: item 3 (shine sweep on hover at 390 against the title text).
+
+## Three-hundred-and-thirty-fifth set (2026-12-04): ENTER press shipped (489deeb4); shine clears the title
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Shipped: UI-L334-1 (set 334), the ENTER button moves 2 px down while pressed (489deeb4, smoke test passed on the merged tree).
+- Item 3, hover shine at 390 px: the shine's bottom is at 535 px and the title starts at 549 px, so the shine does not overlap the title text. Pass.
+- Items 1, 4 and 5: item 1 waits on the features lane; item 4 passes after the 334 change (set 334 audit); item 5 (featured focus ring) carried.
+- Next: item 5 (featured card focus ring at 390).
