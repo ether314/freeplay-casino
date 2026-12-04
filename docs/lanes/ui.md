@@ -35901,7 +35901,18 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The memory stat value "120 of 120" fits its element at 320 (check: scrollWidth equals clientWidth at 120 percent root).
   c. The slots Paytable heading's spill stays 12 px or more clear of `.modal-body` at 320 (check: the gap is at least 8 px at 100 percent root).
 - Next: item 1 of set 587 (jump names at 390).
-
+## Five-hundred-and-eighty-eighth set (2026-12-04): closes set 587; queues set 588 (filter chip row heights at 390, memory value at 120, Paytable spill gap at 100)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 587 results (no css or js change this set): item 1 PASS: the three "Jump back in" names (`.jump-name`) at 390 are one line each at 100 and 120 percent root (probe: `/tmp/claude-0/jname-587.cjs`). Item 2 WITHDRAWN, the premise was wrong: the lobby search field has no clear control (`grep` of `js/lobby.js` finds none; Escape clears a typed search, UI-V9c-3). The control that does exist is the "Clear search" button in the no-match message (`.no-match-clear`); it lies inside the 390 px viewport (left 126, right 264 of 390) and is 46 px tall (probe: `/tmp/claude-0/nomatch-587.cjs`). That measurement now stands as item 2's replacement, and it passes. Item 3 PASS: `node tools/ui/tap-size.cjs --ids dice --width 320` reports 12 pointer targets checked and none under 44 px.
+- Queue for set 588, three items, each with its check (start item 1 next):
+  1. The lobby filter chips in one grid row have equal heights at 390 (Vision a): the chips' heights in each row are equal within 1 px.
+  2. The memory stat value "120 of 120" fits its element at 320 with a 120 percent root (Vision b): scrollWidth equals clientWidth on that value.
+  3. The slots Paytable heading's spill clears `.modal-body` by at least 8 px at 100 percent root (Vision c): the gap is at least 8 px.
+- Vision (new, to queue when set 588 closes):
+  a. The no-match "Clear search" button is tappable at 320 with the copy on one line (check: its height is at least 44 px, and its text has one line).
+  b. The Paytable dialog's close button stays inside the dialog at 320 with a 120 percent root on slots (check: its rect lies inside the dialog's rect).
+  c. The lobby's filter bar wraps in its grid without a horizontal scroll at 320 (check: scrollWidth equals clientWidth on `.filters`).
+- Next: item 1 of set 588 (filter chip row heights at 390).
 
 ## Five-hundred-and-eighty-ninth set (2026-12-04): closes set 588; queues set 589 (Recent chip width at 320, Progress card at 320, search at 320)
 - Weekly figure: not visible. Five-hour figure: not visible.
