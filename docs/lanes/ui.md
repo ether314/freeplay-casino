@@ -26406,3 +26406,10 @@ Queue, each with its files and check:
 - Check: at 390 by 844 px the hovered button's box-shadow goes from none to a gold glow; `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue is now empty of concrete items. Next: the hundred-and-fifty-fifth set: write five new concrete items from the lane goal (each with files and check), then start the first.
+
+## Hundred-and-fifty-fifth set (2026-12-04): text links brighten on hover (UI-L155-1)
+- Queue written for this set (from the lane goal): (1) text link hover (done here); (2) filter pill press feedback at 390 px (`:active`, css/app.css); (3) game back link keyboard focus ring at 390 px (audit); (4) lobby search placeholder colour contrast at 390 px (audit contrast); (5) lobby tile shine on hover at 1280 px (existing, verify it runs).
+- Change: css/app.css, after the `.link` rule: under `hover: hover`, `.link:hover` takes #fff3c4 (was #f8df9c). The Paytable button on gem3d and every game's `.link` use this.
+- Check: at 1280 px on gem3d the link's colour goes from rgb(248,223,156) to rgb(255,243,196) on hover; a brighter label keeps or raises contrast; `node tools/ui/audit.cjs --ids gem3d --widths 390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-sixth set, queue item 2 (filter pill press feedback at 390 px).

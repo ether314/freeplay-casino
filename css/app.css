@@ -99,6 +99,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .btn-subtle { background: transparent; border-color: transparent; color: var(--muted); font-weight: 600; }
 .btn.big { padding: 14px 28px; font-size: 20px; }
 .link { background: none; border: 0; color: var(--gold2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .link:hover { color: #fff3c4; } } /* UI-L155-1: a text link (the Paytable button) brightens on hover */
 
 .live-region { display: contents; }
 
