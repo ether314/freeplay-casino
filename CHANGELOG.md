@@ -1,3 +1,7 @@
+## Art lane: the lobby's flat diamond is sharp on 2.5 times phones without WebGL
+
+Where WebGL is off and the phone is 2.5 times as dense or more, the lobby's hero diamond drew a 384 px picture at 465 device px, so it read soft. It now loads a 512 px copy on those screens. Tiles, screens with WebGL and phones under 2.5 times are unchanged.
+
 ## UI lane: the Lucky Wheel's result line is no longer under the bet panel on a short phone
 
 On a phone 600 px tall or less (for example 320 by 568), the sticky bet panel covered the result line under the wheel. The result line now sits above the wheel on those screens, as Roulette's does, and Spin stays on screen. Taller phones are unchanged.
