@@ -32188,3 +32188,18 @@ Queue, each with its files and check:
 - Check: `dot-start.cjs --ids triple,tripleboost --widths 320,390`: 0 findings, exit 0. Pass. `audit.cjs --ids triple,tripleboost --widths 320,390`: clean, exit 0. Pass.
 - Remaining from the list of 36 at 320 px: nudge, nudgeboost, bellbonus, bellbonusboost, stardouble, stardoubleboost, diceduel, diceduelboost, tworeel, tworeelboost, faces, facesboost, aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, fivecardboost (now 0 at 320 px? re-measured in set 432), and the games files that hold them.
 - Next: set 432 re-measures the full list with `dot-start.cjs --widths 320,390` and takes the next file in the list (nudge, then bellbonus).
+## Four-hundred-and-thirty-second set (2026-12-04): closes set 430; all five pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `return-text.cjs --lobby`, 254 tiles stating a return, 240 compared with the header, 0 mismatches. The "NO RETURN ON SCREEN" lines are screens with no return in their header, reported for information.
+- Item 2 PASS: `title-sizes.cjs`, 283 routes at 1280 px, two title sizes (26 px and 30.4 px).
+- Item 3 PASS: `name-check.cjs`, every page heading names its route.
+- Item 4 PASS: `focus-return.cjs --width 320 --ids keno,mines`, 2 dialogs opened and closed by Escape, focus returned each time.
+- Item 5 PASS: `small-text.cjs --below 11 --ids keno,mines`, 0 text elements under 11 px.
+- No css or js change this set.
+- Queue for set 431, five items, each with its check:
+  1. Lobby and game screens at 320 and 360 px: no layout findings. Check: `node tools/ui/audit.cjs --widths 320,360`, exit 0.
+  2. Arcade stat boxes at 390 px: values inside their boxes. Check: `node tools/ui/arcade-hud.cjs --widths 390`, exit 0.
+  3. One-word last lines at 390 and 1280 px. Check: `node tools/ui/text-widows.cjs --widths 390,1280`, exit 0.
+  4. Desktop tap sizes on the lobby at 1280 px. Check: `node tools/ui/tap-size.cjs --width 1280 --ids lobby`, exit 0.
+  5. Keyboard on the lobby. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+- Next: item 1 of set 431 (layout audit at 320 and 360 px).
