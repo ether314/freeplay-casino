@@ -34878,3 +34878,26 @@ Queue, each with its files and check:
 - Set 518 results (2026-12-04): item 1 PASS: no lobby filter label clips at 360, 375 or 390 px. Item 2 PASS with a note: the game titles at 320 by 568 do not clip on dice, keno, mines or roulette; the slots heading is the visually hidden `sr` heading ("Gem Rush", 1 px wide by design), and the visible title is the machine's own GEM RUSH sign, so there is nothing to clip. Item 3 PASS: no `.kn-pay` pill clips at 320 by 568. Item 4 PASS: `arcade-hud.cjs --widths 320`, no overflow or null text on 9 arcade routes. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 519 to be queued at the start of the next pass.
+
+## Five-hundred-and-nineteenth set (2026-12-04): closes set 518; queues set 519 (the 12 px text floor at the smallest phone, and contrast on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 519, five items, each with its check:
+  1. The 12 px text floor on the lobby at 320 by 568: a probe counts visible text under 12 px (the set 495 probe with the 320 by 568 viewport). Check: 0 elements; any are recorded with their classes and fixed under `css/app.css` if they are the lane's own.
+  2. The 12 px text floor on five game screens at 390 by 844 (dice, keno, mines, roulette, blackjack): the same probe per route. Check: 0 elements, or each one is recorded.
+  3. The 12 px text floor on the arcade at 390 by 844: the same probe. Check: as item 2.
+  4. Contrast on the lobby: `node tools/ui/audit.cjs contrast --ids lobby --report FILE`, exit 0.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 519 (the 12 px text floor on the lobby at 320 by 568).
+
+## Five-hundred-and-nineteenth set (2026-12-04): closes set 518; queues set 519 (the 12 px text floor at the smallest phone, and contrast on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 519, five items, each with its check:
+  1. The 12 px text floor on the lobby at 320 by 568: a probe counts visible text under 12 px (the set 495 probe with the 320 by 568 viewport). Check: 0 elements; any are recorded with their classes and fixed under `css/app.css` if they are the lane's own.
+  2. The 12 px text floor on five game screens at 390 by 844 (dice, keno, mines, roulette, blackjack): the same probe per route. Check: 0 elements, or each one is recorded.
+  3. The 12 px text floor on the arcade at 390 by 844: the same probe. Check: as item 2.
+  4. Contrast on the lobby: `node tools/ui/audit.cjs contrast --ids lobby --report FILE`, exit 0.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 519 (the 12 px text floor on the lobby at 320 by 568).
+- Set 519 results (2026-12-04): items 1 to 3 PASS: visible text under 12 px is 0 on the lobby at 320 by 568, and 0 on dice, keno, mines, roulette and blackjack at 390 by 844, and on the arcade at 390 by 844 (a probe over every visible text node, excluding sr-only and aria-hidden). Item 4 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 520 to be queued at the start of the next pass.
