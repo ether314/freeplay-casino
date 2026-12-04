@@ -28328,4 +28328,6 @@ Queue, each with its files and check:
 5. Not yet run: Enter on a game tile opens its game from the filter tab (not only the search).
 - Next: ninetieth-set item 4 (plural forms).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4 PASS (390): plurals read right: "68 games match “dice”", "2 games match “dice climb”", "1 game matches “dice roll”" (the singular verb is "matches").
+- Next: ninetieth-set item 3 (Paytable Escape returns focus to its button at 320).
 
