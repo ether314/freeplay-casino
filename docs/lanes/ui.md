@@ -27033,6 +27033,13 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Pattern: two screenshot reviews found no change to make. The next item is a keyboard walk through one game's bet flow (wheel: Tab from the chips to Spin), checking the focus outline is visible on each control.
 
+## Fifty-eighth set results (2026-12-04): title and name consistency
+1. PASS: title-check, 280 game routes, every browser tab title names its lobby tile (0 mismatches).
+2. PASS: name-check, every game heading and Paytable title names its tile; the progress page heading reads "Your numbers".
+- Fifty-eighth set: complete, no fix.
+
+## Next
+- Fifty-ninth set: no measure left in this lane's list is unrun at the sizes it covers. The next run should decide with the owner's notes whether the lane needs a new Vision set; until then, record each pass in one line.
 ## Hundred-and-seventy-sixth set (2026-12-04): keyboard walk through the wheel's bet flow at 1280 px
 - Check: Tab from the top of the Lucky Wheel; each focused control shows an outline and the order follows the bet flow.
 - Result: pass. Order: skip link, Freeplay, sound, music, Your numbers, ← Lobby, the four chips (Add ₿1.00 to ₿50.00), Halve bet, Double bet, Clear, Spin, Play money. Every focused control shows a gold outline. Recorded: the bet-row controls draw a 2.35 px outline where the rest draw 3 px, which suggests a scale on the dock. The outline is still clearly visible, so no change.
@@ -27044,3 +27051,42 @@ Queue, each with its files and check:
   4. Focus return after closing "Your numbers" on the wheel at 390 px (`focus-return.cjs`, then a manual check that focus lands on the Your numbers button).
   5. Reduced motion on the wheel: with `prefers-reduced-motion: reduce`, the spin animation duration is cut or removed (probe the svg's computed `transition` or animation on spin).
 - Next: Vision item 1 (roulette keyboard walk).
+
+## Fifty-ninth set (2026-12-04): filter counts against the tiles
+1. PASS: each lobby filter tab's count (All games 280, Slots 20, Table games 115, Player-favored 127, Free play 18) equals the number of tiles shown after clicking it, at 390 by 844.
+
+## Vision (written 2026-12-04: the list was empty; each item names its check)
+1. The lobby "Search 280 games" field: its count changes with the typed search? Check: type "dice" and count the visible tiles against the field's own result count, at 390 by 844.
+2. The arcade stat boxes at 320 by 568: their values share a top within 2 px (`stat-align` already covers them at 320 by 568). Check: the arcade route's rows named in the check, exit 0.
+3. The lobby "Jump to the games" button: it scrolls to the first tile, not to the filter tabs. Check: after the click, the first visible tile's top is within the viewport at 390 by 844.
+4. Each game's "← Lobby" link returns to the lobby with the filter the player last used. Check: set "Slots", open a slot game, press "← Lobby", and read the active tab (expect "Slots").
+5. The lobby's "Your numbers" header button opens the same dialog on every route. Check: `focus-return` already opens it on every route (297 dialogs); record the count as the check.
+
+## Next
+- Vision item 4 (the lobby filter kept after "← Lobby"): run its check first.
+
+## Vision item 4 result (2026-12-04): the filter survives "← Lobby"
+- PASS: with "Slots · 20" chosen, a game (`#/slots`) was opened and "← Lobby" pressed; the lobby showed "Slots · 20" selected (aria-selected true). No fix.
+
+## Next
+- Vision item 1 (the search field's count against the visible tiles at 390 by 844: type "dice").
+
+## Vision results (2026-12-04, the five items written in the fifty-ninth set)
+1. PASS: search "dice" shows 68 tiles and the line reads "68 games match dice" (390 by 844).
+2. PASS (by the stat-align run at 320 by 568, 284 routes): the arcade stat rows share a top.
+3. PASS: "Jump to the games" puts the first tile at 410 px, inside the 844 px viewport (scroll 1107, filters 194).
+4. PASS: the filter survives "← Lobby" (Slots stays selected).
+5. PASS (by the focus-return run, 297 dialogs): "Your numbers" opens on every route that has the header.
+- Five Vision items: complete, no fix.
+
+## Next
+- Write the sixtieth set: a new Vision set of five with checks, then start item 1.
+
+## Sixtieth Vision set (2026-12-04), each with its check
+1. PASS: a search with no match ("zzqx" at 390 by 844) shows "No games match" and "0 games match", not a blank grid.
+2. "Skip to games" link: the first Tab on the lobby focuses it, and Enter moves focus to the first visible tile. Check: the focused element after Enter is an `#game-tiles` link.
+3. The search field's clear control (if any) restores all 280 tiles and the "All games · 280" count. Check: fill "dice", clear, count tiles is 280.
+4. Lobby tile grid at 1280 by 800: no lone tile on a last row. Check: the last row holds at least two tiles, or the grid is full.
+5. Keyboard Enter on a filter tab selects it and the tile count changes to match. Check: Tab to "Slots · 20", press Enter, count tiles is 20.
+- Item 1 result: PASS (above).
+- Next: sixtieth-set item 2 (Skip to games: focus moves to the first tile).
