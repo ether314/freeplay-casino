@@ -23728,3 +23728,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the bet line sits inside the game `main` (so it is in the landmark). Check: `.bet-line` closest `main` is non-null on roulette.
 5. Lobby: no `div` with `role=button` (use real buttons). Check: count `[role="button"]` on the lobby and game screens; each must be a real button or have keyboard handling.
 - Next: UI-W418-5 (role=button audit).
+
+## UI-W380 result (2026-12-04): third Vision set, item 3
+- result-overlap.cjs gained `--height N` (default 640; shared tooling, UI lane). Parses.
+- `--width 844 --height 390`: clean, 15 of 15 games pass, 0 overlaps. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: third-set item 5 (reduced-motion covered in the keyboard audit at every width), then item 4 is done (UI-W378-4).
