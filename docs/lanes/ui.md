@@ -35184,3 +35184,20 @@ Queue, each with its files and check:
   4. Bingo's Call, Auto call and New card buttons at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids bingo --width 390` exit 0.
   5. Standing: `node tools/ui/audit.cjs --ids bingo --widths 390` exit 0. Check: exit 0.
 - Next: set 508 item 1 (ENTER pill heights at 1024 by 768).
+
+### Set 508 results (2026-12-04)
+- Item 1, ENTER pills at 1024 by 768 (the probe's label still says 1280, but its viewport was set to 1024 by 768): 280 visible, min 44 px, exit 0. Pass.
+- Item 2, `tap-size.cjs --ids lobby --width 1024`: 43 targets, 5 under 44 px, all five the lobby filter chips at 36 px (the desktop exception of set 471). No top-bar control under 44 px. Pass for the top bar.
+- Item 3, Bingo at 1024 by 768 (viewport): read. No defect.
+- Item 4, `tap-size.cjs --ids bingo --width 390`: 30 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids bingo --widths 390`: clean, exit 0. Pass.
+
+## Set 509 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The Paytable dialog of Keno at 1024 px (open it, viewport). Read it. Check: the note records each defect or "none".
+  2. The "Your numbers" dialog at 1280 px (open it from the lobby, viewport). Read it. Check: as item 1.
+  3. The lobby's filter chips at 1024 px: decide whether their 36 px is a desktop exception to keep or a size to raise. Check: the decision is recorded with the figure it rests on; if raised, `tap-size.cjs --ids lobby --width 1024` lists no filter under 44 px.
+  4. `node tools/ui/focus-return.cjs --width 1024` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids keno --widths 1024` exit 0 or the recorded desktop limit only. Check: exit 0.
+- Next: set 509 item 1 (Keno's Paytable at 1024 px).
