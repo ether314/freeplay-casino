@@ -23865,3 +23865,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby: the progress card's links are named (not empty). Check: unnamed `a` count stays 0 (visible links only).
 5. Game screens: the bet chips' names change no more than once per bet (not on every render). Check: chip names stable across a spin in the same session.
 - Next: UI-W424-1 (roulette return wording).
+
+## UI-W424 results (2026-12-04)
+- 1. Roulette return wording: none. Roulette has no single return figure (it varies by bet), so there is no return line to read. Not applicable; no change.
+- 2. Progress card headings: not rendered on this profile (lobby headings are only H1 and H2). Inconclusive; open as UI-W425-2 with a profile that shows the card.
+- 3. Paytable and header return agreement: `return-text.cjs --paytable`, 10 Paytables checked, 0 mismatches. Pass.
+- 4. Visible unnamed links on the lobby: 0. Pass.
+- 5. Chip names after a click: unchanged. Pass.
+
+## Section UI-W425: five more Vision items, each with its check
+1. Lobby: the progress card renders on a profile with a visit (confirm the trigger). Check: probe `.pg-card` or the progress heading after one game visit.
+2. Lobby: the progress card's heading order (UI-W424-2) once it renders. Check: heading list includes the card's heading after H2.
+3. Game screens: roulette's chip names keep a single currency format (₿x.xx) across all chips. Check: every chip name matches the `₿\d+\.\d{2}` pattern.
+4. Lobby: `return-text.cjs --lobby` agrees with the tile returns. Check: exit 0.
+5. Game screens: the Paytable dialog on roulette (if present) names the game (UI-W395-1 holds on slots). Check: roulette Paytable heading contains "Roulette" or is absent.
+- Next: UI-W425-1.
