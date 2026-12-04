@@ -29057,4 +29057,6 @@ Queue, each with its files and check:
 - Re-checked: roulette 0 of 119; keno 0 of 119; crash 0 of 116; mines 0 of 115; sicbo 0 of 116; pickthree 0 of 116. Layout audit at 390 for the six: exit 0, clean.
 - Rejected alternatives: removing the sticky dock (set 165 accepted it, and the bets would scroll out of reach); a per-control scroll margin (more rules for the same effect).
 - Next: the ui lane's Vision item: the same probe at 320 px for the same six games, then the other sticky-dock games if any.
+- Check at 320 by 844 (the same Tab probe, the six sticky-dock games): roulette 0 of 119; keno 0 of 119; crash 0 of 116; mines 0 of 115; sicbo 0 of 116; pickthree 0 of 116. PASS. The 236 px padding holds at the narrowest width too, so no change.
+- Next: the focus fix for the three multi-step games (crash, mines, pickbox) is the games lane's follow-up; this lane's next Vision item is a check that the Tab order of the sticky dock's own controls (Undo, Clear, Repeat last, Spin) reads in order at 390 px.
 
