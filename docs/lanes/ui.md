@@ -23976,3 +23976,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 5. Landscape focus rings: each of the five filter tabs shows a 2px solid white outline on `:focus-visible` at 844 by 390. Pass. The keyboard audit has no height option, so this is a separate probe.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 3 (result-overlap at 320 by 568).
+## UI-W427 check and UI-W428-1 (2026-12-04): sixth Vision set, item 3
+- Result overlap at 320 by 568 failed on the Lucky Wheel: the sticky bet panel (UI-W204-5) sat on the bottom 132 px of the viewport and covered the result line ("4.5×! You win ₿17.50"), so the chip row lay over it.
+- Decision (UI-W428-1): the wheel's bet panel is static on phones up to 560 px wide and 760 px tall (`css/app.css`, one rule after the UI-W204-5 block). This is the rule Keno uses at the same heights. Measured after the fix: result line 88,52 to 232,74 (clear of the chips), and the result-overlap check at 320 by 568 is clean, 15 of 15.
+- Trade-off recorded: on those short phones Spin is no longer pinned. At 320 by 568 it sits about 747 px down the page and is reached by scrolling. Taller phones (761 px and up, including 390 by 844) keep the pinned panel, so the W204-5 fix there is unchanged.
+- Rejected: restructuring the wheel's layout so the message sits above the panel (a larger change to a shared layout); leaving the overlap (a result the player cannot read).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 4 (see the sixth set above).
