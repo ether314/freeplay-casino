@@ -25903,3 +25903,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. gem3d Paytable heading at 320 px: the title does not wrap to a third line. Check: count rendered text lines of the dialog title (Range rects).
   5. Game screen "Your numbers" dialog at 320 by 568: the dialog's own scroll area reaches the last paragraph (scrollHeight minus clientHeight is at least 0, and the last paragraph is reachable by scrolling). Check: scroll the dialog body to the bottom and read the last paragraph's rect.
 - Next: the hundred-and-second set, Vision item 1 ("Your numbers" Save button focus outline on Tab at 390 px).
+
+## Hundred-and-second set (2026-12-04): Vision item 1 checked ("Your numbers" Save focus outline at 390 px)
+- Tab inside "Your numbers" on dice at 390 by 844 reaches "Save": `:focus-visible`, solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-third set, Vision item 2 (roulette bet chips gap at least 8 px at 390 px).
