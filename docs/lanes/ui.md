@@ -29857,3 +29857,18 @@ Queue, each with its files and check:
   4. `audit.cjs --ids fivecard,triple,nudge --widths 390` exit 0 (regression on the three routes in item 1 and 3).
   5. Any visual nit found in items 1–3: a scoped fix with its check: the audit at its width exits 0 and the contrast check exits 0.
 - Next: item 1 (fivecard at 390 screenshot).
+
+## Two-hundred-and-eighty-fifth set (2026-12-04): odds-row screenshot reviews pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, fivecard at 390x844 (2x): odds pills read as a grid with clear space above the Deal row. Nit, not changed: "Pair of jacks or better · 2:1" wraps to two lines in the left column, so the right column sits one row lower. Recorded decision: a one-line pill would overflow its column at 390 px, so the wrap stays.
+- Item 2, chuckaluck at 390x844 (2x): a visible gap between the number row and the odds row; the lone centred "3 matches" pill reads as deliberate. Pass.
+- Item 3, triple at 1280x800 (1x): odds pills clear of the reels, one row. Pass.
+- Item 4, `audit.cjs --ids fivecard,triple,nudge,chuckaluck --widths 390`: exit 0, clean.
+- Item 5, nit fix: none needed (the item 1 wrap is a recorded decision).
+- Queue, five items, each with its check:
+  1. Screenshot review of the nudge route at 390x844 (2x), the route with the Deal and odds stack: check the screenshot and record the review.
+  2. Screenshot review of the wildtriple route at 320x568 (2x): check the odds row and the bet row do not crowd. Check: screenshot and record the review.
+  3. `audit.cjs --ids nudge,wildtriple,fivecard --widths 320` exit 0.
+  4. Screenshot review of the chuckaluck route at 1280x800 (1x): check the odds row sits under the board. Check: screenshot and record.
+  5. `text-widows.cjs --widths 320` exit 0 (checks the odds-row labels did not add one-word last lines).
+- Next: item 1 (nudge at 390 screenshot).
