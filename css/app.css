@@ -1319,3 +1319,6 @@ body .td-pick .td-odds { display: block; }
   .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .modal-backdrop { background: rgba(7, 4, 6, 0.92); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* UI-V449-3: with a query typed, the search box keeps 36 px on its right, so the native clear control never sits on the text. The empty box (placeholder shown) keeps its padding. */
+body input.game-search:not(:placeholder-shown) { padding-right: 36px; }

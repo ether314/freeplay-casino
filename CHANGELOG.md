@@ -1,3 +1,7 @@
+## UI lane: The search box keeps room for its clear control
+
+When a search has a query, the box keeps 36 px on its right, so the clear control no longer sits over the typed text. An empty box looks the same.
+
 ## UI lane: The lobby's tile blurbs keep the middle dot off the line start
 
 On a phone, four tile blurbs in the lobby could start a line with the middle dot ('· 102% return'). A no-break space now joins the dot to the words before it. The blurbs' wording is unchanged.

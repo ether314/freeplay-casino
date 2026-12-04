@@ -32730,3 +32730,10 @@ Queue, each with its files and check:
   4. Contrast on the lobby after the merges at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 452 (keyboard on the arcade routes).
+
+- Vision items of set 447 (this set closes them):
+  - 2, the tile focus ring: measured at 390 px on the first, second and last two tiles: a 3 px white outline, not clipped by any overflow ancestor, inside the viewport. Pass.
+  - 3, the search box with a query at 320 px: the right padding was 16 px, under the native clear control. Fixed: `body input.game-search:not(:placeholder-shown) { padding-right: 36px }` (`css/app.css` end, UI-V449-3). Measured: 36 px with a query, 16 px empty. `audit.cjs --ids lobby --widths 320,390`: clean. Pass.
+  - 4, the keyboard order on the lobby: `audit.cjs keyboard --ids lobby`: clean. The first twelve tab stops run top bar, Featured, the jump link, the progress card, the filter chips, then the search box, and the screen order is the same (filters 1301 px, search 1463 px, tiles 1525 px). Pass, no change.
+  - 5, the contrast of the top bar's wallet pill at 320 px: NOT measured. `audit.cjs contrast` measures 390 and 1280 px only, and it has no width option. The pill uses the same style at 390 px, which passes the lobby contrast audit. Recorded as a tool limit; a width option for the contrast audit would close it.
+- Next: set 450 writes five new Vision items (the list is empty again after this set).
