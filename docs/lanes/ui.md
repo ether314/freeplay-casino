@@ -24054,3 +24054,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventh-set item 3 (fold-check on the games touched this run).
+
+## UI-W391 result (2026-12-04): seventh Vision set, items 3 and 4
+- Item 3, `node tools/ui/fold-check.cjs`: exit 0. 280 routes, 276 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the 8 to 24 px band. Wheel, dice and roulette are not named.
+- Item 4, reduced-motion shine probe (390 by 844, lobby first tile, hover, read at 150 ms): reduce parks the shine at -422.4 px; without reduce it moves (-414.7 px at 150 ms). The parked value matches the earlier reading.
+- Decision: no change for either.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventh-set item 5 (lobby text under 11 px at 844 by 390 is zero; check `small-text.cjs --below 11` on lobby).
