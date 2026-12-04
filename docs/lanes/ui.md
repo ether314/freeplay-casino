@@ -24650,3 +24650,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - This is the landscape height limit the lane already records (the main-action count, 524). Not a new regression; the chips are part of the same limit.
 - Decision: no change now. Queued (fifteenth-set item 1 pattern): make the bet dock sticky in short landscape on those eight games, where their dock is a `.bj-panel` or equivalent. Check: the chip count out of view drops to 0 at 844 by 390 and 667 by 375, with `result-overlap.cjs` clean on each game. First the dock class of each game must be read from its file.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W417-1 result (2026-12-04): eighteenth set, item 1 done: bet panel sticks in landscape on six chip games
+- Rule: css/app.css, landscape (max-height 430 px), `.game.crash|keno|roulette|mines|sicbo|pickthree .bj-panel` sticky at the bottom. Boost variants share the class (`game crash` and so on), so they get it too.
+- Dice: a first, broad version (`.game .bj-panel`, all games) was tried and reverted. It made the dice face (`.dice-roll`) fail the overlap check (the panel covered the rolled number, 199 to 309 px at 844 by 390), and it applied to unchecked screens, so the rule is scoped to the checked games. Dice keeps its bet panel in the flow. Craps is excluded: it has no overlap round.
+- Chips: out of view on the six games before; 0 out of view after, at 844 by 390 and 667 by 375 (dice still has its chips below the fold, unchanged).
+- `result-overlap.cjs`: 0 overlaps at both sizes on crash, keno, roulette, mines, sicbo, pickthree.
+- Tooling: `tools/ui/result-overlap.cjs` had no round for the six boost variants, so their checks reported "0 pass of 0". Added a round for each (same scripts as the base game). All six pass at both sizes (UI-W417-2). Shared tooling: existing options unchanged.
+- Full landscape check: main action below the viewport 524 to 499 (25 rows removed, none added). 568 screens, sideways 0, dialogs with Close out of reach 0. The removed rows include blackjack (its panel is unchanged; its row came off with the same state as before).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the dice follow-up: shrink `.dice-roll` at landscape so a sticky dock fits beside it, then sticky dice (check: dice chips out of view 0 and result-overlap clean). Then craps: add an overlap round, then decide its dock.

@@ -1,3 +1,6 @@
+## UI lane: bet chips stay on screen on six games when the phone is held sideways
+
+On a phone held sideways (844 by 390 and 667 by 375), the chips of Crash, Keno, Roulette, Mines, Sic Bo and Pick Three (and their Boost versions) were below the screen. Their bet panel now stays at the bottom edge there, as the Lucky Wheel's already does. The result line still clears the game, checked at both sizes. Dice keeps its layout, because the panel covered its rolled number.
 ## Art lane: the lobby's diamond tile at 150 percent scaling loads a lighter copy
 
 On a desktop at 150 percent scaling, the lobby's diamond tile now loads a 224 px copy where it loaded the 288 px copy. The new copy is about 35 percent lighter and reads as sharp at the tile's drawn size (44 dB or more). Nothing else changes.

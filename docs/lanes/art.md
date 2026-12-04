@@ -9812,3 +9812,13 @@ Queue, three-hundred-and-forty-second (2026-12-04)
 1. Band check at 2560 by 1080, DPR 1 (ultrawide 21:9): `SIZES=2560x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 2560 by 1080, DPR 1.25 (ultrawide at 125 percent): `SIZES=2560x1080@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 3440 by 1440, DPR 1 (ultrawide 1440p): `SIZES=3440x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby is wide here, so a part may run long: rerun any part cut off with `ONLY=<part>`.
+
+Queue, three-hundred-and-forty-second, results (2026-12-04)
+1. Band check at 2560 by 1080, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 23 copies).
+2. Band check at 2560 by 1080, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 10 copies).
+3. Band check at 3440 by 1440, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 6 copies).
+
+Queue, three-hundred-and-forty-third (2026-12-04)
+1. Band check at 3440 by 1440, DPR 1.25: `SIZES=3440x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 2560 by 1080, DPR 1.5: `SIZES=2560x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 3840 by 2160, DPR 1.5 (the 4K screen at 150 percent): `SIZES=3840x2160@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
