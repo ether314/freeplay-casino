@@ -1330,3 +1330,59 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 
 /* UI-K503-1: at desktop widths the keno bet dock sat at the left edge while the board and chips are centred (328 px against 640 px at 1280 by 800). Auto side margins centre the dock; on phones the dock is full width, so nothing moves. */
 .game.keno .bj-panel > .bet-line { margin-left: auto; margin-right: auto; }
+
+/* UI-H510-1: at 320 px the balance pill and the sound and menu buttons did not fit one row, so the header took 169 px and the hero started at 191 px. At 13 px and a 4 px gap the sound and menu buttons sit on the first row (header 113 px at 320 by 568). Phones from 341 px up are unchanged. */
+@media (max-width: 340px) { .topbar { gap: 4px; } .topbar .pill { font-size: 13px; padding: 3px 8px 3px 4px; } }
+
+/* UI-L497-1: the Crash screen showed a "RECENT" label with nothing under it until the first round (crash.js renders the chips into .crash-history, which is empty then). The label now hides while the history is empty. */
+.crash-history-wrap:not(:has(.crash-history > *)) > .label { display: none; }
+/* UI-K513-1: at 320 px the keno bet row (BET, the amount, half, double and Play) is wider than the dock, so the label ran 2 px past the dock edge. Tighter gaps and a narrower Play keep every item inside the dock at 320 px (BET starts at 26 px against a 16 px edge). Phones from 341 px up are unchanged. */
+@media (max-width: 340px) { .game.keno .bj-panel > .bet-line { gap: 6px; justify-content: flex-start; } .game.keno .bj-panel > .bet-line > .btn.big { padding: 12px 8px; font-size: 16px; } }
+
+
+/* UI-L517-1: at 320 px the "Player-favored · 127" filter pill was 6 px too narrow for its label (143 against 137 px) and the text ran past the pill. At 340 px and under the label may wrap to two lines inside the same 44 px pill, so no label is clipped. Wider phones keep one line. */
+@media (max-width: 340px) { .filter { white-space: normal; text-align: center; } }
+
+/* UI-L526-1: a phone held sideways: the tile picture becomes a banner, so the title and PLAY start inside the short viewport */
+@media (orientation: landscape) and (max-height: 430px) {
+  .tile-frame { aspect-ratio: 21 / 9; }
+  .tile-frame > img, .tile-frame > svg, .tile-frame > picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+
+/* UI-L527-1: a phone held sideways: "Your numbers" sits on the first row of the topbar, so the sticky bar is one row shorter */
+@media (orientation: landscape) and (max-height: 430px) {
+  .topbar .icon-btn.numbers-btn { order: 0; flex: 0 0 auto; width: auto; margin-left: 0; padding: 7px 12px; }
+}
+
+/* UI-L528-1: a phone held sideways: the sound toggle drops its text label (its aria-label stays), so "Your numbers" fits on the first topbar row */
+@media (orientation: landscape) and (max-height: 430px) {
+  .sound-label { display: none; }
+}
+
+/* UI-L529-1: a phone held sideways: the lobby heading, filters and search take less height so the first tile starts sooner */
+@media (orientation: landscape) and (max-height: 430px) {
+  .section-head { margin-bottom: 6px; }
+  .section-title { font-size: 18px; line-height: 1.2; }
+  .search-row { margin-bottom: 8px; }
+  .game-search { min-height: 38px; height: 38px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .hero { margin-bottom: 12px; }
+  .section-title { padding-bottom: 4px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .section-head { margin-bottom: 2px; }
+}
+
+/* UI-L514-1: on a short phone (600 px tall or less) the Roulette bet dock was 206 px, so the sticky dock covered most of the wheel (set 513). The dock is tighter here: 44 px chips, smaller gaps and padding, and a shorter Spin. It stays sticky (set 509 decision); Spin stays inside the screen. */
+@media (max-width: 560px) and (max-height: 600px) {
+  .game.roulette .bj-panel { padding: 6px 10px 8px; gap: 6px; }
+  .game.roulette .bj-panel .chips .chip { width: 44px; height: 44px; }
+  .game.roulette .bj-panel > .bet-line { gap: 6px; }
+  .game.roulette .bj-panel > .bet-line .btn-spin { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+}
+/* UI-L514-2: on the same short phones the Roulette wheel is 190 px (was 358 px at 390 wide), so it ends above the compact dock and the dock covers none of it on load. */
+@media (max-width: 560px) and (max-height: 600px) {
+  .game.roulette .wheel-wrap.is3d { width: 190px; height: 190px; }
+  .game.roulette .wheel-wrap.is3d canvas { width: 190px !important; height: 190px !important; }
+}

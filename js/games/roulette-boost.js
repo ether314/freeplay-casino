@@ -8,7 +8,7 @@ export function mount(root, ctx) {
   return mountRoulette(root, ctx, {
     totals: BOOST_TOTALS,
     title: 'European Roulette Boost',
-    subtitle: 'Single zero · 36.74:1 straight-up',
+    subtitle: 'Single zero · 36.74:1 straight-up · 102% return',
     note: 'Zero beats every outside bet · Player-favored: straight-up pays 36.74:1, even money 1.10:1, dozens and columns 2.15:1',
   });
 }

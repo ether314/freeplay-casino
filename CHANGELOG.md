@@ -1,3 +1,19 @@
+## UI lane: Roulette's bet dock and wheel are smaller on short phones
+
+- On screens 600 px tall or less, the Roulette bet dock is 172 px (was 206 px), with 44 px chips and tighter spacing, and the wheel is 190 px (was 358 px at 390 wide). The wheel now sits above the dock; Spin stays on screen (ends at 560 px at 390 by 568). Taller phones are unchanged. (UI-L514-1 and UI-L514-2, `css/app.css`.)
+
+## UI lane: European Roulette Boost states its return in the header
+
+- The header reads "Single zero · 36.74:1 straight-up · 102% return", matching its lobby tile and its header on the other screens. It had no return on screen before. (UI-L504-1, one copy line in `js/games/roulette-boost.js`, cross-lane.)
+
+## UI lane: Roulette's short-phone wheel change reverted
+
+The set 498 change (the Roulette bet panel static on screens 600 px tall or less) is reverted. With the panel static, Spin sits about 1,500 px down the page at 320 by 568, past the number board, so it is out of reach. The dock stays sticky, as the lane's recorded decision (set 509) says.
+
+## UI lane: Crash's RECENT label waits for the first round
+
+- Crash: the "RECENT" label no longer shows above an empty history on a first visit. It appears with the first round's results. (UI-L497-1, `css/app.css`.)
+
 ## UI lane: Wheel's table headers are 12 px on a landscape phone
 
 The Wheel's table headers were 11 px at 769 px and wider (the base rule in `css/bonus.css`, cross-lane, logged). They are 12 px now. The 12 px text check is clean at 1280 by 800, 768 by 1024 and 844 by 390 (0 items each), and the Wheel landscape check and the 390 px audit are clean.
@@ -51,6 +67,33 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
+## Art lane: the reel diamond is sharp on landscape windows 731 to 760 px wide at 1.25x
+
+On a landscape phone 731 to 760 px wide at 1.25x density, the reel diamond drew a copy that read 39.0 dB, under the bar. It draws a 222 px copy there now, which reads 50.5 to 51.2 dB (`js/games/slots.js`, the diamond only; cross-lane change for the games lane). Windows 730 px and narrower are unchanged.
+
+## Art lane: the SPIN bar has no gap at 179.5 percent scaling on landscape windows 601 to 760 px wide
+At a density of 1.795 the SPIN bar drew a copy that read 38.3 dB, under the 39 dB bar, because the copies for 1.5 to 1.79 and for 1.8 to 2.19 left 1.795 between them. The two bands now meet at 1.8, and the bar reads 45.6 dB there. The layout is unchanged.
+
+## Art lane: the Gem Rush logo fits its box at 1.25x to 2.49x on landscape windows 601 to 760 px wide
+On a landscape phone or a window 601 to 760 px wide at 125 to 249 percent screen scaling, the logo is 227 to 572 device pixels wide. The 288 and 320 copies drew it at 0.84 to 0.88 times its box, where they read 34.5 to 37.3 dB, and the 512 read 40.3 dB at the widest end. Six new sets of copies now cover that range, one for each part of it, and the logo reads 41 dB or better at every size in its band. The layout is unchanged.
+
+## Art lane: the SPIN bar fits its box at 1.5x to 2.49x on landscape windows 601 to 760 px wide
+On a landscape phone or a window 601 to 760 px wide at 150 to 249 percent screen scaling, the SPIN bar is 743 to 1581 device pixels wide, and the 304 and 384 copies stretched it up to 2.7 times, so the bar looked soft. Three sets of copies now keep the bar's shape, one for each part of that range. The bar reads 43 dB or better across it (48 to 51 dB at 2x and 1.5x), where it read 38.9 to 40 dB before. The layout and the button's size are unchanged.
+
+## Art lane: the SPIN bar fits its box at 1.1x to 1.49x on landscape windows 601 to 760 px wide
+At 110 to 149 percent screen scaling, a landscape window 601 to 760 px wide draws the SPIN bar 1.1 to 1.49 times its 1x size, and the bar copies stretched it about four times across, so the bar looked soft. Two sets of copies now keep the bar's shape: one for 110 to 124 percent, one for 125 to 149 percent. The bar reads 41 dB or better across that range (46 to 48 dB at 110 and 125 percent; 41.5 dB at 149 percent), where it read 34 to 38 dB before. The layout and the button's size are unchanged.
+
+## Art lane: the Gem Rush SPIN bar fits its sideways phone box at 1x
+On a landscape phone from 601 to 760 px wide at 1x (up to 500 px tall) the SPIN button is a bar 495 to 635 px wide and 66 px tall, and its sheen is 42 percent of that width. The bar drew the square 128 copy stretched about four times across, so it looked soft; it now draws copies of its own shape (600 by 66 for the bar, 256 by 106 for the sheen). The bar reads 54 dB or better and the sheen 55 dB or better across that band (the copies read 35 to 41 dB there before). The layout and the button's size are unchanged.
+
+## Art lane: the reel's diamond is sharper on 1280 by 720 windows at 1x
+
+On a 1280 by 720 window at 1x the reel draws the diamond at 95 pixels. Its 96 copy was resampled by about a pixel, which blurred the sparkle. A lossless 95 pixel copy now draws there, and the sparkle reads sharp.
+
+## Art lane: the Gem Rush logo is sharper on short desktop windows at 1.2x to 1.49x
+
+On a 1366 by 768 or 1280 by 720 window at 1.2 to 1.49 device pixels, the logo drew its 224 copy at about 216 device pixels and read 39 dB, under the 41 dB target. It now draws the 288 copies, base and Boost, which read 42 to 48 dB there. Windows below 1.2x keep their 224 copies.
 
 ## Art lane: the bet stack's coin copy on 1x screens is sharper (32 px)
 
