@@ -810,8 +810,8 @@ html .hl-calls { margin-top: 12px; }
 
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 /* queue 421 item 1 (art lane, cross-lane change for the ui lane, 2026-12-04): the 30 CSS px bet coin stack at 1.25x is 38 device px, and image-set took the 80 copy (2.13 times). The 40 reads 39.5 dB there, under the bar; the 48 reads 43.6 dB at 1.26 times, so it is the 1.5x candidate, which 1.25x takes. */
-.machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-48.webp') 1.5x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
-@media (max-resolution: 2.49dppx) and (max-width: 900px) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-48.webp') 1.5x, url('../assets/machine/coin-stack-3-64.webp') 2x); } }
+.machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-32.webp') 1x, url('../assets/machine/coin-stack-3-48.webp') 1.5x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
+@media (max-resolution: 2.49dppx) and (max-width: 900px) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-32.webp') 1x, url('../assets/machine/coin-stack-3-48.webp') 1.5x, url('../assets/machine/coin-stack-3-64.webp') 2x); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: url('../assets/machine/coin-stack-3-48.webp'); } }
 
 .stage.machine-gem-rush.boost .hud-cell.bet::before { filter: hue-rotate(-14deg) saturate(1.2); }

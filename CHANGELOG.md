@@ -44,6 +44,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the bet stack's coin copy on 1x screens is sharper (32 px)
+
+The three-coin total bet stack is drawn 30 device pixels across on a 1x screen. Its 40 px copy read 40.3 dB there, under the 41 dB target. The new 32 px copy is lossless and reads 43.1 dB at that size, on desktops over 900 px wide and on 1x phones and tablets. The 1.5x and 2x copies are unchanged.
+
 ## Art lane: the sideways lobby's tiles and vault crown are sharp at 1.5x in wide windows
 
 On a phone held sideways at 1.5 device pixels in a window over 720 px wide (1000 by 450, 1280 by 500), the lobby's side tiles and the vault's centre crown drew their 144 copies at about 150 px, at 37.5 dB. They now draw the 192 copies. The 844 by 390, 900 by 480, 667 by 375 and 720 by 360 views are unchanged in layout.
