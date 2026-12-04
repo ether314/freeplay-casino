@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush Paytable's icons are sharper at 1.25 device pixels
+
+On a 1366 by 768 screen at 1.25 device pixels, five of the Paytable's symbol icons drew 64 copies at 60 pixels (about 40 dB against their masters). They now draw 96 copies (about 50 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush diamond reel is sharper on a 1920 by 1080 screen
 
 The diamond on Gem Rush's reels drew a 160 copy at 146 pixels on a 1920 by 1080 screen at 1x (40.6 dB against its master). It now draws a 192 copy (46.7 dB). The layout is unchanged.
