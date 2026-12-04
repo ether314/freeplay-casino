@@ -27,7 +27,13 @@ TARGET = 41.0
 
 
 def truth_for(name):
-    """The PNG truth for a copy, or None. Looked up by the copy's stem (its name without the size)."""
+    """The PNG truth for a copy, or None. A copy larger than the 384 master has its own PNG (diamond-512.png, the truth
+    it was made from); otherwise the PNG of its stem (crown-224.webp -> crown.png)."""
+    m = re.match(r'^(.*)-(\d+)\.webp$', name)
+    if m:
+        own = wp.find_asset(f'{m.group(1)}-{m.group(2)}.png')
+        if own:
+            return own
     stem = re.sub(r'-\d+\.webp$', '', name)
     return wp.find_asset(stem + '.png')
 
