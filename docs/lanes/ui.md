@@ -34615,3 +34615,15 @@ Queue, each with its files and check:
   4. The lobby's arcade page at 320 by 568: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 512 (blackjack's result after a stand at 360 by 740).
+- Set 512 results (2026-12-04): item 1 PASS: blackjack at 360 by 740 after a stand, the round finished: "Dealer busts. You win! +₿5.00" reads clearly under the table (the features toast covers the top of the felt for its display time, the request filed in set 499). Item 2 PASS: the lobby's "Table games" pill is 44 px tall at 360 by 740, and the first tile starts at 588 px, below the filter row. Item 3 PASS by eye: lobby search "keno" at 360 by 740 shows "2 games match 'keno'", no fault. Item 4 PASS by eye: the arcade at 320 by 568 shows the two-row header from the new rule (`UI-H510-1`), no fault. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+
+## Five-hundred-and-thirteenth set (2026-12-04): closes set 512; queues set 513 (the arcade and the numbers page at 320, and the header at a large balance)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 513, five items, each with its check:
+  1. The 12-digit balance at 320 by 568 (the header still wraps to 161 px, set 510): a probe reads the header's height with a balance of 100,000,000,000 and then with a candidate rule that lowers the pill's font to 12 px at 320 px only. Check: the header is 120 px or less, and the balance text stays 12 px or more (the small-text floor); `audit.cjs --widths 320` exit 0.
+  2. "Your numbers" at 320 by 568: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Keno at 320 by 568 after a finished round: screenshot read by eye; record. Check: as item 2.
+  4. Dice at 320 by 568 after a roll, the result line: a probe reads the `.dice-message` top against the bar's bottom. Check: the line sits below the bar, or the record says why it does not.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 513 (the 12-digit balance header probe at 320 by 568).
