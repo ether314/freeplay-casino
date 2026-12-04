@@ -23906,3 +23906,8 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Probe the progress card's heading order on that route. Check: heading list is in order.
 3. Probe roulette for a Paytable button and its heading. Check: heading contains "Roulette" or the button is absent.
 - Next: UI-W426-1.
+
+## UI-W382 result (2026-12-04): fifth Vision set, item 4
+- Keyboard audit at 390 px (portrait, after the landscape CSS): KEYBOARD clean across 281 screens. Exit 0. Pass; the landscape rules do not reach portrait.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
