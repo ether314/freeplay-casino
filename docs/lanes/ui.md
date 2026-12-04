@@ -25526,3 +25526,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab on dice at 1280 by 800 reaches the `.back` link: on `:focus-visible` it shows a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixty-seventh set, Vision item 4 (lobby search at 390 px: count line above the field, no-match control 44 px or taller; `search320` probe at 390).
+
+## Sixty-seventh set (2026-12-04): Vision item 4 checked (lobby search at 390 px)
+- A no-match query ("zzzqx") at 390 by 844: the count line ("0 games match") sits above the field, and the `.no-match-clear` control is 46 px tall. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixty-eighth set, Vision item 5 (Play money page at 1280 px: card centred, text column no wider than about 720 px).
