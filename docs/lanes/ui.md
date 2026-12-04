@@ -25110,3 +25110,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the critical path is the bytes of the stylesheets and the module graph, not three.js. Trimming the CSS is a larger job than this set; queued as a Vision item (measure which CSS rules the first paint needs). At typical mobile speeds (about 1.6 Mbit/s) this is about 5 s, not 19 s.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 4 and 5 (loading state of a game route; the screen after a win).
+- 3. Text spacing at 1024 by 768, full list: clean (284 routes), exit 0. Pass. (The tool's summary line still says "390 px"; its text is fixed, the viewport is the one given.)
+- Twenty-second set done.
+
+## Twenty-third Vision set (2026-12-04), each with its check
+1. The stat-label cause behind UI-W429-7 (lottery and marbles): measure the `.gs-stat-right` column width at 361 to 560 px at normal and spaced text, to find the smallest column that fits "Best match 0" spaced (a probe, no CSS change). Check: the width table recorded, and a candidate that keeps normal text unchanged at 361, 390, 430 and 560 px.
+2. The marbles route's `.gs-stat` row at 320 by 568 under spacing (`text-spacing.cjs --width 320 --height 568 --ids marbles`). Check: rows named, recorded.
+3. Keyboard audit at 390 by 844 after the spacing and press changes (`audit.cjs keyboard --widths 390`). Check: exit 0.
+- Next: twenty-third-set item 1 (the stat column width probe).
