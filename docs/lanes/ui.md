@@ -25981,3 +25981,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The first probe matched nothing, because the progress page's bottom buttons are claim and chest controls, not the "Achievements" or "Arcade" links (the item's wording was off). A list of the visible controls was taken instead: at 320 by 568 each is 44 to 46 px tall (the "Claim" and "Open the chest" buttons 46 px), and the page has no sideways scroll (scroll width 320 = client width). The check (at least 44 px, no sideways scroll) passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-twelfth set, Vision item 5 (progress page's "← Lobby" focus outline on Tab at 1280 px: solid 3 px).
+
+## Hundred-and-twelfth set (2026-12-04): Vision item 5 checked (progress "← Lobby" focus outline at 1280 px); batch done
+- Tab on progress at 1280 by 800 reaches `.mg-back` ("← Lobby"): `:focus-visible`, solid 3 px outline, rgb(255, 226, 138). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Batch note: the Vision batch from the hundred-and-seventh set (items 1 to 5) is checked, and the lane has run review batches with no defect since the eighty-fourth set. The next set is the hundred-and-thirteenth, a fresh review from the lane goal at 320 by 568 px across the arcade and progress pages, then five new items.
