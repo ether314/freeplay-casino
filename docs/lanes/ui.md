@@ -29545,3 +29545,6 @@ Queue, each with its files and check:
   4. The phone-width odds rows after item 3: `audit.cjs --ids <routes> --widths 320` exits 0.
   5. Contrast of the odds pills at 1280 for the routes in item 3: `audit.cjs contrast --ids <routes> --widths 1280` exits 0.
 - Next: item 1 (lobby at 390 regression, with the ship).
+- Set 273, new angle items 3 and 4: item 3 (hero height at 320 by 568) is the hero-first order decided in sets 265 and 267 (the first tile row is below the fold on every phone size checked, by design); recorded as a decision, no change. Item 4 (tile tap targets) is covered by the 44 px check in `tap-size.cjs` (set 265: 280 PLAY buttons at 390, none under 44 px). No change.
+- The new angle's five items are measured: 1 and 2 pass, 3 is a recorded decision, 4 is covered by an existing check, 5 (balance readout after a win) is open.
+- Next: item 5, the balance readout after a win at 320 by 568 (the readout fits its box and does not wrap a ₿ amount onto two lines).
