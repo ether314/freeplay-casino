@@ -23770,3 +23770,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. The lobby hero at 320 by 568 (a small phone portrait): the welcome text and claim card do not overlap. Check: `audit.cjs --ids lobby --widths 320` clean, plus a layout probe of the hero's text against the claim card.
 5. Lobby tile tap targets in landscape: the tile's play button is at least 44 px tall at 844 by 390. Check: a measured play-button height, recorded, at 844 by 390.
 - Next: fourth-set item 4 (hero at 320 by 568, probe then audit).
+
+## UI-W419 results (2026-12-04)
+- 1. Sound toggle: name is the visible text ("Sound on" then "Sound off") and `aria-pressed` flips true then false. A screen reader says both (for example "Sound on, toggle button, pressed"), which is redundant but not wrong. Recorded; the copy is the owner's choice, so no change.
+- 2. Roulette `role=group` labels: only "Bet chips". Pass.
+- 3. Search name: "Search games". Pass.
+- 4. `main` count on the lobby: 1. Pass.
+- 5. Paytable close button: inside the dialog. Pass.
+
+## Section UI-W420: five more Vision items, each with its check
+1. Lobby: the sound button keeps one stable name and reports state through `aria-pressed` only (drop the state from the visible copy). Check: name is constant across a click. (Person decision on the copy; recorded, see UI-W419-1.)
+2. Game screens: the header sound control matches the lobby's (same name pattern). Check: the game header sound button name equals the lobby's pattern.
+3. Lobby: each filter tab names its count (already so). Check: UI-W400-5 holds.
+4. Game screens: the game title H1 is the first heading in `main`. Check: first heading in `main` on roulette is the H1.
+5. Lobby: the lobby's search results count is announced with the count (UI-W407-5 holds). Check: `aria-live` on `#search-count`.
+- Next: UI-W420-4 (first heading in game main).
