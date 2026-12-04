@@ -25798,6 +25798,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-first set, Vision item 2 (game dialogs at 320 by 568: the Paytable's Close button is in view when opened, `gem3d`).
 
+## Ninety-first set (2026-12-04): Vision item 2 checked (gem3d Paytable Close in view at 320 by 568)
+- Opening the gem3d Paytable at 320 by 568: the Close button is in view (top 472 px, bottom 518 px, 46 px tall). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-second set, Vision item 3 (the Your numbers dialog's first Tab stop at 390 px is inside the dialog: already checked in the forty-seventh set on dice; re-check on roulette).
 ## Results: thirtieth set (2026-12-04), all five pass with no fix
 1. PASS: tap-size at 360 by 800, 40 pointer targets, 0 under 44 px.
 2. PASS: small-text at 390 by 664, 0 text under 11 px.
