@@ -1,3 +1,7 @@
+## UI lane: Nudge odds stay off the line start
+
+On a phone, a Nudge odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Nudge and Nudge Boost. The odds and wording are unchanged.
+
 ## UI lane: Triple Seven odds stay off the line start
 
 On a phone, a Triple Seven odds pill could start its second line with the middle dot. A no-break space now joins the dot to the pill's name, on Triple Seven and its boost. The odds and wording are unchanged.
