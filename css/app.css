@@ -1080,6 +1080,10 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+  /* UI-L165-1: Spin joins Clear and Repeat last on one row, so the pinned panel is about 58 px shorter and clears the wheel's rim at 390 by 844 */
+  .game.roulette .bj-panel > .bet-line { gap: 8px; }
+  .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 10px 12px; }
+  .game.roulette .bj-panel > .bet-line > .btn.big { flex: 0 0 auto; padding: 12px 22px; }
   /* R1 (ui block 1015 queue): the sticky bet panel covered the status line under the wheel at first view. Here the status line
      moves above the wheel, and the result and history follow the wheel as before (display: contents lifts the side column's items). */
   .game.roulette .rl-side { display: contents; }

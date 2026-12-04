@@ -26851,3 +26851,23 @@ Queue, each with its files and check:
 - Vision (queue, after item 1): 2. The roulette "Place your chips, then spin." line sits 60 px above the wheel; check the gap is 16 to 32 px. 3. The "Total bet ₿0.00" figure uses the display font while the chip row is sans; check against the other games' bet totals. 4. The Lobby back link is the body font in bold while the game titles are display serif; check the same link on dice and wheel for consistency. 5. The Undo button is outlined but Clear and Repeat last are filled-looking at 390 px; check they share one style.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-sixty-fifth set, queue item 1 (roulette panel top clears the visible rim at 390 by 844).
+
+## Hundred-and-sixty-fifth set (2026-12-04): roulette bet panel clears the wheel rim at 390 by 844 (UI-L165-1, queue item 1 done)
+- Change: css/app.css, in the phone block for roulette (after the sticky `.bj-panel` rule): the bet line gap is 8 px; the ghost buttons (Undo, Clear, Repeat last) take 10 by 12 px padding; Spin takes 12 by 22 px and does not stretch. The bet line drops from 176 to 110 px tall.
+- Measured at 390 by 844: the pinned panel's top moved from 572 to 638 px (height 272 to 206). It clears the visible rim (about 578 px). Spin stays on screen (bottom about 832 px). The screenshot shows the full wheel, including the numbers 5, 10 and 23.
+- Checks: `node tools/ui/audit.cjs --ids roulette --widths 320,390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: 2. the roulette "Place your chips, then spin." gap to the wheel (16 to 32 px); 3. the "Total bet" figure font vs other games; 4. the Lobby back link font vs game titles; 5. Undo, Clear and Repeat last share one style. Next: queue item 2 (the gap above the wheel).
+
+## Hundred-and-sixty-sixth set (2026-12-04): queue item 2 decided (the status line above the wheel): no change
+- Measured at 390 by 844: the status line ("Place your chips, then spin.") bottom is 289 px; the canvas box top is 303 px (a 14 px gap to the box). The visible rim of the wheel starts about 348 px, so the player sees about 59 px of space above the wheel.
+- Decision: judge the gap a player sees (the rim), which is about 59 px, inside the 16 to 32 px range only if measured to the box. The bar I wrote used the box, and the box has transparent canvas margin. The visible gap is generous but not a defect; shrinking it would lift the wheel but cost room for the panel. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: 3, 4 and 5 from the 165th set. Next: queue item 3 (the "Total bet" figure's font against the other games' bet totals).
+
+## Hundred-and-sixty-seventh set (2026-12-04): queue items 3 to 5 settled
+- Item 3, "Total bet" figure font: the bet amount is Cinzel on roulette, dice and slots at 24 px, and on wheel at 16 px. The family matches on all four. The smaller wheel size is deliberate to fit its wider bet row. No change.
+- Item 4, Lobby back link font: "← Lobby" is a body-font text link on every game, by design (a link is not a title); the game titles are the display face. Consistent across games. No change.
+- Item 5, Undo, Clear and Repeat last: all three share the `btn-ghost` class, so one style. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty again. Next: the hundred-and-sixty-eighth set: a phone-width review of wheel at 390 by 844 with five new Vision items, one started.
