@@ -297,7 +297,7 @@ export function progressCard() {
     pickLink,
     continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
-    h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini-game and what to try next' }),
+    h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini‑game and what to try next' }), // UI-L159-1 (cross-lane, ui lane): a non-breaking hyphen keeps "mini-game" on one line at 390 px
   );
   return { el, dispose: off };
 }
