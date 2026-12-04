@@ -35119,3 +35119,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Lobby overflow at a 120 percent root: a probe with `document.documentElement.style.fontSize = '120%'` at 390 by 844 reads `scrollWidth` equal to `clientWidth` (no sideways scroll). Check: equal. If not, record which element overflows and stop.
   3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after item 1.
 - Next: item 1 of set 563 (hero heading in rem).
+
+
+## Five-hundred-and-sixty-fourth set (2026-12-04): closes set 563; queues set 564 (120 percent root checks on the other screens)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 563 results: item 1 PASS: `.hero h1` clamp becomes clamp(1.875rem, 4.4vw, 2.875rem): 30px at 390 by 844 and 46px at 1280 by 800 (unchanged); 36px at a 120 percent root. Item 2 FOUND AND FIXED: at 390 with a 120 percent root the page scrolled sideways by 5 px. The element was `.tile-play` (the tile's ENTER button, ends at 395 px); `.hero-rays` also extends past the edge but its card clips it. css/app.css UI-L563-1: `.tile-info { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; }` and `.tile-play { max-width: 100%; }`. Probe after the fix: no sideways overflow at 120 percent (0 px). Item 3 PASS: audit --widths 320,390 clean (280 screens and the lobby); contrast on the lobby clean at 390 and 1280.
+- Queue for set 564, three items, each with its check (start item 1 next):
+  1. The same 120 percent overflow check on the desktop lobby: a probe at 1280 by 800 with `document.documentElement.style.fontSize = '120%'` reads `scrollWidth` minus `clientWidth` at or below 0.
+  2. The same check on the game screens dice, keno and mines at 390 by 844 with the 120 percent root: no sideways overflow on any of the three.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 and 2 (if they change css).
+- Next: item 1 of set 564 (desktop lobby at 120 percent root).
