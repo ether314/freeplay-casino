@@ -35217,3 +35217,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   d. Topbar pill numbers use tabular figures (check: computed `font-variant-numeric` on `.pill.coin` is tabular-nums).
   e. Filter pill press state is distinct from selected state at 390 (check: probe on `:active` background differs from `.on`).
 - Next: item 1 of set 567 (reduced-motion hover lift on lobby tiles).
+
+### Set 535 results (2026-12-04)
+- Item 1, read Plinko at 320 by 568 (`plinko-535-320x568.png`): title, return line, the peg board and the nine bins in view. Possible defect, not confirmed: the drop marker at the top centre of the board sits on the frame's top edge and may be cut. Set 536 checks it at 2x.
+- Item 2, read Crash Boost at 320 by 568 (`crashboost-535-320x568.png`): title, the 102% return line, the graph, auto cash-out and the chip row in view. No defect found.
+- Item 3, `tap-size.cjs --ids plinko,crashboost --width 320`: 25 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `sticky-cover.cjs --ids plinko,crashboost --viewports 320x568`: 0 covers, exit 0. Pass.
+- Item 5, `audit.cjs --ids plinko,crashboost --widths 320`: clean, exit 0. Pass.
+- No code change in this set.
+
+## Set 536 (2026-12-04): the Plinko top edge at 2x, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 535 item 1's possible clip. A 1x screenshot cannot settle it.
+1. Screenshot Plinko at 320 by 568 with deviceScaleFactor 2, cropped to the board's top 80 px. Check: the note records whether the marker is cut, with the crop's file name.
+2. Probe the top-most element of the board (the drop marker and the first peg) against the frame's top edge at 320 by 568. Check: the two `top` values are written in the notes.
+3. If cut: a rule in `css/app.css` that pads the board's top (the smallest change), and the probe repeated. If not cut: record "no defect" and change nothing. Check: `git diff --stat` shows `css/app.css` only, or nothing.
+4. `node tools/ui/tap-size.cjs --ids plinko --width 320` exit 0.
+5. `node tools/ui/audit.cjs --ids plinko --widths 320,390` exit 0.
+- Next: set 536 item 1 (2x crop of Plinko's top edge at 320 by 568).
