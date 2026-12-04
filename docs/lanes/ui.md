@@ -35314,3 +35314,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/small-text.cjs --below 11 --width 320`, the count of text under 11 px on the dialog's route. Check: the count is written in the notes (a measurement, exit 0).
 5. Any defect from item 2 becomes set 540. A clean pass ends this set with no code change.
 - Next: set 539 item 1 (`focus-return.cjs --width 320`).
+
+
+## Five-hundred-and-sixty-ninth set (2026-12-04): closes set 568; queues set 569 (search and vision list)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 568 results: item 1 PASS: keyboard focus on the back link at 1280 gives a 3 px solid gold outline (dice). Item 2 PASS: the one section title at 320 with a 120 percent root renders one line, no overflow. Item 3 CHANGED: Cinzel (loaded, not a fallback) has no tabular figures, so `tabular-nums` and `tnum` change nothing; the balance width moved 62 to 82 px for 1,111.11 against 8,888.88. Decision: give `.bal-num` a minimum width of 5.75rem (UI-B568-1, css/app.css). Rejected: a second numeral font (changes the look, a design call) and wrapping each digit in a span (heavy DOM for one number). Result: both balances give a 149 px pill at 390. Audit `--widths 320,390` clean (280 screens and the lobby). Changelog entry added.
+- Queue for set 569, three items, each with its check (start item 1 next):
+  1. Top bar at 1280 with the wider coin pill: the header still fits on one row and the pill's balance is not clipped; check: probe at 1280 by 800 with balance 88,888.88 reads the topbar height unchanged and `.bal-num` scrollWidth equal to clientWidth.
+  2. Top bar at 320 with a 12-digit balance: the accepted wrap from set 524 still holds and the pill does not overflow the viewport; check: `node tools/ui/audit.cjs --widths 320 --ids lobby` exit 0 with a 12-digit balance seeded.
+  3. Smoke test on the touched screens after the pill change: check: `GAMES=dice,slots,lobby SMOKE_JOBS=6 node tools/playtest/smoke.cjs` (run through ship.cjs).
+- Vision (five, not yet queued): see set 568 list (empty search hint, filter press state, art-slot height while loading, sound label at 1280, keno return line at 320).
+- Next: item 1 of set 569 (top bar at 1280 with the wider pill).

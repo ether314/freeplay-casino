@@ -123,7 +123,7 @@ html { scroll-padding-top: 140px; }
 .brand-tag { font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.4); border-radius: 99px; padding: 2px 10px; }
 .pills { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 .pill { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(218, 178, 98, 0.55); background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(44, 22, 28, 0.55)); border-radius: 99px; padding: 4px 16px 4px 6px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6); }
-.pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 5.75rem; } /* UI-B568-1: Cinzel has no tabular figures, so a 1 and an 8 differ in width and the pill jumped on each balance change; a minimum width holds balances up to 88,888.88 at one size */
 .coin-ico { width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); animation: coinbob 3s ease-in-out infinite; }
 @keyframes coinbob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(6deg); } }
 /* UI-W372-3: the header coin's bob is motion too; reduced-motion users get a still coin. */
