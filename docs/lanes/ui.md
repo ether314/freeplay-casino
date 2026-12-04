@@ -27896,3 +27896,9 @@ Queue, each with its files and check:
 - Eighty-fifth set: items 1 and the spelling change done; the remaining items (the tile name check, the Clear search focus, and the popover's Escape) are queued for the eighty-sixth set.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-sixth set (2026-12-04): a wider American-spelling sweep (UI-W86-1)
+- Sweep of quoted and markup strings in js/ and index.html for the common British forms: found two visible ones in js/games/neighbour.js ("Not neighbours", "Neighbours! You win"). Changed to "Neighbors" (cross-lane copy change, logged in docs/lanes/cross-lane.md). No test quotes the text; the game loads with no page errors.
+- Left alone: "centre" as an internal key in js/games/penalty.js (shown to the player as "middle"); code comments; "colour" as a variable name.
+- Still to run in this set: the tile name check, the Clear search focus, the popover's Escape.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+

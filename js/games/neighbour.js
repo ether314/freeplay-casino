@@ -80,7 +80,7 @@ export function mountNeighbour(root, ctx, { pay, title, subtitle, note }) {
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
-      message.textContent = `${label}. Not neighbours. Not this time.`;
+      message.textContent = `${label}. Not neighbors. Not this time.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
@@ -88,7 +88,7 @@ export function mountNeighbour(root, ctx, { pay, title, subtitle, note }) {
     } else {
       sfx('cashout');
       message.className = 'dice-message win';
-      message.textContent = `${label}. Neighbours! You win ${fmt(ret - stake)}.`;
+      message.textContent = `${label}. Neighbors! You win ${fmt(ret - stake)}.`;
       if (faces[0] + faces[1] === 11) {
         coinShower(50);
         if (ret >= 10 * stake) winBanner('FIVE SIX', ret - stake);
