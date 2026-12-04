@@ -33816,3 +33816,5 @@ Queue, each with its files and check:
   4. Return text on game paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
   5. Standing: `dialog-widows.cjs`, exit 0. Check: run it.
 - Next: item 1 of set 488 (keyboard on the lobby and slots at 1024 px).
+- Set 482 item 2 done (2026-12-04): `.pg-eyebrow` 11.5 px to 12 px (cross-lane, `css/minigames.css`, UI-L482-2). Also found and fixed: the progress audit already failed on `main` at 320 px (middle dots at a line start in the progress card). Fixed with a no-break space before each " · " in `js/features/progress.js` (cross-lane, logged). Progress audit at 320 and 390 px: clean. Below-12 text on the site: 289, then 9, now 3 (two lobby labels, one arcade tag).
+- Next: set 482 item 3 (the two lobby labels at 11 px, `.hero-eyebrow` and `.tile-pick`) and the arcade tag `.arcade-pick-tag`.
