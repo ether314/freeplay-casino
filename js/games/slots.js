@@ -143,9 +143,14 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
     ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_601}, (min-width: 500px) and (max-resolution: 1.1dppx) 190px, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
+  // queue 428 item 11 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols and the diamond drop their 192 copy. At 191 device px
+  // (1280 by 720 at 2x) the 192 copies read under 39 dB; the 224 copy reads 44.9 to 49.8 dB there, and the 160 copy serves the 145 to 160
+  // boxes (42.2 to 46.3 dB at 145 px). The new copies are lossless and checked by tools/assets/symbol-160-224.py; the diamond's 224 is the lobby's copy, measured as it stands.
   const srcset = SHARP_AT_1X.has(file)
-    ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
-    : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
+    ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+    : file === 'diamond'
+      ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+      : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
