@@ -157,7 +157,7 @@ Next: queue 543, item (1): the 180 px crown copy for the Save-Data hero at 390 b
 - Queue 549 (sweep at 375 by 667 at 1x and 2x, and 390 by 844 at 2x, after the 52 px change): two misses, both the crown on the 375 phone (114 copy at 108 px, 38.7 dB; 57 copy at 54 px, 38.6 dB). Parked under Blocked with the measurements. The 390 by 844 at 2x window passes.
 - Vault probe (queue 549 follow-up, no code change): at 1280 by 800 at 1.5x the first vault's crown loads at load and chooses 174 (67.2 dB). The second vault's crown is not in the DOM at load; it is created on scroll (top 4005 px), and then chooses 192. Its `sizes` (116px for this window) and its srcset are identical to the first's, and it has no picture parent, so the static markup does not explain the pick. Not proven; the next check (queue 550) tests the pick at other windows before any change.
 - Open finding, diagnosed in part (no code change): the lobby has two `.art-vault` blocks. The first sits at the top (crown copy 174, 67.2 dB). The second is far down the page and lazy-loaded; after a scroll it chooses the 192 copy at the same box (116 CSS px, 174 device px, same srcset and sizes). Its choice is made when the lazy image loads, so the layout width at that moment, not the final box, is the likely cause (not proven). Check for the next item: record each vault crown's `currentSrc` at load and after scroll (`$S/vault.cjs`-style probe: `.art-vault img[src*="crown"]`), then test `loading` removed from the second vault's crown (the 22 KB copy is fetched at load: cost to weigh). Decision for now: keep the lazy loading, log the 192 result as the second vault's known miss (41.7 dB, at the target line, unchanged by this change).
-Next: queue 555 (the Paytable at 360 by 640 at 1x), then 556 to 559 in the Vision list below.
+Next: queue 560 (the Paytable at 390 by 844 at 3x), then 561 to 564 in the Vision list below.
 - Queue 406 item 2 (2026-12-04, DONE, PASS, one cross-lane chan- Queue 457 (item (2), DONE, one cross-lane change): the dice at 390 by 844 at 3x: the 288 copy drew upscaled at 285 to 327 px (40.3 to 41.0 dB, six under the 41 dB target). Fix: the 3x candidate is the 384 master, `die-N.webp` (44.3 to 45.0 dB). Cross-lane line logged. The dice selector on the lobby is `img.die`, scrolled (the dice are lazy).
 - Queue 458 (item (3), DONE, PASS, nothing changed): the Paytable at 1440 by 900 at 2x: eight icons, all 64.8 dB or better (96 copies at 96 px).
 - Queue 459 (item (4), DONE, PASS, nothing changed): the lobby symbols at 1280 by 800 at 1.5x: four raster copies, all at 41.7 dB or better (crown-192 at 174 px the lowest); 16 SVG icons skipped.
@@ -10996,10 +10996,24 @@ Queue, four-hundred-and-sixth (2026-12-04)
 4. (DONE, queue 553) The lobby symbols at 375 by 667 at 2x (the phone window of the parked crown miss): `TRUTH=1 IDS= CLICK=0 SIZES=375x667@2 SELECTOR='img[src*="crown"], img[src*="coin"], img[src*="diamond"]' node tools/playtest/paytable-sweep.cjs`. Record every miss; no change unless a copy is under 39 dB and the fix is a copy the lane owns.
 5. (DONE, queue 554) The lobby dice at 375 by 667 at 2x, scrolled (the dice are lazy): `TRUTH=1 IDS= CLICK=0 SCROLL=1 SIZES=375x667@2 SELECTOR='img.die' node tools/playtest/paytable-sweep.cjs`.
 
-### Vision (round, 2026-12-04, after queues 550 to 554; the list was spent)
+- Queue 555 (DONE, PASS, nothing changed): the Paytable at 360 by 640 at 1x: eight icons, all 49.8 dB or better (64 copies at 28 px).
+- Queue 556 (DONE, PASS, nothing changed, three runs): the reel symbols at 1366 by 768 at 1x: 9, 8 and 8 raster copies per run, all at or above 39 dB (the crown-128 at 116 px is the watch-list window, at 41.3 dB in queue 550).
+- Queue 557 (DONE, PASS, nothing changed, scrolled): the lobby symbols at 1024 by 768 at 2x: four raster copies, 43.9 to 50.4 dB; 14 SVG icons skipped.
+- Queue 558 (DONE, PASS, nothing changed): the Gem Rush logo at 320 by 568 at 1x: `logo-gem-rush-192.webp` at 146 px, 44.1 dB.
+- Queue 559 (DONE, PASS, nothing changed): the desktop Paytable at 1280 by 800 at 1.5x: eight icons, all 46.0 dB or better (96 copies at 72 px, the lowest crown and diamond at 46.0).
 
-1. (queue 555) The Paytable at 360 by 640 at 1x: `TRUTH=1 IDS=slots SIZES=360x640@1 node tools/playtest/paytable-sweep.cjs`. Narrowest 1x phone; the reel clause at 1x is `PHONE_1X` (57 px) against a 51.3 px box, so a miss is expected at the copy's ratio. Record every icon.
-2. (queue 556) The reel symbols at 1366 by 768 at 1x: `TRUTH=1 IDS=slots CLICK=0 SIZES=1366x768@1 SELECTOR='.reel img' node tools/playtest/paytable-sweep.cjs` (the crown-128 at 116 px watch-list window; three runs, since the reel symbols are random per load).
-3. (queue 557) The lobby symbols at 1024 by 768 at 2x, scrolled: `TRUTH=1 IDS= CLICK=0 SCROLL=1 SIZES=1024x768@2 SELECTOR='img[src*="crown"], img[src*="coin"], img[src*="diamond"]' node tools/playtest/paytable-sweep.cjs`.
-4. (queue 558) The Gem Rush logo at 320 by 568 at 1x (BG): `BG=1 BGPAT=logo-gem-rush TRUTH=1 IDS=slots CLICK=0 SIZES=320x568@1 SELECTOR='.machine-gem-rush .logo' node tools/playtest/paytable-sweep.cjs`.
-5. (queue 559) The Paytable at 1280 by 800 at 1.5x: `TRUTH=1 IDS=slots SIZES=1280x800@1.5 node tools/playtest/paytable-sweep.cjs`, the desktop Paytable at a sideways-capable density.
+### Vision (round, 2026-12-04, after queues 550 to 554; the list is spent after 559)
+
+1. (DONE, queue 555) The Paytable at 360 by 640 at 1x: `TRUTH=1 IDS=slots SIZES=360x640@1 node tools/playtest/paytable-sweep.cjs`. Narrowest 1x phone; the reel clause at 1x is `PHONE_1X` (57 px) against a 51.3 px box, so a miss is expected at the copy's ratio. Record every icon.
+2. (DONE, queue 556) The reel symbols at 1366 by 768 at 1x: `TRUTH=1 IDS=slots CLICK=0 SIZES=1366x768@1 SELECTOR='.reel img' node tools/playtest/paytable-sweep.cjs` (the crown-128 at 116 px watch-list window; three runs, since the reel symbols are random per load).
+3. (DONE, queue 557) The lobby symbols at 1024 by 768 at 2x, scrolled: `TRUTH=1 IDS= CLICK=0 SCROLL=1 SIZES=1024x768@2 SELECTOR='img[src*="crown"], img[src*="coin"], img[src*="diamond"]' node tools/playtest/paytable-sweep.cjs`.
+4. (DONE, queue 558) The Gem Rush logo at 320 by 568 at 1x (BG): `BG=1 BGPAT=logo-gem-rush TRUTH=1 IDS=slots CLICK=0 SIZES=320x568@1 SELECTOR='.machine-gem-rush .logo' node tools/playtest/paytable-sweep.cjs`.
+5. (DONE, queue 559) The Paytable at 1280 by 800 at 1.5x: `TRUTH=1 IDS=slots SIZES=1280x800@1.5 node tools/playtest/paytable-sweep.cjs`, the desktop Paytable at a sideways-capable density.
+
+### Vision (round, 2026-12-04, after queues 555 to 559; the list was spent)
+
+1. (queue 560) The Paytable at 390 by 844 at 3x: `TRUTH=1 IDS=slots SIZES=390x844@3 node tools/playtest/paytable-sweep.cjs`. Three-times-density phones were not in the last rounds; a miss is a copy fix in `js/games/slots.js` (cross-lane line).
+2. (queue 561) The Gem Rush logo at 1440 by 900 at 2x (BG): `BG=1 BGPAT=logo-gem-rush TRUTH=1 IDS=slots CLICK=0 SIZES=1440x900@2 SELECTOR='.machine-gem-rush .logo' node tools/playtest/paytable-sweep.cjs`.
+3. (queue 562) The lobby dice at 1280 by 800 at 1.5x, scrolled: `TRUTH=1 IDS= CLICK=0 SCROLL=1 SIZES=1280x800@1.5 SELECTOR='img.die' node tools/playtest/paytable-sweep.cjs`.
+4. (queue 563) The reel symbols at 390 by 844 at 1.5x, three runs: `TRUTH=1 IDS=slots CLICK=0 SIZES=390x844@1.5 SELECTOR='.reel img' node tools/playtest/paytable-sweep.cjs`. The 1.5x phone is the window the 52 px clause does not cover (it is the MID_2X and PHONE clauses at 1.5 to 2.49).
+5. (queue 564) The lobby symbols at 2560 by 1440 at 1x, scrolled: `TRUTH=1 IDS= CLICK=0 SCROLL=1 SIZES=2560x1440@1 SELECTOR='img[src*="crown"], img[src*="coin"], img[src*="diamond"]' node tools/playtest/paytable-sweep.cjs`.
