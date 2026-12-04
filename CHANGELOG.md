@@ -1,3 +1,7 @@
+## UI lane: keno's Play button is in view at 561 to 760 px wide
+
+On a window from 561 to 760 px wide, the keno Play button ended at 828 to 831 px, below an 800 px window. Its bet line now sticks to the screen, as it does on phones, so Play ends at 788 px at 561, 640 and 760 px wide, and at 768 px at 1280 by 800. No number cell is covered.
+
 ## UI lane: dice's Roll button stays in view on a laptop-width window
 
 From 561 px wide, the dice bet bar is pinned to the bottom of the screen, as roulette's is. Before, at 561 to 760 px wide, the Roll button ended below an 800 px window (821 to 882 px). Now it ends at 788 px at 561 and 760 px wide, and at 765 px at 1280 by 800. Phones are unchanged.
