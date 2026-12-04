@@ -34831,3 +34831,5 @@ Queue, each with its files and check:
   4. Commit the `sticky-cover` check under `tools/ui/` so a later session can rerun it. Check: `node tools/ui/sticky-cover.cjs` exit 0 after the fixes.
   5. Standing: `node tools/ui/audit.cjs --ids roulette,keno --widths 390` exit 0 after any fix. Check: exit 0.
 - Next: set 500 item 1 (write `tools/ui/sticky-cover.cjs`).
+- Set 517 results (2026-12-04): item 1 FINDING, FIXED: at 320 by 568 the "Player-favored · 127" filter pill clipped its label (scroll width 143 px against 137 px). Rule `UI-L517-1` (at 340 px and under the filter label may wrap inside the same 44 px pill). Probe after the rule: 0 clipped pills at 320 and 340. Item 2 PASS: `tap-size.cjs --width 320 --ids lobby`, exit 0, no target under 44 px. Item 3 PASS: "Jump to the games" is 46 px tall at 320 by 568. Item 4 PASS: `tap-size.cjs --width 320 --ids dice`, exit 0. Item 5 PASS: `audit.cjs --widths 390`, clean; `audit.cjs --ids lobby --widths 320,340` clean after the rule.
+- Next: set 518 to be queued at the start of the next pass.
