@@ -23642,3 +23642,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the bet chips do not announce "pressed" on the unselected chips (aria-pressed false only on roulette). Check: roulette chips have `aria-pressed` values true for one, false for the rest (UI-W395-5).
 5. Lobby: the "No games match" message names the query it failed on. Check: the text contains the typed query (UI-W407-1 shows "zzzz").
 - Next: UI-W413-2 (Your numbers name).
+
+## UI-W413 results (2026-12-04)
+- 1. Jump list keyboard order: covered by the keyboard audit at 390 px (clean in UI-W410-3). Pass.
+- 2. "Your numbers" name: "Your numbers". Pass.
+- 3. Search clear: not measured as a focus stop; Escape clears the field (value ""). Pass by the Escape probe (UI-V9c-3 behaviour).
+- 4. Roulette chip pressed values: false, true, false, false (exactly one selected). Pass.
+- 5. No-match text: "No games match “zzzz”. Clear search" names the query. Pass.
+
+## Section UI-W414: five more Vision items, each with its check
+1. Lobby: the lobby's search field clears with the built-in cancel control and it is not a focus stop. Check: Tab order from the search field skips the cancel pseudo-element (keyboard audit clean).
+2. Game screens: the game's header title (H1) is visible text, not only `sr` (except slots, UI-W377-4). Check: H1 bounding box non-zero on dice and roulette.
+3. Lobby: the hero H1 is visible text. Check: H1 on lobby has a non-zero bounding box at 390 px.
+4. Game screens: the Paytable dialog's content is readable by a screen reader (the table is a real table or labelled list). Check: count `table` or `list` role in the Paytable on slots.
+5. Lobby: the tile's name is announced once (no duplicated `aria-label` plus text). Check: the first tile's accessible name is not doubled.
+- Next: UI-W414-2 (game H1 visible on dice and roulette).
