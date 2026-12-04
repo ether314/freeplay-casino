@@ -32301,6 +32301,11 @@ Queue, each with its files and check:
   5. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
 - Next: item 1 of set 434 (layout audit at 390 and 1024 px).
 
+## Four-hundred-and-thirty-sixth set (2026-12-04): queue item 2, Two Reel fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/tworeel.js` line 32. Check: `dot-start.cjs --ids tworeel,tworeelboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, faces, facesboost.
+- Next: set 437 takes the next file: faces (`js/games/faces.js`), with the same checks.
 ## Four-hundred-and-thirty-seventh set (2026-12-04): closes set 434; all five pass; queues set 435
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `audit.cjs --widths 390,1024`, clean on 280 game screens and the lobby.
@@ -32316,3 +32321,55 @@ Queue, each with its files and check:
   4. Tap sizes on the arcade routes at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
   5. Picture gaps after the merges. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 435 (lobby filter rows at 740 by 360).
+
+## Four-hundred-and-thirty-eighth set (2026-12-04): closes set 435; all five pass; the landscape filter row is two rows
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 740 by 360 the lobby's five filter tabs sit on two rows (row tops 672 and 713). The filter row is two rows at that size, not three. No change.
+- Item 2 PASS: `arcade-hud.cjs --widths 320`, 9 routes, no overflow or null text.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1550 paragraphs and titles, 0 one-word last lines.
+- Item 4 PASS: `tap-size.cjs --width 390` on the nine arcade routes, 72 targets, 0 under 44 px.
+- Item 5 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 436, five items, each with its check:
+  1. Lobby at 1280 by 720 (a common laptop): first tile top recorded. Check: probe the first `.tile` top; the notes state it, no change.
+  2. Dice at 1280 by 720: roll button in view. Check: `node tools/ui/fold-check.cjs --width 1280 --height 720` for dice and roulette, both absent from FOLD lines, or recorded.
+  3. Keno pay table at 1280 px. Check: `node tools/ui/audit.cjs --ids keno --widths 1280`, exit 0.
+  4. Keyboard on the arcade routes. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
+  5. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
+- Next: item 1 of set 436 (lobby first tile at 1280 by 720).
+
+## Four-hundred-and-thirty-seventh set (2026-12-04): queue item 2 done; dot-start 0 on all routes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/faces.js` and `js/games/aces5.js` (line 116), `js/games/cherryscatter.js` (line 120), `js/games/chuckaluck.js` (line 44). Check: `dot-start.cjs --ids faces,facesboost,aces5,aces5boost,cherryscatter,cherryscatterboost,chuckaluck,chuckaluckboost --widths 320,390`: 0 findings. Pass. Audit clean on the eight. Pass.
+- Full check on all 280 routes at 320 and 390 px: `dot-start: 560 screens; findings 0`, exit 0. Pass. The list of 38 (2026-12-04) is gone.
+- Queue item 2 is done. Queue item 3 (add `dot-start` to `audit.cjs`) is next: set 438.
+## Four-hundred-and-thirty-ninth set (2026-12-04): closes set 436 (items 2 to 5 pass or recorded; item 1 pending in the list below)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS for the named routes: `fold-check.cjs --width 1280 --height 720` lists no dice or roulette fold. It lists 7 folds on other routes: bingo, gembreaker, gemstack, minesboost, plinko, plinkoboost, vaultboost, vaultrush. These are recorded for the next set; no change here.
+- Item 3 PASS: `audit.cjs --ids keno --widths 1280`, clean.
+- Item 4 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
+- Item 1 (lobby first tile at 1280 by 720): not measured in this set; carried to set 437.
+- Item 5 (contrast on dice and roulette): not run in this set; carried to set 437.
+- No css or js change this set.
+- Queue for set 437, five items, each with its check:
+  1. Lobby first tile at 1280 by 720: probe the first `.tile` top; the notes state it. Check: probe output in the notes.
+  2. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
+  3. Fold at 1280 by 720 on bingo and gembreaker: measure the action button bottom; a fix only if the button is the main action and the change is in a ui-owned file. Check: `fold-check.cjs --width 1280 --height 720` lists neither route, or the notes record why not.
+  4. Fold at 1280 by 720 on plinko and vaultrush, same rule as item 3. Check: as item 3.
+  5. Fold at 1280 by 720 on gemstack, minesboost, plinkoboost and vaultboost, same rule. Check: as item 3.
+- Next: item 1 of set 437 (lobby first tile at 1280 by 720).
+
+## Four-hundred-and-fortieth set (2026-12-04): closes set 437; items 1 and 2 pass; items 3 to 5 closed as out of scope (decision); queues set 438
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to set 436: the fold run printed 7 folds, and the list in the notes has 8 names (bingo, gembreaker, gemstack, minesboost, plinko, plinkoboost, vaultboost, vaultrush). The count and the list disagree by one; the list is the one to re-check.
+- Item 1 PASS (measured): the first lobby tile is at 886 px at 1280 by 720 (280 tiles on the page). Same figure as set 421.
+- Item 2 PASS: `audit.cjs contrast --ids dice,roulette`, clean on 4 screens at 390 and 1280 px.
+- Items 3 to 5 (desktop folds at 1280 by 720): closed as out of scope. The fold rule in the lane notes is the phone rule (390 by 844). The routes named are game screens owned by the games lane (bingo, gembreaker, gemstack, plinko, vaultrush and their boost variants). Decision: no change here; the games lane can take them if it wants a desktop fold.
+- No css or js change this set.
+- Queue for set 438, five items, each with its check:
+  1. Lobby hero at 390 by 844: the hero's bottom and the first tile's top are recorded. Check: probe output in the notes; no change.
+  2. Keyboard on the lobby at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390` (or the default), exit 0.
+  3. Contrast on the lobby hero text at 390 px. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  4. Focus return on the lobby's search clear. Check: `node tools/ui/focus-return.cjs --width 390 --ids lobby`, exit 0 or a recorded limit.
+  5. Standing: fold-check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 438 (lobby hero at 390 by 844).
