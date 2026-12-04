@@ -26638,4 +26638,13 @@ Queue, each with its files and check:
 ## Forty-second Vision set (2026-12-04), each with its check
 1. Run `paytable-last-line` at 320 by 568 (`node tools/ui/paytable-last-line.cjs --width 320 --height 568`). Check: exit 0.
 2. Add the Paytable probe's check to the lane's standing list: run it after any change to `.modal`, `.modal-actions` or `.paytable` CSS. Check: recorded in this section's notes (a standing rule, not a run).
-- Next: forty-second-set item 1 (paytable-last-line at 320 by 568).
+
+## Results: forty-second set (2026-12-04)
+1. PASS: `paytable-last-line` at 320 by 568, 14 Paytables, none covered.
+2. Standing rule recorded: run `paytable-last-line` after any change to `.modal`, `.modal-actions` or `.paytable` CSS.
+- Forty-second set: complete.
+
+## Forty-third Vision set (2026-12-04), other dialogs with a sticky action row
+1. Find every dialog with a `.modal-actions` row that is not a Paytable (Settings, "Reset progress", the play-money 18+ note, the Your-numbers reset confirmation): list the routes and dialogs. Check: the list recorded in these notes.
+2. For each dialog in item 1 at 390 by 664 and 1280 by 800, check that no text is under the `.modal-actions` row at rest (the probe in `tools/ui/paytable-last-line.cjs`, generalised to any `.modal`). Check: a count of covered dialogs recorded; each one fixed with the same static-row rule, or named.
+- Next: forty-third-set item 1 (list the non-Paytable dialogs with a sticky action row).
