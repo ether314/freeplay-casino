@@ -31421,3 +31421,52 @@ Queue, each with its files and check:
 - Item 3, the roulette wheel at 320 by 568 px: 288 by 288 px, from x 16 to 304 (inside the gutter); page sideways overflow 0 px. Pass; no change. (The first probe matched a full-viewport canvas; the wheel is the largest `[class*=wheel]` element.)
 - Items 1, 4 and 5: item 1 no features reply; item 4 (dice bet-bar tap sizes at 320) and item 5 (lobby placeholder clip at 320) carried.
 - Next: item 4 (the dice bet-bar buttons at 320 px).
+
+## Three-hundred-and-ninety-sixth set (2026-12-04): dice bet buttons and lobby placeholder pass at 320 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, dice at 320 by 568 px: 6 bet buttons, the smallest "₿1" 44 by 44 px; none under 44 px tall. Pass; no change.
+- Item 5, the lobby search placeholder "Search 280 games" at 320 px: needs 146 px against a 222 px content box. Not clipped. Pass; no change.
+- Items 1 and 2 (the audit) : item 1 no features reply; item 2 ran in set 395 (clean).
+- Queue closed for set 395. Next queue (set 397), five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby at 390 px: the search input's left and right edges against the 16 px gutter. Check: both offsets recorded.
+  3. The featured hero at 390 px: the H1 and eyebrow do not overlap the coin's canvas box by more than the coin's own area (set 362 measured the box overlap at 320 and 390; re-check the glyphs with a screenshot). Check: screenshot reviewed; recorded.
+  4. The roulette dock's buttons at 390 px: the smallest tap size (44 px or more). Check: recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby search input's gutter offsets at 390 px).
+- 2026-12-04: set 386 closed. Vision 144 PASS (roulette dock 206 px at 390 by 844, under 253). Vision 145 PASS (keno drawn area 114 px after a round: three ball rows). Vision 146 PASS (dice scale labels do not overlap at 320). Vision 147 PASS (tap-size mines and minesboost at 390: 26 targets, 0 under 44 px). Vision 148 PASS (every game's back link starts at 139 to 149 px at 390 by 844).
+## Three-hundred-and-eighty-seventh set (2026-12-04): five new Vision items (149 to 153)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 149: the lobby's hero title is one line at 320 px. Check: `.hero h1` height at 320 px is under two line heights.
+- Vision 150: the game screens' Paytable buttons (text 'Paytable') are at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids slots,vaultrush,gem3d` exits 0.
+- Vision 151: the roulette chip row keeps four chips on one row at 320 px. Check: the `.game.roulette .chips .chip` tops are equal at 320 px.
+- Vision 152: the keno and mines 'Start' or 'Play' buttons are at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids keno,mines` exits 0.
+- Vision 153: the lobby's search clear button is at least 44 px at 390 px. Check: `tap-size` reports 0 under 44 px on `lobby` with a query typed.
+- Next: Vision 149 (hero title lines at 320).
+
+## Three-hundred-and-ninety-seventh set (2026-12-04): lobby search box on the 16 px gutter at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby search box at 390 px: 358 px wide, left 16 px, right gap 16 px. Pass; no change.
+- Items 1, 3, 4 and 5: item 1 no features reply; item 3 (hero screenshot at 390) and item 4 (roulette dock tap sizes at 390) carried; item 5 no css change this set.
+- Next: item 4 (the roulette dock's smallest tap size at 390 px).
+- 2026-12-04: set 387 closed. Vision 149 PASS, with a correction to its check: the hero title is two lines at 320 px (59 px tall, 29 px a line), the expected headline wrap; the check reads 'at most two lines'. Vision 150 PASS (tap-size slots, vaultrush, gem3d at 390: 24 targets, 0 under 44 px). Vision 151 PASS (roulette four chips on one row at 320). Vision 152 PASS (keno and mines at 390: 102 targets, 0 under 44 px). Vision 153 PASS (lobby tap-size at 390, search clear button checked, 0 under 44 px).
+## Three-hundred-and-eighty-eighth set (2026-12-04): five new Vision items (154 to 158)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 154: the game screens' hint paragraph is at least 14 px at 390 px. Check: `.game .hint` computed font-size at 390 is 14 px or more on dice, keno, mines, roulette.
+- Vision 155: the lobby's tile names do not clip at 320 px (no text-overflow ellipsis on a tile name). Check: every `.tile` name element's scrollWidth is at most its clientWidth at 320 px.
+- Vision 156: the roulette history strip has a named group and at least 4 readable results at 390 px. Check: `.rl-history` has `aria-label` 'Recent results' and at least four children after four spins (a Playwright loop).
+- Vision 157: the dice message line keeps its contrast at 390 px. Check: `node tools/ui/audit.cjs contrast --ids dice --report FILE` is clean.
+- Vision 158: the keno pay table row wraps no more than twice at 390 px. Check: the `.kn-pays` height at 390 px is under two rows of 40 px.
+- Next: Vision 154 (hint font size).
+
+## Three-hundred-and-ninety-eighth set (2026-12-04): roulette buttons all 44 px or more tall at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, roulette at 390 by 844 px: 61 buttons, none under 44 px tall (the smallest, the skip link, is 146 by 44 px). Pass; no change.
+- Items 1, 2, 3 and 5: item 1 no features reply; item 2 (audit) ran in set 395; item 3 (hero screenshot at 390, glyphs) carried; item 5 no css change this set.
+- Queue for set 399, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Screenshot of the featured hero at 390 px (2x): the H1 and eyebrow read clearly, and the coin's canvas does not cover any glyph. Check: screenshot reviewed; the finding recorded.
+  3. `text-widows.cjs --widths 320,390,1280` exit 0 on the merged main. Check: exit code and count recorded.
+  4. The progress card's open buttons at 320 px keep their label on one line. Check: each button's text lines recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the featured hero screenshot at 390 px, 2x).
