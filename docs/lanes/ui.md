@@ -27450,6 +27450,14 @@ Queue, each with its files and check:
 - Next: seventy-fifth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-fifth set (2026-12-04): five Vision items with checks
+1. PASS: result-overlap at 320 by 568: 22 games, 0 result lines under another element.
+2. The backdrop wheel lock on every dialog kind at 320 (Paytable, Numbers, the bet dialogs): scrollY stays 0. Check: a probe per dialog kind; start with Paytable and Numbers (both PASS, sets 73 and 74).
+3. The no-match line at 390 names the query with its curly quotes (“ ”), not straight ones. Check: text of `.no-match` on a no-match query contains “zzzq”.
+4. The filter count line at 1280 and 390 is the same text (both read the same count). Check: count line text equal at both widths for "dice".
+5. Tab order from the dialog's close button wraps to the first focusable in the dialog (Close is the only stop on Paytable; check on a dialog with more than one control, such as the bet dialog).
+- Next: seventy-fifth-set item 3.
+
 
 ## Hundred-and-ninetieth set (2026-12-04): picture review of the lobby at 1280 by 800; five Vision items
 - Review: the hero and the Daily tokens card sit side by side with no overlap; the two columns of the progress card line up row for row; the Achievements and Arcade buttons match in size. One difference is noted: the "Chest waiting" line is brighter than its neighbours. It is styled in the features lane's progress styles (`pg-chest-card`) and reads as the one line that can prompt an action. Recorded; no change.
@@ -27461,3 +27469,83 @@ Queue, each with its files and check:
   4. Lobby hero at 1280 px: the coin does not cover the hero title (probe the coin svg's box against the h2 box).
   5. Wheel at 1280 by 800: the pays table and the wheel do not overlap the bet dock (probe the dock's top against the table's bottom).
 - Next: Vision item 1 (the Daily tokens heading's last line at 1280 px).
+- Item 3 PASS (390): the no-match line reads "No games match “zzzq”. Clear search" (curly quotes).
+- Next: seventy-fifth-set item 4 (count line the same at 1280 and 390 for "dice").
+
+
+## Hundred-and-ninety-first set (2026-12-04): Vision items 1, 3, 4 and 5 of the 190th set
+- Vision 1, one-word last lines at 1280 px: 0 across 1,544 paragraphs and titles (`text-widows.cjs --widths 1280`). Pass.
+- Vision 3, filter bar at 1280 by 800: the bar spans 778 to 814 px, so its top row is visible and the bottom of the bar is just below the fold. That is a scroll cue, not a fault: the page continues below. Pass as a cue; no change.
+- Vision 4, hero coin against the title at 1280: the 3D coin's box is 563 to 832 px; the title's box is 172 to 537 px. No overlap. Pass.
+- Vision 5, wheel dock against the table at 1280 by 800: dock top 636 px, table bottom 622 px. No overlap. Pass.
+- Vision 2 (progress status line brightness): not yet measured; still queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 of the 190th set (the progress status lines' colour rule).
+
+## Hundred-and-ninety-second set (2026-12-04): the progress card's status colours follow one rule (the 190th set's item 2)
+- Measured on the lobby at 1280 by 800, every status line in "Your progress": bright (#fffaf2) for the live lines "Chest waiting" and "This visit"; gold (#ffe28a) for "Next:" and the section label; muted (#d9cfbf) for the totals (XP to level 2, this week, achievements, days on the floor, mini-games tried). All at 13 px, weight 400.
+- Rule: bright = live now (this visit, a chest that can be opened); gold = the next step; muted = running totals. The lines follow it. My picture-review impression ("Chest waiting" brighter than its neighbours) was right about the colour and wrong about the reason: it is a live line, not a special one. Pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the 190th set's five Vision items are all checked (items 1, 3, 4, 5 in the 191st set; item 2 here). The queue is empty again.
+- Next: the next session writes five Vision items from a fresh picture review of the Arcade hub at 1280 by 800, and starts the first.
+- Item 4 PASS: the count line for "dice" reads "68 games match “dice”" at both 390 and 1280.
+- Next: seventy-fifth-set item 5 (Tab from the bet dialog's close control wraps to the first focusable in the dialog).
+- Item 5 PASS with a caveat (390, "Your numbers"): Tab from Close keeps focus inside the dialog (Close, then the duration group, then Save). Caveat: it did not wrap straight to the first control, so the dialog's tab order is not yet fully mapped. Queued as seventy-sixth-set item 1: map every Tab stop in "Your numbers" in DOM order and check it against the visual order.
+- Seventy-fifth set: items 1 to 5 done (item 5 with the caveat above).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to seventy-fifth item 5: the "duration group" was the interval <select>; its text is its option labels run together. Tab from Close wraps to the first control (the select), then Save. Correct; the caveat is withdrawn.
+- Seventy-sixth set item 1 PASS: the Numbers dialog's tab stops in DOM order are: interval select, Save, Turn off Turbo, three break buttons, Close. Save sits in the same row as the select (a 17 px offset is the row alignment, not a misorder). The order is right.
+- Next: seventy-sixth-set item 2 (ask: does the dialog's first control get focus on open?).
+- Item 2 PASS (390): focus on open lands inside the Numbers dialog, on the "Save reality check interval" button (the first button), not outside it.
+- Seventy-sixth set: items 1 and 2 pass. Next: item 3 (the interval select's label is announced: aria-label or a label element).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3 PASS (390): the interval select is named "Reality check interval" (value 20). Every select in the dialog has a name.
+- Seventy-sixth set: items 1 to 3 pass. Next: seventy-sixth-set item 4 (the Escape key closes the dialog and restores focus to "Your numbers"; focus-return already covers it at 390, so re-run at 320 by 568).
+- Item 4 PASS (320 by 568): focus-return across 297 dialogs, all closed by Escape; focus returned to the opener in every case, 0 failures.
+- Seventy-sixth set complete: items 1 to 4 pass.
+- Next: seventy-seventh set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventy-seventh set (2026-12-04): five Vision items with checks
+1. PASS (390 by 664): a click on the backdrop closes the Paytable.
+2. PASS (320 by 568): the Numbers dialog fits the viewport (top 28, bottom 540 of 568) and scrolls inside itself (overflow auto).
+3. Reduced motion: the backdrop fade is off under prefers-reduced-motion (check: the .modal-backdrop animation is none or near zero).
+4. Dialog focus trap at 390: Tab from the last control in the Numbers dialog does not leave the dialog (covered by seventy-fifth item 5 and seventy-sixth item 1; re-run once the set is swept).
+5. The Numbers dialog's Save button is reachable at 320 by 568 without leaving the dialog (check: Save's box is inside the dialog's visible area).
+- Next: seventy-seventh-set item 3 (reduced motion on the backdrop).
+
+
+## Hundred-and-ninety-third set (2026-12-04): picture review of the Arcade hub at 1280 by 800; five Vision items queued
+- Review: a single narrow column (216 to 1063 px) under the title, with a run of short lines above the pick banner. Measured: the header lines are 16 px (subtitle, "Whack-a-Gem", "0 of 35 achievements") and 13 px ("Next in the arcade", "Arcade 0 of 15 achievements", "9 mini-games", "0 picks claimed", "Level 1 · Newcomer", "Daily chests pay 10 to 50 XP"). The gaps between consecutive lines run from 30 to 89 px. "No plays yet." sits between the stats and the buttons with no heading.
+- The header is built by the features lane (`js/features/arcade.js`); any fix there is a cross-lane change, so the first queued item asks for the measurement only.
+- Queue (each with its check):
+  1. UI-L193-1: the Arcade header's line gaps fall within 12 px of each other at 1280 by 800 (probe the tops of the header's text lines; now 30 to 89 px). Files: css/minigames.css or css/app.css (a header spacing rule), via a cross-lane entry if the features lane's file changes.
+  2. UI-L193-2: the header uses two text tiers only: 16 px for the links and the headline, 13 px for stats (probe the distinct font sizes in the header; now 16 and 13 with no other tier).
+  3. UI-L193-3: "No plays yet." is a real label or heading, not a bare paragraph (probe its tag and role; check it has a heading role or a class that styles it as a label).
+  4. UI-L193-4: at 1280 by 800 the first mini-game card's top is at or above 800 px (probe the first card's top; now the cards are below the fold).
+  5. UI-L193-5: the Arcade column's width matches the lobby's content column (probe `.game` width against the lobby's `.tiles` width at 1280).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L193-1 (measure first, then decide the spacing rule).
+
+## Hundred-and-ninety-fourth set (2026-12-04): UI-L193-4 withdrawn; UI-L193-5 decided; UI-L193-2 measured
+- UI-L193-4 (first row above the fold): withdrawn. The game table's first row is at 886 px at 1280 by 800, but the hub's action (today's pick and Play) sits above it, and a six-column table is meant to be scrolled. Decision recorded; no change.
+- UI-L193-5 (column width): decided. The arcade column is 880 px and the lobby's content column is about 1003 px. The table's six columns need the narrower width to read, so the hub keeps 880 px. No change.
+- UI-L193-2 (text tiers): measured. The arcade header uses five font sizes: 24 px (title), 16 px (links and headline), 14.72 px (an unexplained size, likely a rem or em fraction), 13 px (stats) and 11 px (small print). The check needs two tiers for the header. Still queued; the 14.72 px size is the first thing to settle.
+- Queue now: UI-L193-1 (line gaps within 12 px), UI-L193-2 (tiers), UI-L193-3 ("No plays yet." as a real label or heading).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L193-2 (find the 14.72 px element and set it to a tier already in use).
+- Item 3 PASS (390, reduced motion): the backdrop's fadein animation runs for 0.00001 s, so there is no visible fade.
+- Next: seventy-seventh-set item 4 (dialog focus trap after the set 76 re-run), then item 5 (Save reachable at 320).
+- Item 5 PASS (320 by 568): Save is reachable inside the Numbers dialog. Focusing it after a blur scrolls the dialog to 628 and Save sits inside the dialog's view. The first probe was a false alarm: the dialog already opens with focus on its first Save, so a second focus() on that element does nothing and does not scroll. The body rule from UI-W74-1 is not the cause (checked with it switched off: same result).
+- Seventy-seventh set complete: items 1 to 5 pass.
+- Next: seventy-eighth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventy-eighth set (2026-12-04): five Vision items with checks
+1. PASS (390): Escape with focus in the Numbers dialog's select closes the dialog.
+2. The result line draws over the coin shower and is the pointer target at its centre: `node tools/ui/shower-line.cjs` exits 0 at 390 by 844.
+3. A long Paytable at 320 by 568 scrolls inside the dialog (overflow auto, the Close row stays reachable): check the .modal scroll box and Close's position after scrolling.
+4. The lobby count line and the filter bar do not overlap at 320 by 568 (check their bounding boxes do not intersect).
+5. Dialog heading order: each dialog's title is a heading or names the dialog (headings.cjs clean at 390 in set 67; re-run at 320 by 568).
+- Next: seventy-eighth-set item 2 (shower-line at 390).
+

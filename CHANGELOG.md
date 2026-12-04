@@ -1,3 +1,6 @@
+## Art lane: the lobby's crest and symbols are sharper on a phone held sideways at 3x
+
+On a 3x phone held sideways (844 by 390), the lobby's Gem Rush crest drew from a copy 1.6 times its size, and the symbols came from the 384 copy at about 1.5 times. The crest now draws a 240 copy at that tile width, and the symbols draw the 288 copy (the crown its 256). Portrait phones and 1x and 2x screens are unchanged.
 ## UI lane: Reset progress looks like the destructive action it is
 
 "Reset progress…" on the progress page had the same outline as Export and Import. It now has a red-brown edge and warm text, and the same size and position. The confirmation dialog is unchanged. Checked: the two buttons' styles differ, no page errors, and the progress route's contrast audit is clean at 390 px.
