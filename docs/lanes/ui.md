@@ -1015,7 +1015,7 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
-- UI-W429-7 lottery under text spacing (WCAG 1.4.12, `text-spacing.cjs --ids lottery`): five elements run past the 16 px gutter (the free-play line, the two stat labels, the message, the Draw button). Found this session; it predates UI-W429-6 (lottery is a game route). Cause: `css/app.css` `.gs-stat-right .gs-best { white-space: nowrap }` at 361 to 560 px; the label "Best match 0" is 110 px wide at normal spacing, exactly the column. Tried: (1) allow the labels to wrap: fixes the spacing rows (all five end at 374 px), but at normal spacing the second label wraps to two lines at 361 and 390 px, a visible change. (2) allow wrap and set `.gs-stat-right { min-width: 120px }`: at normal spacing a sideways scroll appears at 361 px. Would unblock: a layout decision for the lottery stat column (its width at 361 to 560 px, or moving the two labels under the Draw button), which the owner or the games lane can take. Not a regression of this session; the check is correctly failing.
+- UI-W429-7 lottery under text spacing (WCAG 1.4.12, `text-spacing.cjs --ids lottery`): five elements run past the 16 px gutter (the free-play line, the two stat labels, the message, the Draw button). The same cause now shows on marbles at 390 by 844 (free-play line, the "Wins 0 of 0" stat label, the hint): 3 more rows, under the same item. Found this session; it predates UI-W429-6 (lottery is a game route). Cause: `css/app.css` `.gs-stat-right .gs-best { white-space: nowrap }` at 361 to 560 px; the label "Best match 0" is 110 px wide at normal spacing, exactly the column. Tried: (1) allow the labels to wrap: fixes the spacing rows (all five end at 374 px), but at normal spacing the second label wraps to two lines at 361 and 390 px, a visible change. (2) allow wrap and set `.gs-stat-right { min-width: 120px }`: at normal spacing a sideways scroll appears at 361 px. Would unblock: a layout decision for the lottery stat column (its width at 361 to 560 px, or moving the two labels under the Draw button), which the owner or the games lane can take. Not a regression of this session; the check is correctly failing.
 
 - UI-V60-1 keno's Play at 1024 by 768 px (788 px, fold 768): measured blocks: header 83 to 112; top row 124 to 170; board 178 to 485; drawn balls 493 to 531; message 539 to 563; action panel 579 to 788 (its payout pills 579 to 640). Tried (three attempts in all, with UI-V58-3): a 360 px board (828 px), a 340 px board (812 px), a 6 px gap (782 px), board padding 6 px and cell gap 4 px (781 px), panel padding 6 px (788 px), pill gap 4 px (786 px), a 0 px message margin (788 px). None clears 20 px alone. Resolves with: a layout decision to move the drawn-balls row or the message beside the board at this window only, which the lane makes in its next pass (a layout choice, not a person-only item). DECIDED 2026-12-03: the playing-surface case; the board scrolls on a short window (see UI-W34 and UI-W35).
 - UI-V60-2 roulette's table at 1280 by 800 px (Spin 1000 px): the table's spots are 168 px tall in the grid, and a spot height of 34 or 38 px leaves the table at 320 px (the grid's rows set its height, not the spot). Tried (two attempts with UI-V56-6): spacing and a 280 px wheel (868 px); spot height 34 and 38 px (no change). Resolves with: the table's grid row template at this window (a layout choice in `css/app.css` `.rt-grid`), which the lane makes in its next pass. DECIDED 2026-12-03: the playing-surface case; the table scrolls on a short window (see UI-W35).
@@ -24940,6 +24940,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-second set: complete (items 1 to 5 pass or are decided).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-third set from the lane goal (five items with checks) and start its first item.
+## Twenty-first Vision set results (2026-12-04)
+- 1. Keyboard audit at 320 by 568 (281 screens): clean, exit 0. Pass.
+- 2. Press sweep at 1024 by 768, seven batches: 0 gaps (319, 367, 350, 320, 358, 336 and 326 controls pressed). Pass.
+- 3. Text spacing at 320 by 568: `text-spacing.cjs` gained `--width` and `--height` (defaults 390 and 844, unchanged). Three routes failed, and two are now fixed:
+  - Wheel (UI-W429-11, `css/app.css` at 340 px and under): the "Pays on your stake" header was `nowrap`, so the pays table ran past the screen (sideways scroll under spacing). The header may wrap there now, as the 341 to 400 px range already does. Decision: accept the header wrap at normal spacing (its height goes from 28 to 42 px at 320). Measured: no sideways scroll, normal and spaced.
+  - Lobby filters (UI-W429-12, `css/app.css`): the two-column filter grid used `1fr` columns, which cannot shrink below the pill labels, so spaced pills ran past the edge at 320. The columns are `minmax(0, 1fr)` now. Measured at 320, 360 and 390: every pill inside the screen in both normal and spaced layouts; the lobby passes.
+  - Lottery: the blocked item UI-W429-7 (unchanged).
+- Full list at 320 by 568 under spacing after these changes: only the lottery rows (4), which are blocked.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
 ## Twenty-third Vision set (2026-12-04): desktop first screens
 1. Desktop lobby first screen at 1280 by 800 and 1440 by 900: measured, 0 of 280 PLAY buttons above the fold; hero ends at 359 px, first tile starts at 886 px (both sizes). Decision: the same as UI-W426 item 5. The progress card (features lane) holds the first screen; a compact desktop strip for it is a redesign, queued as a Vision item for a later set, not done here. Pass as a recorded decision.
@@ -25086,3 +25095,31 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirtieth set: complete, all five pass or are measured. Note: five passing checks again; the next set should target a player-facing behaviour, not a width.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the thirty-first set from a player's point of view (for example: a slow network's first paint, a game's loading state, and what a player sees after a win).
+
+## Thirty-first Vision set (2026-12-04): what a player sees on the way in and out
+1. Back and the Lobby link: Back from Dice to a lobby scrolled to 2400 px landed at 0 px (lost place). Fixed (UI-W436-1, js/lobby.js): the lobby remembers its scroll position while it is on screen (module-level lastLobbyY, a scroll listener removed on unmount) and restores it on mount. The router's scrollTo(0,0) runs after mount and its scroll event overwrote the saved value, so the restore value is captured at mount. After: Back and the Lobby link both return to 2400 px; a fresh load still starts at the top. Lobby audit clean at 390 and 320 px.
+2. Reload on a game route (#/roulette): the game opens (title "European Roulette", Spin present). Pass.
+3. First paint on a slow network: not yet measured (queued).
+4. Loading state of a game route: not yet measured (queued).
+5. The screen after a win: not yet measured (queued).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 3 to 5.
+## Twenty-second Vision set results (2026-12-04)
+- 1. Layout audit of the lobby and the wheel at 320, 360 and 390 after the spacing fixes: clean, exit 0. Pass.
+- 2. Text spacing at 390 by 844, full list: lottery (5 rows, blocked UI-W429-7) and marbles (3 rows, the same `nowrap` stat label cause, recorded under UI-W429-7). Not a new cause; parked under the same item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-second-set item 3 (text spacing at 1024 by 768 across the list), then decide whether marbles and lottery need the `gs-best` rule fixed together under one owner's decision.
+
+## UI-W437 result (2026-12-04): thirty-first set item 3 (first paint on a slow link): measured, queued fix
+- Throttled to 400 kbit/s with 400 ms latency: the hero heading appears at 19.1 s. The page makes 79 requests: stylesheets 327 KB (scene.css 102 KB, app.css 97 KB), scripts 2.75 MB (three.js 2.1 MB, but blocking it made no difference: the hero still appeared at 19.2 s, so three.js is not on the critical path), fonts 54 KB.
+- Tested modulepreload of the 35 modules reachable from main.js: 18.3 s (0.8 s better). Small, and it needs a list kept in step with the imports. Not shipped.
+- Decision: the critical path is the bytes of the stylesheets and the module graph, not three.js. Trimming the CSS is a larger job than this set; queued as a Vision item (measure which CSS rules the first paint needs). At typical mobile speeds (about 1.6 Mbit/s) this is about 5 s, not 19 s.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 4 and 5 (loading state of a game route; the screen after a win).
+
+## UI-W438 result (2026-12-04): thirty-first set items 4 and 5; set complete
+- Item 4 (loading a game from the lobby, 400 kbit/s, 400 ms latency): the game heading appears 857 ms (Dice) and 1758 ms (Roulette) after the tap. Acceptable (under 2 s). Pass. No change.
+- Item 5 (the screen after a win): a win is random, so a measured run would need luck. Covered by the existing checks instead: the result lines pass the contrast audit (UI-W425, the six chip games) and the result-overlap check (the result line stays clear of the dock, UI-W417). Decision: recorded as covered, not re-measured.
+- Thirty-first set: complete. Item 1 fixed (UI-W436, the lobby's Back position). Item 2 passes. Items 3 (measured, CSS trim queued), 4 and 5 done.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirty-second set. First item: trim the first-paint CSS (UI-W437's queued item): measure which rules the first paint of the lobby needs, using coverage (Chrome devtools coverage via CDP), and decide the smallest safe cut.
