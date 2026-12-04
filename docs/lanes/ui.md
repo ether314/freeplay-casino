@@ -32727,3 +32727,19 @@ Queue, each with its files and check:
   4. Contrast on the lobby after the merges at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 452 (keyboard on the arcade routes).
+
+## Four-hundred-and-fifty-fifth set (2026-12-04): closes set 452; all five pass; queues set 453
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
+- Item 2 PASS: `title-sizes.cjs` exits 0. Its last lines list routes with no visible heading (a known list, not a size failure).
+- Item 3 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- Item 4 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 453, five items, each with its check:
+  1. Lobby filter tabs at 390 px: each tab 44 px or taller. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby`, exit 0.
+  2. Lobby search box at 320 px is 44 px or taller. Check: probe `.game-search` height at 320 px.
+  3. Arcade stat boxes at 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 390`, exit 0.
+  4. Dialog widows after the merges. Check: `node tools/ui/dialog-widows.cjs`, exit 0.
+  5. Standing: layout audit at 1280 on the merged main. Check: `node tools/ui/audit.cjs --widths 1280`, exit 0.
+- Next: item 1 of set 453 (lobby filter tabs at 390 px).
