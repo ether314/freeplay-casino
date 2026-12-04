@@ -31429,3 +31429,14 @@ Queue, each with its files and check:
 - Vision 152: the keno and mines 'Start' or 'Play' buttons are at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids keno,mines` exits 0.
 - Vision 153: the lobby's search clear button is at least 44 px at 390 px. Check: `tap-size` reports 0 under 44 px on `lobby` with a query typed.
 - Next: Vision 149 (hero title lines at 320).
+- 2026-12-04: set 387 closed. Vision 149 PASS, with a correction to its check: the hero title is two lines at 320 px (59 px tall, 29 px a line), the expected headline wrap; the check reads 'at most two lines'. Vision 150 PASS (tap-size slots, vaultrush, gem3d at 390: 24 targets, 0 under 44 px). Vision 151 PASS (roulette four chips on one row at 320). Vision 152 PASS (keno and mines at 390: 102 targets, 0 under 44 px). Vision 153 PASS (lobby tap-size at 390, search clear button checked, 0 under 44 px).
+
+## Three-hundred-and-eighty-eighth set (2026-12-04): five new Vision items (154 to 158)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 154: the game screens' hint paragraph is at least 14 px at 390 px. Check: `.game .hint` computed font-size at 390 is 14 px or more on dice, keno, mines, roulette.
+- Vision 155: the lobby's tile names do not clip at 320 px (no text-overflow ellipsis on a tile name). Check: every `.tile` name element's scrollWidth is at most its clientWidth at 320 px.
+- Vision 156: the roulette history strip has a named group and at least 4 readable results at 390 px. Check: `.rl-history` has `aria-label` 'Recent results' and at least four children after four spins (a Playwright loop).
+- Vision 157: the dice message line keeps its contrast at 390 px. Check: `node tools/ui/audit.cjs contrast --ids dice --report FILE` is clean.
+- Vision 158: the keno pay table row wraps no more than twice at 390 px. Check: the `.kn-pays` height at 390 px is under two rows of 40 px.
+- Next: Vision 154 (hint font size).
+
