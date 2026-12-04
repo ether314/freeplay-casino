@@ -30342,3 +30342,12 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 1024,1280` exit 0.
   5. Vision: the Daily tokens claim card's text at 1280 px: check no line in it is a one-word last line (`text-widows` on the claim card only). Check: count recorded.
 - Next: item 1 (progress and claim card heights at 1280).
+
+## Three-hundred-and-seventeenth set (2026-12-04): desktop heights balanced; first tile below the fold at 1024 too
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, progress and claim cards at 1280 px (from the set 316 screenshot): claim about 274 px, progress about 315 px, a ratio near 1.15. Balanced; no change.
+- Item 2, lobby at 1024x768: the first tile starts at 886 px, so no tile shows on the first screen (0 fully above the fold). The same shape as 1280 px; recorded as the lane's known layout decision (set 312). No change.
+- Item 3, screenshot at 1024x768: not taken; item 2's measure covers the question it asked.
+- Item 4, `audit.cjs --ids lobby --widths 1024,1280`: exit 0, clean.
+- Item 5: carried to the next queue.
+- Next: item 5 (claim card one-word last lines at 1280).
