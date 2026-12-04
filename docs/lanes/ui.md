@@ -30176,3 +30176,10 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 768,1024` exit 0.
   5. Vision: the tile-frame art's aspect at 1280 px against its frame (object-fit and crop), using the 56% to 59% art fill from set 297. Check: a measured list of any art cropped by its frame, recorded.
 - Next: item 1 (blurb row heights at 1280, split by tile-long).
+
+## Three-hundred-and-fourth set (2026-12-04): blurb rows measured; row-height effect recorded
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, blurb lines at 1280 px: normal tiles 218 two-line and 60 three-line; the two `tile-long` tiles are both two-line. No blurb is cut. Pass.
+- Item 2, row heights: a `tile-long` tile is 29 px taller, so its grid row grows by 29 px and the other tiles in that row stretch to match (their art is unchanged; the extra space sits under their ENTER button). Judged acceptable: the two tiles are the only ones, and the stretch is blank space, not clipped content. Recorded; no change.
+- Items 3 to 5: next.
+- Next: item 3 (lobby row with a tile-long tile at 768x1024, 2x).
