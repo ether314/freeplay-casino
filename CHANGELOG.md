@@ -1,3 +1,7 @@
+## Art lane: the sideways lobby's centre diamond is sharp at 1.25x and 1.5x wide windows
+
+On a phone held sideways at 1.25 device pixels in a 601 to 720 px window (720 by 360) the centre diamond drew its 144 copy at 162 px (34.4 dB); it now draws the 192 copy. On a 1.5x window wider than 720 px (900 by 480) it drew the 144 copy at 139 to 141 px (38.9 dB) and now draws the 288 copy (about 53 dB at 153 px). 844 by 390 at 1.5x, 667 by 375 at 1.25x and the 2x and 3x sideways sizes are unchanged.
+
 ## UI lane: Two Reel odds stay off the line start
 
 On a phone, a Two Reel odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Two Reel and its boost. The odds and wording are unchanged.
