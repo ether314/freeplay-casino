@@ -33356,3 +33356,19 @@ Queue, each with its files and check:
   4. Lobby tile titles at 390 px: at most two lines each. Check: probe `.tile-title` line counts at 390 px; 0 over two.
   5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
 - Next: item 1 of set 473 (recorded; then item 2, roulette at 320 by 568).
+
+## Four-hundred-and-seventy-sixth set (2026-12-04): closes set 473; all five pass or recorded; queues set 474
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 RECORDED: dice's Roll bottom 849 px at 320 by 568 (the short-phone limit; no change).
+- Item 2 RECORDED (measured): roulette's Spin bottom is 556 px at 320 by 568, in view.
+- Item 3 RECORDED (measured): mines' Start bottom is 892 px at 320 by 568, below the 568 px viewport (the short-phone limit, sets 405 and 437; no change).
+- Item 4 PASS (measured): at 390 by 844, 0 of 280 lobby tile titles run over two lines.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 474, five items, each with its check:
+  1. Roulette at 320 by 568: its bet dock is sticky or static? Check: probe `.game.roulette .bj-panel` computed position at 320 by 568; record.
+  2. Keno's Play at 360 by 740 after the merges (1388 px in set 458). Check: re-probe; record.
+  3. Slots at 390 by 844 after the merges (799 px in set 462). Check: re-probe; record.
+  4. Keyboard on roulette and slots at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette,slots`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, one run, 0 folds. Check: run it.
+- Next: item 1 of set 474 (roulette's dock at 320 by 568).
