@@ -1213,3 +1213,6 @@ body .dice-scale span:nth-child(2) { position: absolute; left: 50%; transform: t
 
 /* UI-L224-1: the dice stat labels ("PAYOUT ON WIN", "PROFIT ON WIN") wrapped with "WIN" alone on the second line at 360 and 390 px. text-wrap: balance gives each label two even lines ending "ON WIN"; the words are unchanged. */
 body .dice-stat { text-wrap: balance; }
+
+/* UI-L225-1: the wheel's "Pays on your stake" header left "stake" alone on its second line at 360 px. text-wrap: balance gives the two lines even widths; the words are unchanged. */
+body .wheel-table th { text-wrap: balance; }

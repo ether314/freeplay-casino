@@ -28194,3 +28194,17 @@ Queue, each with its files and check:
 - Result across every route at 390 by 844 (default height): 3,485 pointer targets and inputs checked, 0 under 44 px. PASS.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Two-hundred-and-twenty-sixth set (2026-12-04): the set 225 queue checked; one fixed, one logged to the features lane, one accepted
+- Item 1, the arcade table headers at 360 by 740: FAILED. "This week (0)" leaves "(0)" alone on its third line, and "Last five" leaves "five" alone on its second. `text-wrap: balance` on the header and on the `.arcade-sort` buttons does not hold them, because the sort buttons are narrow inline boxes in a five-column table. The table belongs to the features lane. Logged as UI-L225-2 in `docs/lanes/cross-lane.md`: give the columns room at 360 px or shorten the labels. Not changed by the ui lane.
+- Item 2, the progress section titles at 360 by 640: none ends on one word. Pass.
+- Item 3, the wheel's "Pays on your stake" header at 360 by 640: FAILED ("stake" alone). Fixed (UI-L225-1, `css/app.css`, `body .wheel-table th { text-wrap: balance; }`). Now no one-word last line. Wheel audit at 320, 390 and 1280: clean. CHANGELOG entry added.
+- Item 4, the roulette labels at 360 by 640: none wraps to a one-word last line. Pass.
+- Item 5, the Gem Rush HUD labels at 320 by 568: none wraps to a one-word last line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Paytable dialog's headers at 360 by 640 (slots' Paytable): no header ends on one word (probe each `th`).
+  2. The "Your numbers" dialog's stat labels at 360 by 640: no label ends on one word (probe each `dl` label or `.stat` label).
+  3. The lobby filter tabs' labels at 320 by 568: none ends on a one-word last line (probe the `.filter` text lines, two-word tabs excluded).
+  4. The progress page's achievement names at 320 by 568: none ends on a one-word last line (probe each `.pg-ach` title).
+  5. The lobby's tile titles at 320 by 568: none ends on a one-word last line (probe each `.tile-title` that wraps).
+- Next: Vision item 1 (the Paytable dialog's headers at 360 by 640).
