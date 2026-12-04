@@ -35453,3 +35453,29 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Read the Roulette Paytable at 390 by 844 (or record that the screen has no Paytable control, as Keno does). Check: as item 3.
 5. Any defect becomes set 545. A clean pass ends this set with no code change.
 - Next: set 544 item 1 (`return-text.cjs --paytable`).
+
+### Set 544 results (2026-12-04)
+- Item 1, `return-text.cjs --paytable`: 10 Paytable returns checked, 0 mismatches, exit 0. Pass.
+- Item 2, `title-check.cjs`: 280 game titles name their game, 0 mismatches, exit 0. Pass.
+- Item 3, read the Slots Paytable at 390 by 844 (`paytable-slots-544-390x844.png`): title, the symbol table with the 3, 4 and 5 columns, the Star rule and the return box all in view and inside the dialog. No defect found.
+- Item 4, Roulette has no Paytable control (its rules are the header subtitle and the note), the same as Keno. Recorded as "no control"; nothing to read.
+- Item 5: no defect, no code change.
+
+## Set 545 (2026-12-04): the Crash Boost and Plinko header copy at 320 by 568, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the header copy on the boost games carries the return ("102% return") and the rules; those lines have been read at 390 but the 320 by 568 header is measured here.
+1. `node tools/ui/return-text.cjs --lobby` exit 0. Check: exit 0, or each mismatch named.
+2. `node tools/ui/small-text.cjs --below 11 --width 320 --ids crashboost,plinkoboost` count recorded. Check: the count is written in the notes.
+3. Read the Plinko Boost header at 320 by 568 (HTTP screenshot). Check: the note records each defect, or "none".
+4. `node tools/ui/tap-size.cjs --ids plinkoboost,crashboost --width 320` exit 0. Check: exit 0.
+5. Any defect from item 3 becomes set 546. A clean pass ends this set with no code change.
+- Next: set 545 item 1 (`return-text.cjs --lobby`).
+
+### Set 545 results (2026-12-04)
+- Item 1, `return-text.cjs --lobby`: 280 tiles, 254 stating a return, 241 compared with the header, 0 mismatches, exit 0. Pass. Informational: 11 screens have no return text on the game screen (the tool's "NO RETURN ON SCREEN" lines, e.g. Wrath, Envy, Girls); the tiles state 99% to 102% as their notes say. Not a mismatch.
+- Item 2, `small-text.cjs --below 11 --width 320 --ids crashboost,plinkoboost`: 0 text under 11 px on 2 routes. Pass.
+- Item 3, read Plinko Boost at 320 by 568 (`plinkoboost-545b-320x568.png`, after a 4.5 s wait): title, "9 bins · 102% return", the peg board, the nine bins and the Pick line in view; the top row holds the sound and "…" buttons. The first capture (2 s wait) showed those two buttons on a second row; a 4.5 s wait puts them on the first row (top 58 px, same as Keno and Roulette). A load-timing artifact, not a defect.
+- Item 4, `tap-size.cjs --ids plinkoboost,crashboost --width 320`: 25 targets, 0 under 44 px, exit 0. Pass.
+- Item 5: no defect, no code change.
+- Lesson recorded: read a screenshot only after the page has finished laying out (4 s or more at 320 px; a 2 s wait can catch the top bar mid-wrap).
+- Next: set 546 not yet written. Write it from the Vision list before the next run.
