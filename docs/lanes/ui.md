@@ -25724,6 +25724,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Five new Vision items were not written this batch: the lane has written and checked five full batches since the last full review. Next set: a fresh review of the lane goal, writing five new items from it (see the first item below).
 - Next: the eighty-fourth set, a fresh review: the lobby and one game at 1600 by 900 px for stacked-element or spacing faults; write five new Vision items from the result, each with its check.
 
+## Eighty-fourth set (2026-12-04): fresh review at 1600 by 900 px; five new Vision items
+- Lobby at 1600 by 900: no sideways scroll (scroll width 1600 = client width); the main column is 1004 px. Page height 33428 px for 280 tiles, the expected length.
+- Dice at 1600 by 900: no sideways scroll; the game column is 1004 px and the felt 780 px, centred in it. Page height 1069 px.
+- No stacked or clipped element found. Nothing to fix in this review.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Lobby tile row gap at 1600 px: measure the vertical gap between tile rows; if it differs from the gap at 390 px by more than 8 px, align it in css/app.css (`.tiles` gap). Check: the gap probe at both widths.
+  2. Dice felt centring in its 1004 px game column at 1600 px: the felt's centre within 4 px of the column's centre. Check: the centring probe.
+  3. Lobby section headings at 1600 px: spacing above each `.section-head` at least 24 px (probe the gap to the previous element).
+  4. Game screen bottom padding at 1600 by 900: the last control sits at least 24 px above the page's end on dice (probe the gap).
+  5. Lobby length: the number of visible tile rows at 1600 px and the page height per row, recorded so a later tile change can be checked against it. Check: the row count recorded, the page height divided by rows within 5% of the last value.
+- Next: the eighty-fifth set, Vision item 1 (lobby tile row gap at 1600 px against 390 px).
 ## Twenty-ninth Vision set (2026-12-04), each with its check
 1. Tap-target sizes at 390 by 664 (a common Android height, `tap-size.cjs --width 390 --height 664`). Check: exit 0, or each undersized control fixed and rerun.
 2. Text widows at 320 by 568 (`text-widows.cjs --widths 320 --height 568`). Check: one-word last lines recorded; each one fixed by CSS, or by copy with a cross-lane line.
