@@ -34227,3 +34227,14 @@ Queue, each with its files and check:
   4. Lobby's gaming-floor tiles at 1280 by 800 after scrolling to them: screenshot read by eye; record. Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 504 (blackjack's YOU tag at 1280 by 800).
+
+## Four-hundred-and-eighty-seventh set (2026-12-04): five new Vision items, each with its check; the set 486 item 5 audit run
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 486 item 5 (lobby audit at 320, 390, 1024): `audit.cjs --ids lobby --widths 320,390,1024` exit 0. Pass.
+- Vision list (new, five items):
+  1. The 12 px floor holds at 320 by 568 on the wheel (the 340 px rule's header, set 483). Check: `small-text --below 12 --width 320 --height 568 --ids wheel` exit 0 with 0 items.
+  2. The 12 px floor holds at 1024 by 768 on the lobby (the lobby's own text). Check: `small-text --below 12 --width 1024 --height 768 --ids lobby` exit 0 with 0 items.
+  3. The keno number board (the 80 cells) keeps at least 36 px at 320 by 568. Check: the cell-size probe at 320 by 568: min at or above 36 px.
+  4. Mines' cells keep at least 36 px at 320 by 568. Check: the cell-size probe for mines at 320 by 568: min at or above 36 px.
+  5. Standing: `node tools/ui/audit.cjs --ids keno,mines,wheel --widths 320` exit 0 after set 487's changes. Check: exit 0.
+- Next: set 487 item 1 (the 12 px floor at 320 by 568 on wheel).
