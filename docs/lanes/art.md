@@ -10471,3 +10471,24 @@ Queue, three-hundred-and-eighty-third (2026-12-04)
 1. Add 1366x768@1 and 1600x900@1 to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh` (shared tooling; both sizes passed in queues 380 and 381). Check: `SIZES=1366x768@1 tools/playtest/art-bands.sh` prints the ART BANDS line and exits 0, and the default list reads both sizes.
 2. Band check at 1024 by 768, DPR 1.5 (a size not in the default list): `SIZES=1024x768@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Band check at 1920 by 1080, DPR 1.5 (a 1.5x 1080p not in the default list): `SIZES=1920x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-eighty-third, results (2026-12-04)
+1. Shared tooling: `SIZES_DEFAULT` in `tools/playtest/art-bands.sh` now reads 1366x768@1 and 1600x900@1 (both passed in queues 380 and 381). Check: `SIZES=1366x768@1 tools/playtest/art-bands.sh` exits 0 with the ART BANDS line. DONE.
+2. Band check at 1024 by 768, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 24 copies).
+3. Band check at 1920 by 1080, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 20 copies).
+Note: the sins part at 1366 by 768 at 1x drew 15 copies here and 28 in queue 380. The sweep draws a varying set, so copy counts are not comparable between runs; every copy passed both times.
+
+Queue, three-hundred-and-eighty-fourth (2026-12-04)
+1. Band check at 1280 by 800, DPR 1.5: `SIZES=1280x800@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Band check at 1440 by 900, DPR 1.5: `SIZES=1440x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1024 by 768, DPR 2: `SIZES=1024x768@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-eighty-fourth, results (2026-12-04)
+1. Band check at 1280 by 800, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 27 copies).
+2. Band check at 1440 by 900, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 37 copies).
+3. Band check at 1024 by 768, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 47 copies).
+
+Queue, three-hundred-and-eighty-fifth (2026-12-04)
+1. Explain the sins copy count: 1366 by 768 at 1x drew 28 copies in queue 380 and 15 in queue 383, with every copy passing both times. Read `tools/playtest/win-sweep.cjs`, find what chooses the copies drawn at a size, and either make the set fixed or print the candidates and the drawn ones. Check: `SIZES=1366x768@1 IDS=lust node tools/playtest/win-sweep.cjs` run twice gives the same copy count, or the script prints why it differs, and exits 0.
+2. Band check at 1280 by 720, DPR 2 (a size not yet run): `SIZES=1280x720@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Band check at 2560 by 1440, DPR 1 (default size, run after the queue 379 diamond fix): `SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.

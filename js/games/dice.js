@@ -48,7 +48,7 @@ export function mount(root, ctx) {
   const track = buildTrack();
   const rollEl = h('div', { class: 'dice-roll', text: '—', 'aria-live': 'polite' });
   const message = h('div', { class: 'dice-message', text: 'Pick your odds, then roll.' });
-  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet), 'aria-live': 'polite' }); // UI-V9-1: one announcement per bet change
   const multEl = h('strong', { class: 'dice-mult' });
   const profitEl = h('strong', { class: 'dice-profit' });
   const payoutEl = h('strong', { class: 'dice-payout' });
@@ -163,7 +163,10 @@ export function mount(root, ctx) {
     message.textContent = 'Rolling…';
 
     const r = randInt(100) + 1;
+    // UI-V3-1 (cross-lane change for the games lane): the rolling number changes about 14 times while it animates, and each change is a polite announcement. aria-busy holds them back, so a screen reader reads the final number once.
+    rollEl.setAttribute('aria-busy', 'true');
     await animateRoll(r);
+    rollEl.removeAttribute('aria-busy');
 
     const won = isWin(mode, chance, r);
     const ret = won ? payoutFor(stake, chance, rtp) : 0;
