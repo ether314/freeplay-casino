@@ -30498,3 +30498,15 @@ Queue, each with its files and check:
 - Item 2, claim card at 320 px: 251 px tall (set 328); its padding is unchanged. Recorded.
 - Items 1, 4 and 5: item 1 waits on the features lane; item 4 runs after a change; item 5 (tile corner radius at 1280) carried to the next set.
 - Next: item 5 (tile frame corner radius at 1280).
+
+## Three-hundred-and-thirty-third set (2026-12-04): tile corner clean; queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, tile corner at 1280 px (2x crop): the gold border curves evenly and the art sits inside with no gap. Pass; no change.
+- Queue closed: items 2, 3 and 5 pass; item 1 waits on the features lane; item 4 runs after a change (none made).
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the ENTER button's pressed state (`:active`) at 390 px: its transform and shadow change is visible and under 2 px of movement. Check: measured offset recorded.
+  3. Vision: the tile's `.shine` sweep on hover at 390 px does not cover the title text (pointer-events and z-order, as in set 319 at 1280 px). Check: measured recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the featured card's `:focus-visible` outline at 390 px (keyboard focus ring visible against its gradient). Check: screenshot and review recorded.
+- Next: item 2 (ENTER pressed state at 390).
