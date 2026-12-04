@@ -26488,4 +26488,14 @@ Queue, each with its files and check:
 1. Tap-target sizes at 390 by 844 landscape-free (`tap-size.cjs` at the default 390 by 844, a re-measure after the thirty-first to thirty-fourth sets). Check: exit 0, recorded.
 2. Focus return at 390 by 664 (`focus-return.cjs --width 390 --height 664`). Check: exit 0.
 3. Text widows at 320 by 568 after the copy edits of the twenty-eighth set (`text-widows.cjs --widths 320 --height 568`). Check: 0 one-word last lines.
-- Next: thirty-fifth-set item 1 (tap-size at 390 by 844).
+
+## Results: thirty-fifth set (2026-12-04), all three pass with no fix
+1. PASS: tap-size at 390 by 844, 44 pointer targets, 0 under 44 px.
+2. PASS: focus-return at 390 by 664, 297 dialogs, focus returned on each.
+3. PASS: text-widows at 320 by 568, 1553 paragraphs and titles, 0 one-word last lines.
+
+## Thirty-sixth Vision set (2026-12-04), each with its check
+1. Contrast at 390 and 1280 px (`audit.cjs contrast --report FILE`, about four minutes, background with a bounded wait). Check: exit 0, or each failing line fixed or named in `CONTRAST_EXEMPT` with a reason.
+2. Keyboard reach and focus outline (`audit.cjs keyboard --report FILE`, about two minutes). Check: exit 0, or each finding fixed.
+3. Heading order on every route (`headings.cjs`). Check: exit 0.
+- Next: thirty-sixth-set item 1 (contrast, background).
