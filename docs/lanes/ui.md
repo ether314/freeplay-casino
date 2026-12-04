@@ -31077,3 +31077,14 @@ Queue, each with its files and check:
 - Item 1: no features reply on the progress card. Item 5: not run (no change in this set).
 - Queue closed. Next queue written in set 374.
 - Next: the set-374 queue (below), starting with a features reply check.
+
+## Three-hundred-and-seventy-fourth set (2026-12-04): queue written; the lobby's phone and desktop states are checked, and the next items are the ones still open
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Result: the lobby's measured states (phone 320, 390; tablet 768; desktop 1024, 1280) pass the checks in sets 340 to 373. The open items are measures, not known defects.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby's `.tile-play` text colour and the brass fill at 1280 px in the hover state (the pill may change on hover). Check: the hover colours recorded; a change only if the contrast drops below 4.5:1.
+  3. The lobby's `.badge` text when the tile is hovered at 1280 px (the badge must not change colour away from its contrast). Check: the hovered colour recorded against the badge's ground.
+  4. The lobby's empty-state (no filter match) message at 1280 px: its text size (11 px or more) and contrast. Check: recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before any push that changes css or js.
+- Next: item 2 (the ENTER pill's hover colours at 1280 px).
