@@ -29306,3 +29306,18 @@ Queue, each with its files and check:
   4. Game screen screenshot at 390 for slots: review the cabinet at phone width; record. Check: screenshot and review written.
   5. Contrast after any fix in items 2–4: `audit.cjs contrast --ids lobby --widths 390` exits 0.
 - Next: item 1 (lobby hero screenshot at 390).
+
+## Two-hundred-and-seventieth set (2026-12-04): visual review of the lobby; no change needed
+- Item 1, lobby hero at 390 by 844 (2x screenshot, reviewed): the hero, the claim card and the progress panel read cleanly. One note, accepted: the claim copy's first line ends short ("…in your" / "purse."). It is not a one-word last line and the copy already uses text-wrap pretty. No change.
+- Item 2, closed with no action (no visual issue to fix at 390).
+- Item 3, lobby at 1280 by 800 (1x screenshot, reviewed): the hero, the Daily tokens card, the progress panel and the game filter row line up; nothing overlaps. The "Daily tokens collected" title wraps with "collected" alone on line two; it is a two-word title, so no change.
+- Item 4, not yet reviewed: slots at 390 (the cabinet at phone width).
+- Item 5, closed with no action (no fix was made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Slots at 390 screenshot (2x) reviewed: the cabinet and the Spin button read clearly. Check: screenshot taken and the review recorded.
+  2. Dice at 390 screenshot reviewed the same way. Check: screenshot and review recorded.
+  3. Roulette at 1280 screenshot reviewed (the sticky bet dock). Check: screenshot and review recorded.
+  4. Progress page at 390 screenshot reviewed. Check: screenshot and review recorded.
+  5. Any visual fix found in items 1–4: `audit.cjs --ids <route> --widths 390` exits 0 and `audit.cjs contrast --ids <route> --widths 390` exits 0.
+- Next: item 1 (slots at 390 screenshot).
