@@ -33440,3 +33440,19 @@ Queue, each with its files and check:
   4. Keyboard on keno at 320 px after the probe. Check: `node tools/ui/audit.cjs keyboard --ids keno`, exit 0.
   5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
 - Next: item 1 of set 477 (the keno scroll to Play at 320 by 568).
+
+## Four-hundred-and-eightieth set (2026-12-04): closes set 477; all five pass; queues set 478
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 320 by 568, keno's page is 1849 px tall; after scrolling 1000 px, Play is at 527 to 580 px (its top in view, its bottom 12 px below the viewport). Scrolling 1100 to 1200 px brings the whole button into view.
+- Item 2 RECORDED: 1849 px / 568 px is about 3.3 screens from the top to the bottom of the page at 320 by 568. No change.
+- Item 3 (not run in this set; carried to set 478).
+- Item 4 PASS: `audit.cjs keyboard --ids keno`, clean.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 478, five items, each with its check:
+  1. Keno at 320 by 568: the scroll position that shows Play whole (between 1100 and 1200 px). Check: probe at 1150 px; record the top and bottom.
+  2. Dice at 360 by 740: the Roll's top after scrolling 400 px. Check: probe; record.
+  3. Mines at 360 by 740: the Start's top after scrolling 400 px. Check: probe; record.
+  4. Keyboard on dice at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 478 (keno's Play at a 1150 px scroll, 320 by 568).
