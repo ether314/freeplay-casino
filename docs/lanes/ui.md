@@ -24121,3 +24121,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 1. `headings.cjs` flags skipped levels: the control run (`--ids lobby --control`) exits 1 with "SKIP lobby heading 2 is followed by heading 6"; the full run on 281 routes at 390 px exits 0 (no route skips a level). Pass. The control first passed because `arg()` read a flag placed last as no value; fixed with `process.argv.includes`.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: eighth-set item 2 (layout audit at 360 and 414 for progress and lobby).
+- 2. Layout audit at 360 and 414 for progress and lobby: clean, exit 0. Pass.
+- 3. Paytable and "Your numbers" focus return at 320: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus misses, exit 0. Pass.
+- 4. Title sizes at 320: 2 sizes (22px on 255 routes, 22.4px on 9), within the limit of two per width, exit 0. Pass.
+- Eighth set done. Ninth set written below.
+
+## Ninth Vision set (2026-12-04), each with its check
+1. Title sizes: the nine sin routes (22.4px at 320, 22.4px at 390 is 26px for the rest) differ from the rest. Decide and record: either the nine share the 26px of their neighbours at 390, or the difference is kept on purpose and written as a decision. Files: `css/app.css` if changed. Check: `title-sizes.cjs` at 320, 390 and 1280 shows the chosen sizes, exit 0.
+2. Title sizes on the tablet band (`title-sizes.cjs --widths 768,1024`). Check: at most two sizes per width, exit 0, recorded.
+3. Contrast of the progress page's cards at 320 (`text-contrast.cjs --route progress --width 320 --sel .pg-card`, and the same for `.pg-weekly`). Check: both exit 0, lowest figure recorded.
+4. Layout audit of the progress route at 768 (`audit.cjs --ids progress --widths 768`). Check: exit 0, recorded.
+5. Keyboard audit of the lobby at 390 after the eighth set (`audit.cjs keyboard --ids lobby --widths 390`). Check: exit 0, recorded.
+- Next: ninth-set item 1 (title sizes on the sin routes).
