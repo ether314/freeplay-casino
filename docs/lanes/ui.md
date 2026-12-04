@@ -32616,3 +32616,19 @@ Queue, each with its files and check:
   4. Dice and roulette title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0 (standing).
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 447 (lobby hero bottom at 1024 by 768).
+
+## Four-hundred-and-fiftieth set (2026-12-04): closes set 447; all five pass; queues set 448
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): the lobby hero ends at 359 px at 1024 by 768. No change.
+- Item 2 PASS: `audit.cjs --ids lobby --widths 1024`, clean.
+- Item 3 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 4 PASS: `title-check.cjs`, 280 game routes, 0 mismatches.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 448, five items, each with its check:
+  1. Dice readout labels at 320 px: each `.dice-stat .label` fits on at most two lines. Check: probe `.dice-stat .label` line counts (height / line-height) at 320 px; 0 labels over two lines, or the notes record the count.
+  2. Keno top row at 320 px: count, Quick pick and Clear stay on one row. Check: probe `.kn-top` children tops at 320 px; one row, or the notes record the rows.
+  3. Roulette contrast at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids roulette`, exit 0.
+  4. Keyboard on dice and roulette after the merges. Check: `node tools/ui/audit.cjs keyboard --ids dice,roulette`, exit 0.
+  5. Standing: layout audit at 390 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 448 (dice readout labels at 320 px).
