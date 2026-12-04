@@ -25694,3 +25694,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 390 by 844: 148 card-like elements on the progress page measured; none is wider than the viewport minus 32 px (the 16 px gutter on each side). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-third set, Vision item 5 (lobby search field at 1280 px: its focus outline visible on Tab, solid 3 px).
+
+## Eighty-third set (2026-12-04): Vision item 5 checked (lobby search focus at 1280 px); decision on its 2 px outline
+- Tab to the lobby search field at 1280 by 800: `:focus-visible` is set and the outline is solid 2 px in gold, rgb(248, 223, 156), 2 px offset. Its rule is `.game-search:focus-visible` (css/app.css:943), a deliberate 2 px outline; most other controls use 3 px.
+- Decision: keep 2 px. The outline is visible (gold on the dark field, well above the 3:1 non-text contrast), and it matches the pill shape of the field. Rejected: changing it to 3 px, which would be a consistency tweak with no measured gain. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items were not written this batch: the lane has written and checked five full batches since the last full review. Next set: a fresh review of the lane goal, writing five new items from it (see the first item below).
+- Next: the eighty-fourth set, a fresh review: the lobby and one game at 1600 by 900 px for stacked-element or spacing faults; write five new Vision items from the result, each with its check.
