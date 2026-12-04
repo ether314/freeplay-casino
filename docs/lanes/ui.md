@@ -34975,3 +34975,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids rouletteboost --viewports 360x640,320x640` exit 0, or each figure recorded as a limit.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line under "## UI lane" and the notes.
 - Next: set 528 item 1 (measure the Boost dock and wheel at 360 by 640 and 320 by 640).
+
+
+## Five-hundred-and-fifty-ninth set (2026-12-04): closes set 558; queues set 559 (Vision pass 15: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 558 results: item 1 DECIDED, not probed: the check as written cannot pass by design. The topbar is sticky, so once the page scrolls it sits over the hero and the content; set 548 accepted this. The check is replaced in set 559 by a measure of how far the topbar covers the viewport at 390 by 844 (a number, not a pass or fail). Item 2 PASS: at 1280 by 800 the hovered tile's bottom (628 px) sits above the next row's top (651 px): the lift does not reach the next row. Item 3 PASS: a keno board cell's hover background changes from alpha 0.06 to 0.14 (white). Item 4 PASS: the mines bet dock at load at 390 by 844 ends at 844 px, inside the viewport. Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 559, five items, each with its check (start item 1 next):
+  1. Topbar cover at 390 by 844 after a 200 px scroll: a probe reads the topbar's height and the share of the viewport it covers; record the figure (no pass or fail).
+  2. Keno board hover at 390 by 844 is not on touch: `matchMedia('(hover: hover)')` gates the cell tint; check: a probe under `hasTouch` reads the cell background unchanged after a tap-hold.
+  3. Mines board cells at 390 by 844: the cell press scale holds (UI-V428-1 area, `.mn-cell:active`); check: a probe reads a transform below scale 1 while pressed.
+  4. Lobby at 390 by 844: the tile titles keep their line count at 2 or fewer after a font scale change (zoom 1.25 emulated by a 1.25 device pixel ratio is not a font change; use CSS zoom); check: a probe with `document.documentElement.style.fontSize = '120%'` reads at most 2 title lines on the first 6 tiles.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 559 (topbar cover figure at 390).
