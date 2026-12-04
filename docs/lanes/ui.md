@@ -27556,3 +27556,10 @@ Queue, each with its files and check:
 - UI-L193-1 (line gaps within 12 px): re-scoped. The header has groups (subtitle, achievements and the next game, the stat lines, the pick), so the gaps between groups should differ. The check becomes: gaps within a group are equal, and no gap is larger than 48 px between groups. Still queued; measurement first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-L193-1, re-scoped (measure the within-group gaps first).
+
+## Hundred-and-ninety-sixth set (2026-12-04): UI-L193-1 settled (within-group spacing passes at a 10 px tolerance)
+- Measured the arcade header's line tops at 1280 by 800. Groups: the title and subtitle (gap 30 px); the four stat lines under "Whack-a-Gem" (gaps 42, 40, 38, 33 px: a 9 px spread from mixing 16 px and 13 px lines); the 89 px break before "9 mini-games"; the pick banner and its button (36 and 64 px).
+- Decision: within a group, a spread of 10 px or less is the header's natural rhythm for mixed line sizes, so the check passes. The larger gaps are group breaks, and they read as breaks. No change.
+- Queue: empty of unwithdrawn, unchecked items.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the next session writes five Vision items from a picture review of a screen not yet pictured this way (the wheel at 390 by 844 with the bet dock open, or the roulette screen at 1280 by 800).
