@@ -29419,3 +29419,18 @@ Queue, each with its files and check:
   4. Vault Rush at 1280 by 800 screenshot (1x), reviewed for the cabinet and the bet row; the board's Hold and Win shows only in the bonus, so this is the base game. Check: screenshot and review recorded.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (lobby at 320 screenshot).
+
+## Two-hundred-and-seventy-sixth set (2026-12-04): queue reviews done; wheel dock gap recorded, not changed
+- Item 1, lobby at 320 by 640 (reviewed): hero, claim card and Jump button sit inside the 16 px gutter; no sideways scroll. No change.
+- Item 2, slots at 1280 by 800 (reviewed): cabinet, reels, HUD and Spin fit; clear spacing. No change.
+- Item 3, wheel at 390 by 844 (reviewed, measured): the bet dock sits 2 px below the table's last row at this height. The dock is sticky, so at 844 px it is stuck to the viewport's bottom and its 8 px margin does not apply; at other heights the dock overlaps the table rather than leaving a gap. Same trade-off as set 240. Decision: no change; recorded.
+- Item 4, Vault Rush at 1280 by 800 (reviewed): drum reels, Hold and Win line, Turbo and Auto, the balance row and Spin fit the cabinet. No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five reviews, each with its check:
+  1. Roulette at 1024 by 768 (reviewed): the sticky roulette dock against the table after UI-L271-1. Check: screenshot and review recorded.
+  2. Dice at 390 by 844 (2x), reviewed for the dice panel's gap to the bet row, measured. Check: the gap is 8 px or more in flow, or the review records why not.
+  3. Keno at 1280 by 800 (1x), reviewed after UI-L272-1 (the bet row and the board). Check: screenshot and review recorded.
+  4. Lobby at 1280 by 800 (1x) after set 255 (no visible change since). Check: screenshot and review recorded.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (roulette at 1024 screenshot).
