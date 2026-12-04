@@ -31853,4 +31853,12 @@ Queue, each with its files and check:
   4. Dice readout labels ('MULTIPLIER', 'PAYOUT ON WIN', 'PROFIT ON WIN') sit on one baseline at 390. Check: label tops differ by at most 2 px.
   5. Mines multiplier and profit numbers share a baseline at 390 (the new 28 px size). Check: their text bottoms differ by at most 3 px.
 - Next: item 1 of set 414 (keno and dice at 320 by 568).
+- 2026-12-04: set 414 item 1 (keno and dice at 320 by 568, 2x): keno shows lamps cut at the board's edges (the art lane's bg-keno.svg; request logged in cross-lane.md, no ui change); dice clean. Items 2 to 5 PASS: keno labels 0 px off centre (80 cells); lobby hero, progress card and first tile share a left edge at 1280 (138 px); dice readout labels share a top (626 px) at 390; mines multiplier and profit end on one line (289 px) at 390.
+- Queue for set 415, five items, each with its check:
+  1. Roulette at 320 by 568 (screenshot): the chip row, the bet line and Spin are all reachable without sideways scroll. Check: sideways 0 and Spin in the document (bottom under the page height).
+  2. Slots at 320 by 568 (screenshot): the Spin button and the Balance/Win stats do not overlap. Check: the bounding boxes of `.spin` and the stats do not intersect.
+  3. Lobby at 390 by 844 (screenshot): the 'Your numbers' button, the hero and the daily card keep a 12 to 20 px gap between them. Check: gaps measured between `.hero`, `.daily` and the 'Your numbers' button are 12 to 20 px.
+  4. Mines at 390 by 844 with a round in progress: the 'Cash out' button and the multiplier stay in view. Check: `Cash out` bottom is under 844 after a reveal.
+  5. Keno at 390 by 844 with 10 numbers picked: the Play button is in the sticky bet line and is visible at scroll 0. Check: the Play button's top is under 844.
+- Next: item 1 of set 415 (roulette at 320).
 
