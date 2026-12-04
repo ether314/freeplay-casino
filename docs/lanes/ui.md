@@ -1788,7 +1788,12 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `strike`.** DONE (2026-12-04). `shots --after strike --count 6 --widths 390 --out <scratchpad>/lap1082-390` (a new, empty folder) covered lockpick, dig, memory, slots, gem3d and vaultrush; twelve frames, every first and scrolled frame read. `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds (six action buttons measured; no stage measured); `return-text` 0 mismatches, but it found no header returns, and `return-text --paytable` likewise (no Paytable opened). The header check does not apply to these six: their headers state no return, and the slot copy states its return only in the Auto spins note, which is in code (`slots.js` lines 387 to 391) and is not on the first frames. The returns were therefore checked against the simulators: Gem Rush 101% (`simulate-slots-exact.mjs` 101.0000%); Gem Rush Boost 102% (102.0000%); the default machines 99% (99.0000%, Pretty Girls, Seven Sins). Vault Rush 99% (`simulate-holdwin.mjs` 99.0499%, exact); Vault Rush Boost 102% (102.0880%). `simulate-slots.mjs` is a Monte Carlo of the default paytable, 98.79% over 5,000,000 spins; it prints no error figure, so its 0.21 gap to the exact 99.0000% is not judged here. Math constants agree with the copy: ten lines (`LINES` = 10 in `slots-math.js`) and Vault Rush's Hold & Win trigger of six coins (`TRIGGER` = 6 in `holdwin-math.js`). Gem Dig: three gems, 30 points each, twelve digs, perfect 90 (`dig.js` line 20; `dig-field.js` line 17). Gem Pairs: top 120, and 4 off per attempt past eight (`memory.js` lines 11 to 12 and 24), so 120 of 120 shows before any attempt, as its copy says. Lockpick: ten guesses, scoring (11 − n) × 10 (`lockpick.js` lines 1 to 3); its copy gives no figure. No cent figure appears beyond the stakes shown. Layout: no sideways scroll and no fold. No change. Coverage limit, not changed: `return-text --paytable` opens a Paytable only where the header states a return, so the slot Paytable dialogs were not compared with these figures. Cursor for item 2: `vaultrush`.
 2. **Review lap at 1280 px from the cursor item 1 leaves (`vaultrush`).** DONE (2026-12-04). `shots --after vaultrush --count 6 --widths 1280 --out <scratchpad>/lap1082d` (a new, empty folder) covered blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten and sumtotenboost; eight frames, each first frame read (six), with the second frames of the two blackjack routes unread. `audit --ids --widths 1280` exit 0 (clean); `fold-check` 0 folds (six action buttons measured; no stage measured); `return-text` 0 mismatches (five header returns, one body return checked); `return-text --paytable` 0 mismatches (no Paytable opened). Returns against the simulators and math: Blackjack Boost 102% (`simulate-blackjack` 101.9892%, with naturals at the closest two-decimal pay, 2.20 to 1; the note says 101.99%); the base blackjack's 3:2 return is 99.0993%, and its header states no return. Dice Climb 96%: each pick is k safe rolls, with chance (2/3)^k, paying 1 + p, so (2/3)^k × (1 + p) = 0.96 exactly for pills 0.44, 1.16, 2.24, 3.86 and 6.29 to 1. Dice Climb Boost 102%: pills 0.53 (exactly 102%), 1.3 (102.22%), 2.44 (101.93%), 4.16 (101.93%) and 6.75 (102.06%); the copy's 101.93% to 102.22% range holds. Sum to Ten 96%: chances 1/6, 11/24, 5/18 and 7/72; pills 4.76, 1.09, 2.46 and 8.87 give 96.00%, 95.79%, 96.11% and 95.96%, and the copy's 95.79% to 96.11% range holds. Sum to Ten Boost 102%: pills 5.12, 1.23, 2.67 and 9.49 give 102.00%, 102.21%, 101.94% and 101.98%; the copy's 101.94% to 102.21% range holds. No cent figure appears on these six first frames, so the cents check does not apply. Layout: no sideways scroll and no fold. No change. Cursor for block 1083 (a lap block, mod 3 = 0): `sumtotenboost`.
-3. **Full audit and gap audit in the background.** NEXT (after items 1 and 2). First `git fetch -q origin main && git diff --stat 2c71d33f..origin/main` (`2c71d33f` is the gap baseline set by block 1079). Then one background job runs `node tools/ui/audit.cjs all --report <scratchpad>/all1082.txt` and `node tools/ui/audit.cjs gap --report <scratchpad>/gap1082.txt`, with the subshell's `$!` written to `.git/lane-waiting` and one wait for its exit (never polled); the pid is not taken from `pgrep -f`. Each report must end `DONE exit=0`, with `ALL: clean` and `GAP: clean`. Then record the result here, move the gap baseline to the commit audited, and delete `.git/lane-waiting`.
+3. **Full audit and gap audit in the background.** DONE (2026-12-04) on `c1620ad1`. `git fetch -q origin main && git diff --stat 2c71d33f..origin/main` showed four files: CHANGELOG.md, docs/lanes/art.md, docs/lanes/ui.md and `css/app.css`. The `css/app.css` change is commit 27034f08 (UI-W384): on phones 600 px tall or less, the Lucky Wheel's result line moves above the bet dock. It applies only at those heights, so the 390 by 844 frames in this block do not show it; the audit covers it. One background job (`bvnzf2afr`) ran `all` and then `gap`, with the subshell's `$!` in `.git/lane-waiting` and one wait for its exit; the file was gone afterwards. `all1082.txt` ends `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` and `DONE exit=0`. `gap1082.txt` ends `GAP: clean (280 screens at 1280 px; 249 with a line under a stage, 31 with no line)` and `DONE exit=0`. The counts at `2c71d33f` were 250 and 30, so one screen that had a line under a stage now has none. The report names no screen, so it is not identified; the gap check accepts either count and raised no finding. The gap baseline moves to `c1620ad1`, the tree these audits ran on.
+
+## Laps backlog 1083 (2026-12-04: the laps run from `sumtotenboost`; 1083 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1083 is complete when items 1 and 2 are done)
+
+1. **Review lap at 390 px from `sumtotenboost`.** NEXT. Check, as written: `shots --after sumtotenboost --count 6 --widths 390 --out <scratchpad>/lap1083-390` (a new, empty folder; check first that it does not exist, since a stale one stops the run), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check`; `return-text` and `return-text --paytable`; the returns, pills and cents against the simulators and math. Record the printed cursor for item 2.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1083d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `fold-check`; the same return, pill and cent checks. Record the printed cursor for block 1084 (a lap block, mod 3 = 1).
 
 ## Laps backlog 1075 (2026-12-04:
 
@@ -8580,6 +8585,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-04: Audit block 1082 done: laps from `strike` (390 px: lockpick, dig, memory, slots, gem3d, vaultrush; 1280 px from `vaultrush`: blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost), all clean with no code change. Every stated return matches its simulator or math (Blackjack Boost 101.99%, Dice Climb 96% and Boost 102%, Sum to Ten 96% and Boost 102%, Gem Rush 101% and Boost 102%, Vault Rush 99% and Boost 102%). Coverage limit, not changed: `return-text --paytable` opens a Paytable only where the header states a return, so the slot Paytable dialogs were not compared. `ALL` clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9) and `GAP` clean (249 with a line, 31 without) on `c1620ad1`; the gap baseline moves to it. Usage: weekly figure: not visible; five-hour figure: not visible. Next: block 1083 from `sumtotenboost` (items 1 and 2 laps).
 - 2026-12-04: Laps block 1081 done: 390 px lap from `firsttail` (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel) and 1280 px lap from `wheel` (whack, stack, reaction, catch, echo, strike), all clean with no code change. Every return matches its simulator or the math: Coin Pattern 96% and Boost 102%, First Tail Boost 102%, Random Walk 96% and Boost 102%, Lucky Wheel 102%. The six arcade routes state no return, and their figures match their code. Usage: weekly figure: not visible; five-hour figure: not visible. Next: block 1082 from `strike` (items 1 and 2 laps; item 3 the full and gap audits on origin/main, now 99b50aa1).
 - 2026-12-04: Laps block 1080 done: 390 px lap from `pickrank` (pickcolor, pickcolorboost, pickrankboost, picksuit, picksuitboost, rps) and 1280 px lap from `rps` (firsttail, plus3, plus3boost, rpsboost, threecolor, threecolorboost), all clean with no code change; every return matches its simulator (Pick a Color Boost 101.96%, Three of a Color Boost 102.12%, 21 Plus Three Boost 101.99%); laps block 1081 is next from `firsttail`
 - 2026-12-04: Audit block 1079 done: item 3 full `audit all` ALL clean (layout 280, contrast 564, keyboard 281, arcade HUD 9; DONE exit=0) and `audit gap` GAP clean (280 screens; 250 with a line, 30 without; DONE exit=0) on `2c71d33f`; the gap baseline is now `2c71d33f`; laps block 1080 is next from `pickrank`
@@ -24022,6 +24028,20 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 4 (lobby caption hover at 844 by 390, `text-contrast --hover --hover-wait 1500`, in background), then item 5 (landscape pill focus ring probe).
+## Sixth Vision set results (2026-12-04)
+- 4. Lobby caption hover at 844 by 390: 280 measured, lowest 11.98:1. Pass.
+- 5. Landscape focus ring reached by Tab: 7 presses to "All games · 280"; 2px solid white outline, gold glow, `:focus-visible`. Pass.
+- Found by the other checks: `name-check.cjs` exited 1 since the progress H1 change (479b350b): it looked for `.pg-head h2`. Fixed in `tools/ui/name-check.cjs` (shared tooling, now `.pg-head :is(h1, h2)`), exit 0, every route names its tile.
+- Also run, all passing: text-widows 0, dialog-widows 0, title-check 0, return-text --lobby 0 mismatches, fold-check 0 folds, picture-gap 0 under 10 px, arcade-hud ok, progress heading contrast lowest 15.17:1, progress audit at 320 and 390 clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventh Vision set (2026-12-04), each with its check
+1. Progress route keyboard (`audit.cjs keyboard --ids progress`): clean, exit 0. Pass.
+2. Result overlap at 390 by 568 (`result-overlap.cjs --width 390 --height 568`): clean, 15 of 15, exit 0. Pass.
+3. Result overlap at 375 by 667 (`--width 375 --height 667`): exit 0, recorded with the count. Next.
+4. Progress route at 844 by 390: no sideways scroll and the Settings heading reachable (a probe: `scrollWidth` at 844 by 390 equals the viewport, and the Settings heading's top is within the document). Next.
+5. Keep `name-check.cjs` in the list of checks run before a heading or title change, since it caught the H1 change one commit late. Recorded here; no code.
+- Next: seventh-set item 3 (result overlap at 375 by 667).
 
 ## UI-W387 result (2026-12-04): sixth Vision set, item 4 (lobby caption hover at 844 by 390)
 - `text-contrast --route lobby --sel ".tile-blurb" --width 844 --height 390 --hover --hover-wait 1500` (background, one wait on its pid): PASS, 280 measured, 0 exempt. Lowest 11.98:1, highest 11.98:1 (every caption reads at the same colour and background).
@@ -24054,3 +24074,46 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventh-set item 3 (fold-check on the games touched this run).
+
+## UI-W391 result (2026-12-04): seventh Vision set, items 3 and 4
+- Item 3, `node tools/ui/fold-check.cjs`: exit 0. 280 routes, 276 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the 8 to 24 px band. Wheel, dice and roulette are not named.
+- Item 4, reduced-motion shine probe (390 by 844, lobby first tile, hover, read at 150 ms): reduce parks the shine at -422.4 px; without reduce it moves (-414.7 px at 150 ms). The parked value matches the earlier reading.
+- Decision: no change for either.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventh-set item 5 (lobby text under 11 px at 844 by 390 is zero; check `small-text.cjs --below 11` on lobby).
+
+## UI-W392 result (2026-12-04): seventh Vision set, item 5 (lobby text under 11 px)
+- `node tools/ui/small-text.cjs --below 11 --ids lobby`: exit 0. Text elements under 11 px at 390 px: 0. CSS-size under 11 px: 0.
+- Decision: no change. The seventh Vision set is complete (items 1 to 5 measured, all clean, no fixes needed).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the eighth Vision set (five items, each with its check) from the lane goal, covering game screens at 1280 px (desktop), the Paytable dialogs at 320 px, and the arcade mini-games' stat boxes (`tools/ui/arcade-hud.cjs`). Start item 1 in the same turn.
+## Seventh Vision set results (2026-12-04)
+- 1. Progress keyboard at 1280: clean, exit 0. Pass.
+- 2. Result overlap at 390 by 568: clean, 15 of 15. Pass.
+- 3. Result overlap at 375 by 667: clean, 15 of 15. Pass.
+- 4. Progress at 844 by 390 (probe): no sideways scroll (scrollWidth 844 = viewport), one H1, six section headings, Settings heading at document y 4206 (reached by scrolling). Pass.
+- 5. Recorded as a note (no code): `name-check` was one commit late on the H1 change, so run it with any heading or title change.
+- Also run: headings.cjs clean (281 routes, one title heading each); small-text at 320 by 568: 0 text elements under 11 px across 281 routes.
+- Gap found: `headings.cjs` checks one title heading per route but not skipped levels, which is how the progress H1-to-H3 jump got past it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Eighth Vision set (2026-12-04), each with its check
+1. `headings.cjs` also flags a skipped level (an H1 or H2 followed by a heading two levels down, with no level between) on each route at 390 px. Files: `tools/ui/headings.cjs`. Check: exit 0 on the current tree, and a `--control` run that makes one skip on purpose exits 1.
+2. Layout audit at in-between widths for the progress and lobby routes (`audit.cjs --ids progress,lobby --widths 360,414`). Check: exit 0, recorded.
+3. Paytable and "Your numbers" focus return at 320 (`focus-return.cjs --width 320`). Check: exit 0, recorded.
+4. Title sizes at 320 (`title-sizes.cjs --width 320`): at most two per width. Check: exit 0.
+- Next: eighth-set item 1 (teach `headings.cjs` about skipped levels).
+
+## Eighth Vision set (2026-12-04): queue with checks
+1. Arcade stat boxes at 320 and 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0. DONE: clean (UI-W393).
+2. Dialog text at 390 px (Your numbers and every Paytable). Check: `node tools/ui/dialog-widows.cjs` exits 0. DONE: clean, 0 one-word last lines in 602 paragraphs (UI-W393).
+3. Focus returns to the opener after Escape, at 390 px. Check: `node tools/ui/focus-return.cjs` exits 0.
+4. Desktop 1280 px game screens: result-line contrast for the dice game. Check: `node tools/ui/result-contrast.cjs --ids dice --width 1280 --tries 16` exits 0.
+5. Landscape game screens (844 by 390): no sideways scroll, no clipped dialog. Check: `node tools/ui/landscape-check.cjs` prints no finding.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W393 result (2026-12-04): eighth Vision set, items 1 and 2
+- `node tools/ui/arcade-hud.cjs --widths 320,390`: exit 0. No overflow and no "null" text on the nine arcade routes.
+- `node tools/ui/dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines.
+- Decision: no change for either.
+- Next: eighth-set item 3 (focus-return).
