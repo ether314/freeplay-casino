@@ -36,6 +36,10 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Gem Rush tile at 1.34x and 1.5x takes a 240 px copy
+
+The tile's copy for 1.26x to 1.5x density is now 240 px, not 288. On a phone held sideways at 1.34x, the 288 drew 1.56 times its box, and the 240 draws 1.30 times and reads 47.3 dB. The 240 weighs 40 KB, against 56 KB for the 288. On an upright phone at 1.5x the tile reads 41.8 dB, the target, where the 288 read 47.2 dB. 1.25x, 2x and 3x are unchanged.
+
 ## Art lane: the sideways phone's centre crown and diamond fit their boxes at 1.25x to 1.5x
 
 On a phone held sideways (667 by 375 and 844 by 390), the lobby's centre crown and diamond drew copies up to 1.84 times their box at 1.25x, and at 1.5x the 192 copies drew 1.53 to 1.54 times. The vault's crown now takes its 144 copy at 1.25x and at 1.5x, and the centre diamond takes its 144 copy at those densities too, on windows where it draws about the size of that copy. At 1.34x the 667 by 375 centre diamond reads 47.8 dB, where its 144 copy read 38.8 dB. Phones held upright and desktop windows are unchanged.

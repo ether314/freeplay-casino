@@ -30553,3 +30553,9 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the Clear search button's pressed state at 390 px (`.no-match-clear:active`). Check: measured offset recorded.
 - Next: item 2 (ENTER keyboard focus ring at 390).
+
+## Three-hundred-and-thirty-seventh set (2026-12-04): keyboard focus ring on the tile passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, keyboard focus on a tile at 390 px: the focus lands on the tile link (the ENTER span is `aria-hidden`, so it is not a stop of its own). The tile shows a solid 3 px white `:focus-visible` outline, clearly visible on the gold frame. Pass; no change.
+- Items 1, 3, 4 and 5: item 1 waits on the features lane; item 3 (filter chip pressed state) and item 5 (Clear search pressed state) carried; item 4 runs after any change.
+- Next: item 3 (filter chip pressed state at 390).
