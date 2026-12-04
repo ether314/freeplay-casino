@@ -31015,3 +31015,40 @@ Queue, each with its files and check:
   4. The `.tile-play` pill's `letter-spacing` at 320 px: the word ENTER fits its 44 px pill with the spacing. Check: the text width against the pill width recorded (no overflow).
   5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette` smoke on the merged main: both pass before each push.
 - Next: item 2 (the tile title line-height ratio at 1280 px).
+
+## Three-hundred-and-sixty-ninth set (2026-12-04): tile title line-height 1.50 at 1280 px passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `.tile-title` at 1280 px: 19 px, line-height 1.50 (28.5 px). Above the 1.2 floor. Pass; no change.
+- Item 1: no features reply on the progress card. Items 3 to 5 carried to the next set (item 3 is a size decision that needs the 320 px row count measured before and after).
+- Next: item 3 (the chip label at 12 px at 320 px: row count before and after).
+
+## Three-hundred-and-seventieth set (2026-12-04): chip label 12 px rejected (one chip overflows); 11.5 px kept
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the chip label at 320 px: at 12 px the row count stays at 3 and no chip grows taller, but one nowrap chip overflows its own box (`scrollWidth` above `clientWidth`). The 11.5 px rule at line 687 (for 360 px and below, nowrap) fits every label, so it stays. Rejected; no change. Decision recorded: 11.5 px is the chip size at phone width, and the 11 px floor is met.
+- Item 1: no features reply on the progress card. Items 4 and 5 carried (item 4, the ENTER letter-spacing, is the next measure).
+- Next: item 4 (the ENTER pill's text width against its pill at 320 px).
+- 2026-12-04: Set 310 closed: Vision 90 PASS (12 roulette outside cells, min 44 px at 1024 by 768). Vision 91 PASS (scrollHeight 1065 before and after 50 dice rolls at 390 by 844). Vision 92 PASS by construction (the hidden 'Balance ' span is static; only the amount changes). Vision 93 PASS (283 routes, 280 tiles, the other three pages are the lobby, Arcade and 'Your numbers').
+- Set 311 (Vision 94 to 98, new, from a fresh angle: a player who returns after a week and a player on a slow connection):
+  - Vision 94: the 'Your numbers' dialog opens with its first control focused. Check: after opening, `document.activeElement` is inside the dialog at 390 by 844.
+  - Vision 95: the game screens show the same 'Back to lobby' link at 320 by 568. Check: every game's `a.back` is visible and has text.
+  - Vision 96: the win banner text is in the DOM before its animation, so a screen reader can read it. Check: the banner element has text content when it is added.
+  - Vision 97: the lobby's 'Skip to games' link is visible on focus. Check: its bounding box is on screen when focused at 390 by 844.
+  - Vision 98: the roulette history strip has an accessible name. Check: `.rl-history` (or the history element) has `aria-label` or a heading.
+- Next: Vision 94.
+
+
+## Three-hundred-and-seventy-first set (2026-12-04): ENTER text fits its pill at 320 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, the ENTER pill at 320 px: 103 by 44 px; the word is 65 px wide with 1.6 px letter-spacing, inside the pill with 19 px to spare on each side. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit and smoke): not run (no change in this set).
+- The previous queue (set 368) is closed: item 2 passed (set 369), item 3 rejected (set 370), item 4 passed (this set). Item 5 is the standing check for any change.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby's `.tile-frame` border at 1280 px against the page ground: the gold frame's contrast (3:1 for a non-text edge, WCAG 1.4.11) recorded. Check: ratio recorded; a change only if below 3:1.
+  3. The `.badge` (NEW) at 390 px on a tile: whether it sits clear of the tile's top edge (no clip). Check: its top against the tile's top recorded (0 px or more inside).
+  4. The lobby's `.game-search` placeholder and value at 320 px: the input's text is 16 px (no iOS zoom). Check: the font size recorded; set 348 measured 16 px at 390 px; confirm at 320 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette SMOKE_JOBS=6 node tools/playtest/smoke.cjs` both pass before any push that changes css or js.
+- Next: item 2 (the tile frame's non-text contrast at 1280 px).
+- 2026-12-04: Vision 94 PASS: opening 'Your numbers' at 390 by 844 moves focus inside the dialog (onto Save). Vision 97 PASS: the 'Skip to games' link is on screen when focused (top 8 px, 146 px wide at 390 by 844).
+- Open in set 311: 95 (Back link at 320), 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 95.
+
