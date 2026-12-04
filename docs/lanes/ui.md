@@ -26700,5 +26700,10 @@ Queue, each with its files and check:
 2. PASS: stat-align at 414 by 736, 284 routes clean.
 - Forty-seventh set: complete; no fault.
 
+## Forty-eighth set (2026-12-04), each with its check
+1. REVIEW.md line 27, Let It Ride win at 390 by 844: the coin shower covers the result line for a second after a win. Measure it (a probe at the result line's centre during the shower: `document.elementFromPoint` should return the result line or its text, not a coin). Check: the hit-test result recorded; if the coin layer takes the point, the fix is `pointer-events` or the layer's z-order (feel lane's file: report it in `docs/lanes/cross-lane.md` with the measurement, do not change it).
+2. REVIEW.md line 62, Edge Walk win at 390 by 844: the same measurement on the achievement toast and the result line. Check: as item 1.
+- Next: forty-eighth-set item 1 (Let It Ride result-line hit test).
+
 ## Next
-- Write the forty-eighth set with a concrete check and start its first item. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Forty-eighth set item 1. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
