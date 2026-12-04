@@ -27513,3 +27513,15 @@ Queue, each with its files and check:
 5. The Numbers dialog's Save button is reachable at 320 by 568 without leaving the dialog (check: Save's box is inside the dialog's visible area).
 - Next: seventy-seventh-set item 3 (reduced motion on the backdrop).
 
+
+## Hundred-and-ninety-third set (2026-12-04): picture review of the Arcade hub at 1280 by 800; five Vision items queued
+- Review: a single narrow column (216 to 1063 px) under the title, with a run of short lines above the pick banner. Measured: the header lines are 16 px (subtitle, "Whack-a-Gem", "0 of 35 achievements") and 13 px ("Next in the arcade", "Arcade 0 of 15 achievements", "9 mini-games", "0 picks claimed", "Level 1 · Newcomer", "Daily chests pay 10 to 50 XP"). The gaps between consecutive lines run from 30 to 89 px. "No plays yet." sits between the stats and the buttons with no heading.
+- The header is built by the features lane (`js/features/arcade.js`); any fix there is a cross-lane change, so the first queued item asks for the measurement only.
+- Queue (each with its check):
+  1. UI-L193-1: the Arcade header's line gaps fall within 12 px of each other at 1280 by 800 (probe the tops of the header's text lines; now 30 to 89 px). Files: css/minigames.css or css/app.css (a header spacing rule), via a cross-lane entry if the features lane's file changes.
+  2. UI-L193-2: the header uses two text tiers only: 16 px for the links and the headline, 13 px for stats (probe the distinct font sizes in the header; now 16 and 13 with no other tier).
+  3. UI-L193-3: "No plays yet." is a real label or heading, not a bare paragraph (probe its tag and role; check it has a heading role or a class that styles it as a label).
+  4. UI-L193-4: at 1280 by 800 the first mini-game card's top is at or above 800 px (probe the first card's top; now the cards are below the fold).
+  5. UI-L193-5: the Arcade column's width matches the lobby's content column (probe `.game` width against the lobby's `.tiles` width at 1280).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L193-1 (measure first, then decide the spacing rule).
