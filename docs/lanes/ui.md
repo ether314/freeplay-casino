@@ -25531,3 +25531,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - A no-match query ("zzzqx") at 390 by 844: the count line ("0 games match") sits above the field, and the `.no-match-clear` control is 46 px tall. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixty-eighth set, Vision item 5 (Play money page at 1280 px: card centred, text column no wider than about 720 px).
+
+## Sixty-eighth set (2026-12-04): Vision item 5 checked (Play money card at 1280 px); next five written
+- Play money at 1280 by 800: the `.pm-page` card is 640 px wide and centred (offset 0 px from the viewport centre); the bullet list is 550 px wide, under the 720 px ceiling. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Lobby header Sound button at 1280 px: its focus outline is visible on Tab (solid 3 px).
+  2. Lobby "Play money" link at 1280 px: the link's text is at least 11 px (`small-text.cjs --below 11` lists no lobby line).
+  3. Game screen header at 320 px: the title does not wrap to a third line (its height stays under 3 line-heights).
+  4. Progress page "Your numbers" card at 1280 px: the card is centred (offset under 4 px) on the same basis as the dialog check.
+  5. Lobby tile grid at 320 px: each tile's PLAY text stays on one line (`.tile-play` height under 24 px).
+- Next: the sixty-ninth set, Vision item 1 (Sound button focus outline on Tab at 1280 px).
