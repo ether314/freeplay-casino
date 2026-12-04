@@ -34076,6 +34076,12 @@ Queue, each with its files and check:
   - After the fix: `--below 12 --width 1024 --height 768`: 0 items across 284 routes (before: 37 on roulette and rouletteboost). `--below 12` at 390 px: 0 across 284 routes (still 0 after the change).
   - Nothing in the game files changed. The set 485 decision stands: the roulette wheel labels are hidden under the 3D wheel by default.
 - Set 486 item 1 done. Next: set 486 items 2 to 5: write them into the Vision list (the 12 px check at 360 px and 1280 px, with the new tool), and start the first.
+- Set 486 queue, items 2 to 5 (each with its check):
+  2. The 12 px text floor at 1280 by 800 (desktop, not only phones). Check: `node tools/ui/small-text.cjs --below 12 --width 1280 --height 800` exit 0 with 0 items; any item found is fixed in the file that owns it, or recorded as a decision.
+  3. The 12 px floor at 768 by 1024 (tablet portrait). Check: `node tools/ui/small-text.cjs --below 12 --width 768 --height 1024` exit 0 with 0 items.
+  4. The fixed sweep's landscape phone (844 by 390). Check: `node tools/ui/small-text.cjs --below 12 --width 844 --height 390` exit 0 with 0 items.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 320,390,1024` exit 0 after any change from items 2 to 4. Check: that command exits 0.
+- Next: set 486 item 2 (the 12 px floor at 1280 by 800).
 
 ## Four-hundred-and-eighty-sixth set (2026-12-04): small-text is route-order independent; the roulette count was a timing race
 - Usage: weekly figure: not visible; five-hour figure: not visible.
