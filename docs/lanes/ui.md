@@ -34773,3 +34773,26 @@ Queue, each with its files and check:
   4. The lobby's search row at 340 by 600: screenshot read by eye; record. Check: as the earlier screen reviews.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 516 (the lobby header at 340 and 341 px).
+
+## Five-hundred-and-sixteenth set (2026-12-04): closes set 515; queues set 516 (the 340 px rule's edge, and the bet rows at 360)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 516, five items, each with its check:
+  1. The lobby header at 340 by 600 and at 341 by 600 (the edge of `UI-H510-1`): a probe reads the header height at each width. Check: both are 120 px or less, and neither scrolls sideways; record both figures.
+  2. Keno's bet row at 340 by 600 and 341 by 600 (the edge of `UI-K513-1`): the dock probe of set 514. Check: every item inside the dock at both widths.
+  3. The bet rows at 360 by 740 for mines, roulette, blackjack and dice: the same dock probe. Check: no item outside its dock.
+  4. The lobby's search row at 340 by 600: screenshot read by eye; record. Check: as the earlier screen reviews.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 516 (the lobby header at 340 and 341 px).
+- Set 516 results (2026-12-04): item 1 PASS: the lobby header is 113 px at 340 by 600 and 117 px at 341 by 600, no sideways scroll, so the rule's edge is clean. Item 2 PASS: keno's dock at 340 by 600 and 341 by 600, no item outside. Item 3 PASS: the bet rows at 360 by 740 for mines, roulette, blackjack and dice, none outside. Item 4 PASS by eye: lobby search "bingo" at 340 by 600 shows "1 game matches 'bingo'". A minor note, no change: the "Player-favored · 127" filter text fills its pill nearly edge to edge at 340 px, but it sits inside the pill. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 517 to be queued at the start of the next pass.
+
+## Five-hundred-and-seventeenth set (2026-12-04): closes set 516; queues set 517 (filter text fit, tap sizes at 320 px)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 517, five items, each with its check:
+  1. Lobby filter pills at 320 and 340 px: a probe compares each `.filter`'s scrollWidth with its clientWidth, to find any clipped text. Check: no pill clips its text at either width; if one does, record the label and fix it in `css/app.css` for widths up to 340 px.
+  2. Lobby tap sizes at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --ids lobby`. Check: exit 0; any target under 44 px is recorded with its size.
+  3. "Jump to the games" button at 320 by 568: a probe reads its height. Check: 44 px or more.
+  4. Dice's back link and game-head controls at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --ids dice`. Check: exit 0; any target under 44 px is recorded.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 517 (filter text fit at 320 and 340 px).
