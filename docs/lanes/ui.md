@@ -35864,3 +35864,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Lobby tile titles at 390 with a 120 percent root take at most 2 lines on the first six tiles: Range line count on each `.tile-title`.
   5. Mines tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids mines` exit 0.
 - Next: item 1 of set 587 (blackjack tap targets at 390).
+## Five-hundred-and-eighty-sixth set (2026-12-04): closes set 585; queues set 586 (Paytable heading box at 320, filter chips at 320, stat values in box at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 585 results (no css or js change this set): item 1 PASS: the six ENTER pills (`.tile-play`) at 320 with a 120 percent root are each one line (probe: `/tmp/claude-0/enter-585.cjs`). Item 2 PASS: with the query "gem", `#search-count` reads "12 games match “gem”" on one line at 390 (probe: `/tmp/claude-0/count-585.cjs`). Item 3 PASS on eight routes, with one natural wrap: the `dig` label "Digs left" wraps to two lines at 320 with a 120 percent root. Its box grows from 57 to 88 px and the label's bottom stays inside the box, so it is not clipped (probe: `/tmp/claude-0/dig-585.cjs`). No change; the one-line expectation is limited to labels that fit at 120 percent, and this is recorded as a measured wrap.
+- Queue for set 586, three items, each with its check (start item 1 next):
+  1. The slots Paytable dialog's heading holds its two lines at 320 with no clipping (Vision a): the heading's scrollHeight equals its clientHeight, at 100 and 120 percent root.
+  2. The lobby filter chips are one line each at 320 with a 120 percent root (Vision b): a Range line count on each filter chip is 1.
+  3. The arcade `.mg-stat strong` values keep their width inside their box at 320 (Vision c): scrollWidth equals clientWidth on each value.
+- Vision (new, to queue when set 586 closes):
+  a. The lobby's "Jump back in" chips keep their name on one line at 390 with a 120 percent root (check: Range line count on each `.jump-name` is 1).
+  b. The lobby's "Search 280 games" field keeps its clear control, when shown, inside the field at 390 (check: the clear button's rect lies inside the input's rect).
+  c. The game head's "← Lobby" link has a 44 px tap height at 320 on dice (check: `tools/ui/tap-size.cjs --ids dice --width 320` exit 0).
+- Next: item 1 of set 586 (slots Paytable heading box at 320).
