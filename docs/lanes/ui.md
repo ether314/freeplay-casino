@@ -31026,3 +31026,12 @@ Queue, each with its files and check:
 - Item 3, the chip label at 320 px: at 12 px the row count stays at 3 and no chip grows taller, but one nowrap chip overflows its own box (`scrollWidth` above `clientWidth`). The 11.5 px rule at line 687 (for 360 px and below, nowrap) fits every label, so it stays. Rejected; no change. Decision recorded: 11.5 px is the chip size at phone width, and the 11 px floor is met.
 - Item 1: no features reply on the progress card. Items 4 and 5 carried (item 4, the ENTER letter-spacing, is the next measure).
 - Next: item 4 (the ENTER pill's text width against its pill at 320 px).
+- 2026-12-04: Set 310 closed: Vision 90 PASS (12 roulette outside cells, min 44 px at 1024 by 768). Vision 91 PASS (scrollHeight 1065 before and after 50 dice rolls at 390 by 844). Vision 92 PASS by construction (the hidden 'Balance ' span is static; only the amount changes). Vision 93 PASS (283 routes, 280 tiles, the other three pages are the lobby, Arcade and 'Your numbers').
+- Set 311 (Vision 94 to 98, new, from a fresh angle: a player who returns after a week and a player on a slow connection):
+  - Vision 94: the 'Your numbers' dialog opens with its first control focused. Check: after opening, `document.activeElement` is inside the dialog at 390 by 844.
+  - Vision 95: the game screens show the same 'Back to lobby' link at 320 by 568. Check: every game's `a.back` is visible and has text.
+  - Vision 96: the win banner text is in the DOM before its animation, so a screen reader can read it. Check: the banner element has text content when it is added.
+  - Vision 97: the lobby's 'Skip to games' link is visible on focus. Check: its bounding box is on screen when focused at 390 by 844.
+  - Vision 98: the roulette history strip has an accessible name. Check: `.rl-history` (or the history element) has `aria-label` or a heading.
+- Next: Vision 94.
+
