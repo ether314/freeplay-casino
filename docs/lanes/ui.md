@@ -25830,3 +25830,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `.pg-bar` on progress at 390 by 844: 324 by 10 px, above the 8 px floor. Unchanged after the later merges. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-fourth set, Vision item 5 (lobby header controls at 390 px: all six outermost controls at least 44 px tall, probed as the outermost-element rule from the sixty-second set).
+
+## Ninety-fourth set (2026-12-04): Vision item 5 checked (lobby header controls at 390 px); the batch is done
+- The lobby header's outermost controls at 390 by 844: "Freeplay" (the brand), "Sound on", "⋯" and "Your numbers", each 44 px tall. The check passes. No change.
+- The balance element was not counted: it is inside the header's controls, and the outermost rule drops it when a control contains it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five Vision items of the batch (ninetieth to ninety-fourth sets) are checked. The next set is the ninety-fifth: a fresh review from the lane goal at 320 by 568 px, with five new items written from what it finds, then the first one started.
