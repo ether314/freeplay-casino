@@ -26924,4 +26924,17 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 2 (the progress page's "Your progress" links at 390 px against the gold card edge).
 
+## Hundred-and-seventy-first set (2026-12-04): Vision items 2 to 5 checked; five new Vision items
+- Item 2, progress page links: contrast audit `--ids progress` clean at 390 and 1280 px. Pass, no change.
+- Item 3, Undo, Clear and Repeat last at 320 px: each label renders on one line (Range rects, roulette and wheel). Pass, no change.
+- Item 4, wheel table row height 44 px: withdrawn. The rows are read-only text (wheel.js has no handlers on them), so the 44 px tap-target rule does not apply. Rows measure 30 px and read fine. No change.
+- Item 5, lobby hero frame at 320 and 390 px: the `::before` frame is inset 8 px and the hero keeps its 16 px gutter at both widths. Pass, no change.
+- Vision (new, each with its check):
+  1. Progress page at 390 px: the gold card edge on the "Your progress" heading block is 1 px solid; check the heading's left text edge sits at the same x as the card's content padding (probe both boxes).
+  2. Lobby tile ENTER pill at 320 px: check the pill's text is one line and its box is 44 px or more tall (probe `.tile-play`).
+  3. Dice at 390 px: check the stat tiles `.dice-stat` share one height across a row (probe the tile boxes).
+  4. Roulette at 320 px: check the status line's text is 11 px or more (`small-text.cjs --below 11 --ids roulette`).
+  5. Slots at 390 px: check the reel frame keeps a 16 px side gutter at the widest viewport the layout allows (probe the frame box against the viewport).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 1 (progress heading left edge against the card's content padding at 390 px).
 - 2026-12-04 (ui, fifty-second set): headings check clean at 1280 by 800 (284 routes; `--width`/`--height` added). Next: fifty-third set, small text and picture gaps at 1280 by 800 (see its section above).
