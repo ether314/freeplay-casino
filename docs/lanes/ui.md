@@ -28542,6 +28542,21 @@ Queue, each with its files and check:
   5. The Paytable dialog at 1024 by 768: its height is 768 px or less (probe).
 - Next: Vision item 1 (the audit at 1024 px on slots, dice, wheel and roulette).
 
+## Two-hundred-and-thirty-eighth set (2026-12-04): the set 237 queue, all pass; five new items
+- Item 1, `focus-return.cjs --width 320 --ids lobby`: exit 0. 1 dialog; focus not returned 0. Pass.
+- Item 2, `tap-size.cjs --width 390 --height 664`: exit 0. 3,473 targets; under 44 px: 0. Pass.
+- Item 3, `name-check.cjs --width 320`: exit 0. Pass.
+- Item 4, `paytable-last-line.cjs --width 320 --height 568`: exit 0. 14 Paytables; none covered. Pass.
+- Item 5, `dialog-widows.cjs --width 320`: exit 0. 297 dialogs; one-word last lines 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/contrast-check` is `audit.cjs contrast --ids dice,wheel,progress --widths 320 --report <scratchpad>/c3.txt`, exit 0.
+  2. `node tools/ui/arcade-hud.cjs --widths 390 --control` exits 0 (the planted fault is still reported).
+  3. `node tools/ui/picture-gap.cjs --min 10 --width 320`, if the tool takes a width; otherwise record that it does not, and exit 0 at 390.
+  4. `node tools/ui/title-check.cjs` exits 0 after any copy change in the next set.
+  5. `node tools/ui/small-text.cjs --below 11 --width 320` exits 0.
+- Next: queue item 1.
+
 ## Two-hundred-and-thirty-ninth set (2026-12-04): the set 238 queue checked, all pass; five new items
 - Item 1, `audit.cjs --widths 1024 --ids slots,dice,wheel,roulette`: exit 0. "AUDIT: clean (4 game screens and the lobby)". Pass.
 - Item 2, the Gem Rush HUD at 1024 by 768: all three cells on one row (top 665 px). Pass.
@@ -28556,3 +28571,33 @@ Queue, each with its files and check:
   4. The arcade table at 1024 by 768: all columns visible without sideways scroll (probe `scrollWidth` against `clientWidth`).
   5. The lobby's hero at 1024 by 768: the title and paragraph inside the hero card (probe).
 - Next: Vision item 1 (`landscape-check.cjs --viewports 1024x768`).
+
+## Two-hundred-and-thirty-ninth set (2026-12-04): the set 238 queue, all pass
+- Item 1, `audit.cjs contrast --ids dice,wheel,progress --widths 320`: exit 0. 3 screens clean. Pass.
+- Item 2, `arcade-hud.cjs --widths 390 --control`: exit 0. Positive control reported. Pass.
+- Item 3, `picture-gap.cjs --min 10 --width 320`: exit 0. 101 pictures; closer than 10 px: 0. Pass (the tool takes `--width`).
+- Item 4, `title-check.cjs`: not re-run; no copy change was made in sets 234 to 239, so it stands from set 235 (exit 0).
+- Item 5, `small-text.cjs --below 11 --width 320`: exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/landscape-check.cjs --viewports 667x375` exits 0 for sideways scroll and reachable Close (height limits recorded, not counted as failures).
+  2. `node tools/ui/fold-check.cjs` exits 0 (no game screen folds the main action at 390 by 844 px beyond the recorded limit).
+  3. `node tools/ui/headings.cjs --width 390` exits 0.
+  4. `node tools/ui/name-check.cjs --width 390` exits 0.
+  5. `node tools/ui/text-widows.cjs --widths 390` exits 0.
+- Next: queue item 1.
+
+## Two-hundred-and-fortieth set (2026-12-04): the set 239 queue checked; a tablet and laptop fix; five new items
+- Item 1, `landscape-check.cjs --viewports 1024x768`: exit 1 at first. Roulette Spin at 1,000 px and rouletteboost likewise: FIXED (UI-L239-1, below). Keno Play at 788 px (already listed before this set): FIXED too (same rule, keno's bet line). The lobby's first tile at 886 px is the landscape height limit (set 236). Re-run after the fix: keno and roulette no longer listed; the lobby remains, recorded.
+- Item 2, `dialog-widows.cjs`: exit 0. 297 dialogs; 608 paragraphs; 0 one-word last lines. Pass.
+- Item 3, the Gem Rush HUD at 1280 by 720: the win strip's bottom at 560 px, inside the 720 px screen. Spin's selector did not match (the Spin is `.btn-spin`, not measured here); recorded as the win strip only. Pass for the strip; Spin not measured this set.
+- Item 4, the arcade table at 1024 by 768: no sideways scroll (846 px in 846 px). Pass.
+- Item 5, the lobby hero at 1024 by 768: the title and paragraph inside the hero card. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Gem Rush Spin at 1280 by 720 (`.btn-spin`): its bottom inside 720 px (probe).
+  2. `node tools/ui/audit.cjs --widths 1024,1280 --ids wheel,crash,mines,sicbo,pickthree` exits 0 (the other sticky-dock games at the new width; the rule touches only roulette and keno, so this checks they are unaffected).
+  3. `node tools/ui/landscape-check.cjs --viewports 1280x720` exits 0 or lists only recorded limits.
+  4. The roulette bet dock at 1024 by 768 does not cover the table's last row when scrolled to the bottom (probe, as in set 210).
+  5. The keno bet dock at 1024 by 768 does not cover the last grid row when scrolled to the bottom (probe).
+- Next: Vision item 1 (the Gem Rush Spin at 1280 by 720).
