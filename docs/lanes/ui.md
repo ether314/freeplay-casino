@@ -25759,3 +25759,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Dice at 1600 by 900: the `.game` column is 1004 px wide and the felt is 780 px, with its centre exactly on the column's centre (offset 0 px). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-seventh set, Vision item 3 (lobby section headings at 1600 px: at least 24 px above each `.section-head`).
+
+## Eighty-seventh set (2026-12-04): Vision item 3 checked (lobby section heading spacing at 1600 px)
+- The lobby has one visible `.section-head` at 1600 by 900. The gap above it is 24 px, the floor of the check. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-eighth set, Vision item 4 (dice bottom padding at 1600 by 900: the last control at least 24 px above the page end).
