@@ -34545,5 +34545,17 @@ Queue, each with its files and check:
 - Next: set 493 item 1 (Mines' cells at 390 px).
 - Set 510 item 1 PASS (2026-12-04), the parked 320 px header is fixed for typical balances: rule `UI-H510-1` at the end of `css/app.css` (at 340 px and under, the topbar gap 4 px and the balance pill 13 px). Header at 320 by 568: 169 px before, 113 px after; at 340 by 600: 113 px; at 360 by 740: 117 px, unchanged by the rule. No sideways scroll. Remaining limit: a balance of about 12 digits (₿100,000,000,000.00) still wraps the header to 161 px at 320; recorded, not fixed (the balance itself is the content). The Blocked bullet above is resolved for typical balances; the 12-digit case is noted here.
 - Next: items 2 to 4 of set 510 (keno, mines and dice at 360 by 740), then the standing audit.
+
+## Set 493 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Mines' cells at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids mines --width 390` exit 0, 0 under 44 px.
+  2. Roulette's chip row and bet targets at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` exit 0, 0 under 44 px.
+  3. Baccarat's bet zones at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids baccarat --width 390` exit 0, 0 under 44 px.
+  4. Dice's roll-under slider at 390 px has a thumb at least 44 px. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` exit 0, 0 under 44 px.
+  5. Standing: `node tools/ui/landscape-check.cjs --ids crash,keno` prints no sideways scroll and no unreachable button. Check: exit 0.
+- Next: set 493 item 1 (Mines' cells at 390 px).
+- Set 510 item 1 PASS (2026-12-04), the parked 320 px header is fixed for typical balances: rule `UI-H510-1` at the end of `css/app.css` (at 340 px and under, the topbar gap 4 px and the balance pill 13 px). Header at 320 by 568: 169 px before, 113 px after; at 340 by 600: 113 px; at 360 by 740: 117 px, unchanged by the rule. No sideways scroll. Remaining limit: a balance of about 12 digits (₿100,000,000,000.00) still wraps the header to 161 px at 320; recorded, not fixed (the balance itself is the content). The Blocked bullet above is resolved for typical balances; the 12-digit case is noted here.
+- Next: items 2 to 4 of set 510 (keno, mines and dice at 360 by 740), then the standing audit.
 - Set 510 items 2 to 5 (2026-12-04), read by eye at 360 by 740: item 2 keno with ten picks: no finding (the header is two rows with the new 320 px rule's gap; the board and Quick pick and Clear read clearly). Item 3 mines before a round: no finding. Item 4 dice after one roll: FINDING: the result line ("Rolled 59. Not this time.") sits under the sticky top bar at 360 by 740 after the Roll scrolls the page, so the balance and the line overlap. The sticky bar has no `scroll-padding-top` for the game screens, so the scrolled-to line lands under it. Not changed here; taken as set 511 item 1. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set beyond UI-H510-1 (shipped above).
