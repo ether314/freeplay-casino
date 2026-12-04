@@ -543,7 +543,8 @@ html .hl-calls { margin-top: 12px; }
 .mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
 .mini-wheel.mini-wheel-3d::after { display: none; }
 /* queue 407 item 6 (art lane, 2026-12-04): the tile is 180 device px at 1x, so 1x takes the 192 copy (lossless, 44 dB; the 576 was 3.2 times the box); 2x keeps the 576 copy (parked, see the art notes) */
-@media (max-resolution: 1.49dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-192.webp'); } }
+/* queue 410 item 2 (art lane, cross-lane change for the ui lane): the 180 CSS px tile is 194 device px at 1.08 and 225 at 1.25, and the 192 copy upscales there (40.7, 38.1 and 35.7 dB at 194, 225 and 267 px). From 1.08 up the 576 copy reads 45.1, 44.0 and 42.9 dB across that band. */
+@media (max-resolution: 1.07dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-192.webp'); } }
 
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
