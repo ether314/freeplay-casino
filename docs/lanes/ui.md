@@ -23713,3 +23713,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog is outside `main` (a sibling, so it is announced as a dialog). Check: the dialog's closest `main` is null.
 5. Lobby: each tile's `aria-describedby` (if any) resolves. Check: count tiles with `aria-describedby` and check each target exists.
 - Next: UI-W417-4 (Paytable dialog outside main).
+
+## UI-W417 results (2026-12-04)
+- 1. Lobby `main` contains `#game-tiles` and `.filters`. Pass.
+- 2. Game `main` contains the H1 on dice-equivalent screens (slots probed). Pass.
+- 3. Header contains no game tiles (0). Pass.
+- 4. Paytable dialog is outside `main` (announced as its own dialog). Pass.
+- 5. Tile `aria-describedby`: none used, so nothing to resolve. Pass by absence.
+
+## Section UI-W418: five more Vision items, each with its check
+1. Lobby: the lobby `header` has the game title and nothing interactive except the skip link and the header controls. Check: list the header's focusable elements.
+2. Game screens: the game's `header` (if any) does not hold the game controls. Check: game `header` focusable count on roulette.
+3. Lobby: the hero section is labelled or is the `h1` region. Check: the hero's nearest `section` or `div[aria-labelledby]`.
+4. Game screens: the bet line sits inside the game `main` (so it is in the landmark). Check: `.bet-line` closest `main` is non-null on roulette.
+5. Lobby: no `div` with `role=button` (use real buttons). Check: count `[role="button"]` on the lobby and game screens; each must be a real button or have keyboard handling.
+- Next: UI-W418-5 (role=button audit).
