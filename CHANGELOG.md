@@ -1,3 +1,7 @@
+## UI lane: the category chips move down when pressed
+
+Pressing a category chip (All games, Slots, Table games and the rest) now moves it 2 px down while the mouse or finger is held, the same as the ENTER button. The chip's colours and size are unchanged.
+
 ## UI lane: the ENTER button moves down when pressed
 
 Pressing a game tile's ENTER button now moves it 2 px down while the mouse or finger is held, so the tap reads as a press before the game opens. Nothing else about the button changes.
