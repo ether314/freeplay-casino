@@ -27818,4 +27818,8 @@ Queue, each with its files and check:
 - Next: eighty-fourth-set item 3 (Paytable first paragraph order at 390).
 - Item 3 PASS (390, Gem Rush Paytable): reading order is the heading "Gem Rush paytable" (H2), then the paragraphs.
 - Next: eighty-fourth-set item 4 (the count line after Clear search: value "" and the count hidden).
+- Item 4 PASS (390): clearing the field by typing (fill with empty) hides the count, shows the category's 115 tiles, and keeps the Table games tab. A first probe set the value in script, which fires no input event, so the count stayed; that was the probe, not the page. (Note for future probes: set the search with fill, not by assigning value.)
+- Eighty-fourth set complete: items 1 to 5 pass.
+- Next: eighty-fifth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
