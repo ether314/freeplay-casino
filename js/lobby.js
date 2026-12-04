@@ -28,6 +28,11 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 // (the parked sprite-ratio rows). The crown-256 (42 KB, 45 KB for the 288) reads 49.3 dB at 189 px, 48.0 at 200, 46.4 at 214 and 41.5 at 248 (the hero's crown, 1.03 times);
 // seven-256 (18 KB, 21 KB for the 288) reads 52.4 dB at 189 px and 46.6 at 248.
 const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)';
+// queue 393 item 2 (art lane, cross-lane change for the ui lane): the centre diamond of the slot and Gem Rush 3D tiles draws 124 CSS px (`.art-slots .sym.sym3d.c`), not the
+// tile's 107. At 412 by 915, 2.625 dppx, the 107 sizes took the 288 copy for 333 device px (0.86 times, an upscale: diamond-288 at 337 px read 36.4 dB). The centre takes the
+// tile's copies (136 at 1x, 192 at 1.25x, 224 at 1.4 to 1.55x, 288 or 384 above) and never the 512 hero copy, so it reads the same copies as a tile at its own size.
+const CENTRE_SIZES = '124px';
+const tileSized = (s) => s === TILE_SIZES || s === CENTRE_SIZES;
 // queue 378 item 2 (art lane, cross-lane change for the ui lane): the crown has no 192 candidate in its srcset (046e7984: at 1920 by 1080, 1.75x, the browser took
 // the 192 copy for a 107 CSS px sizes and drew it at 116, 37.4 dB). At 1.25x the 256 copy drew 1.77 to 1.92 times its device px on the tiles, so the 192 copy is a
 // `picture` source for 1.2 to 1.6 dppx and screens 360 px and wider, on the tiles only (on a 320 px phone the tile is 120 device px and the 192 would be 1.6 times). 1.75x keeps the 256.
@@ -40,12 +45,12 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
     // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
     // and the media rules keep it off 1.5x and 2x.
     ? h('picture', { style: 'display: contents' },
-      h('source', { media: '(max-resolution: 1dppx)', srcset: sizes === TILE_SIZES ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(sizes === TILE_SIZES ? {} : { sizes }) }),
-      sizes === TILE_SIZES ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
+      h('source', { media: '(max-resolution: 1dppx)', srcset: tileSized(sizes) ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(tileSized(sizes) ? {} : { sizes }) }),
+      tileSized(sizes) ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
       // queue 390 item 2 (art lane, cross-lane change for the ui lane): at 150% the tile draws 184 to 191 device px, where the 288 copy took 1.5 times; the 224 copy is 1.17 to 1.22 times and 45 dB or more there
-      sizes === TILE_SIZES ? h('source', { media: '(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)', srcset: 'assets/symbols-3d/webp/diamond-224.webp' }) : null,
-      sizes === TILE_SIZES ? null : h('source', { media: '(min-resolution: 2.5dppx)', srcset: 'assets/symbols-3d/webp/diamond-512.webp' }),  // the hero's 2.5x-and-up copy (queue 368): the tiles never need more than 384
-      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: `${sizes === TILE_SIZES ? '' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w, '}assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' }))
+      tileSized(sizes) ? h('source', { media: '(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)', srcset: 'assets/symbols-3d/webp/diamond-224.webp' }) : null,
+      tileSized(sizes) ? null : h('source', { media: '(min-resolution: 2.5dppx)', srcset: 'assets/symbols-3d/webp/diamond-512.webp' }),  // the hero's 2.5x-and-up copy (queue 368): the tiles never need more than 384
+      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: `${tileSized(sizes) ? '' :'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w, '}assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' }))
     : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
@@ -68,14 +73,14 @@ const heroGems = () => [sym3('diamond', 'g1', '(min-resolution: 1.5dppx) and (ma
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED', doubleaceboost: 'BOOSTED', twinboost: 'BOOSTED', samesuitboost: 'BOOSTED', bothblackboost: 'BOOSTED', over14boost: 'BOOSTED', luckysevenboost: 'BOOSTED', thirteenboost: 'BOOSTED', pairparityboost: 'BOOSTED', twinorsuitboost: 'BOOSTED', samecolorboost: 'BOOSTED', oddthreeboost: 'BOOSTED', flushthreeboost: 'BOOSTED', alldiffboost: 'BOOSTED', risingboost: 'BOOSTED', diceduelboost: 'BOOSTED', sixcountboost: 'BOOSTED', facesboost: 'BOOSTED', aces5boost: 'BOOSTED', fivecardboost: 'BOOSTED', dragontigerboost: 'BOOSTED', hiloboost: 'BOOSTED', scratchboost: 'BOOSTED', plinkoboost: 'BOOSTED', kenoboost: 'BOOSTED', minesboost: 'BOOSTED', crashboost: 'BOOSTED', rouletteboost: 'BOOSTED', crapsboost: 'BOOSTED', baccaratboost: 'BOOSTED', sicboboost: 'BOOSTED', threecardboost: 'BOOSTED', repeatrollboost: 'BOOSTED', topdieboost: 'BOOSTED', blackjackboost: 'BOOSTED', diceclimbboost: 'BOOSTED', sumtotenboost: 'BOOSTED', diceraceboost: 'BOOSTED', newhighboost: 'BOOSTED' };
 
-export const artSlots = () => h('div', { class: 'art art-slots art-machine' }, h('div', { class: 'art-rays' }), sym3('ruby', 'l'), sym3('diamond', 'c'), sym3('emerald', 'r'));
+export const artSlots = () => h('div', { class: 'art art-slots art-machine' }, h('div', { class: 'art-rays' }), sym3('ruby', 'l'), sym3('diamond', 'c', CENTRE_SIZES), sym3('emerald', 'r'));
 // Gem Rush's tile (art lane, 2026-11-29): the cabinet's gold ring with the crown and the diamond inside (tools/assets/gemrush-tile.py, assets/machine/tile-gem-rush.webp, 576 px, sharp at 3x)
 // the Boost tile is the same picture, warmed in CSS (.art-boost, css/scene.css; art lane round-forty-nine SA)
 // The tile is drawn at 154 CSS px: the 160 px copy serves 1x screens, the 384 px copy 2x and the 576 px copy 3x (art lane, round one hundred and fifty, PM and round one hundred and fifty-three, MZ)
 const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + extra }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush-192.webp', srcset: 'assets/machine/tile-gem-rush-384.webp 2x, assets/machine/tile-gem-rush.webp 3x', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
 export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
-export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
+export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c', CENTRE_SIZES), sym3('seven', 'r'));
 // the HD tile: its own three gems (art lane, eighty-fifth queue), so it does not read as the same tile as Gem Rush 3D
 export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c', '126px'), sym3('topaz', 'r'));  // the centre star draws 126 CSS px at 1366 and 1920 (not the 107 of the default), so at 1.75x it took the 192 copy at 0.87 (queue 378 item 2)
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
@@ -264,9 +269,12 @@ export function rememberGame(id) {
   }
 }
 
+// UI-W430-1: the category the player last chose survives a visit to a game and back (the lobby is rebuilt on each visit).
+let lastFilter = 'all';
+
 export function mount(root, ctx) {
   const { store, games } = ctx;
-  let filter = 'all';
+  let filter = lastFilter;
 
   // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
   // UI-V9g-5: the search names the grid it filters (aria-controls)
@@ -435,7 +443,7 @@ export function mount(root, ctx) {
     const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];
     noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
-    countLine.hidden = !query || shown.length === 0;
+    countLine.hidden = !query; // UI-W428-1: a zero-result count shows too, above the field, so the player sees the result while typing
     // UI-V9ar-1: with a category chip on, the count names it too ("in Slots"), like the no-match line
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}` : '';
   }
@@ -456,7 +464,7 @@ export function mount(root, ctx) {
           'aria-selected': filter === id ? 'true' : 'false',
           text: `${label} · ${id === 'all' ? games.length : games.filter((g) => g.cat === id).length}`,
           onclick: () => {
-            filter = id;
+            filter = id; lastFilter = id;
             renderFilters();
             renderTiles();
             // UI-V9d-1: the chip is rebuilt on each click, so focus goes back to the chip that was pressed
@@ -469,7 +477,7 @@ export function mount(root, ctx) {
             const next = step ? order[(order.indexOf(id) + step + order.length) % order.length] : e.key === 'Home' ? order[0] : e.key === 'End' ? order[order.length - 1] : null;
             if (!next) return;
             e.preventDefault();
-            filter = next;
+            filter = next; lastFilter = next;
             renderFilters();
             renderTiles();
             filterBar.querySelector(`.filter:nth-child(${order.indexOf(next) + 1})`)?.focus();
@@ -571,8 +579,8 @@ export function mount(root, ctx) {
       jump,
       progress.el,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),
+      countLine, // UI-W428-1: the count sits above the field, so a result is in view while typing on a phone (it was below the fold)
       h('div', { class: 'search-row' }, search),
-      countLine,
       noMatch,
       tiles,
     ),

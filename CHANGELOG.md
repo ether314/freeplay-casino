@@ -1,3 +1,7 @@
+## Art lane: the phone icons and the centre gem stay sharp at 412 by 915 phones (2.625 scaling)
+
+On Android phones at 412 by 915 (2.625 scaling), six icons of the slot Paytable and the centre diamond of the slot and Gem Rush 3D tiles drew soft copies, under the 39 dB bar. They now draw sharper copies, and the lobby and the Paytable pass at that size and at the other sizes the lane checks. Nothing else changes.
+
 ## UI lane: Tab focus stays visible on six games when the phone is held sideways
 
 With the bet panel fixed at the bottom of the screen (landscape, 844 by 390 and 667 by 375), a keyboard user tabbing through Crash, Keno, Roulette, Mines, Sic Bo and Pick Three could land on a control hidden under it. Those screens now scroll each control clear of the panel. Every stop is visible at 844 by 390; at 667 by 375 one Roulette spot is partly under the panel (about 106 of 117 px visible).
@@ -5,6 +9,18 @@ With the bet panel fixed at the bottom of the screen (landscape, 844 by 390 and 
 ## UI lane: the lobby's jump button shows on taller phones
 
 At 390 by 844 no game tile was on the first screen (the first one sat 1457 px down), and the "Jump to the games" button was hidden above 760 px. The button now shows on phones up to 900 px tall, so one tap takes a player to the games.
+
+## UI lane: the lobby search reports its result above the field
+
+On a phone the search field sits at the bottom of the first screen, and its result line ("68 games match “dice”", or "0 games match") sat under it, below the fold, so nothing showed while typing. The count now sits above the field, and it also shows when nothing matches.
+
+## UI lane: the lobby keeps the category you chose
+
+Choosing Slots, opening a game and pressing "← Lobby" used to reset the lobby to All games. The lobby now opens on the category you chose last, for the rest of the visit (a page reload starts at All games again).
+
+## UI lane: the lone last lobby tile sits in the middle column on desktop
+
+On a desktop the lobby shows three tiles to a row. With 280 games the last row held one tile, pushed to the left edge. It now sits in the middle column. Phones and tablets are unchanged.
 
 ## UI lane: bet chips stay on screen on six games when the phone is held sideways
 

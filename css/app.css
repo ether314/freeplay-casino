@@ -180,6 +180,8 @@ html { scroll-padding-top: 140px; }
 /* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
 body .filter:active:not(:disabled) { transform: translateY(2px); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
+/* UI-W434-1: on the three-column desktop grid (860 px and up) a lone last tile sat at the left of its row (280 tiles: 93 full rows and one tile). It now sits in the middle column. Two-column widths (560 to 859 px) are unchanged. */
+@media (min-width: 860px) { .tiles > .tile:last-child:nth-child(3n+1) { grid-column: 2; } }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c 84%, #f8e2a0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); transition: transform 0.2s, box-shadow 0.2s; }
 
 .tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); transform: translateY(-6px) scale(1.015); } /* UI-W200b-2: the keyboard focus lifts the tile as the hover does */
@@ -940,7 +942,7 @@ body .bac-zone-odds { text-wrap: balance; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
-.search-count { margin: -8px 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.search-count { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
 /* UI-V9cq-4: the count line fades in when a search first shows it; the global reduced-motion rule shortens this to 0.01 ms */
 .search-count:not([hidden]) { animation: search-count-in 0.2s ease both; }
 @keyframes search-count-in { from { opacity: 0; } to { opacity: 1; } }
