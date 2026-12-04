@@ -32573,3 +32573,19 @@ Queue, each with its files and check:
   4. Small text on the arcade routes at 533 px (the tool's width is 390; recorded as a limit). Check: `node tools/ui/small-text.cjs --below 11 --ids catch,dig,echo`, exit 0.
   5. Fold check on the merged main at 390 by 844. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 445 (keyboard on the arcade routes).
+
+## Four-hundred-and-forty-eighth set (2026-12-04): closes set 445; all five pass; queues set 446
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs keyboard` on the nine arcade routes, clean on 9 screens.
+- Item 2 PASS: `audit.cjs contrast --ids catch,dig,echo`, clean on 6 screens at 390 and 1280 px.
+- Item 3 PASS: `picture-gap.cjs --min 10`, 0 closer than 10 px (run in this set; 101 of 283 routes).
+- Item 4 PASS as far as the tool allows: `small-text.cjs --below 11 --ids catch,dig,echo` at its 390 px; 0 text elements under 11 px. The 533 px figure is a recorded tool limit (the tool has no width flag).
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds, 0 gaps outside the band.
+- No css or js change this set.
+- Queue for set 446, five items, each with its check:
+  1. Lobby at 1024 by 768: the first tile top and the filter row count recorded. Check: probe in the notes, no change.
+  2. Lobby tiles at 1024 px: the tile count per row. Check: probe the tile grid's column count, recorded.
+  3. Return text on the lobby after the merges. Check: `node tools/ui/return-text.cjs --lobby`, exit 0.
+  4. Name check after the merges. Check: `node tools/ui/name-check.cjs`, exit 0.
+  5. Focus return on the arcade routes that have a paytable (catch, dig, echo). Check: `node tools/ui/focus-return.cjs --width 390 --ids catch,dig,echo`, exit 0 or a recorded limit.
+- Next: item 1 of set 446 (lobby at 1024 by 768).
