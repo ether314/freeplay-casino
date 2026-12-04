@@ -348,6 +348,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
 
 @media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
+/* queue 407 item 3 (art lane, 2026-12-04): the 1x Boost SPIN on a phone under 600 px draws 272 to 301 device px, so it takes the 384 face (16 KB, reads 43 dB; the 192 read 40.6 and 41.4) */
+@media (max-resolution: 1.49dppx) and (max-width: 600px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-384.webp'); } }
 @media (max-resolution: 1.49dppx) and (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-128.webp'); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
 

@@ -1,3 +1,7 @@
+## Art lane: the Boost SPIN is sharper on a small phone
+
+On a phone under 600 px at 1x, the Boost machine's SPIN button reads 43 dB against its master at the drawn size (it read 41), and its picture is 3 KB smaller.
+
 ## Art lane: the Gem Rush logo downloads less on a small phone
 
 On a phone under 600 px at 1x, the Gem Rush logo and the Boost logo are about 19 KB smaller to download: 12 KB and 9 KB, were 23 KB and 18 KB. The logo reads 44 dB against its master at the drawn size (it read 49). 2x and 3x phones and the wider screens are unchanged.
