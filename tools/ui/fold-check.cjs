@@ -35,7 +35,9 @@ const MEASURE = `(() => {
   // coin sat 48 px below the fold while this check reported none, and Bingo's Call and Marble Race's Start race were missed the same way.
   // Added 2026-12-03 (ui lane, block 1013 item 1): Race (Dice Race and Dice Race Boost) was not measured, so those two routes were skipped.
   // Added 2026-12-03 (ui lane, block 1016 item 1): Plinko's button reads "Drop", which no entry matched, so Plinko and Plinko Boost had no measured action button.
-  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'race', 'start race', 'call', 'launch', 'drop', 'drop a ball', 'drop a coin'];
+  // Added 2026-12-04 (ui lane, block 1179 item 1): "Buy card" (Scratch Card and Scratch Card Boost) matched no entry, so both routes were skipped and
+  // "0 folds" hid Scratch Card Boost's button at 850 px, 6 px below the fold at 390 by 844.
+  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'race', 'start race', 'call', 'launch', 'drop', 'drop a ball', 'drop a coin', 'buy card'];
   const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && ACTIONS.includes(e.textContent.trim().toLowerCase()));
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them

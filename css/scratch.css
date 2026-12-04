@@ -27,3 +27,10 @@
 .art-scratch { background: radial-gradient(circle at 50% 42%, #b03fd0, #3a0f6a 72%); }
 .sc-tile { position: relative; z-index: 2; width: 150px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; border-radius: 14px; background: #fff8e6; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); transform: rotate(-4deg); }
 .sc-tile .sym { width: 100%; height: auto; }
+/* UI-1179-1 (block 1179 item 1, found once the fold check measured "Buy card"): Scratch Card Boost's Buy card sat 850 px down at 390 by 844, because its
+   title wraps under the Lobby link. On a short phone the screen's gaps shrink and the board keeps its size: the board-to-message gap 14 to 8 px, the bet
+   panel's top margin 16 to 8 px and its gap 14 to 8 px. Both scratch screens get it, so they stay the same. */
+@media (max-width: 560px) and (max-height: 900px) {
+  body .game.scratch .sc-screen { gap: 8px; }
+  body .game.scratch .bj-panel { margin-top: 8px; gap: 8px; }
+}

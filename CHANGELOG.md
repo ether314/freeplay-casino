@@ -1,3 +1,7 @@
+## UI lane: Scratch Card Boost's Buy card button is in view on a phone
+
+On a phone at 390 by 844, Scratch Card Boost's Buy card button sat just under the bottom of the screen, because its title wraps below the Lobby link. On a short phone the gaps above the bet panel are a little tighter now, so the button is in view. The board is the same size, and Scratch Card has the same spacing, so the two screens match.
+
 ## UI lane: the Paytable's last lines are no longer under the Close button
 
 The Paytable's Close button used to sit over the last line or two of its text until the dialog was scrolled, on a phone and on a desktop (ten Paytables on the desktop, the sin screens among them). The Close button now follows the text at every width, so every line is readable at first sight; Close is reached by scrolling.
