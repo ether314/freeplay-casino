@@ -440,7 +440,7 @@ export function mount(root, ctx) {
     const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];
     noMatchText.textContent = query ? `No games match “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}. ` : 'No games match that search. ';
     // UI-W191b-2: on no match the no-match line speaks, so the count is hidden (one message, not two)
-    countLine.hidden = !query || shown.length === 0;
+    countLine.hidden = !query; // UI-W428-1: a zero-result count shows too, above the field, so the player sees the result while typing
     // UI-V9ar-1: with a category chip on, the count names it too ("in Slots"), like the no-match line
     countLine.textContent = query ? `${shown.length} ${shown.length === 1 ? 'game matches' : 'games match'} “${queryShown}”${catLabel ? ` in ${catLabel}` : ''}` : '';
   }
@@ -576,8 +576,8 @@ export function mount(root, ctx) {
       jump,
       progress.el,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),
+      countLine, // UI-W428-1: the count sits above the field, so a result is in view while typing on a phone (it was below the fold)
       h('div', { class: 'search-row' }, search),
-      countLine,
       noMatch,
       tiles,
     ),

@@ -10,6 +10,10 @@ With the bet panel fixed at the bottom of the screen (landscape, 844 by 390 and 
 
 At 390 by 844 no game tile was on the first screen (the first one sat 1457 px down), and the "Jump to the games" button was hidden above 760 px. The button now shows on phones up to 900 px tall, so one tap takes a player to the games.
 
+## UI lane: the lobby search reports its result above the field
+
+On a phone the search field sits at the bottom of the first screen, and its result line ("68 games match “dice”", or "0 games match") sat under it, below the fold, so nothing showed while typing. The count now sits above the field, and it also shows when nothing matches.
+
 ## UI lane: bet chips stay on screen on six games when the phone is held sideways
 
 On a phone held sideways (844 by 390 and 667 by 375), the chips of Crash, Keno, Roulette, Mines, Sic Bo and Pick Three (and their Boost versions) were below the screen. Their bet panel now stays at the bottom edge there, as the Lucky Wheel's already does. The result line still clears the game, checked at both sizes. Dice keeps its layout, because the panel covered its rolled number.
