@@ -34716,3 +34716,21 @@ Queue, each with its files and check:
   4. Lucky Wheel at 320 by 568: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 515 (the lobby's first tile at 320 by 568).
+
+### Set 497 results (2026-12-04)
+- Item 1, Roulette and Baccarat at 390 (viewport): read. No defect. Note: Baccarat's Banker pill wraps its "pays 0.95 to 1" onto two lines where Player's and Tie's fit one. Kept as is, since each pill's text is complete.
+- Item 2, Crash and Dice at 390 (viewport): read. Crash's empty "RECENT" label was a defect: fixed in `css/app.css` (UI-L497-1), shipped at `072b55da`, CHANGELOG entry under its own heading. Dice: no defect.
+- Item 3, progress ("Your numbers") at 390 (viewport): read. No defect.
+- Item 4, `landscape-check.cjs --viewports 320x568`: exit 1 on the recorded height limit only. 284 screens, sideways 0, dialogs opened 298, Close out of reach 0, main action below the 568 px viewport 255 (a height limit for short phones, recorded in sets 405 and onward, reached by scroll). Recorded, not fixed.
+- Item 5, `focus-return.cjs --width 320`: 297 dialogs closed by Escape, 0 not opened, 0 without focus back, exit 0. Pass.
+- Merge note: `css/app.css` conflicted once (main had added its own UI-K513-1 block at the end). Both sides kept.
+
+## Set 498 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Read the Keno, Mines and Roulette screens at 320 px (viewport). Check: the note records each defect or "none".
+  2. Read the Wheel and Bingo screens at 390 px (viewport). Check: as item 1.
+  3. Read the Lobby "Your numbers" dialog at 390 px (open it, screenshot). Check: as item 1.
+  4. `node tools/ui/small-text.cjs --below 12 --width 320` shows 0 text elements under 12 px. Check: the first line says 0.
+  5. `node tools/ui/audit.cjs --ids roulette,baccarat --widths 390` exit 0. Check: exit 0.
+- Next: set 498 item 1 (Keno, Mines and Roulette at 320 px, viewport screenshots).
