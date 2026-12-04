@@ -26085,7 +26085,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 1. Press sweep at 320 by 568 in seven batches (`press-sweep.cjs --width 320 --height 568 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
 2. Tap-target sizes at 414 by 736 (`tap-size.cjs --width 414 --height 736`). Check: exit 0, recorded.
 3. Text widows at 414 by 736 (`text-widows.cjs --widths 414 --height 736`). Check: 0 one-word last lines, or each fixed.
-- Next: thirty-second-set item 1 (press sweep at 320 by 568, batch 1).
 
 ## Hundred-and-seventeenth set (2026-12-04): Vision item 4 checked (progress Claim buttons inside their cards at 390 px)
 - At 390 by 844: the four "Claim" buttons (30 XP, 25 XP, and two "80 XP when met") are each inside their card's rect, 46 px tall, 152 to 253 px wide. The check passes. No change.
@@ -26257,3 +26256,16 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the wrap is the intended layout; the item's "scrolls, not wraps" was my assumption and is withdrawn. Heights pass. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-thirty-eighth set, Vision item 4 (progress "Your numbers" heading at 320 px: one line, Range count).
+
+## Results: thirty-second set (2026-12-04), all three pass with no fix
+1. PASS: press sweep at 320 by 568, seven batches: 305, 373, 358, 328, 366, 348 and 274 controls pressed (24 and 27 covered and skipped), 0 gaps.
+2. PASS: tap-size at 414 by 736, 40 pointer targets, 0 under 44 px.
+3. PASS: text-widows at 414 by 736, 1550 paragraphs and titles, 0 one-word last lines.
+- Thirty-second set: complete, no fixes needed.
+
+## Thirty-third Vision set (2026-12-04), each with its check
+1. Small text at 414 by 736 (`small-text.cjs --width 414 --height 736`). Check: 0 text under 11 px, or each class named and fixed.
+2. Picture gap at 414 by 736 (`picture-gap.cjs --width 414 --height 736`). Check: exit 0 at `--min 10`.
+3. Focus return at 414 by 736 (`focus-return.cjs --width 414 --height 736`). Check: exit 0.
+4. Landscape check at 740 by 360 (`landscape-check.cjs --viewports 740x360`, a larger phone held sideways). Check: exit 0, or each finding fixed.
+- Next: thirty-third-set item 1 (small text at 414 by 736).
