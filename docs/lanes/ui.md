@@ -25511,3 +25511,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Lobby search at 390 px: typing a query shows the count line above the field and the no-match control at 44 px or taller (`search320` probe at 390).
   5. Play money page at 1280 px: the card stays centred and its text column does not exceed about 720 px (measured rect).
 - Next: the sixty-fourth set, Vision item 1 (lobby tile PLAY button stays inside its tile on hover).
+
+## Sixty-fourth set (2026-12-04): Vision item 1 checked (lobby tile PLAY stays inside its tile on hover at 1280 px)
+- Hovering the first tile at 1280 by 800: the tile is 321 by 317 px and its `.tile-play` button is 91 by 42 px, inside the tile's rect. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixty-fifth set, Vision item 2 (progress "Your numbers" heading at 320 px: no one-word last line, `text-widows --widths 320`).
