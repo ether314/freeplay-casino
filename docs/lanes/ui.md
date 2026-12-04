@@ -34408,3 +34408,13 @@ Queue, each with its files and check:
 - Set 507 items 2 to 4 (2026-12-04), read by eye: item 2 lobby at 390 by 844: no finding (the hero coin rides on the dashed frame's top edge, as the decoration is drawn; the text and the tag read clearly). Item 3 keno at 320 by 568 with ten picks: no finding (the board, the Quick pick and Clear row read clearly; the header's sound and menu buttons wrap to a second row, the parked item in Blocked). Item 4 crash at 390 by 844 after a round: no new finding (the result line "Crashed at 1.23x before you cashed out." reads; the features toast covers the graph for its display time, the request already filed in set 499). Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Queue for set 508 at the start of the next pass.
+
+## Five-hundred-and-eighth set (2026-12-04): closes set 507 (the hero coin parked under Blocked); queues set 508 (empty search, the smallest phone's rolls and deals)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 508, five items, each with its check:
+  1. Lobby search with no match ("zzzz") at 390 by 844: screenshot read by eye; record the empty-state copy and any layout fault. Check: the screenshot is read and the line is written.
+  2. Dice at 320 by 568 after one roll: screenshot read by eye; record. Check: as item 1.
+  3. Blackjack at 390 by 844 after the deal: screenshot read by eye; record. Check: as item 1.
+  4. Roulette at 320 by 568 before a spin: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 508 (empty lobby search at 390 by 844).
