@@ -34296,3 +34296,13 @@ Queue, each with its files and check:
 - Set 505 results (2026-12-04), read by eye: item 1 Lucky Wheel at 1280 by 800: no finding (the wheel, the segment table and the chips and Spin row read clearly; the closing copy sits at the 800 px bottom edge, a normal scroll). Item 2 arcade at 390 by 844: no finding. Item 3 "Your numbers" at 390 by 844: no finding (the chest button is below the first screen, a normal scroll). Item 4 keno at 390 by 844 after one finished round: FINDING, transient: the win banner ("KENO") and the coin shower cover the result line ("6 of 10 matched! You win ...") for the banner's display time, and the features lane's achievement toast sits over the top row of the board. The banner and shower are the feel lane's (`js/fx.js`); the toast is the features lane's. Recorded as requests in cross-lane.md, not changed here. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 506 to be queued at the start of the next pass.
+
+## Five-hundred-and-sixth set (2026-12-04): closes set 505; queues set 506 (a spin, a roll, a bust, and the arcade's tap sizes)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 506, five items, each with its check:
+  1. Lucky Wheel at 390 by 844 one second after a spin: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  2. Dice at 390 by 844 after one roll: a probe reads the `.dice-message` box and any toast box; if they overlap, record the overlap. Check: both boxes are read and the line is written.
+  3. Mines at 390 by 844 after a bust: screenshot read by eye; record the result line's visibility. Check: as item 1.
+  4. The arcade at 390 by 844: `node tools/ui/tap-size.cjs --width 390 --ids arcade`; record any target under 44 px.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 506 (Lucky Wheel at 390 by 844 after a spin).
