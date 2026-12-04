@@ -31629,3 +31629,10 @@ Queue, each with its files and check:
   5. Re-run `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before any css push. Check: exit 0.
 - Next: item 1 of set 405.
 
+
+## Four-hundred-and-fifth set (2026-12-04): fold at 320 by 568 is the recorded short-phone limit; focus return exits 0
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `fold-check.cjs --width 320 --height 568`: exit 1; 283 routes, 277 action buttons measured, 268 below the 568 px fold (the cabinet fills the first screen by design; the same limit is recorded for 390 by 664 with 157 folds and 414 by 736 with 69, in the set-2xx notes). Gap outliers 0. Recorded as the height limit, not fixed; no change. A tool run at 390 by 844 stays at 0 folds (set 379).
+- Item 4, `focus-return.cjs`: exit 0 (297 dialogs, 0 without focus back). The tool has no width flag, so it runs at its fixed 390 px; a 320 px run would need a tool change, not made. Pass at 390.
+- Item 3 (`small-text.cjs` on the arcade routes) and item 1: carried; item 1 no features reply. Item 5: no css change this set.
+- Next: item 3 (small text on the arcade routes at 390 px).
