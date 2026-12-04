@@ -1670,6 +1670,25 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
   3. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
 - Next: item 1 of set 533 (landscape check on lobby and games).
+
+## Five-hundred-and-thirty-fourth set (2026-12-04): closes set 533; queues set 534 (Vision: landscape and small-phone checks on the arcade)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 533 results: item 1: landscape-check on lobby, dice, roulette and mines: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach. The lobby figures: 844 by 390 first tile at 478 px (PLAY bottom 764 px); 667 by 375 first tile at 776 px (set 532 decision: kept). The command exits 1 only for the 667 by 375 lobby line. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 534, three items, each with its check:
+  1. Landscape check on the arcade (gemstack, plinko, scratch) at 844 by 390: `node tools/ui/landscape-check.cjs --ids gemstack,plinko,scratch`. Check: 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach; any finding is recorded with its cause.
+  2. Arcade stat boxes at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+  3. Small text on the arcade at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids gemstack,plinko,scratch`. Check: the count is recorded; any text under 11 px is named by class.
+- Next: item 1 of set 534 (landscape check on the arcade).
+# UI lane notes
+
+## Five-hundred-and-thirty-third set (2026-12-04): closes set 532; queues set 533 (checks on the landscape lobby after the decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 532 result: item 1 DECIDED, no change: the 667 by 375 topbar keeps "Your numbers" (107 px bar, on row 2). A shorter label would change the product copy at every width (js/main.js line 792), and the copy is not the lane's to change alone. Rejected: a CSS-only fix, because the label text cannot be shortened in CSS without the sound control or a pill going. Item 2: not needed (no change). Items 3 and 4 run in set 533.
+- Queue for set 533, three items, each with its check:
+  1. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figures at 844 by 390 and 667 by 375 are recorded.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 533 (landscape check on lobby and games).
 # UI lane notes
 
 ## Five-hundred-and-thirty-second set (2026-12-04): closes set 531; queues set 532 (landscape topbar at 667 by 375)
@@ -1718,4 +1737,3 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - The sticky dock keeps Spin at 556 px inside the 568 px screen (the other session's set 509 measurement, confirmed here: dock 316 to 568 px). The dock's cost is that it covers the wheel on load.
 - Decision: revert UI-L498-1 and follow set 509's recorded decision (sticky stays). Removed from `css/app.css`; CHANGELOG entry replaced with a revert note.
 - Known limit, recorded: `sticky-cover.cjs --ids roulette --viewports 320x568` now reports the dock covering the wheel (about 99%). That is the cost of the sticky decision above; the check is right to report it, and it is not fixed by moving the dock.
-
