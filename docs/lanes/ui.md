@@ -30447,3 +30447,11 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
   5. Vision: the lobby's search field in the 320 px layout keeps its 46 px height and 16 px text (set 309 at 390 px). Check: both recorded at 320.
 - Next: item 1 (hero height at 320 against 390).
+
+## Three-hundred-and-twenty-eighth set (2026-12-04): 320 px stack measured; no request to the features lane
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, hero at 320 vs 390 px: 457 px vs 424 px (the copy wraps more at 320). Recorded.
+- Item 2, progress `.pg-open` buttons: 70 px each at both widths (three-line labels). Shortening them 40 px or more would mean cutting the labels, which is the features lane's copy; no request made.
+- Item 3, claim card at 320 vs 390 px: 251 px vs 218 px; the progress card 565 px vs 546 px. Recorded.
+- Items 4 and 5: no change made this set; item 5 (search at 320: 46 px, 16 px text) carried.
+- Next: item 5 (search at 320: height and text size).
