@@ -31184,3 +31184,5 @@ Queue, each with its files and check:
 - Check: `audit.cjs --ids lobby --widths 320,390,1280` run before the push (result in the ship line). Changelog entry added (UI lane).
 - Queue for set 381 (the next, written here): 1. features reply check; 2. `prefers-contrast: more` on a game screen (dice) at 390: the game's own chips and buttons (measure the border colour); 3. `forced-colors` on the lobby tile focus (already in the block, measure the Highlight outline at 390); 4. the progress card under `prefers-contrast: more` (its panel border); 5. `audit.cjs --ids lobby --widths 320,390,1280` and smoke on dice, slots and roulette before each css push.
 - Next: item 2 of set 381 (the dice screen under "more contrast" at 390 px).
+- 2026-12-04: Vision 113 FIXED (UI-V113-1, cross-lane line): a revealed mines safe cell read 'Cell 1'; now 'Cell 1, safe'. Audit mines, minesboost at 390, 1280: clean. Set 314 closed (109 to 113).
+- Queue empty. Next: write set 315 (five new Vision items) and start the first.

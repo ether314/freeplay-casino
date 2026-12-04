@@ -128,6 +128,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     }
     game.picked.add(i);
     tiles[i].classList.add('safe');
+    tiles[i].setAttribute('aria-label', (tiles[i].getAttribute('aria-label') || 'Cell ' + (i + 1)) + ', safe'); // UI-V113-1 (cross-lane change for the games lane): a revealed safe cell says so
     tiles[i].replaceChildren(h('span', { class: 'mn-gem', text: '◆' }));
     sfx('tick');
     if (game.picked.size === CELLS - game.mineCount) {
