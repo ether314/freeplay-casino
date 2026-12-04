@@ -31916,3 +31916,9 @@ Queue, each with its files and check:
 - Next: item 1 of set 419 (slots win text in a live region).
 - 2026-12-04: set 419 closed. Item 1 PASS (slots: the win text is in a polite region after a spin: 'No win this spin.'). Item 2 FIXED (UI-V419-1, cross-lane line): dice read each roll twice (the roll number and the result line were both polite); the roll number is no longer a live region, so the result line alone announces. Dice audit at 390: clean. Item 3 PASS (mines message polite). Item 4 PASS (keno message polite). Item 5 PASS (lobby no-match polite).
 
+
+## Four-hundred-and-eighteenth set (2026-12-04): standing checks all exit 0; no features reply
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1: `docs/lanes/cross-lane.md` has no features reply to the progress-card placement request (2026-12-03 and 2026-12-04 entries); recorded as "no reply". The ui lane does not move the card.
+- `name-check.cjs`, `title-check.cjs`, `focus-return.cjs` and `return-text.cjs --lobby`: all exit 0 on the merged main. Pass. No css or js change this set.
+- Standing status unchanged: the lane's real levers sit in the features lane's files (card placement and copy); the ui lane keeps its checks green until those lanes act.
