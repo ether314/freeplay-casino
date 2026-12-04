@@ -24593,3 +24593,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 3. Paytable focus outlines at 320 px: covered by the 390 px clipping check (UI-W414) and the Paytable dialogs at 320 px (UI-W404); not repeated.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventeenth-set item 4, the audit's CONTRAST_EXEMPT list: confirm whether disabled controls are named there (a read of tools/ui/audit.cjs); if not, add one line with the WCAG reason, in the lane's own tool files only if the audit is shared (it is shared tooling: keep existing options working and say so in the commit).
+
+## UI-W416 result (2026-12-04): seventeenth set, item 4 (contrast audit and disabled controls)
+- `tools/ui/audit.cjs` CONTRAST_EXEMPT names one class (hr-horse). Disabled controls are not exempt, so the audit measures their text. WCAG exempts them, so the audit is stricter than the standard. Decision: keep it. Widening an exemption in shared tooling would stop measuring text that players do read, and no check has failed on a disabled control.
+- Seventeenth Vision set complete (items 1 to 4; item 3 covered by UI-W404 and UI-W414).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the eighteenth set from the lane goal. Open candidates: the Paytable Close button's focus ring at 320 px (a keyboard check, one control per dialog); the hero's diamond on the lobby at 1280 by 800 (already a Person-only item in REVIEW.md, so no); the chip row at 844 by 390 (landscape chips in view).
