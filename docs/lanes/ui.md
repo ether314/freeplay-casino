@@ -33706,3 +33706,19 @@ Queue, each with its files and check:
   4. Lobby filter tabs at 390 px: each tab 44 px or taller. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby`, exit 0 (standing).
   5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
 - Next: item 1 of set 484 (arcade fold at 390 by 844).
+
+## Four-hundred-and-eighty-seventh set (2026-12-04): closes set 484; all five pass; queues set 485
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `fold-check.cjs` at 390 by 844 lists no FOLD line for the arcade routes (0 folds in total).
+- Item 2 PASS: `arcade-hud.cjs --widths 390`, no overflow or null text on 9 routes.
+- Item 3 PASS: `audit.cjs contrast --ids catch,dig,echo`, clean on 6 screens at 390 and 1280 px.
+- Item 4 PASS: `tap-size.cjs --width 390 --ids lobby`, 23 targets, 0 under 44 px; the search clear is counted (1).
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 485, five items, each with its check:
+  1. Lobby at 1024 by 768 after the merges: the first tile's top and the filter row count. Check: probe; record.
+  2. Lobby at 1280 by 720 after the merges: the first tile's top (886 px in set 437). Check: probe; record.
+  3. Keyboard on the lobby at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  4. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, exit 0.
+  5. Standing: `picture-gap.cjs --min 10`, exit 0. Check: run it.
+- Next: item 1 of set 485 (lobby at 1024 by 768 after the merges).
