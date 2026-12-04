@@ -27134,3 +27134,10 @@ Queue, each with its files and check:
 
 ## Next
 - Sixty-first-set item 3 (the query survives a trip to a game and back).
+
+## Sixty-first set item 3 (2026-12-04)
+- Result before the fix: FAIL. "dice" then a game then "← Lobby" left the field empty and the full 280-tile lobby.
+- Decision: keep the query in a module-level `lastQuery` in js/lobby.js, beside `lastFilter` (UI-W61-1). Rejected: putting the query in the URL hash, since the lobby hash has no query convention.
+- Result after the fix: PASS. The field reads "dice" and the count line reads "68 games match “dice”" both before and after the trip (390 by 844). Clear search and Escape reset the remembered query (checked: the field is empty after a trip).
+- Note: a raw count of visible `a[href^="#/"]` links reads 73 and 74 here; it counts links that are not tiles, so the count line is the measure.
+- Next: sixty-first-set item 4 (Your numbers closes with Escape and focus returns), then item 5 (filter tab row at 320 by 568).

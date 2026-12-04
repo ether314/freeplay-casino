@@ -272,6 +272,9 @@ export function rememberGame(id) {
 // UI-W430-1: the category the player last chose survives a visit to a game and back (the lobby is rebuilt on each visit).
 let lastFilter = 'all';
 
+// UI-W61-1: the search text survives a visit to a game and back (the lobby is rebuilt on each visit), like the category above.
+let lastQuery = '';
+
 // UI-W436-1: the page height the player left the lobby at. Back from a game lands here, not at the top (the lobby is rebuilt on each visit).
 let lastLobbyY = 0;
 
@@ -329,9 +332,9 @@ export function mount(root, ctx) {
   });
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist', 'aria-label': 'Game categories' /* UI-W415-5: the tablist is named */ });
-  let query = '';
+  let query = lastQuery.toLowerCase();
   let shownGames = []; // the games the tiles show now (UI-V9b-2)
-  let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
+  let queryShown = lastQuery; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
   const search = h('input', {
     class: 'game-search',
     type: 'search',
@@ -348,6 +351,7 @@ export function mount(root, ctx) {
     oninput: (e) => {
       queryShown = e.target.value.trim();
       query = queryShown.toLowerCase();
+      lastQuery = queryShown; // UI-W61-1
       renderTiles();
     },
     // UI-V9b-2: Enter opens the game when the search leaves exactly one; with more than one, Enter does nothing
@@ -355,7 +359,7 @@ export function mount(root, ctx) {
       // UI-V9c-3: Escape clears a typed search; in an empty field it leaves the field (so the lobby keys work again)
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (search.value) { search.value = ''; query = ''; queryShown = ''; renderTiles(); }
+        if (search.value) { search.value = ''; query = ''; queryShown = ''; lastQuery = ''; renderTiles(); }
         else search.blur();
         return;
       }
@@ -370,8 +374,9 @@ export function mount(root, ctx) {
       location.hash = '#/' + shownGames[0].id;
     },
   });
+  search.value = queryShown; // UI-W61-1: the field shows the query the player left it with
   // UI-V8-2: the empty result offers a way back: clears the field and the query, then returns focus to the field
-  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; queryShown = ''; renderTiles(); search.focus(); } });
+  const clearSearch = h('button', { class: 'btn no-match-clear', type: 'button', text: 'Clear search', onclick: () => { search.value = ''; query = ''; queryShown = ''; lastQuery = ''; renderTiles(); search.focus(); } });
   // UI-W184b-2: the line names the search it found nothing for
   const noMatchText = h('span', { text: 'No games match that search. ' });
   const noMatch = h('p', { class: 'muted no-match', hidden: true, 'aria-live': 'polite' }, noMatchText, clearSearch);
