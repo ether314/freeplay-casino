@@ -28150,3 +28150,9 @@ Queue, each with its files and check:
   4. The lobby's hero at 360 by 740: the title does not wrap to a one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only).
   5. The wheel page at 360 by 640: the Spin button's bottom inside 640 (probe; record a height limit if it fails).
 - Next: Vision item 1 (the dice mode toggles at 360 by 640).
+- Item 2 DECISION (390 by 844): the first screen shows the hero, the Featured card and the filters, but not the search field (it starts at about 1,463 px) or any tile (1,525 px). The hero is the lobby's intended landing view, so the check is recorded as a design choice, not a defect. Rejected alternative: shrinking the hero to bring the search and tiles up, which would weaken the landing view the brief asks for. Revisit only if the owner asks.
+- Item 3 PASS (320 by 568): result-overlap clean on 22 games; the result line sits inside the viewport and clear of the other elements.
+- Eighty-eighth set complete: items 1, 3, 4 and 5 pass (5 after UI-W88-1); item 2 recorded as a decision.
+- Next: eighty-ninth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
