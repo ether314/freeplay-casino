@@ -27135,3 +27135,15 @@ Queue, each with its files and check:
 
 ## Next
 - Sixty-first-set item 3 (the query survives a trip to a game and back).
+
+## Hundred-and-seventy-eighth set (2026-12-04): Vision items 4 and 5 pass; five new Vision items
+- Vision 4, focus back on the opener: `focus-return.cjs` exit 0. 297 dialogs opened and closed by Escape; 0 focus lost. Pass.
+- Vision 5, wheel under reduced motion: a spin takes 42 ms with `prefers-reduced-motion: reduce` and 4.2 s without. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Screen-reader names on the Lobby tiles: each tile's link name includes the game's title (probe the `.tile` links' accessible names against the tile titles at 390 px).
+  2. Bet amount announced: the `.bet-amount` figure on wheel, roulette and dice is inside a live region or labelled, so a bet change is announced (probe for `aria-live` or a `role=status` ancestor).
+  3. Result line announced: the wheel's `.dice-message` result text is in a live region, so a spin result is read to a screen reader (probe `aria-live`).
+  4. Keyboard shortcut hints: any on-screen hint naming a key ("Press Space") matches a key the game really handles (probe `onSpace` binding in `js/ui.js` against the text).
+  5. Contrast of the gold Spin label on its gold button at 320 px (`audit.cjs contrast --ids wheel --widths 320`).
+- Next: Vision item 1 (lobby tile accessible names).
