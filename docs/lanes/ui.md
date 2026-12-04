@@ -33973,3 +33973,29 @@ Queue, each with its files and check:
 - Item 2 (1024 px): before the change, 45 items on roulette (41) and rouletteboost (4): the 8 chip values at 11 px and 37 wheel labels at 9.2 px on each route. Change: `css/app.css` line 1278 (`.game.roulette .chips .chip`, 11 px to 12 px at 561 px and wider, UI-L484-1). After: the chip values pass; `audit.cjs --ids roulette,rouletteboost --widths 1024,1280` clean, exit 0. Remaining: 74 wheel labels (9.2 px) on the two routes.
 - Wheel labels (decision pending, measured): the labels are `text` elements inside `.wheel` on roulette (the 9.2 is the SVG attribute in `js/games/roulette.js` line 32). My load-time probe (`svg text`) found none on the route, so their rendered size is not yet known; the tool reports the SVG attribute size, which is smaller than the drawn size if the wheel is scaled up. Next: measure the rendered height after a spin, and decide: enlarge the labels (games lane file, cross-lane) or record them as the wheel's picture labels, with the bet grid's 17 px numbers as the readable copy.
 - Set 484 is otherwise complete with no further change. Next: set 485 item 1 (the wheel labels' rendered size after a spin).
+
+## Four-hundred-and-eighty-fourth set (2026-12-04): the 12 px floor at 360 and 1024 px; roulette's chips at 12 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (360 px): `small-text --below 12 --width 360 --height 740`: 0 items on all 284 routes. Pass.
+- Item 2 (1024 px): before the change, 45 items on roulette (41) and rouletteboost (4): the 8 chip values at 11 px and 37 wheel labels at 9.2 px on each route. Change: `css/app.css` line 1278 (`.game.roulette .chips .chip`, 11 px to 12 px at 561 px and wider, UI-L484-1). After: the chip values pass; `audit.cjs --ids roulette,rouletteboost --widths 1024,1280` clean, exit 0. Remaining: 74 wheel labels (9.2 px) on the two routes.
+- Wheel labels (decision pending, measured): the labels are `text` elements inside `.wheel` on roulette (the 9.2 is the SVG attribute in `js/games/roulette.js` line 32). My load-time probe (`svg text`) found none on the route, so their rendered size is not yet known; the tool reports the SVG attribute size, which is smaller than the drawn size if the wheel is scaled up. Next: measure the rendered height after a spin, and decide: enlarge the labels (games lane file, cross-lane) or record them as the wheel's picture labels, with the bet grid's 17 px numbers as the readable copy.
+- Set 484 is otherwise complete with no further change. Next: set 485 item 1 (the wheel labels' rendered size after a spin).
+- Set 495 results (2026-12-04): item 1 PASS: `small-text.cjs --below 12 --ids lobby,keno`, 0 text under 12 px at 390. Item 2 PASS: `tap-size.cjs --width 320 --ids keno,mines`, 0 targets under 44 px. Item 3 PASS: `text-widows.cjs --widths 320`, 1553 paragraphs and titles, 0 one-word last lines. Item 4 PASS on the desktop rule: `tap-size.cjs --width 1280 --ids lobby,dice` exit 0; 9 targets under 44 px (filter tabs 36 px, dice buttons 42 px, a back link 24 px), all under the desktop rule the lane already records; the 44 px rule is the phone rule. Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Next: set 496 to be queued from the Vision list (sets 483 and 484 candidates are now used; the next candidates are the 12 px floor at 1024 px, and the dice's 42 px buttons at 1280 against the desktop rule).
+
+## Four-hundred-and-ninety-eighth set (2026-12-04): closes set 495; all five pass; queues set 496 from the Vision list
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 496, five items, each with its check:
+  1. The 12 px floor at 1024 px on the lobby: `node tools/ui/small-text.cjs --below 12 --ids lobby` (the tool measures at 390; for 1024 use a probe in the scratchpad that counts text under 12 px at 1024 by 768 and records the classes); record the count.
+  2. Dice's 42 px buttons at 1280 px: a probe reads the bounding boxes of `.game.dice .btn` at 1280 by 800; record whether any is below 40 px; if one is, raise `min-height` in `css/app.css` for the dice bet row only (desktop, `@media (min-width: 900px)`), and run `audit.cjs --ids dice --widths 1280`.
+  3. Mines' desktop bet buttons: the same probe for `.game.mines .btn` at 1280 px.
+  4. Keno's desktop cell size at 1280 px: `node tools/ui/tap-size.cjs --width 1280 --ids keno`; record the cell size (31 px is the recorded exception).
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 496 (the 12 px floor at 1024 px on the lobby).
+
+## Four-hundred-and-eighty-fifth set (2026-12-04): the roulette wheel labels are not drawn; the sweep's count is route-order dependent; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 484 item (the wheel labels' rendered size): measured. The roulette wheel is the 2D `svg.wheel` (viewBox 200), and `css/scene.css` line 125 sets `display: none` on `.wheel-wrap.is3d svg.wheel` (the 3D wheel is the default). On the roulette route at 1024 px and 390 px the SVG has zero width, so its 9.2-unit labels are not drawn. Decision, recorded: no change to `js/games/roulette.js`; the labels are hidden text.
+- The small-text sweep's count of 37 labels per roulette route did not reproduce: `small-text --below 12 --width 1024 --height 768 --ids roulette` alone reports 0 items. The full sweep's count depends on state left by earlier routes (it shows the labels in a route order where the 2D wheel is visible). Recorded as a tool observation: the sweep is route-order dependent for SVG labels.
+- Set 485 is complete. Next: set 486 - write five Vision items. Candidate: make `small-text` reset to a clean state per route (or skip SVG labels inside `.wheel-wrap.is3d`), so the sweep's count does not depend on route order; then re-run the 12 px check at 1024 px.
