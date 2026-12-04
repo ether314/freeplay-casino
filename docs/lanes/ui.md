@@ -25547,3 +25547,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab on the lobby at 1280 by 800 reaches `.sound-btn`: on `:focus-visible` it shows a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventieth set, Vision item 2 (lobby "Play money" link text is at least 11 px: `small-text.cjs --below 11`, no lobby line).
+
+## Seventieth set (2026-12-04): Vision item 2 checked (text under 11 px, lobby included)
+- `small-text.cjs --below 11` at 390 px: 0 text elements under 11 px across 0 of 284 routes (both the text count and the CSS-size count). The lobby's "Play money" link is included and is not under 11 px. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-first set, Vision item 3 (game header title does not wrap to a third line at 320 px).
