@@ -34636,3 +34636,13 @@ Queue, each with its files and check:
   4. `node tools/ui/small-text.cjs --below 12 --width 768` reports 0 text elements under 12 px. Check: the first line of its output says 0.
   5. `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0.
 - Next: set 496 item 1 (the lobby at 390 px, read screenshot by screenshot).
+
+## Five-hundred-and-thirteenth set (2026-12-04): closes set 512; queues set 513 (the arcade and the numbers page at 320, and the header at a large balance)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 513, five items, each with its check:
+  1. The 12-digit balance at 320 by 568 (the header still wraps to 161 px, set 510): a probe reads the header's height with a balance of 100,000,000,000 and then with a candidate rule that lowers the pill's font to 12 px at 320 px only. Check: the header is 120 px or less, and the balance text stays 12 px or more (the small-text floor); `audit.cjs --widths 320` exit 0.
+  2. "Your numbers" at 320 by 568: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Keno at 320 by 568 after a finished round: screenshot read by eye; record. Check: as item 2.
+  4. Dice at 320 by 568 after a roll, the result line: a probe reads the `.dice-message` top against the bar's bottom. Check: the line sits below the bar, or the record says why it does not.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 513 (the 12-digit balance header probe at 320 by 568).
