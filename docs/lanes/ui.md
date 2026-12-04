@@ -31116,3 +31116,9 @@ Queue, each with its files and check:
 - Item 3, the NEW badge at 1280 px, rest and hovered: colour `rgb(248, 223, 156)` and the same maroon gradient in both; no filter change. Pass; no change.
 - Items 1, 4 and 5: item 1 no features reply; item 4 (the empty-state message at 1280) carried to the next set; item 5 runs before any css or js push.
 - Next: item 4 (the no-match message's size and contrast at 1280 px).
+
+## Three-hundred-and-seventy-seventh set (2026-12-04): no-match message at 1280 px: 16 px, `rgb(217, 207, 191)`, passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, "No games match “zzqqxx”." at 1280 px: 16 px, colour `rgb(217, 207, 191)` on the dark ground (about 12:1). Pass; no change.
+- Items 1 and 5: item 1 no features reply; item 5 runs before any css or js push. The set-374 queue is closed (items 2, 3 and 4 passed in sets 375, 376 and this set).
+- Next: a new queue in set 378. The lane has no open measure left in the current queue; the next set writes five new concrete items from the lane goal.
