@@ -315,7 +315,6 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* round forty-nine item 2 (art lane, 2026-12-03): the sheen's drawn width is 81 device px at 1280 by 800 2x and 41 at 1x (a 512 px file
    was 6.3 and 12 times that), and 253 at 390 by 844 2x (2.0 times). Blurred gradient, so smaller copies lose nothing visible. */
 @media (min-width: 901px) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-96.webp'); } }
-@media (min-width: 901px) and (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-48.webp'); } }
 /* round fifty item 1 (art lane, 2026-12-03): the Boost sheen, the same file size and drawn sizes as the base sheen (2.0 times at 390 by 844 2x,
    6.3 times at 1280 by 800 2x); the same three copies, drawn on the Boost button. */
 @media (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-96.webp'); } }
@@ -729,9 +728,9 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: image-set(url('../assets/machine/crest-gem-boost-112.webp') 1x, url('../assets/machine/crest-gem-boost-224.webp') 2x, url('../assets/machine/crest-gem-boost-256.webp') 3x); }
 .art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: image-set(url('../assets/machine/crest-gem-112.webp') 1x, url('../assets/machine/crest-gem-224.webp') 2x, url('../assets/machine/crest-gem-256.webp') 3x) center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
 
-@media (max-resolution: 1.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-80.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
+@media (max-resolution: 1.24dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-80.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
 
-@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-144.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-144.webp'); } } }
+@media (min-resolution: 1.24dppx) and (max-resolution: 2.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-144.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-144.webp'); } } }
 
 @keyframes gr-bolt { 0% { opacity: 1; } 50% { opacity: 0.45; } }
 .machine-gem-rush .pm-turbo[aria-pressed="true"] svg { animation: gr-bolt 0.9s steps(2, jump-none) infinite; }
