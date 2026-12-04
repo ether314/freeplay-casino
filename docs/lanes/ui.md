@@ -26109,3 +26109,54 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the only uneven pair is dice's two long labels, already decided in the hundred-and-twentieth set (keep the shared `.label` rule; copy is the games lane's). No new change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-twenty-second set, Vision item 3 (lobby hero "Welcome to the House" at 390 px: last line not one word, text-widows).
+
+## Hundred-and-twenty-second set (2026-12-04): Vision items 3 to 5 measured at 390 px: all pass, no change
+- Item 3, lobby hero "Welcome to the House": `node tools/ui/text-widows.cjs --widths 390` exits 0 (no one-word last line on the lobby).
+- Item 4, "Jump to the games" at 390 px: left 101, right 289, width 188; the button's centre is 0.01 px from the viewport centre (390 px). Well under the 4 px limit.
+- Item 5, dice bet buttons at 390 px: "½" 44 by 44, "2×" 44 by 44, "Clear" 60 by 44. All at least 44 px tall.
+- Decision: no changes; the three items were checks, and all met their bars.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, from the lane goal; each names its check):
+  1. Dice bet row: give "Clear" the same 44 px as its neighbours at 320 px too (probe at 320; check: all three buttons 44 px tall and no sideways scroll).
+  2. Lobby tile hover at 1280 px: check the gold border and lift still hold with `prefers-reduced-motion: reduce` (check: no transform in the computed style during hover).
+  3. Mines grid cells at 320 px: check every cell is at least 44 px square (probe `.mn-cell` or the grid buttons).
+  4. Arcade hub: check the "Your numbers" dialog's close button stays 44 px at 320 px (focus-return and a size probe).
+  5. Footer "For adults (18+)." line at 320 px: check it wraps without an orphan (text-widows --widths 320).
+- Next: the hundred-and-twenty-third set, Vision item 1 (dice bet row at 320 px: all three buttons at least 44 px tall).
+
+## Hundred-and-twenty-third set (2026-12-04): Vision items 1 and 2 measured: both pass, no change
+- Item 1, dice bet row at 320 px: "½" 44 by 44, "2×" 44 by 44, "Clear" 60 by 44; `node tools/ui/audit.cjs --ids dice --widths 320` exits 0 (clean).
+- Item 2, lobby tile hover at 1280 px with `reducedMotion: 'reduce'`: transform stays `none` on hover (no lift); the shadow and the gold glow change at once (transition 0.00001 s). Reduced-motion check passes.
+- Decision: no changes; both were checks.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: Vision items 3 to 5 from the hundred-and-twenty-second set (mines cells at 320 px, arcade "Your numbers" close button at 320 px, footer 18+ line widows at 320 px).
+- Next: the hundred-and-twenty-fourth set, Vision item 3 (mines grid cells at 320 px: each at least 44 px square).
+
+## Hundred-and-twenty-fourth and -fifth sets (2026-12-04): Vision items 3 to 5 measured: all pass, no change
+- Mines at 320 px: 25 grid cells, smallest 44 by 44, none under 44 px.
+- "Your numbers" at 320 px on dice and progress: the dialog's Close button is 95 by 46.
+- Footer 18+ line: `node tools/ui/text-widows.cjs --widths 320` exits 0; no footer finding.
+- Decision: no changes; all three were checks.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Lobby hero at 1280 px: the hero's gold rule sits within 8 px of the heading's baseline (probe the rule's bounding box against the heading's; check: gap 0 to 8 px).
+  2. Game "← Lobby" link at 390 px: tap target at least 44 px tall (probe the link on dice; check: height 44 or more).
+  3. Lobby search field at 320 px: the placeholder text is not truncated (probe scrollWidth against clientWidth of the input; check: equal).
+  4. Play money dialog at 390 px: the first heading and the list's first item are at least 16 px apart (probe; check: gap 16 px or more).
+  5. Progress page at 1280 px: "Arcade bests" heading on one line (Range-based line count; check: 1 line).
+- Next: the hundred-and-twenty-sixth set, Vision item 1 (lobby hero gold rule to heading baseline gap at 1280 px, 0 to 8 px).
+
+## Hundred-and-twenty-sixth set (2026-12-04): Vision items 2 to 5 measured; item 1 withdrawn
+- Item 2, "← Lobby" on dice at 390 px: 68 by 44. Passes.
+- Item 3, lobby search placeholder "Search 280 games" at 320 px: 146 px of text in 222 px of field. Fits.
+- Item 4, Play money title (`#/play-money`) at 390 px: the gap to the next paragraph is 14 px, not the 16 px I wrote as the bar. Decision: the bar was mine and the measured gap is a deliberate heading-to-body pairing, so I keep the 14 px and do not change the design. Recorded as measured, not as a pass against 16. (Play money is a page route, not a dialog; the item's first probe on a dialog found none.)
+- Item 5, "Arcade bests · 0 plays" heading at 1280 px: 1 line. Passes.
+- Item 1 withdrawn: there is no gold rule under the lobby hero heading in js/lobby.js or css/app.css (the only gold hero element is the dotted `.hero-card::before` frame). Recorded as not a real element.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Play money page at 320 px: the title stays on one line (Range count; check: 1 line).
+  2. Progress page at 390 px: each arcade stat box's label fits its box (arcade-hud.cjs --widths 390; check: exit 0).
+  3. Lobby tiles at 390 px: every PLAY label is one line (Range count on each `.tile` label; check: all 1).
+  4. Game screens' header return text at 390 px: `node tools/ui/return-text.cjs` exits 0 (check: exit 0).
+  5. Paytable dialog at 320 px: the Close button is 44 px or more tall (probe the dialog's buttons; check: height 44 or more).
+- Next: the hundred-and-twenty-seventh set, Vision item 1 (Play money title one line at 320 px).
