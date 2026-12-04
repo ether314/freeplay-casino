@@ -25415,3 +25415,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Search field at 320 by 568: 288 by 46 px. Clear control on a no-match query (`.no-match-clear`): 138 by 46 px. Both meet 44 px. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifty-third set, Vision item 5 (the Play money "Back to the gaming floor" focus outline at 390 px, Tab to it, read the computed outline; fix in css/app.css only if missing).
+
+## Fifty-third set (2026-12-04): Vision item 5 checked; next five Vision items written
+- Play money "Back to the gaming floor" (`.pm-back`) at 390 by 844: on keyboard focus it shows a solid 3 px outline, rgb(248, 223, 156), and matches `:focus-visible`. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next five Vision items, each with its check:
+  1. Lobby tile hover and focus at 390 px: the gold tile border gets a visible 3 px outline on Tab. Check: Tab to the first tile, read its computed outline (expect solid 3 px).
+  2. Lobby header crown: keep it at 44 px tap size if it links anywhere; check its rect at 320 px. Fix only if smaller.
+  3. Filter pill row at 390 px: the active pill's colour contrast with `contrast --ids lobby --widths 390` (background run, one pid wait).
+  4. Game "Your numbers" dialog's Close button at 390 px: focus outline visible on Tab. Check: Tab to it inside the dialog, read the outline.
+  5. Lobby first screen at 1280 px: the tile grid stays three columns and the search field spans the grid width. Check: `audit --ids lobby --widths 1280` clean and the field width matches the grid.
+- Next: the fifty-fourth set, Vision item 1 (lobby tile focus outline on Tab at 390 px).
