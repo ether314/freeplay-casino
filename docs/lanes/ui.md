@@ -26758,7 +26758,7 @@ Queue, each with its files and check:
 
 ## Blocked
 - Person-only: none.
-- Git sign-in refused (fetch returned HTTP 403 "Claude's own sign-in to this Git host was refused"). Not a lane fix: the person must reconnect GitHub at https://claude.ai/connect-github. Commits are kept locally until the push works. Nothing merged to `main` after bd05d1dd.
+- Git sign-in was refused once (fetch HTTP 403). It cleared on retry; the fiftieth set shipped as d019064a. If it recurs, the person reconnects GitHub at https://claude.ai/connect-github.
 
 ## Next
-- When the push works again: `node tools/lane/ship.cjs` ships the local commits. Then write the fifty-first set (the lane has no unchecked ui item that needs a fix; candidates are in the forty-fifth and forty-ninth notes). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Write the fifty-first set (the lane has no unchecked ui item that needs a fix; candidates are in the forty-fifth and forty-ninth notes). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
