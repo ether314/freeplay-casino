@@ -31236,4 +31236,14 @@ Queue, each with its files and check:
 - Vision 127: the lobby hero text stays readable (contrast 4.5:1) at 390 px. Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lobby hero text line.
 - Vision 128: every game screen's main action button sits above the fold at 390 by 844 px after the bet dock is painted. Check: `node tools/ui/fold-check.cjs` prints no game whose main action sits below 844 px.
 - Next: Vision 124 (lobby first tile above the fold).
+- 2026-12-04: Vision 124 DECISION, no change (measured: first lobby tile top at 1525 px on 390 by 844; above it the hero 452 px, the features lane's progress card 546 px, the section head and the search row). Moving the progress card is the features lane's placement, and a shorter hero alone cannot bring a tile above 844 px. Recorded limit; not a fix. Vision 126 PASS (tap-size, dice, mines, keno: 114 targets, 0 under 44 px). Vision 127 PASS (contrast audit, lobby at 390 and 1280: clean). Vision 128 PASS (fold-check: 283 routes, 278 action buttons, 0 folds). Vision 125 OPEN: the roulette outside-bet row still clears the dock at 760 and 761 to 800 px; needs a board move in js/games/roulette.js (games lane). Set 382 closed except 125.
+
+## Three-hundred-and-eighty-third set (2026-12-04): five new Vision items (129 to 133)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 129: the lobby hero's headline and the daily card's button both have at least 44 px tall tap targets at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exits 0.
+- Vision 130: the phone-width game screens keep the title and the subtitle on separate lines with no overlap. Check: a Playwright read of `.game-head h1` and `.game-head .muted` bounding boxes at 390 px on dice, keno, mines, roulette shows no intersection.
+- Vision 131: the Paytable dialog's Close button is at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno,mines` (dialog open) exits 0.
+- Vision 132: the keno board's 80 cells are at least 32 px square at 390 px so each number is a usable tap target. Check: a Playwright read of `.kn-cell` bounding boxes at 390 px is at least 32 by 32.
+- Vision 133: the arcade stat values do not wrap at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320` exits 0.
+- Next: Vision 129 (lobby hero and daily card tap sizes).
 
