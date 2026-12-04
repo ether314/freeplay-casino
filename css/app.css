@@ -982,6 +982,8 @@ body .bac-zone-odds { text-wrap: balance; }
 
 .snd-panel input[type="range"] { height: 44px; margin: 0; cursor: pointer; }
 
+/* UI-W429-10: the sort headers press at every width (the phone-width block below only applies up to 768 px) */
+.pg-page .arcade-sort:active { transform: translateY(1px); color: #ffe28a; }
 @media (max-width: 768px) {
   .pg-page td a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
   /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
