@@ -32446,3 +32446,11 @@ Queue, each with its files and check:
   4. The keno board's lamp row (parked, set 439): a 320 px screenshot after the art lane's redraw, read by eye, with the sixth lamp inside the board.
   5. The dot-start check on the landscape sizes (844 by 390 and 667 by 375): `dot-start.cjs --widths 844,667` exits 0. Check: exit 0; if not, the findings go to cross-lane.md like the set 428 list.
 - Next: set 441 takes Vision item 5 (landscape dot check), a measurement that the dot kind has not yet had at landscape widths.
+
+## Four-hundred-and-forty-first set (2026-12-04): Vision item 5, the dot check at landscape sizes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `dot-start.cjs` gets a `--height` option (default 844, unchanged for the other runs); the summary line now names the height.
+- 844 by 390 (all 280 routes): 0 findings. Pass.
+- 667 by 375 (all 280 routes): 1 finding, the rock-paper-scissors boost subtitle ('Against the house · 102% return' at 451, 153). Fixed in `js/games/rps-boost.js` line 10 (a no-break space before the dot, cross-lane). Re-checked: `--ids rps,rpsboost --widths 667 --height 375`: 0; the 320 and 390 px checks: 0; the audit on both routes: clean.
+- Vision item 5 done. Vision items 1 to 4 remain (set 440's list); item 4 is parked on the art lane.
+- Next: set 442 takes Vision item 2 (the dice slider's 28 px track, `tap-size.cjs --ids dice` at 390 px), which the games lane has not answered in cross-lane.md; if it is still unanswered, the decision is recorded here and the slider stays (the thumb is the touch target).

@@ -1,3 +1,7 @@
+## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
+
+On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
 ## Art lane: the sideways lobby's tiles and vault crown are sharp at 1.5x in wide windows
 
 On a phone held sideways at 1.5 device pixels in a window over 720 px wide (1000 by 450, 1280 by 500), the lobby's side tiles and the vault's centre crown drew their 144 copies at about 150 px, at 37.5 dB. They now draw the 192 copies. The 844 by 390, 900 by 480, 667 by 375 and 720 by 360 views are unchanged in layout.
