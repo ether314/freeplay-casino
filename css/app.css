@@ -1192,3 +1192,6 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 
 /* UI-W48-1: the result line draws above the coin shower (its fixed layer is z-index 60), so a win reads through the coins (REVIEW: Let It Ride win at 390 px) */
 .dice-message { position: relative; z-index: 61; }
+
+/* UI-W74-1: while a dialog is open, the page behind it does not scroll (a wheel over the dark backdrop used to scroll the lobby). */
+body:has(> .modal-backdrop) { overflow: hidden; }

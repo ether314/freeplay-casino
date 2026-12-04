@@ -27392,3 +27392,11 @@ Queue, each with its files and check:
   4. Dice at 390 px: the stat tiles' text is 11 px or more (`small-text.cjs --below 11 --ids dice`).
   5. Lobby at 390 px: the hero's italic copy is 16 px or more (probe the hero paragraph's computed font-size).
 - Next: Vision item 1 (lobby filter tabs at 320 px).
+
+## Seventy-fourth set (2026-12-04): the backdrop wheel fault
+- Found while re-checking set 73 item 2: that check's wheel landed inside the dialog. Wheeled over the dark backdrop at (4, 4), the page behind a Paytable (slots, 390 by 664) scrolled to 472. A real fault: the dialog did not hold the page still.
+- Fix (UI-W74-1, css/app.css, one rule): `body:has(> .modal-backdrop) { overflow: hidden; }`. Rejected: a JavaScript scroll lock in js/ui.js, which would need save and restore code; the CSS rule keeps the page position and needs no state.
+- Checks after the fix (390 by 664 and 390 by 844): backdrop wheel leaves scrollY at 0 (PASS); after Escape the page keeps its position (300 to 300) and scrolls again (to 472) (PASS); focus-return across 297 dialogs: 0 failures (exit 0).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventy-fourth set item 2 (ship this fix with smoke, then check the Numbers dialog behind the same backdrop).
+
