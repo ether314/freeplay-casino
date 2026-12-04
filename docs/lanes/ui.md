@@ -35375,3 +35375,15 @@ Queue, each with its files and check:
   2. Focus return at 320 on dice and keno: `node tools/ui/focus-return.cjs --width 320 --ids dice,keno`. Check: exit 0.
   3. Names and titles after the landscape CSS: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`. Check: both exit 0.
 - Next: item 1 of set 535 (tap sizes on the arcade at 320).
+
+
+## Five-hundred-and-thirty-sixth set (2026-12-04): closes set 535; queues set 536 (Vision pass: five new concrete items from the lane goal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 535 results: item 1 PASS: tap-size at 320 on gemstack, plinko and scratch: 24 targets, 0 under 44 px. Item 2 PASS: focus-return at 320 on dice and keno: 2 dialogs closed by Escape, 0 focus losses. Item 3 PASS: name-check 280 tiles with 0 mismatches; title-check 280 game titles with 0 mismatches. No css or js change this set.
+- Queue for set 536: a Vision pass. The measurement-only queue is used up, so this set writes five concrete items from the lane goal, each with the check that proves it, and ships the list. Items for set 537 (to be started in order, each with its check):
+  1. Landscape lobby at 667 by 375: a one-line topbar would need the balance pill or sound control to shrink; check: a probe at 667 by 375 shows the topbar at 70 px or less without removing a control (the decision in set 532 stays unless this passes).
+  2. Desktop lobby hero at 1280 by 800: the claim card and hero text are aligned to one baseline; check: a probe of the two boxes' tops is equal within 2 px.
+  3. Arcade tile press at 390: the `.tile:active` press scale (UI-W232-2) is confirmed on the arcade tiles too; check: a probe reads a transform on press for three arcade tiles.
+  4. Game screen header at 390 for keno: the "102% return" line stays inside one row at 320; check: return-text --lobby exit 0 and a probe of the header height at 320 by 568.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390` exit 0 after each of items 1 to 4.
+- Next: item 1 of set 537 is the next start; set 536 ends with this list written and shipped.
