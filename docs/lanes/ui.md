@@ -29722,3 +29722,34 @@ Queue, each with its files and check:
   5. Each tile's ENTER pill is aria-hidden decoration inside one link. Check: `audit.cjs keyboard --ids lobby` exits 0 (the tile is the one Tab stop).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 2 (the 3D tile's art at 320 by 568).
+
+## Two-hundred-and-eighty-third set (2026-12-04): the odds-row fix (UI-L282-1) passes every queue check
+- Item 1, fold check after the fix: exit 0; 283 routes; 0 folds.
+- Item 2, keyboard focus on pickthree and chuckaluck: exit 0, clean (2 screens). The odds pills are not focusable controls, and nothing focusable was lost.
+- Item 3, landscape at 844 by 390: exit 1 on the recorded height count, which is unchanged at 249 (set 245). Sideways 0; Close out of reach 0. The 6 px of the odds row did not change the count.
+- Item 4, full layout audit at 390 (background, 280 game screens and the lobby): exit 0, clean.
+- Item 5, contrast at 390 on all 186 routes with an odds row: exit 0, clean. (The first attempt used the 98-route list, which was empty after the fix; corrected to all 186.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Full layout audit at 1280 (background): `audit.cjs --widths 1280` exit 0; record the result.
+  2. Full contrast at 1280 on all routes (background, about 4 minutes): `audit.cjs contrast --widths 1280` exit 0.
+  3. Keyboard focus across all routes (background, about 2 minutes): `audit.cjs keyboard` exit 0.
+  4. Return text regression after the odds fix: `return-text.cjs --paytable` exit 0.
+  5. Text widows at 390 after the odds fix: `text-widows.cjs --widths 390` exit 0.
+- Next: item 1 (full layout audit at 1280).
+- Set 298, queue of set 297 (items 2 to 5, lobby as a list at 320 by 568):
+  - Item 2, the 3D tile's art: PASS by eye. Gem Rush 3D's crown, diamond and 7 sit fully inside the art frame; the wrapped blurb ("Real 3D drum reels · 10 lines · wild & scatter") sits above ENTER with a clear gap.
+  - Item 3, chips and search row: PASS. `text-widows.cjs --widths 320` exits 0 (1556 paragraphs and titles, 0 one-word last lines).
+  - Item 4, footer and small text: PASS. `small-text.cjs --below 11` lists no lobby text under 11 px.
+  - Item 5, one Tab stop per tile: PASS. `audit.cjs keyboard --ids lobby` clean (1 screen).
+- Queue of set 297 closed: 5 of 5 pass; no product change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- Set 299, new queue (fresh angle: desktop width 1280 by 800, judged by eye and measured):
+  1. Lobby at 1280 by 800 by eye: PASS with a nit. The tile grid is even; art, badges, blurbs and ENTER line up. Nit: "Blackjack Boost" comes within about 14 px of its ENTER pill. Measured in item 3.
+  2. Dice game screen at 1280 by 800 by eye: PASS with a nit. The felt, win chance, stat boxes, chips and bet row sit in one centred 780 px column. Nit: the "← Lobby / Dice Roll" header spans the page's 1060 px `.view` (about 138 to 1142 px), wider than the 780 px game column under it. Decision: leave it. The header shares its width with the lobby grid, and the game columns differ (roulette's table is wider than 780 px), so narrowing the header in one game would misalign that game with the others.
+  3. The title-to-ENTER gap on tiles, side by side: 10 px at 1280 (European Roulette), 11 px at 390 (Scratch Card Boost). PASS (both clear 8 px). At 320 the tiles stack, so the negative figure there is a layout artifact, not an overlap.
+  4. Desktop footer (the 18+ and play-money lines) at 1280 by 800: queued.
+  5. Keyboard Tab order on dice at 1280: `audit.cjs keyboard --ids dice` (earlier clean; re-check after this set): queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 4 (the desktop footer), then item 5.

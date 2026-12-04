@@ -9,6 +9,9 @@ On a 320 px phone the five-digit multipliers in a Paytable ran into each other (
 
 After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.
 
+## Art lane: the SPIN pill and the Gem Rush logo fit their boxes at 1.5x on 741 to 1080 px high windows
+At 150 percent scaling on a 1280 by 800, 1366 by 768 or 1440 by 900 window the SPIN pill drew its 288 or 320 copy at up to 1.98 times its box, and the logo its 512 at up to 1.98 times. The logo takes its 320 copy there (1.08 to 1.24 times, 42 to 46 dB), and the pill a new 216 copy (1.30 to 1.49 times, 40 to 41 dB). On 1920 by 1080 the pill takes a 304 copy (1.47 times, 41.4 dB) instead of the 384 (1.85 times).
+
 ## Art lane: the win glow, the reels, the sharp symbols and the logo fit their boxes at 1.25x and 1.5x
 At 125 and 150 percent scaling on a 1280 by 720 window the win glow drew its 288 copy at up to 1.99 times its box, the reels their 1024 copy at 1.59 times, and the sharp symbols their 192 copies at 1.61 times. The glow takes a new 192 copy at 1.5 times (52 dB), the reels the 512 copy on short windows at 1.25x (41.3 dB), and the symbols their 128 copies (40.6 to 44.8 dB). The Gem Rush logo at 1.5x on that window takes its 320 copy (47.8 dB, 1.33 times) instead of the 384 (1.60 times).
 
