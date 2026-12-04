@@ -31921,3 +31921,9 @@ Queue, each with its files and check:
 - Item 1: `docs/lanes/cross-lane.md` has no features reply to the progress-card placement request (2026-12-03 and 2026-12-04 entries); recorded as "no reply". The ui lane does not move the card.
 - `name-check.cjs`, `title-check.cjs`, `focus-return.cjs` and `return-text.cjs --lobby`: all exit 0 on the merged main. Pass. No css or js change this set.
 - Standing status unchanged: the lane's real levers sit in the features lane's files (card placement and copy); the ui lane keeps its checks green until those lanes act.
+
+## Four-hundred-and-nineteenth set (2026-12-04): layout audit clean and small text 0 on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: "AUDIT: clean (4 game screens and the lobby)", exit 0. Pass.
+- `small-text.cjs --below 11 --ids lobby,slots` at 390 px: 0 text elements under 11 px. Pass.
+- Features reply on the progress card: none (checked against cross-lane.md, as in set 418). No css or js change this set.
