@@ -26101,3 +26101,17 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the only uneven pair is dice's two long labels, already decided in the hundred-and-twentieth set (keep the shared `.label` rule; copy is the games lane's). No new change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-twenty-second set, Vision item 3 (lobby hero "Welcome to the House" at 390 px: last line not one word, text-widows).
+
+## Hundred-and-twenty-second set (2026-12-04): Vision items 3 to 5 measured at 390 px: all pass, no change
+- Item 3, lobby hero "Welcome to the House": `node tools/ui/text-widows.cjs --widths 390` exits 0 (no one-word last line on the lobby).
+- Item 4, "Jump to the games" at 390 px: left 101, right 289, width 188; the button's centre is 0.01 px from the viewport centre (390 px). Well under the 4 px limit.
+- Item 5, dice bet buttons at 390 px: "½" 44 by 44, "2×" 44 by 44, "Clear" 60 by 44. All at least 44 px tall.
+- Decision: no changes; the three items were checks, and all met their bars.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, from the lane goal; each names its check):
+  1. Dice bet row: give "Clear" the same 44 px as its neighbours at 320 px too (probe at 320; check: all three buttons 44 px tall and no sideways scroll).
+  2. Lobby tile hover at 1280 px: check the gold border and lift still hold with `prefers-reduced-motion: reduce` (check: no transform in the computed style during hover).
+  3. Mines grid cells at 320 px: check every cell is at least 44 px square (probe `.mn-cell` or the grid buttons).
+  4. Arcade hub: check the "Your numbers" dialog's close button stays 44 px at 320 px (focus-return and a size probe).
+  5. Footer "For adults (18+)." line at 320 px: check it wraps without an orphan (text-widows --widths 320).
+- Next: the hundred-and-twenty-third set, Vision item 1 (dice bet row at 320 px: all three buttons at least 44 px tall).
