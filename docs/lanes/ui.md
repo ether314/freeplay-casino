@@ -36031,3 +36031,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Blackjack tap targets at 390 with a 120 percent root: `tap-size.cjs --width 390 --ids blackjack` exit 0 (re-run on the current tree).
   3. Lobby filters at 320 with a 120 percent root: all five `.filter` labels keep a count and the page has no sideways overflow.
 - Next: item 1 of set 596 (mines header and cells at 320 with a 120 percent root).
+## Five-hundred-and-ninety-third set (2026-12-04): closes set 592; queues set 593 (Progress pick link heights at 320, stat box heights at 390, no-match text at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 592 results (no css or js change this set): item 1 ACCEPTED WRAP, not a defect: at 320 the chip "Gem Rush" wraps its name to two lines in its 140 px chip at 100 and 120 percent root. The chip grows to 63 px, which matches the other chip in its row ("Keno", also 63 px), and the name's scroll overflow is 0, so nothing is clipped. Same reasoning as the filter chips in set 586: a two-word name in a two-column row; shrinking type across the chips was rejected (probes: `/tmp/claude-0/jname320-592.cjs`, `jwrap-592.cjs`). Item 2 PASS: the two hero paragraphs at 390 are two lines each at 100 and 120 percent root (probe: `/tmp/claude-0/hero390-592.cjs`). Item 3 PASS: every arcade `.mg-head h2` on the nine routes at 320 with a 120 percent root is one line (probe: `/tmp/claude-0/mghead320-592.cjs`).
+- Queue for set 593, three items, each with its check (start item 1 next):
+  1. The lobby's visible Progress pick links (`.pg-card a.pg-pick`) are at least 44 px tall at 320 (Vision a): each visible link's height is 44 px or more.
+  2. The arcade `.mg-stat` boxes keep equal heights in one row at 390 (Vision b): the box heights in each row are equal within 1 px, on the arcade routes with three boxes.
+  3. The no-match message's text is at most two lines at 320 with a 120 percent root (Vision c): a Range line count on `.no-match` is 2 or fewer.
+- Vision (new, to queue when set 593 closes):
+  a. The jump chips' name boxes do not clip at 320 (check: scrollWidth equals clientWidth on each `.jump-name`).
+  b. The Progress card's "Today's pick" button keeps 44 px height at 320 with a 120 percent root (check: its height is 44 px or more).
+  c. The lobby hero title keeps two lines at 320 with a 120 percent root (check: Range line count on `.hero h1` is 2 or fewer).
+- Next: item 1 of set 593 (Progress pick link heights at 320).
