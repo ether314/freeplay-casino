@@ -1,3 +1,7 @@
+## UI lane: the lobby's Play buttons are 44 px tall on a phone held sideways
+
+On a phone held sideways (844 by 390 px), every tile's Play button was 42 px tall, two pixels under the 44 px tap target. They are 44 px tall now. Portrait phones are unchanged.
+
 ## UI lane: the lobby's category pills sit on one row on a phone held sideways
 
 On a phone held sideways (844 by 390 px), the five category pills stacked in three rows and pushed the first game tile down to 651 px. They now sit on one row, and the first tile starts at 562 px. Portrait phones are unchanged.

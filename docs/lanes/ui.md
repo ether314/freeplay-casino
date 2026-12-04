@@ -23809,3 +23809,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: no heading level is skipped on roulette (H1 then H2 or H3). Check: heading level sequence on roulette.
 5. Lobby: each tile name is unique among tiles (no two tiles read identically). Check: count duplicate accessible names among the first 60 tiles.
 - Next: UI-W421-5 (tile name uniqueness).
+
+## UI-W380-4 and UI-W380-5 results (2026-12-04): fourth Vision set, items 4 and 5
+- Item 4, hero at 320 by 568: hero text ends at 256 px, the claim card starts at 346 px; no overlap; no sideways scroll (320 = 320). Pass, no change.
+- Item 5, tile Play button at 844 by 390: all 280 were 42 px tall, under the 44 px phone tap target. Fix: css/app.css, inside the short-landscape rule, `.tile-play { min-height: 44px; }`. After: 280 of 280 at 44 px. `landscape-check.cjs` unchanged (sideways 0, dialogs with Close out of reach 0, main action below the viewport 525). `audit.cjs --ids lobby --widths 390` clean. Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourth-set items 1, 2 and 3 (lobby search at 844 by 390, the main action count, result contrast at 844 by 390).
