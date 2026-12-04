@@ -10521,3 +10521,8 @@ Queue, three-hundred-and-eighty-seventh (2026-12-04)
 1. Band check at 1024 by 768, DPR 1.25 (not yet run): `SIZES=1024x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 2. Band check at 1280 by 800, DPR 1.75 (not yet run): `SIZES=1280x800@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1920 by 1080, DPR 2.5 (a phone-class density on a large window, not yet run): `SIZES=1920x1080@2.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-eighty-seventh, results (2026-12-04)
+1. Band check at 1024 by 768, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 19 copies).
+2. Band check at 1280 by 800, DPR 1.75: MISS, the lobby's vault centre crown drew crown-192 at 203 px (37.4 dB). Cause: commit a067753a (ui lane) left the vault's centre crown with the tile sizes, 107 px, while its CSS width is 116 px, so the browser picked 192 for 203 px. Fixed in js/lobby.js: `sym3('crown', 'c', '116px')`. Re-run: lobby passes at 1280x800 1.75x (crown 256 copy), and at 1366x768 1x, 1024x768 1.5x and 1920x1080 1.25x. Full band at 1280x800 1.75x: every part passes. Shipped with `--smoke dice,slots,lust`.
+3. Band check at 1920 by 1080, DPR 2.5: (see the next line; run after the fix above).
