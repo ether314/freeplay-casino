@@ -25140,3 +25140,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 4. Decision: the fix is to load game and minigame modules when a game opens (dynamic import in js/main.js, `route()` and the `GAMES` table). js/main.js is shared by every lane, so it is a cross-lane change: queued for the games and features lanes to agree, with this measurement as the reason. Not made here.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the thirty-third set (first item: measure the lobby's first paint with the minigame modules removed from the graph, in a scratch copy, to size the win before proposing the change).
+
+## UI-W439 result (2026-12-04): thirty-second set item 3: the win is sized
+- Static graph of js/main.js: 35 modules, 490 KB. The lobby module needs 17 modules (266 KB). The other 18 (224 KB, 46%) are game, minigame, slot-maths and effects modules the lobby never shows (for example js/games/slots.js 31 KB, js/fx.js 30 KB, js/minigames/*.js 5 to 7 KB each), plus main.js itself (75 KB), which stays.
+- At 400 kbit/s the 224 KB is about 4.5 s of the 19 s hero time, if the link is the limit (the timeline shows it is).
+- Proposal (cross-lane, not made here): js/main.js loads each game and minigame module with a dynamic import when its route opens, and the static imports go. js/main.js is shared, so the games, features and fx owners must agree first. Written up as the thirty-third set's first item, owner: this lane writes the proposal; the games lane owns the change to its modules.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
