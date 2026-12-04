@@ -33744,3 +33744,13 @@ Queue, each with its files and check:
   4. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, exit 0.
   5. Standing: `picture-gap.cjs --min 10`, exit 0. Check: run it.
 - Next: item 1 of set 485 (lobby at 1024 by 768 after the merges).
+
+## Four-hundred-and-eighty-first set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's filter chip labels are at least 12 px at 390 px. Check: a probe of `.filters .filter` font size at 390 px: min at or above 12 px.
+  2. Each game's `.ck-pays` odds pill text is at least 12 px at 390 px. Check: a probe over 5 games (roulette, crash, dice, keno, mines) of `.ck-pay` font size: min at or above 12 px.
+  3. The lobby's game search input text is at least 16 px at 390 px (iOS does not zoom on focus at 16 px). Check: a probe of `input.game-search` font size at 390 px at or above 16 px.
+  4. The lobby's top bar balance text is at least 14 px at 390 px. Check: a probe of the `.pill` font size at 390 px at or above 14 px.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 after set 481's changes. Check: exit 0.
+- Next: set 481 item 3 (search input at 16 px at 390 px).
