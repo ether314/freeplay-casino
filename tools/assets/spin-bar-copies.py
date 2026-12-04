@@ -10,6 +10,8 @@ A copy keeps the bar's own shape: it is the master resampled to its band's bar s
   1x      density 1.00: bar 600 by 66, sheen 256 by 106 (the 1x CSS band runs to 1.09; at 1.04 the bar copy reads 40.8 dB, so 1.01 to 1.09 is measured by machine-draws, not here)
   low     density 1.10 to 1.24: bar 760 by 80, sheen 320 by 128
   high    density 1.25 to 1.49: bar 900 by 96, sheen 376 by 160
+  2x      density 1.50 to 1.79: bar 1060 by 128, sheen 448 by 180; 1.80 to 2.19: bar 1290 by 150, sheen 540 by 240; 2.20 to 2.49: bar 1500 by 160,
+          sheen 640 by 256 (one copy per band: a single copy cannot hold the 0.9 to 1.5 ratio over 1.5 to 2.49, the box is 2.1 times wider)
 One copy per band serves its whole range: the copy-to-box ratio stays at 0.9 to 1.5 on both axes at every box. The boxes are the CSS widths of the
 bar (495 to 635 px, by 10 px) at each density in the band (by 0.01). A copy is written only when it reads 41 dB or better against its master at every
 one of those boxes. A copy that exists is never overwritten: it is measured as it stands and reported as "kept (existing)" or "NOT KEPT".
@@ -20,6 +22,7 @@ import io
 import math
 import os
 
+import numpy as np
 from PIL import Image
 
 MACHINE = os.path.join("assets", "machine")
@@ -43,6 +46,19 @@ JOBS = [
     ("spin-gem-boost.png", "spin-gem-boost-bar-900.webp", 900, 96, "bar", (1.25, 1.49)),
     ("spin-sheen.png", "spin-sheen-bar-376.webp", 376, 160, "sheen", (1.25, 1.49)),
     ("spin-sheen-boost.webp", "spin-sheen-boost-bar-376.webp", 376, 160, "sheen", (1.25, 1.49)),
+    # density 1.50 to 1.79, 1.80 to 2.19 and 2.20 to 2.49 (queue 430 item 17)
+    ("spin-gem.png", "spin-gem-bar-1060.webp", 1060, 128, "bar", (1.50, 1.79)),
+    ("spin-gem-boost.png", "spin-gem-boost-bar-1060.webp", 1060, 128, "bar", (1.50, 1.79)),
+    ("spin-sheen.png", "spin-sheen-bar-448.webp", 448, 180, "sheen", (1.50, 1.79)),
+    ("spin-sheen-boost.webp", "spin-sheen-boost-bar-448.webp", 448, 180, "sheen", (1.50, 1.79)),
+    ("spin-gem.png", "spin-gem-bar-1290.webp", 1290, 150, "bar", (1.80, 2.19)),
+    ("spin-gem-boost.png", "spin-gem-boost-bar-1290.webp", 1290, 150, "bar", (1.80, 2.19)),
+    ("spin-sheen.png", "spin-sheen-bar-540.webp", 540, 240, "sheen", (1.80, 2.19)),
+    ("spin-sheen-boost.webp", "spin-sheen-boost-bar-540.webp", 540, 240, "sheen", (1.80, 2.19)),
+    ("spin-gem.png", "spin-gem-bar-1500.webp", 1500, 160, "bar", (2.20, 2.49)),
+    ("spin-gem-boost.png", "spin-gem-boost-bar-1500.webp", 1500, 160, "bar", (2.20, 2.49)),
+    ("spin-sheen.png", "spin-sheen-bar-640.webp", 640, 256, "sheen", (2.20, 2.49)),
+    ("spin-sheen-boost.webp", "spin-sheen-boost-bar-640.webp", 640, 256, "sheen", (2.20, 2.49)),
 ]
 
 
@@ -55,8 +71,7 @@ def over(im):
 
 
 def psnr(a, b):
-    da, db = a.tobytes(), b.tobytes()
-    mse = sum((x - y) ** 2 for x, y in zip(da, db)) / len(da)
+    mse = float(np.mean((np.asarray(a, dtype=np.float64) - np.asarray(b, dtype=np.float64)) ** 2))
     return float("inf") if mse == 0 else 10 * math.log10(255 * 255 / mse)
 
 
