@@ -25313,3 +25313,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `node tools/ui/focus-return.cjs --ids lobby,dice,wheel,roulette,progress,arcade` at 390 px: 6 dialogs opened and closed by Escape, 0 not opened, 0 focus mismatches (exit 0). The hashchange fix (UI-W445-1) holds.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-first set, a screenshot review of the Play-money page at 390 by 844 and a measured check of the arcade hub at 320 by 568.
+
+## Forty-first set (2026-12-04): Play money page and arcade hub at 320 and 390 px
+1. Arcade hub stat boxes at 320 px: `arcade-hud --widths 320` clean on 9 routes; `audit --ids arcade,progress --widths 320` clean. No change.
+2. Play money at 390 by 844 (screenshot read): no overflow (scroll width 390 = client width), card and buttons clean. Finding: "For adults (18+)." printed twice (the card's last bullet and the footer on every screen). Decision: remove the card's bullet in `js/lobby.js` (ui lane file), keep the footer. Rejected: removing the footer, which every screen needs. Check: `audit --ids play-money,lobby --widths 320,390` clean (it is).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-second set: the lobby at 320 by 568 (first screen), measured tile tap sizes.

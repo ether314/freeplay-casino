@@ -662,7 +662,6 @@ export const playMoney = {
           h('li', { text: 'The daily allowance tops your purse up once a day. The Add button under your balance is the only other top‑up.' }),
           h('li', { text: 'Free play games hold no tokens and pay nothing.' }),
           h('li', { text: 'Balances and history stay in this browser. Nothing leaves your machine.' }),
-          h('li', { text: 'For adults (18+).' }),
         ),
         h('a', { class: 'btn btn-primary pm-back', href: '#/', text: 'Back to the gaming floor' }),
       ),
