@@ -33245,3 +33245,37 @@ Queue, each with its files and check:
   4. Keyboard on mines at 533 px. Check: `node tools/ui/audit.cjs keyboard --ids mines`, exit 0.
   5. Standing: `audit.cjs --widths 390`, exit 0 after the merges. Check: run it.
 - Next: item 1 of set 469 (the slots stage request to the art lane).
+
+## Four-hundred-and-seventy-second set (2026-12-04): closes set 469; all five pass or recorded; queues set 470
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 DONE: the art-lane request for the slots stage height is in `docs/lanes/cross-lane.md` (merged to main, e80d5335).
+- Item 2 RECORDED (measured): keno's Play bottom is 832 px at 390 by 844, in view.
+- Item 3 RECORDED (measured): mines' Start bottom is 844 px at 390 by 844, on the fold.
+- Item 4 PASS: `audit.cjs keyboard --ids mines`, clean.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 470, five items, each with its check:
+  1. Dice at 390 by 844 after the merges: Roll's bottom (835 px in set 460). Check: re-probe; record.
+  2. Roulette at 390 by 844 after the merges (832 px in set 457). Check: re-probe; record.
+  3. Lobby at 390 by 844 after the merges: the first tile's top (1525 px in set 465). Check: re-probe; record; the cross-lane request (set 464) is still open.
+  4. Keyboard on the lobby and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby,dice`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, two runs in a row, 0 folds. Check: run it twice.
+- Next: item 1 of set 470 (dice's Roll after the merges).
+- Set 467 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby search against Featured at 320 by 568): search box 1472 to 1518 px, Featured 490 to 579 px, no overlap. Pass by probe.
+  - Item 2 (picture gap, 8 px minimum): `picture-gap.cjs --min 8` exit 0, 0 of 100 pictures closer than 8 px. Pass.
+  - Item 3 (Your numbers height at 390): 44 px on the lobby, dice, roulette and keno. Pass.
+  - Item 4 (ENTER pill on the longest-name tile at 390): 44 px on a 25-character name. Pass.
+  - Item 5 (audit on dice, roulette, keno at 320 and 390): clean, exit 0. Pass.
+- Set 467 is complete with no change. Next: the Vision list is empty; write set 468's five Vision items and start the first.
+
+## Four-hundred-and-sixty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 468 item 0 done: `small-text.cjs --below 11` exit 0, 0 text elements under 11 px at 390 px. Pass.
+- Vision list (new, five items):
+  1. The lobby's keyboard order reaches every tile's ENTER pill in turn at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby` exit 0.
+  2. Dice's contrast at 390 px with the default contrast setting. Check: `node tools/ui/audit.cjs contrast --ids dice --widths 390` exit 0 (run in the background, one wait for exit).
+  3. Roulette's contrast at 1280 px. Check: `node tools/ui/audit.cjs contrast --ids roulette --widths 1280` exit 0.
+  4. Roulette at 844 by 390 (landscape phone): the Spin button is reachable. Check: `node tools/ui/landscape-check.cjs --ids roulette` exit 0.
+  5. Standing: `node tools/ui/dialog-widows.cjs` exit 0 after set 468's changes. Check: that command exits 0.
+- Next: set 468 item 1 (lobby keyboard order at 1280 px).
