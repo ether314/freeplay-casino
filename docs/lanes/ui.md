@@ -33260,3 +33260,10 @@ Queue, each with its files and check:
   4. Keyboard on the lobby and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby,dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, two runs in a row, 0 folds. Check: run it twice.
 - Next: item 1 of set 470 (dice's Roll after the merges).
+- Set 467 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby search against Featured at 320 by 568): search box 1472 to 1518 px, Featured 490 to 579 px, no overlap. Pass by probe.
+  - Item 2 (picture gap, 8 px minimum): `picture-gap.cjs --min 8` exit 0, 0 of 100 pictures closer than 8 px. Pass.
+  - Item 3 (Your numbers height at 390): 44 px on the lobby, dice, roulette and keno. Pass.
+  - Item 4 (ENTER pill on the longest-name tile at 390): 44 px on a 25-character name. Pass.
+  - Item 5 (audit on dice, roulette, keno at 320 and 390): clean, exit 0. Pass.
+- Set 467 is complete with no change. Next: the Vision list is empty; write set 468's five Vision items and start the first.
