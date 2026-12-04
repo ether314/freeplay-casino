@@ -35798,3 +35798,27 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The arcade `.mg-head h2` titles are one line at 390 with a 120 percent root (check: a Range line count on each is 1).
   c. The Paytable dialog's first heading is one line at 320 with a 120 percent root on dice (check: a Range line count on the dialog's `h2` is 1).
 - Next: item 1 of set 583 (Progress eyebrow at 320).
+## Five-hundred-and-eighty-fourth set (2026-12-04): closes set 583; queues set 584 (Your progress bar row at 320, arcade heading lines at 390, Paytable heading at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 583 results (no css or js change this set): item 1 PASS: "YOUR PROGRESS" (`.pg-card .pg-eyebrow`) is one line at 320 by 568 at 100 and 120 percent root (probe: `/tmp/claude-0/eyebrow-583.cjs`). Item 2 PASS: the first six `.tile-title` elements at 390 with a 120 percent root are each one line (max 1) (probe: `/tmp/claude-0/title-583.cjs`). Item 3 PASS: the dice game-head subtitle ("1 to 100 · 96% return") is one line at 320 at 100 and 120 percent root (probe: `/tmp/claude-0/sub-583.cjs`).
+- Queue for set 584, three items, each with its check (start item 1 next):
+  1. The Progress bar's label and value sit on one row at 320 (Vision a): the tops of the `.pg-bar` label and value are equal within 2 px.
+  2. Each arcade `.mg-head h2` is one line at 390 with a 120 percent root (Vision b): a Range line count on each is 1.
+  3. The dice Paytable's first heading (`h2` in the dialog) is one line at 320 with a 120 percent root (Vision c): a Range line count on it is 1.
+- Vision (new, to queue when set 584 closes):
+  a. The lobby's "ENTER" pill keeps one line at 320 with a 120 percent root on the first six tiles (check: Range line count on each `.tile-play` is 1).
+  b. The lobby's game count line (the search field's neighbour) is one line at 390 (check: Range line count on the count element is 1, where one exists).
+  c. The arcade `.mg-stat span` labels stay one line at 320 with a 120 percent root (check: Range line count on each label is 1).
+- Next: item 1 of set 584 (Progress bar label and value at 320).
+
+
+## Five-hundred-and-eighty-third set (2026-12-04): closes set 583; queues set 584 (dice slider at 390, hero widows at 390, landscape Recent row)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 583 results (no css or js change this set beyond UI-J582-1): item 1 PASS: the four Recent chips at 390 with a 120 percent root have 0 overflow (heights 44, 44, 63, 63). Item 2 PASS: keno header "Pick 10 of 80 · 96% return" is one line at 390 with a 120 percent root. Item 3 PASS: `audit.cjs --widths 320,390` exit 0, clean.
+- Note on the notes file: a concurrent ui session wrote its own sets 581 and 582 into `docs/lanes/ui.md` (two blocks with the same numbers as mine). Both are kept; history is not rewritten.
+- Queue for set 584, three items, each with its check (start item 1 next):
+  1. Dice slider at 390 with a 120 percent root is at least 44 px tall: the visible `input[type=range]` height is at least 44.
+  2. Lobby hero paragraph at 390 with a 120 percent root has no one-word last line: `text-widows.cjs --widths 390` reports 0.
+  3. Recent row on the landscape phone size 844 by 390 has no sideways scroll: `landscape-check.cjs --ids lobby` reports sideways 0 (the first-tile rows are the recorded limits).
+- Vision (new, for when set 584 closes): the Recent row chip focus outline stays visible at 320 (check: `:focus-visible` outline width 2 px on a focused `.jump-chip`); the lobby filter labels keep their counts at 320 with a 120 percent root (check: `.filter` text includes a number, and no overflow); the arcade "← Lobby" link is at least 44 px tall at 390 (check: `tap-size.cjs --width 390 --ids arcade` exit 0).
+- Next: item 1 of set 584 (dice slider at 390).
