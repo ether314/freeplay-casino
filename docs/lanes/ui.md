@@ -34687,6 +34687,16 @@ Queue, each with its files and check:
   4. Dice's bet row at 320 by 568: the same probe on `.game.dice .bj-panel > .bet-line`. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 514 (mines' bet row at 320 by 568).
+
+## Five-hundred-and-fourteenth set (2026-12-04): closes set 513 (UI-K513-1 shipped; the 12-digit header is an accepted limit); queues set 514 (the smallest phone's bet rows)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 514, five items, each with its check:
+  1. Mines' bet row at 320 by 568 (before a round): a probe reads each item's box against the dock's edges (as set 513 item 3 did for keno). Check: every item sits inside the dock; if one does not, add a rule for 340 px and under in `css/app.css`. Then `audit.cjs --ids mines --widths 320,390` exit 0.
+  2. Roulette's bet row at 320 by 568: the same probe on `.game.roulette .bj-panel > .bet-line` (or the dock's equivalent). Check: as item 1.
+  3. Blackjack's bet row at 320 by 568 before a deal: the same probe. Check: as item 1.
+  4. Dice's bet row at 320 by 568: the same probe on `.game.dice .bj-panel > .bet-line`. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 514 (mines' bet row at 320 by 568).
 - Set 514 results (2026-12-04): items 1 to 4 PASS: a probe at 320 by 568 of each game's bet row against its dock's edges, with no item outside its dock on mines (dock 16 to 304 px), roulette (26 to 294), blackjack (22 to 298) and dice (16 to 304). Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 515 to be queued at the start of the next pass.
