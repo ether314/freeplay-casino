@@ -28477,3 +28477,63 @@ Queue, each with its files and check:
   4. `node tools/ui/picture-gap.cjs --min 10 --widths 768` (if the tool takes a width; if not, record that).
   5. The landscape lobby's section heading ("The Gaming Floor", 130 px at 667 by 375): probe whether it can sit beside the search row (a measurement only; a change needs the tile top to drop by 60 px or more and the heading to stay readable).
 - Next: Vision item 1 (the band audit on arcade, progress, wheel and roulette).
+
+## Two-hundred-and-thirty-seventh set (2026-12-04): the set 236 queue
+- Item 1, `audit.cjs contrast --ids lobby,progress,arcade --widths 320`: exit 0. 3 screens clean. Pass.
+- Item 2, `landscape-check.cjs --viewports 568x320`: exit 1 by its height count only. Sideways scroll 0; dialogs opened 298, Close out of reach 0. Main action below the viewport: 252 (a 320-px-tall screen held sideways; the same height limit recorded in set 233). Not fixed. Sideways and Close checks pass.
+- Item 3, `picture-gap.cjs --min 8`: exit 0. 101 pictures; closer than 8 px: 0. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390 --control`: exit 0. The planted long value is reported (positive control). Pass.
+- Item 5, `return-text.cjs --lobby`: exit 0. 280 tiles; 254 state a return; compared with the note 4; mismatches 0. Pass. (Notes: wrath shows "tile 99%" with no header return on its screen; 14 screens have no header return, recorded, not a mismatch.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/focus-return.cjs --width 320 --ids lobby` exits 0 (focus return on the lobby's own dialogs at the narrowest width).
+  2. `node tools/ui/tap-size.cjs --width 390 --height 664 --json <scratchpad>/t390.json` reports 0 under 44 px (the 664 px tall phone).
+  3. `node tools/ui/name-check.cjs --width 320` exits 0 (heading names at the narrowest width).
+  4. `node tools/ui/paytable-last-line.cjs --width 320 --height 568` exits 0 (no Paytable last paragraph under Close on a short phone).
+  5. `node tools/ui/dialog-widows.cjs --width 320` exits 0 (one-word last lines in dialogs at 320 px).
+- Next: queue item 1.
+
+## Two-hundred-and-thirty-seventh set (2026-12-04): the set 236 queue checked, all pass; five new items
+- Item 1, `audit.cjs --widths 600,768 --ids arcade,progress,wheel,roulette`: exit 0. "AUDIT: clean (4 game screens and the lobby)". Pass.
+- Item 2, `small-text.cjs --below 11 --widths 768`: exit 0. CSS sizes under 11 px: 0 across 284 routes. Pass.
+- Item 3, `fold-check.cjs --widths 768`: exit 0 (283 routes; folds 0; gaps outside the band 0). The tool's output does not print the width it used, so this is recorded as exit 0 at the width the tool applied, not confirmed as 768. Pass, with that caveat.
+- Item 4, `picture-gap.cjs --min 10 --widths 768`: exit 0; 101 pictures; closer than 10 px: 0. Pass, with the same caveat on the width as item 3.
+- Item 5, the landscape lobby's section heading: MEASURED only. The section head ("The Gaming Floor" with the "All games" filter row) is 130 px tall at 667 by 375. No change: a change needs a design call on the heading's layout beside the search row.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` after set 236 (exit 0 each; set 235 ran them, no shipped change since touched the titles).
+  2. `node tools/ui/focus-return.cjs --widths 768` if the tool takes a width; else record that it does not.
+  3. The Gem Rush HUD at 768 by 1024 (tablet portrait): the three HUD cells are in one row or a two-row grid with no widow (probe the cells' tops).
+  4. The lobby's tile grid at 768 by 1024: no tile narrower than 150 px (probe every `.tile`).
+  5. The dice felt at 768 by 1024: the Roll button is inside the 1024 px screen (probe).
+- Next: Vision item 1 (`title-check.cjs` and `name-check.cjs` after set 236).
+
+## Two-hundred-and-thirty-eighth set (2026-12-04): the set 237 queue checked, all pass; five new items
+- Item 1, `title-check.cjs` and `name-check.cjs` re-run: both exit 0. Pass.
+- Item 2, `focus-return.cjs --widths 768`: exit 0; 297 dialogs; focus not returned: 0. Same width caveat as set 237 (the output does not show the width). Pass, with the caveat.
+- Item 3, the Gem Rush HUD at 768 by 1024: the three cells (balance 146 px, win 146 px, bet 182 px) sit in one row, all at 841 px. Pass.
+- Item 4, the lobby tiles at 768 by 1024: 280 tiles, narrowest 351 px (the 150 px check is met with room). Pass.
+- Item 5, the dice Roll at 768 by 1024: bottom at 883 px, inside the 1024 px screen. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/audit.cjs --widths 1024 --ids slots,dice,wheel,roulette` exits 0 (the desktop-tablet boundary).
+  2. The Gem Rush HUD at 1024 by 768 (landscape tablet): the BET cell is in the same row as BALANCE and WIN, or its wrap is recorded (probe the cells' tops).
+  3. The lobby's filter tabs at 1024 by 768: all five on one row (probe the tabs' tops for one value).
+  4. The progress page at 1024 by 768: the achievement grid's cards are 200 px or wider (probe `.pg-ach`).
+  5. The Paytable dialog at 1024 by 768: its height is 768 px or less (probe).
+- Next: Vision item 1 (the audit at 1024 px on slots, dice, wheel and roulette).
+
+## Two-hundred-and-thirty-ninth set (2026-12-04): the set 238 queue checked, all pass; five new items
+- Item 1, `audit.cjs --widths 1024 --ids slots,dice,wheel,roulette`: exit 0. "AUDIT: clean (4 game screens and the lobby)". Pass.
+- Item 2, the Gem Rush HUD at 1024 by 768: all three cells on one row (top 665 px). Pass.
+- Item 3, the lobby filter tabs at 1024 by 768: five tabs, one row. Pass.
+- Item 4, the achievement cards at 1024 by 768: 35 cards, narrowest 205 px (200 or more). Pass.
+- Item 5, the Paytable dialog at 1024 by 768: 691 px tall (768 or less). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/landscape-check.cjs --viewports 1024x768` exits 0 or lists only recorded limits (the tablet landscape).
+  2. `node tools/ui/dialog-widows.cjs` re-run after set 238: exit 0 (the Paytable and "Your numbers" paragraphs).
+  3. The Gem Rush HUD at 1280 by 720 (short desktop): the win strip and the Spin both visible (probe their bottoms against 720).
+  4. The arcade table at 1024 by 768: all columns visible without sideways scroll (probe `scrollWidth` against `clientWidth`).
+  5. The lobby's hero at 1024 by 768: the title and paragraph inside the hero card (probe).
+- Next: Vision item 1 (`landscape-check.cjs --viewports 1024x768`).
