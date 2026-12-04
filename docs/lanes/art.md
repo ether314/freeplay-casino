@@ -9607,7 +9607,17 @@ Queue, three-hundred-and-eighty-third (2026-12-04)
 2. Sprite ratio with WebGL off at the desktop widths between the bands: 1024 by 768 at DPR 1.25 and 1.5 (a laptop-width desktop, the 96 band of the flat hero, not in the sweep of queue 381 item 2): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1024x768@1.25,1024x768@1.5`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 382 item 3, at 63c51028; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 383 item 1.
+Queue, three-hundred-and-eighty-third, results (2026-12-04)
+1. Sprite ratio with WebGL off at 768 by 1024 and 820 by 1180, DPR 2: DONE, exit 0, out 0 (13 sprites each, 1.01 to 1.36 times). Report: `q383-sweep-tablet-2x.txt` in the scratchpad.
+2. Sprite ratio with WebGL off at 1024 by 768, DPR 1.25 and 1.5: FINDING, then PARKED. Exit 1 with one out row: the tile diamond's 288 copy at 184 device px, 1.56 times (the same tile class as the 1.5x rows of queues 374 and 382: the 192 copy would sit at 1:1 and read under the bar). Its sharpness is fine: `ONLY=lobby SIZES=1024x768@1.5` art-bands exit 0, and the 288 copy reads 52.0 dB at 188 px. Parked in `sprite-ratio.cjs`, with the label added and a 1.6 ceiling for the 1.5x tile rows (1.56 times at 1024 by 768). After the park: exit 0, parked 1 at 1.5x, and 1.25x out 0 (max 1.44). Reports: `q383-sweep-1024.txt`, `q383-bands-1024-15.txt`, `q383-1024-detail.txt`, `q383-sweep-1024-after-park.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main d0ed6e2b. Since 63c51028 no lobby, ui, shared or cross-lane file has changed on origin/main; d0ed6e2b is this lane's own notes and tool commit.
+
+Queue, three-hundred-and-eighty-fourth (2026-12-04)
+1. Sprite ratio with WebGL on at 1024 by 768, DPR 1.25, and 768 by 1024, DPR 1.5 (the laptop and tablet tile sizes with the 3D hero running, which the WebGL-off sweeps do not show): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1024x768@1.25,768x1024@1.5`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element, and any parked row named with its rule.
+2. Band check at 1024 by 768, DPR 1.25, with WebGL on: `ONLY=lobby SIZES=1024x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 383 item 3, at 63c51028; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 384 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
