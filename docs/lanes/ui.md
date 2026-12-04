@@ -35786,3 +35786,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Standing audit: `node tools/ui/audit.cjs --widths 320,390` exit 0.
 - Vision (new, for when set 583 closes): the dice slider at 390 with a 120 percent root is at least 44 px tall (check: `input[type=range]` visible height); the lobby hero paragraph at 390 with a 120 percent root has no one-word last line (`text-widows --widths 390` 0); the Recent row wraps without a horizontal scroll on the landscape phone size 844 by 390 (check: `landscape-check.cjs --ids lobby` sideways 0).
 - Next: item 1 of set 583 (Recent chips at 390 with a 120 percent root).
+## Five-hundred-and-eighty-third set (2026-12-04): closes set 582; queues set 583 (Progress eyebrow at 320, tile titles at 390, dice subtitle at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 582 results (no css or js change this set): item 1 PASS: the "JUMP BACK IN" label (`.jump > .label`) is one line at 320 by 568 at 100 and 120 percent root (probe: `/tmp/claude-0/jump-582.cjs`). The check names "Recently played", which is the group's accessible name and not visible text. Item 2 PASS: the ENTER pill (`.tile-play`) on each of the first six tiles at 390 sits 205 px below its own tile's top and is 44 px tall, spread 0 on both. The tiles are one column at this width, so their absolute tops differ by row (probe: `/tmp/claude-0/play-582.cjs`). Item 3 PASS: every `.mg-stat strong` on the nine arcade routes at 320 with a 120 percent root is one line. One box on lockpick reads zero lines (an empty value, not a wrap) (probe: `/tmp/claude-0/stat-582.cjs`).
+- Queue for set 583, three items, each with its check (start item 1 next):
+  1. The Progress card's "YOUR PROGRESS" eyebrow is one line at 320 with a 120 percent root (Vision a): a Range line count on `.pg-eyebrow` is 1.
+  2. The first six lobby tiles' titles are at most two lines at 390 with a 120 percent root (Vision b): a Range line count on each `.tile-title` is at most 2.
+  3. The dice game-head subtitle is at most two lines at 320 with a 120 percent root (Vision c): a Range line count on `.game-head .muted` on `#/dice` is at most 2.
+- Vision (new, to queue when set 583 closes):
+  a. The lobby's "Your progress" bar (`.pg-bar`) keeps its label and value on one row at 320 (check: the label's and value's tops are equal within 2 px).
+  b. The arcade `.mg-head h2` titles are one line at 390 with a 120 percent root (check: a Range line count on each is 1).
+  c. The Paytable dialog's first heading is one line at 320 with a 120 percent root on dice (check: a Range line count on the dialog's `h2` is 1).
+- Next: item 1 of set 583 (Progress eyebrow at 320).
