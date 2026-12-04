@@ -28447,3 +28447,18 @@ Queue, each with its files and check:
   4. `node tools/ui/audit.cjs --widths 600,768 --ids lobby,slots,dice` exits 0 (the band between phones and desktop).
   5. The lobby sideways hero (carried from set 234, item 2): record the measured hero height and first tile top at 667 by 375.
 - Next: Vision item 1 (`return-text.cjs --paytable`).
+
+## Two-hundred-and-thirty-sixth set (2026-12-04): the set 235 queue checked; the sideways lobby measured and recorded; five new items
+- Item 1, `tools/ui/return-text.cjs --paytable`: exit 0. 10 Paytable returns checked; mismatches 0. Pass.
+- Item 2, `tools/ui/return-text.cjs --lobby`: exit 0. 254 tiles state a return; 240 compared with the header, 4 with the note; mismatches 0. Pass.
+- Item 3, `tools/ui/text-widows.cjs --widths 768`: exit 0. One-word last lines: 0 across 1,553 paragraphs and titles. Pass.
+- Item 4, `audit.cjs --widths 600,768 --ids lobby,slots,dice`: exit 0. "AUDIT: clean (3 game screens and the lobby)". Pass.
+- Item 5, the sideways lobby (carried from sets 233 and 234). Measured at 667 by 375: the hero block is 467 px tall (its card 230 px), the section heading 130 px and the search row 46 px, so the first tile starts at 819 px. At 844 by 390 the first tile is at 562 px. The lever is the landscape hero block and the section heading, not the title. Recorded as a landscape height limit; not changed. Changing the hero block would touch the lobby's phone layout for a sideways phone, which is a secondary orientation.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/audit.cjs --widths 600,768 --ids arcade,progress,wheel,roulette` exits 0 (the band for the rest of the routes).
+  2. `node tools/ui/small-text.cjs --below 11 --widths 768`: exit 0 (small text in the band).
+  3. `node tools/ui/fold-check.cjs --widths 768` (if the tool takes a width; if not, record that): the main action of each game is visible.
+  4. `node tools/ui/picture-gap.cjs --min 10 --widths 768` (if the tool takes a width; if not, record that).
+  5. The landscape lobby's section heading ("The Gaming Floor", 130 px at 667 by 375): probe whether it can sit beside the search row (a measurement only; a change needs the tile top to drop by 60 px or more and the heading to stay readable).
+- Next: Vision item 1 (the band audit on arcade, progress, wheel and roulette).
