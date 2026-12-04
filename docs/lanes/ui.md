@@ -30388,3 +30388,11 @@ Queue, each with its files and check:
 - Item 4, "Clear search" (`.no-match-clear`) at 390 px in the no-match state: 46 px tall, 138 px wide. Pass.
 - Items 1 to 3 and 5: carried to the next set (the Slots-selected screenshot, the Slots tile count, the keyboard check with Slots on).
 - Next: item 1 (Slots-selected screenshot at 390).
+
+## Three-hundred-and-twenty-second set (2026-12-04): Slots filter screenshot and tile count pass; keyboard check ran on the default filter
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, Slots selected at 390x844 (2x): 20 tiles; the Gem Rush and Gem Rush 3D cards read cleanly, with full-size ENTER buttons. Pass; no change.
+- Item 2, Slots tile count and first tile top: 20 tiles; the first tile starts at 1525 px (the same as the All view, because the chips and search sit above it). Pass.
+- Item 3, `audit.cjs keyboard --ids lobby`: exit 0, clean. Note: this run used the default "All games" filter, not Slots; the Slots filter was not separately keyboard-checked. Recorded as run, not as the Slots check.
+- Item 4 and 5: carried to the next set.
+- Next: item 4 (Clear search tap height; done in set 321) — the next queue is item 5 (`audit.cjs --ids lobby --widths 320,390` after any change) and a Slots keyboard run.
