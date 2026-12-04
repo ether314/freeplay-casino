@@ -4,7 +4,7 @@ On a phone, the Paytable's Close button used to sit over the last line or two of
 
 ## Art lane: the bet stacks are sharper on a phone, tablet or sideways phone at 2x
 
-On a phone, tablet or sideways phone at 2x (up to 900 px wide) the five-coin TOTAL BET stack reads 46 dB (it was 39, at the bar), and the three-coin stack reads 48 to 49 dB (it was 42). Small lossless copies (5.5 KB for the five-coin stack, 4.3 KB for the three-coin stack) are drawn there only; other screens keep their copies.
+On a phone, tablet or sideways phone at 2x (up to 900 px wide) the five-coin TOTAL BET stack reads 46 dB (it was 39, at the bar), and the three-coin stack reads 48 to 49 dB (it was 42), and 48 dB on a 360 px phone (it was 40). Small lossless copies (5.5 KB for the five-coin stack, 4.3 KB for the three-coin stack) are drawn there only; other screens keep their copies.
 
 ## Art lane: the phones' light bars, spin gem and bet coin are sharper
 
