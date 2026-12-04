@@ -23968,3 +23968,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby tile captions in hover at 844 by 390 with the sweep allowed to finish (`text-contrast.cjs --route lobby --width 844 --height 390 --hover --hover-wait 1500 --sel ".tile-blurb"`, in the background). Check: lowest at least 4.5:1, recorded.
 5. The landscape rules' focus rings: the keyboard audit at 844 by 390 (done in UI-W379-2) also checks that the focus outline is visible on the landscape-only pill row. Check: a recorded focus-ring probe on one pill at 844 by 390 with a Tab press, showing a visible outline.
 - Next: sixth-set item 3 (result-overlap at 320 by 568).
+## Fifth Vision set results (2026-12-04)
+- 1. Paytable Close at 844 by 390: `landscape-check` opened 590 dialogs at 844 by 390 and 667 by 375, and no Close button was out of reach (0). Pass. (The per-slot bounding-box probe was not added; the reachability count covers it.)
+- 2. Contrast at 844 by 390: filter tabs 9.44:1 lowest (5 measured), tile titles 13.51:1 lowest (280 measured). The `--height` option already existed (UI-W382-2). Pass.
+- 3. Small text at 844 by 390: 0 text elements under 11 px across 281 routes. Pass.
+- 4. Keyboard audit at 390 by 844: clean across 281 screens, exit 0. Pass.
+- 5. Landscape focus rings: each of the five filter tabs shows a 2px solid white outline on `:focus-visible` at 844 by 390. Pass. The keyboard audit has no height option, so this is a separate probe.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 3 (result-overlap at 320 by 568).
