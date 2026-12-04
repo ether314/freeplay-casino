@@ -31943,3 +31943,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 420 (focus return for the lobby dialog).
 - 2026-12-04: set 420 closed. Item 1 PASS (focus-return, lobby: 1 dialog, focus back on its opener). Item 2 PASS ('Your numbers' headings run H2, H3, H3, H3: no skipped level). Item 3 PASS (no tile art exposed as an image: 0 of 40). Item 4 PASS (contrast audit, lobby: clean). Item 5 PASS (roulette under reduced motion: 0 running wheel animations after a spin starts).
 
+
+## Four-hundred-and-twentieth set (2026-12-04): widows 0 and dialog widows 0 on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `text-widows.cjs --widths 320,390,1280`: exit 0; 4650 paragraphs and titles; 0 one-word last lines. Pass.
+- `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs; 0 one-word last lines. Pass.
+- Features reply on the progress card: none. No css or js change this set.
+- Status (unchanged): the ui lane's checks stay green; its open levers sit in the features and games lanes' files, logged in cross-lane.md.
