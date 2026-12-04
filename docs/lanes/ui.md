@@ -33934,3 +33934,5 @@ Queue, each with its files and check:
   4. Keno landscape at 667 by 375: `node tools/ui/landscape-check.cjs --ids keno --viewports 667x375`, record the height limit.
   5. Standing: `node tools/ui/audit.cjs --widths 390` exit 0 (run after the next merge that touches css).
 - Next: item 1 of set 494 (focus return on keno and roulette at 390 px).
+- Set 494 results (2026-12-04): item 1 PASS: `focus-return.cjs --width 390 --ids keno,roulette`, both dialogs closed by Escape, focus returned. Item 2 PASS: `tap-size.cjs --width 320 --ids dice,mines`, exit 0 (the tool prints no per-route line when clean). Item 3 PASS: `audit.cjs --widths 320 --ids dice,mines,keno,roulette`, clean. Item 4 PASS: `landscape-check.cjs --ids keno --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach. Item 5 standing, not yet re-run (no css change since set 492).
+- Next: set 495 to be queued from the Vision list at the start of the next pass.
