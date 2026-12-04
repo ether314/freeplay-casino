@@ -34183,3 +34183,13 @@ Queue, each with its files and check:
 - Set 502 (2026-12-04): item 1 (the 320 px header) PARKED under Blocked after two failed CSS attempts, with the evidence there. Item 2 (keno at 1280 by 800 screenshot) and item 4 (dice at 320 by 568 screenshot) are next, then the standing audit.
 - Set 502 items 2 and 4 (2026-12-04), read by eye: item 2 keno at 1280 by 800 with ten picks: FINDING, minor: the bet dock (BET, ½, 2×, Play) sits at the left edge of the screen, while the board, the pay rows and the chips are centred. At 1280 the dock is 590 px wide and left-aligned, so the bottom row reads off-centre. Not changed here; taken as set 503 item 1. Item 4 dice at 320 by 568: no finding of its own; the Roll sits below the 568 px fold, the recorded height limit (set 485).
 - Item 5 PASS at 320: `audit.cjs --widths 320`, exit 0 (the audit's own line below).
+
+## Five-hundred-and-third set (2026-12-04): closes set 502 (the 320 px header is parked under Blocked); queues set 503
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 503, five items, each with its check:
+  1. Keno's bet dock at 1280 by 800: the dock (BET, ½, 2×, Play) sits left of the centred board. Measure the dock's centre against the board's centre; if off by more than 8 px, centre the dock with `margin: 0 auto` on the desktop `.game.keno .bj-panel > .bet-line` in `css/app.css`. Check: the two centres within 8 px at 1280 by 800; `audit.cjs --ids keno --widths 1280` exit 0.
+  2. Roulette at 1280 by 800 with one chip placed: screenshot at 2x read by eye; record. Check: the screenshot is read and the line is written.
+  3. Mines at 1280 by 800 during a live round: screenshot read by eye; record. Check: as item 2.
+  4. Blackjack at 1280 by 800 before the deal: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 503 (keno's bet dock centring at 1280 by 800).
