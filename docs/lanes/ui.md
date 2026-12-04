@@ -35876,3 +35876,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby's "Search 280 games" field keeps its clear control, when shown, inside the field at 390 (check: the clear button's rect lies inside the input's rect).
   c. The game head's "← Lobby" link has a 44 px tap height at 320 on dice (check: `tools/ui/tap-size.cjs --ids dice --width 320` exit 0).
 - Next: item 1 of set 586 (slots Paytable heading box at 320).
+
+
+## Five-hundred-and-eighty-eighth set (2026-12-04): closes set 587; queues set 588 (tap sizes at 320, games landscape, standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 587 results (no css or js change this set): item 1 PASS: blackjack at 390, 8 targets, 0 under 44 px. Item 2 PASS: roulette at 390, 55 targets, 0 under 44 px. Item 3 PASS: crash at 390, 15 targets, 0 under 44 px. Item 4 PASS: mines at 320, 13 targets, 0 under 44 px (this is item 5 of set 587; the queue order is kept in the notes). Item 5 PASS: the first six lobby tile titles at 390 with a 120 percent root take one line each.
+- Queue for set 588, five items, each with its check (start item 1 next):
+  1. Blackjack tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids blackjack` exit 0.
+  2. Roulette tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids roulette` exit 0.
+  3. Crash tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids crash` exit 0.
+  4. Games landscape: `node tools/ui/landscape-check.cjs --ids dice,keno,mines` exit 0 (no sideways scroll, no main action below the viewport).
+  5. Standing audit: `node tools/ui/audit.cjs --widths 390` exit 0.
+- Next: item 1 of set 588 (blackjack tap targets at 320).
