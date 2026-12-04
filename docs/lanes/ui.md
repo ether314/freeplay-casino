@@ -29586,3 +29586,6 @@ Queue, each with its files and check:
 - Summary: the new angle (sticky dock, cash-out taps, long query, picture gaps, keyboard, Paytable last line) passes on all items. No fix shipped in this set.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue: empty of measurable open items again. Next session: write five new Vision items from a fresh angle (the crash and mines flows' keyboard focus after a cash-out at 390, the roulette board's tap targets under the bet dock at 320 by 568, the keno board's tile tap targets at 320 by 568, the dice roll button size at 320 by 568, and the slots reel stop's visible focus ring at 390), each with its check, and start the first.
+- Set 279, queued item (tap targets on roulette, keno and dice at 320 by 568; this also covers the dice roll button): `tap-size.cjs --width 320 --height 568 roulette keno dice`: 156 pointer targets checked, 0 under 44 px. Pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Still queued: keyboard focus after a cash-out (crash, mines) and the slots reel focus ring at 390. Decision: the keyboard focus after a cash-out is the games lane's follow-up already recorded in cross-lane.md (multi-step games keep focus on the next control); no change from this lane.
