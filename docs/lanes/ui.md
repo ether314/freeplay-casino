@@ -33260,3 +33260,19 @@ Queue, each with its files and check:
   4. Keyboard on the lobby and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby,dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, two runs in a row, 0 folds. Check: run it twice.
 - Next: item 1 of set 470 (dice's Roll after the merges).
+
+## Four-hundred-and-seventy-third set (2026-12-04): closes set 470; all five pass; queues set 471
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured after the merges): dice's Roll is 779 to 835 px at 390 by 844, in view.
+- Item 2 PASS (measured after the merges): roulette's Spin is 776 to 832 px, in view.
+- Item 3 RECORDED (measured after the merges): the lobby's first tile is at 1525 px (unchanged; the cross-lane request in set 464 is still open).
+- Item 4 PASS: `audit.cjs keyboard --ids lobby,dice`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, two runs in a row, 0 folds each.
+- No css or js change this set.
+- Queue for set 471, five items, each with its check:
+  1. Lobby filter tabs at 390 by 844: the three-row wrap's tops recorded (1301 to 1453 px in set 465). Check: re-probe; record.
+  2. Hero at 390 by 844: the hero's bottom recorded (591 px in set 465). Check: re-probe; record.
+  3. Keno's pay table at 390 by 844: 41 px rows (set 454). Check: re-probe; record.
+  4. Contrast on the lobby after the merges, 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  5. Standing: `return-text.cjs --paytable`, exit 0. Check: run it.
+- Next: item 1 of set 471 (lobby filter tabs at 390 by 844, re-measured).
