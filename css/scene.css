@@ -289,6 +289,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* queue 407 item 2 (art lane, 2026-12-04): under 600 px the 1x logo draws 146 by 36 device px, so it takes the 192 copies (lossless: the lossy copies lose the lettering at this size); 2x and up keep the 512 copies */
 @media (max-width: 600px) { .machine-gem-rush .logo { background-image: image-set(url('../assets/machine/logo-gem-rush-192.webp') 1x, url('../assets/machine/logo-gem-rush-512.webp') 2x); } }
 @media (max-width: 600px) { .stage.machine-gem-rush.boost .logo { background-image: image-set(url('../assets/machine/logo-gem-rush-boost-192.webp') 1x, url('../assets/machine/logo-gem-rush-boost-512.webp') 2x); } }
+/* queue 407 item 5 (art lane, 2026-12-04): under 600 px at 2x the logo draws 291 by 73 device px, so the 2x phone takes the 320 copies (lossless, 43 dB); 3x and the desktop keep the 512 and 896 copies */
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) { .machine-gem-rush .logo { background-image: url('../assets/machine/logo-gem-rush-320.webp'); } .stage.machine-gem-rush.boost .logo { background-image: url('../assets/machine/logo-gem-rush-boost-320.webp'); } }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: image-set(url('../assets/machine/reel-velvet-320.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
@@ -357,7 +359,10 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 
-@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } }
+/* queue 407 item 5 (art lane, 2026-12-04): the desktop 2x SPIN's box depends on the window's height (the stage zooms 0.65 to 1.0), so the face follows it: 901 px tall and taller 384 (q95), 741 to 900 px 320, 740 px and under the 256 */
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (min-height: 901px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-384-q95.webp'); } }
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (min-height: 741px) and (max-height: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-320.webp'); } }
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) and (max-height: 740px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem.webp'); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-904.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
