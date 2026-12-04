@@ -1117,6 +1117,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (orientation: landscape) and (max-height: 430px) { .hero { margin-bottom: 12px; } .hero-card, .claim { padding-top: 10px; padding-bottom: 10px; } }
 /* UI-W378-4: the five category pills sit on one row on a phone held sideways (123 px of three rows to 34 px); the first tile moves from 651 to 562 px at 844 by 390 */
 @media (orientation: landscape) and (max-height: 430px) { .filters { display: flex; flex-wrap: wrap; grid-template-columns: none; } .filters > .filter:first-child { grid-column: auto; } .filter { padding: 6px 12px; } }
+/* UI-W380-5: the tile's Play button was 42 px tall on a phone held sideways (280 of 280); the phone tap target is 44 px */
+@media (orientation: landscape) and (max-height: 430px) { .tile-play { min-height: 44px; } }
 /* P1 (ui block 1019 queue): on a desktop window 800 px tall, Pachinko's Drop a ball ended at 808 px, 8 px under the fold: the 380 px board is 565 px
    tall, and the game head and the HUD sit above it. Above 560 px wide the board's width follows the window height, (100vh - 255px) × 0.67, which is
    365 px at 800 px tall and puts Drop at about 786 px; a window 822 px or taller keeps the full 380 px. Phones are not changed (the 560 px rule above). */

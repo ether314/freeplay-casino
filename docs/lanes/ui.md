@@ -23815,3 +23815,38 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: no heading level is skipped on roulette (H1 then H2 or H3). Check: heading level sequence on roulette.
 5. Lobby: each tile name is unique among tiles (no two tiles read identically). Check: count duplicate accessible names among the first 60 tiles.
 - Next: UI-W421-5 (tile name uniqueness).
+
+## UI-W380-4 and UI-W380-5 results (2026-12-04): fourth Vision set, items 4 and 5
+- Item 4, hero at 320 by 568: hero text ends at 256 px, the claim card starts at 346 px; no overlap; no sideways scroll (320 = 320). Pass, no change.
+- Item 5, tile Play button at 844 by 390: all 280 were 42 px tall, under the 44 px phone tap target. Fix: css/app.css, inside the short-landscape rule, `.tile-play { min-height: 44px; }`. After: 280 of 280 at 44 px. `landscape-check.cjs` unchanged (sideways 0, dialogs with Close out of reach 0, main action below the viewport 525). `audit.cjs --ids lobby --widths 390` clean. Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourth-set items 1, 2 and 3 (lobby search at 844 by 390, the main action count, result contrast at 844 by 390).
+## UI-W421 results (2026-12-04)
+- 1. Sound copy decision: still open (UI-W419-1); not changed.
+- 2. Paytable on slots: H1 "Gem Rush", then H2 "Gem Rush paytable". Pass.
+- 3. Lobby heading levels: H1, H2 (no skipped level). Pass.
+- 4. Roulette heading levels: H1 only. Pass.
+- 5. Tile name duplicates among the first 60: 0. Pass.
+
+## Section UI-W422: five more Vision items, each with its check
+1. Lobby: the filter tablist's tabs are announced with their counts after the name change (UI-W415-5). Check: tab names include counts.
+2. Game screens: the bet line's total value has a name the screen reader can pair with "TOTAL BET" (order, UI-W398-4). Check: label then value are adjacent in the DOM.
+3. Lobby: no link opens in a new tab without warning (no `target=_blank` on tiles). Check: count `a[target=_blank]` on the lobby.
+4. Game screens: the back link returns focus to the lobby's last-opened tile when navigated back (if feasible). Check: record as a limit if not feasible.
+5. Lobby: the lobby's links all have a visible text or name. Check: count `a` elements with empty accessible name.
+- Next: UI-W422-5 (links without a name).
+
+## UI-W422 results (2026-12-04)
+- 1. Tab names carry counts: "All games · 280", "Slots · 20", etc. Pass.
+- 2. TOTAL BET order: covered by UI-W398-4 (label then value). Pass.
+- 3. `a[target=_blank]` on the lobby: 0. Pass.
+- 4. Focus back to the last tile after returning from a game: not built. The router is hash-based and does not remember the opener; recorded as a limit, not a defect in what ships.
+- 5. Links with no accessible name: 1, a `hidden` button in the progress panel (`pg-continue`), so it is not in the accessibility tree. Pass.
+
+## Section UI-W423: five more Vision items, each with its check
+1. Lobby: the hidden progress button (`pg-continue`) is only shown when it has a target. Check: its visibility matches its use (it is hidden while the progress panel is closed).
+2. Game screens: each game screen's Paytable button is named "Paytable" (UI-W394-2). Check: holds on slots.
+3. Lobby: the lobby's tile captions are not longer than their names (readable). Check: average length of `.tile-blurb` text under 80 characters.
+4. Game screens: the header return line ("96% return") is not read as the game title (it follows the H1). Check: the return line is after the H1 in DOM order on roulette.
+5. Lobby: the search field's placeholder is not the only label (aria-label "Search games" holds). Check: UI-W407-5 holds.
+- Next: UI-W423-1.
