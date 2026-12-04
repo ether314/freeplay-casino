@@ -1245,6 +1245,8 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
   }
   /* UI-V30-1: from 761 to 900 px wide the 200 px wheel left 6 to 9 cells under the bar. At 160 px the bar covers 0 cells at 900 by 800 and 6 at 761 and 800 px wide. */
   @media (min-width: 761px) and (max-width: 900px) and (max-height: 900px) { .game.roulette .wheel-wrap { width: 160px !important; height: 160px !important; } }
+  /* UI-V31-1: the dice bet bar was not sticky, so at 561 to 760 px wide the Roll button ended at 821 to 882 px on an 800 px window. The bar is sticky from 561 px up (as roulette's is), so Roll ends at 788 px at 561 and 760 px wide and at 765 px at 1280 by 800. */
+  @media (min-width: 561px) and (max-height: 900px) { .game.dice .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); } }
   /* UI-V27-1: the chip row and the bet line share one row, so the dock is one line shorter and the outside-bet row clears it at 1280 by 800. 48 px chips keep the taps above 44 px; the row wraps back to two lines when the window is narrower than about 860 px. */
   .game.roulette .bj-panel { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .game.roulette .chips { flex-wrap: nowrap; gap: 10px; }

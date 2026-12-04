@@ -1,3 +1,7 @@
+## UI lane: dice's Roll button stays in view on a laptop-width window
+
+From 561 px wide, the dice bet bar is pinned to the bottom of the screen, as roulette's is. Before, at 561 to 760 px wide, the Roll button ended below an 800 px window (821 to 882 px). Now it ends at 788 px at 561 and 760 px wide, and at 765 px at 1280 by 800. Phones are unchanged.
+
 ## UI lane: roulette's bet bar covers no number cells at 900 px wide
 
 From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 900 by 800 the bet bar covers no number cells, and Spin still ends at 788 px. At 761 and 800 px wide, 6 outside-bet cells remain under the bar.

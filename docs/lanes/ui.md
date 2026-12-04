@@ -29831,4 +29831,6 @@ Queue, each with its files and check:
 - 2026-12-04: UI-V30-1 (`css/app.css`): wheel 160 px at 761 to 900 px wide. 900 by 800: covered 0. 761 and 800 by 800: covered 6 (outside-bet row). 1024 by 768, 1280 by 800, 1366 by 768: still 0. Audit roulette at 320, 390, 561, 640, 760, 800, 900, 1280: clean.
 - Vision 37 (761 and 800 px wide, covered 0): open, 6 cells left. Would need the board moved up (the same fix as Vision 36), which means a change to `js/games/roulette.js` (games lane) to put the wheel beside the board at these widths. Cross-lane change to do next, with a line in `docs/lanes/cross-lane.md`.
 - Next: Vision 36 and 37 together (move the board up at 561 to 800 px wide).
+- 2026-12-04: Vision 38 PASS (UI-V31-1, `css/app.css`): dice bet bar sticky from 561 px up, max-height 900. Roll ends at 788 (561 and 760 by 800), 765 (1280 by 800), 756 (1024 by 768). Before: 821 to 882, below the fold. Audit dice at 320, 390, 561, 760, 1024, 1280: clean.
+- Next: Vision 39 (keno covered at 561 to 760 px wide); then Vision 36 and 37 (the board move, cross-lane to js/games/roulette.js).
 
