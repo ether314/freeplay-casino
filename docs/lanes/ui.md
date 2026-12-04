@@ -23698,3 +23698,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: each game page has one `main` landmark. Check: `main` count on dice.
 5. Lobby: the footer or nav landmarks, if any, are labelled. Check: every `nav` has an `aria-label`.
 - Next: UI-W416-1 (Paytable empty cells).
+
+## UI-W416 results (2026-12-04)
+- 1. Paytable "empty" cells: each holds a named symbol image (alt "Crown", "Diamond", "Lucky 7"), so the row reads correctly. Pass, no change.
+- 2. Filter tabs still point at `game-tiles` (all of them). Pass.
+- 3. Lobby landmarks: one `header`, one `main`. Pass.
+- 4. Game landmark: one `main` on dice. Pass.
+- 5. Nav elements: none on the lobby, so nothing to label. Pass by absence.
+
+## Section UI-W417: five more Vision items, each with its check
+1. Lobby: the lobby's `main` contains the tile grid and filters (not the header). Check: `main` contains `#game-tiles` and `.filters`.
+2. Game screens: the game `main` contains the game's H1 and its controls. Check: `main` contains `h1` and `.btn` on dice.
+3. Lobby: the header contains the skip link or the lobby title, not game tiles. Check: `header` contains no `a.tile`.
+4. Game screens: the Paytable dialog is outside `main` (a sibling, so it is announced as a dialog). Check: the dialog's closest `main` is null.
+5. Lobby: each tile's `aria-describedby` (if any) resolves. Check: count tiles with `aria-describedby` and check each target exists.
+- Next: UI-W417-4 (Paytable dialog outside main).
