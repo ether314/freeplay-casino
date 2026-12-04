@@ -31972,6 +31972,19 @@ Queue, each with its files and check:
 - `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs; 0 one-word last lines. Pass.
 - Features reply on the progress card: none. No css or js change this set.
 - Status (unchanged): the ui lane's checks stay green; its open levers sit in the features and games lanes' files, logged in cross-lane.md.
+
+## Four-hundred-and-twenty-first set (2026-12-04): game buttons disable while busy, all five PASS
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `audit.cjs --ids lobby --widths 320,390,1280`: "AUDIT: clean", exit 0. `name-check.cjs`: exit 0. Pass.
+- Features reply on the progress card: none (`docs/lanes/cross-lane.md` has no features entry after the 2026-12-04 request). Recorded as "no reply".
+- Queue for set 421, five items, each with its check (probes in the scratchpad, not the repo):
+  1. Roulette: Spin disabled mid-spin (true at 150 ms), re-enabled once a new bet is placed (false). PASS.
+  2. Keno: Play disabled during the draw (true at 150 ms), false after (10 picks). PASS.
+  3. Dice: Roll disabled during the roll (true at 100 ms), false after. PASS.
+  4. Mines: Start hidden while live (true), shown after Cash out (false, after one revealed cell; Cash out is disabled with no picks by design). PASS.
+  5. Slots: `.btn-spin` disabled during the spin (true at 150 ms), false after. PASS.
+- No css or js change this set, so no changelog entry.
+- Next: set 422 is not yet written. The lane's standing checks are green; the open levers stay in the features and games lanes' files (cross-lane.md).
 - Queue for set 422, five items, each with its check:
   1. Roulette: the Repeat last button is disabled until a round has been played. Check: disabled at load, enabled after one spin.
   2. Keno: Quick pick is disabled while the draw runs. Check: `disabled` true during a draw, false after.
@@ -32035,3 +32048,49 @@ Queue, each with its files and check:
   4. Focus return: Escape returns focus to the control that opened "Your numbers" or a Paytable, on keno and mines at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids keno,mines`, exit 0.
   5. Landscape: roulette and dice at 844 by 390 px show no sideways scroll and reach their main button. Check: `node tools/ui/landscape-check.cjs --ids roulette,dice`, exit 0 or a recorded limit.
 - Next: item 1 of set 425 (Paytable return text).
+
+## Four-hundred-and-twenty-sixth set (2026-12-04): closes set 425; all five checks pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `return-text.cjs --paytable`, 10 Paytables checked, 0 mismatches.
+- Item 2 PASS: `picture-gap.cjs --min 10`, 100 of 283 routes measured, 0 closer than 10 px.
+- Item 3 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- Item 4 PASS: `focus-return.cjs --width 390 --ids keno,mines`, 2 dialogs opened and closed by Escape, focus returned in each.
+- Item 5 PASS: `landscape-check.cjs --ids roulette,dice`, 4 screens at 2 phone sizes, 0 sideways scroll, 0 main actions below the viewport, 0 Close buttons out of reach.
+- No css or js change this set; checks only.
+- Queue is now empty; set 426 is written below. Vision items not yet queued: lobby search clear button as a measurable target (needs a probe that reads the pseudo-element's computed size, or a tool change); mines bet line `aria-live` (games lane file, cross-lane request); keno pay row at 390 px in one line per two columns (measure first).
+- Next: item 1 of set 426.
+
+## Four-hundred-and-twenty-seventh set (2026-12-04): queues set 426 (five checks on the phone play screens)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue for set 426, five items, each with its check:
+  1. Small text: no visible text under 11 px on the lobby at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids lobby`, exit 0.
+  2. Tap sizes: no target under 44 px on dice, keno and mines at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno,mines`, exit 0.
+  3. Text widows: no one-word last line in the lobby's text or titles at 320 px. Check: `node tools/ui/text-widows.cjs --widths 320`, exit 0.
+  4. Arcade stat boxes: values stay inside their boxes at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320`, exit 0.
+  5. Fold: the main action button is above the fold on dice and roulette at 390 by 844 px. Check: `node tools/ui/fold-check.cjs`, and dice and roulette are not named in its output.
+- Next: item 1 of set 426 (lobby small text at 390 px).
+
+## Four-hundred-and-twenty-sixth set (2026-12-04): backlog item 0a, the lone odds pill
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Found: the widow check exempted an odd last pill in a two-column odds box as "spanned", but the CSS (`css/app.css` line 827) only spans its grid cell, and the pill is content-width and centred. So Bell Bonus (5 pills, rows 2, 2, 1) showed a lone centred pill and the audit said clean.
+- Item 0a check, part 1 (audit extended, before the CSS change): `audit.cjs --ids bellbonus,bellbonusboost --widths 390` exits 1 with "widow ... 5 items in rows 2,2,1". Pass.
+- Decision: the odd pill counts as spanned only when it fills the box's width. The fix stretches the spanning pill across the row (`justify-self: stretch`, `css/app.css` line 827, marked UI-L0A-1) instead of wrapping the list differently. Rejected: a 3-column grid (each pill would be about 58 px, too narrow for its label) and a wider centred pill (an arbitrary width that still reads as a lone pill).
+- Item 0a check, part 2 (after the fix): `--ids bellbonus,bellbonusboost --widths 390` exits 0. Pass. Screenshot read by eye: the 'Three bells · free spin' row spans the box as its own row.
+- Layout audit `--widths 320,390` on all 280 game screens and the lobby: clean, exit 0. Pass. This covers Crown Wild Triple and Triple Seven: their odd last pills are now full-width too, and the audit flags no other centred lone pill.
+- The `ck-pays` rule is in the 480 px and below block of `css/app.css`, so the change does not reach 561 px and up.
+- Next: item 0a is done. The queue has no other unblocked item in this section; the next item is the Vision list.
+## Four-hundred-and-twenty-eighth set (2026-12-04): closes set 426; fold check exits 1 on mines (a finding, queued below)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `small-text.cjs --below 11 --ids lobby`, 0 text elements under 11 px.
+- Item 2 PASS: `tap-size.cjs --width 390 --ids dice,keno,mines`, 114 targets, 0 under 44 px.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1547 paragraphs and titles, 0 one-word last lines.
+- Item 4 PASS: `arcade-hud.cjs --widths 320`, 9 routes, no overflow or null text.
+- Item 5 PARTLY: `fold-check.cjs` exits 1. Dice and roulette pass. Mines does not: its Start button's bottom is at 854 px on an 844 px viewport (`FOLD mines` and `FOLD minesboost`), 10 px below the fold. This was recorded earlier as an accepted limit; set 427 reopens it, because a 10 px fix is cheap.
+- No css or js change this set; checks only.
+- Queue for set 427, five items, each with its check:
+  1. Mines: Start's bottom is at or above 844 px at 390 by 844 px. Change: tighten the `.mn-screen` grid or readout spacing in css/app.css (ui-owned). Check: `fold-check.cjs` exits 0 with `mines` and `minesboost` absent, and `tap-size.cjs --width 390 --ids mines` exits 0.
+  2. Mines: the mine-count buttons and the grid keep their spacing after item 1. Check: `picture-gap.cjs --min 10` exit 0.
+  3. Mines: the 3 by 5 grid still fits at 320 px. Check: `landscape-check.cjs --viewports 320x568 --ids mines` exit 0, or a recorded limit.
+  4. Fold at 320 by 568: record the mines main action's bottom there, no change. Check: `fold-check.cjs --width 320 --height 568` output saved in the notes.
+  5. Re-run `fold-check.cjs` on the merged main. Check: exit 0 once item 1 ships, or the remaining named routes listed in the notes.
+- Next: item 1 of set 427 (mines Start above the 844 px fold).
