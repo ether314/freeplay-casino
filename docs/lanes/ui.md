@@ -33543,5 +33543,15 @@ Queue, each with its files and check:
   - Item 2 (lobby filter chips at 36 px or more at 1024 by 768): the set 471 measurement is 36 px on the chips (recorded desktop exception, unchanged). Pass at the 36 px floor.
   - Item 3 (Keno cells at 390 by 844, 36 px or more): 80 cells, smallest side 52 px. Pass.
   - Item 4 (Mines cells at 390 by 844, 36 px or more): 25 cells, smallest side 45 px. Pass.
-  - Item 5 (audit on keno and mines at 390): see the audit result of this set (exit recorded below).
+  - Item 5 (audit on keno and mines at 390): clean, exit 0 (run after the probes above; the record line was written before the exit code and is corrected here).
 - Set 474 is complete with no change. Next: write set 475's five Vision items and start the first.
+
+## Four-hundred-and-seventy-fifth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's ENTER pills (`.tile-play`) are 44 px tall at 1024 by 768. Check: a probe of the `.tile-play` heights at 1024 by 768: min 44 px.
+  2. The game header's "Your numbers" button is 44 px tall at 1024 by 768. Check: `.numbers-btn` height at 1024 by 768 is at least 44 px on dice, or recorded as the desktop exception (38 px at 1280 by set 404).
+  3. Dice's bet slider thumb is at least 24 px at 390 px. Check: a probe of `.dice-slider` thumb size (the input's thumb via its computed width where readable; otherwise the slider track height at 24 px or more).
+  4. The lobby's hero card text does not run into its art at 390 by 844. Check: a probe that `.hero-text` right edge is at or left of the `.hero-3d` left edge, or the two do not overlap.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0 after set 475's changes. Check: that command exits 0.
+- Next: set 475 item 1 (ENTER pill heights at 1024 by 768).
