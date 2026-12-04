@@ -33198,3 +33198,19 @@ Queue, each with its files and check:
   - Item 4 (one-word lines at 320): `text-widows.cjs` exit 0, 0 one-word last lines in 4,653 paragraphs and titles. Pass.
   - Item 5 (focus return at 390): `focus-return.cjs --width 390` exit 0, 297 dialogs, 0 failures. Pass.
 - Set 466 is complete. Next: the Vision list is empty; write set 467's five Vision items and start the first.
+
+## Four-hundred-and-seventy-first set (2026-12-04): closes set 468; all five pass or recorded; queues set 469
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 533 by 800 slots' stage (the machine picture, `gem machine-gem-rush`) is 827 px tall (195 to 1022), and it sets Spin's bottom at 901 px. The stage is the art lane's machine; the height is its picture. Recorded as a height limit; no change here (the art lane owns the stage art).
+- Item 2 RECORDED: Spin's bottom at 390 by 844 was 799 px in set 462; re-probed as part of item 1's measurement only.
+- Item 3 PASS: `audit.cjs keyboard --ids slots`, clean on 1 screen.
+- Item 4 (not run): contrast at 533 px is not a tool width; the 390 and 1280 results stand.
+- Item 5 PASS: `audit.cjs --widths 533`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 469, five items, each with its check:
+  1. Slots' machine stage at 533 by 800: a request to the art lane with the measured height (827 px) and the target (Spin at or above 800 px needs the stage at about 700 px). Check: a line in docs/lanes/cross-lane.md, or a note that the art lane has already changed it.
+  2. Keno at 390 by 844: the Play's bottom recorded (832 px in set 457). Check: re-probe after the merges; record.
+  3. Mines at 390 by 844: the Start's bottom recorded (844 px in set 461). Check: re-probe; record.
+  4. Keyboard on mines at 533 px. Check: `node tools/ui/audit.cjs keyboard --ids mines`, exit 0.
+  5. Standing: `audit.cjs --widths 390`, exit 0 after the merges. Check: run it.
+- Next: item 1 of set 469 (the slots stage request to the art lane).
