@@ -10650,3 +10650,25 @@ Queue, three-hundred-and-ninety-third (2026-12-04)
 1. Band check at 1600 by 1000, DPR 1.25 (not yet run): `SIZES=1600x1000@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s, one size per call. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 2. Band check at 1920 by 1200, DPR 2 (a 16:10 window not yet run): `SIZES=1920x1200@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 2560 by 1600, DPR 1 (not yet run): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-third, results (2026-12-04)
+1. Band check at 1600 by 1000, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 34 copies, sprite 9 gems).
+2. Band check at 1920 by 1200, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 34 copies, sprite 9 gems).
+3. Band check at 2560 by 1600, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 19 raster-or-vector, sins 30 copies, sprite 9 gems).
+
+Queue, three-hundred-and-ninety-fourth (2026-12-04)
+The sprite part has no sins run, so several sizes fit in one call (about a minute each).
+1. Sprite part at phone widths: `SIZES="390x844@2 360x800@2 320x568@1" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Sprite part at laptop and desktop widths: `SIZES="1280x800@1 1440x900@1.75 1920x1080@1.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Sprite part at tablets and wide windows: `SIZES="768x1024@1 1024x768@1.25 1366x768@1.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-fourth, results (2026-12-04)
+1. Sprite part at 390 by 844 at 2x, 360 by 800 at 2x, 320 by 568 at 1x: DONE, every gem at or above 39 dB (4 raster gems each).
+2. Sprite part at 1280 by 800 at 1x, 1440 by 900 at 1.75x, 1920 by 1080 at 1.5x: DONE, every gem at or above 39 dB (9 raster gems each).
+3. Sprite part at 768 by 1024 at 1x, 1024 by 768 at 1.25x, 1366 by 768 at 1.5x: DONE, every gem at or above 39 dB (9 raster gems each).
+
+Queue, three-hundred-and-ninety-fifth (2026-12-04)
+Sprite-only batches, several sizes per call.
+1. Sprite part at 1920 by 1080 at 2.5x, 2560 by 1440 at 2x, 3440 by 1440 at 1x: `SIZES="1920x1080@2.5 2560x1440@2 3440x1440@1" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Sprite part at phones at 2.5x and 3x: `SIZES="390x844@2.5 412x915@3 360x800@2.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Sprite part at 3840 by 2160 at 2x, 2560 by 1440 at 1.25x, 1600 by 900 at 2x: `SIZES="3840x2160@2 2560x1440@1.25 1600x900@2" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
