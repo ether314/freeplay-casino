@@ -1,3 +1,7 @@
+## UI lane: the lobby's category pills sit on one row on a phone held sideways
+
+On a phone held sideways (844 by 390 px), the five category pills stacked in three rows and pushed the first game tile down to 651 px. They now sit on one row, and the first tile starts at 562 px. Portrait phones are unchanged.
+
 ## Art lane: the lobby's crown and seven load a smaller copy on phones
 
 Where the lobby's crown and seven draw at 190 to 250 device px, on 2x phones, they loaded a 288 px copy, up to 1.5 times the size they needed. They now load a 256 px copy, 3 KB smaller for each, which reads 41 dB or more at the sizes it is drawn at.
@@ -8,7 +12,7 @@ On a phone held sideways (844 by 390 px), the hero card and the claim card had m
 
 ## Art lane: the lobby's diamond loads a smaller copy on 1x screens
 
-On 1x and 1.25x screens the lobby's diamond tiles loaded a 288 px copy, more than twice the size they were drawn at. 1x screens now load a 136 px copy (8.5 KB, lossless), which reads 39 to 47 dB against the master at the tiles' sizes; 1.25x screens load the 192 px copy, which reads 44 to 48 dB at the sizes it is drawn at. Screens at 1.5x and 2x, and the hero's diamond, are unchanged.
+On 1x and 1.25x screens the lobby's diamond tiles loaded a 288 px copy, more than twice the size they were drawn at. 1x screens now load a 136 px copy (8.5 KB, lossless), which reads 39 to 47 dB against the master at the tiles' sizes; 1.25x screens load the 192 px copy, which reads 44 to 48 dB at the sizes it is drawn at. The hero's diamond, on screens without 3D, loads the 192 px copy at 1x. Screens at 1.5x and 2x are unchanged.
 
 ## Art lane: the Gem Rush plaques are sharp on phones and desktops
 

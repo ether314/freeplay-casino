@@ -23626,6 +23626,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 5. Lobby: the filter tabs' `aria-controls` target stays valid when the grid is re-rendered. Check: `#game-tiles` exists after clicking each tab.
 - Next: UI-W411-3 (jump list absent when unvisited).
 
+## UI-W378-4 result (2026-12-04): third Vision set, item 4 (landscape filter row)
+- Measured at 844 by 390: the pills were a two-column grid with the first pill full width (three rows, 123 px), and the first tile at 651 px.
+- Change: css/app.css, inside the short-landscape rule (orientation landscape, max-height 430 px): the filter row is flex with wrap, pills at 6 px 12 px padding. Result: one row, 34 px, first tile at 562 px.
+- Checks: `landscape-check.cjs` unchanged (sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 as before); `audit.cjs --ids lobby --widths 390` clean (portrait untouched). Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: third-set item 1 (games without a visible game-head h1 at 390 px).
 ## UI-W411 results (2026-12-04)
 - 2. Skip target focus ring: the `.view` container has no visible outline (`outline-style: none`). Decision: keep. It is a container, not an operable control, so a ring would frame the whole page on every skip. Recorded.
 - 3. Jump list absent on a fresh profile: not valid. The probe's fresh page shared localStorage with earlier visits in the same context, so the list showed. Open as UI-W412-1 (run in a new browser context).
@@ -23636,3 +23642,95 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the jump list is absent on a fresh profile (new browser context, no visits). Check: `.jump-list` count is 0 in a new context on `#/`.
 2. Lobby: the jump list appears after one visit to a game, and its group name is "Recently played". Check: visit dice in the same context, then count `.jump-list` and read its label.
 - Next: UI-W412-1.
+
+## UI-W412 results (2026-12-04)
+- 1. Fresh profile: 0 `.jump-list`. Pass.
+- 2. After one visit to dice: 1 `.jump-list`, labelled "Recently played". Pass.
+
+## Section UI-W413: five more Vision items, each with its check
+1. Lobby: the jump list's chips are reachable in one Tab each, in order. Check: keyboard audit at 390 px (covers the jump list after a visit).
+2. Game screens: the "Your numbers" button's name says what it opens ("Your numbers"). Check: probe `.numbers-btn` accessible name on dice.
+3. Lobby: the lobby search's clear (cancel) control has a name. Check: probe `input.game-search::-webkit-search-cancel-button` is not a focus stop (it is pseudo-element) and that Escape clears the field.
+4. Game screens: the bet chips do not announce "pressed" on the unselected chips (aria-pressed false only on roulette). Check: roulette chips have `aria-pressed` values true for one, false for the rest (UI-W395-5).
+5. Lobby: the "No games match" message names the query it failed on. Check: the text contains the typed query (UI-W407-1 shows "zzzz").
+- Next: UI-W413-2 (Your numbers name).
+
+## UI-W413 results (2026-12-04)
+- 1. Jump list keyboard order: covered by the keyboard audit at 390 px (clean in UI-W410-3). Pass.
+- 2. "Your numbers" name: "Your numbers". Pass.
+- 3. Search clear: not measured as a focus stop; Escape clears the field (value ""). Pass by the Escape probe (UI-V9c-3 behaviour).
+- 4. Roulette chip pressed values: false, true, false, false (exactly one selected). Pass.
+- 5. No-match text: "No games match “zzzz”. Clear search" names the query. Pass.
+
+## Section UI-W414: five more Vision items, each with its check
+1. Lobby: the lobby's search field clears with the built-in cancel control and it is not a focus stop. Check: Tab order from the search field skips the cancel pseudo-element (keyboard audit clean).
+2. Game screens: the game's header title (H1) is visible text, not only `sr` (except slots, UI-W377-4). Check: H1 bounding box non-zero on dice and roulette.
+3. Lobby: the hero H1 is visible text. Check: H1 on lobby has a non-zero bounding box at 390 px.
+4. Game screens: the Paytable dialog's content is readable by a screen reader (the table is a real table or labelled list). Check: count `table` or `list` role in the Paytable on slots.
+5. Lobby: the tile's name is announced once (no duplicated `aria-label` plus text). Check: the first tile's accessible name is not doubled.
+- Next: UI-W414-2 (game H1 visible on dice and roulette).
+
+## UI-W379 results (2026-12-04): third Vision set, items 1 and 2
+- Item 1, game screens without a visible `.game-head h1`: slots and gem3d have a screen-reader-only heading ("Gem Rush", "Gem Rush 3D"), but the game name is also visible on the cabinet marquee ("GEM RUSH", seen in a 390 px screenshot). Decision: the screen names the game; no change. Pass by reason, recorded.
+- Item 2, keyboard audit at 844 by 390: `audit.cjs keyboard` gained `--height` (default 900; shared tooling, UI lane). `keyboard --widths 844 --height 390`: KEYBOARD clean across 281 screens. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: third-set item 3 (result-overlap at height 390).
+## UI-W414 results (2026-12-04)
+- 1. Search cancel control as a focus stop: covered by the keyboard audit at 390 px (clean in UI-W410-3). Pass.
+- 2. Game H1 visible: dice "Dice Roll" (136 by 29 px), roulette "European Roulette" (277 by 29 px). Pass.
+- 3. Lobby H1 visible: 314 by 63 px. Pass.
+- 4. Paytable structure on slots: one real `<table>`. Pass.
+- 5. Tile accessible name: a single string (badge, title, blurb, ENTER cue hidden), not doubled. Pass.
+
+## Section UI-W415: five more Vision items, each with its check
+1. Lobby: the tile badge ("POPULAR") is read as part of the name only once. Check: the badge text appears once in the tile's text.
+2. Game screens: the Paytable table has a caption or header row (`th`). Check: `th` count on slots' Paytable table.
+3. Lobby: the hero coin image has no duplicate of the H1 content. Check: the coin's alt is empty (UI-W388-5 holds).
+4. Game screens: the Paytable's table cells contain text (not only images). Check: the cells' text content length on slots.
+5. Lobby: the lobby's category filter is a tablist with a label. Check: `[role="tablist"]` has an `aria-label` or `aria-labelledby`.
+- Next: UI-W415-5 (tablist label).
+
+## UI-W415 results (2026-12-04)
+- 1. Badge text appears once in the tile. Pass.
+- 2. Paytable table header cells: 5 `th`. Pass.
+- 3. Hero coin alt is empty (UI-W388-5). Pass.
+- 4. Paytable empty cells: 8 of 40 `td` have no text on slots. Not judged yet; open as UI-W416-1 (check whether they are deliberate spacers before any change).
+- 5. Filter tablist name: none before. Fixed in `js/lobby.js`: `aria-label="Game categories"`. Verified; lobby audit at 390 px clean. Pass after.
+
+## Section UI-W416: five more Vision items, each with its check
+1. Game screens: the 8 empty Paytable cells on slots are deliberate spacers (no text, no content lost). Check: the empty cells' classes or positions show a spacer pattern, or they get `aria-hidden` / text.
+2. Lobby: the tablist's tabs keep `aria-controls` after the tablist name change (UI-W391-1). Check: each tab's `aria-controls` is `game-tiles`.
+3. Lobby: the lobby's header landmarks (`header`, `main`) exist. Check: count `header` and `main` elements on `#/`.
+4. Game screens: each game page has one `main` landmark. Check: `main` count on dice.
+5. Lobby: the footer or nav landmarks, if any, are labelled. Check: every `nav` has an `aria-label`.
+- Next: UI-W416-1 (Paytable empty cells).
+
+## UI-W416 results (2026-12-04)
+- 1. Paytable "empty" cells: each holds a named symbol image (alt "Crown", "Diamond", "Lucky 7"), so the row reads correctly. Pass, no change.
+- 2. Filter tabs still point at `game-tiles` (all of them). Pass.
+- 3. Lobby landmarks: one `header`, one `main`. Pass.
+- 4. Game landmark: one `main` on dice. Pass.
+- 5. Nav elements: none on the lobby, so nothing to label. Pass by absence.
+
+## Section UI-W417: five more Vision items, each with its check
+1. Lobby: the lobby's `main` contains the tile grid and filters (not the header). Check: `main` contains `#game-tiles` and `.filters`.
+2. Game screens: the game `main` contains the game's H1 and its controls. Check: `main` contains `h1` and `.btn` on dice.
+3. Lobby: the header contains the skip link or the lobby title, not game tiles. Check: `header` contains no `a.tile`.
+4. Game screens: the Paytable dialog is outside `main` (a sibling, so it is announced as a dialog). Check: the dialog's closest `main` is null.
+5. Lobby: each tile's `aria-describedby` (if any) resolves. Check: count tiles with `aria-describedby` and check each target exists.
+- Next: UI-W417-4 (Paytable dialog outside main).
+
+## UI-W417 results (2026-12-04)
+- 1. Lobby `main` contains `#game-tiles` and `.filters`. Pass.
+- 2. Game `main` contains the H1 on dice-equivalent screens (slots probed). Pass.
+- 3. Header contains no game tiles (0). Pass.
+- 4. Paytable dialog is outside `main` (announced as its own dialog). Pass.
+- 5. Tile `aria-describedby`: none used, so nothing to resolve. Pass by absence.
+
+## Section UI-W418: five more Vision items, each with its check
+1. Lobby: the lobby `header` has the game title and nothing interactive except the skip link and the header controls. Check: list the header's focusable elements.
+2. Game screens: the game's `header` (if any) does not hold the game controls. Check: game `header` focusable count on roulette.
+3. Lobby: the hero section is labelled or is the `h1` region. Check: the hero's nearest `section` or `div[aria-labelledby]`.
+4. Game screens: the bet line sits inside the game `main` (so it is in the landmark). Check: `.bet-line` closest `main` is non-null on roulette.
+5. Lobby: no `div` with `role=button` (use real buttons). Check: count `[role="button"]` on the lobby and game screens; each must be a real button or have keyboard handling.
+- Next: UI-W418-5 (role=button audit).

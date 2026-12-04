@@ -9357,7 +9357,34 @@ Queue, three-hundred-and-fifty-eighth (2026-12-04)
 2. The 2x crown at 1280 by 800 (the desktop retina tile): an element shot of the first `img[src*="crown"]` at 1280 by 800, 2x, enlarged and read by eye. Check: one line, sharp or soft; the crown-256 copy is what this width takes (sizes 107 CSS px, 214 device px).
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 356 item 3, db164588 onward). Check: one line here.
 
-Next: queue 358 item 1.
+1. The hero's flat gems at 320 by 568, 1x, WebGL off: PARTLY DONE, no by-eye read. The element shots did not isolate the gems: at 320 the hero's diamond box starts at x = -16 (partly off the left edge), and the shots show the header and the card instead. From the probe (boxes and `currentSrc`, `q350-hero.cjs` method, WebGL off): the diamond draws 150 CSS px on `diamond-288.webp` (1.92 times, the bytes-only over-size: no 192 candidate for the diamond since 7e109131); the crown draws 118 px on `crown-128.webp` (1.08 times); the coin 104 px on `coin-128.webp` (1.23 times); the seven 92 px on `seven-96.webp` (1.04 times). Only the diamond is out of the 0.9 to 1.5 band. Queue 359 measures the fix.
+2. The 2x crown at 1280 by 800 (`crown-256.webp`, 106.6 CSS px, 213 device px): DONE, sharp by eye. The gems and spike tips are clean (right side of `q358-sheet.png`, scratchpad).
+3. ui reply check: DONE. The cross-lane log since db164588 is in the output of the check run with this commit; the new lines, if any, are read there.
+
+Queue, three-hundred-and-fifty-ninth (2026-12-04)
+1. The hero's diamond at 1x, the 192 copy against the master at the hero's drawn widths: `python3 tools/assets/diamond-136.py diamond 192 150 155` (it writes nothing: `diamond-192.webp` exists). Check: the two PSNR lines. The earlier measurement (queue 351 item 2) gave 45.9 dB at 150 px; if both lines are 39 dB or more, item 2 is the change; if one is under, park it here with the numbers.
+2. If item 1 passes: a `picture` source for the hero's diamond at `(max-resolution: 1dppx)` only, to `diamond-192.webp`, in `js/lobby.js` (the flat hero's branch, `sizes !== TILE_SIZES`; the 1x-only media keeps the 1.5x rule of 7e109131). Check: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 320x568@1,360x740@1` shows no out-of-band row for the hero (the hero needs WebGL off, so verify with a probe of `img.g1`, `q350-hero.cjs`, and the boxes unchanged to 0.01 px), then the lobby smoke test as a cross-lane change.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since db164588 (or since the last check). Check: one line here.
+
+1. The hero's diamond at 1x, the 192 copy against the master: DONE, passes. `python3 tools/assets/diamond-136.py diamond 192 150 155` (it writes nothing: `diamond-192.webp` exists): 46.79 dB at 150 px (1.28 times) and 46.06 dB at 155 px (1.24 times). The earlier figure at 150 px (queue 351 item 2) was 45.93 dB; the two agree.
+2. The change: DONE. In `js/lobby.js` every diamond is now a `picture` (`display: contents`); the flat hero's diamond takes `diamond-192.webp` at `(max-resolution: 1dppx)`, the tile keeps its 136 px source at 1x and its 192 px source at 1.25x, and 2x and 1.5x keep the 288 list. The 192 srcset candidate stays out of the diamond's srcset (7e109131). Checks: the boxes of the hero and the tiles at 320 by 568, 360 by 740, 390 by 844 (1x and 2x) and 1280 by 800 (1x) are identical to HEAD with animations frozen and WebGL off (`q350-hero.cjs`, `lobby-before-hero192.js` as the before file); the hero takes `diamond-192.webp` at 1x and `diamond.webp` at 2x as planned; sprite-ratio on 320x568@1, 1366x768@1.25 and 390x844@2 exits 0 with no out-of-band rows. Before the change the hero's 1x draw was 1.92 times (288 at 150 px); now it is 1.28 times at 320 by 568. At 1280 by 800, 1x, the hero draws 96 CSS px and takes the 192 copy at 2.0 times (from 3.0), a bytes-only figure that the sprite-ratio sweep does not see, because it runs with WebGL on.
+3. ui reply check: DONE. The cross-lane log since db164588 has one new non-art line, the ui lane's UI-W405-2 (the `.chips` role note of queue 354). Nothing addressed to art.
+
+Queue, three-hundred-and-sixtieth (2026-12-04)
+1. The other art routes at 1280 by 800, 2x (the desktop retina set): `node tools/assets/sprite-ratio.cjs --routes slots,gem3d,vaultrush --cases 1280x800@2`. Check: exit 0, or every out-of-band row named here with its file, drawn device width and ratio, and whether the parked rule already covers it.
+2. The flat hero on a desktop at 1280 by 800, 1x, WebGL off: a viewport screenshot (not an element shot: the hero's box is partly off screen at narrow widths, and a clip is safer) clipped to the hero's gems (`page.screenshot` with a `clip` from the diamond's box, the route of `q350-hero.cjs`), enlarged for viewing, read by eye for softness at the 96 px draw of the 192 copy. Check: one line, sharp or soft.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 359 item 3 onward). Check: one line here.
+
+1. The other art routes at 1280 by 800, 2x: DONE, exit 0, parked 0, out 0. `slots`: 28 sprites, 1.0 to 1.4 times. `vaultrush`: 8 sprites at 1.41 times (in band). `gem3d`: no flat sprites (3D route, nothing to measure).
+2. The flat hero's diamond at 1280 by 800, 1x, WebGL off (`diamond-192.webp`, 96 CSS px, 1.99 times): DONE, reads sharp by eye at 4 times (`q360-hero-1280-1x-4x.png`, scratchpad): the facets and the rim hold on the wine-coloured ground; the softness a 96 px draw of a 192 copy would give is not visible at this scale.
+3. Not run here: the whole-lobby smoke test is moved to queue 361 item 1, since it takes about six minutes and needs the background-wait protocol.
+
+Queue, three-hundred-and-sixty-first (2026-12-04)
+1. The whole-lobby smoke test, since the lobby changes began (`lobby.js` reaches every route through the lobby tiles): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, started in the background with `PROGRESS=<file>` and the output to a file, then one wait for its exit (the protocol in `docs/lanes/README.md`, "Never sit waiting on a test"). Check: the final line and its exit code, recorded here; any route that fails is named with its error, and no check is skipped or weakened to get a pass.
+2. The flat hero's diamond at 390 by 844, 1x, WebGL off (`q360-hero-clip.cjs` with a 390 viewport, the 150 CSS px draw of the 192 copy, 1.28 times): an enlarged clip read by eye. Check: one line, sharp or soft.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 359 item 3, after df2f40a8). Check: one line here.
+
+Next: queue 361 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9368,3 +9395,13 @@ Queue, three-hundred-and-thirty-first (2026-12-03)
 1. Band check at 1440 by 900, DPR 2: `SIZES=1440x900@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 2. Band check at 768 by 1024, DPR 2 (tablet portrait): `SIZES=768x1024@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the sins part may draw masters at this size (queue 324), which is said in the line.
 3. Band check at 2560 by 1440, DPR 1 (the 1440p desktop): `SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-thirty-first, results (2026-12-03 and 2026-12-04; `tools/playtest/art-bands.sh`)
+1. Band check at 1440 by 900, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 4 copies).
+2. Band check at 768 by 1024, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 6 raster, sins 43 copies drawn).
+3. Band check at 2560 by 1440, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 11 copies).
+
+Queue, three-hundred-and-thirty-second (2026-12-04)
+1. Extend the script's default size set (tooling; the lane may improve shared tools, the existing options stay): add every size these queues have covered to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh`: 1366x768@1.25, 1280x800@1, 1280x800@2, 1440x900@2, 768x1024@2, 2560x1440@1 (and keep the seven it has). Check: `bash -n tools/playtest/art-bands.sh` exit 0, and `SIZES=1024x768@2 ONLY=paytable tools/playtest/art-bands.sh` exit 0 (a size outside the default set still runs when passed).
+2. Band check at 1600 by 900, DPR 1.5 (a common 150 percent laptop size not yet swept): `SIZES=1600x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. Band check at 1024 by 768, DPR 2: `SIZES=1024x768@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.

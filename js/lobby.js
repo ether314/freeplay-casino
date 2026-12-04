@@ -30,12 +30,15 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)';
 const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
   ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'crown' ? 'assets/symbols-3d/webp/crown-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
-  : n === 'diamond' && sizes === TILE_SIZES // queue 350 item 1 (art lane, cross-lane change for the ui lane): a 1x screen draws the diamond at 100 to 130 px, where its 288 copy is 2.2 to 2.9 times
-    // (sprite-ratio). The 136 px copy reads 39.3 to 46.9 dB there, and it is offered to 1dppx screens only. At 1.25x the 192 copy is offered instead (48.4 dB at 134 px, 43.7 at 163; the 136 copy reads 37.5 dB at 134 px).
-    // The hero's diamond passes its own sizes (heroGems; 155 device px at 1x), so it keeps the 288 list: the 136 copy would be a 1.14 times upscale there.
-    // 7e109131 keeps the 192 copy out of the list (36.6 dB at 193 device px at 150 percent), so the 1x source is a `picture` source, not a srcset candidate.
-    ? h('picture', { style: 'display: contents' }, h('source',{ media: '(max-resolution: 1dppx)', srcset: 'assets/symbols-3d/webp/diamond-136.webp' }), h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }), h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
-    : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}${n === 'diamond' ? '' : `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, `}${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
+  : n === 'diamond' // queue 359 item 2 (art lane, cross-lane change for the ui lane): the tile and the flat hero draw the diamond on 1x screens at 100 to 150 px, where its
+    // 288 copy is 1.9 to 2.9 times. The tile takes the 136 px copy (46.9 to 39.3 dB at 100 to 130 px) and the hero the 192 px copy (46.8 dB at 150 px), on 1dppx screens only, as the
+    // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
+    // and the media rules keep it off 1.5x and 2x.
+    ? h('picture', { style: 'display: contents' },
+      h('source', { media: '(max-resolution: 1dppx)', srcset: sizes === TILE_SIZES ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-192.webp' }),
+      sizes === TILE_SIZES ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
+      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
+    : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
 // the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
@@ -303,7 +306,7 @@ export function mount(root, ctx) {
     },
   });
   const claim = h('div', { class: 'claim' });
-  const filterBar = h('div', { class: 'filters', role: 'tablist' });
+  const filterBar = h('div', { class: 'filters', role: 'tablist', 'aria-label': 'Game categories' /* UI-W415-5: the tablist is named */ });
   let query = '';
   let shownGames = []; // the games the tiles show now (UI-V9b-2)
   let queryShown = ''; // UI-W224b-1: the query as typed (trimmed), for the messages; `query` stays lowercase for matching
