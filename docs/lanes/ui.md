@@ -32813,3 +32813,19 @@ Queue, each with its files and check:
   4. Keyboard on dice and keno after the merges. Check: `node tools/ui/audit.cjs keyboard --ids dice,keno`, exit 0.
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 455 (mines main button at 1280 by 720).
+
+## Four-hundred-and-fifty-eighth set (2026-12-04): closes set 455; all five pass; queues set 456
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): mines' visible action button bottom is 715 px at 1280 by 720, in view.
+- Item 2 (measured): slots' Spin bottom is 679 px at 1280 by 720, in view.
+- Item 3 (measured): the first lobby tile's bottom is 1205 px at 1280 by 720, so the first game is reached by scrolling. This is the lobby's layout (the hero and the section above the tiles), already recorded (set 437: first tile at 886 px); no change.
+- Item 4 PASS: `audit.cjs keyboard --ids dice,keno`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 456, five items, each with its check:
+  1. Lobby hero text at 320 px: the hero's copy keeps 16 px side gutters. Check: probe `.hero` left and right against the viewport at 320 px; 16 px each side.
+  2. Lobby search and filter row at 320 px: no sideways scroll. Check: `document.documentElement.scrollWidth` equals the viewport width at 320 px.
+  3. Game titles at 320 px: no title wraps to a third line. Check: `node tools/ui/text-widows.cjs --widths 320`, exit 0 (standing).
+  4. Dialogs at 320 px: the Paytable's Close is in reach. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids dice,keno,mines`, exit 0.
+  5. Standing: audit at 320 px on the merged main. Check: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 456 (lobby hero gutters at 320 px).
