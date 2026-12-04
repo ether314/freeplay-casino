@@ -27325,3 +27325,6 @@ Queue, each with its files and check:
   4. "Your numbers" at 320 by 568: the Close button is inside the viewport without scrolling the dialog's own list (probe Close's bottom against 568).
   5. Escape on the sound panel: focus returns to the Music, effects and volume button (probe `document.activeElement` after Escape).
 - Next: Vision item 5 (Escape returns focus from the sound panel).
+- Item 2 PASS (390): ArrowDown from the search field reaches the grid (#/slots); ArrowLeft at the first tile stays there; ArrowRight moves on; ArrowDown moves a row. No wrap. (Shipped with 2ea8607f.)
+- Next: seventieth-set item 3 (the count line after a filter change).
+
