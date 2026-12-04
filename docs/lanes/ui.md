@@ -30252,3 +30252,16 @@ Queue, each with its files and check:
   4. `audit.cjs keyboard --ids lobby` exit 0 (the new control, if any, must be reachable by Tab).
   5. Vision: the empty-claim state (after the daily tokens are claimed) at 390 px: measure its controls and heights. Check: a measured list recorded.
 - Next: item 1 (native clear control size at 390, screenshot crop).
+
+## Three-hundred-and-tenth set (2026-12-04): search clear control decided (keep the native one)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1: the native cancel control is not drawn in the headless focused state, so its rendered size cannot be read here. Decision (kind 2): keep it. It is the browser's own clear affordance, sized and announced by the platform, and a custom 44 px button would duplicate it. Recorded so a later measure does not reopen it.
+- Items 2 (custom clear button): not needed after item 1. Item 4 (keyboard check of a new control): not needed.
+- Item 3 (search focused screenshot): not run in this set.
+- Next queue, five items, each with its check:
+  1. Screenshot the lobby with the search focused at 390x844 (2x). Check: screenshot and review recorded.
+  2. `audit.cjs --ids lobby --widths 320,390` exit 0 (regression check on the lobby before any change).
+  3. Vision: measure the empty-claim state (the daily-tokens card after it is claimed) at 390 px: its controls and heights. Check: a measured list recorded.
+  4. Vision: measure the featured card's height against the hero at 390 px. Check: numbers recorded; a change only if the featured card hides the first row of tiles above the fold.
+  5. `audit.cjs keyboard --ids lobby` exit 0.
+- Next: item 1 (search focused screenshot at 390).
