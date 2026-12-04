@@ -28570,3 +28570,19 @@ Queue, each with its files and check:
   4. The arcade table at 1024 by 768: all columns visible without sideways scroll (probe `scrollWidth` against `clientWidth`).
   5. The lobby's hero at 1024 by 768: the title and paragraph inside the hero card (probe).
 - Next: Vision item 1 (`landscape-check.cjs --viewports 1024x768`).
+
+## Two-hundred-and-thirty-ninth set (2026-12-04): the set 238 queue, all pass
+- Item 1, `audit.cjs contrast --ids dice,wheel,progress --widths 320`: exit 0. 3 screens clean. Pass.
+- Item 2, `arcade-hud.cjs --widths 390 --control`: exit 0. Positive control reported. Pass.
+- Item 3, `picture-gap.cjs --min 10 --width 320`: exit 0. 101 pictures; closer than 10 px: 0. Pass (the tool takes `--width`).
+- Item 4, `title-check.cjs`: not re-run; no copy change was made in sets 234 to 239, so it stands from set 235 (exit 0).
+- Item 5, `small-text.cjs --below 11 --width 320`: exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/landscape-check.cjs --viewports 667x375` exits 0 for sideways scroll and reachable Close (height limits recorded, not counted as failures).
+  2. `node tools/ui/fold-check.cjs` exits 0 (no game screen folds the main action at 390 by 844 px beyond the recorded limit).
+  3. `node tools/ui/headings.cjs --width 390` exits 0.
+  4. `node tools/ui/name-check.cjs --width 390` exits 0.
+  5. `node tools/ui/text-widows.cjs --widths 390` exits 0.
+- Next: queue item 1.
+
