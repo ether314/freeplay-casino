@@ -36020,3 +36020,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Dice bet dock tap sizes at 320: `node tools/ui/tap-size.cjs --width 320 --ids dice` exit 0 (re-run on the current tree).
   3. Lobby tile ENTER buttons at 390 with a 120 percent root end inside their tiles: every `.tile-play` right edge is at or under its `.tile` right edge.
 - Next: item 1 of set 595 (keno header and cells at 320 with a 120 percent root).
+
+
+## Five-hundred-and-ninety-fifth set (2026-12-04): closes set 595; queues set 596 (mines and roulette headers at 320, blackjack tap sizes at 390, lobby filters at 320 with a 120 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 595 results (no css or js change this set): item 1 PASS: keno at 320 with a 120 percent root: the return line is one line, 80 cells with 0 cell overflow, 0 page overflow. Item 2 PASS: `tap-size.cjs --width 320 --ids dice`: 12 targets, 0 under 44 px. Item 3 PASS: the first 12 lobby tiles at 390 with a 120 percent root: 0 ENTER buttons extend past their tile.
+- Queue for set 596, three items, each with its check (start item 1 next):
+  1. Mines header line at 320 with a 120 percent root: the header's text is within the gutter (no page overflow) and the `.mn-cell` grid has no cell overflow.
+  2. Blackjack tap targets at 390 with a 120 percent root: `tap-size.cjs --width 390 --ids blackjack` exit 0 (re-run on the current tree).
+  3. Lobby filters at 320 with a 120 percent root: all five `.filter` labels keep a count and the page has no sideways overflow.
+- Next: item 1 of set 596 (mines header and cells at 320 with a 120 percent root).
