@@ -31457,3 +31457,15 @@ Queue, each with its files and check:
 - Vision 157: the dice message line keeps its contrast at 390 px. Check: `node tools/ui/audit.cjs contrast --ids dice --report FILE` is clean.
 - Vision 158: the keno pay table row wraps no more than twice at 390 px. Check: the `.kn-pays` height at 390 px is under two rows of 40 px.
 - Next: Vision 154 (hint font size).
+
+## Three-hundred-and-ninety-eighth set (2026-12-04): roulette buttons all 44 px or more tall at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, roulette at 390 by 844 px: 61 buttons, none under 44 px tall (the smallest, the skip link, is 146 by 44 px). Pass; no change.
+- Items 1, 2, 3 and 5: item 1 no features reply; item 2 (audit) ran in set 395; item 3 (hero screenshot at 390, glyphs) carried; item 5 no css change this set.
+- Queue for set 399, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Screenshot of the featured hero at 390 px (2x): the H1 and eyebrow read clearly, and the coin's canvas does not cover any glyph. Check: screenshot reviewed; the finding recorded.
+  3. `text-widows.cjs --widths 320,390,1280` exit 0 on the merged main. Check: exit code and count recorded.
+  4. The progress card's open buttons at 320 px keep their label on one line. Check: each button's text lines recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the featured hero screenshot at 390 px, 2x).
