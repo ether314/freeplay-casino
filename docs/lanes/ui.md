@@ -30322,3 +30322,10 @@ Queue, each with its files and check:
   4. Measure the section title "The Gaming Floor" (`.section-title`) size against the tile titles at 390 px. Check: numbers recorded; a change only if the heading is smaller than the tile titles.
   5. `audit.cjs --ids lobby --widths 390,1280` exit 0 (regression before any change).
 - Next: item 1 (hero text block height at 390).
+
+## Three-hundred-and-fifteenth set (2026-12-04): chips on one line and heading size pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, chip labels at 390 px: all 5 chips on one line in their 44 px boxes (set 308 measure). Pass.
+- Item 4, section heading "The Gaming Floor" at 26 px against tile titles at 17 px at 390 px: the heading is larger. Pass; no change.
+- Items 1, 3 and 5: carried to the next set.
+- Next: item 1 (hero text block height at 390).
