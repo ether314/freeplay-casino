@@ -904,6 +904,8 @@ body .bac-zone-odds { text-wrap: balance; }
 .pr-rank { min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 12px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-family: var(--display); font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .pr-rank:hover { border-color: var(--gold2); } }
 .pr-rank[aria-pressed='true'] { border-color: var(--gold2); background: linear-gradient(180deg, #fff3b0, #f2b01e); color: #3a2000; box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.45), 0 4px 10px rgba(0, 0, 0, 0.4); }
+/* UI-W429-9: the face and rank pick buttons sink 2 px while pressed (the press-sweep found no press state on 60 of them), as the lottery's numbers do */
+.dp-face:active:not(:disabled), .pr-rank:active:not(:disabled) { transform: translateY(2px); }
 
 @media (max-width: 440px) {
   body .lt-panel { padding: 10px; border-width: 2px; }
