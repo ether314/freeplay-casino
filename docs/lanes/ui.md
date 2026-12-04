@@ -25342,3 +25342,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   5. Play money copy: the last bullet now ends the list; check the list's text widows with `text-widows.cjs` at 320, 390 and 1280 px, and fix any one-word last line in `js/lobby.js` only.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-fifth set, Vision item 1 (the Play money link's height).
+
+## Forty-fifth set (2026-12-04): Vision items 1 and 5 checked
+- Item 1 (Play money link height): already 44 px tall at 320 by 568 (the forty-fourth set's probe), the same as "Your numbers". The check is met, so no change was made.
+- Item 5 (Play money one-word last lines): `text-widows.cjs` at 320, 390 and 1280 px: 4649 paragraphs and titles measured, 0 one-word last lines. Clean. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-sixth set, Vision item 4 (focus on open in "Your numbers" at 320 by 568). Check: `focus-return.cjs --width 320 --height 568`, exit 0.
