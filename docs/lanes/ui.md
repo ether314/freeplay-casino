@@ -25987,3 +25987,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab on progress at 1280 by 800 reaches `.mg-back` ("← Lobby"): `:focus-visible`, solid 3 px outline, rgb(255, 226, 138). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Batch note: the Vision batch from the hundred-and-seventh set (items 1 to 5) is checked, and the lane has run review batches with no defect since the eighty-fourth set. The next set is the hundred-and-thirteenth, a fresh review from the lane goal at 320 by 568 px across the arcade and progress pages, then five new items.
+
+## Hundred-and-thirteenth set (2026-12-04): fresh review of arcade and progress at 320 by 568 px; five new Vision items
+- `audit --ids arcade,progress --widths 320`: `AUDIT: clean (2 game screens and the lobby)`, exit 0. No fault found on the two pages at the narrowest width.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Arcade hub "Arcade bests" heading at 320 px: its text does not wrap to a third line (Range line count, exit 0 by a probe).
+  2. Progress page chip-history rows at 390 px: each row's text is at least 14 px (probe the computed font size of the rows' text).
+  3. Arcade "Next in the arcade" line at 390 px: no one-word last line (`text-widows --widths 390`, exit 0).
+  4. Progress page "Claim" buttons at 390 px: the gold button stays inside its card (2D containment probe).
+  5. Arcade hub: the "← Lobby" link's focus outline on Tab at 390 px is solid 3 px.
+- Next: the hundred-and-fourteenth set, Vision item 1 (arcade "Arcade bests" heading line count at 320 px).
