@@ -1,3 +1,11 @@
+## Art lane: the Gem Rush reels are sharper on a 360 by 640 phone at 2 device pixels
+
+The reel symbols drew 96 copies at 103 pixels there (34 to 41 dB against their masters). The reel's size request on the narrowest phones is now 52 pixels, not 44, so the browser picks the 128 copy, which reads 44 to 49 dB at that size. The layout is unchanged.
+
+## Art lane: the lobby's crown is sharper on a phone at 1.5 device pixels and on a 1280 by 800 screen at 1.5
+
+The crown on the lobby's vault tile drew a 192 copy at 174 pixels on a 1280 by 800 screen at 1.5 device pixels (41.7 dB against its master, at the target). One of the two copies now draws an exact 174 copy (67.2 dB). The Save-Data sprite hero's crown on a 390 by 844 phone at 1.5 draws an exact 180 copy (67.2 dB, from 40.8 dB). The layout is unchanged.
+
 ## UI lane: the Recent games chips show every label at a phone width with large text
 
 With the text size at 120 percent on a 320 px phone, the name "European Roulette" ran past its chip in the Recent row. The label now wraps inside the chip on phone widths. Desktop keeps the one-line label. The layout audit, the lobby tap sizes and the smoke test on dice, slots and arcade are clean.

@@ -125,7 +125,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // round 241, item XG (art lane): a 320 CSS px phone at 2x draws the symbols at 43.75 px (87.5 device px), so the 144 px copy was 1.65 times
   // that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
   // 2x phone band, so the narrow 2x phones take the 96 px copy and wider 2x phones keep the 144 px copy.
-  const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 44px';
+  const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 52px';
   // queue 420 item 6 (art lane, cross-lane change for the games lane, 2026-12-04): a sideways 1x phone 601 to 700 wide draws the sharp symbols at 107 px
   // (0.16 of the width), and the 190 px clause below sent them to the 192 copies, 1.79 times. The 128 copies read 43.8 to 48.1 dB at 107 px (crown 43.8,
   // emerald 45.3, topaz 45.8, ruby 46.4, amethyst 45.2, bars 48.1), so this clause sends them to 128. At 139 px (an 844 wide phone) the 128 and 144 copies
