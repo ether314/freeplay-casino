@@ -30407,3 +30407,10 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 (regression check before any change).
   5. Vision: the tile's BOOSTED or POPULAR badge against the art at 390 px (contrast of its text on the badge, `audit.cjs contrast --ids lobby --widths 390` exit 0). Check: exit 0 recorded.
 - Next: item 1 (tile-grid gaps at 1280).
+
+## Three-hundred-and-twenty-fourth set (2026-12-04): tile grid gaps and the 320/390 audit pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile grid at 1280 px: column gap 20 px, row gap 20 px (measured between rows: 20 px). Pass.
+- Item 4, `audit.cjs --ids lobby --widths 320,390`: exit 0, clean. Pass.
+- Items 2, 3 and 5: carried to the next set.
+- Next: item 5 (badge contrast at 390; `audit.cjs contrast --ids lobby --widths 390`).
