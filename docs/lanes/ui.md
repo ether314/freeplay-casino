@@ -32256,3 +32256,17 @@ Queue, each with its files and check:
 - Parked (kind 2, decision): reaching a first tile top at or above 600 px needs about 220 px out of the hero copy or the filter row. Both are design choices (what the hero says, whether filters wrap), not layout fixes, so this is not changed here. Vision for the next attempt: hide the hero's secondary paragraph under 430 px of height only, or let the filter row scroll sideways in landscape. Each needs its own check (landscape-check exit 0 at 740 by 360) and a copy review.
 - The landscape finding stays open. Set 433 items 2 to 5 (standing checks) are run on the unchanged layout.
 - Next: items 2 to 5 of set 433.
+
+## Four-hundred-and-thirty-sixth set (2026-12-04): closes set 433 (items 2 to 5 pass; item 1 parked); queues set 434
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS: `fold-check.cjs` 0 folds on the merged main; `audit.cjs --ids lobby` clean at 390 (run in set 433).
+- Item 3 PASS: `audit.cjs --ids lobby --widths 1280` clean.
+- Item 4 PASS: `audit.cjs keyboard --ids lobby` clean.
+- Item 5 PASS: `return-text.cjs --lobby`, 254 tiles, 0 mismatches.
+- Queue for set 434, five items, each with its check:
+  1. Layout audit at 390 and 1024 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390,1024`, exit 0.
+  2. Small text at 390 px on the lobby and the nine arcade routes. Check: `node tools/ui/small-text.cjs --below 11 --ids lobby,catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
+  3. Dialog widows after the merges. Check: `node tools/ui/dialog-widows.cjs`, exit 0.
+  4. Focus return on dice and roulette at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids dice,roulette`, exit 0.
+  5. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
+- Next: item 1 of set 434 (layout audit at 390 and 1024 px).
