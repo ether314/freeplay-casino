@@ -1,3 +1,7 @@
+## UI lane: the lobby's Three Card tile has a darker red rank
+
+The red "Q" on the lobby's Three Card tile measured 4.24 to 1 against its cream card at 390 px, under the 4.5 to 1 contrast line. The red is darker now (#a51a2a), so the rank reads clearly and the contrast audit is clean again.
+
 ## UI lane: the Play money page states the 18+ line once
 
 The Play money page listed "For adults (18+)." in its card and again in the footer, which every screen shows. The card's copy of the line is removed; the footer keeps it.
