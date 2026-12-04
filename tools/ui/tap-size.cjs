@@ -16,6 +16,8 @@ const srv = http.createServer((q, r) => {
 });
 // --width N sets the viewport (default 390); the other arguments are route ids
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
+// --height N sets the viewport height (default 844; 640 for a short phone, the twenty-eighth set item 1)
+const HEIGHT = Number((process.argv.includes('--height') && process.argv[process.argv.indexOf('--height') + 1]) || 844);
 // --ids a,b is accepted as well as positional ids (an earlier run took '--ids' for a route name and measured nothing extra)
 // --json FILE writes the findings as JSON (UI-V9cx-2); its value is not a route id
 const JSON_OUT = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
@@ -29,7 +31,7 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
   const rows = [];
   let next = 0; let checked = 0; let cancelChecked = 0;
   async function worker() {
-    const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
+    const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     while (next < ids.length) {
       const id = ids[next++];
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
