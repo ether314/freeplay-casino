@@ -25018,3 +25018,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 3 ("Jump to the games" at 390 by 760): the games heading lands at 140 px and the first tile at 402 px, both on screen. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 4 (tile PLAY tap opens its game, 12 tiles at 390 by 844) and 5 (chip rows against the result line, six chip games).
+
+## UI-W433 result (2026-12-04): twenty-eighth set items 4 and 5 (pass, no change); set complete
+- Item 4 (PLAY tap opens its own game, 390 by 844): 12 of 12 real taps opened the tile's own route. Pass.
+- Item 5 (result line against bet chips, six chip games at 390 by 844): one result line and four chips per game; 0 overlaps on all six. Pass.
+- Twenty-eighth set: complete. Items 1 (decided, UI-W431), 2 and 3 (UI-W432), 4 and 5 (here): all pass or decided, no fix needed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-ninth set (five measures not taken yet) and start its first item.
