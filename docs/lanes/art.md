@@ -9946,3 +9946,13 @@ Queue, three-hundred-and-fifty-second (2026-12-04)
 1. Full band check at 412 by 915, DPR 2.625, after the crown change (a129e527): `SIZES=412x915@2.625 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; the lobby's crown reads as masters at 280 and 305 px (the limit in queue 351 item 3); a part cut off by a restart is rerun alone with `ONLY=<part>`.
 2. Band check at 360 by 800, DPR 3 (the other session's phone size, not yet measured here): `SIZES=360x800@3 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1280 by 720, DPR 1.75 (the 175 percent 720p class): `SIZES=1280x720@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-fifty-second, results (2026-12-04)
+1. Full band check at 412 by 915, DPR 2.625, after the crown change (a129e527): DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 22 copies). The crown reads as masters at 280 and 305 px now, as queue 351 item 3 recorded.
+2. Band check at 360 by 800, DPR 3: DONE, every part at or above 39 dB (Paytable 8, sins 22 copies). LIMIT: the lobby's five are masters (320 to 385 px), as at 390 by 844 at 3x (queue 325), so the lobby part is not a copy measurement here.
+3. Band check at 1280 by 720, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 34 copies).
+
+Queue, three-hundred-and-fifty-third (2026-12-04)
+1. Band check at 360 by 800, DPR 2 (the 2x phone of the 360 class; the lobby should draw real copies here): `SIZES=360x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; the lobby's raster count and whether they are copies or masters (run the lobby part with `SCROLL=1 SELECTOR=img.sym3d` and read the file names) are named here.
+2. Band check at 412 by 915, DPR 2: `SIZES=412x915@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1600 by 900, DPR 1.25 with the sins part only, after the other session's changes: `SIZES=1600x900@1.25 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.

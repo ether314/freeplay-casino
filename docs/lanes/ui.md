@@ -25274,6 +25274,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The Add button shows only when the balance is under ₿100.00. Setting a low balance in localStorage did not stick: the store restores the daily amount on load (tried with a minimal save, and with a save dated today), so the page still reads ₿100.00.
 - Decision: do not work around the store's daily top-up. Queued as a check that plays: a bet on Roulette at 320 by 568, repeated until the balance drops under ₿100.00, then the Add button's height, width and fit (play money, a few rounds).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+## Twenty-sixth Vision set results (2026-12-04)
+- 1. Lobby contrast at 320 by 568: clean (1 screen), exit 0. Pass.
+- 2. Small text at 360 by 640, full list: 0 elements under 11 px across 284 routes. Pass.
+- 3. Focus return at 320: 297 dialogs, 0 misses, exit 0. Pass.
+- 4. Result overlap at 360 by 640: the wheel failed (1 of 22). Cause: the UI-W382-6 rule (the result line above the wheel) applied only up to 600 px tall, and 640 is just over it. Fixed (UI-W429-14, `css/app.css`): the threshold is 760 px tall, the same short-phone band as the other rules. Now clean at 360 by 640 (22 of 22), 375 by 667 (clean), and 320 by 568 (22 of 22); the wheel's layout audit at 320, 360 and 390: clean. Pass.
+- 5. Text widows at 320 with a size option: not done; carried to the next set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-seventh set (write it), beginning with the text-widows size option (item 5 above).
 
 ## UI-W443 result (2026-12-04): thirty-fifth set item 4 (Add button at 320 by 568) passes; set complete
 - Played Roulette at 320 by 568 with ₿1 bets until the balance read ₿99 (the balance drops under the daily amount), then went to the lobby in the same session: "Add ₿100.00" is 46 px tall, 254 px wide, inside the screen, text not clipped, no sideways scroll. Pass. No change.
@@ -25327,3 +25335,72 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Play money at 390 by 844 (screenshot read): no overflow (scroll width 390 = client width), card and buttons clean. Finding: "For adults (18+)." printed twice (the card's last bullet and the footer on every screen). Decision: remove the card's bullet in `js/lobby.js` (ui lane file), keep the footer. Rejected: removing the footer, which every screen needs. Check: `audit --ids play-money,lobby --widths 320,390` clean (it is).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-second set: the lobby at 320 by 568 (first screen), measured tile tap sizes.
+
+## Forty-second set (2026-12-04): lobby first screen at 320 by 568 (measured)
+- Lobby at 320 by 568: no sideways scroll (scroll width 320 = client width), 280 tiles in the grid, and no visible filter pill, search field or tile PLAY target under 44 px tall. Clean. No change.
+- Next: the forty-third set, the Vision item "tap size of the Your numbers and Paytable close buttons at 320 by 568", measured with the same probe pattern before any change.
+
+## Forty-third set (2026-12-04): dialog Close tap size at 320 by 568 (measured)
+- "Your numbers" Close on dice, roulette, progress, fivecard, bellbonus and gem3d: 95 by 46 px. Paytable Close on gem3d: 95 by 46 px. Clean (44 px minimum). No change.
+- Paytable buttons were not visible on dice, roulette, progress, fivecard or bellbonus at 320 by 568 (the game files name the button differently or only some games have one). Recorded, not checked further.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-fourth set. Vision item to pick up: check the lobby's "Your numbers" and "Play money" links' tap height at 320 by 568 with the same probe, then write five new Vision items from the lane goal.
+
+## Forty-fourth set (2026-12-04): lobby links at 320 by 568 measured; Vision list written
+- Lobby "Your numbers" 288 by 44 px and "Play money" 121 by 44 px at 320 by 568. Both meet the 44 px minimum. No change.
+- Five new Vision items, each with its check (queue for the next sets):
+  1. Lobby "Play money" link: give it the same 44 px height as the other header controls on phones, so the row reads as one line. Check: `links320` probe at 320 and 390 px, and `audit --ids lobby --widths 320,390` clean.
+  2. The "⋯" sound panel's labels: confirm the whole row (not only the 20 px checkbox) is the tap target at 320 px. Check: probe the label rect is at least 44 px tall and the audit stays clean.
+  3. Game screens' "← Lobby" link: decide and record the styling (gold text versus pill). Check: the same probe on dice and progress, the Lobby focus ring still shows, and `focus-return` clean.
+  4. Dialog focus at 320 by 568: confirm the first focusable control in "Your numbers" receives focus on open. Check: `focus-return.cjs --width 320 --height 568` exits 0.
+  5. Play money copy: the last bullet now ends the list; check the list's text widows with `text-widows.cjs` at 320, 390 and 1280 px, and fix any one-word last line in `js/lobby.js` only.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-fifth set, Vision item 1 (the Play money link's height).
+
+## Forty-fifth set (2026-12-04): Vision items 1 and 5 checked
+- Item 1 (Play money link height): already 44 px tall at 320 by 568 (the forty-fourth set's probe), the same as "Your numbers". The check is met, so no change was made.
+- Item 5 (Play money one-word last lines): `text-widows.cjs` at 320, 390 and 1280 px: 4649 paragraphs and titles measured, 0 one-word last lines. Clean. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-sixth set, Vision item 4 (focus on open in "Your numbers" at 320 by 568). Check: `focus-return.cjs --width 320 --height 568`, exit 0.
+
+## Forty-sixth set (2026-12-04): Vision item 4 (dialog focus at 320 by 568), partly checked
+- `focus-return.cjs --width 320 --height 568 --ids lobby,dice,roulette,progress,fivecard,gem3d`: 7 dialogs opened and closed by Escape, 0 not opened, 0 focus mismatches (exit 0). Focus returns to the opener at 320 by 568.
+- Not checked: focus moves to the first control on open. The tool checks only the return, so the item's check is partly met. Next: a probe that reads `document.activeElement` right after opening "Your numbers" at 320 by 568 on three routes, and fixes js/ui.js only if focus does not land inside the dialog.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Forty-seventh set (2026-12-04): Vision item 4 completed (focus on open at 320 by 568)
+- Opening "Your numbers" at 320 by 568 on dice, roulette and progress: focus lands inside the dialog on every route (on its "Save" button). Read `document.activeElement` 400 ms after the click. No change.
+- Item 4 is now fully checked: return to the opener (forty-sixth set) and focus inside on open. Recorded: the first focused control is "Save", not the Close button; the dialog's focus order is the game's choice and is not changed here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-eighth set, Vision item 2 (the "⋯" sound panel's whole-row tap target at 320 px).
+
+## Forty-eighth set (2026-12-04): Vision item 2 (sound panel row target at 320 px) checked
+- The "Music, effects and volume" panel (the `.sound-more` button) at 320 by 568: "Music" and "Sound effects" label rows are 256 by 44 px; their checkboxes are 20 by 20 px inside them. The whole row is the target, at the 44 px minimum. The check is met. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-ninth set, Vision item 3 (decide and record the "← Lobby" link styling), with the probe from the thirty-ninth set on dice, progress and arcade.
+
+## Forty-ninth set (2026-12-04): Vision item 3 decided ("← Lobby" link styling)
+- Measured at 390 by 844: dice's `.back` link, progress's and arcade's `.mg-back` link are all 44 px tall, and each shows a 3 px solid focus outline on keyboard focus. Both meet the target and focus rules.
+- Decision: keep the two styles. The game link stays gold text on the dark floor (css/app.css, this lane). The hub pill stays as the features lane's style (css/minigames.css). Rejected: restyling the game link to a pill. It would change every game screen to match one hub page, and the pill's rule belongs to another lane. Recorded as a difference, not a defect.
+- Item 3 is done. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items (queue), each with its check:
+  1. Lobby tile PLAY text: confirm its contrast at 320 px is at least 4.5:1 with `contrast --ids lobby --widths 320` (run in the background, one pid wait).
+  2. Progress page "Your numbers" cards: the level bar's height at 320 px is at least 8 px, measured with the probe pattern; no change unless it is smaller.
+  3. Game header return text ("102% return") at 320 px: check it wraps without clipping on dice, roulette and slots (`audit --ids dice,roulette,slots --widths 320`).
+  4. Lobby search field height at 320 px and its clear button tap size (44 px), with `audit --ids lobby --widths 320`.
+  5. Play money page: the Back-to-floor button's focus ring at 390 px (keyboard Tab), measured with the outline probe; fix in css/app.css only if the outline is missing.
+- Next: the fiftieth set, Vision item 1 (lobby tile PLAY contrast at 320 px).
+
+## Fiftieth set (2026-12-04): Vision item 1 (lobby tile PLAY contrast at 320 px) checked
+- `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The PLAY text on the 280 tiles is dark brown (rgb 43, 23, 0) at 16 px bold over the gold tile face; the check passes, and no CONTRAST_EXEMPT entry was added. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-first set, Vision item 2 (progress "Your numbers" level bar height at 320 px).
+- 5. Text widows at 320 by 568 (`text-widows.cjs --widths 320 --height 568`, the new `--height` option, default 844 unchanged): 1550 paragraphs and titles, 0 one-word last lines, exit 0. Pass.
+- Twenty-sixth set done.
+
+## Twenty-seventh Vision set (2026-12-04), each with its check
+1. Result overlap at a large phone, 414 by 736 (`result-overlap.cjs --width 414 --height 736`). Check: exit 0, recorded.
+2. Fold check at 360 by 640: `fold-check.cjs` takes a size option (add it the way text-widows got `--height`), then run it. Check: folds recorded, the main action of each game above the fold or named.
+3. Press sweep at 360 by 640 in seven batches of the list (`press-sweep.cjs --width 360 --height 640`). Check: 0 gaps, or each gap fixed and rerun.
+- Next: twenty-seventh-set item 1 (result overlap at 414 by 736).
