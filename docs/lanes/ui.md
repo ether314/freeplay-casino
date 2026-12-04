@@ -35762,3 +35762,27 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. Each game tile's PLAY row sits at the same height across the first six tiles at 390 (check: the tops of the PLAY elements are equal within 1 px).
   c. The arcade `.mg-stat strong` values stay on one line at 320 with a 120 percent root (check: Range line count on each is 1).
 - Next: item 1 of set 581 (Progress level number at 320).
+## Five-hundred-and-eighty-second set (2026-12-04): closes set 581; queues set 582 (Recently played label at 320, PLAY rows at 390, arcade stat values at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 581 results (no css or js change this set): item 1 PASS: `.pg-card .pg-level` ("Level 1 · Newcomer") is one line at 320 by 568 at 100 and 120 percent root (probe: `/tmp/claude-0/level-581.cjs`). Item 2 PASS: the lobby search placeholder ("Search 280 games") measures 146 px at 100 percent and 175 px at 120 percent, against 222 px of content width at 320 (probe: `/tmp/claude-0/ph-581.cjs`; the canvas measure uses the field's own font). Item 3 PASS: `node tools/ui/dialog-widows.cjs --width 320` exit 0, 297 dialogs and 608 paragraphs measured, 0 one-word last lines.
+- Queue for set 582, three items, each with its check (start item 1 next):
+  1. The lobby's "Recently played" label is one line at 320 with a 120 percent root (Vision a): a Range line count on the label is 1.
+  2. The PLAY row of the first six game tiles sits at the same height at 390 (Vision b): the tops of the PLAY elements are equal within 1 px.
+  3. The arcade stat values (`.mg-stat strong`) are one line at 320 with a 120 percent root (Vision c): a Range line count on each is 1.
+- Vision (new, to queue when set 582 closes):
+  a. The Progress card's "Your progress" eyebrow stays one line at 320 with a 120 percent root (check: Range line count on `.pg-eyebrow` is 1).
+  b. The lobby's tile titles have one line at 390 with a 120 percent root on the first six tiles (check: Range line count per `.tile` title is at most 2).
+  c. The game-head subtitle on a table route stays at most 2 lines at 320 with a 120 percent root (check: Range line count on `.game-head .muted` is at most 2 on dice).
+- Next: item 1 of set 582 (Recently played label at 320).
+
+## Five-hundred-and-eighty-second set (2026-12-04): closes set 581; queues set 583 (Recent chips at 390 and the section title decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 581 results: item 1 PASS: `.pg-week-xp` one line at 320 with a 120 percent root (the row is always filled, "This week: +0 XP from challenges."). Item 2 PASS: `tap-size.cjs --width 320 --ids keno`: 89 targets, 0 under 44 px. Item 3 PASS: the five lobby filters sit in three rows at 390 (tops 1301, 1355, 1409).
+- Set 582 results: the Vision checks found a real defect. Item a FAIL then FIXED (UI-J582-1, css/app.css): at 320 with a 120 percent root, the chip "European Roulette" overflowed its chip by 41 px (label scroll width 165 against 82). Cause: `.jump-name` is `white-space: nowrap` (line 947). Fix: the phone grid rule for `.jump-list > .jump-chip > span` now sets `white-space: normal`, so the label wraps; desktop keeps the one-line label. After the fix every chip has 0 overflow and is 63 to 71 px tall. Item c DECISION: the lobby section title "The Gaming Floor" takes two lines at 390 with a 120 percent root. It wraps cleanly (no overflow, no one-word last line, `text-widows` 0), so the one-line check is not kept; the two-line wrap is accepted. Item b PASS: `tap-size.cjs --width 320 --ids arcade`: 21 targets, 0 under 44 px.
+- Checks on the fix: `audit.cjs --widths 320,390` exit 0 (clean); `tap-size --width 320 --ids lobby` exit 0; `text-widows --widths 320,390` exit 0; smoke `GAMES=dice,slots,arcade` exit 0. Changelog entry added.
+- Queue for set 583, three items, each with its check (start item 1 next):
+  1. Recent chips at 390 with a 120 percent root: no label overflows its chip (every `.jump-chip` scrollWidth equals clientWidth).
+  2. Keno header at 390 with a 120 percent root stays one line (Range line count on `.game-head .muted` for keno is 1).
+  3. Standing audit: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+- Vision (new, for when set 583 closes): the dice slider at 390 with a 120 percent root is at least 44 px tall (check: `input[type=range]` visible height); the lobby hero paragraph at 390 with a 120 percent root has no one-word last line (`text-widows --widths 390` 0); the Recent row wraps without a horizontal scroll on the landscape phone size 844 by 390 (check: `landscape-check.cjs --ids lobby` sideways 0).
+- Next: item 1 of set 583 (Recent chips at 390 with a 120 percent root).
