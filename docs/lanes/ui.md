@@ -26952,3 +26952,20 @@ Queue, each with its files and check:
 
 ## Next
 - Fifty-fifth set: write it from the Vision list with a concrete check, then start item 1.
+
+## Hundred-and-seventy-second set (2026-12-04): Vision items 1 to 5 checked; landscape item started; five new Vision items
+- Vision 1, progress headings: each section starts at the 16 px page gutter (sections have no padding or border). Pass.
+- Vision 2, lobby ENTER pills at 320 px: all 280 pills are one line and at least 44 px tall. Pass.
+- Vision 3, dice stat tiles: each row shares one height (dice 77 px, mines 68 px, twodice and coinflip 76 px, diceduel 66 px per row). Pass.
+- Vision 4, roulette text at 320 px: 0 visible text under 11 px. Pass.
+- Vision 5, slots gutter: game column 16 px each side at 390 and 533 px; no sideways scroll; reels centred inside the column. Pass.
+- Landscape check (`landscape-check.cjs --ids wheel,roulette,dice,slots`): sideways 0; dialogs opened 10, Close out of reach 0. Main action below the viewport on dice and slots (4 rows): the recorded height limit (a 375 to 390 px tall landscape phone cannot show the action row). Pass as recorded.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern to note for the owner: the last 12 Vision checks found no defect. The lane's measurable checks are close to exhausted. The next sets need new kinds of check, listed below.
+- Vision (new, each with its check):
+  1. Wheel at 320 px: check the pointer's tip stays inside the viewport and the wheel's svg has no horizontal overflow (probe `.wheel-pointer` and `svg` boxes at 320).
+  2. Chip row at 320 px: check the four chip buttons keep 44 px or more and do not wrap to a second row (probe `.chips button`).
+  3. Achievements page at 390 px: check each achievement's title and progress line are 11 px or more (`small-text.cjs --below 11` on `#/progress`).
+  4. Arcade hub at 320 px: check every mini-game tile's label fits its tile (`arcade-hud.cjs --widths 320`).
+  5. Lobby at 1280 px: check the tile grid's gap is the same horizontally and vertically (probe the grid's `column-gap` and `row-gap`).
+- Next: Vision item 1 of this set (the wheel pointer and svg at 320 px).
