@@ -25861,3 +25861,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `dialog-widows.cjs`: 297 dialogs measured across 283 routes, 608 paragraphs, 0 one-word last lines, exit 0. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-seventh set, Vision item 2 (lobby search placeholder contrast at 320 px, `contrast --ids lobby --widths 320`, clean).
+
+## Ninety-seventh set (2026-12-04): Vision item 2 checked (lobby contrast at 320 px, placeholder included)
+- `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The search placeholder is on the lobby screen, so it is covered by this check. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-eighth set, Vision item 3 (gem3d Paytable's first control has focus on open at 320 px, probe `document.activeElement` inside the dialog).
