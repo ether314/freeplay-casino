@@ -25580,3 +25580,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Slots: the probe found only a screen-reader heading and no visible title element, so slots' title was not measured. Recorded as not checked, not as a pass. Next: find slots' visible title element and rerun.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-second set, Vision item 4 (progress "Your numbers" card centred at 1280 px, offset under 4 px).
+
+## Seventy-second set (2026-12-04): Vision item 4 checked (progress page card centred at 1280 px)
+- Progress at 1280 by 800: the page container `.pg-page` is 880 px wide and centred (offset 0 px from the viewport centre). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-third set, Vision item 5 (lobby tile grid at 320 px: each tile's PLAY text stays on one line, `.tile-play` height under 24 px). Slots' title is still to be measured (seventy-first set).
