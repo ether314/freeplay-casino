@@ -33864,8 +33864,6 @@ Queue, each with its files and check:
   4. Keyboard on mines and dice at 844 by 390 (landscape). Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 490 (slots' stage height in landscape, for the art request).
-- Set 490 results (2026-12-04): item 1 PASS: slots' stage at 844 by 390 is 839 px tall (165 to 1003 px); Spin bottom 958 px. Added to the set 469 art request in cross-lane.md. Item 2 PASS: mines' Start bottom 378 px at 844 by 390 (inside the 390 px fold). Item 3 PASS: dice's Roll bottom 378 px at 844 by 390. Item 4 PASS: `audit.cjs keyboard --ids mines,dice` clean (exit 0). Item 5 PASS: `fold-check.cjs`, 283 routes, 0 folds, 0 gaps outside 8 to 24 px.
-- No css or js change this set.
 
 ## Four-hundred-and-ninety-third set (2026-12-04): closes set 490; all five pass; slots' stage stays with the art lane (cross-lane.md); queues set 491
 - Weekly figure: not visible. Five-hour figure: not visible.
