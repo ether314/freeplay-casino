@@ -33656,3 +33656,13 @@ Queue, each with its files and check:
   - Item 4 (Your numbers at 390 by 844 on the lobby and five games): 44 px on all six. Pass.
   - Item 5 (tap-size on roulette, crash and dice at 390): 0 under 44 px, exit 0. Pass.
 - Set 478 is complete with no change. Next: write set 479's five Vision items and start the first.
+
+## Four-hundred-and-seventy-ninth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's top bar buttons (sound, menu, the balance pill's touch area) are at least 44 px at 320 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 320` reports 0 under 44 px.
+  2. The lobby's progress card has no horizontal overflow at 320 px. Check: a probe that `.pg-card` scrollWidth equals clientWidth at 320 px.
+  3. Vault Rush's Hold and Win board passes at 390 px (the coin-value and cell checks). Check: `WIDTH=390 node tools/playtest/vaultrush-bonus.cjs` exit 0 (several minutes; background with one wait for exit).
+  4. The topbar does not overlap the hero at 1024 by 768. Check: a probe that `.topbar` bottom is at or above `.hero-card` top at 1024 by 768.
+  5. Standing: `node tools/ui/tap-size.cjs --ids lobby --width 320` and `node tools/ui/audit.cjs --ids lobby --widths 320` both exit 0 after set 479's changes. Check: both exit 0.
+- Next: set 479 item 1 (the lobby's top bar taps at 320 px).
