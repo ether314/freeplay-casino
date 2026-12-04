@@ -31929,3 +31929,11 @@ Queue, each with its files and check:
 - `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: "AUDIT: clean (4 game screens and the lobby)", exit 0. Pass.
 - `small-text.cjs --below 11 --ids lobby,slots` at 390 px: 0 text elements under 11 px. Pass.
 - Features reply on the progress card: none (checked against cross-lane.md, as in set 418). No css or js change this set.
+- Queue for set 420, five items, each with its check:
+  1. Keyboard: Escape closes the lobby's 'Your numbers' dialog and returns focus to its button. Check: `node tools/ui/focus-return.cjs --ids lobby` exits 0.
+  2. Dialog: the 'Your numbers' heading is the first focusable-adjacent heading (heading order h1 then h2). Check: a Playwright heading list inside the dialog starts with an h2 or h1 and has no skipped level.
+  3. Images: every game tile's art has `aria-hidden` or an empty alt, so tiles are not read twice. Check: the `.art-slot` and `.tile-frame` art elements carry aria-hidden (or no role img).
+  4. Colour: the lobby's 'POPULAR' badge text contrast passes WCAG AA. Check: `node tools/ui/audit.cjs contrast --ids lobby` exits 0 (re-run after any colour change).
+  5. Reduced motion: the roulette wheel spin is not animated when reduced motion is set. Check: under emulated reduced motion, `getAnimations()` on the wheel is empty after a spin starts.
+- Next: item 1 of set 420 (focus return for the lobby dialog).
+
