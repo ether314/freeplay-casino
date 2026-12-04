@@ -31820,3 +31820,8 @@ Queue, each with its files and check:
 - Visible notes, not changed: the roulette Spin row sits in a second row under Undo and Clear by design, with Repeat last beside Spin.
 - Next: the set 413 queue (none written yet; write five items from a fresh review of the three game screens not yet looked at: mines, keno and slots at 390).
 
+## Four-hundredth-and-thirteenth set (2026-12-04): a screenshot review of mines, keno and slots at 390
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Review, 390 by 844, 2x (screenshots in the scratchpad): mines and slots: no defect found (the mines Start sits at the fold edge, already a recorded height limit). Keno: the sticky bet line was 97% solid, so the numbers on the board faintly showed through beside BET (measured: the bet line at 769 to 844 px, background rgba 0.97). FIXED (UI-V413-1, css/app.css): the bet line is now solid, rgb(20, 10, 40). The rule is written against `body .game.keno .bj-panel > .bet-line` because the older 97% rule carries four classes. Keno audit at 390: clean. Screenshot after the fix shows no ghost text.
+- Next: set 414 queue (five items): a fresh 320 by 568 review of the keno and dice screens, then a 1280 review of the lobby.
+

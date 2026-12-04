@@ -1,3 +1,7 @@
+## UI lane: Keno's bet line is solid on phones
+
+The bet line over Keno's board was 97% solid, so the board's numbers faintly showed through beside the stake. It is now solid, in the same colour.
+
 ## UI lane: Keno's prizes fit in two rows on phones
 
 On phones the seven prize pills in Keno's pay table wrapped to three rows. They now sit four to a row in two rows, with the label wrapping inside each pill. The pay table is shorter, and nothing else changes.
