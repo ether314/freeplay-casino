@@ -35057,6 +35057,11 @@ Queue, each with its files and check:
   5. Standing: `node tools/ui/audit.cjs --ids girls,gemhd,rouletteboost --widths 390` exit 0. Check: exit 0.
 - Next: set 504 item 1 (the Paytable figures of the 12 screens).
 
+### Set 504 results (2026-12-04)
+- Item 1, Paytable figures of the 12 screens: 11 match their tile (envy, gemhd, girls, gluttony, greed, lust, pride, sloth, slotsboost, vaultboost, wrath). Rouletteboost has no Paytable control and no return anywhere on its screen, so it was the one mismatch.
+- Fix (cross-lane, UI-L504-1): the Roulette Boost header now reads "Single zero · 36.74:1 straight-up · 102% return" (`js/games/roulette-boost.js`, one copy line; logged in `cross-lane.md`). Checks: the audit at 320 and 390 is clean, and `return-text.cjs --lobby` no longer lists rouletteboost.
+- Recorded, not changed: Roulette Boost still has no Paytable control, and the plain Roulette screen has no Paytable either. The games lane decides whether the roulette screens get one.
+- Item 2 (Girls at 390), item 3 (Gem Rush HD at 390), item 4 (Roulette Boost at 390) and item 5 (audit of girls, gemhd and rouletteboost at 390): see the set 505 notes.
 ## Five-hundred-and-twenty-fifth set (2026-12-04): closes set 524; queues set 525 (lobby hero height in landscape, then checks)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 524 results: item 1 NOT DONE, decided: with a 12-digit balance at 320 by 568 the header is 161 px (typical 113 px). The pill is 175 px; brand 44 px and sound 94 px cannot share a row (288 px usable), and 12 px or letter-spacing alone do not close the gap. Closing it needs the ⋯ volume button hidden at 320, which removes a feature. Decision: keep the wrap (the set 513 limit), no CSS change. Not parked as Blocked: it is a decision, recorded here. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: tap-size at 320 on the lobby: 21 targets, 0 under 44 px. Item 4 FAIL: landscape-check on lobby and dice: lobby at 844 by 390 has its first tile top at 562 px and PLAY bottom at 931 px, below the viewport. Queued as set 525 item 1. Item 5 PASS: small-text --below 11 on the lobby at 390: 0. No css or js change this set.
@@ -35067,3 +35072,19 @@ Queue, each with its files and check:
   4. Contrast on the lobby after item 1 (the hero changes, so the text is re-measured): `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
   5. Keyboard on the lobby: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`. Check: clean.
 - Next: item 1 of set 525 (lobby hero height in landscape).
+
+### Set 504 results, the rest (2026-12-04)
+- Item 2, Girls at 390 (viewport): read. No defect.
+- Item 3, Gem Rush HD at 390 (viewport): read. No defect. The "Real 3D drum reels" plaque fits.
+- Item 4, Roulette Boost at 390 (viewport): read. No defect. The title takes two lines; the new "102% return" header line fits on one.
+- Item 5, `audit.cjs --ids girls,gemhd,rouletteboost --widths 390`: clean, exit 0. Pass.
+
+## Set 505 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Tap sizes at 390 px for Girls, Gem Rush HD and Roulette Boost. Check: `node tools/ui/tap-size.cjs --ids girls,gemhd,rouletteboost --width 390` exit 0.
+  2. Tap sizes at 320 px for Roulette Boost, whose header line is new. Check: exit 0.
+  3. The Roulette Boost name is unchanged in its tab title and heading. Check: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs` both exit 0.
+  4. Small text at 1280 px. Check: `node tools/ui/small-text.cjs --below 12 --width 1280` first line says 0.
+  5. Standing: `node tools/ui/audit.cjs --ids rouletteboost --widths 1280` exit 0. Check: exit 0.
+- Next: set 505 item 1 (tap sizes at 390 px for Girls, Gem Rush HD and Roulette Boost).
