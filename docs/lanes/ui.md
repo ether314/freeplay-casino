@@ -24153,3 +24153,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Layout audit of the progress route at 768 (`audit.cjs --ids progress --widths 768`). Check: exit 0, recorded.
 5. Keyboard audit of the lobby at 390 after the eighth set (`audit.cjs keyboard --ids lobby --widths 390`). Check: exit 0, recorded.
 - Next: ninth-set item 1 (title sizes on the sin routes).
+## Ninth Vision set results (2026-12-04)
+- 1. Title sizes on the sin routes: premise wrong. The sin screens draw their titles as images, so they have no heading (`#/greed` has no visible h1 or h2), and the 22.4px figure is another element. Decision: no change to titles. Closed.
+- 2. Title sizes on the tablet band (`title-sizes --widths 768,1024`): 2 sizes per width (26px and 30.4px), exit 0. Pass.
+- 3. Contrast of the progress page at 320: the `.pg-card` selector is not on the progress route (that card belongs to the lobby), so it was measured on `.pg-setting span` instead: 4 measured, lowest 12.74:1, exit 0. Pass. (`.pg-weekly` also passes, lowest 18.14:1.)
+- 4. Layout audit of the progress route at 768: clean, exit 0. Pass.
+- 5. Lobby keyboard at 390: clean (1 screen), exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Tenth Vision set (2026-12-04), each with its check
+1. Lobby keyboard at 1280 (`audit.cjs keyboard --ids lobby`). Check: exit 0, recorded.
+2. Progress table text contrast at 390 (`text-contrast.cjs --route progress --width 390 --sel ".pg-table td"`). Check: exit 0, lowest recorded.
+3. Paytable figures on every game (`return-text.cjs --paytable`). Check: exit 0, recorded.
+4. Focus return at 390 for the progress page's Export and Import buttons (a probe: focus, press Enter-equivalent open, Escape, check focus). Check: focus back on the opener.
+5. Title check on the progress and lobby routes (`title-check.cjs`). Check: exit 0.
+- Next: tenth-set item 1 (lobby keyboard at 1280).
