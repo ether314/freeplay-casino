@@ -30559,3 +30559,12 @@ Queue, each with its files and check:
 - Item 2, keyboard focus on a tile at 390 px: the focus lands on the tile link (the ENTER span is `aria-hidden`, so it is not a stop of its own). The tile shows a solid 3 px white `:focus-visible` outline, clearly visible on the gold frame. Pass; no change.
 - Items 1, 3, 4 and 5: item 1 waits on the features lane; item 3 (filter chip pressed state) and item 5 (Clear search pressed state) carried; item 4 runs after any change.
 - Next: item 3 (filter chip pressed state at 390).
+
+## Three-hundred-and-thirty-eighth set (2026-12-04): category chips get a pressed state (UI-L338-1)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, measured: an unselected chip did not move under a held press (transform none). The first measure did not scroll the chip into view, so the press landed outside the viewport; re-measured after `scrollIntoViewIfNeeded`: the chip is the element at its centre, and it moves to `translateY(2px)` while held.
+- Change (css/app.css, UI-L338-1): `body .filter:active { transform: translateY(2px); }`, the same as the ENTER press (UI-L334-1).
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0.
+- Changelog entry added (UI lane).
+- Items 1, 4 and 5: item 1 waits on the features lane; item 4 ran after the change; item 5 (Clear search pressed state) carried.
+- Next: item 5 (Clear search pressed state at 390).
