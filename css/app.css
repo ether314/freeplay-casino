@@ -123,7 +123,7 @@ html { scroll-padding-top: 140px; }
 .brand-tag { font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.4); border-radius: 99px; padding: 2px 10px; }
 .pills { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 .pill { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(218, 178, 98, 0.55); background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(44, 22, 28, 0.55)); border-radius: 99px; padding: 4px 16px 4px 6px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6); }
-.pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 5.75rem; } /* UI-B568-1: Cinzel has no tabular figures, so a 1 and an 8 differ in width and the pill jumped on each balance change; a minimum width holds balances up to 88,888.88 at one size */
 .coin-ico { width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); animation: coinbob 3s ease-in-out infinite; }
 @keyframes coinbob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(6deg); } }
 /* UI-W372-3: the header coin's bob is motion too; reduced-motion users get a still coin. */
@@ -152,7 +152,7 @@ html { scroll-padding-top: 140px; }
 .hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
 
 @media (min-width: 561px) { body .hero-eyebrow { font-size: 12px; } }
-.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
 .hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; }
 .hero-gems { position: absolute; right: 18px; top: 10px; bottom: 10px; width: 46%; z-index: 1; pointer-events: none; }
 .hero-gems .sym { position: absolute; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(255, 226, 138, 0.35)); animation: float 5s ease-in-out infinite; }
@@ -1417,3 +1417,7 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 }
 /* UI-K560-2: a picked keno cell keeps its purple under the pointer (the hover tint of keno.css outranked .pick) */
 body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9a63ff, #5a2cc0); }
+
+/* UI-L563-1: at a large text size the tile's ENTER button stays inside its tile (it overflowed the phone width by 5 px at a 120 percent root) */
+.tile-info { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; }
+.tile-play { max-width: 100%; }

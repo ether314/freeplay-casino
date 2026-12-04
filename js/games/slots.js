@@ -107,7 +107,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // On a 1x desktop or tablet these five draw at 103 to 125 device px, and their 144 px copies measure 34.5 to 36.3 dB against the source
   // (the bar is 39 dB): they take the 192 px copy there, as the lobby's symbols do (art lane, round 191, item EL; tools/assets/sym-1x-psnr.py).
   // The 1x rule is first, so it wins on a 1x screen wider than a phone; the other screens keep the sizes below.
-  const bands = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 103px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
+  const bands = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 102.5px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
   // round 205, item ZU: the 568 by 320 window draws the reel's symbols at 90 CSS px, not 57, so its 2x copy was the 144 px file at 0.8 times
   // (30.7 dB). The SHORT band sends it to the 192 px copy (1.07 times at 2x). The sharp symbols also get a 128 px lossless copy on the 1x
   // desktops and the 1x tablet (the 117 and 125 px bands, 1.02 to 1.42 times). The phone bands keep the 144 px copy: a 1x phone is 130 px so
@@ -196,9 +196,9 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // queue 430 item 14 (art lane, cross-lane change for the games lane, 2026-12-04): the diamond at 95 device px (1280 by 720 at 1x) drew the 96 copy
   // resampled by 1 percent, which reads 35.3 dB; the lossless 95 copy reads 67.3 dB there, and 39.1 dB at 88 px (the 96 copy: 39.5). Only the diamond.
   const srcset = SHARP_AT_1X.has(file)
-    ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+    ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${file === 'crown' ? `${base}-119.webp 119w, ${base}-154.webp 154w, ${base}-220.webp 220w, ` : ''}${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
     : file === 'diamond'
-      ? `${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+      ? `${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-220.webp 220w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
       : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
