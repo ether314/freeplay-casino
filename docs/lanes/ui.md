@@ -31821,3 +31821,18 @@ Queue, each with its files and check:
 - Visible notes, not changed: the roulette Spin row sits in a second row under Undo and Clear by design, with Repeat last beside Spin.
 - Next: the set 413 queue (none written yet; write five items from a fresh review of the three game screens not yet looked at: mines, keno and slots at 390).
 
+
+## Four-hundred-and-fourteenth set (2026-12-04): standing desktop and dialog checks pass on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 1280`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `picture-gap.cjs --min 10`: exit 0; 101 of 283 routes with a picture, 0 closer than 10 px. Pass.
+- Item 4, `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- No css or js change has been made since set 384 except the more-contrast rules (sets 380 to 384). The lane's measured checks have been passing for about 30 sets; the open real lever is the features lane's progress card placement (cross-lane.md).
+- Queue for set 415, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1024` on the merged main. Check: exit recorded.
+  3. `text-widows.cjs --widths 320,390,1280` (standing). Check: exit and count recorded.
+  4. `return-text.cjs --paytable` (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (lobby audit at 1024 on the merged main).
