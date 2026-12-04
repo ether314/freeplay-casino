@@ -31538,3 +31538,13 @@ Queue, each with its files and check:
   4. `focus-return.cjs` after any dialog change (none this set; re-run as a standing check). Check: exit 0 recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the keyboard audit on the lobby, in the background).
+- 2026-12-04: set 401 closed (the queue from set 400). Item 1: no features-lane reply on the progress card in cross-lane.md; request stands (line 670). Item 2: lobby keyboard audit clean on the merged tree. Item 3: contrast audit, lobby and dice: clean. Item 4: focus-return, dice, keno, roulette, mines, slots: 6 dialogs, 0 focus losses. Item 5: layout audit, lobby, slots, roulette, dice at 320 and 390: clean.
+- 2026-12-04: set 402 closed (five existing checks): text-widows exit 0 (4644 measured, 0 one-word last lines); dialog-widows exit 0 (297 dialogs, 0 one-word last lines); name-check exit 0; title-check exit 0 (280 game titles, 0 mismatches); return-text exit 0 (283 routes, 0 mismatches).
+- Queue for set 403, five items, each with its check (existing tools):
+  1. `small-text.cjs --below 11` at 390 on dice, keno, mines, roulette. Check: exit 0.
+  2. `picture-gap.cjs --min 10`. Check: exit 0.
+  3. `arcade-hud.cjs --widths 390`. Check: exit 0.
+  4. `focus-return.cjs --width 1280 --ids dice,keno,mines`. Check: exit 0.
+  5. `title-sizes.cjs`. Check: at most two sizes per width, exit 0.
+- Next: item 1 of set 403.
+
