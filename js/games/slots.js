@@ -93,7 +93,9 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // (the two rejected `sizes` changes leaked into the reels through one shared URL). The static server ignores the query.
   if (forPaytable) {
     const c = (s, w) => `${base}${s}.webp?pt ${w}w`;
-    return h('img', { src: `${base}-96.webp?pt`, srcset: [file === 'diamond' ? null : c('-64', 64), c('-96', 96), c('-144', 144), c('-192', 192), c('-288', 288), c('', 384)].filter(Boolean).join(', '), sizes: '(max-width: 600px) 36px, 48px', alt, draggable: 'false', 'data-sym': sym });
+    // art lane, cross-lane change for the games lane (queue 393 item 1): a 36 px phone icon at 2.625 dppx is 95 device px, and the 36 px sizes picked the 96 copy at 1.01 times
+    // (six icons read 35 to 38 dB at 412 by 915). 40 px picks the 144 copy there (1.37 times); 1x, 2x and 3x pick the same copies as before (64, 96, 144).
+    return h('img', { src: `${base}-96.webp?pt`, srcset: [file === 'diamond' ? null : c('-64', 64), c('-96', 96), c('-144', 144), c('-192', 192), c('-288', 288), c('', 384)].filter(Boolean).join(', '), sizes: '(max-width: 600px) 40px, 48px', alt, draggable: 'false', 'data-sym': sym });
   }
   // the reel cell's drawn width, by band, so the browser picks the smallest copy that is not upscaled at 2x (art lane, round one hundred and
   // forty-seven SI). The zoom bands of Gem Rush (css/scene.css, 0.65 to 0.8 at 901 px and wider) shrink the cell, which the browser cannot see:
