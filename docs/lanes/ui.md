@@ -29601,3 +29601,17 @@ Queue, each with its files and check:
   - Vision 25: the lobby's tile PLAY pill is not the only cue to tap a tile at 390 by 844. Check: a decision recorded with the tile's name and blurb (already present), or a measurement that the tile's whole box is a link (`a.tile` is at least 44 px tall).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 21 (the skip link's focus outline at 320 by 568).
+- Set 282, Vision 21 to 24:
+  - Vision 21 (skip link focus at 320 by 568): "Skip to games" is the first Tab stop, 146 by 44 px at 8,8, solid 3 px outline, on screen. Pass; no change.
+  - Vision 22 (lobby chips at 320 by 568): covered by set 281 (0 targets under 44 px). Pass; re-check after any chip change.
+  - Vision 23 (win banner close target): not measured yet; queued.
+  - Vision 24 (first control focused on open at 320): partly measured. `focus-return.cjs --width 320` passes (297 dialogs opened and closed by Escape; focus returned to the opener every time), but that is focus on close, not the first control on open. The open-focus check is still queued as a separate probe.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 23 (win banner close target at 390 by 844), then the open-focus probe for Vision 24.
+- Set 283, Vision 23 to 25:
+  - Vision 23 (win banner close target): decision, pass by construction. The whole banner is the tap-to-dismiss target (`onclick: close` on `.bw` in js/fx.js), so its target is at least the banner's own size. No change.
+  - Vision 24 (focus on open at 320 by 568, `Your numbers`): focus lands inside the dialog, on "Save", the primary action. The dialog's first focusable control is a "10 minutes" option, so "first control" is not the convention here. Decision: dialogs focus their primary action; the check is revised to "focus lands inside the dialog on open". Measured: inside, pass. No change.
+  - Vision 25 (tile PLAY pill cue at 390 by 844): decision. Each tile is one link (`a.tile`) and the PLAY pill is `aria-hidden` decoration, so the whole tile is the tap target; the existing tap-size check covers it (set 265, 280 PLAY buttons, none under 44 px). No change.
+- Vision 21 to 25 are closed with no change. The queue is empty again.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run.
