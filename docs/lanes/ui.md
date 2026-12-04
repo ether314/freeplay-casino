@@ -29954,3 +29954,33 @@ Queue, each with its files and check:
 - Item 4, `text-widows.cjs --widths 390`: exit 0; 1547 paragraphs and titles; 0 one-word last lines.
 - Item 5 (Vision, lobby tile measure at 320 px): not started in this set; it is the next item. Check: a measured list written here before any change.
 - Next: item 5 (lobby tile measure at 320).
+
+## Two-hundred-and-ninetieth set (2026-12-04): lobby tile measure at 320 px (Vision item 5)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measure at 320x568 over 280 visible lobby tiles: every tile title is one line; sideways scroll 0. Tile heights run 328 to 345 px; the grid rows stretch the tiles, so the spread is not visible. No change.
+- Queue, five items, each with its check:
+  1. Measure the lobby hero at 320 and 360 px: the hero-card height and the claim column's height (the claim height sets the hero height). Check: numbers recorded here before any change.
+  2. Measure the `.tile-play` button's tap height and the tile's bottom gap across the 280 tiles at 390 px. Check: min tap height 44 px, recorded.
+  3. Screenshot review of the lobby at 390x844 (2x), first screen. Check: screenshot and record a finding or a pass.
+  4. `audit.cjs --ids <lobby route> --widths 390` exit 0 (the lobby route id from `audit.cjs list`).
+  5. Any finding from items 1–3: a scoped fix in css/app.css with its check, else record a pass.
+- Next: item 1 (lobby hero measure at 320 and 360).
+
+## Two-hundred-and-ninety-first set (2026-12-04): lobby hero and tap-target measures pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby hero at 320 and 360 px: hero card 189 px, claim 251 px, hero text 153 px, no sideways scroll at either width. The hero and the claim stack and do not overlap. Pass; no change.
+- Item 2, `.tile-play` at 390 px over 280 tiles: minimum 44 px, maximum 44 px, 0 under 44. Pass.
+- Item 3, lobby screenshot at 320x568 (2x): hero and claim stack cleanly; "Daily tokens / collected" heading breaks on a word that the widows check passes. Pass.
+- Items 4 and 5: pending (audit of the lobby route and any finding); item 4 is next.
+- Next: item 4 (`audit.cjs` on the lobby route at 390, exit read directly).
+
+## Two-hundred-and-ninety-second set (2026-12-04): lobby audit passes; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `audit.cjs --ids lobby --widths 390`: exit 0, clean. Item 5: no finding, so no fix; pass.
+- Queue, five items, each with its check (from the lane goal, measured before any change):
+  1. Measure the Daily-tokens claim card's heading at 320 px: the heading wraps to two lines ("Daily tokens / collected"); record whether the second line is one word and whether the card's gap above the feature line is 8 to 24 px. Check: numbers recorded here.
+  2. Measure the lobby search row and filter chips at 390 px: each control's tap height (44 px minimum) and the gap between chips (8 px minimum). Check: numbers recorded here.
+  3. Measure the first screen of the lobby at 1280x800: the number of tiles visible above the fold and the hero's share of the height. Check: numbers recorded; a change only if the hero takes more than half the fold.
+  4. Screenshot review of one game screen at 1280x800 (1x) that has a sticky bet dock (roulette): check the dock does not hide the table's bottom row. Check: screenshot and record.
+  5. `text-widows.cjs --widths 1280` exit 0.
+- Next: item 1 (claim heading measure at 320).
