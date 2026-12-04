@@ -31382,3 +31382,9 @@ Queue, each with its files and check:
 - Item 2, roulette at 1024 by 768 px: 61 buttons, 0 overlapping pairs. Three header controls are under 44 px tall: "Sound on" 145 by 40, "⋯" 46 by 36, "Your numbers" 120 by 38. All three are at least 24 px (WCAG 2.5.8 AA is met); the 44 px rule the lane applies is for phone widths, and these are desktop header controls at 1024 px. Recorded as a decision: kept, since shrinking the desktop header to 44 px changes its layout, and the target meets AA. No change.
 - Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
 - Next: item 3 (the dice roll button's bottom edge at 1280 by 800 px).
+
+## Three-hundred-and-ninety-third set (2026-12-04): dice roll button in view at 1280 by 800 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, dice at 1280 by 800 px: the "Roll under" button's bottom edge is at 405 px of 800, in view. Pass; no change. (The first probe found no `.btn-spin` on dice; the roll control is a plain button labelled by its mode, so the text match is the right selector.)
+- Items 1, 4 and 5: item 1 no features reply; item 4 (slots stage gutters at 390) and item 5 (audit before any css push) carried.
+- Next: item 4 (the slots stage's left and right edges against the 16 px gutter at 390 px).
