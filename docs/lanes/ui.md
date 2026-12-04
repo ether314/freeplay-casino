@@ -32628,3 +32628,15 @@ Queue, each with its files and check:
   4. Dice and roulette title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0 (standing).
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 447 (lobby hero bottom at 1024 by 768).
+
+## Four-hundred-and-forty-seventh set (2026-12-04): Vision item 1 passes; the Vision list is refilled
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 1, the lobby hero at 1024 by 768: the copy sits inside the card (card 640 by 276 px; copy 343 px wide at x 62, the 3D canvas 254 px wide at x 431, so they sit side by side with no overlap). `audit.cjs contrast --ids lobby`: exit 0 (DONE). Pass.
+- Vision list (all five from set 444 resolved: 1 and 2 and 3 in sets 446 and 447, 4 and 5 in set 445).
+- New Vision list, five items, each with its check:
+  1. Reduced transparency: `prefers-reduced-transparency: reduce` takes the backdrop blur off the top bar, the cabinet frame and the progress card. Check: with emulated reduced transparency, `document.querySelectorAll('*')` with a non-`none` `backdrop-filter` on the lobby and one game screen is 0; without it, the count is unchanged from now.
+  2. Lobby tile focus ring not clipped by the tile grid at 390 px: `:focus-visible` outline on the first and last tile of each row, measured against the `.tiles` box. Check: each outline's bounding box is inside the page, not clipped by an overflow ancestor (a measure, no screenshot needed).
+  3. The lobby's `.game-search` clear control (native, at the end of the input) is not overlapped by the placeholder at 320 px. Check: the input's padding-right is at least 28 px when the input has a value (`input.game-search`, measured with a value set).
+  4. Keyboard order on the lobby: the search input comes before the first tile and the filters come before the tile grid. Check: a Tab sequence list (first 12 focusable elements) shows search, then the filter chips, then the tiles (`audit.cjs keyboard --ids lobby` exit 0 as well).
+  5. The top bar at 320 px keeps the balance text readable at the lowest contrast (the wallet pill's text on its gradient). Check: `audit.cjs contrast --ids lobby --widths 320` exit 0 (contrast at 320 is not yet measured; the tool measures 390 and 1280).
+- Next: set 448 takes Vision item 1 (reduced transparency): first the measure of the current count, then the rule.
