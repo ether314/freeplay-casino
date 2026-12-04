@@ -29410,3 +29410,18 @@ Queue, each with its files and check:
   4. Keno at 1024 by 768 screenshot, reviewed for the same dock-width check as UI-L272-1 (the board and the bet row). Check: the bet row matches the board within 4 px.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (arcade at 1280 screenshot).
+
+## Two-hundred-and-seventy-fifth set (2026-12-04): queue closed; no further change
+- Item 1, arcade at 1280 by 800 (reviewed): the stacked status lines (Next in the arcade, Arcade 0 of 15, 9 mini-games, picks, level, chests) are the same stack already logged as cross-lane request UI-L218-1 for the features lane. Nothing new; no change from this lane.
+- Item 2, progress at 1280 by 800 (reviewed): the two-column grid of Level, Today's challenge, Daily chest and Daily bonus reads cleanly; nothing overlaps. No change.
+- Item 3, dice at 1280 by 768 (measured): the bet row is `static`, not a sticky dock, so there is no dock-width mismatch to fix (the panel is 780 px, the row 418 px, both inside the panel). Closed, no change.
+- Item 4, keno at 1024 by 768: already measured in set 272 (the sticky keno bet row matches the board at 322 to 702 px). Closed, no change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Lobby at 320 by 640 screenshot (1x), reviewed: the hero, the claim card and the tiles at phone width. Check: screenshot and review recorded.
+  2. Slots at 1280 by 800 screenshot (1x), reviewed: the cabinet and the Spin. Check: screenshot and review recorded.
+  3. Wheel at 390 by 844 screenshot (2x), reviewed: the wheel, the table and the bet row. Check: screenshot and review recorded.
+  4. Vault Rush at 1280 by 800 screenshot (1x), reviewed for the cabinet and the bet row; the board's Hold and Win shows only in the bonus, so this is the base game. Check: screenshot and review recorded.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (lobby at 320 screenshot).
