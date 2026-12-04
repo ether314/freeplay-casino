@@ -1,3 +1,7 @@
+## UI lane: No text under 12 px at 390 px on any route
+
+The last small labels are 12 px now: the lobby's hero eyebrow (12 px at phone widths, `css/app.css`), the tile pick label and the arcade tag (`css/minigames.css`, cross-lane for the features lane, logged). `small-text --below 12` reports 0 items across all 284 routes at 390 px. The lobby, arcade and progress audits at 320 and 390 px are clean.
+
 ## UI lane: Progress card eyebrows at 12 px, and its middle dots stay off the line start
 
 The progress card's eyebrows (YOUR PROGRESS, LEVEL and others) are 12 px (were 11.5 px), `css/minigames.css`. The progress card's middle dots have a no-break space before them, so no dot starts a line at 320 px (`js/features/progress.js`). Both are cross-lane changes for the features lane, logged in `docs/lanes/cross-lane.md`. The progress audit is clean at 320 and 390 px.

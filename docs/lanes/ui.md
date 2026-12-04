@@ -33840,3 +33840,5 @@ Queue, each with its files and check:
   4. Small text on the lobby at 1024 px (the tool has no width flag; 390 result stands). Check: `node tools/ui/small-text.cjs --below 11 --ids lobby`, exit 0.
   5. Standing: `audit.cjs --widths 1280`, exit 0. Check: run it.
 - Next: item 1 of set 489 (landscape at 844 by 390 for dice, roulette, keno).
+- Set 482 item 3 done (2026-12-04): the hero eyebrow (12 px at phone widths, `css/app.css` lines 621, 677, 726, UI-L482-4), the tile pick label and the arcade tag (12 px, `css/minigames.css`, cross-lane, UI-L482-3). `small-text --below 12`: 0 items on all 284 routes at 390 px. Lobby, arcade and progress audits at 320 and 390 px: clean.
+- Set 482 is complete. Next: write set 483's five Vision items and start the first. Candidate items from the notes: the 12 px floor at 320 px (not only 390), the desktop 12 px floor (1280) and the hero eyebrow's wrap at 320.
