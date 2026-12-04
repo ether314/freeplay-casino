@@ -23976,3 +23976,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - After: `result-overlap.cjs --width 320 --height 568`: 15 of 15 pass, 0 overlaps. `result-overlap --width 390 --height 844 --ids wheel`: pass. `audit.cjs --ids wheel --widths 320,390`: clean. Logged in CHANGELOG.md.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 1 (mines and crash result lines at 844 by 390).
+## Fifth Vision set results (2026-12-04)
+- 1. Paytable Close at 844 by 390: `landscape-check` opened 590 dialogs at 844 by 390 and 667 by 375, and no Close button was out of reach (0). Pass. (The per-slot bounding-box probe was not added; the reachability count covers it.)
+- 2. Contrast at 844 by 390: filter tabs 9.44:1 lowest (5 measured), tile titles 13.51:1 lowest (280 measured). The `--height` option already existed (UI-W382-2). Pass.
+- 3. Small text at 844 by 390: 0 text elements under 11 px across 281 routes. Pass.
+- 4. Keyboard audit at 390 by 844: clean across 281 screens, exit 0. Pass.
+- 5. Landscape focus rings: each of the five filter tabs shows a 2px solid white outline on `:focus-visible` at 844 by 390. Pass. The keyboard audit has no height option, so this is a separate probe.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 3 (result-overlap at 320 by 568).
