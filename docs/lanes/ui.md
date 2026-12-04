@@ -24784,3 +24784,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Landscape count held at 499 (`landscape-check.cjs`); its exit 1 is the recorded baseline, as before.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set from the lane goal.
+
+## UI-W421 result (2026-12-04): twentieth set item 4 finished; focus probes at 320 px pass
+- press-sweep, full list at 390 px, in seven batches of 40 routes (283 routes): 0 gaps in every batch (306, 367, 350, 320, 358, 336, 318 controls pressed; 14 and 27 covered and skipped in two batches). Pass. No code change.
+- Paytable dialogs at 320 by 640 px (the 14 routes with one): every Tab stop inside the dialog shows a focus outline or shadow. Pass (twenty-first set item 1, which was the open eighteenth-set candidate).
+- "Your numbers" at 320 by 640 px (283 routes opened it): every Tab stop shows a focus ring. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-first set from the lane goal (five items with checks), and start its first item.

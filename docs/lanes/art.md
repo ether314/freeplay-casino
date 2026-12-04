@@ -9701,7 +9701,17 @@ Queue, three-hundred-and-ninety-second (2026-12-04)
 2. The coin-192 watch row, from the 2026-12-04 block of queue 341, item 1 (not yet run): measure a lossless 192 copy against `coin.webp` in scratch (Lanczos on RGBa, lossless method 6, as the crown test) at 185, 191 and 200 px, with the current file's bytes. Replace the copy only if the lossless one gains at least 1 dB at 191 px and its bytes are under 1.5 times the current file (the decision in that item). Check: the numbers and the decision here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 391 item 3, at 23abae87; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 392 item 1.
+Queue, three-hundred-and-ninety-second, results (2026-12-04)
+1. The 224 tile copy at 1.4 dppx: DONE, passes. The lobby draws `diamond-224.webp` at 174.7 to 179.5 device px at 1.4 dppx (125 to 128 CSS px at 1280 by 800, 1920 by 1080 and 1024 by 768; probe `q392-tile-probe.txt`, scratchpad). Ratio 1.24 to 1.28. PSNR (`diamond-136.py diamond 224 175 178 180`): 47.53, 47.01 and 46.58 dB, all ok. The file was not rewritten.
+2. The coin-192 watch row: DECIDED, keep the current file. The current `coin-192.webp` (18,732 bytes) reads 42.21 dB at 185 px, 40.34 at 191 and 40.48 at 200 (ratios 1.04, 1.01, 0.96). The lossless candidate (18,974 bytes, 1.01 times the current) reads 42.73, 40.52 and 40.75. The gain at 191 px is 0.18 dB, under the 1 dB the rule asks for, so there is no replacement. Both copies pass the bar; 191 px is a 1:1 draw, so this stays on the watch list (a measured 40.3 dB, not a finding). Scratchpad: `q392-coin-current.txt`, `q392-coin-lossless.txt`.
+3. ui reply check: DONE at origin/main 0d0200eb. Since 23abae87 the only change to the lobby, ui, shared and cross-lane files is `docs/lanes/ui.md` (the ui lane's notes). `js/lobby.js` is unchanged.
+
+Queue, three-hundred-and-ninety-third (2026-12-04)
+1. Band check at two phone classes the default set does not cover: 412 by 915 at DPR 2.625 (the common Android 6.1-inch class) and 360 by 800 at DPR 3. Run `SIZES="412x915@2.625 360x800@3" tools/playtest/art-bands.sh` in the background with one wait for its exit (about ten minutes). Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any copy under 39 dB is recorded here and fixed or parked with its measured cause.
+2. Sprite ratio at those two classes and 430 by 932 at DPR 3, WebGL on and then off: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 412x915@2.625,360x800@3,430x932@3` and the same with `--webgl-off`, each foreground with a timeout of 580 s. Check: exit 0 and out 0 for both; any out-of-band row is named with its element and ratio.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 392 item 3, at 0d0200eb; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 393 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9862,3 +9872,13 @@ Queue, three-hundred-and-forty-sixth (2026-12-04)
 1. Band check at 1366 by 768, DPR 1.75 (the 175 percent 768p class): `SIZES=1366x768@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1600 by 900, DPR 2 (the 2x 900p class): `SIZES=1600x900@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 2560 by 1600, DPR 1.25 (the 16:10 2560 class at 125 percent): `SIZES=2560x1600@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-forty-sixth, results (2026-12-04)
+1. Band check at 1366 by 768, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 27 copies).
+2. Band check at 1600 by 900, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 10 copies).
+3. Band check at 2560 by 1600, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 34 copies).
+
+Queue, three-hundred-and-forty-seventh (2026-12-04)
+1. Band check at 2560 by 1600, DPR 1 (the 16:10 2560 class at 1x): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1280 by 1024, DPR 2 (the 5:4 class at 2x): `SIZES=1280x1024@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1024 by 768, DPR 1.25 (a 4:3 class at 125 percent): `SIZES=1024x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
