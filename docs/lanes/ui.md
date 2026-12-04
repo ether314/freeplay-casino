@@ -34105,3 +34105,13 @@ Queue, each with its files and check:
 - Set 499 items 2 to 4 (2026-12-04), screenshots read by eye at 2x: item 2 mines at 390 by 844 with two cells revealed: no finding (the live cell press and the bet row read clearly; the 3-mines chips stay dimmed during a round, as designed). Item 3 dice at 1280 by 800 after one roll: finding, transient: the features lane's achievement toast ("First round, +10 XP") sits over the Bet row and Roll for a few seconds after a roll. Not changed here (the toast is the features lane's). Item 4 keno at 390 by 844 with ten picks: no finding (the sticky bet dock hides the bottom row of cells while scrolled to the top, as designed; Play is the dock's gold button).
 - Set 499 item 5 PASS at the close: `audit.cjs --widths 390`, clean.
 - Next: set 500 to be queued from the Vision list at the start of the next pass.
+
+## Five-hundredth set, part 2 (2026-12-04): closes set 499; queues set 500 (phone screenshot reviews)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 500, five items, each with its check:
+  1. Roulette at 390 by 844 with one chip placed: screenshot at 2x read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Lobby search row at 390 by 844 with a query typed ("dice"): screenshot read by eye; record. Check: as item 1.
+  3. Blackjack at 390 by 844 before the deal: screenshot read by eye; record. Check: as item 1.
+  4. Slots at 390 by 844: the machine stage and Spin, read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 500 (roulette at 390 by 844, screenshot review).
