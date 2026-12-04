@@ -26943,3 +26943,12 @@ Queue, each with its files and check:
 - PASS: small-text at 1280 by 800, 0 text elements under 11 px.
 - PASS: picture-gap at 1280 by 800, 101 pictures, 0 closer than 10 px.
 - Fifty-third set: complete, no fix needed. Next: write the fifty-fourth set (a concrete check) and start its first item.
+
+## Fifty-fourth set results (2026-12-04): the queued small items from the 170th set
+1. PASS: roulette "Undo" and "Repeat last" at 320 by 568 are one text line each (Range rects). The wheel route has no Undo or Repeat buttons, so nothing to measure there.
+2. Decision, no change: the wheel table rows are reference rows, not controls (no buttons, no links), so the 44 px tap rule does not apply. Smallest row is 30 px for 14 px text, ordinary table density.
+3. PASS: the lobby hero frame (`.hero-card::before`, css/app.css line 148) is inset 8 px inside the card, and the card sits 16 px from the viewport edge at 320, so the frame is 24 px from the edge (the 8 px floor).
+- Fifty-fourth set: complete. No fix.
+
+## Next
+- Fifty-fifth set: write it from the Vision list with a concrete check, then start item 1.
