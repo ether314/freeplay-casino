@@ -35525,3 +35525,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Read Crash at 390 by 844 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none".
 5. Read Dice at 390 by 844 after the same wait. Check: as item 4.
 - Next: set 548 item 1 (tap sizes for Crash and Dice at 390 px).
+
+### Set 548 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids crash,dice --width 390`: 27 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids crash,dice --widths 390`: clean, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --ids crash,dice --viewports 390x844`: 0 covers, exit 0. Pass.
+- Item 4, read Crash at 390 by 844 after a 4.5 s wait (`crash-548-390x844.png`): graph, auto cash-out, chips, the bet line with Bet and the fairness text in view. No defect found.
+- Item 5, read Dice at 390 by 844 after the same wait (`dice-548-390x844.png`): the odds bar, win chance, the multiplier, payout and profit boxes, chips and Roll in view. No defect found.
+- No code change.
+
+## Set 549 (2026-12-04): the Keno and Plinko screens at 320 by 568 after a full wait, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: these two boards are the most complex at 320 px. Keno was read at 320 by 568 with a short wait (set 525); Plinko with a short wait too (set 535). Re-read both with the 4.5 s wait.
+1. `node tools/ui/tap-size.cjs --ids keno,plinko --width 320` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids keno,plinko --widths 320` exit 0. Check: exit 0.
+3. Read Keno at 320 by 568 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none"; the parked lamp row is recorded again if it shows.
+4. Read Plinko at 320 by 568 after the same wait. Check: as item 3.
+5. Any defect other than the parked Keno lamp becomes set 550.
+- Next: set 549 item 1 (tap sizes for Keno and Plinko at 320 px).
