@@ -32661,3 +32661,19 @@ Queue, each with its files and check:
   4. Roulette's bet line at 320 px fits without sideways scroll. Check: `landscape-check.cjs --viewports 320x568 --ids roulette` exit 0 (it checks sideways scroll and the main action).
   5. Standing: fold check at 390 by 844. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 449 (keno top row on one row at 320 px).
+
+## Four-hundred-and-fifty-second set (2026-12-04): closes set 449; four pass, one declined by decision; queues set 450
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 DECLINED (decision): the keno top row stays on two rows at 320 px. `css/app.css` (the phone rule under `.kn-top > :first-child`, flex-basis 100%) gives the count its own row on purpose, an earlier decision. Putting it back on one row would reverse that decision, so it is not changed here. Record: this item is closed, not parked.
+- Item 2 PASS, with a limit: `tap-size.cjs --width 320 --ids dice`, 12 targets, 0 under 44 px. The tool does not appear to count the win-chance slider; the slider's size is not measured here.
+- Item 3 PASS: mines mode buttons at 320 px share one row (row top 690 for all three).
+- Item 4 PASS: `landscape-check.cjs --viewports 320x568 --ids roulette`, 0 sideways scroll, 0 main action below the viewport.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 450, five items, each with its check:
+  1. Dice's win-chance slider at 320 px: its thumb and track are 44 px tall or taller in the hit area. Check: probe the `input[type=range]` bounding box at 320 px; height 44 px or more; if the tool cannot set the hit area, record the measured height and the CSS that sets it.
+  2. Roulette's chip row at 320 px: each chip 44 px or taller. Check: `tap-size.cjs --width 320 --ids roulette`, exit 0 (standing).
+  3. Lobby at 390 px: the search box's height 44 px or taller. Check: probe `.game-search` height at 390 px.
+  4. Keyboard on keno and mines after the merges. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
+  5. Standing: picture gap at 390 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+- Next: item 1 of set 450 (dice win-chance slider hit area at 320 px).
