@@ -32219,3 +32219,19 @@ Queue, each with its files and check:
   4. Picture gaps at 320 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (it runs at 390; this run records the 320 result by a width flag if the tool has one, else the note says so).
   5. Return text on game paytables again after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
 - Next: item 1 of set 432 (lobby contrast at 390 and 1280 px).
+
+## Four-hundred-and-thirty-fourth set (2026-12-04): closes set 432; four pass, one finding (lobby landscape at 740 by 360, queued)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 2 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens.
+- Item 3 FINDING: `landscape-check.cjs --viewports 740x360 --ids lobby,dice,keno` exits 1. Dice and keno pass (sideways 0, main action in view, Close in reach). The lobby's first tile top is at 819 px on a 360 px viewport, so the first game is reached by scrolling. Set 411 recorded this as the landscape lobby hero, and that compaction would move the tile about 80 px. Set 433 tries it.
+- Item 4 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px. (The tool runs at 390 px; no 320 flag exists, so the 320 result is not measured here.)
+- Item 5 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- No css or js change this set.
+- Queue for set 433, five items, each with its check:
+  1. Lobby hero at max-height 400 px: compact the hero so the first tile top is at or above 600 px at 740 by 360. Change: a `@media (max-height: 400px) and (orientation: landscape)` rule in css/app.css (ui-owned). Check: `landscape-check.cjs --viewports 740x360 --ids lobby`, exit 0.
+  2. Lobby at 390 by 844 after item 1: no change in the portrait layout. Check: `fold-check.cjs` and `audit.cjs --ids lobby`, both exit 0.
+  3. Lobby at 1280 by 800 after item 1: no change. Check: `audit.cjs --ids lobby --widths 1280`, exit 0.
+  4. Lobby keyboard after item 1. Check: `audit.cjs keyboard --ids lobby`, exit 0.
+  5. Return text on the lobby after item 1. Check: `return-text.cjs --lobby`, exit 0.
+- Next: item 1 of set 433 (landscape lobby hero compaction).
