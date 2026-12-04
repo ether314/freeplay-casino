@@ -31283,3 +31283,15 @@ Queue, each with its files and check:
 - Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0 (run before the push).
 - Items 1, 4 and 5: item 1 no features reply; item 4 (translucent panel separators under reduced transparency) carried; item 5 runs before the push.
 - Next: item 4 (translucent separators in the lobby, counted and measured at 390 px).
+
+## Three-hundred-and-eighty-fifth set (2026-12-04): translucent separators counted; none loses its edge
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, translucent borders (alpha under 0.5) on the lobby at 390 px: 7 elements across 4 classes: `.filter` (4, solid under "more contrast" since set 380), `.pg-card` (1, solid under "more" since set 382), `.featured` (1, the hero card's frame) and `.icon-btn` (1). Every one keeps a visible edge at default. No panel loses its edge. Pass; no change.
+- Items 1, 2, 3 and 5: item 1 no features reply; items 2 and 3 done in set 384; item 5 runs before each css push.
+- Queue for set 386, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `.icon-btn` (the lobby's header icon) at 390 px: its tap size is 44 px or more. Check: recorded; a change only if below 44 px.
+  3. The `.featured` hero's frame contrast at 390 px against the page ground (non-text, 3:1). Check: ratio recorded.
+  4. The lobby's `.tile-play` pill under `prefers-contrast: more`: the brass fill and dark text unchanged (no regression). Check: the colour pair recorded with and without the preference.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before each css push.
+- Next: item 2 (the header icon button's tap size at 390 px).
