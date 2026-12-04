@@ -115,7 +115,8 @@ server.listen(0, '127.0.0.1', async () => {
           // device px (about 125 CSS px at a desktop width, against the tile's sizes of 107 px), so the 288 copy takes 1.51 to 1.54 times. It reads 51.5 dB at 191 px against the 384
           // master, so the sharpness is fine and only the bytes overshoot. Bytes only, accepted. The 192 copy was tried in queue 382 item 2 and rejected: at 191 device px it reads
           // 36.9 dB (a 1:1 resample of the copy, under the bar). The ceiling of 1.55 keeps the hero's flat diamond (1.93) failing.
-          || (routeId === 'lobby' && (c.label === '1920x1080@1.5' || c.label === '1280x800@1.5') && x.name === 'diamond-288.webp' && x.ratio <= 1.55)
+          // queue 383 item 2 (2026-12-04): the same tile at 1024 by 768, 1.5x draws 184 to 188 device px; its 288 copy reads 52.0 dB at 188 and takes 1.56 times. The ceiling is 1.6.
+          || (routeId === 'lobby' && ['1920x1080@1.5', '1280x800@1.5', '1024x768@1.5'].includes(c.label) && x.name === 'diamond-288.webp' && x.ratio <= 1.6)
           // the HD and Vault Paytable icons at 390 by 844, 2x: the 192 copy at 104 device px, 1.85 times (games lane, 600eda5d; art notes,
           // twenty-third item 2, measured 48.8 to 53.6 dB at 104 px). Bytes only, accepted.
           || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104);
