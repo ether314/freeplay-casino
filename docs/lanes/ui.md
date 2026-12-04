@@ -31057,4 +31057,47 @@ Queue, each with its files and check:
 - Next: item 2 (the tile frame's non-text contrast at 1280 px).
 - 2026-12-04: Vision 94 PASS: opening 'Your numbers' at 390 by 844 moves focus inside the dialog (onto Save). Vision 97 PASS: the 'Skip to games' link is on screen when focused (top 8 px, 146 px wide at 390 by 844).
 - Open in set 311: 95 (Back link at 320), 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 95.
+- 2026-12-04: Vision 95 PASS: the game screens' back link (text '← Lobby') is visible at the top (top 139 px) at 320 by 568 on roulette, dice, keno, crash, mines, slots.
+- Open in set 311: 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 96.
+- 2026-12-04: Vision 98 FIXED (UI-V98-1, cross-lane line): roulette's `.rl-history` strip had no name; now role group 'Recent results'. Shipped with changelog entry. Open in set 311: 96 (win banner text in the DOM). Next: Vision 96.
 
+
+## Three-hundred-and-seventy-second set (2026-12-04): tile frame edge 5.5:1, NEW badge clear, search input 16 px at 320 px pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the tile's gold frame at 1280 px (sampled across the left edge of the second tile in the screenshot): frame `rgb(175, 128, 52)` against the page ground `rgb(14, 7, 9)`: about 5.5:1 by WCAG luminance, above the 3:1 for a non-text edge (1.4.11). Pass; no change.
+- Item 3, the NEW badge at 390 px: 13 px inside the tile's top edge, clear of the frame. Pass.
+- Item 4, the search input at 320 px: 16 px. Pass.
+- Item 1: no features reply on the progress card. Item 5 (audit and smoke): not run (no change in this set).
+- Queue closed for set 371. Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The `.filter` chip's keyboard focus at 1280 px: `:focus-visible` outline width (2 px or more) and colour recorded. Check: recorded; a change only if the outline is under 2 px or missing.
+  3. The `.no-match-clear` keyboard focus at 390 px: `:focus-visible` outline recorded. Check: recorded; a change only if missing.
+  4. The lobby's `.pg-open` buttons at 1280 px: the tap target is larger than 44 px in both directions. Check: the sizes recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before any push that changes css or js.
+- Next: item 2 (the category chip's keyboard focus at 1280 px).
+
+## Three-hundred-and-seventy-third set (2026-12-04): keyboard focus on chip and clear control and the progress buttons at 1280 px pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the category chip's keyboard focus at 1280 px ("All games · 280"): `:focus-visible`, a solid 2 px white outline, 3 px offset. Pass; no change.
+- Item 3, the no-match clear control's keyboard focus at 390 px: `:focus-visible`, a solid 3 px light-gold outline. Pass; no change.
+- Item 4, the progress card's `.pg-open` buttons at 1280 px: 357 by 46 px and 400 by 46 px. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5: not run (no change in this set).
+- Queue closed. Next queue written in set 374.
+- Next: the set-374 queue (below), starting with a features reply check.
+
+## Three-hundred-and-seventy-fourth set (2026-12-04): queue written; the lobby's phone and desktop states are checked, and the next items are the ones still open
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Result: the lobby's measured states (phone 320, 390; tablet 768; desktop 1024, 1280) pass the checks in sets 340 to 373. The open items are measures, not known defects.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby's `.tile-play` text colour and the brass fill at 1280 px in the hover state (the pill may change on hover). Check: the hover colours recorded; a change only if the contrast drops below 4.5:1.
+  3. The lobby's `.badge` text when the tile is hovered at 1280 px (the badge must not change colour away from its contrast). Check: the hovered colour recorded against the badge's ground.
+  4. The lobby's empty-state (no filter match) message at 1280 px: its text size (11 px or more) and contrast. Check: recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and the smoke run on dice, slots and roulette before any push that changes css or js.
+- Next: item 2 (the ENTER pill's hover colours at 1280 px).
+
+## Three-hundred-and-seventy-fifth set (2026-12-04): ENTER hover brightens the brass and keeps its text colour; contrast rises, not falls
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the ENTER pill on a hovered tile at 1280 px: the text stays `rgb(43, 23, 0)`; the pill gets `filter: brightness(1.12)`, which lightens the brass. Dark text on a lighter ground has higher contrast, so the hover cannot fall below the rest state's 5.2:1. Pass; no change.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 (audit and smoke) runs before any css or js push.
+- Next: item 3 (the `.badge` colour on a hovered tile at 1280 px).
