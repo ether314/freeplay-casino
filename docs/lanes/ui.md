@@ -25591,3 +25591,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Probe note: count text lines with a Range, not the box height, for any button with padding.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-fourth set. The batch of five Vision items is done. Write five new ones from the lane goal, and measure slots' visible title at 320 px (seventy-first set) as its first item.
+
+## Seventy-fourth set (2026-12-04): slots title resolved; five new Vision items written
+- Slots' header (js/games/slots.js:411) is "← Lobby", a screen-reader `h1.sr` with the game's name, and "Paytable". The game's visible title is art, not text, so there is no visible title to wrap. The open item from the seventy-first set is closed: nothing to measure, no defect possible at 320 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Slots screen at 320 px: the reel area fits the width with no sideways scroll (`audit --ids slots --widths 320` clean; scrollWidth equals clientWidth).
+  2. Dice screen header "Paytable" button at 320 px: its tap height is 44 px (probe the `.link` button in `.game-head`).
+  3. Lobby tile hover at 320 px (touch-like): the tile's gold border stays inside the grid column (no overlap with the neighbour tile's rect).
+  4. Progress page's Back link ("← Lobby", `.mg-back`) at 320 px: 44 px tall and inside the viewport.
+  5. Roulette screen at 390 px: the bet controls' row has no sideways scroll (`audit --ids roulette --widths 390` clean).
+- Next: the seventy-fifth set, Vision item 2 (dice "Paytable" button tap height at 320 px).
