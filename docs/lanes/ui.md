@@ -28001,3 +28001,18 @@ Queue, each with its files and check:
   4. The progress page's buttons at 390 by 844: each 44 px tall or more (probe every visible `button`).
   5. The dice page at 1280 by 800: the Roll button's bottom is inside the first screen (probe against 800).
 - Next: Vision item 1 (the Gem Rush reels at 901 by 800).
+
+## Two-hundred-and-seventeenth set (2026-12-04): the set 216 queue checked; all pass; five new items
+- Item 1, the Gem Rush reels at 901 by 800 and 1280 by 800: inside the frame on both edges (16 px margin). Pass.
+- Item 2, the roulette bet dock at 1280 by 800, scrolled to the bottom: static at desktop width, no spot under it. Pass.
+- Item 3, the lobby tiles at 1280 by 800: 280 tiles, none outside the grid's box. Pass.
+- Item 4, the progress page's buttons at 390 by 844: every visible button is 44 px or taller. Pass.
+- Item 5, the dice Roll button at 1280 by 800: its bottom at 763 px, inside the screen. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Sound panel at 1280 by 800: the whole panel lies inside the viewport (probe the panel's rectangle against 1280 by 800).
+  2. The "Your numbers" dialog at 390 by 844: its title and first stat row sit inside the first screen (probe both rectangles against 844).
+  3. The arcade table at 320 by 568: no sideways scroll on the table, and the first data row is fully visible (probe `scrollWidth` against `clientWidth` and the row's bottom against 568).
+  4. The lobby hero at 1280 by 800: the hero card is 360 px tall or less (probe the hero's height; the hero is the first card on the lobby).
+  5. The wheel page at 390 by 844: the Spin button is 44 px or taller and sits inside the first screen (probe its box against 844).
+- Next: Vision item 1 (the Sound panel at 1280 by 800).
