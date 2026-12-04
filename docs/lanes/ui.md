@@ -31886,4 +31886,11 @@ Queue, each with its files and check:
   5. The keno Quick pick button has an accessible name equal to its text. Check: the accessible name matches 'Quick pick'.
 - Next: item 1 of set 417 (lobby filters at 390).
 - 2026-12-04: set 417 closed. Item 1 DECISION: the lobby filter tabs wrap onto three rows at 390 (not a horizontal scroll); every tab is visible and the page has no sideways scroll. Kept; a scroll row would hide the category counts. Item 2 PASS (keyboard audit, dice: clean). Item 3 PASS (keyboard audit, mines: clean). Item 4 PASS, with a correction: roulette chips read 'Chip ₿1.00' (choosing a chip selects its value, so 'Chip' is the accurate name; dice and keno's 'Add ₿1.00' add to the bet). Item 5 PASS (keno's Quick pick button is named exactly 'Quick pick').
+- Queue for set 418, five items, each with its check (phone 390 by 844 unless noted):
+  1. Dice's win-chance readout ('50%') is announced when the slider moves (aria-live or aria-valuetext). Check: the slider's `aria-valuetext` changes with each step (already UI-V73-1; re-verify after the next merge).
+  2. Roulette: the bet total ('TOTAL BET') is announced once per change. Check: its element has `aria-live="polite"` and changes once per chip press.
+  3. Keno: the 'N of 10 picked' count is announced once per pick (UI-V7-1). Check: `.kn-count` has `aria-live="polite"`.
+  4. Mines: the multiplier is announced after a reveal, not on every paint. Check: `.mn-mult` has no `aria-live` (it is read in the message line instead).
+  5. Slots: the Win amount is announced after a spin. Check: `.win-amount` or its parent is in a polite live region, or a message line announces the win.
+- Next: item 1 of set 418 (dice aria-valuetext after a step).
 
