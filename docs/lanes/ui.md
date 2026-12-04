@@ -34854,6 +34854,16 @@ Queue, each with its files and check:
   4. The arcade's stat boxes at 320 px: the probe on `.mg-stat strong` (the arcade-hud tool's rule). Check: no value clips; `node tools/ui/arcade-hud.cjs --widths 320` exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 518 (lobby filter labels at 360, 375 and 390 px).
+
+## Five-hundred-and-eighteenth set (2026-12-04): closes set 517 (UI-L517-1 shipped); queues set 518 (text clipping probes across phone widths)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 518, five items, each with its check:
+  1. Lobby filter labels at 360, 375 and 390 px: the clip probe of set 517 at each width. Check: no `.filter` clips its label at any of the three widths; any clip is recorded and fixed under `css/app.css`.
+  2. Game titles (`.game-head h1`) at 320 px across dice, keno, slots, mines and roulette: a probe compares each h1's scrollWidth with its clientWidth. Check: no title clips; any clip is recorded.
+  3. Keno's pay pills (`.kn-pay`) at 320 px: the same probe. Check: no pill clips; any clip is recorded and fixed.
+  4. The arcade's stat boxes at 320 px: the probe on `.mg-stat strong` (the arcade-hud tool's rule). Check: no value clips; `node tools/ui/arcade-hud.cjs --widths 320` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 518 (lobby filter labels at 360, 375 and 390 px).
 - Set 518 results (2026-12-04): item 1 PASS: no lobby filter label clips at 360, 375 or 390 px. Item 2 PASS with a note: the game titles at 320 by 568 do not clip on dice, keno, mines or roulette; the slots heading is the visually hidden `sr` heading ("Gem Rush", 1 px wide by design), and the visible title is the machine's own GEM RUSH sign, so there is nothing to clip. Item 3 PASS: no `.kn-pay` pill clips at 320 by 568. Item 4 PASS: `arcade-hud.cjs --widths 320`, no overflow or null text on 9 arcade routes. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 519 to be queued at the start of the next pass.
