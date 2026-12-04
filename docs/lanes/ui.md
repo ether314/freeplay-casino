@@ -30139,4 +30139,13 @@ Queue, each with its files and check:
 - Vision 61 open: the lobby's loading text. Needs a load-time check (what shows before the first tile) at 390 by 844.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 61 (lobby loading text at 390 by 844).
+- 2026-12-04: Vision 61 PASS: at domcontentloaded the lobby already has its heading, welcome text and 298 controls at 390 by 844 (no empty loading state). Measured in a fresh profile.
+- Queue set 307 closed (Vision 59 to 63; 61 passes). Vision 64 to 68 (new, fresh angle: a long session and a big balance):
+  - Vision 64: the balance stays on one line at ₿1,000,000.00 at 320 by 568 on roulette. Check: `span.bal-num` `scrollWidth` at most `clientWidth` after setting a large balance in the test profile.
+  - Vision 65: the roulette chip labels fit when a bet is at 5 digits (₿999.00 chip). Check: no chip `scrollWidth` above `clientWidth` on roulette at 320 by 568 with the chip labels at their widest.
+  - Vision 66: the keno 'Quick pick' and 'Clear' buttons stay 44 px at 390 by 844. Check: `node tools/ui/tap-size.cjs --width 390` names no keno button below 44 px.
+  - Vision 67: after 30 rounds of dice, the result line still shows the latest roll only (no stacking). Check: `.dice-message` text is the latest roll after 30 scripted rolls at 390 by 844.
+  - Vision 68: the lobby's balance has an accessible name. Check: the element holding the balance (`bal-num` or the header balance) has `aria-label` or visible text naming it 'Balance'.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 64 (balance at ₿1,000,000.00 at 320 by 568).
 
