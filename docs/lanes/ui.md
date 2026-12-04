@@ -35543,3 +35543,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Read Plinko at 320 by 568 after the same wait. Check: as item 3.
 5. Any defect other than the parked Keno lamp becomes set 550.
 - Next: set 549 item 1 (tap sizes for Keno and Plinko at 320 px).
+
+### Set 549 results (2026-12-04): a top-bar wrap at 320 px that depends on load; sets 545 and 546 mislabelled it
+- Item 1, `tap-size.cjs --ids keno,plinko --width 320`: 99 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids keno,plinko --widths 320`: clean, exit 0. Pass. (The audit does not see the wrap below.)
+- Item 3, read Keno at 320 by 568 after a 4.5 s wait (`keno-549-320x568.png`): the sound and "…" buttons sit on a SECOND row under the crown and balance pill; "Your numbers", title and the board are below. The parked lamp row shows too: the top-right lamp sits on the board's right edge.
+- Item 4, read Plinko at 320 by 568 after the same wait (`plinko-549-320x568.png`): the same second-row wrap for the sound and menu buttons. The board, bins and the Pick line are fine.
+- Item 5: a defect other than the parked Keno lamp: the top-bar wrap. It becomes set 550.
+- CORRECTION to sets 545 and 546: the "top row" probe read 58 px for the sound and menu buttons. 58 px is the SECOND row at 320 wide (the first row is about 10 px). The set 545 claim that the wrap was a load-timing artifact is withdrawn: the wrap appears on Keno and Plinko after 4.5 s here, and Keno at 320 with a 2 s wait (set 525) showed one row. So it varies between captures and must be explained, not dismissed.
+
+## Set 550 (2026-12-04): why the 320 px top bar wraps on some loads, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 549 item 5. A layout that changes between loads may be a web font swapping in after first paint (the balance pill and "Your numbers" widths change), which players would also see.
+1. At 320 by 568, sample the top bar (the sound button's top, the menu button's top) at 0.5, 1, 2, 4.5 and 8 s after load, on Keno. Check: the table of tops per time is written in the notes.
+2. Read `document.fonts.status` and `document.fonts` at the same times, and the sizes of the balance pill and "Your numbers". Check: the status and sizes per time are written.
+3. If the wrap follows a font swap, decide: a `font-display` or fallback-metric fix in the stylesheet that loads the font (UI lane `css/app.css` or the font link in `index.html`). If it does not, record the cause found. Check: the decision is written before any edit.
+4. Re-run item 1 after any fix, at the same times. Check: the sound button is on the first row (top about 10 px) at every sample from 0.5 s on, or the remaining wrap is recorded.
+5. `node tools/ui/audit.cjs --ids keno,plinko,lobby --widths 320` exit 0, then ship with `node tools/lane/ship.cjs --smoke keno,plinko,dice`.
+- Next: set 550 item 1 (sample the 320 px top bar on Keno at 0.5, 1, 2, 4.5 and 8 s).
