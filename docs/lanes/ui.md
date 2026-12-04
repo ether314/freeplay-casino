@@ -36063,3 +36063,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Lobby tile titles at 320 with a 120 percent root take at most 2 lines on the first six tiles (Range line count on each `.tile-title`).
   3. Arcade table wrap at 320 does not overflow the page: `document.documentElement.scrollWidth` equals `clientWidth` on the arcade route.
 - Next: item 1 of set 598 (Recent chip labels at 390 with a 120 percent root).
+## Five-hundred-and-ninety-fourth set (2026-12-04): closes set 593; queues set 594 (jump name overflow at 320, Today's pick height at 320, hero title at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 593 results (no css or js change this set): item 1 PASS: every visible Progress card link and button is at least 44 px at 320 at 100 and 120 percent root: "Today's pick" 44 px, the pick links 70 to 108 px (probe: `/tmp/claude-0/pick-593.cjs`). Item 2 PASS: the `.mg-stat` boxes in each row have equal heights at 390 on all nine arcade routes (spread 0) (probe: `/tmp/claude-0/mgbox-593.cjs`). Item 3 PASS: the no-match sentence "No games match “zzzqqq”." is one line at 320 at 100 and 120 percent root. The first measure read three lines because it counted the "Clear search" button, which sits on its own row; the text-node measure reads two distinct rows, the sentence and the button label (probes: `/tmp/claude-0/nomatch320-593.cjs`, `nomatchtxt-593.cjs`).
+- Queue for set 594, three items, each with its check (start item 1 next):
+  1. Each `.jump-name` has scrollWidth equal to clientWidth at 320 with a 120 percent root (Vision a): no clipped name, after seeding recent games.
+  2. "Today's pick" (`.pg-card .btn`) is at least 44 px tall at 320 with a 120 percent root (Vision b): its height is 44 px or more.
+  3. The lobby hero title (`.hero h1`) is two lines or fewer at 320 with a 120 percent root (Vision c): a Range line count on it is 2 or fewer.
+- Vision (new, to queue when set 594 closes):
+  a. The no-match "Clear search" button keeps 44 px height at 390 with a 120 percent root (check: height 44 px or more).
+  b. The lobby's search field keeps its placeholder one line at 390 with a 120 percent root (check: canvas text width at most the field's content width).
+  c. The arcade `.mg-stat span` labels keep one line at 320 with a 120 percent root on all nine routes (check: Range line count on each is 1; the set 585 probe at 120 percent is the baseline).
+- Next: item 1 of set 594 (jump name overflow at 320).
