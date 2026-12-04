@@ -1,3 +1,7 @@
+## UI lane: Lucky Numbers' Draw button is in view on phones
+
+On a 390 by 844 phone the Draw button sat 42 px below the first screen, under the stat strip and the number grid. The stat strip, the gaps and the number grid are a little tighter on short phones, so Draw is in view with its numbers; the number squares stay at the 44 px target.
+
 ## UI lane: the lobby's Three Card tile has a darker red rank
 
 The red "Q" on the lobby's Three Card tile measured 4.24 to 1 against its cream card at 390 px, under the 4.5 to 1 contrast line. The red is darker now (#a51a2a), so the rank reads clearly and the contrast audit is clean again.

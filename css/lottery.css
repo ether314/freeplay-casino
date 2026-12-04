@@ -35,6 +35,12 @@
      buttons' padding (12 px) take the height from the strip and the button row; the number grid keeps its 44 px cells. */
   body .lt-ball { width: 46px; height: 46px; font-size: 18px; } body .lt-draw { min-height: 46px; } body .lt-draw-wrap { gap: 6px; min-height: 58px; }
   .game.lottery .gs-actions .btn { padding-top: 12px; padding-bottom: 12px; } .game.lottery { gap: 8px; } }
+/* UI-1134-1 (block 1134 item 1, found by the 390 by 844 fold check): the Draw row sat 42 px below the fold (886 px). The stat strip and the picks had grown since UI-W31-2 put it at 870. On a short phone the screen's gaps and the stat strip's row gap shrink, the number cells are the 44 px target (46 px before), and the action buttons keep 52 px. Draw now ends at 834 px. Scoped to the lottery. */
+@media (max-width: 560px) and (max-height: 900px) {
+  body .game.lottery { gap: 6px; } body .game.lottery .game-head { margin-bottom: 4px; } body .game.lottery .gs-hud { row-gap: 4px; }
+  body .lt-panel { padding: 6px; } body .lt-grid { gap: 2px; } body .lt-num { width: 100%; max-width: 44px; justify-self: center; }
+  .game.lottery .gs-actions .btn { padding-top: 10px; padding-bottom: 10px; }
+}
 /* UI-W34: on a short desktop window (760 px tall or less, 1024 px wide or more) the Draw button is 29 px below the 720 px fold at 1280.
    The same spacing as the phone rule (the balls, the action buttons, the screen's gap), on this screen only. */
 @media (min-width: 1024px) and (max-height: 760px) {
