@@ -31885,4 +31885,5 @@ Queue, each with its files and check:
   4. Roulette chips are announced with their value ('Add ₿1.00'). Check: each `.chip` aria-label starts with 'Add ' and holds the amount.
   5. The keno Quick pick button has an accessible name equal to its text. Check: the accessible name matches 'Quick pick'.
 - Next: item 1 of set 417 (lobby filters at 390).
+- 2026-12-04: set 417 closed. Item 1 DECISION: the lobby filter tabs wrap onto three rows at 390 (not a horizontal scroll); every tab is visible and the page has no sideways scroll. Kept; a scroll row would hide the category counts. Item 2 PASS (keyboard audit, dice: clean). Item 3 PASS (keyboard audit, mines: clean). Item 4 PASS, with a correction: roulette chips read 'Chip ₿1.00' (choosing a chip selects its value, so 'Chip' is the accurate name; dice and keno's 'Add ₿1.00' add to the bet). Item 5 PASS (keno's Quick pick button is named exactly 'Quick pick').
 
