@@ -9366,7 +9366,16 @@ Queue, three-hundred-and-fifty-ninth (2026-12-04)
 2. If item 1 passes: a `picture` source for the hero's diamond at `(max-resolution: 1dppx)` only, to `diamond-192.webp`, in `js/lobby.js` (the flat hero's branch, `sizes !== TILE_SIZES`; the 1x-only media keeps the 1.5x rule of 7e109131). Check: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 320x568@1,360x740@1` shows no out-of-band row for the hero (the hero needs WebGL off, so verify with a probe of `img.g1`, `q350-hero.cjs`, and the boxes unchanged to 0.01 px), then the lobby smoke test as a cross-lane change.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since db164588 (or since the last check). Check: one line here.
 
-Next: queue 359 item 1.
+1. The hero's diamond at 1x, the 192 copy against the master: DONE, passes. `python3 tools/assets/diamond-136.py diamond 192 150 155` (it writes nothing: `diamond-192.webp` exists): 46.79 dB at 150 px (1.28 times) and 46.06 dB at 155 px (1.24 times). The earlier figure at 150 px (queue 351 item 2) was 45.93 dB; the two agree.
+2. The change: DONE. In `js/lobby.js` every diamond is now a `picture` (`display: contents`); the flat hero's diamond takes `diamond-192.webp` at `(max-resolution: 1dppx)`, the tile keeps its 136 px source at 1x and its 192 px source at 1.25x, and 2x and 1.5x keep the 288 list. The 192 srcset candidate stays out of the diamond's srcset (7e109131). Checks: the boxes of the hero and the tiles at 320 by 568, 360 by 740, 390 by 844 (1x and 2x) and 1280 by 800 (1x) are identical to HEAD with animations frozen and WebGL off (`q350-hero.cjs`, `lobby-before-hero192.js` as the before file); the hero takes `diamond-192.webp` at 1x and `diamond.webp` at 2x as planned; sprite-ratio on 320x568@1, 1366x768@1.25 and 390x844@2 exits 0 with no out-of-band rows. Before the change the hero's 1x draw was 1.92 times (288 at 150 px); now it is 1.28 times at 320 by 568. At 1280 by 800, 1x, the hero draws 96 CSS px and takes the 192 copy at 2.0 times (from 3.0), a bytes-only figure that the sprite-ratio sweep does not see, because it runs with WebGL on.
+3. ui reply check: DONE. The cross-lane log since db164588 has one new non-art line, the ui lane's UI-W405-2 (the `.chips` role note of queue 354). Nothing addressed to art.
+
+Queue, three-hundred-and-sixtieth (2026-12-04)
+1. The other art routes at 1280 by 800, 2x (the desktop retina set): `node tools/assets/sprite-ratio.cjs --routes slots,gem3d,vaultrush --cases 1280x800@2`. Check: exit 0, or every out-of-band row named here with its file, drawn device width and ratio, and whether the parked rule already covers it.
+2. The flat hero on a desktop at 1280 by 800, 1x, WebGL off: a viewport screenshot (not an element shot: the hero's box is partly off screen at narrow widths, and a clip is safer) clipped to the hero's gems (`page.screenshot` with a `clip` from the diamond's box, the route of `q350-hero.cjs`), enlarged for viewing, read by eye for softness at the 96 px draw of the 192 copy. Check: one line, sharp or soft.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 359 item 3 onward). Check: one line here.
+
+Next: queue 360 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
