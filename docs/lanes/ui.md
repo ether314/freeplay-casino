@@ -32233,3 +32233,18 @@ Queue, each with its files and check:
 - Correction to set 432: the remaining 320 px list has 14 routes, not 15 (the 15 I wrote counted the boost and base pairs twice). The 14: aces5, aces5boost, bellbonus, bellbonusboost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, stardouble, stardoubleboost, tworeel, tworeelboost. That is 15 names, so the list is 15 routes; the count of findings at 320 px is 31, as measured. The list in cross-lane.md is the reference.
 - Fixed: `js/games/bellbonus.js` lines 42 to 46 (shared by the boost). Check: `dot-start.cjs --ids bellbonus,bellbonusboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
 - Next: set 434 takes the next file on the list: stardouble (`js/games/stardouble.js`, boost in the same mount), with the same checks.
+## Four-hundred-and-thirty-fourth set (2026-12-04): closes set 432; four pass, one finding (lobby landscape at 740 by 360, queued)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 2 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens.
+- Item 3 FINDING: `landscape-check.cjs --viewports 740x360 --ids lobby,dice,keno` exits 1. Dice and keno pass (sideways 0, main action in view, Close in reach). The lobby's first tile top is at 819 px on a 360 px viewport, so the first game is reached by scrolling. Set 411 recorded this as the landscape lobby hero, and that compaction would move the tile about 80 px. Set 433 tries it.
+- Item 4 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px. (The tool runs at 390 px; no 320 flag exists, so the 320 result is not measured here.)
+- Item 5 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- No css or js change this set.
+- Queue for set 433, five items, each with its check:
+  1. Lobby hero at max-height 400 px: compact the hero so the first tile top is at or above 600 px at 740 by 360. Change: a `@media (max-height: 400px) and (orientation: landscape)` rule in css/app.css (ui-owned). Check: `landscape-check.cjs --viewports 740x360 --ids lobby`, exit 0.
+  2. Lobby at 390 by 844 after item 1: no change in the portrait layout. Check: `fold-check.cjs` and `audit.cjs --ids lobby`, both exit 0.
+  3. Lobby at 1280 by 800 after item 1: no change. Check: `audit.cjs --ids lobby --widths 1280`, exit 0.
+  4. Lobby keyboard after item 1. Check: `audit.cjs keyboard --ids lobby`, exit 0.
+  5. Return text on the lobby after item 1. Check: `return-text.cjs --lobby`, exit 0.
+- Next: item 1 of set 433 (landscape lobby hero compaction).
