@@ -1410,3 +1410,10 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
   .pg-table tbody tr { transition: background-color 0.15s ease; }
   .pg-table tbody tr:hover { background: rgba(227, 180, 94, 0.08); }
 }
+
+/* UI-K560-1: a tap on a touch screen leaves the keno cell in its :hover state; a plain cell keeps its resting tint on a screen with no hover (a picked cell keeps its purple) */
+@media (hover: none) {
+  body .kn-cell:not(.pick):hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+}
+/* UI-K560-2: a picked keno cell keeps its purple under the pointer (the hover tint of keno.css outranked .pick) */
+body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9a63ff, #5a2cc0); }

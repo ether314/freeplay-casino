@@ -48,10 +48,23 @@ srv.listen(0, '127.0.0.1', async () => {
       for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
       await pg.waitForTimeout(800);
     }
-    const icons = await pg.evaluate((SEL) => [...document.querySelectorAll(SEL)].map((e) => ({
-      f: e.currentSrc.split('/').pop().split('?')[0],
-      dev: Math.round(e.getBoundingClientRect().width * (window.devicePixelRatio || 1)),
-    })).filter((i) => i.dev > 0), SELECTOR);
+    // BG=1: the picture is a CSS background (an image-set, e.g. the Gem Rush logo), which has no currentSrc. Its box is
+    // SELECTOR's element; the copy is the one the page fetched whose URL matches BGPAT (resource timing). Art queue 422.
+    const icons = await pg.evaluate(({ SEL, BG, PAT }) => {
+      const dpr = window.devicePixelRatio || 1;
+      if (BG) {
+        const el = document.querySelector(SEL);
+        if (!el) return [];
+        const dev = Math.round(el.getBoundingClientRect().width * dpr);
+        const names = new Set(performance.getEntriesByType('resource').map((e) => e.name)
+          .filter((n) => /\.webp/.test(n) && new RegExp(PAT).test(n)));
+        return [...names].map((n) => ({ f: n.split('/').pop().split('?')[0], dev })).filter((i) => i.dev > 0);
+      }
+      return [...document.querySelectorAll(SEL)].map((e) => ({
+        f: e.currentSrc.split('/').pop().split('?')[0],
+        dev: Math.round(e.getBoundingClientRect().width * dpr),
+      })).filter((i) => i.dev > 0);
+    }, { SEL: SELECTOR, BG: process.env.BG === '1', PAT: process.env.BGPAT || 'logo-' });
     await ctx.close();
     console.log(`== ${id || "lobby"} ${CLICK ? "Paytable" : "page"} at ${W}x${H} at ${DPR}x: ${icons.length} icons`);
     if (!icons.length) { console.log('   no Paytable icons found'); failed = true; continue; }
