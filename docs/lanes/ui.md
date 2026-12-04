@@ -30436,3 +30436,14 @@ Queue, each with its files and check:
 - Item 1 (hero gradient contrast): covered by the lobby contrast audit at 390 px (set 320, exit 0).
 - Item 4: no change, not run.
 - Next queue: the lobby passes every width, contrast, keyboard and small-text check in the queue so far. The next visible-change candidate is the decision in set 312 (the progress card's placement), which waits on the features lane's reply in docs/lanes/cross-lane.md. The next section: measure the first game tile's position at 320 px against the chips and search (the same delay as at 390, expected to be larger).
+
+## Three-hundred-and-twenty-seventh set (2026-12-04): first tile at 320 px measured; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, first game tile at 320x568: 1534 px (390 px: 1525 px). The delay is the same at both phone widths: the progress card and the hero stack set it, not the width. Recorded; no change.
+- Next queue, five items, each with its check:
+  1. Measure the hero's height at 320 px against 390 px (the hero copy wraps more at 320). Check: both heights recorded.
+  2. Measure the progress card's `.pg-open` button heights at 320 px (single column). Check: heights recorded; a request to the features lane only if the labels could shorten by 40 px or more.
+  3. Measure the claim card's height at 320 px against the progress card's. Check: both recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+  5. Vision: the lobby's search field in the 320 px layout keeps its 46 px height and 16 px text (set 309 at 390 px). Check: both recorded at 320.
+- Next: item 1 (hero height at 320 against 390).
