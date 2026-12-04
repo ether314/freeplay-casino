@@ -9454,7 +9454,17 @@ Queue, three-hundred-and-sixty-eighth (2026-12-04)
 2. If the render takes a size: render a 512 px diamond master into the scratchpad (not the repo), make a lossless WebP (method 6) of it, and measure its PSNR against that master at 465 and 500 device px over the lobby's ground (bar 39 dB, ratio 0.9 to 1.5 at each). Check: the three numbers recorded here, and whether the 512 copy would be in band where the 384 master is not. Measurement only; the repo is not changed in this item.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 367 item 3, at 0e9e0fa6). Check: one line here.
 
-Next: queue 368 item 1.
+Queue, three-hundred-and-sixty-eighth, results (2026-12-04)
+1. The master's render source: `tools/assets/symbols-studio.py` (with `tools/assets/studio.py`), run under the Blender binary (`blender -b -P tools/assets/symbols-studio.py -- --no-glb diamond`, since this session has no `bpy` module). The size is the `FINAL` setting (studio.py line 13, default 384), and `ASSETS_OUT` writes the sprite to a scratch folder. A 512 render at the default 1024 samples took about 7 minutes (01:02 to 01:09) on four CPUs; the repo was not touched by the render.
+2. Measured: the shipped 384 master against the 512 render, both over the lobby's ground: 39.2 dB at 395 device px (ratio 0.97), 36.2 dB at 465 (ratio 0.83), 35.1 dB at 500 (ratio 0.77). So at the 3x hero's 465 px the 384 copy is under the 39 dB bar, and the 512 render is the one that holds it. The 512 render downscaled to 384 reads 43.8 dB against the shipped 384 master, so it is the same art at a higher resolution.
+3. Shipped (the art part and the cross-lane part, the bytes are on the flat path only): `assets/symbols-3d/diamond-512.png` (the 512 master, 324,741 B), `assets/symbols-3d/webp/diamond-512.webp` (73,238 B, lossless, method 6; the copy script writes it at 395, 465 and 500 px at 73 dB, ratios 1.30, 1.10 and 1.02), `tools/assets/diamond-136.py` (an `SRC` environment variable names another master; the default is unchanged), and `js/lobby.js` line 40 (the diamond `img` srcset gains the 512 candidate; cross-lane, logged in `cross-lane.md`). The `img` exists only when 3D is not planned, so the copy loads on 2.5x-and-up phones without WebGL. Checks: `sprite-ratio --webgl-off --routes lobby --cases 430x932@3` exit 0 (the diamond at 1.10 times, out 0, was 0.83); `--routes lobby --cases 430x932@3` with WebGL on exit 0, unchanged; `--webgl-off --cases 320x568@2` unchanged (the known parked row at 1.92).
+
+Queue, three-hundred-and-sixty-ninth (2026-12-04)
+1. Whole-lobby smoke test after the `js/lobby.js` change: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 PROGRESS=<scratchpad>/q369-progress.txt node tools/playtest/smoke.cjs > <scratchpad>/q369-smoke.txt`, in the background, with the wait marker written from `$!` of that same command (not from a `( ... )` subshell), then one wait for its exit. Check: exit 0 and every entry `"errors": "none"`; a route that fails is named with its error.
+2. Sprite ratio with WebGL off on the flat fallback at the tablet size, 768 by 1024 DPR 2 (the hero's flat diamond at 130 CSS px): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 768x1024@2`, foreground, timeout 580 s. Check: exit 0 and out 0; the parked row, if any, named with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 368 item 3, at the ship of that commit). Check: one line here.
+
+Next: queue 369 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
