@@ -35,7 +35,7 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
 
   const dice = Array.from({ length: DICE }, () => h('div', { class: 'td-die', style: BLANK, text: '?' }));
-  const pickBtns = PICKS.map((k) => h('button', { class: 'btn btn-ghost td-pick', type: 'button', 'aria-pressed': 'false', 'aria-label': `Highest ${k}`, text: `Highest ${k} · ${payOf(k)} to 1`, onclick: () => choose(k) }));
+  const pickBtns = PICKS.map((k) => h('button', { class: 'btn btn-ghost td-pick', type: 'button', 'aria-pressed': 'false', 'aria-label': `Highest ${k}`, onclick: () => choose(k) }, `Highest ${k} `, h('span', { class: 'td-odds', text: `${payOf(k)} to 1` })));
   const message = h('div', { class: 'dice-message', text: 'Pick the highest face, set your stake, then roll.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const rollBtn = h('button', { class: 'btn btn-primary big', type: 'button', text: 'Roll', disabled: true, onclick: () => roll() });
