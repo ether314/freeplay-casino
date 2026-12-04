@@ -1,3 +1,7 @@
+## UI lane: The dice win-chance slider is a 44 px target on phones
+
+On a phone, the win-chance slider's grab area was 28 px tall. It is 44 px now, the same as the other controls. The track looks the same.
+
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
