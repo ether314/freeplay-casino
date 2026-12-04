@@ -27676,4 +27676,6 @@ Queue, each with its files and check:
 - Decision (not a defect): at zero matches the page shows both the count line ("0 games match “zzzq”", above the field) and the no-match line ("No games match “zzzq”. Clear search"). UI-W428-1 deliberately shows the count at zero, above the field, so the player sees the result while typing; the UI-W191b-2 comment that hid it is older and now stale. Kept as is. Rejected alternative: hide the count at zero, which would take the result away from the field while the player types.
 - Still to run: item 1 (Featured card reachable by Tab from the search), item 4 (a 200-character query at 320 wraps without overflow), item 5 (focus outline on a tile at 1280).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4 PASS (320 by 568): a 200-character query wraps inside a 288 px line; no sideways scroll.
+- Still to run: item 1 (Featured card by Tab) and item 5 (tile focus outline at 1280).
 
