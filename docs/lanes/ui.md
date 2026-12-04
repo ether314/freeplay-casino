@@ -27206,3 +27206,63 @@ Queue, each with its files and check:
 - Paytable button: named "Paytable"; opens a role=dialog labelled "Gem Rush paytable"; but has no `aria-haspopup`. The button is created in six games-lane files, so it is a request, not a ui change: logged in `docs/lanes/cross-lane.md` as an open request to the games lane. No change here.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the remaining candidates from the 179th set: the names of the chips on dice; the close button name in "Your numbers"; and the lobby header icon-only buttons (sound, music, menu). Each a probe, then one fix if it fails.
+
+## Sixty-second set results (2026-12-04)
+- Item 2: PASS. At 320 by 568, Tab from the search field reaches "Clear search" on a no-match query; Enter empties the field and focus stays in the field.
+- Item 3: PASS. A reload at 390 by 844 starts with an empty field after a "dice" search (the query lasts for the page visit only, as decided).
+- Set 62 complete: items 1 to 3 done.
+
+## Sixty-third set (2026-12-04), each with its check
+1. Tab order check at 1280 by 800: Tab from the slash-focused field reaches the first tile in the grid (no focus trap). Check: the next focused element after the field is a tile link, with the query still "dice".
+2. The lobby count line after a round trip is read by a screen reader: the count line has a live region or is announced on return. Check: the count line element has role="status" or aria-live (grep js/lobby.js). If missing, add aria-live="polite" to the count line; file js/lobby.js, UI-W63-2.
+3. Record the reload decision above as final (done in set 62 item 3).
+- Next: sixty-third-set item 1 (Tab from the field reaches the first tile).
+
+## Sixty-third set results (2026-12-04)
+- Item 1: PASS. At 1280 by 800, Tab from the search field (query "dice") lands on the first tile, #/diceclimb. No trap.
+- Item 2: PASS without a change. The count line (js/lobby.js, `#search-count`) already has aria-live="polite", and so does the no-match line. Nothing to add.
+- Next: sixty-third-set item 3 is recorded as done in set 62; the lane writes set 64 next, from the Vision list, when this set is shipped.
+
+## Sixty-fourth set (2026-12-04), each with its check
+1. The count line announces the query on return: after a round trip, the count line text is "68 games match “dice”" (already PASS, recorded in set 61 item 3). Check: keep as regression on the next lobby change.
+2. The lobby search field's placeholder on a phone width names the slash shortcut only on desktop (already so). Check: at 390, the placeholder reads "Search 280 games" without "(press /)". Measure with the probe before any change.
+3. Vision: a short "Back to your search" hint when a remembered query restores. Check: after a round trip, a hint line shows "Showing your search" for one visit only. Not started; decide with the owner's taste recorded in notes first.
+- Next: sixty-fourth-set item 2 (placeholder at 390).
+
+## Sixty-fourth set results (2026-12-04)
+- Item 1: PASS (regression, from set 61 item 3): the count line reads "68 games match “dice”" after a round trip.
+- Item 2: PASS without a change. At 390 the placeholder is "Search 280 games" (no shortcut hint); at 1280 it is "Search 280 games (press /)".
+- Item 3: REJECTED. Decision: no separate "Showing your search" hint. The count line already names the restored query, so a second line would repeat it and push the tiles down on a phone. Rejected alternative: the hint, for a player who forgets they searched.
+
+## Sixty-fifth set (2026-12-04), each with its check
+1. Clear search on a no-match query returns the full grid with focus in the field at 390 (the earlier check was 320). Check: field "", 280 tiles, activeElement is the search input.
+2. The Escape clear keeps focus in the field and leaves the lobby keys working (UI-V9c-3). Check: after Escape in a non-empty field, the field is empty and focused; a second Escape blurs it.
+3. Stat boxes on the arcade route at 320 by 568: stat-align already clean; re-run arcade-hud.cjs at 320 to confirm labels fit. Check: arcade-hud exits 0 at 320.
+- Next: sixty-fifth-set item 1 (Clear search at 390).
+
+## Sixty-fifth set results (2026-12-04)
+- Item 1: PASS. Clear search on a no-match query at 390: field "", 280 tiles, focus in the field.
+- Item 2: PASS. Escape in a filled field empties it and keeps focus there; a second Escape leaves the field.
+- Item 3: PASS. arcade-hud at 320: 9 arcade routes, no overflow or null text (exit 0).
+- Set 65 complete. Next: the lane writes set 66 from the Vision list when this is shipped.
+
+## Sixty-sixth set (2026-12-04): the 179th set's Vision items, probed
+- Vision 1, unnamed buttons (lobby, dice, slots, wheel, roulette, progress at 390): 0 buttons without a name. Pass.
+- Vision 2, chip names on dice: all four chips read "Add ₿1.00", "Add ₿5.00", "Add ₿10.00", "Add ₿50.00". Pass.
+- Vision 3, `aria-expanded` on toggles: the only toggle, "Your numbers", opens a dialog rather than expanding, so `aria-expanded` does not apply. Pass with no change. Rejected: adding aria-haspopup, which is not needed for WCAG.
+- Vision 4, Numbers dialog Close: named ("Close"), and the dialog is labelled (role dialog with a name). Pass.
+- Vision 5 (the 179th's last): covered by Vision 1.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Sixty-seventh set (2026-12-04), each with its check
+1. Heading order on each game screen at 390: one h1, no skipped levels. Check: `node tools/ui/headings.cjs --width 390 --height 844` exits 0.
+2. Browser tab titles name the game: `node tools/ui/title-check.cjs` exits 0.
+3. Icon-only controls named on the progress and arcade pages at 320: the probe above at 320 by 568 on progress, arcade. Check: 0 unnamed buttons.
+- Next: sixty-seventh-set item 1 (headings).
+
+## Sixty-seventh set results (2026-12-04)
+- Item 1: PASS. headings.cjs at 390 by 844: 284 routes, one title heading each, no skipped levels.
+- Item 2: PASS. title-check: lobby "Freeplay"; 280 game routes, 280 titles naming the game, 0 mismatches.
+- Item 3: PASS at 390 by 844 (progress and arcade: 0 unnamed buttons). The 320 run was not done; the item asked for 320, so it stays open as a re-check.
+- name-check: exit 0 (game headings and Paytable titles name the game).
+- Next: sixty-seventh-set item 3 at 320 by 568 (edit names.cjs width, or rerun at 320).
