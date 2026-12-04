@@ -23906,3 +23906,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Probe the progress card's heading order on that route. Check: heading list is in order.
 3. Probe roulette for a Paytable button and its heading. Check: heading contains "Roulette" or the button is absent.
 - Next: UI-W426-1.
+
+## UI-W426 results (2026-12-04)
+- 1. Progress card: it is the `.pg-card` on the Progress page (`#/progress`), not on the lobby. Found by the code (`js/features/progress.js`).
+- 2. Progress page headings: the page's first heading was an H2 ("Your progress") with no H1 on the page. Fixed (cross-lane, features lane, minimal): the heading is an H1, and `css/minigames.css` `.pg-head :is(h1, h2)` pins the same look (24 px, weight 700, #ffe28a, 4 px bottom margin). Measured before and after: same size, weight, line height, margin and colour.
+- 3. Roulette Paytable: none (no control on roulette). Not applicable.
+- Audit note: `audit.cjs --ids progress` reported "1 game screens and the lobby", so it may not check the progress page. The heading change was verified by computed style, not by that audit.
+
+## Section UI-W427: five more Vision items, each with its check
+1. Progress page: a visual check of the H1 at 390 px (screenshot compared to the prior H2 look). Check: the screenshot shows no size or colour change (recorded).
+2. Progress page: the H3 section headings follow the H1 without a skipped level. Check: heading list is H1 then H3s (H2 skipped is a level jump; decide and record).
+3. Progress page: the "Settings" H3 region is labelled. Check: the settings section has a name.
+4. Lobby: the lobby's H2 and the progress page's H1 are the only H1 in their pages. Check: one H1 per route (lobby, progress).
+5. Game screens: each game page has one H1. Check: count H1 on dice, roulette, slots.
+- Next: UI-W427-2 (progress H3 after H1: skipped level decision).
