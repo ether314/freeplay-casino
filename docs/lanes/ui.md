@@ -31167,3 +31167,5 @@ Queue, each with its files and check:
 - Next: Vision 109.
 - 2026-12-04: Vision 109 FIXED (UI-V109-1, cross-lane line): roulette number spots named without colour; now 'Bet on 3, red' / 'black' (outside bets unchanged). 18 red numbers checked. Audit roulette at 390, 1280: clean. Next: Vision 110.
 - 2026-12-04: Vision 110 PASS (dice results say 'You win' or 'Not this time' in words). Vision 111 FIXED (UI-V111-1, cross-lane line): keno hit balls now carry a visually hidden ' (your pick)'; one round played, 4 hits named, no page errors. Vision 112 PASS (filters read 'All games · 280', 'Slots · 20'). Open: 113 (mines revealed cells named safe or mine). Next: Vision 113.
+- 2026-12-04: Vision 113 FIXED (UI-V113-1, cross-lane line): a revealed mines safe cell read 'Cell 1'; now 'Cell 1, safe'. Audit mines, minesboost at 390, 1280: clean. Set 314 closed (109 to 113).
+- Queue empty. Next: write set 315 (five new Vision items) and start the first.

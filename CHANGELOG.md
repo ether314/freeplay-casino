@@ -1,3 +1,7 @@
+## UI lane: a revealed Mines safe cell is named safe
+
+A revealed safe cell in Mines was named only by its position ("Cell 1"). It now reads "Cell 1, safe" for screen readers. The board looks the same.
+
 ## UI lane: keno's matching balls are named for screen readers
 
 A drawn keno ball that matches one of your picks was marked only by its colour. A screen reader now hears "(your pick)" after its number. The board looks the same.
