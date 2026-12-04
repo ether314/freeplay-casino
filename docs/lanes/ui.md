@@ -24457,3 +24457,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change. The thirteenth Vision set is complete (items 1 to 3, all clean).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the fourteenth Vision set from the lane goal and start item 1. Candidates with no check run yet: the tile grid at 1280 by 800 for a card wider than its column; the lobby search at 320 px with a long query (the search count line); the Paytable dialogs' close button at 320 px (reachable without scrolling).
+
+## UI-W407 result (2026-12-04): fourteenth Vision set, item 1 (lobby search at 320 px)
+- Searched "roulette" (2 matches), a no-match query, and a 50-character query at 320 by 568. Count line reads correctly in each (for example "2 games match “roulette”"; the 50-character query gives "0 games match" and the text stays inside the page). The "No games match" message is hidden (display none) whenever there are results. Page width 320 on all three. Clean.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourteenth-set item 2 (Paytable close button reachable without scrolling at 320 by 568, on the 13 routes).
