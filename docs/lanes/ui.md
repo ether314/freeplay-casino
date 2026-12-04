@@ -26684,5 +26684,10 @@ Queue, each with its files and check:
 1. Pride's Paytable at 390 by 664, screenshot read after the static-row change: the last paragraph and the return note are fully visible, and Close sits below them with its own space. Verified visually; no fault.
 - Forty-sixth set: complete.
 
+## Forty-seventh set (2026-12-04), each with its check
+1. Landscape check after the static Close row (`node tools/ui/landscape-check.cjs`, default 844 by 390 and 667 by 375). Check: sideways 0 and "Close out of reach" 0 on every dialog; the main-action count recorded as the height limit.
+2. Stat-align at 414 by 736 (`node tools/ui/stat-align.cjs --width 414 --height 736`). Check: exit 0.
+- Next: forty-seventh-set item 1 (landscape check).
+
 ## Next
-- Write the forty-seventh set from the Vision list with its check and start its first item. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Forty-seventh set item 1, then item 2. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
