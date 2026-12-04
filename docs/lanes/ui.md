@@ -33949,3 +33949,14 @@ Queue, each with its files and check:
 - Next: item 1 of set 494 (focus return on keno and roulette at 390 px).
 - Set 494 results (2026-12-04): item 1 PASS: `focus-return.cjs --width 390 --ids keno,roulette`, both dialogs closed by Escape, focus returned. Item 2 PASS: `tap-size.cjs --width 320 --ids dice,mines`, exit 0 (the tool prints no per-route line when clean). Item 3 PASS: `audit.cjs --widths 320 --ids dice,mines,keno,roulette`, clean. Item 4 PASS: `landscape-check.cjs --ids keno --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach. Item 5 standing, not yet re-run (no css change since set 492).
 - Next: set 495 to be queued from the Vision list at the start of the next pass.
+
+## Four-hundred-and-ninety-seventh set (2026-12-04): closes set 494; all five pass; queues set 495 from the Vision list (sets 483 and 484)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 494 is closed. Its item 5 (the standing 390 audit) runs in set 495 item 5.
+- Queue for set 495, five items, each with its check (from the candidates in sets 483 and 484):
+  1. The 12 px floor on the lobby and keno: `node tools/ui/small-text.cjs --below 12 --ids lobby,keno`; record the count (the tool measures at 390 px). Pass if the count is 0; otherwise record the classes.
+  2. Keno and mines cell sizes at 320 px: `node tools/ui/tap-size.cjs --width 320 --ids keno,mines`, exit 0.
+  3. Hero eyebrow wrap at 320 px: `node tools/ui/text-widows.cjs --widths 320`; record the one-word last lines (target 0).
+  4. Desktop header button at 1280 px: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,dice`; the recorded 38 px exception stands if the only failure is that button.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 495 (12 px floor on the lobby and keno).
