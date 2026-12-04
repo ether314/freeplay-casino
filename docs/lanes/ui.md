@@ -32798,3 +32798,19 @@ Queue, each with its files and check:
   4. Keno at 1280 by 720: the Play button in view. Check: the same probe; record.
   5. Standing: keyboard on the lobby after the merges. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
 - Next: item 1 of set 454 (lobby tile PLAY buttons at 390 px).
+
+## Four-hundred-and-fifty-seventh set (2026-12-04): closes set 454; all five pass; queues set 455
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `tap-size.cjs --width 390 --ids lobby`, 23 targets, 0 under 44 px.
+- Item 2 PASS (measured): roulette's main button bottom is 708 px at 1280 by 720, in view.
+- Item 3 PASS (measured): dice's Roll button bottom is 638 px at 1280 by 720, in view.
+- Item 4 PASS (measured): keno's Play button bottom is 708 px at 1280 by 720, in view.
+- Item 5 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- No css or js change this set.
+- Queue for set 455, five items, each with its check:
+  1. Mines at 1280 by 720: Start or Cash out bottom recorded. Check: probe the visible action button's bottom; record.
+  2. Slots at 1280 by 720: the Spin button bottom recorded. Check: probe `.btn-spin` bottom; record.
+  3. Lobby at 1280 by 720: the first tile's PLAY visible. Check: probe the first tile's PLAY bottom; record (the first tile is at 886 px, so this is a scroll finding, no change).
+  4. Keyboard on dice and keno after the merges. Check: `node tools/ui/audit.cjs keyboard --ids dice,keno`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 455 (mines main button at 1280 by 720).
