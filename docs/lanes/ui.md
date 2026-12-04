@@ -29371,6 +29371,12 @@ Queue, each with its files and check:
   5. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
 - Next: item 2 (keno dock width at 1280).
 
+## Two-hundred-and-sixty-eighth set (2026-12-04): Vision 11-1 (keno result line after a round) shipped
+- Angle: the result line after a round, at 390 by 844 (not at rest). Dice's result stays in view (410 to 434 px). Keno's did not: 831 to 879 px after a play, partly off screen.
+- Fix: one `scrollIntoView({ block: 'nearest' })` at the end of keno's `play()` (UI-V11-1), with the existing keno scroll padding. After: result at 584 to 608 px and the top element at its centre, so the bet bar does not cover it.
+- Check: `node tools/lane/ship.cjs --smoke keno,dice,slots` plus this probe (round, then the result line in view and not covered).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the rest of the new Vision angle: slots, roulette and crash results after a round at 390 (same check).
 ## Two-hundred-and-seventy-second set (2026-12-04): keno dock matched to its board (UI-L272-1)
 - Queue item 2 (keno at 1280 by 768, reviewed): the sticky keno bet row was 360 px wide (x 460 to 820) under an 80-number board 380 px wide (x 450 to 830). Ten pixels inset on each side: over my 4 px threshold, so fixed.
 - Fix UI-L272-1 (css/app.css, the set 240 rule for `(min-width: 561px) and (max-height: 900px)`): `.game.keno .bj-panel > .bet-line` gets `width: min(100%, 380px); box-sizing: border-box`. Measured after: the dock matches the board exactly at 1280 (450 to 830) and at 1024 (322 to 702).
@@ -29384,3 +29390,75 @@ Queue, each with its files and check:
   4. Wheel at 1280 by 768 screenshot reviewed for a dock or width mismatch like UI-L271-1 (the wheel's dock is `.game.wheel-game .bj-panel`). Check: the dock's x-extent against its board or table within 4 px; fix only if not.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (progress at 390 screenshot).
+
+## Two-hundred-and-seventy-third set (2026-12-04): visual reviews of the queue; no further change
+- Item 1, progress at 390 (2x, reviewed): level, challenge, chest and feature cards read cleanly. One note, accepted: "mini-games" breaks at its hyphen across two lines. Ordinary line break; the copy is in the features lane's file, so no change from this lane.
+- Item 2, roulette at 390 (2x, reviewed): chips, total bet, Undo and Clear, and the second row (Repeat last and Spin) are centred in the dock. No issue.
+- Item 3, lobby at 1024 by 768 (reviewed): hero, claim card, progress panel and the games heading fit; nothing overlaps. No issue.
+- Item 4, wheel at 1280 by 768 (reviewed): the wheel, the table, the chips and Spin are visible; the bet row is not a sticky dock at this size, so there is no width mismatch like UI-L271-1. No change.
+- Item 5, closed with no action (no fix needed from items 1 to 4).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five reviews, each with its check:
+  1. Keno at 390 by 844 screenshot (2x), reviewed: the board, the pick row and the dock. Check: screenshot and review recorded.
+  2. Arcade at 1280 by 800 screenshot, reviewed. Check: screenshot and review recorded.
+  3. Progress at 1280 by 800 screenshot, reviewed. Check: screenshot and review recorded.
+  4. Dice at 1280 by 768 screenshot, reviewed for any dock or width mismatch. Check: the bet row's x-extent against the dice panel, within 4 px; fix only if not.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (keno at 390 screenshot).
+
+## Two-hundred-and-seventy-fourth set (2026-12-04): keno at 390 reviewed; cross-lane request for the bulbs
+- Item 1, keno at 390 by 844 (2x, reviewed): the board, the pick row, the Quick pick and Clear, and the Play dock read clearly. One finding: the top-left bulb of the board is cut in half by the frame. Cause: `css/scene.css:208` draws `assets/bg-keno.svg` with `background-size: cover`, and the bulbs are part of that art. The art lane owns the asset, so the ui lane did not change it; logged in `docs/lanes/cross-lane.md` as UI-L274-1.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Arcade at 1280 by 800 screenshot, reviewed. Check: screenshot and review recorded.
+  2. Progress at 1280 by 800 screenshot, reviewed. Check: screenshot and review recorded.
+  3. Dice at 1280 by 768 screenshot, reviewed for a dock or width mismatch: the bet row's x-extent against the dice panel within 4 px; fix only if not.
+  4. Keno at 1024 by 768 screenshot, reviewed for the same dock-width check as UI-L272-1 (the board and the bet row). Check: the bet row matches the board within 4 px.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (arcade at 1280 screenshot).
+
+## Two-hundred-and-seventy-fifth set (2026-12-04): queue closed; no further change
+- Item 1, arcade at 1280 by 800 (reviewed): the stacked status lines (Next in the arcade, Arcade 0 of 15, 9 mini-games, picks, level, chests) are the same stack already logged as cross-lane request UI-L218-1 for the features lane. Nothing new; no change from this lane.
+- Item 2, progress at 1280 by 800 (reviewed): the two-column grid of Level, Today's challenge, Daily chest and Daily bonus reads cleanly; nothing overlaps. No change.
+- Item 3, dice at 1280 by 768 (measured): the bet row is `static`, not a sticky dock, so there is no dock-width mismatch to fix (the panel is 780 px, the row 418 px, both inside the panel). Closed, no change.
+- Item 4, keno at 1024 by 768: already measured in set 272 (the sticky keno bet row matches the board at 322 to 702 px). Closed, no change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Lobby at 320 by 640 screenshot (1x), reviewed: the hero, the claim card and the tiles at phone width. Check: screenshot and review recorded.
+  2. Slots at 1280 by 800 screenshot (1x), reviewed: the cabinet and the Spin. Check: screenshot and review recorded.
+  3. Wheel at 390 by 844 screenshot (2x), reviewed: the wheel, the table and the bet row. Check: screenshot and review recorded.
+  4. Vault Rush at 1280 by 800 screenshot (1x), reviewed for the cabinet and the bet row; the board's Hold and Win shows only in the bonus, so this is the base game. Check: screenshot and review recorded.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (lobby at 320 screenshot).
+
+## Two-hundred-and-seventy-sixth set (2026-12-04): queue reviews done; wheel dock gap recorded, not changed
+- Item 1, lobby at 320 by 640 (reviewed): hero, claim card and Jump button sit inside the 16 px gutter; no sideways scroll. No change.
+- Item 2, slots at 1280 by 800 (reviewed): cabinet, reels, HUD and Spin fit; clear spacing. No change.
+- Item 3, wheel at 390 by 844 (reviewed, measured): the bet dock sits 2 px below the table's last row at this height. The dock is sticky, so at 844 px it is stuck to the viewport's bottom and its 8 px margin does not apply; at other heights the dock overlaps the table rather than leaving a gap. Same trade-off as set 240. Decision: no change; recorded.
+- Item 4, Vault Rush at 1280 by 800 (reviewed): drum reels, Hold and Win line, Turbo and Auto, the balance row and Spin fit the cabinet. No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five reviews, each with its check:
+  1. Roulette at 1024 by 768 (reviewed): the sticky roulette dock against the table after UI-L271-1. Check: screenshot and review recorded.
+  2. Dice at 390 by 844 (2x), reviewed for the dice panel's gap to the bet row, measured. Check: the gap is 8 px or more in flow, or the review records why not.
+  3. Keno at 1280 by 800 (1x), reviewed after UI-L272-1 (the bet row and the board). Check: screenshot and review recorded.
+  4. Lobby at 1280 by 800 (1x) after set 255 (no visible change since). Check: screenshot and review recorded.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (roulette at 1024 screenshot).
+
+## Two-hundred-and-seventy-seventh set (2026-12-04): queue reviews pass; no change
+- Item 1, roulette at 1024 by 768 (reviewed): the sticky dock now spans the table (x 72 to 950 against the table's 74 to 950). The chips sit over the bottom number row, the set 240 trade-off. No change.
+- Item 2, dice at 390 by 844 (measured): the bet row sits inside its panel, 1 px in from each side; no gap problem. No change.
+- Item 3, keno at 1280 by 800 (reviewed): the bet row matches the board (450 to 830) and sits below the chips at this height. No change.
+- Item 4, lobby at 1280 by 800 (reviewed): hero, claim card, progress panel and filter row line up. No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the visual review has found one real issue in this run (the roulette dock width, UI-L271-1) and one matching issue (keno, UI-L272-1). The rest read clean. Next items target the remaining surfaces not yet reviewed at a desktop width.
+- Queue, five reviews, each with its check:
+  1. Table games at 1280 by 800: Blackjack (`#/blackjack`) screenshot reviewed for a sticky dock or width mismatch (measure any sticky `.bj-panel` against its table). Check: screenshot, review and any dock measured within 4 px.
+  2. Baccarat at 1280 by 800: screenshot reviewed the same way. Check: as item 1.
+  3. Crash at 1280 by 800: screenshot reviewed for a dock mismatch (the crash `.bj-panel`). Check: as item 1.
+  4. Mines at 1280 by 800: screenshot reviewed for a dock mismatch. Check: as item 1.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (blackjack at 1280 screenshot).

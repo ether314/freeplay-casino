@@ -165,6 +165,8 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
     paint();
+    // UI-V11-1: after a round the result line is scrolled into view, above the sticky bet dock (scroll-padding in css/app.css)
+    message.scrollIntoView({ block: 'nearest' });
   }
 
   paint();
