@@ -27335,4 +27335,8 @@ Queue, each with its files and check:
 ## Seventy-first set (2026-12-04): grid keys
 - Item 1 PASS (390): Home on the tile grid moves focus from #/blackjack to the first tile, #/slots (js/lobby.js line 317 handles Home and End in the grid). 
 - Next: seventy-first item 2: End on the grid goes to the last tile shown (check: the last tile in the filtered list). Then item 3: with the Free play filter, the grid's arrow keys stay inside the filtered tiles (no focus on hidden tiles).
+- Item 2 PASS (390): End on the grid goes to the last shown tile.
+- Item 3 PASS (390): with the Free play filter (18 tiles) End lands on #/memory, a shown tile; no focus on a hidden tile.
+- Next: seventy-second set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
