@@ -25117,3 +25117,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirty-first set: complete. Item 1 fixed (UI-W436, the lobby's Back position). Item 2 passes. Items 3 (measured, CSS trim queued), 4 and 5 done.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-second set. First item: trim the first-paint CSS (UI-W437's queued item): measure which rules the first paint of the lobby needs, using coverage (Chrome devtools coverage via CDP), and decide the smallest safe cut.
+
+## Thirty-second Vision set (2026-12-04): what the first paint waits for on a slow link
+1. CSS the lobby's first screen uses (Playwright CSS coverage at 390 by 844): app.css 97 KB, 16% used; scene.css 102 KB, 2% used; 25 per-game stylesheets (1 to 25 KB each, about 130 KB together), 0% used. Measured. Pass as a measurement.
+2. Deferring the per-game stylesheets (media="print" until load) on a 400 kbit/s, 400 ms link: hero at 18.7 s, against 19.1 s. Deferring scene.css as well: 18.7 s. No real gain. Reverted (index.html is back to committed). Decision: the CSS is not the critical path.
+3. Request timeline (400 kbit/s, 400 ms): the CSS requests share the link with main.js, so app.css finishes at 8.4 s; main.js starts at 9.8 s, and the hero appears at 19.2 s, after main.js's static graph (about 35 modules: all minigames, the game modules, the slot maths and the progress and arcade features) has run. The lobby needs none of the minigame or game code to show its first screen.
+4. Decision: the fix is to load game and minigame modules when a game opens (dynamic import in js/main.js, `route()` and the `GAMES` table). js/main.js is shared by every lane, so it is a cross-lane change: queued for the games and features lanes to agree, with this measurement as the reason. Not made here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the thirty-third set (first item: measure the lobby's first paint with the minigame modules removed from the graph, in a scratch copy, to size the win before proposing the change).
