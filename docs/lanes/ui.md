@@ -35305,3 +35305,15 @@ Queue, each with its files and check:
   4. The Arcade hub at 1280 px (viewport). Read it. Check: the note records each defect or "none".
   5. Landscape at the phone size for the lobby. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` exit 0, or the recorded height limit only.
 - Next: set 510 item 1 (picture gaps at 390 px).
+
+
+## Five-hundred-and-thirtieth set (2026-12-04): closes set 529; queues set 530 (landscape checks at 667 by 375, keyboard, dice and keno)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 529 results: item 1 PASS at 844 by 390: css/app.css UI-L529-1 (landscape phones) tightens the hero margin (26 to 12 px), the section title (padding and size) and the search row. The first lobby tile now starts at 478 px (was 519 px after set 528, 561 px before set 527). Item 2 NOT NEEDED: the tile target was met. Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on lobby, dice, roulette, mines: 8 screens, 0 sideways, 0 main action below the viewport on the game screens, 0 dialogs with Close out of reach. The one finding is the lobby at 667 by 375: first tile top 776 px (the topbar wraps to 107 px there, so "Your numbers" stays on row 2). Decision: accepted, not changed; the fix at this width would hide a pill or the balance, and the lobby is a scroll page at that height. Screenshot at 844 by 390 checked: one-row topbar, compact hero, icon-only sound toggle.
+- Note: another session on this lane writes docs/lanes/ui.md with its own set numbering (set 508 to 509 on main). Notes conflicts came from that; this block was appended onto main's version by hand.
+- Queue for set 530, four items, each with its check:
+  1. Keyboard on the lobby after the landscape CSS (the heading and hero moved): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+  3. Landscape check on dice and keno: `node tools/ui/landscape-check.cjs --ids dice,keno`, exit 0 for the games.
+  4. Focus return at 390 on the lobby's search and filters is unchanged by CSS, so it is recorded only if the keyboard run in item 1 shows a problem; otherwise skip and write the reason.
+- Next: item 1 of set 530 (keyboard on the lobby).
