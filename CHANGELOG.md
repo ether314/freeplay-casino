@@ -1,3 +1,23 @@
+## UI lane: Roulette's chip values are 12 px (were 11 px)
+
+The chip values on Roulette's 48 px chips are 12 px at desktop widths (`css/app.css`, line 1278). The Roulette and Roulette Boost audits at 1024 and 1280 px are clean.
+
+## UI lane: No text under 12 px at 320 px on any route
+
+The 12 px text floor now holds at 320 px as well as 390 px (`small-text --below 12`: 0 items on all 284 routes at both widths). The phone-width rules that set 11 px and 11.2 px text now set 12 px: the lobby's filter chips, the arcade and progress tables (at 360 px and below), the Wheel's last header (at 340 px and below), and Baccarat's zone odds (`css/baccarat.css`, cross-lane for the games lane, logged). The lobby, arcade, progress, Wheel and Baccarat audits at 320 px are clean.
+
+## UI lane: No text under 12 px at 390 px on any route
+
+The last small labels are 12 px now: the lobby's hero eyebrow (12 px at phone widths, `css/app.css`), the tile pick label and the arcade tag (`css/minigames.css`, cross-lane for the features lane, logged). `small-text --below 12` reports 0 items across all 284 routes at 390 px. The lobby, arcade and progress audits at 320 and 390 px are clean.
+
+## UI lane: Progress card eyebrows at 12 px, and its middle dots stay off the line start
+
+The progress card's eyebrows (YOUR PROGRESS, LEVEL and others) are 12 px (were 11.5 px), `css/minigames.css`. The progress card's middle dots have a no-break space before them, so no dot starts a line at 320 px (`js/features/progress.js`). Both are cross-lane changes for the features lane, logged in `docs/lanes/cross-lane.md`. The progress audit is clean at 320 and 390 px.
+
+## UI lane: The lobby's tile badges are 12 px (was 11 px)
+
+The NEW and HOT badges on the lobby's tiles were 11 px; they are 12 px now, in both the base rule and the phone rule (`css/app.css`, lines 226 and 905). Text under 12 px on the site falls from 289 items to 9 (the rest are progress-card eyebrows and three lobby labels, recorded as the next items). The lobby audit at 320 and 390 px is clean.
+
 ## UI lane: Dice's Roll button clears the fold on a 390 by 844 phone
 
 At 390 by 844 the Roll button ended one pixel below the top of the fold's edge; the bet panel's top margin is now 8 px at phone heights (was 16 px), so Roll ends at 835 px. Layout, picture gap and keyboard checks on Dice all pass.
@@ -27,6 +47,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
+## Art lane: the bet stack's coin copy on 1x screens is sharper (32 px)
+
+The three-coin total bet stack is drawn 30 device pixels across on a 1x screen. Its 40 px copy read 40.3 dB there, under the 41 dB target. The new 32 px copy is lossless and reads 43.1 dB at that size, on desktops over 900 px wide and on 1x phones and tablets. The 1.5x and 2x copies are unchanged.
 
 ## Art lane: the sideways lobby's tiles and vault crown are sharp at 1.5x in wide windows
 
@@ -196,6 +220,38 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the SPIN pill is sharper on tall 1.25x desktops
+
+On a desktop window at least 901 px wide and 901 px high with a screen density from 1.1 to 1.49 (1920 by 1080 at 1.25x, for example), the Gem Rush SPIN pill now draws from a lossless 216 px copy, and the Boost pill from its 192 px copy. The base pill's 128 px copy was stretched to about 1.35 times its size there and read under 39 dB; the new copy reads 50 dB. Layout does not change.
+
+## Art lane: the reel symbols on sideways 1x phones draw from their 160 px copies
+
+On a 1x sideways phone from 701 to 900 px wide (844 by 390, for example), the reel's symbols now draw from their 160 px copies at 1.15 times the box, reading 43 to 48 dB. The diamond there drew a 144 px copy at 38.8 dB, under the bar, and now reads 42.9 dB. The seven gem moved from its 144 copy (40.5 dB) to its 192 copy (43.7 dB). The reel downloads less on those phones. Layout does not change.
+
+## Art lane: the seven gem's 144 and 192 px copies are lossless
+
+The seven gem's 144 and 192 px copies were lossy and read 40 to 41 dB at the boxes they draw on a 1366 by 768 window at 1.25x (128 px) and a 1280 by 720 window at 2x (191 px). They are now lossless from the same master: 45.0 dB at 128 px and 44.9 dB at 191 px, and 52.6 dB at 139 px on a sideways phone (was 43.7 dB). The copies download about 4 KB and 8 KB more. Layout does not change.
+
+## Art lane: the reel symbols on 1x tablets draw from their 144 px copies
+
+On a 1x tablet from 601 to 900 px wide and 501 px tall and up, the six sharp reel symbols now draw from their 144 px copies, not the 128 px copies, which read 39 to 43 dB at the 125 px box. The 144 copies read 43 to 47 dB there, at 1.15 times the box. Layout does not change.
+
+## Art lane: the SPIN pill and sheen are sized for 1x tablets and sideways phones
+
+On a 1x tablet or a sideways phone (601 to 900 px wide, density 1.09 or less), the SPIN sheen, base and Boost, now draws from a 64 px copy. The 128 px copy drew it at 2.21 times its box on a 1x tablet, and the 96 px copy at 1.65 times on a sideways phone. The 64 copies read about 50 dB at that box. The base SPIN pill on a 1x tablet also draws its 128 px copy, which reads 41.1 dB at that box, where the 192 copy read 39.9 dB at 1.39 times. Layout does not change.
+
+## Art lane: the Gem Rush Boost SPIN button and the reel symbols are sized for unzoomed desktops
+
+On a 1x desktop window at least 901 px wide and 901 px high (1920 by 1080 at 1x, for example), the Gem Rush Boost SPIN pill now draws from a lossless 144 px copy. Its 128 px copy was stretched to about 1.08 times its size there and read 40.8 dB; the new copy reads 43.2 dB. On the same windows the reel's sharp symbols draw from their 160 px copies instead of the 224 px copies. The 224 copies were 1.53 times the box, over the size limit, while the 160 copies are 1.10 times and read 42 to 46 dB. The diamond's 160 copy reads 40.6 dB there, just under the 41 dB target and over the 39 dB bar. The reel downloads less on those windows, and the symbols carry a little less detail than the 224 copies would have shown (the diamond's 224 copy reads 50.6 dB at that box). The Boost sheen on those windows draws a 64 px copy at 1x (49.6 dB, up from 40.6 dB) and a 96 px copy at 1.1 to 1.49 density (54.5 dB at 1.25x, up from 41.0 dB), where the 48 px copy drew. Layout does not change.
+
+## Art lane: the reel symbols read sharper at 145 to 224 px
+
+The six sharp reel symbols (ruby, topaz, amethyst, emerald, crown, bars) and the diamond now draw from 160 and 224 px copies in place of the 192 px copy on reel boxes from 145 to 224 device px. On a 1280 by 720 window at 2x the 192 copies read under 39 dB; the new copies read 41 dB or better at the sizes checked, except the diamond's 160 copy, which reads 40.6 dB at 146 px (above the 39 dB bar). Layout and timing do not change.
+
+## Art lane: the Gem Rush title plaque is sized to its screen
+
+The gold plate with the four gems now comes from a copy sized for the screen's density and for the short desktop windows, as the frame does. On a 1x screen the base plate downloads 27 KB instead of 132 KB, and the Boost plate 16 KB. At 2x the base plate is 56 KB and the Boost plate 53 KB. At 3x the base plate stays at 131 KB, because its copy has to be lossless to clear 41 dB at that size, and the Boost plate drops to 43 KB from 129 KB. Every copy matches the full-size plate at 41 dB or better.
+
 ## Art lane: the Gem Rush Boost frame is sized to its screen
 
 The Boost frame around the reels now comes from a copy sized for the screen's density and for the short desktop windows, as the base frame does. On a 1x screen it downloads 10 KB instead of 37 KB, and on a 2x screen 26 KB. A 3x phone downloads 39 KB, 2 KB more than before, and a 4x screen 45 KB. Every size reads at least 41 dB against the frame it replaces, and the frame looks the same.

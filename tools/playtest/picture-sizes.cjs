@@ -25,10 +25,7 @@ const LIMIT = 1.5;
 // on the largest. Decided: keep 384 px, no change.
 const ACCEPTED = [{ match: /^assets\/dice\//, reason: 'die family: 192 px at 1x and 2x (1.0 to 1.1 times, but the smallest four-dice box is 1.55), 384 px at 3x, where the smallest box is 2.06 times (RA, RC, PM)' },
   { match: /^assets\/machine\/spin-gem(-boost)?\.webp$/, reason: 'the SPIN pill (base and Boost) at 1x draws at 97 to 138 device px, where 256 px is 1.85 to 2.65 times; a 144 px copy would fit, but its media query is the ui lane\'s css/scene.css for about 6 KB (SE, not done)' },
-  { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' },
-  // queue 428 items 12 and 13 (art lane): read as border images since queue 428 item 10. Each draws at 251 CSS px (the frame, 1024 px, slice 98 of 24) or
-  // 152 (the plaque, 480 px, slice 57 of 18) times the zoom times the density: 5.8 times at 1280 by 800 at 1x (0.7 zoom), 3.1 at 1280 by 720 at 2x. Re-cut per density, as the bezel was (item 9)
-  { match: /^assets\/machine\/gemrush-plaque(-boost)?\.webp$/, reason: 'queue 428 item 13: the plaque (480 px, border 18 px over slice 57) draws at 152 CSS px times the zoom times the density: 4.5 times at 1x on a short window, 2.4 at 2x; to be re-cut per density like the bezel' }];
+  { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' }];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
 
 const server = http.createServer((req, res) => {

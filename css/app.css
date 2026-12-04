@@ -223,7 +223,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
 
 .tile-play { align-self: start; }
-.badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 11px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+.badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 12px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
 .shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%); transform: translateX(-120%); }
 @media (hover: hover) { .tile:hover .shine { transform: translateX(120%); transition: transform 0.9s ease; } }
 .art-slot { height: 188px; }
@@ -618,7 +618,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
 @container (max-width: 620px) {
   .hero-gems { opacity: 0.2; width: 80%; }
-  .hero-eyebrow { font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.1em; white-space: nowrap; }
 }
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
@@ -674,7 +674,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .game-head { flex-wrap: wrap; row-gap: 2px; }
   .game-head > .small { flex: 1 0 100%; order: 3; text-align: left; }
 
-  .hero-eyebrow { font-size: 11px; letter-spacing: 0.06em; padding: 3px 10px; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 10px; } /* UI-L149-3: 6 px left the 44 px pills almost touching; 10 px separates them */
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
 
@@ -684,7 +684,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
   @media (min-width: 361px) { .filter { white-space: nowrap; font-size: 12px; letter-spacing: 0.04em; } }
   /* UI-W347-1: at 320 px the pills wrapped to three lines ("Player-" / "favored · 127"); one line each now, at 11.5 px */
-  @media (max-width: 360px) { .filter { white-space: nowrap; font-size: 11.5px; letter-spacing: 0.03em; padding: 6px 9px; } }
+  @media (max-width: 360px) { .filter { white-space: nowrap; font-size: 12px; letter-spacing: 0.03em; padding: 6px 9px; } }
 
   .tile-play { min-height: 44px; display: flex; align-items: center; justify-content: center; }
 
@@ -723,7 +723,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (max-width: 360px) {
-  .hero-eyebrow { font-size: 11px; letter-spacing: 0.04em; white-space: normal; line-height: 1.35; border-radius: 14px; padding: 4px 12px; text-align: center; max-width: 100%; text-wrap: balance; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.04em; white-space: normal; line-height: 1.35; border-radius: 14px; padding: 4px 12px; text-align: center; max-width: 100%; text-wrap: balance; }
 }
   .ck-dice { gap: 10px; }
   .btn-ghost { min-width: 44px; }
@@ -902,7 +902,7 @@ body .bac-zone-odds { text-wrap: balance; }
   body .bac-zone-odds, body .pc-label, body .dice-scale { font-size: 13px; }
 }
 
-@media (max-width: 480px) { .badge { font-size: 11px; } }
+@media (max-width: 480px) { .badge { font-size: 12px; } }
 
 @media (max-width: 480px) {
 
@@ -1061,7 +1061,7 @@ body .bac-zone-odds { text-wrap: balance; }
 
 @media (max-width: 560px) { body .pg-table th, body .pg-table td { padding-left: 4px; padding-right: 4px; } }
 @media (max-width: 360px) {
-  body .pg-table { font-size: 0.7rem; }
+  body .pg-table { font-size: 0.75rem; }
   body .pg-table th, body .pg-table td { padding: 6px 1px; }
 }
 
@@ -1157,7 +1157,7 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 341px) and (max-width: 400px) { body .wheel-table th:last-child { white-space: normal; } }
 body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header ("Pays on your stake") no longer pulls the one-line headers out of line; all three share a bottom edge */
 /* UI-W429-11: at 340 px and under the "Pays on your stake" header may wrap; with nowrap, the table ran past the screen under WCAG text spacing (sideways scroll at 320 by 568) */
-@media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 11px; white-space: normal; } }
+@media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 12px; white-space: normal; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */
 @media (max-width: 560px) { .game.wheel-game .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
 @media (min-width: 341px) and (max-width: 560px) { .game.wheel-game .bet-line { flex-wrap: nowrap; gap: 4px; } .game.wheel-game .bet-line > .btn-primary { padding-left: 12px; padding-right: 12px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 6px; } }
@@ -1275,7 +1275,7 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
   /* UI-V27-1: the chip row and the bet line share one row, so the dock is one line shorter and the outside-bet row clears it at 1280 by 800. 48 px chips keep the taps above 44 px; the row wraps back to two lines when the window is narrower than about 860 px. */
   .game.roulette .bj-panel { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .game.roulette .chips { flex-wrap: nowrap; gap: 10px; }
-  .game.roulette .chips .chip { width: 48px; height: 48px; font-size: 11px; }
+  .game.roulette .chips .chip { width: 48px; height: 48px; font-size: 12px; }
   .game.keno .bj-panel > .bet-line { position: sticky; bottom: 0; z-index: 6; margin-top: 14px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); width: min(100%, 380px); box-sizing: border-box; }
   /* UI-V32-1: the keno bet line can only stick against its panel, and it is the panel's last child, so it had no room and Play ended at 828 and 831 px at 561 and 760 px wide. The panel is display: contents from 561 px up (as it is on phones), so the line sticks to the screen: Play ends at 788 px at 561, 640 and 760 px wide, 768 at 1280 by 800, 756 at 1024 by 768. */
   .game.keno .bj-panel { display: contents; }
@@ -1327,3 +1327,6 @@ body .td-pick .td-odds { display: block; }
 /* UI-V449-3: with a query typed, the search box keeps 36 px on its right, so the native clear control never sits on the text. The empty box (placeholder shown) keeps its padding. */
 body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 /* UI-V450-1: the lobby's prose is EB Garamond (owner, 2026-11-24). The tile blurbs had fallen back to the body's sans; at 14 px the serif fits the same two lines (390 px: 3-line blurbs fell from 22 to 3 of 280). */
+
+/* UI-K503-1: at desktop widths the keno bet dock sat at the left edge while the board and chips are centred (328 px against 640 px at 1280 by 800). Auto side margins centre the dock; on phones the dock is full width, so nothing moves. */
+.game.keno .bj-panel > .bet-line { margin-left: auto; margin-right: auto; }
