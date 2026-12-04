@@ -1184,3 +1184,6 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 
 /* UI-W38-1 (fortieth set item 2; forty-first set item 2; forty-third set): every dialog's action row (Close) follows its text at every width instead of sticking over the last lines, so a reader sees the whole text at rest */
 .modal .modal-actions { position: static; margin: 18px 0 0; padding: 0; background: none; bottom: auto; }
+
+/* UI-W48-1: the result line draws above the coin shower (its fixed layer is z-index 60), so a win reads through the coins (REVIEW: Let It Ride win at 390 px) */
+.dice-message { position: relative; z-index: 61; }

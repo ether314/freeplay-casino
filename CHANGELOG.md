@@ -1,3 +1,7 @@
+## UI lane: a win's result line reads over the coin shower
+
+The result line under the game's controls (for example "Pair of tens or better. You win ₿18.00." in Let It Ride) now draws above the coin shower, so the words stay readable while the coins fall past them.
+
 ## Art lane: the phone stage's backdrop is sharper at 1x
 
 On a phone at 1x (a standard screen, not a retina one), the Gem Rush stage's backdrop reads 42 dB against its master at the drawn size, up from 39.5. The picture is about 30 KB larger, and only 1x phones download it; 2x and 3x phones are unchanged.

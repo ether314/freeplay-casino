@@ -26705,5 +26705,10 @@ Queue, each with its files and check:
 2. REVIEW.md line 62, Edge Walk win at 390 by 844: the same measurement on the achievement toast and the result line. Check: as item 1.
 - Next: forty-eighth-set item 1 (Let It Ride result-line hit test).
 
+## Forty-eighth set results
+1. Let It Ride win (REVIEW.md line 27) measured at 390 by 844 with `coinShower(110)` fired from the page: the result line's hit test (centre and both edges) returns the line itself, so the shower takes no pointer input. The screenshot showed the coins drawn over the words. Fix (UI-W48-1, `css/app.css`): `.dice-message { position: relative; z-index: 61 }`, above the shower's fixed layer (z-index 60). Re-screenshot: the words read over the coins. The rule applies to every game's result line, so the audit covered `letitride` and `dice` at 390.
+2. Edge Walk (REVIEW.md line 62): not yet measured; the same rule covers its result line, so its check is a re-screenshot after the ship.
+- Forty-eighth set: item 1 fixed; item 2 queued.
+
 ## Next
-- Forty-eighth set item 1. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Forty-eighth set item 2 (Edge Walk re-screenshot after the rule), then write the forty-ninth set. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
