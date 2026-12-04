@@ -24745,6 +24745,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: Dice stays in flow in landscape, so it scrolls to its bet panel. This is a recorded landscape limit (the 499 count), not a fault. The queued "compact the felt" item is dropped (it cannot be met at this height); Craps has the same constraint and stays in flow.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set from the lane goal, starting with a check that is not one of the landscape sweeps already recorded.
+## Press-sweep at 844 by 390, full list (2026-12-04)
+- `tools/ui/press-sweep.cjs` now takes `--height` (default 844, unchanged for the portrait run).
+- Batches 1 to 6 (routes 1 to 240): 0 gaps. Batch 7 (routes 241 to 300): 4 gaps, all on `.arcade-sort`. Those headers had their press only inside the phone-width block (up to 768 px), so they had none at 844. Fixed (UI-W429-10, `css/app.css`): the press rule now sits outside the block, at every width. Rerun of batch 7: 0 gaps (326 controls pressed, 27 covered and skipped). Arcade audit at 320 and 390: clean.
+- The full list at 844 by 390 is clean: 0 gaps remain.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the twenty-first set: write it from what the sweeps can't see (a real phone's press with touch) is person-only; take the next Vision item: check the press state of the `.btn` family at 320 by 568 with `press-sweep --width 320 --height 568` in batches.
 
 ## UI-W420 result (2026-12-04): keyboard focus under the sticky dock on six games (fixed by scroll padding, scoped)
 - Finding: with the bet dock sticky in landscape (UI-W417-1), Tab stops under it were hidden: at 844 by 390, keno 39 of 40, roulette 26 of 40, sicbo 16 of 39, pickthree 20 of 40, mines 7 of 38, crash 0 of 39.

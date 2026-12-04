@@ -34,7 +34,7 @@ const { chromium } = require('playwright');
 
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
-  const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width, height: Number(opt('--height', '844')) }, deviceScaleFactor: 1 });
 
   async function recheck(route, index) {
     await page.goto('http://127.0.0.1:8765/#/' + route, { waitUntil: 'load' });
