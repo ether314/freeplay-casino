@@ -28075,3 +28075,33 @@ Queue, each with its files and check:
   4. The dice page at 390 by 844: the mode toggles "Roll under" and "Roll over" are 44 px tall or more (probe).
   5. The Gem Rush HUD's BALANCE value at 1280 by 800 stays on one line for a ₿1,000.00 balance (set the text and probe the line count).
 - Next: Vision item 1 (the Paytable's pays column at 390 by 844).
+
+## Two-hundred-and-twentieth set (2026-12-04): the set 219 queue checked; one check kept as a layout decision; five new items
+- Item 1, the Paytable's pays cells at 390 by 844: 24 cells, each on one line. Pass.
+- Item 2, the lobby's tile-play pills at 320 by 568: all 280 inside their tiles. Pass.
+- Item 3, the roulette bet line at 320 by 568: it wraps to three rows: Undo (392 px), Clear and Repeat last (446 px), Spin (500 px). The check as written ("Undo and Repeat on one row") fails. Decision: keep the wrap. Every control is 46 px or taller, and none overlaps; the bet line is the only place its controls live, so the wrap groups them by use. Recorded; no change.
+- Item 4, the dice Roll under and Roll over toggles at 390 by 844: 46 px each. Pass.
+- Item 5, the Gem Rush balance value at 1280 by 800 with ₿1,000.00: one line, 25 px, no overflow. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The roulette bet line at 390 by 844: no control is narrower than 44 px (probe each `.bet-line button`'s width).
+  2. The lobby's filter tabs at 390 by 844: none wraps its label onto two lines (probe each tab's line count).
+  3. The slots' Paytable dialog at 1280 by 800: the dialog is no taller than 800 px (probe its height).
+  4. The progress page's achievement grid at 1280 by 800: each card is at least 200 px wide (probe `.pg-ach` widths).
+  5. The Gem Rush cabinet at 390 by 844 with a ₿1,000.00 WIN: the WIN amount stays inside its cell (set the text and probe; the `long` class rule from set 208 applies once the games lane sets it).
+- Next: Vision item 1 (the roulette bet line buttons' widths at 390 by 844).
+
+## Two-hundred-and-twenty-first set (2026-12-04): the set 220 queue checked, all pass; five new items
+- Item 1, the roulette bet-line buttons at 390 by 844: Undo 68 px, Clear 68 px, Repeat last 114 px, Spin 98 px wide; all 46 px tall (Spin 56). Pass.
+- Item 2, the lobby's filter tabs at 390 by 844: each label on one line. Pass.
+- Item 3, the Paytable dialog at 1280 by 800: 720 px tall, inside 800. Pass.
+- Item 4, the progress achievement cards at 1280 by 800: 35 cards, each 205 px wide (200 or more). Pass.
+- Item 5, a ₿1,000.00 WIN at 390 by 844: 136 px inside a 145 px cell at the default 30 px. Pass. At 320 px the same amount (136 px in a 112 px cell) would overflow; that is the games-lane `long` request already logged (set 208, `docs/lanes/cross-lane.md`), not a new finding.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The progress page's achievement cards at 390 by 844: each card's title stays on two lines or fewer (probe the first text line of each `.pg-ach` title).
+  2. The lobby hero at 390 by 844: its title and subtitle sit inside the hero box (probe both against the hero's rectangle).
+  3. The Gem Rush HUD at 390 by 844 with a ₿1,000.00 WIN: the WIN cell's height is unchanged from the default (probe the cell's height before and after setting the text).
+  4. The wheel's Spin at 1280 by 800: the Spin button is 44 px tall or more on screen (probe; the desktop cabinet scale, set 215, applies to the wheel too if it is scaled).
+  5. The sound toggle button in the header at 320 by 568: 44 px or taller (probe `.sound` toggle).
+- Next: Vision item 1 (the progress achievement titles at 390 by 844).
