@@ -23984,3 +23984,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 5. Landscape focus rings: each of the five filter tabs shows a 2px solid white outline on `:focus-visible` at 844 by 390. Pass. The keyboard audit has no height option, so this is a separate probe.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 3 (result-overlap at 320 by 568).
+
+## UI-W385 result (2026-12-04): sixth Vision set, item 1 (mines and crash result lines at 844 by 390)
+- `result-contrast --ids mines --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Win 19.20:1, lose 10.28:1. Tries 2 to 4 ended in a click timeout because the round had already ended (the script's own timing, not a fault); the two outcomes were reached.
+- `result-contrast --ids crash --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Lose 10.18:1, win 9.35:1.
+- Decision: no change. The 10.28:1 and 10.18:1 lose colours and the win colours are well clear of 4.5:1.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 2 (keno and horses at 844 by 390), then item 4 (lobby caption hover at 844 by 390, background).
