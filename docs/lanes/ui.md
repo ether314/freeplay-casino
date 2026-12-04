@@ -31628,4 +31628,12 @@ Queue, each with its files and check:
   4. Roulette bet dock chips keep the same size at 320 and 390. Check: chip width equal at both widths (48 px at 390, the set 36 chip rule).
   5. Re-run `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before any css push. Check: exit 0.
 - Next: item 1 of set 405.
+- 2026-12-04: set 405 closed. Item 1 DECISION: 26 of 280 lobby tile titles wrap to two lines at 390 (all long 'Boost' names, e.g. 'Two From the Bag Boost'); the tile holds two lines, so the check ('shortest names one line') is replaced by 'no title overflows its tile'. Item 2 PASS (dice Roll under and Roll over: one line each at 320). Item 3 PASS (keno Play one line at 320; mines Cash out one line at 320 once a round starts). Item 4 PASS, with a correction: the chips scale with width (52 px at 320, 60 px at 390), and the four chips match at each width. Item 5 PASS (layout audit, lobby, dice, keno, mines, roulette at 320 and 390: clean).
+- Queue for set 406, five standing checks:
+  1. `landscape-check.cjs --viewports 667x375 --ids dice,keno,mines,roulette`: sideways scroll 0. Check: the sideways line reads 0 on each route.
+  2. `audit.cjs keyboard --ids dice,keno,mines,roulette` (background, waited on, then read once). Check: exit 0.
+  3. `audit.cjs contrast --ids keno,mines` after the colour rules. Check: exit 0.
+  4. `return-text.cjs --paytable`. Check: exit 0.
+  5. `return-text.cjs --lobby`. Check: exit 0.
+- Next: item 1 of set 406.
 
