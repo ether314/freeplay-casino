@@ -27212,3 +27212,14 @@ Queue, each with its files and check:
 3. Record the reload decision above as final (done in set 62 item 3).
 - Next: sixty-third-set item 1 (Tab from the field reaches the first tile).
 
+## Sixty-third set results (2026-12-04)
+- Item 1: PASS. At 1280 by 800, Tab from the search field (query "dice") lands on the first tile, #/diceclimb. No trap.
+- Item 2: PASS without a change. The count line (js/lobby.js, `#search-count`) already has aria-live="polite", and so does the no-match line. Nothing to add.
+- Next: sixty-third-set item 3 is recorded as done in set 62; the lane writes set 64 next, from the Vision list, when this set is shipped.
+
+## Sixty-fourth set (2026-12-04), each with its check
+1. The count line announces the query on return: after a round trip, the count line text is "68 games match “dice”" (already PASS, recorded in set 61 item 3). Check: keep as regression on the next lobby change.
+2. The lobby search field's placeholder on a phone width names the slash shortcut only on desktop (already so). Check: at 390, the placeholder reads "Search 280 games" without "(press /)". Measure with the probe before any change.
+3. Vision: a short "Back to your search" hint when a remembered query restores. Check: after a round trip, a hint line shows "Showing your search" for one visit only. Not started; decide with the owner's taste recorded in notes first.
+- Next: sixty-fourth-set item 2 (placeholder at 390).
+
