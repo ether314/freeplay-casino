@@ -34756,3 +34756,12 @@ Queue, each with its files and check:
 - Item 1, Keno, Mines and Roulette at 320 by 568 (viewport): read. Keno and Mines: no defect. Roulette: the wheel was hidden. The sticky bet panel (pinned to the viewport bottom) covered its 288 px box. Fixed: UI-L498-1 in `css/app.css`, panel static on screens 600 px tall or less. Probe: wheel hit at three points, 255 px visible, sideways 0. 390 by 844 unchanged (sticky, wheel 358 px visible).
 - Decision: release the sticky Roulette panel on short phones only (the same trade as Keno's bar: Spin is one scroll away, the wheel is the game's signature). Rejected: shrinking the wheel, since the panel is 253 px and a 568 px screen cannot fit both above the fold.
 - Note: the first capture was at 1.5 s and showed a blank wheel area; at 3 s the wheel is drawn, so the blank was the 3D load, not the defect. The fix is for the panel.
+## Five-hundred-and-sixteenth set (2026-12-04): closes set 515; queues set 516 (the 340 px rule's edge, and the bet rows at 360)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 516, five items, each with its check:
+  1. The lobby header at 340 by 600 and at 341 by 600 (the edge of `UI-H510-1`): a probe reads the header height at each width. Check: both are 120 px or less, and neither scrolls sideways; record both figures.
+  2. Keno's bet row at 340 by 600 and 341 by 600 (the edge of `UI-K513-1`): the dock probe of set 514. Check: every item inside the dock at both widths.
+  3. The bet rows at 360 by 740 for mines, roulette, blackjack and dice: the same dock probe. Check: no item outside its dock.
+  4. The lobby's search row at 340 by 600: screenshot read by eye; record. Check: as the earlier screen reviews.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 516 (the lobby header at 340 and 341 px).
