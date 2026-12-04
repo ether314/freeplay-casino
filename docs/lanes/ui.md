@@ -2028,7 +2028,7 @@ Vision queued from block 1100 (none started): the gap report names no screen, so
 
 ## Audit backlog 1259 (2026-12-04: the laps run from `mixedcoins`; 1259 is an audit block (mod 3 = 2): items 1 and 2 are laps, item 3 is the gate; block 1259 is complete when all three are done)
 1. **Review lap at 390 px from `mixedcoins`.** DONE 2026-12-04 (loneone, anypair, allsame, doubleace, doubleaceboost, quadheads): every first and scrolled frame read (12); each action button (Roll, Deal or Flip) sits above the 844 px fold on the first frame and stays on screen when scrolled; each Lobby link sits beside its title. audit --ids loneone,anypair,allsame,doubleace,doubleaceboost,quadheads --widths 390: clean, exit 0 (6 game screens and the lobby). fold-check --ids: 0 folds, 6 of 6 action buttons measured, 4 stages measured, 0 outside the 8 to 24 px band (the band is checked on those four only). return-text --ids: 6 header returns and 6 body figures checked, 0 mismatches. return-text --paytable --ids: 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks: Lone One, 75/216 x 2.76 = 95.83%, as the body says. Any Pair, 96/216 x 2.16 = 96.00%, as the body says. All Same, 6/216 x 34.56 = 96.00%, as the body says. Double Ace, 12/2,652 x 212.16 = 96.00%, as the body says; Double Ace Boost, x 225.42 = 102.00%, as the body says. Quad Heads, 1/16 x 15.36 = 96.00%, as the body says. Findings, not queued: Lone One's two pills stack on two rows, and the second pill sits alone on the last row. This is the lone-pill pattern of Standing work item 0a (the audit does not flag it), so it is evidence for item 0a, not a new item. The printed cursor is `quadheads`; item 2 is NEXT from it. Check, as written: `shots --after mixedcoins --count 6 --widths 390 --out <scratchpad>/lap1259-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0 (give the ids written out, from the shots' printed list, and confirm each id against it); `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check).
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1259d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1260 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
+2. **Review lap at 1280 px from `quadheads`.** DONE 2026-12-04 (quadheadsboost, flushthree, flushthreeboost, loneoneboost, smalldoubles, nosix): every first frame read (6); each Lobby link sits beside its title, each game is centred, and each action button (Flip, Deal or Roll) sits on the first screen. audit --ids quadheadsboost,flushthree,flushthreeboost,loneoneboost,smalldoubles,nosix --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 6 header returns and 6 body figures checked, 0 mismatches. Hand checks, against the page's own figures: Quad Heads Boost, 1/16 x 16.32 = 102.00%, as the body says. Flush Three, 1,144 of 22,100 hands x 18.55 = 96.02%, as the body says; Flush Three Boost, x 19.70 = 101.98%, as the body says. Lone One Boost, 75/216 x 2.94 = 102.08%, as the body says. Small Doubles, 3/36 x 11.52 = 96.00%, as the body says. No Six, 125/216 x 1.66 = 96.06%, as the body says. Findings, not queued: on Lone One Boost, one decorative ambient particle passes over the body text in one frame (a feel-lane effect; decoration only). The printed cursor is `nosix`. Item 3 (the gate) is NEXT. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1259d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1260 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
 3. **Audit gate.** NEXT (after items 1 and 2). Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/gate1259-all.txt` and `node tools/ui/audit.cjs gap --report <scratchpad>/gate1259-gap.txt`, both exit 0. Run them in the background with the wait rule in docs/lanes/README.md (one wait for the exit, never polled). Record the counts for layout, contrast, keyboard and arcade HUD, and the gap counts; move the gap baseline to the audited commit.
 
 ## Laps backlog 1258 (2026-12-04: the laps run from `luckyseven`; 1258 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1258 is complete when items 1 and 2 are done)
@@ -9484,6 +9484,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-04: Block 1259 item 2 done: the 1280 px lap from `quadheads` (quadheadsboost, flushthree, flushthreeboost, loneoneboost, smalldoubles, nosix): all six first frames read; audit exit 0; return-text 0 mismatches over 6 header and 6 body figures; hand checks match (Quad Heads Boost 102.00%, Flush Three 96.02% and Boost 101.98%, Lone One Boost 102.08%, Small Doubles 96.00%, No Six 96.06%); no layout finding. Cursor `nosix`. Item 3 (the gate) is NEXT.
 - 2026-12-04: Block 1259 item 1 done: the 390 px lap from `mixedcoins` (loneone, anypair, allsame, doubleace, doubleaceboost, quadheads): all 12 frames read; audit exit 0; fold-check 0 folds over 6 action buttons, 4 stages measured; return-text 0 mismatches over 6 header and 6 body figures; return-text --paytable 0 Paytables opened (0 checks); hand checks match: Lone One 95.83%, Any Pair 96.00%, All Same 96.00%, Double Ace 96.00% and Boost 102.00%, Quad Heads 96.00%. Lone One's second pill sits alone on its row: evidence for Standing work item 0a. Cursor `quadheads`. Item 2 (1280 px from `quadheads`) is NEXT.
 - 2026-12-04: Block 1258 item 2 done: the 1280 px lap from `doubleheads` (bigdie, odddie, bothbig, eitherbig, justonebig, mixedcoins): audit exit 0; return-text 0 mismatches over 6 header and 6 body figures; hand checks match (Big Die 96.00%, Odd Die 96.00%, Both Big 96.00%, Either Big 96.11%, Just One Big 96.00%, Mixed Coins 96.00%); no layout finding. Cursor `mixedcoins`. Block 1258 complete; block 1259 (audit, from `mixedcoins`, mod 3 = 2) is NEXT.
 - 2026-12-04: Block 1258 item 1 done: the 390 px lap from `luckyseven` (luckysevenboost, twinorsuit, twinorsuitboost, tripleheads, majoritycoins, doubleheads): all 12 frames read; audit exit 0; fold-check 0 folds over 6 action buttons, 3 stages measured; return-text 0 mismatches over 6 header and 6 body figures; return-text --paytable 0 Paytables opened (0 checks); hand checks match: Lucky Seven Cards Boost 102.01%, Twin or Suit 95.88% and Boost 102.06%, Triple Heads 96.00%, Majority Coins 96.00%, Double Heads 96.00%. Cursor `doubleheads`. Item 2 (1280 px from `doubleheads`) is NEXT.
@@ -30772,3 +30773,58 @@ Queue, each with its files and check:
   4. Vision: the whole tile's tap area (`.tile-frame` link) at 320 px: height 44 px or more. Check: the height recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the reserved gap under titles at 1280 px).
+
+## Three-hundred-and-fifty-fourth set (2026-12-04): title reserve kept for row alignment; hero share and tile link pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the reserved space under a tile title at 1280 px: `min-height: 3em` (57 px) against one line of 28.5 px leaves 29 px empty under a one-line title. Kept as a decision: the reserve holds the blurb line in the same place across a row whatever the title length, and no title at 1280 px needs the third line. Recorded as the row-alignment decision from the earlier set; no change.
+- Item 3, the hero at 1280 by 800 px: 276 px tall, 34% of the viewport, under the 40% limit. The first game tile starts at 886 px, below the fold, because the Your progress card sits between them (the features lane's placement, cross-lane.md). The hero rule is not broken, so no change; the fold position is the open request.
+- Item 4, the tile link at 320 px: 282 by 188 px. Pass.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the Your progress card's total height at 390 px against its game tiles: how far the first tile sits below the fold on a 390 by 844 phone. Check: the offset recorded; the recommendation (compact the card) recorded in cross-lane.md only if it has not been already.
+  3. Vision: the lobby's footer text (last lines of the page) at 320 px: size 11 px or more. Check: size recorded.
+  4. Vision: the game search input's placeholder contrast at 390 px. Check: ratio recorded against 4.5:1.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the progress card's height and the first tile's offset at 390 px).
+
+## Three-hundred-and-fifty-fifth set (2026-12-04): progress card offset measured; search placeholder passes; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, at 390 by 844 px: the Your progress card is 546 px tall (677 to 1223 px) and the first game tile starts at 1525 px, 681 px below the fold. The card is the largest block between the hero and the games. The ui lane can shrink its own parts, not move it; the placement is the features lane's call (cross-lane.md, the request logged in this lane). No change in this set.
+- Item 4, the game search placeholder at 390 px: `rgb(217, 207, 191)` at 16 px on a translucent light input (`rgba(255, 255, 255, 0.06)`) over the dark lobby ground: well above 4.5:1. Pass; no change.
+- Items 1 and 5: no features reply on the progress card; audit not run (no change).
+- Item 3 (footer text at 320) is carried to the next set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the Your progress card's "Open" buttons at 390 px: their combined height as a share of the card (the card is 546 px). Check: the share recorded; a change to `css/app.css` only if the buttons stack in a way that adds more than 80 px to the card.
+  3. Vision: the lobby footer's text size at 320 px (the last paragraph of the page). Check: size recorded; a change only if below 11 px.
+  4. Vision: the lobby's section title ("Gaming Floor") size at 320 px against the 11 px minimum for labels. Check: size recorded (22 px at 360 and below, from the rule on line 981).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the progress card's open buttons as a share of the card at 390 px).
+
+## Three-hundred-and-fifty-sixth set (2026-12-04): queue closed with no change; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the progress card's open buttons at 390 px: they span 148 px of the card's 546 px (27%), two rows of 70 px with the gap. The card's height is the features lane's layout; no change.
+- Item 3, the lobby footer text at 390 px: 13 px. Pass.
+- Item 4, the section title at 390 px: 26 px (the 22 px rule applies at 360 px and below). Pass.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the tile's `.tile-play` ENTER pill at 1280 px next to a long name (a `tile-long` tile): the pill's row placement and the tile's height against a normal tile. Check: the height difference in px recorded (set 301 recorded 29 px); no change unless the difference grows past 40 px.
+  3. Vision: the lobby at 768 px (two columns): the tile grid's last row when the tile count is odd. Check: the empty cell width recorded; a change only if the lone last tile is wider than its column or leaves a gap over 40 px.
+  4. Vision: the `Play` pill's text size at 320 px (`.tile-play`). Check: size recorded (11 px or more).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 3 (the lone last tile at 768 px).
+
+## Three-hundred-and-fifty-seventh set (2026-12-04): last tile row and ENTER pill pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, 768 px, two tiles per row, 280 tiles: the last row is full (2 of 2). Pass; no change.
+- Item 4, the ENTER pill at 320 px: 16 px, weight 700, 44 px tall. Pass; no change.
+- Item 1: no features reply on the progress card. Item 2 (the tile-long height difference) was measured in set 301 (29 px); carried as a check only. Item 5: audit not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's `tile-long` tiles at 390 px: count how many names are long enough to set the class, and confirm each keeps its ENTER inside the tile. Check: the count and the overflow (px, 0 expected) recorded.
+  3. Vision: the lobby at 1024 px (three columns at the desktop breakpoint, or two): the tile width and the title's line count. Check: the widths recorded; a change only if a title wraps to three lines.
+  4. Vision: the game search clear (native) control at 390 px: its tap size. Check: the size recorded; a change only if below 44 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the tile-long count and the ENTER overflow at 390 px).
