@@ -29660,3 +29660,11 @@ Queue, each with its files and check:
 - The Paytable visual review found one real defect (set 286, shipped 4bfe1938); the numeric checks had passed the 4 px gap because they measured cell boxes, not the text. Lesson for the lane: a visual review of each dialog at the smallest width is worth doing, and the review should be paired with a text-extent measurement (Range rects), not cell boxes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: a visual review of one Paytable with a wider table (the bonus games at 320 by 568), then the win banner mid-animation.
+- Set 288, wide Paytable check at 320 by 568: the only Paytable with five columns is slots (Gem Rush), already reviewed and fixed in set 286. No other Paytable has that many columns. Recorded; no change.
+- Next: the win banner mid-animation at 390 (screenshot at about 1 s, judged by eye).
+- Set 289, visual review of the win banner mid-animation at 390 by 844 (screenshot 1 s in, judged by eye): the title (DICE HIGH ROLLER) and the counting amount (₿117.81) read clearly over the dimmed game; the ribbon and rays are clean. One nit: the faint "Roll under / Roll over" text shows through behind the amount. Decision: no change. The banner lasts 3.8 s and dims the game by design, and the amount is legible.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: a visual review of the lobby's Your numbers dialog at 320 by 568 (screenshot, judged by eye), then the Paytable of a 4-column game at 320.
+- Set 290, visual review of "Your numbers" at 320 by 568 (screenshot, by eye): labels and values align, long labels ("Paid back per ₿1 wagered", "On Turbo or Auto spins") wrap cleanly, dashes read as empty values. One nit: the "This session" value breaks after "₿0.00 ·", which splits the pair across two lines. Decision: readable as it is; no change (the copy belongs to the features lane's session row).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: a visual review of one 4-column Paytable at 320 by 568 (for example roulette or wheel, whichever has a table), then the queue is closed.
