@@ -24836,3 +24836,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 4. Lobby hero art sizing at 390 by 844 (the hero ends at 591 px): the art does not push the hero past 600 px. Check: measured hero bottom at 390 by 844 and 360 by 740, recorded.
 5. Progress card position on the lobby (features lane's card, placed by ui CSS): record where the first tile sits with and without it at 390 by 844, and decide whether the card can sit below the games on phones (CSS order only, no DOM change). Check: first tile top at 390 by 844 under 1000 px, with no sideways scroll.
 - Next: start item 1 (game head probe).
+
+## UI-W424 result (2026-12-04): twenty-second set item 1 (game title above first control at 390 by 844): pass
+- 270 game routes checked (the three non-game pages excluded): the h1 sits above the first visible control on every route. No code change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-second set item 2 (result-line contrast on the six chip games, `audit.cjs contrast`), then items 3 to 5.
