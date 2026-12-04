@@ -31846,3 +31846,11 @@ Queue, each with its files and check:
 - Item 1: no features reply on the progress card.
 - Queue for set 416: 1. features reply check; 2. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` (standing); 3. `text-widows.cjs --widths 320,390,1280` (standing); 4. `return-text.cjs` on game screens (standing); 5. `picture-gap.cjs` (standing).
 - Next: item 2 (the standing layout audit on the merged main).
+- Queue for set 414, five items, each with its check:
+  1. Review keno and dice at 320 by 568 (screenshots in the scratchpad). Check: each screen's first visible control reads without clipping; a defect found is fixed and its UI-V number recorded, or the review records none.
+  2. Keno board cell numbers are centred in their cells at 390 (no number shifted by more than 2 px). Check: the cell text centre against the cell centre, 80 cells.
+  3. Lobby at 1280: the hero, the progress card and the first tile row are aligned to the same left edge (within 2 px). Check: left edges of `.hero`, `.pg-card` and the first `.tile`.
+  4. Dice readout labels ('MULTIPLIER', 'PAYOUT ON WIN', 'PROFIT ON WIN') sit on one baseline at 390. Check: label tops differ by at most 2 px.
+  5. Mines multiplier and profit numbers share a baseline at 390 (the new 28 px size). Check: their text bottoms differ by at most 3 px.
+- Next: item 1 of set 414 (keno and dice at 320 by 568).
+
