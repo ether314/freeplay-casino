@@ -28991,3 +28991,18 @@ Queue, each with its files and check:
   4. Wheel fold at 390: `fold-check.cjs` (already 0 folds) plus `picture-gap.cjs --min 10 --widths 390` exits 0.
   5. Progress page text widows at 320: `text-widows.cjs --widths 320` exits 0.
 - Next: Vision item 1 (tile title overflow at 320).
+
+## Two-hundred-and-fifty-seventh set (2026-12-04): Vision 1 to 5 pass
+- Vision 1, tile title overflow at 320 by 640 (a measurement on each title's text rectangles against its tile): 280 titles; 0 overflow. Pass.
+- Vision 2, `audit.cjs --ids lobby --widths 390`: exit 0, clean. Pass.
+- Vision 3, `audit.cjs keyboard --ids keno`: exit 0, clean (1 screen). Pass.
+- Vision 4, `picture-gap.cjs --min 10 --widths 390`: exit 0; 101 pictures; 0 closer than 10 px. Pass.
+- Vision 5, `text-widows.cjs --widths 320`: exit 0; 1550 paragraphs and titles; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Tile title overflow at 1280 and 390 (the same measurement as Vision 1 at each width): 0 overflowing titles at both.
+  2. Keno contrast at 1280: `audit.cjs contrast --ids keno --widths 1280` exits 0.
+  3. Arcade contrast at 390: `audit.cjs contrast --ids arcade --widths 390` exits 0.
+  4. Lobby keyboard focus at 390: `audit.cjs keyboard --ids lobby` exits 0 (regression after the spacing sets).
+  5. Dialog widows at 390 for the Paytable of slots: `dialog-widows.cjs` exits 0 (already 0 across 297 dialogs; a regression check).
+- Next: item 1 (tile title overflow at 1280 and 390).
