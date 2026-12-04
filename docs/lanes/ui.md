@@ -35144,3 +35144,13 @@ Queue, each with its files and check:
   3. Keyboard on the lobby after item 1 (the button order is visual only): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
   4. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 528 (landscape sound label).
+
+## Five-hundred-and-twenty-ninth set (2026-12-04): closes set 528; queues set 529 (lobby section head and hero in landscape)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 528 results: item 1 PASS at 844 by 390: css/app.css UI-L528-1 hides `.sound-label` in landscape (the toggle keeps aria-label 'Sound' and aria-pressed). "Your numbers" is on row 1, topbar 61 px (was 103 px, set 527; 127 px before set 527). At 667 by 375 the bar stays 107 px, because that width is narrower: recorded, not changed. Item 2 NOT MET: first tile top 519 px at 844 by 390 (was 561 px); target was 480 px or less. What sits above it: topbar 61, hero 246, section head 88, search row 46. Item 3 PASS: keyboard on the lobby clean. Item 4 PASS: audit --widths 320 clean (280 screens and the lobby).
+- Queue for set 529, four items, each with its check:
+  1. Landscape section head: in css/app.css, under the landscape rule, reduce the `.section-head` padding and margin so the heading and filters take less height. Check: the first tile top at 844 by 390 is 480 px or less (probe). If the saving does not reach it, record the figure and go to item 2.
+  2. Landscape hero: the `.claim` column sets the hero height (246 px); measure its content height in landscape and record the cause before any change. Check: a written measurement in the notes; no change without a figure that says what to shrink.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+  4. Landscape check on the lobby, dice, roulette and mines after item 1: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figure is recorded.
+- Next: item 1 of set 529 (landscape section head).
