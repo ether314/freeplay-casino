@@ -25567,3 +25567,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `small-text.cjs --below 11` at 390 px: 0 text elements under 11 px across 0 of 284 routes (both the text count and the CSS-size count). The lobby's "Play money" link is included and is not under 11 px. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-first set, Vision item 3 (game header title does not wrap to a third line at 320 px).
+
+## Seventy-first set (2026-12-04): Vision item 3 checked (game title at 320 px), partly
+- Dice and roulette at 320 by 568: the title is one line (22 px font, 24 px tall). The check passes on both.
+- Slots: the probe found only a screen-reader heading and no visible title element, so slots' title was not measured. Recorded as not checked, not as a pass. Next: find slots' visible title element and rerun.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-second set, Vision item 4 (progress "Your numbers" card centred at 1280 px, offset under 4 px).
