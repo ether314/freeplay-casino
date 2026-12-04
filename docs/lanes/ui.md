@@ -33285,3 +33285,26 @@ Queue, each with its files and check:
   4. Roulette at 844 by 390 (landscape phone): the Spin button is reachable. Check: `node tools/ui/landscape-check.cjs --ids roulette` exit 0.
   5. Standing: `node tools/ui/dialog-widows.cjs` exit 0 after set 468's changes. Check: that command exits 0.
 - Next: set 468 item 1 (lobby keyboard order at 1280 px).
+
+## Four-hundred-and-seventy-third set (2026-12-04): closes set 470; all five pass; queues set 471
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured after the merges): dice's Roll is 779 to 835 px at 390 by 844, in view.
+- Item 2 PASS (measured after the merges): roulette's Spin is 776 to 832 px, in view.
+- Item 3 RECORDED (measured after the merges): the lobby's first tile is at 1525 px (unchanged; the cross-lane request in set 464 is still open).
+- Item 4 PASS: `audit.cjs keyboard --ids lobby,dice`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, two runs in a row, 0 folds each.
+- No css or js change this set.
+- Queue for set 471, five items, each with its check:
+  1. Lobby filter tabs at 390 by 844: the three-row wrap's tops recorded (1301 to 1453 px in set 465). Check: re-probe; record.
+  2. Hero at 390 by 844: the hero's bottom recorded (591 px in set 465). Check: re-probe; record.
+  3. Keno's pay table at 390 by 844: 41 px rows (set 454). Check: re-probe; record.
+  4. Contrast on the lobby after the merges, 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  5. Standing: `return-text.cjs --paytable`, exit 0. Check: run it.
+- Next: item 1 of set 471 (lobby filter tabs at 390 by 844, re-measured).
+- Set 468 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby keyboard order at 1280): `audit.cjs keyboard --ids lobby` clean, exit 0. Pass.
+  - Item 2 (Dice contrast at 390): clean, exit 0. Pass.
+  - Item 3 (Roulette contrast at 1280): clean, exit 0. Pass.
+  - Item 4 (Roulette landscape): `landscape-check.cjs --ids roulette` exit 0, sideways 0, main action below the viewport 0, Close out of reach 0 on 2 phone sizes. Pass.
+  - Item 5 (dialog widows): `dialog-widows.cjs` exit 0, 0 one-word last lines in 608 paragraphs over 297 dialogs. Pass.
+- Set 468 is complete with no change. Every check so far in sets 464 to 468 passed with no change, so the next set should aim at a defect the probes have not yet tried. Next: the Vision list is empty; write set 469's five Vision items.
