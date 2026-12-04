@@ -34736,7 +34736,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Ship with `node tools/lane/ship.cjs --smoke bingo,dice,slots` and add a CHANGELOG line under "## UI lane".
 - Next: set 521 item 1 (find the Bingo stat markup).
 
-
 ### Correction to set 520 (2026-12-04): the Bingo "wrap" is not a defect
 - Set 520 item 2 said "Quickest bingo –" wraps. A probe (`bingo-probe.cjs` in the scratchpad) shows two separate blocks (`.gs-best`, each one line, 24 px tall) at 390 and 320 px, both `nowrap` at 390. The dash is the placeholder shown before a best time exists (`js/games/bingo.js:54`), which is intended. Retracted; no change.
 - Set 521 is withdrawn. No file changes, and the cross-lane question about `js/games/bingo.js` does not arise.
@@ -34750,3 +34749,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Read Blackjack and Dice at 320 by 568 (HTTP screenshot). Check: the note records each defect, or "none".
 5. Standing: nothing ships without a real change. If item 1 to 4 pass, pick the first defect found in item 4 and move it into set 523.
 - Next: set 522 item 1 (tap sizes at 320 px for Blackjack, Baccarat, Dice and Mines).
+
