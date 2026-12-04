@@ -23879,3 +23879,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. The keyboard audit at 390 by 844 remains clean after the landscape CSS (`audit.cjs keyboard --widths 390`). Check: exit 0.
 5. The changelog's UI entries from this run (filter pills, first tile, Play buttons) read in one place: a single summary line in the lane notes naming each change and its width. Check: the lane notes list all three with their figures.
 - Next: fifth-set item 4 (keyboard at 390 by 844, a portrait regression check).
+## UI-W424 results (2026-12-04)
+- 1. Roulette return wording: none. Roulette has no single return figure (it varies by bet), so there is no return line to read. Not applicable; no change.
+- 2. Progress card headings: not rendered on this profile (lobby headings are only H1 and H2). Inconclusive; open as UI-W425-2 with a profile that shows the card.
+- 3. Paytable and header return agreement: `return-text.cjs --paytable`, 10 Paytables checked, 0 mismatches. Pass.
+- 4. Visible unnamed links on the lobby: 0. Pass.
+- 5. Chip names after a click: unchanged. Pass.
+
+## Section UI-W425: five more Vision items, each with its check
+1. Lobby: the progress card renders on a profile with a visit (confirm the trigger). Check: probe `.pg-card` or the progress heading after one game visit.
+2. Lobby: the progress card's heading order (UI-W424-2) once it renders. Check: heading list includes the card's heading after H2.
+3. Game screens: roulette's chip names keep a single currency format (₿x.xx) across all chips. Check: every chip name matches the `₿\d+\.\d{2}` pattern.
+4. Lobby: `return-text.cjs --lobby` agrees with the tile returns. Check: exit 0.
+5. Game screens: the Paytable dialog on roulette (if present) names the game (UI-W395-1 holds on slots). Check: roulette Paytable heading contains "Roulette" or is absent.
+- Next: UI-W425-1.
