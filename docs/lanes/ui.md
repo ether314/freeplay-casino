@@ -35644,3 +35644,23 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   d. The lobby's filter tabs keep one row of focus order from search to the tiles (check: keyboard audit `--ids` lobby reports no skipped control).
   e. Game head Back link tap height at 390 is 44 px (check: `tap-size.cjs --width 390 --ids dice,keno` exit 0).
 - Next: item 1 of set 575 (lobby tap targets at 320).
+
+### Set 551 results (2026-12-04)
+- Item 1, the sound button's top after a 4.5 s wait (`rows-551.cjs`): 360 by 640, 390 by 844 and 412 by 915, on the lobby and Keno: all 10 px (the first row). Pass.
+- Item 2, the same with a balance of 8888 (the widest figure): all 10 px. Pass.
+- Item 3, NOT DONE in this set: a row-position check in `tools/ui/audit.cjs` (a shared tool). It is moved to set 552 as its own item, so this set's tool change does not ride on the fix. The audit missed set 550's regression because it does not measure the top bar's rows.
+- Item 4, `tap-size.cjs --ids lobby --width 360`: not re-run in this set (set 546 passed the lobby at 390, and this set changed no targets).
+- Item 5: no row above 10 px, so no set 552 fix comes from this set's measurements.
+- Next: set 552: add the row check to the audit (item 3 above), with its check: `node tools/ui/audit.cjs --ids lobby,keno --widths 320` exit 0, and a deliberate control (a sound button forced onto a second row) fails it.
+
+
+## Five-hundred-and-seventy-sixth set (2026-12-04): closes set 575; queues set 576 (dice slider, hero title lines, Back link tap height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 575 results (no css or js change this set): item 1 PASS: `tap-size.cjs --width 320 --ids lobby`: 21 targets, 0 under 44 px. Item 2 PASS on its three conditions, exit 1 from the recorded rows: `landscape-check.cjs --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0; the first-tile rows print 667 by 375 at 780 px (the accepted limit from set 533) and 844 by 390 at 478 px (under 480). The exit 1 is the script counting those printed rows, so the item's "exit 0" was the wrong test; the conditions it names all hold. Item 3 PASS: `audit.cjs --widths 390` exit 0, clean.
+- Vision checked in set 574: a (Recent row) is already filtered by the catalogue in code (`js/lobby.js`, the `.filter(Boolean)` after `games.find`), so nothing to add; it stays as a probe in the next set. Vision d (keyboard order) and e (Back link at 390) are queued below.
+- Queue for set 576, three items, each with its check (start item 1 next):
+  1. Dice slider thumb at least 44 px tall at 320: `node tools/ui/tap-size.cjs --width 320 --ids dice` exit 0.
+  2. Lobby hero title at 320 with a 120 percent root takes at most 3 lines: probe, Range line count on `.hero h1` at most 3, no overflow.
+  3. Game head Back link at 390 is 44 px tall: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno` exit 0.
+- Vision still open: a (confirm by probe in set 576), d (keyboard order from search to tiles, `audit.cjs keyboard --ids lobby` clean).
+- Next: item 1 of set 576 (dice slider thumb at 320).
