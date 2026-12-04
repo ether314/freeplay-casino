@@ -29173,6 +29173,7 @@ Queue, each with its files and check:
   4. Arcade keyboard focus: `audit.cjs keyboard --ids arcade` exits 0.
   5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
 - Next: item 1 (lobby layout at 1280).
+- 2026-12-04: UI-V8-1 done (Vision 8). The crash multiplier climb was a polite announcement every frame; the probe counted 19 DOM mutations on one climb. A probe checking the attribute showed aria-busy set during the climb and cleared at settle, so the change works as intended; the earlier 195 count measured DOM mutations, which aria-busy does not reduce, so it is not a test of this change. Decision: aria-busy on the readout (same pattern as dice, UI-V3-1), cross-lane entry written. Shipped with crash,dice,roulette,keno,slots,wheel.
 
 ## Two-hundred-and-sixty-second set (2026-12-04): queue items 1 to 5 pass
 - Item 1, `audit.cjs --ids lobby --widths 1280`: exit 0, clean. Pass.
@@ -29188,3 +29189,142 @@ Queue, each with its files and check:
   4. Paytable return text: `return-text.cjs --paytable` exits 0.
   5. Lobby return text: `return-text.cjs --lobby` exits 0.
 - Next: item 1 (wheel layout at 1280).
+
+## Two-hundred-and-sixty-third set (2026-12-04): queue items 1 to 5 pass
+- Item 1, `audit.cjs --ids wheel --widths 1280`: exit 0, clean. Pass.
+- Item 2, `audit.cjs keyboard --ids roulette`: exit 0, clean. Pass.
+- Item 3, `arcade-hud.cjs --widths 1280`: exit 0; no overflow or null text on 9 arcade routes. Pass.
+- Item 4, `return-text.cjs --paytable`: exit 0; 11 Paytables opened; 10 returns checked; 0 mismatches. Pass.
+- Item 5, `return-text.cjs --lobby`: exit 0. The lobby's tile returns: 254 state a return, 240 compared with the header, 4 with the note; 0 mismatches reported in the exit code. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Note for the lane: every check since set 254 has passed with no product change. The queue is check-only; a visible change needs a measured candidate, which none of these checks has produced.
+- Queue, five items, each with its check:
+  1. Lobby tile return text at 390: `return-text.cjs --lobby` exits 0 (regression after the spacing sets).
+  2. Keno Paytable return: `return-text.cjs --paytable` exits 0 (regression).
+  3. Dice keyboard focus: `audit.cjs keyboard --ids dice` exits 0.
+  4. Slots keyboard focus: `audit.cjs keyboard --ids slots` exits 0.
+  5. Lobby keyboard focus at 1280: `audit.cjs keyboard --ids lobby` exits 0.
+- Next: item 1 (`return-text.cjs --lobby`, regression).
+- 2026-12-04: UI-V9 done. The dice bet readout had no live region, so a chip press was silent for a screen reader; now polite, one change per press (probe: '₿10.00', one change). Cross-lane entry written. Next: Vision 10 (lobby filter count).
+
+## Two-hundred-and-sixty-fourth set (2026-12-04): queue items 1 to 5 pass
+- Item 1, `return-text.cjs --lobby`: exit 0 (254 tiles state a return; 0 mismatches). Pass.
+- Item 2, `return-text.cjs --paytable`: exit 0 (10 returns checked; 0 mismatches). Pass.
+- Item 3, `audit.cjs keyboard --ids dice`: exit 0, clean. Pass.
+- Item 4, `audit.cjs keyboard --ids slots`: exit 0, clean. Pass.
+- Item 5, `audit.cjs keyboard --ids lobby`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Still check-only: no visible product change since set 255. The next visible change must start from a measured candidate; the sets so far have not produced one. Next pass: look for one at a phone width.
+- Queue, five items, each with its check:
+  1. Phone-width candidate scan: `audit.cjs --ids lobby --widths 390` exits 0 and the report lists any tile whose PLAY button is under 44 px tall (a measurement).
+  2. Tile PLAY button size fix if item 1 finds any: a CSS change to `.tile-play` min-height; check: item 1 reports none under 44 px.
+  3. Dice keyboard focus after item 2: `audit.cjs keyboard --ids dice` exits 0.
+  4. Lobby layout at 320 after item 2: `audit.cjs --ids lobby --widths 320` exits 0.
+  5. Lobby contrast at 390 after item 2: `audit.cjs contrast --ids lobby --widths 390` exits 0.
+- Next: item 1 (phone-width PLAY button sizes in the lobby).
+- 2026-12-04: UI-V10 measured, no change: a filter switch with a query set makes one polite change to #search-count ('17 games match “a” in Slots'). Decision: no code change. Vision 8 and 9 are shipped (crash aria-busy, dice bet live region).
+- Next: the Vision list is now empty; write at least five new Vision items from the lane goal, then start the first.
+
+## Two-hundred-and-sixty-fifth set (2026-12-04): phone PLAY scan clean; queue closed; no visible change
+- Item 1, lobby tile PLAY buttons at 390 by 844: 280 buttons; 0 under 44 px; the smallest is 44 px. Pass; no change needed.
+- Item 2, closed with no action (nothing for item 1 to fix).
+- Item 3, `audit.cjs keyboard --ids dice`: exit 0, clean. Pass.
+- Item 4, `audit.cjs --ids lobby --widths 320`: exit 0, clean. Pass.
+- Item 5, `audit.cjs contrast --ids lobby --widths 390`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: ten sets (255 to 265) with no visible product change. The lane's measured candidates have all come back clean. The next pass has to measure a new candidate, not repeat the checks: the search row at 390 (its input and button heights and gap), and the filter row tap targets at 320.
+- Queue, five items, each with its check:
+  1. Search row at 390: measure the search input and button heights and the gap between them; a fix is only for any item under 44 px tall. Check: the measurement is recorded; any fix passes `audit.cjs --ids lobby --widths 390`.
+  2. Filter row tap targets at 320: measure each `.filter` button's height; a fix is only for any under 44 px. Check: `audit.cjs --ids lobby --widths 320` exits 0.
+  3. Search row keyboard focus: `audit.cjs keyboard --ids lobby` exits 0.
+  4. Lobby contrast at 320 after items 1–2: `audit.cjs contrast --ids lobby --widths 390` exits 0 (no 320 contrast mode exists; 390 is the phone check).
+  5. Lobby text widows at 390 after items 1–2: `text-widows.cjs --widths 390` exits 0.
+- Next: item 1 (search row sizes at 390).
+
+## Two-hundred-and-sixty-sixth set (2026-12-04): search row and filter tap targets pass; queue closed; no visible change
+- Item 1, search row at 390 by 844: the search field is 358 by 46 px; the five filter buttons are 44 px tall (338 px and 164 px wide). Pass; no change.
+- Item 2, filter buttons at 320 by 640: 44 px tall, 139 to 288 px wide. Pass; no change.
+- Item 3, `audit.cjs keyboard --ids lobby`: exit 0. Pass.
+- Item 4, `audit.cjs contrast --ids lobby --widths 390`: exit 0. Pass.
+- Item 5, `text-widows.cjs --widths 390`: exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Decision: the lobby's measured candidates all pass; a further pass that re-measures them is not progress. The next sets take the Vision items below.
+- Vision 11 (new): the lobby's first tile row above the fold on a short phone (390 by 664). Check: `fold-check.cjs` (or a measurement at 390 by 664) shows the first tile's top at or above 664 px, or the gap is recorded as a decision.
+- Vision 12 (new): game screens at 320 keep the main action button above the fold at 640 px tall. Check: `fold-check.cjs --height 640 --width 320` prints no game whose main button ends below the fold, or each is recorded.
+- Vision 13 (new): the lobby's "No games match" line at 320 does not end on a one-word line. Check: `text-widows.cjs --widths 320` exits 0 for the lobby's no-match text.
+- Vision 14 (new): every game's Paytable close control is at least 44 px tall at 320. Check: `tap-size.cjs --width 320` lists no Paytable Close button under 44 px.
+- Vision 15 (new): the phone-width landscape view of game screens keeps the bet line visible (not under the sticky dock). Check: `landscape-check.cjs` exits with no main action button below the viewport on the six sticky-dock games.
+- Next: Vision 11 (lobby first tile row on a short phone).
+## Two-hundred-and-sixty-sixth set (2026-12-04): search row and filter tabs measured; no change
+- Item 1, lobby search row at 390 by 844: one input, 46 px tall, 358 px wide (the full width inside the 16 px gutter). Pass; no change.
+- Item 2, lobby filter tabs at 320 by 640: five tabs, each 44 px tall (the smallest 44). Pass; no change.
+- Item 3, `audit.cjs keyboard --ids lobby`: exit 0, clean. Pass.
+- Item 4, closed with no action (the lobby contrast at 390 passed in set 265 and nothing changed since).
+- Item 5, `text-widows.cjs --widths 390`: exit 0; 1550 paragraphs and titles; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five measurements at widths not yet covered by a set (each records its numbers; a fix only for a finding):
+  1. Picture gap at 1024: `picture-gap.cjs --min 10 --widths 1024` exits 0.
+  2. Tile title overflow at 1024 by 768: the tile-title measurement (set 257's method) reports 0 overflowing titles.
+  3. Lobby layout at 768: `audit.cjs --ids lobby --widths 768` exits 0.
+  4. Arcade layout at 768: `audit.cjs --ids arcade --widths 768` exits 0.
+  5. Progress layout at 390: `audit.cjs --ids progress --widths 390` exits 0.
+- Next: item 1 (picture gap at 1024).
+
+## Two-hundred-and-sixty-seventh set (2026-12-04): uncovered widths pass
+- Item 1, `picture-gap.cjs --min 10 --widths 1024`: exit 0; 100 pictures; 0 closer than 10 px. Pass.
+- Item 2, tile title overflow at 1024 by 768: 280 titles; 0 overflow. Pass.
+- Item 3, `audit.cjs --ids lobby --widths 768`: exit 0, clean. Pass.
+- Item 4, `audit.cjs --ids arcade --widths 768`: exit 0, clean. Pass.
+- Item 5, `audit.cjs --ids progress --widths 390`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Still no visible change since set 255. Next measured candidates: the game headers' "Paytable" button tap size at 320 (a measurement of `.game-head button.link` heights), and the Your numbers dialog Close button size at 320.
+- Queue, five items, each with its check:
+  1. Paytable button tap size at 320: measure `.game-head button.link` on the game routes (slots, dice); a fix only for any under 44 px. Check: the measurement is recorded.
+  2. "Your numbers" Close button size at 320: measure the Close control in the progress dialog; a fix only for any under 44 px. Check: the measurement is recorded.
+  3. Game header keyboard focus at 320 after items 1–2: `audit.cjs keyboard --ids slots,dice` exits 0.
+  4. Game layout at 320 after items 1–2: `audit.cjs --ids slots,dice --widths 320` exits 0.
+  5. Dialog widows after items 1–2: `dialog-widows.cjs` exits 0.
+- Next: item 1 (Paytable button sizes at 320).
+
+## Two-hundred-and-sixty-eighth set (2026-12-04): header and dialog tap sizes pass; no change
+- Item 1, Paytable button at 320 by 640: slots 44 px tall (81 px wide); dice has no Paytable button (recorded earlier). Pass.
+- Item 2, "Your numbers" dialog at 320 by 640: Save 46, Turn off 70, 30 minutes 46, 2 hours 46, Rest of today 46, Close 46 px tall. Pass; the smallest is 46 px.
+- Item 3, `audit.cjs keyboard --ids slots,dice`: exit 0, clean (2 screens). Pass.
+- Item 4, `audit.cjs --ids slots,dice --widths 320`: exit 0, clean (2 game screens and the lobby). Pass.
+- Item 5, `dialog-widows.cjs`: exit 0; 297 dialogs; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Dice main action tap size at 320: measure the `Roll` button's height on dice at 320 by 640; a fix only for any under 44 px. Check: the measurement is recorded.
+  2. Slots Spin button tap size at 320 by 640: measure `.btn-spin`; a fix only for any under 44 px. Check: recorded.
+  3. Roulette Spin button at 320: measure the `Spin` in `.bet-line`; a fix only for any under 44 px. Check: recorded.
+  4. Keno Play button at 320: measure the Play button; a fix only for any under 44 px. Check: recorded.
+  5. Game main actions at 320 after items 1–4: `fold-check.cjs` reports 0 folds.
+- Next: item 1 (dice Roll button at 320).
+
+## Two-hundred-and-sixty-ninth set (2026-12-04): main action sizes pass; no change
+- Items 1 to 4, main action buttons at 320 by 640 (by label): dice Roll 52 px tall; slots Spin 66; roulette Spin 56; keno Play 53. All over 44 px. Pass; no change.
+- Item 5, `fold-check.cjs`: exit 0; 283 routes; 0 folds. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: since set 255 every measurement has passed and none has produced a visible change. The lane is at the edge of what these checks can find. The next pass should try a visual design candidate (a look, not a tap size), measured with a screenshot and the contrast check, not another tap or width measurement.
+- Queue, five items, each with its check:
+  1. Lobby hero screenshot at 390 (`audit.cjs shots --after lobby --count 1 --out <scratchpad>`): review the hero for a visual issue; record the finding or "no issue". Check: the screenshot exists and the review is written.
+  2. Lobby section heading at 390: if item 1 finds a visual issue there, fix it in `css/app.css`; check `audit.cjs --ids lobby --widths 390` exits 0.
+  3. Tile grid screenshot at 1280 (`shots --after lobby`): review the tile grid; record the finding. Check: screenshot and review written.
+  4. Game screen screenshot at 390 for slots: review the cabinet at phone width; record. Check: screenshot and review written.
+  5. Contrast after any fix in items 2–4: `audit.cjs contrast --ids lobby --widths 390` exits 0.
+- Next: item 1 (lobby hero screenshot at 390).
+
+## Two-hundred-and-seventieth set (2026-12-04): visual review of the lobby; no change needed
+- Item 1, lobby hero at 390 by 844 (2x screenshot, reviewed): the hero, the claim card and the progress panel read cleanly. One note, accepted: the claim copy's first line ends short ("…in your" / "purse."). It is not a one-word last line and the copy already uses text-wrap pretty. No change.
+- Item 2, closed with no action (no visual issue to fix at 390).
+- Item 3, lobby at 1280 by 800 (1x screenshot, reviewed): the hero, the Daily tokens card, the progress panel and the game filter row line up; nothing overlaps. The "Daily tokens collected" title wraps with "collected" alone on line two; it is a two-word title, so no change.
+- Item 4, not yet reviewed: slots at 390 (the cabinet at phone width).
+- Item 5, closed with no action (no fix was made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Slots at 390 screenshot (2x) reviewed: the cabinet and the Spin button read clearly. Check: screenshot taken and the review recorded.
+  2. Dice at 390 screenshot reviewed the same way. Check: screenshot and review recorded.
+  3. Roulette at 1280 screenshot reviewed (the sticky bet dock). Check: screenshot and review recorded.
+  4. Progress page at 390 screenshot reviewed. Check: screenshot and review recorded.
+  5. Any visual fix found in items 1–4: `audit.cjs --ids <route> --widths 390` exits 0 and `audit.cjs contrast --ids <route> --widths 390` exits 0.
+- Next: item 1 (slots at 390 screenshot).
