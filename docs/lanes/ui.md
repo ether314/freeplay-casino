@@ -31942,4 +31942,19 @@ Queue, each with its files and check:
   4. Colour: the lobby's 'POPULAR' badge text contrast passes WCAG AA. Check: `node tools/ui/audit.cjs contrast --ids lobby` exits 0 (re-run after any colour change).
   5. Reduced motion: the roulette wheel spin is not animated when reduced motion is set. Check: under emulated reduced motion, `getAnimations()` on the wheel is empty after a spin starts.
 - Next: item 1 of set 420 (focus return for the lobby dialog).
+- 2026-12-04: set 420 closed. Item 1 PASS (focus-return, lobby: 1 dialog, focus back on its opener). Item 2 PASS ('Your numbers' headings run H2, H3, H3, H3: no skipped level). Item 3 PASS (no tile art exposed as an image: 0 of 40). Item 4 PASS (contrast audit, lobby: clean). Item 5 PASS (roulette under reduced motion: 0 running wheel animations after a spin starts).
+- Queue for set 421, five items, each with its check:
+  1. Roulette: the Spin button is disabled while the wheel turns, and re-enabled after the result. Check: `.btn.big` Spin `disabled` is true mid-spin and false after the result (Playwright poll).
+  2. Keno: Play is disabled while the balls draw. Check: Play `disabled` true during the draw, false after.
+  3. Dice: the Roll button is disabled while rolling. Check: Roll `disabled` true during the roll, false after.
+  4. Mines: Start is hidden while a round is live and shown after cash out. Check: Start `hidden` true after Start, false after Cash out.
+  5. Slots: the Spin button is disabled during a spin. Check: `.btn-spin` disabled during the spin, enabled after.
+- Next: item 1 of set 421 (roulette Spin disabled while the wheel turns).
 
+
+## Four-hundred-and-twentieth set (2026-12-04): widows 0 and dialog widows 0 on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `text-widows.cjs --widths 320,390,1280`: exit 0; 4650 paragraphs and titles; 0 one-word last lines. Pass.
+- `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs; 0 one-word last lines. Pass.
+- Features reply on the progress card: none. No css or js change this set.
+- Status (unchanged): the ui lane's checks stay green; its open levers sit in the features and games lanes' files, logged in cross-lane.md.
