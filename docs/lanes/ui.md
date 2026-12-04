@@ -26393,3 +26393,10 @@ Queue, each with its files and check:
   4. Lobby search focus: 2 px gold ring present (already measured in the earlier set; re-check after any change).
   5. Lobby "Jump to the games" hover state at 390 px: visible change (css/app.css); check: transform or border change on hover.
 - Next: the hundred-and-fifty-third set, queue item 1 (filter pill gold border on hover at 1280 px).
+
+## Hundred-and-fifty-third set (2026-12-04): unselected filter pills get a gold edge on hover (UI-L153-1)
+- Change: css/app.css, after the `.filter.on` rule: under `hover: hover`, `.filter:not(.on):hover` takes a gold border (rgba 227,180,94 at 0.75) and a brighter label. There was no hover state before.
+- Check: at 1280 px the hovered pill's border goes from rgba(218,178,98,0.28) to rgba(227,180,94,0.75); `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- Decision: no motion; reduced-motion unaffected.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-fourth set, queue item 5 (lobby "Jump to the games" hover at 390 px: a visible transform or border change; css/app.css).

@@ -177,6 +177,7 @@ html { scroll-padding-top: 140px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filter { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.08), rgba(255, 240, 220, 0.02)); border-radius: 99px; padding: 7px 18px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
 .filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); font-weight: 800; }
+@media (hover: hover) { .filter:not(.on):hover { border-color: rgba(227, 180, 94, 0.75); color: #f8df9c; } } /* UI-L153-1: an unselected filter shows a gold edge on hover */
 /* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
 body .filter:active:not(:disabled) { transform: translateY(2px); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 20px; }
