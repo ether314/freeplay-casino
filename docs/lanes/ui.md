@@ -31338,3 +31338,14 @@ Queue, each with its files and check:
   4. The dice win-chance slider's thumb size at 320 px (44 px or more). Check: recorded.
   5. `audit.cjs --ids slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the bet amount's size and width at 320 px on slots).
+- 2026-12-04: Vision 125 PASS (scope: 760 and 761 to 800 px). Measured by scrolling the page and counting outside bets that are visible and under the sticky dock: 0 at 700, 760, 780, 800, 900 px (12 outside bets each). The earlier 6-cell result is gone. DECISION on phone widths (390 to 560 px): the bet dock is sticky at the bottom (206 px tall at 390 by 844), so it covers the board while the player scrolls past. That is the intended bet-bar behaviour, not a fault; the dock is the only way to place a bet from a phone. Recorded; not changed. Vision 125 closed.
+
+## Three-hundred-and-eighty-sixth set (2026-12-04): five new Vision items (144 to 148)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 144: the roulette bet dock at 390 by 844 stays under 30 percent of the viewport height. Check: `.game.roulette .bj-panel` height at 390 by 844 is under 253 px.
+- Vision 145: the keno ball row wraps to at most three lines at 390 px. Check: the `.kn-drawn` height at 390 px after a round is under 3 ball rows.
+- Vision 146: the dice track scale labels (0, 50, 100) do not overlap at 320 px. Check: their bounding boxes do not intersect at 320.
+- Vision 147: the mines grid cells meet the 44 px tap floor at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids mines,minesboost` exits 0.
+- Vision 148: every game's back link sits above the fold at 390 by 844. Check: `.game-head a.back` top is under 844 px on all game routes (a Playwright loop over `list`).
+- Next: Vision 144 (roulette dock height).
+
