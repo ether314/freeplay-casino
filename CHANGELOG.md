@@ -1,3 +1,7 @@
+## UI lane: Roulette's chip values are 12 px (were 11 px)
+
+The chip values on Roulette's 48 px chips are 12 px at desktop widths (`css/app.css`, line 1278). The Roulette and Roulette Boost audits at 1024 and 1280 px are clean.
+
 ## UI lane: No text under 12 px at 320 px on any route
 
 The 12 px text floor now holds at 320 px as well as 390 px (`small-text --below 12`: 0 items on all 284 routes at both widths). The phone-width rules that set 11 px and 11.2 px text now set 12 px: the lobby's filter chips, the arcade and progress tables (at 360 px and below), the Wheel's last header (at 340 px and below), and Baccarat's zone odds (`css/baccarat.css`, cross-lane for the games lane, logged). The lobby, arcade, progress, Wheel and Baccarat audits at 320 px are clean.
