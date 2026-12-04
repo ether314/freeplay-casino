@@ -28880,3 +28880,20 @@ Queue, each with its files and check:
   4. Dialog widows regression: `dialog-widows.cjs` exits 0.
   5. Picture gap regression at 390: `picture-gap.cjs --min 10` exits 0.
 - Next: Vision item 1 (`audit.cjs --ids arcade --widths 390`).
+
+## Two-hundred-and-fifty-first set (2026-12-04): queue items 1 to 5 pass; landscape Hold and Win still running
+- Vision 1, `audit.cjs --ids arcade --widths 390`: exit 0, clean. Pass.
+- Vision 2, `audit.cjs --ids progress --widths 320`: exit 0, clean. Pass.
+- Vision 3, `audit.cjs contrast --ids wheel --widths 1280`: exit 0, clean. Pass.
+- Vision 4, `dialog-widows.cjs`: exit 0; 297 dialogs; 0 one-word last lines. Pass.
+- Vision 5, `picture-gap.cjs --min 10`: exit 0; 101 pictures; 0 closer than 10 px. Pass.
+- Queue item 2 (Hold and Win at 320 px, set 249): PASS. `WIDTH=320 MAX_SPINS=400 node tools/playtest/vaultrush-bonus.cjs`: board shown after 15 spins; 15 cells, smallest 45 by 45 px (threshold 40); sideways scroll 0.
+- Still running: Hold and Win at 844 by 390 (set 247's landscape check), pid 2085, about 11 minutes with no output; the script prints only at the end and the spin cap is 400. Left running (a spin loop, not a hang). Result goes in set 252.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Hold and Win at a tablet width: `WIDTH=1024 HEIGHT=768 MAX_SPINS=400 node tools/playtest/vaultrush-bonus.cjs` exits 0 and the smallest cell is 40 px or more.
+  2. Wheel and dice keyboard focus: `audit.cjs keyboard --ids wheel,dice` exits 0.
+  3. Header return text regression: `return-text.cjs` exits 0.
+  4. Arcade HUD at two widths: `arcade-hud.cjs --widths 320,390` exits 0.
+  5. Lobby contrast at 1280 regression: `audit.cjs contrast --ids lobby --widths 1280` exits 0.
+- Next: Vision item 2 (`audit.cjs keyboard --ids wheel,dice`).
