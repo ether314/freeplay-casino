@@ -28239,3 +28239,18 @@ Queue, each with its files and check:
   4. The progress page's task descriptions at 390 by 844: no one-word last line (probe every `.pg-ach` text line, set 212 measured 320 only).
   5. The lobby's hero eyebrow "MEMBERS' SALON" at 320 by 568: one line (probe the `.hero-eyebrow`).
 - Next: Vision item 1 (the wheel's status line at 320 by 568).
+
+## Two-hundred-and-twenty-eighth set (2026-12-04): the set 227 queue checked, all applicable pass; five new items
+- Item 1, the wheel's status line ("Set your stake and spin.") at 320 by 568: no one-word last line. Pass.
+- Item 2, the Gem Rush Paytable's pays cells at 320 by 568: 24 cells, each on one line. Pass.
+- Item 3, the roulette Paytable: NOT APPLICABLE. Roulette has no Paytable button. Checked the dice hint instead at 320 by 568: no one-word last line. Pass.
+- Item 4, the progress page's achievement lines at 390 by 844: 35 cards checked, none ends on one word. Pass.
+- Item 5, the lobby hero eyebrow "MEMBERS' SALON" at 320 by 568: one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Gem Rush HUD's value line at 360 by 640: no value line ends on one word (probe the `.hud-val`, `.win-amount` and `.bet-amount` text).
+  2. The arcade page's totals and bests lines at 390 by 844: no one-word last line (probe the `.arcade-page p` lines).
+  3. The lobby's section headings at 390 by 844 (the `h2` the lobby uses, such as "The Gaming Floor"): one line each or no one-word last line (probe).
+  4. The dice page's readout values at 390 by 844 (the three `.dice-stat` values): one line each (probe the value lines, not the labels).
+  5. The wheel page's segment table "Chance" column at 360 by 640: each value on one line (probe the `td`s in that column).
+- Next: Vision item 1 (the Gem Rush HUD value line at 360 by 640).
