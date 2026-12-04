@@ -107,10 +107,6 @@ server.listen(0, '127.0.0.1', async () => {
           // forty-ninth queue, item 3 (art lane, 2026-12-03): the same hero crown at 1366 by 768, 1x with WebGL off draws 83 device px too, so the
           // 128 copy is 1.55 times here as well (bytes only, the reasoning above).
           || (routeId === 'lobby' && c.label === '1366x768@1' && x.name === 'crown-128.webp')
-          // thirtieth queue, item 1 (art lane, 2026-12-03): the hero's diamond now takes diamond-192 at 155 px (lobby.js, the 1x narrow-phone hint), and
-          // the art tile at 100 px reuses that file through the shared URL: 1.92 times, sharp (45.5 dB at 155 px for the 192 copy). Bytes only, a
-          // recorded limit of the same-URL reuse (see the hero crown and the 320 by 568 2x crown above).
-          || (routeId === 'lobby' && c.label === '320x568@1' && x.name === 'diamond-192.webp')
           // the HD and Vault Paytable icons at 390 by 844, 2x: the 192 copy at 104 device px, 1.85 times (games lane, 600eda5d; art notes,
           // twenty-third item 2, measured 48.8 to 53.6 dB at 104 px). Bytes only, accepted.
           || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104);

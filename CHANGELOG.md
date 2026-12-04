@@ -1,6 +1,9 @@
 ## UI lane: lobby tiles stack on phones 360 px wide or narrower
 
 On a 320 px phone, the ENTER button ran past the right edge of the European Roulette tile (the name is kept on one line, so the title column could not make room). At 360 px and below, the tile now stacks like the mid-size phone range: the name takes the full width and ENTER sits under it. Wider phones are unchanged.
+## Art lane: the lobby's flat diamond is sharper on a desktop without WebGL
+
+Where WebGL is off, the lobby's hero diamond on a desktop at 1x drew a 192 px picture at 99 device px, about twice the size it needed. It now takes a 136 px picture there, and phones at 1x still take the 192 copy.
 
 ## UI lane: the progress page is titled Your numbers, as the header button and the tab are
 
