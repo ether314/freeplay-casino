@@ -789,6 +789,14 @@ body .game.gemstack .gs-screen { touch-action: none; }
   .tile-blurb { min-height: 4em; }
 }
 
+/* UI-W400-1: on a 320 px phone, "European Roulette" (its name is joined with a non-breaking space, the widow guard) was wider
+   than the title column beside ENTER, so ENTER ran past the tile's edge. At 360 px and below the tile stacks like the 481 to 849 px
+   range: the title takes the full width and ENTER sits under it. */
+@media (max-width: 360px) {
+  .tile-info { grid-template-columns: 1fr; }
+  .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
+}
+
 body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 
 .dice-message { text-wrap: balance; }

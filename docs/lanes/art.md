@@ -71,6 +71,8 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 - five-hour figure: not visible
 - Shipped this run: the desktop stage depth (`35dfd427` with the vignette; the round above), the lobby-tile item dropped (`20d11f31`), the wall wash parked (`ba2af250`), the TOTAL BET coin stack sheen (`a03119ab`).
 
+- Blocked (Tried 2026-12-04, queue 372 item 2 and queue 373 item 1; parked as a decision for the ui lane): at 1366 by 768, 1.25x, with WebGL off, the hero's flat gems take copies 1.55 to 2.32 times their drawn size: the diamond 288 at 124 device px (2.32), the crown 192 at 106 (1.82), the coin 192 at 107 (1.79), and the seven 144 at 93 (1.55; the hero's `g4`, drawn 72 CSS px, `sizes` 93 px). Cause: the hero's `sizes` (130, 124, 124 and 93 px) overstate the desktop draws, and the flat `img` srcsets in `sym3`'s branches (`js/lobby.js`) have no candidate below 192 px. Tried: the 136 copy for the diamond fits a desktop draw (1.37 times at 99 px, 47.4 dB) but not the 155 px narrow phone (0.88 times, 33.9 dB), so one copy cannot serve both; the size-aware 136 and 192 source for the diamond's 1x `picture` shipped (queue 372 item 1), but not for this 1.25x `img`. Rejected here: a hero-only srcset in three `sym3` branches, because it touches the branches the tiles share and the tile rows at 1.5x would need a new check. Effect: a desktop at 1.25x with WebGL off only, a sharpness limit, not a broken image. Unblock: the ui lane's decision on the hero's `sizes` at desktop (`cross-lane.md`, 2026-12-04), then `sprite-ratio --webgl-off --routes lobby --cases 1366x768@1.25,390x844@1.5`.
+
 ### Vision (round three, 2026-12-02; round two is done or dropped on its premises)
 
 1. DONE 2026-12-02 (changed on the way: the glint sits on the crown's gold tips, not the diamond, since a Screen layer cannot show on the white diamond). A glint on the tile's diamond: a small white star on its top facet in `tile-gem-rush.png` (GIMP, the same method as the pile's sparkles, at points measured on the 576 px picture). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px; read at 3x by eye.
@@ -9495,7 +9497,37 @@ Queue, three-hundred-and-seventy-second (2026-12-04)
 2. Measure the hero's flat diamond at the desktop 1.25x (the 124 device px draw): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1366x768@1.25`, foreground, timeout 580 s. Prediction, not a result: the img's srcset takes the 288 copy for the 130 px `sizes`, 2.3 times. Check: the row's ratio and file recorded here; if out, the cause is the same `sizes` mismatch (130 px against a 99 CSS px draw), and the fix is a ui-lane `sizes` change, recorded as a proposal and not made here.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 371 item 3, at 4dc8f1c3). Check: one line here.
 
-Next: queue 372 item 1.
+Queue, three-hundred-and-seventy-second, results (2026-12-04)
+1. Size-aware 1x source for the hero's flat diamond (cross-lane, `js/lobby.js` line 38; the stale 320 by 568 1x `diamond-192` rule removed from `tools/assets/sprite-ratio.cjs`): DONE, parse check passes; `sprite-ratio --webgl-off --routes lobby --cases 1280x800@1,1920x1080@1,390x844@1,320x568@1` exit 0, out 0 in all four (1280 and 1920 at 1x: 1.09 to 1.51 with only the two known crown-128 parked rows; 390 and 320 at 1x: 1.01 to 1.36). Desktop diamond 136 at 99 px (1.37 times, 47.4 dB); narrow 192 at 155 px (1.24 times). The 320 rule matched no row, so it was removed. `ship.cjs --smoke dice,slots` follows in the commit.
+2. Sprite ratio with WebGL off at 1366 by 768, DPR 1.25: FINDING, exit 1, four out-of-band rows, not parked: the diamond `diamond-288.webp` at 124 device px (2.32 times, as predicted), the crown `crown-192.webp` at 106 (1.82), the coin `coin-192.webp` at 107 (1.79), and `seven-144.webp` at 93 (1.55). The hero's `sizes` (130, 124 and 124 px) overstate a desktop draw of 85 to 99 CSS px, and the img srcset has no candidate below 288. A fix touches the tiles' shared srcset, so it is queue 373. Report: `q372-sprite-1366-125-webgl-off.txt` in the scratchpad.
+3. ui reply check: DONE, no cross-lane line and no art-drawn change since 4dc8f1c3 (the ui commits since then are notes and audits).
+
+Queue, three-hundred-and-seventy-third (2026-12-04)
+1. Find the element of the `seven-144.webp` row at 1366 by 768, 1.25x, WebGL off (the hero, a tile, or the Gem Rush tile): the class name and the draw, in one line here. Check: one line naming the element; the scratch probe reads the `img` classes and `currentSrc` at that size (`NODE_PATH=$(npm root -g)`, Chromium at `/opt/pw-browsers/chromium`, WebGL off), not a repo file.
+2. Decide the hero's flat srcset at desktop 1.25x (the fix for the four rows of queue 372 item 2): recommend a hero-only `srcset` for the flat `img` (a 136 and a 192 candidate, and a `sizes` at the drawn width at desktop), with the tiles' srcset unchanged. Write the choice and the rejected alternative in the lane notes; make the change only if the tiles' sprite rows stay in band at 1.25x and 1.5x (`--cases 1366x768@1.25,390x844@1.5` with WebGL on and off). Check: the four rows exit 0 and out 0, or the cause recorded here if they do not.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 372 item 3, at 4dc8f1c3). Check: one line here.
+
+Queue, three-hundred-and-seventy-third, results (2026-12-04)
+1. The element of the `seven-144.webp` row at 1366 by 768, 1.25x, WebGL off: DONE, the hero's flat seven (`sym sym3d g4`, in `.hero-gems`), drawn 72 CSS px with `sizes` 93 px. The tile seven (`sym3d r`, 107 CSS px) at the same size is not out. Probe: `q373-seven.cjs` in the scratchpad.
+2. Decision: parked, the Blocked bullet above (the four flat rows at 1.25x desktop, WebGL off). The ui lane owns the hero's `sizes` and the flat `img` branches, and the fix touches the tiles' shared branches. Recorded with the evidence and the unblock step.
+3. ui reply check: DONE, no ui line in `cross-lane.md` since 4dc8f1c3; the only art-drawn commit since then is this lane's own cross-lane change (9405e742).
+
+Queue, three-hundred-and-seventy-fourth (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 1.5, and 1440 by 900, DPR 1.25 (whether the desktop 1.25x class repeats at other desktop densities): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@1.5,1440x900@1.25`, foreground, timeout 580 s. Check: exit code, and each out row named with its ratio and its element class (the probe `q373-seven.cjs` reads the class and draw).
+2. Whichever of item 1's cases is clean, the WebGL-on check at the same size: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1920x1080@1.5`, foreground, timeout 580 s. Check: exit 0 and out 0; a parked row named with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 373 item 3, at 4dc8f1c3). Check: one line here.
+
+Queue, three-hundred-and-seventy-fourth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 1.5, and 1440 by 900, DPR 1.25: FINDING, exit 1, seven out rows, all the hero's flats (the same cause as the Blocked bullet of queue 373). At 1440 by 900 at 1.25x: the diamond 2.32, the crown 1.82, the coin 1.80 and the seven 1.54, as at 1366 by 768. At 1920 by 1080 at 1.5x: the hero's diamond (`g1`, 96 CSS px) 1.93 and crown (`g2`, 82 CSS px) 1.51, plus a tile diamond at 188 device px, 1.53 (see item 2). Report: `q374-sprite-webgl-off-desktop-125-15.txt` in the scratchpad.
+2. Sprite ratio with WebGL on at 1920 by 1080, DPR 1.5: FINDING, exit 1, one out row: the tile diamond (`sym3d c`, in `art-slots`), `diamond-288.webp` at 191 device px, 1.51 times. Its art draws about 127 CSS px at a desktop width against a `sizes` of 107 px. Measured: the 288 copy reads 51.5 dB at 191 px and 51.7 dB at 188 px against the 384 master, so it is sharp and only the bytes overshoot. Accepted as bytes only, with a parked rule in `tools/assets/sprite-ratio.cjs` (the label `1920x1080@1.5`, the name `diamond-288.webp` and a 1.55 ceiling, so the hero's 1.93 still fails). After the rule: exit 0, out 0, parked 1. Report: `q374-sprite-webgl-on-1920-15.txt` and `q374-after-park-webgl-on.txt` in the scratchpad.
+3. ui reply check: DONE, the check of queue 373 item 3 (4dc8f1c3) covers it; no new ui line since.
+
+Queue, three-hundred-and-seventy-fifth (2026-12-04)
+1. Band check at 1920 by 1080, DPR 1.5 (a desktop 150 percent size not yet swept at 1.5x): `SIZES=1920x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Band check at 1680 by 1050, DPR 2 (a 16 by 10 laptop at two times, not in the band script's defaults): `SIZES=1680x1050@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 374 item 3, at 4dc8f1c3). Check: one line here.
+
+Next: queue 375 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
