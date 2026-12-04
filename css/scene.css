@@ -979,3 +979,6 @@ body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { backgrou
   .machine-gem-rush .pm-tools { margin-top: 6px; }
   .machine-gem-rush .hud { margin-top: 6px; padding-top: 8px; padding-bottom: 8px; }
 }
+
+/* UI-L207-2: a WIN above about ₿1,000 (₿12,500.00 is 152 px at 30 px) is wider than the WIN cell (112 px at 320, 145 px at 390) and spilled into the next cell. The games set the class long on the amount when its text is over eight characters (cross-lane request, docs/lanes/cross-lane.md). At 18 px the longest amount (₿999,999.00, 176 px at 30 px) is 106 px and fits at 320. The default 30 px is unchanged for shorter amounts. */
+.machine-gem-rush .hud-cell.win .win-amount.long { font-size: 18px; }

@@ -27824,6 +27824,10 @@ Queue, each with its files and check:
 - Next: eighty-fourth-set item 3 (Paytable first paragraph order at 390).
 - Item 3 PASS (390, Gem Rush Paytable): reading order is the heading "Gem Rush paytable" (H2), then the paragraphs.
 - Next: eighty-fourth-set item 4 (the count line after Clear search: value "" and the count hidden).
+- Item 4 PASS (390): clearing the field by typing (fill with empty) hides the count, shows the category's 115 tiles, and keeps the Table games tab. A first probe set the value in script, which fires no input event, so the count stayed; that was the probe, not the page. (Note for future probes: set the search with fill, not by assigning value.)
+- Eighty-fourth set complete: items 1 to 5 pass.
+- Next: eighty-fifth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
 
 ## Two-hundred-and-seventh set (2026-12-04): the Gem Rush Vision items 1 to 5 checked; five new items
@@ -27841,3 +27845,128 @@ Queue, each with its files and check:
   4. The Turbo and Auto buttons' labels at 390: probe the text is one line and its contrast meets 4.5:1 (`audit.cjs contrast --ids slots --widths 390`).
   5. The Gem Rush cabinet's frame at 320 by 568: probe the reels sit wholly inside the frame (the reels' box inside the frame's box, both edges).
 - Next: Vision item 1 (the win strip's last line at 390 by 844).
+
+## Eighty-fifth set (2026-12-04): American spelling in visible copy (UI-W85-1)
+- Found: two visible achievement names in js/features/achievements.js used British spelling ("Well travelled", "Dead centre"). The organisation rule asks for American English. Changed to "Well traveled" and "Dead center" (cross-lane change, logged in docs/lanes/cross-lane.md). The playtest labels in tools/playtest/features.cjs match the new names; checks match by achievement id, so no behaviour changes.
+- Other British spellings in code are identifiers (colour in js/fx.js and js/lobby.js, centre keys in penalty.js); not visible copy, left alone.
+- Next: run the progress smoke and ship; then the rest of the eighty-fifth set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Two-hundred-and-eighth set (2026-12-04): the Gem Rush win strip and WIN amount
+- Vision item 1, the win strip's last line at 390: six words on the last line ("left on any of 10 lines."). Pass.
+- Vision item 2, the WIN amount: a real defect. At 30 px, ₿12,500.00 is 152 px wide in a 112 px WIN cell at 320 (145 px at 390), and ₿999,999.00 is 176 px. The amount spilled out of its cell. The overflow check missed it, because the element is not clipped. The default size cannot shrink on every win (a WIN is the emphasis size), and the cell cannot be widened on a phone without moving BALANCE.
+- Change (UI-L207-2, `css/scene.css`): `.machine-gem-rush .hud-cell.win .win-amount.long { font-size: 18px }`. Measured with the class set by hand: ₿12,500.00 91 px and ₿999,999.00 106 px, both inside their cells at 320 and 390.
+- Cross-lane request (open, `docs/lanes/cross-lane.md`): the games lane adds the class `long` to the WIN amount when its text is over eight characters (`js/games/slots.js`, `gem3d.js`, `vaultrush.js`). Until it does the rule is inert, so the defect still shows on a large win. The request is the one open item here.
+- Vision items 3 to 5 of set 207 are still queued below.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue:
+  3. The Gem Rush HUD's gap between the cells at 390 equals 10 px (probe the three cells' gaps).
+  4. The Turbo and Auto buttons' labels at 390: one line, contrast 4.5:1 or better (`audit.cjs contrast --ids slots --widths 390`).
+  5. The Gem Rush frame at 320 by 568: the reels lie wholly inside the frame (both edges).
+- Next: Vision item 3 (the HUD's cell gaps at 390). Item 2's games-lane request stays open.
+
+## Two-hundred-and-ninth set (2026-12-04): the Gem Rush Vision items 3 to 5 pass; five new items
+- Vision item 3, the HUD's gaps at 390: the BALANCE to WIN gap is 10 px. The 86 px between the top row and the BET row is the SPIN button (9 px above, 10 px below). Pass.
+- Vision item 4, the Turbo and Auto labels: `audit.cjs contrast --ids slots --widths 390` is clean (exit 0). Pass.
+- Vision item 5, the reels inside the frame at 320 by 568: both edges inside (reels 51 to 269 px, frame 27 to 293 px). Pass.
+- Gem Rush queue closed. The one open item is the games-lane request for the `long` WIN class (set 208, `docs/lanes/cross-lane.md`).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The roulette bet dock at 320 by 568: it does not cover the table's last row when the page is scrolled to the bottom (probe the dock's top against the last `.spot`'s bottom).
+  2. The arcade page's sort buttons at 320: each is 44 px tall or more (tap targets; `.arcade-sort`).
+  3. The progress page's Reset progress button at 390: contrast is 4.5:1 or better (`audit.cjs contrast --ids progress --widths 390`).
+  4. Dice at 390 by 844: both Roll buttons sit within the first 844 px (probe their bottoms).
+  5. The lobby's filter tabs at 320 by 568: no more than two rows, each tab 44 px tall or more.
+- Next: Vision item 1 (the roulette bet dock at 320 by 568).
+
+## Two-hundred-and-tenth set (2026-12-04): the roulette, arcade, dice and lobby Vision items 1, 2, 4 and 5 checked; five new items
+- Item 1, the roulette bet dock at 320 by 568: scrolled to the bottom, the sticky dock sits at 118 to 370 px, the last table row ends at 85 px, and no spot lies under the dock. Pass, no change.
+- Item 2, the arcade sort buttons at 320 by 568: 47 px tall. Pass.
+- Item 4, the dice Roll buttons at 390 by 844: both end at 512 px, inside the first screen. Pass.
+- Item 5, the lobby's filter tabs at 320 by 568: they show as three rows, each tab 44 px tall, with no sideways scroll. My threshold ("no more than two rows") was wrong: the layout is deliberate, a two-column grid below 480 px with "All games" spanning the full width (`css/app.css`, the `.filters` grid), so it is one row plus two rows of two at every phone width from 320 to 430. Pass against the layout as built.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The arcade's totals line ("N plays") at 320: one line, 11 px or larger (probe).
+  2. The progress page's stat cards at 320: the numbers do not wrap to a second line (probe each `.pg-stat` value's line count).
+  3. The Paytable dialog's close button at 320 by 568: fully visible without scrolling the dialog (probe its bottom against the dialog's visible height).
+  4. The wheel page at 390 by 844: the Spin button sits inside the first screen (probe its bottom against 844).
+  5. The lobby hero's title at 320 by 568: one to two lines, no one-word last line (`tools/ui/text-widows.cjs --widths 320`, lobby only).
+- Next: Vision item 1 (the arcade totals line at 320).
+- Verified (shipped a8d06ca5): the Progress page shows "Well traveled" and "Dead center"; the old spellings are gone.
+- Item 1 PASS (390): the singular reads "1 game matches “dice roll”".
+- Eighty-fifth set: items 1 and the spelling change done; the remaining items (the tile name check, the Clear search focus, and the popover's Escape) are queued for the eighty-sixth set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Eighty-sixth set (2026-12-04): a wider American-spelling sweep (UI-W86-1)
+- Sweep of quoted and markup strings in js/ and index.html for the common British forms: found two visible ones in js/games/neighbour.js ("Not neighbours", "Neighbours! You win"). Changed to "Neighbors" (cross-lane copy change, logged in docs/lanes/cross-lane.md). No test quotes the text; the game loads with no page errors.
+- Left alone: "centre" as an internal key in js/games/penalty.js (shown to the player as "middle"); code comments; "colour" as a variable name.
+- Still to run in this set: the tile name check, the Clear search focus, the popover's Escape.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+
+## Two-hundred-and-eleventh set (2026-12-04): the Vision items of set 210 checked
+- Item 1, the arcade totals line at 320 by 568: "No plays yet." is 16 px on one line. Pass.
+- Item 2, the progress stat values: the item as written matched no stat numbers (the progress card has none; the digits it finds are task descriptions). The real lines: the task descriptions at 320 wrap to two to four lines, with no one-word last line (set 206's text-widows run at 320). Pass, reworded; a new item below checks the four-line ones.
+- Item 3, the Paytable Close at 320 by 568: the Close sits at 825 px, below the screen, inside the dialog's own scroll area (the modal scrolls, with overflow auto). Scrolled into view it is at 472 px and is the element hit at its centre, so it can be reached and clicked. The same holds at 390 by 844 (734 px after scrolling). Pass, with the scroll noted; Escape also closes it.
+- Item 4, the wheel's Spin at 390 by 844: 772 to 832 px, inside the first screen. Pass.
+- Item 5: covered by set 206's text-widows run (0 one-word last lines at 320). Pass.
+- No product change in this set; the lane's checks are largely settled.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. Progress task descriptions at 320 by 568: none wraps to four or more lines (probe each `.pg-page` text line count; four lines now: "Score 500 or more in Q…", "Score 120 in Gem Pairs…", "Score 80 or more in Lo…").
+  2. The Paytable table at 320 by 568: no pays cell wraps (probe each pays cell's line count is 1).
+  3. The Paytable dialog's first screen at 320 by 568 shows its title and the first paytable row without scrolling (probe the first row's bottom against 568).
+  4. The roulette tool buttons (Undo, Clear, Rebet, Spin) at 390 by 844: each 44 px tall or more (probe).
+  5. The wheel's status line at 320 by 568: 11 px or larger and no more than three lines (probe).
+- Next: Vision item 1 (the progress task descriptions with four lines at 320 by 568).
+
+## Two-hundred-and-twelfth set (2026-12-04): the set 211 queue checked; one check failed and kept on purpose
+- Item 1, progress task descriptions at 320 by 568: FAILED as written (three descriptions wrap to four lines: "Score 500 or more in Quick Draw…", "Score 120 in Gem Pairs…", "Score 80 or more in Lockpick…"). The cards are 139 px wide because the achievement grid is two columns at 320. Decision: keep the two-column grid. One column would roughly double a list of about 70 achievements. The four-line cases are text at 13 px with no one-word last line. Recorded; no change.
+- Item 2, the Paytable pays cells at 320 by 568: 24 pays cells, each on one line. Pass.
+- Item 3, the Paytable's first screen at 320 by 568: the first paytable row ends at 187 px. Pass (set 211 covers the Close).
+- Item 4, the roulette tool buttons at 390 by 844: Undo 46 px, Clear 46 px, Spin 56 px. Pass. Rebet was not visible before a bet (it appears after a spin), so it is not measured here; a new item covers it.
+- Item 5, the wheel's status line at 320 by 568: "Set your stake and spin.", 14 px, one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The achievement names at 320 by 568: no name wraps to more than two lines (probe the first text line of each `.pg-ach` title).
+  2. The roulette Rebet button at 390 by 844, after one bet: 44 px tall or more (probe).
+  3. The Gem Rush Paytable at 390 by 844: the title and the first row are visible without scrolling the dialog (probe the first row's bottom against 844).
+  4. The dice message at 320 by 568: one line at 14 px or larger, before and after a roll (probe the `.dice-message` line count).
+  5. The lobby tile titles at 320 by 568: no title wraps to more than two lines (probe each `.tile-title`).
+- Next: Vision item 1 (the achievement names at 320 by 568).
+
+## Two-hundred-and-thirteenth set (2026-12-04): the set 212 queue checked; all pass; five new items
+- Item 1, achievement names at 320 by 568: 35 names, at most two lines each. Pass.
+- Item 2, the roulette "Repeat last" button at 390 by 844: 46 px tall (disabled until a bet exists, same height). Pass. The earlier probe looked for "Rebet", which is not the button's text.
+- Item 3, the roulette Paytable (slots' Paytable is the one probed) at 390 by 844: the title is visible, the first row ends at 175 px. Pass.
+- Item 4, the dice message at 320 by 568: one line, 16 px, before a roll. Pass for the state before a roll; the state after a roll is a new item below.
+- Item 5, the lobby tile titles at 320 by 568: 280 titles, each one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The dice message after a roll at 320 by 568: one line at 14 px or larger (click Roll, then probe `.dice-message`).
+  2. The dice Paytable's first row at 320 by 568: visible without scrolling the dialog (probe the first row's bottom against 568).
+  3. The sound panel's volume slider at 320 by 568: the thumb and track are 44 px tall or more (probe the range input's height).
+  4. The lobby filter tabs at 320 by 568: no label is clipped (probe each tab's scrollWidth against its clientWidth).
+  5. The "Your numbers" dialog's Close at 320 by 568: reachable after scrolling the dialog, and hit-testable there (the same probe as set 211's Paytable).
+- Next: Vision item 1 (the dice message after a roll at 320 by 568).
+- Shipped e282c2c7: Neighbor Dice result copy uses American spelling (UI-W86-1); smoke clean on neighbour, dice, slots, hilo.
+- Remaining checks PASS (390): all 280 lobby tiles have a name; the header popover closes on Escape and focus returns to its button; Clear search empties the field and leaves focus in it.
+- Eighty-sixth set complete.
+- Next: eighty-seventh set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+
+## Two-hundred-and-fourteenth set (2026-12-04): the set 213 queue checked; five new items
+- Item 1, the dice message after a roll at 320 by 568: "Rolled 62. Not this time." 16 px, one line, no overflow. Pass. (The Roll action is the button labelled "Roll"; "Roll under" and "Roll over" are the mode toggles.)
+- Item 2, the dice Paytable: FOES NOT APPLY. Dice has no Paytable button; its odds and result are on the page itself. Recorded; no change.
+- Item 3, the sound panel's volume slider at 320 by 568: 44 px tall. Pass.
+- Item 4, the lobby filter tabs at 320 by 568: no label clipped (scrollWidth within clientWidth on all five). Pass.
+- Item 5, the "Your numbers" Close at 320 by 568: below the screen before the scroll (1,352 px) and inside the dialog's scroll area; after scrolling into view it is the element at its centre. Pass, as with the Paytable (set 211).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby hero's "Jump to floor" controls at 390 by 844: each 44 px or more tall (probe `.jump-floor`).
+  2. The arcade page's sort buttons at 390 by 844: no label clipped (scrollWidth within clientWidth on each `.arcade-sort`).
+  3. The progress page's chest card at 1280 by 800: its text lines are three or fewer, with no one-word last line (`tools/ui/text-widows.cjs --widths 1280`, progress only).
+  4. The wheel page at 1280 by 800: the bet dock does not overlap the wheel's box (probe the two rectangles).
+  5. The slots' Turbo and Auto spins at 1280 by 800: both 44 px tall or more, and their labels one line each (probe).
+- Next: Vision item 1 (the lobby hero's Jump to floor controls at 390 by 844).
