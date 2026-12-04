@@ -30626,3 +30626,17 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the NEW badge against the longest tile name at 320 px: does the badge cover any name letters? Check: the overlap measured (px) and recorded.
 - Next: item 2 (blurb clipping at 320, 390 and 1280).
+
+## Three-hundred-and-forty-fourth set (2026-12-04): tile blurbs, chip rows and badge overlap measured; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, tile blurbs at 320, 390 and 1280 px: 280 blurbs at each width; none is clamped (no `line-clamp`, overflow visible), so no text is cut. Pass; the measure is a clamp check, not a rendered-text check, and no blurb has a fixed height. No change.
+- Item 3, filter chips: at 1280 px the five chips sit on one row (widest 196 px); at 390 and 320 px they wrap to three rows (widest 338 px at 390, 288 px at 320). Three rows is a wrap, not a clip; each chip keeps its label on one line. Recorded as a decision to revisit: tightening the chip padding could bring 390 px to two rows, but only if each chip stays 44 px tall and its label stays on one line. Not changed in this set.
+- Item 5, NEW badge against the tile names at 320, 390 and 1280 px: no overlap (0 px) on any tile. Pass.
+- Item 4 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the filter chip padding at 390 px: measure whether two rows fit with the padding at 10 px, each chip staying 44 px tall with a one-line label. Check: row count and chip heights recorded; change only if all chips stay at 44 px or more with one-line labels.
+  3. `text-widows.cjs --widths 320,390,1280` exit code and the lobby's hero copy lines recorded. Check: exit code and any widow listed; a widow fixed only by a `text-wrap` change in css/app.css.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the Featured card's main button height at 320 px. Check: the button's height measured; 44 px or more, or a change to its padding.
+- Next: item 1 (cross-lane check), then item 3 (text widows at three widths).
