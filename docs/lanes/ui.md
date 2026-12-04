@@ -28522,3 +28522,18 @@ Queue, each with its files and check:
   4. The progress page at 1024 by 768: the achievement grid's cards are 200 px or wider (probe `.pg-ach`).
   5. The Paytable dialog at 1024 by 768: its height is 768 px or less (probe).
 - Next: Vision item 1 (the audit at 1024 px on slots, dice, wheel and roulette).
+
+## Two-hundred-and-thirty-ninth set (2026-12-04): the set 238 queue checked, all pass; five new items
+- Item 1, `audit.cjs --widths 1024 --ids slots,dice,wheel,roulette`: exit 0. "AUDIT: clean (4 game screens and the lobby)". Pass.
+- Item 2, the Gem Rush HUD at 1024 by 768: all three cells on one row (top 665 px). Pass.
+- Item 3, the lobby filter tabs at 1024 by 768: five tabs, one row. Pass.
+- Item 4, the achievement cards at 1024 by 768: 35 cards, narrowest 205 px (200 or more). Pass.
+- Item 5, the Paytable dialog at 1024 by 768: 691 px tall (768 or less). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/landscape-check.cjs --viewports 1024x768` exits 0 or lists only recorded limits (the tablet landscape).
+  2. `node tools/ui/dialog-widows.cjs` re-run after set 238: exit 0 (the Paytable and "Your numbers" paragraphs).
+  3. The Gem Rush HUD at 1280 by 720 (short desktop): the win strip and the Spin both visible (probe their bottoms against 720).
+  4. The arcade table at 1024 by 768: all columns visible without sideways scroll (probe `scrollWidth` against `clientWidth`).
+  5. The lobby's hero at 1024 by 768: the title and paragraph inside the hero card (probe).
+- Next: Vision item 1 (`landscape-check.cjs --viewports 1024x768`).
