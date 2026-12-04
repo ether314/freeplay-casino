@@ -940,7 +940,7 @@ body .bac-zone-odds { text-wrap: balance; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
-.search-count { margin: -8px 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.search-count { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
 /* UI-V9cq-4: the count line fades in when a search first shows it; the global reduced-motion rule shortens this to 0.01 ms */
 .search-count:not([hidden]) { animation: search-count-in 0.2s ease both; }
 @keyframes search-count-in { from { opacity: 0; } to { opacity: 1; } }

@@ -24912,3 +24912,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: a desktop window 800 px tall scrolls to Spin on roulette and rouletteboost; the phone, landscape and 390 checks all pass. This is a recorded limit in the notes, not a fault. Revisit only if the owner asks for a shorter wheel.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twenty-third set is done (item 1 and 2b decided, 3 to 5 pass). Write the twenty-fourth set from the lane goal, five items with checks, and start its first item.
+
+## Twenty-fourth Vision set (2026-12-04): what a player sees when they search
+1. Empty search result at 390 by 844: the player sees the result while typing. Check: after typing a no-match query, the count line is visible on screen (its box within 844 px). Done in UI-W428.
+2. Search count with a single match: the one-match line reads "1 game matches" grammatically. Check: query that matches one game (e.g. "keno" if unique) shows "1 game matches".
+3. Clear button on a no-match: 46 px tall at 390 px, and Escape clears the query and restores all tiles. Check: probe.
+4. Lobby tile PLAY label does not wrap at 320 px. Check: each visible PLAY box height equals its one-line height.
+5. Focus ring on a lobby tile PLAY reached by Tab at 1280 by 800. Check: outline visible on the focused tile.
+
+## UI-W428 result (2026-12-04): twenty-fourth set item 1; the count moves above the field
+- Measured: after typing "zzqqxx" at 390 by 844, the field sat at 810 to 856 px, and the no-match paragraph (with Clear) at 880 px, below the fold. The count line was hidden on zero matches. Nothing showed the result while typing.
+- Change (UI-W428-1, js/lobby.js and css/app.css): the count line now sits above the search field, and it shows on zero matches (`countLine.hidden = !query`). CSS margin changed to 0 0 8px (it was -8 px 0 16 px for a count below the field).
+- Verified at 390 by 844: zero results count "0 games match “zzqqxx”" visible at 814 to 835 px; "68 games match “dice”" visible at 785 px; cleared, the count is hidden. Lobby audit at 390 and 320 px: clean.
+- Trade-off recorded: the field moves down about 29 px when the count first appears (the first keystroke). Accepted: a one-time shift, and the result is in view.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-fourth set item 2 (single-match wording).
