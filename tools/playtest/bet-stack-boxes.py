@@ -28,10 +28,13 @@ CELL = 30  # CSS px, the bet cell's ::before
 CASES = [
     ("coin-stack-40", CELL * 1, "1x, wider than 900 px: the five-coin stack's 1x copy"),
     ("coin-stack-64", CELL * 2, "2x, 900 px and narrower: the five-coin stack's 2x copy there"),
-    ("coin-stack-80", CELL * 1.5, "1.5x, wider than 900 px: the 2x candidate takes the density at least the device's"),
+    ("coin-stack-64", CELL * 1.5, "1.5x, wider than 900 px: the 64 copy for the 1.5 to 1.99 band, its lower edge"),
+    ("coin-stack-64", CELL * 1.99, "1.99x, wider than 900 px: the 64 copy for the same band, its upper edge"),
     ("coin-stack-80", CELL * 2, "2x, wider than 900 px: the five-coin stack's 2x copy"),
-    ("coin-stack-128", CELL * 2.5, "2.5x, wider than 900 px: the 3x candidate"),
-    ("coin-stack-128", CELL * 3, "3x, wider than 900 px: the five-coin stack's 3x copy"),
+    ("coin-stack-96", CELL * 2.5, "2.5x, wider than 900 px: the 96 copy for the 2.5 to 3.49 band, its lower edge"),
+    ("coin-stack-96", CELL * 3, "3x, wider than 900 px: the 96 copy, the band's middle (was the 128 at 40.3 dB)"),
+    ("coin-stack-96", CELL * 3.49, "3.49x, wider than 900 px: the 96 copy, the band's upper edge"),
+    ("coin-stack-128", CELL * 3.5, "3.5x, wider than 900 px: the base's largest candidate, 128 (not changed)"),
 ]
 
 
