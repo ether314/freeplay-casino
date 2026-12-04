@@ -27422,4 +27422,8 @@ Queue, each with its files and check:
 - Next: the next session should write five Vision items from a fresh review of a screen the lane has not yet reviewed as a picture (the Chip history table or the Lobby hero at 1280 by 800, screenshot and read), each with its check, and start the first.
 - Item 2 PASS: the Numbers dialog (390 by 664) also holds the page still under a backdrop wheel (scrollY 0). Shipped with fc7114aa.
 - Next: seventy-fourth set item 3: re-run set 73 item 2's probe at 320 by 568 on slots, so the rule holds on the smallest phone.
+- Item 3 PASS (320 by 568, slots Paytable): backdrop wheel leaves scrollY at 0.
+- Seventy-fourth set complete (items 1 to 3 pass).
+- Next: seventy-fifth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
