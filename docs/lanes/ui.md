@@ -24822,3 +24822,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 2 (tile gaps at 390 px): not run yet; queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twenty-first set item 2 (tile gap probe at 390 px), then items 3 to 5.
+
+## UI-W423 result (2026-12-04): twenty-first set, items 2 to 5 (all pass, no code change)
+- Item 2 (tile gaps at 390 by 844): 280 tiles, one column; smallest vertical gap 20 px (rule: 8 px). Pass.
+- Item 3 (game header against "Your numbers" at 320 by 568): all 280 routes, 0 overlaps. Pass.
+- Item 4 (lobby search placeholder at 320 px): input scroll width 254 = client width 254, not clipped. Pass.
+- Item 5 (contrast on the lobby, `audit.cjs contrast --ids lobby`, 390 and 1280 px): clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Twenty-second Vision set (2026-12-04): the games' own first screen
+1. Game head at 390 by 844: the game's title sits above the first control on every route. Check: a probe per route at 390 by 844 listing any route whose first visible button starts above its h1; zero expected.
+2. Win and loss text colour on the result line of the six chip games at 390 px. Check: `audit.cjs contrast --ids crash,keno,roulette,mines,sicbo,pickthree --report FILE` clean.
+3. Bet chip tap targets at 390 px on those six games: each chip 40 px or larger, or a recorded 44 px exception. Check: `tools/ui/audit.cjs` tap-size on those routes.
+4. Lobby hero art sizing at 390 by 844 (the hero ends at 591 px): the art does not push the hero past 600 px. Check: measured hero bottom at 390 by 844 and 360 by 740, recorded.
+5. Progress card position on the lobby (features lane's card, placed by ui CSS): record where the first tile sits with and without it at 390 by 844, and decide whether the card can sit below the games on phones (CSS order only, no DOM change). Check: first tile top at 390 by 844 under 1000 px, with no sideways scroll.
+- Next: start item 1 (game head probe).
