@@ -31706,3 +31706,25 @@ Queue, each with its files and check:
   5. Full `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before the css push. Check: exit 0.
 - Next: item 1 of set 407 (keno pay row).
 - 2026-12-04: set 407 item 1 FIXED (UI-V407-1, css/app.css, phone rule for .kn-pays): keno's seven prizes at 320, 360, 390 and 480 px now sit in two rows (were three at 390; 95 px tall, now 88). No sideways scroll. Audit keno at 320 and 390: clean. Next: item 2 (roulette history at 320).
+
+## Four-hundred-and-ninth set (2026-12-04): lobby audit clean at 533 and 768 px; widows 0 at 533 and 768; the landscape lobby finding is the recorded placement
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 533,768`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `landscape-check.cjs --ids lobby --viewports 667x375`: exit 1 from one `LOBBY` line: the first tile's top is at 819 px in a 375 px landscape viewport (its PLAY bottom at 1180 px). Sideways 0; the dialog's Close reachable. It is the progress card above the tiles (the features lane's placement, the request in `docs/lanes/cross-lane.md`), the same as set 379 at 844 by 390. Recorded; no change.
+- Item 4, `text-widows.cjs --widths 533,768`: exit 0, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 410, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1024,1366` (the desktop widths). Check: exit recorded.
+  3. `title-sizes.cjs` again after any title change (standing). Check: at most two sizes per width recorded.
+  4. `dialog-widows.cjs` at 533 px width (the in-between dialogs). Check: exit recorded (the tool is fixed at 390, so the run is recorded as the 390 case unless the tool takes a width).
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby audit at 1024 and 1366 px).
+- 2026-12-04: set 407 closed. Item 2 PASS (roulette history at 320: 1 to 4 entries, overflow 0, no sideways scroll). Item 3 PASS (lobby tile titles at 320: 280 checked, 0 overflow). Item 4 PASS (dice readout stats 77 px each at 320). Item 5 PASS (audit, lobby, dice, keno, mines, roulette at 320 and 390: clean).
+- Queue for set 408, five items, each with its check:
+  1. The 26 long 'Boost' lobby titles that wrap to two lines at 390 px fit on one line (a phone rule that steps the title size down for long names only). Check: a count of two-line `.tile-title` at 390 is 0, and the title overflow count at 320 stays 0. Change: `css/app.css` only.
+  2. The lobby hero title stays at most two lines at 390 px. Check: `.hero h1` lines at 390 are 2 or fewer.
+  3. The mines Start button is in view at 390 by 700 (a common short phone height). Check: `.game.mines .btn.big` bottom is under 700 px at 390 by 700; if not, a recorded limit with its measurement.
+  4. The keno Play button is in view at 390 by 700. Check: same as item 3 for `Play`.
+  5. The roulette Spin button is in view at 390 by 700. Check: same as item 3 for `Spin`.
+- Next: item 1 of set 408 (long lobby titles on one line).
