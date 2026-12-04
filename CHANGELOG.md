@@ -1,3 +1,7 @@
+## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
+
+On a 1x screen the lobby's centre diamond at 100 to 150 px now loads the 144 copy instead of the 128 copy. At 1920 by 1080 the 128 copy drew at 130 px and read 36.6 dB; the 144 copy reads 41.8 dB there, for about 2 KB more. 1.25x, 1.5x and 2x phones and screens are unchanged.
+
 ## Art lane: the lobby's symbols and roulette wheel are sharper on sideways phones at 1.5x and on 1.25x phones
 
 On a phone held sideways at 1.5 device pixels the coin, emerald and topaz draw a 144 copy instead of a 128 one: 44.8 to 45.0 dB, up from 39.8 to 40.4, and the crown 43.8, up from 39.9. On a 1.25x phone the roulette wheel is the 576 copy instead of the 192 copy, which was stretched there: 44.0 dB, up from 38.1, for 22 KB more on those phones. The crest on a sideways 1.5x tile draws a 96 copy, 4.4 KB instead of 8.0 KB, which reads 42.0 dB where the 144 copy read 51.4: less detail, still above the target. The centre diamond on the same phones draws a 192 copy, 15.9 KB instead of 19.5 KB, at 48.8 dB against 51.7: less detail, and no longer drawn at 1.77 times its box. The other 1x, 2x and 3x copies are unchanged.

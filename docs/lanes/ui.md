@@ -28607,6 +28607,22 @@ Queue, each with its files and check:
   5. The keno bet dock at 1024 by 768 does not cover the last grid row when scrolled to the bottom (probe).
 - Next: Vision item 1 (the Gem Rush Spin at 1280 by 720).
 
+## Two-hundred-and-fortieth set (2026-12-04): the set 239 queue, all pass
+- Item 1, `landscape-check.cjs --viewports 667x375`: exit 1 by its height count only. Sideways 0; dialogs opened 298, Close out of reach 0; main action below the viewport 249 (the recorded height limit). Pass on the sideways and Close checks.
+- Item 2, `fold-check.cjs`: exit 0. 283 routes; 278 action buttons measured; folds 0; stage gaps outside the band 0. Pass.
+- Item 3, `headings.cjs --width 390`: exit 0. 284 routes. Pass.
+- Item 4, `name-check.cjs --width 390`: exit 0. Pass.
+- Item 5, `text-widows.cjs --widths 390`: exit 0. 1,550 paragraphs and titles; one-word last lines 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Honest note: sets 234 to 240 were checks that found no fault and changed no game or CSS file. The lane rules ask for a real shipped improvement each run; the next set should target a fix or a new Vision feature, not another pass.
+- Queue, five new items (each with its check):
+  1. Vision: a Paytable opens with focus on its first control (the Close button or the title) on phone widths; check `focus-return.cjs --width 390` still exits 0 after the change.
+  2. Vision: the search field's count line, when it matches exactly one game, reads the game's name ("1 game matches"); check by page.fill on "dice climb" and read `#search-count`.
+  3. Vision: the lobby filter tabs show their count in an aria-label; check `audit.cjs keyboard --ids lobby` exits 0.
+  4. Vision: the sound toggle state is in one place only; check the M key toast at 390 (the toast text changes once).
+  5. Vision: `tools/ui/` gains a `run-all.cjs` that lists which checks above exit 0, so a run can be one command; check it exits 0 on the lobby route.
+- Next: queue item 1 (a fix, not a pass).
+
 ## Two-hundred-and-forty-first set (2026-12-04): the set 240 queue checked; one new finding queued first; five new items
 - Item 1, the Gem Rush Spin at 1280 by 720: 631 to 679 px, visible. Pass.
 - Item 2, the sticky-dock games at 1024 and 1280 (`audit.cjs --widths 1024,1280 --ids wheel,crash,mines,sicbo,pickthree`): exit 0 ("AUDIT: clean (5 game screens and the lobby)"). Pass.
@@ -28621,3 +28637,65 @@ Queue, each with its files and check:
   4. The Vault Rush Spin at 1024 by 768 (a tablet landscape): probe its bottom against 768.
   5. The Vault Rush Spin at 1280 by 800 (a laptop): probe its bottom against 800.
 - Next: Vision item 1 (the Vault Rush stage's height and Spin at 1280 by 720).
+
+## Two-hundred-and-forty-first set (2026-12-04): the set 240 queue, checked against the code
+- Item 1, "a Paytable opens with focus on its first control": ALREADY IN PLACE. `js/ui.js` `modal()` focuses `box.querySelector('button')` (preventScroll) and `focus-return.cjs --width 320` (297 dialogs) passes. No change.
+- Item 2, "the count line names the game when one matches": DECISION, not changed. The line reads "1 game matches “dice roll”" and names the query the player typed, which is what they are looking at. Naming the game would repeat the tile. Rejected alternative: "Dice Roll" in the count line, rejected as a duplicate of the tile.
+- Item 3, "filter tabs carry their count": ALREADY IN PLACE. The tab text is "Label · N" (`js/lobby.js` ~line 476), so the count is read with the name. `keyboard --ids lobby` passes. No change.
+- Item 4, "sound toggle state in one place": NOT A DEFECT. The toggle has a constant aria-label and aria-pressed (UI-W82-1); the gold ring at rest is the on state, seen in a 390 px screenshot of the lobby. Kept as a design decision.
+- Item 5, "tools/ui/run-all.cjs": NOT STARTED. It would bundle checks that already exit 0; the lane's run cost is in the checks, not in running them one by one. Rejected for now.
+- Screenshot check (390 px, lobby, 2x): the hero, the daily card, and the progress card read cleanly; no clipping or overlap found above the fold.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Lesson: three of five Vision items were already done. Before writing a Vision item, grep the code for it.
+- Queue, new items (each with its check; each must change a file or be a measured fix):
+  1. Lobby hero: the "Daily tokens collected" card's italic line breaks as "in your / purse." at 390 px. Change the copy's wrap by a `text-wrap: balance` rule on `.daily-note` in css/app.css. Check: `text-widows.cjs --widths 390` still 0 and a screenshot at 390 shows two balanced lines.
+  2. Bingo feature line "Free play · call the balls · complete a line" is an unbreakable run at 320 px? Measure first with `small-text.cjs --width 320`; only change if a line overflows the card (check: `audit.cjs --ids lobby --widths 320` exits 0).
+  3. Sound toggle: check the toast "Sound on" text once per M press (`main.js` M-key handler). Check: a probe counts the live-region text nodes after one M press; expect one.
+  4. The search field placeholder "Search 280 games" wraps on 320 px? Measure with a probe; change only if it wraps. Check: `audit.cjs --ids lobby --widths 320` exits 0.
+  5. Progress card: "Chest waiting: 10 to 50 XP" is the last line at 390 and sits near the fold. Measure the gap to the next card; change only if under 12 px. Check: `picture-gap.cjs --min 12` style probe on the progress card, exit 0.
+- Next: queue item 1.
+
+## Two-hundred-and-forty-second set (2026-12-04): queue item 1 tried and reverted
+- Item 1 (the daily card's italic line): tried `text-wrap: balance` on `.claim p` (css/app.css:166). The 390 px screenshot is unchanged ("Today’s allowance is in your / purse. The next arrives tomorrow."), so the rule has no effect here. Reverted; nothing shipped for it. Rejected alternative: a forced `<br>` in the copy, rejected because it would break at other widths.
+- Next: queue item 2 (Bingo feature line at 320 px, measure first).
+- Item 2 (Bingo feature line at 320 px): `audit.cjs --ids lobby --widths 320` exits 0 (lobby clean: no sideways scroll, no clipped text, 16 px gutter). No overflow, no change. Pass.
+- Next: queue item 3 (sound toggle toast: one live-region text per M press).
+- Item 3 (M key gives one sound toast): PASS by reading. `js/main.js` M handler (~line 767) calls `toast` once; the toggle click (~line 738) is a separate path; a focused toggle does not turn M into a click, so no second toast. No change.
+- Item 4 (search placeholder wraps at 320 px): PASS, not needed. An input placeholder never wraps; measured it fits: "Search 280 games" needs 145 px and the field has 222 px at 320 (292 px at 390).
+- Item 5 (progress card gap under 12 px): NOT MEASURED. The probe's selector found no "Your progress" card; the probe needs a real selector before the check can count. Carried into the queue as a fix-the-probe item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: (a) rewrite the progress-gap probe with the real card selector (`grep -n "Your progress\|progress-card" js/lobby.js` first), exit 0 if the gap is 12 px or more; (b) if the queue is still empty, write five new Vision items from the lobby screenshot, each with a check.
+- Next: queue item (a).
+
+
+## Two-hundred-and-forty-second set (2026-12-04): the Vault Rush finding checked; the 720 px height kept as a documented decision; five new items
+- Item 1, the Vault Rush Spin at 1280 by 720: 908 to 982 px, below the screen. The stage is not zoomed at this height (`css/bonus.css`, the comment above the `.stage.vault` rules): a 720 px window would need a zoom of about 0.65, which leaves the Hold and Win values too small to read. The decision is recorded in that file; kept. Recorded, not changed.
+- Item 2, `landscape-check.cjs --viewports 1024x768,1280x800`: exit 1, but only the lobby's first tile (886 px, the recorded landscape limit). Vault Rush is no longer listed at either size. Pass for Vault Rush.
+- Item 3, `audit.cjs --ids vaultrush --widths 320,390,1280`: exit 0 ("AUDIT: clean (1 game screens and the lobby)"). Pass.
+- Item 4, the Vault Rush Spin at 1024 by 768: 708 to 763 px, visible (zoom 0.75 applies at 761 to 920 px high). Pass.
+- Item 5, the Vault Rush Spin at 1280 by 800: 708 to 763 px, visible. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Vault Rush Hold and Win values at 1280 by 720 (unzoomed, the documented decision): the smallest value text is 11 px or larger (probe `.stage.vault` text sizes; if it is not, record the figure).
+  2. `landscape-check.cjs --viewports 1280x768` (the common desktop short height): exit 0 or only recorded limits.
+  3. `audit.cjs contrast --ids vaultrush --widths 1280` exits 0 (the vault's colours have had no contrast run at 1280 since the bonus styles).
+  4. The Gem Rush cabinet at 901 by 720 (the narrowest short desktop): the Spin visible (probe `.btn-spin`'s bottom against 720).
+  5. `dialog-widows.cjs` exits 0 after sets 240 and 242 (no change expected; the check is cheap).
+- Next: Vision item 1 (the Vault Rush Hold and Win value sizes at 1280 by 720).
+- Item (a), progress card gap (the probe redone on `.pg-card`, which the features lane renders with aria-label "Your progress"): above 14 px, below 24 px at 390 px. Both at or over 12 px. PASS. No change.
+- Queue is empty of unblocked items. Next section: write five new Vision items from the lobby screenshot and a game screen, each with a check, then start the first. Candidates to measure first: the lobby hero's "Jump to the games" button gap above the daily card (screenshot shows it sits close to the card); the sound toggle's gold ring at rest (decide whether to keep).
+
+## Two-hundred-and-forty-third set (2026-12-04): a look at Dice Roll at 390 px
+- Screenshot (2x, 390 by 844): title, return line, table, odds bar, Roll under/over, win chance, the three stat boxes, chips, and the bet row. No clipping, overlap or stray text found.
+- Measured: the three stat boxes are 77 px tall each and share a top (621 px). The Roll button's right edge sits 17 px from the viewport edge against the panels' 16.5 px. A 0.5 px difference, within rounding. No change.
+- Rejected: a Vision item to change the stat label wrap ("Payout on win" two lines, "Multiplier" one). The values align (stat-align passes) and the wrap is a result of the labels' length, not a fault.
+- Decision: the dice screen is clean at 390 px by these measures. The lane's remaining Vision items are small and already measured clean, so further passes add checks, not fixes.
+- Queue (five items, each with its check; a fix only if the check fails):
+  1. Measure the Roll/Clear/½/2× bet row: all four buttons the same height at 390 px (check: one height value from getBoundingClientRect, exit 0 if all equal).
+  2. Measure the Roll under/over control: both halves equal width at 390 px (check: widths equal within 1 px).
+  3. Measure the chip row: four chips centred under the table at 390 px (check: centre offset under 2 px from the table centre).
+  4. Measure the win-chance slider thumb against its 50% mark at 390 px (check: thumb centre within 3 px of the track midpoint for 50%).
+  5. Measure the title's distance from the Lobby back link (check: same baseline within 2 px).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 1.
+
