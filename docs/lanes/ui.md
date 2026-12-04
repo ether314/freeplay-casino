@@ -33215,6 +33215,15 @@ Queue, each with its files and check:
   5. Standing: `audit.cjs --widths 390`, exit 0 after the merges. Check: run it.
 - Next: item 1 of set 469 (the slots stage request to the art lane).
 
+## Four-hundred-and-sixty-seventh set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box and filter chips do not overlap the Featured card at 320 by 568 (a short phone). Check: a probe of `input.game-search` bottom against the `.featured` top at 320 by 568: bottom at or above top.
+  2. Each game's main action button keeps at least 8 px between it and the picture above it at 390 by 844. Check: `node tools/ui/picture-gap.cjs --min 8` exit 0.
+  3. The game header's "Your numbers" button text does not wrap to two lines at 390 px on any game screen. Check: `.numbers-btn` height at most 44 px on the lobby and on dice, roulette and keno at 390 px.
+  4. The lobby's ENTER pills (`.tile-play`) keep 44 px at 390 px on the tile with the longest name. Check: the pill height on that tile at 390 px is at least 44 px.
+  5. Standing: `node tools/ui/audit.cjs --ids dice,roulette,keno --widths 320,390` exit 0 after the set 467 items.
+- Next: set 467 item 1 (lobby search and Featured at 320 by 568).
 ## Four-hundred-and-seventy-first set (2026-12-04): closes set 468; all five pass or recorded; queues set 469
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 (measured): at 533 by 800 slots' stage (the machine picture, `gem machine-gem-rush`) is 827 px tall (195 to 1022), and it sets Spin's bottom at 901 px. The stage is the art lane's machine; the height is its picture. Recorded as a height limit; no change here (the art lane owns the stage art).
