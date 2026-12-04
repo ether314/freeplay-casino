@@ -32,6 +32,8 @@ srv.listen(0, '127.0.0.1', async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   for (const id of IDS) for (const { W, H, DPR } of SIZES) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR });
+    // SAVE_DATA=1 reports Save-Data to the page, so the lobby takes the sprite hero (no 3D): the path of the hero gems
+    if (process.env.SAVE_DATA === '1') await ctx.addInitScript(() => { Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '4g' }, configurable: true }); });
     const pg = await ctx.newPage();
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
