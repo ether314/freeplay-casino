@@ -44,7 +44,7 @@ ACCEPTED = {
     "assets/machine/stage-gem.webp": "the shipped stage render carries the contact-shadow pass (tools/assets/gemrush-contact.py), which the PNG does not",
     "assets/machine/stage-gem-portrait.webp": "the shipped portrait stage carries the contact-shadow pass, which the PNG does not",
     "assets/machine/coin-pile.webp": "queue 428 item 1: an unused 512 base copy (no route loads it); the generator's quality 95 gives about 39.8 dB, and a lossless copy would add about 37 KB that nothing draws (tools/assets/coin-pile-base.py)",
-    "assets/machine/window-bezel.webp": "queue 428 item 5: a border image drawn at 123 to 494 device px (tools/playtest/bezel-boxes.py: 41.0 dB or more at 1x to 3x, 40.7 at 3.5x, 39.8 at 4x); its own 480 px size reads 38.2 dB and is drawn only at about 4.1x",
+    "assets/machine/window-bezel.webp": "queue 428 item 9: now only the fallback for densities outside the bands in css/scene.css (below 1 and above 4); its own 480 px size reads 38.2 dB, and at 1x to 4x zoom 1 it draws at 123 to 494 device px (tools/playtest/bezel-boxes.py: 50.5, 44.1, 41.0 and 39.8 dB)",
     "assets/machine/spin-gem.webp": "queue 428 item 6: the base SPIN face at 1280 by 720 at 2x: 40.6 dB at its drawn 180 device px (machine-draws, slots); under 39 dB only at its own size",
     "assets/machine/spin-gem-192.webp": "queue 428 item 6: the 1x tablet SPIN face: 39.9 dB at its drawn 138 device px (768 by 1024 at 1x); 38.2 dB at its own size",
     "assets/machine/spin-gem-216-q100.webp": "queue 428 item 6: the 1.5x SPIN face for 741 to 900 px high: 40.8 dB at 145 device px (1280 by 800) and 40.0 at 166 (1440 by 900); 38.7 dB at its own size",
