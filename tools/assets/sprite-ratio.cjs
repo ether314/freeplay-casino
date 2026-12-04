@@ -107,6 +107,8 @@ server.listen(0, '127.0.0.1', async () => {
           // forty-ninth queue, item 3 (art lane, 2026-12-03): the same hero crown at 1366 by 768, 1x with WebGL off draws 83 device px too, so the
           // 128 copy is 1.55 times here as well (bytes only, the reasoning above).
           || (routeId === 'lobby' && c.label === '1366x768@1' && x.name === 'crown-128.webp')
+          // queue 386 item 1 (2026-12-04): the same hero crown at 2560 by 1440, 1x draws 85 device px, so its 128 copy takes 1.51 times (the rule above, bytes only).
+          || (routeId === 'lobby' && c.label === '2560x1440@1' && x.name === 'crown-128.webp')
           // queue 378 item 2 (art lane, 2026-12-04): the tile diamond on a 320 by 568 phone at 1.25x draws 125 device px. Its 192 copy (the 1.2 to 1.3 dppx
           // source) takes 1.54 times; the 288 copy it would fall back to takes 2.3 times, and a 136 copy would need a sharpness check at 125 px. Bytes only,
           // accepted; the 192 copy reads above the bar here (art-bands, 320 by 568 at 1.25x, every icon at or above 39 dB).
@@ -116,7 +118,9 @@ server.listen(0, '127.0.0.1', async () => {
           // master, so the sharpness is fine and only the bytes overshoot. Bytes only, accepted. The 192 copy was tried in queue 382 item 2 and rejected: at 191 device px it reads
           // 36.9 dB (a 1:1 resample of the copy, under the bar). The ceiling of 1.55 keeps the hero's flat diamond (1.93) failing.
           // queue 383 item 2 (2026-12-04): the same tile at 1024 by 768, 1.5x draws 184 to 188 device px; its 288 copy reads 52.0 dB at 188 and takes 1.56 times. The ceiling is 1.6.
-          || (routeId === 'lobby' && ['1920x1080@1.5', '1280x800@1.5', '1024x768@1.5'].includes(c.label) && x.name === 'diamond-288.webp' && x.ratio <= 1.6)
+          // queue 385 item 1 (2026-12-04): the same tile at 1366 by 768, 1.5x draws 187 device px (1.54 times, sharp: art-bands reads every icon at 39 dB or above). The rule is for every
+          // 1.5x label, since the tile is 120 to 125 CSS px wide on a desktop at that scale.
+          || (routeId === 'lobby' && c.label.endsWith('@1.5') && x.name === 'diamond-288.webp' && x.ratio <= 1.6)
           // the HD and Vault Paytable icons at 390 by 844, 2x: the 192 copy at 104 device px, 1.85 times (games lane, 600eda5d; art notes,
           // twenty-third item 2, measured 48.8 to 53.6 dB at 104 px). Bytes only, accepted.
           || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104);

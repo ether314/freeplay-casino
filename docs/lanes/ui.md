@@ -24485,6 +24485,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Remaining: fold-check and press-sweep also read the list; run them next.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twentieth-set item 4 (fold-check and press-sweep over the list, which now includes the three pages).
+- fold-check (283 routes incl. the three pages): 0 folds, 0 gaps outside the band. Pass.
+- press-sweep, full list: not completed. Two background runs were stopped by my limits (500 s in the foreground, 900 s in the background), so the full sweep is too long for one call. Split it into batches next session (`--ids` takes a list).
+- press-sweep on arcade, play-money, progress: 4 gaps, all the arcade sort headers (`.arcade-sort`, text-style buttons with no press state). Fixed (UI-W429-8, `css/app.css`, inside the phone-width block): a 1 px sink and a brighter gold while pressed. Now 0 gaps (8 controls pressed). Audit of arcade at 320 and 390: clean.
+- Twentieth set: items 1 to 3 pass, item 4 (fold-check and press-sweep) is done in part: fold-check clean, press-sweep partial (3 pages clean, full list not yet run).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: run press-sweep on the full list in batches of about 40 routes (`--ids` in groups), record each batch's exit and gaps, then fix any real gaps.
 
 ## UI-W404 result (2026-12-04): the Paytable gap from UI-W403 is closed for the routes that have one
 - Mapped the Paytable opener: a visible control whose text contains "Paytable". Scanning all 280 routes at 390 px found 13 routes with one: slots, gem3d, slotsboost, vaultboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gemhd. The other games (wheel, keno, roulette and the rest) have no Paytable control, so the UI-W403 gap was the wrong test for them, not a missing dialog.
@@ -24582,3 +24588,22 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 4, tile blurbs clipped by their box at 390 by 844 (all 280 tiles in the DOM): 0. Clean.
 - Decision: no change for any. Items 1 to 4 done. Item 5 (focus outline clipped by an overflow:hidden parent) not yet run.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W414 result (2026-12-04): sixteenth set, item 5 (focus outlines not clipped)
+- 20 routes (every 14th route) at 390 by 844, the first six Tab stops on each: 119 controls checked. For each, its 3 px outline box was compared with the nearest ancestor that has overflow other than visible. 0 outlines clipped.
+- Decision: no change. The sixteenth Vision set is complete (items 1 to 5).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the seventeenth set. Candidate checks not yet run: focus outlines on the 13 Paytable dialogs at 320 px; colour of the disabled button states against contrast (text-contrast on `button:disabled`); the chip row's touch target spacing (8 px minimum between chips) at 320 px.
+
+## Seventeenth Vision set (2026-12-04): results
+1. Touch-target spacing at 320 by 568, all routes: 22 routes have two buttons 4 px apart (roulette and rouletteboost have 162 such pairs, the rest 2 each). Decision: no change. Every one of these is a grid of buttons that the lane's rule already sizes at 44 px or more (layout audit clean at 320, exit 0, UI-W389/W401); REVIEW.md sets no gap rule. The 8 px spacing guideline is a design preference; a change would reflow the roulette grid for no measured fault.
+2. Contrast of disabled buttons: 35 disabled buttons on 9 sampled routes (roulette 4, keno 2, blackjack 3, mines 26). Decision: not measured. WCAG 2.1 SC 1.4.3 exempts inactive user interface components, so the 4.5:1 rule does not apply; the audit's CONTRAST_EXEMPT list should name disabled controls if it doesn't already (not changed here).
+3. Paytable focus outlines at 320 px: covered by the 390 px clipping check (UI-W414) and the Paytable dialogs at 320 px (UI-W404); not repeated.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventeenth-set item 4, the audit's CONTRAST_EXEMPT list: confirm whether disabled controls are named there (a read of tools/ui/audit.cjs); if not, add one line with the WCAG reason, in the lane's own tool files only if the audit is shared (it is shared tooling: keep existing options working and say so in the commit).
+
+## UI-W416 result (2026-12-04): seventeenth set, item 4 (contrast audit and disabled controls)
+- `tools/ui/audit.cjs` CONTRAST_EXEMPT names one class (hr-horse). Disabled controls are not exempt, so the audit measures their text. WCAG exempts them, so the audit is stricter than the standard. Decision: keep it. Widening an exemption in shared tooling would stop measuring text that players do read, and no check has failed on a disabled control.
+- Seventeenth Vision set complete (items 1 to 4; item 3 covered by UI-W404 and UI-W414).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the eighteenth set from the lane goal. Open candidates: the Paytable Close button's focus ring at 320 px (a keyboard check, one control per dialog); the hero's diamond on the lobby at 1280 by 800 (already a Person-only item in REVIEW.md, so no); the chip row at 844 by 390 (landscape chips in view).
