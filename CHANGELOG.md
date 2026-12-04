@@ -1,3 +1,7 @@
+## Art lane: Gem Rush's reel symbols are sharper on a 1280 by 720 screen at 1.5 device pixels
+
+The reel symbols on Gem Rush drew their 144 copies resampled to 143 pixels on a 1280 by 720 screen at 1.5 device pixels. That copy read 36.0 to 40.5 dB against its masters, under the bar on most symbols. The seven sharp symbols now draw exact 143 copies (66 to 69 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 1440 by 900 screen at 1x
 
 The crown on Gem Rush's reels drew a 119 copy resampled to 117 pixels on a 1440 by 900 screen at 1x (37.7 dB against its master, under the 41 dB target). It now draws an exact 117 copy (65.8 dB). The layout is unchanged.
