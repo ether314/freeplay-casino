@@ -31574,3 +31574,17 @@ Queue, each with its files and check:
   4. `dialog-widows.cjs` exit 0 after any copy change in the lobby (standing). Check: exit recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (return text against the lobby's tile notes).
+
+## Four-hundred-and-third set (2026-12-04): return text 0 mismatches; picture gaps 0 under 10 px; dialog widows 0
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs --lobby`: exit 0; 280 lobby tiles, 254 stating a return, 240 compared with the header, 4 with the note, 0 mismatches. Pass.
+- Item 3, `picture-gap.cjs --min 10`: exit 0; 100 of 283 routes have a picture; 0 closer than 10 px. Pass.
+- Item 4, `dialog-widows.cjs`: exit 0, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 404, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `return-text.cjs` (game screens, not `--lobby`) after the set 403 pass: exit code and mismatches recorded.
+  3. `return-text.cjs --paytable`: exit code and mismatches recorded.
+  4. `node tools/ui/arcade-hud.cjs --widths 320,390` (the nine arcade mini-games' stat boxes): exit 0 recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (return text on the game screens).
