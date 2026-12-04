@@ -32300,6 +32300,11 @@ Queue, each with its files and check:
   5. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
 - Next: item 1 of set 434 (layout audit at 390 and 1024 px).
 
+## Four-hundred-and-thirty-sixth set (2026-12-04): queue item 2, Two Reel fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/tworeel.js` line 32. Check: `dot-start.cjs --ids tworeel,tworeelboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, faces, facesboost.
+- Next: set 437 takes the next file: faces (`js/games/faces.js`), with the same checks.
 ## Four-hundred-and-thirty-seventh set (2026-12-04): closes set 434; all five pass; queues set 435
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `audit.cjs --widths 390,1024`, clean on 280 game screens and the lobby.

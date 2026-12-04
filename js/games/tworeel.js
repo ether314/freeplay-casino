@@ -29,7 +29,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = [`Two sevens · ${pay.seven}:1`, `Two bars · ${pay.bar}:1`, `Two bells · ${pay.bell}:1`, `Two cherries · ${pay.cherry}:1`].map((text) => h('span', { class: 'ck-pay', text }));
+  const payRows = [`Two sevens\u00a0· ${pay.seven}:1`, `Two bars\u00a0· ${pay.bar}:1`, `Two bells\u00a0· ${pay.bell}:1`, `Two cherries\u00a0· ${pay.cherry}:1`].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
     if (busy) return;
