@@ -58,6 +58,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
   let isBusy = false;
   let cabinet = null;
   let timer = 0;
+  let keepSpinFocus = false; // UI-L243-1
 
   const turboBtn = h('button', { class: 'pm-btn pm-turbo', type: 'button', 'aria-pressed': 'false', title: 'Turbo: reels spin about twice as fast', onclick: toggleTurbo }, bolt(), h('span', { text: 'Turbo' }));
   const autoBtn = h('button', { class: 'pm-btn pm-auto', type: 'button', title: 'Play a set number of spins for you, with a loss limit', onclick: openSetup }, repeat(), h('span', { text: 'Auto spins' }));
@@ -94,7 +95,10 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
       spinBtn.classList.remove('is-stop');
       spinBtn.removeAttribute('aria-label');
       spinBtn.textContent = isBusy ? '…' : 'SPIN';
+      // UI-L243-1 (cross-lane change for the games lane): a disabled button drops the keyboard focus to the page top. Remember that SPIN had it, and give it back once SPIN is enabled again.
+      if ((isBusy || !ready()) && spinBtn === document.activeElement) keepSpinFocus = true;
       spinBtn.disabled = isBusy || !ready();
+      if (keepSpinFocus && !spinBtn.disabled) { keepSpinFocus = false; spinBtn.focus({ preventScroll: true }); }
     }
     cabinet?.classList.toggle('auto-on', !!run);
     if (run && !allowed) stopRun('off');

@@ -28811,4 +28811,7 @@ Queue, each with its files and check:
 - Next: check the same post-round focus on dice and the other games that disable their main button while busy (probe: Tab to the main action, Enter, then read document.activeElement after the round).
 - Post-round focus on dice (same check): before the fix, focus fell to "Skip to games" after Roll and stayed there for 9 seconds. FIXED in js/games/dice.js (UI-L243-1, cross-lane to games, logged): after a roll, focus returns to Roll. Re-checked: focus is on Roll six samples over 9 seconds.
 - Slots: the probe found no keyboard stop named "Spin" (its main button has another label). NOT CHECKED yet; the next run reads the slots screen's main button label and repeats the probe.
+- Slots: FOUND the same defect (focus to the page top after SPIN). FIXED in js/games/playmode.js (the shared play controls, cross-lane to games, logged): SPIN gets its focus back once enabled. Re-checked: focus is on SPIN from about 3 seconds after Enter (the reels' length); the first sample at 1.5 seconds is still spinning.
+- Whole-lobby smoke test with the change: both halves exit 0 (285 routes, no page errors).
+- Pattern across games: every game that disables its main button while busy has this defect. Checked so far: roulette (fixed), dice (fixed), slots (fixed). Not yet checked: the other ~130 play-mode games. Next: probe a sample (crash, wheel, keno, mines) for focus after a round, one at a time.
 
