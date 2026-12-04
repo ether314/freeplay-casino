@@ -1,3 +1,7 @@
+## UI lane: Roulette's bet dock and wheel are smaller on short phones
+
+- On screens 600 px tall or less, the Roulette bet dock is 172 px (was 206 px), with 44 px chips and tighter spacing, and the wheel is 190 px (was 358 px at 390 wide). The wheel now sits above the dock; Spin stays on screen (ends at 560 px at 390 by 568). Taller phones are unchanged. (UI-L514-1 and UI-L514-2, `css/app.css`.)
+
 ## UI lane: European Roulette Boost states its return in the header
 
 - The header reads "Single zero · 36.74:1 straight-up · 102% return", matching its lobby tile and its header on the other screens. It had no return on screen before. (UI-L504-1, one copy line in `js/games/roulette-boost.js`, cross-lane.)
