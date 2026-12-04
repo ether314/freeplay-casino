@@ -35643,3 +35643,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   d. The lobby's filter tabs keep one row of focus order from search to the tiles (check: keyboard audit `--ids` lobby reports no skipped control).
   e. Game head Back link tap height at 390 is 44 px (check: `tap-size.cjs --width 390 --ids dice,keno` exit 0).
 - Next: item 1 of set 575 (lobby tap targets at 320).
+
+### Set 551 results (2026-12-04)
+- Item 1, the sound button's top after a 4.5 s wait (`rows-551.cjs`): 360 by 640, 390 by 844 and 412 by 915, on the lobby and Keno: all 10 px (the first row). Pass.
+- Item 2, the same with a balance of 8888 (the widest figure): all 10 px. Pass.
+- Item 3, NOT DONE in this set: a row-position check in `tools/ui/audit.cjs` (a shared tool). It is moved to set 552 as its own item, so this set's tool change does not ride on the fix. The audit missed set 550's regression because it does not measure the top bar's rows.
+- Item 4, `tap-size.cjs --ids lobby --width 360`: not re-run in this set (set 546 passed the lobby at 390, and this set changed no targets).
+- Item 5: no row above 10 px, so no set 552 fix comes from this set's measurements.
+- Next: set 552: add the row check to the audit (item 3 above), with its check: `node tools/ui/audit.cjs --ids lobby,keno --widths 320` exit 0, and a deliberate control (a sound button forced onto a second row) fails it.
