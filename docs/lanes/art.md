@@ -9936,3 +9936,23 @@ Queue, three-hundred-and-fifty-first (2026-12-04)
 1. Band check at 1280 by 800, DPR 1 (the 16:10 1x class): `SIZES=1280x800@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1920 by 1080, DPR 1.25 on the sins part only, after the other session's sins change (`ONLY=sins`): `SIZES=1920x1080@1.25 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.
 3. Band check at 412 by 915, DPR 2.625 (the phone size the other session added): `SIZES=412x915@2.625 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby part may draw masters at 2.625x (name the count).
+
+Queue, three-hundred-and-fifty-first, results (2026-12-04)
+1. Band check at 1280 by 800, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 2 copies).
+2. Sins part at 1920 by 1080, DPR 1.25 (`ONLY=sins`, after the other session's sins change): DONE, every copy at or above 39 dB (8 copies drawn).
+3. Band check at 412 by 915, DPR 2.625: FOUND A NEAR-MISS, FIXED. The lobby part passed (5 raster), but the sweep showed crown-288 at 305 device px at 39.3 dB, 0.3 dB over the bar (the browser's `sizes` is smaller than the drawn size, as at 1.75x in queue 338). Change (cross-lane, `js/lobby.js` `sharpImg` srcset): the crown takes no 288 candidate, so it draws its 384 master at those sizes (99 dB by construction). Re-measured: crown at 280 and 305 px is now the master; seven-288 46.9 dB at 280 px, coin-288 44.2 dB at 286 px; the lobby at 412x915 2.625x is at or above 39 dB. The 1920x1080 1.75x lobby (the queue 338 crown) still passes. Limit: the crown master is 68.7 KB against 45 KB for the 288 on those phones. Logged in `cross-lane.md` and `CHANGELOG.md`.
+
+Queue, three-hundred-and-fifty-second (2026-12-04)
+1. Full band check at 412 by 915, DPR 2.625, after the crown change (a129e527): `SIZES=412x915@2.625 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; the lobby's crown reads as masters at 280 and 305 px (the limit in queue 351 item 3); a part cut off by a restart is rerun alone with `ONLY=<part>`.
+2. Band check at 360 by 800, DPR 3 (the other session's phone size, not yet measured here): `SIZES=360x800@3 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1280 by 720, DPR 1.75 (the 175 percent 720p class): `SIZES=1280x720@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-fifty-second, results (2026-12-04)
+1. Full band check at 412 by 915, DPR 2.625, after the crown change (a129e527): DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 22 copies). The crown reads as masters at 280 and 305 px now, as queue 351 item 3 recorded.
+2. Band check at 360 by 800, DPR 3: DONE, every part at or above 39 dB (Paytable 8, sins 22 copies). LIMIT: the lobby's five are masters (320 to 385 px), as at 390 by 844 at 3x (queue 325), so the lobby part is not a copy measurement here.
+3. Band check at 1280 by 720, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 34 copies).
+
+Queue, three-hundred-and-fifty-third (2026-12-04)
+1. Band check at 360 by 800, DPR 2 (the 2x phone of the 360 class; the lobby should draw real copies here): `SIZES=360x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; the lobby's raster count and whether they are copies or masters (run the lobby part with `SCROLL=1 SELECTOR=img.sym3d` and read the file names) are named here.
+2. Band check at 412 by 915, DPR 2: `SIZES=412x915@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1600 by 900, DPR 1.25 with the sins part only, after the other session's changes: `SIZES=1600x900@1.25 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.

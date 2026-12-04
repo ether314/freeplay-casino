@@ -1,3 +1,11 @@
+## UI lane: the Play money page states the 18+ line once
+
+The Play money page listed "For adults (18+)." in its card and again in the footer, which every screen shows. The card's copy of the line is removed; the footer keeps it.
+
+## Art lane: the lobby's crown is sharp on 2.625 times phones
+
+On a 412 by 915 phone at 2.625 times, the lobby's crown drew its 288 copy at 305 device pixels and read 39.3 dB, 0.3 dB over the bar. The crown no longer has a 288 candidate, so it draws its 384 master at those sizes (the master is exact). The crown file is larger on those phones; the other symbols are unchanged.
+
 ## UI lane: the lottery and marbles stat rows stay on the screen with bigger text
 
 With larger text (the WCAG text-spacing setting), the stat labels on the lottery and marbles pushed the row past the right edge. The row wraps now, so the labels and the buttons below stay on the screen. At normal text the rows look the same.
@@ -29,6 +37,14 @@ On a desktop the lobby shows three tiles to a row. With 280 games the last row h
 ## UI lane: Back from a game returns to the same place in the lobby
 
 Going back from a game (or pressing Lobby) used to land at the top of the lobby. It now returns to the spot where you left it.
+
+## UI lane: the lobby's "Jump to the games" button sits centred on phones
+
+On a phone the button under the hero sat at the left edge, detached from the cards above and below. It is now centred under the hero. Same size and place in the page.
+
+## UI lane: Back closes an open dialog
+
+A Paytable or "Your numbers" left open stayed over the next screen when the phone's Back gesture (or any route change) moved on, and the player had to tap Close first. A route change now closes the dialog.
 
 ## UI lane: bet chips stay on screen on six games when the phone is held sideways
 
