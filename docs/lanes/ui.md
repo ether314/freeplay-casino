@@ -28655,3 +28655,7 @@ Queue, each with its files and check:
   5. Progress card: "Chest waiting: 10 to 50 XP" is the last line at 390 and sits near the fold. Measure the gap to the next card; change only if under 12 px. Check: `picture-gap.cjs --min 12` style probe on the progress card, exit 0.
 - Next: queue item 1.
 
+## Two-hundred-and-forty-second set (2026-12-04): queue item 1 tried and reverted
+- Item 1 (the daily card's italic line): tried `text-wrap: balance` on `.claim p` (css/app.css:166). The 390 px screenshot is unchanged ("Today’s allowance is in your / purse. The next arrives tomorrow."), so the rule has no effect here. Reverted; nothing shipped for it. Rejected alternative: a forced `<br>` in the copy, rejected because it would break at other widths.
+- Next: queue item 2 (Bingo feature line at 320 px, measure first).
+
