@@ -30815,3 +30815,16 @@ Queue, each with its files and check:
   4. Vision: the `Play` pill's text size at 320 px (`.tile-play`). Check: size recorded (11 px or more).
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 3 (the lone last tile at 768 px).
+
+## Three-hundred-and-fifty-seventh set (2026-12-04): last tile row and ENTER pill pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, 768 px, two tiles per row, 280 tiles: the last row is full (2 of 2). Pass; no change.
+- Item 4, the ENTER pill at 320 px: 16 px, weight 700, 44 px tall. Pass; no change.
+- Item 1: no features reply on the progress card. Item 2 (the tile-long height difference) was measured in set 301 (29 px); carried as a check only. Item 5: audit not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's `tile-long` tiles at 390 px: count how many names are long enough to set the class, and confirm each keeps its ENTER inside the tile. Check: the count and the overflow (px, 0 expected) recorded.
+  3. Vision: the lobby at 1024 px (three columns at the desktop breakpoint, or two): the tile width and the title's line count. Check: the widths recorded; a change only if a title wraps to three lines.
+  4. Vision: the game search clear (native) control at 390 px: its tap size. Check: the size recorded; a change only if below 44 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the tile-long count and the ENTER overflow at 390 px).
