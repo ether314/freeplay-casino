@@ -26018,3 +26018,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The heading is on the progress page, not the arcade hub (the item's route was off; the text is "Arcade bests · 0 plays"). At 320 by 568 it renders on 1 line. The check (no third line) passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifteenth set, Vision item 2 (progress chip-history row text at least 14 px at 390 px).
+
+## Hundred-and-fifteenth set (2026-12-04): Vision item 2 not checkable on a fresh profile (recorded, not passed)
+- The Chip history section has no rows on a fresh profile (0 rows measured after its heading), so there is no row text to check at 390 px. The item cannot pass or fail here; it needs a profile with a chip-history entry (a played round). Recorded as not applicable in this state, not as a pass.
+- Note from the same probe: the small-caps labels "LEVEL" and "TODAY'S CHALLENGE" on progress are 11.52 px, above the 11 px floor and below the 14 px the item had set for rows. Those are labels, not rows; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-sixteenth set, Vision item 3 (arcade "Next in the arcade" line at 390 px: no one-word last line, `text-widows --widths 390`).
