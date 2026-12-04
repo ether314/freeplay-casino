@@ -34387,3 +34387,6 @@ Queue, each with its files and check:
   - Item 5 (audit on lobby, dice and mines at 390): exit 0. Pass.
 - Set 489 is complete with no change. Next: write set 490's five Vision items and start the first.
 - Set 507 item 1 PARKED under Blocked (the coin is not measurable as a DOM element; evidence there). Next: items 2 to 4 (screen reviews at 390 and 320), then the standing audit.
+- Set 507 items 2 to 4 (2026-12-04), read by eye: item 2 lobby at 390 by 844: no finding (the hero coin rides on the dashed frame's top edge, as the decoration is drawn; the text and the tag read clearly). Item 3 keno at 320 by 568 with ten picks: no finding (the board, the Quick pick and Clear row read clearly; the header's sound and menu buttons wrap to a second row, the parked item in Blocked). Item 4 crash at 390 by 844 after a round: no new finding (the result line "Crashed at 1.23x before you cashed out." reads; the features toast covers the graph for its display time, the request already filed in set 499). Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Queue for set 508 at the start of the next pass.
