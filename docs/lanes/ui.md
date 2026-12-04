@@ -35128,3 +35128,13 @@ Queue, each with its files and check:
   4. Tap sizes at 1024 px for the same three. Check: `node tools/ui/tap-size.cjs --ids keno,crash,slots --width 1024` exit 0 or the desktop exception recorded (set 471 and 476 rule: 44 px is a phone rule).
   5. Standing: `node tools/ui/audit.cjs --ids keno,crash,slots --widths 390` exit 0. Check: exit 0.
 - Next: set 506 item 1 (small text at 390 px after the wait fix).
+
+## Five-hundred-and-twenty-eighth set (2026-12-04): closes set 527; queues set 528 (landscape topbar row, then the lobby fold)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 527 results: item 1 PARTLY DONE. css/app.css UI-L527-1 (landscape phones): "Your numbers" is sized to its text (116 px) instead of a full row. The topbar at 844 by 390 is 103 px (was 127 px). The button still starts on row 2 (top 56 px): row 1 holds brand 192 px, session pill 299 px and sound control 197 px, with gaps, and needs about 58 px more for the button. Closing that means hiding the sound label or a pill, so NOT done here: the 70 px check is not met. Decision: keep the 103 px bar. Item 2 NOT MET: first tile top 561 px at 844 by 390 (unchanged; the topbar saving was 24 px, not enough). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on roulette, mines, lobby, dice: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach; the one finding is the lobby first tile at 561 px (the set 526 finding, unchanged).
+- Queue for set 528, four items, each with its check:
+  1. Landscape sound label: hide `.sound-label` only at (orientation: landscape) and (max-height: 430px) in css/app.css. The toggle keeps its aria-label 'Sound' and aria-pressed. Check: "Your numbers" sits on row 1 at 844 by 390 (its top equals the brand's top, by probe), and the topbar is 70 px or less. If the sound label is needed for a sighted player, revert and record the decision.
+  2. Lobby first tile top after item 1: the figure goes in the notes. Check: 480 px or less at 844 by 390; a figure above that is recorded with its cause.
+  3. Keyboard on the lobby after item 1 (the button order is visual only): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  4. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 528 (landscape sound label).
