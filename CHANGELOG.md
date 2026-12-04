@@ -1,3 +1,7 @@
+## UI lane: the Paytable's multipliers no longer touch on a 320 px phone
+
+On a 320 px phone the five-digit multipliers in a Paytable ran into each other (for example ×888.6 and ×26352.19 had 4 px between them). The Paytable dialog now uses 8 px at its sides and 11.5 px for the values on phones 360 px wide and narrower, so each value keeps at least 8 px from the next. The table fits inside the dialog.
+
 ## UI lane: keno's result line scrolls into view after a round on a phone
 
 After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.

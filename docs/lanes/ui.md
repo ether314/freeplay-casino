@@ -29635,6 +29635,12 @@ Queue, each with its files and check:
 - Set 285, visual review of dice at 390 by 844 (2x screenshot, judged by eye): felt, roll-under and roll-over toggle, win chance, the three stat boxes and the bet dock with Roll all sit within the gutter and align on the right edge. No defect found. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the win banner mid-animation at 390 (screenshot at about 1 s, judged by eye), then a dialog (the Paytable) at 320 by 568 (screenshot, judged by eye).
+- Set 286, visual review of the Paytable at 320 by 568 (screenshot, by eye): the multipliers touch in the Amethyst and Diamond rows. Measured the text gaps (Range rects): 4 px at 320 (×888.6 and ×26352.19), 8.3 px at 360, 8 px at 390. Cause: the ≤360 rule in css/app.css set 2 px of cell padding each side.
+- Fix (UI-V12-1, css/app.css): cell padding 4 px at ≤360; the Paytable's side padding 8 px at ≤480 (`.modal:has(.paytable)`) and its Close row margins to match; the table's negative margin removed at ≤360 (it pushed 3 px past the dialog); value font 11.5 px at ≤360 (12 px overflowed the dialog by 1 px). Results: gaps 8 px at 320, 12.3 px at 360, 8 px at 390; table 26 to 296 px inside the dialog's 16 to 304 px.
+- Decision: 11.5 px over 12 px, because at 12 px the widest row overflowed the 320 px dialog. 11.5 is above the 11 px small-text limit.
+- Checks: `audit.cjs --ids slots,dice,keno --widths 320,390` clean; `paytable-last-line.cjs` clean at 320 by 568 and 390 by 664.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the same visual review on the Paytable of two more games at 320 (dice, keno), then the win banner mid-animation.
 
 ## Two-hundred-and-eighty-second set (2026-12-04): odds-row gap sweep; one global fix (UI-L282-1)
 - Sweep (`sweep.cjs` in the scratchpad, every route, 1280 by 800): 186 routes have an odds row (`.ck-pays`). 98 of them sat 4 px under the row above (gap 4 px, the shared margin in the games lane's chuckaluck.css). The first 98 were listed in the sweep output.
