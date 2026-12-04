@@ -276,6 +276,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 
 .game-head a.back { white-space: nowrap; flex: 0 0 auto; }
 .game-head a.back:hover { text-decoration: underline; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .game-head a.back { transition: transform 0.15s; } .game-head a.back:hover { transform: translateX(-2px); } } /* UI-L152-1: the back link nudges toward the lobby on hover; no motion under reduced motion */
 
 .game-head > .small { text-wrap: balance; }
 

@@ -26381,3 +26381,15 @@ Queue, each with its files and check:
 - Queue is now clear of concrete checks. Items 1 to 5 of the 146th set are done: 1 passes, 2 passes, 3 changed (10 px gap, shipped), 4 withdrawn, 5 withdrawn.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifty-second set: write a new concrete queue (five items, each with files and check) from the lane goal, then start item 1.
+
+## Hundred-and-fifty-second set (2026-12-04): game back link nudges on hover (UI-L152-1)
+- Change: `.game-head a.back` on hover moves 2 px left (css/app.css, after line 278), only under `hover: hover` and `prefers-reduced-motion: no-preference`; a 0.15 s transition.
+- Check: at 1280 px the hovered link's transform is `translateX(-2px)` with motion allowed, and `none` with reduced motion; `node tools/ui/audit.cjs --ids dice --widths 320,390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue for the next set (written from the lane goal, each with files and check):
+  1. Lobby filter pill hover at 1280 px: a gold border on hover (css/app.css `.filter`); check: border colour changes on hover.
+  2. Game screen title at 1280 px: no visible change needed; skip unless measured.
+  3. Arcade hub links: hover lift matches the lobby tile (css/minigames.css is features lane; skip, log only).
+  4. Lobby search focus: 2 px gold ring present (already measured in the earlier set; re-check after any change).
+  5. Lobby "Jump to the games" hover state at 390 px: visible change (css/app.css); check: transform or border change on hover.
+- Next: the hundred-and-fifty-third set, queue item 1 (filter pill gold border on hover at 1280 px).
