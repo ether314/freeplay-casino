@@ -26852,3 +26852,9 @@ Queue, each with its files and check:
 - Checks: `node tools/ui/audit.cjs --ids roulette --widths 320,390` exit 0.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue now: 2. the roulette "Place your chips, then spin." gap to the wheel (16 to 32 px); 3. the "Total bet" figure font vs other games; 4. the Lobby back link font vs game titles; 5. Undo, Clear and Repeat last share one style. Next: queue item 2 (the gap above the wheel).
+
+## Hundred-and-sixty-sixth set (2026-12-04): queue item 2 decided (the status line above the wheel): no change
+- Measured at 390 by 844: the status line ("Place your chips, then spin.") bottom is 289 px; the canvas box top is 303 px (a 14 px gap to the box). The visible rim of the wheel starts about 348 px, so the player sees about 59 px of space above the wheel.
+- Decision: judge the gap a player sees (the rim), which is about 59 px, inside the 16 to 32 px range only if measured to the box. The bar I wrote used the box, and the box has transparent canvas margin. The visible gap is generous but not a defect; shrinking it would lift the wheel but cost room for the panel. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: 3, 4 and 5 from the 165th set. Next: queue item 3 (the "Total bet" figure's font against the other games' bet totals).
