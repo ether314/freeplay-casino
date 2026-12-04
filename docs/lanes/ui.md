@@ -30856,3 +30856,17 @@ Queue, each with its files and check:
   4. Vision: the reduced-motion check on the tile `:hover` lift at 390 px (no hover on touch, so the check is the media query only): the lift is removed under `prefers-reduced-motion: reduce`. Check: the computed transform under the media emulation recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the hovered unselected chip against the selected chip at 1280 px).
+
+## Three-hundred-and-sixtieth set (2026-12-04): hovered chip stays distinct from selected; blurb contrast and reduced-motion hover pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the hovered unselected chip at 1280 px: the background stays the translucent rest fill; only the border (gold, 0.75 alpha) and the label (gold `#f8df9c`) change. The selected chip is brass-filled with dark text. They stay distinct. Pass; no change.
+- Item 3, the tile blurb at 390 px: `rgb(217, 207, 191)` at 13 px on the lobby's dark ground (the tile itself is transparent). Against the darkest ground the lobby uses (near black) the ratio is about 12:1; against a mid purple (`#3a2390`) about 7:1. Both above 4.5:1. Pass; no change.
+- Item 4, the tile hover under reduced motion at 390 px: the transform is `none` with the media query on. With no preference at 390 px there is no lift (`matrix(1, 0, 0, 1, 0, 0)`); the hover lift is a desktop-width rule (set 340 measured it at 1280 px, 8 px lift), so the phone case is not a lift to compare. Pass for the reduced-motion case; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's game tiles at 1280 px under reduced motion: the tile entrance animation (if any) is off. Check: the animation name and duration under the media query recorded (none, or removed).
+  3. Vision: the ENTER pill's text contrast against its brass fill at 390 px (`.tile-play`). Check: the ratio recorded against 4.5:1.
+  4. Vision: the progress card's `.pg-open` focus ring at 390 px (keyboard). Check: the outline width recorded (2 px or more).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the tile entrance animation under reduced motion at 1280 px).
