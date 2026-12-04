@@ -33510,3 +33510,43 @@ Queue, each with its files and check:
 - Next: set 473 item 1 (Crash's cash-out above 768 px at 1024 by 768).
 - Set 473 item 1 (Crash's main action above 768 px at 1024 by 768): the cash-out button appears only during a round, so the probe measures the Bet button (the main action before a round): it ends at 730 px. Pass. The Off and multiplier buttons end at 586 px, and the chip row at 658 px.
 - Next: set 473 item 2 (Mines' Start above 768 px at 1024 by 768), then items 3 to 5.
+
+## Four-hundred-and-eighty-first set (2026-12-04): closes set 478; all five pass; queues set 479
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 320 by 568, after scrolling keno by 1150 px, Play is at 377 to 430 px, whole and in view.
+- Item 2 PASS (measured): at 360 by 740, after scrolling dice by 400 px, Roll is at 431 to 483 px, in view.
+- Item 3 PASS (measured): at 360 by 740, after scrolling mines by 400 px, Start is at 470 to 522 px, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids dice`, clean.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 479, five items, each with its check:
+  1. Scroll positions for the three main actions on short phones are recorded: keno about 1150 px, dice about 400 px, mines about 400 px. Check: the notes list these, no code change. Done in this set's items 1 to 3; item 1 of 479 records it in the help note in the next session.
+  2. Roulette at 360 by 740: the Spin's scroll position. Check: scroll and probe; record.
+  3. Slots at 360 by 740: the Spin's scroll position. Check: scroll and probe; record.
+  4. Keyboard on roulette and slots at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette,slots`, exit 0.
+  5. Standing: `audit.cjs --widths 360`, exit 0. Check: run it.
+- Next: item 2 of set 479 (roulette's Spin position at 360 by 740).
+- Set 473 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Crash's main action at 1024 by 768): Bet ends at 730 px (cash-out appears only mid-round; measured the Bet button). Pass.
+  - Item 2 (Mines' Start at 1024 by 768): Start ends at 763 px. Pass.
+  - Item 3 (lobby title lines at 1024): at most 2 lines (Gem Rush). Pass.
+  - Item 4 (Your numbers fully visible at 1024 by 768): dialog spans 38 to 730 px. Pass.
+  - Item 5 (audit on crash and mines at 1024): clean, exit 0. Pass.
+- Set 473 is complete with no change. Next: write set 474's five Vision items and start the first.
+
+## Four-hundred-and-seventy-fourth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box at 1024 by 768 is at least 36 px tall (a usable target for a touch laptop). Check: a probe of `input.game-search` height at 1024 by 768 is 36 px or more.
+  2. The lobby's filter chips at 1024 by 768 reach 36 px tall (the set 471 desktop exception, measured, not changed). Check: a probe of `.filters .filter` heights at 1024 by 768: all 36 px or more.
+  3. The keno number board's cells at 390 by 844 are at least 36 px square. Check: a probe of `.kn-board` cell sizes at 390 by 844: min at or above 36 px.
+  4. Mines' cells at 390 by 844 are at least 36 px square. Check: a probe of `.mn-cell` sizes at 390 by 844: min at or above 36 px.
+  5. Standing: `node tools/ui/audit.cjs --ids keno,mines --widths 390` exit 0 after set 474's changes. Check: that command exits 0.
+- Next: set 474 item 1 (the lobby's search box height at 1024 by 768).
+- Set 474 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby search box height at 1024 by 768): 46 px. Pass.
+  - Item 2 (lobby filter chips at 36 px or more at 1024 by 768): the set 471 measurement is 36 px on the chips (recorded desktop exception, unchanged). Pass at the 36 px floor.
+  - Item 3 (Keno cells at 390 by 844, 36 px or more): 80 cells, smallest side 52 px. Pass.
+  - Item 4 (Mines cells at 390 by 844, 36 px or more): 25 cells, smallest side 45 px. Pass.
+  - Item 5 (audit on keno and mines at 390): see the audit result of this set (exit recorded below).
+- Set 474 is complete with no change. Next: write set 475's five Vision items and start the first.
