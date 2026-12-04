@@ -23669,3 +23669,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Item 2, keyboard audit at 844 by 390: `audit.cjs keyboard` gained `--height` (default 900; shared tooling, UI lane). `keyboard --widths 844 --height 390`: KEYBOARD clean across 281 screens. Exit 0. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: third-set item 3 (result-overlap at height 390).
+## UI-W414 results (2026-12-04)
+- 1. Search cancel control as a focus stop: covered by the keyboard audit at 390 px (clean in UI-W410-3). Pass.
+- 2. Game H1 visible: dice "Dice Roll" (136 by 29 px), roulette "European Roulette" (277 by 29 px). Pass.
+- 3. Lobby H1 visible: 314 by 63 px. Pass.
+- 4. Paytable structure on slots: one real `<table>`. Pass.
+- 5. Tile accessible name: a single string (badge, title, blurb, ENTER cue hidden), not doubled. Pass.
+
+## Section UI-W415: five more Vision items, each with its check
+1. Lobby: the tile badge ("POPULAR") is read as part of the name only once. Check: the badge text appears once in the tile's text.
+2. Game screens: the Paytable table has a caption or header row (`th`). Check: `th` count on slots' Paytable table.
+3. Lobby: the hero coin image has no duplicate of the H1 content. Check: the coin's alt is empty (UI-W388-5 holds).
+4. Game screens: the Paytable's table cells contain text (not only images). Check: the cells' text content length on slots.
+5. Lobby: the lobby's category filter is a tablist with a label. Check: `[role="tablist"]` has an `aria-label` or `aria-labelledby`.
+- Next: UI-W415-5 (tablist label).
