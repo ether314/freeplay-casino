@@ -25930,3 +25930,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The gem3d Paytable title "Gem Rush 3D paytable" renders on 2 lines at 320 px (distinct line tops counted with a Range). It does not reach a third line. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-sixth set, Vision item 5 (dialog body scroll reaches the last paragraph on "Your numbers" at 320 by 568: scroll to the bottom, read the last paragraph's rect).
+
+## Hundred-and-sixth set (2026-12-04): Vision item 5 checked (Your numbers dialog scroll at 320 px); batch done
+- Dice's "Your numbers" at 320 by 568: the dialog body is scrollable, and scrolled to its bottom its last paragraph lies inside the scroll area (2 paragraphs). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Batch note: the hundred-and-first to hundred-and-sixth sets are checked. The lane has now run several review batches with no defect found. Next: the hundred-and-seventh set, a fresh review of the progress and arcade hub at 1600 by 900 px, then five new items.
