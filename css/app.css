@@ -1231,3 +1231,6 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); max-width: 880px; }
   .game.keno .bj-panel > .bet-line { position: sticky; bottom: 0; z-index: 6; margin-top: 14px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); width: min(100%, 380px); box-sizing: border-box; }
 }
+
+/* UI-L280-1: on pick three the odds pills sat 4 px under the number grid (the shared .ck-pays margin is 4 px on top); a 10 px top margin on this route only, so the pills read as their own row. */
+.game.pickthree .ck-pays { margin-top: 10px; }
