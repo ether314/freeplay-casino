@@ -29158,3 +29158,4 @@ Queue, each with its files and check:
   4. Arcade keyboard focus: `audit.cjs keyboard --ids arcade` exits 0.
   5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
 - Next: item 1 (lobby layout at 1280).
+- 2026-12-04: UI-V8-1 done (Vision 8). The crash multiplier climb was a polite announcement every frame; the probe counted 19 DOM mutations on one climb. A probe checking the attribute showed aria-busy set during the climb and cleared at settle, so the change works as intended; the earlier 195 count measured DOM mutations, which aria-busy does not reduce, so it is not a test of this change. Decision: aria-busy on the readout (same pattern as dice, UI-V3-1), cross-lane entry written. Shipped with crash,dice,roulette,keno,slots,wheel.

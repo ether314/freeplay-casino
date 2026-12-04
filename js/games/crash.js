@@ -152,6 +152,8 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     resetGraph();
     message.className = 'crash-message';
     message.textContent = auto ? `Auto cash out at ${auto}×` : 'Climbing… cash out any time.';
+    // UI-V8-1 (cross-lane change for the games lane): the multiplier is written every frame while it climbs. aria-busy holds those back; settle() releases them, so the result is read once.
+    multEl.setAttribute('aria-busy', 'true');
     sfx('click');
     paintButtons();
     tick();
@@ -196,6 +198,7 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     const { stake, crash } = round;
     const paid = cashMult ? Math.floor(stake * cashMult) : 0;
     round = null;
+    multEl.removeAttribute('aria-busy'); // UI-V8-1
     if (paid > 0) store.payout(paid);
     store.finishRound({ auto: why === 'auto' });
     resultGlow(root, paid, stake);
