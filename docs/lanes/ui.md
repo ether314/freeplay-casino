@@ -29574,3 +29574,7 @@ Queue, each with its files and check:
 - Summary: items 1 and 4 pass; items 2, 3 and 5 are recorded as decisions or not applicable. No fix shipped in this set.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue is empty of open measurable items. Next session: write five new Vision items from a fresh angle (the crash and mines flows at 390 with the sticky dock, the lobby's search field at 390 with a long query, the game picture spacing at 320 by 568, keyboard Tab order on the chip rows, and the Paytable's last line on the widest game names), each with its check, and start the first.
+- Set 277, new angle (sticky dock and cash-out taps at phone widths): crash Cash out at 390 by 844 (171 by 60 px, top 546) and at 320 by 568 (171 by 52 px, top 259): the tap at its centre lands on the button. Mines Cash out at 390 by 844 (171 by 60, top 566) and at 320 by 568 (288 by 48, top 282): the tap lands on the button. Pass; no change.
+- Note: the mines probe first picked the "3 mines" count buttons (the grid selector was too loose); the cell class is `.mn-cell`. Recorded so the next probe uses it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the lobby search field at 390 with a long query (item 2 of the new angle), then the game picture spacing at 320 by 568 (item 3).
