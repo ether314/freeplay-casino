@@ -24672,3 +24672,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: Dice stays in flow in landscape, so it scrolls to its bet panel. This is a recorded landscape limit (the 499 count), not a fault. The queued "compact the felt" item is dropped (it cannot be met at this height); Craps has the same constraint and stays in flow.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set from the lane goal, starting with a check that is not one of the landscape sweeps already recorded.
+
+## UI-W420 result (2026-12-04): keyboard focus under the sticky dock on six games (fixed by scroll padding, scoped)
+- Finding: with the bet dock sticky in landscape (UI-W417-1), Tab stops under it were hidden: at 844 by 390, keno 39 of 40, roulette 26 of 40, sicbo 16 of 39, pickthree 20 of 40, mines 7 of 38, crash 0 of 39.
+- Tried: `html { scroll-padding-bottom: 150px }`: keno still 39 of 40 (its dock is 199 px tall, so 150 px is short); the others fell to 0 to 1.
+- Fix (UI-W420-1, css/app.css, landscape block): `html:has(.game:is(.crash, .keno, .roulette, .mines, .sicbo, .pickthree)) { scroll-padding-bottom: 240px; }`. Scoped with `:has()`, because the global rule moved blackjack's Deal button from 499 to 500 in `landscape-check` (blackjack has no dock, and its scroll position changed).
+- Measured after the fix (every Tab stop, dock box test): 844 by 390: all six at 0 obscured (crash 13, keno 40, roulette 40, mines 22, sicbo 24, pickthree 28 stops). 667 by 375: all at 0 except roulette 1 of 40.
+- Decision on the one roulette stop: the "0" spot (117 px tall) is already in view with its top 106 px above the dock, so the browser never scrolls it, and no padding moves it. It is partly visible, which meets WCAG 2.4.11 (focus not entirely hidden, AA). Recorded as accepted; fully-visible (2.4.12, AAA) would need the roulette grid shorter at 375 px, not done.
+- Landscape count held at 499 (`landscape-check.cjs`); its exit 1 is the recorded baseline, as before.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the nineteenth set from the lane goal.
