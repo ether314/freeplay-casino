@@ -34465,3 +34465,13 @@ Queue, each with its files and check:
   - Item 4 (search clear control at 44 px at 390): tap-size on the lobby at 390: 23 targets, 0 under 44 px, the search clear button checked. Pass.
   - Item 5 (audit on lobby at 390 and 1280): exit 0. Pass.
 - Set 491 is complete with no change. Next: write set 492's five Vision items and start the first.
+
+## Four-hundred-and-ninety-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Crash's chip and bet buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids crash --width 390` exit 0 with 0 under 44 px.
+  2. Keno's bet row buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0 with 0 under 44 px.
+  3. The lobby's ENTER pills are at least 44 px at 1280 px. Check: a probe of `.tile-play` heights at 1280 by 844: min at or above 44 px.
+  4. The top bar's sound and menu buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` lists no `topbar` control under 44 px.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 390` exit 0 after set 492's changes. Check: exit 0.
+- Next: set 492 item 1 (Crash's tap sizes at 390 by 844).
