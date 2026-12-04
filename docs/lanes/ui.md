@@ -29440,3 +29440,19 @@ Queue, each with its files and check:
   4. Lobby at 1280 by 800 (1x) after set 255 (no visible change since). Check: screenshot and review recorded.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (roulette at 1024 screenshot).
+
+## Two-hundred-and-seventy-seventh set (2026-12-04): queue reviews pass; no change
+- Item 1, roulette at 1024 by 768 (reviewed): the sticky dock now spans the table (x 72 to 950 against the table's 74 to 950). The chips sit over the bottom number row, the set 240 trade-off. No change.
+- Item 2, dice at 390 by 844 (measured): the bet row sits inside its panel, 1 px in from each side; no gap problem. No change.
+- Item 3, keno at 1280 by 800 (reviewed): the bet row matches the board (450 to 830) and sits below the chips at this height. No change.
+- Item 4, lobby at 1280 by 800 (reviewed): hero, claim card, progress panel and filter row line up. No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the visual review has found one real issue in this run (the roulette dock width, UI-L271-1) and one matching issue (keno, UI-L272-1). The rest read clean. Next items target the remaining surfaces not yet reviewed at a desktop width.
+- Queue, five reviews, each with its check:
+  1. Table games at 1280 by 800: Blackjack (`#/blackjack`) screenshot reviewed for a sticky dock or width mismatch (measure any sticky `.bj-panel` against its table). Check: screenshot, review and any dock measured within 4 px.
+  2. Baccarat at 1280 by 800: screenshot reviewed the same way. Check: as item 1.
+  3. Crash at 1280 by 800: screenshot reviewed for a dock mismatch (the crash `.bj-panel`). Check: as item 1.
+  4. Mines at 1280 by 800: screenshot reviewed for a dock mismatch. Check: as item 1.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (blackjack at 1280 screenshot).
