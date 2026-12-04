@@ -29896,3 +29896,12 @@ Queue, each with its files and check:
   4. `sweep` of odds-row gaps (8 px minimum) across 186 routes after item 2. Check: 0 rows under 8 px.
   5. `audit.cjs --ids threecard,threecardboost,tripleheads --widths 390` exit 0.
 - Next: item 1 (measure one-word pill lines at 320).
+- 2026-12-04: Vision 37 PASS except a 9 px band (UI-V35-1, `css/app.css`): from 710 to 900 px the chips and bet line share one row (48 px chips kept; BET label visually hidden, still in the accessibility tree). Covered 0 at 710, 740, 750, 760, 761, 800, 900 by 800 and at 900 by 900. Spin 734 to 777. Band 701 to 709: covered 6 (chips wrap); recorded as Vision 42.
+- Vision 42 (new): the 701 to 709 px band. Check: covered 0 at 701, 705 and 709 by 800. Idea: at 700 to 709 let the bet line take the full width, so chips and line stack with the chips above; or 46 px chips in that band (a 46 px tap is still above the 44 px minimum).
+- Vision 43 (new): keyboard focus on the roulette bet buttons after the BET label is hidden at 710 to 900 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette` exits 0 at 800 px.
+- Vision 44 (new): roulette chip taps at 48 px at every width from 561 to 1280. Check: `node tools/ui/tap-size.cjs --width 800` names no chip below 44 px.
+- Vision 45 (new): dice bet bar sideways on a 844 by 390 phone. Check: `node tools/ui/landscape-check.cjs --ids dice` exits 0.
+- Vision 46 (new): keno at 900 by 900 (a tall laptop window): Play in view. Check: Play bottom at or above 900 at 900 by 900.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 42 (the 701 to 709 band).
+
