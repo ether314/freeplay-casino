@@ -29778,3 +29778,12 @@ Queue, each with its files and check:
   - Rejected: unpinning the bar (puts Spin below the fold, the UI-L239-1 problem).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 27 (the same measure at 1024 by 768, tablet landscape), then the rest of the queue (keno, crash, mines, slots).
+- Set 303, the laptop queue (Vision 26 to 30) measured after the roulette change (79925c57):
+  - Vision 26 (roulette at 1280 by 800): shipped in set 302. Now 6 of 49 visible cells covered, all in the outside-bet row; Spin ends at 788 of 800. PASS by the decision recorded in set 302.
+  - Vision 27 (roulette at 1024 by 768): 240 px wheel; 9 of 49 visible cells covered, all outside bets (1st/2nd/3rd 12, 1–18, Even, Red); Spin ends at 756 of 768. Numbers fully visible (screenshot read by eye). PASS with the same trade-off.
+  - Vision 28 (keno at 1280 by 800): 0 of 80 cells covered; Play ends at 788 of 800. PASS.
+  - Vision 29 (crash and mines main action): crash Bet ends at 730 of 800; mines Start ends at 789 of 800. PASS.
+  - Vision 30 (slots at 1280 by 800): SPIN ends at 717 of 800; the win line (`.win-lines`) ends at 591 of 800 on the mines and slots result lines. PASS.
+- Queue of set 301 closed: the roulette board was fixed (79925c57); the other four pass. Known trade-off kept: the outside-bet row sits under the pinned bar at laptop heights.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
