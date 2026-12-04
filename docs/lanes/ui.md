@@ -27844,3 +27844,16 @@ Queue, each with its files and check:
   4. The Turbo and Auto buttons' labels at 390: probe the text is one line and its contrast meets 4.5:1 (`audit.cjs contrast --ids slots --widths 390`).
   5. The Gem Rush cabinet's frame at 320 by 568: probe the reels sit wholly inside the frame (the reels' box inside the frame's box, both edges).
 - Next: Vision item 1 (the win strip's last line at 390 by 844).
+
+## Two-hundred-and-eighth set (2026-12-04): the Gem Rush win strip and WIN amount
+- Vision item 1, the win strip's last line at 390: six words on the last line ("left on any of 10 lines."). Pass.
+- Vision item 2, the WIN amount: a real defect. At 30 px, ₿12,500.00 is 152 px wide in a 112 px WIN cell at 320 (145 px at 390), and ₿999,999.00 is 176 px. The amount spilled out of its cell. The overflow check missed it, because the element is not clipped. The default size cannot shrink on every win (a WIN is the emphasis size), and the cell cannot be widened on a phone without moving BALANCE.
+- Change (UI-L207-2, `css/scene.css`): `.machine-gem-rush .hud-cell.win .win-amount.long { font-size: 18px }`. Measured with the class set by hand: ₿12,500.00 91 px and ₿999,999.00 106 px, both inside their cells at 320 and 390.
+- Cross-lane request (open, `docs/lanes/cross-lane.md`): the games lane adds the class `long` to the WIN amount when its text is over eight characters (`js/games/slots.js`, `gem3d.js`, `vaultrush.js`). Until it does the rule is inert, so the defect still shows on a large win. The request is the one open item here.
+- Vision items 3 to 5 of set 207 are still queued below.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue:
+  3. The Gem Rush HUD's gap between the cells at 390 equals 10 px (probe the three cells' gaps).
+  4. The Turbo and Auto buttons' labels at 390: one line, contrast 4.5:1 or better (`audit.cjs contrast --ids slots --widths 390`).
+  5. The Gem Rush frame at 320 by 568: the reels lie wholly inside the frame (both edges).
+- Next: Vision item 3 (the HUD's cell gaps at 390). Item 2's games-lane request stays open.

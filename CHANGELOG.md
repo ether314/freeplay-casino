@@ -1,3 +1,7 @@
+## UI lane: a long WIN amount is set smaller on a phone (ready, waiting on the games lane)
+
+On a phone, a WIN above about ₿1,000 was wider than its cell and spilled into the next one. The stylesheet now sets a smaller size (18 px) for a WIN amount with the class long. The games lane has been asked to add that class when the amount is over eight characters (cross-lane request logged). Until it does, the amount draws at 30 px as before.
+
 ## UI lane: the Gem Rush bet row starts higher on a phone 844 px tall
 
 On a phone about 844 px tall, the Gem Rush TOTAL BET row started at 827 px, so its stepper sat below the fold. The gaps above the win strip, the Turbo and Auto row and the HUD are now smaller on phones up to 480 px wide and 860 px tall, so the row starts at 809 px and Spin is fully on the first screen. The stepper still sits 30 px below the fold at that height; that is recorded as a height limit. Checked: the layout audit on the slots route at 320, 390 and 1280 px is clean.
