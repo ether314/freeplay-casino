@@ -9405,3 +9405,13 @@ Queue, three-hundred-and-thirty-second (2026-12-04)
 1. Extend the script's default size set (tooling; the lane may improve shared tools, the existing options stay): add every size these queues have covered to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh`: 1366x768@1.25, 1280x800@1, 1280x800@2, 1440x900@2, 768x1024@2, 2560x1440@1 (and keep the seven it has). Check: `bash -n tools/playtest/art-bands.sh` exit 0, and `SIZES=1024x768@2 ONLY=paytable tools/playtest/art-bands.sh` exit 0 (a size outside the default set still runs when passed).
 2. Band check at 1600 by 900, DPR 1.5 (a common 150 percent laptop size not yet swept): `SIZES=1600x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. Band check at 1024 by 768, DPR 2: `SIZES=1024x768@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-thirty-second, results (2026-12-04; `tools/playtest/art-bands.sh`)
+1. Script default set extended: `SIZES_DEFAULT` now holds 13 sizes (the queue 331 sizes plus 1280x800@1, 1600x900@1.5). Checks: `bash -n` exit 0; `SIZES=1024x768@2 ONLY=paytable` exit 0 (a size outside the default still runs when passed).
+2. Band check at 1600 by 900, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 40 copies drawn).
+3. Band check at 1024 by 768, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 39 copies drawn).
+
+Queue, three-hundred-and-thirty-third (2026-12-04)
+1. Band check at 1280 by 720, DPR 2: `SIZES=1280x720@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Band check at 1366 by 768, DPR 2: `SIZES=1366x768@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1920 by 1080, DPR 2: `SIZES=1920x1080@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the sins may draw masters at this size (queue 319), which the line will say.
