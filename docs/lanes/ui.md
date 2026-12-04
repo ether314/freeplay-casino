@@ -30108,3 +30108,8 @@ Queue, each with its files and check:
   4. Re-measure the ENTER button height at 1280 (44 px on all tiles). Check: 280 of 280 at 44 px.
   5. Vision: the lobby's ENTER button label contrast at 1280 px (`audit.cjs contrast --ids lobby --widths 1280`, exit 0).
 - Next: item 1 (long-title layout in js/lobby.js and css/app.css).
+- 2026-12-04: Vision 53 PASS (UI-V53-1, `css/app.css`): mines grid gap 5 px at 560 px wide and max-height 900 (the grid is 264 px; cells stay 44 px). fold-check at 390 by 844: folds 0 (was 1: minesboost Start at 848). Audit mines, minesboost at 320, 390, 561, 1280: clean.
+- Vision 51 open, re-scoped: crash at 1024 by 768 needs its own measurement (the fold check covers 390 by 844 only).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 51 (crash at 1024 by 768, own script).
+
