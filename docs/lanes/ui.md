@@ -32830,3 +32830,19 @@ Queue, each with its files and check:
   4. Dialogs at 320 px: the Paytable's Close is in reach. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids dice,keno,mines`, exit 0.
   5. Standing: audit at 320 px on the merged main. Check: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 456 (lobby hero gutters at 320 px).
+
+## Four-hundred-and-fifty-ninth set (2026-12-04): closes set 456; four pass; one recorded height limit; queues set 457
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): the lobby hero sits 16 px from each side at 320 px.
+- Item 2 PASS (measured): the page's scroll width is 320 px at a 320 px viewport: no sideways scroll.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1541 paragraphs and titles, 0 one-word last lines.
+- Item 4 RECORDED LIMIT: `landscape-check.cjs --viewports 320x568` lists dice (Roll bottom 857 px), keno (Play bottom 1528 px) and mines (Start bottom 840 px) below a 568 px viewport. These are the height limit for short phones recorded in sets 405 and 427. Dialogs' Close buttons are in reach (3 of 3). No change.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 457, five items, each with its check:
+  1. Keno's Play button at 390 by 844: in view. Check: probe `.game.keno .bet-line .btn-primary` bottom at 390 by 844; at or above 844 px, else record.
+  2. Dice's Roll button at 390 by 844: in view. Check: the same probe for dice; record.
+  3. Roulette's Spin button at 390 by 844: in view. Check: the same probe for roulette; record.
+  4. Keyboard on mines and slots after the merges. Check: `node tools/ui/audit.cjs keyboard --ids mines,slots`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 457 (keno's Play at 390 by 844).
