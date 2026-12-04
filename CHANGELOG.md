@@ -1,3 +1,7 @@
+## Art lane: the lobby's flat diamond is sharper on a desktop without WebGL
+
+Where WebGL is off, the lobby's hero diamond on a desktop at 1x drew a 192 px picture at 99 device px, about twice the size it needed. It now takes a 136 px picture there, and phones at 1x still take the 192 copy.
+
 ## UI lane: the progress page is titled Your numbers, as the header button and the tab are
 
 The page's heading said "Your progress" while the header button, the dialog and the browser tab all say "Your numbers". The heading says "Your numbers" now, so the screen has one name.
