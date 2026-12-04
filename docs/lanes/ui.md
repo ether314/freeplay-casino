@@ -24381,6 +24381,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Eighteenth set done. Nineteenth set to be written from the next run's measurements.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set (five items with checks) and start its first item.
+
+## UI-W402 result (2026-12-04): game-screen sweep at 360 and 320 px after UI-W401
+- Sideways scroll, all 280 routes at 360 by 640: 0 routes scroll (scroll width equals the viewport on every route).
+- Button past its panel, all routes at 360 by 640: 14 hits, all keno and kenoboost, which are false positives: keno's bet panel is `display: contents` (no box of its own), so the zero-width "panel" has no edge to pass. Checked by measuring the keno panel (0 by 0, display contents; its buttons sit inside the game column).
+- Button sweep at 320 by 568 (UI-W401): the wheel hit was real and is fixed; the keno hits are the same false positive.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the thirteenth set from the lane goal. The sweeps are now clean at 320 and 360, so the next candidates are the game screens at 390 px for buttons past the viewport on the landscape sizes (844 by 390, 667 by 375), and the Paytable dialogs at 320 px for a table wider than its dialog.
 ## Nineteenth Vision set (2026-12-04): coverage of the non-game pages
 Found: most UI tools read `audit.cjs list`, which omits progress, arcade and play-money, so those three pages were outside them. Fixed once, at the source (UI-W429-6, `tools/ui/audit.cjs`): the `list` command now prints the three pages after the game ids. The audit's own default run uses the game list directly and is unchanged.
 1. focus-return at 390 (reads the list): 297 dialogs opened and closed by Escape (was 294), 0 focus misses, exit 0. Pass.
