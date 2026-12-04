@@ -60,7 +60,7 @@ const FIND = `(() => {
   }
   await b.close();
   srv.close();
-  const report = rows.length ? rows.join('\n') : `TEXT-SPACING: clean (${ids.length} routes at 390 px with WCAG 1.4.12 spacing: no clipped or overflowing text)`;
+  const report = rows.length ? rows.join('\n') : `TEXT-SPACING: clean (${ids.length} routes at ${process.argv.indexOf('--width') > -1 ? process.argv[process.argv.indexOf('--width') + 1] : 390} px with WCAG 1.4.12 spacing: no clipped or overflowing text)`;
   console.log(report);
   if (arg('--report')) fs.writeFileSync(arg('--report'), report + '\n');
   process.exit(rows.length ? 1 : 0);
