@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reel crown is sharper on a 2560 by 1440 screen at 1.5 device pixels
+
+The crown on Gem Rush's reels drew a 224 copy at 220 pixels on a 2560 by 1440 screen at 1.5 device pixels (40.9 dB against its master, under the 41 dB target). It now draws an exact 220 copy (68.3 dB). The layout is unchanged.
+
 ## UI lane: the balance in the top bar keeps its width as the digits change
 
 The coin pill grew and shrank by about 20 px on some balance changes, because the display font has no even-width figures. The balance now has a minimum width, so balances up to 88,888.88 keep one width. Nothing else moves at 320 to 390 px; the layout audit is clean on all 280 screens.
