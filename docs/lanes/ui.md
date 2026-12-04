@@ -31727,3 +31727,5 @@ Queue, each with its files and check:
   4. The keno Play button is in view at 390 by 700. Check: same as item 3 for `Play`.
   5. The roulette Spin button is in view at 390 by 700. Check: same as item 3 for `Spin`.
 - Next: item 1 of set 408 (long lobby titles on one line).
+- 2026-12-04: set 408. Item 1 DECISION, no change: 26 of 280 tile titles are two lines at 390. The tiles reserve two lines on purpose (`.tile-title` min-height 3em, app.css:789 and 795) so every tile keeps one height. Tried letter-spacing 0.02em at phone widths: 17 two-line titles remain, and no smaller size removes the rest without hurting legibility. Kept as is. Item 2 PASS (hero title two lines at 390 by 700). Item 3 RECORDED LIMIT (mines Start bottom at 856 px on 390 by 700; same class as the 568 px limit in set 404). Item 4 RECORDED LIMIT (keno Play bottom at 1458 px on 390 by 700: it sits in the sticky bet panel, reachable by scrolling, not in view without it). Item 5 PASS (roulette Spin bottom at 688 px on 390 by 700).
+
