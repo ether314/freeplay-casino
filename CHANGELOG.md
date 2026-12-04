@@ -1,3 +1,7 @@
+## UI lane: Dice Duel odds stay off the line start
+
+On a phone, a Dice Duel odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Dice Duel and its boost. The odds and wording are unchanged.
+
 ## UI lane: Stardouble odds stay off the line start
 
 On a phone, a Stardouble odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Stardouble and its boost. The odds and wording are unchanged.

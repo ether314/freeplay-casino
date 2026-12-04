@@ -32268,3 +32268,9 @@ Queue, each with its files and check:
 - Fixed: `js/games/stardouble.js` lines 43 to 47 (shared by the boost). Check: `dot-start.cjs --ids stardouble,stardoubleboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
 - Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, tworeel, tworeelboost (11 routes, 5 files plus their boosts if the boost has its own file).
 - Next: set 435 takes the next file on the list: diceduel (`js/games/diceduel.js`, `diceduel-boost.js` has its own pays), with the same checks.
+
+## Four-hundred-and-thirty-fifth set (2026-12-04): queue item 2, Dice Duel fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/diceduel.js` line 129 (the three odds pills; the boost shares the mount). Check: `dot-start.cjs --ids diceduel,diceduelboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, faces, facesboost, tworeel, tworeelboost.
+- Next: set 436 takes the next file: tworeel (`js/games/tworeel.js`), with the same checks.
