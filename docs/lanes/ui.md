@@ -28682,3 +28682,6 @@ Queue, each with its files and check:
   4. The Gem Rush cabinet at 901 by 720 (the narrowest short desktop): the Spin visible (probe `.btn-spin`'s bottom against 720).
   5. `dialog-widows.cjs` exits 0 after sets 240 and 242 (no change expected; the check is cheap).
 - Next: Vision item 1 (the Vault Rush Hold and Win value sizes at 1280 by 720).
+- Item (a), progress card gap (the probe redone on `.pg-card`, which the features lane renders with aria-label "Your progress"): above 14 px, below 24 px at 390 px. Both at or over 12 px. PASS. No change.
+- Queue is empty of unblocked items. Next section: write five new Vision items from the lobby screenshot and a game screen, each with a check, then start the first. Candidates to measure first: the lobby hero's "Jump to the games" button gap above the daily card (screenshot shows it sits close to the card); the sound toggle's gold ring at rest (decide whether to keep).
+
