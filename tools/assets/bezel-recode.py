@@ -4,6 +4,9 @@
 # the alpha channel does not change. Measured when this was written: mean 0.70, 99th percentile 8.0, 6.6 KB saved. A side-by-side at 480 px
 # shows no visible grain. (The logo at quality 92 passed its numbers and was not taken, because its metal showed grain at 1024 px.)
 #
+# Superseded for the bezel's copy by tools/assets/window-bezel-q100.py (queue 428 item 5): quality 90 read 38.8 dB at the bezel's 3x box, under
+# the 39 dB bar, so that script writes the copy at quality 100 from the PNG. Do not run this file again: it encodes the current copy.
+#
 # Run from the repo root (Pillow and numpy, as the other lane scripts). It reads the current picture, so run it once: a second run
 # encodes the already re-encoded picture again.
 #   python3 tools/assets/bezel-recode.py
