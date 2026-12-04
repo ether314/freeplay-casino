@@ -23618,3 +23618,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog closes with Escape and returns focus to the Paytable button (already checked, `focus-return.cjs`). Check: re-run `focus-return.cjs --width 390` after any dialog change.
 5. Lobby: the filter tabs' `aria-controls` target stays valid when the grid is re-rendered. Check: `#game-tiles` exists after clicking each tab.
 - Next: UI-W411-3 (jump list absent when unvisited).
+
+## UI-W411 results (2026-12-04)
+- 2. Skip target focus ring: the `.view` container has no visible outline (`outline-style: none`). Decision: keep. It is a container, not an operable control, so a ring would frame the whole page on every skip. Recorded.
+- 3. Jump list absent on a fresh profile: not valid. The probe's fresh page shared localStorage with earlier visits in the same context, so the list showed. Open as UI-W412-1 (run in a new browser context).
+- 4. `focus-return.cjs --width 390`: 294 dialogs, focus returned every time. Pass.
+- 5. `#game-tiles` exists after each of the five filter clicks. Pass.
+
+## Section UI-W412: finish UI-W411
+1. Lobby: the jump list is absent on a fresh profile (new browser context, no visits). Check: `.jump-list` count is 0 in a new context on `#/`.
+2. Lobby: the jump list appears after one visit to a game, and its group name is "Recently played". Check: visit dice in the same context, then count `.jump-list` and read its label.
+- Next: UI-W412-1.
