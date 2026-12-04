@@ -30517,3 +30517,12 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the featured card's `:focus-visible` outline at 390 px (keyboard focus ring visible against its gradient). Check: screenshot and review recorded.
 - Next: item 2 (ENTER pressed state at 390).
+
+## Three-hundred-and-thirty-fourth set (2026-12-04): ENTER had no pressed state; added one
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, measured: the ENTER button did not move under a held press (transform none before and during; the 1.9 px shift came from the tile's hover lift).
+- Change (UI-L334-1, css/app.css): `body .tile-play:active { transform: translateY(2px); }`. Measured during a held press: `translateY(2px)`, moving 2 px. Its base shadow is unchanged (a shadow override was tried and had no effect against the hover rule, so it was dropped).
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0.
+- Changelog entry added (UI lane, top of CHANGELOG.md).
+- Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (shine over the title) and item 5 (featured focus ring) carried to the next set; item 4 ran above.
+- Next: item 3 (shine sweep on hover at 390 against the title text).

@@ -1282,3 +1282,6 @@ body .tile-play { min-height: 44px; }
 /* UI-L301-3: a tile whose ENTER button would overhang its card (js/lobby.js fitEnterPills) takes the button on its own row, as the phone rules do. */
 .tile.tile-long .tile-info { grid-template-columns: 1fr; }
 .tile.tile-long .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
+
+/* UI-L334-1: the ENTER button had no pressed state (set 334: its transform and shadow did not change under the mouse). A press moves it 2 px down, so a tap reads as a press before the game opens (the base shadow stays, so it looks pressed onto it). */
+body .tile-play:active { transform: translateY(2px); }
