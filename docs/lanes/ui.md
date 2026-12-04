@@ -35294,3 +35294,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. If a UI-lane rule is the cause, change only that rule. Check: `git diff --stat` shows `css/app.css` only, or nothing.
 5. `node tools/ui/audit.cjs --ids plinko --widths 320,390` exit 0; `node tools/ui/tap-size.cjs --ids plinko --width 320` exit 0.
 - Next: set 538 item 1 (`elementsFromPoint` at the Plinko chute's centre at 320 by 568).
+
+### Set 538 results (2026-12-04): the Plinko chute is not a clip; set 536 withdrawn
+- Item 1, `elementsFromPoint` at the chute's centre (320 by 568, `chute-538.cjs` in the scratchpad): the board SVG (`svg.pl-board`, top 213 px, `overflow: hidden`) is the top-most element at 215 px; nothing is hit above 213 px. The gold shape is drawn inside the SVG, from its top edge down.
+- Item 2: the SVG's `overflow` is `hidden` and its top edge is the viewBox's top. The gold shape's flat top sits exactly on that edge and reads as a half-round fixture hanging from the top of the board (a lamp or drop hopper), which is the drawn design, not a cut.
+- Item 3: decision: no clip, so no fix is owed to the games lane. Set 536's finding and its cross-lane request are withdrawn. The cross-lane log keeps both lines (it is append-only); the later one says "corrected" and should be read as withdrawn.
+- Item 4: no change, so `css/app.css` is untouched.
+- Item 5: `tap-size` and `audit` for plinko were passed in set 536 (10 targets, 0 under 44 px; clean at 320 and 390).
+- Lesson recorded: a shape that touches its container's edge is not a clip until `elementsFromPoint` finds a clipping ancestor above it.
+- Next: set 539 (not yet written). Write five concrete items from the Vision list before the next run.
