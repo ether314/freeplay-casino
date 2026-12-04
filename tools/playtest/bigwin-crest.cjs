@@ -26,7 +26,7 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   for (const route of ['slots', 'slotsboost']) {
-    for (const [label, w, h, dpr] of [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1], ['844 by 390 at 3x', 844, 390, 3], ['320 by 568 at 2x', 320, 568, 2], ['568 by 320 at 1x', 568, 320, 1], ['568 by 320 at 2x', 568, 320, 2]]) {  // the short windows were added in round 198 (item GU)  // the sideways 3x was added in round 196 (item GL)
+    for (const [label, w, h, dpr] of [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1], ['844 by 390 at 3x', 844, 390, 3], ['320 by 568 at 2x', 320, 568, 2], ['568 by 320 at 1x', 568, 320, 1], ['568 by 320 at 2x', 568, 320, 2], ['412 by 915 at 2.625', 412, 915, 2.625], ['360 by 800 at 3', 360, 800, 3]]) {  // queue 417 item 3 added the two Android classes (art lane); the short windows were added in round 198 (item GU)  // the sideways 3x was added in round 196 (item GL)
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
       const files = [];
       page.on('request', (r) => { if (/crest-gem[^/]*\.webp$/.test(r.url())) files.push(r.url().split('/').pop()); });
