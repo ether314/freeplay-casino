@@ -9822,3 +9822,13 @@ Queue, three-hundred-and-forty-third (2026-12-04)
 1. Band check at 3440 by 1440, DPR 1.25: `SIZES=3440x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 2560 by 1080, DPR 1.5: `SIZES=2560x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 3840 by 2160, DPR 1.5 (the 4K screen at 150 percent): `SIZES=3840x2160@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-forty-third, results (2026-12-04)
+1. Band check at 3440 by 1440, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 40 copies).
+2. Band check at 2560 by 1080, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 11 copies).
+3. Band check at 3840 by 2160, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 14 raster, sins 27 copies).
+
+Queue, three-hundred-and-forty-fourth (2026-12-04)
+1. Script default set (tooling): add `3440x1440@1.25` and `3840x2160@1.5` to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh`. Check: `bash -n` exit 0; `SIZES=2560x1080@1.25 ONLY=paytable tools/playtest/art-bands.sh` exit 0.
+2. Band check at 1280 by 720, DPR 2 (the sins part was rerun after a worker restart in queue 333; a clean full run): `SIZES=1280x720@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Band check at 1920 by 1080, DPR 1 (a clean full run; the 1x full-HD screen has its sins run only at 1x in queue 190): `SIZES=1920x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
