@@ -29839,3 +29839,19 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 40 PASS (UI-V32-1, `css/app.css`): keno `.bj-panel` is display: contents from 561 px up, so the bet line sticks to the screen. Play ends at 788 (561, 640, 760 by 800), 768 (1280 by 800), 756 (1024 by 768). Covered 0. Audit keno at 320, 390, 561, 760, 1024, 1280: clean.
 - Next: Vision 36 and 37 (roulette board move at 561 to 800 px; the games lane's `js/games/roulette.js` is needed: cross-lane change, logged in docs/lanes/cross-lane.md).
 
+
+## Two-hundred-and-eighty-fourth set (2026-12-04): full-route checks after the odds fix pass
+- Item 1, full layout audit at 1280 (background): exit 0; 280 game screens and the lobby clean.
+- Item 2, full contrast at 1280 (background): exit 0; 282 screens clean.
+- Item 3, keyboard focus across all routes: exit 0; 281 screens clean.
+- Item 4, `return-text.cjs --paytable`: exit 0; 10 Paytable returns; 0 mismatches.
+- Item 5, `text-widows.cjs --widths 390`: exit 0; 1553 paragraphs and titles; 0 one-word last lines.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the odds-row fix (UI-L282-1) has passed the full set of width, contrast, keyboard, fold and text checks. The next work is a visual review of a route the sweep found, not another width check.
+- Queue, five items, each with its check:
+  1. Screenshot review of an odds route at 390 by 844 (2x), the one with the most rows (the fivecard route): the 10 px gap above the odds row reads as a row. Check: screenshot and review recorded.
+  2. Screenshot review of the chuck-a-luck route at 390 by 844 (2x) after the change: check the number row and the odds row read apart. Check: screenshot and review recorded.
+  3. Screenshot review of the triple route at 1280 by 800 (1x) for the same odds-row spacing. Check: screenshot and review recorded.
+  4. `audit.cjs --ids fivecard,triple,nudge --widths 390` exit 0 (regression on the three routes in item 1 and 3).
+  5. Any visual nit found in items 1–3: a scoped fix with its check: the audit at its width exits 0 and the contrast check exits 0.
+- Next: item 1 (fivecard at 390 screenshot).
