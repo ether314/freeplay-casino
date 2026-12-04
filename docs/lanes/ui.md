@@ -33651,3 +33651,8 @@ Queue, each with its files and check:
   4. Name check after the merges. Check: `node tools/ui/name-check.cjs`, exit 0.
   5. Standing: `text-widows.cjs --widths 390,1280`, exit 0. Check: run it.
 - Next: item 1 of set 482 (lobby hero and filter rows at 360 by 740).
+- Set 478 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Items 1 to 3 (chips at 390 by 844 on Roulette, Crash and Dice, at least 36 px): the tap-size check on those three games at 390 px found 82 targets and 0 under 44 px, so every chip is at least 44 px. Pass.
+  - Item 4 (Your numbers at 390 by 844 on the lobby and five games): 44 px on all six. Pass.
+  - Item 5 (tap-size on roulette, crash and dice at 390): 0 under 44 px, exit 0. Pass.
+- Set 478 is complete with no change. Next: write set 479's five Vision items and start the first.
