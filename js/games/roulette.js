@@ -90,7 +90,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
 
   function makeSpot(key, label, cls, col, row, name) {
     const stack = h('span', { class: 'stack', hidden: true });
-    const btn = h('button', { class: 'spot ' + cls, 'data-key': key, 'aria-label': 'Bet on ' + (name || label), onclick: () => place(key) }, h('span', { class: 'lbl', text: label }), stack);
+    const btn = h('button', { class: 'spot ' + cls, 'data-key': key, 'aria-label': 'Bet on ' + (name || label) + (cls.includes('outside') ? '' : cls.includes('red') ? ', red' : cls.includes('black') ? ', black' : ''), onclick: () => place(key) }, h('span', { class: 'lbl', text: label }), stack); // UI-V109-1 (cross-lane change for the games lane): the colour is in the name, not only the colour
     btn.style.gridColumn = col;
     btn.style.gridRow = row;
     spots.set(key, { btn, stack });
