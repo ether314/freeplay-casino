@@ -1,3 +1,7 @@
+## UI lane: roulette's recent results are a named group for screen readers
+
+The strip of recent roulette results had no name, so a screen reader heard loose numbers. It is now named "Recent results".
+
 ## Art lane: the hero's diamond on 3x phones is no longer soft-failing
 
 On a phone at 3 device pixels the hero's diamond drew its 512 copy at 461 px and read 36.2 dB, under the 39 dB bar. That copy is now left to 2.5x. At 3x the hero takes the 384 master, which the browser scales up by about 1.2 times. The 2.5x copy is unchanged (43.9 dB at 384 px).

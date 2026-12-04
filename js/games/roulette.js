@@ -81,7 +81,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
   }
   const resultEl = h('div', { class: 'rl-result', text: '—' });
   const msgEl = h('div', { class: 'rl-msg', text: 'Place your chips, then spin.' });
-  const historyEl = h('div', { class: 'rl-history' });
+  const historyEl = h('div', { class: 'rl-history', role: 'group', 'aria-label': 'Recent results' }); // UI-V98-1 (cross-lane change for the games lane): the history strip is named
   const totalEl = h('span', { class: 'bet-amount', text: '0' });
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
   const undoBtn = h('button', { class: 'btn btn-ghost', text: 'Undo', onclick: () => undo() });

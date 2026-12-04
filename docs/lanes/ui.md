@@ -31053,4 +31053,4 @@ Queue, each with its files and check:
 - Open in set 311: 95 (Back link at 320), 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 95.
 - 2026-12-04: Vision 95 PASS: the game screens' back link (text '← Lobby') is visible at the top (top 139 px) at 320 by 568 on roulette, dice, keno, crash, mines, slots.
 - Open in set 311: 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 96.
-
+- 2026-12-04: Vision 98 FIXED (UI-V98-1, cross-lane line): roulette's `.rl-history` strip had no name; now role group 'Recent results'. Shipped with changelog entry. Open in set 311: 96 (win banner text in the DOM). Next: Vision 96.
