@@ -6409,7 +6409,7 @@ Written when the one-hundred-fourth queue closed. The 1x phone halo draw path an
 | `tile-gem-rush-384.webp` (lobby tile) | 308 px (1280 by 800, 2x) | 39.8 | 2026-12-03 | keep; a 384 copy drawn from the 576 original, so two resamples; the srcset is in `js/lobby.js` (ui lane) |
 | `die-5-192.webp` (lobby dice) | 218 px (390 by 844, 2x, after a scroll) | 40.3 | 2026-12-03 | keep; the lobby dice draw the 192 copies at 172 to 218 px, 40.3 to 42.3 dB |
 | `star-144.webp` (lobby star tile) | 126 px (1920 by 1080, 1x) | 40.5 | 2026-12-03 | keep; the 144 copy is the lobby's star at this size |
-| `tile-gem-rush-160.webp` (lobby tile, 1x) | 154 px (1920 by 1080, 1x) | 31.8 (ACCEPTED LIMIT, KU 2026-11-30) | 2026-12-03 | accepted by the art lane: a lossy encode; listed in `ACCEPTED` in `tools/playtest/win-psnr.py`; the 192 copy (46.3 dB at 154 px) would be the fix, a `js/lobby.js` change for the ui lane |
+| `tile-gem-rush-192.webp` (lobby tile, 1x; the 160 copy is retired) | 154 px (1920 by 1080, 1x) | 46.3 | 2026-12-04 | keep; the lobby's 1x tile takes this lossless copy (`gemRushTile` in `js/lobby.js`). The 160 accepted limit (31.8 dB, KU 2026-11-30) no longer applies |
 | `diamond-144.webp` (lobby tile) | 127 px (1280 by 800, 1x, after a scroll) | 40.5 | 2026-12-03 | keep; the lobby 144 copies at 1x read 40.5 to 45.8 dB |
 | `diamond-144.webp` (lobby tile) | 125 to 130 px (1366 by 768 and 1280 by 800, 1x; 390 by 844, 1x) | 39.9 to 40.9 (125 px 40.9, 127 px 40.5, 130 px 39.9) | 2026-12-03 | keep (passes; 39.9 at 130 px is the closest value on the list) |
 | `diamond-halo-64.webp` | 57 px (390 by 844, 1x) | 41.6 | 2026-12-03 | keep (passes; phone 1x halo) |
@@ -9758,7 +9758,10 @@ Queue, three-hundred-and-ninety-seventh (2026-12-04)
 2. The crown halo at 1x phones: the 64 copy reads 39.0 dB at 63 device px (390 by 844, 1x), on the bar. `crown-halo-128.webp` (lossless, 20,378 B) reads 47.2 dB at 63 px and is a quality rung the games lane has not taken (cross-lane.md, the 2026-12-03 halo-ladder row). The smallest-copy rule would still pick the 64 copy at 63 px, so the rung has to be forced, as `WIN_128` forces the four gem halos in `js/games/slots.js`. Decide: add `crown-halo-128` as a forced rung, a cross-lane change for the games lane (commit subject `cross-lane change for the games lane:`, one row in `docs/lanes/cross-lane.md`). Check: the win picture at 390 by 844 1x draws the 128 copy and reads 39.5 dB or more there (`win-psnr.py 63 crown-halo-128.webp`), and `node tools/lane/ship.cjs --smoke slots,dice` passes. If the games lane's chooser cannot force it without a larger change, park it with the cause.
 3. The diamond copy at 88 device px (320 by 568, 2x): the 96 copy reads 39.6 dB, and a lossless 128 copy reads 47.7 dB (cross-lane.md, the 2026-12-03 diamond row). Encode `assets/symbols-3d/webp/diamond-128.webp` from the master as `crown-halo-128` was (lossless, method 6; `tools/assets/diamond-136.py` writes only a file that does not exist yet). Add it as a forced 128 rung in the reel and win ladder of `js/games/slots.js` (cross-lane change, the same mechanism as item 2). Check: `win-psnr.py 88 diamond-128.webp` at 45 dB or more; the sprite ratio at 320 by 568 2x within 0.9 to 1.5 (`node tools/assets/sprite-ratio.cjs --routes slots --cases 320x568@2`); and `node tools/lane/ship.cjs --smoke slots,dice`.
 
-Next: queue 397 item 1.
+Queue, three-hundred-and-ninety-seventh, results (2026-12-04)
+1. The stale watch-list row is corrected: DONE. The Gem Rush tile's row now names `tile-gem-rush-192.webp` at 46.3 dB at 154 px (`win-psnr.py 154 tile-gem-rush-192.webp`). `grep` finds no live reference to `tile-gem-rush-160`; the only mention is the retirement comment in `tools/playtest/win-psnr.py`.
+
+Next: queue 397 item 2.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
