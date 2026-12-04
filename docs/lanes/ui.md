@@ -34925,3 +34925,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Keyboard on the arcade at 1280 by 800: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 557 (progress route contrast).
+
+### Set 526 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids lobby,roulette,blackjack --width 360`: 84 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids lobby,roulette,blackjack --widths 360`: clean, exit 0. Pass.
+- Item 3, NOT MET, recorded: `sticky-cover.cjs --ids roulette,blackjack --viewports 360x640` reports Roulette 47% (the wheel's box, under the sticky dock). Blackjack is clean. This is the structural cover from set 524 on a taller narrow phone, not a new defect; no change made.
+- Item 4, read the lobby at 360 by 640 (`lobby-526-360x640.png`): the hero, Daily tokens, today's feature and "Jump to the games" all in view, nothing clipped. No defect found.
+- Item 5, read Roulette at 360 by 640 (`roulette-526-360x640.png`): title, subtitle, chips, TOTAL BET with Undo on one row, and Clear, Repeat last and Spin on the next. The dock covers the lower half of the wheel, the structural limit from set 524. No new defect.
+- Next: set 527 is not yet written. Standing: the structural wheel cover at narrow widths (320 by 568, 320 by 640, 360 by 640) is the one open Roulette limit, and it belongs to the games lane's layout (set 524 decision). Write set 527 from the Vision list before the next run.
