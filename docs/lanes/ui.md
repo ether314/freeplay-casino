@@ -31338,3 +31338,17 @@ Queue, each with its files and check:
   4. The dice win-chance slider's thumb size at 320 px (44 px or more). Check: recorded.
   5. `audit.cjs --ids slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the bet amount's size and width at 320 px on slots).
+
+## Three-hundred-and-eighty-eighth set (2026-12-04): bet amount and roulette chips pass; the dice slider is a cross-lane request
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the slots bet amount at 320 px: 24 px, one line, text 64 px inside a 67 px box. Pass; no change.
+- Item 3, the roulette chips at 390 px: white text on the four discs, contrast 5.0 (green), 5.2 (blue), 6.0 (red), 7.1 (violet). All above 4.5:1. Pass; no change.
+- Item 4, the dice win-chance slider at 320 px: the `input[type=range]` has no rendered box on the first screen (0 by 0 px), so its size cannot be measured there without a state change. Its rule is in `css/dice.css` (the games lane's file, line 32): `min-height: 28px`, which is under 44 px. Not changed by ui: the file is the games lane's, and the slider is not on the first screen, so it does not block a ui item. Logged in `docs/lanes/cross-lane.md` as a request.
+- Item 1: no features reply on the progress card. Item 5: no css change this set; audit not run.
+- Queue for set 389, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The dice slider's on-screen size after the bet is set (the state that shows the slider), at 320 px. Check: the height recorded against 44 px.
+  3. The lobby's `.tiles` gap at 1024 px (three columns): 20 px between tiles, measured. Check: recorded.
+  4. The `.hero-card` text at 1024 px: the H1 is one line or two, with no one-word last line (text-widows already 0). Check: line count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the dice slider's size after the bet is set, at 320 px).
