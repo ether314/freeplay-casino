@@ -29996,3 +29996,17 @@ Queue, each with its files and check:
 - Decision (kind 2): keep it. The card's inner width at 320 px cannot hold the heading on one line at 22 px; a smaller size or a markup break would change the card's look for one width. The title wraps cleanly and the card reads well (screenshot set 291). Recorded so the widows check's gap is known: it does not cover card headings.
 - Item 2 (lobby search and filter chip tap heights), item 3 (lobby fold at 1280), item 4 (roulette dock screenshot), item 5 (text-widows at 1280) are next, in that order.
 - Next: item 2 (lobby search and chip tap heights at 390).
+
+## Two-hundred-and-ninety-fourth set (2026-12-04): queue 290–293 closed; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, lobby filters and search at 390 px: five filter chips, minimum height 44 px, 10 px apart on the same row; search row 46 px; no sideways scroll. Pass.
+- Item 3, lobby first screen at 1280x800: hero 276 px (34% of the fold, under the 50% threshold); the claim card follows; no tile is fully above the fold. Decision (kind 2): keep. The claim card is the daily reward and sits on the first screen; a change to push the tiles up would move the reward out of view.
+- Item 4, roulette at 1280x800 (1x): the sticky dock sits below the table and no table row is hidden. Pass.
+- Item 5, `text-widows.cjs --widths 1280`: exit 0; 1546 paragraphs and titles; 0 one-word last lines. Pass.
+- Queue, five items, each with its check:
+  1. Measure the tile grid's column count at 320, 390, 768 and 1280 px (the grid CSS rule and the actual count). Check: the four numbers recorded here.
+  2. Measure the tile art's height against its tile at 390 px over 280 tiles (min, max). Check: numbers recorded; a fix only if any art is clipped by its tile.
+  3. Screenshot review of the lobby's search with a typed query (`dice`) at 390x844 (2x). Check: screenshot and record.
+  4. `audit.cjs --ids dice,roulette,lobby --widths 320` exit 0.
+  5. Vision: a keyboard-focus check on the filter chips at 390 px (Tab order and outline). Check: `audit.cjs keyboard --ids lobby` exit 0.
+- Next: item 1 (tile grid column counts at four widths).
