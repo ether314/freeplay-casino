@@ -33387,3 +33387,19 @@ Queue, each with its files and check:
   4. Keyboard on roulette and slots at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette,slots`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, one run, 0 folds. Check: run it.
 - Next: item 1 of set 474 (roulette's dock at 320 by 568).
+
+## Four-hundred-and-seventy-seventh set (2026-12-04): closes set 474; all five pass or recorded; queues set 475
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): roulette's bet dock at 320 by 568 is sticky, with its bottom at the viewport's bottom (568 px), so the Spin stays in reach while scrolling.
+- Item 2 RECORDED (measured): keno's Play bottom 1388 px at 360 by 740, as in set 458. Keno's bet line is not sticky on short phone screens (UI-W336). No change.
+- Item 3 RECORDED (measured): slots' Spin bottom 799 px at 390 by 844, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids roulette,slots`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 475, five items, each with its check:
+  1. Keno at 320 by 568: its bet line's sticky state (UI-W336 says static on short phones). Check: probe `.game.keno .bet-line` computed position at 320 by 568; record; expected static.
+  2. Dice at 320 by 568: its bet panel's sticky state. Check: probe `.game.dice .bj-panel` computed position at 320 by 568; record.
+  3. Mines at 320 by 568: its bet panel's sticky state. Check: probe `.game.mines .bj-panel` computed position at 320 by 568; record.
+  4. Keyboard on keno and dice at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice`, exit 0.
+  5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
+- Next: item 1 of set 475 (keno's bet line at 320 by 568).
