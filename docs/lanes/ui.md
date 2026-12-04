@@ -35621,3 +35621,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/tap-size.cjs --ids lobby --width 360` exit 0. Check: exit 0.
 5. Any top-bar row above 10 px becomes a fix in set 552, with the CSS rule named. A clean result ends this set with no code change beyond item 3.
 - Next: set 551 item 1 (the sound button's top at 360 by 640, 390 by 844 and 412 by 915).
+
+
+## Five-hundred-and-seventy-fifth set (2026-12-04): closes set 574; queues set 575 (lobby tap sizes at 320, landscape lobby, standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 574 results (no css or js change this set): item 1 PASS: the lobby search placeholder reads "Search 280 games" at 390, so the count shows with no search (the `#search-count` line is hidden without a query by design; the placeholder carries the number). Item 2 PASS: dice route at 320, the bet amount (`.bet-amount`, right edge 131 px) and the slider (right edge 295 px) have 0 overflow. Item 3 PASS: keno header "Pick 10 of 80 · 96% return" is one line at 390 with a 120 percent root, 0 overflow.
+- Vision items checked (no change): the search field already has `aria-label="Search games"` (Vision e, pass). The filters use the tabs pattern with `aria-selected="true"` on the selected tab (`js/lobby.js` line 498); `aria-pressed` would be the wrong attribute for tabs, so Vision d passes as written and nothing is added.
+- Queue for set 575, three items, each with its check (start item 1 next):
+  1. Lobby tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids lobby` exit 0.
+  2. Landscape lobby: `node tools/ui/landscape-check.cjs --ids lobby` exit 0 (no sideways scroll, no main action below the viewport).
+  3. Standing audit: `node tools/ui/audit.cjs --widths 390` exit 0.
+- Vision (five new, to queue when set 575 closes):
+  a. Lobby "Recent" row shows only games that still exist, at 390 (check: probe that every `.jump` tile id is in the catalogue).
+  b. Dice slider thumb is at least 44 px tall at 320 (check: `tap-size.cjs --width 320 --ids dice` exit 0).
+  c. Lobby hero title at 320 with a 120 percent root takes at most 3 lines (check: Range line count on `.hero h1`).
+  d. The lobby's filter tabs keep one row of focus order from search to the tiles (check: keyboard audit `--ids` lobby reports no skipped control).
+  e. Game head Back link tap height at 390 is 44 px (check: `tap-size.cjs --width 390 --ids dice,keno` exit 0).
+- Next: item 1 of set 575 (lobby tap targets at 320).
