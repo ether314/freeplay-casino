@@ -34449,3 +34449,13 @@ Queue, each with its files and check:
   4. Lobby at 360 by 740: screenshot read by eye; record. Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 509 (roulette dock gap at 320 by 568).
+
+## Four-hundred-and-ninety-first set (2026-12-04): five new Vision items, each with its check; item 1 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's tiles have equal heights within each row at 390 and 1280 px. Check: the row-height probe reports 0 rows with unequal heights. Done: 0 at 390 px (a single column, so the check is trivial there) and 0 of 94 rows at 1280 px. Pass.
+  2. The lobby's tile titles do not clip at 1280 px (the scroll height equals the client height). Check: a probe of `.tile-title` scrollHeight vs clientHeight at 1280 by 844: 0 clipped.
+  3. The filter chips do not wrap onto a third row at 1280 px. Check: a probe of the `.filters` row count at 1280 by 844 at 2 or fewer rows.
+  4. The search box's clear control (when text is typed) keeps a 44 px target at 390 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` exit 0 with the search clear button checked (the tool counts it).
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0 after set 491's changes. Check: exit 0.
+- Next: set 491 item 2 (tile titles not clipped at 1280 by 844).
