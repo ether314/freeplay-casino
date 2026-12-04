@@ -29462,3 +29462,18 @@ Queue, each with its files and check:
   4. Mines at 1280 by 800: screenshot reviewed for a dock mismatch. Check: as item 1.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (blackjack at 1280 screenshot).
+
+## Two-hundred-and-seventy-eighth set (2026-12-04): table and arcade-style reviews at 1280 pass; no change
+- Item 1, blackjack at 1280 by 800 (reviewed): table, labels, the bet row with Deal and the rules text fit; the bet row is not a sticky dock at this size. No change.
+- Item 2, baccarat at 1280 by 800 (reviewed): the two hands, the road choices, the bet row with Deal and the rules text fit. No change.
+- Item 3, crash at 1280 by 800 (reviewed): the multiplier panel, auto cash-out row, chips, bet row and the rules text fit. The Profit label is small (about 12 px) but readable. No change.
+- Item 4, mines at 1280 by 800 (reviewed): the multiplier and profit boxes, the board, the mine-count row (full game width, wider than the 330 px board, a deliberate page structure) and Start all fit. No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five reviews, each with its check:
+  1. Sicbo at 1280 by 800: screenshot reviewed for a sticky dock or width mismatch (measure any sticky `.bj-panel` against its board within 4 px). Check: screenshot, review and any dock measured.
+  2. Pick three at 1280 by 800: screenshot reviewed the same way. Check: as item 1.
+  3. Mines at 390 by 844 (2x), reviewed for the mine-count row at phone width. Check: screenshot and review recorded.
+  4. Crash at 390 by 844 (2x), reviewed for the multiplier and the Bet row. Check: screenshot and review recorded.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (sicbo at 1280 screenshot).
