@@ -24897,3 +24897,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 1 (desktop lobby first screen): decided in UI-W426 terms, recorded above.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 2b, the Roulette Spin under the fold at 1280 by 800 (a desktop layout change in the roulette game's own CSS or in `css/app.css`): measure the elements above the Spin button first, then make the smallest change that brings Spin to 800 px, with the check that item 2 reruns clean and the 390 and landscape checks stay at their counts.
+
+## UI-W428 result (2026-12-04): twenty-third set item 2b (roulette Spin at 1280 by 800): recorded decision, no change
+- Measured: the wheel block is 350 px tall (156 to 506), the number table 320 px (530 to 850), the bet panel starts at 866 px and Spin at 940 px (bottom 1010 px). Spin is 210 px below an 800 px fold.
+- Bringing Spin on screen means shrinking the wheel to about 200 px (or the table to about 110 px), which takes the game's main art down to a size the owner has not approved. Not done.
+- Decision: a desktop window 800 px tall scrolls to Spin on roulette and rouletteboost; the phone, landscape and 390 checks all pass. This is a recorded limit in the notes, not a fault. Revisit only if the owner asks for a shorter wheel.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-third set is done (item 1 and 2b decided, 3 to 5 pass). Write the twenty-fourth set from the lane goal, five items with checks, and start its first item.
