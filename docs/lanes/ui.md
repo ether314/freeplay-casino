@@ -35110,3 +35110,60 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/title-check.cjs` exit 0.
 5. Any title with a one-word first or last line from item 1 becomes set 533 (a `text-wrap: balance` rule on the title class, if that is the smallest change); no change in this set.
 - Next: set 532 item 1 (run text-widows at 390, 1280 and 320 px).
+
+
+## Five-hundred-and-sixty-third set (2026-12-04): closes set 562; queues set 563 (hero heading in rem, then a 120 percent overflow check)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 562 results: item 1 PASS: `.tile-blurb` 14px becomes 0.875rem and `.hero p` 20px becomes 1.25rem: 14px and 20px at the default root at 390 by 844; at a 120 percent root they grow to 16.8px and 24px, and the first six blurbs stay at 2 lines or fewer (item 4 also PASS). Item 2 PASS: `.section-title` 26px becomes 1.625rem: 26px at the default root, 31.2px at 120 percent. Item 3 PASS: audit --widths 320,390 clean (280 screens and the lobby). The landscape-only `.section-title` 18px rule (UI-L529-1) stays in px; it applies only on short landscape phones. No other css or js change this set.
+- Queue for set 563, three items, each with its check (start item 1 next):
+  1. Hero heading (`.hero h1`, clamp(30px, 4.4vw, 46px)): convert the clamp's bounds to rem (1.875rem and 2.875rem) with the same vw term. Check: at 390 by 844 and 1280 by 800 the computed size is unchanged; at a 120 percent root the heading grows.
+  2. Lobby overflow at a 120 percent root: a probe with `document.documentElement.style.fontSize = '120%'` at 390 by 844 reads `scrollWidth` equal to `clientWidth` (no sideways scroll). Check: equal. If not, record which element overflows and stop.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after item 1.
+- Next: item 1 of set 563 (hero heading in rem).
+
+
+## Five-hundred-and-sixty-fourth set (2026-12-04): closes set 563; queues set 564 (120 percent root checks on the other screens)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 563 results: item 1 PASS: `.hero h1` clamp becomes clamp(1.875rem, 4.4vw, 2.875rem): 30px at 390 by 844 and 46px at 1280 by 800 (unchanged); 36px at a 120 percent root. Item 2 FOUND AND FIXED: at 390 with a 120 percent root the page scrolled sideways by 5 px. The element was `.tile-play` (the tile's ENTER button, ends at 395 px); `.hero-rays` also extends past the edge but its card clips it. css/app.css UI-L563-1: `.tile-info { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; }` and `.tile-play { max-width: 100%; }`. Probe after the fix: no sideways overflow at 120 percent (0 px). Item 3 PASS: audit --widths 320,390 clean (280 screens and the lobby); contrast on the lobby clean at 390 and 1280.
+- Queue for set 564, three items, each with its check (start item 1 next):
+  1. The same 120 percent overflow check on the desktop lobby: a probe at 1280 by 800 with `document.documentElement.style.fontSize = '120%'` reads `scrollWidth` minus `clientWidth` at or below 0.
+  2. The same check on the game screens dice, keno and mines at 390 by 844 with the 120 percent root: no sideways overflow on any of the three.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 and 2 (if they change css).
+- Next: item 1 of set 564 (desktop lobby at 120 percent root).
+
+
+## Five-hundred-and-sixty-fifth set (2026-12-04): closes set 564; queues set 565 (120 percent root on the remaining screens)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 564 results: item 1 PASS: desktop lobby at 1280 by 800 with a 120 percent root: no sideways overflow (0 px). Item 2 PASS: dice, keno and mines at 390 by 844 with a 120 percent root: no sideways overflow on any of the three (0 px each). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 565, three items, each with its check (start item 1 next):
+  1. The 120 percent root check on the arcade and the progress route at 390 by 844: no sideways overflow; check: a probe reads scrollWidth minus clientWidth at or below 0 on both.
+  2. The 120 percent root check on blackjack, roulette and crash at 390 by 844: a probe reads the same; check: 0 on each.
+  3. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 (run after any css change in items 1 and 2).
+- Next: item 1 of set 565 (arcade and progress at 120 percent root).
+
+
+## Five-hundred-and-sixty-sixth set (2026-12-04): closes set 565; queues set 566 (text-size checks on the phone widths and the 320 audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 565 results: item 1 PASS: arcade and progress at 390 by 844 with a 120 percent root: 0 px sideways overflow on each. Item 2 PASS: blackjack, roulette and crash at 390 by 844 with a 120 percent root: 0 px on each. Item 3: no css change this set; the audit at 390 from set 564 stands (clean). No css or js change this set.
+- Queue for set 566, three items, each with its check (start item 1 next):
+  1. 120 percent root on the lobby at 320 by 568: no sideways overflow and the first tile's ENTER button still inside its tile; check: a probe reads overflow 0 and the button's right edge at or below the tile's right edge.
+  2. 120 percent root on the lobby at 1280 by 800, first tile's title lines: at most 2; check: a probe on the first six tiles.
+  3. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 566 (lobby 320 by 568 at 120 percent root).
+
+### Set 532 results (2026-12-04)
+- Item 1, `text-widows.cjs` (it measures 390, 1280 and 320 px in one run, so `--width` is not needed): 4,635 to 4,650 paragraphs and titles measured across the widths, 0 one-word last lines. Pass.
+- Item 2, `title-sizes.cjs`: 2 title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px), exit 0. Pass. The 19 to 20 routes with no `.game-head h1` are the non-game screens (slots, the progress and arcade pages, the sin pages) and are informational.
+- Item 3, `name-check.cjs`: 280 tiles, 0 mismatches, exit 0. Pass.
+- Item 4, `title-check.cjs`: 280 game routes, all browser titles name their game, exit 0. Pass.
+- Item 5: no one-word last line, so no fix from this set. The Boost title's short first line ("European") is a first-line break, not a widow; set 533 decides whether to balance it.
+
+## Set 533 (2026-12-04): balance the Roulette Boost title at phone widths, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 531 item 5 and set 532 item 5. At 390 px the Boost title reads "European" over "Roulette Boost". Balanced lines would read "European Roulette" over "Boost", or stay as they are. Decide by measurement, not by taste.
+1. Measure the Boost title's line widths at 390 by 844 (a Range over the `h1`, or `scrollWidth` per line). Check: the two line widths are written in the notes before any edit.
+2. Apply `text-wrap: balance` to `.game-head h1` in `css/app.css`, only at phone widths (max-width 560px). Check: `git diff --stat` shows `css/app.css` only.
+3. Re-measure the same title at 390 by 844 and at 320 by 568. Check: the line widths are more even, or the note records no change and reverts the rule.
+4. `node tools/ui/title-sizes.cjs` and `node tools/ui/text-widows.cjs` exit 0 or unchanged.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line only if the rule changed a title.
+- Next: set 533 item 1 (measure the Boost title's line widths at 390 by 844).

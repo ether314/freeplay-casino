@@ -152,8 +152,8 @@ html { scroll-padding-top: 140px; }
 .hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
 
 @media (min-width: 561px) { body .hero-eyebrow { font-size: 12px; } }
-.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
-.hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
+.hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; }
 .hero-gems { position: absolute; right: 18px; top: 10px; bottom: 10px; width: 46%; z-index: 1; pointer-events: none; }
 .hero-gems .sym { position: absolute; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(255, 226, 138, 0.35)); animation: float 5s ease-in-out infinite; }
 .hero-gems .g1 { width: 150px; right: 150px; top: 16px; }
@@ -172,7 +172,7 @@ html { scroll-padding-top: 140px; }
 .featured-blurb { font-size: 13px; color: var(--muted); }
 .claim-title { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0.05em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .section-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; }
-.section-title { position: relative; padding-bottom: 10px; text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.12em; margin-right: auto; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section-title { position: relative; padding-bottom: 10px; text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 1.625rem; letter-spacing: 0.12em; margin-right: auto; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 96px; height: 1px; background: linear-gradient(90deg, #e3b45e, rgba(227, 180, 94, 0)); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -218,7 +218,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 }
 
 @media (max-width: 359px) { .tile-title { font-size: 0.9375rem; } }
-.tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 14px; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
+.tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 0.875rem; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
 
@@ -1417,3 +1417,7 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 }
 /* UI-K560-2: a picked keno cell keeps its purple under the pointer (the hover tint of keno.css outranked .pick) */
 body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9a63ff, #5a2cc0); }
+
+/* UI-L563-1: at a large text size the tile's ENTER button stays inside its tile (it overflowed the phone width by 5 px at a 120 percent root) */
+.tile-info { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; }
+.tile-play { max-width: 100%; }
