@@ -1,3 +1,7 @@
+## UI lane: the lottery and marbles stat rows stay on the screen with bigger text
+
+With larger text (the WCAG text-spacing setting), the stat labels on the lottery and marbles pushed the row past the right edge. The row wraps now, so the labels and the buttons below stay on the screen. At normal text the rows look the same.
+
 ## Art lane: the phone icons and the centre gem stay sharp at 412 by 915 phones (2.625 scaling)
 
 On Android phones at 412 by 915 (2.625 scaling), six icons of the slot Paytable and the centre diamond of the slot and Gem Rush 3D tiles drew soft copies, under the 39 dB bar. They now draw sharper copies, and the lobby and the Paytable pass at that size and at the other sizes the lane checks. Nothing else changes.
