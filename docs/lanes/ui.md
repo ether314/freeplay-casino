@@ -24389,3 +24389,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 4. picture-gap at 390 (reads the list): 99 of 283 routes with a picture, 0 closer than 10 px, exit 0. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twentieth set (five items) and start its first item.
+
+## UI-W403 result (2026-12-04): landscape and 320 px sweeps; Paytable check not reached
+- Landscape sweep, all 280 routes at 844 by 390 and 667 by 375: sideways scroll 0; buttons past the viewport 0. Clean.
+- Sideways scroll, all 280 routes at 320 by 568: 0. Clean.
+- Paytable at 320 px: NOT CHECKED. The Paytable is not a visible control on the games sampled (wheel, keno, roulette, sicbo, mines, dice, crash, horses, blackjack, pickthree, bingo, craps, baccarat): the wheel's visible controls are Your numbers, Lobby, the bet chips, Spin and Play money. So a `[role=dialog]` search found nothing. Recorded as a gap, not a pass. The focus-return tool reaches dialogs through their opener; the way to reach the Paytable on these screens is not yet mapped.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: map how each game opens its Paytable (the ⋯ menu or a header link, per game), record the opener in a table in the notes, then check each dialog at 320 px for a table wider than the dialog. This closes the gap above.
