@@ -1,3 +1,19 @@
+## Art lane: the lobby's hero gems are sized to their screens without WebGL
+
+On a desktop at 125 and 150 percent scaling, with WebGL off, the lobby's hero gems now draw from copies sized to what they show. The crown and the coin take their 128 px copies (they took 192 px, about 1.8 times their size), the seven its 96 px copy (it took 144 px), and the diamond its 136 or 192 px copy (it took 288 px, up to 2.3 times its size). On tablets from 731 to 870 px wide, the crown takes its 192 px copy at 125 percent, where it took 256 px. Phones keep their copies. Every copy reads at or above the 39 dB bar.
+
+## UI lane: the Lucky Wheel keeps Spin on screen when the phone is held sideways
+
+On a phone held sideways (844 by 390, 667 by 375), Spin was below the screen. The bet panel now stays at the bottom edge there too, as it already did on phones. The result line still clears the wheel.
+
+## Art lane: the lobby's crown and the Gem Rush 3D HD star are sized to their screens
+
+At 125 and 150 percent scaling, the lobby's crown takes its 192 px copy again, where the 256 px copy had drawn 1.6 to 1.9 times its size. The flat hero's crown on a desktop without WebGL at 125 percent is lighter for the same reason. At 175 percent the centre star of the Gem Rush 3D HD tile takes its 288 px copy, where the 192 px copy had been stretched by about 15 percent and read softer. Every icon still reads at or above the 39 dB bar.
+
+## Art lane: the lobby's crown is sharp at 1.75 times scaling
+
+On a 1920 by 1080 screen at 175 percent, the lobby's crown drew its 192 px copy at 203 device pixels and read 37.4 dB, under the bar. The crown now takes its 256 px copy there (47.8 dB). Other symbols are unchanged.
+
 ## UI lane: the Lucky Wheel's bet row and odds table fit a 320 to 400 px phone
 
 On a phone 320 px wide, Spin ran past the bet panel into the side margin. At 360 px the odds table's last header made the whole page scroll sideways. The bet row is tighter up to 400 px wide (each button keeps its 44 px width), and the odds table's last header wraps to two lines from 341 to 400 px wide. Wider phones are unchanged.
