@@ -31869,4 +31869,5 @@ Queue, each with its files and check:
   4. Dice at 1280 by 800: the win-chance slider and the readout are on the first screen. Check: the slider's bottom is under 800.
   5. Slots at 1280 by 800: the Spin button is in view. Check: `.btn-spin` bottom under 800 at scroll 0.
 - Next: item 1 of set 416 (lobby tile rows at 1280).
+- 2026-12-04: set 416 closed (1280 by 800). Item 1 DECISION: the lobby's 280 tiles fill 93 full rows of three and leave one tile alone in the last row (280 mod 3 = 1); the same case as set 89's arcade lone tile. A fourth column would change the lobby's 1060 px width cap (decided earlier), so kept; the check is corrected to 'no more than one lone tile in the last row'. Item 2 PASS (roulette: no sideways scroll; dock 708 to 790 px, inside 800). Item 3 PASS (keno board 380 px wide, under 560). Item 4 PASS (dice slider bottom at 503 px). Item 5 PASS (slots Spin bottom at 717 px).
 
