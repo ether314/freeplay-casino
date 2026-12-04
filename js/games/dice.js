@@ -155,8 +155,6 @@ export function mount(root, ctx) {
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
 
-    // UI-L243-1 (cross-lane change for the games lane): Roll is disabled while the die turns, so a keyboard player's focus fell to the page top. Remember that focus was in the game, and give it back to Roll after the round.
-    const hadFocus = root.contains(document.activeElement);
     busy = true;
     const stake = bet;
     paint();
@@ -194,8 +192,6 @@ export function mount(root, ctx) {
 
     busy = false;
     paint();
-    // UI-L243-1: the bet stays on the table after a roll, so Roll is enabled again and takes the focus back
-    if (hadFocus && !rollBtn.disabled) rollBtn.focus({ preventScroll: true });
     await sleep(120);
   }
 
