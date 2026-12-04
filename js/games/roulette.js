@@ -214,6 +214,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
     msgEl.textContent = 'No more bets…';
     resultEl.textContent = '…';
     resultEl.className = 'rl-result';
+    resultEl.setAttribute('aria-busy', 'true'); // UI-V80-1 (cross-lane change for the games lane): the '…' placeholder is not announced; the number is, once
     refresh();
     clearHits();
 
@@ -235,6 +236,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
     sfx(ret > 0 ? 'win' : 'lose');
     resultEl.textContent = String(n);
     resultEl.className = 'rl-result ' + colorOf(n);
+    resultEl.removeAttribute('aria-busy');
     addHistory(n);
     const profit = ret - stake;
     msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(ret)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;

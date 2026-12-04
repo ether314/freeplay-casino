@@ -30925,6 +30925,8 @@ Queue, each with its files and check:
 - Item 2, the hero coin at 1280 px: its canvas box (563 to 832 px) runs 18 px past the hero card's right edge (814 px), and the card has `overflow: hidden`. The screenshot of the card shows the coin whole and inside the gold frame: the canvas box is larger than the coin, and the coin itself is not clipped. Pass; no change. (The translucent pink shape on the coin's top-left is the art lane's rendering, not a clip.)
 - Item 1: no features reply on the progress card. Items 3 and 4 and item 5 (audit) carried to the next set; no change in this set.
 - Next: item 3 (the footer link tap heights at 320 px).
+- 2026-12-04: Vision 79 PASS: 286 visible game links named at 390 by 844; no tile images without alt. Vision 80 FIXED (UI-V80-1, cross-lane line): roulette's result showed '…' then the number, both announced; aria-busy now holds the placeholder (`js/games/roulette.js`, 2 lines). Shipped with changelog entry.
+- Next: Vision 81 (keno total bet named), then 82, 83.
 
 ## Three-hundred-and-sixty-fourth set (2026-12-04): footer tap target and first-tile offset recorded; queue rewritten
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -30958,3 +30960,12 @@ Queue, each with its files and check:
   4. Vision: the `.hero-eyebrow` and the `.tile-blurb` at 1280 px for their line-height (1.4 or more). Check: the line-height ratio recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (chips and search input edges at 320 px).
+- 2026-12-04: Vision 81 PASS: keno bet line reads 'BET ₿5.00', and ½ and 2× have names (Halve bet, Double bet). Vision 82 PASS: cumulative layout shift 0.001 on lobby load at 390 by 844 (limit 0.1). Vision 83 PASS by its second clause: the win banner is tap-to-dismiss (recorded design, set earlier), though it lasts 3.8 s (`js/fx.js` winBanner timer).
+- Queue set 308 closed (Vision 69 to 83; 77 not applicable). Set 309 (Vision 84 to 88, new, from a fresh angle: a player who reads the page top to bottom with a screen reader):
+  - Vision 84: the lobby has one level-1 heading. Check: `document.querySelectorAll('h1').length` is 1 on the lobby.
+  - Vision 85: each game screen has one h1 that names the game. Check: `node tools/ui/name-check.cjs` exits 0.
+  - Vision 86: the skip link ('Skip to games') moves focus to the game list. Check: after the skip link is activated, `document.activeElement` is inside the games list.
+  - Vision 87: landmarks exist on the lobby (header, main). Check: `header` and `main` elements are present once each.
+  - Vision 88: the 'Your numbers' dialog has a name. Check: its `role=dialog` element has `aria-label` or `aria-labelledby`.
+- Next: Vision 84.
+
