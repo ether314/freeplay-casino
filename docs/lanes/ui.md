@@ -30148,4 +30148,6 @@ Queue, each with its files and check:
   - Vision 68: the lobby's balance has an accessible name. Check: the element holding the balance (`bal-num` or the header balance) has `aria-label` or visible text naming it 'Balance'.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 64 (balance at ₿1,000,000.00 at 320 by 568).
+- 2026-12-04: Vision 66 PASS: keno controls at 390 by 844 all at least 44 px tall (Quick pick 46, Clear 46, ½ 44, 2× 44, Play 53, chips 60).
+- Next: Vision 64 (balance at ₿1,000,000.00 at 320 by 568; needs a balance set in the test profile).
 
