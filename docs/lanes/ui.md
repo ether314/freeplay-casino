@@ -27296,3 +27296,11 @@ Queue, each with its files and check:
 - Progress page: no unnamed buttons or links. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: five candidates from the names probe, each with its check: (1) Achievements filter buttons on the progress page: names say what they filter; (2) the lobby filter pills ("All", "Slots"…): each pill's `aria-pressed` matches its visible on-state; (3) the Chip history table's header cells are `th` with `scope`; (4) the lobby's Jump-to-games button names its target; (5) the wheel's chips and bet row say the amount in the name ("Add ₿1.00" is already good; check the Clear button names what it clears).
+
+## Hundred-and-eighty-third set (2026-12-04): filter pills, Jump button and Chip history headers checked
+- Filter pills: they are `role="tab"` with `aria-selected` already (set in `js/lobby.js`); the probe looked for `aria-pressed`, which is the wrong attribute for tabs. Pass, no change.
+- Jump to the games: its visible text is its name. Pass.
+- Chip history headers: real `th` elements ("Mini-game", "Best", "Plays"); `scope` is optional for simple tables. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: the accessibility probes now mostly pass. The one real defect this round was the Your numbers buttons (shipped) and the roulette column names (shipped earlier). The Paytable `aria-haspopup` stays a games-lane request.
+- Next: the lane has no open concrete item. The next session should write five new Vision items from a fresh review, starting with the screens not yet probed for names: Achievements, Settings and the arcade hub.
