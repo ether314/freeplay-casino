@@ -35109,3 +35109,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/title-check.cjs` exit 0.
 5. Any title with a one-word first or last line from item 1 becomes set 533 (a `text-wrap: balance` rule on the title class, if that is the smallest change); no change in this set.
 - Next: set 532 item 1 (run text-widows at 390, 1280 and 320 px).
+
+
+## Five-hundred-and-sixty-third set (2026-12-04): closes set 562; queues set 563 (hero heading in rem, then a 120 percent overflow check)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 562 results: item 1 PASS: `.tile-blurb` 14px becomes 0.875rem and `.hero p` 20px becomes 1.25rem: 14px and 20px at the default root at 390 by 844; at a 120 percent root they grow to 16.8px and 24px, and the first six blurbs stay at 2 lines or fewer (item 4 also PASS). Item 2 PASS: `.section-title` 26px becomes 1.625rem: 26px at the default root, 31.2px at 120 percent. Item 3 PASS: audit --widths 320,390 clean (280 screens and the lobby). The landscape-only `.section-title` 18px rule (UI-L529-1) stays in px; it applies only on short landscape phones. No other css or js change this set.
+- Queue for set 563, three items, each with its check (start item 1 next):
+  1. Hero heading (`.hero h1`, clamp(30px, 4.4vw, 46px)): convert the clamp's bounds to rem (1.875rem and 2.875rem) with the same vw term. Check: at 390 by 844 and 1280 by 800 the computed size is unchanged; at a 120 percent root the heading grows.
+  2. Lobby overflow at a 120 percent root: a probe with `document.documentElement.style.fontSize = '120%'` at 390 by 844 reads `scrollWidth` equal to `clientWidth` (no sideways scroll). Check: equal. If not, record which element overflows and stop.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after item 1.
+- Next: item 1 of set 563 (hero heading in rem).
