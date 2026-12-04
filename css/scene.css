@@ -310,6 +310,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 @media (min-width: 600px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 
 @media (min-width: 600px) and (max-resolution: 1dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
+/* queue 420 item 2 (art lane, cross-lane change for the ui lane, 2026-12-04): on a 1x desktop whose window is 501 to 800 px high (1280 by 720, 1280 by 800, 1366 by 768) the reel draws 477 to 514 device px, so the 768 copy drew 1.61 times at 477 px and read 40.8 dB. The 512 copy draws at 1.07 and 1.00 times and reads 41.8 and 41.3 dB, at 10.5 KB against the 768's 57 KB. The 1440 by 900 and 1920 by 1080 reels (586 and 732 px) and sideways phones keep the 768 copy. */
+@media (min-width: 600px) and (max-resolution: 1dppx) and (min-height: 501px) and (max-height: 800px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet.webp'); } }
 
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
 
