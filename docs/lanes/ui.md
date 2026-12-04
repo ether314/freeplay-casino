@@ -35424,3 +35424,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `node tools/ui/audit.cjs --ids arcade --widths 390` exit 0. Check: exit 0.
 - Next: set 513 item 1 (return-text on the lobby).
 
+
+
+## Five-hundred-and-thirty-seventh set (2026-12-04): closes the set 536 Vision list; queues set 538 (lobby tile press, then the next Vision pass)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 536/537 results on the five Vision items: item 1 DECIDED (set 532 stays: "Your numbers" keeps its label; no change). Item 2 PASS: desktop lobby at 1280 by 800: hero card and claim card both top at 83 px, both 276 px tall. No change. Item 3 NOT MEASURED: a press probe on the lobby's `.tile` cards at 390 found no tiles after 1.5 s (the probe re-queried the DOM; the tiles were not present for the first query). Re-check in set 538. The arcade has no tiles: it is a table of links (js/features/arcade.js), so the press item is for the lobby cards only. Item 4 PASS: return-text --lobby: 254 tile returns checked, 240 against the header and 5 against the note, 0 mismatches. Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 538, three items, each with its check:
+  1. Lobby tile press at 390: fix the probe (wait for `.tile` with `page.waitForSelector('.tile')` before reading), then check the transform on press for three tiles (`scale` below 1). Check: a non-identity transform on press for each.
+  2. If item 1 shows no press feedback, the tile `:active` rule (css/app.css UI-W232-2) is the place to fix. Check: item 1 passes after the fix, and `node tools/ui/audit.cjs --widths 390` exits 0.
+  3. Vision pass: write five new items from the lane goal, each with its check, if items 1 and 2 are done.
+- Next: item 1 of set 538 (the lobby tile press probe with waitForSelector).
