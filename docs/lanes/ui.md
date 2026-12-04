@@ -25764,3 +25764,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The lobby has one visible `.section-head` at 1600 by 900. The gap above it is 24 px, the floor of the check. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-eighth set, Vision item 4 (dice bottom padding at 1600 by 900: the last control at least 24 px above the page end).
+
+## Eighty-eighth set (2026-12-04): Vision item 4 checked (dice bottom gap at 1600 px)
+- Dice at 1600 by 900: 12 visible controls; the lowest control's bottom sits 218 px above the page end (page height 1069 px). The check (at least 24 px) passes. No change.
+- Note: 218 px is well above the floor because the page is shorter than the viewport's content flow; the bottom area holds the game's own panels, not a clipped control.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-ninth set, Vision item 5 (lobby length: visible tile rows at 1600 px and page height per row, recorded and checked within 5%).
