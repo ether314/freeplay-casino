@@ -10440,3 +10440,13 @@ Queue, three-hundred-and-eighty-second (2026-12-04)
 1. Band check at 1280 by 720, DPR 1: `SIZES=1280x720@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 2. Band check at 1920 by 1080, DPR 2: `SIZES=1920x1080@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 2560 by 1440, DPR 2: `SIZES=2560x1440@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-eighty-second, results (2026-12-04)
+1. Band check at 1280 by 720, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 15 copies).
+2. Band check at 1920 by 1080, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 46 copies).
+3. Band check at 2560 by 1440, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 28 copies).
+
+Queue, three-hundred-and-eighty-third (2026-12-04)
+1. Add 1366x768@1 and 1600x900@1 to `SIZES_DEFAULT` in `tools/playtest/art-bands.sh` (shared tooling; both sizes passed in queues 380 and 381). Check: `SIZES=1366x768@1 tools/playtest/art-bands.sh` prints the ART BANDS line and exits 0, and the default list reads both sizes.
+2. Band check at 1024 by 768, DPR 1.5 (a size not in the default list): `SIZES=1024x768@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Band check at 1920 by 1080, DPR 1.5 (a 1.5x 1080p not in the default list): `SIZES=1920x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
