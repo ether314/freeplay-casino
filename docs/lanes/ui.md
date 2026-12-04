@@ -27749,3 +27749,19 @@ Queue, each with its files and check:
   4. Turbo and Auto spins: probe both are 44 px or taller at 320 and 390 (tap targets).
   5. The cabinet's plaque at 390 wraps without a one-word last line (`tools/ui/text-widows.cjs --widths 390`).
 - Next: Vision item 1 (TOTAL BET below the fold at 390 by 844).
+
+## Two-hundred-and-sixth set (2026-12-04): the Gem Rush review's Vision items 1 to 5 (the TOTAL BET row is the one change)
+- Item 1, TOTAL BET below the fold at 390 by 844: it started at 827 px, so its stepper (848 to 892) sat below the fold. Changed: on phones up to 480 px wide and 860 px tall, the gap above the win strip, above the Turbo and Auto row and above the HUD is trimmed (`css/scene.css`, UI-L206-1). The row now starts at 809 px and its stepper ends at 874 px, which is 30 px below the fold. Still short: the rest would need the reels shrunk, which is a picture decision. Recorded as a height limit, like set 204's Spin. Spin is fully in the first screen (733 to 799 px). At 320 px the row starts at 755 px.
+- Item 2, HUD value sizes: BALANCE 25 px, WIN 30 px (its emphasis size), bet amount 24 px. Pass, no change. A first probe read the stepper's container (16 px) instead of the amount; corrected.
+- Item 3, Spin's clearance: the item as written (16 px from the cabinet's bottom) checked the wrong edge. Replaced with: Spin lies wholly in the first 844 px screen at 390 (733 to 799). Pass.
+- Item 4, Turbo and Auto heights: 44 px each at 320 and 390. Pass.
+- Item 5, plaque's last line: `tools/ui/text-widows.cjs` at 390, 320 and 1280 counts 0 one-word last lines in 4,647 paragraphs and titles. Pass.
+- Checks: `node tools/ui/audit.cjs --ids slots --widths 320,390,1280` clean. `landscape-check --ids slots` exits 1 with the same output before and after this change (the recorded slots landscape limit, set 204).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items from the Gem Rush screen (each with its check):
+  1. The win strip at 320 by 844: probe that its text does not overflow (scrollWidth against clientWidth) and that its line is 11 px or larger.
+  2. The Turbo and Auto note (`.pm-note`) at 320 and 390: one line, 11 px or larger, not clipped (`small-text.cjs --below 11` on slots).
+  3. The coin-stack picture in the TOTAL BET cell at 320: its rectangle does not overlap the TOTAL BET label or the stepper's buttons.
+  4. The Gem Rush cabinet's plaque at 1280 by 800: the title stays on one line (probe the logo's height, 36 px or less).
+  5. The HUD's three cells at 390: the BALANCE, WIN and TOTAL BET cells are equal in height or the difference is explained by the WIN amount (probe the cell heights; a difference of 8 px or more is a finding).
+- Next: Vision item 1 (the win strip at 320 by 844).

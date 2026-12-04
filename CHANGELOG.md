@@ -1,3 +1,7 @@
+## UI lane: the Gem Rush bet row starts higher on a phone 844 px tall
+
+On a phone about 844 px tall, the Gem Rush TOTAL BET row started at 827 px, so its stepper sat below the fold. The gaps above the win strip, the Turbo and Auto row and the HUD are now smaller on phones up to 480 px wide and 860 px tall, so the row starts at 809 px and Spin is fully on the first screen. The stepper still sits 30 px below the fold at that height; that is recorded as a height limit. Checked: the layout audit on the slots route at 320, 390 and 1280 px is clean.
+
 ## UI lane: the Gem Rush labels share a top line
 
 On the Gem Rush screen, the BALANCE and WIN labels were 3 to 4 px apart at 320 and 390 px, because the taller WIN cell was centred. The HUD cells now align at the top, so both labels and both values sit on one line. Checked: the layout audit on the slots route at 320, 390 and 1280 px is clean.
