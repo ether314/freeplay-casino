@@ -33856,3 +33856,15 @@ Queue, each with its files and check:
   4. Keyboard on mines and dice at 844 by 390 (landscape). Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 490 (slots' stage height in landscape, for the art request).
+- Set 490 results (2026-12-04): item 1 PASS: slots' stage at 844 by 390 is 839 px tall (165 to 1003 px); Spin bottom 958 px. Added to the set 469 art request in cross-lane.md. Item 2 PASS: mines' Start bottom 378 px at 844 by 390 (inside the 390 px fold). Item 3 PASS: dice's Roll bottom 378 px at 844 by 390. Item 4 PASS: `audit.cjs keyboard --ids mines,dice` clean (exit 0). Item 5 PASS: `fold-check.cjs`, 283 routes, 0 folds, 0 gaps outside 8 to 24 px.
+- No css or js change this set.
+
+## Four-hundred-and-ninety-third set (2026-12-04): closes set 490; all five pass; slots' stage stays with the art lane (cross-lane.md); queues set 491
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 491, five items, each with its check:
+  1. Dice and mines in landscape at 667 by 375: primary action bottoms recorded. Check: `node tools/ui/landscape-check.cjs --ids dice,mines --viewports 667x375`; record each height limit in the notes.
+  2. Keno in landscape at 844 by 390: Play's bottom. Check: probe `.game.keno .bj-panel .btn-primary` bottom at 844 by 390; record.
+  3. Roulette in landscape at 844 by 390: the spin button's bottom. Check: probe at 844 by 390; record.
+  4. Lobby first tile at 844 by 390 re-measured after main moved. Check: probe `.tile` top; compare with the 1525 px in cross-lane.md; record.
+  5. Standing: `node tools/ui/audit.cjs --widths 390` clean. Check: exit 0.
+- Next: item 1 of set 491 (dice and mines at 667 by 375).
