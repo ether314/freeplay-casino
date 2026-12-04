@@ -27111,3 +27111,12 @@ Queue, each with its files and check:
 
 ## Next
 - Write the sixty-first Vision set with five checks and start item 1.
+
+## Sixty-first Vision set (2026-12-04), each with its check
+1. PASS: the slash key focuses the lobby search on desktop; the placeholder "Search 280 games (press /)" keeps its promise (1280 by 800).
+2. Filter and search together: choose "Slots · 20", type "gem", and the count line and tile count agree with the tiles shown. Check: count of visible tiles equals the number in the count line, at 390 by 844.
+3. The search query survives a trip to a game and back (type "dice", open a game, press "← Lobby", read the field). Check: the field still reads "dice" and the tile count is the same as before the trip.
+4. The lobby's "Your numbers" dialog closes with Escape and returns focus to the header button on the lobby at 390 by 844 (already covered on every route by focus-return; record the count as the check).
+5. The filter tab row at 320 by 568 keeps its tabs in view when one is selected by keyboard (the selected tab scrolls into view). Check: after Tab to "Player-favored · 127" and Enter, its bounding box is inside the viewport.
+- Item 1: PASS.
+- Next: sixty-first-set item 2 (filter and search together).
