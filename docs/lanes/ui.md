@@ -27589,3 +27589,9 @@ Queue, each with its files and check:
 - Item 5 (outside bets on one line at 320 px): 1st 12, 2nd 12 and 3rd 12 each one line. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the 197th set's item 4 (the meta line's place in the heading, at 1280 by 800).
+
+## Hundred-and-ninety-ninth set (2026-12-04): the roulette queue is closed
+- Item 4 (meta line in the heading): the "Single zero · 35:1" span is in the same `.game-head` as the H1, not aria-hidden, so a screen reader reads it after the heading. Pass, no change.
+- Status: every item from the 197th set is checked (items 1 to 5; item 1 and item 3 reworded with recorded reasons). Queue empty.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: five Vision items from a picture review of the wheel at 390 by 844 with the dock open, the screen the lane has pictured least recently.
