@@ -31442,3 +31442,9 @@ Queue, each with its files and check:
 - Vision 152: the keno and mines 'Start' or 'Play' buttons are at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids keno,mines` exits 0.
 - Vision 153: the lobby's search clear button is at least 44 px at 390 px. Check: `tap-size` reports 0 under 44 px on `lobby` with a query typed.
 - Next: Vision 149 (hero title lines at 320).
+
+## Three-hundred-and-ninety-seventh set (2026-12-04): lobby search box on the 16 px gutter at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby search box at 390 px: 358 px wide, left 16 px, right gap 16 px. Pass; no change.
+- Items 1, 3, 4 and 5: item 1 no features reply; item 3 (hero screenshot at 390) and item 4 (roulette dock tap sizes at 390) carried; item 5 no css change this set.
+- Next: item 4 (the roulette dock's smallest tap size at 390 px).
