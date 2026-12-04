@@ -26058,3 +26058,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 390 by 844: the four "Claim" buttons (30 XP, 25 XP, and two "80 XP when met") are each inside their card's rect, 46 px tall, 152 to 253 px wide. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-eighteenth set, Vision item 5 (arcade hub "← Lobby" focus outline on Tab at 390 px: solid 3 px).
+
+## Hundred-and-eighteenth set (2026-12-04): Vision item 5 checked (arcade "← Lobby" focus outline at 390 px); batch done
+- Tab on the arcade hub at 390 by 844 reaches `.mg-back` ("← Lobby"): `:focus-visible`, solid 3 px outline, rgb(255, 226, 138). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-nineteenth set, a fresh review of the lobby and one game at 390 by 844 px for copy and spacing, then five new items.
