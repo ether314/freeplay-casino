@@ -344,6 +344,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 
 @media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
 @media (max-resolution: 1.49dppx) and (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-128.webp'); } }
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
 
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 
@@ -728,7 +729,7 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: image-set(url('../assets/machine/crest-gem-boost-112.webp') 1x, url('../assets/machine/crest-gem-boost-224.webp') 2x, url('../assets/machine/crest-gem-boost-256.webp') 3x); }
 .art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: image-set(url('../assets/machine/crest-gem-112.webp') 1x, url('../assets/machine/crest-gem-224.webp') 2x, url('../assets/machine/crest-gem-256.webp') 3x) center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
 
-@media (max-resolution: 1.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-72.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
+@media (max-resolution: 1.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-80.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
 
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-144.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-144.webp'); } } }
 
