@@ -32274,3 +32274,17 @@ Queue, each with its files and check:
 - Fixed: `js/games/stardouble.js` lines 43 to 47 (shared by the boost). Check: `dot-start.cjs --ids stardouble,stardoubleboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
 - Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, tworeel, tworeelboost (11 routes, 5 files plus their boosts if the boost has its own file).
 - Next: set 435 takes the next file on the list: diceduel (`js/games/diceduel.js`, `diceduel-boost.js` has its own pays), with the same checks.
+
+## Four-hundred-and-thirty-sixth set (2026-12-04): closes set 433 (items 2 to 5 pass; item 1 parked); queues set 434
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS: `fold-check.cjs` 0 folds on the merged main; `audit.cjs --ids lobby` clean at 390 (run in set 433).
+- Item 3 PASS: `audit.cjs --ids lobby --widths 1280` clean.
+- Item 4 PASS: `audit.cjs keyboard --ids lobby` clean.
+- Item 5 PASS: `return-text.cjs --lobby`, 254 tiles, 0 mismatches.
+- Queue for set 434, five items, each with its check:
+  1. Layout audit at 390 and 1024 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390,1024`, exit 0.
+  2. Small text at 390 px on the lobby and the nine arcade routes. Check: `node tools/ui/small-text.cjs --below 11 --ids lobby,catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
+  3. Dialog widows after the merges. Check: `node tools/ui/dialog-widows.cjs`, exit 0.
+  4. Focus return on dice and roulette at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids dice,roulette`, exit 0.
+  5. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
+- Next: item 1 of set 434 (layout audit at 390 and 1024 px).
