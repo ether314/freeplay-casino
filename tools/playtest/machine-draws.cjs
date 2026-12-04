@@ -76,8 +76,9 @@ import numpy as np
 from PIL import Image, ImageFilter
 REPO, WIN = sys.argv[1], sys.argv[2]
 spec = importlib.util.spec_from_file_location('wp', WIN); wp = importlib.util.module_from_spec(spec); spec.loader.exec_module(wp)
+cz_spec = importlib.util.spec_from_file_location('cz', os.path.join(REPO, 'tools', 'assets', 'stage-caustic-desktop.py')); cz = importlib.util.module_from_spec(cz_spec); cz_spec.loader.exec_module(cz)  # add_pools: the 1x backdrop's pools
 def load_box(path, W, H, blur=0):
-    im = Image.open(path).convert('RGBa').resize((W, H), Image.LANCZOS)
+    im = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGBa').resize((W, H), Image.LANCZOS)
     if blur > 0:  # the element's CSS blur acts on premultiplied colour, as the browser blurs it, on the copy and its reference alike
         im = Image.merge('RGBa', [c.filter(ImageFilter.GaussianBlur(radius=blur)) for c in im.split()])
     im = im.convert('RGBA')
@@ -112,11 +113,13 @@ for it in items:
     master = os.path.join(REPO, 'assets', 'machine', base + '.webp')
     if not os.path.exists(png) and f == base + '.webp':
         out.append({'f': f, 'skip': 'a master with no PNG: its own webp is the only reference, so it is not measured'}); continue
+    pooled = f == 'stage-gem.webp' and os.path.exists(png)  # the 1x backdrop's reference is the PNG with the caustic pools on it, as the picture is shipped (queue 401 item 2)
     ref = png if os.path.exists(png) else master
-    if not os.path.exists(ref): out.append({'f': f, 'err': 'no reference (' + base + ')'}); continue
+    if not pooled and not os.path.exists(ref): out.append({'f': f, 'err': 'no reference (' + base + ')'}); continue
     bl = it.get('blur', 0)
-    v = wp.psnr(load_box(copy, W, H, bl), load_box(ref, W, H, bl))
-    out.append({'f': f, 'box': [W, H], 'db': round(v, 2), 'ref': os.path.basename(ref)})
+    ref_im = Image.fromarray(np.clip(cz.add_pools(np.asarray(Image.open(png).convert('RGBA')).astype(float), 1), 0, 255).astype(np.uint8), 'RGBA') if pooled else ref
+    v = wp.psnr(load_box(copy, W, H, bl), load_box(ref_im, W, H, bl))
+    out.append({'f': f, 'box': [W, H], 'db': round(v, 2), 'ref': ('pooled ' + os.path.basename(png)) if pooled else os.path.basename(ref)})
 print(json.dumps(out))
 `;
 
