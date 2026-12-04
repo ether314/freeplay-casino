@@ -32700,3 +32700,17 @@ Queue, each with its files and check:
 - Found while checking the lobby with the layout audit (its new `dot` kind): four tile blurbs at 390 px started a line with a middle dot ('… · 102% return', '… · 96% return', '… · 97% return', '… first to 1'). The dot check (`dot-start.cjs`) had never included the lobby, so its 0 on 2026-12-04 did not cover the lobby. Fixed in `js/lobby.js` line 447 (UI-V448-1): a no-break space before each dot in the blurb. `dot-start.cjs` now includes the lobby route (`''`) unless `--ids` leaves it out.
 - Check: `audit.cjs --ids lobby --widths 320,390`: clean. Pass. Full `audit.cjs --widths 320,390` (280 screens and the lobby): clean, exit 0. Pass. `dot-start.cjs --ids lobby --widths 320,390`: 0. Pass.
 - Next: set 449 takes Vision item 2 (the tile focus ring), now that the lobby is in every dot check.
+## Four-hundred-and-fifty-third set (2026-12-04): closes set 450; five pass with one change (dice slider 44 px on phones); queues set 451
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 CHANGED and PASS: the dice win-chance slider's box was 28 px tall at 320 px. `css/app.css`, UI-V450-1: `@media (max-width: 560px) { body .game.dice .dice-slider input[type='range'] { min-height: 44px; } }`. Measured 44 px after the change. `audit.cjs --ids dice --widths 320,390` clean; `fold-check.cjs` 0 folds. CHANGELOG entry added.
+- Item 2 PASS: `tap-size.cjs --width 320 --ids roulette`, 55 targets, 0 under 44 px.
+- Item 3 PASS (measured): the lobby search box is 46 px tall at 390 px.
+- Item 4 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens.
+- Item 5 PASS: `picture-gap.cjs --min 10`, 100 of 283 routes, 0 closer than 10 px.
+- Queue for set 451, five items, each with its check:
+  1. Roulette's chip row at 390 px: each chip 44 px or taller. Check: `tap-size.cjs --width 390 --ids roulette`, exit 0.
+  2. Keno's pay table at 390 px: each `.kn-pay` at least 24 px tall (a read-only item; no change unless below). Check: probe `.kn-pay` heights at 390 px.
+  3. Dice's bet tools (½, 2×, Clear) at 390 px in one row. Check: probe `.dice-bet-tools` buttons' tops at 390 px; one row.
+  4. Mines' readout at 390 px: both stats inside their boxes. Check: probe `.dice-stat` children against `.dice-stat` bounds at 390 px; 0 overflows.
+  5. Standing: audit at 390 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 451 (roulette chip row at 390 px).

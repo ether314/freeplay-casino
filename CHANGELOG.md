@@ -1,6 +1,9 @@
 ## UI lane: The lobby's tile blurbs keep the middle dot off the line start
 
 On a phone, four tile blurbs in the lobby could start a line with the middle dot ('· 102% return'). A no-break space now joins the dot to the words before it. The blurbs' wording is unchanged.
+## UI lane: The dice win-chance slider is a 44 px target on phones
+
+On a phone, the win-chance slider's grab area was 28 px tall. It is 44 px now, the same as the other controls. The track looks the same.
 
 ## UI lane: Reduced transparency takes the blur off
 
