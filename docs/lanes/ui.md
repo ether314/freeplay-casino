@@ -29097,6 +29097,14 @@ Queue, each with its files and check:
 - Round-to-dialog path (set 258): after a roulette round (focus on Repeat last), Tab to "Your numbers", Enter opens the dialog, Escape closes it and focus returns to "Your numbers" (PASS). No change.
 - Next: the ui lane's Vision list needs a new item; the keyboard check is closed for the sticky-dock games, mines is the games-lane follow-up. Next run: write five new Vision items from the lobby, the dialogs and a game screen, each with its check, and start the first.
 
+## Two-hundred-and-fifty-ninth set (2026-12-04): five new Vision items; the first started
+- Vision 1 (started and PASSED): the keyboard focus outline on the lobby has 3:1 contrast against the page. Check: computed outline on the first tile (3 px solid white, offset 4 px), filter (2 px white), top-bar button (3 px gold, offset 3 px) at 390 by 844; each sits outside its element on the dark page, which is well above 3:1 (white on the page's near-black is about 18:1). PASS, no change.
+- Vision 2: the "Your numbers" dialog's Close and action buttons keep 44 px height at 320 by 568. Check: `tap-size.cjs --width 320 --height 568 progress` exits 0 with no target under 44 px.
+- Vision 3: a toast after a round announces once in the live region, not twice. Check: after one Roll on dice, the number of new text nodes added to the status region is 1 (probe with a MutationObserver on `.live-region`).
+- Vision 4: the lobby search field's clear control has a 44 px tap target at 320. Check: `tap-size.cjs --width 320 --height 568` reports no search clear button under 44 px (the tool checks it already; confirm the 320 result).
+- Vision 5: the results line on a win keeps its contrast on the win glow. Check: `audit.cjs contrast --ids dice --widths 390` exits 0 after a win (run the contrast audit with a won round on screen).
+- Next: Vision 2 (the dialog's button height at 320 by 568).
+
 
 ## Two-hundred-and-sixtieth set (2026-12-04): coin step had no effect; reverted
 - Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing.
