@@ -26335,3 +26335,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The Play money title size is a deliberate clamp (css/app.css:966, 30 to 40 px) and matching it to the hero is arbitrary, not a defect. Withdrawn.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-forty-fourth set. Queue: a visible change in css/app.css or js/lobby.js only: the lobby hero's dotted frame (`.hero-card::before`, css/app.css:147) at 390 px gets a 1 px darker inner line so it reads at small sizes (check: computed border colour present at 390 px).
+
+## Hundred-and-forty-fourth set (2026-12-04): lobby hero dotted frame gets a 1 px dark inner line (UI-L144-1)
+- Change: `.hero-card::before` (css/app.css:147) adds `box-shadow: inset 0 0 0 1px rgba(40,16,0,0.5)`, so the dotted gold frame keeps an edge at small sizes.
+- Check: computed `::before` box-shadow at 390 px is the inset 1 px line; border stays dotted; `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- Decision: decorative, hover-free, no motion change; reduced-motion unaffected.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-forty-fifth set. Queue is short; take the next Vision item the lane writes (Vision list in this file, newest block) after confirming it with a probe.
