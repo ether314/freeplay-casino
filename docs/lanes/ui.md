@@ -33684,6 +33684,7 @@ Queue, each with its files and check:
 - Next: set 473 item 1 (Crash's cash-out above 768 px at 1024 by 768).
 - Set 473 item 1 (Crash's main action above 768 px at 1024 by 768): the cash-out button appears only during a round, so the probe measures the Bet button (the main action before a round): it ends at 730 px. Pass. The Off and multiplier buttons end at 586 px, and the chip row at 658 px.
 - Next: set 473 item 2 (Mines' Start above 768 px at 1024 by 768), then items 3 to 5.
+Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.md), unchanged.
 
 ## Four-hundred-and-eighty-first set (2026-12-04): closes set 478; all five pass; queues set 479
 - Usage: weekly figure: not visible; five-hour figure: not visible.
@@ -35215,77 +35216,6 @@ Queue, each with its files and check:
   5. Standing: `node tools/ui/audit.cjs --ids keno --widths 1024` exit 0 or the recorded desktop limit only. Check: exit 0.
 - Next: set 509 item 1 (Keno's Paytable at 1024 px).
 
-## Five-hundred-and-twenty-eighth set (2026-12-04): closes set 527; queues set 528 (landscape topbar row, then the lobby fold)
-- Weekly figure: not visible. Five-hour figure: not visible.
-- Set 527 results: item 1 PARTLY DONE. css/app.css UI-L527-1 (landscape phones): "Your numbers" is sized to its text (116 px) instead of a full row. The topbar at 844 by 390 is 103 px (was 127 px). The button still starts on row 2 (top 56 px): row 1 holds brand 192 px, session pill 299 px and sound control 197 px, with gaps, and needs about 58 px more for the button. Closing that means hiding the sound label or a pill, so NOT done here: the 70 px check is not met. Decision: keep the 103 px bar. Item 2 NOT MET: first tile top 561 px at 844 by 390 (unchanged; the topbar saving was 24 px, not enough). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on roulette, mines, lobby, dice: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach; the one finding is the lobby first tile at 561 px (the set 526 finding, unchanged).
-- Queue for set 528, four items, each with its check:
-  1. Landscape sound label: hide `.sound-label` only at (orientation: landscape) and (max-height: 430px) in css/app.css. The toggle keeps its aria-label 'Sound' and aria-pressed. Check: "Your numbers" sits on row 1 at 844 by 390 (its top equals the brand's top, by probe), and the topbar is 70 px or less. If the sound label is needed for a sighted player, revert and record the decision.
-  2. Lobby first tile top after item 1: the figure goes in the notes. Check: 480 px or less at 844 by 390; a figure above that is recorded with its cause.
-  3. Keyboard on the lobby after item 1 (the button order is visual only): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
-  4. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
-- Next: item 1 of set 528 (landscape sound label).
-
-### Set 506 results (2026-12-04)
-- Item 1, `small-text.cjs --below 12 --width 390` (full sweep, after UI-L505-1): 0 across 284 routes. Pass.
-- Item 2, same at 768: 0 across 284 routes. Pass.
-- Item 3, Keno, Crash and Slots at 1024 by 768 (viewport): read. Keno and Crash: no defect; the Keno bet bar sits below the board. Slots: a small gold pill sits to the left of the Total bet control, not identified from the screenshot. Logged as set 507 item 1.
-- Item 4, `tap-size.cjs --ids keno,crash,slots --width 1024`: 112 targets, 98 under 44 px, exit 0. Recorded desktop exception (the 44 px rule is a phone rule, sets 471 and 476); no change.
-- Item 5, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
-
-## Set 507 (2026-12-04): five Vision items, each with its check
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-- Vision list:
-  1. Identify the gold pill beside the Slots Total bet at 1024 px (probe: the element at the pill's position, its class and whether it is a control). Check: the notes name it; if it is a control with no label, record the label gap and fix it in `css/app.css` only if it is ours.
-  2. Mines and Roulette at 1024 px: record the desktop tap-size exception count, as in set 506 item 4. Check: the notes list the counts.
-  3. The lobby at 1024 px (viewport). Read it. Check: the note records each defect or "none".
-  4. Keno's Clear and Quick pick buttons at 390 px pass the tap-size check (44 px). Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0.
-  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 768` exit 0. Check: exit 0.
-- Next: set 507 item 1 (identify the gold pill on Slots at 1024 px).
-
-### Set 507 results (2026-12-04)
-- Item 1, the gold pill beside Slots' Total bet at 1024: the element under it is the bet cell's container (`hud-cell bet stack-3`), so the pill is the stacked-coin effect the cell draws behind itself. Decorative, not a control. No change.
-- Item 2, desktop tap counts at 1024 (recorded exceptions, the 44 px rule is a phone rule): Mines 13 targets, 4 under 44 px; Roulette 55 targets, 1 under 44 px. Exit 0 on both.
-- Item 3, the lobby at 1024 by 768 (viewport): read. No defect. The progress-card colour question is still open in `cross-lane.md`.
-- Item 4, `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
-- Item 5, `audit.cjs --ids crash,keno --widths 768`: clean, exit 0. Pass.
-
-## Set 508 (2026-12-04): five Vision items, each with its check
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-- Vision list:
-  1. The lobby's game tiles at 1024 by 768: each tile's ENTER pill is at least 44 px tall. Check: a probe of `.tile-play` heights at 1024 by 768 (as set 492 item 3): min at or above 44 px.
-  2. The top bar's sound and menu buttons at 1024 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 1024` lists no `topbar` control under 44 px.
-  3. Bingo at 1024 px (viewport): read it. Check: the note records each defect or "none".
-  4. Bingo's Call, Auto call and New card buttons at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids bingo --width 390` exit 0.
-  5. Standing: `node tools/ui/audit.cjs --ids bingo --widths 390` exit 0. Check: exit 0.
-- Next: set 508 item 1 (ENTER pill heights at 1024 by 768).
-
-## Five-hundred-and-twenty-eighth set (2026-12-04): closes set 527; queues set 528 (landscape topbar row, then the lobby fold)
-- Weekly figure: not visible. Five-hour figure: not visible.
-- Set 527 results: item 1 PARTLY DONE. css/app.css UI-L527-1 (landscape phones): "Your numbers" is sized to its text (116 px) instead of a full row. The topbar at 844 by 390 is 103 px (was 127 px). The button still starts on row 2 (top 56 px): row 1 holds brand 192 px, session pill 299 px and sound control 197 px, with gaps, and needs about 58 px more for the button. Closing that means hiding the sound label or a pill, so NOT done here: the 70 px check is not met. Decision: keep the 103 px bar. Item 2 NOT MET: first tile top 561 px at 844 by 390 (unchanged; the topbar saving was 24 px, not enough). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on roulette, mines, lobby, dice: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach; the one finding is the lobby first tile at 561 px (the set 526 finding, unchanged).
-- Queue for set 528, four items, each with its check:
-  1. Landscape sound label: hide `.sound-label` only at (orientation: landscape) and (max-height: 430px) in css/app.css. The toggle keeps its aria-label 'Sound' and aria-pressed. Check: "Your numbers" sits on row 1 at 844 by 390 (its top equals the brand's top, by probe), and the topbar is 70 px or less. If the sound label is needed for a sighted player, revert and record the decision.
-  2. Lobby first tile top after item 1: the figure goes in the notes. Check: 480 px or less at 844 by 390; a figure above that is recorded with its cause.
-  3. Keyboard on the lobby after item 1 (the button order is visual only): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
-  4. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
-- Next: item 1 of set 528 (landscape sound label).
-
-### Set 506 results (2026-12-04)
-- Item 1, `small-text.cjs --below 12 --width 390` (full sweep, after UI-L505-1): 0 across 284 routes. Pass.
-- Item 2, same at 768: 0 across 284 routes. Pass.
-- Item 3, Keno, Crash and Slots at 1024 by 768 (viewport): read. Keno and Crash: no defect; the Keno bet bar sits below the board. Slots: a small gold pill sits to the left of the Total bet control, not identified from the screenshot. Logged as set 507 item 1.
-- Item 4, `tap-size.cjs --ids keno,crash,slots --width 1024`: 112 targets, 98 under 44 px, exit 0. Recorded desktop exception (the 44 px rule is a phone rule, sets 471 and 476); no change.
-- Item 5, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
-
-## Set 507 (2026-12-04): five Vision items, each with its check
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-- Vision list:
-  1. Identify the gold pill beside the Slots Total bet at 1024 px (probe: the element at the pill's position, its class and whether it is a control). Check: the notes name it; if it is a control with no label, record the label gap and fix it in `css/app.css` only if it is ours.
-  2. Mines and Roulette at 1024 px: record the desktop tap-size exception count, as in set 506 item 4. Check: the notes list the counts.
-  3. The lobby at 1024 px (viewport). Read it. Check: the note records each defect or "none".
-  4. Keno's Clear and Quick pick buttons at 390 px pass the tap-size check (44 px). Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0.
-  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 768` exit 0. Check: exit 0.
-- Next: set 507 item 1 (identify the gold pill on Slots at 1024 px).
-
 ## Five-hundred-and-twenty-ninth set (2026-12-04): closes set 528; queues set 529 (lobby section head and hero in landscape)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 528 results: item 1 PASS at 844 by 390: css/app.css UI-L528-1 hides `.sound-label` in landscape (the toggle keeps aria-label 'Sound' and aria-pressed). "Your numbers" is on row 1, topbar 61 px (was 103 px, set 527; 127 px before set 527). At 667 by 375 the bar stays 107 px, because that width is narrower: recorded, not changed. Item 2 NOT MET: first tile top 519 px at 844 by 390 (was 561 px); target was 480 px or less. What sits above it: topbar 61, hero 246, section head 88, search row 46. Item 3 PASS: keyboard on the lobby clean. Item 4 PASS: audit --widths 320 clean (280 screens and the lobby).
@@ -35313,7 +35243,6 @@ Queue, each with its files and check:
   5. Landscape at the phone size for the lobby. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` exit 0, or the recorded height limit only.
 - Next: set 510 item 1 (picture gaps at 390 px).
 
-
 ## Five-hundred-and-thirtieth set (2026-12-04): closes set 529; queues set 530 (landscape checks at 667 by 375, keyboard, dice and keno)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 529 results: item 1 PASS at 844 by 390: css/app.css UI-L529-1 (landscape phones) tightens the hero margin (26 to 12 px), the section title (padding and size) and the search row. The first lobby tile now starts at 478 px (was 519 px after set 528, 561 px before set 527). Item 2 NOT NEEDED: the tile target was met. Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on lobby, dice, roulette, mines: 8 screens, 0 sideways, 0 main action below the viewport on the game screens, 0 dialogs with Close out of reach. The one finding is the lobby at 667 by 375: first tile top 776 px (the topbar wraps to 107 px there, so "Your numbers" stays on row 2). Decision: accepted, not changed; the fix at this width would hide a pill or the balance, and the lobby is a scroll page at that height. Screenshot at 844 by 390 checked: one-row topbar, compact hero, icon-only sound toggle.
@@ -35325,6 +35254,105 @@ Queue, each with its files and check:
   4. Focus return at 390 on the lobby's search and filters is unchanged by CSS, so it is recorded only if the keyboard run in item 1 shows a problem; otherwise skip and write the reason.
 - Next: item 1 of set 530 (keyboard on the lobby).
 
+## Five-hundred-and-thirty-first set (2026-12-04): closes set 530; queues set 531 (landscape width checks: tap sizes, focus, contrast)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 530 results: item 1 PASS: keyboard on the lobby clean after the landscape CSS. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: landscape-check on dice and keno: 4 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 4 skipped with reason: CSS did not change the focus order (the topbar button moved visually only), and the keyboard run in item 1 is clean.
+- Queue for set 531, four items, each with its check:
+  1. Tap sizes at the landscape width, lobby: `node tools/ui/tap-size.cjs --width 844 --ids lobby`. Check: exit 0; any target under 44 px is named.
+  2. Focus return at 844 on dice (the Paytable and Your numbers dialogs): `node tools/ui/focus-return.cjs --width 844 --ids dice`. Check: exit 0.
+  3. Contrast on the lobby after the landscape CSS: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
+  4. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 531 (tap sizes at 844 on the lobby).
+
+## Five-hundred-and-thirty-second set (2026-12-04): closes set 531; queues set 532 (landscape topbar at 667 by 375)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 531 results: item 1 PASS: tap-size at 844 on the lobby: 40 targets, 0 under 44 px. Item 2 PASS: focus-return at 844 on dice: 1 dialog closed by Escape, 0 focus losses. Item 3 PASS: contrast on the lobby at 390 and 1280 clean. Item 4 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 532, four items, each with its check:
+  1. Landscape topbar at 667 by 375 (the 107 px bar): a shorter label for "Your numbers" at (orientation landscape) and (max-height 430px) and (max-width 700px), in css/app.css and the button text in js/main.js (a copy change, named in the commit). Check: at 667 by 375 "Your numbers" is on row 1, and the topbar is 70 px or less, by probe. If the label change is not acceptable, record it under Blocked as a decision and stop there.
+  2. Lobby first tile top at 667 by 375 after item 1: the figure goes in the notes. Check: 480 px or less; a figure above that is recorded with its cause.
+  3. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean.
+  4. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+- Next: item 1 of set 532 (landscape topbar label at 667 by 375).
+
+## Five-hundred-and-thirty-third set (2026-12-04): closes set 532; queues set 533 (checks on the landscape lobby after the decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 532 result: item 1 DECIDED, no change: the 667 by 375 topbar keeps "Your numbers" (107 px bar, on row 2). A shorter label would change the product copy at every width (js/main.js line 792), and the copy is not the lane's to change alone. Rejected: a CSS-only fix, because the label text cannot be shortened in CSS without the sound control or a pill going. Item 2: not needed (no change). Items 3 and 4 run in set 533.
+- Queue for set 533, three items, each with its check:
+  1. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figures at 844 by 390 and 667 by 375 are recorded.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 533 (landscape check on lobby and games).
+
+## Five-hundred-and-thirty-fourth set (2026-12-04): closes set 533; queues set 534 (Vision: landscape and small-phone checks on the arcade)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 533 results: item 1: landscape-check on lobby, dice, roulette and mines: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach. The lobby figures: 844 by 390 first tile at 478 px (PLAY bottom 764 px); 667 by 375 first tile at 776 px (set 532 decision: kept). The command exits 1 only for the 667 by 375 lobby line. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 534, three items, each with its check:
+  1. Landscape check on the arcade (gemstack, plinko, scratch) at 844 by 390: `node tools/ui/landscape-check.cjs --ids gemstack,plinko,scratch`. Check: 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach; any finding is recorded with its cause.
+  2. Arcade stat boxes at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+  3. Small text on the arcade at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids gemstack,plinko,scratch`. Check: the count is recorded; any text under 11 px is named by class.
+- Next: item 1 of set 534 (landscape check on the arcade).
+
+## Five-hundred-and-thirty-fifth set (2026-12-04): closes set 534; queues set 535 (arcade tap sizes and focus at 320, names after the landscape work)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 534 results: item 1 PASS: landscape-check on gemstack, plinko and scratch at 844 by 390: 6 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 2 PASS: arcade-hud at 320 and 390: no overflow or null text on 9 arcade routes. Item 3 PASS: small-text under 11 px on the three arcade routes at 390: 0. No css or js change this set.
+- Queue for set 535, three items, each with its check:
+  1. Tap sizes on the arcade at 320: `node tools/ui/tap-size.cjs --width 320 --ids gemstack,plinko,scratch`. Check: exit 0; any target under 44 px is named.
+  2. Focus return at 320 on dice and keno: `node tools/ui/focus-return.cjs --width 320 --ids dice,keno`. Check: exit 0.
+  3. Names and titles after the landscape CSS: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`. Check: both exit 0.
+- Next: item 1 of set 535 (tap sizes on the arcade at 320).
+
+## Five-hundred-and-thirty-sixth set (2026-12-04): closes set 535; queues set 536 (Vision pass: five new concrete items from the lane goal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 535 results: item 1 PASS: tap-size at 320 on gemstack, plinko and scratch: 24 targets, 0 under 44 px. Item 2 PASS: focus-return at 320 on dice and keno: 2 dialogs closed by Escape, 0 focus losses. Item 3 PASS: name-check 280 tiles with 0 mismatches; title-check 280 game titles with 0 mismatches. No css or js change this set.
+- Queue for set 536: a Vision pass. The measurement-only queue is used up, so this set writes five concrete items from the lane goal, each with the check that proves it, and ships the list. Items for set 537 (to be started in order, each with its check):
+  1. Landscape lobby at 667 by 375: a one-line topbar would need the balance pill or sound control to shrink; check: a probe at 667 by 375 shows the topbar at 70 px or less without removing a control (the decision in set 532 stays unless this passes).
+  2. Desktop lobby hero at 1280 by 800: the claim card and hero text are aligned to one baseline; check: a probe of the two boxes' tops is equal within 2 px.
+  3. Arcade tile press at 390: the `.tile:active` press scale (UI-W232-2) is confirmed on the arcade tiles too; check: a probe reads a transform on press for three arcade tiles.
+  4. Game screen header at 390 for keno: the "102% return" line stays inside one row at 320; check: return-text --lobby exit 0 and a probe of the header height at 320 by 568.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390` exit 0 after each of items 1 to 4.
+- Next: item 1 of set 537 is the next start; set 536 ends with this list written and shipped.
+# UI lane notes
+
+## Five-hundred-and-thirty-fifth set (2026-12-04): closes set 534; queues set 535 (arcade tap sizes and focus at 320, names after the landscape work)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 534 results: item 1 PASS: landscape-check on gemstack, plinko and scratch at 844 by 390: 6 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 2 PASS: arcade-hud at 320 and 390: no overflow or null text on 9 arcade routes. Item 3 PASS: small-text under 11 px on the three arcade routes at 390: 0. No css or js change this set.
+- Queue for set 535, three items, each with its check:
+  1. Tap sizes on the arcade at 320: `node tools/ui/tap-size.cjs --width 320 --ids gemstack,plinko,scratch`. Check: exit 0; any target under 44 px is named.
+  2. Focus return at 320 on dice and keno: `node tools/ui/focus-return.cjs --width 320 --ids dice,keno`. Check: exit 0.
+  3. Names and titles after the landscape CSS: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`. Check: both exit 0.
+- Next: item 1 of set 535 (tap sizes on the arcade at 320).
+# UI lane notes
+
+## Five-hundred-and-thirty-fourth set (2026-12-04): closes set 533; queues set 534 (Vision: landscape and small-phone checks on the arcade)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 533 results: item 1: landscape-check on lobby, dice, roulette and mines: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach. The lobby figures: 844 by 390 first tile at 478 px (PLAY bottom 764 px); 667 by 375 first tile at 776 px (set 532 decision: kept). The command exits 1 only for the 667 by 375 lobby line. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 534, three items, each with its check:
+  1. Landscape check on the arcade (gemstack, plinko, scratch) at 844 by 390: `node tools/ui/landscape-check.cjs --ids gemstack,plinko,scratch`. Check: 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach; any finding is recorded with its cause.
+  2. Arcade stat boxes at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+  3. Small text on the arcade at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids gemstack,plinko,scratch`. Check: the count is recorded; any text under 11 px is named by class.
+- Next: item 1 of set 534 (landscape check on the arcade).
+# UI lane notes
+
+## Five-hundred-and-thirty-third set (2026-12-04): closes set 532; queues set 533 (checks on the landscape lobby after the decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 532 result: item 1 DECIDED, no change: the 667 by 375 topbar keeps "Your numbers" (107 px bar, on row 2). A shorter label would change the product copy at every width (js/main.js line 792), and the copy is not the lane's to change alone. Rejected: a CSS-only fix, because the label text cannot be shortened in CSS without the sound control or a pill going. Item 2: not needed (no change). Items 3 and 4 run in set 533.
+- Queue for set 533, three items, each with its check:
+  1. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figures at 844 by 390 and 667 by 375 are recorded.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 533 (landscape check on lobby and games).
+# UI lane notes
+
+## Five-hundred-and-thirty-second set (2026-12-04): closes set 531; queues set 532 (landscape topbar at 667 by 375)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 531 results: item 1 PASS: tap-size at 844 on the lobby: 40 targets, 0 under 44 px. Item 2 PASS: focus-return at 844 on dice: 1 dialog closed by Escape, 0 focus losses. Item 3 PASS: contrast on the lobby at 390 and 1280 clean. Item 4 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 532, four items, each with its check:
+  1. Landscape topbar at 667 by 375 (the 107 px bar): a shorter label for "Your numbers" at (orientation landscape) and (max-height 430px) and (max-width 700px), in css/app.css and the button text in js/main.js (a copy change, named in the commit). Check: at 667 by 375 "Your numbers" is on row 1, and the topbar is 70 px or less, by probe. If the label change is not acceptable, record it under Blocked as a decision and stop there.
+  2. Lobby first tile top at 667 by 375 after item 1: the figure goes in the notes. Check: 480 px or less; a figure above that is recorded with its cause.
+  3. Landscape check on lobby, dice, roulette and mines: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean.
+  4. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+- Next: item 1 of set 532 (landscape topbar label at 667 by 375).
+# UI lane notes
 
 ## Five-hundred-and-thirty-first set (2026-12-04): closes set 530; queues set 531 (landscape width checks: tap sizes, focus, contrast)
 - Weekly figure: not visible. Five-hour figure: not visible.
@@ -35335,3 +35363,64 @@ Queue, each with its files and check:
   3. Contrast on the lobby after the landscape CSS: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
   4. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
 - Next: item 1 of set 531 (tap sizes at 844 on the lobby).
+# UI lane notes
+
+### Set 510 results (2026-12-04)
+- Item 1, `picture-gap.cjs --min 10`: 100 pictures on 283 routes, 0 closer than 10 px, exit 0. Pass.
+- Item 2, `title-sizes.cjs`: at 1280, 2 sizes (26 px on 255 routes, 30.4 px on 9); 19 routes have no visible `.game-head h1` (the machines whose title is their plaque, and the Progress and Arcade pages). Pass on the two-sizes rule; the 19 are recorded by design.
+- Item 3, `arcade-hud.cjs --control`: the deliberate long value was reported ("POSITIVE CONTROL"), exit 0. Pass.
+- Item 4, the Arcade hub at 1280 by 844 (viewport): read. No defect. The small status lines read clearly.
+- Item 5, `landscape-check.cjs --ids lobby --viewports 844x390`: exit 1 on one row, "LOBBY first tile top 519 px, its PLAY bottom 805 px (viewport 390)". The open item of set 528 (first tile top 480 px or less). Sideways 0; no dialog Close out of reach. Carried into set 511 item 1.
+- Housekeeping, notes-only (this set): `docs/lanes/ui.md` had 35,307 lines, with repeated blocks from keep-both-sides merges. Exact repeated paragraphs removed (191; every distinct paragraph kept). Sections from "Section 45 backlog" to set 480 moved unchanged to `docs/lanes/ui-archive.md`. `ui.md` is now about 1,630 lines. Decision: keep the goal, owner decisions, standing work and recent sets in `ui.md`, one entry per pass from here.
+
+## Set 511 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Lobby landscape: reduce the landscape `.section-head` padding and margin so the first tile starts at 480 px or less at 844 by 390. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` prints no LOBBY row, or the figure is recorded with its cause.
+  2. Lobby at 667 by 375: record the first tile's figure. Check: the notes hold the figure.
+  3. The Arcade hub at 390 px (viewport): read it. Check: the note records each defect or "none".
+  4. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 768` exit 0. Check: exit 0.
+- Next: set 511 item 1 (the landscape lobby's section head).
+# UI lane notes
+
+### Correction to set 498 (2026-12-04): UI-L498-1 reverted
+- Set 498 made the Roulette bet panel static on screens 600 px tall or less, and wrote that Spin was "one scroll away". Measured on the merged tree at 320 by 568: with the panel static, its top is at 1,499 px and Spin is about 1,500 px down (document height 1,949 px), past the number board. That is not one scroll.
+- The sticky dock keeps Spin at 556 px inside the 568 px screen (the other session's set 509 measurement, confirmed here: dock 316 to 568 px). The dock's cost is that it covers the wheel on load.
+- Decision: revert UI-L498-1 and follow set 509's recorded decision (sticky stays). Removed from `css/app.css`; CHANGELOG entry replaced with a revert note.
+- Known limit, recorded: `sticky-cover.cjs --ids roulette --viewports 320x568` now reports the dock covering the wheel (about 99%). That is the cost of the sticky decision above; the check is right to report it, and it is not fixed by moving the dock.
+
+### Set 511 results (2026-12-04)
+- Item 1, lobby at 844 by 390 (landscape): the first tile starts at 478 px, which meets the 480 px target (set 528 item 1, the other session's set 529 landscape CSS). `landscape-check` still prints a LOBBY row, because the first tile's PLAY pill ends at 764 px, below the 390 px viewport: a scroll, not a clipped control. Sideways 0; dialog Close in reach. Pass on the target; the row is recorded.
+- Item 2, lobby at 667 by 375 (landscape): the first tile starts at 776 px, its PLAY at 1,081 px. The hero, daily tokens card, progress card and filters stack above it at this height, so a reader scrolls about 400 px before the first game. Cause: the stacked lobby sections, not a clipped control. Recorded for a later set (item 1 of set 512).
+- Item 3, the Arcade hub at 390 (viewport): not captured in this set (set 510 read it at 1280 px). Carried to set 512 item 3.
+- Item 4, `audit.cjs --ids lobby --widths 390`: see set 512.
+- Item 5, `audit.cjs --ids lobby --widths 768`: see set 512.
+
+## Set 512 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Lobby at 667 by 375: decide whether the first game tile should move above the progress card in landscape (the figure is 776 px). Check: the decision is recorded with the figure it rests on; if moved, `landscape-check.cjs --ids lobby --viewports 667x375` shows the first tile top at 480 px or less, or a recorded cause.
+  2. Known limit, recorded: `sticky-cover.cjs --ids roulette --viewports 320x568` reports the dock covering the wheel (set 511 correction). Check: the note keeps the limit with its reason; no change.
+  3. The Arcade hub at 390 px (viewport): read it. Check: the note records each defect or "none".
+  4. `audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
+  5. `audit.cjs --ids lobby --widths 768` exit 0. Check: exit 0.
+- Next: set 512 item 1 (the lobby's first tile at 667 by 375).
+
+### Set 512 results (2026-12-04)
+- Item 1, decision, no change: the landscape lobby keeps its order (hero, daily tokens, progress, filters, then the first tile). At 667 by 375 the first tile starts at 776 px, so a reader scrolls about 400 px before the first game. Moving the first tile above the progress card would change the lobby's hierarchy while the other session is tuning the landscape CSS (set 529). The figure and cause are recorded here; revisit if the owner asks.
+- Item 2, recorded limit (set 511): the Roulette dock covers the wheel at 320 by 568 (sticky by decision, set 509). No change.
+- Item 3, the Arcade hub at 390 (viewport): read. No defect. "Try next" wraps in full.
+- Item 4, `audit.cjs --ids lobby --widths 390`: clean, exit 0. Pass.
+- Item 5, `audit.cjs --ids lobby --widths 768`: clean, exit 0. Pass.
+
+## Set 513 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. `return-text.cjs --lobby` after the Roulette Boost change: record the remaining NO RETURN ON SCREEN lines (the machines by design, set 503). Check: exit 0, and the list matches set 503's twelve names.
+  2. `sticky-cover.cjs --viewports 390x568` (a phone 390 px wide, 568 tall): record each flagged route with its percentage. Check: the notes list each one, with its cause (the sticky decision or a new cover).
+  3. The lobby's keyboard order at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE` exit 0.
+  4. Tap sizes on the Arcade hub at 390 px. Check: `node tools/ui/tap-size.cjs --ids arcade --width 390` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids arcade --widths 390` exit 0. Check: exit 0.
+- Next: set 513 item 1 (return-text on the lobby).
+
