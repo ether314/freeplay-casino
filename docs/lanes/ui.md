@@ -35330,3 +35330,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Smoke test on the touched screens after the pill change: check: `GAMES=dice,slots,lobby SMOKE_JOBS=6 node tools/playtest/smoke.cjs` (run through ship.cjs).
 - Vision (five, not yet queued): see set 568 list (empty search hint, filter press state, art-slot height while loading, sound label at 1280, keno return line at 320).
 - Next: item 1 of set 569 (top bar at 1280 with the wider pill).
+
+
+## Five-hundred-and-seventieth set (2026-12-04): closes set 569; queues set 570 (top-bar checks and phone numbers)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 569 results (the css change UI-B568-1 shipped as 4064d9d9): item 1 PASS: at 1280 by 800 with ₿88,888.88 the top bar is 61 px tall, the balance is not clipped (overflow 0), the pill is 171 px and ends at 768 px, no document overflow. Item 2 PASS: at 320 by 568 with a 12-digit balance (₿9,999,999,999.99), the pill is 175 px and ends at 304 px (inside the 16 px gutter); the top bar wraps to two rows, the limit accepted in set 524; no document overflow. Note: a balance of 9,999,999,999,999 cents is shown as ₿100.00 (the store rejects it), so the largest value that can be seeded is 12 digits. Item 3: smoke run through ship.cjs with `--smoke dice,slots,arcade` (result in the ship log for this commit).
+- Changelog line corrected to 88,888.88.
+- Queue for set 570, three items, each with its check (start item 1 next):
+  1. Phone 390: the lobby's first tile ENTER still clears the 16 px gutter at 120 percent root after the top-bar change; check: probe on `.tile-play` right edge at or under 374 px.
+  2. Game-head Back link at 320: tap target 44 px tall; check: `node tools/ui/tap-size.cjs --width 320 --ids dice,keno` exit 0.
+  3. Standing audit: `node tools/ui/audit.cjs --widths 390` exit 0.
+- Vision (not yet queued): see set 568 list (empty search hint, filter press state, art-slot height while loading, sound label at 1280, keno return line at 320).
+- Next: item 1 of set 570 (ENTER gutter at 120 percent root on the lobby).
