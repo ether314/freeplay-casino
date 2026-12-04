@@ -34459,3 +34459,9 @@ Queue, each with its files and check:
   4. The search box's clear control (when text is typed) keeps a 44 px target at 390 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` exit 0 with the search clear button checked (the tool counts it).
   5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0 after set 491's changes. Check: exit 0.
 - Next: set 491 item 2 (tile titles not clipped at 1280 by 844).
+- Set 491 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 2 (lobby tile titles not clipped at 1280 by 844): 0 of 280 clipped. Pass.
+  - Item 3 (filter chips in at most 2 rows at 1280 by 844): 5 chips in 1 row. Pass.
+  - Item 4 (search clear control at 44 px at 390): tap-size on the lobby at 390: 23 targets, 0 under 44 px, the search clear button checked. Pass.
+  - Item 5 (audit on lobby at 390 and 1280): exit 0. Pass.
+- Set 491 is complete with no change. Next: write set 492's five Vision items and start the first.
