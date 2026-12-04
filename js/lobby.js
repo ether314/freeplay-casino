@@ -47,6 +47,8 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
     // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
     // and the media rules keep it off 1.5x and 2x.
     ? h('picture', { style: 'display: contents' },
+      // queue 417 item 1 (art lane, cross-lane change for the ui lane): the centre on a phone held sideways at 1x draws 86 device px, and the 144 copy drew it at 1.68 times (49.7 dB); the 128 copy reads 47.8 dB there at 1.49 times. Only the sideways view takes it: the 1x centre at 1920 by 1080 draws 130 px, where the 128 copy reads 36.6 dB
+      sizes === CENTRE_SIZES ? h('source', { media: '(max-resolution: 1dppx) and (max-height: 500px)', srcset: 'assets/symbols-3d/webp/diamond-128.webp' }) : null,
       h('source', { media: '(max-resolution: 1dppx)', srcset: tileSized(sizes) ? 'assets/symbols-3d/webp/diamond-144.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(tileSized(sizes) ? {} : { sizes }) }),
       // queue 411 item 3 (art lane, cross-lane change for the ui lane): the centre on a phone held sideways at 1.25 drew the 192 copy at 1.78 times (108 device px); this source is for the tile only there, so the centre's srcset takes the 136 copy for its 96 CSS px sizes
       // queue 415 item 1 (art lane, cross-lane change for the ui lane): an upright phone 360 px wide or less at 1.25 draws the centre at 98 CSS px (123 device px), and the 136 copy reads 41.2 there and the 192 is 1.57 times; the 144 copy reads 43.6 dB at 123 px and 44.0 at 120, so it takes that density
