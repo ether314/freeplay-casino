@@ -34715,3 +34715,5 @@ Queue, each with its files and check:
   4. Lucky Wheel at 320 by 568: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 515 (the lobby's first tile at 320 by 568).
+- Set 515 results (2026-12-04), read at 320 by 568: item 1 lobby's first tile: no finding (the Gem Rush tile, its POPULAR badge, the description and the ENTER button read clearly). Item 2 slots: Spin's bottom at 741 px, 173 px below the 568 px fold, the known art-lane stage height (set 469 request in cross-lane.md); recorded, no ui change. Item 3 crash during a climb (after a bet): no finding (the BET row, Cash out and the copy read; the chip row is under the sticky bar while the page is scrolled, a normal sticky-bar scroll). Item 4 Lucky Wheel at 320 by 568: DECIDED, no change: the sticky Spin dock covers the wheel's lower edge and the table's first row, as the roulette dock does; Spin sits at about 555 px, inside the screen. Same reasoning as set 509. Item 5 PASS: `audit.cjs --widths 320`, clean.
+- No css or js change this set.
