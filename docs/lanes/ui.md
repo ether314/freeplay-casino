@@ -33175,3 +33175,19 @@ Queue, each with its files and check:
   4. Keyboard on the lobby at 533 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
   5. Standing: `text-widows.cjs --widths 533`, exit 0. Check: run it.
 - Next: item 1 of set 467 (keno at 533 by 800).
+
+## Four-hundred-and-seventieth set (2026-12-04): closes set 467; all five pass or recorded; queues set 468
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 RECORDED (measured): keno's Play bottom is 788 px at 533 by 800, in view.
+- Item 2 RECORDED (measured): slots' Spin bottom is 901 px at 533 by 800, below the fold (101 px). Slots' stage is taller than an 800 px screen at 533 px; recorded as a height limit, no change this set.
+- Item 3 RECORDED (measured): the first lobby tile is at 1432 px at 533 by 800 (the progress card, cross-lane request in set 464).
+- Item 4 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 5 PASS: `text-widows.cjs --widths 533`, 1550 paragraphs and titles, 0 one-word last lines.
+- No css or js change this set.
+- Queue for set 468, five items, each with its check:
+  1. Slots at 533 by 800: which block takes the 101 px. Check: probe the slots screen's children tops and bottoms at 533 by 800; record.
+  2. Slots at 390 by 844: Spin bottom recorded (set 462 measured 799). Check: re-probe after the merges; record.
+  3. Keyboard on slots at 533 px. Check: `node tools/ui/audit.cjs keyboard --ids slots`, exit 0.
+  4. Contrast on keno at 533 px is not measured by the tool (it measures 390 and 1280). Check: `node tools/ui/audit.cjs contrast --ids keno`, exit 0 (the 390 and 1280 result stands in).
+  5. Standing: `audit.cjs --widths 533`, exit 0 after the merges. Check: run it.
+- Next: item 1 of set 468 (slots at 533 by 800).
