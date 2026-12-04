@@ -35149,3 +35149,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. 120 percent root on the lobby at 1280 by 800, first tile's title lines: at most 2; check: a probe on the first six tiles.
   3. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 566 (lobby 320 by 568 at 120 percent root).
+
+### Set 532 results (2026-12-04)
+- Item 1, `text-widows.cjs` (it measures 390, 1280 and 320 px in one run, so `--width` is not needed): 4,635 to 4,650 paragraphs and titles measured across the widths, 0 one-word last lines. Pass.
+- Item 2, `title-sizes.cjs`: 2 title sizes per width (320: 22 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px), exit 0. Pass. The 19 to 20 routes with no `.game-head h1` are the non-game screens (slots, the progress and arcade pages, the sin pages) and are informational.
+- Item 3, `name-check.cjs`: 280 tiles, 0 mismatches, exit 0. Pass.
+- Item 4, `title-check.cjs`: 280 game routes, all browser titles name their game, exit 0. Pass.
+- Item 5: no one-word last line, so no fix from this set. The Boost title's short first line ("European") is a first-line break, not a widow; set 533 decides whether to balance it.
+
+## Set 533 (2026-12-04): balance the Roulette Boost title at phone widths, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 531 item 5 and set 532 item 5. At 390 px the Boost title reads "European" over "Roulette Boost". Balanced lines would read "European Roulette" over "Boost", or stay as they are. Decide by measurement, not by taste.
+1. Measure the Boost title's line widths at 390 by 844 (a Range over the `h1`, or `scrollWidth` per line). Check: the two line widths are written in the notes before any edit.
+2. Apply `text-wrap: balance` to `.game-head h1` in `css/app.css`, only at phone widths (max-width 560px). Check: `git diff --stat` shows `css/app.css` only.
+3. Re-measure the same title at 390 by 844 and at 320 by 568. Check: the line widths are more even, or the note records no change and reverts the rule.
+4. `node tools/ui/title-sizes.cjs` and `node tools/ui/text-widows.cjs` exit 0 or unchanged.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line only if the rule changed a title.
+- Next: set 533 item 1 (measure the Boost title's line widths at 390 by 844).
