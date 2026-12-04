@@ -1234,3 +1234,6 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
 
 /* UI-L280-1: on pick three the odds pills sat 4 px under the number grid (the shared .ck-pays margin is 4 px on top); a 10 px top margin on this route only, so the pills read as their own row. */
 .game.pickthree .ck-pays { margin-top: 10px; }
+
+/* UI-L281-1: chuck-a-luck's odds pills sat 4 px under the number row (the shared .ck-pays margin is 4 px on top); a 10 px top margin on this route only. */
+.game.chuck .ck-pays { margin-top: 10px; }

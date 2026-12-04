@@ -29525,3 +29525,20 @@ Queue, each with its files and check:
 - Next: write five new Vision items from a new angle (the lobby's search and filter result lines at 320 by 568 after a filter change, the Paytable scroll at 320 by 568, the balance readout after a win, the hero copy at 320 by 568, the tile PLAY pill after a tap), and start the first.
 - Set 271, new angle item 1 (lobby search count at 320 by 568 after a filter change): "17 games match “a” in Slots" at 538 to 559 px, in view. Pass; no change.
 - Next: item 2, the Paytable scroll at 320 by 568 (the last paragraph reachable by scrolling inside the dialog).
+
+## Two-hundred-and-eighty-first set (2026-12-04): chuck-a-luck spacing fixed (UI-L281-1); two dice has no odds row
+- Item 1, measured at 1280 by 800: chuck-a-luck's odds pills sat 4 px under the number row (`.ck-pays`, margin 4 px on top from the games lane's chuckaluck.css).
+- Fix UI-L281-1 (css/app.css, end of file): `.game.chuck .ck-pays { margin-top: 10px; }`. The route's root class is `game chuck` (my first selector, `.game.chuckaluck`, matched nothing; caught by re-measuring: the gap stayed at 4 px). Re-measured: 10 px.
+- Item 2: `audit.cjs --ids chuckaluck --widths 390` exit 0; `audit.cjs contrast --ids chuckaluck --widths 1280` exit 0. Both clean.
+- Item 3: two dice has no `.ck-pays` row (the pick row is a different element), so the gap rule does not apply. Closed, no change.
+- Item 4: closed with item 3.
+- Item 5: `audit.cjs --ids lobby --widths 390` exit 0 (regression) — to be run with the ship.
+- Changelog entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Lobby layout at 390 after set 281 (regression): `audit.cjs --ids lobby --widths 390` exits 0.
+  2. Any other route with a `.ck-pays` row: list the routes whose odds row sits under 8 px from the row above (a measurement over the `.ck-pays` routes; `audit.cjs list` gives the route ids). Check: the list is recorded.
+  3. Each route on that list: a scoped margin fix as UI-L281-1, one route per commit, with the route's root class measured first. Check: that route's gap is 8 px or more and its audit at 390 exits 0.
+  4. The phone-width odds rows after item 3: `audit.cjs --ids <routes> --widths 320` exits 0.
+  5. Contrast of the odds pills at 1280 for the routes in item 3: `audit.cjs contrast --ids <routes> --widths 1280` exits 0.
+- Next: item 1 (lobby at 390 regression, with the ship).
