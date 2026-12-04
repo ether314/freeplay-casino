@@ -23620,6 +23620,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 5. Lobby: the filter tabs' `aria-controls` target stays valid when the grid is re-rendered. Check: `#game-tiles` exists after clicking each tab.
 - Next: UI-W411-3 (jump list absent when unvisited).
 
+## UI-W378-4 result (2026-12-04): third Vision set, item 4 (landscape filter row)
+- Measured at 844 by 390: the pills were a two-column grid with the first pill full width (three rows, 123 px), and the first tile at 651 px.
+- Change: css/app.css, inside the short-landscape rule (orientation landscape, max-height 430 px): the filter row is flex with wrap, pills at 6 px 12 px padding. Result: one row, 34 px, first tile at 562 px.
+- Checks: `landscape-check.cjs` unchanged (sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 as before); `audit.cjs --ids lobby --widths 390` clean (portrait untouched). Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: third-set item 1 (games without a visible game-head h1 at 390 px).
 ## UI-W411 results (2026-12-04)
 - 2. Skip target focus ring: the `.view` container has no visible outline (`outline-style: none`). Decision: keep. It is a container, not an operable control, so a ring would frame the whole page on every skip. Recorded.
 - 3. Jump list absent on a fresh profile: not valid. The probe's fresh page shared localStorage with earlier visits in the same context, so the list showed. Open as UI-W412-1 (run in a new browser context).

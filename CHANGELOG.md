@@ -1,3 +1,7 @@
+## UI lane: the lobby's category pills sit on one row on a phone held sideways
+
+On a phone held sideways (844 by 390 px), the five category pills stacked in three rows and pushed the first game tile down to 651 px. They now sit on one row, and the first tile starts at 562 px. Portrait phones are unchanged.
+
 ## Art lane: the lobby's crown and seven load a smaller copy on phones
 
 Where the lobby's crown and seven draw at 190 to 250 device px, on 2x phones, they loaded a 288 px copy, up to 1.5 times the size they needed. They now load a 256 px copy, 3 KB smaller for each, which reads 41 dB or more at the sizes it is drawn at.
