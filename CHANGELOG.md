@@ -12,6 +12,8 @@ On the same short 1x desktops the slot reel's background is the 512 copy, 10.5 K
 
 On a phone held sideways at 1x the SPIN button drew a 560 copy at four times its box. It now loads the 128 copy (41.1 dB), and the Boost button the 192 copy (52.4 dB). The button's shine layer loads a 96 copy, which is 1.66 times its box, down from 2.2 times. Portrait phones and desktops are unchanged.
 
+On a 2x screen of 1280 by 800 or 1366 by 768 the SPIN button loads a 288 copy, 11.8 KB, which draws 1.48 times its box (41.4 dB). The 320 copy it replaces drew 1.65 times, at 14.4 KB.
+
 ## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
 
 On a 1x screen the lobby's centre diamond at 100 to 150 px now loads the 144 copy instead of the 128 copy. At 1920 by 1080 the 128 copy drew at 130 px and read 36.6 dB; the 144 copy reads 41.8 dB there, for about 2 KB more. 1.25x, 1.5x and 2x phones and screens are unchanged.
