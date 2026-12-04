@@ -32997,3 +32997,12 @@ Queue, each with its files and check:
   4. Dice at 360 by 740: record the Roll bottom after item 1 (expected about 849 px); no change.
   5. Standing: keyboard on dice after item 1. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
 - Next: item 1 of set 460 (dice's Roll at least 8 px above the 390 by 844 fold).
+
+## Four-hundred-and-sixty-third set (2026-12-04): set 462 queue items 1 to 5 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (Roll clears the fold): probe before, Roll 843 px at 390 by 844 (one pixel inside the fold). Change: `css/app.css`, a phone rule `body .game.dice .bj-panel { margin-top: 8px; }` at max-width 560 and max-height 900 (UI-L462-1), the same pattern as mines' UI-V428-1. After: Roll 779 to 835 px at 390 by 844. Pass (836 or higher). The panel is in flow below 561 px, so nothing else moved.
+- Item 2 (audit at 390): `audit.cjs --ids dice --widths 390`, exit 0. Pass.
+- Item 3 (picture gap): `picture-gap.cjs --min 10 --ids dice`, exit 0. Pass.
+- Item 4 (360 by 740): Roll bottom 849 px after item 1, as the queue expected. Recorded, no change.
+- Item 5 (keyboard): `audit.cjs keyboard --ids dice`, exit 0. Pass.
+- Next: set 463 is written from the Vision list (empty after this set; five items to write).

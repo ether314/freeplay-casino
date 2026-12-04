@@ -1,3 +1,7 @@
+## UI lane: Dice's Roll button clears the fold on a 390 by 844 phone
+
+At 390 by 844 the Roll button ended one pixel below the top of the fold's edge; the bet panel's top margin is now 8 px at phone heights (was 16 px), so Roll ends at 835 px. Layout, picture gap and keyboard checks on Dice all pass.
+
 ## UI lane: The lobby's tile blurbs are set in the lobby's serif
 
 The blurb under each game's name now uses the lobby's EB Garamond, at 14 px, as the lobby's prose does. Two lines still fit each tile, and fewer blurbs run to three lines on a phone.
