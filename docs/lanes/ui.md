@@ -27340,3 +27340,11 @@ Queue, each with its files and check:
 - Next: seventy-second set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-second set (2026-12-04): aria references and five Vision items
+- Item 1 PASS: every aria-controls, aria-labelledby, aria-describedby and aria-owns on seven routes (lobby, dice, wheel, slots, roulette, progress, arcade) names an element that exists. 7 references, 0 broken. (The lobby's filter tabs point at game-tiles, which exists.)
+- Item 2 (next): the filter tabs' tap targets at 320 by 568 are 44 px or more. Check: `node tools/ui/tap-size.cjs --width 320 --height 568 lobby` reports no tab under 44 px.
+- Item 3: the "Clear search" button shows a focus outline when focused by Tab. Check: computed outline on the focused button is not "none" at 390.
+- Item 4: the Paytable dialog's Close button is reachable by Tab from its last paragraph on slots at 390. Check: Tab order from the last text reaches Close with no hidden control between.
+- Item 5: the lobby's count line text stays in one line at 320 for "68 games match “dice”". Check: the count line height is one line-height at 320.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
