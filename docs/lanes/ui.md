@@ -25202,3 +25202,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Nine mini-games (whack, stack, memory, reaction, catch, echo, strike, lockpick, dig): no sideways scroll on any; each start control is 46 px tall and on screen (tops 424 to 543 px). Lockpick's control reads "Try this code". Pass. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the thirty-fifth set (a new surface: the Paytable's table layout at 320 px on the 14 routes, and the lobby's category pills at 320 px with a long label).
+
+## Thirty-fifth Vision set (2026-12-04): header and the progress page at 320 by 568 (new surface)
+1. Header at 320 by 568: four controls (Freeplay mark, Sound, "⋯", "Your numbers"), each 44 px tall, none overflows, no sideways scroll. Pass.
+2. Progress page (#/progress) at 320 by 568: 28 controls, none under 44 px, none overflowing, no sideways scroll. Pass.
+3. Achievements control (progress card) is a link to #/progress, not a dialog (checked, a click opens the page). Recorded.
+4. The "Add" button under the balance: not on the lobby or on Dice and Roulette in the default state (it shows only when the purse is low). Not measured: a state change would be needed. Recorded as state-dependent; queued as a check that sets a low purse in a scratch run, then reads the button.
+5. Header "⋯" menu (opens a sheet): not yet measured; queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 4 and 5.
