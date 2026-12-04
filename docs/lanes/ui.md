@@ -27948,3 +27948,9 @@ Queue, each with its files and check:
   4. The lobby filter tabs at 320 by 568: no label is clipped (probe each tab's scrollWidth against its clientWidth).
   5. The "Your numbers" dialog's Close at 320 by 568: reachable after scrolling the dialog, and hit-testable there (the same probe as set 211's Paytable).
 - Next: Vision item 1 (the dice message after a roll at 320 by 568).
+- Shipped e282c2c7: Neighbor Dice result copy uses American spelling (UI-W86-1); smoke clean on neighbour, dice, slots, hilo.
+- Remaining checks PASS (390): all 280 lobby tiles have a name; the header popover closes on Escape and focus returns to its button; Clear search empties the field and leaves focus in it.
+- Eighty-sixth set complete.
+- Next: eighty-seventh set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
