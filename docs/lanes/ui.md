@@ -33324,3 +33324,17 @@ Queue, each with its files and check:
   4. Focus return on the Paytables at 320 px for dice, roulette and keno. Check: `node tools/ui/focus-return.cjs --width 320 --ids dice,roulette,keno`, exit 0.
   5. Standing: `dialog-widows.cjs`, exit 0. Check: run it.
 - Next: item 1 of set 472 (dice's Paytable Close at 320 px).
+
+## Four-hundred-and-seventy-fifth set (2026-12-04): closes set 472; all five pass or recorded; queues set 473
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 3 PASS for the Paytable Close: `landscape-check.cjs --viewports 320x568 --ids dice,roulette,keno` opened 3 dialogs; Close out of reach 0 in each. The same run lists the main action below a 568 px viewport on dice (Roll bottom 849 px) and keno (Play bottom 1528 px): the recorded short-phone height limit (sets 405, 427, 456). No change.
+- Item 4 PASS: `focus-return.cjs --width 320 --ids dice,roulette,keno`, 3 dialogs opened and closed by Escape, focus returned each time.
+- Item 5 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- No css or js change this set.
+- Queue for set 473, five items, each with its check:
+  1. Dice's Roll at 320 by 568: the 849 px figure, a recorded limit. Check: no change; the notes state it once more (done here).
+  2. Roulette at 320 by 568: the Spin's bottom recorded. Check: probe `.game.roulette .btn-primary, .game.roulette button.btn-spin` bottom at 320 by 568; record.
+  3. Mines at 320 by 568: the Start's bottom (840 px, set 437) re-probed. Check: probe; record.
+  4. Lobby tile titles at 390 px: at most two lines each. Check: probe `.tile-title` line counts at 390 px; 0 over two.
+  5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
+- Next: item 1 of set 473 (recorded; then item 2, roulette at 320 by 568).
