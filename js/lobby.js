@@ -269,9 +269,12 @@ export function rememberGame(id) {
   }
 }
 
+// UI-W430-1: the category the player last chose survives a visit to a game and back (the lobby is rebuilt on each visit).
+let lastFilter = 'all';
+
 export function mount(root, ctx) {
   const { store, games } = ctx;
-  let filter = 'all';
+  let filter = lastFilter;
 
   // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
   // UI-V9g-5: the search names the grid it filters (aria-controls)
@@ -461,7 +464,7 @@ export function mount(root, ctx) {
           'aria-selected': filter === id ? 'true' : 'false',
           text: `${label} · ${id === 'all' ? games.length : games.filter((g) => g.cat === id).length}`,
           onclick: () => {
-            filter = id;
+            filter = id; lastFilter = id;
             renderFilters();
             renderTiles();
             // UI-V9d-1: the chip is rebuilt on each click, so focus goes back to the chip that was pressed
@@ -474,7 +477,7 @@ export function mount(root, ctx) {
             const next = step ? order[(order.indexOf(id) + step + order.length) % order.length] : e.key === 'Home' ? order[0] : e.key === 'End' ? order[order.length - 1] : null;
             if (!next) return;
             e.preventDefault();
-            filter = next;
+            filter = next; lastFilter = next;
             renderFilters();
             renderTiles();
             filterBar.querySelector(`.filter:nth-child(${order.indexOf(next) + 1})`)?.focus();

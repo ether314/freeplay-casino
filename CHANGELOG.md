@@ -14,6 +14,10 @@ At 390 by 844 no game tile was on the first screen (the first one sat 1457 px do
 
 On a phone the search field sits at the bottom of the first screen, and its result line ("68 games match “dice”", or "0 games match") sat under it, below the fold, so nothing showed while typing. The count now sits above the field, and it also shows when nothing matches.
 
+## UI lane: the lobby keeps the category you chose
+
+Choosing Slots, opening a game and pressing "← Lobby" used to reset the lobby to All games. The lobby now opens on the category you chose last, for the rest of the visit (a page reload starts at All games again).
+
 ## UI lane: bet chips stay on screen on six games when the phone is held sideways
 
 On a phone held sideways (844 by 390 and 667 by 375), the chips of Crash, Keno, Roulette, Mines, Sic Bo and Pick Three (and their Boost versions) were below the screen. Their bet panel now stays at the bottom edge there, as the Lucky Wheel's already does. The result line still clears the game, checked at both sizes. Dice keeps its layout, because the panel covered its rolled number.
