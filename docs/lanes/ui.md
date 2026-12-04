@@ -24034,3 +24034,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change. The sixth Vision set is complete (items 1 to 5 measured; item 3 fixed the wheel).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the seventh Vision set from the lane goal (phone-width and desktop checks not yet run this session), put it in the queue with each check, and start item 1.
+
+## Seventh Vision set (2026-12-04): queue with checks
+1. Lobby layout at 320, 390 and 844 px after the recent CSS changes. Check: `node tools/ui/audit.cjs --ids lobby --widths 320,390,844` exits 0. DONE: clean (UI-W389).
+2. Lobby at 1280 px: tile hover lift and shine stay inside the grid gutter. Check: `node tools/ui/audit.cjs --ids lobby --widths 1280` exits 0, and the keyboard check on lobby passes.
+3. Game screens at 390 px for the games touched this run (wheel, dice, roulette): main action button above the fold. Check: `node tools/ui/fold-check.cjs` names none of them.
+4. Reduced-motion lobby: shine sweep stays parked for a reduced-motion user. Check: the probe in the scratchpad (parked at -422.4 px with reduce) still reads the same.
+5. Phone-width text sizes on the lobby: no text under 11 px. Check: `node tools/ui/small-text.cjs --below 11` reports zero for the lobby route.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W389 result (2026-12-04): seventh Vision set, item 1 (lobby layout at 320, 390, 844)
+- `node tools/ui/audit.cjs --ids lobby --widths 320,390,844`: exit 0, AUDIT clean. No sideways scroll, no undersized tap targets, no clipped dialogs, no page errors, gutter and pill-row checks pass.
+- Decision: no change.
+- Next: seventh-set item 2 (lobby at 1280 and keyboard).
