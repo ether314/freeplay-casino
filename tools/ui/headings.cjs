@@ -20,7 +20,7 @@ const srv = http.createServer((q, r) => {
 let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 ids = ['lobby', ...ids];
-if (!ids.includes('progress')) ids.push('progress'); // UI-W429-1: the progress page is not in audit.cjs list
+for (const extra of ['progress', 'arcade', 'play-money']) if (!ids.includes(extra)) ids.push(extra); // UI-W429-1: these pages are not in audit.cjs list
 if (arg('--ids')) { const want = new Set(arg('--ids').split(',')); ids = ids.filter((id) => want.has(id)); }
 
 (async () => {

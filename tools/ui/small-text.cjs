@@ -24,7 +24,7 @@ const srv = http.createServer((q, r) => {
 // --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
 // the lobby ('') is measured too: it was missing from this list before, so its small text was never counted
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
-  .split('\n').map((s) => s.trim()).filter(Boolean); ALL_IDS.unshift('');
+  .split('\n').map((s) => s.trim()).filter(Boolean); ALL_IDS.unshift(''); for (const extra of ['progress', 'arcade', 'play-money']) if (!ALL_IDS.includes(extra)) ALL_IDS.push(extra); // UI-W429-2: these pages are not in audit.cjs list
 const ids = process.argv.includes('--ids')
   ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s) => s !== undefined)
   : ALL_IDS;
