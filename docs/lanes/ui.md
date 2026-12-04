@@ -28131,6 +28131,11 @@ Queue, each with its files and check:
   4. The dice Roll button at 360 by 640: its bottom inside the 640 px screen (probe).
   5. The arcade page at 360 by 740: no sideways scroll on the document (probe `document.documentElement.scrollWidth` against `clientWidth`).
 - Next: Vision item 1 (the Gem Rush bet stepper at 360 by 640).
+- Item 4 PASS (320 by 568, dice, wheel, slots): tap-size: 62 pointer targets, 0 under 44 px.
+- Item 5 FAILED then FIXED (UI-W88-1, css/app.css): the Numbers dialog's interval select measured 33 px tall at 390, under 44 px. tap-size did not flag it, because it measures only elements with the pointer cursor and a select has the default cursor (a gap in the tool, recorded). Fix: `.setting select, .setting input { min-height: 44px; }`. Re-measured: 44 px. Lobby layout audit at 320 and 390: clean.
+- Tool gap, recorded for the next set: tap-size should also measure select and input controls (not only pointer-cursor elements).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
 
 ## Two-hundred-and-twenty-third set (2026-12-04): the 360 px items checked; one height limit recorded
 - Item 1, the Gem Rush bet stepper at 360 by 640: "−" and "+" each 44 by 44 px. Pass.
