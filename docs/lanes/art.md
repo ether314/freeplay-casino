@@ -9915,3 +9915,14 @@ Queue, three-hundred-and-forty-ninth (2026-12-04)
 1. Band check at 1152 by 864, DPR 1.25 (the 4:3 1152 class at 125 percent): `SIZES=1152x864@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1280 by 768, DPR 1.25 (a 768-high Windows class): `SIZES=1280x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1600 by 1000, DPR 1 (a 1600-wide 16:10 class): `SIZES=1600x1000@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-forty-ninth, results (2026-12-04)
+1. Band check at 1152 by 864, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 6 copies).
+2. Band check at 1280 by 768, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 24 copies).
+3. Band check at 1600 by 1000, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 15 copies).
+Note: another session added `412x915@2.625` and `360x800@3` to `SIZES_DEFAULT` and changed `js/lobby.js` since queue 348; both are taken as the current state and not re-measured here.
+
+Queue, three-hundred-and-fiftieth (2026-12-04)
+1. Band check at 1536 by 864, DPR 1 (the 1536 class at 1x): `SIZES=1536x864@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1440 by 900, DPR 1.75: `SIZES=1440x900@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1600 by 900, DPR 1.75: `SIZES=1600x900@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
