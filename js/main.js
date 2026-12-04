@@ -650,6 +650,7 @@ function openNumbers() {
     const waiting = store.getState().nextQuickAllowed === true;
     quickState.textContent = on ? 'On' : waiting ? 'Off, comes back tomorrow' : 'Off';
     quickBtn.textContent = on ? 'Turn off' : waiting ? 'Waiting for tomorrow' : 'Turn on (from tomorrow)';
+    quickBtn.setAttribute('aria-label', quickBtn.textContent + ' Turbo and Auto spins'); // UI-L180-1: the name says what the button changes
     quickBtn.disabled = !on && waiting;
   };
   paintQuick();
@@ -661,7 +662,7 @@ function openNumbers() {
     h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}\u00a0· ${se.rounds}\u00a0rounds\u00a0· ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favored games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
-    h('div', { class: 'setting' }, h('label', {}, 'Reality check every ', realitySel), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
+    h('div', { class: 'setting' }, h('label', {}, 'Reality check every ', realitySel), h('button', { class: 'btn btn-ghost', text: 'Save', 'aria-label': 'Save reality check interval', onclick: () => {
       store.setRealityMinutes(Number(realitySel.value));
       toast('Saved');
     } })),
@@ -669,7 +670,7 @@ function openNumbers() {
     h('div', { class: 'setting' }, h('span', {}, 'Turbo and Auto spins: ', quickState), quickBtn),
     h('p', { class: 'muted small', text: 'Real-money sites in the UK and Ontario ban both because speed means more rounds an hour. Turning them off works right away. Turning them back on only takes effect tomorrow, so a bad session cannot talk you into it.' }),
     h('h3', { text: 'Take a break' }),
-    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, onclick: () => {
+    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: () => {
       store.startBreak(v);
       toast('Break started');
       location.hash = '#/';

@@ -27260,3 +27260,10 @@ Queue, each with its files and check:
 - Item 3: PASS at 390 by 844 (progress and arcade: 0 unnamed buttons). The 320 run was not done; the item asked for 320, so it stays open as a re-check.
 - name-check: exit 0 (game headings and Paytable titles name the game).
 - Next: sixty-seventh-set item 3 at 320 by 568 (edit names.cjs width, or rerun at 320).
+
+## Hundred-and-eighty-first set (2026-12-04): Your numbers buttons named in full (UI-L180-1)
+- Probe: the header buttons, the dice chips and the Close button all had clear names. The Your numbers dialog's "Turn off" (Turbo and Auto spins), "30 minutes", "2 hours", "Rest of today" and "Save" had no subject in their names. A screen reader hears them out of context.
+- Fix in `js/main.js` (shared file; the smallest change): the Turbo button's name is set with its visible text plus "Turbo and Auto spins" (set again on each repaint); the break buttons read "Take a break for …"; Save reads "Save reality check interval". Visible text is unchanged, so the label-in-name rule still holds. Logged in CHANGELOG.
+- Check: names read as above; no page errors on dice; whole-lobby smoke `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`: 243 routes clean in the first run, which the 10-minute limit cut short. The 38 routes that were still running then all pass on a rerun (`GAMES=<those 38>`). Result: 0 errors.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the dice chip names and the lobby header are done; the next candidates are the Paytable `aria-haspopup` (logged as a games-lane request) and the rest of the dialogs (Achievements, Settings, Chip history) named by the same probe.
