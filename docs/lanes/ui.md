@@ -26521,4 +26521,26 @@ Queue, each with its files and check:
 1. Contrast at 390 and 1280 px (`audit.cjs contrast --report FILE`, about four minutes, background with a bounded wait). Check: exit 0, or each failing line fixed or named in `CONTRAST_EXEMPT` with a reason.
 2. Keyboard reach and focus outline (`audit.cjs keyboard --report FILE`, about two minutes). Check: exit 0, or each finding fixed.
 3. Heading order on every route (`headings.cjs`). Check: exit 0.
-- Next: thirty-sixth-set item 1 (contrast, background).
+
+## Results: thirty-sixth set (2026-12-04), all three pass with no fix
+1. PASS: contrast at 390 and 1280 px, clean (564 screens).
+2. PASS: keyboard, clean (281 screens).
+3. PASS: headings, clean (284 routes, one title heading each).
+- Decision: the last several sets were measure-only and fixed nothing. The lane's rule is that a run ships something a player can see, so the thirty-seventh set looks for visible faults first and writes only the fixes it finds.
+
+## Thirty-seventh Vision set (2026-12-04), visible work
+1. Look at the lobby at 390 by 844 and 1280 by 800 as a player would (screenshot in the scratchpad, read it), and list up to three visible faults in the lane's own files (`css/app.css`, `js/ui.js`, `js/lobby.js`). Check: each fault recorded with its file and the fix, and fixed with the smoke test on `dice,slots` plus the route touched.
+2. Same for one game screen at 390 by 844 (dice) and the Paytable dialog. Check: as item 1.
+3. Same for the progress page at 1280 by 800. Check: as item 1.
+
+## Results: thirty-seventh set (2026-12-04), visible review (screenshots in the scratchpad)
+1. Lobby at 390 by 844: no visible fault found (hero, daily card, progress card and jump button are clean, no overlap or sideways scroll). Recorded as no fault.
+2. Dice Roll at 390 by 844: no fault that needs a fix. Minor: "Payout on win" and "Profit on win" wrap to two lines while "Multiplier" stays on one, so the three stat boxes' labels do not match in height. Values still line up. Candidate only; not changed (the label wrap is the copy, and a fix would be a copy change in `js/games/dice.js`).
+3. Progress page at 1280 by 800: one real fault, the daily chest card lists "Lockpick" twice ("Lockpick: 0 guesses made" and "Lockpick: 0 codes cracked"). The file is `js/features/progress.js` (features lane). The same finding is already in `docs/lanes/cross-lane.md` (2026-12-04, from the ui lane), so it is not repeated here and is not changed by this lane.
+- Thirty-seventh set: complete. No ui-owned fault was found that needed a fix, so this set ships notes only. Item 2's label-height candidate is parked.
+
+## Blocked (this set)
+- Person-only: none new. The features-lane duplicate line is a cross-lane item waiting on the features lane; it does not block the ui lane.
+
+## Next
+- The lane has run several check-only sets with no fix. Next run: write the thirty-eighth set around concrete ui-owned work from the Vision list, not more measure-only sweeps, and start its first item.
