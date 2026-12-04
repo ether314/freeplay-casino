@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush lobby tile is sharp at 2x and 3x
+
+The big Gem Rush tile in the lobby was softened by its lossy copies. Against its master, the 2x copy read 35.8 dB and the 3x copy 36.7 dB, both under the bar, so the gold ring and the gems lost their edges. Both copies are lossless now: the 2x copy is 99 KB (was 30 KB) and the 3x copy 210 KB (was 62 KB). A phone or laptop that shows the tile at 2x or 3x downloads that much more the first time.
+
 ## UI lane: the Hi-Lo Boost rules note ends on a full line at phone widths
 
 The rules note under Hi-Lo Boost now ends "The odds favor the player." instead of a lone "Player-favored.", which sat alone on the last line at 360 px wide. The return (102%) is unchanged.
