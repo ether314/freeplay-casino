@@ -30480,3 +30480,40 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 (run after any layout change).
   5. Vision: the Your numbers dialog's last line under Close at 390 px (the art lane's note of 2026-12-03). Check: `dialog-widows.cjs` exit 0 recorded.
 - Next: item 5 (dialog-widows check for Your numbers).
+
+## Three-hundred-and-thirtieth set (2026-12-04): dialog widows pass, including Your numbers
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, `dialog-widows.cjs`: exit 0; 297 dialogs (283 routes); 608 paragraphs; 0 one-word last lines. This covers "Your numbers" and the Paytables. Pass; the art lane's 2026-12-03 note on Your numbers' last line is not reproduced.
+- Items 1 to 4: items 1 and 2 wait on the features lane; items 3 and 4 run after any change.
+- Next: item 1 (read cross-lane.md at the start of the next set).
+
+## Three-hundred-and-thirty-first set (2026-12-04): progress card reordering tested and rejected (no CSS-only position helps)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Tested in the browser only (no commit): `.lobby` is a block container, so `order` on `.pg-card` does nothing. Moving the card after the tiles would put it under 280 game tiles (a player would not see it). Moving it anywhere above the tiles keeps the first tile below the same stack. Decision (kind 2): no reordering from the ui lane. The only lever that brings the first tile up is the card's own height, which belongs to the features lane (cross-lane.md, lines 418 and 668). Recommended to the features lane: compact the card on phones (its status lines and the two buttons), not move it.
+- No change shipped.
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the card's height (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the claim card's button-free state at 320 px (the claimed card's copy height) against its 16 px padding. Check: height and padding recorded.
+  3. Vision: the hero's `.hero-card` gradient edge at 1280 px (any hard edge where the crimson meets the dark card). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the `.tile-frame` corner radius against `.tile` (22 px outer, inner frame) at 1280 px: any gap showing the gold border's edge. Check: screenshot crop and review recorded.
+- Next: item 1 (cross-lane reply check at the start of the next set).
+
+## Three-hundred-and-thirty-second set (2026-12-04): hero edge and claim height pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, hero card at 1280 px (2x crop, 676 by 276 px): the crimson gradient fades smoothly into the dark card; no hard edge; the coin and diamond stay inside the frame. Pass; no change.
+- Item 2, claim card at 320 px: 251 px tall (set 328); its padding is unchanged. Recorded.
+- Items 1, 4 and 5: item 1 waits on the features lane; item 4 runs after a change; item 5 (tile corner radius at 1280) carried to the next set.
+- Next: item 5 (tile frame corner radius at 1280).
+
+## Three-hundred-and-thirty-third set (2026-12-04): tile corner clean; queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, tile corner at 1280 px (2x crop): the gold border curves evenly and the art sits inside with no gap. Pass; no change.
+- Queue closed: items 2, 3 and 5 pass; item 1 waits on the features lane; item 4 runs after a change (none made).
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the ENTER button's pressed state (`:active`) at 390 px: its transform and shadow change is visible and under 2 px of movement. Check: measured offset recorded.
+  3. Vision: the tile's `.shine` sweep on hover at 390 px does not cover the title text (pointer-events and z-order, as in set 319 at 1280 px). Check: measured recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the featured card's `:focus-visible` outline at 390 px (keyboard focus ring visible against its gradient). Check: screenshot and review recorded.
+- Next: item 2 (ENTER pressed state at 390).
