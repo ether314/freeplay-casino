@@ -32158,3 +32158,65 @@ Queue, each with its files and check:
 - Queue item 2 (ui makes the change itself) starts after two sets without a games reply. This is set 1 of 2.
 - Vision (for later, each with a check): (a) the dot-start kind in `audit.cjs` once the pills are fixed; (b) the Five Card boost pills read as balanced pairs at 390 px (check: `shots` by eye plus the dot-start result); (c) the lobby's ENTER labels align across a 1024 px row (check: `name-check`-style measure of `.tile-play` tops); (d) the progress card's two buttons share a height at 390 px (check: `pgfold.cjs` measure equal heights); (e) the keno board lamp row fits 288 px (check: 320 px screenshot, the art lane's request in cross-lane.md).
 - Next: set 430 checks the games reply again, then takes queue item 2 if it is still open.
+
+## Four-hundred-and-thirtieth set (2026-12-04): queue item 2, Five Card's dot fixed by the ui lane
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Games reply: none (no games entry after the dot-start line). The two-set wait ends here, so queue item 2 starts.
+- Change (cross-lane, text only, `js/games/fivecard.js` line 44): a no-break space before the middle dot in each `.ck-pay`, as the games lane already does in Crown Wild Triple.
+- Check: `dot-start.cjs --ids fivecard,fivecardboost --widths 320,390`: 0 findings, exit 0. Pass. `audit.cjs --ids fivecard,fivecardboost --widths 320,390`: clean, exit 0. Pass.
+- Left for the games lane: the other 36 findings at 320 px (routes listed in cross-lane.md). Queue item 3 (add `dot-start` to the audit) waits until those are zero.
+- Next: queue item 2 continues file by file (triple, nudge, bellbonus, stardouble, diceduel, ...), one file per section, each with its `--ids` check.
+## Four-hundred-and-thirty-first set (2026-12-04): closes set 429; four pass, one recorded limit
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 RECORDED LIMIT, no change: `fold-check.cjs --width 320 --height 568`: mines and minesboost Start bottom at 840 px (fold 568). The mines screen is taller than a short phone; this is the height limit recorded before.
+- Item 2 PASS: `landscape-check.cjs --ids mines`, 2 screens, 0 sideways, 0 main actions below the viewport.
+- Item 3 PASS: `tap-size.cjs --width 533 --ids keno,dice,roulette`, 156 targets, 0 under 44 px.
+- Item 4 PASS: `audit.cjs keyboard --ids dice,roulette`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs contrast --ids mines,minesboost`, clean on 4 screens at 390 and 1280 px.
+- Fold check measurement note: one run at 390 by 844 reported minesboost Start at 850 px. Two later runs reported 0 folds, and a probe measured 844 px. The earlier figure is a transient measurement, so no change was made.
+- No css or js change this set.
+- Queue for set 430, five items, each with its check:
+  1. Return text on the lobby tiles: each "N% return" matches its note. Check: `node tools/ui/return-text.cjs --lobby`, exit 0.
+  2. Title sizes: at most two game-title sizes per width. Check: `node tools/ui/title-sizes.cjs`, exit 0 or a recorded list.
+  3. Names: each game heading and Paytable names its lobby tile. Check: `node tools/ui/name-check.cjs`, exit 0.
+  4. Focus return on keno and mines at 320 px. Check: `node tools/ui/focus-return.cjs --width 320 --ids keno,mines`, exit 0.
+  5. Small text on keno and mines at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,mines`, exit 0.
+- Next: item 1 of set 430 (lobby tile return text).
+
+## Four-hundred-and-thirty-first set (2026-12-04): queue item 2 continues, Triple Seven fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Change (cross-lane, text only): `js/games/triple.js` line 134 and `js/games/triple-boost.js` line 11, a no-break space before the middle dot in each pill's text.
+- Check: `dot-start.cjs --ids triple,tripleboost --widths 320,390`: 0 findings, exit 0. Pass. `audit.cjs --ids triple,tripleboost --widths 320,390`: clean, exit 0. Pass.
+- Remaining from the list of 36 at 320 px: nudge, nudgeboost, bellbonus, bellbonusboost, stardouble, stardoubleboost, diceduel, diceduelboost, tworeel, tworeelboost, faces, facesboost, aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, fivecardboost (now 0 at 320 px? re-measured in set 432), and the games files that hold them.
+- Next: set 432 re-measures the full list with `dot-start.cjs --widths 320,390` and takes the next file in the list (nudge, then bellbonus).
+## Four-hundred-and-thirty-second set (2026-12-04): closes set 430; all five pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `return-text.cjs --lobby`, 254 tiles stating a return, 240 compared with the header, 0 mismatches. The "NO RETURN ON SCREEN" lines are screens with no return in their header, reported for information.
+- Item 2 PASS: `title-sizes.cjs`, 283 routes at 1280 px, two title sizes (26 px and 30.4 px).
+- Item 3 PASS: `name-check.cjs`, every page heading names its route.
+- Item 4 PASS: `focus-return.cjs --width 320 --ids keno,mines`, 2 dialogs opened and closed by Escape, focus returned each time.
+- Item 5 PASS: `small-text.cjs --below 11 --ids keno,mines`, 0 text elements under 11 px.
+- No css or js change this set.
+- Queue for set 431, five items, each with its check:
+  1. Lobby and game screens at 320 and 360 px: no layout findings. Check: `node tools/ui/audit.cjs --widths 320,360`, exit 0.
+  2. Arcade stat boxes at 390 px: values inside their boxes. Check: `node tools/ui/arcade-hud.cjs --widths 390`, exit 0.
+  3. One-word last lines at 390 and 1280 px. Check: `node tools/ui/text-widows.cjs --widths 390,1280`, exit 0.
+  4. Desktop tap sizes on the lobby at 1280 px. Check: `node tools/ui/tap-size.cjs --width 1280 --ids lobby`, exit 0.
+  5. Keyboard on the lobby. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+- Next: item 1 of set 431 (layout audit at 320 and 360 px).
+
+## Four-hundred-and-thirty-third set (2026-12-04): closes set 431; all five pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs --widths 320,360`, clean on 280 game screens and the lobby.
+- Item 2 PASS: `arcade-hud.cjs --widths 390`, 9 routes, no overflow or null text.
+- Item 3 PASS: `text-widows.cjs --widths 390,1280`, 3097 paragraphs and titles, 0 one-word last lines.
+- Item 4 PASS under the tool's rule: `tap-size.cjs --width 1280 --ids lobby` exits 0. Five lobby filter tabs are 36 px tall at 1280 px (157, 112, 166, 196 and 138 px wide). Desktop mouse targets are held to 36 px in the notes (V9ag-5); the 44 px rule is the phone rule. No change.
+- Item 5 PASS: `audit.cjs keyboard --ids lobby`, clean on the lobby.
+- No css or js change this set.
+- Queue for set 432, five items, each with its check:
+  1. Contrast on the lobby at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  2. Keyboard on keno and mines at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
+  3. Landscape at 360 by 740 px for the lobby and the play screens. Check: `node tools/ui/landscape-check.cjs --viewports 740x360 --ids lobby,dice,keno`, exit 0 or a recorded limit.
+  4. Picture gaps at 320 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (it runs at 390; this run records the 320 result by a width flag if the tool has one, else the note says so).
+  5. Return text on game paytables again after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+- Next: item 1 of set 432 (lobby contrast at 390 and 1280 px).

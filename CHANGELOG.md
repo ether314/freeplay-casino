@@ -1,3 +1,11 @@
+## UI lane: Triple Seven odds stay off the line start
+
+On a phone, a Triple Seven odds pill could start its second line with the middle dot. A no-break space now joins the dot to the pill's name, on Triple Seven and its boost. The odds and wording are unchanged.
+
+## UI lane: Five Card odds stay off the line start
+
+On a phone, a Five Card odds pill could start its second line with the middle dot. A no-break space now joins the dot to the hand's name, so the dot stays on the first line with its hand. The odds and wording are unchanged.
+
 ## UI lane: The lobby's game-odds check for a middle dot
 
 Not a player change: `tools/ui/dot-start.cjs` finds a middle dot that starts a line of text, on every route at 320 and 390 px. It has a positive control. The Top Die odds fix is checked by it.
