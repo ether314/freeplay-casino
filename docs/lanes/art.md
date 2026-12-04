@@ -9689,9 +9689,19 @@ Queue, three-hundred-and-ninety-first (2026-12-04)
 
 RESULT (2026-12-04): exit 0, out 0 at both sizes. 1920 by 1080 at 1.5x: 16 sprites, min 0.99, max 1.3; 1280 by 800 at 1.5x: 16 sprites, min 0.99, max 1.29. No parked row, no new out-of-band row. The flat hero is not reached by the 224 change (it draws from its own srcset). Report: scratchpad `q391-sprite-webgloff-15.txt`.
 
-Queue 391 item 1 is running in the background (`art-bands.sh` with default sizes, output in scratchpad `q391-bands-default.txt`), with one wait armed on its pid in `.git/lane-waiting`.
+Queue 391 results (2026-12-04)
+1. Band check at the default sizes, WebGL on, one background run: DONE. `ART BANDS: every part at or above 39 dB`, exit 0. All 14 sizes times 3 parts (42 result lines) read every icon or copy at or above 39 dB; no copy under the bar, so no finding. The run took over an hour. The first wait hit its one-hour background limit while the check was still running, so it was re-armed (the check itself was not restarted). Report: scratchpad `q391-bands-default.txt`.
+2. Sprite ratio, WebGL off, 1.5x desktops: DONE (above).
+3. ui reply check: DONE at origin/main 23abae87. Since 9d9a56e1 the lobby, ui, shared and cross-lane changes are: this lane's 224 change (`ee6c934e`, with its cross-lane row); the ui lane's `css/app.css` (13 lines: Tab focus and bet chips on six games) and two UI entries in CHANGELOG.md; and the ui lane's own notes, `docs/lanes/ui.md`. No lobby change from another lane.
 
-Next: queue 391 item 1 (finish the wait, read the result, record it here).
+Note (person-only, REVIEW.md): another art session writes to this file on `main` (queues 342 to 346, commit `0a38263a` and later), and this branch's file also carries a second "forty-first" block. The queue numbers overlap. This session does not renumber the other session's blocks; it numbers its own from 392.
+
+Queue, three-hundred-and-ninety-second (2026-12-04)
+1. The 224 tile copy at the low end of its range (1.4 dppx). Queue 390 item 2 measured it at 184 to 191 and at 150 and 160 device px, but the media range runs from 1.4 dppx, where the tile draws about 170 device px. Run `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1280x800@1.4,1920x1080@1.4,1024x768@1.4` (foreground, timeout 580 s) to read the drawn device px and the copy each size takes; then measure the `diamond-224.webp` PSNR at each drawn px with the tool the 390 build used (`tools/assets/diamond-136.py`, which prints the PSNR per size). Check: every 224 tile draw at or above 39 dB and at a ratio of 0.9 to 1.5. A miss is recorded here; a fix is a cross-lane change.
+2. The coin-192 watch row, from the 2026-12-04 block of queue 341, item 1 (not yet run): measure a lossless 192 copy against `coin.webp` in scratch (Lanczos on RGBa, lossless method 6, as the crown test) at 185, 191 and 200 px, with the current file's bytes. Replace the copy only if the lossless one gains at least 1 dB at 191 px and its bytes are under 1.5 times the current file (the decision in that item). Check: the numbers and the decision here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 391 item 3, at 23abae87; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 392 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
