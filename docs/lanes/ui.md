@@ -31729,4 +31729,12 @@ Queue, each with its files and check:
   5. The roulette Spin button is in view at 390 by 700. Check: same as item 3 for `Spin`.
 - Next: item 1 of set 408 (long lobby titles on one line).
 - 2026-12-04: set 408. Item 1 DECISION, no change: 26 of 280 tile titles are two lines at 390. The tiles reserve two lines on purpose (`.tile-title` min-height 3em, app.css:789 and 795) so every tile keeps one height. Tried letter-spacing 0.02em at phone widths: 17 two-line titles remain, and no smaller size removes the rest without hurting legibility. Kept as is. Item 2 PASS (hero title two lines at 390 by 700). Item 3 RECORDED LIMIT (mines Start bottom at 856 px on 390 by 700; same class as the 568 px limit in set 404). Item 4 RECORDED LIMIT (keno Play bottom at 1458 px on 390 by 700: it sits in the sticky bet panel, reachable by scrolling, not in view without it). Item 5 PASS (roulette Spin bottom at 688 px on 390 by 700).
+- 2026-12-04: set 409 closed (functional control checks, Playwright, 390 by 844). Item 1 PASS (lobby search 'zzzqqq': 'No games match' shown). Item 2 PASS (keno: Quick pick gives '10 of 10 picked', Clear gives '0 of 10 picked'). Item 3 PASS (dice: ½ is enabled at the default 500 bet; the rule disables it below 200, so the first draft's expectation was wrong and is corrected). Item 4 PASS (roulette: Clear is enabled with a bet on a spot and disabled after it clears). Item 5 PASS (mines: '10 mines' moves aria-pressed from the first choice to the third).
+- Queue for set 410, five items, each with its check:
+  1. Lobby filter: choosing 'Slots' shows only slot tiles. Check: every visible `.tile` has `data-cat` 'slots' after the click.
+  2. Lobby: clearing the search with Escape restores all 280 tiles (already in set 384; re-run). Check: `.tile` count is 280 after Escape.
+  3. Dice: 'Roll over' changes the target text. Check: the `.dice-target` text starts 'Win if the roll is above' after the click.
+  4. Mines: the 'Cash out' button is disabled before any reveal. Check: disabled after Start with no picks.
+  5. Keno: 'Play' is disabled until 10 numbers are picked. Check: disabled at 0 and at 9 picks, enabled at 10.
+- Next: item 1 of set 410 (lobby filter).
 
