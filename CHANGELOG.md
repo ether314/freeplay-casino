@@ -1,3 +1,7 @@
+## UI lane: Crash's RECENT label waits for the first round
+
+- Crash: the "RECENT" label no longer shows above an empty history on a first visit. It appears with the first round's results. (UI-L497-1, `css/app.css`.)
+
 ## UI lane: Wheel's table headers are 12 px on a landscape phone
 
 The Wheel's table headers were 11 px at 769 px and wider (the base rule in `css/bonus.css`, cross-lane, logged). They are 12 px now. The 12 px text check is clean at 1280 by 800, 768 by 1024 and 844 by 390 (0 items each), and the Wheel landscape check and the 390 px audit are clean.
