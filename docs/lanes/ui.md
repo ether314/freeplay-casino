@@ -32981,6 +32981,9 @@ Queue, each with its files and check:
   4. The lobby's `.tile-play` ENTER pill keeps 44 px at 1280 px on a tile whose name runs to two lines. Check: the pill height on the longest-name tile at 1280 px is at least 44 px.
   5. The filter chips' text colour passes the lobby contrast audit at 390 px under prefers-contrast: more. Check: `audit.cjs contrast --ids lobby` with the setting emulated through `Emulation.setEmulatedMedia` exits 0 (the setting already has rules, UI-V380-1).
 - Next: set 461 takes Vision item 3 (subtitle separator scan).
+- Set 460 item 5 done (2026-12-04): `tools/ui/audit.cjs` gained an opt-in `AUDIT_MEDIA_CONTRAST=<value>` (shared tooling; unset, nothing changes). It calls `page.emulateMedia({ contrast })` on each contrast page. `AUDIT_MEDIA_CONTRAST=more node tools/ui/audit.cjs contrast --ids lobby` at 390 and 1280 px: "CONTRAST: clean (2 screens at 390, 1280 px)", exit 0. Recorded.
+- The set 462 queue below is what runs next; this item does not change it.
+
 
 ## Four-hundred-and-sixty-second set (2026-12-04): closes set 459 (dock probes, keyboard pass; one flaky fold reading recorded); queues set 460
 - Usage: weekly figure: not visible; five-hour figure: not visible.
