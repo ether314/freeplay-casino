@@ -7,7 +7,8 @@ crystals throw forward. The wall and the horizon strip are not touched.
 
 It works from the shipped pictures, which already have the contact shadows on them, so run it once and do NOT run
 `gemrush-contact.py` again (it would shade the bases twice). Each picture is changed on its floor rows only:
-  - `stage-gem.webp` (1280 by 800), WebP quality 90 (method 6), as shipped
+  - `stage-gem.webp` (1280 by 800), WebP quality 90 (method 6), as shipped in round 25. Superseded (queue 401 item 2): the 1x is now
+    one encode of the pooled PNG, by `stage-gem-1x-pooled.py`. Do not run this file for the 1x again: it would pool the 1x twice.
   - `stage-gem-2x.webp` (2560 by 1600), WebP quality 80, as shipped
   - `stage-gem-tablet.webp` (1536) and `stage-gem-tablet-1x.webp` (768), resized from the new 2x, quality 85, as shipped
 Checks before anything is written: the wall rows are identical, the floor under each pool lifts at least 4 levels, no pixel lifts

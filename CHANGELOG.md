@@ -1,3 +1,7 @@
+## Art lane: the desktop stage's horizon line is sharper
+
+The desktop stage picture was encoded twice, which softened its thin horizon line most. The line now reads 38 dB against its master (it was 28), and the wall above it 40.5 dB (it was 38.9). The floor's light pools are unchanged. The picture is 6 KB larger.
+
 ## Art lane: the Boost spin gem and the Boost crest are sharper
 
 The copper spin gem and the copper crest on the Gem Rush Boost machine were drawn from lossy copies, so their edges softened. On a desktop the spin gem reads 50 dB at 1x (was 37) and 45 dB at 2x (was 39); on a phone at 2x it reads 42 dB (was 37). The lobby's Boost crest reads 42 dB at 1x and 41 dB at 2x (was 35 and 37). A desktop at 2x downloads about 14 KB more for the spin gem, the price of the margin; the other copies are small.
