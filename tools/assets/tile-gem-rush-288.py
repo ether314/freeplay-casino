@@ -12,6 +12,9 @@ transparent edges and a glow, and lossy encoding of the colour under them costs 
 
 Written only when the copy reads 41 dB or more at each measured box and weighs no more than 1.25 times the 384 copy.
 
+Superseded for the 1.5x density by tile-gem-rush-240.py (art queue 427 item 2): js/lobby.js no longer ships this copy. It is kept
+because tile-gem-rush-224.py reads its size as the byte reference.
+
 Usage: python3 tools/assets/tile-gem-rush-288.py     (run from the repo root; needs Pillow with WebP support and numpy)
 """
 import io
