@@ -24204,3 +24204,13 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Add the progress route to the small-text list, the same way as UI-W429-1 (`tools/ui/small-text.cjs`). Check: `small-text.cjs --width 390 --height 844 --below 11` counts the progress route, and the count is recorded.
 2. Check the other `audit.cjs list` gaps: list every route the lane's checks can reach that the audit list omits (`audit.cjs list` vs the progress route). Check: the list of omitted routes is written in the notes, with the ones that matter fixed.
 - Next: twelfth-set item 1 (small-text covers progress).
+## Twelfth Vision set results (2026-12-04)
+- 1. Small text now counts the progress route: `small-text.cjs --width 390 --ids progress` covers 1 route, 0 under 11 px. Pass. (Found and fixed in UI-W429-2: the list is `audit.cjs list`, which omits progress.)
+- 2. Routes the audit list omits: `arcade` and `play-money` (plus `progress`). Found from the app's own page routing in `js/main.js`. Covered now: `headings.cjs` and `small-text.cjs` add all three (headings: clean, 3 routes; small text: 0 under 11 px, 3 routes). The layout audit found 2 "play money in the copy" findings on `play-money`, a bug in the copy rule: the rule's own comment says the wording belongs on that page. Fixed (UI-W429-3, `tools/ui/audit.cjs`): the rule skips `#/play-money` only. Now the three pages are clean (exit 0), and the rule still applies to every other page.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Thirteenth Vision set (2026-12-04), each with its check
+1. The `source` audit (no browser) on the current tree: `audit.cjs source --report FILE`. Check: exit 0, recorded.
+2. Heading order on the whole route list now that arcade and play-money are in it: `headings.cjs` (full run). Check: exit 0, recorded (it was 281 routes before, now 283).
+3. The layout audit on arcade and play-money at 1024 (`audit.cjs --ids arcade,play-money --widths 1024`). Check: exit 0.
+- Next: thirteenth-set item 1 (source audit).
