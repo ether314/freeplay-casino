@@ -25836,3 +25836,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The balance element was not counted: it is inside the header's controls, and the outermost rule drops it when a control contains it.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Five Vision items of the batch (ninetieth to ninety-fourth sets) are checked. The next set is the ninety-fifth: a fresh review from the lane goal at 320 by 568 px, with five new items written from what it finds, then the first one started.
+
+## Ninety-fifth set (2026-12-04): fresh review at 320 by 568 px; five new Vision items
+- `audit --ids lobby,dice,roulette,progress --widths 320`: `AUDIT: clean (4 game screens and the lobby)`, exit 0. No sideways scroll, undersized target, clipped dialog or gutter fault on these four screens at the narrowest width. Nothing to fix in this review.
+- Observation for the next session: the layout checks now pass on every route tried at 320 to 1600 px. Remaining value is more likely in contrast under animated art and in the dialogs' copy, not the layout. The next items below keep to the lane's files.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Dialog body text at 320 px: no paragraph in "Your numbers" ends with a one-word line (`dialog-widows.cjs`, exit 0).
+  2. Lobby search placeholder text at 320 px: contrast of the placeholder against the field at least 4.5:1 (`contrast --ids lobby --widths 320`, clean).
+  3. Game screen "Paytable" dialog's first control has focus on open at 320 px on gem3d (probe `document.activeElement` inside the dialog).
+  4. Lobby tile hover at 1280 px: the tile's gold border (or lift) is visible against the tile's neighbour (screenshot read, one shot, scratchpad only).
+  5. Progress page "Your numbers" card heading at 390 px: the heading is at least 18 px and does not wrap to a single word on its last line (`text-widows --widths 390`, exit 0).
+- Next: the ninety-sixth set, Vision item 1 (dialog widows at 320 px, `dialog-widows.cjs`).
