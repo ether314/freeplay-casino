@@ -28897,3 +28897,18 @@ Queue, each with its files and check:
   4. Arcade HUD at two widths: `arcade-hud.cjs --widths 320,390` exits 0.
   5. Lobby contrast at 1280 regression: `audit.cjs contrast --ids lobby --widths 1280` exits 0.
 - Next: Vision item 2 (`audit.cjs keyboard --ids wheel,dice`).
+
+## Two-hundred-and-fifty-second set (2026-12-04): Vision queue items 2 to 5 pass; landscape bonus still running
+- Queue item 2, `audit.cjs keyboard --ids wheel,dice`: exit 0, clean (2 screens). Pass.
+- Queue item 3, `return-text.cjs`: exit 0; 283 routes; 239 header returns; 219 body returns checked; mismatches 0. Pass.
+- Queue item 4, `arcade-hud.cjs --widths 320,390`: exit 0; no overflow or null text on 9 arcade routes. Pass.
+- Queue item 5, `audit.cjs contrast --ids lobby --widths 1280`: exit 0, clean. Pass.
+- Still running: Hold and Win at 844 by 390 (pid 2085, the set 247 landscape check). No output yet; result goes in set 253.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Wheel layout at 320: `audit.cjs --ids wheel --widths 320` exits 0.
+  2. Title sizes per width: `title-sizes.cjs` exits 0 (at most two sizes per width).
+  3. Tablet layout for two games: `audit.cjs --ids dice,keno --widths 768` exits 0.
+  4. Keyboard focus on the progress and arcade pages: `audit.cjs keyboard --ids progress,arcade` exits 0.
+  5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
+- Next: Vision item 1 (`audit.cjs --ids wheel --widths 320`).
