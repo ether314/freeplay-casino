@@ -10692,3 +10692,14 @@ Queue, three-hundred-and-ninety-seventh (2026-12-04)
 1. Quick pass without sins at 1280 by 720 at 2x, 1440 by 900 at 1x, 1920 by 1080 at 1x: `SKIP_SINS=1 SIZES="1280x720@2 1440x900@1 1920x1080@1" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 2. Quick pass without sins at 1366 by 768 at 1.75x, 1536 by 864 at 1.25x, 1600 by 900 at 1.25x (1536 by 864 is not yet run): `SKIP_SINS=1 SIZES="1366x768@1.75 1536x864@1.25 1600x900@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Quick pass without sins at 2560 by 1440 at 2x, 3840 by 2160 at 1.25x, 1280 by 1024 at 1.5x (1280 by 1024 is not yet run): `SKIP_SINS=1 SIZES="2560x1440@2 3840x2160@1.25 1280x1024@1.5" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-seventh, results (2026-12-04)
+1. Quick pass without sins at 1280 by 720 at 2x, 1440 by 900 at 1x, 1920 by 1080 at 1x: DONE, every part at or above 39 dB.
+2. Quick pass without sins at 1366 by 768 at 1.75x, 1536 by 864 at 1.25x, 1600 by 900 at 1.25x: DONE, every part at or above 39 dB.
+3. Quick pass without sins at 2560 by 1440 at 2x, 3840 by 2160 at 1.25x, 1280 by 1024 at 1.5x: DONE, every part at or above 39 dB.
+Note: the sweeps have passed at every size since the 390 by 844 at 3x diamond fix (queue 391). The next queue adds sizes that are not yet measured, and the phone sprite gems are the watch row.
+
+Queue, three-hundred-and-ninety-eighth (2026-12-04)
+1. Quick pass without sins at 1440 by 810 at 1.5x (a 16:9 window not yet run), 1280 by 900 at 1.25x (not yet run), 1680 by 1050 at 1.25x (not yet run): `SKIP_SINS=1 SIZES="1440x810@1.5 1280x900@1.25 1680x1050@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Quick pass without sins at phone widths not yet run: 375 by 667 at 2x, 414 by 896 at 2x, 393 by 852 at 3x: `SKIP_SINS=1 SIZES="375x667@2 414x896@2 393x852@3" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Quick pass without sins on a sideways phone: 844 by 390 at 3x, 915 by 412 at 2.625x, 667 by 375 at 2x: `SKIP_SINS=1 SIZES="844x390@3 915x412@2.625 667x375@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
