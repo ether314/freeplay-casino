@@ -24168,3 +24168,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Focus return at 390 for the progress page's Export and Import buttons (a probe: focus, press Enter-equivalent open, Escape, check focus). Check: focus back on the opener.
 5. Title check on the progress and lobby routes (`title-check.cjs`). Check: exit 0.
 - Next: tenth-set item 1 (lobby keyboard at 1280).
+## Tenth Vision set results (2026-12-04)
+- 1. Lobby keyboard at 1280: clean (1 screen), exit 0. Pass.
+- 2. Progress table text contrast at 390: 27 measured, lowest 17.94:1, exit 0. Pass.
+- 3. Paytables (`return-text --paytable`): 11 opened, 10 returns checked, 0 mismatches, exit 0. Pass.
+- 4. Focus return on the progress page's Reset progress button (probe, 390 px): the dialog opens, Escape closes it, focus is back on "Reset progress…". Pass.
+- 5. Title check (progress and lobby, all 280 game routes): 0 mismatches, exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Eleventh Vision set (2026-12-04), each with its check
+1. Progress route keyboard at 320 (`audit.cjs keyboard --ids progress --widths 320`). Check: exit 0, recorded.
+2. Progress route contrast audit at 390 and 1280 (`audit.cjs contrast --ids progress`). Check: exit 0, recorded.
+3. Progress route layout at 1024 (`audit.cjs --ids progress --widths 1024`). Check: exit 0, recorded.
+4. Small text on the progress route at 390 below 11 px (`small-text.cjs --below 11`, then the progress rows). Check: any count named and fixed, or recorded as zero.
+5. Heading order of the progress page with its Settings region (`headings.cjs --ids progress`). Check: exit 0.
+- Next: eleventh-set item 1 (progress keyboard at 320).
