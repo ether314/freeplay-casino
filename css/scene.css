@@ -969,3 +969,16 @@ body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { backgrou
 @media (prefers-reduced-motion: reduce) { .tile-frame:has(> .art-boost) > .badge { animation: none; } }
 
 .stage.machine-gem-rush.boost .reels { background-color: rgb(200, 60, 55); background-blend-mode: overlay; }
+
+/* UI-L205-1: the Gem Rush HUD centred its cells vertically, so the taller WIN cell (its amount is set larger) lifted its label 3 to 4 px above BALANCE's. The cells now align at the top, so BALANCE and WIN labels share one line. */
+.machine-gem-rush .hud { align-items: start; }
+
+/* UI-L206-1: on a phone about 844 px tall, the Gem Rush TOTAL BET row started at 827 px, so its stepper (848 to 892 px) sat below the fold. The spacing between the win strip, the Turbo and Auto row and the HUD is trimmed on short phones, which brings the row up by about 22 px. The reels and Spin keep their size. Recorded as a height limit in the lane notes: the row still starts below the fold at 844 px. */
+@media (max-width: 480px) and (max-height: 860px) {
+  .machine-gem-rush .win-lines { margin-top: 6px; }
+  .machine-gem-rush .pm-tools { margin-top: 6px; }
+  .machine-gem-rush .hud { margin-top: 6px; padding-top: 8px; padding-bottom: 8px; }
+}
+
+/* UI-L207-2: a WIN above about ₿1,000 (₿12,500.00 is 152 px at 30 px) is wider than the WIN cell (112 px at 320, 145 px at 390) and spilled into the next cell. The games set the class long on the amount when its text is over eight characters (cross-lane request, docs/lanes/cross-lane.md). At 18 px the longest amount (₿999,999.00, 176 px at 30 px) is 106 px and fits at 320. The default 30 px is unchanged for shorter amounts. */
+.machine-gem-rush .hud-cell.win .win-amount.long { font-size: 18px; }

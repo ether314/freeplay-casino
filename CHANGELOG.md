@@ -1,4 +1,26 @@
 ## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways
+## UI lane: a long WIN amount is set smaller on a phone (ready, waiting on the games lane)
+
+On a phone, a WIN above about ₿1,000 was wider than its cell and spilled into the next one. The stylesheet now sets a smaller size (18 px) for a WIN amount with the class long. The games lane has been asked to add that class when the amount is over eight characters (cross-lane request logged). Until it does, the amount draws at 30 px as before.
+
+## UI lane: the Gem Rush bet row starts higher on a phone 844 px tall
+
+On a phone about 844 px tall, the Gem Rush TOTAL BET row started at 827 px, so its stepper sat below the fold. The gaps above the win strip, the Turbo and Auto row and the HUD are now smaller on phones up to 480 px wide and 860 px tall, so the row starts at 809 px and Spin is fully on the first screen. The stepper still sits 30 px below the fold at that height; that is recorded as a height limit. Checked: the layout audit on the slots route at 320, 390 and 1280 px is clean.
+
+## UI lane: the Gem Rush labels share a top line
+
+On the Gem Rush screen, the BALANCE and WIN labels were 3 to 4 px apart at 320 and 390 px, because the taller WIN cell was centred. The HUD cells now align at the top, so both labels and both values sit on one line. Checked: the layout audit on the slots route at 320, 390 and 1280 px is clean.
+
+## UI lane: the dice scale's 50 sits at the middle of the track
+
+On dice, the middle label of the 0, 50, 100 scale sat about 8 px left of the track's midpoint at 320 px. It is now centred on the midpoint, and the 0 and 100 labels keep their ends. Checked: the layout audit on dice at 320, 390 and 1280 px is clean.
+
+## UI lane: the Lucky Wheel's bet amount has room from its button on a phone
+
+On a phone from 380 to 560 px the bet amount now sits 8 px from the ½ button instead of 4 px. Spin keeps about 30 px from the edge at 390 px. Checked: the layout audit on the wheel at 320, 390 and 1280 px is clean.
+
+## Art lane: the lobby's crest and symbols are sharper on a phone held sideways at 3x
+## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways at 3x
 
 On a phone held sideways at 2x or 3x (844 by 390), the lobby's symbols drew copies 1.5 to 1.75 times their size, and at 3x the Gem Rush crest drew a copy 1.6 times its size. Now the symbols draw the 192 copy at 2x and the 288 copy at 3x (the crown its 256 at 3x), and the 3x crest draws a 240 copy. The copies hold up at this size but carry a little less detail, and the symbols load a third or more less data. Portrait phones are essentially unchanged.
 

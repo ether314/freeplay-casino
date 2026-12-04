@@ -1260,7 +1260,7 @@ const scenarios = {
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
     let page = await t.page({ seed: { games: Object.fromEntries(tables.slice(0, 7).map((id) => [id, { rounds: 1, wagered: 100, won: 0, biggest: 0 }])), arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 } } } });
     await open(page, t.base, '#/');
-    t.check('ten different games unlock Well travelled', !!(await state(page)).achievements['variety-10'], JSON.stringify(Object.keys((await state(page)).achievements)));
+    t.check('ten different games unlock Well traveled', !!(await state(page)).achievements['variety-10'], JSON.stringify(Object.keys((await state(page)).achievements)));
     page = await t.page({ seed: { games: Object.fromEntries(tables.slice(0, 6).map((id) => [id, { rounds: 1, wagered: 100, won: 0, biggest: 0 }])), arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 } } } });
     await open(page, t.base, '#/');
     // Nothing is saved when nothing unlocks, so a missing save means no achievement.
@@ -1788,11 +1788,11 @@ const scenarios = {
   },
 
   async arcadeach(t) {
-    // Two mini-game achievements at their goal: High Striker 150 (Dead centre), Lockpick 80 (Safecracker). One point short does not unlock.
+    // Two mini-game achievements at their goal: High Striker 150 (Dead center), Lockpick 80 (Safecracker). One point short does not unlock.
     const at = await t.page({ seed: { arcade: { best: { strike: 150, lockpick: 80 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
     await open(at, t.base, '#/');
     const got = (await state(at)).achievements || {};
-    t.check('a perfect High Striker unlocks Dead centre', !!got['strike-150'], JSON.stringify(Object.keys(got)));
+    t.check('a perfect High Striker unlocks Dead center', !!got['strike-150'], JSON.stringify(Object.keys(got)));
     t.check('three guesses in Lockpick unlock Safecracker', !!got['lockpick-80'], JSON.stringify(Object.keys(got)));
     const short = await t.page({ seed: { arcade: { best: { strike: 149, lockpick: 70 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
     await open(short, t.base, '#/');
@@ -1800,7 +1800,7 @@ const scenarios = {
     t.check('one point short unlocks neither', !not['strike-150'] && !not['lockpick-80'], JSON.stringify(Object.keys(not)));
     await open(short, t.base, '#/progress');
     const text = (await short.locator('.pg-achs').textContent()) || '';
-    t.check('the Progress page shows the fraction for Dead centre', text.includes('149 of 150 points'), text.slice(0, 120));
+    t.check('the Progress page shows the fraction for Dead center', text.includes('149 of 150 points'), text.slice(0, 120));
   },
 
   async pickregular(t) {
