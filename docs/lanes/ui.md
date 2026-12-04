@@ -26366,3 +26366,9 @@ Queue, each with its files and check:
 - Decision: no changes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-forty-ninth set, queue item 2 (lobby hero h1 at 320 px fits: scrollWidth equal to clientWidth on `.hero h1`).
+
+## Hundred-and-forty-ninth and -fiftieth sets (2026-12-04): queue items 2 and 3
+- Item 2, lobby hero h1 at 320 px: scroll width 244 equals client width 244, right edge 282 inside 320. Fits. Passes.
+- Item 3, filter pill gaps at 390 px: measured 6 px row and column gaps (the 2-column grid and the flex row both take the one `.filters` gap). That is too tight for 44 px pills. Changed `.filters { gap: 6px }` to 10px in the phone media block (css/app.css, UI-L149-3). Re-measured: row gaps 10 and 10, column gaps 10 and 10. Audit `--ids lobby --widths 320,390` exit 0. Passes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-first set, queue item 5 (lobby tile blurb at 1280 px: at most 2 lines per `.tile-blurb`, Range count), then item 2 of the next queue.

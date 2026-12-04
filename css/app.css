@@ -669,7 +669,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .game-head > .small { flex: 1 0 100%; order: 3; text-align: left; }
 
   .hero-eyebrow { font-size: 11px; letter-spacing: 0.06em; padding: 3px 10px; }
-  .filters { gap: 6px; }
+  .filters { gap: 10px; } /* UI-L149-3: 6 px left the 44 px pills almost touching; 10 px separates them */
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
 
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
