@@ -9790,7 +9790,9 @@ Queue, four-hundredth (2026-12-04)
 2. The 1 px and 3 px `coin-stack` copies (14.1 and 14.8 dB at native size): find out whether any page draws them, from item 1's probe. If none does, retire the two files from the repo and say so here; if one does, measure it at that px. Check: the probe's answer, written here, and either the removal (committed) or the measured px and PSNR.
 3. The 15 lossy masters with no PNG and the missing `logo-gem-rush-boost` master: for each, the copies that the probe draws and the master they read. A master with no PNG cannot be checked against the truth, so it stays as the reference and is listed. The missing master is a real gap: find which file the page draws for the boost logo, and either make the master or repoint the copies (a fix only if the drawn copy is wrong). Check: the list here, each entry with its reason, and the boost logo's file name and its drawn px.
 
-Next: queue 399 item 3.
+3. The 3x tile source: DONE, a cross-lane change (`2561c480`, `js/lobby.js` line 80, the ui lane's file; row in `cross-lane.md`). A lossless 462 copy, `assets/machine/tile-gem-rush-462.webp` (142,064 B), reads 67.6 dB against the PNG at 462 px and 65.7 against the 576 reference the tool uses, so both checks pass (45 dB or more, 150 KB or less). The 3x lobby load is 142 KB rather than 210 KB. The 576 stays as the tool's reference and is no longer served by the lobby. The smoke test runs with the ship below. Scratchpad `q399-tile462.txt`.
+
+Next: queue 400 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
