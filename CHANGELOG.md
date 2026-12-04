@@ -1,6 +1,6 @@
-## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways at 3x
+## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways
 
-On a 3x phone held sideways (844 by 390), the lobby's Gem Rush crest drew a copy 1.6 times its size, and the symbols drew the 384 copy at about 1.5 times. Both now draw copies sized for their tiles: the crest a 240 copy, the symbols the 288 copy (the crown its 256). The copies hold up at this size but carry a little less detail, and the symbols load about a third less data. Portrait phones and 1x and 2x screens are unchanged.
+On a phone held sideways at 2x or 3x (844 by 390), the lobby's symbols drew copies 1.5 to 1.75 times their size, and at 3x the Gem Rush crest drew a copy 1.6 times its size. Now the symbols draw the 192 copy at 2x and the 288 copy at 3x (the crown its 256 at 3x), and the 3x crest draws a 240 copy. The copies hold up at this size but carry a little less detail, and the symbols load a third or more less data. Portrait phones are essentially unchanged.
 
 "Reset progress…" on the progress page had the same outline as Export and Import. It now has a red-brown edge and warm text, and the same size and position. The confirmation dialog is unchanged. Checked: the two buttons' styles differ, no page errors, and the progress route's contrast audit is clean at 390 px.
 
