@@ -26666,5 +26666,9 @@ Queue, each with its files and check:
 ## Blocked
 - None. The sticky-row fault (UI-W38-1) is fixed and shipped.
 
+
+## Decision (forty-fifth set, 2026-12-04): the header's "Your numbers" button stays on the progress page
+- Considered: hide `.numbers-btn` on the progress page, because it opens the same figures the page shows. Rejected: the header is built once for every route (`js/main.js` line 791), so hiding it needs a route rule; and `focus-return` opens "Your numbers" from that header on every route, so the rule would fail its check on the progress page. The header stays the same on every screen.
+
 ## Next
-- The lane's next set should be chosen from a concrete backlog item, not from more dialog reviews, which now find nothing. Next run: write the forty-fifth set from the Vision list with its check and start its first item.
+- Write the forty-fifth set from the Vision list with its check and start its first item. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
