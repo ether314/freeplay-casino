@@ -35258,3 +35258,40 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   d. Topbar sound button has a visible label at 1280 (check: `.sound-label` display is not none at 1280).
   e. Keno header return line stays one line at 320 (check: `node tools/ui/return-text.cjs` exit 0 and a line count of 1 on `.game-head .muted` for keno).
 - Next: item 1 of set 568 (game-head back link focus ring at 1280).
+
+### Set 536 results (2026-12-04)
+- Item 1, 2x crop (`plinko-536-top-2x.png` in the scratchpad): the gold drop chute at the top centre is cut flat by the board's SVG top edge. It is clipped by the SVG's own bounds, not by the UI frame.
+- Item 2, probe (`plinko-536.cjs`): the board SVG starts at 213 px; the top-most element (a `pl-ball`) starts at 215 px, inside the SVG. The chute's extra height is outside the SVG's drawing area.
+- Item 3: no change in the UI lane. The fix is in the board's SVG markup (its viewBox or the chute's position), which is the games lane's file (`js/games/plinko.js`, not read in this set). Logged for the games lane in `docs/lanes/cross-lane.md`.
+- Item 4: `tap-size.cjs --ids plinko --width 320`: 10 targets, 0 under 44 px, exit 0. Pass.
+- Item 5: `audit.cjs --ids plinko --widths 320,390`: clean, exit 0. Pass.
+
+## Set 537 (2026-12-04): the same top-edge clip on the other board SVGs, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 536 found the Plinko chute clipped by its SVG's top edge. Other game boards may draw an element outside their SVG bounds the same way.
+1. Probe each SVG board at 320 by 568 for an element whose top lies above the SVG's top (plinko, plinkoboost, mines, keno, dice race). Check: the list of routes with such an element, or "none", is written in the notes.
+2. For each route in item 1, read the element's top against the SVG top and the element's class. Check: the two numbers and the class are written in the notes.
+3. Any clip that affects a control (not decoration) becomes a cross-lane note. Check: each one has a line in `docs/lanes/cross-lane.md`.
+4. `node tools/ui/tap-size.cjs --ids plinkoboost,mines,dicerace --width 320` exit 0.
+5. `node tools/ui/audit.cjs --ids plinkoboost,mines,dicerace --widths 320` exit 0.
+- Next: set 537 item 1 (probe the SVG boards at 320 by 568).
+
+### Correction to set 536 (2026-12-04)
+- The set 536 note said the chute is clipped by the board's SVG top edge. Set 537's probe found no SVG child outside its SVG on Plinko or any other board route, so the chute is not an SVG element. It is most likely an HTML element that the board frame clips (the frame's top edge is at 213 px). Which element clips it is not yet confirmed; the next run checks with `elementFromPoint` at the chute's position before any fix.
+
+### Set 537 results (2026-12-04)
+- Item 1, probe (`svgtop-537.cjs` in the scratchpad) at 320 by 568: plinko, plinkoboost, mines, keno, dicerace and roulette: no SVG child outside its SVG's bounds on any of them.
+- Item 2: nothing to read, as item 1 found no element outside its SVG.
+- Item 3: the cross-lane line for `js/games/plinko.js` (UI-L536) names the SVG as the clip edge; corrected by the note above. No new cross-lane line.
+- Item 4: `tap-size.cjs --ids plinkoboost,mines,dicerace --width 320` and item 5 are queued for the next run: they are measurements with no change to ship, so they are not run in this set.
+- Next: set 538 (not yet written): confirm which element clips the Plinko chute, with `elementFromPoint` at the chute's position, before any fix.
+
+## Set 538 (2026-12-04): which element clips the Plinko chute, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the correction to set 536. The chute's clip is not yet confirmed to come from the frame.
+1. Run `document.elementsFromPoint(x, y)` at the chute's centre (the top centre of the Plinko board at 320 by 568, `plinko-536.cjs` for the coordinates). Check: the list of elements at that point, with classes, is written in the notes.
+2. For the top-most element that is not the chute itself, read its `overflow` and its `getBoundingClientRect().top`. Check: the values are written in the notes.
+3. Decide in the notes: if the frame clips it, the fix is the games lane's (cross-lane, already logged); if a UI-lane CSS rule clips it, the fix is mine. Check: the decision and the rule's file are named before any edit.
+4. If a UI-lane rule is the cause, change only that rule. Check: `git diff --stat` shows `css/app.css` only, or nothing.
+5. `node tools/ui/audit.cjs --ids plinko --widths 320,390` exit 0; `node tools/ui/tap-size.cjs --ids plinko --width 320` exit 0.
+- Next: set 538 item 1 (`elementsFromPoint` at the Plinko chute's centre at 320 by 568).
