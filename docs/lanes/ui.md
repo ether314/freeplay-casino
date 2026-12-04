@@ -31698,3 +31698,4 @@ Queue, each with its files and check:
   4. Dice readout three stats equal height at 320 px. Check: heights differ by at most 2 px.
   5. Full `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before the css push. Check: exit 0.
 - Next: item 1 of set 407 (keno pay row).
+- 2026-12-04: set 407 item 1 FIXED (UI-V407-1, css/app.css, phone rule for .kn-pays): keno's seven prizes at 320, 360, 390 and 480 px now sit in two rows (were three at 390; 95 px tall, now 88). No sideways scroll. Audit keno at 320 and 390: clean. Next: item 2 (roulette history at 320).

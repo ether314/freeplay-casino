@@ -848,6 +848,11 @@ body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
   body .kn-pays > .kn-pay { flex: 0 0 auto; white-space: nowrap; }
 }
 
+/* UI-V407-1: on phones the seven keno prizes sit four to a row in two rows (they were three rows at 390 px); the label wraps inside its pill. */
+@media (max-width: 480px) {
+  body .kn-pays:has(> :nth-child(7)) > * { flex: 0 0 calc(25% - 5px); white-space: normal; text-align: center; line-height: 1.2; padding: 4px 6px; }
+}
+
 body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
 
 @media (min-width: 961px) {
