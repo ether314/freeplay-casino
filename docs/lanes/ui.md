@@ -33892,3 +33892,5 @@ Queue, each with its files and check:
   4. Focus return on dice and mines at 390 px: `node tools/ui/focus-return.cjs --width 390 --ids dice,mines` exit 0.
   5. Standing: `node tools/ui/fold-check.cjs` 0 folds at 390 by 844.
 - Next: item 1 of set 492 (roulette and keno at 667 by 375).
+- Set 492 item 1 PASS (2026-12-04): `landscape-check.cjs --ids roulette,keno --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach.
+- Next: item 2 of set 492 (lobby first tile at 390 by 844, re-measured).
