@@ -28586,3 +28586,17 @@ Queue, each with its files and check:
   5. `node tools/ui/text-widows.cjs --widths 390` exits 0.
 - Next: queue item 1.
 
+## Two-hundred-and-fortieth set (2026-12-04): the set 239 queue checked; a tablet and laptop fix; five new items
+- Item 1, `landscape-check.cjs --viewports 1024x768`: exit 1 at first. Roulette Spin at 1,000 px and rouletteboost likewise: FIXED (UI-L239-1, below). Keno Play at 788 px (already listed before this set): FIXED too (same rule, keno's bet line). The lobby's first tile at 886 px is the landscape height limit (set 236). Re-run after the fix: keno and roulette no longer listed; the lobby remains, recorded.
+- Item 2, `dialog-widows.cjs`: exit 0. 297 dialogs; 608 paragraphs; 0 one-word last lines. Pass.
+- Item 3, the Gem Rush HUD at 1280 by 720: the win strip's bottom at 560 px, inside the 720 px screen. Spin's selector did not match (the Spin is `.btn-spin`, not measured here); recorded as the win strip only. Pass for the strip; Spin not measured this set.
+- Item 4, the arcade table at 1024 by 768: no sideways scroll (846 px in 846 px). Pass.
+- Item 5, the lobby hero at 1024 by 768: the title and paragraph inside the hero card. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Gem Rush Spin at 1280 by 720 (`.btn-spin`): its bottom inside 720 px (probe).
+  2. `node tools/ui/audit.cjs --widths 1024,1280 --ids wheel,crash,mines,sicbo,pickthree` exits 0 (the other sticky-dock games at the new width; the rule touches only roulette and keno, so this checks they are unaffected).
+  3. `node tools/ui/landscape-check.cjs --viewports 1280x720` exits 0 or lists only recorded limits.
+  4. The roulette bet dock at 1024 by 768 does not cover the table's last row when scrolled to the bottom (probe, as in set 210).
+  5. The keno bet dock at 1024 by 768 does not cover the last grid row when scrolled to the bottom (probe).
+- Next: Vision item 1 (the Gem Rush Spin at 1280 by 720).

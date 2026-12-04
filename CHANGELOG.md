@@ -1,3 +1,7 @@
+## UI lane: the roulette and keno main action stays on screen on a tablet or a laptop
+
+On a tablet held sideways (1024 by 768) and on a laptop-sized window (1280 by 800), the roulette Spin sat about 1,000 px down the page, and keno's Play about 790 px, so the main action was off screen. Their bet panels now stay at the foot of the screen on windows wider than 560 px and up to 900 px tall, as they already did on phones. Spin sits at 696 to 788 px and Play at 696 to 756 px. A portrait tablet is unchanged. Checked: the layout audit on the roulette and keno routes at 1024 and 1280 px is clean.
+
 ## Art lane: the Gem Rush tile loads a smaller copy on phones at 1.5x
 
 The Gem Rush tile on a phone at 1.5 device pixels now loads a 288 copy: 56 KB, was 99 KB. It reads 49.9 dB at its 207 px box, against 51.8 before. 1x, 2x and 3x phones are unchanged.
