@@ -33961,3 +33961,10 @@ Queue, each with its files and check:
   4. Desktop header button at 1280 px: `node tools/ui/tap-size.cjs --width 1280 --ids lobby,dice`; the recorded 38 px exception stands if the only failure is that button.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 495 (12 px floor on the lobby and keno).
+
+## Four-hundred-and-eighty-fourth set (2026-12-04): the 12 px floor at 360 and 1024 px; roulette's chips at 12 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (360 px): `small-text --below 12 --width 360 --height 740`: 0 items on all 284 routes. Pass.
+- Item 2 (1024 px): before the change, 45 items on roulette (41) and rouletteboost (4): the 8 chip values at 11 px and 37 wheel labels at 9.2 px on each route. Change: `css/app.css` line 1278 (`.game.roulette .chips .chip`, 11 px to 12 px at 561 px and wider, UI-L484-1). After: the chip values pass; `audit.cjs --ids roulette,rouletteboost --widths 1024,1280` clean, exit 0. Remaining: 74 wheel labels (9.2 px) on the two routes.
+- Wheel labels (decision pending, measured): the labels are `text` elements inside `.wheel` on roulette (the 9.2 is the SVG attribute in `js/games/roulette.js` line 32). My load-time probe (`svg text`) found none on the route, so their rendered size is not yet known; the tool reports the SVG attribute size, which is smaller than the drawn size if the wheel is scaled up. Next: measure the rendered height after a spin, and decide: enlarge the labels (games lane file, cross-lane) or record them as the wheel's picture labels, with the bet grid's 17 px numbers as the readable copy.
+- Set 484 is otherwise complete with no further change. Next: set 485 item 1 (the wheel labels' rendered size after a spin).
