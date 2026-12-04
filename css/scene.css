@@ -539,6 +539,8 @@ html .hl-calls { margin-top: 12px; }
 .art.art-slots.art-machine { background: image-set(url('../assets/machine/reel-velvet-384.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 
 @media (min-resolution: 2.5dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
+/* queue 411 item 2 (art lane, cross-lane change for the ui lane): on a phone held sideways at 1x the reel is 245 device px, and the 384 copy drew 1.57 times it. The 320 copy reads 45.8 dB there (the 384 reads 46.0), so a sideways 1x phone takes it. Portrait phones keep the 384. */
+@media (max-height: 500px) and (max-resolution: 1dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-320.webp'); } }
 
 .mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
 .mini-wheel.mini-wheel-3d::after { display: none; }
@@ -548,7 +550,7 @@ html .hl-calls { margin-top: 12px; }
 
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
-.art.art-bj .mini-card.mini-3d::before { content: ''; position: absolute; z-index: -1; inset: -18px -18px -22px -18px; background: image-set(url('../assets/machine/blackjack-card-136.webp') 1x, url('../assets/machine/blackjack-card-256.webp') 2x, url('../assets/machine/blackjack-card.webp') 3x) center / 100% 100% no-repeat; }
+.art.art-bj .mini-card.mini-3d::before { content: ''; position: absolute; z-index: -1; inset: -18px -18px -22px -18px; background: image-set(url('../assets/machine/blackjack-card-136.webp') 1x, url('../assets/machine/blackjack-card-192.webp') 1.5x, url('../assets/machine/blackjack-card-256.webp') 2x, url('../assets/machine/blackjack-card.webp') 3x) center / 100% 100% no-repeat; }
 
 .art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }
 
