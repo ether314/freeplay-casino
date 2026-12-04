@@ -34658,3 +34658,22 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Read Slots at 390 by 568 (viewport screenshot): record each defect, or "none". Check: the note names each one, and any defect becomes a set 519 item.
 - Next: set 518 item 1 (tap sizes for Keno, Crash and Slots at 390 px).
 
+
+### Set 518 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids keno,crash,slots --width 390`: 112 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --ids slots --viewports 390x568`: 0 covers, exit 0. Pass.
+- Item 4, `sticky-cover.cjs --ids crash --viewports 390x568`: 0 covers, exit 0. Pass.
+- Item 5, read Slots at 390 by 568 (`slots-518-390x568.png` in the scratchpad): the Gem Rush title, the five reels, the rule line and the Paytable link are all in view, nothing clipped. No defect found. Note: a `file://` capture came back blank; the page renders only over HTTP, so a capture script must serve the repo (the saved script used `python3 -m http.server`).
+- No CSS or JS changed in this set, so no CHANGELOG entry.
+- Naming note: the heading "Set 517 results" now appears twice, for two different passes (line 33937 from the earlier session, and this one). Both are kept; nothing was dropped.
+
+## Set 519 (2026-12-04): five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the remaining measurement pass over the screens not yet read at 390 by 568, with the same checks as sets 517 and 518.
+1. Read Dice at 390 by 568 (screenshot via the HTTP server; see the note in set 518). Check: the note records each defect, or "none".
+2. Read Mines at 390 by 568. Check: as item 1.
+3. `node tools/ui/tap-size.cjs --ids dice,mines --width 390` exit 0.
+4. `node tools/ui/sticky-cover.cjs --ids dice,mines --viewports 390x568` exit 0.
+5. `node tools/ui/audit.cjs --ids dice,mines --widths 390` exit 0.
+- Next: set 519 item 1 (read Dice at 390 by 568).
