@@ -30329,3 +30329,16 @@ Queue, each with its files and check:
 - Item 4, section heading "The Gaming Floor" at 26 px against tile titles at 17 px at 390 px: the heading is larger. Pass; no change.
 - Items 1, 3 and 5: carried to the next set.
 - Next: item 1 (hero text block height at 390).
+
+## Three-hundred-and-sixteenth set (2026-12-04): hero text and the 1280 first screen pass; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, hero text block at 390 px: 171 px, 20% of the viewport; the hero starts 139 px down. Pass.
+- Item 3, lobby first screen at 1280x800 (1x): the hero, the claim card, the progress card (two columns on desktop) and the top of the chips all sit on the first screen. Reviewed; pass; no change.
+- Items 2, 4 and 5 were closed in sets 315 and 314 (chips one line; section heading 26 px against 17 px; audit to be rerun before any change).
+- Next queue, five items, each with its check:
+  1. Measure the progress card's two-column height at 1280 px (desktop) against the claim card's height, to see whether the row is balanced. Check: both heights recorded; a change only if one is over twice the other.
+  2. Measure the lobby at 1024 px (the three-column tile grid's first screen): the number of tiles visible above the fold. Check: count recorded.
+  3. Screenshot the lobby at 1024x768 (1x). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 1024,1280` exit 0.
+  5. Vision: the Daily tokens claim card's text at 1280 px: check no line in it is a one-word last line (`text-widows` on the claim card only). Check: count recorded.
+- Next: item 1 (progress and claim card heights at 1280).
