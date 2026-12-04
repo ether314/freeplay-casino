@@ -28660,4 +28660,10 @@ Queue, each with its files and check:
 - Next: queue item 2 (Bingo feature line at 320 px, measure first).
 - Item 2 (Bingo feature line at 320 px): `audit.cjs --ids lobby --widths 320` exits 0 (lobby clean: no sideways scroll, no clipped text, 16 px gutter). No overflow, no change. Pass.
 - Next: queue item 3 (sound toggle toast: one live-region text per M press).
+- Item 3 (M key gives one sound toast): PASS by reading. `js/main.js` M handler (~line 767) calls `toast` once; the toggle click (~line 738) is a separate path; a focused toggle does not turn M into a click, so no second toast. No change.
+- Item 4 (search placeholder wraps at 320 px): PASS, not needed. An input placeholder never wraps; measured it fits: "Search 280 games" needs 145 px and the field has 222 px at 320 (292 px at 390).
+- Item 5 (progress card gap under 12 px): NOT MEASURED. The probe's selector found no "Your progress" card; the probe needs a real selector before the check can count. Carried into the queue as a fix-the-probe item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: (a) rewrite the progress-gap probe with the real card selector (`grep -n "Your progress\|progress-card" js/lobby.js` first), exit 0 if the gap is 12 px or more; (b) if the queue is still empty, write five new Vision items from the lobby screenshot, each with a check.
+- Next: queue item (a).
 
