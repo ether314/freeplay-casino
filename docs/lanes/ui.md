@@ -33337,3 +33337,5 @@ Queue, each with its files and check:
 - Item 1 decision (recorded): the lone last tile at 390 and 1280 px is the natural end of a 280-tile grid (280 divides into rows of neither 1 nor 3 evenly at those widths). Spanning a tile would change its size across the lobby, so it is not changed. Item 1 is closed on this decision; the probe result is 1 tile on the last row at 390 and 1280 px, and 2 at 768 px.
 - Item 2 (title sizes): `title-sizes.cjs` exit 0 at 390 and 1280 px (2 sizes at each width). Pass.
 - Next: set 469 item 3 (the main action button above the fold at 1280 by 800).
+- Set 469 item 3 (Dice's Roll above the fold at 1280 by 800): Roll ends at 765 px on an 800 px window (the panel is sticky from 561 px). Pass by probe, no change.
+- Next: set 469 item 4 (lobby chip row to search box gap at 1280 px), then item 5 (the 768 px last-row probe).
