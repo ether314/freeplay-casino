@@ -1,3 +1,7 @@
+## Art lane: the desktop lightbar, the spin button's sheen and the lobby crest are sharper
+
+The light bars along the top and bottom of the Gem Rush reels were drawn from a copy made for phones, so on a desktop they were stretched and soft. A desktop now draws its own copy: the bar reads 47 to 52 dB (was 34 to 38). The sheen across the spin button is re-cut to the shape it is drawn in and reads 43 to 56 dB (it was stretched from strips, and read 35 to 48 dB). The spin gem at 1x is sharper (50 dB, was 38), and the lobby crest is sharper at 1x and 2x (42 and 41 dB, was 35 and 37). The copies are small: the sheens are under 4 KB each, and the spin gem's copy is 9 KB (was 3 KB).
+
 ## Art lane: the Gem Rush lobby tile is sharp at 2x and 3x
 
 The big Gem Rush tile in the lobby was softened by its lossy copies. Against its master, the 2x copy read 35.8 dB and the 3x copy 36.7 dB, both under the bar, so the gold ring and the gems lost their edges. Both copies are lossless now: the 2x copy is 99 KB (was 30 KB) and the 3x copy 210 KB (was 62 KB). A phone or laptop that shows the tile at 2x or 3x downloads that much more the first time. The 1x copy is re-made from the same master too: it is sharper (45.9 dB, was 42.3) and smaller (27 KB, was 32 KB).

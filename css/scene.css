@@ -289,8 +289,12 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: image-set(url('../assets/machine/reel-velvet-320.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
+/* the lightbar's copy by width (art lane, queue 400 item 1): the desktop reel window draws the bar about 514 px wide at 1x and 1028 px at 2x, past the phone copies */
+.machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); }
+@media (min-width: 901px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
+@media (min-width: 601px) and (max-width: 900px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 .machine-gem-rush .reels { position: relative; }
-.machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x) center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }
+.machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--lightbar-set) center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }
 
 @media (min-resolution: 2.5dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
 
@@ -724,7 +728,7 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: image-set(url('../assets/machine/crest-gem-boost-112.webp') 1x, url('../assets/machine/crest-gem-boost-224.webp') 2x, url('../assets/machine/crest-gem-boost-256.webp') 3x); }
 .art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: image-set(url('../assets/machine/crest-gem-112.webp') 1x, url('../assets/machine/crest-gem-224.webp') 2x, url('../assets/machine/crest-gem-256.webp') 3x) center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
 
-@media (max-resolution: 1.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-72.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-72.webp'); } } }
+@media (max-resolution: 1.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-72.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
 
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-144.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-144.webp'); } } }
 
@@ -884,12 +888,12 @@ body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { backgrou
 .modal:has(.paytable.gem-paytable.gem-boost) h2 { filter: drop-shadow(0 0 8px rgba(255, 160, 90, 0.6)); animation: gr-title-light-boost 1.1s ease-out 0.15s both; }
 @media (prefers-reduced-motion: reduce) { .modal:has(.paytable.gem-paytable.gem-boost) h2 { animation: none; } }
 
-.machine-gem-rush .reels::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x) center bottom / 100% 100% no-repeat; transform: scaleY(-1); z-index: 4; pointer-events: none; opacity: 0.9; }
+.machine-gem-rush .reels::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--lightbar-set) center bottom / 100% 100% no-repeat; transform: scaleY(-1); z-index: 4; pointer-events: none; opacity: 0.9; }
 
 .stage.machine-gem-rush.boost .reels::after { filter: hue-rotate(-18deg) saturate(1.2); }
 
 @keyframes gr-lamp-chase { from { background-position: 0 0, center top; } to { background-position: 100% 0, center top; } }
-.stage.machine-gem-rush .cabinet.auto-on .reels::before { background: linear-gradient(90deg, rgba(255, 236, 160, 0) 0%, rgba(255, 236, 160, 0.85) 50%, rgba(255, 236, 160, 0) 100%) 0 0 / 28% 100% no-repeat, image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x) center top / 100% 100% no-repeat; animation: gr-lamp-chase 2.2s linear infinite; }
+.stage.machine-gem-rush .cabinet.auto-on .reels::before { background: linear-gradient(90deg, rgba(255, 236, 160, 0) 0%, rgba(255, 236, 160, 0.85) 50%, rgba(255, 236, 160, 0) 100%) 0 0 / 28% 100% no-repeat, var(--lightbar-set) center top / 100% 100% no-repeat; animation: gr-lamp-chase 2.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .reels::before { animation: none; } }
 
 .bw .bw-sub { font: 800 14px/1.2 var(--display, system-ui); letter-spacing: 0.2em; text-transform: uppercase; color: #ffe27a; margin-top: 6px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
