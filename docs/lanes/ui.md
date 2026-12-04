@@ -28777,3 +28777,15 @@ Queue, each with its files and check:
 - Item 1 (Vault Rush Hold and Win cells): open. Needs a bonus trigger for a headless check; checking whether the game exposes one.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 1 (find or add a bonus trigger in `tools/playtest/`, then measure `.hw-cell` at 1280 by 720).
+
+## Two-hundred-and-forty-seventh set (2026-12-04): queue item 1 passes; five new items queued
+- Item 1, Vault Rush Hold and Win cells at 1280 by 720: exit 0. The existing playtest `tools/playtest/vaultrush-bonus.cjs` forces the bonus (5 spins). 15 cells; the smallest 147 by 147 px (threshold 20 px); sideways scroll 0; nothing past the board's edges; coin values fit at every tier (text 49 to 62 px in a 125 px coin). Pass.
+- Tool change (shared tooling): `vaultrush-bonus.cjs` takes `HEIGHT` (default 844, so existing runs are unchanged) and prints the smallest Hold and Win cell. Recorded here and in the commit.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Hold and Win at phone width: `WIDTH=390 node tools/playtest/vaultrush-bonus.cjs` exits 0 and the smallest cell is 40 px or more.
+  2. Hold and Win at a landscape phone: `WIDTH=844 HEIGHT=390 node tools/playtest/vaultrush-bonus.cjs` exits 0 (the board shows without sideways scroll).
+  3. Gem Rush contrast at a desktop width: `audit.cjs contrast --ids slots --widths 1280` exits 0 (slots was checked only at 390).
+  4. Keno at 320 px: `audit.cjs --ids keno --widths 320` exits 0 (the bet line is not yet checked at the narrowest width).
+  5. Focus return after the dock change: `focus-return.cjs` exits 0 (Your numbers and each Paytable still return focus to the control that opened them).
+- Next: Vision item 1 (`WIDTH=390 node tools/playtest/vaultrush-bonus.cjs`, read the smallest cell).
