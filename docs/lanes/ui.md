@@ -33792,3 +33792,19 @@ Queue, each with its files and check:
   4. Contrast at 1024 px is not a tool width; the 390 and 1280 result stands. Check: `node tools/ui/audit.cjs contrast --ids roulette`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 487 (slots' Spin at 1024 by 768).
+
+## Four-hundred-and-ninetieth set (2026-12-04): closes set 487; all five pass; queues set 488
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): slots' Spin bottom 717 px at 1024 by 768, in view.
+- Item 2 RECORDED (measured): the lobby's first tile bottom is 1254 px at 1024 by 768 (the first tile's top is 886 px; its height is about 368 px). No change.
+- Item 3 PASS: `audit.cjs keyboard --ids dice,mines`, clean on 2 screens.
+- Item 4 PASS: `audit.cjs contrast --ids roulette`, clean at 390 and 1280 px.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 488, five items, each with its check:
+  1. Keyboard on the lobby and slots at 1024 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby,slots`, exit 0.
+  2. Tap sizes at 1024 px on the lobby. Check: `node tools/ui/tap-size.cjs --width 1024 --ids lobby`, exit 0 (the desktop rule).
+  3. Contrast on the lobby at 1024 px is not a tool width; the 390 and 1280 result stands. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  4. Return text on game paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+  5. Standing: `dialog-widows.cjs`, exit 0. Check: run it.
+- Next: item 1 of set 488 (keyboard on the lobby and slots at 1024 px).
