@@ -28477,3 +28477,18 @@ Queue, each with its files and check:
   4. `node tools/ui/picture-gap.cjs --min 10 --widths 768` (if the tool takes a width; if not, record that).
   5. The landscape lobby's section heading ("The Gaming Floor", 130 px at 667 by 375): probe whether it can sit beside the search row (a measurement only; a change needs the tile top to drop by 60 px or more and the heading to stay readable).
 - Next: Vision item 1 (the band audit on arcade, progress, wheel and roulette).
+
+## Two-hundred-and-thirty-seventh set (2026-12-04): the set 236 queue checked, all pass; five new items
+- Item 1, `audit.cjs --widths 600,768 --ids arcade,progress,wheel,roulette`: exit 0. "AUDIT: clean (4 game screens and the lobby)". Pass.
+- Item 2, `small-text.cjs --below 11 --widths 768`: exit 0. CSS sizes under 11 px: 0 across 284 routes. Pass.
+- Item 3, `fold-check.cjs --widths 768`: exit 0 (283 routes; folds 0; gaps outside the band 0). The tool's output does not print the width it used, so this is recorded as exit 0 at the width the tool applied, not confirmed as 768. Pass, with that caveat.
+- Item 4, `picture-gap.cjs --min 10 --widths 768`: exit 0; 101 pictures; closer than 10 px: 0. Pass, with the same caveat on the width as item 3.
+- Item 5, the landscape lobby's section heading: MEASURED only. The section head ("The Gaming Floor" with the "All games" filter row) is 130 px tall at 667 by 375. No change: a change needs a design call on the heading's layout beside the search row.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/title-check.cjs` and `node tools/ui/name-check.cjs` after set 236 (exit 0 each; set 235 ran them, no shipped change since touched the titles).
+  2. `node tools/ui/focus-return.cjs --widths 768` if the tool takes a width; else record that it does not.
+  3. The Gem Rush HUD at 768 by 1024 (tablet portrait): the three HUD cells are in one row or a two-row grid with no widow (probe the cells' tops).
+  4. The lobby's tile grid at 768 by 1024: no tile narrower than 150 px (probe every `.tile`).
+  5. The dice felt at 768 by 1024: the Roll button is inside the 1024 px screen (probe).
+- Next: Vision item 1 (`title-check.cjs` and `name-check.cjs` after set 236).
