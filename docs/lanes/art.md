@@ -9956,3 +9956,13 @@ Queue, three-hundred-and-fifty-third (2026-12-04)
 1. Band check at 360 by 800, DPR 2 (the 2x phone of the 360 class; the lobby should draw real copies here): `SIZES=360x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; the lobby's raster count and whether they are copies or masters (run the lobby part with `SCROLL=1 SELECTOR=img.sym3d` and read the file names) are named here.
 2. Band check at 412 by 915, DPR 2: `SIZES=412x915@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1600 by 900, DPR 1.25 with the sins part only, after the other session's changes: `SIZES=1600x900@1.25 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.
+
+Queue, three-hundred-and-fifty-third, results (2026-12-04)
+1. Band check at 360 by 800, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 5 copies). The lobby draws REAL copies here: crown-256 at 213 and 232 px (46.5 and 43.9 dB), seven-256 at 213 px (50.8), coin-288 at 218 px (50.7), diamond-288 at 256 px (44.5). The lowest is crown-256 at 232 px, 43.9 dB.
+2. Band check at 412 by 915, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 13 copies).
+3. Sins part at 1600 by 900, DPR 1.25 (`ONLY=sins`): DONE, every copy at or above 39 dB (27 copies drawn).
+
+Queue, three-hundred-and-fifty-fourth (2026-12-04)
+1. Band check at 1366 by 768, DPR 2.5 (an unusual Windows 250 percent class): `SIZES=1366x768@2.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; name any part under the bar, and if the lobby draws masters, say so.
+2. Band check at 390 by 844, DPR 2 (the standard phone at 2x): `SIZES=390x844@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 2560 by 1440, DPR 1.75: `SIZES=2560x1440@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
