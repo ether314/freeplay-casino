@@ -26844,3 +26844,10 @@ Queue, each with its files and check:
 - Vision (queue, after item 1): 2. The roulette "Place your chips, then spin." line sits 60 px above the wheel; check the gap is 16 to 32 px. 3. The "Total bet ₿0.00" figure uses the display font while the chip row is sans; check against the other games' bet totals. 4. The Lobby back link is the body font in bold while the game titles are display serif; check the same link on dice and wheel for consistency. 5. The Undo button is outlined but Clear and Repeat last are filled-looking at 390 px; check they share one style.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-sixty-fifth set, queue item 1 (roulette panel top clears the visible rim at 390 by 844).
+
+## Hundred-and-sixty-fifth set (2026-12-04): roulette bet panel clears the wheel rim at 390 by 844 (UI-L165-1, queue item 1 done)
+- Change: css/app.css, in the phone block for roulette (after the sticky `.bj-panel` rule): the bet line gap is 8 px; the ghost buttons (Undo, Clear, Repeat last) take 10 by 12 px padding; Spin takes 12 by 22 px and does not stretch. The bet line drops from 176 to 110 px tall.
+- Measured at 390 by 844: the pinned panel's top moved from 572 to 638 px (height 272 to 206). It clears the visible rim (about 578 px). Spin stays on screen (bottom about 832 px). The screenshot shows the full wheel, including the numbers 5, 10 and 23.
+- Checks: `node tools/ui/audit.cjs --ids roulette --widths 320,390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: 2. the roulette "Place your chips, then spin." gap to the wheel (16 to 32 px); 3. the "Total bet" figure font vs other games; 4. the Lobby back link font vs game titles; 5. Undo, Clear and Repeat last share one style. Next: queue item 2 (the gap above the wheel).
