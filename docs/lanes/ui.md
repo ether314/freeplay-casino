@@ -27933,3 +27933,9 @@ Queue, each with its files and check:
   4. The dice message at 320 by 568: one line at 14 px or larger, before and after a roll (probe the `.dice-message` line count).
   5. The lobby tile titles at 320 by 568: no title wraps to more than two lines (probe each `.tile-title`).
 - Next: Vision item 1 (the achievement names at 320 by 568).
+- Shipped e282c2c7: Neighbor Dice result copy uses American spelling (UI-W86-1); smoke clean on neighbour, dice, slots, hilo.
+- Remaining checks PASS (390): all 280 lobby tiles have a name; the header popover closes on Escape and focus returns to its button; Clear search empties the field and leaves focus in it.
+- Eighty-sixth set complete.
+- Next: eighty-seventh set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
