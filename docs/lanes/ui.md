@@ -35288,3 +35288,20 @@ Queue, each with its files and check:
   3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
   4. Landscape check on the lobby, dice, roulette and mines after item 1: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figure is recorded.
 - Next: item 1 of set 529 (landscape section head).
+
+### Set 509 results (2026-12-04)
+- Item 1, Keno's Paytable at 1024: Keno has no Paytable control (the click timed out on every label match). Its pay table is the inline pill rows under the board, which set 502 and set 506 read at 1024 px. Recorded: no dialog to read; no change.
+- Item 2, "Your numbers" at 1280 by 844 (viewport): read. No defect. The dialog scrolls to its speed tools; the scroll is the dialog's own.
+- Item 3, decision: the lobby's five filter chips stay at 36 px on desktop. The 44 px rule is a phone rule (set 471), and each chip clears WCAG 2.2 AA's 24 px minimum with room to spare. Rejected: raising them to 44 px, which would wrap the filter row onto a second line on a 1024 px screen. No change.
+- Item 4, `focus-return.cjs --width 1024`: 297 dialogs closed by Escape, 0 not opened, 0 without focus back, exit 0. Pass.
+- Item 5, `audit.cjs --ids keno --widths 768`: clean, exit 0. Pass.
+
+## Set 510 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Picture gaps at 390 px after the set 498 Roulette change. Check: `node tools/ui/picture-gap.cjs --min 10` exit 0.
+  2. The title sizes per width. Check: `node tools/ui/title-sizes.cjs` reports at most two sizes per width.
+  3. The arcade guard detects its own control. Check: `node tools/ui/arcade-hud.cjs --control` exit 0 (it passes only when the deliberate fault is reported).
+  4. The Arcade hub at 1280 px (viewport). Read it. Check: the note records each defect or "none".
+  5. Landscape at the phone size for the lobby. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` exit 0, or the recorded height limit only.
+- Next: set 510 item 1 (picture gaps at 390 px).
