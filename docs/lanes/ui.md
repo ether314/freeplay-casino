@@ -27500,6 +27500,10 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 3 PASS (390): the interval select is named "Reality check interval" (value 20). Every select in the dialog has a name.
 - Seventy-sixth set: items 1 to 3 pass. Next: seventy-sixth-set item 4 (the Escape key closes the dialog and restores focus to "Your numbers"; focus-return already covers it at 390, so re-run at 320 by 568).
+- Item 4 PASS (320 by 568): focus-return across 297 dialogs, all closed by Escape; focus returned to the opener in every case, 0 failures.
+- Seventy-sixth set complete: items 1 to 4 pass.
+- Next: seventy-seventh set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
 
 ## Hundred-and-ninety-third set (2026-12-04): picture review of the Arcade hub at 1280 by 800; five Vision items queued
