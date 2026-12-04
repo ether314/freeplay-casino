@@ -27382,6 +27382,9 @@ Queue, each with its files and check:
 5. The Paytable title is a heading at each game (headings.cjs clean in set 67). Covered; re-run at 320.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventy-third set item 4 (hero text at 320).
+- Item 4 PASS (320 by 568): text-widows: 0 one-word last lines in 1550 paragraphs and titles. The hero heading "Welcome to the House" measures 3 px taller in scrollHeight than its box (62 against 59), but its overflow is visible, so nothing is clipped: the 3 px is descender overhang at line-height 1.05. Rejected: a height change, which would move the hero for no visible gain.
+- Item 5: covered by set 67 (headings clean at 390) and by the 320 unnamed-button probe; re-run at 320 when the set is next swept.
+- Seventy-third set: items 1, 2 and 4 pass; 3 and 5 are covered by earlier checks.
 
 
 ## Hundred-and-eighty-sixth set (2026-12-04): UI-L185-1 withdrawn; five new Vision items
@@ -27394,3 +27397,13 @@ Queue, each with its files and check:
   4. Dice at 390 px: the stat tiles' text is 11 px or more (`small-text.cjs --below 11 --ids dice`).
   5. Lobby at 390 px: the hero's italic copy is 16 px or more (probe the hero paragraph's computed font-size).
 - Next: Vision item 1 (lobby filter tabs at 320 px).
+
+## Hundred-and-eighty-seventh set (2026-12-04): the 186th set's five Vision items all pass
+- Vision 1, lobby filter tabs at 320 px: each of the five tabs is one line with no horizontal overflow. Pass.
+- Vision 2, wheel and status line at 1280 by 800: the status line's bottom is at 437 px and the wheel's stage ends at 406 px, both inside 800. Pass.
+- Vision 3, roulette chips at 1280 px: four chips on one row. Pass.
+- Vision 4, dice stat text at 390 px: no visible stat text below 11 px. Pass.
+- Vision 5, hero copy at 390 px: 20 px. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: the layout and name checks now pass across every route and width the lane has named. The lane has no open concrete item and no unwithdrawn Vision item.
+- Next: write five Vision items of a kind the lane has not yet checked (for example, the audio and haptic cues on the wheel's result, which belong to the feel lane, so a request only; or the contrast of the grey secondary text on the progress page at 320 px).
