@@ -1,3 +1,7 @@
+## UI lane: The lobby's game-odds check for a middle dot
+
+Not a player change: `tools/ui/dot-start.cjs` finds a middle dot that starts a line of text, on every route at 320 and 390 px. It has a positive control. The Top Die odds fix is checked by it.
+
 ## UI lane: Top Die odds sit on their own line
 
 On a phone, the odds of Top Die's six picks started their second line with a dot on some picks and not others. The odds now sit on a line of their own, so every pick reads the same way. The pick's wording and the odds are unchanged, but the dot between them is gone.
