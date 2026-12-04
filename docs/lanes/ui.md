@@ -28637,3 +28637,21 @@ Queue, each with its files and check:
   4. The Vault Rush Spin at 1024 by 768 (a tablet landscape): probe its bottom against 768.
   5. The Vault Rush Spin at 1280 by 800 (a laptop): probe its bottom against 800.
 - Next: Vision item 1 (the Vault Rush stage's height and Spin at 1280 by 720).
+
+## Two-hundred-and-forty-first set (2026-12-04): the set 240 queue, checked against the code
+- Item 1, "a Paytable opens with focus on its first control": ALREADY IN PLACE. `js/ui.js` `modal()` focuses `box.querySelector('button')` (preventScroll) and `focus-return.cjs --width 320` (297 dialogs) passes. No change.
+- Item 2, "the count line names the game when one matches": DECISION, not changed. The line reads "1 game matches “dice roll”" and names the query the player typed, which is what they are looking at. Naming the game would repeat the tile. Rejected alternative: "Dice Roll" in the count line, rejected as a duplicate of the tile.
+- Item 3, "filter tabs carry their count": ALREADY IN PLACE. The tab text is "Label · N" (`js/lobby.js` ~line 476), so the count is read with the name. `keyboard --ids lobby` passes. No change.
+- Item 4, "sound toggle state in one place": NOT A DEFECT. The toggle has a constant aria-label and aria-pressed (UI-W82-1); the gold ring at rest is the on state, seen in a 390 px screenshot of the lobby. Kept as a design decision.
+- Item 5, "tools/ui/run-all.cjs": NOT STARTED. It would bundle checks that already exit 0; the lane's run cost is in the checks, not in running them one by one. Rejected for now.
+- Screenshot check (390 px, lobby, 2x): the hero, the daily card, and the progress card read cleanly; no clipping or overlap found above the fold.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Lesson: three of five Vision items were already done. Before writing a Vision item, grep the code for it.
+- Queue, new items (each with its check; each must change a file or be a measured fix):
+  1. Lobby hero: the "Daily tokens collected" card's italic line breaks as "in your / purse." at 390 px. Change the copy's wrap by a `text-wrap: balance` rule on `.daily-note` in css/app.css. Check: `text-widows.cjs --widths 390` still 0 and a screenshot at 390 shows two balanced lines.
+  2. Bingo feature line "Free play · call the balls · complete a line" is an unbreakable run at 320 px? Measure first with `small-text.cjs --width 320`; only change if a line overflows the card (check: `audit.cjs --ids lobby --widths 320` exits 0).
+  3. Sound toggle: check the toast "Sound on" text once per M press (`main.js` M-key handler). Check: a probe counts the live-region text nodes after one M press; expect one.
+  4. The search field placeholder "Search 280 games" wraps on 320 px? Measure with a probe; change only if it wraps. Check: `audit.cjs --ids lobby --widths 320` exits 0.
+  5. Progress card: "Chest waiting: 10 to 50 XP" is the last line at 390 and sits near the fold. Measure the gap to the next card; change only if under 12 px. Check: `picture-gap.cjs --min 12` style probe on the progress card, exit 0.
+- Next: queue item 1.
+
