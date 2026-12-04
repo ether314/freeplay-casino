@@ -35589,3 +35589,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   d. The selected lobby filter carries `aria-pressed="true"` (check: probe on `.filter.on`).
   e. The lobby search field has an accessible name (check: `input.game-search` has `aria-label` or an associated label).
 - Next: item 1 of set 573 (lobby hero paragraph widows at 320).
+
+
+## Five-hundred-and-seventy-fourth set (2026-12-04): closes set 573; queues set 574 (game count line, dice bet input, keno return line at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 573 results (no css or js change this set): item 1 PASS: `text-widows.cjs --widths 320`: 1,553 paragraphs and titles, 0 one-word last lines (lobby included). Item 2 PASS: `tap-size.cjs --width 390 --ids dice`: 12 targets, 0 under 44 px. Item 3 PASS: `landscape-check.cjs --ids dice,keno`: exit 0, sideways 0, button below viewport 0, Close out of reach 0.
+- Queue for set 574, three items from the set 573 Vision list, each with its check (start item 1 next):
+  1. Lobby game count line at 390 names the number with no search: check: probe reads the `.count` text containing a digit and visible at 390.
+  2. Dice bet input does not overflow at 320: check: probe reads `scrollWidth` equal to `clientWidth` on the dice bet input.
+  3. Keno return line one line at 390 with a 120 percent root: check: Range line count 1 on `.game-head .muted` (keno).
+- Vision still open: selected filter `aria-pressed="true"` (check: probe on `.filter.on`); lobby search field accessible name (check: `input.game-search` has `aria-label` or a label).
+- Next: item 1 of set 574 (lobby game count line at 390).
