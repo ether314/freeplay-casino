@@ -40,11 +40,11 @@ export function mountStarDouble(root, ctx, { pay, title, subtitle, note }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [
-    `Three stars · ${pay.star}:1`,
-    `Three sevens · ${pay.seven}:1`,
-    `Three bars · ${pay.bar}:1`,
-    `Three bells · ${pay.bell}:1`,
-    `Three cherries · ${pay.cherry}:1`,
+    `Three stars\u00a0· ${pay.star}:1`,
+    `Three sevens\u00a0· ${pay.seven}:1`,
+    `Three bars\u00a0· ${pay.bar}:1`,
+    `Three bells\u00a0· ${pay.bell}:1`,
+    `Three cherries\u00a0· ${pay.cherry}:1`,
     `A win with a star pays ${DOUBLE}×`,
   ].map((text) => h('span', { class: 'ck-pay', text }));
 

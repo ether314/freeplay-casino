@@ -1,6 +1,10 @@
 ## Art lane: the sideways lobby's centre diamond and tiles are sharper at 2x
 
 On a phone held sideways at 2 device pixels (667 by 375, 800 by 400) the centre diamond drew its 192 copy at 212 px (35.7 dB, under the bar); it now draws the 288 copy (above 39 dB). The sideways tiles at 2x (800 by 400) drew the 192 copies at 213 and 218 px (36.2 and 38.3 dB); they now draw the 288 copies. The centre takes the 106 CSS px clause at 1.5x to 2.49x, and the tiles at 1.75x to 2.49x. Checked at 900 by 480 (1.5x, unchanged), 700 by 360 (1.5x), 844 by 390 (3x), 915 by 412 (2.625x) and 390 by 844 (2x): all pass or unchanged. Two sizes still fail on the committed file as well (see the notes): 900 by 480 at 1.5x and 720 by 360 at 1.25x.
+## UI lane: Stardouble odds stay off the line start
+
+On a phone, a Stardouble odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Stardouble and its boost. The odds and wording are unchanged.
+
 ## UI lane: Bell Bonus odds stay off the line start
 
 On a phone, a Bell Bonus odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Bell Bonus and its boost. The odds and wording are unchanged.
