@@ -26673,5 +26673,22 @@ Queue, each with its files and check:
 ## Blocked
 - None. The sticky-row fault (UI-W38-1) is fixed and shipped.
 
+
+## Decision (forty-fifth set, 2026-12-04): the header's "Your numbers" button stays on the progress page
+- Considered: hide `.numbers-btn` on the progress page, because it opens the same figures the page shows. Rejected: the header is built once for every route (`js/main.js` line 791), so hiding it needs a route rule; and `focus-return` opens "Your numbers" from that header on every route, so the rule would fail its check on the progress page. The header stays the same on every screen.
+
+## Forty-fifth set (2026-12-04), results
+1. Lobby filter tabs at 320 by 568 (screenshot read; measured): 5 tabs in a two-column grid, "All games" full-width above a 2 by 2 block, each 44 px tall, no overflow, "Player-favored · 127" fits its tab. No fault. Closes the candidate.
+- Forty-fifth set: 1 of 1 candidates clean; no fix.
+
+## Forty-sixth set (2026-12-04), results
+1. Pride's Paytable at 390 by 664, screenshot read after the static-row change: the last paragraph and the return note are fully visible, and Close sits below them with its own space. Verified visually; no fault.
+- Forty-sixth set: complete.
+
+## Forty-seventh set (2026-12-04), each with its check
+1. Landscape check after the static Close row (`node tools/ui/landscape-check.cjs`, default 844 by 390 and 667 by 375). Check: sideways 0 and "Close out of reach" 0 on every dialog; the main-action count recorded as the height limit.
+2. Stat-align at 414 by 736 (`node tools/ui/stat-align.cjs --width 414 --height 736`). Check: exit 0.
+- Next: forty-seventh-set item 1 (landscape check).
+
 ## Next
-- The lane's next set should be chosen from a concrete backlog item, not from more dialog reviews, which now find nothing. Next run: write the forty-fifth set from the Vision list with its check and start its first item.
+- Forty-seventh set item 1, then item 2. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
