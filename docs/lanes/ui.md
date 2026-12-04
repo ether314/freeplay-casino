@@ -30985,3 +30985,4 @@ Queue, each with its files and check:
 - Changelog entry added (UI lane).
 - Item 1: no features reply on the progress card. Item 5: run after the change (above, clean).
 - Queue closed for this set. Next: a new queue (written in the next set).
+- Smoke (run after the push, on the merged main, because the ship line above was run without `--smoke`): `GAMES=dice,slots,roulette SMOKE_JOBS=6 node tools/playtest/smoke.cjs` exit 0, no page errors. Recorded; the next CSS change uses `--smoke` from the start.
