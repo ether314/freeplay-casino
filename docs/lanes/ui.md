@@ -24988,3 +24988,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-seventh set: complete (items 1 and 2 pass earlier, 3 and 4 pass, 5 fixed).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-eighth set (five items, measures not yet taken).
+
+## Twenty-eighth Vision set (2026-12-04): measures not taken yet
+1. Search then tap a result: the search field clears or keeps its text when the player leaves for a game and returns (a visit should not leave a stale search). Check: type "dice", open a game, press Lobby, read the field and the tile count. Fix only if the stale text hides tiles without a visible reason, one line in js/lobby.js.
+2. Game head "Your numbers" dialog: opens at the top of the screen at 390 by 844 (its heading on screen without scrolling), on the 283 routes. Check: heading top on screen, count of exceptions.
+3. Lobby hero "Jump to the games" scroll lands the filter row, not the progress card, at 390 by 760 (its target visible on the first screen after the jump). Check: the section-head's top after the click.
+4. Tile PLAY tap on a touch-sized screen opens the game (not a shine or art element eats the tap): tap centre of PLAY on 12 tiles at 390 by 844, read the hash afterwards. Check: 12 of 12 open their game.
+5. Chip games at 390 by 844: the bet chip row and the Spin button do not sit on the same row as the result line (no overlap) across crash, keno, roulette, mines, sicbo, pickthree. Check: box overlap between the result line and the nearest chip, zero overlaps.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: start item 1 (search then game then lobby round trip).
