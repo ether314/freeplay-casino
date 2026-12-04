@@ -27912,3 +27912,18 @@ Queue, each with its files and check:
   4. The roulette tool buttons (Undo, Clear, Rebet, Spin) at 390 by 844: each 44 px tall or more (probe).
   5. The wheel's status line at 320 by 568: 11 px or larger and no more than three lines (probe).
 - Next: Vision item 1 (the progress task descriptions with four lines at 320 by 568).
+
+## Two-hundred-and-twelfth set (2026-12-04): the set 211 queue checked; one check failed and kept on purpose
+- Item 1, progress task descriptions at 320 by 568: FAILED as written (three descriptions wrap to four lines: "Score 500 or more in Quick Draw…", "Score 120 in Gem Pairs…", "Score 80 or more in Lockpick…"). The cards are 139 px wide because the achievement grid is two columns at 320. Decision: keep the two-column grid. One column would roughly double a list of about 70 achievements. The four-line cases are text at 13 px with no one-word last line. Recorded; no change.
+- Item 2, the Paytable pays cells at 320 by 568: 24 pays cells, each on one line. Pass.
+- Item 3, the Paytable's first screen at 320 by 568: the first paytable row ends at 187 px. Pass (set 211 covers the Close).
+- Item 4, the roulette tool buttons at 390 by 844: Undo 46 px, Clear 46 px, Spin 56 px. Pass. Rebet was not visible before a bet (it appears after a spin), so it is not measured here; a new item covers it.
+- Item 5, the wheel's status line at 320 by 568: "Set your stake and spin.", 14 px, one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The achievement names at 320 by 568: no name wraps to more than two lines (probe the first text line of each `.pg-ach` title).
+  2. The roulette Rebet button at 390 by 844, after one bet: 44 px tall or more (probe).
+  3. The Gem Rush Paytable at 390 by 844: the title and the first row are visible without scrolling the dialog (probe the first row's bottom against 844).
+  4. The dice message at 320 by 568: one line at 14 px or larger, before and after a roll (probe the `.dice-message` line count).
+  5. The lobby tile titles at 320 by 568: no title wraps to more than two lines (probe each `.tile-title`).
+- Next: Vision item 1 (the achievement names at 320 by 568).
