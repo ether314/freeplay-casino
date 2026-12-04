@@ -32320,3 +32320,19 @@ Queue, each with its files and check:
   4. Tap sizes on the arcade routes at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
   5. Picture gaps after the merges. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 435 (lobby filter rows at 740 by 360).
+
+## Four-hundred-and-thirty-eighth set (2026-12-04): closes set 435; all five pass; the landscape filter row is two rows
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 740 by 360 the lobby's five filter tabs sit on two rows (row tops 672 and 713). The filter row is two rows at that size, not three. No change.
+- Item 2 PASS: `arcade-hud.cjs --widths 320`, 9 routes, no overflow or null text.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1550 paragraphs and titles, 0 one-word last lines.
+- Item 4 PASS: `tap-size.cjs --width 390` on the nine arcade routes, 72 targets, 0 under 44 px.
+- Item 5 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 436, five items, each with its check:
+  1. Lobby at 1280 by 720 (a common laptop): first tile top recorded. Check: probe the first `.tile` top; the notes state it, no change.
+  2. Dice at 1280 by 720: roll button in view. Check: `node tools/ui/fold-check.cjs --width 1280 --height 720` for dice and roulette, both absent from FOLD lines, or recorded.
+  3. Keno pay table at 1280 px. Check: `node tools/ui/audit.cjs --ids keno --widths 1280`, exit 0.
+  4. Keyboard on the arcade routes. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
+  5. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
+- Next: item 1 of set 436 (lobby first tile at 1280 by 720).
