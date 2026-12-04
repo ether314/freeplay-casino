@@ -29139,4 +29139,7 @@ Queue, each with its files and check:
 - Vision 9 (new): the dice bet amount is announced once per chip press. Check: one ₿5 chip press produces one polite change to the bet readout, not two.
 - Vision 10 (new): the lobby filter change announces its count once. Check: switching a filter produces one polite change to `#search-count`, with the tab count unchanged.
 - Next: Vision 6 (slots reel announcements).
+- Vision 6 (set 264): slots: one SPIN gives four polite announcements (Spinning, the result, an achievement, a clear). No reel noise. PASS, no change.
+- Vision 7 (set 264): keno count line: 10 picks gave 10 changes, but the count was in no live region, so a screen reader heard nothing. FIXED in js/games/keno.js (UI-V7-1, cross-lane to games, logged): the count is polite. Re-checked: 10 polite changes, one per pick, each distinct (8, 9, 10 of 10 picked).
+- Next: Vision 8 (the crash multiplier climb is not announced every frame).
 

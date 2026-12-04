@@ -52,7 +52,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
     cells[n] = c;
     board.append(c);
   }
-  const countEl = h('strong', { class: 'kn-count', text: `0 of ${SPOTS} picked` });
+  const countEl = h('strong', { class: 'kn-count', text: `0 of ${SPOTS} picked`, 'aria-live': 'polite' }); // UI-V7-1 (cross-lane change for the games lane): the running total is announced once per pick
   const message = h('div', { class: 'dice-message', text: `Pick ${SPOTS} numbers, then play.` });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const playBtn = h('button', { class: 'btn btn-primary big', text: 'Play', onclick: () => play() });
