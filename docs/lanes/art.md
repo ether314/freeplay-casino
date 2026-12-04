@@ -9840,10 +9840,10 @@ Queue, four-hundred-and-fourth (2026-12-04, written for the next run)
 
 Queue, four-hundred-and-fifth (2026-12-04, written for the next run)
 1. DONE: `coin-stack-3-48.webp` (lossless, 2.8 KB, `tools/assets/coin-stack-3-48-lossless.py`) replaces the 56 copy in the 360 px rule (cross-lane commit 41e60928). At 44 px on a 360 by 640 phone at 2x it reads 47.7 dB (was 40.1). `coin-stack-3-56.webp` had no reader and no writer in `tools/`, so it is retired in the same commit as this note.
-2. The spin gem on a tablet at 2x: `spin-gem-384.webp` drawn at 276 by 148 px on the 768 by 1024 tablet reads 40.7 dB, a 1.7 dB margin. Point the tablet's 2x spin at `spin-gem-560.webp`, which is already in the repo (it reads 45.0 dB when drawn at 553 px on the landscape run), in the 601 to 900 px band of `css/scene.css`. Record the byte cost. Check: `ROUTES=slots VIEWS=768x1024@2 node tools/playtest/machine-draws.cjs` lists the spin at 43 dB or more, and the default run stays at 86 pairs.
+2. DONE: the 481 to 900 px spin rule at 1.5 to 2.49 device pixels draws `spin-gem-560.webp` and `spin-gem-boost-560.webp` (cross-lane commit 58ef544c). At 276 by 148 px on the 768 by 1024 tablet the normal spin reads 43.5 dB (was 40.7), and the Boost spin 43.3. The cost is about 16.6 KB more per copy, on tablets and sideways phones at 2x only. The default run is 86 pairs with `roulette-wheel` the only one under the bar.
 3. Does the Boost machine have a TOTAL BET cell? `js/games/slots-boost.js` has no `.hud-cell.bet` markup of its own, and no coin copy appears in any probe run on `slotsboost`. Read the page's DOM (a short Playwright script in the scratchpad, as the bet cell check was: `#/slotsboost` at 390 by 844 at 2x). If a cell exists under another class, add its selector to the probe's `DRAWN` and measure its copies. If none exists, record that, and close the item. Check: the answer is written in this queue, and any copy found is at 39 dB or more.
 
-Next: queue 405 item 2 (the tablet's spin gem), then item 3 (the Boost machine's bet cell). Item 3 of queue 403 (the optional 384 boost spin) stays open.
+Next: queue 405 item 3 (the Boost machine's bet cell). Item 3 of queue 403 (the optional 384 boost spin) stays open.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
