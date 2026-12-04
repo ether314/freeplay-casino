@@ -9926,3 +9926,13 @@ Queue, three-hundred-and-fiftieth (2026-12-04)
 1. Band check at 1536 by 864, DPR 1 (the 1536 class at 1x): `SIZES=1536x864@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1440 by 900, DPR 1.75: `SIZES=1440x900@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1600 by 900, DPR 1.75: `SIZES=1600x900@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-fiftieth, results (2026-12-04)
+1. Band check at 1536 by 864, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 32 copies).
+2. Band check at 1440 by 900, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 39 copies).
+3. Band check at 1600 by 900, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 32 copies).
+
+Queue, three-hundred-and-fifty-first (2026-12-04)
+1. Band check at 1280 by 800, DPR 1 (the 16:10 1x class): `SIZES=1280x800@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1920 by 1080, DPR 1.25 on the sins part only, after the other session's sins change (`ONLY=sins`): `SIZES=1920x1080@1.25 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.
+3. Band check at 412 by 915, DPR 2.625 (the phone size the other session added): `SIZES=412x915@2.625 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby part may draw masters at 2.625x (name the count).

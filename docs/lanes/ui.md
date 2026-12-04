@@ -25125,6 +25125,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the critical path is the bytes of the stylesheets and the module graph, not three.js. Trimming the CSS is a larger job than this set; queued as a Vision item (measure which CSS rules the first paint needs). At typical mobile speeds (about 1.6 Mbit/s) this is about 5 s, not 19 s.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 4 and 5 (loading state of a game route; the screen after a win).
+- 3. Text spacing at 1024 by 768, full list: clean (284 routes), exit 0. Pass. (The tool's summary line still says "390 px"; its text is fixed, the viewport is the one given.)
+- Twenty-second set done.
+
+## Twenty-third Vision set (2026-12-04), each with its check
+1. The stat-label cause behind UI-W429-7 (lottery and marbles): measure the `.gs-stat-right` column width at 361 to 560 px at normal and spaced text, to find the smallest column that fits "Best match 0" spaced (a probe, no CSS change). Check: the width table recorded, and a candidate that keeps normal text unchanged at 361, 390, 430 and 560 px.
+2. The marbles route's `.gs-stat` row at 320 by 568 under spacing (`text-spacing.cjs --width 320 --height 568 --ids marbles`). Check: rows named, recorded.
+3. Keyboard audit at 390 by 844 after the spacing and press changes (`audit.cjs keyboard --widths 390`). Check: exit 0.
+- Next: twenty-third-set item 1 (the stat column width probe).
 
 ## UI-W438 result (2026-12-04): thirty-first set items 4 and 5; set complete
 - Item 4 (loading a game from the lobby, 400 kbit/s, 400 ms latency): the game heading appears 857 ms (Dice) and 1758 ms (Roulette) after the tap. Acceptable (under 2 s). Pass. No change.
@@ -25132,3 +25140,17 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirty-first set: complete. Item 1 fixed (UI-W436, the lobby's Back position). Item 2 passes. Items 3 (measured, CSS trim queued), 4 and 5 done.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-second set. First item: trim the first-paint CSS (UI-W437's queued item): measure which rules the first paint of the lobby needs, using coverage (Chrome devtools coverage via CDP), and decide the smallest safe cut.
+
+## Thirty-second Vision set (2026-12-04): what the first paint waits for on a slow link
+1. CSS the lobby's first screen uses (Playwright CSS coverage at 390 by 844): app.css 97 KB, 16% used; scene.css 102 KB, 2% used; 25 per-game stylesheets (1 to 25 KB each, about 130 KB together), 0% used. Measured. Pass as a measurement.
+2. Deferring the per-game stylesheets (media="print" until load) on a 400 kbit/s, 400 ms link: hero at 18.7 s, against 19.1 s. Deferring scene.css as well: 18.7 s. No real gain. Reverted (index.html is back to committed). Decision: the CSS is not the critical path.
+3. Request timeline (400 kbit/s, 400 ms): the CSS requests share the link with main.js, so app.css finishes at 8.4 s; main.js starts at 9.8 s, and the hero appears at 19.2 s, after main.js's static graph (about 35 modules: all minigames, the game modules, the slot maths and the progress and arcade features) has run. The lobby needs none of the minigame or game code to show its first screen.
+4. Decision: the fix is to load game and minigame modules when a game opens (dynamic import in js/main.js, `route()` and the `GAMES` table). js/main.js is shared by every lane, so it is a cross-lane change: queued for the games and features lanes to agree, with this measurement as the reason. Not made here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the thirty-third set (first item: measure the lobby's first paint with the minigame modules removed from the graph, in a scratch copy, to size the win before proposing the change).
+
+## UI-W439 result (2026-12-04): thirty-second set item 3: the win is sized
+- Static graph of js/main.js: 35 modules, 490 KB. The lobby module needs 17 modules (266 KB). The other 18 (224 KB, 46%) are game, minigame, slot-maths and effects modules the lobby never shows (for example js/games/slots.js 31 KB, js/fx.js 30 KB, js/minigames/*.js 5 to 7 KB each), plus main.js itself (75 KB), which stays.
+- At 400 kbit/s the 224 KB is about 4.5 s of the 19 s hero time, if the link is the limit (the timeline shows it is).
+- Proposal (cross-lane, not made here): js/main.js loads each game and minigame module with a dynamic import when its route opens, and the static imports go. js/main.js is shared, so the games, features and fx owners must agree first. Written up as the thirty-third set's first item, owner: this lane writes the proposal; the games lane owns the change to its modules.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
