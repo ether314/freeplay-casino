@@ -35094,3 +35094,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5, read Boost at 390 by 844 (`rouletteboost-531-390x844.png`): as item 4; the title wraps to two lines ("European / Roulette Boost"), expected for its longer name. No defect found.
 - No code change, so no CHANGELOG entry.
 - Next: set 532 is not written yet. Before the next run: write set 532 with five concrete items; the open Roulette limits are recorded in sets 524, 530 and 531.
+
+## Set 532 (2026-12-04): game titles and their line breaks, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 531 read the Boost title as two lines at 390 px ("European / Roulette Boost"), which left "European" alone on the first line. The title tools measure this across all games.
+1. `node tools/ui/text-widows.cjs` at 390, 1280 and 320 px. Check: the note lists each title or paragraph with a one-word last line, or "none".
+2. `node tools/ui/title-sizes.cjs`. Check: at most two title font sizes per width (exit 0 or the count recorded).
+3. `node tools/ui/name-check.cjs` exit 0.
+4. `node tools/ui/title-check.cjs` exit 0.
+5. Any title with a one-word first or last line from item 1 becomes set 533 (a `text-wrap: balance` rule on the title class, if that is the smallest change); no change in this set.
+- Next: set 532 item 1 (run text-widows at 390, 1280 and 320 px).
