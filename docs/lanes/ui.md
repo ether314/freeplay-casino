@@ -33502,3 +33502,5 @@ Queue, each with its files and check:
   4. The "Your numbers" dialog is fully visible at 1024 by 768 (no clipped bottom). Check: a probe that the `.modal.wide` bottom is at or above 768 px.
   5. Standing: `node tools/ui/audit.cjs --ids crash,mines --widths 1024` exit 0 after set 473's changes. Check: that command exits 0.
 - Next: set 473 item 1 (Crash's cash-out above 768 px at 1024 by 768).
+- Set 473 item 1 (Crash's main action above 768 px at 1024 by 768): the cash-out button appears only during a round, so the probe measures the Bet button (the main action before a round): it ends at 730 px. Pass. The Off and multiplier buttons end at 586 px, and the chip row at 658 px.
+- Next: set 473 item 2 (Mines' Start above 768 px at 1024 by 768), then items 3 to 5.
