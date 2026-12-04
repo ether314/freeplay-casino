@@ -34961,3 +34961,14 @@ Queue, each with its files and check:
   4. Names: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`. Check: both exit 0.
   5. Paytable returns: `node tools/ui/return-text.cjs --paytable`. Check: exit 0; a mismatch is a copy fix in the game's file, named in the commit.
 - Next: item 1 of set 522 (tap sizes on the arcade at 390).
+
+## Five-hundred-and-twenty-third set (2026-12-04): closes set 522; queues set 523 (reduced motion on blackjack and crash, dialog and picture gaps, widows)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 522 results: item 1 PASS: tap-size at 390 on gemstack, plinko, scratch checked 24 targets, 0 under 44 px. Item 2 PASS: focus-return at 390 on roulette and mines: 2 dialogs closed by Escape, 0 focus losses. Item 3 PASS: contrast on dice and keno at 390 and 1280: clean (4 screens). Item 4 PASS: name-check 280 tiles, 0 mismatches; title-check 280 game titles, 0 mismatches. Item 5 PASS: return-text --paytable: 283 routes, 11 Paytables opened, 10 returns checked, 0 mismatches. No css or js change this set.
+- Queue for set 523, five items, each with its check:
+  1. Reduced motion on blackjack and crash: `NODE_PATH=$(npm root -g) node <scratchpad>/rm520.cjs blackjack,crash` (counts infinite CSS animations with reduced motion). Check: 0 with reduced motion.
+  2. Dialog widows at 390: `node tools/ui/dialog-widows.cjs`. Check: exit 0.
+  3. Picture gaps at 390: `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0.
+  4. Text widows at 390 and 320: `node tools/ui/text-widows.cjs --widths 390,320`. Check: the count is recorded; each one-word last line is named.
+  5. Standing: `node tools/ui/fold-check.cjs`. Check: each main action below the fold is recorded with its reason.
+- Next: item 1 of set 523 (reduced motion on blackjack and crash).
