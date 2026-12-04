@@ -35110,3 +35110,21 @@ Queue, each with its files and check:
   3. Standing: `node tools/ui/audit.cjs --widths 390` exit 0.
   4. Landscape check on roulette and mines after item 1: `node tools/ui/landscape-check.cjs --ids roulette,mines` exit 0.
 - Next: item 1 of set 527 (landscape topbar).
+
+### Set 505 results (2026-12-04)
+- Item 1, tap sizes at 390 for Girls, Gem Rush HD and Roulette Boost: 71 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, tap sizes at 320 for Roulette Boost: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, `name-check.cjs` and `title-check.cjs`: both exit 0 (280 game titles name their game, 0 mismatches). Pass.
+- Item 4, `small-text.cjs --below 12 --width 1280`: first run 37 elements under 12 px, all "text in wheel" 11 px on rouletteboost. Not reproducible alone (two runs of rouletteboost and roulette: 0). The 2D wheel is hidden after load (probe: `svg.wheel` display none, 3D shown). Cause: the timing race of sets 484 and 485, which the fixed 1.2 s wait can lose under six workers. Fix (shared tooling, UI-L505-1): `small-text.cjs` now waits until no 2D wheel is shown (5 s at most) before measuring. Full sweep after the fix: 0 text elements under 12 px across 284 routes. Pass.
+- Item 5, `audit.cjs --ids rouletteboost --widths 1280`: clean, exit 0. Pass.
+- Tooling change for the commit message: `tools/ui/small-text.cjs` gains one wait (`waitForFunction` for the 2D wheel). No option changed.
+
+## Set 506 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Small text at 390 px after UI-L505-1, full sweep. Check: `node tools/ui/small-text.cjs --below 12 --width 390` first line says 0.
+  2. Small text at 768 px after UI-L505-1, full sweep. Check: first line says 0.
+  3. The lobby's wheel-free screens at 1024 px (viewport): Keno, Crash, Slots. Read them. Check: the note records each defect or "none".
+  4. Tap sizes at 1024 px for the same three. Check: `node tools/ui/tap-size.cjs --ids keno,crash,slots --width 1024` exit 0 or the desktop exception recorded (set 471 and 476 rule: 44 px is a phone rule).
+  5. Standing: `node tools/ui/audit.cjs --ids keno,crash,slots --widths 390` exit 0. Check: exit 0.
+- Next: set 506 item 1 (small text at 390 px after the wait fix).
