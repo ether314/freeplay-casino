@@ -32342,3 +32342,18 @@ Queue, each with its files and check:
 - Fixed: `js/games/faces.js` and `js/games/aces5.js` (line 116), `js/games/cherryscatter.js` (line 120), `js/games/chuckaluck.js` (line 44). Check: `dot-start.cjs --ids faces,facesboost,aces5,aces5boost,cherryscatter,cherryscatterboost,chuckaluck,chuckaluckboost --widths 320,390`: 0 findings. Pass. Audit clean on the eight. Pass.
 - Full check on all 280 routes at 320 and 390 px: `dot-start: 560 screens; findings 0`, exit 0. Pass. The list of 38 (2026-12-04) is gone.
 - Queue item 2 is done. Queue item 3 (add `dot-start` to `audit.cjs`) is next: set 438.
+## Four-hundred-and-thirty-ninth set (2026-12-04): closes set 436 (items 2 to 5 pass or recorded; item 1 pending in the list below)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS for the named routes: `fold-check.cjs --width 1280 --height 720` lists no dice or roulette fold. It lists 7 folds on other routes: bingo, gembreaker, gemstack, minesboost, plinko, plinkoboost, vaultboost, vaultrush. These are recorded for the next set; no change here.
+- Item 3 PASS: `audit.cjs --ids keno --widths 1280`, clean.
+- Item 4 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
+- Item 1 (lobby first tile at 1280 by 720): not measured in this set; carried to set 437.
+- Item 5 (contrast on dice and roulette): not run in this set; carried to set 437.
+- No css or js change this set.
+- Queue for set 437, five items, each with its check:
+  1. Lobby first tile at 1280 by 720: probe the first `.tile` top; the notes state it. Check: probe output in the notes.
+  2. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
+  3. Fold at 1280 by 720 on bingo and gembreaker: measure the action button bottom; a fix only if the button is the main action and the change is in a ui-owned file. Check: `fold-check.cjs --width 1280 --height 720` lists neither route, or the notes record why not.
+  4. Fold at 1280 by 720 on plinko and vaultrush, same rule as item 3. Check: as item 3.
+  5. Fold at 1280 by 720 on gemstack, minesboost, plinkoboost and vaultboost, same rule. Check: as item 3.
+- Next: item 1 of set 437 (lobby first tile at 1280 by 720).
