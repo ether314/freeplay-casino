@@ -23998,3 +23998,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 4 (lobby caption hover at 844 by 390, `text-contrast --hover --hover-wait 1500`, in background), then item 5 (landscape pill focus ring probe).
+
+## UI-W387 result (2026-12-04): sixth Vision set, item 4 (lobby caption hover at 844 by 390)
+- `text-contrast --route lobby --sel ".tile-blurb" --width 844 --height 390 --hover --hover-wait 1500` (background, one wait on its pid): PASS, 280 measured, 0 exempt. Lowest 11.98:1, highest 11.98:1 (every caption reads at the same colour and background).
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 5 (landscape pill focus ring probe). Then write the seventh set from the Vision list.
