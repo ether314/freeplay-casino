@@ -27810,3 +27810,33 @@ Queue, each with its files and check:
 - Next: eighty-fourth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-fourth set (2026-12-04): five Vision items with checks
+1. PASS: the sound toast sits in a role=status, aria-live polite region (liveRegion in js/ui.js line 100).
+2. PASS (390): the M key turns sound off and on again; each press shows its toast ("Sound off (press M to turn it back on)" then "Sound on"). The first probe read the older toast still fading out; both are present when read together.
+3. Not yet run: the Paytable dialog's first paragraph is read first (the dialog's first text is its title, then the copy) at 390.
+4. Not yet run: the lobby's search field is announced with its count after a clear (the count line is polite; check the value after Clear search is "" and the count is hidden).
+5. Not yet run: on a game screen, the "← Lobby" link is named and reachable by Tab first (the first focusable on a game route).
+- Next: eighty-fourth-set item 3.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5 PASS (390, #/dice): the first Tab stop is "Skip to games", then "Freeplay", "Sound", "Music, effects and volume", "Your numbers", and "← Lobby". The Lobby link is named.
+- Eighty-fourth set: items 1, 2 and 5 pass; items 3 and 4 still to run.
+- Next: eighty-fourth-set item 3 (Paytable first paragraph order at 390).
+- Item 3 PASS (390, Gem Rush Paytable): reading order is the heading "Gem Rush paytable" (H2), then the paragraphs.
+- Next: eighty-fourth-set item 4 (the count line after Clear search: value "" and the count hidden).
+
+
+## Two-hundred-and-seventh set (2026-12-04): the Gem Rush Vision items 1 to 5 checked; five new items
+- Item 1, the win strip at 320 by 844: 13 px, two lines, no sideways overflow. Pass, no change.
+- Item 2, the Turbo and Auto note: the note is empty at rest and holds an 18 px line on purpose. It takes text while Turbo or Auto is on (`js/games/playmode.js`), and cleared text would shift the layout. Decision: keep the reserved line (the same choice as the Spin fold, set 204). Its text is 13 px. Recorded, no change.
+- Item 3, the coin-stack picture in the TOTAL BET cell: no overlap with the label, the stepper or the amount at 320 (coin 45 to 67 px; label from 115 px) or 390. Pass.
+- Item 4, the plaque title at 1280 by 800: one line, 43 px tall. Pass. Correction: my 36 px height limit was wrong for this width; the check is one line.
+- Item 5, the HUD cell heights at 390: BALANCE 59, WIN 67, TOTAL BET 66. The 8 px difference is the WIN amount's larger size. Pass, explained.
+- Probe corrections in this set: the HUD value probe in set 206 read the stepper container, not the amount (the amount is 24 px); the win strip's text sits on the element itself, not a child.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items from the Gem Rush screen and the HUD (each with its check):
+  1. The win strip's second line at 390 by 844: probe that its last line holds more than one word (`tools/ui/text-widows.cjs --widths 390`, slots only).
+  2. The WIN amount at 320: probe its width against the WIN cell's inner width (a 30 px amount must fit without clipping: scrollWidth against clientWidth).
+  3. The Gem Rush HUD's gap between the cells at 390: probe the three gaps are equal to 1 px (the grid's gap is 10 px, so any other gap is a finding).
+  4. The Turbo and Auto buttons' labels at 390: probe the text is one line and its contrast meets 4.5:1 (`audit.cjs contrast --ids slots --widths 390`).
+  5. The Gem Rush cabinet's frame at 320 by 568: probe the reels sit wholly inside the frame (the reels' box inside the frame's box, both edges).
+- Next: Vision item 1 (the win strip's last line at 390 by 844).
