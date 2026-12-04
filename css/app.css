@@ -1355,3 +1355,8 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 @media (orientation: landscape) and (max-height: 430px) {
   .topbar .icon-btn.numbers-btn { order: 0; flex: 0 0 auto; width: auto; margin-left: 0; padding: 7px 12px; }
 }
+
+/* UI-L528-1: a phone held sideways: the sound toggle drops its text label (its aria-label stays), so "Your numbers" fits on the first topbar row */
+@media (orientation: landscape) and (max-height: 430px) {
+  .sound-label { display: none; }
+}
