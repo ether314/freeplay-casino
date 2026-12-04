@@ -23975,3 +23975,33 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby tile captions in hover at 844 by 390 with the sweep allowed to finish (`text-contrast.cjs --route lobby --width 844 --height 390 --hover --hover-wait 1500 --sel ".tile-blurb"`, in the background). Check: lowest at least 4.5:1, recorded.
 5. The landscape rules' focus rings: the keyboard audit at 844 by 390 (done in UI-W379-2) also checks that the focus outline is visible on the landscape-only pill row. Check: a recorded focus-ring probe on one pill at 844 by 390 with a Tab press, showing a visible outline.
 - Next: sixth-set item 3 (result-overlap at 320 by 568).
+
+## UI-W384 result (2026-12-04): sixth Vision set, item 3, found a fault and fixed it
+- `result-overlap.cjs --width 320 --height 568`: 14 of 15 pass. FAIL wheel: the result line "2.2×! You win ₿6.00." (472 to 494 px) overlapped the bet dock (sticky, from 436 px; the chip row 446 to 490 px).
+- Options tested in the browser at 320 by 568: the result line first in the column (order -1): no overlap, Spin at 503 to 555 px; the dock made static: no overlap but Spin moved up to 327 px and the page grew. Chosen: the reorder, scoped to phones 560 px wide or narrower and 600 px tall or shorter. The dock is unchanged.
+- Fix: css/app.css, `@media (max-width: 560px) and (max-height: 600px) { .game.wheel-game .dice-message { order: -1; } }`.
+- After: `result-overlap.cjs --width 320 --height 568`: 15 of 15 pass, 0 overlaps. `result-overlap --width 390 --height 844 --ids wheel`: pass. `audit.cjs --ids wheel --widths 320,390`: clean. Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 1 (mines and crash result lines at 844 by 390).
+## Fifth Vision set results (2026-12-04)
+- 1. Paytable Close at 844 by 390: `landscape-check` opened 590 dialogs at 844 by 390 and 667 by 375, and no Close button was out of reach (0). Pass. (The per-slot bounding-box probe was not added; the reachability count covers it.)
+- 2. Contrast at 844 by 390: filter tabs 9.44:1 lowest (5 measured), tile titles 13.51:1 lowest (280 measured). The `--height` option already existed (UI-W382-2). Pass.
+- 3. Small text at 844 by 390: 0 text elements under 11 px across 281 routes. Pass.
+- 4. Keyboard audit at 390 by 844: clean across 281 screens, exit 0. Pass.
+- 5. Landscape focus rings: each of the five filter tabs shows a 2px solid white outline on `:focus-visible` at 844 by 390. Pass. The keyboard audit has no height option, so this is a separate probe.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 3 (result-overlap at 320 by 568).
+
+## UI-W385 result (2026-12-04): sixth Vision set, item 1 (mines and crash result lines at 844 by 390)
+- `result-contrast --ids mines --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Win 19.20:1, lose 10.28:1. Tries 2 to 4 ended in a click timeout because the round had already ended (the script's own timing, not a fault); the two outcomes were reached.
+- `result-contrast --ids crash --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Lose 10.18:1, win 9.35:1.
+- Decision: no change. The 10.28:1 and 10.18:1 lose colours and the win colours are well clear of 4.5:1.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 2 (keno and horses at 844 by 390), then item 4 (lobby caption hover at 844 by 390, background).
+
+## UI-W386 result (2026-12-04): sixth Vision set, item 2 (keno and horses at 844 by 390)
+- `result-contrast --ids keno --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Lose 10.28:1, win 9.45:1.
+- `result-contrast --ids horses --width 844 --height 390 --tries 16`: PASS, 2 outcomes. Lose 10.32:1, win 9.49:1.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 4 (lobby caption hover at 844 by 390, `text-contrast --hover --hover-wait 1500`, in background), then item 5 (landscape pill focus ring probe).
