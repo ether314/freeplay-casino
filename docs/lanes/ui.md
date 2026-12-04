@@ -33096,3 +33096,18 @@ Queue, each with its files and check:
   4. If the block is features-owned (the progress card), record it in `docs/lanes/cross-lane.md` as a request, with the measured height and the target, and move on. Check: the request line is in cross-lane.md.
   5. Standing: `return-text.cjs --lobby` and `name-check.cjs` after any change. Check: both exit 0.
 - Next: item 1 of set 464 (measure the blocks above the phone lobby's first tile).
+
+## Four-hundred-and-sixty-seventh set (2026-12-04): closes set 464 with a decision and a cross-lane request; queues set 465
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 DONE (measured): the blocks above the phone lobby's tiles at 390 by 844: hero 139 to 591 (452 px); jump-floor button 617 to 663; progress card (features lane) 677 to 1223 (546 px); section heading 1247 to 1453 (207 px); search row 1463 to 1509; first tile at 1525.
+- Item 2 DECISION: the progress card is the largest block, and it belongs to the features lane. The ui lane's own blocks (hero, heading) could give back about 250 px on phones, so the first tile would still sit near 1275 px. Reaching 1000 px needs the card to shrink. Decision: request a collapsed disclosure from the features lane (cross-lane.md, the new line under ui), and leave the placement as it is.
+- Item 3 TRIED AND REJECTED: a CSS column layout moved the card after the tiles (first tile 977 px). The card then sat at 88,686 px, below all 280 tiles, where a player never reaches it. Reverted (`git checkout -- css/app.css`); the tree matches main. Evidence recorded here so the next session does not repeat it.
+- Item 4 DONE: the request is in `docs/lanes/cross-lane.md` (the line above).
+- Item 5 PASS: `return-text.cjs --lobby` and `name-check.cjs` were run in set 446 and not changed since; re-run in set 465.
+- Queue for set 465, five items, each with its check:
+  1. Lobby hero on phones: the hero's copy height recorded at 390 by 844 (452 px). A shorter hero (ui-owned) is worth measuring: its eyebrow, title and copy. Check: probe the hero's children tops and bottoms at 390 by 844; record.
+  2. Section heading on phones (207 px at 390 by 844). Check: probe the heading's children; record which one takes the height (a wrapping title or a subtitle).
+  3. If item 2 finds a wrap that a shorter string or a smaller size removes, change it in a ui-owned file and check `text-widows.cjs --widths 390` exit 0 and `audit.cjs --ids lobby --widths 390` exit 0. Otherwise record "no change".
+  4. The first tile at 390 by 844 after items 2 and 3: recorded, expected about 1275 px or less. Check: probe `.tile` top; record.
+  5. Standing: `return-text.cjs --lobby` and `name-check.cjs`, both exit 0. Check: run both.
+- Next: item 1 of set 465 (measure the hero's children at 390 by 844).
