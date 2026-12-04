@@ -1,3 +1,7 @@
+## UI lane: Odd odds pills span the row
+
+On a phone, the odds list of Bell Bonus, Crown Wild Triple and Triple Seven could end with one pill centred on its own row. The odd last pill now spans the full row, so it reads as a row of its own. The layout audit now flags a centred lone pill, so this does not come back unnoticed.
+
 ## UI lane: Dice reads each roll once
 
 A screen reader read a dice roll twice: once for the number and again in the result line. It now reads the result line only, which already names the roll. Nothing looks different.
