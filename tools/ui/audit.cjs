@@ -850,7 +850,9 @@ async function gap(browser, base) {
   }, async (id, ctx) => {
     const { page } = ctx;
     await page.goto(base + '#/' + id, { waitUntil: 'load' });
-    await page.waitForTimeout(400);
+    // the stage can draw after the load event, so wait for its message line (up to 3 s, attached as gapOf reads it), then two frames, before the read
+    await page.waitForSelector('.game .dice-message', { state: 'attached', timeout: 3000 }).catch(() => {});
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
     const r = await page.evaluate(gapOf);
     screens++;
     if (!r) { none++; return; }
