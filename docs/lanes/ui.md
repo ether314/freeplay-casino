@@ -34537,3 +34537,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 542 results: item 3 PASS: keno at 390 by 844: the header line "Pick 10 of 80 · 96% return" is one line (20 px). Item 4 PASS: roulette at 390 by 844 after a 300 px scroll: the Spin button spans 776 to 832 px, inside the 844 px viewport. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). Items 1 and 2 were logged in set 543. No css or js change this set.
 - Next: set 544 is a Vision pass (five new items from the lane goal, each with its check), written and queued at the start of the next pass; the notes queue is empty of measurement-only work.
+
+
+## Five-hundred-and-forty-fifth set (2026-12-04): Vision pass written; queues set 545 (five items, each with its check)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 545, five items, each with its check (start item 1 next):
+  1. Blackjack at 390 by 844: the YOU tag and the dealer's total do not overlap on a 3-card hand; check: a probe of the two boxes finds no overlap after dealing (or a note if no 3-card hand can be dealt in the probe).
+  2. Crash game at 390 by 844: the multiplier readout stays inside the stage at 10x and above; check: a probe reads the readout's box inside the stage box.
+  3. Desktop lobby at 1280 by 800: the section title underline (`.section-title::after`) does not run past the title's own width at a 26 px title; check: a probe reads the ::after width equal to 96 px (its CSS value) and the title's right edge is past it.
+  4. Keno at 1280 by 800: the number grid's cells keep equal widths; check: a probe reads the cell widths, the spread no more than 1 px.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 545 (blackjack YOU tag and dealer total at 390).
