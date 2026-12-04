@@ -31649,3 +31649,15 @@ Queue, each with its files and check:
 - Item 4, `focus-return.cjs`: exit 0 (297 dialogs, 0 without focus back). The tool has no width flag, so it runs at its fixed 390 px; a 320 px run would need a tool change, not made. Pass at 390.
 - Item 3 (`small-text.cjs` on the arcade routes) and item 1: carried; item 1 no features reply. Item 5: no css change this set.
 - Next: item 3 (small text on the arcade routes at 390 px).
+
+## Four-hundred-and-sixth set (2026-12-04): small text 0 on the nine arcade routes at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, `small-text.cjs --below 11 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack` at 390 px: exit 0, 0 text elements under 11 px on 9 routes. Pass; no change. (The features lane's screens, so no finding goes to its files.)
+- Items 1, 2, 4 and 5: item 1 no features reply; item 2 (the game-screen return text) ran in set 404; item 4 (focus return at 320) is recorded as a fixed-width tool; item 5 no css change this set.
+- Queue for set 407, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `small-text.cjs --below 11` on the play screens (slots, roulette, dice, fivecard) at 390 px. Check: count recorded.
+  3. `tap-size.cjs` (the 44 px check) on the lobby at 320 px. Check: exit code recorded.
+  4. `keyboard` audit on slots at 1280 (background, waited on by pid). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (small text on the play screens at 390 px).
