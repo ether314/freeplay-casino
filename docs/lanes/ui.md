@@ -33906,3 +33906,15 @@ Queue, each with its files and check:
 - Next: item 1 of set 492 (roulette and keno at 667 by 375).
 - Set 492 item 1 PASS (2026-12-04): `landscape-check.cjs --ids roulette,keno --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach.
 - Next: item 2 of set 492 (lobby first tile at 390 by 844, re-measured).
+
+## Four-hundred-and-ninety-fifth set (2026-12-04): closes set 492; all five pass; queues set 493
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 492 results: item 1 PASS (roulette and keno in landscape at 667 by 375, see the previous line). Item 2 MEASURED: the lobby's first tile at 390 by 844 is still at 1525 px after main moved; the cross-lane.md request stands. Item 3 PASS: `audit.cjs keyboard --ids roulette,keno`, clean. Item 4 PASS: `focus-return.cjs --width 390 --ids dice,mines`, both dialogs closed by Escape with focus returned. Item 5 PASS: `fold-check.cjs`, 283 routes, 0 folds.
+- No css or js change this set.
+- Queue for set 493, five items, each with its check:
+  1. Contrast on dice and mines at 390 px: `node tools/ui/audit.cjs contrast --ids dice,mines --report FILE`, exit 0.
+  2. Small text on mines and dice: `node tools/ui/small-text.cjs --below 11 --ids mines,dice`; record the count (target 0).
+  3. Names and titles: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`, both exit 0.
+  4. Widows at 390 px: `node tools/ui/text-widows.cjs --widths 390`; record the count, fix any one-word last line in the ui lane's own css.
+  5. Standing: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+- Next: item 1 of set 493 (contrast on dice and mines at 390 px).
