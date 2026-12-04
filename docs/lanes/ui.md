@@ -32696,3 +32696,7 @@ Queue, each with its files and check:
   4. Keyboard on keno and mines after the merges. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
   5. Standing: picture gap at 390 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 450 (dice win-chance slider hit area at 320 px).
+
+- Found while checking the lobby with the layout audit (its new `dot` kind): four tile blurbs at 390 px started a line with a middle dot ('… · 102% return', '… · 96% return', '… · 97% return', '… first to 1'). The dot check (`dot-start.cjs`) had never included the lobby, so its 0 on 2026-12-04 did not cover the lobby. Fixed in `js/lobby.js` line 447 (UI-V448-1): a no-break space before each dot in the blurb. `dot-start.cjs` now includes the lobby route (`''`) unless `--ids` leaves it out.
+- Check: `audit.cjs --ids lobby --widths 320,390`: clean. Pass. Full `audit.cjs --widths 320,390` (280 screens and the lobby): clean, exit 0. Pass. `dot-start.cjs --ids lobby --widths 320,390`: 0. Pass.
+- Next: set 449 takes Vision item 2 (the tile focus ring), now that the lobby is in every dot check.

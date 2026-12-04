@@ -1,3 +1,7 @@
+## UI lane: The lobby's tile blurbs keep the middle dot off the line start
+
+On a phone, four tile blurbs in the lobby could start a line with the middle dot ('· 102% return'). A no-break space now joins the dot to the words before it. The blurbs' wording is unchanged.
+
 ## UI lane: Reduced transparency takes the blur off
 
 When a phone or computer asks for reduced transparency, the top bar and the dialog backdrop no longer blur what is behind them. The dialog backdrop is a little darker, so its text keeps its contrast. Nothing changes when reduced transparency is off.
