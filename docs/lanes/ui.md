@@ -33028,3 +33028,14 @@ Queue, each with its files and check:
   4. Audit at 390 on the merged main, after UI-V460-1. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
   5. Standing: keyboard on keno and mines at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
 - Next: item 1 of set 461 (mines' fold at 390 by 844, twice).
+
+## Four-hundred-and-sixty-fourth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 462 queue closed in set 463 (see the entry above); the change shipped as `b336821b` after the smoke test on dice, slots and roulette.
+- Vision list (new, five items):
+  1. Roulette's Spin button at 390 by 844 clears the fold (bottom at or above 836 px). Check: a probe of the Spin button's bottom at 390 by 844 before any change; a phone rule only if it is below 836 px.
+  2. Mines' Start button at 390 by 844 clears the fold with the set 428 margin in place. Check: `node tools/ui/fold-check.cjs` prints no mines line.
+  3. Dice at 320 by 568 (a short phone): the Roll button is reachable by scroll with no sideways scroll. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids dice` exit 0.
+  4. The dice bet panel's top margin change (UI-L462-1) does not shift the dice readout at 561 px wide. Check: a probe of the readout top at 561 by 800 before and after, unchanged.
+  5. Standing: the set 462 change keeps the `.bj-panel` margin at 16 px at 561 px and wider. Check: `node tools/ui/audit.cjs --ids dice --widths 768` exit 0.
+- Next: set 463 item 1 (Roulette's Spin button at 390 by 844), probed first.
