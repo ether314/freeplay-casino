@@ -35444,3 +35444,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Press probe using only the first mounted tile, with no scrolling: `node <scratchpad>/press538.cjs` modified to press `.tile` at index 0 without scrolling it. Check: a non-identity transform on press. If the transform is identity, the fix is the `.tile:active` rule (css/app.css UI-W232-2); record before changing it.
   3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 539 (read how lobby tiles mount).
+
+
+## Five-hundred-and-thirty-ninth set (2026-12-04): closes set 539 item 1; queues set 540 (lobby tile press, from the tile list, and the standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 539 item 1 result: js/lobby.js (around line 430) builds each tile at once; only the tile's art is lazy (an IntersectionObserver swaps an `.art-slot` placeholder for the art when the slot nears the screen, with a 600 px margin). So the `.tile` elements should exist from the start. The probe still saw no `.tile` at index 0 after a scroll at 390 px, and that is not explained yet. Not a CSS fault as far as is known. Next: count `.tile` before and after the scroll in the probe (one line of output) before changing either the probe or the CSS.
+- Queue for set 540, three items, each with its check:
+  1. Count `.tile` at 390 before and after one scrollIntoView, and log any element that leaves the DOM (a route re-render or a filter reset). Check: the counts are recorded; the cause is named.
+  2. Press probe on the first mounted tile without scrolling it. Check: a non-identity transform on press. If identity, record it before changing the `.tile:active` rule (css/app.css, UI-W232-2).
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 540 (count tiles before and after a scroll).
