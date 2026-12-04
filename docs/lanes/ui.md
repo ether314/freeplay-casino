@@ -34646,4 +34646,34 @@ Queue, each with its files and check:
   4. Dice at 320 by 568 after a roll, the result line: a probe reads the `.dice-message` top against the bar's bottom. Check: the line sits below the bar, or the record says why it does not.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 513 (the 12-digit balance header probe at 320 by 568).
+
+### Set 495 results are in the set above; set 496 results (2026-12-04)
+- Item 1, lobby at 390 (viewport, `$SCRATCH/lobby-view-390.png`): read. No defect. The coin art overlaps the dotted hero frame on purpose. Pass.
+- Item 2, lobby at 1280 (viewport, `$SCRATCH/lobby-view-1280.png`): read. No layout defect. One colour question logged for the features lane in `docs/lanes/cross-lane.md` (progress card lines not one colour). Pass.
+- Item 3, Keno and Mines at 390 (read). Mines: no defect. Keno: the sticky BET bar (`css/app.css` lines 1131 and 1279) covers board cells 43 to 60 at first load (probe: `position: sticky`, top 769, bottom 844, 18 cells touched).
+  - Decision: keep the bar sticky. Play must stay reachable after the ten picks, and the cells come into view as the page scrolls. The alternative rejected: unstick the bar so Play sits under the board, which costs a scroll after every pick.
+- Item 4, `small-text.cjs --below 12 --width 768`: 0 text elements under 12 px. Pass.
+- Item 5, `audit.cjs --ids lobby --widths 320`: clean, exit 0. Pass.
+- Tooling note: `audit.cjs shots --after lobby` starts at the lobby's next route, not the lobby. For the lobby itself, use a viewport screenshot.
+- No css or js changed in set 496. Notes only.
+
+## Set 497 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Read the Roulette and Baccarat screens at 390 px (viewport, not full page). Check: the note records each defect or "none".
+  2. Read the Crash and Dice screens at 390 px. Check: as item 1.
+  3. Read the Progress screen ("Your numbers") at 390 px. Check: as item 1.
+  4. `node tools/ui/landscape-check.cjs --viewports 320x568` exit 0. Check: exit 0.
+  5. `node tools/ui/focus-return.cjs --width 320` exit 0. Check: exit 0.
+- Next: set 497 item 1 (Roulette and Baccarat at 390 px, viewport screenshots).
+
+## Five-hundred-and-thirteenth set (2026-12-04): closes set 512; queues set 513 (the arcade and the numbers page at 320, and the header at a large balance)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 513, five items, each with its check:
+  1. The 12-digit balance at 320 by 568 (the header still wraps to 161 px, set 510): a probe reads the header's height with a balance of 100,000,000,000 and then with a candidate rule that lowers the pill's font to 12 px at 320 px only. Check: the header is 120 px or less, and the balance text stays 12 px or more (the small-text floor); `audit.cjs --widths 320` exit 0.
+  2. "Your numbers" at 320 by 568: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Keno at 320 by 568 after a finished round: screenshot read by eye; record. Check: as item 2.
+  4. Dice at 320 by 568 after a roll, the result line: a probe reads the `.dice-message` top against the bar's bottom. Check: the line sits below the bar, or the record says why it does not.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 513 (the 12-digit balance header probe at 320 by 568).
 - Set 513 results (2026-12-04): item 1 DECIDED, accepted limit: a 12-digit balance (₿100,000,000,000.00) still makes the 320 px header 161 px tall (13 px pill), and a 12 px pill gives 161 to 159 px, so the lane does not shrink the balance further. Recorded as an accepted limit at 320 px for a balance of this size; typical balances are fixed by `UI-H510-1`. Item 2 "Your numbers" at 320 by 568: no finding. Item 3 keno at 320 by 568 after a round: FINDING, fixed: the bet row's BET label started at 14 px, 2 px outside the dock's 16 px edge, because BET, the amount, half, double and Play are wider than the dock at 320 px. Rule `UI-K513-1` (at 340 px and under: a 6 px gap, start alignment and a 16 px Play) puts every item inside the dock (BET at 26 px, Play ends at 302 px against the 304 px edge). Item 4 dice at 320 by 568: the result line sits at -81 to -57 px, scrolled off the top, so it is not visible under the bar; PASS. Item 5 PASS: `audit.cjs --widths 390`, clean; `audit.cjs --ids keno --widths 320,390` clean after the rule.
