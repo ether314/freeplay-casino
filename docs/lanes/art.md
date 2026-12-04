@@ -9732,7 +9732,11 @@ Queue, three-hundred-and-ninety-fifth (2026-12-04)
 2. Band check at the centre diamond's open range, 2.2 to 2.3 dppx, where the lobby draws the 288 copy at about 1:1. It was not measured directly; the lobby at 1024 by 768 at 2.25 passed all seven icons. Run `SIZES=1280x800@2.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at a landscape tablet at 2x, 1180 by 820 (the iPad Air class held sideways). The default set has portrait 768 by 1024 at 2x and no 2x landscape tablet. Run `SIZES=1180x820@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 
-Next: queue 394 item 2.
+Queue, three-hundred-and-ninety-fourth, results, items 2 and 3 (2026-12-04)
+2. Paytable icons of the other games at 412 by 915 and 2.625 dppx: DONE, every icon at or above 39 dB (`SIZES=412x915@2.625 IDS=gem3d,gemhd,vaultrush,vaultboost CLICK=1 tools/playtest/paytable-sweep.cjs`, foreground, exit 0). 25 raster icons: gemhd's 9 at 137 device px (the 192 copy, 46.8 to 51.6 dB), vaultrush's 8 and vaultboost's 8 at the same copies (46.8 to 51.4 dB; they share the symbol set, so the figures repeat). gem3d's 9 icons are SVG and are skipped as vector art. No fix needed. Scratchpad: `q394-paytable-412.txt`.
+3. ui reply check: DONE at origin/main `d6fcf198`. Since `b1649a8b`: ui-lane changes to the lobby, dialog and CSS, and `a129e527` (another art session's crown `sharpImg` srcset, no 288 candidate; a bytes choice, since the 288 reads 39.3 dB at 305 px and passes, left as it is). The lobby at 412 by 915 and 2.625 re-run on the current tree passes, exit 0 (`q394-lobby-412-current.txt`).
+
+Next: queue 395 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
