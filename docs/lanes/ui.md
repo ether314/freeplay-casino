@@ -24926,3 +24926,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Trade-off recorded: the field moves down about 29 px when the count first appears (the first keystroke). Accepted: a one-time shift, and the result is in view.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twenty-fourth set item 2 (single-match wording).
+
+## UI-W429 result (2026-12-04): twenty-fourth set items 2 to 5 (all pass, no code change)
+- Item 2 (single-match wording): "wheel" reads "1 game matches"; "roulette", "keno", "crash", "mines" read the plural. Pass.
+- Item 3 (Clear and Escape): the Clear button is 46 px tall at 390 px; Escape in the field empties it and shows all 280 tiles. Pass.
+- Item 4 (PLAY label at 320 by 568): all 280 PLAY buttons are 44 px tall, one line each; none wraps. Pass.
+- Item 5 (tile focus ring at 1280 by 800): a Tab-focused tile shows a 3 px outline and a shadow. Pass.
+- Twenty-fourth set: complete (item 1 changed in UI-W428; 2 to 5 pass).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-fifth set from the lane goal (five items with checks) and start its first item.
