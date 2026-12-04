@@ -23785,3 +23785,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the game title H1 is the first heading in `main`. Check: first heading in `main` on roulette is the H1.
 5. Lobby: the lobby's search results count is announced with the count (UI-W407-5 holds). Check: `aria-live` on `#search-count`.
 - Next: UI-W420-4 (first heading in game main).
+
+## UI-W420 results (2026-12-04)
+- 1. Sound name stability: still open as a copy decision (UI-W419-1); not changed.
+- 2. Game and lobby sound names match ("Sound on"). Pass.
+- 3. Filter counts in names: holds (UI-W400-5). Pass.
+- 4. First heading in roulette's `main`: H1 "European Roulette". Pass.
+- 5. `#search-count` is `aria-live="polite"`. Pass.
+
+## Section UI-W421: five more Vision items, each with its check
+1. Lobby: the sound toggle state is also in `aria-pressed` only, with copy that does not change (only if the owner accepts it; otherwise keep). Check: name constant across a click. Decision pending; not changed by default.
+2. Game screens: the Paytable heading (H2) follows the game's H1 in document order. Check: the H2 is after the H1 in the dialog's DOM (or in its own dialog).
+3. Lobby: the hero H1 is followed by the H2 "The Gaming Floor" with no skipped levels. Check: heading levels on the lobby go H1 then H2.
+4. Game screens: no heading level is skipped on roulette (H1 then H2 or H3). Check: heading level sequence on roulette.
+5. Lobby: each tile name is unique among tiles (no two tiles read identically). Check: count duplicate accessible names among the first 60 tiles.
+- Next: UI-W421-5 (tile name uniqueness).
