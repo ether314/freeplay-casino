@@ -26793,3 +26793,14 @@ Queue, each with its files and check:
 1. Press sweep at 1280 by 800 (desktop; the press sweeps so far ran at phone widths), in seven batches of the audit list (`press-sweep.cjs --width 1280 --height 800 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
 2. Text spacing (WCAG 1.4.12) at 1280 by 800 (`text-spacing.cjs --width 1280 --height 800`). Check: 0 rows, or each fixed.
 - Next: fifty-first-set item 1 (press sweep at 1280 by 800, batch 1).
+
+## Hundred-and-sixtieth set (2026-12-04): Vision written by this lane from a phone-width review; first item shipped
+- Looked at the lobby at 390 by 844 (two screenshots, top and scrolled). Found: the arcade link card in the "Your progress" block breaks "mini-game" across two lines ("mini-" / "game"), a readability defect the checks never caught.
+- Item 1 (done, cross-lane): js/features/progress.js line 300 (features lane's file, copy only) uses a non-breaking hyphen (U+2011) in "mini-game". Check: at 390 px, "mini" and "game" sit on one line (Range rects share a top): verified true. The features lane should know; logged in docs/lanes/cross-lane.md.
+- Vision (written here; each names its check):
+  2. Lobby "Your numbers" button: it sits in the sticky header at 390 px and reads as a plain bar; give it the same gold edge as the filter pills on hover (css/app.css; check: border colour changes on hover, hover media only).
+  3. Lobby link cards ("Achievements, chip history and settings", "Arcade: ...") are white bold text on dark, unlike the gold card titles; on phones use the card's gold for their text (css/app.css; check: the link colour matches --gold2 at 390 px) — decide: keep white for the legibility of the link, so this item is to test the contrast first and only change if the gold passes 4.5:1.
+  4. The hero coin overlaps the dotted frame's top-right corner at 390 px; check its box sits inside the frame at 320 and 390 px (probe the coin's rect against the frame's; css/app.css).
+  5. "Today's allowance is in your purse. The next arrives tomorrow." wraps with "purse." alone on the second line at 390 px; check: no one-word last line (text-widows --widths 390 for the lobby).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 2 (the "Your numbers" hover edge at 390 px).
