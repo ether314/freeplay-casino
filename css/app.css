@@ -209,15 +209,15 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 
 .tile { display: flex; flex-direction: column; }
 .tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #2a161d, #120a0d); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: start; gap: 2px 10px; align-items: center; }
-.tile-title { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; color: var(--gold2); text-wrap: balance; }
+.tile-title { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; letter-spacing: 0.05em; color: var(--gold2); text-wrap: balance; }
 
-@media (min-width: 561px) and (max-width: 700px) { .tile-title { font-size: 18px; } }
+@media (min-width: 561px) and (max-width: 700px) { .tile-title { font-size: 1.125rem; } }
 
 @media (max-width: 480px) {
-  .tile-title { font-size: 17px; }
+  .tile-title { font-size: 1.0625rem; }
 }
 
-@media (max-width: 359px) { .tile-title { font-size: 15px; } }
+@media (max-width: 359px) { .tile-title { font-size: 0.9375rem; } }
 .tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 14px; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
