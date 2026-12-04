@@ -9667,7 +9667,31 @@ Queue, three-hundred-and-eighty-ninth (2026-12-04)
 2. Band check at 1920 by 1080, DPR 2, WebGL on: `ONLY=lobby SIZES=1920x1080@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 388 item 3, at 50bce4fa; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 389 item 1.
+Queue, three-hundred-and-eighty-ninth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 2: DONE, exit 0, out 0, parked 0 (16 sprites, 0.96 to 1.45 times). Report: `q389-sweep-1920-2x.txt` in the scratchpad.
+2. Band check at 1920 by 1080, DPR 2, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons). Report: `q389-bands-1920-2x.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 354994d7. Since 50bce4fa the only lobby-adjacent change is two lines in `css/app.css` (UI-W429-8, the arcade sort headers' press state): no lobby art, no cross-lane row, no change to `js/lobby.js`.
+
+Queue, three-hundred-and-ninetieth (2026-12-04)
+1. Build the tile diamond's 224 px copy, a real byte saving for the 1.4 to 1.55 dppx desktop tile (the 288 copy takes 1.51 to 1.56 times its drawn 184 to 191 device px, and is parked for it): `python3 tools/assets/diamond-136.py diamond 224 184 188 191 150 160`, from the repo root. The script writes `assets/symbols-3d/webp/diamond-224.webp` only if every drawn size reads 0.9 to 1.5 times and holds 39 dB; the 150 and 160 px sizes are the phone tile at 1.5x. Check: exit 0; the file exists; its printed PSNR at each size is 39 dB or more; record the file's bytes against `diamond-288.webp`.
+2. Add the copy as a tile candidate at `(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)`, a second media in the tile's existing 192 source (`js/lobby.js`, the ui lane's file: cross-lane change, commit message starting `cross-lane change for the ui lane:`), with the copy's srcset of 224 px. Check: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1280x800@1.5,1920x1080@1.5,1024x768@1.5,390x844@1.5` exit 0 with the 288 tile row gone (remove its parked rule), and `ONLY=lobby SIZES=1920x1080@1.5 tools/playtest/art-bands.sh` with every icon at or above 39 dB.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 389 item 3, at 354994d7; the next check starts from the head it reports). Check: one line here.
+
+Queue, three-hundred-and-ninetieth, results (2026-12-04)
+1. Built the tile diamond's 224 px copy: `python3 tools/assets/diamond-136.py diamond 224 184 188 191 150 160`, exit 0, `all sizes pass`. The copy is 19,468 bytes against 30,166 for `diamond-288.webp` (35 percent lighter). PSNR against the 384 master over the lobby ground: 45.7 dB at 184 px, 45.1 at 188, 44.7 at 191, 50.6 at 150 and 49.9 at 160 (the phone tile at 1.5x). Ratios 1.17 to 1.49. 2. DONE, a cross-lane change in `js/lobby.js`: the tile diamond's `picture` takes a 224 px source at `(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)` (tiles only; the hero keeps its srcset). Checks: `sprite-ratio --routes lobby --cases 1280x800@1.5,1920x1080@1.5,1024x768@1.5,390x844@1.5` exit 0, max 1.2, out 0 (the parked 1.5x rule for diamond-288 in `sprite-ratio.cjs` is removed, since no 1.5x tile now draws 288); `ONLY=lobby SIZES="1920x1080@1.5 1280x800@1.5" art-bands.sh` exit 0, every icon at or above 39 dB.
+3. FINDING, and a fix to the shared tool: the sharpness tool `tools/playtest/win-psnr.py` treated any copy whose size was not in its list (64 to 288, 384, 576) as a master, and so passed it as "99 dB by construction". That skipped `diamond-136`, `diamond-224` and `diamond-512`, and any other unlisted size. It now accepts any numeric size. Measured after the fix with `paytable-sweep.cjs`: diamond-224 at 193 px 44.1 dB (1920 by 1080, 1.5x); diamond-136 at 130 px 39.3 dB (1280 by 800, 1x, close to the bar and passing); the paytable part at 390 by 844, 2x exit 0, 8 raster icons, every one at or above 39 dB. The 512 copy is the hero's, drawn only without WebGL at 2.5x and up, so it is not in this sweep. Commit message says it is a shared-tool change.
+4. ui reply check: DONE at origin/main 9d9a56e1. Since 354994d7 the net change to the lobby, ui, shared and cross-lane files (`js/lobby.js`, `js/main.js`, `js/ui.js`, `index.html`, the `css` files, `README.md`, `CHANGELOG.md`, `REVIEW.md`, `docs/lanes/cross-lane.md`, `docs/lanes/ui.md`) is one file: `docs/lanes/ui.md`, the ui lane's own notes (UI-W415 and UI-W416). No lobby or shared-file change from another lane, so the 224 change is the only lobby change in this run.
+
+Queue, three-hundred-and-ninety-first (2026-12-04)
+1. Full band check, every part at the default sizes, WebGL on, as one background run: `tools/playtest/art-bands.sh` with no `SIZES`, run in the background with its exit awaited by one wait (the rule in "Never sit waiting on a test"). It is about 12 minutes. Check: last line `ART BANDS: every part at or above 39 dB`; any named copy under 39 dB is a finding: fix it or park it with its measured cause, and record it here. The tool change of item 3 may show copies that were skipped before.
+2. Sprite ratio with WebGL off at 1920 by 1080, DPR 1.5, and 1280 by 800, DPR 1.5 (the flat hero at 1.5x desktops after the 224 change, which must not reach the hero): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@1.5,1280x800@1.5`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 390 item 4, at 9d9a56e1; the next check starts from the head it reports). Check: one line here.
+
+RESULT (2026-12-04): exit 0, out 0 at both sizes. 1920 by 1080 at 1.5x: 16 sprites, min 0.99, max 1.3; 1280 by 800 at 1.5x: 16 sprites, min 0.99, max 1.29. No parked row, no new out-of-band row. The flat hero is not reached by the 224 change (it draws from its own srcset). Report: scratchpad `q391-sprite-webgloff-15.txt`.
+
+Queue 391 item 1 is running in the background (`art-bands.sh` with default sizes, output in scratchpad `q391-bands-default.txt`), with one wait armed on its pid in `.git/lane-waiting`.
+
+Next: queue 391 item 1 (finish the wait, read the result, record it here).
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9778,3 +9802,23 @@ Queue, three-hundred-and-forty-first (2026-12-04)
 1. Watch row, coin-192 at 191 device px (40.4 dB at 1920x1080 1.75x, queue 338): measure a lossless 192 copy against `coin.webp` in scratch (Lanczos on RGBa, lossless method 6, as the crown test) at 185, 191 and 200 px, with the current file's bytes. Decision written under the result: replace the copy only if the lossless one gains at least 1 dB at 191 px and its bytes are under 1.5 times the current file. Check: the numbers and the decision here; any replacement is a copy in `assets/symbols-3d/webp/` with `win-psnr.py` (or the sweep) re-run at 1920x1080 1.75x, and the lobby part passes.
 2. Band check at 1280 by 1024, DPR 1.5: `SIZES=1280x1024@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Band check at 1366 by 768, DPR 1.5: `SIZES=1366x768@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-forty-first, results (2026-12-04)
+1. Watch row, coin-192 at 191 device px: MEASURED, DECIDED no change. Shipped copy 18,732 B: 42.3 dB at 185 px, 40.4 at 191, 40.5 at 200. A lossless 192 re-encode (scratch, 18,948 B, 1.01 times): 42.8, 40.5, 40.8 dB. The gain at 191 px is 0.1 dB, under the 1 dB bar, so the shipped copy stays. The row stays on watch at 40.4 dB (margin 1.4 dB).
+2. Band check at 1280 by 1024, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 11 copies).
+3. Band check at 1366 by 768, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 33 copies).
+
+Queue, three-hundred-and-forty-second (2026-12-04)
+1. Band check at 2560 by 1080, DPR 1 (ultrawide 21:9): `SIZES=2560x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 2560 by 1080, DPR 1.25 (ultrawide at 125 percent): `SIZES=2560x1080@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 3440 by 1440, DPR 1 (ultrawide 1440p): `SIZES=3440x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby is wide here, so a part may run long: rerun any part cut off with `ONLY=<part>`.
+
+Queue, three-hundred-and-forty-second, results (2026-12-04)
+1. Band check at 2560 by 1080, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 23 copies).
+2. Band check at 2560 by 1080, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 10 copies).
+3. Band check at 3440 by 1440, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 6 copies).
+
+Queue, three-hundred-and-forty-third (2026-12-04)
+1. Band check at 3440 by 1440, DPR 1.25: `SIZES=3440x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 2560 by 1080, DPR 1.5: `SIZES=2560x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 3840 by 2160, DPR 1.5 (the 4K screen at 150 percent): `SIZES=3840x2160@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.

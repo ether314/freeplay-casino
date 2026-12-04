@@ -54,7 +54,7 @@ def find_asset(name):
 
 
 def master_for(name):
-    base = re.sub(r'-(64|96|128|144|160|192|256|288|384|576)\.webp$', '.webp', name)
+    base = re.sub(r'-\d+\.webp$', '.webp', name)
     if re.match(r'^[a-z]+-win\.webp$', base) and os.path.exists(os.path.join(SINS, base)):
         return os.path.join(SINS, base)
     if os.path.exists(os.path.join(SYMBOLS, base)):
@@ -94,7 +94,7 @@ def main(argv):
         if name.endswith('.svg'):
             print(f'{name} at {size} px: an SVG, not a webp copy (skipped)')
             continue
-        if not re.search(r'-(64|96|128|144|160|192|256|288|384|576)\.webp$', name):
+        if not re.search(r'-\d+\.webp$', name):
             # a master (no size suffix) is the reference itself: 99 dB by construction, never a failure, when it is lossless
             # (its own truth). A lossy master is compared with itself by this tool, which is not a measure: say so, and skip it
             # (the lane measured the lossy masters against their truth in docs/lanes/art.md, e.g. the envy master at 40.7 dB at 293 px)

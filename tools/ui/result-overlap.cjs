@@ -30,6 +30,14 @@ const ROUNDS = {
   twodice: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 3000]],
   pickcard: [['click', '.game button|₿1'], ['click', '.game button|?'], ['click', '.game button|play'], ['wait', 3000]],
   penalty: [['click', '.pen-zone >> nth=1'], ['wait', 3000]], // the six kick zones are the controls; no bet button
+  // UI-W417-2: the boost variants share their base game's markup (class game crash, and so on); each runs the base game's round
+  crashboost: [['click', '.game button|₿1'], ['click', '.game button|bet'], ['wait', 12000]],
+  kenoboost: [['click', '.game button|quick pick'], ['click', '.game button|play'], ['wait', 9000]],
+  rouletteboost: [['click', '.rt-grid .spot >> nth=1'], ['click', 'button|spin'], ['wait', 35000]],
+  minesboost: [['click', '.game button|₿1'], ['click', '.game button|start'], ['wait', 800], ['click', '.mn-cell:not(:disabled)'], ['wait', 1200]],
+  sicboboost: [['click', '.sb-bet'], ['click', '.game button|roll'], ['wait', 6000]],
+  pickthreeboost: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['click', '.game button|draw'], ['wait', 6000]],  // UI-W418-1: craps was in the contrast tool's rounds but not here, so its overlap check reported 0 of 0
+  craps: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 2500]],
 };
 
 const overlapCheck = () => {
