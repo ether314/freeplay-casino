@@ -4,7 +4,7 @@
 The lobby tile's crest is `.art-machine:has(> img[src*="tile-gem-rush"])::before` in css/scene.css. It is 24% of the tile's width, so at a
 390 px phone (a tile about 350 px wide) it draws 84 by 84 device px at 1x. Its 1x copy was the 112 px one (crest-gem-112.webp, 3.4 KB, read
 39.1 dB at 84 px, 1.33 times), which is also the copy a wider tile at 1x draws. The 80 px copy covers containers up to 333 px, and the 96 px
-copy here covers containers from 334 to 416 px (the css rule's @container), where the box is 80 to 100 px.
+copy here covers containers from 334 to 400 px (the css rule's @container), where the box is 80 to 96 px. At 100 px the 96 copy reads 39.5 dB, so a wider container takes the 128 copy.
 
 This writes the 96 px copies from the crest masters (crest-gem.png and crest-gem-boost.png), premultiplied Lanczos, then WebP lossless
 (method 6). The lossy 96 reads 37.6 dB at 84 px and was rejected; the lossless 96 reads 43.8 dB (4.4 KB, 1.14 times).
