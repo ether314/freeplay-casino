@@ -35434,3 +35434,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. If item 1 shows no press feedback, the tile `:active` rule (css/app.css UI-W232-2) is the place to fix. Check: item 1 passes after the fix, and `node tools/ui/audit.cjs --widths 390` exits 0.
   3. Vision pass: write five new items from the lane goal, each with its check, if items 1 and 2 are done.
 - Next: item 1 of set 538 (the lobby tile press probe with waitForSelector).
+
+
+## Five-hundred-and-thirty-eighth set (2026-12-04): closes set 538 item 1 (parked); queues set 539 (lobby tile press via a visible tile, and checks)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 538 result: item 1 PARKED under Blocked (two probe attempts, the evidence below). Tried: (1) a press probe that re-queried `.tile` after scrolling: no tiles at 390 after 1.5 s; (2) a probe that waits for `.tile` with waitForSelector, then scrolls: the tile list is empty by index 0 after the first scroll, so the lobby appears to render tiles lazily. Next step is to read js/main.js for the lobby tile render before any CSS change. Not a CSS fault as far as is known.
+- Queue for set 539, three items, each with its check:
+  1. Read the lobby tile render in js/main.js (the lazy or paged tile list) and record how tiles mount: `grep -n "tile" js/main.js js/lobby.js`. Check: the note says how many tiles mount at first paint and when more mount; no code change in this item.
+  2. Press probe using only the first mounted tile, with no scrolling: `node <scratchpad>/press538.cjs` modified to press `.tile` at index 0 without scrolling it. Check: a non-identity transform on press. If the transform is identity, the fix is the `.tile:active` rule (css/app.css UI-W232-2); record before changing it.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 539 (read how lobby tiles mount).
