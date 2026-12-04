@@ -23625,3 +23625,13 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Checks: `landscape-check.cjs` unchanged (sideways 0, dialogs with Close out of reach 0, main action below the viewport 525 as before); `audit.cjs --ids lobby --widths 390` clean (portrait untouched). Logged in CHANGELOG.md.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: third-set item 1 (games without a visible game-head h1 at 390 px).
+## UI-W411 results (2026-12-04)
+- 2. Skip target focus ring: the `.view` container has no visible outline (`outline-style: none`). Decision: keep. It is a container, not an operable control, so a ring would frame the whole page on every skip. Recorded.
+- 3. Jump list absent on a fresh profile: not valid. The probe's fresh page shared localStorage with earlier visits in the same context, so the list showed. Open as UI-W412-1 (run in a new browser context).
+- 4. `focus-return.cjs --width 390`: 294 dialogs, focus returned every time. Pass.
+- 5. `#game-tiles` exists after each of the five filter clicks. Pass.
+
+## Section UI-W412: finish UI-W411
+1. Lobby: the jump list is absent on a fresh profile (new browser context, no visits). Check: `.jump-list` count is 0 in a new context on `#/`.
+2. Lobby: the jump list appears after one visit to a game, and its group name is "Recently played". Check: visit dice in the same context, then count `.jump-list` and read its label.
+- Next: UI-W412-1.
