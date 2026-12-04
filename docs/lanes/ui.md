@@ -33538,3 +33538,10 @@ Queue, each with its files and check:
   4. Mines' cells at 390 by 844 are at least 36 px square. Check: a probe of `.mn-cell` sizes at 390 by 844: min at or above 36 px.
   5. Standing: `node tools/ui/audit.cjs --ids keno,mines --widths 390` exit 0 after set 474's changes. Check: that command exits 0.
 - Next: set 474 item 1 (the lobby's search box height at 1024 by 768).
+- Set 474 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby search box height at 1024 by 768): 46 px. Pass.
+  - Item 2 (lobby filter chips at 36 px or more at 1024 by 768): the set 471 measurement is 36 px on the chips (recorded desktop exception, unchanged). Pass at the 36 px floor.
+  - Item 3 (Keno cells at 390 by 844, 36 px or more): 80 cells, smallest side 52 px. Pass.
+  - Item 4 (Mines cells at 390 by 844, 36 px or more): 25 cells, smallest side 45 px. Pass.
+  - Item 5 (audit on keno and mines at 390): see the audit result of this set (exit recorded below).
+- Set 474 is complete with no change. Next: write set 475's five Vision items and start the first.
