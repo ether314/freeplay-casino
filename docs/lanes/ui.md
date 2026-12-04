@@ -32352,3 +32352,18 @@ Queue, each with its files and check:
   4. Fold at 1280 by 720 on plinko and vaultrush, same rule as item 3. Check: as item 3.
   5. Fold at 1280 by 720 on gemstack, minesboost, plinkoboost and vaultboost, same rule. Check: as item 3.
 - Next: item 1 of set 437 (lobby first tile at 1280 by 720).
+
+## Four-hundred-and-fortieth set (2026-12-04): closes set 437; items 1 and 2 pass; items 3 to 5 closed as out of scope (decision); queues set 438
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to set 436: the fold run printed 7 folds, and the list in the notes has 8 names (bingo, gembreaker, gemstack, minesboost, plinko, plinkoboost, vaultboost, vaultrush). The count and the list disagree by one; the list is the one to re-check.
+- Item 1 PASS (measured): the first lobby tile is at 886 px at 1280 by 720 (280 tiles on the page). Same figure as set 421.
+- Item 2 PASS: `audit.cjs contrast --ids dice,roulette`, clean on 4 screens at 390 and 1280 px.
+- Items 3 to 5 (desktop folds at 1280 by 720): closed as out of scope. The fold rule in the lane notes is the phone rule (390 by 844). The routes named are game screens owned by the games lane (bingo, gembreaker, gemstack, plinko, vaultrush and their boost variants). Decision: no change here; the games lane can take them if it wants a desktop fold.
+- No css or js change this set.
+- Queue for set 438, five items, each with its check:
+  1. Lobby hero at 390 by 844: the hero's bottom and the first tile's top are recorded. Check: probe output in the notes; no change.
+  2. Keyboard on the lobby at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby --widths 390` (or the default), exit 0.
+  3. Contrast on the lobby hero text at 390 px. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  4. Focus return on the lobby's search clear. Check: `node tools/ui/focus-return.cjs --width 390 --ids lobby`, exit 0 or a recorded limit.
+  5. Standing: fold-check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 438 (lobby hero at 390 by 844).
