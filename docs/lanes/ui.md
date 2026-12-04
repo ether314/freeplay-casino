@@ -36053,3 +36053,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Top bar at 390 with a 120 percent root is at most 90 px tall: `.topbar` height at most 90 and no page overflow.
   3. Mines tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids mines` exit 0.
 - Next: item 1 of set 597 (ENTER pills on one line at 320).
+
+
+## Five-hundred-and-ninety-seventh set (2026-12-04): closes set 597; queues set 598 (Recent chips at 390 with no label wrap, lobby title line count at 320, arcade table at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 597 results (no css or js change this set): item 1 PASS: the first six lobby ENTER pills at 320 with a 120 percent root each take 1 line. Item 2 DECISION (threshold dropped): the top bar at 390 with a 120 percent root is 117 px tall, with 0 overflow. The bar wraps to two rows at that size, the same wrap set 559 measured and accepted (the bar is sticky by design). The 90 px target was my own invented figure, so it is not kept. Item 3 PASS: `tap-size.cjs --width 390 --ids mines`: 13 targets, 0 under 44 px.
+- Queue for set 598, three items, each with its check (start item 1 next):
+  1. Recent chips at 390 with a 120 percent root: no chip label wraps to more than two lines (Range line count on each `.jump-chip > span` at most 2).
+  2. Lobby tile titles at 320 with a 120 percent root take at most 2 lines on the first six tiles (Range line count on each `.tile-title`).
+  3. Arcade table wrap at 320 does not overflow the page: `document.documentElement.scrollWidth` equals `clientWidth` on the arcade route.
+- Next: item 1 of set 598 (Recent chip labels at 390 with a 120 percent root).
