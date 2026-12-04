@@ -1,3 +1,10 @@
+## UI lane: the lobby's ENTER buttons are 44 px tall on laptops
+
+On a laptop-width lobby, the ENTER button on each game tile was 42 px tall: the 44 px minimum applied only at phone widths. Every ENTER button is now at least 44 px tall at every width. Its size and colour do not change, so the tile looks the same apart from two pixels of height.
+## UI lane: the Mines Boost Start button is above the fold on a 390 by 844 phone
+
+On a phone 390 by 844, the Start button of Mines Boost ended 4 px below the bottom of the screen. The gap between the mine cells is now 5 px, not 6 px, at phone sizes. The cells stay 44 px, so the taps are unchanged, and Start is in view.
+
 ## UI lane: roulette's bet bar fits one row from 700 px wide
 
 From 700 to 900 px wide, the roulette chips and bet line share one row. The chips stay 48 px, and the gap between them is 8 px. The BET label is visually hidden in this range, and it is still read by screen readers. No number cell is covered at 700, 701, 709, 710, 760, 800 or 900 px by 800, and Spin ends at 734 to 777 px.

@@ -30001,3 +30001,128 @@ Queue, each with its files and check:
 - Decision (kind 2): keep it. The card's inner width at 320 px cannot hold the heading on one line at 22 px; a smaller size or a markup break would change the card's look for one width. The title wraps cleanly and the card reads well (screenshot set 291). Recorded so the widows check's gap is known: it does not cover card headings.
 - Item 2 (lobby search and filter chip tap heights), item 3 (lobby fold at 1280), item 4 (roulette dock screenshot), item 5 (text-widows at 1280) are next, in that order.
 - Next: item 2 (lobby search and chip tap heights at 390).
+- 2026-12-04: Vision 43 PASS: keyboard audit roulette clean (BET label is a span, no focus lost). Vision 44 PASS: roulette chips 48 px at 561, 700, 800, 1280. Vision 45 PASS: landscape-check dice sideways 0, Close reachable. Vision 46 PASS: keno Play ends at 888 by 900 (inView). Vision 47 PASS: roulette at 1920 by 1080: covered 0, Spin ends at 1000; at 1440 by 900: covered 0, Spin at 818.
+- Queue set 305 (Vision 42 to 47) closed. New Vision items from a fresh angle (a player on a tall desktop and a portrait phone):
+  - Vision 48: dice at 390 by 844 portrait: Roll ends above the fold at load. Check: `node tools/ui/fold-check.cjs` names no dice main action below 844.
+  - Vision 49: keno at 390 by 844 portrait: Play visible at load. Check: same fold-check exit 0 for keno.
+  - Vision 50: roulette at 390 by 844 portrait: Spin visible in the sticky bar. Check: fold-check exit 0 for roulette.
+  - Vision 51: crash at 1024 by 768: Bet visible. Check: `node tools/ui/fold-check.cjs` (its window) names no crash main action below 768.
+  - Vision 52: the roulette wheel at 1920 by 1080 is at least 300 px wide. Check: wheel-wrap width at 1920 by 1080 is 300 px or more.
+- Started: Vision 48 (dice portrait phone fold).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+
+## Two-hundred-and-ninety-fourth set (2026-12-04): queue 290–293 closed; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, lobby filters and search at 390 px: five filter chips, minimum height 44 px, 10 px apart on the same row; search row 46 px; no sideways scroll. Pass.
+- Item 3, lobby first screen at 1280x800: hero 276 px (34% of the fold, under the 50% threshold); the claim card follows; no tile is fully above the fold. Decision (kind 2): keep. The claim card is the daily reward and sits on the first screen; a change to push the tiles up would move the reward out of view.
+- Item 4, roulette at 1280x800 (1x): the sticky dock sits below the table and no table row is hidden. Pass.
+- Item 5, `text-widows.cjs --widths 1280`: exit 0; 1546 paragraphs and titles; 0 one-word last lines. Pass.
+- Queue, five items, each with its check:
+  1. Measure the tile grid's column count at 320, 390, 768 and 1280 px (the grid CSS rule and the actual count). Check: the four numbers recorded here.
+  2. Measure the tile art's height against its tile at 390 px over 280 tiles (min, max). Check: numbers recorded; a fix only if any art is clipped by its tile.
+  3. Screenshot review of the lobby's search with a typed query (`dice`) at 390x844 (2x). Check: screenshot and record.
+  4. `audit.cjs --ids dice,roulette,lobby --widths 320` exit 0.
+  5. Vision: a keyboard-focus check on the filter chips at 390 px (Tab order and outline). Check: `audit.cjs keyboard --ids lobby` exit 0.
+- Next: item 1 (tile grid column counts at four widths).
+
+## Two-hundred-and-ninety-fifth set (2026-12-04): tile grid column counts measured
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby tile grid: 320 px = 1 column (tile 288 px); 390 px = 1 column (358 px); 768 px = 2 columns (351 px); 1280 px = 3 columns (321 px). No change yet.
+- Candidate (Vision, measured): at 1280 px the three columns make the tiles narrower than the 768 px tiles' width, so the lobby reads as a tall column of tiles at the desktop width. Next: measure the lobby content width at 1280 and the tile width a fourth column would give, then decide (a fourth column at 1280 if the tiles stay at least 280 px wide).
+- Queue, five items, each with its check:
+  1. Measure the lobby content width at 1280 and 1440 px (the grid's container). Check: numbers recorded.
+  2. Compute the tile width at four columns for those widths. Check: numbers recorded; a fourth column only if each tile stays at least 280 px.
+  3. If item 2 holds: a `@media (min-width: 1200px)` four-column rule in css/app.css, scoped to the lobby tile grid. Check: the 1280 count reads 4 and the audit passes.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0 (checks the tile layout at the new width).
+  5. Screenshot review of the lobby at 1280x800 (1x) after item 3. Check: screenshot and record.
+- Next: item 1 (lobby content width at 1280 and 1440).
+
+## Two-hundred-and-ninety-sixth set (2026-12-04): desktop column candidate rejected
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby grid: `.tiles` is capped at 1004 px wide at both 1280 and 1440 px, with a 20 px column gap. Three columns give 321 px tiles.
+- Item 2, four columns: (1004 − 3 × 20) ÷ 4 = 236 px per tile, under the 280 px floor. Rejected (decision, kind 2): the tiles would read as small squares with cramped art. Three columns stay.
+- Items 3–5 (the four-column rule, its audit, its screenshot) are closed with item 2.
+- Queue, five items, each with its check (Vision, lobby):
+  1. Measure the tile art's visible area against the tile at 1280 px (the art's bounding box over its tile). Check: numbers recorded here.
+  2. Measure the tile title's line count at 1280 px over 280 tiles (one line or two). Check: the count of two-line titles recorded.
+  3. Screenshot review of three lobby tiles at 1280x800 (1x), a crop of the first row. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  5. Vision: the tile's hover state at 1280 px (the lift and shadow): measure the hover offset and the box shadow. Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
+- Next: item 1 (tile art box against its tile at 1280).
+
+## Two-hundred-and-ninety-seventh set (2026-12-04): tile art measured; title-line measure needs a fix
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile art at 1280x800 over 280 tiles: the art fills 56% to 59% of its tile's height. Pass; no clipping measured.
+- Item 2, tile title lines: the height-based count reads 2 lines on all 280 tiles, but `.tile-title` has `min-height: 3em` at 1041 px and up, so the height reflects the minimum, not the text. The measure is inconclusive. Measure limit recorded: count lines by the text's word rectangles instead (as in set 287's `pillwidow`).
+- Queue, five items, each with its check:
+  1. Re-measure tile title lines at 1280 by the word rectangles over 280 tiles. Check: the count of one-line and two-line titles recorded here.
+  2. For any title whose second line is one word, record the word and the tile name. Check: the list recorded (no change yet).
+  3. Screenshot review of three lobby tiles at 1280x800 (1x), a crop of the first row. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  5. Vision: the tile hover state at 1280 px (lift and shadow). Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
+- Next: item 1 (title lines by word rectangles at 1280).
+
+## Two-hundred-and-ninety-eighth set (2026-12-04): tile titles measured by word position at 1280
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile titles at 1280x800 over 280 tiles by word position: 193 on one line, 87 on two. Pass.
+- Item 2: one two-line title leaves one word alone: "Chuck-a-luck / Boost" (the Chuck-a-luck Boost tile). Recorded.
+- Attempt: `text-wrap: pretty` on `.tile-title`: no change; reverted.
+- Decision (kind 2): keep. The break falls on the game's own hyphenated name, and "Chuck-a-luck Boost" cannot fit one line at 19 px in a 321 px tile without a smaller size. Recorded so the next measure reads it as known.
+- Queue, five items, each with its check:
+  1. Screenshot review of the Chuck-a-luck Boost tile at 1280x800 (1x). Check: screenshot and record.
+  2. Hover state measure at 1280 px (lift and shadow of one tile): offset and shadow size. Check: numbers recorded; a fix only if the hover moves a tile outside its 20 px gap.
+  3. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  4. Keyboard focus on the filter chips at 390 px. Check: `audit.cjs keyboard --ids lobby` exit 0.
+  5. Vision: the lobby's `.tile-play` button width at 1280 px against its tile (min 44 px high is already met). Check: numbers recorded.
+- Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
+- 2026-12-04: Vision 48 PASS: `fold-check` at 390 by 844 lists no dice action below the fold (the check runs every route: 283 routes, 277 action buttons). Vision 49 PASS (keno, same run). Vision 50 PASS (roulette, same run). Vision 51 NOT MEASURED AT 1024 by 768: the fold check runs at 390 by 844 only; crash passes at 390 by 844. Re-scope Vision 51 to crash at 1024 by 768 with its own script before calling it done.
+- Found by fold-check: `minesboost` Start ends at 848 px at 390 by 844 (fold 844). Vision 53 (new): fix it in `css/app.css` (mines boost is a variant of mines, games lane's route; the change is a CSS-only padding trim). Check: `node tools/ui/fold-check.cjs` names no minesboost. Cross-lane note needed if the class is in the games lane's file.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 53 (minesboost Start fold, 848 to 844).
+
+
+## Two-hundred-and-ninety-ninth set (2026-12-04): tile hover and lobby desktop audit pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (Chuck-a-luck Boost screenshot): not taken this set; carried to the next set.
+- Item 2, hover on a lobby tile at 1280x800: lift 6 px (transform scale 1.015, width +5 px); the tile's edges stay 2.5 px into the 20 px gap, clear of its neighbour. The shadow grows (22 px offset, 50 px blur) and is decorative. Pass; no change.
+- Item 3, `audit.cjs --ids lobby --widths 1280,1440`: exit 0, clean.
+- Items 4 and 5 are carried to the next set (keyboard focus on the filter chips at 390 px; the play button width at 1280).
+- Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
+
+## Three-hundredth set (2026-12-04): a set 298 measure was wrong; corrected; lobby keyboard pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to set 298: the "Chuck-a-luck / Boost" widow was a measure artifact. The word measure read only the first rectangle of a hyphenated token, so "Boost" looked alone on its line. The screenshot (Chuck-a-luck Boost tile, 1280x800, 321 by 334 px) shows the title as "CHUCK-A- / LUCK BOOST", which reads correctly. The decision to keep it stands on the screenshot, not the measure. No CSS change was needed or made. The set 287 pill measure flagged no hyphenated tokens, so its findings stand.
+- Item 1, Chuck-a-luck Boost screenshot: taken and reviewed; pass.
+- Item 4, `audit.cjs keyboard --ids lobby`: exit 0, clean (1 screen).
+- Item 5 (play button width at 1280) remains; the measure is a Vision item.
+- Measure note for the next session: the word-position measure (set 298, `titlewords`) and the pill measure (set 287, `pillwidow`) take the first rectangle of each token. A hyphenated token that breaks across lines can read as a widow. Check the screenshot before recording a widow for a hyphenated title.
+- Next: item 5 (play button width at 1280 against its tile).
+
+## Three-hundred-and-first set (2026-12-04): ENTER button height on laptops; two tiles overhang; a layout fix tried and reverted
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measure at 1280x800 (set 301): every lobby ENTER button (`.tile-play`) was 42 px tall; the 44 px minimum applied only at phone widths (css/app.css line ~689). Fixed: `body .tile-play { min-height: 44px; }` at every width. Now 44 px on all 280 tiles.
+- Measure, same width: two tiles' ENTER buttons overhang the card's right edge: European Roulette by 13 px and Penalty Shootout by 3 px. Pre-existing; not fixed in this set.
+- Cause, found: js/lobby.js line 441 joins the last two words of a tile name with a non-breaking space (a widow guard). "European Roulette" is therefore one unbreakable 219 px run, but the title column is 191 px beside the 91 px ENTER pill. Attempt: `minmax(0, 1fr) auto` on `.tile-info`, so the title column can shrink. Result: the title ran under the pill ("ROULETT" hidden). Reverted.
+- Decision (kind 2), next set: for names whose joined pair is too wide for the column (about 16 characters or more), put the ENTER button on the info's second row (grid-row 2, spanning both columns) with a class from js/lobby.js (for example `tile-info-long`, set when the name is longer than 16 characters). Check: at 1280 px, no ENTER button overhangs its card, the title stays clear of it, and `audit.cjs --ids lobby --widths 320,390,1280` exits 0.
+- Checks that passed: lobby audit at 320, 390 and 1280 px: exit 0; the title line counts (193 one line, 87 two) unchanged.
+- Queue, five items, each with its check:
+  1. Implement the long-title layout (the decision above): js/lobby.js class and the css/app.css rule. Check: the overhang measure reads 0 tiles at 1280 px, and the audit exits 0 at 320, 390 and 1280 px.
+  2. Screenshot review of European Roulette and Penalty Shootout at 1280x800 (1x) after item 1. Check: screenshot and record.
+  3. `text-widows.cjs --widths 1280` exit 0 (the title change must not add a widow).
+  4. Re-measure the ENTER button height at 1280 (44 px on all tiles). Check: 280 of 280 at 44 px.
+  5. Vision: the lobby's ENTER button label contrast at 1280 px (`audit.cjs contrast --ids lobby --widths 1280`, exit 0).
+- Next: item 1 (long-title layout in js/lobby.js and css/app.css).
+- 2026-12-04: Vision 53 PASS (UI-V53-1, `css/app.css`): mines grid gap 5 px at 560 px wide and max-height 900 (the grid is 264 px; cells stay 44 px). fold-check at 390 by 844: folds 0 (was 1: minesboost Start at 848). Audit mines, minesboost at 320, 390, 561, 1280: clean.
+- Vision 51 open, re-scoped: crash at 1024 by 768 needs its own measurement (the fold check covers 390 by 844 only).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 51 (crash at 1024 by 768, own script).
+- 2026-12-04: Vision 51 PASS: crash Bet ends at 730 px at 1024 by 768 and 1280 by 800, and is the top element at its centre (phone 390 by 844: 760). Vision 52 PASS: roulette wheel 350 px at 1920 by 1080. Vision 54 PASS: keno chips one row (4 at 60 px) at 390 by 844 and 320 by 568.
+- Queue set 306: Vision 55 to 58 (new, fresh angle: a player's eye and a screen reader):
+  - Vision 55: dice bet bar left edge lines up with the dice felt at 1920 by 1080 (within 8 px). Check: `.game.dice .bj-panel` and `.felt.dice-felt` left edges differ by 8 px or less.
+  - Vision 56: crash multiplier readout is not clipped at 320 by 568. Check: `.game.crash` readout `scrollWidth` at most `clientWidth` at 320 by 568.
+  - Vision 57: roulette result line is above the bet dock after a spin, at 1024 by 768. Check: `.rl-msg` bottom at or above the dock top after a spin.
+  - Vision 58: each roulette number cell has an accessible name (the number and colour). Check: every `.game.roulette .spot` has a non-empty `aria-label` or text, and the count is 43.
+- Started: Vision 55 (dice bet bar edge alignment), next run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
