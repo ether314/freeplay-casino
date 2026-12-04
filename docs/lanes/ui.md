@@ -33100,3 +33100,13 @@ Queue, each with its files and check:
   - Item 4 (561 px readout unchanged): the set 462 rule stops at 560 px, so at 561 by 800 the panel keeps its 16 px margin (picture bottom 441, modes top 451, panel top 644). Pass by measurement.
   - Item 5 (768 px dice): `audit.cjs --ids dice --widths 768`, exit 0. Pass.
 - Set 463 is complete: items 1 to 5 checked; no css or js change beyond set 462. Next: write set 464's five Vision items from the lane goal (the Vision list is empty now).
+
+## Four-hundred-and-sixty-fifth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Dice's Roll and Roll under/over buttons keep 44 px tap height at 390 px after the set 462 change. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` reports no control under 44 px.
+  2. Roulette's Spin and bet-line buttons keep 44 px tap height at 390 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` reports no control under 44 px.
+  3. Mines' Start is at 844 px at 390 by 844 (the fold edge). Check: a probe that records the Start bottom at 390 by 844; if it is 844 or lower, one phone rule in `css/app.css` for `body .game.mines .bj-panel` gap, and the same probe at 836 px or higher.
+  4. The set 462 margin rule is scoped to `.game.dice` only. Check: `node tools/ui/fold-check.cjs` shows no other game changed (the same lines as before set 462).
+  5. Standing: the lobby's contrast audit with `AUDIT_MEDIA_CONTRAST=more` at 320 px. Check: `AUDIT_MEDIA_CONTRAST=more node tools/ui/audit.cjs contrast --ids lobby` exit 0 (set 460 item 5 ran it at 390 and 1280).
+- Next: set 464 item 1 (dice tap sizes at 390 px).
