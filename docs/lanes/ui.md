@@ -25468,7 +25468,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 1. Result overlap at a large phone, 414 by 736 (`result-overlap.cjs --width 414 --height 736`). Check: exit 0, recorded.
 2. Fold check at 360 by 640: `fold-check.cjs` takes a size option (add it the way text-widows got `--height`), then run it. Check: folds recorded, the main action of each game above the fold or named.
 3. Press sweep at 360 by 640 in seven batches of the list (`press-sweep.cjs --width 360 --height 640`). Check: 0 gaps, or each gap fixed and rerun.
-- Next: twenty-seventh-set item 1 (result overlap at 414 by 736).
+1. PASS: result overlap at 414 by 736, 22 of 22, exit 0.
+2. Fold check at 360 by 640 (`fold-check.cjs --width 360 --height 640`, the size option already existed): 283 routes, 276 action buttons measured, 220 folds, 101 stages measured, 0 gaps outside the 8 to 24 px band, exit 1 on the folds. Recorded as a height limit, not fixed: at 640 px tall most game screens put the main action below the fold, as at 1280 by 720 (see the Blocked list). Decision: the fold is a height limit of short phones, and a fix would shrink every game's picture for a size the owner's phones rarely reach.
+3. Press sweep at 360 by 640, seven batches of the audit list (`press-sweep.cjs --width 360 --height 640`): 304, 373, 358, 328, 366, 348 and 274 controls pressed across 283 routes, 27 covered and skipped, 0 gaps. No fix needed.
+- Twenty-seventh set: complete (items 1 to 3 measured, 0 gaps to fix; item 2 recorded as a height limit).
+
+## Twenty-eighth Vision set (2026-12-04), each with its check
+1. Tap-target sizes at 360 by 640 (`tap-size.cjs`): add `--width`/`--height` if it lacks them, as text-widows got `--height`. Check: exit 0, or each undersized control fixed and rerun.
+2. Small text at 360 by 640 (`small-text.cjs`): add the size options. Check: the classes and sizes under 11 px recorded; any new one under 11 px at 360 fixed or named as a decision.
+3. Focus return at 360 by 640 (`focus-return.cjs`): add the size options. Check: exit 0 for "Your numbers" and each Paytable.
+4. Picture gap at 360 by 640 (`picture-gap.cjs`): add the size options. Check: exit 0 at `--min 10`, or each gap under 10 px fixed.
+5. Text widows at 360 by 640 (`text-widows.cjs --height 640`, width added the same way). Check: one-word last lines counted and recorded, each game screen's hint under 3 lines fixed or named.
+- Next: twenty-eighth-set item 1 (tap-size at 360 by 640).
 
 ## Fifty-second set (2026-12-04): Vision item 4 checked (lobby search field and clear control at 320 px)
 - Search field at 320 by 568: 288 by 46 px. Clear control on a no-match query (`.no-match-clear`): 138 by 46 px. Both meet 44 px. No change.
