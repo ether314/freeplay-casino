@@ -31993,3 +31993,19 @@ Queue, each with its files and check:
   4. Dice: the three readout stats fit their boxes at 320 px (no value runs out of its box). Check: `arcade-hud.cjs` does not apply here, so measure `.dice-stat` children against `.dice-stat` bounds with a probe; 0 overflows.
   5. Keno: the pay table (`.kn-pays`) fits in two rows at 320 px with no horizontal scroll. Check: probe `.kn-pays` height at 320 px is at most 100 px and `scrollWidth` equals `clientWidth`.
 - Next: item 1 of set 423 (keno top row tap sizes at 320 px).
+
+## Four-hundred-and-twenty-third set (2026-12-04): five tap-size and fit checks at 320 px pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: keno tap-size at 320 px, 89 targets checked, 0 under 44 px.
+- Item 2 PASS: mines tap-size at 320 px, 13 targets checked, 0 under 44 px.
+- Item 3 PASS: dice tap-size at 320 px, 12 targets checked, 0 under 44 px.
+- Item 4 PASS: dice readout stats at 320 px; each of the three `.dice-stat` boxes (84 to 107 px) holds its children, 0 overflows, no sideways scroll.
+- Item 5 PASS: keno `.kn-pays` at 320 px is 88 px tall, scrollWidth equals clientWidth (288 px), no page scroll.
+- No css or js change this set; checks only.
+- Queue for set 424, five items, each with its check:
+  1. Lobby: the search clear button is 44 px or taller at 390 px once text is typed. Check: type "dice" into the search, `tap-size.cjs --width 390 --ids lobby`, 0 under 44 px and the search clear button counted (the tool reports 0 today, so type first).
+  2. Roulette: tap sizes at 320 px for chips and spots. Check: `tap-size.cjs --width 320 --ids roulette`, exit 0.
+  3. Slots: tap sizes at 320 px. Check: `tap-size.cjs --width 320 --ids slots`, exit 0.
+  4. Keyboard: Tab reaches every control on keno and mines. Check: `keyboard --ids keno,mines --report FILE`, exit 0.
+  5. Titles: every game route's browser tab title names its tile. Check: `node tools/ui/title-check.cjs`, exit 0.
+- Next: item 1 of set 424 (lobby search clear button at 390 px).
