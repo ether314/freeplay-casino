@@ -1,3 +1,7 @@
+## UI lane: Reduced transparency takes the blur off
+
+When a phone or computer asks for reduced transparency, the top bar and the dialog backdrop no longer blur what is behind them. The dialog backdrop is a little darker, so its text keeps its contrast. Nothing changes when reduced transparency is off.
+
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
@@ -170,6 +174,9 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Gem Rush cabinet frame is sized to its screen
+
+The gold frame around the reels now comes from a copy sized for the screen's density and for the short desktop windows, where the stage zooms out. On a 1x or 1.5x screen it downloads 9 to 18 KB instead of 38 KB, and on a 2x screen 18 to 27 KB. A 1x short window downloads 20 KB. The 3x phone's copy is 39 KB, the same as before. Only a 4x screen downloads more, 46 KB. Every size reads at least 41 dB against the frame it replaces, and the frame looks the same.
 
 ## Art lane: the Gem Rush reel window's gold ring is sized to its screen
 
