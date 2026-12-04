@@ -23947,3 +23947,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
   - Result-line contrast, the lobby filters and titles all pass at 844 by 390 (UI-W381, UI-W383).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifth set is done. The next run writes a sixth set from the lane goal before starting.
+
+## Vision items written from the lane goal (sixth set, 2026-12-04), each with its check
+1. Mines and crash result lines at 844 by 390 (`result-contrast.cjs --ids mines,crash --width 844 --height 390 --tries 16`). Check: both exit 0, recorded with the lowest figure.
+2. Keno and horses result lines at 844 by 390 (`--ids keno,horses`, same flags). Check: both exit 0, recorded.
+3. Result-line overlap at a small portrait phone, 320 by 568 (`result-overlap.cjs --width 320 --height 568`). Check: exit 0, recorded with the count of games.
+4. Lobby tile captions in hover at 844 by 390 with the sweep allowed to finish (`text-contrast.cjs --route lobby --width 844 --height 390 --hover --hover-wait 1500 --sel ".tile-blurb"`, in the background). Check: lowest at least 4.5:1, recorded.
+5. The landscape rules' focus rings: the keyboard audit at 844 by 390 (done in UI-W379-2) also checks that the focus outline is visible on the landscape-only pill row. Check: a recorded focus-ring probe on one pill at 844 by 390 with a Tab press, showing a visible outline.
+- Next: sixth-set item 3 (result-overlap at 320 by 568).
