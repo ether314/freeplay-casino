@@ -29736,3 +29736,11 @@ Queue, each with its files and check:
   4. Return text regression after the odds fix: `return-text.cjs --paytable` exit 0.
   5. Text widows at 390 after the odds fix: `text-widows.cjs --widths 390` exit 0.
 - Next: item 1 (full layout audit at 1280).
+- Set 298, queue of set 297 (items 2 to 5, lobby as a list at 320 by 568):
+  - Item 2, the 3D tile's art: PASS by eye. Gem Rush 3D's crown, diamond and 7 sit fully inside the art frame; the wrapped blurb ("Real 3D drum reels · 10 lines · wild & scatter") sits above ENTER with a clear gap.
+  - Item 3, chips and search row: PASS. `text-widows.cjs --widths 320` exits 0 (1556 paragraphs and titles, 0 one-word last lines).
+  - Item 4, footer and small text: PASS. `small-text.cjs --below 11` lists no lobby text under 11 px.
+  - Item 5, one Tab stop per tile: PASS. `audit.cjs keyboard --ids lobby` clean (1 screen).
+- Queue of set 297 closed: 5 of 5 pass; no product change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
