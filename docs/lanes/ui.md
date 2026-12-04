@@ -25493,3 +25493,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Dice at 1280 by 800: the dialog is 640 by 720 px, centred (offset 0, 0 px from the viewport centre), and its Close button is inside the viewport. `audit --ids dice --widths 1280` is clean. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixty-second set, Vision item 4 (lobby "Play money" link and balance at 1280 px: header children's rects do not intersect).
+
+## Sixty-second set (2026-12-04): Vision item 4 checked (lobby header at 1280 px)
+- First probe reported two overlaps, but they were nested matches: the balance element and its own coin icon and text were each counted. Rerun on the outermost controls only (6 header controls at 1280 by 800): no two rects intersect. The check passes. No change.
+- Probe note for the next set: count outermost elements only, or a parent and its child report as an overlap.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixty-third set, Vision item 5 (progress page at 1280 px: Achievements and chip-history cards inside their column; `audit --ids progress --widths 1280` clean).
