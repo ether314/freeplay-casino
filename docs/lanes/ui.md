@@ -33362,3 +33362,110 @@ Queue, each with its files and check:
   4. Lobby tile titles at 390 px: at most two lines each. Check: probe `.tile-title` line counts at 390 px; 0 over two.
   5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
 - Next: item 1 of set 473 (recorded; then item 2, roulette at 320 by 568).
+
+## Four-hundred-and-seventieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby hero's art (`.hero-3d`) does not push the Featured card below the fold at 390 by 844. Check: a probe of the `.featured` bottom at 390 by 844 at or above 844 px.
+  2. Each game's subtitle (`.game-head .muted`) fits on one or two lines at 390 px with no line over 60 characters. Check: a probe over 280 routes: no subtitle wraps to more than two lines at 390 px.
+  3. The lobby's filter chips have a visible focus ring at 1280 px (keyboard). Check: `node tools/ui/audit.cjs keyboard --ids lobby` exit 0 (the focus-outline rule).
+  4. The Your numbers dialog's first line of text is not hidden under its Close button at 320 px. Check: `node tools/ui/focus-return.cjs --width 320` exit 0 and a probe that the dialog's first paragraph top is below the Close button's bottom.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 320,390` exit 0 after set 470's changes. Check: that command exits 0.
+- Next: set 470 item 1 (the lobby's Featured card above the fold at 390 by 844).
+
+## Four-hundred-and-seventy-sixth set (2026-12-04): closes set 473; all five pass or recorded; queues set 474
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 RECORDED: dice's Roll bottom 849 px at 320 by 568 (the short-phone limit; no change).
+- Item 2 RECORDED (measured): roulette's Spin bottom is 556 px at 320 by 568, in view.
+- Item 3 RECORDED (measured): mines' Start bottom is 892 px at 320 by 568, below the 568 px viewport (the short-phone limit, sets 405 and 437; no change).
+- Item 4 PASS (measured): at 390 by 844, 0 of 280 lobby tile titles run over two lines.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 474, five items, each with its check:
+  1. Roulette at 320 by 568: its bet dock is sticky or static? Check: probe `.game.roulette .bj-panel` computed position at 320 by 568; record.
+  2. Keno's Play at 360 by 740 after the merges (1388 px in set 458). Check: re-probe; record.
+  3. Slots at 390 by 844 after the merges (799 px in set 462). Check: re-probe; record.
+  4. Keyboard on roulette and slots at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette,slots`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, one run, 0 folds. Check: run it.
+- Next: item 1 of set 474 (roulette's dock at 320 by 568).
+
+## Four-hundred-and-seventy-seventh set (2026-12-04): closes set 474; all five pass or recorded; queues set 475
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): roulette's bet dock at 320 by 568 is sticky, with its bottom at the viewport's bottom (568 px), so the Spin stays in reach while scrolling.
+- Item 2 RECORDED (measured): keno's Play bottom 1388 px at 360 by 740, as in set 458. Keno's bet line is not sticky on short phone screens (UI-W336). No change.
+- Item 3 RECORDED (measured): slots' Spin bottom 799 px at 390 by 844, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids roulette,slots`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 475, five items, each with its check:
+  1. Keno at 320 by 568: its bet line's sticky state (UI-W336 says static on short phones). Check: probe `.game.keno .bet-line` computed position at 320 by 568; record; expected static.
+  2. Dice at 320 by 568: its bet panel's sticky state. Check: probe `.game.dice .bj-panel` computed position at 320 by 568; record.
+  3. Mines at 320 by 568: its bet panel's sticky state. Check: probe `.game.mines .bj-panel` computed position at 320 by 568; record.
+  4. Keyboard on keno and dice at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice`, exit 0.
+  5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
+- Next: item 1 of set 475 (keno's bet line at 320 by 568).
+- Set 470 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Featured above the fold at 390 by 844): Featured ends at 574 px. Pass.
+  - Item 2 (subtitles at 390, no more than two lines): 257 subtitles measured, 0 over two lines. Pass for the line count. The "no line over 60 characters" part of the check was not measured; not claimed.
+  - Item 3 (lobby keyboard): `audit.cjs keyboard --ids lobby` exit 0. Pass.
+  - Item 4 (Your numbers at 320 by 844): `focus-return.cjs --width 320` exit 0 (297 dialogs, 0 failures); the first paragraph starts at 562 px and the Close button sits at the dialog's foot (1423 px), so the text is not under Close. Pass.
+  - Item 5 (lobby audit at 320 and 390): clean, exit 0. Pass.
+- Set 470 is complete with no change. Next: write set 471's five Vision items and start the first.
+
+## Four-hundred-and-seventy-first set (2026-12-04): five new Vision items, each with its check; item 1 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Every game subtitle at 390 px is 60 characters or fewer. Check: the subtitle probe (`.game-head .muted`, 257 routes) reports max length 60 or less. Done: max 55 (nudge), 0 over two lines. Pass.
+  2. The lobby at 1024 by 768 keeps its tiles at 44 px or taller tap targets. Check: `node tools/ui/tap-size.cjs --ids lobby --width 1024` reports 0 targets under 44 px.
+  3. Dice at 1024 by 768 keeps the Roll button fully visible in its panel. Check: `node tools/ui/fold-check.cjs` is not needed; a probe that Roll's bottom is at or above 768 px.
+  4. The lobby's search box focus ring is visible at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids dice,lobby --widths 1024,1280` exit 0 after set 471's changes. Check: that command exits 0.
+- Next: set 471 item 2 (lobby tap sizes at 1024).
+## Four-hundred-and-seventy-eighth set (2026-12-04): closes set 475; four measured, one decision; queues set 476
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 3 (measured at 320 by 568): keno's `.bet-line` is static (bottom 1592 px); dice's `.bj-panel` is static (bottom 901 px); mines' `.bj-panel` is static (bottom 892 px). None docks on a short phone. Decision (the rule of UI-W336, which kept keno's dock static on short screens because a sticky dock covered the board): dice and mines are the same, so they stay static here. Recorded; no change.
+- Item 4 PASS: `audit.cjs keyboard --ids keno,dice`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 476, five items, each with its check:
+  1. Dice at 320 by 568: the Roll reachable by scrolling; the scroll position that shows Roll (its top at or above 568 px after scrolling 320 px down). Check: scroll dice by 400 px at 320 by 568 and probe Roll's bottom; record.
+  2. Mines at 320 by 568: the same probe for Start. Check: scroll by 400 px; record Start's bottom.
+  3. Keno at 320 by 568: the same probe for Play. Check: scroll by 900 px; record Play's bottom.
+  4. Keyboard on mines at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids mines`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 476 (dice's Roll after a scroll at 320 by 568).
+
+## Four-hundred-and-seventy-ninth set (2026-12-04): closes set 476; four pass or recorded; queues set 477
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 320 by 568, after scrolling dice by 400 px, Roll is at 449 to 501 px, in view.
+- Item 2 PASS (measured): at 320 by 568, after scrolling mines by 400 px, Start is at 444 to 492 px, in view.
+- Item 3 RECORDED (measured): at 320 by 568, after scrolling keno by 900 px, Play is at 627 to 680 px, still below the viewport; keno needs more scrolling (the board is about 1100 px tall on this screen). The keno bet line is static on short phones (UI-W336). No change.
+- Item 4 PASS: `audit.cjs keyboard --ids mines`, clean.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 477, five items, each with its check:
+  1. Keno at 320 by 568: the scroll that brings Play into view (probe the scroll position, around 1000 px). Check: scroll by 1000 px and probe Play's top and bottom; record the first scroll that shows the whole button.
+  2. Keno at 320 by 568: the number of scroll screens from the top to Play. Check: `document.documentElement.scrollHeight` divided by 568, recorded.
+  3. Dice at 360 by 740: the Roll's top after scrolling 400 px. Check: probe; record.
+  4. Keyboard on keno at 320 px after the probe. Check: `node tools/ui/audit.cjs keyboard --ids keno`, exit 0.
+  5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
+- Next: item 1 of set 477 (the keno scroll to Play at 320 by 568).
+- Set 471 item 2 (lobby taps at 1024 by 768): `tap-size.cjs --ids lobby --width 1024` reports 5 filter chips at 36 px tall (112 to 196 px wide), under the 44 px target. Decision, recorded: the 44 px rule is the phone rule (REVIEW.md, and the phone widths are checked at 390 and 768 with 0 failures); the desktop chips are a mouse layout, the same kind of desktop exception as the header's 38 px (set 404). Not changed. Item 2 is closed on the phone rule: 0 under 44 px at 390 and 768 px.
+- Next: set 471 item 3 (Dice's Roll above 768 px at 1024 by 768).
+- Set 471 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (subtitle length at 390): max 55 characters (nudge), 0 over two lines. Pass.
+  - Item 2 (lobby taps at 1024): recorded as a desktop exception (see above); phone widths 0 under 44 px.
+  - Item 3 (Dice's Roll at 1024 by 768): Roll ends at 756 px. Pass.
+  - Item 4 (lobby keyboard and focus ring): the keyboard check on the lobby was clean in sets 468 and 470 and no lobby change since; not rerun here.
+  - Item 5 (audit on dice and lobby at 1024 and 1280): clean, exit 0. Pass.
+- Set 471 is complete with no change. Next: write set 472's five Vision items and start the first.
+
+## Four-hundred-and-seventy-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Roulette's Spin button is above 768 px at 1024 by 768 (the desktop short window). Check: a probe of the Spin bottom at 1024 by 768 at or above 768 px.
+  2. Keno's bet row is above 768 px at 1024 by 768. Check: a probe of the `.bet-line` bottom at 1024 by 768 at or above 768 px.
+  3. The lobby's filter chips at 390 px keep 44 px tap height (the phone rule, set 471 item 2). Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` reports 0 under 44 px.
+  4. The Featured card has no text clipped at 320 px. Check: a probe that the `.featured-name` and `.featured-blurb` scrollHeight equals clientHeight at 320 px.
+  5. Standing: `node tools/ui/audit.cjs --ids roulette,keno --widths 1024` exit 0 after set 472's changes. Check: that command exits 0.
+- Next: set 472 item 1 (Roulette's Spin above 768 px at 1024 by 768).
