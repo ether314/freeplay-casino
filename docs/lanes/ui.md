@@ -29248,3 +29248,17 @@ Queue, each with its files and check:
 - Vision 14 (new): every game's Paytable close control is at least 44 px tall at 320. Check: `tap-size.cjs --width 320` lists no Paytable Close button under 44 px.
 - Vision 15 (new): the phone-width landscape view of game screens keeps the bet line visible (not under the sticky dock). Check: `landscape-check.cjs` exits with no main action button below the viewport on the six sticky-dock games.
 - Next: Vision 11 (lobby first tile row on a short phone).
+## Two-hundred-and-sixty-sixth set (2026-12-04): search row and filter tabs measured; no change
+- Item 1, lobby search row at 390 by 844: one input, 46 px tall, 358 px wide (the full width inside the 16 px gutter). Pass; no change.
+- Item 2, lobby filter tabs at 320 by 640: five tabs, each 44 px tall (the smallest 44). Pass; no change.
+- Item 3, `audit.cjs keyboard --ids lobby`: exit 0, clean. Pass.
+- Item 4, closed with no action (the lobby contrast at 390 passed in set 265 and nothing changed since).
+- Item 5, `text-widows.cjs --widths 390`: exit 0; 1550 paragraphs and titles; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five measurements at widths not yet covered by a set (each records its numbers; a fix only for a finding):
+  1. Picture gap at 1024: `picture-gap.cjs --min 10 --widths 1024` exits 0.
+  2. Tile title overflow at 1024 by 768: the tile-title measurement (set 257's method) reports 0 overflowing titles.
+  3. Lobby layout at 768: `audit.cjs --ids lobby --widths 768` exits 0.
+  4. Arcade layout at 768: `audit.cjs --ids arcade --widths 768` exits 0.
+  5. Progress layout at 390: `audit.cjs --ids progress --widths 390` exits 0.
+- Next: item 1 (picture gap at 1024).
