@@ -30707,4 +30707,11 @@ Queue, each with its files and check:
 - Whole-lobby smoke (GAMES=all, 6 jobs, run before the merge): 281 routes reported errors 'none', no page errors. Layout audit (roulette, lobby) clean at 320, 390, 561, 1280.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 56 to 58 are closed; Vision 59 to 68 mostly closed. Open: 6 roulette cells at 760 and 761 to 800 px wide (Vision 36/37, games-lane board move).
+- Queue set 308 (Vision 69 to 73, new, from a fresh angle: a keyboard-only player and a reduced-motion setting):
+  - Vision 69: every game's main action has a visible keyboard focus ring at 1280 by 800. Check: `node tools/ui/audit.cjs keyboard` exits 0 across all routes.
+  - Vision 70: with reduced motion on, the roulette wheel does not spin on a result. Check: `prefers-reduced-motion: reduce` emulated; the wheel's animation duration is 0 or none.
+  - Vision 71: the Paytable dialogs close with Escape and return focus at 320 by 568. Check: `node tools/ui/focus-return.cjs` exits 0.
+  - Vision 72: the lobby filter chips are reachable and labelled by keyboard at 390 by 844. Check: every `.filter` button has text and is in the tab order.
+  - Vision 73: the dice slider has a value announced for screen readers. Check: `input[type=range]` on dice has `aria-valuetext` or a labelled value readout.
+- Next: Vision 69.
 
