@@ -28976,3 +28976,18 @@ Queue, each with its files and check:
   4. Dialog widows at 1280 (a regression check on the dialog text): `dialog-widows.cjs` exits 0.
   5. Game main actions on the fold at 390: `fold-check.cjs` reports 0 folds.
 - Next: item 1 (the lobby tile titles at 1280, measured first).
+
+## Two-hundred-and-fifty-sixth set (2026-12-04): queue closed; item 1 needed no change
+- Queue item 1 (lobby tile titles at 1280): 280 titles; 193 on one line; 87 on two lines, all with `text-wrap: balance` (css/app.css line 212), and text-widows passes. Two-line titles are the tile design, not widows. No change.
+- Queue item 2, `audit.cjs --ids lobby --widths 1280`: exit 0, clean. Pass.
+- Queue item 3, `audit.cjs keyboard --ids lobby`: exit 0, clean (1 screen). Pass.
+- Queue item 4, `dialog-widows.cjs`: exit 0; 297 dialogs; 0 one-word last lines. Pass.
+- Queue item 5, `fold-check.cjs`: exit 0; 283 routes; 0 folds. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Tile title line count at 320: `tiles.cjs`-style measurement at 320 px shows no title wider than its tile (the title's right edge within the tile's padding box) — a measurement; 0 overflowing titles passes.
+  2. Lobby filter row at 390: `audit.cjs --ids lobby --widths 390` exits 0 (regression after the spacing sets).
+  3. Keno bet line at 390 keyboard focus: `audit.cjs keyboard --ids keno` exits 0.
+  4. Wheel fold at 390: `fold-check.cjs` (already 0 folds) plus `picture-gap.cjs --min 10 --widths 390` exits 0.
+  5. Progress page text widows at 320: `text-widows.cjs --widths 320` exits 0.
+- Next: Vision item 1 (tile title overflow at 320).
