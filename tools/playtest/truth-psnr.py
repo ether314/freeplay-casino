@@ -16,6 +16,9 @@ import os
 import re
 import sys
 
+import numpy as np
+from PIL import Image
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location('win_psnr', os.path.join(HERE, 'win-psnr.py'))
@@ -24,6 +27,13 @@ _spec.loader.exec_module(wp)
 
 BAR = 39.0
 TARGET = 41.0
+
+
+def load_box(path, w, h):
+    """A picture drawn in a w by h box, over the game's background, as win-psnr.py's load does for a square."""
+    im = Image.open(path).convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+    bg = Image.new('RGBA', (w, h), wp.BG)
+    return np.asarray(Image.alpha_composite(bg, im).convert('RGB')).astype(float)
 
 
 def truth_for(name):
@@ -47,7 +57,11 @@ def measure(px, name):
         label = os.path.basename(truth) + ' (no PNG truth: webp master used)'
     if not os.path.exists(copy) or not os.path.exists(truth):
         return None, f'missing file (copy {copy}, truth {truth})'
-    value = wp.psnr(wp.load(copy, px), wp.load(truth, px))
+    # the copy's own aspect: a square copy is px by px, a logo (4 to 1) is px wide and px over 4 tall
+    with Image.open(copy) as im:
+        cw, ch = im.size
+    h = max(1, round(px * ch / cw))
+    value = wp.psnr(load_box(copy, px, h), load_box(truth, px, h))
     return value, label
 
 

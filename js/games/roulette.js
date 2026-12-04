@@ -50,7 +50,7 @@ export function mount(root, ctx) {
 }
 
 /** The wheel, the table and the bets. `totals` sets what a win pays (BASE_TOTALS, or BOOST_TOTALS for the boost). */
-export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
+export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = '' }) {
   const { store } = ctx;
   let chip = 500;
   let busy = false;
@@ -256,7 +256,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
   root.append(
     h(
       'section',
-      { class: 'game roulette' },
+      { class: 'game roulette' + (cls ? ' ' + cls : '') },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h(
         'div',
