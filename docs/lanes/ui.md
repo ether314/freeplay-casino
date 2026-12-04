@@ -34708,8 +34708,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. `node tools/ui/audit.cjs --ids wrath,bingo --widths 390` exit 0.
 - Next: set 520 item 1 (read Wrath at 390 by 568).
 
-
-
 ## Five-hundred-and-fifty-first set (2026-12-04): closes set 550; queues set 551 (Vision pass 7: five new items)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 550 results: item 1 PASS: lobby search field at 390 by 844 is 46 px tall. Item 2 PASS: the hero h1 and paragraph do not overlap the hero gems box (gems present). Item 3 PASS: the dice slider (332 px) sits inside its 358 px panel. Item 4 PASS: keno at 390 by 844: the first board row ends at 378 px, inside the 844 px viewport. Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
@@ -34720,3 +34718,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Mines at 320 by 568: the bet row (bet amount and buttons) fits inside `.bj-panel`; check: a probe reads each `.bet-line` child box inside the panel box.
   5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0 after items 1 to 4.
 - Next: item 1 of set 551 (crash buttons at 320 by 568).
+
+### Set 520 results (2026-12-04)
+- Item 1, read Wrath at 390 by 568 (`wrath-520-390x568.png`): title, reel window, Paytable link and the rule line in view, nothing clipped. No defect found.
+- Item 2, read Bingo at 390 by 568 (`bingo-520-390x568.png`): Balls called, the ball and the card's B I N G O header in view. Defect (minor, typography): the stat line "Quickest bingo –" breaks after the dash, so line one ends on a dash and "Bingos 0" sits alone on line two.
+- Item 3, `tap-size.cjs --ids wrath,bingo --width 390`: 38 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `sticky-cover.cjs --ids wrath,bingo --viewports 390x568`: 0 covers, exit 0. Pass.
+- Item 5, `audit.cjs --ids wrath,bingo --widths 390`: clean, exit 0. Pass.
+
+## Set 521 (2026-12-04): fix the Bingo stat line wrap
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 520 item 2 found the wrap. The dash should stay with its words, so the label and count do not split across a dash.
+1. Find the Bingo stat markup and its styles (`grep -rn "Quickest" js/ css/`). Check: the file and the rule that renders it are named in the notes before any edit. The file is outside the ui lane if it sits under `js/games/` or `js/minigames/`; if so, the change is a cross-lane change (see the shared rules), logged in `docs/lanes/cross-lane.md`.
+2. Keep "Quickest bingo –" on one line at 390 px and 320 px (a non-breaking space before the dash, or a `white-space: nowrap` span around the label). Check: a probe reads the stat line's first text line ends with "Bingos" or the count, not the dash.
+3. `node tools/ui/text-widows.cjs` does not count the dash alone; check instead `node tools/ui/audit.cjs --ids bingo --widths 320,390` exit 0.
+4. `node tools/ui/tap-size.cjs --ids bingo --width 320` exit 0.
+5. Ship with `node tools/lane/ship.cjs --smoke bingo,dice,slots` and add a CHANGELOG line under "## UI lane".
+- Next: set 521 item 1 (find the Bingo stat markup).
+
