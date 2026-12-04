@@ -31957,3 +31957,16 @@ Queue, each with its files and check:
 - `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs; 0 one-word last lines. Pass.
 - Features reply on the progress card: none. No css or js change this set.
 - Status (unchanged): the ui lane's checks stay green; its open levers sit in the features and games lanes' files, logged in cross-lane.md.
+
+## Four-hundred-and-twenty-first set (2026-12-04): game buttons disable while busy, all five PASS
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `audit.cjs --ids lobby --widths 320,390,1280`: "AUDIT: clean", exit 0. `name-check.cjs`: exit 0. Pass.
+- Features reply on the progress card: none (`docs/lanes/cross-lane.md` has no features entry after the 2026-12-04 request). Recorded as "no reply".
+- Queue for set 421, five items, each with its check (probes in the scratchpad, not the repo):
+  1. Roulette: Spin disabled mid-spin (true at 150 ms), re-enabled once a new bet is placed (false). PASS.
+  2. Keno: Play disabled during the draw (true at 150 ms), false after (10 picks). PASS.
+  3. Dice: Roll disabled during the roll (true at 100 ms), false after. PASS.
+  4. Mines: Start hidden while live (true), shown after Cash out (false, after one revealed cell; Cash out is disabled with no picks by design). PASS.
+  5. Slots: `.btn-spin` disabled during the spin (true at 150 ms), false after. PASS.
+- No css or js change this set, so no changelog entry.
+- Next: set 422 is not yet written. The lane's standing checks are green; the open levers stay in the features and games lanes' files (cross-lane.md).
