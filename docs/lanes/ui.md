@@ -30925,3 +30925,5 @@ Queue, each with its files and check:
 - Item 2, the hero coin at 1280 px: its canvas box (563 to 832 px) runs 18 px past the hero card's right edge (814 px), and the card has `overflow: hidden`. The screenshot of the card shows the coin whole and inside the gold frame: the canvas box is larger than the coin, and the coin itself is not clipped. Pass; no change. (The translucent pink shape on the coin's top-left is the art lane's rendering, not a clip.)
 - Item 1: no features reply on the progress card. Items 3 and 4 and item 5 (audit) carried to the next set; no change in this set.
 - Next: item 3 (the footer link tap heights at 320 px).
+- 2026-12-04: Vision 79 PASS: 286 visible game links named at 390 by 844; no tile images without alt. Vision 80 FIXED (UI-V80-1, cross-lane line): roulette's result showed '…' then the number, both announced; aria-busy now holds the placeholder (`js/games/roulette.js`, 2 lines). Shipped with changelog entry.
+- Next: Vision 81 (keno total bet named), then 82, 83.
