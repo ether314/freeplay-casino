@@ -27488,4 +27488,7 @@ Queue, each with its files and check:
 - Correction to seventy-fifth item 5: the "duration group" was the interval <select>; its text is its option labels run together. Tab from Close wraps to the first control (the select), then Save. Correct; the caveat is withdrawn.
 - Seventy-sixth set item 1 PASS: the Numbers dialog's tab stops in DOM order are: interval select, Save, Turn off Turbo, three break buttons, Close. Save sits in the same row as the select (a 17 px offset is the row alignment, not a misorder). The order is right.
 - Next: seventy-sixth-set item 2 (ask: does the dialog's first control get focus on open?).
+- Item 2 PASS (390): focus on open lands inside the Numbers dialog, on the "Save reality check interval" button (the first button), not outside it.
+- Seventy-sixth set: items 1 and 2 pass. Next: item 3 (the interval select's label is announced: aria-label or a label element).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
