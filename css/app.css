@@ -1297,3 +1297,5 @@ body .filter:active { transform: translateY(2px); }
 
 /* UI-V380-1: with prefers-contrast: more, the category chips get a solid gold edge and the tile blurbs a brighter text; the default look is unchanged */
 @media (prefers-contrast: more) { body .filter, body .btn-ghost, body .pill, body .game-search { border-color: var(--gold2); } body .view .pg-card { border-color: var(--gold2); } body .tile-blurb { color: #fff6e4; } }
+/* UI-V161-1: the mines multiplier is the largest number on its screen. .dice-stat strong (dice.css) sets 20 px at phone widths and ties the profit readout; this scoped rule wins. */
+body .game.mines .mn-mult { font-size: 28px; }

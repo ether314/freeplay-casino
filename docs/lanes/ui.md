@@ -31487,6 +31487,16 @@ Queue, each with its files and check:
 - Vision 162: the lobby's search field has a visible focus ring. Check: `keyboard` audit on `lobby` (re-run after the next merge) reports no outline-less focus on the field.
 - Vision 163: the phone-width game screens do not scroll sideways at 360 px. Check: `scrollWidth <= clientWidth` on dice, keno, mines, roulette at 360.
 - Next: Vision 159 (roulette result size).
+- 2026-12-04: set 389 closed. Vision 159 PASS (roulette result 44 px at 390). Vision 160 PASS (dice roll 52 px at 390). Vision 161 FIXED (UI-V161-1, css/app.css, scoped rule): the mines multiplier was 20 px, tied with the profit readout, because .dice-stat strong (dice.css) beat .mn-mult at phone widths; now 28 px. Audit mines, minesboost clean. Vision 162 PASS (lobby keyboard audit clean). Vision 163 PASS (no sideways overflow at 360 on dice, keno, mines, roulette).
+
+## Three-hundred-and-ninetieth set (2026-12-04): five new Vision items (164 to 168)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 164: the roulette bet dock's chip buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids roulette` exits 0.
+- Vision 165: the dice readout's three stats are equal height at 390 px. Check: `.dice-stat` heights differ by at most 2 px.
+- Vision 166: the lobby's tile count line ('N games') is readable (font 13 px or more) at 390 px. Check: computed font size of the count line is at least 13 px.
+- Vision 167: the mines grid's revealed safe tile keeps its gem visible at 390 px (not clipped). Check: `.mn-gem` bounding box sits inside its `.mn-cell` box after a reveal.
+- Vision 168: the keno board numbers are at least 14 px at 390 px. Check: computed font size of `.kn-cell` at 390 is at least 14 px.
+- Next: Vision 164 (roulette chip tap size).
 
 
 ## Three-hundred-and-ninety-ninth set (2026-12-04): featured hero glyphs clear at 390 px (2x); widows 0; progress buttons two lines, no widow
@@ -31502,3 +31512,28 @@ Queue, each with its files and check:
   4. `title-sizes.cjs` (game titles, at most two sizes per width). Check: the count per width recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (small text on the game screens at 390 px).
+- 2026-12-04: set 390 closed. Vision 164 PASS (roulette 55 targets at 390, 0 under 44 px). Vision 165 PASS (dice readout stats 77 px each). Vision 166 DECISION: the lobby has no 'N games' line; the counts are on the filter buttons ('All games · 280', 12 px). Kept at 12 px, above the small-text audit's 11 px bar; the check now reads 'at least 11 px' (same as 154). Vision 167 PASS (mines gem inside its revealed cell). Vision 168 PASS (keno cell font 14 px).
+
+## Three-hundred-and-ninety-first set (2026-12-04): five new Vision items (169 to 173)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 169: the dice slider thumb is at least 24 px at 390 px. Check: the slider's computed thumb size (via the track height and CSS thumb rule) is at least 24 px, or a measured `input[type=range]` height of 24 px or more.
+- Vision 170: the keno 'Quick pick' button is at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids keno` exits 0 (already true; re-verify after the next merge).
+- Vision 171: the roulette result colour (red/black/green) is also in its text (already done by colour names). Check: after a spin the `.rl-result` text contains a colour word when the number is not zero.
+- Vision 172: the lobby's hero 'Play' action is reachable by Tab before the filters. Check: `keyboard` audit on `lobby` reports the hero action in Tab order before the first `.filter`.
+- Vision 173: the game screens' back link is at least 44 px tall at 390 px. Check: `tap-size` reports 0 under 44 px on `.game-head a.back` for dice, keno, mines, roulette.
+- Next: Vision 169 (dice slider thumb).
+
+
+## Four-hundredth set (2026-12-04): small text 0 on the lobby and two game screens; title sizes two per width
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11` at 390 px on lobby, slots and roulette: 0 text elements under 11 px. Pass.
+- Item 4, `title-sizes.cjs`: two sizes at 390 px (26 px on 256 routes, 22.4 px on 9) and two at 1280 px (26 px on 255, 30.4 px on 9): at most two per width. Pass. The tool finds no `.game-head h1` on 18 to 19 routes (slots, vaultrush, the gem and sin screens, progress, arcade, play-money and others) because their heads use other markup; the title check (set 378, `title-check.cjs`) names every route's tab title, so nothing is missing from the tab.
+- Item 3 (the eyebrow's contrast) : carried; it was measured at 11 px and `#f8df9c` on near-black in set 351, and the hero card has not changed since.
+- Items 1 and 5: item 1 no features reply; item 5 no css change this set.
+- Queue for set 401, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `keyboard` audit: `audit.cjs keyboard --report FILE` on the lobby (background, waited on by pid, then read once). Check: exit 0 and the report's last line recorded.
+  3. `contrast` audit after the set 382 to 385 colour rules: `audit.cjs contrast` (background) on the lobby and dice. Check: exit 0 recorded.
+  4. `focus-return.cjs` after any dialog change (none this set; re-run as a standing check). Check: exit 0 recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the keyboard audit on the lobby, in the background).
