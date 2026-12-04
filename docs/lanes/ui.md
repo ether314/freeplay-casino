@@ -24574,3 +24574,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 4, tile blurbs clipped by their box at 390 by 844 (all 280 tiles in the DOM): 0. Clean.
 - Decision: no change for any. Items 1 to 4 done. Item 5 (focus outline clipped by an overflow:hidden parent) not yet run.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W414 result (2026-12-04): sixteenth set, item 5 (focus outlines not clipped)
+- 20 routes (every 14th route) at 390 by 844, the first six Tab stops on each: 119 controls checked. For each, its 3 px outline box was compared with the nearest ancestor that has overflow other than visible. 0 outlines clipped.
+- Decision: no change. The sixteenth Vision set is complete (items 1 to 5).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the seventeenth set. Candidate checks not yet run: focus outlines on the 13 Paytable dialogs at 320 px; colour of the disabled button states against contrast (text-contrast on `button:disabled`); the chip row's touch target spacing (8 px minimum between chips) at 320 px.
