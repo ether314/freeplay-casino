@@ -25278,3 +25278,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 5 (progress page at 390 by 844): the screenshot still showed the Paytable, because a hash change did not close it. That is a defect: the Paytable or "Your numbers" dialog stays over the next screen when the route changes (the phone's Back gesture). Fixed (UI-W445-1, js/ui.js, the shared dialog helper): a hashchange listener closes the dialog, removed on close. After: Back closes an open Paytable (no dialog, no backdrop) and Escape still works. Full focus-return check at 390 by 844: 297 dialogs opened and closed by Escape, 0 focus misses, exit 0.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-seventh set. A visual review of the Dice and Craps screens at 390 by 844, and the lobby's tile titles at 320 by 568 by eye.
+
+## Thirty-seventh Vision set (2026-12-04): visual review by eye (screenshots at phone widths)
+1. Dice at 390 by 844: the roll tabs, win-chance slider, the three stats (multiplier, payout, profit), the chips and the bet row with Roll all fit; the result panel is empty before a roll, as designed. Clean. No change.
+2. Lobby tiles at 320 by 568 (Sum to Ten Boost): the stacked tile shows its badge, art, title, blurb and ENTER inside the frame; ENTER sits under the blurb, left-aligned (the stacked layout). Clean. No change.
+- Set: complete (two items, both clean; the visual review's real finds were in UI-W444 and UI-W445).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirty-eighth set: a screenshot review of Craps and Mines at 390 by 844, and of the Achievements page (#/progress) lower half at 320 by 568.
