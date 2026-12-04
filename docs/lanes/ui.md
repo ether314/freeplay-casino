@@ -34863,6 +34863,29 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - The 390 px checks are unaffected: Roulette at 390 by 568 is 0% (set 517 and the sticky-cover check).
 - Next: set 525, a Vision item (the 320 px wheel is out of scope). Standing: all game screens read clean at 390 by 568; the open 320 px items are recorded above.
 
+
+## Five-hundred-and-fifty-sixth set (2026-12-04): closes set 555; queues set 556 (Vision pass 12: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 555 results: item 1 PASS: contrast on the lobby at 390 and 1280 clean (the hover tint is on the arcade and progress tables, not the lobby). Item 2 PASS: the progress route at 390 by 844: 0 of 27 `.pg-table` cells clipped. Item 3 PASS: arcade rows at 390 by 844 are 73 px tall or more (9 rows; the 44 px minimum holds). Item 4 PARTLY: at 1280 by 800 the focused control after Tab/Shift+Tab has a 2 px solid outline and `:focus-visible`, but it had no text, so I could not confirm it was a filter pill; not counted as a pass. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 556, five items, each with its check (start item 1 next):
+  1. Filter pill focus on the lobby: find the pill's element by its class (`.filter` buttons) after a `focus()` call and read the outline, so item 4 of set 555 is closed; check: outline width at least 2 px, `:focus-visible` true.
+  2. Arcade at 320 by 568: the table keeps 44 px rows and the page has no sideways scroll; check: a probe reads the page scroll width equal to the client width and the minimum row height.
+  3. Progress route at 320 by 568: the `.pg-table` wrapper scrolls inside its own box, not the page; check: a probe reads the page scroll width equal to 320.
+  4. Lobby hover tint on the game tiles (`.tile:hover`) at 1280 by 800 is unchanged by this set's table rule; check: the tile's transform on hover is still `matrix(1.015 …)`.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 556 (filter pill focus, read by its class).
+
+## Set 524 (2026-12-04): the 320 px wheel cover, measured and decided
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured (`wheel-524.cjs` in the scratchpad, Roulette, the sticky dock's box against the wheel's box):
+  - 320 by 568: wheel 190 px (313 to 503), dock 172 px from 396. Cover 56%.
+  - 320 by 600: wheel 190 px (313 to 503), dock from 428. Cover about 40%.
+  - 320 by 640: wheel 288 px (313 to 601, the full width), dock 198 px from 442. Cover about 55%.
+  - 320 by 667: wheel 288 px, dock from 469. Cover about 45%.
+- Decision: shrinking the wheel cannot reach 20% at 320 by 568 (it would need to be under 104 px). Making it shorter at 640 px makes the cover no better. The cover is structural: at 320 px the sticky dock sits over the lower part of the wheel, and the wheel's top starts about 313 px down the page. Recorded as a limit for 320 px, not a rule added to hide the check. The fix is a games-lane layout change (move the wheel up above the title, or stop the dock from pinning at 320 px), which I have not made.
+- The 390 px checks are unaffected: Roulette at 390 by 568 is 0% (set 517 and the sticky-cover check).
+- Next: set 525, a Vision item (the 320 px wheel is out of scope). Standing: all game screens read clean at 390 by 568; the open 320 px items are recorded above.
+
 ## Set 525 (2026-12-04): the 320 px read-through, five items, each with its check
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Basis: the same 320 by 568 pass as set 522, on the games not yet read at that width (Keno, Crash, Slots).
