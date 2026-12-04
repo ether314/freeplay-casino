@@ -27368,3 +27368,12 @@ Queue, each with its files and check:
 - Next: seventy-third set. Write five new Vision items from the lane goal with checks, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-third set (2026-12-04): five Vision items
+1. Search field font size is at least 16 px at 320 and 390, so iOS does not zoom on focus. PASS (16 px both).
+2. The page behind an open Paytable (slots, 390 by 664) does not scroll under a wheel. PASS: scrollY stayed 0. Caveat: the wheel point was near the dialog, so this shows the page did not move, not a full scroll lock; a later check can wheel at a point outside the dialog.
+3. Search field has an accessible name (labelled via aria-label or title). Check: labels.cjs (set 68) already covered it at 390; re-run at 320 when set 74 starts.
+4. The lobby hero text is not cut off at 320. Check: `node tools/ui/text-widows.cjs --widths 320`; no clipped line count.
+5. The Paytable title is a heading at each game (headings.cjs clean in set 67). Covered; re-run at 320.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventy-third set item 4 (hero text at 320).
+
