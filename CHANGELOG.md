@@ -1,3 +1,8 @@
+## UI lane: the Lucky Wheel's bet amount has room from its button on a phone
+
+On a phone from 380 to 560 px the bet amount now sits 8 px from the ½ button instead of 4 px. Spin keeps about 30 px from the edge at 390 px. Checked: the layout audit on the wheel at 320, 390 and 1280 px is clean.
+
+## Art lane: the lobby's crest and symbols are sharper on a phone held sideways at 3x
 ## Art lane: the lobby's crest and symbols use copies sized for their tiles on a phone held sideways at 3x
 
 On a 3x phone held sideways (844 by 390), the lobby's Gem Rush crest drew a copy 1.6 times its size, and the symbols drew the 384 copy at about 1.5 times. Both now draw copies sized for their tiles: the crest a 240 copy, the symbols the 288 copy (the crown its 256). The copies hold up at this size but carry a little less detail, and the symbols load about a third less data. Portrait phones and 1x and 2x screens are unchanged.
