@@ -35750,3 +35750,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby search placeholder is not clipped at 320 (check: the input's scrollWidth equals its clientWidth plus the placeholder's text width, or a probe that the placeholder text fits).
   c. The Paytable dialog's first paragraph has no one-word last line at 320 (check: `node tools/ui/dialog-widows.cjs` exit 0 at 320).
 - Next: item 1 of set 580 (back link on the arcade route at 320).
+## Five-hundred-and-eighty-first set (2026-12-04): closes set 580; queues set 581 (Progress level at 320, search placeholder at 320, Paytable widows at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 580 results (no css or js change this set): item 1 PASS: the back link ("← Lobby", class `mg-back`) is one line on all nine arcade routes at 320 by 568 with a 120 percent root (probe: `/tmp/claude-0/back9-580.cjs`; the probe's first selector `a.back` finds nothing on arcade routes, which is why it reads `a.mg-back`). Item 2 PASS: the three Recent chips at 390 are each 44 px tall, spread 0. Their widths differ with their labels (159, 159, 325 px), which is by design and not part of the check. Item 3 PASS: both `.hero p` paragraphs are two lines at 320 with a 120 percent root (probe: `/tmp/claude-0/hero-580.cjs`).
+- Queue for set 581, three items, each with its check (start item 1 next):
+  1. The Progress card's level number is one line at 320 (Vision a): a Range line count on `.pg-level` is 1, with the card open at the lobby.
+  2. The lobby search placeholder is not clipped at 320 (Vision b): the field's text width fits its content box (a probe measures the placeholder's width with a canvas `measureText` at the field's font and compares it with `clientWidth` minus its padding).
+  3. The Paytable dialog's first paragraph has no one-word last line at 320 (Vision c): `node tools/ui/dialog-widows.cjs --widths 320` exit 0, or its nearest flag if the script takes no width.
+- Vision (new, to queue when set 581 closes):
+  a. The lobby's "Recently played" label stays on one line at 320 with a 120 percent root (check: Range line count on the label is 1).
+  b. Each game tile's PLAY row sits at the same height across the first six tiles at 390 (check: the tops of the PLAY elements are equal within 1 px).
+  c. The arcade `.mg-stat strong` values stay on one line at 320 with a 120 percent root (check: Range line count on each is 1).
+- Next: item 1 of set 581 (Progress level number at 320).
