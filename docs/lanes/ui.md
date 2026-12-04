@@ -34283,6 +34283,16 @@ Queue, each with its files and check:
   4. The arcade's table headers are at least 12 px at 320 px. Check: `small-text --below 12 --width 320 --height 568 --ids arcade` exit 0 with 0 items.
   5. Standing: `node tools/ui/audit.cjs --ids lobby,arcade --widths 320` exit 0 after set 488's changes. Check: exit 0.
 - Next: set 488 item 1 (lobby search text at 320 by 568).
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box text is at least 16 px at 320 px (no iOS zoom on focus). Check: a probe of `input.game-search` font size at 320 by 568: at or above 16 px.
+  2. The game header's subtitle is at least 12 px on every route at 320 px (the header text, not only the 390 px sweep). Check: `small-text --below 12 --width 320 --height 568 --ids dice,roulette,crash,mines,keno` exit 0 with 0 items.
+  3. The "Your numbers" dialog text is at least 12 px at 320 px. Check: a probe of `.modal.wide` text sizes at 320 by 568: min at or above 12 px.
+  4. The arcade's table headers are at least 12 px at 320 px. Check: `small-text --below 12 --width 320 --height 568 --ids arcade` exit 0 with 0 items.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,arcade --widths 320` exit 0 after set 488's changes. Check: exit 0.
+- Next: set 488 item 1 (lobby search text at 320 by 568).
 - Set 505 results (2026-12-04), read by eye: item 1 Lucky Wheel at 1280 by 800: no finding (the wheel, the segment table and the chips and Spin row read clearly; the closing copy sits at the 800 px bottom edge, a normal scroll). Item 2 arcade at 390 by 844: no finding. Item 3 "Your numbers" at 390 by 844: no finding (the chest button is below the first screen, a normal scroll). Item 4 keno at 390 by 844 after one finished round: FINDING, transient: the win banner ("KENO") and the coin shower cover the result line ("6 of 10 matched! You win ...") for the banner's display time, and the features lane's achievement toast sits over the top row of the board. The banner and shower are the feel lane's (`js/fx.js`); the toast is the features lane's. Recorded as requests in cross-lane.md, not changed here. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 506 to be queued at the start of the next pass.
