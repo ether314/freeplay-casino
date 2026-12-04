@@ -31201,3 +31201,10 @@ Queue, each with its files and check:
 - Vision 118: the phone-width game screens keep the bet dock's chip row on one line. Check: `node tools/ui/audit.cjs --widths 320,360,390 --ids dice,keno,roulette` exits 0 and reports no wrapped `.chips` row.
 - Next: Vision 114 (lobby search name).
 - 2026-12-04: Vision 114 PASS (lobby search input has aria-label 'Search games' and aria-describedby the count, js/lobby.js:353-361). Next: Vision 115 (keyboard focus outline on dice and keno).
+
+## Three-hundred-and-eighty-first set (2026-12-04): UI-V380-1 extended to the game screens' ghost buttons and coin pills
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, dice at 390 px with "more contrast": the ghost button and the coin pill edges stayed at their translucent gold (0.6 and 0.55 alpha). Change (css/app.css, UI-V380-1): `body .btn-ghost, body .pill` added to the same `prefers-contrast: more` rule, solid `--gold2`. Measured: `rgb(248, 223, 156)` with the preference on; the default values are unchanged.
+- Check: `audit.cjs --ids lobby,dice --widths 320,390,1280` exit 0 (run before the push).
+- Items 1, 3, 4 and 5: item 1 no features reply; item 3 (forced-colors focus) and item 4 (progress card border under more contrast) carried; item 5 runs before each css push.
+- Next: item 4 (the progress card's panel border under `prefers-contrast: more` at 390 px).
