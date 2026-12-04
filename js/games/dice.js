@@ -109,6 +109,7 @@ export function mount(root, ctx) {
 
   /** Redraws the odds, the track and the buttons from the current choices. */
   function paint() {
+    slider.setAttribute('aria-valuetext', chance + '%'); // UI-V73-1 (cross-lane change for the games lane): a screen reader says "50%", not "50"
     const m = multiplierFor(chance, rtp);
     multEl.textContent = fmtMult(m);
     chanceEl.textContent = fmtPct(chance);
