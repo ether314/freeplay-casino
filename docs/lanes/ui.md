@@ -29198,3 +29198,4 @@ Queue, each with its files and check:
   4. Slots keyboard focus: `audit.cjs keyboard --ids slots` exits 0.
   5. Lobby keyboard focus at 1280: `audit.cjs keyboard --ids lobby` exits 0.
 - Next: item 1 (`return-text.cjs --lobby`, regression).
+- 2026-12-04: UI-V9 done. The dice bet readout had no live region, so a chip press was silent for a screen reader; now polite, one change per press (probe: '₿10.00', one change). Cross-lane entry written. Next: Vision 10 (lobby filter count).

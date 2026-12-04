@@ -48,7 +48,7 @@ export function mount(root, ctx) {
   const track = buildTrack();
   const rollEl = h('div', { class: 'dice-roll', text: '—', 'aria-live': 'polite' });
   const message = h('div', { class: 'dice-message', text: 'Pick your odds, then roll.' });
-  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet), 'aria-live': 'polite' }); // UI-V9-1: one announcement per bet change
   const multEl = h('strong', { class: 'dice-mult' });
   const profitEl = h('strong', { class: 'dice-profit' });
   const payoutEl = h('strong', { class: 'dice-payout' });
