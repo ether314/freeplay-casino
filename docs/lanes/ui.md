@@ -34313,3 +34313,13 @@ Queue, each with its files and check:
   4. The arcade at 390 by 844: `node tools/ui/tap-size.cjs --width 390 --ids arcade`; record any target under 44 px.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 506 (Lucky Wheel at 390 by 844 after a spin).
+
+## Four-hundred-and-eighty-ninth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's contrast passes at 320 by 568 (AA, the small text). Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 320` exit 0 (run in the foreground, under ten minutes).
+  2. Dice's contrast passes at 320 by 568. Check: `node tools/ui/audit.cjs contrast --ids dice --widths 320` exit 0.
+  3. Mines' contrast passes at 1024 by 768. Check: `node tools/ui/audit.cjs contrast --ids mines --widths 1024` exit 0.
+  4. The arcade's contrast passes at 390 by 844 with more contrast set (`AUDIT_MEDIA_CONTRAST=more`). Check: that command exits 0.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,dice,mines --widths 390` exit 0 after set 489's changes. Check: exit 0.
+- Next: set 489 item 1 (lobby contrast at 320 by 568).
