@@ -25623,3 +25623,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Probe note: at one column, a tile's next sibling is vertically below it; test overlap on both axes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-seventh set, Vision item 4 (progress "← Lobby" link at 320 px: 44 px tall and inside the viewport).
+
+## Seventy-seventh set (2026-12-04): Vision item 4 checked (progress "← Lobby" link at 320 px)
+- The `.mg-back` link on progress at 320 by 568: 44 px tall, its box inside the viewport (top at 155 px). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-eighth set, Vision item 5 (roulette at 390 px: bet controls' row has no sideways scroll; `audit --ids roulette --widths 390` clean).
