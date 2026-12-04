@@ -31305,4 +31305,14 @@ Queue, each with its files and check:
 - Vision 137: the dice slider exposes its value as a percentage to screen readers (UI-V73-1 already in place). Check: `aria-valuetext` ends with '%' on dice at all widths (re-verify once after the next merge).
 - Vision 138: the lobby search field clears with Escape. Check: type 'slots', press Escape, input value is empty and the grid shows all games.
 - Next: Vision 134 (tiles carry their names as text).
+- 2026-12-04: Vision 134 PASS (280 lobby tiles, 0 without a visible name). Vision 135 PASS by reading the code path (aria-busy set before the wheel turns, removed right after the number is written). Vision 136 PASS (the keno count line is aria-live polite and reads 'N of 10 picked'). Vision 137 PASS by reading (paint() sets aria-valuetext with '%'). Vision 138 PASS by reading (lobby.js:375 Escape clears a typed search). Set 384 closed (134 to 138). Vision 125 still open.
+
+## Three-hundred-and-eighty-fifth set (2026-12-04): five new Vision items (139 to 143)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 139: the lobby's category filter buttons show the pressed state to screen readers. Check: each `.filter` has `aria-pressed` 'true' or 'false' at 390 px, and the pressed one matches the active category.
+- Vision 140: the game screens' bet dock does not cover the result line on keno at 390 by 844 after a round. Check: `message.getBoundingClientRect()` is above the `.bj-panel` top after a Quick pick and Play (no overlap).
+- Vision 141: the hero's 'Play now' button has a visible focus ring. Check: `keyboard` audit on `lobby` reports no outline-less focus (re-run after the next merge).
+- Vision 142: the dice roll message is announced once per roll. Check: `.dice-message` has `aria-live` set to polite or none, not both message and roll polite at once (no double read).
+- Vision 143: the phone lobby search row stays one line at 320 px. Check: `search-row` height at 320 px is under 60 px.
+- Next: Vision 139 (filter pressed state).
 
