@@ -25161,3 +25161,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 400 kbit/s the 224 KB is about 4.5 s of the 19 s hero time, if the link is the limit (the timeline shows it is).
 - Proposal (cross-lane, not made here): js/main.js loads each game and minigame module with a dynamic import when its route opens, and the static imports go. js/main.js is shared, so the games, features and fx owners must agree first. Written up as the thirty-third set's first item, owner: this lane writes the proposal; the games lane owns the change to its modules.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- 3. Keyboard audit at 390 (281 screens): clean, exit 0. Pass.
+- Full text spacing at 320 by 568 after UI-W429-13: clean (284 routes), exit 0. Pass.
+- Twenty-third set done.
+
+## Twenty-fourth Vision set (2026-12-04), each with its check
+1. Text spacing at 844 by 390 (landscape), full list (`text-spacing.cjs --width 844 --height 390`). Check: exit 0, or each row named and fixed.
+2. Text spacing at 360 by 640 (a common Android size), full list. Check: exit 0, recorded.
+3. Dialogs under text spacing at 320 (the Paytables and "Your numbers"): `focus-return.cjs --width 320` with spacing applied is not a tool option, so add it only if the spacing exposes a clipped dialog button. Check: a probe of the Close button's box with spacing on the progress page's Reset dialog, inside the dialog.
+- Next: twenty-fourth-set item 1 (text spacing at 844 by 390).
