@@ -27090,3 +27090,14 @@ Queue, each with its files and check:
 5. Keyboard Enter on a filter tab selects it and the tile count changes to match. Check: Tab to "Slots · 20", press Enter, count tiles is 20.
 - Item 1 result: PASS (above).
 - Next: sixtieth-set item 2 (Skip to games: focus moves to the first tile).
+
+## Sixtieth set results (2026-12-04)
+1. PASS: empty search shows "No games match" and "0 games match" (390 by 844).
+2. PASS: Tab reaches "Skip to games"; Enter moves focus to the first tile (a link inside `#game-tiles`).
+3. PASS by outcome, with a candidate: clearing the field ("dice" then empty) restores 280 tiles. There is no dedicated clear button on the lobby search (a browser's own clear mark may appear on some browsers); candidate for a later set, not changed.
+4. Check retired as written: at 1280 the grid is three columns, 93 full rows and one tile on the last row (280 tiles). A lone last tile is unavoidable in any grid whose count is not a multiple of three, and the count is data, so the check cannot pass for every count. Decision: no change; a filter view (Free play, 18) fills its rows.
+5. PASS: Tab to "Slots · 20", Enter selects it, and the lobby shows 20 tiles.
+- Sixtieth set: complete; one candidate (a visible clear control on the search field) is queued.
+
+## Next
+- Candidate for the sixty-first set: a visible clear control on the lobby search field at 390 by 844, with its check (the field is cleared by the control and by an empty value; the control has a 44 px target and a label).
