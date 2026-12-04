@@ -1,3 +1,7 @@
+## Art lane: the lobby's Gem Rush crest is sharper on 2x and 3x phones
+
+On a 2x or 3x phone, the Gem Rush and Boost crests on the lobby tiles read 41 to 43 dB at their size (they read 38 to 40 before, and under the bar on a 540 px phone). They are 1 to 3 KB heavier to download: 9 KB on a tile 334 to 400 px wide at 2x (was 8 KB), 11 KB on a wider tile at 2x (was 8 KB) and 13 KB at 3x (was 10 KB). The 1x screens are unchanged by this entry.
+
 ## Art lane: the lobby's Gem Rush crest is sharper on a wide tile at 1x
 
 On a tile over 400 px wide at 1x (a 480 px phone, for example), the Gem Rush crest and the Boost crest read 42 dB or more at their size (was 37 on a 480 px phone), and they are 3 KB heavier to download (7 KB, was 3 KB). Narrower tiles and the 2x and 3x screens are unchanged.

@@ -26986,3 +26986,16 @@ Queue, each with its files and check:
 
 ## Next
 - Fifty-sixth set: write it from a new measure not yet in the notes (for example the Paytable of Keno at 1280, its pay table columns) with its check, then start item 1.
+
+## Fifty-sixth set results (2026-12-04): Keno pay table
+1. Not applicable as written: Keno has no Paytable button (none in the DOM at 1280), so there is no dialog to measure. Its pay table is the row of seven pills above the board.
+2. PASS: the seven pills (10 hits to 4 hits) are one text line each at 320, 390 and 1280 px, with no clipping.
+3. PASS: the pill figures match `node tools/keno-odds.mjs`: 10 hits 1,144,860.51x; 9 hits 10,000x; 8 hits 1,000x; 7 hits 100x; 6 hits 15x; 5 hits 3x; 4 hits 1x. Its exact return is 96.0000
+## Fifty-sixth set results (2026-12-04): Keno pay table
+1. Not applicable as written: Keno has no Paytable button (none in the DOM at 1280), so there is no dialog to measure. Its pay table is the row of seven pills above the board.
+2. PASS: the seven pills (10 hits to 4 hits) are one text line each at 320, 390 and 1280 px, with no clipping.
+3. PASS: the pill figures match `node tools/keno-odds.mjs`: 10 hits 1,144,860.51x; 9 hits 10,000x; 8 hits 1,000x; 7 hits 100x; 6 hits 15x; 5 hits 3x; 4 hits 1x. Its exact return is 96.0000 percent, the header figure.
+- Fifty-sixth set: complete, no fix.
+
+## Next
+- Fifty-seventh set: write it from a measure not yet in the notes, with its check, then start item 1.

@@ -743,8 +743,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: gr-glass-flash 2.1s ease-out; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: none; } }
 
-.art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: image-set(url('../assets/machine/crest-gem-boost-128.webp') 1x, url('../assets/machine/crest-gem-boost-224.webp') 2x, url('../assets/machine/crest-gem-boost-256.webp') 3x); }
-.art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: image-set(url('../assets/machine/crest-gem-128.webp') 1x, url('../assets/machine/crest-gem-224.webp') 2x, url('../assets/machine/crest-gem-256.webp') 3x) center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
+.art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: image-set(url('../assets/machine/crest-gem-boost-128.webp') 1x, url('../assets/machine/crest-gem-boost-288.webp') 2x, url('../assets/machine/crest-gem-boost-320.webp') 3x); }
+.art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: image-set(url('../assets/machine/crest-gem-128.webp') 1x, url('../assets/machine/crest-gem-288.webp') 2x, url('../assets/machine/crest-gem-320.webp') 3x) center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
 
 @media (max-resolution: 1.24dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-80.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
 
@@ -752,6 +752,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 
 /* queue 407 item 6: the crest at 1x in a 334 to 400 px tile is drawn 80 to 96 px; the 96 copies (lossless, 43.8 dB at 84 px) replace the 128 copy there; a wider tile draws the 128 copy (lossless, 49.1 dB at 100 px, 42.7 at 120), because the 96 copy reads 39.5 dB at 100 px */
 @media (max-resolution: 1.24dppx) { @container (min-width: 334px) and (max-width: 400px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-96.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-96.webp'); } } }
+/* queue 407 item 14: a 2x crest in a 334 to 400 px tile is drawn 160 to 192 px, where the 240 copy reads 41 dB or more (42.3 at 169 px, 41.4 at 192); a wider tile takes the 288 base */
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { @container (min-width: 334px) and (max-width: 400px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-240.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-240.webp'); } } }
 
 @keyframes gr-bolt { 0% { opacity: 1; } 50% { opacity: 0.45; } }
 .machine-gem-rush .pm-turbo[aria-pressed="true"] svg { animation: gr-bolt 0.9s steps(2, jump-none) infinite; }
