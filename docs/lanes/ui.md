@@ -35003,3 +35003,20 @@ Queue, each with its files and check:
   4. `node tools/ui/return-text.cjs --lobby` exit 0. Check: exit 0.
   5. `node tools/ui/return-text.cjs --paytable` exit 0. Check: exit 0.
 - Next: set 502 item 1 (the lobby at 320 px, viewport screenshot).
+
+### Set 502 results (2026-12-04)
+- Item 1, the lobby at 320 by 568 (viewport): read. No defect. The coin accent overlaps the hero frame by design.
+- Item 2, Keno, Mines and Crash at 1280 by 844 (viewport): read. No defect.
+- Item 3, the same at 1280 (Crash): read. No defect. (Covered by item 2's capture.)
+- Item 4, `return-text.cjs --lobby`: exit 0. Informational finding: tile "wrath" states 99% and its screen shows no return in the header (`NO RETURN ON SCREEN wrath tile 99%`). 12 screens have no return at all. Logged as set 503 item 1.
+- Item 5, `return-text.cjs --paytable`: 11 Paytables opened, 10 returns checked, 0 mismatches, exit 0. Pass.
+
+## Set 503 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The Wrath screen states its return in the header, as its tile does (99%). Check: `node tools/ui/return-text.cjs --lobby` lists no `NO RETURN ON SCREEN wrath` line. If the header return is missing by design (a feature without a return note), record the reason instead and close the item.
+  2. The 12 screens with no return at all are listed in the notes, each with its reason (no return note, or a non-game). Check: the notes name all 12.
+  3. Read the Wrath screen at 390 px (viewport). Check: the note records each defect or "none".
+  4. `node tools/ui/tap-size.cjs --ids wrath --width 390` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids wrath --widths 390` exit 0. Check: exit 0.
+- Next: set 503 item 1 (the Wrath header return).
