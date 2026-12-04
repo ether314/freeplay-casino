@@ -23946,3 +23946,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby tile captions in hover at 844 by 390 with the sweep allowed to finish (`text-contrast.cjs --route lobby --width 844 --height 390 --hover --hover-wait 1500 --sel ".tile-blurb"`, in the background). Check: lowest at least 4.5:1, recorded.
 5. The landscape rules' focus rings: the keyboard audit at 844 by 390 (done in UI-W379-2) also checks that the focus outline is visible on the landscape-only pill row. Check: a recorded focus-ring probe on one pill at 844 by 390 with a Tab press, showing a visible outline.
 - Next: sixth-set item 3 (result-overlap at 320 by 568).
+
+## UI-W384 result (2026-12-04): sixth Vision set, item 3, found a fault and fixed it
+- `result-overlap.cjs --width 320 --height 568`: 14 of 15 pass. FAIL wheel: the result line "2.2×! You win ₿6.00." (472 to 494 px) overlapped the bet dock (sticky, from 436 px; the chip row 446 to 490 px).
+- Options tested in the browser at 320 by 568: the result line first in the column (order -1): no overlap, Spin at 503 to 555 px; the dock made static: no overlap but Spin moved up to 327 px and the page grew. Chosen: the reorder, scoped to phones 560 px wide or narrower and 600 px tall or shorter. The dock is unchanged.
+- Fix: css/app.css, `@media (max-width: 560px) and (max-height: 600px) { .game.wheel-game .dice-message { order: -1; } }`.
+- After: `result-overlap.cjs --width 320 --height 568`: 15 of 15 pass, 0 overlaps. `result-overlap --width 390 --height 844 --ids wheel`: pass. `audit.cjs --ids wheel --widths 320,390`: clean. Logged in CHANGELOG.md.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixth-set item 1 (mines and crash result lines at 844 by 390).
