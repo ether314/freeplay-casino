@@ -25428,3 +25428,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Game "Your numbers" dialog's Close button at 390 px: focus outline visible on Tab. Check: Tab to it inside the dialog, read the outline.
   5. Lobby first screen at 1280 px: the tile grid stays three columns and the search field spans the grid width. Check: `audit --ids lobby --widths 1280` clean and the field width matches the grid.
 - Next: the fifty-fourth set, Vision item 1 (lobby tile focus outline on Tab at 390 px).
+
+## Fifty-fourth set (2026-12-04): Vision item 1 checked (lobby tile focus outline at 390 px)
+- Tab from the lobby's top: the first `.tile` takes focus with `:focus-visible` and a solid 3 px white outline, rgb(255, 255, 255). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-fifth set, Vision item 2 (the lobby crown's tap size at 320 px, if it links anywhere).
