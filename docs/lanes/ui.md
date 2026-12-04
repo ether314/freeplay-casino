@@ -31597,8 +31597,21 @@ Queue, each with its files and check:
   4. `focus-return.cjs --width 1280 --ids dice,keno,mines`. Check: exit 0.
   5. `title-sizes.cjs`. Check: at most two sizes per width, exit 0.
 - Next: item 1 of set 403.
-- 2026-12-04: set 403 closed (existing checks): small-text exit 0 (dice, keno, mines, roulette at 390: 0 text under 11 px); arcade-hud exit 0 (9 arcade routes at 390, no overflow or null); focus-return exit 0 (1280, dice, keno, mines: 3 dialogs, 0 focus losses); picture-gap exit 0 (100 pictures, 0 closer than 10 px); title-sizes exit 0 (2 sizes per width).
 
+## Four-hundred-and-fourth set (2026-12-04): return text on game screens and paytables 0 mismatches; arcade stat boxes clean
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs` on the game screens: exit 0; 283 routes, 241 with a header return, 221 body returns checked, 0 mismatches. Pass.
+- Item 3, `return-text.cjs --paytable`: exit 0; 256 headers, 11 Paytables opened, 10 Paytable returns checked, 0 mismatches. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390`: exit 0; "no overflow or null text on 9 arcade routes at 320, 390 px". Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 405, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `fold-check.cjs` at 320 by 568 (the phone-small case; set 379 ran it at 390 by 844). Check: folds and gap outliers recorded.
+  3. `small-text.cjs --below 11` on the arcade routes at 390 (the features lane's screens). Check: count recorded; a finding goes to cross-lane.md, not to the features files.
+  4. `focus-return.cjs` at 320 (the 320 px dialog case). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (fold check at 320 by 568).
+- 2026-12-04: set 403 closed (existing checks): small-text exit 0 (dice, keno, mines, roulette at 390: 0 text under 11 px); arcade-hud exit 0 (9 arcade routes at 390, no overflow or null); focus-return exit 0 (1280, dice, keno, mines: 3 dialogs, 0 focus losses); picture-gap exit 0 (100 pictures, 0 closer than 10 px); title-sizes exit 0 (2 sizes per width).
 ## Four-hundred-and-fourth set (2026-12-04): five new Vision items at 320 px (174 to 178)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Vision 174: the lobby's 'Freeplay' title stays on one line at 320 px. Check: the `.topbar` brand text box is one line high at 320 (height under 1.6 times its font size).
@@ -31607,4 +31620,3 @@ Queue, each with its files and check:
 - Vision 177: the mines 'Start' button is in view at 320 by 568 without scrolling. Check: `.game.mines .btn.big` bottom is under 568 px at 320 by 568.
 - Vision 178: the roulette 'Spin' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
 - Next: Vision 174 (lobby brand on one line at 320).
-
