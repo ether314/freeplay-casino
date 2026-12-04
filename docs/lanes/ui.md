@@ -29083,4 +29083,6 @@ Queue, each with its files and check:
 - Lesson: a probe of the general rule must include every game in the family. Roulette was never in the probe list, so the sweep's coverage claim was too wide.
 - Keno post-round focus (set 253, keyboard only at 1280): picked 10 numbers with Enter, Tab to Play, Enter. Focus was on the page top for the draw, then back on Play from about 3 seconds (the general rule in js/ui.js). PASS, no change.
 - Next: the eight multi-step games are the games lane's (cross-lane.md); the ui lane's next Vision item is the same keno flow at 320 px.
+- Keno keyboard flow at 320 by 568 (set 254): ten numbers by Enter, Tab to Play, Enter. Focus returns to Play after the draw (the page top for about 1.5 seconds, then Play). PASS, no change.
+- Next: the ui lane's next Vision item: the bet dock's focus at 320 px across the sticky-dock games with the keyboard (Tab to the bet chips and the main action at 320, and check each stop is visible). Probe: dock390.cjs at W=320 already covers this (set 250 passed); the keyboard-only walk to the main action is the new part.
 
