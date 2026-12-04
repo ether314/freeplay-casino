@@ -29278,3 +29278,18 @@ Queue, each with its files and check:
   4. Game layout at 320 after items 1–2: `audit.cjs --ids slots,dice --widths 320` exits 0.
   5. Dialog widows after items 1–2: `dialog-widows.cjs` exits 0.
 - Next: item 1 (Paytable button sizes at 320).
+
+## Two-hundred-and-sixty-eighth set (2026-12-04): header and dialog tap sizes pass; no change
+- Item 1, Paytable button at 320 by 640: slots 44 px tall (81 px wide); dice has no Paytable button (recorded earlier). Pass.
+- Item 2, "Your numbers" dialog at 320 by 640: Save 46, Turn off 70, 30 minutes 46, 2 hours 46, Rest of today 46, Close 46 px tall. Pass; the smallest is 46 px.
+- Item 3, `audit.cjs keyboard --ids slots,dice`: exit 0, clean (2 screens). Pass.
+- Item 4, `audit.cjs --ids slots,dice --widths 320`: exit 0, clean (2 game screens and the lobby). Pass.
+- Item 5, `dialog-widows.cjs`: exit 0; 297 dialogs; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Dice main action tap size at 320: measure the `Roll` button's height on dice at 320 by 640; a fix only for any under 44 px. Check: the measurement is recorded.
+  2. Slots Spin button tap size at 320 by 640: measure `.btn-spin`; a fix only for any under 44 px. Check: recorded.
+  3. Roulette Spin button at 320: measure the `Spin` in `.bet-line`; a fix only for any under 44 px. Check: recorded.
+  4. Keno Play button at 320: measure the Play button; a fix only for any under 44 px. Check: recorded.
+  5. Game main actions at 320 after items 1–4: `fold-check.cjs` reports 0 folds.
+- Next: item 1 (dice Roll button at 320).
