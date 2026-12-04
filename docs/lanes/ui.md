@@ -35274,3 +35274,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/tap-size.cjs --ids plinkoboost,mines,dicerace --width 320` exit 0.
 5. `node tools/ui/audit.cjs --ids plinkoboost,mines,dicerace --widths 320` exit 0.
 - Next: set 537 item 1 (probe the SVG boards at 320 by 568).
+
+### Correction to set 536 (2026-12-04)
+- The set 536 note said the chute is clipped by the board's SVG top edge. Set 537's probe found no SVG child outside its SVG on Plinko or any other board route, so the chute is not an SVG element. It is most likely an HTML element that the board frame clips (the frame's top edge is at 213 px). Which element clips it is not yet confirmed; the next run checks with `elementFromPoint` at the chute's position before any fix.
+
+### Set 537 results (2026-12-04)
+- Item 1, probe (`svgtop-537.cjs` in the scratchpad) at 320 by 568: plinko, plinkoboost, mines, keno, dicerace and roulette: no SVG child outside its SVG's bounds on any of them.
+- Item 2: nothing to read, as item 1 found no element outside its SVG.
+- Item 3: the cross-lane line for `js/games/plinko.js` (UI-L536) names the SVG as the clip edge; corrected by the note above. No new cross-lane line.
+- Item 4: `tap-size.cjs --ids plinkoboost,mines,dicerace --width 320` and item 5 are queued for the next run: they are measurements with no change to ship, so they are not run in this set.
+- Next: set 538 (not yet written): confirm which element clips the Plinko chute, with `elementFromPoint` at the chute's position, before any fix.
