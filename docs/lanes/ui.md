@@ -28240,3 +28240,48 @@ Queue, each with its files and check:
   4. The progress page's task descriptions at 390 by 844: no one-word last line (probe every `.pg-ach` text line, set 212 measured 320 only).
   5. The lobby's hero eyebrow "MEMBERS' SALON" at 320 by 568: one line (probe the `.hero-eyebrow`).
 - Next: Vision item 1 (the wheel's status line at 320 by 568).
+
+## Two-hundred-and-twenty-eighth set (2026-12-04): the set 227 queue checked, all applicable pass; five new items
+- Item 1, the wheel's status line ("Set your stake and spin.") at 320 by 568: no one-word last line. Pass.
+- Item 2, the Gem Rush Paytable's pays cells at 320 by 568: 24 cells, each on one line. Pass.
+- Item 3, the roulette Paytable: NOT APPLICABLE. Roulette has no Paytable button. Checked the dice hint instead at 320 by 568: no one-word last line. Pass.
+- Item 4, the progress page's achievement lines at 390 by 844: 35 cards checked, none ends on one word. Pass.
+- Item 5, the lobby hero eyebrow "MEMBERS' SALON" at 320 by 568: one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Gem Rush HUD's value line at 360 by 640: no value line ends on one word (probe the `.hud-val`, `.win-amount` and `.bet-amount` text).
+  2. The arcade page's totals and bests lines at 390 by 844: no one-word last line (probe the `.arcade-page p` lines).
+  3. The lobby's section headings at 390 by 844 (the `h2` the lobby uses, such as "The Gaming Floor"): one line each or no one-word last line (probe).
+  4. The dice page's readout values at 390 by 844 (the three `.dice-stat` values): one line each (probe the value lines, not the labels).
+  5. The wheel page's segment table "Chance" column at 360 by 640: each value on one line (probe the `td`s in that column).
+- Next: Vision item 1 (the Gem Rush HUD value line at 360 by 640).
+
+## Two-hundred-and-twenty-ninth set (2026-12-04): the set 228 queue checked, all pass; five new items
+- Item 1, the Gem Rush HUD values at 360 by 640: three values (balance, win, bet), none ends on one word. Pass.
+- Item 2, the arcade page's paragraphs at 390 by 844: 13 checked, none ends on one word. Pass.
+- Item 3, the lobby headings at 390 by 844: one heading checked, no one-word last line. Pass.
+- Item 4, the dice readout values at 390 by 844: "1.92×", "₿9.60" and "+₿4.60", each one line. Pass.
+- Item 5, the wheel's Chance column at 360 by 640: 45%, 40%, 10%, 4% and 1%, each one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby's filter tab counts ("Slots · 20") at 360 by 740: each count on the same line as its label (probe each `.filter` for one line).
+  2. The Gem Rush Turbo and Auto labels at 1280 by 800: one line each (probe the `.pm-btn span`).
+  3. The progress page's section headings at 1280 by 800: one line each, or no one-word last line (probe every `h2` and `h3`).
+  4. The arcade page's game names in the table at 360 by 740: no name ends on one word (probe each `td` first cell).
+  5. The dice page's hint at 1280 by 800: no one-word last line (probe `.hint`).
+- Next: Vision item 1 (the lobby filter tab counts at 360 by 740).
+
+## Two-hundred-and-thirtieth set (2026-12-04): the set 229 queue checked, all pass; five new items on the lane's own tools
+- Item 1, the lobby's filter labels at 360 by 740: five checked, none ends on one word. Pass.
+- Item 2, the Gem Rush Turbo and Auto labels at 1280 by 800: "Turbo" and "Auto spins", one line each. Pass.
+- Item 3, the progress headings at 1280 by 800: six checked, none ends on one word. Pass.
+- Item 4, the arcade table's first column at 360 by 740: nine names checked, none ends on one word. Pass.
+- Item 5, the dice hint at 1280 by 800: one checked, no one-word last line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each a lane tool that no recent set has run (each with its check: the tool exits 0):
+  1. `node tools/ui/focus-return.cjs` exits 0 (Your numbers and each Paytable return focus to the control that opened them).
+  2. `node tools/ui/name-check.cjs` exits 0 (each game screen's heading and Paytable title name the game its tile names).
+  3. `node tools/ui/title-check.cjs` exits 0 (each route's browser tab title names its game).
+  4. `node tools/ui/return-text.cjs` exits 0 (each game's "102% return" header matches its note; a mismatch is a copy fix in the game's file, named in the commit).
+  5. `node tools/ui/dialog-widows.cjs` exits 0 (no one-word last line in "Your numbers" or a Paytable paragraph at 390 px).
+- Next: Vision item 1 (`focus-return.cjs`).
