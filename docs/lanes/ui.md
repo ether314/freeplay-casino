@@ -34735,3 +34735,17 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Ship with `node tools/lane/ship.cjs --smoke bingo,dice,slots` and add a CHANGELOG line under "## UI lane".
 - Next: set 521 item 1 (find the Bingo stat markup).
 
+
+### Correction to set 520 (2026-12-04): the Bingo "wrap" is not a defect
+- Set 520 item 2 said "Quickest bingo –" wraps. A probe (`bingo-probe.cjs` in the scratchpad) shows two separate blocks (`.gs-best`, each one line, 24 px tall) at 390 and 320 px, both `nowrap` at 390. The dash is the placeholder shown before a best time exists (`js/games/bingo.js:54`), which is intended. Retracted; no change.
+- Set 521 is withdrawn. No file changes, and the cross-lane question about `js/games/bingo.js` does not arise.
+
+## Set 522 (2026-12-04): five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the read-only pass over the game screens is now complete at 390 by 568 (sets 517 to 520 read Blackjack, Baccarat, Keno, Crash, Slots, Dice, Mines, Wrath and Bingo), with no defect beyond the recorded Roulette 320 limit. The next real improvement is to measure the same screens at 320 by 568, where the recorded limits sit.
+1. `node tools/ui/tap-size.cjs --ids blackjack,baccarat,dice,mines --width 320` exit 0. Check: exit 0, or each failure named in the notes with its fix.
+2. `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat,dice,mines --viewports 320x568` exit 0 or each cover recorded as a limit.
+3. `node tools/ui/audit.cjs --ids blackjack,baccarat,dice,mines --widths 320` exit 0.
+4. Read Blackjack and Dice at 320 by 568 (HTTP screenshot). Check: the note records each defect, or "none".
+5. Standing: nothing ships without a real change. If item 1 to 4 pass, pick the first defect found in item 4 and move it into set 523.
+- Next: set 522 item 1 (tap sizes at 320 px for Blackjack, Baccarat, Dice and Mines).
