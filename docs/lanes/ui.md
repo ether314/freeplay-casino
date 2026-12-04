@@ -25516,3 +25516,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Hovering the first tile at 1280 by 800: the tile is 321 by 317 px and its `.tile-play` button is 91 by 42 px, inside the tile's rect. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixty-fifth set, Vision item 2 (progress "Your numbers" heading at 320 px: no one-word last line, `text-widows --widths 320`).
+
+## Sixty-fifth set (2026-12-04): Vision item 2 checked (text widows at 320 px, including progress)
+- `text-widows.cjs --widths 320 --height 568`: 1544 paragraphs and titles measured across 284 screens and the lobby, 0 one-word last lines. The progress "Your numbers" heading is included. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixty-sixth set, Vision item 3 (game header "← Lobby" link focus outline on Tab at 1280 px: solid 3 px).
