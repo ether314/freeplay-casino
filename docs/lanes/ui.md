@@ -32281,6 +32281,11 @@ Queue, each with its files and check:
 - Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, tworeel, tworeelboost (11 routes, 5 files plus their boosts if the boost has its own file).
 - Next: set 435 takes the next file on the list: diceduel (`js/games/diceduel.js`, `diceduel-boost.js` has its own pays), with the same checks.
 
+## Four-hundred-and-thirty-fifth set (2026-12-04): queue item 2, Dice Duel fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/diceduel.js` line 129 (the three odds pills; the boost shares the mount). Check: `dot-start.cjs --ids diceduel,diceduelboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, faces, facesboost, tworeel, tworeelboost.
+- Next: set 436 takes the next file: tworeel (`js/games/tworeel.js`), with the same checks.
 ## Four-hundred-and-thirty-sixth set (2026-12-04): closes set 433 (items 2 to 5 pass; item 1 parked); queues set 434
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 2 PASS: `fold-check.cjs` 0 folds on the merged main; `audit.cjs --ids lobby` clean at 390 (run in set 433).
@@ -32294,3 +32299,19 @@ Queue, each with its files and check:
   4. Focus return on dice and roulette at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids dice,roulette`, exit 0.
   5. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
 - Next: item 1 of set 434 (layout audit at 390 and 1024 px).
+
+## Four-hundred-and-thirty-seventh set (2026-12-04): closes set 434; all five pass; queues set 435
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs --widths 390,1024`, clean on 280 game screens and the lobby.
+- Item 2 PASS: `small-text.cjs --below 11` on the lobby and the nine arcade routes, 0 text elements under 11 px.
+- Item 3 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- Item 4 PASS: `focus-return.cjs --width 390 --ids dice,roulette`, 2 dialogs, focus returned each time.
+- Item 5 PASS: `title-check.cjs`, 280 game routes, 0 mismatches.
+- No css or js change this set.
+- Queue for set 435, five items, each with its check:
+  1. Lobby filter tabs at 740 by 360 (the landscape finding, filter row wrapping): record the wrap count. Check: probe `.filter` tops at 740 by 360; the notes state the number of rows, no change.
+  2. Arcade stat boxes at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320`, exit 0.
+  3. Text widows at 320 px. Check: `node tools/ui/text-widows.cjs --widths 320`, exit 0.
+  4. Tap sizes on the arcade routes at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
+  5. Picture gaps after the merges. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+- Next: item 1 of set 435 (lobby filter rows at 740 by 360).
