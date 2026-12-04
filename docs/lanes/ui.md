@@ -33842,3 +33842,19 @@ Queue, each with its files and check:
 - Next: item 1 of set 489 (landscape at 844 by 390 for dice, roulette, keno).
 - Set 482 item 3 done (2026-12-04): the hero eyebrow (12 px at phone widths, `css/app.css` lines 621, 677, 726, UI-L482-4), the tile pick label and the arcade tag (12 px, `css/minigames.css`, cross-lane, UI-L482-3). `small-text --below 12`: 0 items on all 284 routes at 390 px. Lobby, arcade and progress audits at 320 and 390 px: clean.
 - Set 482 is complete. Next: write set 483's five Vision items and start the first. Candidate items from the notes: the 12 px floor at 320 px (not only 390), the desktop 12 px floor (1280) and the hero eyebrow's wrap at 320.
+
+## Four-hundred-and-ninety-second set (2026-12-04): closes set 489; four pass; slots in landscape is a finding handled by the art lane's request (set 469); queues set 490
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `landscape-check.cjs --ids dice,roulette,keno`, 6 dialogs opened, Close in reach in all 6, 0 sideways, 0 main actions below the viewport.
+- Item 2 FINDING (not fixed here): `landscape-check.cjs --ids mines,slots` lists slots' Spin below the viewport in both landscape sizes: 667 by 375 (bottom 922 px) and 844 by 390 (bottom 958 px). Mines passes. Slots' Spin sits under the machine stage, and the stage is the art lane's 827 px picture (the request in set 469, cross-lane.md). The ui lane's CSS does not set that height. Recorded as a dependency on the art lane; no change here.
+- Item 3 PASS: `focus-return.cjs --width 1024 --ids lobby`, the lobby's dialog opened and closed by Escape; focus returned.
+- Item 4 PASS: `small-text.cjs --below 11 --ids lobby`, 0 text elements under 11 px (at 390; the tool has no width flag).
+- Item 5 PASS: `audit.cjs --widths 1280`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 490, five items, each with its check:
+  1. Slots in landscape at 844 by 390: the stage's height in landscape (the number for the art lane's request). Check: probe `.stage.gem.machine-gem-rush` height at 844 by 390; record in cross-lane.md as an addition to the set 469 request.
+  2. Mines in landscape at 844 by 390: Start's bottom recorded. Check: probe; record.
+  3. Dice in landscape at 844 by 390: Roll's bottom recorded. Check: probe; record.
+  4. Keyboard on mines and dice at 844 by 390 (landscape). Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 490 (slots' stage height in landscape, for the art request).

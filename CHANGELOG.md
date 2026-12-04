@@ -212,6 +212,10 @@ In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line o
 
 On a desktop window at least 901 px wide and 901 px high with a screen density from 1.1 to 1.49 (1920 by 1080 at 1.25x, for example), the Gem Rush SPIN pill now draws from a lossless 216 px copy, and the Boost pill from its 192 px copy. The base pill's 128 px copy was stretched to about 1.35 times its size there and read under 39 dB; the new copy reads 50 dB. Layout does not change.
 
+## Art lane: the SPIN sheen is sized for 1x tablets and sideways phones
+
+On a 1x tablet or a sideways phone (601 to 900 px wide, density 1.09 or less), the SPIN sheen, base and Boost, now draws from a 64 px copy. The 128 px copy drew it at 2.21 times its box on a 1x tablet, and the 96 px copy at 1.65 times on a sideways phone. The 64 copies read about 50 dB at that box. Layout does not change.
+
 ## Art lane: the Gem Rush Boost SPIN button and the reel symbols are sized for unzoomed desktops
 
 On a 1x desktop window at least 901 px wide and 901 px high (1920 by 1080 at 1x, for example), the Gem Rush Boost SPIN pill now draws from a lossless 144 px copy. Its 128 px copy was stretched to about 1.08 times its size there and read 40.8 dB; the new copy reads 43.2 dB. On the same windows the reel's sharp symbols draw from their 160 px copies instead of the 224 px copies. The 224 copies were 1.53 times the box, over the size limit, while the 160 copies are 1.10 times and read 42 to 46 dB. The diamond's 160 copy reads 40.6 dB there, just under the 41 dB target and over the 39 dB bar. The reel downloads less on those windows, and the symbols carry a little less detail than the 224 copies would have shown (the diamond's 224 copy reads 50.6 dB at that box). The Boost sheen on those windows draws a 64 px copy at 1x (49.6 dB, up from 40.6 dB) and a 96 px copy at 1.1 to 1.49 density (54.5 dB at 1.25x, up from 41.0 dB), where the 48 px copy drew. Layout does not change.
