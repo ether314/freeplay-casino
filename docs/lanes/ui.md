@@ -35489,3 +35489,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Re-read the same top bar on Keno at 390 by 844 after the same wait. Check: as item 3.
 5. Any defect becomes set 547. A clean pass ends this set with no code change.
 - Next: set 546 item 1 (tap sizes for the lobby, Roulette, Keno and Plinko at 390).
+
+### Set 546 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids lobby,roulette,keno,plinko --width 390`: 177 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids roulette,keno,plinko --widths 390`: clean, exit 0. Pass.
+- Item 3, read Roulette at 390 by 844 after a 4.5 s wait (`roulette-546-390x844.png`): the top bar (balance, Sound, the "…" menu), "Your numbers", title, subtitle, wheel, chips, TOTAL BET, Undo, Clear, Repeat last and Spin all in view and not wrapped. No defect found.
+- Item 4, Keno after the same wait: the position probe (`top546.cjs`) gives Sound and Music at 10 px and "Your numbers" at 62 px, the same as Roulette. Its screenshot (`keno-546-390x844.png`) was captured but NOT read by eye in this set; the probe is the check that was run.
+- Item 5: no defect, no code change.
+- Next: set 547 is not yet written; write five concrete items from the Vision list before the next run.
