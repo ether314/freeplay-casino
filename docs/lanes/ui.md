@@ -30975,3 +30975,23 @@ Queue, each with its files and check:
   - Vision 88: the 'Your numbers' dialog has a name. Check: its `role=dialog` element has `aria-label` or `aria-labelledby`.
 - Next: Vision 84.
 
+
+## Three-hundred-and-sixty-seventh set (2026-12-04): tile blurb line-height 1.3 to 1.4 (UI-L367-1); chips, search and tile edges pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the chips, the search input and the tile at 320 px share the 16 to 304 px edges. Pass.
+- Item 3, titles past the tile edge at 320 px: 0 of 280. Pass.
+- Item 4, line-height ratios at 1280 px: eyebrow 1.50, H1 1.05 (display type, tight by design), hero paragraph 1.40, tile blurb 1.30. The blurb was below the 1.4 target, so the change below was made.
+- Change (css/app.css line 221 and the 797 phone rule, UI-L367-1): `.tile-blurb` `line-height: 1.4` (was 1.3) with `min-height: 2.8em` (was 2.6em) so two lines still fit the reserved height; the 4-line phone rule `min-height` moves from 4em to 4.2em to keep three lines reserved at 1.4. Tiles grow by about 2.6 px at the minimum height.
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` AUDIT clean; `text-widows.cjs --widths 320,390,1280` exit 0, 4650 measured, 0 one-word last lines; the title reserve at 1280 px is unchanged (29 px under a one-line title, the row-alignment decision from set 354).
+- Changelog entry added (UI lane).
+- Item 1: no features reply on the progress card. Item 5: run after the change (above, clean).
+- Queue closed for this set. Next: a new queue (written in the next set).
+- 2026-12-04: Set 309 closed: Vision 84 PASS (lobby: 1 h1, 1 header, 1 main). Vision 85 PASS (name-check exit 0, 280 tiles, 0 mismatches). Vision 86 PASS (Skip to games moves focus to the first tile in #game-tiles). Vision 87 PASS (one header, one main). Vision 88 PASS ('Your numbers' dialog named).
+- Set 310 (Vision 89 to 93, new, from a fresh angle: a player on a 1024 by 768 tablet in landscape and a long session):
+  - Vision 89: the lobby at 1024 by 768 shows a full row of tiles with no orphan tile. Check: the last row of tiles has at least two tiles, or is full.
+  - Vision 90: the roulette board's outside-bet cells are at least 44 px tall at 1024 by 768. Check: `node tools/ui/tap-size.cjs --width 1024` names no roulette outside-bet cell below 44 px.
+  - Vision 91: after 50 scripted dice rolls, the page height does not grow. Check: `document.documentElement.scrollHeight` is unchanged after 50 rolls at 390 by 844.
+  - Vision 92: the balance pill keeps 'Balance' spoken after a balance change. Check: after a bet, the pill's text still starts with 'Balance'.
+  - Vision 93: the lobby's tile count matches the game count (every route has a tile). Check: `node tools/ui/name-check.cjs` tiles count equals the routes count minus the non-game pages.
+- Next: Vision 89.
+

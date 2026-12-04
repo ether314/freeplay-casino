@@ -1,3 +1,7 @@
+## UI lane: the lobby's game blurbs are easier to read
+
+The short line under each game's name now has more space between its lines (1.4 instead of 1.3), so the two-line blurbs read more easily. The tiles grow by about 3 px, and the lobby's layout check still passes at 320, 390 and 1280 px.
+
 ## UI lane: a screen reader hears roulette's result once, not the spinning placeholder
 
 While the roulette wheel spins, the result shows '…'. A screen reader used to announce that placeholder, then the number. The result is now held until the number lands, so only the number is read.
