@@ -33295,3 +33295,10 @@ Queue, each with its files and check:
   4. Contrast on the lobby after the merges, 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
   5. Standing: `return-text.cjs --paytable`, exit 0. Check: run it.
 - Next: item 1 of set 471 (lobby filter tabs at 390 by 844, re-measured).
+- Set 468 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (lobby keyboard order at 1280): `audit.cjs keyboard --ids lobby` clean, exit 0. Pass.
+  - Item 2 (Dice contrast at 390): clean, exit 0. Pass.
+  - Item 3 (Roulette contrast at 1280): clean, exit 0. Pass.
+  - Item 4 (Roulette landscape): `landscape-check.cjs --ids roulette` exit 0, sideways 0, main action below the viewport 0, Close out of reach 0 on 2 phone sizes. Pass.
+  - Item 5 (dialog widows): `dialog-widows.cjs` exit 0, 0 one-word last lines in 608 paragraphs over 297 dialogs. Pass.
+- Set 468 is complete with no change. Every check so far in sets 464 to 468 passed with no change, so the next set should aim at a defect the probes have not yet tried. Next: the Vision list is empty; write set 469's five Vision items.
