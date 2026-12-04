@@ -33988,3 +33988,9 @@ Queue, each with its files and check:
   4. Keno's desktop cell size at 1280 px: `node tools/ui/tap-size.cjs --width 1280 --ids keno`; record the cell size (31 px is the recorded exception).
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 496 (the 12 px floor at 1024 px on the lobby).
+
+## Four-hundred-and-eighty-fifth set (2026-12-04): the roulette wheel labels are not drawn; the sweep's count is route-order dependent; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 484 item (the wheel labels' rendered size): measured. The roulette wheel is the 2D `svg.wheel` (viewBox 200), and `css/scene.css` line 125 sets `display: none` on `.wheel-wrap.is3d svg.wheel` (the 3D wheel is the default). On the roulette route at 1024 px and 390 px the SVG has zero width, so its 9.2-unit labels are not drawn. Decision, recorded: no change to `js/games/roulette.js`; the labels are hidden text.
+- The small-text sweep's count of 37 labels per roulette route did not reproduce: `small-text --below 12 --width 1024 --height 768 --ids roulette` alone reports 0 items. The full sweep's count depends on state left by earlier routes (it shows the labels in a route order where the 2D wheel is visible). Recorded as a tool observation: the sweep is route-order dependent for SVG labels.
+- Set 485 is complete. Next: set 486 - write five Vision items. Candidate: make `small-text` reset to a clean state per route (or skip SVG labels inside `.wheel-wrap.is3d`), so the sweep's count does not depend on route order; then re-run the 12 px check at 1024 px.
