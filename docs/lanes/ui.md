@@ -26877,3 +26877,18 @@ Queue, each with its files and check:
 ## Queued from block 1192 (2026-12-04)
 1. **Audit: measure the last pill before the widow exemption.** Queued. In `tools/ui/audit.cjs`, `widowsOf` exempts every odd-count two-column `.ck-pays` box as "spanned" without measuring its last item. acefirst at 390 px has three pills in two columns; the third, centered on the second row, spans about 65% of the box, so it passes. Check: the exemption applies only when the last item is at least 90% of the box width; `node tools/ui/audit.cjs --ids acefirst --widths 390` then reports it; each route the stricter rule flags is fixed, or listed in `KNOWN_LIMITS` with its reason; `node tools/ui/audit.cjs --widths 390` exits 0 after that.
 2. **Ace First: keep the odds pills on one line at 390 px.** Queued. The pill "One card, then an ace · 3:1" wraps to two lines beside a one-line pill. Check: `node tools/ui/audit.cjs pills --report FILE` (or the screenshot at 390 px) shows each odds pill on one line, or the row wraps evenly; the copy stays the same, so `node tools/ui/return-text.cjs --ids acefirst` still reports 0 mismatches.
+## Hundred-and-sixty-eighth set (2026-12-04): wheel segment table headers share a baseline (UI-L168-1)
+- Reviewed the wheel at 390 by 844 (top and scrolled screenshots). The Lucky Wheel reads well; the table headers were misaligned: "Pays on your stake" wraps to two lines and the one-line "Segment" and "Chance" sat mid-height (first line tops 510 and 519).
+- Change: css/app.css, after the wheel-table phone rule: `body .wheel-table th { vertical-align: bottom; }`. Measured: all three headers now bottom-align; "Segment" and "Chance" sit on the second line of "Pays on your stake" (first line tops 529). Audit `--ids wheel --widths 320,390,1280` exit 0.
+- Vision (written from this review; each with its check):
+  2. The pointer triangle at the top of the wheel: check its tip stays inside the rim at 390 px (probe the pointer's box against the wheel's box).
+  3. The "Set your stake and spin." line to the table: check the gap is 8 to 16 px at 390 px.
+  4. The wheel bet row: "Clear" is bolder than "½" and "2×": check the three labels share one computed weight.
+  5. The sticky bet panel on the wheel covers the last table row when pinned at 390 px: check that no segment row is hidden at scroll position 300 px, or decide to pin differently.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 2 (pointer tip inside the rim at 390 px).
+
+## Hundred-and-sixty-ninth set (2026-12-04): queue item 2 decided
+- Pointer (`.wheel-pointer`) at 390 px: top 209, bottom 235; the wheel's svg is 217 to 469. The tip protrudes 8 px above the rim and the base overlaps the rim. That is the intended marker: the tip points at the winning segment. No change, item withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 3 (the "Set your stake and spin." line to the table: gap 8 to 16 px at 390 px).
