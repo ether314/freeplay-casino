@@ -27183,6 +27183,18 @@ Queue, each with its files and check:
 - Pattern: of the last 15 checks, one found a real defect (the roulette column names, fixed and shipped as a cross-lane change). The rest passed. The next sets should aim at the same kind of defect: accessible names, announcements and focus, checked by probe rather than by eye.
 - Next: write five Vision items from that kind of check (for example: the names of icon-only buttons on the lobby header; the names of the chips on dice; `aria-expanded` on the Paytable toggles; the names of the Numbers dialog's close button; heading order on each game screen).
 
+## Sixty-first set results, items 4 and 5 (2026-12-04)
+- Item 4: PASS. focus-return at 390 by 844: 297 dialogs opened and closed by Escape, 0 without focus back on the opener.
+- Item 5: PASS. At 320 by 568, Tab to "Player-favored · 127" and Enter: the tab is selected, its box is 440 to 484 px tall inside the 568 px viewport.
+- Extra sweeps at 320 by 568: paytable-last-line clean (14 Paytables), stat-align clean (284 routes). small-text under 11 px at 390: 0 of 284 routes.
+- Set 61 complete: items 1 to 5 done, item 3 fixed in UI-W61-1.
+
+## Sixty-second set (2026-12-04), each with its check
+1. PASS: the slash key after a round trip keeps the query: "dice" kept, "68 games match" shown, field focused (1280 by 800).
+2. Clear search keyboard path at 320 by 568: Tab to "Clear search" on a no-match query, Enter empties the field and returns focus to the field. Check: field value "" and activeElement is the search input.
+3. Decision to record: the remembered query lasts for the visit to the page only; a reload gives an empty field (module state resets). Check: reload at 390 shows an empty field after a search. Rejected: storing it in localStorage, which would make a stale search greet a player days later.
+- Next: sixty-second-set item 2 (Clear search keyboard path).
+
 ## Hundred-and-eightieth set (2026-12-04): accessibility probe on lobby, dice and wheel; Paytable request logged
 - Unnamed buttons or links on lobby, dice and wheel: 0. Heading-level skips: 0 (lobby H1 H2; dice and wheel H1 only). Pass.
 - Paytable button: named "Paytable"; opens a role=dialog labelled "Gem Rush paytable"; but has no `aria-haspopup`. The button is created in six games-lane files, so it is a request, not a ui change: logged in `docs/lanes/cross-lane.md` as an open request to the games lane. No change here.
