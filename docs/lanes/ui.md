@@ -31420,3 +31420,16 @@ Queue, each with its files and check:
 - Item 3, the roulette wheel at 320 by 568 px: 288 by 288 px, from x 16 to 304 (inside the gutter); page sideways overflow 0 px. Pass; no change. (The first probe matched a full-viewport canvas; the wheel is the largest `[class*=wheel]` element.)
 - Items 1, 4 and 5: item 1 no features reply; item 4 (dice bet-bar tap sizes at 320) and item 5 (lobby placeholder clip at 320) carried.
 - Next: item 4 (the dice bet-bar buttons at 320 px).
+
+## Three-hundred-and-ninety-sixth set (2026-12-04): dice bet buttons and lobby placeholder pass at 320 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, dice at 320 by 568 px: 6 bet buttons, the smallest "₿1" 44 by 44 px; none under 44 px tall. Pass; no change.
+- Item 5, the lobby search placeholder "Search 280 games" at 320 px: needs 146 px against a 222 px content box. Not clipped. Pass; no change.
+- Items 1 and 2 (the audit) : item 1 no features reply; item 2 ran in set 395 (clean).
+- Queue closed for set 395. Next queue (set 397), five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby at 390 px: the search input's left and right edges against the 16 px gutter. Check: both offsets recorded.
+  3. The featured hero at 390 px: the H1 and eyebrow do not overlap the coin's canvas box by more than the coin's own area (set 362 measured the box overlap at 320 and 390; re-check the glyphs with a screenshot). Check: screenshot reviewed; recorded.
+  4. The roulette dock's buttons at 390 px: the smallest tap size (44 px or more). Check: recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby search input's gutter offsets at 390 px).
