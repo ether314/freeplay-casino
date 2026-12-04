@@ -34658,6 +34658,17 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Read Slots at 390 by 568 (viewport screenshot): record each defect, or "none". Check: the note names each one, and any defect becomes a set 519 item.
 - Next: set 518 item 1 (tap sizes for Keno, Crash and Slots at 390 px).
 
+## Five-hundred-and-fiftieth set (2026-12-04): closes set 549; queues set 550 (Vision pass 6: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 549 results: item 1 PASS, with a correction: the lobby filters at 390 by 844 are three rows, not two (the set 548 note said two). The layout is deliberate: "All games · 280" full width, then "Slots" and "Table games", then "Player-favored" and "Free play". No lone pill. The check is re-worded: no pill alone on a row. Item 2 PASS: the "← Lobby" back link is 44 px tall on dice, keno and mines at 390. Item 3 PASS: roulette at 390: all 49 grid children sit inside the grid box. Item 4 PASS: the first five arcade links at 390 are not clipped. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 550, five items, each with its check (start item 1 next):
+  1. Lobby search field at 390 by 844: its height is 44 px or more; check: a probe reads `.game-search` height.
+  2. Lobby hero text at 390 by 844: the hero's h1 and paragraph do not overlap the hero coin; check: a probe reads the h1 and `p` boxes against the hero-card's coin box (or the hero-gems box if present), no overlap.
+  3. Dice panel at 390 by 844: the slider and its thumb stay inside the panel; check: a probe reads the slider box inside `.dice-panel`.
+  4. Keno at 390 by 844: the number board's first row is fully visible at load (no part of a cell below the fold); check: a probe reads the first row's bottom at or above 844.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 550 (lobby search field height at 390).
+
 ### Set 518 results (2026-12-04)
 - Item 1, `tap-size.cjs --ids keno,crash,slots --width 390`: 112 targets, 0 under 44 px, exit 0. Pass.
 - Item 2, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
@@ -34676,4 +34687,3 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids dice,mines --viewports 390x568` exit 0.
 5. `node tools/ui/audit.cjs --ids dice,mines --widths 390` exit 0.
 - Next: set 519 item 1 (read Dice at 390 by 568).
-
