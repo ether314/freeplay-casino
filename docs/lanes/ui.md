@@ -32752,3 +32752,10 @@ Queue, each with its files and check:
   4. The tile names and blurbs read at the same size on the 1280 px grid. Check: the `.tile-title` and `.tile-blurb` computed sizes are the same on every tile (one value each), at 1280 px.
   5. The top bar's sound and music buttons keep 44 px targets at 390 px. Check: `tap-size.cjs --ids lobby --width 390` reports 0 under 44 px (the desktop header exception of set 404 does not apply at phone widths).
 - Next: set 451 takes Vision item 1 (the contrast audit width option).
+
+## Four-hundred-and-fifty-first set (2026-12-04): Vision list worked through; tile blurbs moved to the lobby's serif
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 450 items: 1, `audit.cjs contrast --ids lobby --widths 320` exit 0 (the width option already existed; no tool change). Pass. 2, the Featured block: its text sits 33 px from the viewport edge, the same as the column; it is a column with a rule, not a boxed card, so no inset is needed. Pass with that reading. 3, `.pg-open` text at 320 px: no text outside its button, at least 13 px inside. Pass. 4, tile fonts at 1280 px: one title style (19 px Cinzel) and one blurb style on all 280 tiles. Pass. 5, `tap-size --ids lobby --width 390`: 23 targets, 0 under 44 px. Pass.
+- Found while checking item 4: the tile blurbs used the body's system sans (13 px), not the lobby's EB Garamond the owner chose on 2026-11-24. Measured the serif at 14 px on the 390 px tiles: 2-line blurbs 277 of 280 (sans 258), 3-line 3 (sans 22). Read by eye in a screenshot: it reads as the lobby's prose. Changed `css/app.css` `.tile-blurb` (UI-V450-1). Checks: lobby layout at 320 and 390 px clean; lobby contrast clean (390 and 1280 px); full layout audit at 320 and 390 px clean on 280 screens and the lobby.
+- Owner review (not blocking): if 14 px Garamond is too small for some readers, the one-line revert is the `font-family` and `font-size` on `.tile-blurb` (line 221) back to the body's sans at 13 px.
+- Next: the Vision list is empty again; set 452 writes five new items.
