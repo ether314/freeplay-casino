@@ -28430,3 +28430,18 @@ Queue, each with its files and check:
   5. `node tools/ui/stat-align.cjs` exits 0 at 320 px (stat row alignment at the narrowest phone width).
 - Next: queue item 1.
 
+
+## Two-hundred-and-thirty-fifth set (2026-12-04): the full audit and the name checks pass; five new items
+- Item 1, the set 234 queue item 2, `tools/ui/audit.cjs all --report`: exit 0. "ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)". Pass. The full run is in the scratchpad; the figures are above.
+- Item 2, `tools/ui/focus-return.cjs` re-run after sets 206 to 233: exit 0. 297 dialogs; focus not returned: 0. Pass.
+- Item 3, `tools/ui/name-check.cjs` re-run: exit 0. Pass.
+- Item 4, `tools/ui/title-check.cjs` re-run: exit 0. 280 of 280 game titles name their game. Pass.
+- Item 5 (set 234's lobby sideways-hero measurement): still carried into the queue below.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/return-text.cjs --paytable` exits 0 (each game's Paytable matches its return note).
+  2. `node tools/ui/return-text.cjs --lobby` exits 0 (each lobby tile's "N% return" matches its game).
+  3. `node tools/ui/text-widows.cjs --widths 768` shows zero one-word last lines (the 481 to 768 px band has had no run of this tool).
+  4. `node tools/ui/audit.cjs --widths 600,768 --ids lobby,slots,dice` exits 0 (the band between phones and desktop).
+  5. The lobby sideways hero (carried from set 234, item 2): record the measured hero height and first tile top at 667 by 375.
+- Next: Vision item 1 (`return-text.cjs --paytable`).
