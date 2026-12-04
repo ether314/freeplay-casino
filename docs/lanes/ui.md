@@ -34794,3 +34794,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   - Rejected B: hide the label at 320 px. It is the only text saying what the amount is, so it stays.
   - Chosen C: at 320 px only, the words "last" in "Repeat last" are hidden (a span in roulette.js:286 that CSS hides at 340 px and under). Then the row is "TOTAL BET ₿0.00 Undo" (about 241 px) and "Clear Repeat Spin" (about 246 px): two rows. At 390 px and wider the text is unchanged, so no copy changes for players who see the full width.
   - Check for C: a probe at 320 by 568 reads two bet-line rows, and `sticky-cover.cjs --ids roulette --viewports 320x568` reports the new cover figure, recorded here either way.
+
