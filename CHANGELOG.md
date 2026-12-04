@@ -6,6 +6,9 @@ The reel symbols drew 96 copies at 103 pixels there (34 to 41 dB against their m
 
 The crown on the lobby's vault tile drew a 192 copy at 174 pixels on a 1280 by 800 screen at 1.5 device pixels (41.7 dB against its master, at the target). One of the two copies now draws an exact 174 copy (67.2 dB). The Save-Data sprite hero's crown on a 390 by 844 phone at 1.5 draws an exact 180 copy (67.2 dB, from 40.8 dB). The layout is unchanged.
 
+## UI lane: an arcade stat value stays inside its box at 320 px with a larger text size
+- At 320 px with the text size set to 120 percent, the "120 of 120" value on Memory ran 5 px past the edge of its stat box. The smallest size for these values is now 0.7 rem, not 0.8 rem, so it fits. Phones 390 px and wider and the default text size are unchanged.
+
 ## UI lane: the Recent games chips show every label at a phone width with large text
 
 With the text size at 120 percent on a 320 px phone, the name "European Roulette" ran past its chip in the Recent row. The label now wraps inside the chip on phone widths. Desktop keeps the one-line label. The layout audit, the lobby tap sizes and the smoke test on dice, slots and arcade are clean.
