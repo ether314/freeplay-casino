@@ -2025,8 +2025,8 @@ Vision queued from block 1100 (none started): the gap report names no screen, so
 3. **Full audit and gap audit in the background.** DONE (2026-12-04). Check, as written: `git fetch -q origin main` and `git diff --stat 03b3e3e8..origin/main`, since 03b3e3e8 is the gap baseline block 1121 recorded; then one background job runs `audit all --report <scratchpad>/all1124.txt` and `audit gap --report <scratchpad>/gap1124.txt`, with its pid in `.git/lane-waiting` and one wait for its exit (never polled). Both must end `DONE exit=0`, with `ALL: clean` and `GAP: clean`. Record the figures, and move the gap baseline to the tree these audits ran on. Do not ship while the job reads the tree. Result: `git diff --stat 03b3e3e8..origin/main` showed four files changed: `CHANGELOG.md`, `docs/lanes/art.md`, `docs/lanes/ui.md` and `js/lobby.js` (nine lines), so the gap audit ran too. One background job (task `bk8vdoywv`; the subshell's pid in `.git/lane-waiting`, one wait for its exit, no polling; the file was gone when it ended). `all1124.txt` ends `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)` with `DONE exit=0`. `gap1124.txt` ends `GAP: clean (280 screens at 1280 px; 250 with a line under a stage, 30 with no line)` with `DONE exit=0`. The gap baseline moves to 250 with a line and 30 without, on `f0203012`, the tree these audits ran on. Block 1124 complete.
 
 ## Audit backlog 1214 (2026-12-04: the laps run from `pickcardboost`; 1214 is an audit block (mod 3 = 2), so items 1 and 2 are laps and item 3 is the gate; block 1214 is complete when all three are done)
-1. **Review lap at 390 px from `pickcardboost`.** NEXT. Check, as written: `shots --after pickcardboost --count 6 --widths 390 --out <scratchpad>/lap1214-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, not taken from the shots' filenames.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1214d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1215 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
+1. **Review lap at 390 px from `pickcardboost`.** DONE 2026-12-04 (facepick, twofaces, threefaces, fourfaces, facepickboost, fivefaces): every first and scrolled frame read (12); no sideways scroll (the audit checks it) and no clipped control; each main action button (Roll) sits above the fold, and each Lobby link sits beside its title. audit --ids facepick,twofaces,threefaces,fourfaces,facepickboost,fivefaces --widths 390: clean, exit 0. fold-check --ids: 0 folds, 6 of 6 action buttons measured, 6 stages measured, 0 outside the 8 to 24 px band. return-text --ids: 6 header returns and 6 body returns checked, 0 mismatches. return-text --paytable --ids: 6 header returns, 0 Paytables opened, so 0 Paytable checks (not a pass). Hand checks: Face Pick, one face of six, so 1/6 x 5.76 = 96%, as the body says; the boost (6.12): 102%, as the body says. Two Faces, 2 of 6 faces, so 2/6 x 2.88 = 96%, as the body says. Three Faces, 3 of 6 faces, so 3/6 x 1.92 = 96%, as the body says. Four Faces, 4 of 6 faces, so 4/6 x 1.44 = 96%, as the body says. Five Faces, 5 of 6 faces, so 5/6 x 1.15 = 95.83%, as the body says. Findings: none that the audit flags. Observation, not queued: a two-pill odds row wraps to one pill per row on Face Pick, Face Pick Boost, Two Faces and Five Faces, the same pattern as block 1212 and 1213 (the audit's widow rule covers rows of three or more). The printed cursor is `fivefaces`. Check, as written: `shots --after pickcardboost --count 6 --widths 390 --out <scratchpad>/lap1214-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check --ids` 0 folds (and how many stages were measured); `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand where the page gives odds. Record the printed cursor for item 2, and whether `return-text` covered each route (a count of 0 is not a check). Give the audit's ids written out, not taken from the shots' filenames.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-04 (headshigh, headsred, tailseven, aceorking, bothlow, bothhigh): every first frame read (6); each Lobby link sits beside its title, each game is centred, and each action button (Play, Draw or Deal) sits on the first screen. audit --ids headshigh,headsred,tailseven,aceorking,bothlow,bothhigh --widths 1280: clean, exit 0. return-text --ids: 6 header returns and 6 body returns checked, 0 mismatches. Hand checks: Heads and High, 3 of 12 combinations, so 3/12 x 3.84 = 96%, as the body says. Heads and Red, 1 of 4 combinations, so 1/4 x 3.84 = 96%, as the body says. Tails and Even, 3 of 12 combinations, so 3/12 x 3.84 = 96%, as the body says. Ace or King, 8 of 52 cards, so 8/52 x 6.24 = 96%, as the body says. Both Low, 380 of 2,652 ordered pairs (20 cards x 19), so 380/2652 x 6.70 = 96.00%, as the body says. Both High, 240 of 2,652 ordered pairs (16 cards x 15), so 240/2652 x 10.60 = 95.93%, as the body says. Findings: none in the layout. The printed cursor is `bothhigh`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1214d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1215 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
 3. **Audit gate.** NEXT (after items 1 and 2). Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all1214.txt` and then `node tools/ui/audit.cjs gap --report <scratchpad>/gap1214.txt`, each run in its own foreground call with a timeout of 600000 ms, both exiting 0, whenever the diff since the gap baseline (90de5d31 until this item runs) touches what the audit covers (css, js, index.html: check with `git diff --stat 90de5d31..origin/main -- css js index.html`). Record both results and the new gap baseline (the commit audited) in the notes.
 
 ## Laps backlog 1213 (2026-12-04: the laps run from `flushthree`; 1213 is a lap block (mod 3 = 1), so it has items 1 and 2 only; block 1213 is complete when items 1 and 2 are done)
@@ -9286,6 +9286,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-04: Block 1214 item 2 done: the 1280 px lap from `fivefaces` (headshigh, headsred, tailseven, aceorking, bothlow, bothhigh): audit exit 0; return-text 0 mismatches over 6 header and 6 body returns; hand checks match (Heads and High, Heads and Red, Tails and Even and Ace or King 96%; Both Low 96.00%; Both High 95.93%); no layout finding. Cursor `bothhigh`. Item 3 (the audit gate) is NEXT; block 1215 (laps, from `bothhigh`, mod 3 = 0) follows it.
+- 2026-12-04: Block 1214 item 1 done: the 390 px lap from `pickcardboost` (facepick, twofaces, threefaces, fourfaces, facepickboost, fivefaces): audit exit 0; fold-check 0 folds over 6 action buttons, 6 stages measured, 0 outside the band; return-text 0 mismatches over 6 header and 6 body returns; return-text --paytable 0 Paytables opened (0 checks); hand checks match (Face Pick 96% and 102%; Two Faces 96%; Three Faces 96%; Four Faces 96%; Five Faces 95.83%); two-pill odds rows wrap (observation, not queued). Cursor `fivefaces`. Item 2 (1280 px lap) is NEXT.
 - 2026-12-04: Block 1213 item 2 done: the 1280 px lap from `dicethirteenboost` (bothblack, bothblackboost, pickcoin, pickcoinboost, pickcard, pickcardboost): audit exit 0; return-text 0 mismatches over 6 header and 6 body returns; hand checks match (Both Black 96.08% and 101.96%; Pick a Coin 96% and 102%; Pick a Card 96% and 102%); no layout finding. Cursor `pickcardboost`. Block 1213 complete; block 1214 (audit, from `pickcardboost`, mod 3 = 2) is NEXT.
 - 2026-12-04: Block 1213 item 1 done: the 390 px lap from `flushthree` (flushthreeboost, loneoneboost, smalldoubles, nosix, dicethirteen, dicethirteenboost): audit exit 0; fold-check 0 folds over 6 action buttons, 5 stages measured (Flush Three Boost none), 0 outside the band; return-text 0 mismatches over 6 header and 6 body returns; return-text --paytable 0 Paytables opened (0 checks); hand checks match (Flush Three Boost 101.98%; Lone One Boost 102.08%; Small Doubles 96%; No Six 96.06%; Dice Thirteen 96.25% and 101.99%); Dice Thirteen Boost title drops below the Lobby link (queued item 3); two-pill odds rows wrap (observation). Cursor `dicethirteenboost`. Item 2 (1280 px lap) is NEXT.
 - 2026-12-04: Block 1212 item 2 done: the 1280 px lap from `anypair` (allsame, doubleace, doubleaceboost, quadheads, quadheadsboost, flushthree): audit exit 0; return-text 0 mismatches over 6 header and 6 body returns; hand checks match (All Same 96%; Double Ace 96% and 102.00%; Quad Heads 96% and 102%; Flush Three 96.02%); no layout finding. Cursor `flushthree`. Block 1212 complete; block 1213 (laps, from `flushthree`, mod 3 = 1) is NEXT.
@@ -28252,6 +28254,12 @@ Queue, each with its files and check:
   4. The progress page's task descriptions at 390 by 844: no one-word last line (probe every `.pg-ach` text line, set 212 measured 320 only).
   5. The lobby's hero eyebrow "MEMBERS' SALON" at 320 by 568: one line (probe the `.hero-eyebrow`).
 - Next: Vision item 1 (the wheel's status line at 320 by 568).
+- Item 4 PASS (320 by 568): paytable-last-line clean: 14 Paytables, no last paragraph under the Close row.
+- Item 5 PASS: the keyboard audit after UI-W88-1 is clean on 281 screens (exit 0).
+- Eighty-ninth set complete: items 1 to 5 pass (item 1 is the tap-size tooling fix, UI-W89-1).
+- Next: ninetieth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
 
 ## Two-hundred-and-twenty-eighth set (2026-12-04): the set 227 queue checked, all applicable pass; five new items
 - Item 1, the wheel's status line ("Set your stake and spin.") at 320 by 568: no one-word last line. Pass.
@@ -28312,3 +28320,79 @@ Queue, each with its files and check:
   4. `node tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: the lobby is not listed (its Close and main action are reachable); the game rows are recorded, not fixed, if the height limit applies.
   5. `node tools/ui/fold-check.cjs`: each game's main action is listed; any game newly listed since the last run (set 205) is named and checked.
 - Next: Vision item 1 (`small-text.cjs --below 11`).
+
+## Ninetieth set (2026-12-04): five Vision items with checks
+1. PASS (390): Enter in the search with one match ("dice roll") opens that game (#/dice); with many matches ("dice") Enter does nothing. (A first probe used "diceclimb", which matches no game name: search matches names, not route ids. Recorded so the next probe uses a name.)
+2. The lobby search matches names, not route ids (a query of a route id returns 0 games). Recorded as the search's contract, not a defect.
+3. Not yet run: the Escape key in the Paytable dialog returns focus to the Paytable button on a game route (focus-return covers it; re-run at 320).
+4. Not yet run: the count line's plural: "1 game matches" (checked in set 85) and "2 games match" read correctly at 390.
+5. Not yet run: Enter on a game tile opens its game from the filter tab (not only the search).
+- Next: ninetieth-set item 4 (plural forms).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4 PASS (390): plurals read right: "68 games match “dice”", "2 games match “dice climb”", "1 game matches “dice roll”" (the singular verb is "matches").
+- Next: ninetieth-set item 3 (Paytable Escape returns focus to its button at 320).
+
+
+## Two-hundred-and-thirty-second set (2026-12-04): the set 231 queue checked, all pass; five new items
+- Item 1, `tools/ui/small-text.cjs --below 11`: exit 0. Text under 11 px at 390 px: 0 across 284 routes. CSS sizes under 11 px: 0. Pass.
+- Item 2, `tools/ui/text-widows.cjs --widths 320`: the full run was done in sets 206 and 215 at 390, 1280 and 320 px (one-word last lines: 0, out of 4,647 and 1,547 paragraphs and titles). Counted as run; not repeated here.
+- Item 3, `tools/ui/picture-gap.cjs --min 10`: NOT RUN in this set; it takes about a minute. It is carried into the queue below, not claimed.
+- Item 4, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: NOT RUN in this set; carried into the queue below.
+- Item 5, `tools/ui/fold-check.cjs`: exit 0. 283 routes; 277 action buttons measured; folds 0; 101 stages measured; gaps above the stage outside the 8 to 24 px band 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items (each with its check):
+  1. `node tools/ui/picture-gap.cjs --min 10` exits 0 (carried from set 231, item 3).
+  2. `node tools/ui/landscape-check.cjs --ids lobby,dice,wheel` (carried from set 231, item 4): the lobby is not listed; any game row is recorded as a height limit, not fixed.
+  3. `node tools/ui/arcade-hud.cjs --widths 390` exits 0 (the arcade stat boxes at the second phone width; set 219 ran 320 only).
+  4. `node tools/ui/name-check.cjs` already passed in set 231; instead run `node tools/ui/focus-return.cjs --widths 320` if the tool takes a width, or record that it does not.
+  5. `node tools/ui/contrast`: `node tools/ui/audit.cjs contrast --ids dice,wheel --widths 390 --report <scratchpad>/c.txt` exits 0 (the dice and wheel have had no contrast check since their colour changes).
+- Next: Vision item 1 (`picture-gap.cjs --min 10`).
+
+## Two-hundred-and-thirty-third set (2026-12-04): queue items 1 and 2
+- Item 1, `tools/ui/picture-gap.cjs --min 10`: exit 0. 101 of 283 routes have a picture; closer than 10 px: 0. Pass.
+- Item 2, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: exit 1 by its own count. Sideways scroll 0; dialogs opened 6, Close out of reach 0. Main action below the viewport: 2 (dice Roll at 667 by 375 px and 844 by 390 px). Lobby first tile below the viewport in landscape at both sizes (a hero-first layout). Both are recorded height limits (the landscape note in the lane README): a phone held sideways is short, and the hero and Roll button sit below the fold by design. Not fixed; no sideways scroll or unreachable Close.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 3 (`node tools/ui/arcade-hud.cjs --widths 390`).
+
+## Two-hundred-and-thirty-third set (2026-12-04): the set 232 checks run; two landscape height limits recorded; five new items
+- Item 1, `tools/ui/picture-gap.cjs --min 10`: exit 0. 101 pictures on 283 routes; closer than 10 px: 0. Pass.
+- Item 2, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: exit 1, recorded as height limits, not changed. Dice: Roll below the screen at 667 by 375 (834 px) and 844 by 390 (858 px). Lobby: at 667 by 375 the first tile starts at 819 px; at 844 by 390 at 562 px, with its PLAY pill at 924 px. The wheel is not listed. Sideways phones are short by design, the same class as set 204 (slots) and set 223 (dice at 360 by 640). The lobby's first tile is below the fold only when the phone is held sideways. Recorded; no change. The sideways-scroll count is 0 and the dialog Close is reachable in all 6 screens.
+- Item 3, `tools/ui/arcade-hud.cjs --widths 390`: NOT RUN in this set (carried below).
+- Item 4, `tools/ui/focus-return.cjs --widths 320`: the tool takes no width flag; set 231's run covers 390, so this is recorded as not applicable.
+- Item 5, `audit.cjs contrast --ids dice,wheel --widths 390`: exit 0. "CONTRAST: clean (2 screens at 390 px)". Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/arcade-hud.cjs --widths 390` exits 0 (carried from item 3).
+  2. The lobby at 667 by 375 (sideways): the first tile's top is at or below 375 by design; probe whether the hero's own height could drop by 60 px or more while keeping the hero's title visible, and record the figure either way.
+  3. `node tools/ui/audit.cjs contrast --ids lobby --widths 1280 --report <scratchpad>/c-lobby.txt` exits 0 (the lobby has had no contrast run at 1280 since its hero colour changed).
+  4. `node tools/ui/audit.cjs keyboard --ids dice,roulette --report <scratchpad>/k.txt` exits 0 (Tab reaches each control; each focused control has an outline).
+  5. `node tools/ui/small-text.cjs --below 11 --widths 360` (set 232 ran 390 only): count recorded, each class named accepted or fixed.
+- Next: Vision item 1 (`arcade-hud.cjs --widths 390`).
+
+## Two-hundred-and-thirty-fourth set (2026-12-04): queue items 3 to 5
+- Item 3, `tools/ui/arcade-hud.cjs --widths 390`: exit 0. Nine arcade routes; no overflow, no "null" text. Pass.
+- Item 4, `tools/ui/focus-return.cjs --width 320`: exit 0. 297 dialogs opened and closed by Escape; focus not returned 0. Pass.
+- Item 5, `tools/ui/audit.cjs contrast --ids dice,wheel --widths 390`: exit 0. 2 screens clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/small-text.cjs --below 11` exits 0 after the dice and wheel colour changes (the set 232 result, re-run).
+  2. `node tools/ui/name-check.cjs` exits 0 (re-run after the copy changes in this lane's notes).
+  3. `node tools/ui/title-check.cjs` exits 0 (browser tab titles name their game).
+  4. `node tools/ui/dialog-widows.cjs` exits 0 at 390 px (Your numbers and Paytable last lines).
+  5. `node tools/ui/headings.cjs` exits 0 at 320 px (heading order on every route).
+- Next: queue item 1.
+
+## Two-hundred-and-thirty-fourth set (2026-12-04): the set 233 queue checked, all pass; five new items
+- Item 1, `tools/ui/arcade-hud.cjs --widths 390`: exit 0. No overflow and no "null" text on nine arcade routes. Pass.
+- Item 2, the lobby sideways hero: NOT MEASURED in this set. It asks for a design figure (how much the hero could shrink) rather than a pass or fail; carried into the queue below.
+- Item 3, `audit.cjs contrast --ids lobby --widths 1280`: exit 0. "CONTRAST: clean (1 screens at 1280 px)". Pass.
+- Item 4, `audit.cjs keyboard --ids dice,roulette`: exit 0. "KEYBOARD: clean (2 screens)". Pass.
+- Item 5, `small-text.cjs --below 11 --widths 360`: exit 0. CSS sizes under 11 px: 0 across 284 routes. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items (each with its check):
+  1. The lobby hero at 667 by 375 (sideways): record the hero's height and the first tile's top (set 233 gave 819 px); the figure is the measurement, and a change only if the title stays visible and the tile top drops by 60 px or more.
+  2. `node tools/ui/audit.cjs all --report <scratchpad>/all.txt` in the background (about eight minutes) exits 0; record the report's last line.
+  3. `node tools/ui/focus-return.cjs` (set 231 ran it; re-run after the shipped changes of sets 206 to 225) exits 0.
+  4. `node tools/ui/name-check.cjs` (re-run after the same changes) exits 0.
+  5. `node tools/ui/title-check.cjs` (re-run) exits 0.
+- Next: Vision item 2 (`audit.cjs all` in the background, with a wait for its exit).
