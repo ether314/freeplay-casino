@@ -29707,3 +29707,11 @@ Queue, each with its files and check:
 - Queue of set 295 closed: 5 of 5 pass (item 1 by eye, the dock's Roll row kept as a decision). No product change this set.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- Set 297, new queue of five (fresh angle: the lobby as a scrolling list at 320 by 568, judged by eye and by measurement):
+  1. The first tile (Gem Rush) at 320 by 568: badge, art, title, blurb and ENTER read in order inside the gutter. PASS by eye (screenshot, set 297).
+  2. The second tile's art (3D) at 320 by 568 is not clipped at the tile's top or sides. Check: screenshot judged by eye, and the art box sits inside the tile frame.
+  3. The lobby's category chips and search row at 320 by 568: no chip label wraps to a one-word line, and the search field's placeholder is not truncated. Check: `text-widows.cjs --widths 320` exits 0 and a screenshot judged by eye.
+  4. The lobby footer (the play-money and 18+ notes) at 320 by 568 is at least 11 px and readable. Check: `small-text.cjs --below 11` lists no footer text.
+  5. Each tile's ENTER pill is aria-hidden decoration inside one link. Check: `audit.cjs keyboard --ids lobby` exits 0 (the tile is the one Tab stop).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 2 (the 3D tile's art at 320 by 568).
