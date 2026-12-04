@@ -29787,3 +29787,14 @@ Queue, each with its files and check:
 - Queue of set 301 closed: the roulette board was fixed (79925c57); the other four pass. Known trade-off kept: the outside-bet row sits under the pinned bar at laptop heights.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- 2026-12-04: set 304 (roulette dock, Vision 26 closed): UI-V27-1 PASS. Chips and bet line share one row at 561 px and up (`css/app.css`, 48 px chips). 1280 by 800: dock 82 px tall (was 156), top 718, 0 controls covered, Spin ends at 788. 1024 by 768 and 1366 by 768: still 6 covered (the outside-bet row), accepted trade-off. Audit roulette at 320, 390, 561, 600, 768, 1280: clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle and start the first.
+- 2026-12-04: Vision 31-35 (new, from a fresh angle: a player on a 1024 by 768 laptop and a 844 by 390 phone held sideways):
+  - Vision 31 (roulette at 1024 by 768): the dock still covers 6 outside-bet controls at this height. Check: covered 0 at 1024 by 768 and 1366 by 768 (`dockcheck` in the scratchpad), Spin bottom at or above 768.
+  - Vision 32 (dice bet bar at 1280 by 800): is the dice chip row and bet line sticky and does it cover the roll track? Check: covered 0 and Roll ends at or above 800.
+  - Vision 33 (roulette sideways phone, 844 by 390): the dock wraps to two lines and Spin stays reachable. Check: `node tools/ui/landscape-check.cjs --ids roulette` exit 0.
+  - Vision 34 (keno at 1024 by 768): the bet line is sticky and covers no number cells. Check: covered 0 at 1024 by 768.
+  - Vision 35 (chip labels at 48 px): the chip text fits its box at 561 px and up. Check: no chip `scrollWidth` above `clientWidth` on roulette at 561, 600 and 1280.
+- Started: Vision 31 (roulette at 1024 by 768), next run.
+
