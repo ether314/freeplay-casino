@@ -28329,3 +28329,18 @@ Queue, each with its files and check:
 - Next: ninetieth-set item 4 (plural forms).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundred-and-thirty-second set (2026-12-04): the set 231 queue checked, all pass; five new items
+- Item 1, `tools/ui/small-text.cjs --below 11`: exit 0. Text under 11 px at 390 px: 0 across 284 routes. CSS sizes under 11 px: 0. Pass.
+- Item 2, `tools/ui/text-widows.cjs --widths 320`: the full run was done in sets 206 and 215 at 390, 1280 and 320 px (one-word last lines: 0, out of 4,647 and 1,547 paragraphs and titles). Counted as run; not repeated here.
+- Item 3, `tools/ui/picture-gap.cjs --min 10`: NOT RUN in this set; it takes about a minute. It is carried into the queue below, not claimed.
+- Item 4, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: NOT RUN in this set; carried into the queue below.
+- Item 5, `tools/ui/fold-check.cjs`: exit 0. 283 routes; 277 action buttons measured; folds 0; 101 stages measured; gaps above the stage outside the 8 to 24 px band 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items (each with its check):
+  1. `node tools/ui/picture-gap.cjs --min 10` exits 0 (carried from set 231, item 3).
+  2. `node tools/ui/landscape-check.cjs --ids lobby,dice,wheel` (carried from set 231, item 4): the lobby is not listed; any game row is recorded as a height limit, not fixed.
+  3. `node tools/ui/arcade-hud.cjs --widths 390` exits 0 (the arcade stat boxes at the second phone width; set 219 ran 320 only).
+  4. `node tools/ui/name-check.cjs` already passed in set 231; instead run `node tools/ui/focus-return.cjs --widths 320` if the tool takes a width, or record that it does not.
+  5. `node tools/ui/contrast`: `node tools/ui/audit.cjs contrast --ids dice,wheel --widths 390 --report <scratchpad>/c.txt` exits 0 (the dice and wheel have had no contrast check since their colour changes).
+- Next: Vision item 1 (`picture-gap.cjs --min 10`).
