@@ -29293,3 +29293,16 @@ Queue, each with its files and check:
   4. Keno Play button at 320: measure the Play button; a fix only for any under 44 px. Check: recorded.
   5. Game main actions at 320 after items 1–4: `fold-check.cjs` reports 0 folds.
 - Next: item 1 (dice Roll button at 320).
+
+## Two-hundred-and-sixty-ninth set (2026-12-04): main action sizes pass; no change
+- Items 1 to 4, main action buttons at 320 by 640 (by label): dice Roll 52 px tall; slots Spin 66; roulette Spin 56; keno Play 53. All over 44 px. Pass; no change.
+- Item 5, `fold-check.cjs`: exit 0; 283 routes; 0 folds. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: since set 255 every measurement has passed and none has produced a visible change. The lane is at the edge of what these checks can find. The next pass should try a visual design candidate (a look, not a tap size), measured with a screenshot and the contrast check, not another tap or width measurement.
+- Queue, five items, each with its check:
+  1. Lobby hero screenshot at 390 (`audit.cjs shots --after lobby --count 1 --out <scratchpad>`): review the hero for a visual issue; record the finding or "no issue". Check: the screenshot exists and the review is written.
+  2. Lobby section heading at 390: if item 1 finds a visual issue there, fix it in `css/app.css`; check `audit.cjs --ids lobby --widths 390` exits 0.
+  3. Tile grid screenshot at 1280 (`shots --after lobby`): review the tile grid; record the finding. Check: screenshot and review written.
+  4. Game screen screenshot at 390 for slots: review the cabinet at phone width; record. Check: screenshot and review written.
+  5. Contrast after any fix in items 2–4: `audit.cjs contrast --ids lobby --widths 390` exits 0.
+- Next: item 1 (lobby hero screenshot at 390).
