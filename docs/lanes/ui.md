@@ -35989,3 +35989,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Recent chips at 320 with a 120 percent root have no overflow (four games seeded).
   3. Arcade heading "Arcade" is one line at 320 with a 120 percent root.
 - Next: item 1 of set 593 (arcade Lobby link at 390 with a 120 percent root).
+
+
+## Five-hundred-and-ninety-third set (2026-12-04): closes set 593; queues set 594 (game-head returns at 320, dice slider at 390, Recent label at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 593 results (no css or js change this set): item 1 PASS: the arcade "← Lobby" link is one line at 390 with a 120 percent root. Item 2 PASS: the four Recent chips at 320 with a 120 percent root have 0 overflow. Item 3 PASS: the arcade heading "Arcade" is one line at 320 with a 120 percent root, 0 page overflow.
+- Queue for set 594, three items, each with its check (start item 1 next):
+  1. Dice header return line is one line at 320 with a 120 percent root: Range line count on the `.game-head .muted` line containing "return" is 1.
+  2. Dice slider is at least 44 px tall at 390 with a 120 percent root: visible `input[type=range]` height at least 44.
+  3. Recent label "JUMP BACK IN" is one line at 320 with a 120 percent root: Range line count on `.jump > .label` is 1.
+- Next: item 1 of set 594 (dice header return line at 320).
