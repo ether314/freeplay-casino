@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush lobby tile is sharp at 2x and 3x
+
+The big Gem Rush tile in the lobby was softened by its lossy copies. Against its master, the 2x copy read 35.8 dB and the 3x copy 36.7 dB, both under the bar, so the gold ring and the gems lost their edges. Both copies are lossless now: the 2x copy is 99 KB (was 30 KB) and the 3x copy 210 KB (was 62 KB). A phone or laptop that shows the tile at 2x or 3x downloads that much more the first time.
+
 ## UI lane: Lucky Numbers' Draw button is in view on phones
 
 On a 390 by 844 phone the Draw button sat 42 px below the first screen, under the stat strip and the number grid. The stat strip, the gaps and the number grid are a little tighter on short phones, so Draw is in view with its numbers; the number squares stay at the 44 px target.
