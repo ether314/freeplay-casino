@@ -9348,7 +9348,16 @@ Queue, three-hundred-and-fifty-seventh (2026-12-04)
 2. The 1x wide screens, which the sprite-ratio sweep has not covered yet: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1366x768@1,1920x1080@1`. Check: exit 0, or every out-of-band row named with its file, drawn device width and ratio.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since db164588 (or since the last check). Check: one line here.
 
-Next: queue 357 item 1.
+1. The Gem Rush tile's own art at 390 by 844, 2x: DONE, all three sharp by eye. Element shots of `.art-3d img.sym` (`q357-gem-0.png`, `q357-gem-1.png`, `q357-gem-2.png`, scratchpad; joined in `q357-sheet.png`, enlarged 2 times): the crown (`crown-256`, drawn at 106.6 CSS px, 213 device px) has clean gems and spike tips; the diamond (`diamond-288`, 124 CSS px, 248 device px) has crisp facets; the seven (`seven-256`, 213 device px) has a clean bevel and edge.
+2. The 1x wide screens: DONE, exit 0. `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1366x768@1,1920x1080@1`: each case 12 sprites, min 1.07, max 1.35, out 0; parked 0, new out-of-band rows 0. The 1x sweep now covers 320, 390, 1280, 1366 and 1920 wide.
+3. ui reply check, repeats each run: the cross-lane log since db164588 is checked in the queue 356 item 3 line; nothing new is needed beyond that check. Check: one line here. (Result: no new lines from the last run's check, so no ui reply.)
+
+Queue, three-hundred-and-fifty-eighth (2026-12-04)
+1. The hero's four flat gems at 320 by 568, 1x, with WebGL off (the fallback the hero uses on a device with no WebGL; the diamond and the crown are drawn at 150 and 124 CSS px at 1x): an element shot of `.hero-gems img` at 320 by 568, 1x, enlarged for viewing and read by eye, the same route as queue 356 item 1 (`--disable-webgl --disable-3d-apis`). Check: one line saying whether any of the four reads soft at 1x; if one does, record the copy it takes (`currentSrc`) and its ratio.
+2. The 2x crown at 1280 by 800 (the desktop retina tile): an element shot of the first `img[src*="crown"]` at 1280 by 800, 2x, enlarged and read by eye. Check: one line, sharp or soft; the crown-256 copy is what this width takes (sizes 107 CSS px, 214 device px).
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 356 item 3, db164588 onward). Check: one line here.
+
+Next: queue 358 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
