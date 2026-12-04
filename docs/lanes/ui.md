@@ -26122,3 +26122,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Arcade hub: check the "Your numbers" dialog's close button stays 44 px at 320 px (focus-return and a size probe).
   5. Footer "For adults (18+)." line at 320 px: check it wraps without an orphan (text-widows --widths 320).
 - Next: the hundred-and-twenty-third set, Vision item 1 (dice bet row at 320 px: all three buttons at least 44 px tall).
+
+## Hundred-and-twenty-third set (2026-12-04): Vision items 1 and 2 measured: both pass, no change
+- Item 1, dice bet row at 320 px: "½" 44 by 44, "2×" 44 by 44, "Clear" 60 by 44; `node tools/ui/audit.cjs --ids dice --widths 320` exits 0 (clean).
+- Item 2, lobby tile hover at 1280 px with `reducedMotion: 'reduce'`: transform stays `none` on hover (no lift); the shadow and the gold glow change at once (transition 0.00001 s). Reduced-motion check passes.
+- Decision: no changes; both were checks.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now: Vision items 3 to 5 from the hundred-and-twenty-second set (mines cells at 320 px, arcade "Your numbers" close button at 320 px, footer 18+ line widows at 320 px).
+- Next: the hundred-and-twenty-fourth set, Vision item 3 (mines grid cells at 320 px: each at least 44 px square).
