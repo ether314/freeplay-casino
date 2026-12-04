@@ -36086,3 +36086,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Roulette heading one line at 390 with a 120 percent root: the same check on `#/roulette`.
   3. Standing audit: `node tools/ui/audit.cjs --widths 320,390` exit 0.
 - Next: item 1 of set 599 (crash heading at 390 with a 120 percent root).
+## Five-hundred-and-ninety-fifth set (2026-12-04): closes set 594; queues set 595 (Clear search height at 390, search placeholder at 390, tile titles at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 594 results (no css or js change this set): item 1 PASS: no `.jump-name` overflows its box at 320 at 100 or 120 percent root (max overflow 0 px; "Keno", "Gem Rush", "Dice Roll") (probe: `/tmp/claude-0/jclip-594.cjs`). Item 2 PASS by the set 593 reading: "Today's pick" is 44 px at 320 with a 120 percent root (probe `/tmp/claude-0/pick-593.cjs`), the same route, width and root, so it is not re-measured here. Item 3 PASS: the hero title "Welcome to the House" is two lines at 320 at 100 and 120 percent root (probe: `/tmp/claude-0/hero320-594.cjs`).
+- Queue for set 595, three items, each with its check (start item 1 next):
+  1. The "Clear search" button (`.no-match-clear`) is at least 44 px tall at 390 with a 120 percent root (Vision a): its height is 44 px or more, after a no-match query.
+  2. The lobby search placeholder keeps one line at 390 with a 120 percent root (Vision b): the canvas width of "Search 280 games" is at most the field's content width.
+  3. The first six lobby tile titles are at most two lines at 320 with a 120 percent root (Vision c): a Range line count on each `.tile-title` is 2 or fewer.
+- Vision (new, to queue when set 595 closes):
+  a. The lobby's "JUMP BACK IN" label stays one line at 390 with a 120 percent root (check: Range line count on `.jump > .label` is 1).
+  b. The arcade heading `.mg-head h2` on the nine routes is one line at 390 with a 120 percent root (check: already measured in set 584; keep as the regression check).
+  c. The lobby's filter chips each keep a 44 px minimum height at 390 (check: each `.filters .filter` is 44 px or taller).
+- Next: item 1 of set 595 (Clear search height at 390).
