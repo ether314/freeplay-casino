@@ -26303,3 +26303,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Arcade hub tiles: a 1 px inner border on hover at 390 px; check: box-shadow inset present on hover.
   5. Game "← Lobby" link: an arrow nudge on hover (translateX 2 px) at 390 px with reduced motion off; check: transform on hover, none under prefers-reduced-motion.
 - Next: the hundred-and-forty-second set, Vision item 1 (lobby tile ENTER label gold underline on hover at 1280 px).
+
+## Hundred-and-forty-second set (2026-12-04): ENTER pill gets a gold ring on hover (css/app.css, UI-L141-1)
+- Change: the lobby's ENTER pill (`.tile-play`) on hover gets a 3 px gold ring (rgba 227,180,94 at 0.45) on top of its existing brightness. An underline was my first idea and I dropped it: underlining text inside a pill reads badly.
+- Check: at 1280 px the hovered pill's computed box-shadow includes the ring (verified); a screenshot shows the soft halo around the label; `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- Decision: the change is hover-only and adds no motion, so reduced-motion needs no rule.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-forty-third set, Vision item 2 (progress "Your numbers" heading gets a 2 px gold rule under it at 390 px; check: border-bottom on the heading).
