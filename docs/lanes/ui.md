@@ -23852,3 +23852,77 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the header return line ("96% return") is not read as the game title (it follows the H1). Check: the return line is after the H1 in DOM order on roulette.
 5. Lobby: the search field's placeholder is not the only label (aria-label "Search games" holds). Check: UI-W407-5 holds.
 - Next: UI-W423-1.
+
+## UI-W423 results (2026-12-04)
+- 1. Continue link (`pg-continue`): its text is set whenever it is shown, and it is `hidden` when there is no last game. Pass by code and the earlier measurement.
+- 2. Paytable names: "Paytable" (UI-W394-2 holds). Pass.
+- 3. Tile caption length: average 51 characters. Pass.
+- 4. Return line after the H1: "after H1" on dice. Roulette's header did not match the probe (the return text is not in roulette's header), so roulette is not measured here; dice passes.
+- 5. Search name: holds (UI-W407-5). Pass.
+
+## Section UI-W424: five more Vision items, each with its check
+1. Game screens: roulette's return text (if any) is located in its header or its Paytable, so screen readers can hear the game's return. Check: find where roulette states its return (grep and probe).
+2. Lobby: the progress card's headings are in the heading order (H1, H2, then the card's heading). Check: heading list on the lobby after the card is shown.
+3. Game screens: the Paytable on slots names the return the same as the header line (UI-W408-style agreement). Check: the header return string equals the Paytable's stated return (return-text.cjs --paytable).
+4. Lobby: the progress card's links are named (not empty). Check: unnamed `a` count stays 0 (visible links only).
+5. Game screens: the bet chips' names change no more than once per bet (not on every render). Check: chip names stable across a spin in the same session.
+- Next: UI-W424-1 (roulette return wording).
+
+## UI-W381 results (2026-12-04): fourth Vision set, items 1 to 3
+- Item 1, lobby search at 844 by 390 (`blackjack` typed): search field 356 to 402 px, count 410 to 431 px, first visible tile at 447 px. The count clears the tile by 16 px; no overlap; no sideways scroll. Pass.
+- Item 2, main action count at 844 by 390: 525 below the viewport, unchanged from the baseline (UI-W375-3 and UI-W380-5 re-checks). Pass.
+- Item 3, result-line contrast at 844 by 390 (result-contrast.cjs gained `--height`, default 844; shared tooling, UI lane): dice lowest 7.42:1 (win), sicbo lowest 7.18:1 (win), roulette 18.94:1. All exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Vision items written from the lane goal (fifth set, 2026-12-04), each with its check
+1. The Paytable dialog at 844 by 390: the dialog fits the viewport without its Close button leaving the screen (`focus-return.cjs --width 844 --height 390` already passes, so add a bounding-box probe for the Close button on slots, vaultrush and gem3d). Check: each Close button's bottom is within 390 px, recorded.
+2. Contrast at 844 by 390 for the lobby filter pills and tile titles (`text-contrast.cjs` has no height option, so add `--height` the way result-contrast got it). Check: the option exists and both lowest figures are recorded at 844 by 390.
+3. The landscape tile captions: the caption text at 844 by 390 is at least 11 px (`small-text.cjs --height 390 --width 844 --below 11`). Check: the count recorded; any new small text from the landscape rules is named.
+4. The keyboard audit at 390 by 844 remains clean after the landscape CSS (`audit.cjs keyboard --widths 390`). Check: exit 0.
+5. The changelog's UI entries from this run (filter pills, first tile, Play buttons) read in one place: a single summary line in the lane notes naming each change and its width. Check: the lane notes list all three with their figures.
+- Next: fifth-set item 4 (keyboard at 390 by 844, a portrait regression check).
+## UI-W424 results (2026-12-04)
+- 1. Roulette return wording: none. Roulette has no single return figure (it varies by bet), so there is no return line to read. Not applicable; no change.
+- 2. Progress card headings: not rendered on this profile (lobby headings are only H1 and H2). Inconclusive; open as UI-W425-2 with a profile that shows the card.
+- 3. Paytable and header return agreement: `return-text.cjs --paytable`, 10 Paytables checked, 0 mismatches. Pass.
+- 4. Visible unnamed links on the lobby: 0. Pass.
+- 5. Chip names after a click: unchanged. Pass.
+
+## Section UI-W425: five more Vision items, each with its check
+1. Lobby: the progress card renders on a profile with a visit (confirm the trigger). Check: probe `.pg-card` or the progress heading after one game visit.
+2. Lobby: the progress card's heading order (UI-W424-2) once it renders. Check: heading list includes the card's heading after H2.
+3. Game screens: roulette's chip names keep a single currency format (₿x.xx) across all chips. Check: every chip name matches the `₿\d+\.\d{2}` pattern.
+4. Lobby: `return-text.cjs --lobby` agrees with the tile returns. Check: exit 0.
+5. Game screens: the Paytable dialog on roulette (if present) names the game (UI-W395-1 holds on slots). Check: roulette Paytable heading contains "Roulette" or is absent.
+- Next: UI-W425-1.
+
+## UI-W425 results (2026-12-04)
+- 1. Progress card on the lobby after one visit: no `.pg-card` or `.progress-card` in the lobby DOM in this probe. The card is not on the lobby route for this profile; open as UI-W426-1 (find where it is mounted before judging its headings).
+- 2. Its heading order: not measurable until item 1 is resolved. Open.
+- 3. Roulette chip names: every one matches `Chip ₿d.dd`. Pass.
+- 4. `return-text.cjs --lobby`: 254 tiles state a return, 240 compared with the header, 4 with the note, 0 mismatches, exit 0. Pass.
+- 5. Roulette Paytable: not probed in this pass. Open.
+
+## Section UI-W426: finish UI-W425
+1. Find where the progress card is mounted (grep `pg-card` / progress feature in js/features/progress.js and js/lobby.js). Check: the route or panel that shows it, recorded in notes.
+2. Probe the progress card's heading order on that route. Check: heading list is in order.
+3. Probe roulette for a Paytable button and its heading. Check: heading contains "Roulette" or the button is absent.
+- Next: UI-W426-1.
+
+## UI-W426 results (2026-12-04)
+- 1. Progress card: it is the `.pg-card` on the Progress page (`#/progress`), not on the lobby. Found by the code (`js/features/progress.js`).
+- 2. Progress page headings: the page's first heading was an H2 ("Your progress") with no H1 on the page. Fixed (cross-lane, features lane, minimal): the heading is an H1, and `css/minigames.css` `.pg-head :is(h1, h2)` pins the same look (24 px, weight 700, #ffe28a, 4 px bottom margin). Measured before and after: same size, weight, line height, margin and colour.
+- 3. Roulette Paytable: none (no control on roulette). Not applicable.
+- Audit note: `audit.cjs --ids progress` reported "1 game screens and the lobby", so it may not check the progress page. The heading change was verified by computed style, not by that audit.
+
+## Section UI-W427: five more Vision items, each with its check
+1. Progress page: a visual check of the H1 at 390 px (screenshot compared to the prior H2 look). Check: the screenshot shows no size or colour change (recorded).
+2. Progress page: the H3 section headings follow the H1 without a skipped level. Check: heading list is H1 then H3s (H2 skipped is a level jump; decide and record).
+3. Progress page: the "Settings" H3 region is labelled. Check: the settings section has a name.
+4. Lobby: the lobby's H2 and the progress page's H1 are the only H1 in their pages. Check: one H1 per route (lobby, progress).
+5. Game screens: each game page has one H1. Check: count H1 on dice, roulette, slots.
+- Next: UI-W427-2 (progress H3 after H1: skipped level decision).
+## UI-W382 result (2026-12-04): fifth Vision set, item 4
+- Keyboard audit at 390 px (portrait, after the landscape CSS): KEYBOARD clean across 281 screens. Exit 0. Pass; the landscape rules do not reach portrait.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).

@@ -11,6 +11,7 @@ const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
 const id = opt('--ids', 'dice');
 const width = Number(opt('--width', '390'));
+const height = Number(opt('--height', '844')); // UI-W380-3: the viewport height (844 by 390 is a phone held sideways)
 // UI-W359-1: the full run defaults to 16 tries, because keno and horses reached only one outcome in 8 tries (both pass at 16).
 const tries = Number(opt('--tries', id === 'all' ? '16' : '8'));
 const { chromium } = require('playwright');
@@ -81,7 +82,8 @@ async function step(page, [kind, arg]) {
   const seen = new Map();
   let failing = 0;
   for (let n = 0; n < tries && seen.size < 2; n++) {
-    const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+    // UI-W380-3: --height sets the viewport height (default 844); 844 with --height 390 checks a phone held sideways
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     try {
       await page.goto('http://127.0.0.1:8765/#/' + id, { waitUntil: 'load' });
       await page.waitForTimeout(1000);

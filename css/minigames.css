@@ -300,9 +300,12 @@
   display: inline-block;
   margin-bottom: 12px;
 }
-.pg-head h2 {
+/* UI-W426-2: the heading is an H1 now (the page's one H1); it keeps the H2 size, weight and colour */
+.pg-head :is(h1, h2) {
   margin: 0 0 4px;
   color: #ffe28a;
+  font-size: 24px;
+  font-weight: 700;
 }
 .pg-head p {
   margin: 0 0 16px;

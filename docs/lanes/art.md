@@ -9384,7 +9384,17 @@ Queue, three-hundred-and-sixty-first (2026-12-04)
 2. The flat hero's diamond at 390 by 844, 1x, WebGL off (`q360-hero-clip.cjs` with a 390 viewport, the 150 CSS px draw of the 192 copy, 1.28 times): an enlarged clip read by eye. Check: one line, sharp or soft.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 359 item 3, after df2f40a8). Check: one line here.
 
-Next: queue 361 item 1.
+Queue, three-hundred-and-sixty-first, results (2026-12-04)
+1. Whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`): DONE, exit 0, 281 entries, every one `"errors": "none"` (report in the scratchpad at `q361b-smoke.txt`). The first run was lost to a container restart after 29 routes (all none). The rerun went past the ten-minute foreground limit and finished in the background. Lesson for the next wait: `$$` inside `( ... )` is the parent shell's pid, so the wait marker named a dead process once; take the pid from `pgrep -f` or `$!`.
+2. The flat hero's diamond at 390 by 844, 1x, WebGL off (`diamond-192.webp`, 150 CSS px, 1.28 times): DONE, enlarged 4 times (`q361-hero-390-1x-4x.png`, scratchpad). It reads soft and dim behind the Welcome title. The 55 percent fade (REVIEW.md item 268) causes that, and the edges show no step. No fault in the copy.
+3. ui reply check: DONE, no new cross-lane lines since df2f40a8. The ui commits since then change `css/app.css` (UI-W380-5, a landscape-only tile Play button height) and `js/lobby.js` (UI-W415-5, an aria-label on the filter tablist). Neither moves a tile or hero picture.
+
+Queue, three-hundred-and-sixty-second (2026-12-04)
+1. Band check at 1024 by 1366, DPR 2 (a tablet held upright, not yet swept): `SIZES=1024x1366@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Sprite ratio on the lobby at 390 by 844, DPR 2, after the ui lane's landscape button change: check the route id in the script header first, then `node tools/assets/sprite-ratio.cjs --routes <id> --cases 390x844@2`, foreground. Check: exit 0, parked 0, out 0.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 361 item 3, after df2f40a8). Check: one line here.
+
+Next: queue 362 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
