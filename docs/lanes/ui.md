@@ -35950,3 +35950,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Recent chips at 390 with a 120 percent root have no overflow (four games seeded).
   3. Search field at 390 with a 120 percent root ends at or under 374 px (the 16 px gutter).
 - Next: item 1 of set 590 (progress rows at 390 with a 120 percent root).
+
+
+## Five-hundred-and-ninety-first set (2026-12-04): closes set 590; queues set 591 (320 Recent label, 320 progress week row, 390 keno line)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 590 results (no css or js change this set): item 1 PASS: all 10 progress rows at 390 with a 120 percent root end at or under 374 px. Item 2 PASS: the four Recent chips have 0 overflow at 390 with a 120 percent root. Item 3 PASS: the search field ends at 374 px at 390 (the gutter).
+- Queue for set 591, three items, each with its check (start item 1 next):
+  1. Recent label "JUMP BACK IN" stays on one line at 390 with a 120 percent root: Range line count on `.jump > .label` is 1.
+  2. Progress week row stays one line at 390 with a 120 percent root: Range line count on `.pg-week-xp` is 1.
+  3. Keno header return line stays one line at 390 with a 120 percent root (the same check as set 574, re-run on the current tree).
+- Next: item 1 of set 591 (Recent label at 390 with a 120 percent root).
