@@ -30093,3 +30093,8 @@ Queue, each with its files and check:
 - Item 5 (play button width at 1280) remains; the measure is a Vision item.
 - Measure note for the next session: the word-position measure (set 298, `titlewords`) and the pill measure (set 287, `pillwidow`) take the first rectangle of each token. A hyphenated token that breaks across lines can read as a widow. Check the screenshot before recording a widow for a hyphenated title.
 - Next: item 5 (play button width at 1280 against its tile).
+- 2026-12-04: Vision 53 PASS (UI-V53-1, `css/app.css`): mines grid gap 5 px at 560 px wide and max-height 900 (the grid is 264 px; cells stay 44 px). fold-check at 390 by 844: folds 0 (was 1: minesboost Start at 848). Audit mines, minesboost at 320, 390, 561, 1280: clean.
+- Vision 51 open, re-scoped: crash at 1024 by 768 needs its own measurement (the fold check covers 390 by 844 only).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 51 (crash at 1024 by 768, own script).
+
