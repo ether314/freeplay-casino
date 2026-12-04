@@ -27896,3 +27896,19 @@ Queue, each with its files and check:
 - Eighty-fifth set: items 1 and the spelling change done; the remaining items (the tile name check, the Clear search focus, and the popover's Escape) are queued for the eighty-sixth set.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundred-and-eleventh set (2026-12-04): the Vision items of set 210 checked
+- Item 1, the arcade totals line at 320 by 568: "No plays yet." is 16 px on one line. Pass.
+- Item 2, the progress stat values: the item as written matched no stat numbers (the progress card has none; the digits it finds are task descriptions). The real lines: the task descriptions at 320 wrap to two to four lines, with no one-word last line (set 206's text-widows run at 320). Pass, reworded; a new item below checks the four-line ones.
+- Item 3, the Paytable Close at 320 by 568: the Close sits at 825 px, below the screen, inside the dialog's own scroll area (the modal scrolls, with overflow auto). Scrolled into view it is at 472 px and is the element hit at its centre, so it can be reached and clicked. The same holds at 390 by 844 (734 px after scrolling). Pass, with the scroll noted; Escape also closes it.
+- Item 4, the wheel's Spin at 390 by 844: 772 to 832 px, inside the first screen. Pass.
+- Item 5: covered by set 206's text-widows run (0 one-word last lines at 320). Pass.
+- No product change in this set; the lane's checks are largely settled.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. Progress task descriptions at 320 by 568: none wraps to four or more lines (probe each `.pg-page` text line count; four lines now: "Score 500 or more in Q…", "Score 120 in Gem Pairs…", "Score 80 or more in Lo…").
+  2. The Paytable table at 320 by 568: no pays cell wraps (probe each pays cell's line count is 1).
+  3. The Paytable dialog's first screen at 320 by 568 shows its title and the first paytable row without scrolling (probe the first row's bottom against 568).
+  4. The roulette tool buttons (Undo, Clear, Rebet, Spin) at 390 by 844: each 44 px tall or more (probe).
+  5. The wheel's status line at 320 by 568: 11 px or larger and no more than three lines (probe).
+- Next: Vision item 1 (the progress task descriptions with four lines at 320 by 568).
