@@ -32095,3 +32095,19 @@ Queue, each with its files and check:
   4. Fold at 320 by 568: record the mines main action's bottom there, no change. Check: `fold-check.cjs --width 320 --height 568` output saved in the notes.
   5. Re-run `fold-check.cjs` on the merged main. Check: exit 0 once item 1 ships, or the remaining named routes listed in the notes.
 - Next: item 1 of set 427 (mines Start above the 844 px fold).
+
+## Four-hundred-and-twenty-seventh set (2026-12-04): backlog item 4, the Top Die dot
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Found (`js/games/topdie.js` line 38): each pick's text is one string, 'Highest N · odds to 1', so the browser breaks it where it fits. At 390 px the dot began the second line for picks 3 to 6 and ended the first for picks 1 and 2.
+- Decision: the odds sit on their own line for all six picks, with no dot (the item's own decision). CSS alone cannot place the break in one text node, so the markup changes in the games lane's file (cross-lane change, UI-L4-1): the pick text is 'Highest N ' then a `td-odds` span, which `css/app.css` sets to `display: block`. Rejected: keeping the dot on the second line for all six (a line that starts with a dot still reads as broken), and a single-line pill with `nowrap` (the odds do not fit in 175 px).
+- Check: `shots` read by eye at 390 px: six picks, the odds on the second line of each, no dot at a line start. Pass. `audit.cjs --ids topdie,topdieboost --widths 320,390`: clean, exit 0. Pass. `title-check.cjs`: exit 0. Pass.
+- Next: item 4 is done. Next is item 4's sibling work in the queue, or a Vision item.
+## Four-hundred-and-twenty-ninth set (2026-12-04): set 427 item 1 parked (mines Start 10 px below the fold at 390 by 844)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 427 item 1 tried twice, reverted both, and parked (two failed attempts):
+  1. `body .game.mines .mn-screen { margin-bottom: 0 }` at max-width 560: fold-check exits 0 (folds 0), but picture-gap for mines drops to 0 px below (the grid to the mode buttons), so item 2 fails.
+  2. `body .game.mines .mn-grid { width: min(380px, 88vw) }` at max-width 560: fold-check gets worse (Start bottom 933 px on mines, 934 on minesboost). The grid width is not what sets the Start position at 390 by 844.
+- Reverted with `git checkout -- css/app.css`; the tree matches main.
+- Not yet measured: which element holds the 10 px (a bet-line or chip-row padding in the mines panel, or the message line). The next attempt needs a probe that lists each child's top and bottom in `.game.mines` at 390 by 844, before any change.
+- Blocked (UI lane): the mines Start at 390 by 844 stays 10 px below the fold until that probe is run. Items 2 to 5 of set 427 depend on item 1 and are parked with it.
+- Next: set 428. Five items: (1) the probe above, (2) mines Start 390 by 844 fix from the probe, (3) picture-gap and tap checks on mines after (2), (4) fold-check on the merged main, (5) fold at 320 by 568 recorded, no change.

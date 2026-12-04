@@ -1306,3 +1306,6 @@ body .filter:active { transform: translateY(2px); }
 body .game.mines .mn-mult { font-size: 28px; }
 /* UI-V413-1: the keno bet line sticks over the board, and its 97% background let the board's numbers show through faintly beside BET. Opaque, in the same colour. */
 body .game.keno .bj-panel > .bet-line { background-color: rgb(20, 10, 40); }
+
+/* UI-L4-1 (cross-lane, markup in js/games/topdie.js): the odds of each Top Die pick sit on their own line, so no middle dot starts a line at 390 px. */
+body .td-pick .td-odds { display: block; }
