@@ -27267,3 +27267,85 @@ Queue, each with its files and check:
 - Item 3: PASS at 390 by 844 (progress and arcade: 0 unnamed buttons). The 320 run was not done; the item asked for 320, so it stays open as a re-check.
 - name-check: exit 0 (game headings and Paytable titles name the game).
 - Next: sixty-seventh-set item 3 at 320 by 568 (edit names.cjs width, or rerun at 320).
+
+## Sixty-seventh set item 3 (2026-12-04)
+- PASS at 320 by 568: progress, arcade, dice, wheel, 0 unnamed buttons each.
+
+## Sixty-eighth set (2026-12-04): labels and alt text on every route
+- Probe at 390 by 844 across all 283 listed routes plus the lobby: every visible form field has a label, every visible link has a name, every visible image has an alt attribute. Result: clean (exit 0). Pass.
+- Decision: no change made. The probe is kept as a check for the next sets (labels.cjs idea, to commit under tools/ui/ if a later set needs it again).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixty-ninth set. Vision items to write from the same kind of check: focus outline on each dialog's first control; reading order of the lobby header (skip link, then title, then search); the names of the filter tabs with counts; the Paytable title as the dialog name; `lang` attribute on each page.
+
+## Hundred-and-eighty-first set (2026-12-04): Your numbers buttons named in full (UI-L180-1)
+- Probe: the header buttons, the dice chips and the Close button all had clear names. The Your numbers dialog's "Turn off" (Turbo and Auto spins), "30 minutes", "2 hours", "Rest of today" and "Save" had no subject in their names. A screen reader hears them out of context.
+- Fix in `js/main.js` (shared file; the smallest change): the Turbo button's name is set with its visible text plus "Turbo and Auto spins" (set again on each repaint); the break buttons read "Take a break for …"; Save reads "Save reality check interval". Visible text is unchanged, so the label-in-name rule still holds. Logged in CHANGELOG.
+- Check: names read as above; no page errors on dice; whole-lobby smoke `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`: 243 routes clean in the first run, which the 10-minute limit cut short. The 38 routes that were still running then all pass on a rerun (`GAMES=<those 38>`). Result: 0 errors.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the dice chip names and the lobby header are done; the next candidates are the Paytable `aria-haspopup` (logged as a games-lane request) and the rest of the dialogs (Achievements, Settings, Chip history) named by the same probe.
+
+## Sixty-ninth set results (2026-12-04)
+- lang: "en" on the page. PASS.
+- Lobby reading order at 390: Skip to games, Freeplay (title), Sound on, ⋯, Your numbers, the h1 "Welcome to the House", then the search field. Sensible. PASS.
+- Paytable dialog (Slots, 390): named "Gem Rush paytable"; focus lands on Close with a solid 3 px outline. PASS.
+- Filter tab names carry their counts ("All games · 280", "Slots · 20", and so on). PASS (checked in the 61st set).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventieth set. Write five Vision items from the lane goal with checks, then start the first.
+
+## Hundred-and-eighty-second set (2026-12-04): sound panel and progress page names; the M shortcut checked
+- Sound panel (Music, effects and volume): Music, Sound effects and Volume are all named inputs; the "Sound on" tooltip's "press M" is backed by a keydown handler at `js/main.js` (M toggles sound). Pass, no change.
+- Progress page: no unnamed buttons or links. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: five candidates from the names probe, each with its check: (1) Achievements filter buttons on the progress page: names say what they filter; (2) the lobby filter pills ("All", "Slots"…): each pill's `aria-pressed` matches its visible on-state; (3) the Chip history table's header cells are `th` with `scope`; (4) the lobby's Jump-to-games button names its target; (5) the wheel's chips and bet row say the amount in the name ("Add ₿1.00" is already good; check the Clear button names what it clears).
+
+## Seventieth set (2026-12-04): filter tabs follow the tabs pattern
+- Item 1 check: arrow keys and End move focus and selection along the filter tabs at 390. PASS (before the change).
+- Finding: every filter tab had tabindex 0, so Tab walked through all five tabs. The tabs pattern wants one tab stop (the selected tab), with arrows for the rest.
+- Change (UI-W70-1, js/lobby.js, one attribute): the selected tab gets tabindex 0, the others -1. Result: tabindex reads 0-1-1-1-1 at start and follows the selection. Tab from the search field lands on the first tile as before.
+- Keyboard audit at 1280 after the change: clean, 281 screens (exit 0).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventieth-set items 2 to 5 (Vision): the tile grid's arrow keys wrap or stop at the ends (UI-V9c-2 covers it: check it still holds); a Home key on the grid; the count line after a filter change; the no-match line's focus.
+
+## Hundred-and-eighty-third set (2026-12-04): filter pills, Jump button and Chip history headers checked
+- Filter pills: they are `role="tab"` with `aria-selected` already (set in `js/lobby.js`); the probe looked for `aria-pressed`, which is the wrong attribute for tabs. Pass, no change.
+- Jump to the games: its visible text is its name. Pass.
+- Chip history headers: real `th` elements ("Mini-game", "Best", "Plays"); `scope` is optional for simple tables. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: the accessibility probes now mostly pass. The one real defect this round was the Your numbers buttons (shipped) and the roulette column names (shipped earlier). The Paytable `aria-haspopup` stays a games-lane request.
+- Next: the lane has no open concrete item. The next session should write five new Vision items from a fresh review, starting with the screens not yet probed for names: Achievements, Settings and the arcade hub.
+
+## Hundred-and-eighty-fourth set (2026-12-04): names on the arcade hub and progress page pass
+- Arcade hub: 26 controls, all named. Pass.
+- Progress page (Achievements, Your games, Chip history): 28 controls, all named. Pass.
+- Settings is the sound panel behind the Music, effects and volume button (aria-haspopup true, aria-expanded false when closed). Its controls were named in the 182nd set. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Arcade hub at 390 px: each game tile's title is 14 px or more (`small-text.cjs --below 14 --ids arcade`, count the hub's tile titles).
+  2. Progress page at 320 px: no sideways scroll and no clipped card (`audit.cjs --ids progress --widths 320`).
+  3. Lobby hero at 1280 px: the hero card is 40% of the viewport height or less (probe `.hero-card` height against `innerHeight`).
+  4. "Your numbers" at 320 by 568: the Close button is inside the viewport without scrolling the dialog's own list (probe Close's bottom against 568).
+  5. Escape on the sound panel: focus returns to the Music, effects and volume button (probe `document.activeElement` after Escape).
+- Next: Vision item 5 (Escape returns focus from the sound panel).
+- Item 2 PASS (390): ArrowDown from the search field reaches the grid (#/slots); ArrowLeft at the first tile stays there; ArrowRight moves on; ArrowDown moves a row. No wrap. (Shipped with 2ea8607f.)
+- Next: seventieth-set item 3 (the count line after a filter change).
+- Item 3 (count line after a filter change): already PASS from the sixty-first set item 2 ("3 games match gem in Slots"). Not re-run.
+- Item 4 (no-match line focus): covered by sixty-second item 2 (Clear search by keyboard, focus stays in the field). Not re-run.
+- Item 5 (Home on the grid): not run. Next, in the seventy-first set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventy-first set (2026-12-04): grid keys
+- Item 1 PASS (390): Home on the tile grid moves focus from #/blackjack to the first tile, #/slots (js/lobby.js line 317 handles Home and End in the grid). 
+- Next: seventy-first item 2: End on the grid goes to the last tile shown (check: the last tile in the filtered list). Then item 3: with the Free play filter, the grid's arrow keys stay inside the filtered tiles (no focus on hidden tiles).
+- Item 2 PASS (390): End on the grid goes to the last shown tile.
+- Item 3 PASS (390): with the Free play filter (18 tiles) End lands on #/memory, a shown tile; no focus on a hidden tile.
+- Next: seventy-second set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventy-second set (2026-12-04): aria references and five Vision items
+- Item 1 PASS: every aria-controls, aria-labelledby, aria-describedby and aria-owns on seven routes (lobby, dice, wheel, slots, roulette, progress, arcade) names an element that exists. 7 references, 0 broken. (The lobby's filter tabs point at game-tiles, which exists.)
+- Item 2 (next): the filter tabs' tap targets at 320 by 568 are 44 px or more. Check: `node tools/ui/tap-size.cjs --width 320 --height 568 lobby` reports no tab under 44 px.
+- Item 3: the "Clear search" button shows a focus outline when focused by Tab. Check: computed outline on the focused button is not "none" at 390.
+- Item 4: the Paytable dialog's Close button is reachable by Tab from its last paragraph on slots at 390. Check: Tab order from the last text reaches Close with no hidden control between.
+- Item 5: the lobby's count line text stays in one line at 320 for "68 games match “dice”". Check: the count line height is one line-height at 320.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+

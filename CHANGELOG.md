@@ -1,3 +1,7 @@
+## UI lane: the Your numbers buttons say what they do to a screen reader
+
+The Turbo and Auto spins button now reads "Turn off Turbo and Auto spins" (or the matching text for its other states), the break buttons read "Take a break for 30 minutes" and so on, and Save reads "Save reality check interval". The dialog looks the same. Checked: the names, no page errors, and the whole-lobby smoke test (the 38 routes cut short by a time limit passed on a rerun).
+
 ## UI lane: the lobby search keeps its text when you come back from a game
 
 Type "dice" in the lobby search, open a game and press "← Lobby": the field still reads "dice" and the lobby still shows the 68 matches, instead of clearing to the full list. Clear search and Escape still empty it, and the next visit starts empty. The category choice already survived this trip. Checked at 390 by 844: the count line reads "68 games match “dice”" before and after.
