@@ -33763,3 +33763,19 @@ Queue, each with its files and check:
 - Set 481 item 2 stays open. Next: set 481 item 2 (find each game's odds-pill class, re-measure).
 - Set 481 item 2, partly measured (2026-12-04): the pay-class text at 390 px is dice 20 px (`dice-payout`, 1 element) and keno 13 px (`kn-pay`, 8 elements); both pass the 12 px floor. Roulette, Crash and Mines show no visible element with a "pay" class on load, so their odds text is not measured and not claimed. Item 2 stays open for those three; next step is to find where each one renders its odds (probably a table or a button label, not a pay class).
 - Set 481 item 2 closed (2026-12-04): Roulette, Crash and Mines render no odds pill (no `pay` class). Their odds are the number spots (roulette), the multiplier grid (crash) and the header return text (mines). Pills exist on dice (20 px) and keno (13 px), both at or above 12 px. For the three without pills, the only measured floor is the all-route small-text check (below 11 px, exit 0 in set 468); a 12 px floor on their spot and grid text was not measured and is not claimed. Recorded as closed on the pill check; the 12 px spot and grid floor is a Vision item for set 482.
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): closes set 485; all five pass; queues set 486
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 1024 by 768 the first lobby tile is at 886 px, left 28 px; the filter row is one row (unchanged).
+- Item 2 (measured): at 1280 by 720 the first lobby tile is at 886 px (unchanged from set 437).
+- Item 3 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 4 PASS: `title-sizes.cjs` exits 0 (its listing is the known list of routes with no visible heading).
+- Item 5 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 486, five items, each with its check:
+  1. Dice at 1024 by 768: the Roll's bottom. Check: probe `.game.dice .bj-panel .btn-primary` bottom at 1024 by 768; record.
+  2. Roulette at 1024 by 768: the Spin's bottom. Check: probe; record.
+  3. Keno at 1024 by 768: the Play's bottom. Check: probe; record.
+  4. Mines at 1024 by 768: the Start's bottom. Check: probe; record.
+  5. Standing: `audit.cjs --widths 1024`, exit 0. Check: run it.
+- Next: item 1 of set 486 (dice's Roll at 1024 by 768).
