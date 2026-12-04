@@ -27563,3 +27563,14 @@ Queue, each with its files and check:
 - Queue: empty of unwithdrawn, unchecked items.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the next session writes five Vision items from a picture review of a screen not yet pictured this way (the wheel at 390 by 844 with the bet dock open, or the roulette screen at 1280 by 800).
+
+## Hundred-and-ninety-seventh set (2026-12-04): picture review of roulette at 1280 by 800; five Vision items
+- Review: the back link, title and meta line share one centre line (97 px each); the wheel and the status line sit together; the number board reads clearly. Measured: the 2:1 column cells are 64 px against 56 px for the number cells, kept because "2:1" needs the room. The Red and Black row ends at 818 px, below the 800 px fold: a scroll cue for a board that runs into the bet dock. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Roulette at 1280 by 800: the wheel's status line ("Place your chips, then spin.") is at least 16 px below the wheel's bottom edge (probe).
+  2. Roulette: the 2:1 column cells and the number cells share one row height (probe the tops and heights of 2:1 and number cells in a row).
+  3. Roulette at 390 by 844: the sticky bet dock does not cover the board's zero cell when the board is scrolled to its top (probe the dock's top against the zero cell's bottom).
+  4. Roulette: the "Single zero · 35:1" meta line is announced as part of the screen's heading (probe its placement inside `.game-head`, or give it an `aria-describedby` on the heading).
+  5. Roulette at 320 px: the outside bets (1st 12, 2nd 12, 3rd 12) each stay on one line (probe the line count of each).
+- Next: Vision item 1 (the status line's gap below the wheel at 1280 by 800).
