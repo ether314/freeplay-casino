@@ -32268,3 +32268,9 @@ Queue, each with its files and check:
 - Parked (kind 2, decision): reaching a first tile top at or above 600 px needs about 220 px out of the hero copy or the filter row. Both are design choices (what the hero says, whether filters wrap), not layout fixes, so this is not changed here. Vision for the next attempt: hide the hero's secondary paragraph under 430 px of height only, or let the filter row scroll sideways in landscape. Each needs its own check (landscape-check exit 0 at 740 by 360) and a copy review.
 - The landscape finding stays open. Set 433 items 2 to 5 (standing checks) are run on the unchanged layout.
 - Next: items 2 to 5 of set 433.
+
+## Four-hundred-and-thirty-fourth set (2026-12-04): queue item 2, Stardouble fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/stardouble.js` lines 43 to 47 (shared by the boost). Check: `dot-start.cjs --ids stardouble,stardoubleboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Remaining on the 320 px list: aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, tworeel, tworeelboost (11 routes, 5 files plus their boosts if the boost has its own file).
+- Next: set 435 takes the next file on the list: diceduel (`js/games/diceduel.js`, `diceduel-boost.js` has its own pays), with the same checks.
