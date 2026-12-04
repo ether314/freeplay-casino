@@ -543,7 +543,8 @@ html .hl-calls { margin-top: 12px; }
 .mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
 .mini-wheel.mini-wheel-3d::after { display: none; }
 /* queue 407 item 6 (art lane, 2026-12-04): the tile is 180 device px at 1x, so 1x takes the 192 copy (lossless, 44 dB; the 576 was 3.2 times the box); 2x keeps the 576 copy (parked, see the art notes) */
-@media (max-resolution: 1.49dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-192.webp'); } }
+/* queue 410 item 2 (art lane, cross-lane change for the ui lane): the 180 CSS px tile is 194 device px at 1.08 and 225 at 1.25, and the 192 copy upscales there (40.7, 38.1 and 35.7 dB at 194, 225 and 267 px). From 1.08 up the 576 copy reads 45.1, 44.0 and 42.9 dB across that band. */
+@media (max-resolution: 1.07dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-192.webp'); } }
 
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
@@ -749,6 +750,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 @media (max-resolution: 1.24dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-80.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-80.webp'); } } }
 
 @media (min-resolution: 1.24dppx) and (max-resolution: 2.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-144.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-144.webp'); } } }
+/* queue 410 item 3 (art lane, cross-lane change for the ui lane): at 1.5 device pixels on a phone held sideways, a tile 224 to 260 CSS px wide has an 81 to 94 device px crest. The 144 copy drew it at 1.63 times (88 px); the 96 copy reads 43.8 dB at 84 px and 42.3 at 90. 2x tiles of this width keep the 144 copy. */
+@media (min-resolution: 1.4dppx) and (max-resolution: 1.6dppx) { @container (min-width: 224px) and (max-width: 260px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-96.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-96.webp'); } } }
 
 /* queue 407 item 6: the crest at 1x in a 334 to 400 px tile is drawn 80 to 96 px; the 96 copies (lossless, 43.8 dB at 84 px) replace the 128 copy there; a wider tile draws the 128 copy (lossless, 49.1 dB at 100 px, 42.7 at 120), because the 96 copy reads 39.5 dB at 100 px */
 @media (max-resolution: 1.24dppx) { @container (min-width: 334px) and (max-width: 400px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-96.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-96.webp'); } } }
