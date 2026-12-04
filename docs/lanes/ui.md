@@ -31352,3 +31352,9 @@ Queue, each with its files and check:
   4. The `.hero-card` text at 1024 px: the H1 is one line or two, with no one-word last line (text-widows already 0). Check: line count recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the dice slider's size after the bet is set, at 320 px).
+
+## Three-hundred-and-eighty-ninth set (2026-12-04): the dice slider is on the first screen (correction); its track is 28 px tall
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the dice win-chance slider at 320 by 568 px: the slider box is 288 by 83 px at y 500 and the `input[type=range]` is 266 by 28 px, visible on the first screen. Set 388 said it was not on the first screen; that came from a first probe that read a different, hidden range input. Corrected in `docs/lanes/cross-lane.md`. The games lane's request stands (`min-height: 28px` in `css/dice.css` line 32, under 44 px). Not changed by ui.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
+- Next: item 3 (the lobby's tile gap at 1024 px).
