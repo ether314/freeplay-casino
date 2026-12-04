@@ -747,7 +747,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
 @media (max-width: 480px) {
   .pg-card-top { flex-wrap: wrap; row-gap: 2px; }
-  .pg-level { white-space: nowrap; }
+  .pg-level { white-space: normal; } /* UI-P589-1: was nowrap; at 320 px with a 120 percent root "Level 1 · Newcomer" (275 px) ran 21 px past its row and 4 px past the card. Normal white-space still keeps it on one line wherever it fits */
 }
 
 @media (max-width: 289px) { .pg-level { white-space: normal; } body .dice-roll { min-width: 0; padding-left: 12px; padding-right: 12px; } }

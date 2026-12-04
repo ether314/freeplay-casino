@@ -1,3 +1,7 @@
+## UI lane: the player level line stays inside the progress card at 320 px
+
+With the text size at 120 percent on a 320 px phone, "Level 1 · Newcomer" ran past the edge of its row and 4 px past the card. The label now wraps inside the row when it does not fit, and stays on one line where it does. The layout audit at 320 and 390 px is clean and the smoke test on dice, slots and arcade passes.
+
 ## Art lane: the Gem Rush reels are sharper on a 360 by 640 phone at 2 device pixels
 
 The reel symbols drew 96 copies at 103 pixels there (34 to 41 dB against their masters). The reel's size request on the narrowest phones is now 52 pixels, not 44, so the browser picks the 128 copy, which reads 44 to 49 dB at that size. The layout is unchanged.
