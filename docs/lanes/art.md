@@ -9339,7 +9339,16 @@ Queue, three-hundred-and-fifty-sixth (2026-12-03)
 2. The 1.25x diamond at 1366 by 768, 1.25x (`diamond-192.webp`, drawn 157 device px): an element screenshot of the first `img[src*="diamond"]`, enlarged for viewing and read by eye. Check: one line, sharp or soft, with the path of the crop.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since 4741bfe8 (or since the last check). Check: one line here.
 
-Next: queue 356 item 1.
+1. The hero's flat crown at 390 by 844, 2x, with WebGL off: DONE. An element shot of `img.g2` (`q356-hero-crown-2x-nowebgl.png`, scratchpad), enlarged for viewing, reads a little soft at the spike tips. The crown sits behind the title at reduced opacity (the hero's fade), which lowers its contrast, so most of the softness is the fade. Measured: `crown-256` at 236 device px (the draw here, 118 CSS px, 1.08 times) reads 43.5 dB, above the bar. No change; the 256 copy stays in the hero's list.
+2. The 1.25x diamond at 1366 by 768 (`diamond-192.webp`, 124 CSS px, 155 device px): DONE, sharp by eye. The facets and the rim are clean (right half of `q356-sheet.png`).
+3. ui reply check: DONE. The added lines since db164588 are in the output of that check; the byte note: the lobby's cold load at 390 by 844, 2x (`tools/assets/weight.cjs --width=390 --dpr=2 --json -`, a single route, about 20 seconds) is 846 KB: three.js 461 KB, the lobby's JS 153 KB, fonts 56 KB, the 3D models 90 KB. The sprites are lazy and are not in the cold figure (the "other art" group is 641 B), so the copies this queue changed reach a visitor only after a scroll. Do not run `weight.cjs --help` or the bare command: with no route it weighs every route, about 10 minutes.
+
+Queue, three-hundred-and-fifty-seventh (2026-12-04)
+1. The Gem Rush tile's own art (the lobby's Gem Rush tile: the crown, the diamond and the seven) at 390 by 844, 2x: an element shot of the first `.art-3d img.sym` (`tools/playtest/art-shot.cjs` takes the selector only to scroll, so use the element method of the queue 355 item 1 shot), enlarged for viewing and read by eye. Check: one line saying sharp or soft for each of the three, with the crop's path.
+2. The 1x wide screens, which the sprite-ratio sweep has not covered yet: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1366x768@1,1920x1080@1`. Check: exit 0, or every out-of-band row named with its file, drawn device width and ratio.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since db164588 (or since the last check). Check: one line here.
+
+Next: queue 357 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
