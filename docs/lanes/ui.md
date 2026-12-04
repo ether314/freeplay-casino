@@ -29685,3 +29685,11 @@ Queue, each with its files and check:
 - The visual queue from set 292 is closed: progress page (nit logged cross-lane), settings (nit decided), dock (evidence). No product change in sets 292 to 294.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- Set 295, queue of five (fresh angle: the game screens' lower half and the lobby's back link at phone widths):
+  1. Dice bet dock at 320 by 568, scrolled to its end (screenshot with the inner container scrolled). Result: PASS by eye. Chips, BET ₿5.00, ½, 2×, Clear are legible; Roll wraps onto its own row below the tools. Decision: keep it: the primary action is full-width and legible, and at 390 it shares the row.
+  2. "← Lobby" back link at 320 by 568 on a game screen: the link is at least 44 px tall. Check: `tap-size.cjs --width 320 --height 568 dice` reports no link under 44 px (the back link is a pointer target).
+  3. The progress page's "Claim 30 XP" button at 390 by 844: at least 44 px tall. Check: `tap-size.cjs --width 390 progress` reports no button under 44 px.
+  4. The lobby hero copy at 390 by 844 by eye: no clipped line and no one-word last line. Check: `text-widows.cjs --widths 390` exits 0 (already passes) plus a screenshot judged by eye.
+  5. The Paytable's Close button label at 320 by 568 is fully visible by eye (not clipped by the dialog's edge). Check: screenshot judged by eye, and the Close box is inside the dialog's box.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 2 (the back link's size at 320 by 568).
