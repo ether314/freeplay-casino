@@ -1,3 +1,7 @@
+## Art lane: the dice are sharper on 1.5x to 2x screens
+
+A die drew a 192 copy at 1.75 device pixels (40.4 dB against its PNG master, at 167 pixels). It now draws the 288 copy (42.9 dB) at 1.5x to 2x. The layout is unchanged.
+
 ## Art lane: the dice and the hero's seven gem are sharper on 1x and 1.75x screens
 
 The dice drew a 128 copy on 1x screens, which read 39.5 dB against its master at a die's size of 109 pixels. They now draw the 192 copy (42.4 dB). The hero's seven gem on a sprite hero at 1.75 device pixels now draws the 144 copy (47.0 dB, was 40.8). The layouts are unchanged.
