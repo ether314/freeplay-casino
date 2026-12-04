@@ -1,3 +1,7 @@
+## UI lane: the player level line stays inside the progress card at 320 px
+
+With the text size at 120 percent on a 320 px phone, "Level 1 · Newcomer" ran past the edge of its row and 4 px past the card. The label now wraps inside the row when it does not fit, and stays on one line where it does. The layout audit at 320 and 390 px is clean and the smoke test on dice, slots and arcade passes.
+
 ## Art lane: the Gem Rush reels are sharper on a 360 by 640 phone at 2 device pixels
 
 The reel symbols drew 96 copies at 103 pixels there (34 to 41 dB against their masters). The reel's size request on the narrowest phones is now 52 pixels, not 44, so the browser picks the 128 copy, which reads 44 to 49 dB at that size. The layout is unchanged.
@@ -176,6 +180,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
+## Art lane: the SPIN bar is sharp on landscape phones at 2.5x to 3.49x
+
+On landscape phones at 2.5 to 3.49 device pixels, the SPIN bar drew its 560 copy stretched up to 3.96 times. It read 40.7 to 40.9 dB against its master, under the 41 dB target. It now draws 1780 and 2100 pixel copies that read 48.6 to 51.2 dB. The layout is unchanged.
 
 ## Art lane: the stage backdrop is sharp on sideways phones 601 to 720 px wide at 1.25x to 1.49x
 
