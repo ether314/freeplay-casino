@@ -27646,4 +27646,6 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Eightieth item 1 PASS (560): the gap between neighbouring tiles in a row is 20 px (minimum 20). The rule is at least 12.
 - Next: eightieth-set item 2 (Featured card clear of the search field at 390 and 1280).
+- Eightieth item 2 PASS: the Featured card and the search field do not overlap at 390 (card 485 to 574; search 1463 to 1509) or at 1280 (card 243 to 336; search 824 to 870).
+- Next: eightieth-set item 3 (grid column widths equal at 1024).
 
