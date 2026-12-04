@@ -31862,4 +31862,11 @@ Queue, each with its files and check:
   5. Keno at 390 by 844 with 10 numbers picked: the Play button is in the sticky bet line and is visible at scroll 0. Check: the Play button's top is under 844.
 - Next: item 1 of set 415 (roulette at 320).
 - 2026-12-04: set 415 closed. Item 1 PASS (roulette at 320 by 568: no sideways scroll; Spin bottom at 556 px, in view). Item 2 PASS (slots at 320 by 568: Win stat 603 to 669 px, Spin 679 to 745 px, no overlap, no sideways scroll). Item 3 DECISION: 'Your numbers' to the hero is 33 px at 390, the lobby's section spacing. My 12 to 20 px band was a guess and is corrected to match the section spacing; the hero-to-daily selector matched the wrong element, so that figure is not used. Item 4 DECISION (recorded limit): mines Cash out's bottom is at 854 px on 390 by 844, 10 px below the fold; its label and top 34 px are in view. A smaller grid saves 4 px only; the readout and screen gaps save 4 px each; not changed. Item 5 PASS (keno Play top at 779 px at 390 by 844 with 10 picked).
+- Queue for set 416 (desktop, 1280 by 800), five items, each with its check:
+  1. The lobby tile grid has no empty column at 1280 (every row full except the last). Check: the tile tops form full rows; the last row has at least two tiles.
+  2. Roulette at 1280 by 800: the board, the wheel and the bet dock fit without a sideways scroll and the dock stays in view when the page scrolls. Check: sideways 0; dock top is at least 0 and dock bottom is within 800 at scroll 0.
+  3. Keno at 1280 by 800: the 80-number board is at most 560 px wide. Check: `.kn-board` width under 560.
+  4. Dice at 1280 by 800: the win-chance slider and the readout are on the first screen. Check: the slider's bottom is under 800.
+  5. Slots at 1280 by 800: the Spin button is in view. Check: `.btn-spin` bottom under 800 at scroll 0.
+- Next: item 1 of set 416 (lobby tile rows at 1280).
 
