@@ -6,6 +6,9 @@ On a 320 px phone the five-digit multipliers in a Paytable ran into each other (
 
 After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.
 
+## Art lane: the win glow, the reels, the sharp symbols and the logo fit their boxes at 1.25x and 1.5x
+At 125 and 150 percent scaling on a 1280 by 720 window the win glow drew its 288 copy at up to 1.99 times its box, the reels their 1024 copy at 1.59 times, and the sharp symbols their 192 copies at 1.61 times. The glow takes a new 192 copy at 1.5 times (52 dB), the reels the 512 copy on short windows at 1.25x (41.3 dB), and the symbols their 128 copies (40.6 to 44.8 dB). The Gem Rush logo at 1.5x on that window takes its 320 copy (47.8 dB, 1.33 times) instead of the 384 (1.60 times).
+
 ## Art lane: the SPIN pill on a 2x tablet is sized to its box
 On a 2x tablet 768 wide the SPIN pill draws 276 device px across, where its 560 copy was 2.03 times the box. The normal pill now takes a 384 copy at quality 95 (1.39 times, 41.2 dB), and the Boost pill a 408 copy at quality 95 (1.48 times, 41.3 dB). Both files are smaller than the 560 they replace. At 1.5 times a new band (1.5 to 1.99 density) draws a 304 copy for the normal pill (1.47 times, 41.4 dB) and a 308 copy for Boost (1.49 times, 40.9 dB, under the 41 target: no Boost copy within 1.5 times reaches it at that box).
 

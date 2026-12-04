@@ -135,8 +135,12 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // (183 device px). The 190 px clause below was written for 1x, and at 1.25x it asked for 237 device px, so the browser took the 288 copy (1.57 times).
   // Its density is now 1x only (max 1.1 dppx), so 1.25x takes the `bands` box: 146 px at 1920 by 1080, and the 192 copies there read 40.5 to 44.7 dB
   // at 183 px (1.05 times; crown 40.5 is under the 41 target and over the 39 bar).
+  // queue 421 item 5 (art lane, cross-lane change for the games lane, 2026-12-04): at 1.25x on a 1280 by 720 window the zoom of 0.65 (css/scene.css,
+  // windows up to 740 px high) draws the sharp symbols at 95 CSS px, 119 device px, but the 117 px clause below asked for 146 device px and took the 192
+  // copy, 1.61 times. A 1.1 to 1.49 density clause for 901 px wide and up to 740 px high sends them the 95 px box instead, so the 128 copy draws them at
+  // 1.08 times: crown 40.6, emerald 41.5, amethyst 41.6, topaz 42.0, ruby 43.1 and bars 44.8 dB at 119 px. The 1x clause is unchanged.
   const sizes = SHARP_AT_1X.has(file)
-    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_601}, (min-width: 500px) and (max-resolution: 1.1dppx) 190px, ${bands}`
+    ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_601}, (min-width: 500px) and (max-resolution: 1.1dppx) 190px, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   const srcset = SHARP_AT_1X.has(file)
