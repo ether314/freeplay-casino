@@ -28053,3 +28053,18 @@ Queue, each with its files and check:
   4. The arcade mini-game stat boxes at 320: `node tools/ui/arcade-hud.cjs --widths 320` exits 0 (run the tool).
   5. The lobby's filter tabs at 1280 by 800: all five in one row (probe the tabs' tops for a single value).
 - Next: Vision item 1 (the Sound panel's label rows at 1280 by 800).
+
+## Two-hundred-and-nineteenth set (2026-12-04): the set 218 queue checked; one threshold missed and kept; five new items
+- Item 1, the Sound panel's label rows at 1280 by 800: "Music" and "Sound effects", 44 px tall each. Pass.
+- Item 2, the wheel's segment table at 320 by 568: 15 cells, each on one line. Pass.
+- Item 3, the roulette bet dock at 390 by 844: 206 px tall, against my 160 px target. MISSED, kept. The dock holds the chips, the bet line and Spin as one unit, and the sticky-dock decision (set 165, UI-L165-1) already accepted its height. The 160 px target was my figure, not a measured limit; no change.
+- Item 4, the arcade stat boxes: `node tools/ui/arcade-hud.cjs --widths 320` exits 0 (no overflow, no "null" text, nine arcade routes). Pass.
+- Item 5, the lobby's filter tabs at 1280 by 800: all five in one row. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Paytable's pays column at 390 by 844: no "×" value wraps to two lines (probe the `td`s that contain "×").
+  2. The lobby's tile-play pill at 320 by 568: it stays inside its tile's box (probe `.tile-play` against `.tile`).
+  3. The roulette Repeat last and Undo buttons at 320 by 568: both on one row with the chips (probe their tops for a single value).
+  4. The dice page at 390 by 844: the mode toggles "Roll under" and "Roll over" are 44 px tall or more (probe).
+  5. The Gem Rush HUD's BALANCE value at 1280 by 800 stays on one line for a ₿1,000.00 balance (set the text and probe the line count).
+- Next: Vision item 1 (the Paytable's pays column at 390 by 844).
