@@ -27296,3 +27296,12 @@ Queue, each with its files and check:
 - Progress page: no unnamed buttons or links. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: five candidates from the names probe, each with its check: (1) Achievements filter buttons on the progress page: names say what they filter; (2) the lobby filter pills ("All", "Slots"…): each pill's `aria-pressed` matches its visible on-state; (3) the Chip history table's header cells are `th` with `scope`; (4) the lobby's Jump-to-games button names its target; (5) the wheel's chips and bet row say the amount in the name ("Add ₿1.00" is already good; check the Clear button names what it clears).
+
+## Seventieth set (2026-12-04): filter tabs follow the tabs pattern
+- Item 1 check: arrow keys and End move focus and selection along the filter tabs at 390. PASS (before the change).
+- Finding: every filter tab had tabindex 0, so Tab walked through all five tabs. The tabs pattern wants one tab stop (the selected tab), with arrows for the rest.
+- Change (UI-W70-1, js/lobby.js, one attribute): the selected tab gets tabindex 0, the others -1. Result: tabindex reads 0-1-1-1-1 at start and follows the selection. Tab from the search field lands on the first tile as before.
+- Keyboard audit at 1280 after the change: clean, 281 screens (exit 0).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventieth-set items 2 to 5 (Vision): the tile grid's arrow keys wrap or stop at the ends (UI-V9c-2 covers it: check it still holds); a Home key on the grid; the count line after a filter change; the no-match line's focus.
+
