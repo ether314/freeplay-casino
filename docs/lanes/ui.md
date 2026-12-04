@@ -24424,3 +24424,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Remaining: fold-check and press-sweep also read the list; run them next.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twentieth-set item 4 (fold-check and press-sweep over the list, which now includes the three pages).
+
+## UI-W404 result (2026-12-04): the Paytable gap from UI-W403 is closed for the routes that have one
+- Mapped the Paytable opener: a visible control whose text contains "Paytable". Scanning all 280 routes at 390 px found 13 routes with one: slots, gem3d, slotsboost, vaultboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gemhd. The other games (wheel, keno, roulette and the rest) have no Paytable control, so the UI-W403 gap was the wrong test for them, not a missing dialog.
+- Checked the 13 Paytable dialogs at 320 by 568: each dialog is 288 px wide; no element inside it crosses the dialog edge; the page stays 320 px wide. Clean.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirteenth Vision set is open. Candidate checks: (1) the 13 Paytable dialogs at 360 by 640 and 844 by 390 (same loop, two more sizes); (2) "Your numbers" at 320 px for overflow (focus-return covers it at 390 only); (3) the wheel dock result line at 360 by 640 (result-overlap at 360 by 640, not yet run).
