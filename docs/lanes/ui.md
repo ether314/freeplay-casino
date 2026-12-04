@@ -29217,3 +29217,19 @@ Queue, each with its files and check:
 - Next: item 1 (phone-width PLAY button sizes in the lobby).
 - 2026-12-04: UI-V10 measured, no change: a filter switch with a query set makes one polite change to #search-count ('17 games match “a” in Slots'). Decision: no code change. Vision 8 and 9 are shipped (crash aria-busy, dice bet live region).
 - Next: the Vision list is now empty; write at least five new Vision items from the lane goal, then start the first.
+
+## Two-hundred-and-sixty-fifth set (2026-12-04): phone PLAY scan clean; queue closed; no visible change
+- Item 1, lobby tile PLAY buttons at 390 by 844: 280 buttons; 0 under 44 px; the smallest is 44 px. Pass; no change needed.
+- Item 2, closed with no action (nothing for item 1 to fix).
+- Item 3, `audit.cjs keyboard --ids dice`: exit 0, clean. Pass.
+- Item 4, `audit.cjs --ids lobby --widths 320`: exit 0, clean. Pass.
+- Item 5, `audit.cjs contrast --ids lobby --widths 390`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: ten sets (255 to 265) with no visible product change. The lane's measured candidates have all come back clean. The next pass has to measure a new candidate, not repeat the checks: the search row at 390 (its input and button heights and gap), and the filter row tap targets at 320.
+- Queue, five items, each with its check:
+  1. Search row at 390: measure the search input and button heights and the gap between them; a fix is only for any item under 44 px tall. Check: the measurement is recorded; any fix passes `audit.cjs --ids lobby --widths 390`.
+  2. Filter row tap targets at 320: measure each `.filter` button's height; a fix is only for any under 44 px. Check: `audit.cjs --ids lobby --widths 320` exits 0.
+  3. Search row keyboard focus: `audit.cjs keyboard --ids lobby` exits 0.
+  4. Lobby contrast at 320 after items 1–2: `audit.cjs contrast --ids lobby --widths 390` exits 0 (no 320 contrast mode exists; 390 is the phone check).
+  5. Lobby text widows at 390 after items 1–2: `text-widows.cjs --widths 390` exits 0.
+- Next: item 1 (search row sizes at 390).
