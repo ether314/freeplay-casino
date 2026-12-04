@@ -1,3 +1,7 @@
+## UI lane: the Paytable's last lines are no longer under the Close button at phone width
+
+On a phone, the Paytable's Close button used to sit over the last line or two of its text until the screen was scrolled. At phone width the Close button now follows the text, so every line is readable at first sight; Close is reached by scrolling.
+
 ## Art lane: the five-coin bet stack is sharper on a phone at 2x
 
 On a phone at 2x the five-coin TOTAL BET stack reads 46 dB (it was 39, at the bar). A small lossless copy, 5.5 KB, is drawn there only; other screens keep their copies.
