@@ -33076,6 +33076,10 @@ Queue, each with its files and check:
   4. Keyboard on the lobby at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
   5. Standing: picture gap at 390 px on the merged main. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 463 (lobby filter tabs at 360 by 740).
+- Set 463 results so far (2026-12-04, no css or js change):
+  - Item 1 (Roulette's Spin at 390 by 844): the Spin button ends at 832 px, inside the 836 px target. Pass, no change.
+  - Item 2 (Mines' Start at 390 by 844): `fold-check.cjs` prints no mines line (pass as the tool defines it). Measured, the Start button ends at 844 px, exactly on the fold edge; the 836 px figure in item 1 was my own stricter target for Dice, not the tool's rule. Recorded as an edge case: not changed, and a tighter target would need a new set-428-style margin rule.
+  - Items 3 to 5: still to run; item 3 next (dice at 320 by 568 with `landscape-check.cjs`).
 
 ## Four-hundred-and-sixty-sixth set (2026-12-04): closes set 463; three measured, two pass; queues set 464 (the phone lobby's first tile)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
