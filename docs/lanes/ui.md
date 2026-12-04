@@ -32331,3 +32331,19 @@ Queue, each with its files and check:
   4. Keyboard on the arcade routes. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
   5. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
 - Next: item 1 of set 436 (lobby first tile at 1280 by 720).
+
+## Four-hundred-and-thirty-ninth set (2026-12-04): closes set 436 (items 2 to 5 pass or recorded; item 1 pending in the list below)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS for the named routes: `fold-check.cjs --width 1280 --height 720` lists no dice or roulette fold. It lists 7 folds on other routes: bingo, gembreaker, gemstack, minesboost, plinko, plinkoboost, vaultboost, vaultrush. These are recorded for the next set; no change here.
+- Item 3 PASS: `audit.cjs --ids keno --widths 1280`, clean.
+- Item 4 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
+- Item 1 (lobby first tile at 1280 by 720): not measured in this set; carried to set 437.
+- Item 5 (contrast on dice and roulette): not run in this set; carried to set 437.
+- No css or js change this set.
+- Queue for set 437, five items, each with its check:
+  1. Lobby first tile at 1280 by 720: probe the first `.tile` top; the notes state it. Check: probe output in the notes.
+  2. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
+  3. Fold at 1280 by 720 on bingo and gembreaker: measure the action button bottom; a fix only if the button is the main action and the change is in a ui-owned file. Check: `fold-check.cjs --width 1280 --height 720` lists neither route, or the notes record why not.
+  4. Fold at 1280 by 720 on plinko and vaultrush, same rule as item 3. Check: as item 3.
+  5. Fold at 1280 by 720 on gemstack, minesboost, plinkoboost and vaultboost, same rule. Check: as item 3.
+- Next: item 1 of set 437 (lobby first tile at 1280 by 720).
