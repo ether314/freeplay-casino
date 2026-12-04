@@ -30265,3 +30265,17 @@ Queue, each with its files and check:
   4. Vision: measure the featured card's height against the hero at 390 px. Check: numbers recorded; a change only if the featured card hides the first row of tiles above the fold.
   5. `audit.cjs keyboard --ids lobby` exit 0.
 - Next: item 1 (search focused screenshot at 390).
+
+## Three-hundred-and-eleventh set (2026-12-04): search focus passes; first game tile sits 1525 px down at 390 px (recorded)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, search focused at 390x844 (2x): the gold focus ring shows clearly; the placeholder reads; the chips above align in two columns. Pass.
+- Item 2, `audit.cjs --ids lobby --widths 320,390`: exit 0, clean.
+- Item 3, empty-claim state: covered by the set 291 screenshot: the claimed card reads "Daily tokens collected" with no button. Pass; no change.
+- Item 4, finding: at 390x844 the featured card is at 485 to 574 px, and the first game tile starts at 1525 px, below the fold. Above the games, a player passes the hero, the claim card, the featured card, the category chips (a 2-column grid of 5 chips) and the search. This is a layout choice (the lobby is designed to show the featured card and search first), so it is recorded rather than changed here.
+- Next queue, five items, each with its check:
+  1. Measure the chip block's height at 390 px (the category chips' grid, from the first chip's top to the last chip's bottom). Check: the height recorded.
+  2. Prototype a horizontally scrollable category strip at phone widths (one row, `overflow-x: auto`, no page scroll) in css/app.css only, and measure the first tile's top. Check: first tile top at 390 px is recorded before and after; the page's sideways scroll stays 0.
+  3. If item 2 brings the first tile above 1000 px, screenshot the lobby at 390x844 (2x). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 after item 2 (keep it only if this passes).
+  5. Decide keep or revert item 2 with the measured numbers written here; the decision is the lane's (kind 2).
+- Next: item 1 (chip block height at 390).
