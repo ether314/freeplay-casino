@@ -34346,3 +34346,10 @@ Queue, each with its files and check:
   4. Crash at 390 by 844 during a climb: screenshot read by eye; record. Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 507 (the hero coin against the tag at 320 by 568).
+- Set 489 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 1 (lobby contrast at 320 by 568): `audit.cjs contrast --ids lobby --widths 320` exit 0. Pass.
+  - Item 2 (dice contrast at 320): exit 0. Pass.
+  - Item 3 (mines contrast at 1024): exit 0. Pass.
+  - Item 4 (arcade contrast at 390 with more contrast): `AUDIT_MEDIA_CONTRAST=more` exit 0. Pass.
+  - Item 5 (audit on lobby, dice and mines at 390): exit 0. Pass.
+- Set 489 is complete with no change. Next: write set 490's five Vision items and start the first.
