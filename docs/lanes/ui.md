@@ -1017,7 +1017,6 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
-- RESOLVED (set 510, 2026-12-04): the 320 px header wrap is fixed for balances up to about 11 digits (`UI-H510-1`, `css/app.css`); the 12-digit balance still wraps and is noted in set 510.
 - RESOLVED UI-W429-13 (was UI-W429-7): the arcade stat row `.gs-hud` may wrap (`css/app.css`, one rule). Under WCAG 1.4.12 spacing the lottery and marbles stat blocks pushed the row past the screen; the row now wraps instead. Full list at 390 by 844 under spacing: clean (284 routes). The two earlier attempts stay as evidence: wrapping the labels alone broke normal text, and a wider column also broke 361 px.
 
 - UI-V60-1 keno's Play at 1024 by 768 px (788 px, fold 768): measured blocks: header 83 to 112; top row 124 to 170; board 178 to 485; drawn balls 493 to 531; message 539 to 563; action panel 579 to 788 (its payout pills 579 to 640). Tried (three attempts in all, with UI-V58-3): a 360 px board (828 px), a 340 px board (812 px), a 6 px gap (782 px), board padding 6 px and cell gap 4 px (781 px), panel padding 6 px (788 px), pill gap 4 px (786 px), a 0 px message margin (788 px). None clears 20 px alone. Resolves with: a layout decision to move the drawn-balls row or the message beside the board at this window only, which the lane makes in its next pass (a layout choice, not a person-only item). DECIDED 2026-12-03: the playing-surface case; the board scrolls on a short window (see UI-W34 and UI-W35).
@@ -34506,6 +34505,34 @@ Queue, each with its files and check:
 - Item 4, lobby top bar at 390: `tap-size.cjs --ids lobby --width 390`: 23 targets, 0 under 44 px, exit 0. Pass.
 - Item 5, `audit.cjs --ids crash,keno --widths 390`: clean, exit 0. Pass.
 - No css or js changed in set 492; nothing to smoke. Notes only.
+
+## Set 493 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Mines' cells at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids mines --width 390` exit 0, 0 under 44 px.
+  2. Roulette's chip row and bet targets at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` exit 0, 0 under 44 px.
+  3. Baccarat's bet zones at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids baccarat --width 390` exit 0, 0 under 44 px.
+  4. Dice's roll-under slider at 390 px has a thumb at least 44 px. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` exit 0, 0 under 44 px.
+  5. Standing: `node tools/ui/landscape-check.cjs --ids crash,keno` prints no sideways scroll and no unreachable button. Check: exit 0.
+- Next: set 493 item 1 (Mines' cells at 390 px).
+
+### Set 493 results (2026-12-04)
+- Item 1, Mines at 390: 13 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, Roulette at 390: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, Baccarat at 390: 13 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, Dice at 390: 12 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `landscape-check.cjs --ids crash,keno`: sideways 0, main action below the viewport 0, dialogs opened 4, Close out of reach 0, exit 0. Pass.
+- No css or js changed in set 493. Notes only.
+
+## Set 494 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The lobby and Crash text passes the contrast check after the badge and tile-pick size changes. Check: `node tools/ui/audit.cjs contrast --ids lobby,crash --report $S/contrast-494.txt` exit 0.
+  2. Every game screen's focus returns to its opener at 390 px after Your numbers and Paytable. Check: `node tools/ui/focus-return.cjs --width 390` exit 0.
+  3. Each game's heading and Paytable title name its lobby tile. Check: `node tools/ui/name-check.cjs` exit 0.
+  4. Each route's browser tab title names its game. Check: `node tools/ui/title-check.cjs` exit 0.
+  5. No dialog paragraph ends in a one-word last line at 390 px. Check: `node tools/ui/dialog-widows.cjs` exit 0.
+- Next: set 494 item 1 (contrast on the lobby and Crash).
 
 ## Set 493 (2026-12-04): five Vision items, each with its check
 - Usage: weekly figure: not visible; five-hour figure: not visible.
