@@ -31862,4 +31862,27 @@ Queue, each with its files and check:
   5. Keno at 390 by 844 with 10 numbers picked: the Play button is in the sticky bet line and is visible at scroll 0. Check: the Play button's top is under 844.
 - Next: item 1 of set 415 (roulette at 320).
 - 2026-12-04: set 415 closed. Item 1 PASS (roulette at 320 by 568: no sideways scroll; Spin bottom at 556 px, in view). Item 2 PASS (slots at 320 by 568: Win stat 603 to 669 px, Spin 679 to 745 px, no overlap, no sideways scroll). Item 3 DECISION: 'Your numbers' to the hero is 33 px at 390, the lobby's section spacing. My 12 to 20 px band was a guess and is corrected to match the section spacing; the hero-to-daily selector matched the wrong element, so that figure is not used. Item 4 DECISION (recorded limit): mines Cash out's bottom is at 854 px on 390 by 844, 10 px below the fold; its label and top 34 px are in view. A smaller grid saves 4 px only; the readout and screen gaps save 4 px each; not changed. Item 5 PASS (keno Play top at 779 px at 390 by 844 with 10 picked).
+- Queue for set 416 (desktop, 1280 by 800), five items, each with its check:
+  1. The lobby tile grid has no empty column at 1280 (every row full except the last). Check: the tile tops form full rows; the last row has at least two tiles.
+  2. Roulette at 1280 by 800: the board, the wheel and the bet dock fit without a sideways scroll and the dock stays in view when the page scrolls. Check: sideways 0; dock top is at least 0 and dock bottom is within 800 at scroll 0.
+  3. Keno at 1280 by 800: the 80-number board is at most 560 px wide. Check: `.kn-board` width under 560.
+  4. Dice at 1280 by 800: the win-chance slider and the readout are on the first screen. Check: the slider's bottom is under 800.
+  5. Slots at 1280 by 800: the Spin button is in view. Check: `.btn-spin` bottom under 800 at scroll 0.
+- Next: item 1 of set 416 (lobby tile rows at 1280).
+- 2026-12-04: set 416 closed (1280 by 800). Item 1 DECISION: the lobby's 280 tiles fill 93 full rows of three and leave one tile alone in the last row (280 mod 3 = 1); the same case as set 89's arcade lone tile. A fourth column would change the lobby's 1060 px width cap (decided earlier), so kept; the check is corrected to 'no more than one lone tile in the last row'. Item 2 PASS (roulette: no sideways scroll; dock 708 to 790 px, inside 800). Item 3 PASS (keno board 380 px wide, under 560). Item 4 PASS (dice slider bottom at 503 px). Item 5 PASS (slots Spin bottom at 717 px).
+
+
+## Four-hundred-and-sixteenth set (2026-12-04): standing checks pass on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: "AUDIT: clean (4 game screens and the lobby)", exit 0. Pass.
+- Item 3, `text-widows.cjs --widths 320,390,1280`: exit 0; 4644 measured; 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 4 (return-text on game screens) and item 5 (picture gap) carried; no css or js change in this set.
+- Next: item 4 (return text on game screens).
+- Queue for set 417, five items, each with its check (phone 390 by 844 unless noted):
+  1. The lobby filter tabs scroll sideways without page scroll (the tablist is horizontally scrollable, not wrapping). Check: the `.filters` element's scrollWidth exceeds its clientWidth or the tabs fit in one row (either is a pass); the page itself has no sideways scroll.
+  2. Dice 'Roll' is reachable by keyboard from the slider (Tab order: slider, then the bet tools, then Roll). Check: `keyboard` audit on dice reports no skipped control.
+  3. Mines grid cells have a visible focus ring when tabbed to. Check: `keyboard` audit on mines reports no outline-less focus.
+  4. Roulette chips are announced with their value ('Add ₿1.00'). Check: each `.chip` aria-label starts with 'Add ' and holds the amount.
+  5. The keno Quick pick button has an accessible name equal to its text. Check: the accessible name matches 'Quick pick'.
+- Next: item 1 of set 417 (lobby filters at 390).
 
