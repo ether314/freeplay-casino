@@ -23924,3 +23924,12 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Keyboard audit at 390 px (portrait, after the landscape CSS): KEYBOARD clean across 281 screens. Exit 0. Pass; the landscape rules do not reach portrait.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
+## UI-W427 results (2026-12-04)
+- 1. Progress H1 at 390 px: no screenshot taken; instead the computed styles of the six section headings were measured before and after (font size, weight, line height, margin, colour, top offset). All identical. Pass (recorded as a measurement, not a picture).
+- 2. Skipped level: decided to fix. The six section headings (`.pg-h3`) are now H2 under the page H1, and `css/minigames.css` pins `.pg-h3` to `font-size: 1.17em`, which is the browser's default h3 size, so the look does not move. Rejected: keeping H3 and recording it, since a skipped level is a heading-order fault that screen readers announce.
+- 3. Settings "region": decided no change. The settings block is plain siblings in the page section, not its own section. A `section` with no name exposes no region landmark, so naming it would add a landmark rather than fix a fault.
+- 4. One H1 per route: lobby and progress pass (count 1 each).
+- 5. One H1 per game screen: dice, roulette and slots each have one H1.
+- Cross-lane: `js/features/progress.js` (six `h3` to `h2`) and `css/minigames.css` (`.pg-h3` font size), logged in `docs/lanes/cross-lane.md`.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
