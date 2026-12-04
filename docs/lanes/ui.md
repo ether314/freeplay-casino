@@ -33906,6 +33906,8 @@ Queue, each with its files and check:
 - Next: item 1 of set 492 (roulette and keno at 667 by 375).
 - Set 492 item 1 PASS (2026-12-04): `landscape-check.cjs --ids roulette,keno --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach.
 - Next: item 2 of set 492 (lobby first tile at 390 by 844, re-measured).
+- Set 483 item 1 done (2026-12-04): the 12 px floor at 320 px. Before: 92 items on 6 routes (arcade 50, progress 30, lobby 5, Baccarat 6, Wheel 1). Changes: `css/app.css` lines 687 (lobby filter chips, 12 px at 360 px and below), 1064 (`.pg-table`, arcade and progress, 0.75rem at 360 px and below), 1160 (Wheel's last header, 12 px at 340 px and below); `css/baccarat.css` lines 51 and 58 (cross-lane, `.bac-zone-odds`, UI-L483-1). After: `small-text --below 12 --width 320 --height 568`: 0 items on all 284 routes; `--width 390`: 0 items. Audits at 320 px clean on lobby, arcade, progress, wheel, baccarat and baccaratboost.
+- Set 483 is complete. Next: write set 484's five Vision items and start the first. Candidates: keep the 12 px floor at 360 px and 1024 px (check widths between 320 and 390), the Keno and Mines cell sizes at 320 px, and the desktop header button at 1280 (38 px, the recorded exception).
 
 ## Four-hundred-and-ninety-fifth set (2026-12-04): closes set 492; all five pass; queues set 493
 - Weekly figure: not visible. Five-hour figure: not visible.
