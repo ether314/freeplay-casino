@@ -27468,3 +27468,6 @@ Queue, each with its files and check:
   4. Lobby hero at 1280 px: the coin does not cover the hero title (probe the coin svg's box against the h2 box).
   5. Wheel at 1280 by 800: the pays table and the wheel do not overlap the bet dock (probe the dock's top against the table's bottom).
 - Next: Vision item 1 (the Daily tokens heading's last line at 1280 px).
+- Item 3 PASS (390): the no-match line reads "No games match “zzzq”. Clear search" (curly quotes).
+- Next: seventy-fifth-set item 4 (count line the same at 1280 and 390 for "dice").
+
