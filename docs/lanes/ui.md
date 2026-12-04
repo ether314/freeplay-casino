@@ -35129,3 +35129,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. The same check on the game screens dice, keno and mines at 390 by 844 with the 120 percent root: no sideways overflow on any of the three.
   3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 and 2 (if they change css).
 - Next: item 1 of set 564 (desktop lobby at 120 percent root).
+
+
+## Five-hundred-and-sixty-fifth set (2026-12-04): closes set 564; queues set 565 (120 percent root on the remaining screens)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 564 results: item 1 PASS: desktop lobby at 1280 by 800 with a 120 percent root: no sideways overflow (0 px). Item 2 PASS: dice, keno and mines at 390 by 844 with a 120 percent root: no sideways overflow on any of the three (0 px each). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 565, three items, each with its check (start item 1 next):
+  1. The 120 percent root check on the arcade and the progress route at 390 by 844: no sideways overflow; check: a probe reads scrollWidth minus clientWidth at or below 0 on both.
+  2. The 120 percent root check on blackjack, roulette and crash at 390 by 844: a probe reads the same; check: 0 on each.
+  3. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 (run after any css change in items 1 and 2).
+- Next: item 1 of set 565 (arcade and progress at 120 percent root).
