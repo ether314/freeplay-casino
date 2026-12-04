@@ -26680,5 +26680,9 @@ Queue, each with its files and check:
 1. Lobby filter tabs at 320 by 568 (screenshot read; measured): 5 tabs in a two-column grid, "All games" full-width above a 2 by 2 block, each 44 px tall, no overflow, "Player-favored · 127" fits its tab. No fault. Closes the candidate.
 - Forty-fifth set: 1 of 1 candidates clean; no fix.
 
+## Forty-sixth set (2026-12-04), results
+1. Pride's Paytable at 390 by 664, screenshot read after the static-row change: the last paragraph and the return note are fully visible, and Close sits below them with its own space. Verified visually; no fault.
+- Forty-sixth set: complete.
+
 ## Next
-- Write the forty-sixth set from the Vision list with its check and start its first item. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Write the forty-seventh set from the Vision list with its check and start its first item. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
