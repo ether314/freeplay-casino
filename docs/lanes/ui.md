@@ -25816,3 +25816,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Fold check at 414 by 736 (`fold-check.cjs --width 414 --height 736`). Check: folds recorded; each stage gap in the 8 to 24 px band.
 3. Press sweep at 414 by 736 in seven batches (`press-sweep.cjs --width 414 --height 736 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
 - Next: thirty-first-set item 1 (result overlap at 320 by 568).
+
+## Ninety-second set (2026-12-04): Vision item 3 checked (Your numbers focus on roulette at 390 px)
+- Opening "Your numbers" on roulette at 390 by 844: the dialog opens and focus lands inside it, on its "Save" button (the same first control as dice, forty-seventh set). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-third set, Vision item 4 (the progress page's Your numbers level bar at 390 px is at least 8 px; re-check of the pg-bar height after the merges).
