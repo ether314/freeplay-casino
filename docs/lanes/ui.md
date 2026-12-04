@@ -25972,3 +25972,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Progress at 1600 by 900: page height 4517 px, the same as the hundred-and-seventh set. Baseline recorded: a later change is within tolerance if the height stays within 5% (about 4291 to 4743 px). The check passes now. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-tenth set, Vision item 3 (arcade mini-game tile tap height at 390 px, at least 44 px).
+
+## Hundred-and-tenth set (2026-12-04): Vision item 3 checked (arcade hub tap heights at 390 px)
+- Arcade at 390 by 844: 20 links and buttons (the "← Lobby" link, the mini-game links, and the achievement and settings links). None is under 44 px; the smallest is 44 px. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-eleventh set, Vision item 4 (progress page at 320 px: the two bottom buttons are each at least 44 px tall and fit without sideways scroll).
+
+## Hundred-and-eleventh set (2026-12-04): Vision item 4 checked (progress page buttons at 320 px)
+- The first probe matched nothing, because the progress page's bottom buttons are claim and chest controls, not the "Achievements" or "Arcade" links (the item's wording was off). A list of the visible controls was taken instead: at 320 by 568 each is 44 to 46 px tall (the "Claim" and "Open the chest" buttons 46 px), and the page has no sideways scroll (scroll width 320 = client width). The check (at least 44 px, no sideways scroll) passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-twelfth set, Vision item 5 (progress page's "← Lobby" focus outline on Tab at 1280 px: solid 3 px).
