@@ -24095,3 +24095,17 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - `node tools/ui/dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines.
 - Decision: no change for either.
 - Next: eighth-set item 3 (focus-return).
+
+## UI-W394 result (2026-12-04): eighth Vision set, items 3 to 5
+- Item 3, `focus-return.cjs`: exit 0. 294 dialogs opened and closed by Escape, 0 not opened, 0 focus not returned.
+- Item 4, `result-contrast --ids dice --width 1280 --tries 16`: PASS. Loss 8.07:1, win 7.42:1.
+- Item 5, `landscape-check.cjs`: exit 1, but the failing count is the height limit. Sideways 0, dialogs with Close out of reach 0, main action below the viewport 526. The baseline in these notes is 525 (UI-W375-3, UI-W380-5, UI-W383). The rule is that the count must not grow, so this item is NOT clean. The extra row is not yet attributed. The wheel fix cannot cause it (its rule needs width 560 px or less). The recent blackjack and roulette named-group commits (d3b668f7, d5982020, 452f6e6a, 2a688573, 8d9c8abc) are the likely cause; not yet proven.
+- Decision for now: record the measured 526 rather than change the baseline, so the number is not hidden. Attribution is queued as the first item of the ninth set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Ninth Vision set (2026-12-04): queue with checks
+1. Attribute the landscape count 525 to 526. Check: check out commit d3b668f7^ in a worktree, run `landscape-check.cjs` on it, and compare the BELOW rows with the current run. Outcome: either name the route and fix its layout so the count returns to 525 or below, or record that the growth is a new route's height and say which. Not a baseline change.
+2. Blackjack and roulette named groups (d3b668f7, d5982020) at 844 by 390: the deal and spin buttons still reach a tap without scrolling where they did before. Check: item 1's rows for those two games.
+3. Phone-width game screens still show a 16 px side gutter after the chip-group changes. Check: `node tools/ui/audit.cjs --ids blackjack,roulette --widths 320,390` exits 0.
+4. Desktop 1280 px lobby filter pills keep their focus outline. Check: the focus probe (scratch) reads 2 px solid on each pill.
+5. Dialog text widows after new copy: `node tools/ui/dialog-widows.cjs` exits 0 (re-run after item 1).
