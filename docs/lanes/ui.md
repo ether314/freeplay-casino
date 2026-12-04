@@ -34569,3 +34569,9 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `node tools/ui/audit.cjs --ids roulette --widths 390` exit 0. Check: exit 0.
 - Next: set 515 item 1 (the Roulette wheel and dock at 320 by 568).
 
+
+
+## Five-hundred-and-forty-sixth set (2026-12-04): closes set 545 (items 1, 3, 4, 5 PASS; item 2 not run)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 545 results: item 1 PASS by screenshot at 390 by 844: after a deal the DEALER and YOU pills sit above the felt and do not overlap the cards (the YOU label is `.hand-label` in blackjack.js, not a separate tag). A DOM probe of `.cards` found it empty at 3.5 s, so the screenshot is the evidence. Item 2 NOT RUN: the crash multiplier at 10 times or more cannot be forced from a probe; to be checked by a seeded or manual run, or dropped. Item 3 PASS: at 1280 by 800 the section underline (`::after`) is 96 px against a 310 px title. Item 4 PASS: keno at 1280 by 800: all 80 cells measure 31.1 px (spread 0). Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Next: set 547 (Vision pass 3, five new items) is written at the start of the next pass.
