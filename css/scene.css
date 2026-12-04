@@ -321,6 +321,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* round forty-nine item 2 (art lane, 2026-12-03): the sheen's drawn width is 81 device px at 1280 by 800 2x and 41 at 1x (a 512 px file
    was 6.3 and 12 times that), and 253 at 390 by 844 2x (2.0 times). Blurred gradient, so smaller copies lose nothing visible. */
 @media (min-width: 901px) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-96.webp'); } }
+/* queue 407 item 4 (art lane, 2026-12-04): on a 1x desktop the sheen draws about 58 by 118 device px, so it takes the 64 copy (lossless, 138 bytes) */
+@media (min-width: 901px) and (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-64.webp'); } }
 /* round fifty item 1 (art lane, 2026-12-03): the Boost sheen, the same file size and drawn sizes as the base sheen (2.0 times at 390 by 844 2x,
    6.3 times at 1280 by 800 2x); the same three copies, drawn on the Boost button. */
 @media (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-96.webp'); } }
