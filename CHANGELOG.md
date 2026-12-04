@@ -1,6 +1,6 @@
 ## Art lane: the Gem Rush lobby tile is sharp at 2x and 3x
 
-The big Gem Rush tile in the lobby was softened by its lossy copies. Against its master, the 2x copy read 35.8 dB and the 3x copy 36.7 dB, both under the bar, so the gold ring and the gems lost their edges. Both copies are lossless now: the 2x copy is 99 KB (was 30 KB) and the 3x copy 210 KB (was 62 KB). A phone or laptop that shows the tile at 2x or 3x downloads that much more the first time.
+The big Gem Rush tile in the lobby was softened by its lossy copies. Against its master, the 2x copy read 35.8 dB and the 3x copy 36.7 dB, both under the bar, so the gold ring and the gems lost their edges. Both copies are lossless now: the 2x copy is 99 KB (was 30 KB) and the 3x copy 210 KB (was 62 KB). A phone or laptop that shows the tile at 2x or 3x downloads that much more the first time. The 1x copy is re-made from the same master too: it is sharper (45.9 dB, was 42.3) and smaller (27 KB, was 32 KB).
 
 ## UI lane: the Hi-Lo Boost rules note ends on a full line at phone widths
 
