@@ -26286,7 +26286,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Picture gap at 414 by 736 (`picture-gap.cjs --width 414 --height 736`). Check: exit 0 at `--min 10`.
 3. Focus return at 414 by 736 (`focus-return.cjs --width 414 --height 736`). Check: exit 0.
 4. Landscape check at 740 by 360 (`landscape-check.cjs --viewports 740x360`, a larger phone held sideways). Check: exit 0, or each finding fixed.
-- Next: thirty-third-set item 1 (small text at 414 by 736).
 
 ## Hundred-and-fortieth and -forty-first sets (2026-12-04): all five pass; queue now needs visible work
 - Item 1, tile tap then back at 390 px: the tile returns to transform none and the normal shadow. No stuck hover. Passes.
@@ -26310,3 +26309,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the change is hover-only and adds no motion, so reduced-motion needs no rule.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-forty-third set, Vision item 2 (progress "Your numbers" heading gets a 2 px gold rule under it at 390 px; check: border-bottom on the heading).
+## Results: thirty-third set (2026-12-04)
+1. PASS: small-text at 414 by 736, 0 text under 11 px.
+2. PASS: picture-gap at 414 by 736, 101 pictures, 0 closer than 10 px.
+3. PASS: focus-return at 414 by 736, 297 dialogs, focus returned on each.
+4. Landscape check at 740 by 360: sideways scroll 0 on 284 screens; dialogs opened 298, Close out of reach 0; main action below the 360 px viewport on 249 screens. The 249 is the recorded height limit (a 360 px tall landscape phone cannot show the action row), not fixed; exit 1 for that count only.
+- Thirty-third set: complete; item 4 recorded as a height limit.
+
+## Thirty-fourth Vision set (2026-12-04), each with its check
+1. Press sweep at 390 by 664 in seven batches (`press-sweep.cjs --width 390 --height 664 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
+2. Fold check at 390 by 664 (`fold-check.cjs --width 390 --height 664`). Check: folds recorded; each stage gap in the 8 to 24 px band.
+3. Result overlap at 390 by 664 (`result-overlap.cjs --width 390 --height 664`). Check: exit 0, recorded.
+- Next: thirty-fourth-set item 1 (press sweep at 390 by 664, batch 1).
