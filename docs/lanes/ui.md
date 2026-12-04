@@ -27614,4 +27614,7 @@ Queue, each with its files and check:
 4. The lobby grid's tiles keep their aspect ratio at 320 and 1280 (tile boxes are not squashed): check the width/height ratio of a.tile is the same at both widths.
 5. Keyboard-only: from the grid, Enter on a tile opens its game (check the route changes).
 - Next: seventy-ninth-set item 2 (tab counts against tiles).
+- Item 2 PASS (390): every tab's count equals its tiles: All 280, Slots 20, Table games 115, Player-favored 127, Free play 18.
+- Item 3 PASS (390): from Table games with "roll", a tile opens #/diceclimb; "← Lobby" restores the query "roll", the Table games tab, and the count "6 games match “roll” in Table games" with 6 tiles. (The probe's first expected count was 11, the all-games figure; the filtered 6 is correct.)
+- Next: seventy-ninth-set item 4 (tile aspect ratio at 320 and 1280).
 
