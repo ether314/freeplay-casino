@@ -25942,3 +25942,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Dice's "Your numbers" at 320 by 568: the dialog body is scrollable, and scrolled to its bottom its last paragraph lies inside the scroll area (2 paragraphs). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Batch note: the hundred-and-first to hundred-and-sixth sets are checked. The lane has now run several review batches with no defect found. Next: the hundred-and-seventh set, a fresh review of the progress and arcade hub at 1600 by 900 px, then five new items.
+
+## Hundred-and-seventh set (2026-12-04): fresh review of progress and arcade at 1600 by 900 px; five new Vision items
+- Progress at 1600 by 900: no sideways scroll; the page column is 880 px; page height 4517 px. Arcade: no sideways scroll; column 880 px; page height 1574 px. `audit --ids progress,arcade --widths 1280`: clean (exit 0). No fault found.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Arcade hub column at 1600 px stays 880 px and centred (offset under 4 px; probe `.pg-page` or the arcade's container).
+  2. Progress "Your numbers" page height at 1600 px recorded as a baseline (4517 px) with a 5% tolerance for later changes.
+  3. Arcade hub: the mini-game tiles' tap height at 390 px is at least 44 px (probe the tile links on the arcade route).
+  4. Progress page at 320 px: the "Achievements and settings" and "Arcade" buttons are each at least 44 px tall and fit without sideways scroll.
+  5. Progress page's Back link ("← Lobby", `.mg-back`) focus outline on Tab at 1280 px: solid 3 px.
+- Next: the hundred-and-eighth set, Vision item 1 (arcade column centred at 1600 px).
