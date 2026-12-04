@@ -27106,5 +27106,8 @@ Queue, each with its files and check:
 5. PASS: Tab to "Slots · 20", Enter selects it, and the lobby shows 20 tiles.
 - Sixtieth set: complete; one candidate (a visible clear control on the search field) is queued.
 
+## Candidate closed (2026-12-04): the search field's clear control exists
+- The field is `type="search"` (js/lobby.js), and css/app.css line 955 styles its cancel button as a 44 px tap target (rule UI-V9cv-1). So a clear control is already there; no change. The candidate is closed.
+
 ## Next
-- Candidate for the sixty-first set: a visible clear control on the lobby search field at 390 by 844, with its check (the field is cleared by the control and by an empty value; the control has a 44 px target and a label).
+- Write the sixty-first Vision set with five checks and start item 1.
