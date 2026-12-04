@@ -30184,3 +30184,17 @@ Queue, each with its files and check:
 - Item 2, row heights: a `tile-long` tile is 29 px taller, so its grid row grows by 29 px and the other tiles in that row stretch to match (their art is unchanged; the extra space sits under their ENTER button). Judged acceptable: the two tiles are the only ones, and the stretch is blank space, not clipped content. Recorded; no change.
 - Items 3 to 5: next.
 - Next: item 3 (lobby row with a tile-long tile at 768x1024, 2x).
+
+## Three-hundred-and-fifth set (2026-12-04): set 303 queue closed; next queue written before any change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, 768x1024 (2x) screenshot of the long-name tile beside its neighbour: the ENTER buttons line up on one baseline; reviewed; pass.
+- Item 4, `audit.cjs --ids lobby --widths 768,1024`: exit 0, clean.
+- Item 5, art clipped by its frame: 0 of 280 frames have scroll size above client size at 1280 px. Pass.
+- Items 1 and 2 were done in set 304.
+- Queue, five items, each with its check:
+  1. Measure the tile title-to-blurb gap at 1280 px across the 280 tiles (the space between the bottom of the title box and the top of the blurb). Check: min, max and the count of gaps above 12 px, recorded.
+  2. For the gaps above 12 px (item 1), measure whether the title's min-height (3em at 1041 px and up) is the cause. Check: the count with and without the min-height, recorded.
+  3. Screenshot a tile whose title is one line at 1280x800 (1x). Check: screenshot and record a review.
+  4. `audit.cjs --ids lobby --widths 1280` exit 0 after any change from items 1–3.
+  5. Vision: the Boosted tile badge's contrast at 1280 px (`audit.cjs contrast --ids lobby --widths 1280` exit 0 is already clean; measure its size against the art instead). Check: the badge's area as a share of its tile, recorded.
+- Next: item 1 (title-to-blurb gap at 1280).
