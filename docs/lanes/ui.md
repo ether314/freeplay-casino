@@ -29857,3 +29857,7 @@ Queue, each with its files and check:
   4. `audit.cjs --ids fivecard,triple,nudge --widths 390` exit 0 (regression on the three routes in item 1 and 3).
   5. Any visual nit found in items 1–3: a scoped fix with its check: the audit at its width exits 0 and the contrast check exits 0.
 - Next: item 1 (fivecard at 390 screenshot).
+- 2026-12-04: Vision 36 PARTIAL (UI-V34-1, `css/app.css`): result panel beside the wheel at 561 to 760 px (`.rl-top` 160 px + 1fr). Covered: 0 at 561, 640, 700 (was 23, 9, 23); 6 at 760 (was 30). Spin ends 742, 698, 742. 1024, 1280, 1366 and 900 unchanged. Audit roulette at 320, 390, 561, 640, 760, 800, 900, 1280: clean.
+- Vision 37 open (761 to 800 px wide): 6 outside-bet cells still under the bar. Measured: the bar is 142 px tall here because the chip row wraps above the bet line (the single-row layout needs about 722 px of width, the dock has about 700). Next test: a 40 px chip at 720 to 800 px so the row fits one line; check covered 0 at 761 and 800 by 800.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+

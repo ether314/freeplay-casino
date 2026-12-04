@@ -1239,6 +1239,8 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
   /* UI-V29-1: between 561 and 760 px the bar stacks the wheel, the board and the bet dock, and the bet line wrapped to two rows (dock 212 px tall, 49 number cells under it). At this width the wheel is 160 px and the bet line stays on one row with tighter buttons: 23 cells or fewer under the bar at 640 and 700 px, Spin ends at 788 px. Not yet 0; see Vision 36 in docs/lanes/ui.md. */
   @media (max-width: 760px) and (max-height: 900px) {
     .game.roulette .wheel-wrap { width: 160px !important; height: 160px !important; }
+    /* UI-V34-1: the result panel stacks under the wheel here, which pushed the number board 60 px lower. Beside the wheel, the top block is 160 px tall, and the board clears the bar: 0 cells covered at 561 and 640 px, Spin ends at 742 and 698 px. */
+    .game.roulette .rl-top { grid-template-columns: 160px minmax(0, 1fr); align-items: center; }
     .game.roulette .bj-panel > .bet-line { gap: 6px; flex-wrap: nowrap; }
     .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 9px 9px; }
     .game.roulette .bj-panel > .bet-line > .btn.big { padding: 12px 14px; }
