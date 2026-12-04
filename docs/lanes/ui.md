@@ -27437,3 +27437,14 @@ Queue, each with its files and check:
 - Next: seventy-fifth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Hundred-and-ninetieth set (2026-12-04): picture review of the lobby at 1280 by 800; five Vision items
+- Review: the hero and the Daily tokens card sit side by side with no overlap; the two columns of the progress card line up row for row; the Achievements and Arcade buttons match in size. One difference is noted: the "Chest waiting" line is brighter than its neighbours. It is styled in the features lane's progress styles (`pg-chest-card`) and reads as the one line that can prompt an action. Recorded; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Lobby at 1280 px: the "Daily tokens collected" heading wraps without a one-word last line (`text-widows.cjs --widths 1280`).
+  2. Progress card status lines: the brightness of "Chest waiting", "This visit", "0 days on the floor" and "Next:" follows one rule (probe each line's computed colour; if the chest line is a state, the rule names it).
+  3. Lobby at 1280 by 800: the first row of game filters (All games · 280 and the next pill) is fully visible above the fold, or the page says it is below (probe the filter bar's bottom against 800).
+  4. Lobby hero at 1280 px: the coin does not cover the hero title (probe the coin svg's box against the h2 box).
+  5. Wheel at 1280 by 800: the pays table and the wheel do not overlap the bet dock (probe the dock's top against the table's bottom).
+- Next: Vision item 1 (the Daily tokens heading's last line at 1280 px).
