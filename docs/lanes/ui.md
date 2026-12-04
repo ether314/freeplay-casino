@@ -30396,3 +30396,14 @@ Queue, each with its files and check:
 - Item 3, `audit.cjs keyboard --ids lobby`: exit 0, clean. Note: this run used the default "All games" filter, not Slots; the Slots filter was not separately keyboard-checked. Recorded as run, not as the Slots check.
 - Item 4 and 5: carried to the next set.
 - Next: item 4 (Clear search tap height; done in set 321) — the next queue is item 5 (`audit.cjs --ids lobby --widths 320,390` after any change) and a Slots keyboard run.
+
+## Three-hundred-and-twenty-third set (2026-12-04): Slots keyboard check passes; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3 (Slots keyboard, scripted, since `audit.cjs keyboard` has no filter option): Slots selected at 1280x800, then 40 Tab presses. 39 stops were controls, all with a visible outline. The one stop without one was BODY (focus leaving the page and wrapping), not a control. Pass.
+- Next queue, five items, each with its check:
+  1. Measure the lobby's tile-grid gap at 1280 px (the 20 px column gap and the row gap) against the tile's 3 px frame border. Check: numbers recorded.
+  2. Measure the Slots filter view's first-row tile heights at 390 px (Gem Rush 3D's two-line blurb makes its tile taller): the row's height and the neighbour's stretch. Check: recorded; a change only if a stretched neighbour shows empty space above 24 px.
+  3. Screenshot a two-line-blurb tile beside a one-line tile at 390x844 (2x). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 (regression check before any change).
+  5. Vision: the tile's BOOSTED or POPULAR badge against the art at 390 px (contrast of its text on the badge, `audit.cjs contrast --ids lobby --widths 390` exit 0). Check: exit 0 recorded.
+- Next: item 1 (tile-grid gaps at 1280).
