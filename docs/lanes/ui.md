@@ -23663,3 +23663,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog's content is readable by a screen reader (the table is a real table or labelled list). Check: count `table` or `list` role in the Paytable on slots.
 5. Lobby: the tile's name is announced once (no duplicated `aria-label` plus text). Check: the first tile's accessible name is not doubled.
 - Next: UI-W414-2 (game H1 visible on dice and roulette).
+
+## UI-W414 results (2026-12-04)
+- 1. Search cancel control as a focus stop: covered by the keyboard audit at 390 px (clean in UI-W410-3). Pass.
+- 2. Game H1 visible: dice "Dice Roll" (136 by 29 px), roulette "European Roulette" (277 by 29 px). Pass.
+- 3. Lobby H1 visible: 314 by 63 px. Pass.
+- 4. Paytable structure on slots: one real `<table>`. Pass.
+- 5. Tile accessible name: a single string (badge, title, blurb, ENTER cue hidden), not doubled. Pass.
+
+## Section UI-W415: five more Vision items, each with its check
+1. Lobby: the tile badge ("POPULAR") is read as part of the name only once. Check: the badge text appears once in the tile's text.
+2. Game screens: the Paytable table has a caption or header row (`th`). Check: `th` count on slots' Paytable table.
+3. Lobby: the hero coin image has no duplicate of the H1 content. Check: the coin's alt is empty (UI-W388-5 holds).
+4. Game screens: the Paytable's table cells contain text (not only images). Check: the cells' text content length on slots.
+5. Lobby: the lobby's category filter is a tablist with a label. Check: `[role="tablist"]` has an `aria-label` or `aria-labelledby`.
+- Next: UI-W415-5 (tablist label).
