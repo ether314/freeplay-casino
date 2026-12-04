@@ -9687,7 +9687,11 @@ Queue, three-hundred-and-ninety-first (2026-12-04)
 2. Sprite ratio with WebGL off at 1920 by 1080, DPR 1.5, and 1280 by 800, DPR 1.5 (the flat hero at 1.5x desktops after the 224 change, which must not reach the hero): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@1.5,1280x800@1.5`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 390 item 4, at 9d9a56e1; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 391 item 1.
+RESULT (2026-12-04): exit 0, out 0 at both sizes. 1920 by 1080 at 1.5x: 16 sprites, min 0.99, max 1.3; 1280 by 800 at 1.5x: 16 sprites, min 0.99, max 1.29. No parked row, no new out-of-band row. The flat hero is not reached by the 224 change (it draws from its own srcset). Report: scratchpad `q391-sprite-webgloff-15.txt`.
+
+Queue 391 item 1 is running in the background (`art-bands.sh` with default sizes, output in scratchpad `q391-bands-default.txt`), with one wait armed on its pid in `.git/lane-waiting`.
+
+Next: queue 391 item 1 (finish the wait, read the result, record it here).
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
