@@ -35020,3 +35020,13 @@ Queue, each with its files and check:
   4. `node tools/ui/tap-size.cjs --ids wrath --width 390` exit 0. Check: exit 0.
   5. Standing: `node tools/ui/audit.cjs --ids wrath --widths 390` exit 0. Check: exit 0.
 - Next: set 503 item 1 (the Wrath header return).
+## Five-hundred-and-twenty-fourth set (2026-12-04): closes set 523; queues set 524 (12-digit balance header at 320, then tap, landscape and small-text checks)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 523 results: item 1 PASS: reduced motion on blackjack and crash: 0 infinite animations (default: 1 each). Item 2 PASS: dialog-widows at 390: 297 dialogs, 608 paragraphs, 0 one-word last lines. Item 3 PASS: picture-gap --min 10: 100 pictures, 0 closer than 10 px. Item 4 PASS: text-widows at 390 and 320: 3,109 paragraphs and titles, 0 one-word last lines. Item 5 PASS: fold-check at 390 by 844: 278 action buttons, 0 below the fold; 101 stages, 0 gaps outside 8 to 24 px. No css or js change this set.
+- Queue for set 524, five items, each with its check:
+  1. Header at 320 with a 12-digit balance (the accepted limit from set 513, 161 px wide): at 340 px and below, `.topbar .pill` gets `font-variant-numeric: tabular-nums` and `letter-spacing: -0.02em` in css/app.css. Check: with a 12-digit balance at 320 by 568 the header fits one row (height 60 px or less) by probe. If not, revert and park it under Blocked with the measurement.
+  2. Standing after item 1: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+  3. Tap sizes on the lobby at 320: `node tools/ui/tap-size.cjs --width 320 --ids lobby`. Check: exit 0.
+  4. Landscape on the lobby and dice: `node tools/ui/landscape-check.cjs --ids lobby,dice`. Check: exit 0, or each finding recorded with its reason.
+  5. Small text on the lobby at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids lobby`. Check: the count is recorded; any text under 11 px is named by class.
+- Next: item 1 of set 524 (12-digit balance header at 320).
