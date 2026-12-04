@@ -28918,3 +28918,19 @@ Queue, each with its files and check:
   4. Keyboard focus on the progress and arcade pages: `audit.cjs keyboard --ids progress,arcade` exits 0.
   5. Dice contrast at 390: `audit.cjs contrast --ids dice --widths 390` exits 0.
 - Next: Vision item 1 (`audit.cjs --ids wheel --widths 320`).
+
+## Two-hundred-and-fifty-third set (2026-12-04): all queue items pass; Hold and Win at 844 by 390 passes
+- Set 247 queue item 2, Hold and Win at 844 by 390 (`WIDTH=844 HEIGHT=390 MAX_SPINS=400`): exit 0. The board shows after 93 spins; 15 cells; smallest 139 by 139 px; sideways scroll 0. Pass. The run took about 20 minutes because the board is rare; a foreground run at 580 s was too short (exit 124).
+- Set 252 queue item 1, `audit.cjs --ids wheel --widths 320`: exit 0, clean. Pass.
+- Queue item 2, `title-sizes.cjs`: exit 0. Caveat: its output lists 19 routes with no visible `.game-head h1` (slots, vaultrush, gem3d, dicerace, rollflip, and others). Those titles are not measured by this check; the exit code is not evidence for them. Recorded as a gap in the tool, not changed.
+- Queue item 3, `audit.cjs --ids dice,keno --widths 768`: exit 0, clean (2 game screens). Pass.
+- Queue item 4, `audit.cjs keyboard --ids progress,arcade`: exit 0, clean. Pass.
+- Queue item 5, `audit.cjs contrast --ids dice --widths 390`: exit 0, clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Slots and roulette at tablet width 1024: `audit.cjs --ids slots,roulette --widths 1024` exits 0.
+  2. Text widows at 768: `text-widows.cjs --widths 768` exits 0.
+  3. Picture gap at 768: `picture-gap.cjs --min 10 --widths 768` exits 0.
+  4. Keno contrast at 390: `audit.cjs contrast --ids keno --widths 390` exits 0.
+  5. Title sizes gap: `title-sizes.cjs` lists every route it measures, and the 19 unmeasured routes are checked by the tool's own heading (no exit-code change); the check is that the 19 routes have a visible heading in some form, measured by `name-check.cjs` (exit 0).
+- Next: Vision item 1 (`audit.cjs --ids slots,roulette --widths 1024`).
