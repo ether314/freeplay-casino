@@ -24807,3 +24807,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. Contrast of the lobby's filter pills in their inactive state at 390 px. Check: `node tools/ui/audit.cjs contrast --report FILE` run in the background on the lobby route only, zero findings on the pills.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: start item 1 (fold-check on the lobby at 390 by 844).
+
+## UI-W422 result (2026-12-04): twenty-first set items 1 and 2 (lobby first screen)
+- Item 1 (lobby fold at 390 by 844): fold-check measures game action buttons only, so it reports nothing on the lobby (routes 1, buttons 0). Measured directly: 0 of 280 tiles start above the fold; the hero ends at 591 px, then the progress card (546 px, features lane), the section head (199 px) and the filter bar (144 px, three rows at phone width) push the first tile to 1457 px. Decision: the progress card is the features lane's; moving the fold is not a small change, so I did not change it. The jump button was hidden at 844 px tall (rule up to 760 px), so it now shows up to 900 px tall (UI-W422-1, css/app.css). Measured: 46 px tall at 390 by 844, 360 by 740 and 390 by 760; no sideways scroll; lobby audit clean.
+- Item 2 (tile gaps at 390 px): not run yet; queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-first set item 2 (tile gap probe at 390 px), then items 3 to 5.
