@@ -30601,3 +30601,9 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the Gaming Floor heading's `.section-title` underline at 390 px: the gold rule's width against the chip row above it. Check: the widths recorded.
 - Next: item 2 (chip press at 320).
+
+## Three-hundred-and-forty-second set (2026-12-04): chip press at 320 px passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, chip press at 320x568: a 139 by 44 px chip moves `translateY(2px)` while held. Pass; no change.
+- Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (step press) and item 5 (section rule width) carried to the next set.
+- Next: item 3 (`.step:active` offset against the ENTER press).
