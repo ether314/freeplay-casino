@@ -36010,15 +36010,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Dice slider is at least 44 px tall at 390 with a 120 percent root: visible `input[type=range]` height at least 44.
   3. Recent label "JUMP BACK IN" is one line at 320 with a 120 percent root: Range line count on `.jump > .label` is 1.
 - Next: item 1 of set 594 (dice header return line at 320).
-## Five-hundred-and-ninety-second set (2026-12-04): closes set 591; queues set 592 (jump chips at 320, hero paragraph at 390, Paytable Close record)
+
+
+## Five-hundred-and-ninety-fourth set (2026-12-04): closes set 594; queues set 595 (keno cells at 320 with a 120 percent root, dice bet dock tap sizes, lobby tile ENTER at 390 with a 120 percent root)
 - Weekly figure: not visible. Five-hour figure: not visible.
-- Set 591 results (no css or js change this set): item 1 PASS: the hero title "Welcome to the House" (`.hero h1`) is two lines at 390 at 100 and 120 percent root (probe: `/tmp/claude-0/hero1-591.cjs`). Item 2 RESTATED, then PASS: the premise "every Progress card button is one line" is wrong for the card's links. "Today's pick" (`.btn`) is one line (44 px). The two pick links ("Achievements, chip history…" and "Arcade: every mini-game…") are descriptive links that wrap to two lines at 100 percent and to two and three lines at 120 percent. Restated check: buttons one line; links inside the card and clear of their neighbours. Measured at 320 with 120 percent root: all three visible links are inside the card, none overlaps the next (probes: `/tmp/claude-0/pgbtn-591.cjs`, `pgin-591.cjs`). Item 3 DECIDED, no layout change: the Paytable Close stays at the end of its scrolling dialog. Rejected: a sticky footer on every Paytable, because it removes about 44 px of the 507 px visible box at 320 by 568 for every game and changes all Paytables' layout for one button; Escape already closes the dialog and focus returns to its opener (`tools/ui/focus-return.cjs`, set 589 probe). Revisit only if a dialog's Close can't be reached by scrolling at any phone size.
-- Queue for set 592, three items, each with its check (start item 1 next):
-  1. The "Jump back in" chips keep their name on one line at 320 with a 120 percent root (Vision a): a Range line count on each `.jump-name` is 1, after seeding recent games.
-  2. The lobby hero paragraph (`.hero p`) is at most three lines at 390 with a 120 percent root (Vision c, set 580, widened to 390): a Range line count on each is 3 or fewer.
-  3. The arcade game-head title (`.mg-head h2`) is one line at 320 with a 120 percent root on the nine routes (Vision c, set 591): a Range line count on each is 1.
-- Vision (new, to queue when set 592 closes):
-  a. The lobby's "Progress" card links stay at least 44 px tall at 320 (check: each visible `.pg-card a.pg-pick` is 44 px or taller).
-  b. The arcade stat boxes keep equal heights in one row at 390 (check: the `.mg-stat` heights in each row are equal within 1 px).
-  c. The no-match message's text stays one line at 320 with a 120 percent root (check: Range line count on `.no-match` is at most 2).
-- Next: item 1 of set 592 (jump names at 320).
+- Set 594 results (no css or js change this set): item 1 PASS: the dice return line "1 to 100 · 96% return" is one line at 320 with a 120 percent root. Item 2 PASS: the dice slider is 44 px tall at 390. Item 3 PASS: "JUMP BACK IN" is one line at 320 with a 120 percent root.
+- Queue for set 595, three items, each with its check (start item 1 next):
+  1. Keno header return line and cells at 320 with a 120 percent root: the header line is one line (Range count) and `.kn-cell` has no horizontal overflow.
+  2. Dice bet dock tap sizes at 320: `node tools/ui/tap-size.cjs --width 320 --ids dice` exit 0 (re-run on the current tree).
+  3. Lobby tile ENTER buttons at 390 with a 120 percent root end inside their tiles: every `.tile-play` right edge is at or under its `.tile` right edge.
+- Next: item 1 of set 595 (keno header and cells at 320 with a 120 percent root).
