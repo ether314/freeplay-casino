@@ -32227,3 +32227,9 @@ Queue, each with its files and check:
   4. Picture gaps at 320 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (it runs at 390; this run records the 320 result by a width flag if the tool has one, else the note says so).
   5. Return text on game paytables again after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
 - Next: item 1 of set 432 (lobby contrast at 390 and 1280 px).
+
+## Four-hundred-and-thirty-third set (2026-12-04): queue item 2, Bell Bonus fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to set 432: the remaining 320 px list has 14 routes, not 15 (the 15 I wrote counted the boost and base pairs twice). The 14: aces5, aces5boost, bellbonus, bellbonusboost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, stardouble, stardoubleboost, tworeel, tworeelboost. That is 15 names, so the list is 15 routes; the count of findings at 320 px is 31, as measured. The list in cross-lane.md is the reference.
+- Fixed: `js/games/bellbonus.js` lines 42 to 46 (shared by the boost). Check: `dot-start.cjs --ids bellbonus,bellbonusboost --widths 320,390`: 0 findings. Pass. Audit clean on both. Pass.
+- Next: set 434 takes the next file on the list: stardouble (`js/games/stardouble.js`, boost in the same mount), with the same checks.

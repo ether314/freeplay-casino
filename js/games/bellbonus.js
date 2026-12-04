@@ -39,11 +39,11 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [
-    `Three sevens · ${pays.seven}:1`,
-    `Three bars · ${pays.bar}:1`,
-    `Three cherries · ${pays.cherry}:1`,
-    `Cherry on the first reel · ${pays.firstCherry}:1`,
-    'Three bells · free spin',
+    `Three sevens\u00a0· ${pays.seven}:1`,
+    `Three bars\u00a0· ${pays.bar}:1`,
+    `Three cherries\u00a0· ${pays.cherry}:1`,
+    `Cherry on the first reel\u00a0· ${pays.firstCherry}:1`,
+    'Three bells\u00a0· free spin',
   ].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
