@@ -25665,3 +25665,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Progress page at 390 px: no card wider than the viewport minus 32 px (the 16 px gutter on each side; `.pg-page` children).
   5. Lobby search field at 1280 px: its focus outline is visible on Tab (solid 3 px).
 - Next: the seventy-ninth set, Vision item 1 (lobby filter pill tap height at 390 px).
+
+## Seventy-ninth set (2026-12-04): Vision item 1 checked (lobby filter pills at 390 px)
+- All 5 filter pills on the lobby at 390 by 844 are 44 px tall (none under 44 px). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eightieth set, Vision item 2 (slots screen at 390 px: `audit --ids slots --widths 390` clean).
