@@ -2024,7 +2024,7 @@ Vision queued from block 1100 (none started): the gap report names no screen, so
 
 ## Laps backlog 1128 (2026-12-04: the laps run from `walk`; 1128 is a lap block (mod 3 = 0), so it has items 1 and 2 only; block 1128 is complete when items 1 and 2 are done)
 
-1. **Review lap at 390 px from `walk`.** NEXT. Check, as written: `shots --after walk --count 6 --widths 390 --out <scratchpad>/lap1128-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check` 0 folds; `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand or with the simulator where the page gives odds. Record the printed cursor for item 2.
+1. **Review lap at 390 px from `walk`.** DONE (2026-12-04). Check, as written: `shots --after walk --count 6 --widths 390 --out <scratchpad>/lap1128-390` (a new, empty folder), each first and scrolled frame read; `audit --ids --widths 390` exit 0; `fold-check` 0 folds; `return-text --ids` and `return-text --paytable --ids` mismatches 0; returns checked by hand or with the simulator where the page gives odds. Record the printed cursor for item 2. Result: `shots --after walk --count 6 --widths 390 --out <scratchpad>/lap1128-390` (a new folder) covered walkboost, wheel, whack, stack, reaction and catch; twelve frames, every first and scrolled frame read. `audit --ids --widths 390` exit 0 (clean); `fold-check` 0 folds (six action buttons measured; no stage measured); `return-text` 0 mismatches, but only two of the six state a return (walkboost and wheel; the four arcade mini-games state none), so 2 of 6 were checked, header and body; `return-text --paytable` 0 mismatches, with no Paytable opened (no Paytable control on these six). Returns by hand from exact enumerations: Random Walk Boost 102% (3/8 × 2.72 = 1.02 and 1/8 × 8.16 = 1.02; `simulate-walk` prints 102.0000% for Boost). Lucky Wheel 102% (0.40 × 1.25 + 0.10 × 2.2 + 0.04 × 4.5 + 0.01 × 12 = 1.02; the chances sum to 100%). Observations, no change: (1) Random Walk Boost's two wide pills wrap "Ends at -1 or / +1" and "Ends at -3 or / +3" onto two lines, and "Any other end · lose" sits alone on a centred row; the "Ends at -1 or +1" grouping is the copy point noted on Random Walk. (2) The four arcade screens (Whack-a-Gem, Stack Tower, Quick Draw, Gem Catch) show "← Lobby" as a grey pill, while Random Walk and Lucky Wheel show it as plain gold text. That inconsistency is a candidate for the Vision list. Cursor for item 2: `catch`.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** NEXT (after item 1). Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1128d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1129 (a lap block, mod 3 = 1).
 
 ## Audit backlog 1127 (2026-12-04: the laps run from `pickcolor`; 1127 is an audit block (mod 3 = 2), so it has items 1 to 3; block 1127 is complete when item 3 is recorded)
@@ -8854,6 +8854,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-04: Laps block 1128 item 1 done: 390 px lap from `walk` (six routes, twelve frames read; audit and fold clean; returns checked for Random Walk Boost and Lucky Wheel, the two that state one; no Paytable on these six); item 2 cursor `catch`.
 - 2026-12-04: Audit block 1127 done: item 3, full and gap audit in one background job (`all` clean; gap 250 with a line, 30 without, the same as the `f0203012` baseline); the gap baseline moves to `02907694`. Laps block 1128 starts from `walk`; 1128 is a lap block (mod 3 = 0).
 - 2026-12-04: Audit block 1127 item 2 done: 1280 px lap from `threecolor` (six routes, six first frames read; audit and return-text clean; returns checked by hand, Random Walk with `simulate-walk`); item 3, the full and gap audit, is next. Cursor for block 1128: `walk`.
 - 2026-12-04: Audit block 1127 item 1 done: 390 px lap from `pickcolor` (six routes, eleven frames read; audit, fold and return checks clean; returns checked by hand, 21 Plus Three against the full 22,100-hand sum; no Paytable on these six); item 2 cursor `threecolor`.
@@ -25116,6 +25117,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the critical path is the bytes of the stylesheets and the module graph, not three.js. Trimming the CSS is a larger job than this set; queued as a Vision item (measure which CSS rules the first paint needs). At typical mobile speeds (about 1.6 Mbit/s) this is about 5 s, not 19 s.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 4 and 5 (loading state of a game route; the screen after a win).
+- 3. Text spacing at 1024 by 768, full list: clean (284 routes), exit 0. Pass. (The tool's summary line still says "390 px"; its text is fixed, the viewport is the one given.)
+- Twenty-second set done.
+
+## Twenty-third Vision set (2026-12-04), each with its check
+1. The stat-label cause behind UI-W429-7 (lottery and marbles): measure the `.gs-stat-right` column width at 361 to 560 px at normal and spaced text, to find the smallest column that fits "Best match 0" spaced (a probe, no CSS change). Check: the width table recorded, and a candidate that keeps normal text unchanged at 361, 390, 430 and 560 px.
+2. The marbles route's `.gs-stat` row at 320 by 568 under spacing (`text-spacing.cjs --width 320 --height 568 --ids marbles`). Check: rows named, recorded.
+3. Keyboard audit at 390 by 844 after the spacing and press changes (`audit.cjs keyboard --widths 390`). Check: exit 0.
+- Next: twenty-third-set item 1 (the stat column width probe).
 
 ## UI-W438 result (2026-12-04): thirty-first set items 4 and 5; set complete
 - Item 4 (loading a game from the lobby, 400 kbit/s, 400 ms latency): the game heading appears 857 ms (Dice) and 1758 ms (Roulette) after the tap. Acceptable (under 2 s). Pass. No change.
