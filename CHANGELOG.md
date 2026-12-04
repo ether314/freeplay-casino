@@ -1,3 +1,7 @@
+## UI lane: The lobby's tile badges are 12 px (was 11 px)
+
+The NEW and HOT badges on the lobby's tiles were 11 px; they are 12 px now, in both the base rule and the phone rule (`css/app.css`, lines 226 and 905). Text under 12 px on the site falls from 289 items to 9 (the rest are progress-card eyebrows and three lobby labels, recorded as the next items). The lobby audit at 320 and 390 px is clean.
+
 ## UI lane: Dice's Roll button clears the fold on a 390 by 844 phone
 
 At 390 by 844 the Roll button ended one pixel below the top of the fold's edge; the bet panel's top margin is now 8 px at phone heights (was 16 px), so Roll ends at 835 px. Layout, picture gap and keyboard checks on Dice all pass.
