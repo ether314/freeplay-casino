@@ -1,6 +1,6 @@
-## Art lane: the lobby's crown is sharper on a 1920 by 1080 screen at 1.75 device pixels
+## Art lane: the lobby's crown and coin are sharper on a 1920 by 1080 screen at 1.75 device pixels
 
-The crown symbol on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew a 192 copy at 187 pixels (39.9 dB against its master). It now draws a 224 copy (45.7 dB) in that window only. The layout is unchanged.
+The crown and coin symbols on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew 192 copies at about 190 pixels (39.9 and 40.3 dB against their masters). They now draw a 224 crown (45.7 dB) and a 288 coin (52.1 dB) in that window only. The layout is unchanged.
 
 ## UI lane: Roulette's bet dock and wheel are smaller on short phones
 
