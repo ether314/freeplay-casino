@@ -24292,3 +24292,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Item 3, Daily tokens card at 1280 by 800: the claim card is 310 px wide beside the hero. Its title wraps to two lines and reads fine. Screenshot reviewed. Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eleventh set has no open visual item left. Write the twelfth set from the Vision list, with a real change at phone width as its first item (the Daily tokens subline break is the best candidate, and the decision there is already recorded as no change, so pick a new one from the next screen of the lobby, below the Your progress card).
+- Fifteenth set done (UI-W429-5 recorded above).
+
+## Sixteenth Vision set results (2026-12-04)
+- 1. "Your numbers" header button contrast at 390 (dice): 1 measured, 16.53:1, exit 0. Pass.
+- 2. Same button at 844 by 390: 16.59:1, exit 0. Pass.
+- 3. Progress H1 at 320 by 568: "Your numbers" on 1 line at 24px, no sideways scroll. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the seventeenth set (five items with checks) and start its first item.
