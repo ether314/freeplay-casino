@@ -1281,3 +1281,13 @@ body .ck-pays { margin-top: 10px; }
 body .tile-play { min-height: 44px; }
 /* UI-V68-1: text for screen readers only (the balance pill says "Balance" before the amount) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* UI-L301-3: a tile whose ENTER button would overhang its card (js/lobby.js fitEnterPills) takes the button on its own row, as the phone rules do. */
+.tile.tile-long .tile-info { grid-template-columns: 1fr; }
+.tile.tile-long .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
+
+/* UI-L334-1: the ENTER button had no pressed state (set 334: its transform and shadow did not change under the mouse). A press moves it 2 px down, so a tap reads as a press before the game opens (the base shadow stays, so it looks pressed onto it). */
+body .tile-play:active { transform: translateY(2px); }
+
+/* UI-L338-1: the category chips had no pressed state (set 338: transform none while held), unlike the ENTER button (UI-L334-1). A press moves a chip 2 px down, the same as ENTER. */
+body .filter:active { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { body .tile-play:active { transform: none; } } /* UI-L334-2: the ENTER press (UI-L334-1) is motion too; placed after its rule so it wins */

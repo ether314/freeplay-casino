@@ -126,11 +126,17 @@ server.listen(0, '127.0.0.1', async () => {
     const pictures = [...seen.values()];
     const accepted = (r) => ACCEPTED.some((a) => a.match.test(r.src));
     const over = pictures.filter((r) => !r.skipped && r.ratio > LIMIT && !accepted(r));
-    const acceptedCount = pictures.filter((r) => !r.skipped && r.ratio > LIMIT && accepted(r)).length;
+    // queue 427 item 3 (art lane, shared tooling): an accepted note is printed only beside the pictures it covers, each with its measured
+    // ratio, so a note cannot outlive the picture it describes. The summary's count and the exit code are unchanged.
+    const acceptedRows = pictures.filter((r) => !r.skipped && r.ratio > LIMIT && accepted(r));
     const skipped = pictures.filter((r) => r.skipped).length;
     flagged += over.length;
-    console.log(`${id} at ${width} px, ${dpr}x: ${pictures.length - skipped} pictures measured, ${skipped} skipped, ${over.length} over ${LIMIT} times their drawn size, ${acceptedCount} accepted (${ACCEPTED.map((a) => a.reason).join('; ')})`);
+    console.log(`${id} at ${width} px, ${dpr}x: ${pictures.length - skipped} pictures measured, ${skipped} skipped, ${over.length} over ${LIMIT} times their drawn size, ${acceptedRows.length} accepted`);
     for (const r of over) console.log(`  OVER ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}`);
+    for (const r of acceptedRows) {
+      const note = ACCEPTED.find((a) => a.match.test(r.src));
+      console.log(`  ACCEPTED ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}: ${note.reason}`);
+    }
     // SHOW=all prints every measured picture (the ratio is file over drawn: under 1 is upscaled, over 1.5 is oversized)
     if (process.env.SHOW === 'all') for (const r of pictures) if (!r.skipped) console.log(`  ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}${r.bg ? ' (background)' : ''}`);
     await ctx.close();
