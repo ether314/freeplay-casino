@@ -35989,3 +35989,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Recent chips at 320 with a 120 percent root have no overflow (four games seeded).
   3. Arcade heading "Arcade" is one line at 320 with a 120 percent root.
 - Next: item 1 of set 593 (arcade Lobby link at 390 with a 120 percent root).
+## Five-hundred-and-ninety-first set (2026-12-04): closes set 590; queues set 591 (hero title lines at 390, Progress card buttons at 320, Paytable close decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 590 results (no css or js change this set): item 1 PASS: the arcade stat labels (`.mg-stat span`) are one line on all nine routes at 390 with a 120 percent root (probe: `/tmp/claude-0/statlbl390-590.cjs`). Item 2 PASS: the first six ENTER pills at 320 are each 103 px wide, spread 0; each tile is its own row at this width (probe: `/tmp/claude-0/enterw-590.cjs`). Item 3 PASS: every arcade stat value is 13.12 px on all nine routes at 320 (probe: `/tmp/claude-0/fsize-590.cjs`). Two of the Vision items queued for this set (search placeholder, Clear search button) were already measured in sets 581 and 589, so they are replaced in set 591.
+- Queue for set 591, three items, each with its check (start item 1 next):
+  1. The lobby hero title (`.hero h1`) is at most two lines at 390 with a 120 percent root: a Range line count on it is 2 or fewer.
+  2. Each Progress card button (`.pg-card .btn`) is one line at 320 with a 120 percent root: a Range line count on each is 1.
+  3. Decision record for the Paytable Close button (set 589 item 2): write the choice in the notes, a sticky footer or the current scrolling placement, with the rejected option and its reason; no layout change in this item.
+- Vision (new, to queue when set 591 closes):
+  a. The Progress card's action buttons stay inside the card at 390 with a 120 percent root (check: each button's rect lies inside `.pg-card`).
+  b. The lobby's "Jump back in" chips keep equal heights across a row at 390 (check: the heights in each row are equal within 1 px).
+  c. The arcade `.game-head` title stays one line at 320 with a 120 percent root on the nine arcade routes (check: a Range line count on `.mg-head h2` is 1; the set 584 probe, widened to 320).
+- Next: item 1 of set 591 (hero title lines at 390).
