@@ -25217,3 +25217,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 5: the header's "⋯" button (aria "Music, effects and volume") opens a sound panel at 320 by 568: Music and Sound effects are 20 px checkboxes, but each sits in a 44 px label row, and the label is the tap target (44 px tall, 256 px wide). Volume is a 44 px range input. No sideways scroll. Pass. No change.
 - Item 4 (the "Add" button under the balance) is still not measured: it shows only when the purse is low, which needs a state change. Left queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W442 result (2026-12-04): thirty-fifth set item 4 (the Add button at 320 px): not reached; queued as a play-through
+- The Add button shows only when the balance is under ₿100.00. Setting a low balance in localStorage did not stick: the store restores the daily amount on load (tried with a minimal save, and with a save dated today), so the page still reads ₿100.00.
+- Decision: do not work around the store's daily top-up. Queued as a check that plays: a bet on Roulette at 320 by 568, repeated until the balance drops under ₿100.00, then the Add button's height, width and fit (play money, a few rounds).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
