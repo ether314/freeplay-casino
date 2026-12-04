@@ -27891,3 +27891,8 @@ Queue, each with its files and check:
   4. The wheel page at 390 by 844: the Spin button sits inside the first screen (probe its bottom against 844).
   5. The lobby hero's title at 320 by 568: one to two lines, no one-word last line (`tools/ui/text-widows.cjs --widths 320`, lobby only).
 - Next: Vision item 1 (the arcade totals line at 320).
+- Verified (shipped a8d06ca5): the Progress page shows "Well traveled" and "Dead center"; the old spellings are gone.
+- Item 1 PASS (390): the singular reads "1 game matches “dice roll”".
+- Eighty-fifth set: items 1 and the spelling change done; the remaining items (the tile name check, the Clear search focus, and the popover's Escape) are queued for the eighty-sixth set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
