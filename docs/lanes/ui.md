@@ -25353,3 +25353,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `focus-return.cjs --width 320 --height 568 --ids lobby,dice,roulette,progress,fivecard,gem3d`: 7 dialogs opened and closed by Escape, 0 not opened, 0 focus mismatches (exit 0). Focus returns to the opener at 320 by 568.
 - Not checked: focus moves to the first control on open. The tool checks only the return, so the item's check is partly met. Next: a probe that reads `document.activeElement` right after opening "Your numbers" at 320 by 568 on three routes, and fixes js/ui.js only if focus does not land inside the dialog.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Forty-seventh set (2026-12-04): Vision item 4 completed (focus on open at 320 by 568)
+- Opening "Your numbers" at 320 by 568 on dice, roulette and progress: focus lands inside the dialog on every route (on its "Save" button). Read `document.activeElement` 400 ms after the click. No change.
+- Item 4 is now fully checked: return to the opener (forty-sixth set) and focus inside on open. Recorded: the first focused control is "Save", not the Close button; the dialog's focus order is the game's choice and is not changed here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-eighth set, Vision item 2 (the "⋯" sound panel's whole-row tap target at 320 px).
