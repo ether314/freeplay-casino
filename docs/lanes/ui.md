@@ -35461,3 +35461,26 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Press probe on the first mounted tile without scrolling it. Check: a non-identity transform on press. If identity, record it before changing the `.tile:active` rule (css/app.css, UI-W232-2).
   3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 540 (count tiles before and after a scroll).
+
+
+## Five-hundred-and-fortieth set (2026-12-04): closes set 540; queues set 541 (Vision pass 2: five new items from the lane goal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 540 results: item 1 PASS: the lobby keeps all 280 `.tile` elements at 390 px through scrolls to 900 and 2400 px; the set 539 "missing tile" was a probe error (argument passing), not the lobby. Item 2 PASS: the first tile at 390 presses to a 0.985 scale with `:active` set, the same node stays connected, and on release the tile link opens `#/slots` (the expected click). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Set 538 item 1 (parked) is closed by these results: the press feedback works. No css or js change this set.
+- Queue for set 541: Vision pass 2. Five items from the lane goal, each with its check; start the first in set 542:
+  1. Lobby tile hover on desktop (1280 by 800): the hover lift and PLAY highlight exist (UI-L141-1); check: a probe reads a non-identity transform or a changed box-shadow on hover for three tiles.
+  2. Game screen header at 320 by 568 for dice: the title and the "102% return" line fit in one row or two lines without clipping; check: the header height and the title's scrollWidth against clientWidth, by probe.
+  3. Lobby filter pills at 1280 by 800: the active pill is clearly distinct from the others in colour and border (not colour alone); check: the computed border or box-shadow differs for the active pill; contrast audit exit 0.
+  4. Arcade table at 320 by 568: the Best and Plays columns do not clip (the table scrolls inside its own box, the page does not); check: a probe reads no page-level horizontal scroll and the table's own overflow is 'auto' or 'hidden' by design.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0.
+- Next: item 1 of set 542 is the first of these five (hover on desktop lobby tiles).
+
+
+## Five-hundred-and-forty-first set (2026-12-04): closes set 541 item 1; the rest of set 541 stays queued (items 2 to 5)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 541 item 1 PASS: desktop lobby at 1280 by 800: hovering each of the first three tiles gives a 1.015 scale, a lift of 6 px (matrix -6) and a deeper shadow (0 22 px 50 px), against none and 0 14 px 34 px at rest. No change this set.
+- Remaining queue (set 541 items 2 to 5, each with its check, in order):
+  2. Game header at 320 by 568 on dice: the title and "102% return" line fit without clipping; check: the header's scrollWidth is no more than its clientWidth, by probe.
+  3. Lobby filter pills at 1280 by 800: the active pill differs by border or shadow as well as colour; check: the computed border or box-shadow differs for the active pill, and `node tools/ui/audit.cjs contrast --ids lobby` exits 0.
+  4. Arcade table at 320 by 568: the table scrolls inside its own box; check: no page-level horizontal scroll (a probe reads document.documentElement.scrollWidth equal to clientWidth).
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0.
+- Next: item 2 of set 541 (dice header at 320 by 568).
