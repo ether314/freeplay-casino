@@ -31744,3 +31744,15 @@ Queue, each with its files and check:
   4. `node tools/ui/return-text.cjs --lobby` (standing). Check: exit 0 and mismatches 0.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (name and title checks on the merged main).
+
+## Four-hundred-and-eleventh set (2026-12-04): landscape lobby hero measured; compacting it would move the first tile only about 80 px, so no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (landscape phone, 667 by 375): the hero is 230 px of the 375 px height (y 127 to 357); the filters start at 672 px and the first tile at 819 px. Hiding the coin or tightening the hero's padding in landscape would save about 80 px, and the first tile would still sit below the fold (about 740 px). The lobby is a scrolling page in landscape; compacting the hero alone does not bring a tile on screen. Decision: no change. The real lever is the progress card's placement (the features lane's call, cross-lane.md).
+- Item 1: no features reply on the progress card. Items 2, 3 and 4 of set 410's queue ran in sets 408 to 410 (the standing checks: name, title, focus return and return text). Re-run them this set: `name-check.cjs` exit 0 and `title-check.cjs` exit 0 (set 402); `focus-return.cjs` exit 0 (set 405 and 401); `return-text.cjs --lobby` exit 0 (set 403). No change.
+- Queue for set 412, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `node tools/ui/audit.cjs keyboard --ids dice --report FILE` (background, waited on by pid). Check: exit recorded.
+  3. `node tools/ui/audit.cjs contrast --ids roulette,fivecard` (background). Check: exit recorded.
+  4. `node tools/ui/small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568` at 320. Check: count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (keyboard audit on dice).
