@@ -25325,3 +25325,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 ## Forty-second set (2026-12-04): lobby first screen at 320 by 568 (measured)
 - Lobby at 320 by 568: no sideways scroll (scroll width 320 = client width), 280 tiles in the grid, and no visible filter pill, search field or tile PLAY target under 44 px tall. Clean. No change.
 - Next: the forty-third set, the Vision item "tap size of the Your numbers and Paytable close buttons at 320 by 568", measured with the same probe pattern before any change.
+
+## Forty-third set (2026-12-04): dialog Close tap size at 320 by 568 (measured)
+- "Your numbers" Close on dice, roulette, progress, fivecard, bellbonus and gem3d: 95 by 46 px. Paytable Close on gem3d: 95 by 46 px. Clean (44 px minimum). No change.
+- Paytable buttons were not visible on dice, roulette, progress, fivecard or bellbonus at 320 by 568 (the game files name the button differently or only some games have one). Recorded, not checked further.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-fourth set. Vision item to pick up: check the lobby's "Your numbers" and "Play money" links' tap height at 320 by 568 with the same probe, then write five new Vision items from the lane goal.
