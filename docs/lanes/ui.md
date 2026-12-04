@@ -27761,4 +27761,10 @@ Queue, each with its files and check:
 - Item 3 PASS (390): the skip link "Skip to games" is the first Tab stop and Enter moves focus to the first tile.
 - Still to run: item 2 (the "Your numbers" button keeps a visible text label at 320), item 4 (tile hover lift is off under reduced motion), item 5 (Escape with no dialog open does nothing and throws no error).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS (320 by 568): "Your numbers" is a visible text button, 288 by 44 px.
+- Item 4 PASS (1280, reduced motion): a hovered tile has no transform and a 0.00001 s transition.
+- Item 5 PASS (320): Escape with no dialog open raises no page error.
+- Eighty-second set complete: items 1 to 5 pass (item 1 fixed and shipped).
+- Next: eighty-third set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
