@@ -25069,3 +25069,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-ninth set: complete. Items 1 to 3 pass (UI-W433 notes), item 4 fixed (UI-W434), item 5 passes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the thirtieth set from the lane goal. Candidates: the 2-column band (560 to 859 px) for lone or uneven tiles at the last row (the 280 count leaves a full row there, but other counts may not), and the Your numbers dialog's grid at 860 to 1024 px.
+
+## Thirtieth Vision set (2026-12-04): widths between the phone and the desktop grid (all pass, no change)
+1. Tile title lines at 600, 860 and 1280 px (first 120 tiles): at most 2 lines, none over 3. Pass.
+2. Tap targets on desktop tiles: the tile is the link (317 px tall at 1280 px); the 42 px PLAY badge is a visual label inside it, so the target is the whole tile, not 42 px. Pass (decision recorded: the badge is not the target).
+3. "Your numbers" dialog at 860, 900 and 1024 px: 640 px wide, inside the screen, no element past its edge. Pass.
+4. Two-column band (561 to 800 px) last row with the 280-game count: 2 tiles (a full row). Pass, measured in UI-W434.
+5. Three-column start (860 px): the lone last tile is centred (UI-W434-1). Pass.
+- Thirtieth set: complete, all five pass or are measured. Note: five passing checks again; the next set should target a player-facing behaviour, not a width.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the thirty-first set from a player's point of view (for example: a slow network's first paint, a game's loading state, and what a player sees after a win).
