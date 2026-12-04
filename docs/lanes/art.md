@@ -9736,7 +9736,18 @@ Queue, three-hundred-and-ninety-fourth, results, items 2 and 3 (2026-12-04)
 2. Paytable icons of the other games at 412 by 915 and 2.625 dppx: DONE, every icon at or above 39 dB (`SIZES=412x915@2.625 IDS=gem3d,gemhd,vaultrush,vaultboost CLICK=1 tools/playtest/paytable-sweep.cjs`, foreground, exit 0). 25 raster icons: gemhd's 9 at 137 device px (the 192 copy, 46.8 to 51.6 dB), vaultrush's 8 and vaultboost's 8 at the same copies (46.8 to 51.4 dB; they share the symbol set, so the figures repeat). gem3d's 9 icons are SVG and are skipped as vector art. No fix needed. Scratchpad: `q394-paytable-412.txt`.
 3. ui reply check: DONE at origin/main `d6fcf198`. Since `b1649a8b`: ui-lane changes to the lobby, dialog and CSS, and `a129e527` (another art session's crown `sharpImg` srcset, no 288 candidate; a bytes choice, since the 288 reads 39.3 dB at 305 px and passes, left as it is). The lobby at 412 by 915 and 2.625 re-run on the current tree passes, exit 0 (`q394-lobby-412-current.txt`).
 
-Next: queue 395 item 1.
+Queue, three-hundred-and-ninety-fifth, results (2026-12-04)
+1. Band check at 430 by 932, DPR 3: DONE, every part at or above 39 dB (`SIZES=430x932@3 tools/playtest/art-bands.sh`, exit 0; Paytable 8 raster icons, lobby 5 raster, sins 5 copies drawn). Scratchpad `q395-bands-430.txt`.
+2. Band check at 1280 by 800, DPR 2.25 (the centre diamond's open range): DONE, every part at or above 39 dB (Paytable 8 raster, lobby 7 raster and 1 SVG, sins all copies). The open risk from queue 394 is closed by measurement. Scratchpad `q395-bands-1280-225.txt`.
+3. Band check at 1180 by 820, DPR 2 (the landscape tablet): DONE, every part at or above 39 dB (Paytable 8 raster, lobby 7 raster and 1 SVG, sins 42 copies drawn). Scratchpad `q395-bands-1180.txt`.
+No copy read under 39 dB, so nothing is fixed or parked.
+
+Queue, three-hundred-and-ninety-sixth (2026-12-04)
+1. Band check at 375 by 667, DPR 2 (the smallest common phone class, between the default's 320 by 568 at 2x and 390 by 844 at 3x): `SIZES=375x667@2 tools/playtest/art-bands.sh`, foreground, timeout 570 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any copy under 39 dB is recorded here and fixed or parked with its cause.
+2. Band check at 393 by 852, DPR 3 (the iPhone 15 Pro class, the tall 3x phone the default set does not cover): `SIZES=393x852@3 tools/playtest/art-bands.sh`, foreground, timeout 570 s. Check: as item 1.
+3. The crown at 412 by 915 and 2.625 dppx. Queue 351 item 3 found that the crown-288 read 39.3 dB at 305 device px, and `a129e527` (another art session) moved the crown to its 384 master, 68.7 KB against 45 KB for the 288. That is a bytes cost for a copy that passes the 39 dB bar. Measure `crown-288.webp` at 280, 290 and 305 device px with `python3 -I tools/playtest/win-psnr.py <px> crown-288.webp` (the name as the sweep prints it). Decide: restore the 288 candidate in `js/lobby.js` `sharpImg` (the ui lane's file: a cross-lane change, commit subject `cross-lane change for the ui lane:`, one row in `docs/lanes/cross-lane.md`) only if it reads 39.5 dB or more at all three; otherwise keep the master and record the three numbers. If the 288 goes back, run `node tools/assets/sprite-ratio.cjs --routes lobby --cases 412x915@2.625` (exit 0, out 0) before shipping. Check: the three numbers, the decision, and that check if any change ships.
+
+Next: queue 396 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
