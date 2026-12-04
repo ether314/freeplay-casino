@@ -34056,3 +34056,13 @@ Queue, each with its files and check:
 - Set 498 results (2026-12-04): item 1 PASS: a live mines round at 390 by 844, a held cell moves to translate -2 px (the first probe was invalid because no round was live, so the cells were disabled; the re-run started a round). Item 2 DECIDED, no change: the dice slider uses the native range thumb (`css/dice.css` line 32, accent colour, no custom thumb); the native thumb is the platform's touch size, so styling it risks a cross-browser regression that headless Chromium cannot show; the thumb on a real phone is a Person-only check. Item 3 PASS: `tap-size.cjs --width 320 --ids roulette` lists no target under 44 px. Item 4 PASS: `audit.cjs keyboard --ids lobby`, clean. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 499 to be queued from the Vision list at the start of the next pass.
+
+## Five-hundred-and-first set (2026-12-04): closes set 498; queues set 499 (screenshot review: a look at four screens, each finding recorded)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 499, five items, each with its check:
+  1. Lobby at 1280 by 800: a screenshot (scale 2, saved in the scratchpad) read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Mines at 390 by 844 during a live round with two cells revealed: screenshot read by eye; record. Check: as item 1.
+  3. Dice at 1280 by 800 after one roll: screenshot read by eye; record. Check: as item 1.
+  4. Keno at 390 by 844 with ten picks: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 499 (lobby at 1280 by 800, screenshot review).
