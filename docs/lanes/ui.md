@@ -33823,3 +33823,19 @@ Queue, each with its files and check:
 - Next: item 1 of set 488 (keyboard on the lobby and slots at 1024 px).
 - Set 482 item 2 done (2026-12-04): `.pg-eyebrow` 11.5 px to 12 px (cross-lane, `css/minigames.css`, UI-L482-2). Also found and fixed: the progress audit already failed on `main` at 320 px (middle dots at a line start in the progress card). Fixed with a no-break space before each " · " in `js/features/progress.js` (cross-lane, logged). Progress audit at 320 and 390 px: clean. Below-12 text on the site: 289, then 9, now 3 (two lobby labels, one arcade tag).
 - Next: set 482 item 3 (the two lobby labels at 11 px, `.hero-eyebrow` and `.tile-pick`) and the arcade tag `.arcade-pick-tag`.
+
+## Four-hundred-and-ninety-first set (2026-12-04): closes set 488; all five pass or recorded; queues set 489
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs keyboard --ids lobby,slots`, clean on 2 screens.
+- Item 2 PASS under the desktop rule: `tap-size.cjs --width 1024 --ids lobby` exits 0; 43 targets checked; 5 under 44 px, all the lobby's filter tabs at 36 px tall (the same desktop tabs as set 431). No change.
+- Item 3 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 4 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- Item 5 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- No css or js change this set.
+- Queue for set 489, five items, each with its check:
+  1. Landscape at 844 by 390 for dice, roulette and keno (the phone-held-sideways size). Check: `node tools/ui/landscape-check.cjs --ids dice,roulette,keno`, exit 0.
+  2. Landscape for mines and slots at 844 by 390. Check: `node tools/ui/landscape-check.cjs --ids mines,slots`, exit 0.
+  3. Focus return on the lobby's search at 1024 px. Check: `node tools/ui/focus-return.cjs --width 1024 --ids lobby`, exit 0 or a recorded limit.
+  4. Small text on the lobby at 1024 px (the tool has no width flag; 390 result stands). Check: `node tools/ui/small-text.cjs --below 11 --ids lobby`, exit 0.
+  5. Standing: `audit.cjs --widths 1280`, exit 0. Check: run it.
+- Next: item 1 of set 489 (landscape at 844 by 390 for dice, roulette, keno).
