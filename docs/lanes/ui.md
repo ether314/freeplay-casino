@@ -32963,3 +32963,13 @@ Queue, each with its files and check:
 - 4, the lobby contrast audit (the Featured eyebrow and name included): exit 0. Pass.
 - 5, the gap between the chip row and the search box at 390 px: 10 px. My threshold of 6 px was not grounded: 10 px is the phone chip gap (`.filters` gap 10 px at 390 px, `css/app.css` line 678). Pass, with the target corrected to the chip gap.
 - The Vision list is empty again. Next: set 460 writes five new items.
+
+## Four-hundred-and-sixtieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's progress card and Featured block share one left edge at 390 px. Check: the `.pg-card` and `a.featured` left edges match within 1 px at 390 px.
+  2. The 'Your numbers' top-bar button label is not truncated at 320 px. Check: `.numbers-btn` scrollWidth equal to clientWidth at 320 px.
+  3. Each game's header subtitle has no double spaces or stray separators in its text. Check: a scan of the `.game-head .muted` text over 280 routes for '  ' or ' ·  ' or a leading/trailing '·': 0 matches.
+  4. The lobby's `.tile-play` ENTER pill keeps 44 px at 1280 px on a tile whose name runs to two lines. Check: the pill height on the longest-name tile at 1280 px is at least 44 px.
+  5. The filter chips' text colour passes the lobby contrast audit at 390 px under prefers-contrast: more. Check: `audit.cjs contrast --ids lobby` with the setting emulated through `Emulation.setEmulatedMedia` exits 0 (the setting already has rules, UI-V380-1).
+- Next: set 461 takes Vision item 3 (subtitle separator scan).
