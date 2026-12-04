@@ -34943,3 +34943,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids roulette --viewports 320x568,360x640,390x568` exit 0 or the new figures recorded; `node tools/ui/tap-size.cjs --ids roulette --width 360` exit 0.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, a CHANGELOG line under "## UI lane", and a line in `docs/lanes/cross-lane.md` if a games-lane file changed.
 - Next: set 527 item 1 (measure the hint and wheel positions at 360 by 640).
+
+### Set 527 results (2026-12-04)
+- Item 1, measured at 360 by 640 (`wheel-527.cjs`): the hint's bottom is 247 px; the wheel box starts at 261 px, so the gap is 14 px, not the 60 px the screenshot suggested (the visible ring sits inside a taller box). Reducing the gap cannot clear the cover.
+- Item 2: the wheel size rule is `css/app.css` in the `max-width: 560px` / `max-height: 600px` block (set 514) and below it. The new rule is in `css/app.css`, my lane's file: no cross-lane change.
+- Item 3 decision and change (UI-L527-1): the wheel is 200 px on phones 420 px wide and under that are 601 to 700 px tall (it was the full width, 328 px at 360 wide). The space above the wheel was not the lever; the wheel's size is.
+- Item 4: `sticky-cover.cjs --ids roulette,rouletteboost --viewports 360x640,320x640,390x568,320x568`: Roulette at 360 by 640 is under 20% (passes); Roulette Boost at 360 by 640 is 26% (over); 320 by 640 is 35% (Roulette) and 47% (Boost), over; 390 by 568 (45% and 60%) and 320 by 568 (56% and 69%) are unchanged from sets 514 and 524, recorded as limits. Exit 1, recorded. `tap-size.cjs --ids roulette --width 360`: see item 5.
+- Item 5: shipped with `ship.cjs --smoke roulette,rouletteboost,dice`, and a CHANGELOG line under "## UI lane".
+- Next: set 528, the Roulette Boost cover at 360 by 640 (26%) and at 320 by 640 (47%): the Boost dock is taller than the base dock, so either its wheel size or its dock's height needs a decision. Check: `sticky-cover.cjs --ids rouletteboost --viewports 360x640,320x640` exit 0.

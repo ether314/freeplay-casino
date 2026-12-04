@@ -10,6 +10,10 @@ The dice drew a 128 copy on 1x screens, which read 39.5 dB against its master at
 
 The crown and coin symbols on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew 192 copies at about 190 pixels (39.9 and 40.3 dB against their masters). They now draw a 224 crown (45.7 dB) and a 288 coin (52.1 dB) in that window only. The layout is unchanged.
 
+## UI lane: Roulette's wheel is 200 px on taller short phones
+
+- On phones 420 px wide and under that are 601 to 700 px tall, the Roulette wheel is 200 px (it was the full width, 328 px at 360 wide), so the bet dock covers less of it. At 360 by 640 Roulette's cover falls to under a fifth; Roulette Boost falls to 26%. Phones at 568 px tall are unchanged. (UI-L527-1, `css/app.css`.)
+
 ## UI lane: Roulette's bet line holds two rows at 320 px
 
 - At 320 by 568, the Roulette bet line is two rows (it was three): "last" is hidden in Repeat last at 340 px and under, so the button reads "Repeat" there. At 390 px and wider the text is unchanged. The wheel cover falls from 81% to 56% (Roulette) and from 94% to 69% (Roulette Boost); both are still over the 20% limit. (UI-L523-1, `js/games/roulette.js` and `css/app.css`.)
