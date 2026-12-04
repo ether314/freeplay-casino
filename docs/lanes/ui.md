@@ -31973,3 +31973,22 @@ Queue, each with its files and check:
   5. Keno: the bet chips are disabled while the draw runs. Check: each `.chip` disabled during a draw.
 - Next: item 1 of set 422 (roulette Repeat last).
 
+
+## Four-hundred-and-twenty-first set (2026-12-04): disabled states during play pass on roulette, keno, dice and mines
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: roulette Repeat last disabled at load, enabled after one spin.
+- Item 2 PASS: keno Quick pick disabled during the draw (true), enabled after (false).
+- Item 3 PASS: dice ½ and 2× both disabled during a roll.
+- Item 4 PASS: mines all three `.dice-mode` buttons disabled during a live round.
+- Item 5 PASS: keno bet chips disabled during the draw.
+- No css or js change this set; checks only.
+
+## Four-hundred-and-twenty-second set (2026-12-04): five tap-size and fit checks at 320 px (queue)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue for set 423, five items, each with its check:
+  1. Keno: the top row (count, Quick pick, Clear) keeps every control 44 px or taller at 320 px. Check: `tap-size.cjs --width 320 --ids keno`, exit 0.
+  2. Mines: the three mine-count buttons (`.dice-mode`) keep 44 px or taller at 320 px. Check: `tap-size.cjs --width 320 --ids mines`, exit 0.
+  3. Dice: the ½, 2× and Clear tools (`.dice-bet-tools`) keep 44 px or taller at 320 px. Check: `tap-size.cjs --width 320 --ids dice`, exit 0.
+  4. Dice: the three readout stats fit their boxes at 320 px (no value runs out of its box). Check: `arcade-hud.cjs` does not apply here, so measure `.dice-stat` children against `.dice-stat` bounds with a probe; 0 overflows.
+  5. Keno: the pay table (`.kn-pays`) fits in two rows at 320 px with no horizontal scroll. Check: probe `.kn-pays` height at 320 px is at most 100 px and `scrollWidth` equals `clientWidth`.
+- Next: item 1 of set 423 (keno top row tap sizes at 320 px).
