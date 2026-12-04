@@ -33600,3 +33600,19 @@ Queue, each with its files and check:
   4. Keyboard on mines and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
   5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
 - Next: item 1 of set 481 (mines at 360 by 740 after the merges).
+
+## Four-hundred-and-eighty-fourth set (2026-12-04): closes set 481; all five pass; queues set 482
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): mines at 360 by 740, after scrolling 400 px, Start is at 470 to 522 px (unchanged since set 478).
+- Item 2 PASS (measured): dice at 390 by 844, Roll is at 779 to 835 px, in view (unchanged).
+- Item 3 PASS (measured): roulette at 390 by 844, Spin is at 776 to 832 px, in view (unchanged).
+- Item 4 PASS: `audit.cjs keyboard --ids mines,dice`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set. The measurements match the earlier sets, so the layout has not moved since the merges.
+- Queue for set 482, five items, each with its check:
+  1. Lobby hero and section at 360 by 740: the hero's bottom and the filter rows recorded. Check: probe; record.
+  2. Contrast on dice and mines at 360 px is not a tool width; the 390 and 1280 result stands. Check: `node tools/ui/audit.cjs contrast --ids dice,mines`, exit 0 (re-run after the merges).
+  3. Return text on the lobby after the merges. Check: `node tools/ui/return-text.cjs --lobby`, exit 0.
+  4. Name check after the merges. Check: `node tools/ui/name-check.cjs`, exit 0.
+  5. Standing: `text-widows.cjs --widths 390,1280`, exit 0. Check: run it.
+- Next: item 1 of set 482 (lobby hero and filter rows at 360 by 740).
