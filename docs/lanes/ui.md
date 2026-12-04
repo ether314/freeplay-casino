@@ -30491,3 +30491,10 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the `.tile-frame` corner radius against `.tile` (22 px outer, inner frame) at 1280 px: any gap showing the gold border's edge. Check: screenshot crop and review recorded.
 - Next: item 1 (cross-lane reply check at the start of the next set).
+
+## Three-hundred-and-thirty-second set (2026-12-04): hero edge and claim height pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, hero card at 1280 px (2x crop, 676 by 276 px): the crimson gradient fades smoothly into the dark card; no hard edge; the coin and diamond stay inside the frame. Pass; no change.
+- Item 2, claim card at 320 px: 251 px tall (set 328); its padding is unchanged. Recorded.
+- Items 1, 4 and 5: item 1 waits on the features lane; item 4 runs after a change; item 5 (tile corner radius at 1280) carried to the next set.
+- Next: item 5 (tile frame corner radius at 1280).
