@@ -25241,3 +25241,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 4. Result overlap at 360 by 640 (`result-overlap.cjs --width 360 --height 640`). Check: exit 0, recorded.
 5. Text widows on the full list at 320 by 568 (`text-widows.cjs` takes no size; add `--width`/`--height` the way text-spacing got them, defaults unchanged). Check: 0 one-word last lines at 320.
 - Next: twenty-sixth-set item 1 (lobby contrast at 320 by 568).
+
+## UI-W442 result (2026-12-04): thirty-fifth set item 4 (the Add button at 320 px): not reached; queued as a play-through
+- The Add button shows only when the balance is under ₿100.00. Setting a low balance in localStorage did not stick: the store restores the daily amount on load (tried with a minimal save, and with a save dated today), so the page still reads ₿100.00.
+- Decision: do not work around the store's daily top-up. Queued as a check that plays: a bet on Roulette at 320 by 568, repeated until the balance drops under ₿100.00, then the Add button's height, width and fit (play money, a few rounds).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
