@@ -35490,3 +35490,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Arcade table at 320 by 568: the table scrolls inside its own box; check: no page-level horizontal scroll (a probe reads document.documentElement.scrollWidth equal to clientWidth).
   5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0.
 - Next: item 2 of set 541 (dice header at 320 by 568).
+
+
+## Five-hundred-and-forty-second set (2026-12-04): closes set 541; queues set 542 (five new items from the lane goal)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 541 results: item 1 PASS (set 541 header above). Item 2 PASS: dice at 320 by 568: header 66 px, no clipped child, title and "1 to 100 · 96% return" line each fit, page not wider than the viewport. Item 3 PASS: at 1280 by 800 the active lobby filter pill differs from the others by background gradient, a 1 px brighter border, a glow shadow (0 0 16 px) and weight 800 (others 600, no shadow): not colour alone. Contrast on the lobby clean. Item 4 PASS: arcade at 320 by 568: page not wider than the viewport; the table is 286 px inside its 288 px wrapper (overflow-x auto, not scrolling). Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 542, five items, each with its check (start item 1 next):
+  1. Game screen score line on mines at 390 by 844: the "Your numbers" button and the header return line share no overlap; check: a probe reports no pair of visible boxes in `.game-head` overlapping.
+  2. Lobby search at 1280 by 800: the placeholder text and the clear button do not overlap at a long query (30 characters); check: a probe types 30 characters and reads the clear button's left edge against the input text's right edge (no overlap).
+  3. Keno header at 390 by 844: the "102% return" line stays on the same row as the title, or wraps as a whole phrase, never mid-phrase; check: the line's text nodes do not split across more than two lines at 390 (a probe reads the line count).
+  4. Roulette bet dock at 390 by 844: the dock's Spin button is inside the viewport when the dock is sticky after a scroll; check: a probe scrolls the page 300 px and reads the Spin button's bottom at or above 844.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after each of items 1 to 4.
+- Next: item 1 of set 542 (mines header overlap probe at 390).
