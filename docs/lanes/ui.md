@@ -30842,3 +30842,107 @@ Queue, each with its files and check:
   4. Vision: the progress card's heading size at 390 px against the section titles (the `pg-head h1`). Check: both sizes recorded; a change only if the two differ by more than 4 px without a reason in the notes.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the filter chip row at 1024 px).
+- 2026-12-04: Vision 69 PASS: `audit.cjs keyboard` clean across all 281 screens (every visible control reachable, every focused control outlined). Vision 70 PASS by design: reduced motion shortens the roulette spin to 250 ms (`js/games/roulette.js` line 186), not zero; kept. Vision 71 PASS: focus-return clean, 297 dialogs closed by Escape, focus back on the opener. Vision 72 PASS: the lobby filter chips are a roving tablist (only the selected chip in the tab order, arrows move between them), all named.
+- Queue set 308 closed (Vision 69 to 73). Vision 74 to 78 (new, fresh angle: colour contrast and a small screen):
+  - Vision 74: the roulette result text contrast meets 4.5:1 at 390 by 844. Check: `node tools/ui/audit.cjs contrast --ids roulette` exits 0 (run in the background, about four minutes).
+  - Vision 75: the keno number cells keep 44 px tap targets at 320 by 568. Check: `node tools/ui/tap-size.cjs --width 320` names no keno cell below 44 px (the keno cells may be smaller; if so, record the size and the fix).
+  - Vision 76: the mines grid stays inside the phone's width at 320 by 568. Check: `node tools/ui/audit.cjs --ids mines --widths 320` exits 0.
+  - Vision 77: the crash chart's axis labels are at least 9 px at 390 by 844. Check: the smallest SVG text on crash, scaled to CSS px, is 9 px or more.
+  - Vision 78: the lobby's category chips have 44 px height at 320 by 568. Check: `.filter` height is 44 px or more at 320 by 568.
+- Next: Vision 74 (roulette contrast, background run).
+
+
+## Three-hundred-and-fifty-ninth set (2026-12-04): desktop chips, 1280 focus ring pass; progress heading kept; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the filter chips at 1024 px: five chips in one row, widest 196 px, row 800 px wide. Pass; no change.
+- Item 3, keyboard focus on a tile's link at 1280 px (reached by Tab): `:focus-visible`, a solid 3 px white outline. Pass; no change.
+- Item 4, the progress card's level line ("Level 1 · Newcomer") is 20.8 px, against the section title's 26 px at 390 px: they are different roles (a level line inside the card, and a section heading on the page), so the 5 px gap has a reason and is kept. No change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby at 1280 px, the hover state of a filter chip (`.filter:hover`) against the selected chip's brass: the hovered unselected chip must not look selected. Check: the hover colours recorded; a change only if the hovered chip's background matches `.filter.on`.
+  3. Vision: the lobby's `tile-blurb` text colour against the tile frame at 390 px: contrast recorded (4.5:1 for normal text). Check: ratio recorded; a change only if below 4.5:1.
+  4. Vision: the reduced-motion check on the tile `:hover` lift at 390 px (no hover on touch, so the check is the media query only): the lift is removed under `prefers-reduced-motion: reduce`. Check: the computed transform under the media emulation recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the hovered unselected chip against the selected chip at 1280 px).
+
+## Three-hundred-and-sixtieth set (2026-12-04): hovered chip stays distinct from selected; blurb contrast and reduced-motion hover pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the hovered unselected chip at 1280 px: the background stays the translucent rest fill; only the border (gold, 0.75 alpha) and the label (gold `#f8df9c`) change. The selected chip is brass-filled with dark text. They stay distinct. Pass; no change.
+- Item 3, the tile blurb at 390 px: `rgb(217, 207, 191)` at 13 px on the lobby's dark ground (the tile itself is transparent). Against the darkest ground the lobby uses (near black) the ratio is about 12:1; against a mid purple (`#3a2390`) about 7:1. Both above 4.5:1. Pass; no change.
+- Item 4, the tile hover under reduced motion at 390 px: the transform is `none` with the media query on. With no preference at 390 px there is no lift (`matrix(1, 0, 0, 1, 0, 0)`); the hover lift is a desktop-width rule (set 340 measured it at 1280 px, 8 px lift), so the phone case is not a lift to compare. Pass for the reduced-motion case; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's game tiles at 1280 px under reduced motion: the tile entrance animation (if any) is off. Check: the animation name and duration under the media query recorded (none, or removed).
+  3. Vision: the ENTER pill's text contrast against its brass fill at 390 px (`.tile-play`). Check: the ratio recorded against 4.5:1.
+  4. Vision: the progress card's `.pg-open` focus ring at 390 px (keyboard). Check: the outline width recorded (2 px or more).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the tile entrance animation under reduced motion at 1280 px).
+- 2026-12-04: Vision 74 PASS: contrast audit roulette clean (390 and 1280). Vision 78 PASS: lobby filter chips 44 px tall at 320 by 568.
+- Open in set 308: Vision 75 (keno tap size at 320), 76 (mines width at 320), 77 (crash chart text size at 390). Next: Vision 75.
+
+
+## Three-hundred-and-sixty-first set (2026-12-04): tile entrance, ENTER contrast and progress focus ring pass; queue closed and rewritten
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, tile entrance under reduced motion at 1280 px: the tiles have no entrance animation (`animation-name: none` in both modes); the transition is 0.2 s without the preference and effectively 0 s (1e-05 s) with it. Pass; no change.
+- Item 3, the ENTER pill at 390 px: `#2b1700` on the brass gradient, 16 px, the same stops as the chip (set 348): lowest 5.2:1 (the darkest stop), above 4.5:1. Pass; no change.
+- Item 4, the progress card's `.pg-open` focus at 390 px: `:focus-visible`, a solid 3 px light-gold outline. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's first screen at 320 by 568 px: the hero's H1 and eyebrow sit inside the first 300 px. Check: the top of the H1 and the bottom of the eyebrow recorded.
+  3. Vision: the lobby's page title in the browser tab (`document.title`) names the lobby: "Freeplay" plus a short descriptor. Check: the title text recorded; a change in index.html only if it is missing the product name.
+  4. Vision: the `.tile-play` pill press at 1280 px with the mouse held on the pill's lower half. Check: the 2 px offset recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the hero's H1 and eyebrow at 320 by 568 px).
+- 2026-12-04: Vision 75 PASS: keno's 80 cells are 49 px at 320 by 568 (none under 44). Vision 76 PASS: mines and minesboost audit clean at 320. Vision 77 NOT APPLICABLE: the crash screen draws no chart text (`js/games/crash.js` has no canvas or text drawing; the multiplier is HTML), so there is nothing to size. Closed; the premise was wrong.
+- Queue set 308 closed (Vision 69 to 78 except 77, which is closed as not applicable). Vision 79 to 83 (new, fresh angle: a shared screen and a slow phone):
+  - Vision 79: the lobby's tile art has alt text or an accessible name at 390 by 844. Check: every tile link or button has a non-empty name.
+  - Vision 80: the roulette result line announces once per spin, not per tick. Check: `.rl-msg` has `aria-live` polite only, and its text changes once per spin in a scripted spin.
+  - Vision 81: the bet dock's total bet is named for screen readers on keno. Check: `.kn-count` or the bet amount has a name in the accessibility tree.
+  - Vision 82: the lobby first paint has no layout shift above 0.1 at 390 by 844. Check: measured cumulative layout shift from load to 2 s is 0.1 or less.
+  - Vision 83: the win banner does not block the Spin button for more than 1.5 s at 390 by 844. Check: the banner's `pointer-events` and its lifetime are under 1.5 s, or it is dismissible on tap.
+- Next: Vision 79 (lobby tile names at 390 by 844).
+
+
+## Three-hundred-and-sixty-second set (2026-12-04): hero top, tab title and ENTER lower-half press pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby's first screen at 320 by 568 px: the eyebrow starts at 160 px and the H1 ends at 256 px, both well inside the first 300 px. Pass; no change.
+- Item 3, the browser tab title is "Freeplay", which names the product. Pass; no change to index.html.
+- Item 4, the ENTER pill held on its lower half at 1280 px: `translateY(2px)`, the same as the centre press. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's hero coin (`.hero-3d`) at 1280 px: it sits inside the hero card's bounds with no clip. Check: the coin's box against the card's box recorded; a change only if it is clipped.
+  3. Vision: the lobby's footer links (if any) at 320 px: tap targets 44 px or more. Check: heights recorded.
+  4. Vision: the first game tile's title at 1280 px when the progress card is above it: the tile's top after scrolling into view. Check: the tile's top offset recorded (no change; the placement is the features lane's).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the hero coin's bounds at 1280 px).
+
+## Three-hundred-and-sixty-third set (2026-12-04): hero coin is not clipped at 1280 px; queue carried
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the hero coin at 1280 px: its canvas box (563 to 832 px) runs 18 px past the hero card's right edge (814 px), and the card has `overflow: hidden`. The screenshot of the card shows the coin whole and inside the gold frame: the canvas box is larger than the coin, and the coin itself is not clipped. Pass; no change. (The translucent pink shape on the coin's top-left is the art lane's rendering, not a clip.)
+- Item 1: no features reply on the progress card. Items 3 and 4 and item 5 (audit) carried to the next set; no change in this set.
+- Next: item 3 (the footer link tap heights at 320 px).
+
+## Three-hundred-and-sixty-fourth set (2026-12-04): footer tap target and first-tile offset recorded; queue rewritten
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the lobby footer control at 320 px ("Play money"): 121 by 44 px. Pass; no change.
+- Item 4, the first game tile at 1280 by 800 px: its top is at 886 px, below the fold (set 354 recorded the same offset, with the progress card above it). Recorded as the features lane's placement, no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's "Gaming Floor" section title and its underline at 320 px: the title is 22 px (the small rule) and the underline does not clip under the chip row. Check: the title's and rule's boxes recorded.
+  3. Vision: the lobby's tile press on touch (`:active` with a touch start) at 390 px: the press state appears on touch-start, not only on touch-end. Check: `:active` recorded during a touch hold.
+  4. Vision: the game search input's height at 390 px (44 px or more). Check: the height recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the section title and underline at 320 px).
+
+## Three-hundred-and-sixty-fifth set (2026-12-04): section title clear of the chips at 320 px; search input 46 px at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, "Gaming Floor" at 320 by 568 px: 22 px, box 1260 to 1294 px; the chip row starts at 1310 px, so the title is clear of the chips by 16 px. The 96 px gold rule sits under the title's left edge. Pass; no change.
+- Item 4, the game search input at 390 px: 46 px tall. Pass; no change.
+- Item 3 (touch-start `:active`): carried. Playwright's touchscreen API taps but does not hold a touch, so the measure needs a CDP touch-start with no end; it is queued for the next set rather than measured with a mouse, which would not show the touch path.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Next: item 3 (touch-start press via CDP `Input.dispatchTouchEvent`, touchStart only, then read `:active`).
