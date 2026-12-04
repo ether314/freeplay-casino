@@ -30461,3 +30461,15 @@ Queue, each with its files and check:
 - Item 3, claim card at 320 vs 390 px: 251 px vs 218 px; the progress card 565 px vs 546 px. Recorded.
 - Items 4 and 5: no change made this set; item 5 (search at 320: 46 px, 16 px text) carried.
 - Next: item 5 (search at 320: height and text size).
+
+## Three-hundred-and-twenty-ninth set (2026-12-04): title sizes pass; the progress card decision is still the features lane's
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Checked the cross-lane log: the features lane has not replied to the 2026-12-03 and 2026-12-04 requests on the progress card (cross-lane.md lines 418 and 668). Its placement is the features lane's decision; the ui lane does not move it. Each request names the re-measure the ui lane will do after a change.
+- Item (Vision), `title-sizes.cjs`: exit 0. At 320, 390 and 1280 px every game title uses at most two font sizes (22 and 22.4 px at 320; 26 and 22.4 at 390; 26 and 30.4 at 1280). Pass; no change.
+- Next queue, five items, each with its check:
+  1. Watch cross-lane.md for the features lane's reply on the progress card (read at the start of each set). Check: the reply or "no reply" recorded.
+  2. If a reply moves the card, re-measure the first tile at 320 and 390 px and record both. Check: both numbers recorded.
+  3. `text-widows.cjs --widths 320` exit 0 (run after any text change).
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 (run after any layout change).
+  5. Vision: the Your numbers dialog's last line under Close at 390 px (the art lane's note of 2026-12-03). Check: `dialog-widows.cjs` exit 0 recorded.
+- Next: item 5 (dialog-widows check for Your numbers).
