@@ -25749,3 +25749,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 4. Focus return at 844 by 390 (`focus-return.cjs --width 844 --height 390`, a phone held sideways). Check: exit 0, recorded.
 5. Title check and name check after the twenty-eighth set's copy change (`title-check.cjs`, `name-check.cjs`). Check: exit 0, recorded.
 - Next: twenty-ninth-set item 1 (tap-size at 390 by 664).
+
+## Eighty-fifth set (2026-12-04): Vision item 1 checked (lobby tile row gap, 390 vs 1600 px)
+- Row gap between tile rows: 20 px at 390 by 844 (7 gaps measured) and 20 px at 1600 by 900 (2 gaps). The difference is 0, within the 8 px limit. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-sixth set, Vision item 2 (dice felt centring in its 1004 px game column at 1600 px, within 4 px).
