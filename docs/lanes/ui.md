@@ -25748,3 +25748,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Row gap between tile rows: 20 px at 390 by 844 (7 gaps measured) and 20 px at 1600 by 900 (2 gaps). The difference is 0, within the 8 px limit. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-sixth set, Vision item 2 (dice felt centring in its 1004 px game column at 1600 px, within 4 px).
+
+## Eighty-sixth set (2026-12-04): Vision item 2 checked (dice felt centring at 1600 px)
+- Dice at 1600 by 900: the `.game` column is 1004 px wide and the felt is 780 px, with its centre exactly on the column's centre (offset 0 px). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-seventh set, Vision item 3 (lobby section headings at 1600 px: at least 24 px above each `.section-head`).
