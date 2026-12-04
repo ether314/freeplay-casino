@@ -35810,3 +35810,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby's game count line (the search field's neighbour) is one line at 390 (check: Range line count on the count element is 1, where one exists).
   c. The arcade `.mg-stat span` labels stay one line at 320 with a 120 percent root (check: Range line count on each label is 1).
 - Next: item 1 of set 584 (Progress bar label and value at 320).
+
+
+## Five-hundred-and-eighty-third set (2026-12-04): closes set 583; queues set 584 (dice slider at 390, hero widows at 390, landscape Recent row)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 583 results (no css or js change this set beyond UI-J582-1): item 1 PASS: the four Recent chips at 390 with a 120 percent root have 0 overflow (heights 44, 44, 63, 63). Item 2 PASS: keno header "Pick 10 of 80 · 96% return" is one line at 390 with a 120 percent root. Item 3 PASS: `audit.cjs --widths 320,390` exit 0, clean.
+- Note on the notes file: a concurrent ui session wrote its own sets 581 and 582 into `docs/lanes/ui.md` (two blocks with the same numbers as mine). Both are kept; history is not rewritten.
+- Queue for set 584, three items, each with its check (start item 1 next):
+  1. Dice slider at 390 with a 120 percent root is at least 44 px tall: the visible `input[type=range]` height is at least 44.
+  2. Lobby hero paragraph at 390 with a 120 percent root has no one-word last line: `text-widows.cjs --widths 390` reports 0.
+  3. Recent row on the landscape phone size 844 by 390 has no sideways scroll: `landscape-check.cjs --ids lobby` reports sideways 0 (the first-tile rows are the recorded limits).
+- Vision (new, for when set 584 closes): the Recent row chip focus outline stays visible at 320 (check: `:focus-visible` outline width 2 px on a focused `.jump-chip`); the lobby filter labels keep their counts at 320 with a 120 percent root (check: `.filter` text includes a number, and no overflow); the arcade "← Lobby" link is at least 44 px tall at 390 (check: `tap-size.cjs --width 390 --ids arcade` exit 0).
+- Next: item 1 of set 584 (dice slider at 390).
