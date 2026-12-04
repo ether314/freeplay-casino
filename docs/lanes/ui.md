@@ -29085,4 +29085,6 @@ Queue, each with its files and check:
 - Next: the eight multi-step games are the games lane's (cross-lane.md); the ui lane's next Vision item is the same keno flow at 320 px.
 - Keno keyboard flow at 320 by 568 (set 254): ten numbers by Enter, Tab to Play, Enter. Focus returns to Play after the draw (the page top for about 1.5 seconds, then Play). PASS, no change.
 - Next: the ui lane's next Vision item: the bet dock's focus at 320 px across the sticky-dock games with the keyboard (Tab to the bet chips and the main action at 320, and check each stop is visible). Probe: dock390.cjs at W=320 already covers this (set 250 passed); the keyboard-only walk to the main action is the new part.
+- Roulette keyboard flow at 320 by 568 with the fix (set 255): Tab to Red, Enter, Tab to Spin, Enter; focus lands on Repeat last after the round. PASS. (The earlier 320 run was before the roulette fix; this one is the check that counts.)
+- Next: the ui lane's keyboard walk to the main action on the other sticky-dock games at 320 px (crash, mines, sicbo, pickthree): their main action is reached by Tab, so the walk is a Tab-to-main-action check with the focused stop visible; probe next run.
 
