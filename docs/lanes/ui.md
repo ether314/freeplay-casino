@@ -25011,3 +25011,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the search clears on return, and the category (UI-W430) stays. A search is a one-off query; the category is a place the player chose. Recorded, not changed.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twenty-eighth set item 2 (Your numbers heading on screen at 390 by 844).
+
+## UI-W432 result (2026-12-04): twenty-eighth set items 2 and 3 (pass, no change)
+- Item 2 ("Your numbers" heading on screen when opened, 390 by 844): 280 of 280 dialogs. Pass.
+- Item 3 ("Jump to the games" at 390 by 760): the games heading lands at 140 px and the first tile at 402 px, both on screen. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 4 (tile PLAY tap opens its game, 12 tiles at 390 by 844) and 5 (chip rows against the result line, six chip games).
