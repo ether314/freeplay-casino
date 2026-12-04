@@ -32514,3 +32514,15 @@ Queue, each with its files and check:
 - Decision: no change. 28 px is above the WCAG 2.2 AA target size of 24 px; the 44 px rule in the lane covers buttons and links. Recorded in cross-lane.md as a closed request, with the one-line change the games lane can make if it wants 44 px.
 - Vision items 1 to 4: 1 (landscape lobby) and 3 (wheel labels) are the art and games lanes' measurements; 4 is parked on the art lane. Nothing is open in the ui lane's files.
 - Next: set 443 re-checks the landscape scroll (Vision item 1, `landscape-check.cjs --ids roulette,dice`) on the merged main, then writes five new Vision items if nothing is open.
+
+## Four-hundred-and-forty-third set (2026-12-04): Vision item 1 passes; five new Vision items
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision item 1, the landscape check on roulette and dice (844 by 390 and 667 by 375): `landscape-check.cjs --ids roulette,dice`: 4 screens, sideways 0, main action below the viewport 0, Close out of reach 0. Exit 0. Pass.
+- Vision items 1, 2, 5 closed; 3 is the games and art lanes' wheel measurement (not in the ui files); 4 is parked on the art lane (set 439).
+- New Vision list, five items, each with its check:
+  1. The lobby's tap targets at 768 px (the tablet width the lobby uses two columns at). Check: `tap-size.cjs --ids lobby --width 768`: 0 under 44 px, or each one recorded with its reason.
+  2. The lobby hero's text inside its card at 320 px (the eyebrow, title and copy must sit inside the card's edges with the 16 px gutter). Check: a Playwright measure of `.hero-text` children against `.hero-card` at 320 px: none outside, and the gutter 16 px or more.
+  3. The lobby search box's placeholder fits at 320 px. Check: a measure of the `.game-search` input's scrollWidth against clientWidth at 320 px: equal (no clipped placeholder).
+  4. The lobby's filter chips at 768 px read as one or two even rows. Check: a count of distinct chip tops at 768 px: 2 or fewer rows, and the last row holds at least two chips.
+  5. The Vault Rush Hold & Win board (art lane's feature, measured by ui): `node tools/playtest/vaultrush-bonus.cjs` exits 0 at 390 px and reports no coin value wider than its coin. Check: exit 0 with the printed fit line. (It takes several minutes; run it in the background with a wait on its exit.)
+- Next: set 444 takes Vision item 1 (lobby tap targets at 768 px).
