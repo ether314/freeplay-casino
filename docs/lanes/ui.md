@@ -27336,3 +27336,18 @@ Queue, each with its files and check:
   - UI-L185-1: at phone heights (568 px or less), keep the Your numbers dialog's Close button in view. Check: at 320 by 568, Close is inside the viewport after the dialog is scrolled to its top (probe Close's rect), and no dialog content is hidden by it. Files: css/app.css (a short-height rule for the modal action row) or js/ui.js if the action row is not sticky.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-L185-1 (the sticky Close at short heights).
+- Item 2 PASS (390): ArrowDown from the search field reaches the grid (#/slots); ArrowLeft at the first tile stays there; ArrowRight moves on; ArrowDown moves a row. No wrap. (Shipped with 2ea8607f.)
+- Next: seventieth-set item 3 (the count line after a filter change).
+- Item 3 (count line after a filter change): already PASS from the sixty-first set item 2 ("3 games match gem in Slots"). Not re-run.
+- Item 4 (no-match line focus): covered by sixty-second item 2 (Clear search by keyboard, focus stays in the field). Not re-run.
+- Item 5 (Home on the grid): not run. Next, in the seventy-first set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventy-first set (2026-12-04): grid keys
+- Item 1 PASS (390): Home on the tile grid moves focus from #/blackjack to the first tile, #/slots (js/lobby.js line 317 handles Home and End in the grid). 
+- Next: seventy-first item 2: End on the grid goes to the last tile shown (check: the last tile in the filtered list). Then item 3: with the Free play filter, the grid's arrow keys stay inside the filtered tiles (no focus on hidden tiles).
+- Item 2 PASS (390): End on the grid goes to the last shown tile.
+- Item 3 PASS (390): with the Free play filter (18 tiles) End lands on #/memory, a shown tile; no focus on a hidden tile.
+- Next: seventy-second set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
