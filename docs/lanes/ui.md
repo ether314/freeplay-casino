@@ -34700,3 +34700,13 @@ Queue, each with its files and check:
 - Set 514 results (2026-12-04): items 1 to 4 PASS: a probe at 320 by 568 of each game's bet row against its dock's edges, with no item outside its dock on mines (dock 16 to 304 px), roulette (26 to 294), blackjack (22 to 298) and dice (16 to 304). Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 515 to be queued at the start of the next pass.
+
+## Five-hundred-and-fifteenth set (2026-12-04): closes set 514 (bet rows fit at 320 px); queues set 515 (the smallest phone's lobby, slots, crash and wheel)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 515, five items, each with its check:
+  1. Lobby's first game tile at 320 by 568: screenshot at 2x read by eye for the tile's name, badge and Enter button; record. Check: the screenshot is read and the line is written.
+  2. Slots at 320 by 568: a probe reads Spin's bottom against 568 px; record the height limit (the art lane's stage, set 469). Check: the bottom is recorded, and the line says whether the limit is the known one.
+  3. Crash at 320 by 568 during a climb: screenshot read by eye; record. Check: as item 1.
+  4. Lucky Wheel at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 515 (the lobby's first tile at 320 by 568).
