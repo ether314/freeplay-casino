@@ -35084,3 +35084,12 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Audit after items 1 and 2: `node tools/ui/audit.cjs --widths 320,390`, exit 0. A new wrap or overflow is recorded and the change reverted for that selector.
   4. Lobby at 120 percent root: `node tools/ui/landscape-check.cjs --ids lobby` is not the check here; use the title-lines probe from set 561 item 3 extended to the blurbs (at most 3 lines each on the first six tiles at 390 by 844).
 - Next: item 1 of set 562 (rem sizes for the tile blurbs and hero paragraph).
+
+### Set 531 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids roulette,rouletteboost --width 390`: 110 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids roulette,rouletteboost --widths 390,768`: clean, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --ids roulette,rouletteboost --viewports 390x844,768x1024`: 0 covers, exit 0. Pass. The 390 by 844 and 768 by 1024 sizes are not touched by the 340 and 420 px bands.
+- Item 4, read Roulette at 390 by 844 (`roulette-531-390x844.png`): the wheel whole, hint on one line, dock below with chips, TOTAL BET, Undo, Clear, Repeat last and Spin in view. No defect found.
+- Item 5, read Boost at 390 by 844 (`rouletteboost-531-390x844.png`): as item 4; the title wraps to two lines ("European / Roulette Boost"), expected for its longer name. No defect found.
+- No code change, so no CHANGELOG entry.
+- Next: set 532 is not written yet. Before the next run: write set 532 with five concrete items; the open Roulette limits are recorded in sets 524, 530 and 531.
