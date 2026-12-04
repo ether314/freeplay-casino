@@ -34616,3 +34616,22 @@ Queue, each with its files and check:
   4. The lobby's arcade page at 320 by 568: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 512 (blackjack's result after a stand at 360 by 740).
+
+### Set 495 results (2026-12-04)
+- Item 1, `picture-gap.cjs --min 10`: 100 pictures on 283 routes, 0 closer than 10 px, exit 0. Pass.
+- Item 2, `fold-check.cjs`: 278 action buttons measured, 0 below the fold, 101 stages, 0 gaps outside 8 to 24 px, exit 0. Pass.
+- Item 3, `text-widows.cjs` at 320, 390 and 1280: 4,641 paragraphs and titles, 0 one-word last lines, exit 0. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390`: 9 arcade routes, no overflow or null text, exit 0. Pass.
+- Item 5, `return-text.cjs`: 240 routes with a header return, 220 body returns checked, 0 mismatches, exit 0. Pass.
+- Lesson: five sets in a row passed every sweep. Sets 496 on are visual reviews of real screenshots, which can find defects that the sweeps do not measure.
+- No css or js changed in set 495. Notes only.
+
+## Set 496 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Read the lobby at 390 px (6 screenshots from `audit.cjs shots --after lobby --count 6 --out $SCRATCH/shots-496`) and write down every visual defect in the notes, or "none". Check: the note lists each defect, with the file that would fix it.
+  2. Read the lobby at 1280 px the same way. Check: as item 1.
+  3. Read the Keno and Mines screens at 390 px. Check: as item 1.
+  4. `node tools/ui/small-text.cjs --below 12 --width 768` reports 0 text elements under 12 px. Check: the first line of its output says 0.
+  5. `node tools/ui/audit.cjs --ids lobby --widths 320` exit 0. Check: exit 0.
+- Next: set 496 item 1 (the lobby at 390 px, read screenshot by screenshot).
