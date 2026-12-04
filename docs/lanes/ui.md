@@ -25672,3 +25672,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - All 5 filter pills on the lobby at 390 by 844 are 44 px tall (none under 44 px). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eightieth set, Vision item 2 (slots screen at 390 px: `audit --ids slots --widths 390` clean).
+
+## Eightieth set (2026-12-04): Vision item 2 checked (slots at 390 px)
+- `audit --ids slots --widths 390`: `AUDIT: clean (1 game screens and the lobby)`, exit 0. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-first set, Vision item 3 (dice at 1280 px: "← Lobby" and "Your numbers" on one row, no overlap by a 2D intersection test on `.game-head` children).
