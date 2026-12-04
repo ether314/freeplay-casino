@@ -32484,3 +32484,19 @@ Queue, each with its files and check:
   4. Text widows on the lobby at 1280. Check: `node tools/ui/text-widows.cjs --widths 1280`, exit 0.
   5. Picture gap on the merged main. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
 - Next: item 1 of set 442 (keyboard on the lobby and dice, keno).
+
+## Four-hundred-and-forty-fifth set (2026-12-04): closes set 442; all five pass; queues set 443
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs keyboard --ids lobby,dice,keno`, clean on 3 screens.
+- Item 2 PASS: `tap-size.cjs --width 320` on the nine arcade routes, 72 targets, 0 under 44 px.
+- Item 3 PASS: `arcade-hud.cjs --widths 320`, 9 routes, no overflow or null text.
+- Item 4 PASS: `text-widows.cjs --widths 1280`, 1548 paragraphs and titles, 0 one-word last lines.
+- Item 5 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 443, five items, each with its check:
+  1. Lobby filter tabs at 390 px: each tab 44 px tall or taller. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby`, exit 0.
+  2. Lobby search clear at 390 px: a pseudo-element (see set 424), so the check is the rule in css/app.css:965 (44 by 44 px), re-read after the merges. Check: `grep -n "search-cancel-button" css/app.css` shows width and height 44px.
+  3. Dice and keno at 390 px: the readout stats fit. Check: `node tools/ui/arcade-hud.cjs` is not for these; probe `.dice-stat` children against `.dice-stat` bounds; 0 overflows.
+  4. Roulette at 390 px: the bet dock is above the fold with the Spin button. Check: `node tools/ui/fold-check.cjs` lists no roulette.
+  5. Standing: small text on keno and dice at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,dice`, exit 0.
+- Next: item 1 of set 443 (lobby filter tabs at 390 px).
