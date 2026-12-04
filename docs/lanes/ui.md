@@ -27194,3 +27194,15 @@ Queue, each with its files and check:
 - Paytable button: named "Paytable"; opens a role=dialog labelled "Gem Rush paytable"; but has no `aria-haspopup`. The button is created in six games-lane files, so it is a request, not a ui change: logged in `docs/lanes/cross-lane.md` as an open request to the games lane. No change here.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the remaining candidates from the 179th set: the names of the chips on dice; the close button name in "Your numbers"; and the lobby header icon-only buttons (sound, music, menu). Each a probe, then one fix if it fails.
+
+## Sixty-second set results (2026-12-04)
+- Item 2: PASS. At 320 by 568, Tab from the search field reaches "Clear search" on a no-match query; Enter empties the field and focus stays in the field.
+- Item 3: PASS. A reload at 390 by 844 starts with an empty field after a "dice" search (the query lasts for the page visit only, as decided).
+- Set 62 complete: items 1 to 3 done.
+
+## Sixty-third set (2026-12-04), each with its check
+1. Tab order check at 1280 by 800: Tab from the slash-focused field reaches the first tile in the grid (no focus trap). Check: the next focused element after the field is a tile link, with the query still "dice".
+2. The lobby count line after a round trip is read by a screen reader: the count line has a live region or is announced on return. Check: the count line element has role="status" or aria-live (grep js/lobby.js). If missing, add aria-live="polite" to the count line; file js/lobby.js, UI-W63-2.
+3. Record the reload decision above as final (done in set 62 item 3).
+- Next: sixty-third-set item 1 (Tab from the field reaches the first tile).
+
