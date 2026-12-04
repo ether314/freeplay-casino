@@ -23880,3 +23880,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby: `return-text.cjs --lobby` agrees with the tile returns. Check: exit 0.
 5. Game screens: the Paytable dialog on roulette (if present) names the game (UI-W395-1 holds on slots). Check: roulette Paytable heading contains "Roulette" or is absent.
 - Next: UI-W425-1.
+
+## UI-W425 results (2026-12-04)
+- 1. Progress card on the lobby after one visit: no `.pg-card` or `.progress-card` in the lobby DOM in this probe. The card is not on the lobby route for this profile; open as UI-W426-1 (find where it is mounted before judging its headings).
+- 2. Its heading order: not measurable until item 1 is resolved. Open.
+- 3. Roulette chip names: every one matches `Chip ₿d.dd`. Pass.
+- 4. `return-text.cjs --lobby`: 254 tiles state a return, 240 compared with the header, 4 with the note, 0 mismatches, exit 0. Pass.
+- 5. Roulette Paytable: not probed in this pass. Open.
+
+## Section UI-W426: finish UI-W425
+1. Find where the progress card is mounted (grep `pg-card` / progress feature in js/features/progress.js and js/lobby.js). Check: the route or panel that shows it, recorded in notes.
+2. Probe the progress card's heading order on that route. Check: heading list is in order.
+3. Probe roulette for a Paytable button and its heading. Check: heading contains "Roulette" or the button is absent.
+- Next: UI-W426-1.
