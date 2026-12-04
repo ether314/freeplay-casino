@@ -24433,3 +24433,28 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Remaining: fold-check and press-sweep also read the list; run them next.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twentieth-set item 4 (fold-check and press-sweep over the list, which now includes the three pages).
+
+## UI-W404 result (2026-12-04): the Paytable gap from UI-W403 is closed for the routes that have one
+- Mapped the Paytable opener: a visible control whose text contains "Paytable". Scanning all 280 routes at 390 px found 13 routes with one: slots, gem3d, slotsboost, vaultboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gemhd. The other games (wheel, keno, roulette and the rest) have no Paytable control, so the UI-W403 gap was the wrong test for them, not a missing dialog.
+- Checked the 13 Paytable dialogs at 320 by 568: each dialog is 288 px wide; no element inside it crosses the dialog edge; the page stays 320 px wide. Clean.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirteenth Vision set is open. Candidate checks: (1) the 13 Paytable dialogs at 360 by 640 and 844 by 390 (same loop, two more sizes); (2) "Your numbers" at 320 px for overflow (focus-return covers it at 390 only); (3) the wheel dock result line at 360 by 640 (result-overlap at 360 by 640, not yet run).
+
+## UI-W405 result (2026-12-04): thirteenth Vision set, items 1 and 3
+- Item 3, `result-overlap.cjs --width 360 --height 640 --ids wheel`: clean, 1 pass, 0 overlaps.
+- Item 1, the 13 Paytable dialogs at 360 by 640: no element crosses its dialog edge in any of the 13; the page stays 360 px wide. Clean.
+- Decision: no change for either.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 2, "Your numbers" at 320 px for overflow (open it on a sample of routes, check contents against the dialog).
+
+## Thirteenth Vision set (2026-12-04): queue with checks
+1. Paytable dialogs at 360 by 640 (13 routes). DONE, clean (UI-W405).
+2. "Your numbers" at 320 px: contents inside the dialog, sampled on 12 routes. Check: script in the scratchpad; outcome recorded.
+3. Wheel result line at 360 by 640. DONE, clean (UI-W405).
+
+## UI-W406 result (2026-12-04): thirteenth Vision set, item 2 ("Your numbers" at 320 px)
+- Opened "Your numbers" on 12 routes (lobby, wheel, keno, roulette, sicbo, mines, dice, crash, horses, blackjack, slots, bingo) at 320 by 568. Each dialog is 288 px wide; no element crosses its edge (0 on every route); the page stays 320 px wide. Clean.
+- Decision: no change. The thirteenth Vision set is complete (items 1 to 3, all clean).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the fourteenth Vision set from the lane goal and start item 1. Candidates with no check run yet: the tile grid at 1280 by 800 for a card wider than its column; the lobby search at 320 px with a long query (the search count line); the Paytable dialogs' close button at 320 px (reachable without scrolling).
