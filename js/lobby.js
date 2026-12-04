@@ -27,7 +27,8 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 // queue 353 item 1 (art lane): the crown and the seven take a 256 px copy on 2x phones too. The 288 copies drew 1.52 times their 189 device px on a 320 phone
 // (the parked sprite-ratio rows). The crown-256 (42 KB, 45 KB for the 288) reads 49.3 dB at 189 px, 48.0 at 200, 46.4 at 214 and 41.5 at 248 (the hero's crown, 1.03 times);
 // seven-256 (18 KB, 21 KB for the 288) reads 52.4 dB at 189 px and 46.6 at 248.
-const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)';
+// queue 407 item 18 (art lane, cross-lane change for the ui lane): on a 3x landscape phone (height 500 px or less) a symbol tile draws 82 to 84 CSS px (247 to 253 device px), so the 107 px estimate asked for the 384 copy at 1.52 to 1.55 times; 85 px asks for the crown's 256 copy (1.0 times) and the other symbols' 288 copy (1.14 times)
+const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, (min-resolution: 2.5dppx) and (max-height: 500px) 85px, min(30vw, 107px)';
 // queue 393 item 2 (art lane, cross-lane change for the ui lane): the centre diamond of the slot and Gem Rush 3D tiles draws 124 CSS px (`.art-slots .sym.sym3d.c`), not the
 // tile's 107. At 412 by 915, 2.625 dppx, the 107 sizes took the 288 copy for 333 device px (0.86 times, an upscale: diamond-288 at 337 px read 36.4 dB). The centre takes the
 // tile's copies (136 at 1x, 192 at 1.25x, 224 at 1.4 to 1.55x, 288 or 384 above) and never the 512 hero copy, so it reads the same copies as a tile at its own size.
@@ -82,7 +83,7 @@ export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c', CENTRE_SIZES), sym3('seven', 'r'));
 // the HD tile: its own three gems (art lane, eighty-fifth queue), so it does not read as the same tile as Gem Rush 3D
-export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c', '126px'), sym3('topaz', 'r'));  // the centre star draws 126 CSS px at 1366 and 1920 (not the 107 of the default), so at 1.75x it took the 192 copy at 0.87 (queue 378 item 2)
+export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c', '(min-resolution: 2.5dppx) and (max-height: 500px) 85px, 126px'), sym3('topaz', 'r'));  // the centre star draws 126 CSS px at 1366 and 1920 (not the 107 of the default), so at 1.75x it took the 192 copy at 0.87 (queue 378 item 2)
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
