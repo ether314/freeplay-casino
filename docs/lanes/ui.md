@@ -27505,3 +27505,11 @@ Queue, each with its files and check:
 - Next: seventy-seventh set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-seventh set (2026-12-04): five Vision items with checks
+1. PASS (390 by 664): a click on the backdrop closes the Paytable.
+2. PASS (320 by 568): the Numbers dialog fits the viewport (top 28, bottom 540 of 568) and scrolls inside itself (overflow auto).
+3. Reduced motion: the backdrop fade is off under prefers-reduced-motion (check: the .modal-backdrop animation is none or near zero).
+4. Dialog focus trap at 390: Tab from the last control in the Numbers dialog does not leave the dialog (covered by seventy-fifth item 5 and seventy-sixth item 1; re-run once the set is swept).
+5. The Numbers dialog's Save button is reachable at 320 by 568 without leaving the dialog (check: Save's box is inside the dialog's visible area).
+- Next: seventy-seventh-set item 3 (reduced motion on the backdrop).
+
