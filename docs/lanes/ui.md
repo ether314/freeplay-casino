@@ -30414,3 +30414,16 @@ Queue, each with its files and check:
 - Item 4, `audit.cjs --ids lobby --widths 320,390`: exit 0, clean. Pass.
 - Items 2, 3 and 5: carried to the next set.
 - Next: item 5 (badge contrast at 390; `audit.cjs contrast --ids lobby --widths 390`).
+
+## Three-hundred-and-twenty-fifth set (2026-12-04): set 323 queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 (row stretch at 390): not applicable; at 390 px the grid is one column, so no neighbour shares a row. The 1280 px stretch is recorded (set 304).
+- Item 3 (two-line and one-line tiles): covered by the Slots screenshot (set 322).
+- Item 5 (badge contrast at 390): covered by the lobby contrast audit at 390 px (set 320, exit 0).
+- Next queue, five items, each with its check:
+  1. Measure the lobby hero's gradient text contrast (the greeting "Welcome to the House" on the crimson gradient) at 390 px: `audit.cjs contrast --ids lobby --widths 390` exit 0 (already clean; re-read the figure from the report). Check: the report line recorded.
+  2. Measure the claim card's italic body text size at 390 px against 11 px (small-text). Check: `small-text.cjs --below 11` on the lobby, count recorded.
+  3. Measure the featured card's label size ("TODAY'S FEATURE") at 390 px against 11 px. Check: recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+  5. Vision: the lobby's "Your numbers" header button tap height at 390 px (44 px). Check: height recorded.
+- Next: item 2 (small text on the lobby at 390).
