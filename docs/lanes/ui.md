@@ -27633,3 +27633,15 @@ Queue, each with its files and check:
 - Next: seventy-ninth set is done; the eightieth set is written from the Vision list when it is shipped.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eightieth set (2026-12-04): the row-width check where it can fail
+- One column at 320 and 480 px (280 rows). Two columns at 560, 640 and 768 px (140 rows, 2 per row). Three at 900 px (94 rows, 3 per row).
+- Row check (tiles in a row share a width within 1 px): spread 0 at 560, 640, 768 and 900 px. PASS. This is the check that can fail; it passes on every multi-column width measured.
+- Five Vision items with checks:
+  1. The lobby's tile grid at 560 px keeps two tiles per row with a gap of at least 12 px between them (check: the horizontal gap between neighbours in a row).
+  2. The lobby's "Featured" card sits above the grid at 390 and 1280 and is not covered by the search field (bounding boxes do not intersect).
+  3. The tile row check (above) at 1024 px: the grid's columns are equal width (check: spread 0, the same as 900 px).
+  4. The count line is announced once per change, not on every keystroke's intermediate state (check: aria-live is polite and the text is set only when the query changes).
+  5. The Escape key in the search field with an empty value leaves the field (UI-V9c-3, already PASS in an earlier set; re-run after the eightieth set's changes).
+- Next: eightieth-set item 1 (gap between tiles at 560).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
