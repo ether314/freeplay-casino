@@ -25089,3 +25089,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. The screen after a win: not yet measured (queued).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 3 to 5.
+
+## UI-W437 result (2026-12-04): thirty-first set item 3 (first paint on a slow link): measured, queued fix
+- Throttled to 400 kbit/s with 400 ms latency: the hero heading appears at 19.1 s. The page makes 79 requests: stylesheets 327 KB (scene.css 102 KB, app.css 97 KB), scripts 2.75 MB (three.js 2.1 MB, but blocking it made no difference: the hero still appeared at 19.2 s, so three.js is not on the critical path), fonts 54 KB.
+- Tested modulepreload of the 35 modules reachable from main.js: 18.3 s (0.8 s better). Small, and it needs a list kept in step with the imports. Not shipped.
+- Decision: the critical path is the bytes of the stylesheets and the module graph, not three.js. Trimming the CSS is a larger job than this set; queued as a Vision item (measure which CSS rules the first paint needs). At typical mobile speeds (about 1.6 Mbit/s) this is about 5 s, not 19 s.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 4 and 5 (loading state of a game route; the screen after a win).
