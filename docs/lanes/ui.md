@@ -34629,3 +34629,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat --viewports 390x568` lists no cover above 20%. Check: exit 0.
 - Next: set 517 item 1 (Blackjack at 390 by 568).
 
+
+### Set 517 results (2026-12-04)
+- Item 1, read Blackjack at 390 by 568 (screenshot `blackjack-517-390x568.png`): the header, Your numbers, the table and "Place your bet" sit in view; the chip row starts at the fold, as expected for this height. No defect found.
+- Item 2, read Baccarat at 390 by 568 (screenshot `baccarat-517-390x568.png`): the header and the Player and Banker boxes sit in view, with "Place your bet" at the fold. No defect found.
+- Item 3, `tap-size.cjs --ids blackjack,baccarat --width 390`: 21 pointer targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `audit.cjs --ids blackjack,baccarat --widths 390`: clean, exit 0. Pass.
+- Item 5, `sticky-cover.cjs --ids blackjack,baccarat --viewports 390x568`: 0 covers, exit 0. Pass.
+- No CSS or JS changed in this set, so no CHANGELOG entry.
+
+## Set 518 (2026-12-04): five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the Vision list's measurement-first pass over the remaining slot and crash screens at a phone height, where the sticky dock and the picture could collide.
+1. Tap sizes for Keno, Crash and Slots at 390 px. Check: `node tools/ui/tap-size.cjs --ids keno,crash,slots --width 390` exit 0.
+2. Layout audit for the same three at 390 px. Check: `node tools/ui/audit.cjs --ids keno,crash,slots --widths 390` exit 0.
+3. Slots at 390 by 568: no sticky panel covers the reels. Check: `node tools/ui/sticky-cover.cjs --ids slots --viewports 390x568` exit 0.
+4. Crash at 390 by 568: no sticky panel covers the graph. Check: `node tools/ui/sticky-cover.cjs --ids crash --viewports 390x568` exit 0.
+5. Read Slots at 390 by 568 (viewport screenshot): record each defect, or "none". Check: the note names each one, and any defect becomes a set 519 item.
+- Next: set 518 item 1 (tap sizes for Keno, Crash and Slots at 390 px).
