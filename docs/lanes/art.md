@@ -9424,7 +9424,37 @@ Queue, three-hundred-and-sixty-fifth (2026-12-04)
 2. Sprite ratio with WebGL on, the lobby at 768 by 1024 DPR 2 (tablet upright, not in the sprite check's defaults): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 768x1024@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any named row or parked row recorded here with its rule.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 364 item 3, at f7e566c0). Check: one line here.
 
-Next: queue 365 item 1.
+Queue, three-hundred-and-sixty-fifth, results (2026-12-04)
+1. Band check at 1280 by 1024, DPR 1: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons, sins 8 copies drawn; no failing line). Report: `q365-bands-1280x1024.txt` in the scratchpad.
+2. Sprite ratio with WebGL on, the lobby at 768 by 1024 DPR 2: DONE, exit 0, 9 sprites at 1.10 to 1.32 times, out 0, parked 0. Report: `q365-sprite-768x1024-2x.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane lines since fc97518f. The ui commits since then (UI-W386, keno and horses result-line contrast, and the audit notes) change no art-drawn file.
+
+Queue, three-hundred-and-sixty-sixth (2026-12-04)
+1. Band check at 430 by 932, DPR 3 (a large phone at three times, the tallest common phone): `SIZES=430x932@3 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Sprite ratio with WebGL on, the lobby at 430 by 932 DPR 3: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 430x932@3`, foreground, timeout 580 s. Check: exit 0 and out 0; any parked row named with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 365 item 3, at fc97518f). Check: one line here.
+
+Queue, three-hundred-and-sixty-sixth, results (2026-12-04)
+1. Band check at 430 by 932, DPR 3: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 5 raster icons, sins 33 copies drawn; no failing line). Report: `q366-bands-430x932-3x.txt` in the scratchpad.
+2. Sprite ratio with WebGL on, the lobby at 430 by 932 DPR 3: DONE, exit 0, 6 sprites at 0.99 to 1.20 times, out 0, parked 0. Report: `q366-sprite-430x932-3x.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane lines since 0e9e0fa6. The ui commits since then are lap and notes commits; none changes an art-drawn file.
+
+Queue, three-hundred-and-sixty-seventh (2026-12-04)
+1. Band check at 360 by 800, DPR 2 (a common Android phone, not yet swept at 2x): `SIZES=360x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Sprite ratio with WebGL off, the lobby at 430 by 932 DPR 3 (the flat fallback at the largest phone): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 430x932@3`, foreground, timeout 580 s. Check: exit 0 and out 0; any parked row named with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 366 item 3, at 0e9e0fa6). Check: one line here.
+
+Queue, three-hundred-and-sixty-seventh, results (2026-12-04)
+1. Band check at 360 by 800, DPR 2: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 5 raster icons, sins 29 copies drawn; no failing line). Report: `q367-bands-360x800-2x.txt` in the scratchpad.
+2. Sprite ratio with WebGL off, the lobby at 430 by 932 DPR 3: FINDING, exit 1, one new out-of-band row, not parked. The row is the hero's flat diamond, `diamond.webp` (the 384 master), drawn 465 device px (sizes 158 px at 3x), so the ratio is 0.83 (band 0.9 to 1.5): the 384 master is upscaled 1.2 times, and no copy above 384 px exists. The hero's srcset (`diamond-288` and `diamond` 384, `sizes` 158 px) is what HEAD had; the queue 350 to 359 changes touch only the 1dppx source and the 1x copy, so this predates them. Report: `q367-sprite-webgl-off-430.txt` in the scratchpad. Next steps are in queue 368 item 1 and 2.
+3. ui reply check: DONE, no new cross-lane lines since 0e9e0fa6. The ui commits since then change no art-drawn file.
+
+Queue, three-hundred-and-sixty-eighth (2026-12-04)
+1. Find the diamond's master source: look in `tools/assets/` and `assets/3d/` for the script or `.blend` that makes `assets/symbols-3d/diamond.png` (384 px), and record in one line whether its output size is a setting (a 512 px render would need no change to the 384 master). Check: one line here naming the file, and whether the size is an option.
+2. If the render takes a size: render a 512 px diamond master into the scratchpad (not the repo), make a lossless WebP (method 6) of it, and measure its PSNR against that master at 465 and 500 device px over the lobby's ground (bar 39 dB, ratio 0.9 to 1.5 at each). Check: the three numbers recorded here, and whether the 512 copy would be in band where the 384 master is not. Measurement only; the repo is not changed in this item.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 367 item 3, at 0e9e0fa6). Check: one line here.
+
+Next: queue 368 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9465,3 +9495,13 @@ Queue, three-hundred-and-thirty-fourth (2026-12-04)
 1. Band check at 1280 by 800, DPR 1.5 (the Surface-class 150 percent size, not yet in the default set): `SIZES=1280x800@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part killed by the run's limit is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1536 by 864, DPR 1.25 (a 125 percent 1080p laptop, already a Windows class in the notes): `SIZES=1536x864@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1440 by 900, DPR 1.5: `SIZES=1440x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-thirty-fourth, results (2026-12-04; `tools/playtest/art-bands.sh`)
+1. Band check at 1280 by 800, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 3 copies drawn).
+2. Band check at 1536 by 864, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 4 copies drawn).
+3. Band check at 1440 by 900, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 31 copies drawn).
+
+Queue, three-hundred-and-thirty-fifth (2026-12-04)
+1. Band check at 1280 by 720, DPR 1 (the 720p 1x screen): `SIZES=1280x720@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part killed by the run's limit is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1366 by 768, DPR 1 (the common 1x laptop): `SIZES=1366x768@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1920 by 1080, DPR 1.5: `SIZES=1920x1080@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
