@@ -32860,3 +32860,34 @@ Queue, each with its files and check:
 - 4, three-line blurbs at 1280 px: 9 of 280 (set 2026-11-29 counted 39). All nine are the boost copy 'Player-favored · …', the games lane's copy, which the 2026-11-29 decision left as it is. Pass, as listed.
 - 5, the middle-dot check at 844 by 390 px (now including the lobby route): 281 screens, 0 findings. Pass.
 - The Vision list is empty again. Next: set 454 writes five new items.
+## Four-hundred-and-fifty-ninth set (2026-12-04): closes set 456; four pass; one recorded height limit; queues set 457
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): the lobby hero sits 16 px from each side at 320 px.
+- Item 2 PASS (measured): the page's scroll width is 320 px at a 320 px viewport: no sideways scroll.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1541 paragraphs and titles, 0 one-word last lines.
+- Item 4 RECORDED LIMIT: `landscape-check.cjs --viewports 320x568` lists dice (Roll bottom 857 px), keno (Play bottom 1528 px) and mines (Start bottom 840 px) below a 568 px viewport. These are the height limit for short phones recorded in sets 405 and 427. Dialogs' Close buttons are in reach (3 of 3). No change.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 457, five items, each with its check:
+  1. Keno's Play button at 390 by 844: in view. Check: probe `.game.keno .bet-line .btn-primary` bottom at 390 by 844; at or above 844 px, else record.
+  2. Dice's Roll button at 390 by 844: in view. Check: the same probe for dice; record.
+  3. Roulette's Spin button at 390 by 844: in view. Check: the same probe for roulette; record.
+  4. Keyboard on mines and slots after the merges. Check: `node tools/ui/audit.cjs keyboard --ids mines,slots`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 457 (keno's Play at 390 by 844).
+
+## Four-hundred-and-sixtieth set (2026-12-04): closes set 457; all five pass; queues set 458
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): keno's Play bottom is 832 px at 390 by 844, in view.
+- Item 2 PASS (measured): dice's Roll bottom is 843 px at 390 by 844, in view (1 px inside the fold).
+- Item 3 PASS (measured): roulette's Spin bottom is 832 px at 390 by 844, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids mines,slots`, clean on 2 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 458, five items, each with its check:
+  1. Dice's Roll button at 390 by 844 keeps 4 px or more of clearance from the fold (it is 1 px inside now). Check: probe bottom at or above 840 px; if not, record the margin that would move it, no change this set.
+  2. Dice at 360 by 740 (a common Android width): main action bottom recorded. Check: probe `.game.dice .bj-panel .btn-primary` bottom at 360 by 740; record.
+  3. Keno at 360 by 740: Play bottom recorded. Check: the same probe for keno.
+  4. Roulette at 360 by 740: Spin bottom recorded. Check: the same probe for roulette.
+  5. Standing: audit at 360 px on the merged main. Check: `node tools/ui/audit.cjs --widths 360`, exit 0.
+- Next: item 1 of set 458 (dice's Roll clearance at 390 by 844).
