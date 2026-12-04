@@ -28477,3 +28477,19 @@ Queue, each with its files and check:
   4. `node tools/ui/picture-gap.cjs --min 10 --widths 768` (if the tool takes a width; if not, record that).
   5. The landscape lobby's section heading ("The Gaming Floor", 130 px at 667 by 375): probe whether it can sit beside the search row (a measurement only; a change needs the tile top to drop by 60 px or more and the heading to stay readable).
 - Next: Vision item 1 (the band audit on arcade, progress, wheel and roulette).
+
+## Two-hundred-and-thirty-seventh set (2026-12-04): the set 236 queue
+- Item 1, `audit.cjs contrast --ids lobby,progress,arcade --widths 320`: exit 0. 3 screens clean. Pass.
+- Item 2, `landscape-check.cjs --viewports 568x320`: exit 1 by its height count only. Sideways scroll 0; dialogs opened 298, Close out of reach 0. Main action below the viewport: 252 (a 320-px-tall screen held sideways; the same height limit recorded in set 233). Not fixed. Sideways and Close checks pass.
+- Item 3, `picture-gap.cjs --min 8`: exit 0. 101 pictures; closer than 8 px: 0. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390 --control`: exit 0. The planted long value is reported (positive control). Pass.
+- Item 5, `return-text.cjs --lobby`: exit 0. 280 tiles; 254 state a return; compared with the note 4; mismatches 0. Pass. (Notes: wrath shows "tile 99%" with no header return on its screen; 14 screens have no header return, recorded, not a mismatch.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/focus-return.cjs --width 320 --ids lobby` exits 0 (focus return on the lobby's own dialogs at the narrowest width).
+  2. `node tools/ui/tap-size.cjs --width 390 --height 664 --json <scratchpad>/t390.json` reports 0 under 44 px (the 664 px tall phone).
+  3. `node tools/ui/name-check.cjs --width 320` exits 0 (heading names at the narrowest width).
+  4. `node tools/ui/paytable-last-line.cjs --width 320 --height 568` exits 0 (no Paytable last paragraph under Close on a short phone).
+  5. `node tools/ui/dialog-widows.cjs --width 320` exits 0 (one-word last lines in dialogs at 320 px).
+- Next: queue item 1.
+
