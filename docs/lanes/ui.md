@@ -34570,3 +34570,31 @@ Queue, each with its files and check:
 - Next: items 2 to 4 of set 510 (keno, mines and dice at 360 by 740), then the standing audit.
 - Set 510 items 2 to 5 (2026-12-04), read by eye at 360 by 740: item 2 keno with ten picks: no finding (the header is two rows with the new 320 px rule's gap; the board and Quick pick and Clear read clearly). Item 3 mines before a round: no finding. Item 4 dice after one roll: FINDING: the result line ("Rolled 59. Not this time.") sits under the sticky top bar at 360 by 740 after the Roll scrolls the page, so the balance and the line overlap. The sticky bar has no `scroll-padding-top` for the game screens, so the scrolled-to line lands under it. Not changed here; taken as set 511 item 1. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set beyond UI-H510-1 (shipped above).
+
+## Five-hundred-and-eleventh set (2026-12-04): closes set 510 (the 320 px header fixed, UI-H510-1); queues set 511 (the result line under the sticky bar)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 511, five items, each with its check:
+  1. Dice's result line under the sticky top bar at 360 by 740 (set 510 item 4): a probe reads the `.dice-message` top and the `.topbar` bottom after a roll. If the line sits under the bar, add `scroll-padding-top` on the game screens (`html:has(.game)`, phones up to 560 px) equal to the bar's height. Check: the line's top is at or below the bar's bottom at 360 by 740 and at 390 by 844; `audit.cjs --ids dice --widths 360,390` exit 0.
+  2. Roulette's result line after a spin at 360 by 740: a probe reads the result line's top against the bar's bottom. Check: as item 1; the same rule covers it if item 1 adds it.
+  3. Blackjack's result line after a stand at 360 by 740: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  4. Keno's result line after a round at 360 by 740: the probe of item 1 on keno. Check: the line's top is at or below the bar's bottom.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 511 (the dice result line against the sticky bar at 360 by 740).
+
+### Set 494 results (2026-12-04)
+- Item 1, contrast on lobby and Crash at 390 and 1280: clean, exit 0. Pass.
+- Item 2, `focus-return.cjs --width 390`: 297 dialogs closed by Escape, 0 not opened, 0 without focus back, exit 0. Pass.
+- Item 3, `name-check.cjs`: exit 0. Pass.
+- Item 4, `title-check.cjs`: 280 game routes, 280 naming the game, 0 mismatches, exit 0. Pass.
+- Item 5, `dialog-widows.cjs`: 297 dialogs, 608 paragraphs, 0 one-word last lines, exit 0. Pass.
+- No css or js changed in set 494. Notes only.
+
+## Set 495 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The lobby's art and tiles keep a gap of at least 10 px above and below each picture at 390 px. Check: `node tools/ui/picture-gap.cjs --min 10` exit 0.
+  2. No game's main action button sits below the fold at 390 by 844 px. Check: `node tools/ui/fold-check.cjs` prints no game with its main action below the fold.
+  3. Every screen's paragraphs and hints have no one-word last line at 390 px. Check: `node tools/ui/text-widows.cjs` reports 0 at 390 px.
+  4. The arcade mini-games' stat boxes hold their labels and values at 320 and 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0.
+  5. Each game's header return matches its note. Check: `node tools/ui/return-text.cjs` exit 0.
+- Next: set 495 item 1 (picture gaps at 390 px).
