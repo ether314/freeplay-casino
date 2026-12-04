@@ -181,6 +181,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the Gem Rush reels download at about their drawn size on sideways phones at 2.5x
+
+On sideways phones 601 to 700 px wide at 2.5 device pixels, the reel symbols drew their 384 pixel copies at 1.6 times their size. They now draw 288 pixel copies there, which read 42 to 51 dB against their masters. The layout is unchanged.
+
 ## Art lane: the Gem Rush logo downloads at about its drawn size on landscape phones at 2.5x to 3.49x
 
 On landscape phones at 2.5 to 3.49 device pixels, the logo drew its 896 pixel copy at 1.6 to 2 times its size, so most of that download was never seen. It now draws 640 and 780 pixel copies, which are smaller (52 to 85 KB) and read 42 to 54 dB against the master. The layout is unchanged.
