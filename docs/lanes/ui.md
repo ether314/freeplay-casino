@@ -29817,4 +29817,14 @@ Queue, each with its files and check:
 - Started: Vision 31 (roulette at 1024 by 768), next run.
 - 2026-12-04: Vision 31 PASS: roulette at 1024 by 768 and 1366 by 768: covered 0 (was 6); Spin ends at 756; wheel 200 px at max-height 800 (UI-V28-1, `css/app.css`). 1280 by 800 still 0 covered. Audit roulette at 320, 390, 561, 600, 768, 1280: clean.
 - Next: Vision 32 (dice bet bar at 1280 by 800).
+- 2026-12-04: Vision 32 PASS: dice Roll ends at 763 (1280 by 800 and 1024 by 768), not covered. Vision 33 PASS: landscape-check roulette sideways 0, Close reachable. Vision 34 PASS: keno covered 0 of 80 at 1024 by 768, 1280 by 800, 1366 by 768. Vision 35 PASS: chips overflow 0 at 561, 600, 1280 (they wrap to two rows at 561 and 600).
+- 2026-12-04: Vision 36 found: at 561 to 760 px the roulette bar covered 49 cells, and this predates UI-V27-1 (reset test: dock 212 px tall). UI-V29-1 (`css/app.css`, 160 px wheel and tighter bet line at 561 to 760) brings it to 9 to 30 cells. Not yet 0. Rejected: unpinning the dock in that range (Spin falls below the fold, UI-L239-1). Next: Vision 36 proper (move the board up or stack the wheel beside it at 561 to 760).
+- Queue set 304 closed: Vision 31 PASS (UI-V28-1), 32 to 35 PASS, 36 partial (UI-V29-1).
+- Vision 37 (new): roulette at 761 to 900 px wide by 800 px: covered 9 cells at 761 px, the first width above the change. Check: covered 0 at 761, 800 and 900 px wide.
+- Vision 38 (new): dice slider at 561 to 760 px wide: the win-chance slider and the Roll button stay in view. Check: Roll bottom at or above 800 at 561 and 760 px.
+- Vision 39 (new): keno's bet line at 561 to 760 px wide: covered 0 of 80 cells. Check: covered 0 at 561, 640 and 760 px.
+- Vision 40 (new): crash at 1024 by 768: multiplier readout and Bet button both visible. Check: Bet bottom at or above 768, multiplier not covered.
+- Vision 41 (new): the roulette wheel at 160 px stays readable: each number label is at least 9 px tall. Check: `node tools/ui/small-text.cjs --below 9` names no roulette wheel labels at 640 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 36 (move the board up or stack the wheel beside it at 561 to 760).
 

@@ -1236,6 +1236,13 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); max-width: 880px; }
   /* UI-V28-1: on a 768-tall laptop (1024 by 768, 1366 by 768) the 240 px wheel still left six outside-bet cells under the bar. At heights up to 800 px the wheel is 200 px, which clears them (0 covered; Spin ends at 756 px). */
   @media (max-height: 800px) { .game.roulette .wheel-wrap { width: 200px !important; height: 200px !important; } }
+  /* UI-V29-1: between 561 and 760 px the bar stacks the wheel, the board and the bet dock, and the bet line wrapped to two rows (dock 212 px tall, 49 number cells under it). At this width the wheel is 160 px and the bet line stays on one row with tighter buttons: 23 cells or fewer under the bar at 640 and 700 px, Spin ends at 788 px. Not yet 0; see Vision 36 in docs/lanes/ui.md. */
+  @media (max-width: 760px) and (max-height: 900px) {
+    .game.roulette .wheel-wrap { width: 160px !important; height: 160px !important; }
+    .game.roulette .bj-panel > .bet-line { gap: 6px; flex-wrap: nowrap; }
+    .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 9px 9px; }
+    .game.roulette .bj-panel > .bet-line > .btn.big { padding: 12px 14px; }
+  }
   /* UI-V27-1: the chip row and the bet line share one row, so the dock is one line shorter and the outside-bet row clears it at 1280 by 800. 48 px chips keep the taps above 44 px; the row wraps back to two lines when the window is narrower than about 860 px. */
   .game.roulette .bj-panel { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .game.roulette .chips { flex-wrap: nowrap; gap: 10px; }
