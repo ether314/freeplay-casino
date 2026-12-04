@@ -34826,3 +34826,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Arcade links keyboard focus at 1280 by 800: the focused link has a visible outline; check: `node tools/ui/audit.cjs keyboard --ids arcade --report FILE`, clean if the route is known; otherwise a probe of `:focus-visible` outline width.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 554 (arcade hover guard on touch).
+
+
+## Five-hundred-and-fifty-fifth set (2026-12-04): closes set 554; queues set 555 (Vision pass 11: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 554 results: item 1 PASS: under touch emulation `(hover: hover)` is false, and the arcade row keeps its transparent background (the guard holds). Item 2 PASS after a widening: the rule was scoped to `.pg-arcade`, so the Your numbers rows did not tint; it now covers every `.pg-table tbody tr` (css/app.css UI-A553-1). Probe: the progress row goes from transparent to rgba(227,180,94,0.08) on hover. Item 3 PASS: the lobby filter pill's border goes from alpha 0.28 to 0.75 on hover at 1280 by 800. Item 4 PASS: keyboard focus on an arcade link ("0 of 35 achievements") shows a 3 px solid outline and matches :focus-visible. Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). The css change is the UI-A553-1 hover rule only.
+- Queue for set 555, five items, each with its check (start item 1 next):
+  1. Hover tints do not change text contrast: `node tools/ui/audit.cjs contrast --ids lobby` after the table-row tint (the arcade and progress tables are not in the lobby, so record the lobby result and say so). Check: exit 0.
+  2. Progress route at 390 by 844: the `.pg-table` rows keep their text inside the table at phone width (no clipped cell); check: a probe reads `scrollWidth` against `clientWidth` for each `.pg-table td`.
+  3. Arcade at 390 by 844: the table rows have a minimum height of 44 px for touch; check: a probe reads each `tbody tr` height, expecting 44 or more.
+  4. Lobby filter pills at 1280 by 800: keyboard focus on a pill shows a visible outline; check: a probe Tabs to the second pill and reads a 2 px or wider outline.
+  5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 555 (lobby contrast after the hover tint).
