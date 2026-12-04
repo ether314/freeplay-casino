@@ -28269,3 +28269,18 @@ Queue, each with its files and check:
   4. The arcade page's game names in the table at 360 by 740: no name ends on one word (probe each `td` first cell).
   5. The dice page's hint at 1280 by 800: no one-word last line (probe `.hint`).
 - Next: Vision item 1 (the lobby filter tab counts at 360 by 740).
+
+## Two-hundred-and-thirtieth set (2026-12-04): the set 229 queue checked, all pass; five new items on the lane's own tools
+- Item 1, the lobby's filter labels at 360 by 740: five checked, none ends on one word. Pass.
+- Item 2, the Gem Rush Turbo and Auto labels at 1280 by 800: "Turbo" and "Auto spins", one line each. Pass.
+- Item 3, the progress headings at 1280 by 800: six checked, none ends on one word. Pass.
+- Item 4, the arcade table's first column at 360 by 740: nine names checked, none ends on one word. Pass.
+- Item 5, the dice hint at 1280 by 800: one checked, no one-word last line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each a lane tool that no recent set has run (each with its check: the tool exits 0):
+  1. `node tools/ui/focus-return.cjs` exits 0 (Your numbers and each Paytable return focus to the control that opened them).
+  2. `node tools/ui/name-check.cjs` exits 0 (each game screen's heading and Paytable title name the game its tile names).
+  3. `node tools/ui/title-check.cjs` exits 0 (each route's browser tab title names its game).
+  4. `node tools/ui/return-text.cjs` exits 0 (each game's "102% return" header matches its note; a mismatch is a copy fix in the game's file, named in the commit).
+  5. `node tools/ui/dialog-widows.cjs` exits 0 (no one-word last line in "Your numbers" or a Paytable paragraph at 390 px).
+- Next: Vision item 1 (`focus-return.cjs`).
