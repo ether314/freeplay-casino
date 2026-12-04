@@ -31433,3 +31433,12 @@ Queue, each with its files and check:
   4. The roulette dock's buttons at 390 px: the smallest tap size (44 px or more). Check: recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the lobby search input's gutter offsets at 390 px).
+- 2026-12-04: set 386 closed. Vision 144 PASS (roulette dock 206 px at 390 by 844, under 253). Vision 145 PASS (keno drawn area 114 px after a round: three ball rows). Vision 146 PASS (dice scale labels do not overlap at 320). Vision 147 PASS (tap-size mines and minesboost at 390: 26 targets, 0 under 44 px). Vision 148 PASS (every game's back link starts at 139 to 149 px at 390 by 844).
+## Three-hundred-and-eighty-seventh set (2026-12-04): five new Vision items (149 to 153)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 149: the lobby's hero title is one line at 320 px. Check: `.hero h1` height at 320 px is under two line heights.
+- Vision 150: the game screens' Paytable buttons (text 'Paytable') are at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids slots,vaultrush,gem3d` exits 0.
+- Vision 151: the roulette chip row keeps four chips on one row at 320 px. Check: the `.game.roulette .chips .chip` tops are equal at 320 px.
+- Vision 152: the keno and mines 'Start' or 'Play' buttons are at least 44 px tall at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids keno,mines` exits 0.
+- Vision 153: the lobby's search clear button is at least 44 px at 390 px. Check: `tap-size` reports 0 under 44 px on `lobby` with a query typed.
+- Next: Vision 149 (hero title lines at 320).
