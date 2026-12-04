@@ -727,9 +727,11 @@ async function keyboard(browser, base) {
   await probe.close();
   const findings = [];
   let screens = 0;
+  // UI-W378-3: --height sets the viewport height (default 900); 390 with --height 390 checks a phone held sideways
+  const kbHeight = opt.height && opt.height !== true ? Number(opt.height) : 900;
   for (const w of widths) {
     await workers(ids, WORKERS, async () => {
-      const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+      const page = await browser.newPage({ viewport: { width: w, height: kbHeight } });
       const ctx = { page, id: 'lobby' };
       page.on('pageerror', (e) => findings.push(`error    ${ctx.id}@${w} ${e.message.slice(0, 120)}`));
       await page.goto(base + '#/', { waitUntil: 'load' });

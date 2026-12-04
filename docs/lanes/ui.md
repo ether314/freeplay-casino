@@ -23663,3 +23663,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: the Paytable dialog's content is readable by a screen reader (the table is a real table or labelled list). Check: count `table` or `list` role in the Paytable on slots.
 5. Lobby: the tile's name is announced once (no duplicated `aria-label` plus text). Check: the first tile's accessible name is not doubled.
 - Next: UI-W414-2 (game H1 visible on dice and roulette).
+
+## UI-W379 results (2026-12-04): third Vision set, items 1 and 2
+- Item 1, game screens without a visible `.game-head h1`: slots and gem3d have a screen-reader-only heading ("Gem Rush", "Gem Rush 3D"), but the game name is also visible on the cabinet marquee ("GEM RUSH", seen in a 390 px screenshot). Decision: the screen names the game; no change. Pass by reason, recorded.
+- Item 2, keyboard audit at 844 by 390: `audit.cjs keyboard` gained `--height` (default 900; shared tooling, UI lane). `keyboard --widths 844 --height 390`: KEYBOARD clean across 281 screens. Exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: third-set item 3 (result-overlap at height 390).
