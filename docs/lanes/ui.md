@@ -27480,6 +27480,13 @@ Queue, each with its files and check:
 - Vision 2 (progress status line brightness): not yet measured; still queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 2 of the 190th set (the progress status lines' colour rule).
+
+## Hundred-and-ninety-second set (2026-12-04): the progress card's status colours follow one rule (the 190th set's item 2)
+- Measured on the lobby at 1280 by 800, every status line in "Your progress": bright (#fffaf2) for the live lines "Chest waiting" and "This visit"; gold (#ffe28a) for "Next:" and the section label; muted (#d9cfbf) for the totals (XP to level 2, this week, achievements, days on the floor, mini-games tried). All at 13 px, weight 400.
+- Rule: bright = live now (this visit, a chest that can be opened); gold = the next step; muted = running totals. The lines follow it. My picture-review impression ("Chest waiting" brighter than its neighbours) was right about the colour and wrong about the reason: it is a live line, not a special one. Pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the 190th set's five Vision items are all checked (items 1, 3, 4, 5 in the 191st set; item 2 here). The queue is empty again.
+- Next: the next session writes five Vision items from a fresh picture review of the Arcade hub at 1280 by 800, and starts the first.
 - Item 4 PASS: the count line for "dice" reads "68 games match “dice”" at both 390 and 1280.
 - Next: seventy-fifth-set item 5 (Tab from the bet dialog's close control wraps to the first focusable in the dialog).
 - Item 5 PASS with a caveat (390, "Your numbers"): Tab from Close keeps focus inside the dialog (Close, then the duration group, then Save). Caveat: it did not wrap straight to the first control, so the dialog's tab order is not yet fully mapped. Queued as seventy-sixth-set item 1: map every Tab stop in "Your numbers" in DOM order and check it against the visual order.
