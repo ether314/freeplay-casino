@@ -27556,6 +27556,9 @@ Queue, each with its files and check:
 4. The lobby count line and the filter bar do not overlap at 320 by 568 (check their bounding boxes do not intersect).
 5. Dialog heading order: each dialog's title is a heading or names the dialog (headings.cjs clean at 390 in set 67; re-run at 320 by 568).
 - Next: seventy-eighth-set item 2 (shower-line at 390).
+- Item 2 PASS: shower-line at 390 by 844: 251 routes with a result line, each the pointer target at its centre under the coin shower.
+- Item 3 PASS (320 by 568, slots Paytable): the dialog scrolls inside itself (overflow auto); after scrolling to the end, Close sits inside the dialog and in the viewport.
+- Next: seventy-eighth-set item 4 (count line and filter bar do not overlap at 320).
 
 
 ## Hundred-and-ninety-fifth set (2026-12-04): UI-L193-2 and UI-L193-3 settled; UI-L193-1 re-scoped
@@ -27582,3 +27585,15 @@ Queue, each with its files and check:
   4. Roulette: the "Single zero · 35:1" meta line is announced as part of the screen's heading (probe its placement inside `.game-head`, or give it an `aria-describedby` on the heading).
   5. Roulette at 320 px: the outside bets (1st 12, 2nd 12, 3rd 12) each stay on one line (probe the line count of each).
 - Next: Vision item 1 (the status line's gap below the wheel at 1280 by 800).
+
+## Hundred-and-ninety-eighth set (2026-12-04): roulette Vision items 1 to 3 and 5 of the 197th set
+- Item 1 (status line below the wheel): reworded. The status line sits beside the 3D wheel, not below it (status top 364 px, wheel box bottom 506 px; in the picture the line is right of the wheel, about 48 px clear of its edge). The gap is comfortable. Pass, reframed.
+- Item 2 (2:1 cells and number cells share one row height): 54 px in every cell of row one. Pass.
+- Item 3 (dock covers the zero cell at 390 px): reworded. The dock is pinned to the viewport bottom (UI-L165-1), so the board scrolls beneath it; the zero cell is below the first screen and sits under the dock only when the player scrolls it into view. That is the sticky behaviour decided earlier, not a fault. Decision: no change.
+- Item 4 (the meta line as part of the heading): still queued, not measured.
+- Item 5 (outside bets on one line at 320 px): 1st 12, 2nd 12 and 3rd 12 each one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the 197th set's item 4 (the meta line's place in the heading, at 1280 by 800).
+- Item 4 PASS (320 by 568, query "dice"): the count line (538 to 559) sits below the filter bar (372 to 524); no overlap.
+- Next: seventy-eighth-set item 5 (headings at 320 by 568).
+
