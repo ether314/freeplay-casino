@@ -31700,3 +31700,12 @@ Queue, each with its files and check:
   5. Full `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before the css push. Check: exit 0.
 - Next: item 1 of set 407 (keno pay row).
 - 2026-12-04: set 407 item 1 FIXED (UI-V407-1, css/app.css, phone rule for .kn-pays): keno's seven prizes at 320, 360, 390 and 480 px now sit in two rows (were three at 390; 95 px tall, now 88). No sideways scroll. Audit keno at 320 and 390: clean. Next: item 2 (roulette history at 320).
+- 2026-12-04: set 407 closed. Item 2 PASS (roulette history at 320: 1 to 4 entries, overflow 0, no sideways scroll). Item 3 PASS (lobby tile titles at 320: 280 checked, 0 overflow). Item 4 PASS (dice readout stats 77 px each at 320). Item 5 PASS (audit, lobby, dice, keno, mines, roulette at 320 and 390: clean).
+- Queue for set 408, five items, each with its check:
+  1. The 26 long 'Boost' lobby titles that wrap to two lines at 390 px fit on one line (a phone rule that steps the title size down for long names only). Check: a count of two-line `.tile-title` at 390 is 0, and the title overflow count at 320 stays 0. Change: `css/app.css` only.
+  2. The lobby hero title stays at most two lines at 390 px. Check: `.hero h1` lines at 390 are 2 or fewer.
+  3. The mines Start button is in view at 390 by 700 (a common short phone height). Check: `.game.mines .btn.big` bottom is under 700 px at 390 by 700; if not, a recorded limit with its measurement.
+  4. The keno Play button is in view at 390 by 700. Check: same as item 3 for `Play`.
+  5. The roulette Spin button is in view at 390 by 700. Check: same as item 3 for `Spin`.
+- Next: item 1 of set 408 (long lobby titles on one line).
+
