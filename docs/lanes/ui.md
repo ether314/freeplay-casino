@@ -35030,3 +35030,20 @@ Queue, each with its files and check:
   4. Landscape on the lobby and dice: `node tools/ui/landscape-check.cjs --ids lobby,dice`. Check: exit 0, or each finding recorded with its reason.
   5. Small text on the lobby at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids lobby`. Check: the count is recorded; any text under 11 px is named by class.
 - Next: item 1 of set 524 (12-digit balance header at 320).
+
+### Set 503 results (2026-12-04)
+- Items 1 and 2, the 12 screens with no return in the header: decision, by design. The 12 are the seven Sins machines (envy, gluttony, greed, lust, pride, sloth, wrath), Gem Rush HD (gemhd), Girls, and the boosts (slotsboost, vaultboost, rouletteboost). The shared slot and table layouts put the tagline in the plaque and the return in the Paytable (the "Paytable" link at the top of each machine), not in the header. Their tiles still state the figure, and the Paytable check (`return-text.cjs --paytable`) covers the Paytables it can open. Rejected: adding a return line to every machine's header, a copy change in the games lane's slot layout for a figure the Paytable already states. Recorded, not changed.
+  - Follow-up in set 504 item 1: check that each of the 12 Paytables states the same figure as its tile.
+- Item 3, Wrath at 390 (viewport): read. No defect.
+- Item 4, `tap-size.cjs --ids wrath --width 390`: 8 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids wrath --widths 390`: clean, exit 0. Pass.
+
+## Set 504 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Open the Paytable of each of the 12 screens named in set 503 and read its return figure against its tile. Check: the notes list each one with its figure; mismatches 0.
+  2. Read the Girls screen at 390 px (viewport). Check: the note records each defect or "none".
+  3. Read Gem Rush HD at 390 px (viewport). Check: as item 2.
+  4. Read Roulette Boost at 390 px (viewport). Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --ids girls,gemhd,rouletteboost --widths 390` exit 0. Check: exit 0.
+- Next: set 504 item 1 (the Paytable figures of the 12 screens).
