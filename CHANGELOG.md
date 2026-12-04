@@ -1,3 +1,7 @@
+## Art lane: the lobby's diamond is sharper on a 1x phone
+
+On a 390 by 844 phone at 1x, the lobby's centre diamond and the tile diamonds were drawn from one copy that softened the centre gem. They now draw a 128 copy: the centre reads sharper, and the tile diamonds load a smaller file. 2x and 3x screens are unchanged.
+
 ## UI lane: the lobby hero title no longer ends on one word
 
 On a phone the lobby's hero title "Welcome to the House" wrapped so that "House" stood alone on the second line at 360 and 390 px. The title now balances its two lines, so the second line reads "the House". The words and the size are unchanged. Checked: the layout audit on the lobby at 320, 390 and 1280 px is clean.
