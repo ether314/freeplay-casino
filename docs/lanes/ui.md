@@ -26244,3 +26244,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Progress page "Your numbers" heading at 320 px: one line (Range count; check: 1).
   5. Lobby tile ENTER labels at 390 px: contrast against the tile fill at least 4.5:1 (audit contrast on lobby; check: exit 0 for tile labels).
 - Next: the hundred-and-thirty-fifth set, Vision item 1 (no-match "Clear search" one line at 390 px).
+
+## Hundred-and-thirty-fifth and -sixth sets (2026-12-04): Vision items 1 and 2 pass
+- Item 1: "Clear search" on a no-match query at 390 px: 138 by 46, 1 line. Passes.
+- Item 2: game "← Lobby" against the title at 320 px: dice, roulette and wheel do not overlap (the back link is 68 by 44 at 16, 139). Slots reports an overlap only because its title is the screen-reader `h1.sr` (1 by 1 px), not a visible title; not a real collision.
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-thirty-seventh set, Vision item 3 (lobby filter pills at 390 px: a horizontal row that scrolls rather than wraps, each pill 44 px or taller).
