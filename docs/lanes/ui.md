@@ -28600,3 +28600,20 @@ Queue, each with its files and check:
   4. The roulette bet dock at 1024 by 768 does not cover the table's last row when scrolled to the bottom (probe, as in set 210).
   5. The keno bet dock at 1024 by 768 does not cover the last grid row when scrolled to the bottom (probe).
 - Next: Vision item 1 (the Gem Rush Spin at 1280 by 720).
+
+## Two-hundred-and-fortieth set (2026-12-04): the set 239 queue, all pass
+- Item 1, `landscape-check.cjs --viewports 667x375`: exit 1 by its height count only. Sideways 0; dialogs opened 298, Close out of reach 0; main action below the viewport 249 (the recorded height limit). Pass on the sideways and Close checks.
+- Item 2, `fold-check.cjs`: exit 0. 283 routes; 278 action buttons measured; folds 0; stage gaps outside the band 0. Pass.
+- Item 3, `headings.cjs --width 390`: exit 0. 284 routes. Pass.
+- Item 4, `name-check.cjs --width 390`: exit 0. Pass.
+- Item 5, `text-widows.cjs --widths 390`: exit 0. 1,550 paragraphs and titles; one-word last lines 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Honest note: sets 234 to 240 were checks that found no fault and changed no game or CSS file. The lane rules ask for a real shipped improvement each run; the next set should target a fix or a new Vision feature, not another pass.
+- Queue, five new items (each with its check):
+  1. Vision: a Paytable opens with focus on its first control (the Close button or the title) on phone widths; check `focus-return.cjs --width 390` still exits 0 after the change.
+  2. Vision: the search field's count line, when it matches exactly one game, reads the game's name ("1 game matches"); check by page.fill on "dice climb" and read `#search-count`.
+  3. Vision: the lobby filter tabs show their count in an aria-label; check `audit.cjs keyboard --ids lobby` exits 0.
+  4. Vision: the sound toggle state is in one place only; check the M key toast at 390 (the toast text changes once).
+  5. Vision: `tools/ui/` gains a `run-all.cjs` that lists which checks above exit 0, so a run can be one command; check it exits 0 on the lobby route.
+- Next: queue item 1 (a fix, not a pass).
+
