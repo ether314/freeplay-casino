@@ -1108,6 +1108,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
   .game.roulette .bj-panel > .bet-line { gap: 8px; }
   .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 10px 12px; }
   .game.roulette .bj-panel > .bet-line > .btn.big { flex: 0 0 auto; padding: 12px 22px; }
+  /* UI-L523-1: at 340 px and under the bet line holds two rows, with "last" hidden in Repeat last (the copy reads "Repeat last" at wider widths) */
+  @media (max-width: 340px) { .game.roulette .rb-last { display: none; } }
   /* R1 (ui block 1015 queue): the sticky bet panel covered the status line under the wheel at first view. Here the status line
      moves above the wheel, and the result and history follow the wheel as before (display: contents lifts the side column's items). */
   .game.roulette .rl-side { display: contents; }
