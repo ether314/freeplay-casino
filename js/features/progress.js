@@ -379,7 +379,7 @@ export function mount(root, ctx) {
 
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
-      h('header', { class: 'pg-head' }, h('h1', { text: 'Your progress' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
+      h('header', { class: 'pg-head' }, h('h1', { text: 'Your numbers' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
       h(
         'div',
         { class: 'pg-top' },

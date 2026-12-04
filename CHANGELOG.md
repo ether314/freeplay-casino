@@ -1,3 +1,7 @@
+## UI lane: the progress page is titled Your numbers, as the header button and the tab are
+
+The page's heading said "Your progress" while the header button, the dialog and the browser tab all say "Your numbers". The heading says "Your numbers" now, so the screen has one name.
+
 ## Art lane: the lobby's flat diamond is sharp on 2.5 times phones without WebGL
 
 Where WebGL is off and the phone is 2.5 times as dense or more, the lobby's hero diamond drew a 384 px picture at 465 device px, so it read soft. It now loads a 512 px copy on those screens. Tiles, screens with WebGL and phones under 2.5 times are unchanged.
