@@ -34983,3 +34983,23 @@ Queue, each with its files and check:
   4. Text widows at 390 and 320: `node tools/ui/text-widows.cjs --widths 390,320`. Check: the count is recorded; each one-word last line is named.
   5. Standing: `node tools/ui/fold-check.cjs`. Check: each main action below the fold is recorded with its reason.
 - Next: item 1 of set 523 (reduced motion on blackjack and crash).
+
+### Set 500 audit result (2026-12-04)
+- Item 5, `audit.cjs --ids roulette,keno --widths 390`: clean, exit 0. Pass.
+
+### Set 501 results (2026-12-04)
+- Item 1, tap sizes at 320 for Roulette, Dice and Crash: 82 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, tap sizes at 320 for Keno and Mines: 102 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --viewports 390x844`: 283 screens, covers 0 above 20%, exit 0. Keno's 14% partial cover (set 500) stays below the line and is recorded there. Pass.
+- Item 4, `small-text.cjs --below 12 --width 390`: 0 text elements under 12 px. Pass.
+- Item 5, `audit.cjs --ids crash,roulette --widths 320`: clean, exit 0. Pass.
+
+## Set 502 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (viewport screenshots, read by eye):
+  1. The lobby at 320 px (viewport). Check: the note records each defect or "none".
+  2. Keno and Mines at 1280 px (viewport, desktop). Check: as item 1.
+  3. Crash at 1280 px (viewport). Check: as item 1.
+  4. `node tools/ui/return-text.cjs --lobby` exit 0. Check: exit 0.
+  5. `node tools/ui/return-text.cjs --paytable` exit 0. Check: exit 0.
+- Next: set 502 item 1 (the lobby at 320 px, viewport screenshot).
