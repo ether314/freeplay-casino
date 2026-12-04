@@ -29721,3 +29721,18 @@ Queue, each with its files and check:
   5. Each tile's ENTER pill is aria-hidden decoration inside one link. Check: `audit.cjs keyboard --ids lobby` exits 0 (the tile is the one Tab stop).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 2 (the 3D tile's art at 320 by 568).
+
+## Two-hundred-and-eighty-third set (2026-12-04): the odds-row fix (UI-L282-1) passes every queue check
+- Item 1, fold check after the fix: exit 0; 283 routes; 0 folds.
+- Item 2, keyboard focus on pickthree and chuckaluck: exit 0, clean (2 screens). The odds pills are not focusable controls, and nothing focusable was lost.
+- Item 3, landscape at 844 by 390: exit 1 on the recorded height count, which is unchanged at 249 (set 245). Sideways 0; Close out of reach 0. The 6 px of the odds row did not change the count.
+- Item 4, full layout audit at 390 (background, 280 game screens and the lobby): exit 0, clean.
+- Item 5, contrast at 390 on all 186 routes with an odds row: exit 0, clean. (The first attempt used the 98-route list, which was empty after the fix; corrected to all 186.)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Full layout audit at 1280 (background): `audit.cjs --widths 1280` exit 0; record the result.
+  2. Full contrast at 1280 on all routes (background, about 4 minutes): `audit.cjs contrast --widths 1280` exit 0.
+  3. Keyboard focus across all routes (background, about 2 minutes): `audit.cjs keyboard` exit 0.
+  4. Return text regression after the odds fix: `return-text.cjs --paytable` exit 0.
+  5. Text widows at 390 after the odds fix: `text-widows.cjs --widths 390` exit 0.
+- Next: item 1 (full layout audit at 1280).
