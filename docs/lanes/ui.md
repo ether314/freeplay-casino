@@ -34613,3 +34613,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Lobby at 320 by 568: the game tiles' PLAY buttons are at least 44 px tall; check: a probe reads the minimum PLAY button height among the first 12 tiles.
   5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 548 (keno dock button after a scroll at 390).
+
+### Set 516 results (2026-12-04)
+- Item 1, NOT MET, decided as a recorded limit: at 320 by 568 the Roulette dock is 224 px, and its bet line (Total bet, Undo, Clear, Repeat last, Spin) needs three rows at 268 px. Tried: Spin on its own full row (its order and basis) and tighter secondary buttons: 156 px dock, still three rows, no cover change (81% and 94% still). Both rules were removed; `css/app.css` matches main. The fix needs the Total bet label moved out of the bet line, which changes the bet panel's structure in the games lane's layout. Not done in this set; recorded.
+- Item 2, the 320 by 568 cover (`sticky-cover.cjs`): Roulette 81%, Roulette Boost 94%. Recorded with item 1.
+- Item 3, `tap-size.cjs --ids roulette --width 320`: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, smoke after item 1: not needed; no css change remains (the attempts were removed).
+- Item 5, `audit.cjs --ids roulette --widths 320`: clean, exit 0. Pass.
+
+## Set 517 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (other games, since the Roulette dock at 320 is a recorded limit):
+  1. Read Blackjack at 390 by 568 (viewport). Check: the note records each defect or "none".
+  2. Read Baccarat at 390 by 568 (viewport). Check: as item 1.
+  3. Tap sizes at 390 px for Blackjack and Baccarat. Check: `node tools/ui/tap-size.cjs --ids blackjack,baccarat --width 390` exit 0.
+  4. `node tools/ui/audit.cjs --ids blackjack,baccarat --widths 390` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat --viewports 390x568` lists no cover above 20%. Check: exit 0.
+- Next: set 517 item 1 (Blackjack at 390 by 568).
