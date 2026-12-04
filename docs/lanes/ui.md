@@ -33978,3 +33978,13 @@ Queue, each with its files and check:
 - Set 495 results (2026-12-04): item 1 PASS: `small-text.cjs --below 12 --ids lobby,keno`, 0 text under 12 px at 390. Item 2 PASS: `tap-size.cjs --width 320 --ids keno,mines`, 0 targets under 44 px. Item 3 PASS: `text-widows.cjs --widths 320`, 1553 paragraphs and titles, 0 one-word last lines. Item 4 PASS on the desktop rule: `tap-size.cjs --width 1280 --ids lobby,dice` exit 0; 9 targets under 44 px (filter tabs 36 px, dice buttons 42 px, a back link 24 px), all under the desktop rule the lane already records; the 44 px rule is the phone rule. Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
 - No css or js change this set.
 - Next: set 496 to be queued from the Vision list (sets 483 and 484 candidates are now used; the next candidates are the 12 px floor at 1024 px, and the dice's 42 px buttons at 1280 against the desktop rule).
+
+## Four-hundred-and-ninety-eighth set (2026-12-04): closes set 495; all five pass; queues set 496 from the Vision list
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 496, five items, each with its check:
+  1. The 12 px floor at 1024 px on the lobby: `node tools/ui/small-text.cjs --below 12 --ids lobby` (the tool measures at 390; for 1024 use a probe in the scratchpad that counts text under 12 px at 1024 by 768 and records the classes); record the count.
+  2. Dice's 42 px buttons at 1280 px: a probe reads the bounding boxes of `.game.dice .btn` at 1280 by 800; record whether any is below 40 px; if one is, raise `min-height` in `css/app.css` for the dice bet row only (desktop, `@media (min-width: 900px)`), and run `audit.cjs --ids dice --widths 1280`.
+  3. Mines' desktop bet buttons: the same probe for `.game.mines .btn` at 1280 px.
+  4. Keno's desktop cell size at 1280 px: `node tools/ui/tap-size.cjs --width 1280 --ids keno`; record the cell size (31 px is the recorded exception).
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 496 (the 12 px floor at 1024 px on the lobby).
