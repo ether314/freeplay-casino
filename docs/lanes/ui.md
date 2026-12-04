@@ -29125,4 +29125,12 @@ Queue, each with its files and check:
 - Next: Vision 4 (the search clear control's tap target at 320 px).
 - Vision 4 (set 262): the search clear control at 320 by 568: covered by the tap-size run of set 238 (3,376 pointer targets and 1 search clear button checked at 320 by 568; under 44 px: 0). The clear button's size is read from its declared CSS rule, so the check is the stylesheet, not a pixel guess. PASS, no change. (Not re-run this set: the rule has not changed since set 238.)
 - Next: Vision 5 (the win result's contrast at 390 px after a won round).
+- Vision 5 (set 263): the win result on dice at 390 by 844 after a won roll ("Rolled 17. You win ₿4.60!"): text rgb(47, 201, 138) on rgb(7, 4, 8), contrast 9.56:1 (AA needs 4.5:1 for text). PASS, no change. (The background is the nearest opaque colour; the win glow is translucent and sits behind, so the result is conservative.)
+- Set 259 to 263 closed: Vision 1 to 5 all checked. One real finding (Vision 3: the roll number's polite announcements) fixed in js/games/dice.js, UI-V3-1.
+- Vision 6 (new): slots reel results are announced once per spin, not once per reel frame. Check: during one SPIN on slots at 390, count the mutations on the reels' text nodes; expect the reel values to be marked aria-busy or hidden from the live region (fix only if the count is over 6 polite changes).
+- Vision 7 (new): the keno count line ("N of 10 picked") is announced once per pick. Check: 10 picks in a row produce 10 or fewer polite changes to `.kn-count`, with no duplicates.
+- Vision 8 (new): the crash multiplier climb is not announced every frame. Check: count polite mutations on the crash multiplier readout during one climb; fix with aria-busy if over 10.
+- Vision 9 (new): the dice bet amount is announced once per chip press. Check: one ₿5 chip press produces one polite change to the bet readout, not two.
+- Vision 10 (new): the lobby filter change announces its count once. Check: switching a filter produces one polite change to `#search-count`, with the tab count unchanged.
+- Next: Vision 6 (slots reel announcements).
 
