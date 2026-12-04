@@ -27273,3 +27273,9 @@ Queue, each with its files and check:
 - Check: names read as above; no page errors on dice; whole-lobby smoke `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`: 243 routes clean in the first run, which the 10-minute limit cut short. The 38 routes that were still running then all pass on a rerun (`GAMES=<those 38>`). Result: 0 errors.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the dice chip names and the lobby header are done; the next candidates are the Paytable `aria-haspopup` (logged as a games-lane request) and the rest of the dialogs (Achievements, Settings, Chip history) named by the same probe.
+
+## Hundred-and-eighty-second set (2026-12-04): sound panel and progress page names; the M shortcut checked
+- Sound panel (Music, effects and volume): Music, Sound effects and Volume are all named inputs; the "Sound on" tooltip's "press M" is backed by a keydown handler at `js/main.js` (M toggles sound). Pass, no change.
+- Progress page: no unnamed buttons or links. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: five candidates from the names probe, each with its check: (1) Achievements filter buttons on the progress page: names say what they filter; (2) the lobby filter pills ("All", "Slots"…): each pill's `aria-pressed` matches its visible on-state; (3) the Chip history table's header cells are `th` with `scope`; (4) the lobby's Jump-to-games button names its target; (5) the wheel's chips and bet row say the amount in the name ("Add ₿1.00" is already good; check the Clear button names what it clears).
