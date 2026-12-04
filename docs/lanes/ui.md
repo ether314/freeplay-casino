@@ -27933,3 +27933,18 @@ Queue, each with its files and check:
   4. The dice message at 320 by 568: one line at 14 px or larger, before and after a roll (probe the `.dice-message` line count).
   5. The lobby tile titles at 320 by 568: no title wraps to more than two lines (probe each `.tile-title`).
 - Next: Vision item 1 (the achievement names at 320 by 568).
+
+## Two-hundred-and-thirteenth set (2026-12-04): the set 212 queue checked; all pass; five new items
+- Item 1, achievement names at 320 by 568: 35 names, at most two lines each. Pass.
+- Item 2, the roulette "Repeat last" button at 390 by 844: 46 px tall (disabled until a bet exists, same height). Pass. The earlier probe looked for "Rebet", which is not the button's text.
+- Item 3, the roulette Paytable (slots' Paytable is the one probed) at 390 by 844: the title is visible, the first row ends at 175 px. Pass.
+- Item 4, the dice message at 320 by 568: one line, 16 px, before a roll. Pass for the state before a roll; the state after a roll is a new item below.
+- Item 5, the lobby tile titles at 320 by 568: 280 titles, each one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The dice message after a roll at 320 by 568: one line at 14 px or larger (click Roll, then probe `.dice-message`).
+  2. The dice Paytable's first row at 320 by 568: visible without scrolling the dialog (probe the first row's bottom against 568).
+  3. The sound panel's volume slider at 320 by 568: the thumb and track are 44 px tall or more (probe the range input's height).
+  4. The lobby filter tabs at 320 by 568: no label is clipped (probe each tab's scrollWidth against its clientWidth).
+  5. The "Your numbers" dialog's Close at 320 by 568: reachable after scrolling the dialog, and hit-testable there (the same probe as set 211's Paytable).
+- Next: Vision item 1 (the dice message after a roll at 320 by 568).
