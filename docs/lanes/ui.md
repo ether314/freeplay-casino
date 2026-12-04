@@ -24666,3 +24666,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Craps: added an overlap round (`result-overlap.cjs`, UI-W418-1): PASS at 844 by 390, 667 by 375 and 390 by 844 (2 result lines each). Then a sticky dock on craps: the chips come into view (4 of 4), but both result lines ("Rolling…", "Come-out 6: point is 694") fail under the dock. Decision: craps keeps its layout (reverted).
 - Queued (eighteenth-set follow-up): compact the Dice and Craps felt so the result line and the roll or table sit above a 130 px sticky dock at 844 by 390. Check: `result-overlap.cjs` clean at both landscape sizes, and the chips in view.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W419 result (2026-12-04): the Dice felt cannot be compacted to fit a sticky dock; queued item dropped
+- Measured at 844 by 390 (page top): the game header ends at 127 px; the felt runs 167 to 477 px (roll 199 to 308, the track 323 to 375, the target 388 to 409, the result line 423 to 447); the bet panel starts at 487 px. A sticky 130 px dock would sit at about 260 px, leaving 93 px above it for the roll (109 px at this width, 58 px at 48 px type), the track (52 px) and the result line (24 px). Those three need about 185 px even with the roll shrunk. No compaction within the felt can close that gap.
+- Decision: Dice stays in flow in landscape, so it scrolls to its bet panel. This is a recorded landscape limit (the 499 count), not a fault. The queued "compact the felt" item is dropped (it cannot be met at this height); Craps has the same constraint and stays in flow.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the nineteenth set from the lane goal, starting with a check that is not one of the landscape sweeps already recorded.
