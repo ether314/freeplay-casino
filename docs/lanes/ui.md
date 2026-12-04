@@ -30658,3 +30658,9 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the lobby's empty-search message at 390 px (type a name with no match): the message's contrast and its clear control's size (44 px). Check: the control's height recorded; a change only if below 44 px.
 - Next: item 2 (contrast on the lobby, in the background).
+
+## Three-hundred-and-forty-sixth set (2026-12-04): lobby contrast clean
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs contrast --report` (background, waited on by pid, then read once): "CONTRAST: clean (564 screens at 390, 1280 px)", DONE exit 0. Pass; no change.
+- Items 1, 3, 4, 5: item 1 still no features reply; items 3 and 5 carried to the next set.
+- Next: item 3 (the shortest last line of two-line tile blurbs at 390 px).
