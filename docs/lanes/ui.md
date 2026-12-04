@@ -24472,3 +24472,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fourteenth-set item 2 (Paytable close button reachable without scrolling at 320 by 568, on the 13 routes).
+
+## UI-W408 result (2026-12-04): fourteenth Vision set, item 2 (Paytable Close in view at 320 by 568)
+- The Close button of all 13 Paytable dialogs is inside the 320 by 568 viewport (for slots: 472 to 518 px). 0 out of view. Clean.
+- Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourteenth-set item 3 (the tile grid at 1280 by 800: no card wider than its column). Check: measure each tile's width at 1280 and compare with its grid column; record the count of tiles wider than the column.
