@@ -1,3 +1,7 @@
+## UI lane: the roulette number board clears the bet bar on 768-tall laptops
+
+On a laptop 768 px tall (1024 by 768 and 1366 by 768), the bet bar covered six outside-bet cells (1 to 18, Even, Red and the others). The wheel is now 200 px tall at heights up to 800 px, so no cell is under the bar, and Spin still ends at 756 px. Taller windows keep the 240 px wheel.
+
 ## UI lane: the roulette chips and bet line share one row on a laptop
 
 On a laptop-sized window (1280 by 800), the bet bar at the foot of the roulette screen is now one row shorter: the chip row sits beside the bet line instead of above it. The bar is 82 px tall, down from 156, and its top moves from 644 to 718 px. No number cell is under the bar at 1280 by 800, and Spin still ends at 788 px. The chips are 48 px, which keeps their taps above 44 px. On narrower windows the row wraps back to two lines.

@@ -29802,4 +29802,6 @@ Queue, each with its files and check:
   - Vision 34 (keno at 1024 by 768): the bet line is sticky and covers no number cells. Check: covered 0 at 1024 by 768.
   - Vision 35 (chip labels at 48 px): the chip text fits its box at 561 px and up. Check: no chip `scrollWidth` above `clientWidth` on roulette at 561, 600 and 1280.
 - Started: Vision 31 (roulette at 1024 by 768), next run.
+- 2026-12-04: Vision 31 PASS: roulette at 1024 by 768 and 1366 by 768: covered 0 (was 6); Spin ends at 756; wheel 200 px at max-height 800 (UI-V28-1, `css/app.css`). 1280 by 800 still 0 covered. Audit roulette at 320, 390, 561, 600, 768, 1280: clean.
+- Next: Vision 32 (dice bet bar at 1280 by 800).
 
