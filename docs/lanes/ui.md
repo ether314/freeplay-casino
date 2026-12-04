@@ -29674,3 +29674,10 @@ Queue, each with its files and check:
 - The visual-review queue from sets 284 to 291 is closed: lobby, dice, Paytable (fixed in 4bfe1938), win banner, Your numbers. One real defect found and fixed in that run.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run (for example the game picture art at 320 by 568 by eye, the bet dock's button labels at 320, the keyboard focus ring on the chip row, the settings toggles' on/off state by eye, and the achievements dialog at 390 by eye).
+- Set 292, new angle (visual review of the achievements and progress page at 390 by 844): the page is clean; level card, the challenge with its Claim button and the chest sit inside the 16 px gutter. Nit: the page heading is a bold sans while the dialog heading is a gold serif. The markup is the features lane's (js/features/progress.js); logged in cross-lane.md as a note, not changed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the settings toggles' on and off states by eye (the Settings section of the Your numbers dialog at 320 by 568), then the bet dock's labels at 320.
+- Set 293, settings toggles by eye at 320 by 568 (the Speed tools section of Your numbers, scrolled to its end): "Turbo and Auto spins: On" reads clearly beside its "Turn off" button; the break buttons and Close sit inside the gutter. Nit: "Turn off" wraps to two lines in an 89 px button. Decision: the wrap is readable and the markup is the features lane's; no change here. Recorded.
+- Note for the next run: the Your numbers dialog's inner content scrolls (its `.modal` child), so a screenshot of its lower sections needs that container scrolled, not the heading scrolled into view.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the bet dock's labels at 320 by 568 (dice, roulette, keno: the BET line, the buttons and their labels, by eye), then the queue is closed.
