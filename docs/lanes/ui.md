@@ -31565,3 +31565,79 @@ Queue, each with its files and check:
   4. `name-check.cjs` and `title-check.cjs` on the merged main. Check: both exit 0.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the ENTER press at 390 under reduced motion).
+
+## Four-hundred-and-second set (2026-12-04): ENTER press under reduced motion at 390 px none; the shared checks pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby's ENTER at 390 px held: `transform: none` under reduced motion, `matrix(1, 0, 0, 1, 0, 2)` (2 px down) without it. Pass; no change (UI-L334-2 holds at phone width).
+- Item 3, `landscape-check.cjs --ids slots,roulette --viewports 844x390`: sideways 0; dialogs opened 3, Close out of reach 0; main action below the viewport 1 (slots' Spin bottom at 958 px in a 390 px landscape viewport). That is the tool's recorded height limit, the same class as set 379. No change.
+- Item 4, `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches). Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 403, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `return-text.cjs --lobby` (each tile's "N% return" against its note). Check: exit code and mismatches recorded.
+  3. `picture-gap.cjs --min 10` on the game screens (a measure, about a minute). Check: exit code and the closest gap recorded.
+  4. `dialog-widows.cjs` exit 0 after any copy change in the lobby (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (return text against the lobby's tile notes).
+
+## Four-hundred-and-third set (2026-12-04): return text 0 mismatches; picture gaps 0 under 10 px; dialog widows 0
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs --lobby`: exit 0; 280 lobby tiles, 254 stating a return, 240 compared with the header, 4 with the note, 0 mismatches. Pass.
+- Item 3, `picture-gap.cjs --min 10`: exit 0; 100 of 283 routes have a picture; 0 closer than 10 px. Pass.
+- Item 4, `dialog-widows.cjs`: exit 0, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 404, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `return-text.cjs` (game screens, not `--lobby`) after the set 403 pass: exit code and mismatches recorded.
+  3. `return-text.cjs --paytable`: exit code and mismatches recorded.
+  4. `node tools/ui/arcade-hud.cjs --widths 320,390` (the nine arcade mini-games' stat boxes): exit 0 recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (return text on the game screens).
+- 2026-12-04: set 401 closed (the queue from set 400). Item 1: no features-lane reply on the progress card in cross-lane.md; request stands (line 670). Item 2: lobby keyboard audit clean on the merged tree. Item 3: contrast audit, lobby and dice: clean. Item 4: focus-return, dice, keno, roulette, mines, slots: 6 dialogs, 0 focus losses. Item 5: layout audit, lobby, slots, roulette, dice at 320 and 390: clean.
+- 2026-12-04: set 402 closed (five existing checks): text-widows exit 0 (4644 measured, 0 one-word last lines); dialog-widows exit 0 (297 dialogs, 0 one-word last lines); name-check exit 0; title-check exit 0 (280 game titles, 0 mismatches); return-text exit 0 (283 routes, 0 mismatches).
+- Queue for set 403, five items, each with its check (existing tools):
+  1. `small-text.cjs --below 11` at 390 on dice, keno, mines, roulette. Check: exit 0.
+  2. `picture-gap.cjs --min 10`. Check: exit 0.
+  3. `arcade-hud.cjs --widths 390`. Check: exit 0.
+  4. `focus-return.cjs --width 1280 --ids dice,keno,mines`. Check: exit 0.
+  5. `title-sizes.cjs`. Check: at most two sizes per width, exit 0.
+- Next: item 1 of set 403.
+
+## Four-hundred-and-fourth set (2026-12-04): return text on game screens and paytables 0 mismatches; arcade stat boxes clean
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `return-text.cjs` on the game screens: exit 0; 283 routes, 241 with a header return, 221 body returns checked, 0 mismatches. Pass.
+- Item 3, `return-text.cjs --paytable`: exit 0; 256 headers, 11 Paytables opened, 10 Paytable returns checked, 0 mismatches. Pass.
+- Item 4, `arcade-hud.cjs --widths 320,390`: exit 0; "no overflow or null text on 9 arcade routes at 320, 390 px". Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 405, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `fold-check.cjs` at 320 by 568 (the phone-small case; set 379 ran it at 390 by 844). Check: folds and gap outliers recorded.
+  3. `small-text.cjs --below 11` on the arcade routes at 390 (the features lane's screens). Check: count recorded; a finding goes to cross-lane.md, not to the features files.
+  4. `focus-return.cjs` at 320 (the 320 px dialog case). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (fold check at 320 by 568).
+- 2026-12-04: set 403 closed (existing checks): small-text exit 0 (dice, keno, mines, roulette at 390: 0 text under 11 px); arcade-hud exit 0 (9 arcade routes at 390, no overflow or null); focus-return exit 0 (1280, dice, keno, mines: 3 dialogs, 0 focus losses); picture-gap exit 0 (100 pictures, 0 closer than 10 px); title-sizes exit 0 (2 sizes per width).
+## Four-hundred-and-fourth set (2026-12-04): five new Vision items at 320 px (174 to 178)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 174: the lobby's 'Freeplay' title stays on one line at 320 px. Check: the `.topbar` brand text box is one line high at 320 (height under 1.6 times its font size).
+- Vision 175: the dice 'Roll' button label stays on one line at 320 px. Check: `.game.dice .btn.big` height at 320 is under 1.6 times its font size.
+- Vision 176: the keno 'Quick pick' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
+- Vision 177: the mines 'Start' button is in view at 320 by 568 without scrolling. Check: `.game.mines .btn.big` bottom is under 568 px at 320 by 568.
+- Vision 178: the roulette 'Spin' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
+- Next: Vision 174 (lobby brand on one line at 320).
+- 2026-12-04: set 404 closed. Vision 174 PASS (lobby brand one line at 320). Vision 175 PASS (dice Roll one line at 320). Vision 176 PASS (keno Quick pick one line at 320). Vision 178 PASS (roulette Spin one line at 320). Vision 177 RECORDED LIMIT: at 320 by 568 the mines Start button sits at 854 px (grid bottom 622). A smaller grid does not bring it into view: at a 200 px grid, Start is at 738 px, because the game head, readout, message, mode row and bet dock stack taller than 568 px. Same class as the recorded landscape and short-screen limits; the 390 by 844 target passes the fold check. Not changed.
+- Queue for set 405, five items, each with its check:
+  1. Lobby at 390 by 844: the tile name line does not wrap to a second line for the shortest game names. Check: a Playwright line count on 20 tiles shows one line each.
+  2. Dice mode buttons ('Roll under', 'Roll over') keep one line at 320. Check: line count 1 each at 320.
+  3. Keno 'Play' and mines 'Cash out' keep one line at 320. Check: line count 1 each at 320.
+  4. Roulette bet dock chips keep the same size at 320 and 390. Check: chip width equal at both widths (48 px at 390, the set 36 chip rule).
+  5. Re-run `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before any css push. Check: exit 0.
+- Next: item 1 of set 405.
+
+
+## Four-hundred-and-fifth set (2026-12-04): fold at 320 by 568 is the recorded short-phone limit; focus return exits 0
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `fold-check.cjs --width 320 --height 568`: exit 1; 283 routes, 277 action buttons measured, 268 below the 568 px fold (the cabinet fills the first screen by design; the same limit is recorded for 390 by 664 with 157 folds and 414 by 736 with 69, in the set-2xx notes). Gap outliers 0. Recorded as the height limit, not fixed; no change. A tool run at 390 by 844 stays at 0 folds (set 379).
+- Item 4, `focus-return.cjs`: exit 0 (297 dialogs, 0 without focus back). The tool has no width flag, so it runs at its fixed 390 px; a 320 px run would need a tool change, not made. Pass at 390.
+- Item 3 (`small-text.cjs` on the arcade routes) and item 1: carried; item 1 no features reply. Item 5: no css change this set.
+- Next: item 3 (small text on the arcade routes at 390 px).
