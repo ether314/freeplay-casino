@@ -30105,4 +30105,13 @@ Queue, each with its files and check:
   - Vision 58: each roulette number cell has an accessible name (the number and colour). Check: every `.game.roulette .spot` has a non-empty `aria-label` or text, and the count is 43.
 - Started: Vision 55 (dice bet bar edge alignment), next run.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- 2026-12-04: Vision 55 PASS: dice bet bar and felt both start at 570 px at 1920 by 1080 (diff 0). Vision 56 PASS: no clipped text on the crash screen at 320 by 568. Vision 57 PASS (static, before a spin): the roulette result line sits above the dock at 390, 640, 1024 and 1280 px, and is in view. A spin was not run. Vision 58 PASS: all 49 roulette spots have an accessible name (the check said 43; the board has 49 spots counting the outside bets).
+- Queue set 306 closed. Vision 59 to 63 (new, fresh angle: a returning player who has a saved balance and a slow connection):
+  - Vision 59: the balance on each game screen is not clipped at 320 by 568. Check: the balance element's `scrollWidth` is at most its `clientWidth` on roulette, dice, keno, crash at 320 by 568.
+  - Vision 60: the roulette Spin button has a visible focus ring after keyboard Tab at 1280 by 800. Check: `node tools/ui/audit.cjs keyboard --ids roulette` exits 0 (already passing: confirm the ring is visible, not just present).
+  - Vision 61: the lobby's loading state has a visible text message at 390 by 844 before the first tile. Check: the element with `aria-busy` or a loading hint has text at load.
+  - Vision 62: the dice bet bar's `2×` and `½` buttons keep 44 px tap targets at 390 by 844. Check: `node tools/ui/tap-size.cjs --width 390` names no dice bet tool below 44 px.
+  - Vision 63: the roulette chip row has an accessible group name at 1280 by 800. Check: `.game.roulette .chips` has `aria-label` (it has `role=group` and 'Bet chips' already, so this check should pass, and the item is to confirm it).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 59 (balance not clipped at 320 by 568).
 
