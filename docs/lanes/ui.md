@@ -30580,3 +30580,30 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the filter chip press at 320 px (the chip labels wrap at that width). Check: measured offset and a screenshot review recorded.
 - Next: item 2 (the shared button press direction; list the game routes that use it).
+
+## Three-hundred-and-fortieth set (2026-12-04): press directions checked; the ENTER press was not reduced-motion-safe, fixed (UI-L334-2)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, press directions across the lobby's shared press rules (css/app.css lines 98 to 1290): the `:active` press moves down 2 px on the primary buttons, the filter chips, the dice and other game cells, and `.tile-play`; `.tile:active` is the one upward press (a tile press with scale, by design). `.btn-spin:active` moves 5 px down, as the spin button's own press. The lobby's ENTER and chips match. `.no-match-clear` moves 1 px up from its shared button rule; left as is.
+- Found while checking item 2: the ENTER press (UI-L334-1) moved under `prefers-reduced-motion: reduce`, but the reduced-motion block already cancels the chip press. Measured both ways (reduced motion, and no preference) on the same pages: before the fix, ENTER `translateY(2px)` under reduced motion; after the fix, `none` under reduced motion and `translateY(2px)` without it. Chips: `none` under reduced motion, 2 px without it.
+- Change (css/app.css, UI-L334-2): `@media (prefers-reduced-motion: reduce) { body .tile-play:active { transform: none; } }`, placed after the ENTER rule so it wins at equal specificity (an earlier placement was overridden by the later rule and measured wrong; corrected).
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` exit 0.
+- Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (hover lift against press at 1280) carried; item 4 ran after the change; item 5 (chip press at 320) carried.
+- Next: item 3 (tile hover lift against the ENTER press at 1280).
+
+## Three-hundred-and-forty-first set (2026-12-04): hover and press on a tile at 1280 px measured; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, hover then ENTER press at 1280 px: on hover the tile is `scale(1.015) translateY(-6px)`; held down, the tile's own `.tile:active` rule applies (`scale(0.985) translateY(-1px)`) and the ENTER button adds its 2 px drop. The tile stays hovered. Two presses stack on the same gesture, which is the tile's existing press design; kept. Pass; no change.
+- Queue: item 1 waits on the features lane; items 2 (press directions), 3 (hover and press), 4 (audit) are done; item 5 (chip press at 320) carried.
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Measure the chip press at 320 px (labels wrap at that width; the press must still move the whole chip). Check: offset and a screenshot review recorded.
+  3. Vision: the `.step:active` press (line 299) against the ENTER press: the same 2 px pattern? Check: the step's offset measured and recorded; a change only if it moves 5 px or more.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the Gaming Floor heading's `.section-title` underline at 390 px: the gold rule's width against the chip row above it. Check: the widths recorded.
+- Next: item 2 (chip press at 320).
+
+## Three-hundred-and-forty-second set (2026-12-04): chip press at 320 px passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, chip press at 320x568: a 139 by 44 px chip moves `translateY(2px)` while held. Pass; no change.
+- Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (step press) and item 5 (section rule width) carried to the next set.
+- Next: item 3 (`.step:active` offset against the ENTER press).
