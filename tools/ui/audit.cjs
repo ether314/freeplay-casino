@@ -255,7 +255,11 @@ async function widowsOf(page) {
       const last = rows[rows.length - 1];
       const widow = rows.length > 1 && last.n === 1 && Math.max(...rows.slice(0, -1).map((r) => r.n)) >= 2;
       const cols = getComputedStyle(box).gridTemplateColumns;
-      const spanned = cols !== 'none' && cols.trim().split(/\s+/).length === 2 && items.length % 2 === 1;
+      // UI-L0A-1: the odd last pill counts as spanned only when it fills the box's width (it is stretched across both columns). A content-width pill
+      // centred under the others is a lone pill, so it is a widow.
+      const bcs = getComputedStyle(box);
+      const inner = box.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight);
+      const spanned = cols !== 'none' && cols.trim().split(/\s+/).length === 2 && items.length % 2 === 1 && items[items.length - 1].getBoundingClientRect().width >= inner - 4;
       if (widow && !spanned) out.push(`${boxSel} ${items.length} items in rows ${rows.map((r) => r.n).join(',')}`);
     }
     return out;

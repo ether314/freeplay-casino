@@ -32068,3 +32068,13 @@ Queue, each with its files and check:
   4. Arcade stat boxes: values stay inside their boxes at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320`, exit 0.
   5. Fold: the main action button is above the fold on dice and roulette at 390 by 844 px. Check: `node tools/ui/fold-check.cjs`, and dice and roulette are not named in its output.
 - Next: item 1 of set 426 (lobby small text at 390 px).
+
+## Four-hundred-and-twenty-sixth set (2026-12-04): backlog item 0a, the lone odds pill
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Found: the widow check exempted an odd last pill in a two-column odds box as "spanned", but the CSS (`css/app.css` line 827) only spans its grid cell, and the pill is content-width and centred. So Bell Bonus (5 pills, rows 2, 2, 1) showed a lone centred pill and the audit said clean.
+- Item 0a check, part 1 (audit extended, before the CSS change): `audit.cjs --ids bellbonus,bellbonusboost --widths 390` exits 1 with "widow ... 5 items in rows 2,2,1". Pass.
+- Decision: the odd pill counts as spanned only when it fills the box's width. The fix stretches the spanning pill across the row (`justify-self: stretch`, `css/app.css` line 827, marked UI-L0A-1) instead of wrapping the list differently. Rejected: a 3-column grid (each pill would be about 58 px, too narrow for its label) and a wider centred pill (an arbitrary width that still reads as a lone pill).
+- Item 0a check, part 2 (after the fix): `--ids bellbonus,bellbonusboost --widths 390` exits 0. Pass. Screenshot read by eye: the 'Three bells · free spin' row spans the box as its own row.
+- Layout audit `--widths 320,390` on all 280 game screens and the lobby: clean, exit 0. Pass. This covers Crown Wild Triple and Triple Seven: their odd last pills are now full-width too, and the audit flags no other centred lone pill.
+- The `ck-pays` rule is in the 480 px and below block of `css/app.css`, so the change does not reach 561 px and up.
+- Next: item 0a is done. The queue has no other unblocked item in this section; the next item is the Vision list.
