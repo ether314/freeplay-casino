@@ -23629,3 +23629,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Lobby: the jump list is absent on a fresh profile (new browser context, no visits). Check: `.jump-list` count is 0 in a new context on `#/`.
 2. Lobby: the jump list appears after one visit to a game, and its group name is "Recently played". Check: visit dice in the same context, then count `.jump-list` and read its label.
 - Next: UI-W412-1.
+
+## UI-W412 results (2026-12-04)
+- 1. Fresh profile: 0 `.jump-list`. Pass.
+- 2. After one visit to dice: 1 `.jump-list`, labelled "Recently played". Pass.
+
+## Section UI-W413: five more Vision items, each with its check
+1. Lobby: the jump list's chips are reachable in one Tab each, in order. Check: keyboard audit at 390 px (covers the jump list after a visit).
+2. Game screens: the "Your numbers" button's name says what it opens ("Your numbers"). Check: probe `.numbers-btn` accessible name on dice.
+3. Lobby: the lobby search's clear (cancel) control has a name. Check: probe `input.game-search::-webkit-search-cancel-button` is not a focus stop (it is pseudo-element) and that Escape clears the field.
+4. Game screens: the bet chips do not announce "pressed" on the unselected chips (aria-pressed false only on roulette). Check: roulette chips have `aria-pressed` values true for one, false for the rest (UI-W395-5).
+5. Lobby: the "No games match" message names the query it failed on. Check: the text contains the typed query (UI-W407-1 shows "zzzz").
+- Next: UI-W413-2 (Your numbers name).
