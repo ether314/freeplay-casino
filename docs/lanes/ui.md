@@ -29630,3 +29630,18 @@ Queue, each with its files and check:
 - Set 285, visual review of dice at 390 by 844 (2x screenshot, judged by eye): felt, roll-under and roll-over toggle, win chance, the three stat boxes and the bet dock with Roll all sit within the gutter and align on the right edge. No defect found. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the win banner mid-animation at 390 (screenshot at about 1 s, judged by eye), then a dialog (the Paytable) at 320 by 568 (screenshot, judged by eye).
+
+## Two-hundred-and-eighty-second set (2026-12-04): odds-row gap sweep; one global fix (UI-L282-1)
+- Sweep (`sweep.cjs` in the scratchpad, every route, 1280 by 800): 186 routes have an odds row (`.ck-pays`). 98 of them sat 4 px under the row above (gap 4 px, the shared margin in the games lane's chuckaluck.css). The first 98 were listed in the sweep output.
+- Fix UI-L282-1 (css/app.css, end of file): `body .ck-pays { margin-top: 10px; }`. The earlier per-route rules (UI-L280-1 for pick three, UI-L281-1 for chuck-a-luck) are now redundant but harmless; left in place.
+- Re-sweep after the fix: 186 routes, 0 under 8 px.
+- Checks: `audit.cjs fold-check` exit 0 (0 folds across 283 routes); `audit.cjs --ids <the 98> --widths 390` exit 0; `--widths 320` exit 0; `audit.cjs contrast --ids <the 98> --widths 1280` exit 0. Changelog entry added.
+- Item 5 of set 281 (the lobby at 390) passed in the ship's smoke test.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Odds rows at the bottom: the sweep at 390 by 844 for `.ck-pays` rows that now sit under the fold (their main action may be pushed down by the 6 px). Check: `fold-check.cjs` exit 0 at 390 (repeat) and the list of odds rows below 844 px is recorded.
+  2. Keyboard focus on the odds row pills (they are not buttons; check nothing is focusable and nothing is lost): `audit.cjs keyboard --ids pickthree,chuckaluck` exit 0.
+  3. Landscape check on odds routes: `landscape-check.cjs --viewports 844x390` for pickthree and chuckaluck; the recorded height count may rise by the 6 px; record the count before and after.
+  4. Full layout audit on all routes at 390 (background, about 8 minutes): `audit.cjs --widths 390` exit 0; record the result.
+  5. Contrast of odds pills at 390 on the 98 routes: `audit.cjs contrast --ids <the 98> --widths 390` exit 0.
+- Next: item 1 (odds rows below the fold at 390).
