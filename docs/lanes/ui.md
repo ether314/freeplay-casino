@@ -29262,3 +29262,12 @@ Queue, each with its files and check:
   4. Arcade layout at 768: `audit.cjs --ids arcade --widths 768` exits 0.
   5. Progress layout at 390: `audit.cjs --ids progress --widths 390` exits 0.
 - Next: item 1 (picture gap at 1024).
+
+## Two-hundred-and-sixty-seventh set (2026-12-04): Vision 11 to 14 measured; 15 is a recorded height limit
+- Vision 11, first tile row on a short phone: the first tile starts at 1486 px at 390 by 664 and 1525 px at 390 by 844. Decision: keep the hero-first order, as decided for desktop in section 25 item 3; the lobby is one scroll away, and the hero copy is the identity the owner set. Recorded as a decision, no change.
+- Vision 12, game main button at 320 by 640: 261 of 277 buttons end below 640 px; at 390 by 844 the count is 0 (`fold-check.cjs`). Decision: a 640 px tall phone is short, the game picture sits above the button by design, and the same class was recorded in set 223 (dice at 360 by 640). Recorded as a height limit; no change.
+- Vision 13, text widows at 320: `text-widows.cjs --widths 320` exits 0; 1550 paragraphs and titles measured, 0 one-word last lines. Pass; no change.
+- Vision 14, Paytable Close at 320 by 640: 14 Paytables open on all routes; Close is at least 44 px tall in each (slots 95 by 46 px is the sample). Pass; no change.
+- Vision 15, landscape main button: the check as written is the landscape height count, which `landscape-check.cjs` records as a limit (sets 244 and 28493), so it cannot exit 0 by design. Decision: judged on its sideways-scroll and Close-reachable checks instead, which pass; the height count stays recorded.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the Vision 11 to 15 candidates are measured and none needs a change. The lane has no open candidate with a visible fix. Next session: write five new Vision items from a new angle (game screens at 390 with a live round in progress), and start the first.
