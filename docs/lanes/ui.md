@@ -27813,4 +27813,7 @@ Queue, each with its files and check:
 5. Not yet run: on a game screen, the "← Lobby" link is named and reachable by Tab first (the first focusable on a game route).
 - Next: eighty-fourth-set item 3.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5 PASS (390, #/dice): the first Tab stop is "Skip to games", then "Freeplay", "Sound", "Music, effects and volume", "Your numbers", and "← Lobby". The Lobby link is named.
+- Eighty-fourth set: items 1, 2 and 5 pass; items 3 and 4 still to run.
+- Next: eighty-fourth-set item 3 (Paytable first paragraph order at 390).
 
