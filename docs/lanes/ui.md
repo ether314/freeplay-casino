@@ -31222,3 +31222,24 @@ Queue, each with its files and check:
 - Items 1, 3, 4 and 5: item 1 no features reply; item 3 (forced-colors focus) and item 4 (progress card border under more contrast) carried; item 5 runs before each css push.
 - Next: item 4 (the progress card's panel border under `prefers-contrast: more` at 390 px).
 - 2026-12-04: Vision 115 PASS (keyboard audit clean on dice, keno at 1280). Vision 116 FIXED (UI-V116-1, cross-lane line): the bust tile in js/games/mines.js now reads 'Cell N, mine'. Next: Vision 117.
+- 2026-12-04: Vision 117 PASS (no hero animation running under reduced motion, measured in Chromium). Vision 118 PASS (chip rows on one line at 320, 360, 390 on dice, keno, roulette, mines). Set 380 closed (114 to 118).
+
+## Three-hundred-and-eighty-first set (2026-12-04): five new Vision items (119 to 123)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 119: the dice and keno controls meet the tap-size floor at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno` exits 0.
+- Vision 120: the roulette wheel canvas is either hidden from speech or named. Check: the `canvas` in `.game.roulette` has `aria-hidden="true"` or a non-empty `role="img"` label, read in the accessibility tree at 390 px.
+- Vision 121: the game titles stay within two font sizes per width. Check: `node tools/ui/title-sizes.cjs` at 320, 390, 1280 reports at most two sizes each.
+- Vision 122: the "Your numbers" dialog closes with Escape and returns focus at desktop width too. Check: `node tools/ui/focus-return.cjs --width 1280` exits 0 (add the flag if the script takes it; otherwise add the width to its list).
+- Vision 123: the lobby's search field and the category filters are reachable by Tab in a logical order. Check: `node tools/ui/audit.cjs keyboard --ids <lobby id>` reports no control out of order or unreached.
+- Next: Vision 119 (tap size on dice and keno).
+- 2026-12-04: Vision 119 PASS (tap-size 390, dice and keno: 101 targets, 0 under 44 px). Vision 120 PASS (3D wheel canvas aria-hidden; result number is text). Vision 121 PASS (title-sizes: at most 2 sizes per width). Vision 122 PASS (focus-return at 1280: 5 dialogs, 0 focus losses). Vision 123 PASS (keyboard lobby clean). Set 381 closed (119 to 123).
+
+## Three-hundred-and-eighty-second set (2026-12-04): five new Vision items (124 to 128)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 124: the lobby's first screen at 390 by 844 shows at least one game tile above the fold. Check: `node tools/ui/fold-check.cjs --ids lobby` reports the first tile's top under 844 px.
+- Vision 125: the roulette board's outside-bet row clears the bet dock at 760 and 761 to 800 px. Check: `node tools/ui/audit.cjs --ids roulette --widths 760,780,800` reports no covered cell. Games-lane board move may be needed (cross-lane).
+- Vision 126: the game headers' back link has a 44 px tap area at 390. Check: `node tools/ui/tap-size.cjs --width 390 --ids dice,mines,keno` reports no target under 44 px on `.game-head a.back`.
+- Vision 127: the lobby hero text stays readable (contrast 4.5:1) at 390 px. Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lobby hero text line.
+- Vision 128: every game screen's main action button sits above the fold at 390 by 844 px after the bet dock is painted. Check: `node tools/ui/fold-check.cjs` prints no game whose main action sits below 844 px.
+- Next: Vision 124 (lobby first tile above the fold).
+
