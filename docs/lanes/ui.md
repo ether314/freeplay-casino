@@ -27592,3 +27592,6 @@ Queue, each with its files and check:
 - Item 5 (outside bets on one line at 320 px): 1st 12, 2nd 12 and 3rd 12 each one line. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the 197th set's item 4 (the meta line's place in the heading, at 1280 by 800).
+- Item 4 PASS (320 by 568, query "dice"): the count line (538 to 559) sits below the filter bar (372 to 524); no overlap.
+- Next: seventy-eighth-set item 5 (headings at 320 by 568).
+
