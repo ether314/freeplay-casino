@@ -28254,3 +28254,18 @@ Queue, each with its files and check:
   4. The dice page's readout values at 390 by 844 (the three `.dice-stat` values): one line each (probe the value lines, not the labels).
   5. The wheel page's segment table "Chance" column at 360 by 640: each value on one line (probe the `td`s in that column).
 - Next: Vision item 1 (the Gem Rush HUD value line at 360 by 640).
+
+## Two-hundred-and-twenty-ninth set (2026-12-04): the set 228 queue checked, all pass; five new items
+- Item 1, the Gem Rush HUD values at 360 by 640: three values (balance, win, bet), none ends on one word. Pass.
+- Item 2, the arcade page's paragraphs at 390 by 844: 13 checked, none ends on one word. Pass.
+- Item 3, the lobby headings at 390 by 844: one heading checked, no one-word last line. Pass.
+- Item 4, the dice readout values at 390 by 844: "1.92×", "₿9.60" and "+₿4.60", each one line. Pass.
+- Item 5, the wheel's Chance column at 360 by 640: 45%, 40%, 10%, 4% and 1%, each one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby's filter tab counts ("Slots · 20") at 360 by 740: each count on the same line as its label (probe each `.filter` for one line).
+  2. The Gem Rush Turbo and Auto labels at 1280 by 800: one line each (probe the `.pm-btn span`).
+  3. The progress page's section headings at 1280 by 800: one line each, or no one-word last line (probe every `h2` and `h3`).
+  4. The arcade page's game names in the table at 360 by 740: no name ends on one word (probe each `td` first cell).
+  5. The dice page's hint at 1280 by 800: no one-word last line (probe `.hint`).
+- Next: Vision item 1 (the lobby filter tab counts at 360 by 740).
