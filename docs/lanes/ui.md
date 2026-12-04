@@ -34273,3 +34273,13 @@ Queue, each with its files and check:
   - Item 4 (Mines cells at 320 by 568, at least 36 px): smallest 45 px. Pass.
   - Item 5 (audit on keno, mines and wheel at 320): exit 0. Pass.
 - Set 487 is complete with no change. Next: write set 488's five Vision items and start the first.
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box text is at least 16 px at 320 px (no iOS zoom on focus). Check: a probe of `input.game-search` font size at 320 by 568: at or above 16 px.
+  2. The game header's subtitle is at least 12 px on every route at 320 px (the header text, not only the 390 px sweep). Check: `small-text --below 12 --width 320 --height 568 --ids dice,roulette,crash,mines,keno` exit 0 with 0 items.
+  3. The "Your numbers" dialog text is at least 12 px at 320 px. Check: a probe of `.modal.wide` text sizes at 320 by 568: min at or above 12 px.
+  4. The arcade's table headers are at least 12 px at 320 px. Check: `small-text --below 12 --width 320 --height 568 --ids arcade` exit 0 with 0 items.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,arcade --widths 320` exit 0 after set 488's changes. Check: exit 0.
+- Next: set 488 item 1 (lobby search text at 320 by 568).
