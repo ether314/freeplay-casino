@@ -34755,8 +34755,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Standing: nothing ships without a real change. If item 1 to 4 pass, pick the first defect found in item 4 and move it into set 523.
 - Next: set 522 item 1 (tap sizes at 320 px for Blackjack, Baccarat, Dice and Mines).
 
-
-
 ## Five-hundred-and-fifty-second set (2026-12-04): closes set 551; queues set 552 (Vision pass 8: five new items)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 551 results: item 1 PASS: crash at 320 by 568: one visible primary button before a round, no overlap. Item 2 NOT MEASURED by DOM: the blackjack dealer cards are not in `.hand-dealer .cards` when probed (zero box after a deal), so the containment check cannot be read this way; the set 545 screenshot showed the table and pills without overlap at 390. Recorded, not a pass or a fail. Item 3 PASS: roulette at 320 by 568: page width 320 equals the client width (no sideways scroll). Item 4 PASS: mines at 320 by 568: all 8 bet-row and chip children sit inside `.bj-panel`. Item 5 PASS: audit --widths 320 clean (280 screens and the lobby). No css or js change this set.
@@ -34767,3 +34765,22 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Lobby tiles at 1280 by 800: the first row of tiles starts inside 800 px; check: a probe reads the first `.tile` top below 800 is false.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 552 (blackjack screenshot after a deal at 390).
+
+### Set 522 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids blackjack,baccarat,dice,mines --width 320`: 46 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `sticky-cover.cjs --ids blackjack,baccarat,dice,mines --viewports 320x568`: 0 covers, exit 0. Pass.
+- Item 3, `audit.cjs --ids blackjack,baccarat,dice,mines --widths 320`: clean, exit 0. Pass.
+- Item 4, read Blackjack and Dice at 320 by 568 (`blackjack-522-320x568.png`, `dice-522-320x568.png`): all in view, nothing clipped. Blackjack's action row is below the fold in the bet phase, as expected. No defect found.
+- Item 5: no defect in these four screens, so no change ships from this set.
+- Standing finding: every game screen now reads clean at 390 by 568 and four of them at 320 by 568. The only open defect is the recorded Roulette limit at 320 by 568 (cover 81% and 94%), which needs the Total bet label moved out of the bet line.
+
+## Set 523 (2026-12-04): the Roulette 320 bet line, as a cross-lane change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Decision: resolve the recorded limit myself, as a cross-lane change under "Blocked items: resolve them yourself" (kind 1: it waits on the games lane's bet panel). Rejected: leaving it recorded forever, because the wheel covers most of the screen at this width. Rejected: a CSS-only fix, because set 516 showed three bet-line rows cannot fit at 268 px without moving the Total bet label out of the row.
+1. Read the Roulette bet panel markup (`grep -n "Total bet\|btn-spin\|bet-line" js/games/roulette*.js`). Check: the markup and the label's element are named in the notes before any edit.
+2. Move the Total bet label out of the bet line at 320 px only, leaving the desktop and 390 px layout unchanged. Check: a probe reads the bet line at 320 by 568 as two rows, and the Spin button's top is at or below the wheel's bottom.
+3. `node tools/ui/sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568` exit 0. Check: the wheel cover falls below 20%, or the new figure is recorded with its reason.
+4. `node tools/ui/tap-size.cjs --ids roulette --width 320` exit 0, and `node tools/ui/audit.cjs --ids roulette,rouletteboost --widths 320,390` exit 0.
+5. Commit with the message starting `cross-lane change for the games lane:`, add one line to `docs/lanes/cross-lane.md`, add a CHANGELOG line under "## UI lane", and ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`.
+- Next: set 523 item 1 (read the Roulette bet panel markup).
+
