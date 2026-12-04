@@ -24536,3 +24536,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit.cjs --ids wheel --widths 320,390`: exit 0, AUDIT clean (1 game screen and the lobby).
 - Fifteenth Vision set: items 1 to 3 done (UI-W411-1 sticky dock in landscape; UI-W411-2 full landscape count 524; this item).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Sixteenth Vision set (2026-12-04): queue with checks
+1. Button text cut off inside its box at 320 px, all routes. DONE: 1 hit, the Strike gauge marker (decorative, aria-hidden, overflow visible by design; 9 px past a 90 px gauge). Decision: no change (UI-W412).
+2. Game headings (h1) wider than the game column at 320 px. Check: script comparing each visible `.game-head h1` with its `.game` width, all routes.
+3. Price and amount chips (₿ values) wider than their chip at 320 px. Check: script over `.chip` and `.bet-amount` elements, all routes.
+4. Tile blurbs longer than their two-line box at 390 px (clipped text). Check: `.tile-blurb` scrollHeight vs clientHeight, all tiles.
+5. Focus outline clipped by its container at 390 px (an outline that a parent's overflow:hidden cuts). Check: focus each control on a sample of 20 routes, compare the outline box with the parent overflow.
+
+## UI-W412 result (2026-12-04): sixteenth set, item 1
+- Scan of all 280 routes at 320 by 568 for buttons whose text is wider than the box: 1 hit, the Strike gauge (`.hs-gauge`, aria-hidden marker children, 99 px content in a 90 px box, overflow visible). Decorative; the marker's end overhang is by design. Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixteenth-set item 2 (game headings against the game column at 320 px).
