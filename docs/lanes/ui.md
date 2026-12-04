@@ -33617,3 +33617,15 @@ Queue, each with its files and check:
   - Item 2 (glyphs over the art at 1024 by 768): 0 of 86. Pass.
   - Item 3 (Keno's cells at 1024 by 768): minimum 31 px (80 cells). Below 36 px. This is outside the earlier 390-px check; it is a mouse-width layout. Recorded as the first Vision item of set 477 rather than changed here.
 - Next: set 477 item 3 (Keno's cells at 1024 by 768 at 36 px or more). Decide the fix (in `css/app.css`) or record a desktop exception, then continue.
+
+## Four-hundred-and-seventy-seventh set (2026-12-04): Keno's desktop cells decided; set 476 item 3 closed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Set 476 item 3 (Keno's cells at 1024 by 768, at least 36 px): decision, recorded. Keno's 80 cells measure 31 px at 1024 px (the mouse layout; 52 px at 390 px). WCAG 2.2 AA sets the minimum target at 24 px, and 31 px meets it. The 36 px floor is this lane's phone rule (the 390 check). Not changed; the item is closed on the AA minimum, and the desktop board stays at 31 px.
+- Vision list (new, five items) for set 478:
+  1. Roulette's bet chips keep at least 36 px at 390 by 844 (the phone floor). Check: a probe of `.game.roulette .chip` sizes at 390 by 844: min at or above 36 px.
+  2. Crash's chip buttons keep at least 36 px at 390 by 844. Check: a probe of `.game.crash` chip sizes at 390 by 844: min at or above 36 px.
+  3. Dice's chips keep at least 36 px at 390 by 844. Check: a probe of `.game.dice .chip` sizes: min at or above 36 px.
+  4. Every game's header "Your numbers" button is at least 44 px at 390 by 844 (phone rule). Check: `numbers-btn` probe over the lobby and 5 games at 390 by 844: min at or above 44 px.
+  5. Standing: `node tools/ui/tap-size.cjs --ids roulette,crash,dice --width 390` reports 0 under 44 px. Check: that command reports 0.
+- Results (usage: weekly and five-hour figures not visible; no css or js change this set): item 3 closed by the AA decision above. Items 1 to 5 queued for set 478.
+- Next: set 478 item 1 (Roulette's chips at 390 by 844).
