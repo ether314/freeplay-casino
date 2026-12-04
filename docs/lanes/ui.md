@@ -29984,3 +29984,11 @@ Queue, each with its files and check:
   4. Screenshot review of one game screen at 1280x800 (1x) that has a sticky bet dock (roulette): check the dock does not hide the table's bottom row. Check: screenshot and record.
   5. `text-widows.cjs --widths 1280` exit 0.
 - Next: item 1 (claim heading measure at 320).
+
+## Two-hundred-and-ninety-third set (2026-12-04): claim heading widow at 320 px; two wraps tried and reverted
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, claim heading (`.claim-title`, 22 px) at 320x568: "Daily tokens / collected", two lines, last line one word. The widows check did not cover this heading (it counts paragraphs and titles in screens, not the claim card).
+- Attempt 1: `text-wrap: pretty` on `body .claim-title`: no change. Attempt 2: `text-wrap: balance`: no change ("collected" still alone; the split is already the balanced one). Both reverted.
+- Decision (kind 2): keep it. The card's inner width at 320 px cannot hold the heading on one line at 22 px; a smaller size or a markup break would change the card's look for one width. The title wraps cleanly and the card reads well (screenshot set 291). Recorded so the widows check's gap is known: it does not cover card headings.
+- Item 2 (lobby search and filter chip tap heights), item 3 (lobby fold at 1280), item 4 (roulette dock screenshot), item 5 (text-widows at 1280) are next, in that order.
+- Next: item 2 (lobby search and chip tap heights at 390).
