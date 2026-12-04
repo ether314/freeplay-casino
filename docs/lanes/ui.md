@@ -32742,3 +32742,13 @@ Queue, each with its files and check:
   - 4, the keyboard order on the lobby: `audit.cjs keyboard --ids lobby`: clean. The first twelve tab stops run top bar, Featured, the jump link, the progress card, the filter chips, then the search box, and the screen order is the same (filters 1301 px, search 1463 px, tiles 1525 px). Pass, no change.
   - 5, the contrast of the top bar's wallet pill at 320 px: NOT measured. `audit.cjs contrast` measures 390 and 1280 px only, and it has no width option. The pill uses the same style at 390 px, which passes the lobby contrast audit. Recorded as a tool limit; a width option for the contrast audit would close it.
 - Next: set 450 writes five new Vision items (the list is empty again after this set).
+
+## Four-hundred-and-fiftieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The contrast audit takes a width option, so Vision 5 of set 449 (the wallet pill at 320 px) can be measured. Check: `audit.cjs contrast --ids lobby --widths 320` exits 0 (the tool change is shared tooling: keep the default 390 and 1280 px, and say so in the commit).
+  2. The lobby's Featured card at 320 px: its title and copy sit inside the card with the 16 px gutter. Check: a measure of `a.featured` children against the card's edges at 320 and 390 px: none outside, and the card 16 px or more from each viewport edge.
+  3. The progress card's two buttons keep their text inside at 320 px after any copy change from the features lane. Check: `.pg-open` children inside the button's box at 320 px (no text outside it), on the lobby.
+  4. The tile names and blurbs read at the same size on the 1280 px grid. Check: the `.tile-title` and `.tile-blurb` computed sizes are the same on every tile (one value each), at 1280 px.
+  5. The top bar's sound and music buttons keep 44 px targets at 390 px. Check: `tap-size.cjs --ids lobby --width 390` reports 0 under 44 px (the desktop header exception of set 404 does not apply at phone widths).
+- Next: set 451 takes Vision item 1 (the contrast audit width option).
