@@ -31101,3 +31101,9 @@ Queue, each with its files and check:
 - Item 2, the ENTER pill on a hovered tile at 1280 px: the text stays `rgb(43, 23, 0)`; the pill gets `filter: brightness(1.12)`, which lightens the brass. Dark text on a lighter ground has higher contrast, so the hover cannot fall below the rest state's 5.2:1. Pass; no change.
 - Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 (audit and smoke) runs before any css or js push.
 - Next: item 3 (the `.badge` colour on a hovered tile at 1280 px).
+
+## Three-hundred-and-seventy-sixth set (2026-12-04): NEW badge keeps its colours on a hovered tile
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the NEW badge at 1280 px, rest and hovered: colour `rgb(248, 223, 156)` and the same maroon gradient in both; no filter change. Pass; no change.
+- Items 1, 4 and 5: item 1 no features reply; item 4 (the empty-state message at 1280) carried to the next set; item 5 runs before any css or js push.
+- Next: item 4 (the no-match message's size and contrast at 1280 px).
