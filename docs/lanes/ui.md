@@ -26817,3 +26817,14 @@ Queue, each with its files and check:
 - Item 5 ("purse." on its own line): withdrawn. The line is two lines with a multi-word last line ("purse. The next arrives tomorrow."); `text-widows --widths 390` exits 0. I misread it in the screenshot.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the next five Vision items from a fresh phone-width review of a game screen (dice at 390 px), and take the first one.
+
+## Hundred-and-sixty-second set (2026-12-04): Vision written from a phone-width review of dice at 390 by 844
+- Reviewed dice at 390 (top and scrolled screenshots). The screen reads well: stat values line up, the bet row fits, the footer copy is readable.
+- Vision (each with its check, and the result of checking it now):
+  1. Bet chips (₿1, ₿5, ₿10, ₿50) at least 44 px at 390 px. Check: measured 48 by 48 each. PASSES, no change.
+  2. "Your numbers" bar above every game: check: the button is 44 px tall, the header block about 90 px with padding. Decision: a 44 px button is the tap target; the padding is shared chrome in css/app.css. Kept; no change.
+  3. Roll under / Roll over toggle: the inactive pill shows a hover edge. Check: computed border changes on hover (hover media). Not measured yet.
+  4. The "½" bet button's glyph reads smaller than "2×" in the screenshot. Check: compare the rendered font-size of the two labels (same CSS size means a glyph design, not a bug). Not measured yet.
+  5. Dice footer paragraph: centred body copy, 4 lines at 390 px. Check: last line multi-word (text-widows exits 0). Covered by the earlier widows pass; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue items 3 and 4 (toggle hover edge; ½ glyph size), measured at 390 px.
