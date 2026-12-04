@@ -32595,3 +32595,19 @@ Queue, each with its files and check:
   4. Name check after the merges. Check: `node tools/ui/name-check.cjs`, exit 0.
   5. Focus return on the arcade routes that have a paytable (catch, dig, echo). Check: `node tools/ui/focus-return.cjs --width 390 --ids catch,dig,echo`, exit 0 or a recorded limit.
 - Next: item 1 of set 446 (lobby at 1024 by 768).
+
+## Four-hundred-and-forty-ninth set (2026-12-04): closes set 446; all five pass; queues set 447
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 1024 by 768 the first lobby tile is at 886 px, left 28 px; the filter row is one row.
+- Item 2 (measured): the first 12 tiles sit in 4 rows at 1024 px (three per row, the grid's columns as the tile width allows). No change.
+- Item 3 PASS: `return-text.cjs --lobby`, 254 tiles, 0 mismatches.
+- Item 4 PASS: `name-check.cjs`, every page heading names its route.
+- Item 5 PASS: `focus-return.cjs --width 390 --ids catch,dig,echo`, 3 dialogs opened and closed by Escape, focus returned each time.
+- No css or js change this set.
+- Queue for set 447, five items, each with its check:
+  1. Lobby hero at 1024 by 768: the hero's bottom recorded. Check: probe, no change.
+  2. Lobby audit at 1024 px after the merges. Check: `node tools/ui/audit.cjs --ids lobby --widths 1024`, exit 0.
+  3. Lobby keyboard at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0 (standing).
+  4. Dice and roulette title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0 (standing).
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 447 (lobby hero bottom at 1024 by 768).
