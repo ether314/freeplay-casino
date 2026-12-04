@@ -1,3 +1,7 @@
+## Art lane: the lobby's crown is sharp at 1.75 times scaling
+
+On a 1920 by 1080 screen at 175 percent, the lobby's crown drew its 192 px copy at 203 device pixels and read 37.4 dB, under the bar. The crown now takes its 256 px copy there (47.8 dB). Other symbols are unchanged.
+
 ## UI lane: the Lucky Wheel's bet row and odds table fit a 320 to 400 px phone
 
 On a phone 320 px wide, Spin ran past the bet panel into the side margin. At 360 px the odds table's last header made the whole page scroll sideways. The bet row is tighter up to 400 px wide (each button keeps its 44 px width), and the odds table's last header wraps to two lines from 341 to 400 px wide. Wider phones are unchanged.

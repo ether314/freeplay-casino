@@ -29,7 +29,7 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 // seven-256 (18 KB, 21 KB for the 288) reads 52.4 dB at 189 px and 46.6 at 248.
 const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, min(30vw, 107px)';
 const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
-  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'crown' ? 'assets/symbols-3d/webp/crown-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
+  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-128.webp 128w, ${n === 'crown' ? '' : `assets/symbols-3d/webp/${n}-192.webp 192w, `}${n === 'crown' ? 'assets/symbols-3d/webp/crown-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' })
   : n === 'diamond' // queue 359 item 2 (art lane, cross-lane change for the ui lane): the tile and the flat hero draw the diamond on 1x screens at 100 to 150 px, where its
     // 288 copy is 1.9 to 2.9 times. The tile takes the 136 px copy (46.9 to 39.3 dB at 100 to 130 px) and the hero the 192 px copy (46.8 dB at 150 px), on 1dppx screens only, as the
     // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
