@@ -1,3 +1,7 @@
+## UI lane: The last odds pills stay off the line start
+
+On a phone, the odds pills of Faces, Aces 5, Cherry Scatter and Chuck-a-luck could start their second line with the middle dot. A no-break space now joins the dot to each pill's name. The odds and wording are unchanged, and the middle-dot check now passes on every game route at 320 and 390 px.
+
 ## UI lane: Two Reel odds stay off the line start
 
 On a phone, a Two Reel odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Two Reel and its boost. The odds and wording are unchanged.

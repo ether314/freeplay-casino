@@ -117,7 +117,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'cs-reels', style: 'display:flex;gap:10px;justify-content:center;margin:18px 0' }, cells.map((col) => h('div', { class: 'cs-reel', style: 'display:flex;flex-direction:column;gap:8px' }, col))),
       message,
-      h('div', { class: 'ck-pays' }, Object.entries(pay).map(([k, m]) => h('span', { class: 'ck-pay', text: `${k} cherries · ${m}×` }))),
+      h('div', { class: 'ck-pays' }, Object.entries(pay).map(([k, m]) => h('span', { class: 'ck-pay', text: `${k} cherries\u00a0· ${m}×` }))),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
       h('p', { class: 'hint', text: note }),
     ),

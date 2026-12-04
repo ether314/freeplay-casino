@@ -113,7 +113,7 @@ export function mountFaceCards(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two faces · ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three faces · ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two faces\u00a0· ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three faces\u00a0· ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise\u00a0· lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
       h('p', { class: 'hint', text: note }),
     ),

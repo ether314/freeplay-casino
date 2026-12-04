@@ -32336,3 +32336,9 @@ Queue, each with its files and check:
   4. Keyboard on the arcade routes. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
   5. Contrast on dice and roulette at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids dice,roulette`, exit 0.
 - Next: item 1 of set 436 (lobby first tile at 1280 by 720).
+
+## Four-hundred-and-thirty-seventh set (2026-12-04): queue item 2 done; dot-start 0 on all routes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Fixed: `js/games/faces.js` and `js/games/aces5.js` (line 116), `js/games/cherryscatter.js` (line 120), `js/games/chuckaluck.js` (line 44). Check: `dot-start.cjs --ids faces,facesboost,aces5,aces5boost,cherryscatter,cherryscatterboost,chuckaluck,chuckaluckboost --widths 320,390`: 0 findings. Pass. Audit clean on the eight. Pass.
+- Full check on all 280 routes at 320 and 390 px: `dot-start: 560 screens; findings 0`, exit 0. Pass. The list of 38 (2026-12-04) is gone.
+- Queue item 2 is done. Queue item 3 (add `dot-start` to `audit.cjs`) is next: set 438.
