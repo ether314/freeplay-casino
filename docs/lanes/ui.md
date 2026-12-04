@@ -27348,4 +27348,7 @@ Queue, each with its files and check:
 - Item 4: the Paytable dialog's Close button is reachable by Tab from its last paragraph on slots at 390. Check: Tab order from the last text reaches Close with no hidden control between.
 - Item 5: the lobby's count line text stays in one line at 320 for "68 games match “dice”". Check: the count line height is one line-height at 320.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 PASS: tap-size on the lobby at 320 by 568: 32 pointer targets checked, 0 under 44 px.
+- Item 3 PASS: "Clear search" focused by Tab shows a solid 3 px outline at 390.
+- Next: item 4 (Paytable Close reached by Tab from its last paragraph on slots at 390).
 
