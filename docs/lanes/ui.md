@@ -35047,3 +35047,9 @@ Queue, each with its files and check:
   4. Read Roulette Boost at 390 px (viewport). Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --ids girls,gemhd,rouletteboost --widths 390` exit 0. Check: exit 0.
 - Next: set 504 item 1 (the Paytable figures of the 12 screens).
+
+### Set 504 results (2026-12-04)
+- Item 1, Paytable figures of the 12 screens: 11 match their tile (envy, gemhd, girls, gluttony, greed, lust, pride, sloth, slotsboost, vaultboost, wrath). Rouletteboost has no Paytable control and no return anywhere on its screen, so it was the one mismatch.
+- Fix (cross-lane, UI-L504-1): the Roulette Boost header now reads "Single zero · 36.74:1 straight-up · 102% return" (`js/games/roulette-boost.js`, one copy line; logged in `cross-lane.md`). Checks: the audit at 320 and 390 is clean, and `return-text.cjs --lobby` no longer lists rouletteboost.
+- Recorded, not changed: Roulette Boost still has no Paytable control, and the plain Roulette screen has no Paytable either. The games lane decides whether the roulette screens get one.
+- Item 2 (Girls at 390), item 3 (Gem Rush HD at 390), item 4 (Roulette Boost at 390) and item 5 (audit of girls, gemhd and rouletteboost at 390): see the set 505 notes.
