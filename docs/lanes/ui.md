@@ -34586,3 +34586,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Dice at 1280 by 800: the Roll button is the only primary button in its panel; check: a probe counts `.btn-primary` inside `.dice-panel` and `.bj-panel` on the screen, expecting 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 547 (crash readout inside the stage at 390).
+
+### Set 515 results (2026-12-04)
+- Item 1, NOT MET at 320 by 568: the Roulette wheel is 81% covered and Roulette Boost 94% (`sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568`). Cause: at 268 px wide the bet line wraps to three rows, so the dock is 224 px (the 390 px dock is 172 px). A narrow-phone padding rule (UI-L515-1) was tried and removed: it moved the dock 224 to 220 px and did not change the rows. Recorded; set 516 item 1 fixes the rows.
+- Item 2, Roulette at 844 by 390 (landscape, viewport screenshot): the Spin button is on screen (bottom 378 px). No change to the landscape layout; the landscape check passes (set 514 item 5). Pass.
+- Item 3, the 390 by 844 phone is unchanged: dock 206 px, chips 60 px, bet line 110 px (the UI-L514 rules only apply at 600 px tall or less). Pass.
+- Item 4, `audit.cjs --ids roulette,rouletteboost --widths 320`: clean, exit 0. Pass.
+- Item 5, `audit.cjs --ids roulette --widths 390`: clean, exit 0. Pass.
+
+## Set 516 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. At 320 by 568 (width 268 px for the bet line), give the Spin button its own full row, with Total bet, Undo and Clear on the row above and Repeat last beside them if it fits. Edit `css/app.css` only, in a media rule for 360 px wide and 600 px tall or less. Check: the bet line is two rows (height 110 px or less) and the dock 180 px or less at 320 by 568 (probe).
+  2. The Roulette and Roulette Boost wheels at 320 by 568 after item 1: the cover figure. Check: `sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568` shows 60% or less for each, or the cause is recorded.
+  3. Tap sizes at 320 px on Roulette after item 1. Check: `tap-size.cjs --ids roulette --width 320` exit 0.
+  4. Smoke test on the touched routes after item 1: `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`. Check: exit 0.
+  5. Standing: `audit.cjs --ids roulette --widths 320` exit 0. Check: exit 0.
+- Next: set 516 item 1 (the bet line rows at 320 by 568).
