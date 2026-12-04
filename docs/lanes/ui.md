@@ -28737,6 +28737,12 @@ Queue, each with its files and check:
 - Candidate checked (Dice Roll felt hints): "Win if the roll is 50 or less" states the current bet; "Pick your odds, then roll." is the instruction before the first roll. They answer different questions at different moments, so both stay. Decision: keep, no change. Rejected: merging them into one line, which would lose the live win statement.
 - Lane status: no measured defect remains in the Dice Roll screen at 390 px. The queue has no open item that changes a player-visible thing. The next run needs a target from the owner (a screen, a feature, or a complaint); until then each run can only re-measure.
 
+## Two-hundred-and-forty-fifth set (2026-12-04): whole-lobby smoke test, both halves
+- Command: `GAMES=<half> SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, halves of 142 and 141 routes (283 routes from `audit.cjs list`).
+- Half 1: exit 0. Half 2: exit 0. Errors reported "none" on every route; no other error lines.
+- Recorded as main's health check. No change to the lane's files.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
 
 ## Two-hundred-and-forty-third set (2026-12-04): the set 242 queue checked, all pass; five new items
 - Item 1, the Vault Rush text at 1280 by 720 (unzoomed): 13 text elements, the smallest 13 px; none under 11 px. Pass.
@@ -28795,3 +28801,12 @@ Queue, each with its files and check:
   4. Keno at 320 px: `audit.cjs --ids keno --widths 320` exits 0 (the bet line is not yet checked at the narrowest width).
   5. Focus return after the dock change: `focus-return.cjs` exits 0 (Your numbers and each Paytable still return focus to the control that opened them).
 - Next: Vision item 1 (`WIDTH=390 node tools/playtest/vaultrush-bonus.cjs`, read the smallest cell).
+
+## Two-hundred-and-forty-eighth set (2026-12-04): keyboard-only bet flow on roulette (a new kind of check)
+- Decision (the sticky bet dock, asked by another session's message): KEEP the sticky bet dock on roulette and keno, as UI-L165-1 accepted it. The 206 px dock is the accepted height; its landscape limit is handled by UI-L239-1. Rejected alternative: a static bet line at the foot of the page, which would scroll the bets out of reach while the table is tall. Recorded here; no new change for the dock.
+- Check run: a keyboard-only walk of roulette at 1280 by 800 (the notes' suggested new kind of check). Tab reaches the 37 numbers, the outside bets and the four chips in order; Spin, Undo, Clear and Repeat last are disabled until a bet is placed, which correctly drops them from the Tab order.
+- Keyboard flow: Tab to "Bet on Red", Enter, Tab to Spin, Enter. The bet placed (balance ₿100 to ₿95 after the round).
+- FINDING (fixed, UI-L243-1, cross-lane to games): after the round, focus fell to the top of the page ("Skip to games"), so the next bet took about 55 Tab presses. Cause: Spin is disabled while the wheel turns and stays disabled after the bets clear. Fix: `spin()` in js/games/roulette.js remembers whether focus was in the game, and after the round moves focus to Repeat last (enabled after a round). Verified: focus lands on Repeat last about 5 seconds after Enter (the wheel's length), with the same keyboard walk.
+- Rejected alternatives: keeping focus on Spin (it is disabled, so it cannot hold focus); moving focus to the result line (not a control, so Tab would not continue from there).
+- Next: check the same post-round focus on dice and the other games that disable their main button while busy (probe: Tab to the main action, Enter, then read document.activeElement after the round).
+
