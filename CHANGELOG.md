@@ -6,6 +6,10 @@ On a phone at 390 by 844, Scratch Card Boost's Buy card button sat just under th
 
 The Paytable's Close button used to sit over the last line or two of its text until the dialog was scrolled, on a phone and on a desktop (ten Paytables on the desktop, the sin screens among them). The Close button now follows the text at every width, so every line is readable at first sight; Close is reached by scrolling.
 
+## Art lane: the desktop spin gem is sharper at 2x
+
+The spin button on a desktop with a 2x screen reads 46 dB (it was 40). The copy is about 23 KB larger, and only desktops at 2x download it.
+
 ## Art lane: the bet stacks are sharper on a phone, tablet or sideways phone at 2x
 
 On a phone, tablet or sideways phone at 2x (up to 900 px wide) the five-coin TOTAL BET stack reads 46 dB (it was 39, at the bar), and the three-coin stack reads 48 to 49 dB (it was 42), and 48 dB on a 360 px phone (it was 40). Small lossless copies (5.5 KB for the five-coin stack, 4.3 KB for the three-coin stack) are drawn there only; other screens keep their copies. The spin gem on a tablet or sideways phone at 2x is sharper too: 44 dB on the tablet (it was 41), at the cost of a larger copy.
