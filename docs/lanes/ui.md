@@ -36043,3 +36043,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The Progress card's "Today's pick" button keeps 44 px height at 320 with a 120 percent root (check: its height is 44 px or more).
   c. The lobby hero title keeps two lines at 320 with a 120 percent root (check: Range line count on `.hero h1` is 2 or fewer).
 - Next: item 1 of set 593 (Progress pick link heights at 320).
+
+
+## Five-hundred-and-ninety-sixth set (2026-12-04): closes set 596; queues set 597 (ENTER pill on one line at 320, top-bar height at 390, mines tap sizes at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 596 results (no css or js change this set): item 1 PASS: mines at 320 with a 120 percent root: 25 cells, 0 cell overflow, 0 sideways scroll, no header text past the 304 px gutter. Item 2 PASS: `tap-size.cjs --width 390 --ids blackjack`: 8 targets, 0 under 44 px. Item 3 PASS: lobby filters at 320 with a 120 percent root: 5 of 5 carry a count, 0 overflow.
+- Queue for set 597, three items, each with its check (start item 1 next):
+  1. Lobby ENTER pills stay on one line at 320 with a 120 percent root: Range line count on each `.tile-play` in the first six tiles is 1.
+  2. Top bar at 390 with a 120 percent root is at most 90 px tall: `.topbar` height at most 90 and no page overflow.
+  3. Mines tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids mines` exit 0.
+- Next: item 1 of set 597 (ENTER pills on one line at 320).
