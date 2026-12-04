@@ -2,6 +2,10 @@
 
 With the bet panel fixed at the bottom of the screen (landscape, 844 by 390 and 667 by 375), a keyboard user tabbing through Crash, Keno, Roulette, Mines, Sic Bo and Pick Three could land on a control hidden under it. Those screens now scroll each control clear of the panel. Every stop is visible at 844 by 390; at 667 by 375 one Roulette spot is partly under the panel (about 106 of 117 px visible).
 
+## UI lane: the lobby's jump button shows on taller phones
+
+At 390 by 844 no game tile was on the first screen (the first one sat 1457 px down), and the "Jump to the games" button was hidden above 760 px. The button now shows on phones up to 900 px tall, so one tap takes a player to the games.
+
 ## UI lane: bet chips stay on screen on six games when the phone is held sideways
 
 On a phone held sideways (844 by 390 and 667 by 375), the chips of Crash, Keno, Roulette, Mines, Sic Bo and Pick Three (and their Boost versions) were below the screen. Their bet panel now stays at the bottom edge there, as the Lucky Wheel's already does. The result line still clears the game, checked at both sizes. Dice keeps its layout, because the panel covered its rolled number.
