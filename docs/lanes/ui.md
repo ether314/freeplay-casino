@@ -24783,3 +24783,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - "Your numbers" at 320 by 640 px (283 routes opened it): every Tab stop shows a focus ring. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-first set from the lane goal (five items with checks), and start its first item.
+
+## Twenty-first Vision set (2026-12-04): what a player sees first on a phone
+1. Lobby first screen at 390 by 844: the tile count above the fold and the filter row. Check: `node tools/ui/fold-check.cjs` reports no lobby tile whose PLAY button sits below the fold at 390 by 844, and the count of tiles whose title is visible above the fold is recorded in the notes.
+2. Tap-target gaps between adjacent lobby tiles at 390 px: the gap between each tile's PLAY and the next tile's top edge must be at least 8 px. Check: a probe over the lobby tiles at 390 px, listing any pair under 8 px; fix in `css/app.css` if any.
+3. Game screen headers at 320 by 568: the game title and its "Your numbers" button must not overlap. Check: a probe comparing the two boxes on all game routes at 320 px; zero overlaps.
+4. Lobby search field at 320 px: the placeholder text is not clipped. Check: `scrollWidth` of the input at 320 px equals `clientWidth` on the lobby route, or the placeholder fits.
+5. Contrast of the lobby's filter pills in their inactive state at 390 px. Check: `node tools/ui/audit.cjs contrast --report FILE` run in the background on the lobby route only, zero findings on the pills.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: start item 1 (fold-check on the lobby at 390 by 844).
