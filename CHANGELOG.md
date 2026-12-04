@@ -1,3 +1,7 @@
+## UI lane: Wheel's table headers are 12 px on a landscape phone
+
+The Wheel's table headers were 11 px at 769 px and wider (the base rule in `css/bonus.css`, cross-lane, logged). They are 12 px now. The 12 px text check is clean at 1280 by 800, 768 by 1024 and 844 by 390 (0 items each), and the Wheel landscape check and the 390 px audit are clean.
+
 ## UI lane: Roulette's chip values are 12 px (were 11 px)
 
 The chip values on Roulette's 48 px chips are 12 px at desktop widths (`css/app.css`, line 1278). The Roulette and Roulette Boost audits at 1024 and 1280 px are clean.
