@@ -27774,3 +27774,12 @@ Queue, each with its files and check:
 - Next: eighty-third set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-third set (2026-12-04): five Vision items with checks
+1. Every aria-pressed toggle in js/ keeps its visible text constant and flips only aria-pressed, except the Sound toggle (fixed in set 82). Checked by reading the code: dice "Roll under"/"Roll over", progress filters, dice race, symbols, threefaces, edgewalk, doublepick, dragontiger, crash auto. PASS by reading; the Sound toggle is the only exception.
+2. A query with no matches inside a category names the category in both lines (390): "0 games match “dice” in Slots" and "No games match “dice” in Slots. Clear search". PASS, consistent with the zero-match decision in set 81.
+3. The filter tab for a category keeps its count when a query is typed (the tab counts are the category size, not the query result). Check: type "dice" and read the tab labels: "Slots · 20" stays. (Not yet run.)
+4. The Dice Roll screen's "Roll under" and "Roll over" buttons keep their names when pressed (the aria-pressed pair): check the text is unchanged after a click. (Not yet run.)
+5. The lobby header's "⋯" button is named "Music, effects and volume" and its popover opens with aria-expanded true (check after a click). (Not yet run.)
+- Next: eighty-third-set item 3.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
