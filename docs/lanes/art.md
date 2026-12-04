@@ -9484,7 +9484,18 @@ Queue, three-hundred-and-seventy-first (2026-12-04)
 2. Sprite ratio with WebGL off on the phone's most common 2x and 3x sizes, the lobby at 390 by 844 DPR 2 and 3: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@2,390x844@3`, foreground, timeout 580 s. Check: as item 1.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 370 item 3, at fc410ec2). Check: one line here.
 
-Next: queue 371 item 1.
+Queue, three-hundred-and-seventy-first, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1280 by 800 and 1920 by 1080, DPR 1: FINDING, exit 1, two new out-of-band rows, one per size. The row is the hero's flat diamond, `diamond-192.webp`, drawn 99 device px (1.93 times). The hero's 1x `picture` source takes the 192 copy for every 1x screen, the narrow phone's 155 px and the desktop's 99 px alike (queue 359 item 2). The 1x narrow case is in band (192 at 155 px, 1.24 times). The desktop case was noted in queue 358 as bytes-only, and it is not parked. Cause: the hero's `sizes` says 130 px at desktop, but the draw is 99 px. The 1920 row is the same case. The crown-128 rows are the two known parked rows. Report: `q371-sprite-webgl-off-desktop.txt` in the scratchpad.
+2. Sprite ratio with WebGL off at 390 by 844, DPR 2 and 3: DONE, exit 0, out 0, parked 0 (10 sprites each, 1.04 to 1.48 and 1.04 to 1.31 times). Report: `q371-sprite-webgl-off-390.txt` in the scratchpad.
+   The 136 copy measured at the two draws: 99 px gives 1.37 times and 47.4 dB (in band); 155 px gives 0.88 times and 33.9 dB (out, the 136 copy must not serve the narrow phone).
+3. ui reply check: DONE, no cross-lane line and no art-drawn change since 4dc8f1c3.
+
+Queue, three-hundred-and-seventy-second (2026-12-04)
+1. Size-aware 1x source for the hero's flat diamond (a cross-lane change for the ui lane, `js/lobby.js` line 38, the hero's `picture` source for `(max-resolution: 1dppx)`): `srcset` `diamond-136.webp 136w, diamond-192.webp 192w` with the hero's `sizes`, so a 130 px desktop picks 136 (1.37 times at 99 px) and a 156 px narrow phone picks 192 (1.24 times at 155 px). The tile branch stays on its 136 copy. Also remove the now-unused `diamond-192.webp` parked rule for `320x568@1` from `tools/assets/sprite-ratio.cjs` in the same commit (shared tooling; the commit message says so). Check: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1280x800@1,1920x1080@1,390x844@1,320x568@1` exit 0 and out 0; `SMOKE`: `node tools/lane/ship.cjs --smoke dice,slots`.
+2. Measure the hero's flat diamond at the desktop 1.25x (the 124 device px draw): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1366x768@1.25`, foreground, timeout 580 s. Prediction, not a result: the img's srcset takes the 288 copy for the 130 px `sizes`, 2.3 times. Check: the row's ratio and file recorded here; if out, the cause is the same `sizes` mismatch (130 px against a 99 CSS px draw), and the fix is a ui-lane `sizes` change, recorded as a proposal and not made here.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 371 item 3, at 4dc8f1c3). Check: one line here.
+
+Next: queue 372 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
