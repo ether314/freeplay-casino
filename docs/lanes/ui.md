@@ -35852,3 +35852,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby filter chips are one line each at 320 with a 120 percent root (check: Range line count on each `.chip` or filter button is 1).
   c. The arcade `.mg-stat strong` values keep their width inside their box at 320 (check: scrollWidth equals clientWidth on each).
 - Next: item 1 of set 585 (ENTER pill at 320).
+
+
+## Five-hundred-and-eighty-seventh set (2026-12-04): closes set 586; queues set 587 (tap sizes on three games, tile title lines)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 586 results (no css or js change this set): item 1 SUBSTITUTED: the roulette header has no return line (its `.game-head` carries no "return" text), so the check could not run as written. Decision: the dice header return line stands in: "1 to 100 · 96% return" is one line at 390 with a 120 percent root, 0 overflow. Item 2 PASS: the dice slider at 320 is 44 px tall. Item 3 PASS: the Recent label "JUMP BACK IN" is one line at 320 with a 120 percent root. Item 4 PASS: `tap-size.cjs --width 390 --ids keno`: 89 targets, 0 under 44 px. Item 5 PASS: the arcade heading "Arcade" is one line at 390 with a 120 percent root, 0 overflow.
+- Queue for set 587, five items written from the lane goal, each with its check (start item 1 next):
+  1. Blackjack tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids blackjack` exit 0.
+  2. Roulette tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids roulette` exit 0.
+  3. Crash tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids crash` exit 0.
+  4. Lobby tile titles at 390 with a 120 percent root take at most 2 lines on the first six tiles: Range line count on each `.tile-title`.
+  5. Mines tap targets at 320: `node tools/ui/tap-size.cjs --width 320 --ids mines` exit 0.
+- Next: item 1 of set 587 (blackjack tap targets at 390).
