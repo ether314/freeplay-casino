@@ -26219,3 +26219,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Vision (new): 1. Route change focus: focus the game heading after navigation at 390 px (check: `document.activeElement` is the heading after a tile tap). 2. Lobby tile focus ring on keyboard Tab at 1280 px (check: outline on Tab). 3. Game "← Lobby" return focus (check: focus goes to the lobby's first tile after Lobby press). 4. Lobby search clear control at 320 px is 44 px (probe). 5. Dice "Your numbers" dialog at 320 px: all buttons 44 px or more (probe).
 - Next: the hundred-and-thirty-first set, Vision item 1 (route change focus: decide and record first).
+
+## Hundred-and-thirty-first set (2026-12-04): route change focus: intended (section 110), no change
+- js/main.js `route(moveFocus)` already moves focus on every route change: to the screen's `h1`, or to the screen element if it has none (dice has no `h1` in the view, so focus lands on `main` with tabindex -1). Back from a game, focus goes to that game's lobby tile (UI-V13-4).
+- Decision: this is the intended behaviour (section 110), so no change and no cross-lane edit. The earlier "focus went to MAIN" reading was correct but not a defect.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-thirty-second set, Vision item 2 (lobby tile focus ring on keyboard Tab at 1280 px: check `:focus-visible` outline on the first tile after one Tab from the skip link).
