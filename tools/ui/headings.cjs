@@ -33,6 +33,15 @@ if (arg('--ids')) { const want = new Set(arg('--ids').split(',')); ids = ids.fil
     // a title can fade in after load: wait (up to 3 s) for a visible heading, then measure; a fixed wait read it too early
     await pg.waitForFunction(() => [...document.querySelectorAll('h1, h2, [role="heading"]')].some((e) => e.offsetParent !== null && !e.classList.contains('sr') && !e.closest('[aria-hidden="true"]')), null, { timeout: 3000 }).catch(() => {});
     await pg.waitForTimeout(150);
+    // --control (UI-W428-2): add a visible h6 after the page's last heading, so the level check must report a skip here
+    if (process.argv.includes('--control') && id === ids[0]) await pg.evaluate(() => { const h = document.createElement('h6'); h.textContent = 'control'; document.body.appendChild(h); });
+    // UI-W428-2: the visible heading levels in document order; a level more than one below the one before is a skipped level
+    const levels = await pg.evaluate(() => [...document.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')]
+      .filter((e) => e.offsetParent !== null && !e.classList.contains('sr') && !e.closest('[aria-hidden="true"]'))
+      .map((e) => (/^H[1-6]$/.test(e.tagName) ? Number(e.tagName[1]) : Number(e.getAttribute('aria-level')) || 2)));
+    for (let i = 1; i < levels.length; i++) {
+      if (levels[i] > levels[i - 1] + 1) { rows.push(`SKIP ${id.padEnd(20)} heading ${levels[i - 1]} is followed by heading ${levels[i]}`); break; }
+    }
     const [h1, h2] = await pg.evaluate(() => { const vis = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent !== null && !e.classList.contains('sr') && !e.closest('[aria-hidden="true"]')).length; return [vis('h1, [role="heading"][aria-level="1"]'), vis('h2, [role="heading"][aria-level="2"]')]; });
     if (!(h1 === 1 || (h1 === 0 && h2 === 1))) rows.push(`ROW ${id.padEnd(20)} h1 ${h1}, h2 ${h2}`);
   }
