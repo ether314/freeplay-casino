@@ -9547,7 +9547,17 @@ Queue, three-hundred-and-seventy-seventh (2026-12-04)
 2. Band check at 430 by 932, DPR 2: `SIZES=430x932@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby or art-drawn commits from another lane since the last check (queue 376 item 3, at 5c37cf7b). Check: one line here.
 
-Next: queue 377 item 1.
+Queue, three-hundred-and-seventy-seventh, results (2026-12-04)
+1. Sprite ratio with WebGL on at 430 by 932, DPR 2: DONE, exit 0, 6 sprites at 1.10 to 1.32 times, out 0, parked 0. Report: `q377-sprite-430x932-2x.txt` in the scratchpad.
+2. Band check at 430 by 932, DPR 2: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 5 raster icons, sins 32 copies drawn; no failing line). Report: `q377-bands-430x932-2x.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane line and no lobby or art-drawn commit from another lane since 5c37cf7b.
+
+Queue, three-hundred-and-seventy-eighth (2026-12-04)
+1. WebGL-off sweep of the lobby's flat fallback at the default phone and desktop sizes, the sprite check's own defaults with the flat path: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 320x568@1,320x568@2,320x568@3,390x844@1,390x844@2,390x844@3,1280x800@1,1366x768@1.25`, foreground, timeout 580 s. Check: exit code; each out row named with its element (`q374-flats.cjs`-style probe in the scratchpad) and recorded here with its ratio. A row already in the Blocked section (the hero's flats at 1.25x desktop) is named as such and not counted as new.
+2. For any new out row from item 1 that is not in the Blocked section: decide (fix in the art files, or park with the measured cause as a Blocked bullet), record the choice here, and do the work. If item 1 finds none, record "no new rows" and run the same sweep with WebGL on for the same cases (`--routes lobby --cases ...`, foreground, timeout 580 s) as the measured baseline.
+3. ui reply check, repeats each run: new cross-lane lines and lobby or art-drawn commits from another lane since the last check (queue 377 item 3, at 5c37cf7b). Check: one line here.
+
+Next: queue 378 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
