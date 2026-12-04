@@ -25500,3 +25500,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Probe note for the next set: count outermost elements only, or a parent and its child report as an overlap.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixty-third set, Vision item 5 (progress page at 1280 px: Achievements and chip-history cards inside their column; `audit --ids progress --widths 1280` clean).
+
+## Sixty-third set (2026-12-04): Vision item 5 checked (progress page at 1280 px); next five written
+- `audit --ids progress --widths 1280`: `AUDIT: clean`, exit 0. The layout check finds no card overflowing its column. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Lobby tile PLAY button at 1280 px: the gold button stays inside its tile on hover (`:hover` probe, rect contained in the tile's rect).
+  2. Progress "Your numbers" heading at 320 px: no one-word last line in the heading block (`text-widows --widths 320`, exit 0).
+  3. Game screen header "Lobby" link at 1280 px: its focus outline visible on Tab (outline solid 3 px).
+  4. Lobby search at 390 px: typing a query shows the count line above the field and the no-match control at 44 px or taller (`search320` probe at 390).
+  5. Play money page at 1280 px: the card stays centred and its text column does not exceed about 720 px (measured rect).
+- Next: the sixty-fourth set, Vision item 1 (lobby tile PLAY button stays inside its tile on hover).
