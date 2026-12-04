@@ -26322,3 +26322,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Fold check at 390 by 664 (`fold-check.cjs --width 390 --height 664`). Check: folds recorded; each stage gap in the 8 to 24 px band.
 3. Result overlap at 390 by 664 (`result-overlap.cjs --width 390 --height 664`). Check: exit 0, recorded.
 - Next: thirty-fourth-set item 1 (press sweep at 390 by 664, batch 1).
+
+## Hundred-and-forty-third set (2026-12-04): progress heading rule and Play money type size: not done here
+- The progress heading's styles are in css/minigames.css (features lane's file). I did not edit it; a request is logged in docs/lanes/cross-lane.md for the features lane.
+- The Play money title size is a deliberate clamp (css/app.css:966, 30 to 40 px) and matching it to the hero is arbitrary, not a defect. Withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-forty-fourth set. Queue: a visible change in css/app.css or js/lobby.js only: the lobby hero's dotted frame (`.hero-card::before`, css/app.css:147) at 390 px gets a 1 px darker inner line so it reads at small sizes (check: computed border colour present at 390 px).
