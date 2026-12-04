@@ -31907,3 +31907,11 @@ Queue, each with its files and check:
 - Item 5, `picture-gap.cjs --min 10`: exit 0; 100 of 283 routes with a picture; 0 closer than 10 px. Pass.
 - Item 1: no features reply on the progress card. No css or js change this set.
 - Next: the set 418 queue (to be written in that set from the same standing checks, with a Vision item on the lobby's landscape placement only if the features lane replies).
+- Queue for set 419, five items, each with its check:
+  1. Slots: after a winning spin, the win text is in a polite live region. Check: a Playwright spin on slots, then a read of the live region text containing 'win' or the win amount.
+  2. Dice: the roll message is one polite region, not two (the roll number and the message do not both announce). Check: exactly one `aria-live` element among `.dice-roll` and `.dice-message`.
+  3. Mines: 'A mine!' is announced when a mine is hit. Check: the message line after a bust is a live region or sits in one.
+  4. Keno: the drawn result message ('N of 10 matched') is announced once after a round. Check: the message element has `aria-live` or is inside one, and is not updated while drawing.
+  5. Lobby: the search result count ('No games match') is announced. Check: `.no-match` has `aria-live="polite"` (already true; re-verify).
+- Next: item 1 of set 419 (slots win text in a live region).
+
