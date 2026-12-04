@@ -9404,7 +9404,17 @@ Queue, three-hundred-and-sixty-third (2026-12-04)
 2. Sprite ratio with WebGL off, the lobby at 320 by 568 DPR 2 and 390 by 844 DPR 1 (the flat fallback path, which the WebGL-on runs do not reach): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 320x568@2,390x844@1`, foreground, timeout 580 s. Check: exit 0, parked 0, out 0; a named row recorded here if a diamond or coin copy draws out of band.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 362 item 3, at 42cdc2b9). Check: one line here.
 
-Next: queue 363 item 1.
+Queue, three-hundred-and-sixty-third, results (2026-12-04)
+1. Band check at 1440 by 900, DPR 1: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons, sins 21 copies drawn; no failing line). Report: `q363-bands-1440x900.txt` in the scratchpad.
+2. Sprite ratio with WebGL off, the lobby at 320 by 568 DPR 2 and 390 by 844 DPR 1: DONE, exit 0, out 0 in both cases. 10 sprites each (1.01 to 1.92 and 1.01 to 1.35 times). The one parked row is the known lobby 320 by 568 2x `diamond.webp` (the 384 master at 200 device px, 1.92 times, the thirty-third queue, item 2, bytes only); the parked count matches its maximum. Report: `q363-sprite-webgl-off.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane lines since f02bcab5. The ui commits since then change `css/app.css` (UI-W382-6, the Lucky Wheel result line above the bet dock on short phones) and the notes. None moves a tile, hero or sprite. Not an art reply.
+
+Queue, three-hundred-and-sixty-fourth (2026-12-04)
+1. Band check at 1920 by 1080, DPR 1 (the 100 percent full-HD desktop, not yet swept at 1x): `SIZES=1920x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Sprite ratio with WebGL on, the lobby at 1440 by 900 DPR 1 and 1920 by 1080 DPR 1 (the desktop sizes the sprite check's defaults do not cover): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1440x900@1,1920x1080@1`, foreground, timeout 580 s. Check: exit 0 and out 0; a row named here if one draws out of band, and any parked row named with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 363 item 3, at f02bcab5). Check: one line here.
+
+Next: queue 364 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
