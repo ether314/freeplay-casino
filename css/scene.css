@@ -313,6 +313,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); }
 @media (min-width: 901px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 @media (min-width: 601px) and (max-width: 900px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
+/* queue 422 item 5 (art lane, cross-lane change for the ui lane, 2026-12-04): on a window 601 to 720 px wide at 1.25 to 1.49 density (667 by 375 at 1.25x) the reel's light bar draws 671 by 11 device px, and the image-set above took the 1024 copy (1.53 times). lightbar-640.webp reads 42.7 dB there (0.95 times) and 41.7 at the 720 px end (0.88 times), so it is the copy for this band. */
+@media (min-width: 601px) and (max-width: 720px) and (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) { .machine-gem-rush { --lightbar-set: url('../assets/machine/lightbar-640.webp'); } }
 /* under 600 px the 1x bar draws 257 to 284 device px, so it takes the 384 copy (art lane, queue 407 item 1); 2x and 3x keep the 640 and the master */
 @media (max-width: 600px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-384.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 .machine-gem-rush .reels { position: relative; }
@@ -462,6 +464,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 @media (min-width: 601px) and (max-width: 920px) and (min-resolution: 2dppx) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-tablet.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-tablet.webp'); } }
 
 @media (min-width: 601px) and (max-width: 920px) and (max-resolution: 1dppx) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-tablet-1x.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-tablet-1x.webp'); } }
+/* queue 422 item 5 (art lane, cross-lane change for the ui lane, 2026-12-04): on a sideways window 601 to 720 px wide and up to 500 px high at 1.25 to 1.49 density (667 by 375 at 1.25x), the stage picture drew the 1280 copy at 1.64 times its 781 by 488 device px box. stage-gem-800.webp reads 43.2 dB there (1.02 times), and 42.9 to 43.6 dB at the window's two ends (tools/assets/stage-gem-800-1-25x.py). Its reference is the shipped 1280 webp, which carries the contact shadows, not the PNG. */
+@media (min-width: 601px) and (max-width: 720px) and (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) and (max-height: 500px) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-800.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-800.webp'); } }
 
 @media (min-width: 901px) and (max-height: 800px) { .stage.machine-gem-rush { zoom: 0.7; } }
 @media (min-width: 901px) and (min-height: 801px) and (max-height: 900px) { .stage.machine-gem-rush { zoom: 0.8; } }
