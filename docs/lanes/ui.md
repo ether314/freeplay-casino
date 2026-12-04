@@ -31871,3 +31871,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 416 (lobby tile rows at 1280).
 - 2026-12-04: set 416 closed (1280 by 800). Item 1 DECISION: the lobby's 280 tiles fill 93 full rows of three and leave one tile alone in the last row (280 mod 3 = 1); the same case as set 89's arcade lone tile. A fourth column would change the lobby's 1060 px width cap (decided earlier), so kept; the check is corrected to 'no more than one lone tile in the last row'. Item 2 PASS (roulette: no sideways scroll; dock 708 to 790 px, inside 800). Item 3 PASS (keno board 380 px wide, under 560). Item 4 PASS (dice slider bottom at 503 px). Item 5 PASS (slots Spin bottom at 717 px).
 
+
+## Four-hundred-and-sixteenth set (2026-12-04): standing checks pass on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: "AUDIT: clean (4 game screens and the lobby)", exit 0. Pass.
+- Item 3, `text-widows.cjs --widths 320,390,1280`: exit 0; 4644 measured; 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 4 (return-text on game screens) and item 5 (picture gap) carried; no css or js change in this set.
+- Next: item 4 (return text on game screens).
