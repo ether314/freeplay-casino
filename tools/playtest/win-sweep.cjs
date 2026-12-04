@@ -31,7 +31,9 @@ for (const { W, H, DPR } of SIZES) {
       byPx.get(px).add(m[1]);
     }
   }
-  console.log(`== ${W}x${H} at ${DPR}x: ${[...byPx.values()].reduce((n, s) => n + s.size, 0)} copies drawn`);
+  // The count is the wins the random spins drew within MAX_MS, so it varies between runs at one size (1366 by 768 at 1x: 28, then 15).
+  // Every copy listed is checked, so the count reports coverage only; the pass or fail line below is the measure.
+  console.log(`== ${W}x${H} at ${DPR}x: ${[...byPx.values()].reduce((n, s) => n + s.size, 0)} copies drawn (varies by run: the wins drawn within MAX_MS)`);
   if (!byPx.size) { console.log('   no win copies drawn in this window'); continue; }
   for (const [px, names] of [...byPx].sort((a, b) => a[0] - b[0])) {
     const r = spawnSync('python3', ['-I', path.join(here, 'win-psnr.py'), String(px), ...names], { encoding: 'utf8' });
