@@ -1,6 +1,44 @@
 ## Art lane: the hero's diamond on 3x phones is no longer soft-failing
 
 On a phone at 3 device pixels the hero's diamond drew its 512 copy at 461 px and read 36.2 dB, under the 39 dB bar. That copy is now left to 2.5x. At 3x the hero takes the 384 master, which the browser scales up by about 1.2 times. The 2.5x copy is unchanged (43.9 dB at 384 px).
+## UI lane: the lobby's game blurbs are easier to read
+
+The short line under each game's name now has more space between its lines (1.4 instead of 1.3), so the two-line blurbs read more easily. The tiles grow by about 3 px, and the lobby's layout check still passes at 320, 390 and 1280 px.
+
+## UI lane: a screen reader hears roulette's result once, not the spinning placeholder
+
+While the roulette wheel spins, the result shows '…'. A screen reader used to announce that placeholder, then the number. The result is now held until the number lands, so only the number is read.
+
+## UI lane: dice's win-chance slider says its percent to a screen reader
+
+A screen reader used to say the bare number of the win-chance slider ("50"). It now says "50%", the same as the readout on screen.
+
+## UI lane: the category chips move down when pressed
+
+Pressing a category chip (All games, Slots, Table games and the rest) now moves it 2 px down while the mouse or finger is held, the same as the ENTER button. The chip's colours and size are unchanged.
+
+## UI lane: the ENTER button moves down when pressed
+
+Pressing a game tile's ENTER button now moves it 2 px down while the mouse or finger is held, so the tap reads as a press before the game opens. Nothing else about the button changes.
+
+## UI lane: long game names keep their ENTER button inside the tile
+
+On a laptop-width lobby, the ENTER button on European Roulette ran about 13 px past the tile's right edge, and on Penalty Shootout about 3 px. Those two tiles now put ENTER on its own row under the blurb, so it stays inside the tile. Other tiles keep ENTER beside the title. The tile is taller by about 29 px, so its row in the grid grows by the same amount.
+
+## UI lane: the lobby's ENTER buttons are 44 px tall on laptops
+
+On a laptop-width lobby, the ENTER button on each game tile was 42 px tall: the 44 px minimum applied only at phone widths. Every ENTER button is now at least 44 px tall at every width. Its size and colour do not change, so the tile looks the same apart from two pixels of height.
+## UI lane: the Mines Boost Start button is above the fold on a 390 by 844 phone
+
+On a phone 390 by 844, the Start button of Mines Boost ended 4 px below the bottom of the screen. The gap between the mine cells is now 5 px, not 6 px, at phone sizes. The cells stay 44 px, so the taps are unchanged, and Start is in view.
+
+## UI lane: roulette's bet bar fits one row from 700 px wide
+
+From 700 to 900 px wide, the roulette chips and bet line share one row. The chips stay 48 px, and the gap between them is 8 px. The BET label is visually hidden in this range, and it is still read by screen readers. No number cell is covered at 700, 701, 709, 710, 760, 800 or 900 px by 800, and Spin ends at 734 to 777 px.
+
+## UI lane: roulette's number board clears the bet bar from 561 to 700 px wide
+
+In a window from 561 to 700 px wide, the roulette result panel stacked under the wheel, which pushed the number board down under the bet bar. The panel now sits beside the wheel, so the board clears the bar: no number cell is covered at 561, 640 and 700 px, with Spin ending at 698 to 742 px. From 760 px the bar still covers 6 outside-bet cells, which is recorded as open.
 
 ## UI lane: keno's Play button is in view at 561 to 760 px wide
 
@@ -17,6 +55,18 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Lucky Wheel's labels stay at 9 px or more on a narrow wheel
+
+On a window 561 to 900 px wide the Lucky Wheel is 160 px across, and its smaller multiplier labels drew at 7.2 and 8.4 px. They now draw at 9 px or more on any face narrower than 200 px. Wheels 200 px and wider are unchanged.
+
+## Art lane: the Gem Rush tile at 1.34x and 1.5x takes a 240 px copy
+
+The tile's copy for 1.26x to 1.5x density is now 240 px, not 288. On a phone held sideways at 1.34x, the 288 drew 1.56 times its box, and the 240 draws 1.30 times and reads 47.3 dB. The 240 weighs 40 KB, against 56 KB for the 288. On an upright phone at 1.5x the tile reads 41.8 dB, the target, where the 288 read 47.2 dB. 1.25x, 2x and 3x are unchanged.
+
+## Art lane: the sideways phone's centre crown and diamond fit their boxes at 1.25x to 1.5x
+
+On a phone held sideways (667 by 375 and 844 by 390), the lobby's centre crown and diamond drew copies up to 1.84 times their box at 1.25x, and at 1.5x the 192 copies drew 1.53 to 1.54 times. The vault's crown now takes its 144 copy at 1.25x and at 1.5x, and the centre diamond takes its 144 copy at those densities too, on windows where it draws about the size of that copy. At 1.34x the 667 by 375 centre diamond reads 47.8 dB, where its 144 copy read 38.8 dB. Phones held upright and desktop windows are unchanged.
+
 ## Art lane: the hero's gems are sharp on phones and laptops that turn off 3D
 
 On a device that asks for less data (Save-Data, or a 2g connection), the hero draws its gems as sprites. At 1280 by 800 at 1.75 device pixels the crown drew its 144 copy at 151 px (37.5 dB), and at 1024 by 768 at 1.5 the coin drew its 128 copy at 132 px (37.9 dB). Both now take a copy large enough for their drawn size: the crown reads 45.0 dB at 151 px, the coin 39 dB or more at 132 px. Every hero gem passes at 1280 by 800 at 1x and 1.75x, 1366 by 768 at 1x, 1280 by 720 at 1.75x, 1440 by 900 at 1.25x, 1920 by 1080 at 1.25x and 1024 by 768 at 1.5x. The 3D hero is unchanged.

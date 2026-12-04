@@ -29,7 +29,7 @@ const s96 = (n) => (['coin', 'emerald', 'topaz', 'crown', 'diamond'].includes(n)
 // seven-256 (18 KB, 21 KB for the 288) reads 52.4 dB at 189 px and 46.6 at 248.
 // queue 407 item 18 (art lane, cross-lane change for the ui lane): on a phone held sideways at 2x or 3x (height 500 px or less) a symbol tile draws 82 to 85 CSS px (165 device px at 2x, 247 to 253 at 3x), so the 107 px estimate asked for copies 1.5 to 1.75 times the box; 85 px asks for the 192 copy at 2x (1.16 times, 43.0 to 48.6 dB at 165 px) and the 256 or 288 copy at 3x (1.0 to 1.14 times)
 // queue 410 item 2 (art lane, cross-lane change for the ui lane): on a phone held sideways at 1.5x a symbol tile draws 83 CSS px (124 device px). 85 px asked for 127.5 device px, which took the 128 copy (39.9 dB for the crown); 96 px asks for the 144 copy (1.16 times, 43.8 dB at 124 px). 2x and 3x landscape take the same copies as before.
-const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, (min-resolution: 1.5dppx) and (max-height: 500px) 96px, min(30vw, 107px)';
+const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, (min-resolution: 1.5dppx) and (min-width: 601px) and (max-width: 720px) and (max-height: 500px) 100px, (min-resolution: 1.5dppx) and (max-height: 500px) 96px, min(30vw, 107px)';
 // queue 393 item 2 (art lane, cross-lane change for the ui lane): the centre diamond of the slot and Gem Rush 3D tiles draws 124 CSS px (`.art-slots .sym.sym3d.c`), not the
 // tile's 107. At 412 by 915, 2.625 dppx, the 107 sizes took the 288 copy for 333 device px (0.86 times, an upscale: diamond-288 at 337 px read 36.4 dB). The centre takes the
 // tile's copies (136 at 1x, 192 at 1.25x, 224 at 1.4 to 1.55x, 288 or 384 above) and never the 512 hero copy, so it reads the same copies as a tile at its own size.
@@ -50,6 +50,12 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
       // queue 417 item 1 (art lane, cross-lane change for the ui lane): the centre on a phone held sideways at 1x draws 86 device px, and the 144 copy drew it at 1.68 times (49.7 dB); the 128 copy reads 47.8 dB there at 1.49 times. Only the sideways view takes it: the 1x centre at 1920 by 1080 draws 130 px, where the 128 copy reads 36.6 dB
       sizes === CENTRE_SIZES ? h('source', { media: '(max-resolution: 1dppx) and (max-height: 500px)', srcset: 'assets/symbols-3d/webp/diamond-128.webp' }) : null,
       h('source', { media: '(max-resolution: 1dppx)', srcset: tileSized(sizes) ? 'assets/symbols-3d/webp/diamond-144.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(tileSized(sizes) ? {} : { sizes }) }),
+      // queue 427 item 1 (art lane, cross-lane change for the ui lane): the centre on a phone held sideways at 1.34 (667 by 375) draws 139 device px, and the 136 copy the sizes gave it read 38.4 dB there, under the bar. The 144 copy is 1.04 times that box; at 844 by 390 it is 115 px. Only density 1.3 to 1.44 on windows up to 500 px high takes it.
+      sizes === CENTRE_SIZES ? h('source', { media: '(min-resolution: 1.3dppx) and (max-resolution: 1.44dppx) and (min-width: 601px) and (max-width: 720px) and (max-height: 500px)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
+      sizes === CENTRE_SIZES ? h('source', { media: '(min-resolution: 1.25dppx) and (max-resolution: 1.29dppx) and (min-width: 601px) and (max-width: 720px) and (max-height: 500px)', srcset: 'assets/symbols-3d/webp/diamond-144.webp' }) : null,
+      sizes === CENTRE_SIZES ? h('source', { media: '(min-resolution: 1.3dppx) and (max-resolution: 1.44dppx) and (max-height: 500px)', srcset: 'assets/symbols-3d/webp/diamond-144.webp' }) : null,
+      // queue 427 item 1 (art lane, cross-lane change for the ui lane): at 1.5 sideways (844 by 390) the centre draws 125 device px, and the 192 copy the 96 CSS px sizes gave it (no 144 in this srcset) drew it at 1.54 times. The 144 copy is 1.15 times that box. Only windows wider than 720 px take it: at 667 by 375 the centre draws 156 px and the 144 copy reads 35.3 dB there, so that view keeps the 192 copy.
+      sizes === CENTRE_SIZES ? h('source', { media: '(min-resolution: 1.45dppx) and (max-resolution: 1.6dppx) and (min-width: 721px) and (max-height: 500px)', srcset: 'assets/symbols-3d/webp/diamond-144.webp' }) : null,
       // queue 411 item 3 (art lane, cross-lane change for the ui lane): the centre on a phone held sideways at 1.25 drew the 192 copy at 1.78 times (108 device px); this source is for the tile only there, so the centre's srcset takes the 136 copy for its 96 CSS px sizes
       // queue 415 item 1 (art lane, cross-lane change for the ui lane): an upright phone 360 px wide or less at 1.25 draws the centre at 98 CSS px (123 device px), and the 136 copy reads 41.2 there and the 192 is 1.57 times; the 144 copy reads 43.6 dB at 123 px and 44.0 at 120, so it takes that density
       sizes === CENTRE_SIZES ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) and (max-width: 360px) and (min-height: 501px)', srcset: 'assets/symbols-3d/webp/diamond-144.webp' }) : null,
@@ -86,13 +92,13 @@ export const artSlots = () => h('div', { class: 'art art-slots art-machine' }, h
 // Gem Rush's tile (art lane, 2026-11-29): the cabinet's gold ring with the crown and the diamond inside (tools/assets/gemrush-tile.py, assets/machine/tile-gem-rush.webp, 576 px, sharp at 3x)
 // the Boost tile is the same picture, warmed in CSS (.art-boost, css/scene.css; art lane round-forty-nine SA)
 // The tile is drawn at 154 CSS px: the 160 px copy serves 1x screens, the 384 px copy 2x and the 576 px copy 3x (art lane, round one hundred and fifty, PM and round one hundred and fifty-three, MZ)
-const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + extra }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush-192.webp', srcset: 'assets/machine/tile-gem-rush-224.webp 1.25x, assets/machine/tile-gem-rush-288.webp 1.5x, assets/machine/tile-gem-rush-384.webp 2x, assets/machine/tile-gem-rush-462.webp 3x', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
+const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + extra }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush-192.webp', srcset: 'assets/machine/tile-gem-rush-224.webp 1.25x, assets/machine/tile-gem-rush-240.webp 1.5x, assets/machine/tile-gem-rush-384.webp 2x, assets/machine/tile-gem-rush-462.webp 3x', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
 export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c', CENTRE_SIZES), sym3('seven', 'r'));
 // the HD tile: its own three gems (art lane, eighty-fifth queue), so it does not read as the same tile as Gem Rush 3D
 export const artGem3dHd = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('emerald', 'l'), sym3('star', 'c', '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) and (max-width: 360px) and (min-height: 501px) 96px, (min-resolution: 1.2dppx) and (max-resolution: 1.4dppx) and (max-height: 500px) 85px, (min-resolution: 1.5dppx) and (max-height: 500px) 85px, 126px'), sym3('topaz', 'r'));  // the centre star draws 126 CSS px at 1366 and 1920 (not the 107 of the default), so at 1.75x it took the 192 copy at 0.87 (queue 378 item 2)
-export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c', '116px'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
+export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c', '(min-resolution: 1.25dppx) and (max-resolution: 1.29dppx) and (max-height: 500px) 110px, (min-resolution: 1.3dppx) and (max-resolution: 1.44dppx) and (min-width: 601px) and (max-width: 720px) and (max-height: 500px) 110px, (min-resolution: 1.3dppx) and (max-resolution: 1.44dppx) and (max-height: 500px) 100px, (min-resolution: 1.45dppx) and (max-resolution: 1.6dppx) and (max-height: 500px) 96px, 116px'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard3d('A', '♠', false), miniCard3d('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
@@ -450,11 +456,22 @@ export function mount(root, ctx) {
     return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
   }
 
+  // UI-L301-3: a name whose joined last two words are wider than the title column (European Roulette, Penalty Shootout) runs its ENTER button past the card;
+  // such a tile takes the button on its own row (the class tile-long, css/app.css). Measured after layout, so only the overhanging tiles change.
+  const fitEnterPills = () => {
+    for (const t of tiles.querySelectorAll('.tile')) {
+      t.classList.remove('tile-long');
+      const pl = t.querySelector('.tile-play');
+      if (pl && pl.getBoundingClientRect().right > t.getBoundingClientRect().right - 8) t.classList.add('tile-long');
+    }
+  };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => requestAnimationFrame(fitEnterPills)).observe(tiles);
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
     shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
+    requestAnimationFrame(fitEnterPills);
     noMatch.hidden = shown.length > 0;
     // UI-V9b-4: with a category chip on, the line names the category too ("in Slots")
     const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];

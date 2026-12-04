@@ -218,7 +218,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 }
 
 @media (max-width: 359px) { .tile-title { font-size: 15px; } }
-.tile-blurb { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.3; min-height: 2.6em; text-wrap: pretty; }
+.tile-blurb { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
 
@@ -794,7 +794,7 @@ body .game.gemstack .gs-screen { touch-action: none; }
   .tile-info { grid-template-columns: 1fr; }
   .tile-title { min-height: 3em; }
   .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
-  .tile-blurb { min-height: 4em; }
+  .tile-blurb { min-height: 4.2em; }
 }
 
 /* UI-W400-1: on a 320 px phone, "European Roulette" (its name is joined with a non-breaking space, the widow guard) was wider
@@ -817,6 +817,8 @@ body .game.gemstack .gs-screen { touch-action: none; }
 }
 
 body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
+/* UI-V53-1: at a 390 by 844 phone the mines grid's 6 px row gap put the boost route's Start at 848 px (fold 844). A 5 px gap saves the 5 px; the cells stay 44 px for taps. */
+@media (max-width: 560px) and (max-height: 900px) { body .game.mines .mn-grid { gap: 5px; } }
 
 .dice-message { text-wrap: balance; }
 
@@ -1239,12 +1241,22 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
   /* UI-V29-1: between 561 and 760 px the bar stacks the wheel, the board and the bet dock, and the bet line wrapped to two rows (dock 212 px tall, 49 number cells under it). At this width the wheel is 160 px and the bet line stays on one row with tighter buttons: 23 cells or fewer under the bar at 640 and 700 px, Spin ends at 788 px. Not yet 0; see Vision 36 in docs/lanes/ui.md. */
   @media (max-width: 760px) and (max-height: 900px) {
     .game.roulette .wheel-wrap { width: 160px !important; height: 160px !important; }
+    /* UI-V34-1: the result panel stacks under the wheel here, which pushed the number board 60 px lower. Beside the wheel, the top block is 160 px tall, and the board clears the bar: 0 cells covered at 561 and 640 px, Spin ends at 742 and 698 px. */
+    .game.roulette .rl-top { grid-template-columns: 160px minmax(0, 1fr); align-items: center; }
     .game.roulette .bj-panel > .bet-line { gap: 6px; flex-wrap: nowrap; }
     .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 9px 9px; }
     .game.roulette .bj-panel > .bet-line > .btn.big { padding: 12px 14px; }
   }
   /* UI-V30-1: from 761 to 900 px wide the 200 px wheel left 6 to 9 cells under the bar. At 160 px the bar covers 0 cells at 900 by 800 and 6 at 761 and 800 px wide. */
-  @media (min-width: 761px) and (max-width: 900px) and (max-height: 900px) { .game.roulette .wheel-wrap { width: 160px !important; height: 160px !important; } }
+  /* UI-V35-1: from 761 to 900 px the chip row and bet line share one row with 48 px chips (kept, for the 44 px tap rule). The bet line is tighter, and its BET label is visually hidden, not removed, so screen readers still read it. Covered cells: 0 at 761, 800 and 900 px by 800; Spin ends at 777 px or above. */
+  @media (min-width: 700px) and (max-width: 900px) and (max-height: 900px) {
+    .game.roulette .wheel-wrap { width: 160px !important; height: 160px !important; }
+    .game.roulette .bj-panel > .bet-line { gap: 6px; flex-wrap: nowrap; }
+    .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 9px 9px; }
+    .game.roulette .bj-panel > .bet-line > .btn.big { padding: 12px 14px; }
+    body .game.roulette .bj-panel { gap: 8px; }
+    .game.roulette .bj-panel > .bet-line > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
   /* UI-V31-1: the dice bet bar was not sticky, so at 561 to 760 px wide the Roll button ended at 821 to 882 px on an 800 px window. The bar is sticky from 561 px up (as roulette's is), so Roll ends at 788 px at 561 and 760 px wide and at 765 px at 1280 by 800. */
   @media (min-width: 561px) and (max-height: 900px) { .game.dice .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); } }
   /* UI-V27-1: the chip row and the bet line share one row, so the dock is one line shorter and the outside-bet row clears it at 1280 by 800. 48 px chips keep the taps above 44 px; the row wraps back to two lines when the window is narrower than about 860 px. */
@@ -1264,3 +1276,18 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
 
 /* UI-L282-1: the shared odds row sat 4 px under the row above on 98 of 186 routes (set 282 sweep); a 10 px top margin everywhere. The games lane's chuckaluck.css keeps its other margins. */
 body .ck-pays { margin-top: 10px; }
+
+/* UI-L301-1: the ENTER pill was 42 px tall on laptops (the 44 px minimum applied only at phone widths, line ~689), and it ran 13 px and 3 px past the tile's edge on European Roulette and Penalty Shootout at 1280 px (set 301). A 44 px minimum at every width keeps the tap target. The 13 px and 3 px overhang of those two tiles is not fixed here: the title is one unbreakable name (lobby.js joins its last two words), so the fix is a layout change for long titles, queued in set 301. */
+body .tile-play { min-height: 44px; }
+/* UI-V68-1: text for screen readers only (the balance pill says "Balance" before the amount) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* UI-L301-3: a tile whose ENTER button would overhang its card (js/lobby.js fitEnterPills) takes the button on its own row, as the phone rules do. */
+.tile.tile-long .tile-info { grid-template-columns: 1fr; }
+.tile.tile-long .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
+
+/* UI-L334-1: the ENTER button had no pressed state (set 334: its transform and shadow did not change under the mouse). A press moves it 2 px down, so a tap reads as a press before the game opens (the base shadow stays, so it looks pressed onto it). */
+body .tile-play:active { transform: translateY(2px); }
+
+/* UI-L338-1: the category chips had no pressed state (set 338: transform none while held), unlike the ENTER button (UI-L334-1). A press moves a chip 2 px down, the same as ENTER. */
+body .filter:active { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { body .tile-play:active { transform: none; } } /* UI-L334-2: the ENTER press (UI-L334-1) is motion too; placed after its rule so it wins */
