@@ -10180,3 +10180,13 @@ Queue, three-hundred-and-sixty-fourth (2026-12-04)
 1. Band check at 1920 by 1080, DPR 1.25 (a repeat after the other session's changes): `SIZES=1920x1080@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 390 by 844, DPR 2.625 (the iPhone-class 2.625x, not yet measured here): `SIZES=390x844@2.625 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; name the lobby's count and whether it is copies or masters.
 3. Band check at 1280 by 720, DPR 1 (a repeat after the other session's changes): `SIZES=1280x720@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-sixty-fourth, results (2026-12-04)
+1. Band check at 1920 by 1080, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 32 copies).
+2. Band check at 390 by 844, DPR 2.625: DONE, every part at or above 39 dB (Paytable 8, sins 22 copies). LIMIT (queue 351): the lobby's crowns draw masters at 280 and 305 px; the diamond is a master at 337 px; seven-288 (46.9 dB at 280 px) and coin-288 (44.2 dB at 286 px) are real copies.
+3. Band check at 1280 by 720, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 25 copies).
+
+Queue, three-hundred-and-sixty-fifth (2026-12-04)
+1. Band check at 1366 by 768, DPR 1.25 (a repeat after the other session's changes): `SIZES=1366x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 2560 by 1600, DPR 1 (a repeat): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1440 by 900, DPR 1 (a repeat): `SIZES=1440x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
