@@ -30735,3 +30735,10 @@ Queue, each with its files and check:
   - Vision 73: the dice slider has a value announced for screen readers. Check: `input[type=range]` on dice has `aria-valuetext` or a labelled value readout.
 - Next: Vision 69.
 
+
+## Three-hundred-and-fifty-first set (2026-12-04): progress card lines and hero eyebrow pass; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the progress card's text at 320 and 390 px: no paragraph or label on the card ends on a one-word line. Pass; no change.
+- Item 3, the hero eyebrow ("Members' salon") at 320 px: 11 px, weight 600, `#f8df9c` on a near-black `rgba(12, 6, 9, 0.84)`: far above 4.5:1. Pass; no change.
+- Item 1: no features reply on the progress card. Item 4 (the pressed ENTER at the viewport's bottom) and item 5 (audit): carried to the next set.
+- Next: item 4 (`.tile-play:active` offset for a tile at the bottom of a 320 by 568 viewport).
