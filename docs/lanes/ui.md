@@ -30427,3 +30427,12 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
   5. Vision: the lobby's "Your numbers" header button tap height at 390 px (44 px). Check: height recorded.
 - Next: item 2 (small text on the lobby at 390).
+
+## Three-hundred-and-twenty-sixth set (2026-12-04): small text and the Your numbers button pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11 --ids lobby` at 390 px: 0 text elements under 11 px. Pass.
+- Item 3, the featured card label: covered by item 2 (0 under 11 px). Pass.
+- Item 5, "Your numbers" header button at 390 px: 44 px tall, 358 px wide. Pass.
+- Item 1 (hero gradient contrast): covered by the lobby contrast audit at 390 px (set 320, exit 0).
+- Item 4: no change, not run.
+- Next queue: the lobby passes every width, contrast, keyboard and small-text check in the queue so far. The next visible-change candidate is the decision in set 312 (the progress card's placement), which waits on the features lane's reply in docs/lanes/cross-lane.md. The next section: measure the first game tile's position at 320 px against the chips and search (the same delay as at 390, expected to be larger).
