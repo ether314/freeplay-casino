@@ -27625,3 +27625,15 @@ Queue, each with its files and check:
 - Item 3 PASS (390): from Table games with "roll", a tile opens #/diceclimb; "← Lobby" restores the query "roll", the Table games tab, and the count "6 games match “roll” in Table games" with 6 tiles. (The probe's first expected count was 11, the all-games figure; the filtered 6 is correct.)
 - Next: seventy-ninth-set item 4 (tile aspect ratio at 320 and 1280).
 
+
+## Two-hundredth set (2026-12-04): wheel picture review with the bet dock; UI-L199-1 shipped (bet amount room)
+- Review at 390 by 844 with a bet placed: the pays table is right to the cent (₿10 stake: ₿12.50, ₿22, ₿45, ₿120 for 1.25×, 2.2×, 4.5×, 12×); the dock's chips, bet row and Spin read clearly; the RNG note wraps without a one-word last line.
+- Finding: "₿10.00" sat 4 px from the ½ button, the same as the buttons' own gap, so the amount looked jammed against its button.
+- UI-L199-1 (shipped): `css/app.css` (end of file): on 380 to 560 px, `.game.wheel-game .bet-amount { margin-right: 4px }`. Measured: amount-to-½ gap 4 → 8 px at 390 and 430; Spin's right edge gap 34 → 32 at 390. Below 380 px nothing changes (4 px at 341 and 360, where Spin's room is the limit). Audit `--ids wheel --widths 320,390,1280` clean. CHANGELOG entry added.
+- Five Vision items from this review (each with its check):
+  2. The pays table matches bet × multiplier at a second bet size (₿50): probe each pays cell against bet × multiplier.
+  3. The wheel's segment table keeps its header row above the fold at 390 by 844 when the dock is open (probe the header's top against 844).
+  4. "Play money" link under the RNG note is at least 44 px tall (probe its box).
+  5. The chips row keeps four chips on one row at 320 px with the dock open (probe the chip tops).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 (pays at a ₿50 bet).
