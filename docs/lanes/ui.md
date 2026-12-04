@@ -26047,3 +26047,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 2. Tap-target sizes at 414 by 736 (`tap-size.cjs --width 414 --height 736`). Check: exit 0, recorded.
 3. Text widows at 414 by 736 (`text-widows.cjs --widths 414 --height 736`). Check: 0 one-word last lines, or each fixed.
 - Next: thirty-second-set item 1 (press sweep at 320 by 568, batch 1).
+
+## Hundred-and-seventeenth set (2026-12-04): Vision item 4 checked (progress Claim buttons inside their cards at 390 px)
+- At 390 by 844: the four "Claim" buttons (30 XP, 25 XP, and two "80 XP when met") are each inside their card's rect, 46 px tall, 152 to 253 px wide. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-eighteenth set, Vision item 5 (arcade hub "← Lobby" focus outline on Tab at 390 px: solid 3 px).
