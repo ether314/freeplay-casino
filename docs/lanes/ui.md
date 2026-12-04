@@ -30213,3 +30213,14 @@ Queue, each with its files and check:
 - Item 4 (`audit.cjs --ids lobby --widths 1280` after a change): no change made; not needed.
 - Item 5 (Boosted badge share of its tile): carried to the next set.
 - Next: item 5 (Boosted badge area as a share of its tile), then a new queue.
+
+## Three-hundred-and-seventh set (2026-12-04): set 306 queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, badge share of its tile at 1280 px: 1.1% to 2.8% of each tile's area; 27 px tall; a label, not a target. Pass; no change.
+- Next queue, five items, each with its check:
+  1. Measure the ENTER button's contrast ratio against its brass background at 1280 px (label colour `#2b1700` on the brass gradient): read the two colours and compute the ratio. Check: the ratio recorded; a change only below 4.5:1.
+  2. Measure the lobby hero's CTA (the hero's button, if any) height and tap area at 390 px. Check: height 44 px or more, recorded.
+  3. Screenshot the lobby's search row with a query that matches nothing (`zzzz`) at 390x844 (2x). Check: screenshot and the no-match line reviewed.
+  4. `audit.cjs --ids lobby --widths 390` exit 0 (after items 1–3, if a change was made).
+  5. Vision: the filter chips' selected state at 320 px: check the `.filter.on` label stays on one line. Check: measured list of any chip with a second line, recorded.
+- Next: item 1 (ENTER label contrast at 1280).
