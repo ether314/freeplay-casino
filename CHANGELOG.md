@@ -1,6 +1,9 @@
 ## UI lane: the Lucky Wheel keeps Spin on screen when the phone is held sideways
 
 On a phone held sideways (844 by 390, 667 by 375), Spin was below the screen. The bet panel now stays at the bottom edge there too, as it already did on phones. The result line still clears the wheel.
+## Art lane: the lobby's crown and the Gem Rush 3D HD star are sized to their screens
+
+At 125 and 150 percent scaling, the lobby's crown takes its 192 px copy again, where the 256 px copy had drawn 1.6 to 1.9 times its size. The flat hero's crown on a desktop without WebGL at 125 percent is lighter for the same reason. At 175 percent the centre star of the Gem Rush 3D HD tile takes its 288 px copy, where the 192 px copy had been stretched by about 15 percent and read softer. Every icon still reads at or above the 39 dB bar.
 
 ## Art lane: the lobby's crown is sharp at 1.75 times scaling
 
