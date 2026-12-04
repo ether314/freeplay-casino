@@ -31364,3 +31364,15 @@ Queue, each with its files and check:
 - Item 3, the lobby tiles at 1024 by 768 px: column gap 20 px, row gap 20 px, tile 309 px wide. Pass; no change.
 - Items 1, 2, 4 and 5: item 1 no features reply; item 2 (dice slider) is the games lane's request in cross-lane.md; item 4 (hero H1 line count at 1024) and item 5 (audit and smoke before any css push) carried.
 - Next: item 4 (the hero H1 line count at 1024 px).
+
+## Three-hundred-and-ninety-first set (2026-12-04): hero H1 at 1024 px is two lines with no widow
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, the hero H1 at 1024 by 768 px: 45 px, two lines, last line "the House" (two words). Pass; no change.
+- Items 1, 2 and 5: item 1 no features reply; item 2 is the games lane's request; item 5 no css change this set.
+- Queue for set 392, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The roulette screen's dock at 1024 by 768 px: its buttons all 44 px or more and none overlapping. Check: count and smallest size recorded.
+  3. The dice screen's roll button at 1280 by 800 px: its position in view. Check: its bottom edge recorded against the viewport height.
+  4. The slots screen's stage at 390 px: the reels' frame edges against the 16 px gutter. Check: left and right offsets recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the roulette dock's button sizes at 1024 px).
