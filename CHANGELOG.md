@@ -1,3 +1,7 @@
+## UI lane: the lobby search keeps its text when you come back from a game
+
+Type "dice" in the lobby search, open a game and press "← Lobby": the field still reads "dice" and the lobby still shows the 68 matches, instead of clearing to the full list. Clear search and Escape still empty it, and the next visit starts empty. The category choice already survived this trip. Checked at 390 by 844: the count line reads "68 games match “dice”" before and after.
+
 ## UI lane: the roulette column bets say which column they are to a screen reader
 
 The three 2:1 column bets on roulette were all announced as "Bet on 2:1", so a screen reader user could not tell them apart. They now say "column 3", "column 2" and "column 1". The screen is unchanged. Checked: the names are distinct on roulette, no page errors, and the route smoke test passes.
