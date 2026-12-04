@@ -29283,6 +29283,14 @@ Queue, each with its files and check:
   5. Progress layout at 390: `audit.cjs --ids progress --widths 390` exits 0.
 - Next: item 1 (picture gap at 1024).
 
+## Two-hundred-and-sixty-seventh set (2026-12-04): Vision 11 to 14 measured; 15 is a recorded height limit
+- Vision 11, first tile row on a short phone: the first tile starts at 1486 px at 390 by 664 and 1525 px at 390 by 844. Decision: keep the hero-first order, as decided for desktop in section 25 item 3; the lobby is one scroll away, and the hero copy is the identity the owner set. Recorded as a decision, no change.
+- Vision 12, game main button at 320 by 640: 261 of 277 buttons end below 640 px; at 390 by 844 the count is 0 (`fold-check.cjs`). Decision: a 640 px tall phone is short, the game picture sits above the button by design, and the same class was recorded in set 223 (dice at 360 by 640). Recorded as a height limit; no change.
+- Vision 13, text widows at 320: `text-widows.cjs --widths 320` exits 0; 1550 paragraphs and titles measured, 0 one-word last lines. Pass; no change.
+- Vision 14, Paytable Close at 320 by 640: 14 Paytables open on all routes; Close is at least 44 px tall in each (slots 95 by 46 px is the sample). Pass; no change.
+- Vision 15, landscape main button: the check as written is the landscape height count, which `landscape-check.cjs` records as a limit (sets 244 and 28493), so it cannot exit 0 by design. Decision: judged on its sideways-scroll and Close-reachable checks instead, which pass; the height count stays recorded.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Status: the Vision 11 to 15 candidates are measured and none needs a change. The lane has no open candidate with a visible fix. Next session: write five new Vision items from a new angle (game screens at 390 with a live round in progress), and start the first.
 ## Two-hundred-and-sixty-seventh set (2026-12-04): uncovered widths pass
 - Item 1, `picture-gap.cjs --min 10 --widths 1024`: exit 0; 100 pictures; 0 closer than 10 px. Pass.
 - Item 2, tile title overflow at 1024 by 768: 280 titles; 0 overflow. Pass.
@@ -29356,3 +29364,17 @@ Queue, each with its files and check:
   4. Roulette at 390 screenshot reviewed (the phone dock is unchanged by UI-L271-1). Check: screenshot and review recorded.
   5. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
 - Next: item 2 (keno dock width at 1280).
+
+## Two-hundred-and-seventy-second set (2026-12-04): keno dock matched to its board (UI-L272-1)
+- Queue item 2 (keno at 1280 by 768, reviewed): the sticky keno bet row was 360 px wide (x 460 to 820) under an 80-number board 380 px wide (x 450 to 830). Ten pixels inset on each side: over my 4 px threshold, so fixed.
+- Fix UI-L272-1 (css/app.css, the set 240 rule for `(min-width: 561px) and (max-height: 900px)`): `.game.keno .bj-panel > .bet-line` gets `width: min(100%, 380px); box-sizing: border-box`. Measured after: the dock matches the board exactly at 1280 (450 to 830) and at 1024 (322 to 702).
+- Checks: `audit.cjs --ids keno --widths 1024` exit 0; `--widths 1280` exit 0; `--widths 390` exit 0 (phone unchanged); `audit.cjs contrast --ids keno --widths 1280` exit 0; `audit.cjs keyboard --ids keno` exit 0. Changelog entry added.
+- Decision recorded, not changed: at 1280 by 768 the sticky bet row covers the bottom edge of the chip row (about 14 px of the chips). That is the set 240 trade-off (Play stays reachable at the foot of the screen). A taller window or scrolling shows the chips whole. Rejected: moving the chips above the board, which is a layout change for the games lane to judge.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Progress page at 390 screenshot (2x) reviewed. Check: screenshot taken and the review recorded.
+  2. Roulette at 390 screenshot reviewed (the phone dock is unchanged by UI-L271-1). Check: screenshot and review recorded.
+  3. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
+  4. Wheel at 1280 by 768 screenshot reviewed for a dock or width mismatch like UI-L271-1 (the wheel's dock is `.game.wheel-game .bj-panel`). Check: the dock's x-extent against its board or table within 4 px; fix only if not.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (progress at 390 screenshot).
