@@ -34601,8 +34601,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `audit.cjs --ids roulette --widths 320` exit 0. Check: exit 0.
 - Next: set 516 item 1 (the bet line rows at 320 by 568).
 
-
-
 ## Five-hundred-and-forty-eighth set (2026-12-04): closes set 547; queues set 548 (Vision pass 4: five new items)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 547 results: item 1 PASS: crash at 390 by 844: the multiplier readout (17 to 373 px) sits inside the game box at 1.00× and at 1.43× after a bet. Item 2 PASS: mines at 1280 by 800: all 25 cells measure 54 by 54 px (spread 0). Item 3 PASS: lobby hero frame at 390: the `::before` inset is 8 px on all sides of a 358 by 218 px card. Item 4 PASS: dice at 1280 by 800: one visible primary button (Roll). Item 5 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
@@ -34630,3 +34628,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. `node tools/ui/audit.cjs --ids blackjack,baccarat --widths 390` exit 0. Check: exit 0.
   5. Standing: `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat --viewports 390x568` lists no cover above 20%. Check: exit 0.
 - Next: set 517 item 1 (Blackjack at 390 by 568).
+
