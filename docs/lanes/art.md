@@ -9657,7 +9657,17 @@ Queue, three-hundred-and-eighty-eighth (2026-12-04)
 2. Band check at 1280 by 800, DPR 2, WebGL on: `ONLY=lobby SIZES=1280x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
 3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 387 item 3, at 63238418; the next check starts from the head it reports). Check: one line here.
 
-Next: queue 388 item 1.
+Queue, three-hundred-and-eighty-eighth, results (2026-12-04)
+1. Sprite ratio with WebGL off at 1440 by 900, DPR 2: DONE, exit 0, out 0, parked 0 (16 sprites, 0.97 to 1.45 times; the 0.97 is a 3 percent upscale inside the 0.9 band). Report: `q388-sweep-1440-2x.txt` in the scratchpad.
+2. Band check at 1280 by 800, DPR 2, WebGL on: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 7 raster icons; no failing line). Report: `q388-bands-1280-2x.txt` in the scratchpad.
+3. ui reply check: DONE at origin/main 50bce4fa. Since 63238418 the only commit is this lane's notes; the net change to the lobby, ui, shared and cross-lane files is empty.
+
+Queue, three-hundred-and-eighty-ninth (2026-12-04)
+1. Sprite ratio with WebGL off at 1920 by 1080, DPR 2 (the 4K desktop at two times, where the flat gems take their 192 and 288 copies at twice their 1x draws): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1920x1080@2`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element and ratio, and any parked row named with its rule.
+2. Band check at 1920 by 1080, DPR 2, WebGL on: `ONLY=lobby SIZES=1920x1080@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+3. ui reply check, repeats each run: new cross-lane lines and lobby, ui or shared-file commits from any lane since the last check (queue 388 item 3, at 50bce4fa; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 389 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
