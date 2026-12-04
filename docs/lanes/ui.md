@@ -33013,3 +33013,19 @@ Queue, each with its files and check:
   4. Audit at 390 on the merged main, after UI-V460-1. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
   5. Standing: keyboard on keno and mines at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
 - Next: item 1 of set 461 (mines' fold at 390 by 844, twice).
+
+## Four-hundred-and-sixty-fourth set (2026-12-04): closes set 461; all five pass; queues set 462
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): mines' main action bottom is 844 px at 390 by 844, exactly on the fold (at or above it). `fold-check.cjs` 0 folds on two runs in a row.
+- Item 2 PASS (measured): roulette's Spin bottom is 832 px at 390 by 844.
+- Item 3 PASS (measured): keno's Play bottom is 832 px at 390 by 844.
+- Item 4 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby, after UI-V460-1.
+- Item 5 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens.
+- No css or js change this set.
+- Queue for set 462, five items, each with its check:
+  1. Mines' Start at 390 by 844 has 1 px or more of clearance. Change: none unless the next run is below the fold; the set 428 margin fix put it exactly on the line. Check: probe Start bottom; at or above 844 px (met now); record only.
+  2. Mines at 360 by 740: Start's bottom recorded. Check: probe; record.
+  3. Slots at 390 by 844: Spin bottom recorded. Check: probe `.btn-spin` bottom; record.
+  4. Keyboard on slots and roulette at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids slots,roulette`, exit 0.
+  5. Standing: contrast on dice and mines at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids dice,mines`, exit 0.
+- Next: item 1 of set 462 (mines' Start clearance, record).
