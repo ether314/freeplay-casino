@@ -35207,3 +35207,53 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids plinko,crashboost --viewports 320x568` exit 0.
 5. `node tools/ui/audit.cjs --ids plinko,crashboost --widths 320` exit 0. Any defect from items 1 and 2 becomes set 536.
 - Next: set 535 item 1 (read Plinko at 320 by 568).
+
+
+## Five-hundred-and-sixty-seventh set (2026-12-04): closes set 566; queues set 567 (reduced-motion hover, tap targets, search clear at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 566 results (no css or js change this set): item 1 PASS: lobby at 320 by 568 with a 120 percent root: overflow 0; first tile's ENTER button ends at 150 px inside a tile that ends at 304 px. Item 2 PASS: first six lobby titles at 1280 by 800 with a 120 percent root render one line each (counted from rendered text boxes; the box height alone read 2 lines because the title reserves two lines). Item 3 PASS: `node tools/ui/audit.cjs --widths 320` exit 0, clean (280 game screens and the lobby).
+- Queue for set 567, three items, each with its check (start item 1 next):
+  1. Lobby tile hover lift: under `prefers-reduced-motion: reduce`, a hovered `.tile` has no transform; check: a probe with reduced motion emulated reads `transform: none` after hover.
+  2. Phone 390: tap targets on the lobby (search clear, "Your numbers", sound) at least 44 px; check: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exit 0.
+  3. Search clear at 390 after typing 30 characters: the input and clear control do not overlap; check: probe on `.game-search` and `.search-row button` shows the clear button's left edge at or past the input's right edge minus 44 px.
+- Vision (five, to queue when set 567 closes):
+  a. Lobby empty-search state shows a one-line hint at 390 (check: text under `.search-row` visible when zero matches).
+  b. Game-head back link has a visible focus ring at 1280 (check: keyboard audit on the back link).
+  c. Lobby section titles keep one line at 320 with 120 percent root (check: probe on `.section-title` line count).
+  d. Topbar pill numbers use tabular figures (check: computed `font-variant-numeric` on `.pill.coin` is tabular-nums).
+  e. Filter pill press state is distinct from selected state at 390 (check: probe on `:active` background differs from `.on`).
+- Next: item 1 of set 567 (reduced-motion hover lift on lobby tiles).
+
+### Set 535 results (2026-12-04)
+- Item 1, read Plinko at 320 by 568 (`plinko-535-320x568.png`): title, return line, the peg board and the nine bins in view. Possible defect, not confirmed: the drop marker at the top centre of the board sits on the frame's top edge and may be cut. Set 536 checks it at 2x.
+- Item 2, read Crash Boost at 320 by 568 (`crashboost-535-320x568.png`): title, the 102% return line, the graph, auto cash-out and the chip row in view. No defect found.
+- Item 3, `tap-size.cjs --ids plinko,crashboost --width 320`: 25 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, `sticky-cover.cjs --ids plinko,crashboost --viewports 320x568`: 0 covers, exit 0. Pass.
+- Item 5, `audit.cjs --ids plinko,crashboost --widths 320`: clean, exit 0. Pass.
+- No code change in this set.
+
+## Set 536 (2026-12-04): the Plinko top edge at 2x, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 535 item 1's possible clip. A 1x screenshot cannot settle it.
+1. Screenshot Plinko at 320 by 568 with deviceScaleFactor 2, cropped to the board's top 80 px. Check: the note records whether the marker is cut, with the crop's file name.
+2. Probe the top-most element of the board (the drop marker and the first peg) against the frame's top edge at 320 by 568. Check: the two `top` values are written in the notes.
+3. If cut: a rule in `css/app.css` that pads the board's top (the smallest change), and the probe repeated. If not cut: record "no defect" and change nothing. Check: `git diff --stat` shows `css/app.css` only, or nothing.
+4. `node tools/ui/tap-size.cjs --ids plinko --width 320` exit 0.
+5. `node tools/ui/audit.cjs --ids plinko --widths 320,390` exit 0.
+- Next: set 536 item 1 (2x crop of Plinko's top edge at 320 by 568).
+
+
+## Five-hundred-and-sixty-eighth set (2026-12-04): closes set 567; queues set 568 (search clear decision and lobby focus ring)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 567 results (no css or js change this set): item 1 PASS: tile hover under reduced motion gives transform none (hover media query matches). Item 2 PASS: `tap-size.cjs --width 390 --ids lobby`: 23 targets, 0 under 44 px. Item 3 PREMISE WRONG: the lobby has no search clear button (js/lobby.js line 618 renders the input alone), so the check cannot pass as written. Decision: do not add a clear control in this set (it is a feature, not a layout fix, and nothing asks for it). Measured instead: input right edge 374 px at 390, which is the 16 px gutter; typed text scrolls inside the field (scroll width 311 over 304), which is normal for a text input. Item 3 closed on that measurement.
+- Queue for set 568, three items, each with its check (start item 1 next):
+  1. Game-head back link focus ring at 1280: a visible outline on keyboard focus; check: `node tools/ui/audit.cjs keyboard --ids dice` reports no focused control without an outline on the back link.
+  2. Lobby section titles keep one line at 320 with a 120 percent root; check: probe on `.section-title` (rendered line count is 1 each).
+  3. Topbar coin pill uses tabular figures so the balance does not shift as digits change; check: computed `font-variant-numeric` on `.pill.coin` contains `tabular-nums`, and the pill width is equal for 500,000.00 and 111,111.11 at 390.
+- Vision (five, not yet queued):
+  a. Empty lobby search shows a one-line hint at 390 when nothing matches (check: text under `.search-row` visible at zero matches).
+  b. Filter pill press state differs from selected state at 390 (check: `:active` background differs from `.on`).
+  c. Tile art placeholder keeps its height while loading at 390 (check: `.art-slot` height unchanged before and after load).
+  d. Topbar sound button has a visible label at 1280 (check: `.sound-label` display is not none at 1280).
+  e. Keno header return line stays one line at 320 (check: `node tools/ui/return-text.cjs` exit 0 and a line count of 1 on `.game-head .muted` for keno).
+- Next: item 1 of set 568 (game-head back link focus ring at 1280).
