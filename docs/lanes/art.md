@@ -10492,3 +10492,13 @@ Queue, three-hundred-and-eighty-fifth (2026-12-04)
 1. Explain the sins copy count: 1366 by 768 at 1x drew 28 copies in queue 380 and 15 in queue 383, with every copy passing both times. Read `tools/playtest/win-sweep.cjs`, find what chooses the copies drawn at a size, and either make the set fixed or print the candidates and the drawn ones. Check: `SIZES=1366x768@1 IDS=lust node tools/playtest/win-sweep.cjs` run twice gives the same copy count, or the script prints why it differs, and exits 0.
 2. Band check at 1280 by 720, DPR 2 (a size not yet run): `SIZES=1280x720@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Band check at 2560 by 1440, DPR 1 (default size, run after the queue 379 diamond fix): `SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-eighty-fifth, results (2026-12-04)
+1. Sins copy count explained: win-draws.cjs spins for MAX_MS and logs the wins the random spins draw in that window, so the count varies by run (1366 by 768 at 1x: 28 then 15). win-sweep.cjs now says so on its count line; every copy is still checked. A 60 s run at 1366 by 768 reported 5 copies, all passing. DONE.
+2. Band check at 1280 by 720, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 12 copies).
+3. Band check at 2560 by 1440, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 4 copies).
+
+Queue, three-hundred-and-eighty-sixth (2026-12-04)
+1. Band check at 1600 by 1000, DPR 2 (not yet run): `SIZES=1600x1000@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Band check at 1440 by 900, DPR 1.25 (not yet run): `SIZES=1440x900@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 2560 by 1440, DPR 1.25 (not yet run): `SIZES=2560x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.

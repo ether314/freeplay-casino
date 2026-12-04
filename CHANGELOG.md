@@ -1,3 +1,7 @@
+## UI lane: keno's result line scrolls into view after a round on a phone
+
+After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.
+
 ## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
 
 On a 1x screen the lobby's centre diamond at 100 to 150 px now loads the 144 copy instead of the 128 copy. At 1920 by 1080 the 128 copy drew at 130 px and read 36.6 dB; the 144 copy reads 41.8 dB there, for about 2 KB more. 1.25x, 1.5x and 2x phones and screens are unchanged.
