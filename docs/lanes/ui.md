@@ -34575,3 +34575,21 @@ Queue, each with its files and check:
   4. Keno's result line after a round at 360 by 740: the probe of item 1 on keno. Check: the line's top is at or below the bar's bottom.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 511 (the dice result line against the sticky bar at 360 by 740).
+
+### Set 494 results (2026-12-04)
+- Item 1, contrast on lobby and Crash at 390 and 1280: clean, exit 0. Pass.
+- Item 2, `focus-return.cjs --width 390`: 297 dialogs closed by Escape, 0 not opened, 0 without focus back, exit 0. Pass.
+- Item 3, `name-check.cjs`: exit 0. Pass.
+- Item 4, `title-check.cjs`: 280 game routes, 280 naming the game, 0 mismatches, exit 0. Pass.
+- Item 5, `dialog-widows.cjs`: 297 dialogs, 608 paragraphs, 0 one-word last lines, exit 0. Pass.
+- No css or js changed in set 494. Notes only.
+
+## Set 495 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The lobby's art and tiles keep a gap of at least 10 px above and below each picture at 390 px. Check: `node tools/ui/picture-gap.cjs --min 10` exit 0.
+  2. No game's main action button sits below the fold at 390 by 844 px. Check: `node tools/ui/fold-check.cjs` prints no game with its main action below the fold.
+  3. Every screen's paragraphs and hints have no one-word last line at 390 px. Check: `node tools/ui/text-widows.cjs` reports 0 at 390 px.
+  4. The arcade mini-games' stat boxes hold their labels and values at 320 and 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0.
+  5. Each game's header return matches its note. Check: `node tools/ui/return-text.cjs` exit 0.
+- Next: set 495 item 1 (picture gaps at 390 px).
