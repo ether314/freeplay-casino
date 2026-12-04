@@ -26374,3 +26374,48 @@ Queue, each with its files and check:
 - Decision: no changes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-forty-ninth set, queue item 2 (lobby hero h1 at 320 px fits: scrollWidth equal to clientWidth on `.hero h1`).
+
+## Hundred-and-forty-ninth and -fiftieth sets (2026-12-04): queue items 2 and 3
+- Item 2, lobby hero h1 at 320 px: scroll width 244 equals client width 244, right edge 282 inside 320. Fits. Passes.
+- Item 3, filter pill gaps at 390 px: measured 6 px row and column gaps (the 2-column grid and the flex row both take the one `.filters` gap). That is too tight for 44 px pills. Changed `.filters { gap: 6px }` to 10px in the phone media block (css/app.css, UI-L149-3). Re-measured: row gaps 10 and 10, column gaps 10 and 10. Audit `--ids lobby --widths 320,390` exit 0. Passes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-first set, queue item 5 (lobby tile blurb at 1280 px: at most 2 lines per `.tile-blurb`, Range count), then item 2 of the next queue.
+
+## Hundred-and-fifty-first set (2026-12-04): queue item 5: blurbs at 1280 px: decision, no change
+- Measured all 280 `.tile-blurb` at 1280 px: 1 line 3 tiles; 2 lines 217; 3 lines 60. Max 3.
+- Decision: the bar "at most 2 lines" was my own guess. Clamping to 2 lines would hide copy from players (the blurbs are the game's descriptions), which is worse than a third line. The tile's info block already has room (`.tile-blurb { min-height: 2.6em }`), and the grid keeps the tiles aligned. Withdrawn; no change.
+- Queue is now clear of concrete checks. Items 1 to 5 of the 146th set are done: 1 passes, 2 passes, 3 changed (10 px gap, shipped), 4 withdrawn, 5 withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-second set: write a new concrete queue (five items, each with files and check) from the lane goal, then start item 1.
+
+## Hundred-and-fifty-second set (2026-12-04): game back link nudges on hover (UI-L152-1)
+- Change: `.game-head a.back` on hover moves 2 px left (css/app.css, after line 278), only under `hover: hover` and `prefers-reduced-motion: no-preference`; a 0.15 s transition.
+- Check: at 1280 px the hovered link's transform is `translateX(-2px)` with motion allowed, and `none` with reduced motion; `node tools/ui/audit.cjs --ids dice --widths 320,390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue for the next set (written from the lane goal, each with files and check):
+  1. Lobby filter pill hover at 1280 px: a gold border on hover (css/app.css `.filter`); check: border colour changes on hover.
+  2. Game screen title at 1280 px: no visible change needed; skip unless measured.
+  3. Arcade hub links: hover lift matches the lobby tile (css/minigames.css is features lane; skip, log only).
+  4. Lobby search focus: 2 px gold ring present (already measured in the earlier set; re-check after any change).
+  5. Lobby "Jump to the games" hover state at 390 px: visible change (css/app.css); check: transform or border change on hover.
+- Next: the hundred-and-fifty-third set, queue item 1 (filter pill gold border on hover at 1280 px).
+
+## Hundred-and-fifty-third set (2026-12-04): unselected filter pills get a gold edge on hover (UI-L153-1)
+- Change: css/app.css, after the `.filter.on` rule: under `hover: hover`, `.filter:not(.on):hover` takes a gold border (rgba 227,180,94 at 0.75) and a brighter label. There was no hover state before.
+- Check: at 1280 px the hovered pill's border goes from rgba(218,178,98,0.28) to rgba(227,180,94,0.75); `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- Decision: no motion; reduced-motion unaffected.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-fourth set, queue item 5 (lobby "Jump to the games" hover at 390 px: a visible transform or border change; css/app.css).
+
+## Hundred-and-fifty-fourth set (2026-12-04): "Jump to the games" gets a gold edge and glow on hover (UI-L154-1)
+- Change: css/app.css, after the `.jump-floor` phone rule: under `hover: hover`, `.jump-floor:hover` takes a light gold border, label and a 16 px gold glow. There was no hover state before (box-shadow was none; now a glow).
+- Check: at 390 by 844 px the hovered button's box-shadow goes from none to a gold glow; `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is now empty of concrete items. Next: the hundred-and-fifty-fifth set: write five new concrete items from the lane goal (each with files and check), then start the first.
+
+## Hundred-and-fifty-fifth set (2026-12-04): text links brighten on hover (UI-L155-1)
+- Queue written for this set (from the lane goal): (1) text link hover (done here); (2) filter pill press feedback at 390 px (`:active`, css/app.css); (3) game back link keyboard focus ring at 390 px (audit); (4) lobby search placeholder colour contrast at 390 px (audit contrast); (5) lobby tile shine on hover at 1280 px (existing, verify it runs).
+- Change: css/app.css, after the `.link` rule: under `hover: hover`, `.link:hover` takes #fff3c4 (was #f8df9c). The Paytable button on gem3d and every game's `.link` use this.
+- Check: at 1280 px on gem3d the link's colour goes from rgb(248,223,156) to rgb(255,243,196) on hover; a brighter label keeps or raises contrast; `node tools/ui/audit.cjs --ids gem3d --widths 390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-sixth set, queue item 2 (filter pill press feedback at 390 px).
