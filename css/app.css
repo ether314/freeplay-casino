@@ -1208,3 +1208,5 @@ body .dice-scale span:nth-child(2) { position: absolute; left: 50%; transform: t
 
 /* UI-L223-1: the lobby hero title "Welcome to the House" wrapped with "House" alone on its last line at 360 and 390 px. text-wrap: balance splits it into two even lines; the words are unchanged. */
 .hero-text h1 { text-wrap: balance; }
+/* UI-W88-1: a settings select keeps the 44 px tap height (it was 33 px in the Numbers dialog) */
+.setting select, .setting input { min-height: 44px; }
