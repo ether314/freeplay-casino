@@ -26182,3 +26182,16 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change; the sample shows no wrap.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-twenty-ninth set, a full-lobby PLAY label pass that scrolls the lobby in steps (check: all rendered tiles report 1 line, with the count recorded).
+
+## Hundred-and-twenty-ninth set (2026-12-04): full lobby tile label pass at 390 px: all 280 one line
+- Correction: the tile button label is "ENTER", not "PLAY". The earlier partial pass (set 128) matched the word PLAY and so saw only 13 tiles; this pass reads the last visible text of every tile.
+- Result: 280 of 280 `.tile` elements rendered; labels: "ENTER" 280; lines per label: 1 on all 280. No wrap.
+- Decision: no change. The earlier "PLAY" wording in set 128 is wrong and is superseded by this record.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new; each names its check):
+  1. Lobby tile "ENTER" label contrast at 390 px: the label's colour against the tile's fill is at least 4.5:1 (`node tools/ui/audit.cjs contrast --ids lobby --widths 390`; check: exit 0 for the tile labels).
+  2. Lobby tile hover at 390 px (touch, no hover): tapping a tile shows the focus ring (probe `:focus-visible` after a tap; check: an outline is present).
+  3. Lobby tiles at 1280 px: each tile's ENTER label is at least 13 px (computed font-size; check: all 280 at 13 px or more).
+  4. Lobby filter pills at 320 px: none wraps to a second line (Range count per pill; check: all 1).
+  5. Lobby crown at 390 px: the crown control is 44 px or more (probe; check: 44 or more).
+- Next: the hundred-and-thirtieth set, Vision item 3 (lobby tile ENTER labels at 1280 px at least 13 px; computed font-size across all 280 tiles).
