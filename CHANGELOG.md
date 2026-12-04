@@ -1,10 +1,10 @@
+## Art lane: the lobby's crown and coin are sharper on a 1920 by 1080 screen at 1.75 device pixels
+
+The crown and coin symbols on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew 192 copies at about 190 pixels (39.9 and 40.3 dB against their masters). They now draw a 224 crown (45.7 dB) and a 288 coin (52.1 dB) in that window only. The layout is unchanged.
+
 ## UI lane: Roulette's bet line holds two rows at 320 px
 
 - At 320 by 568, the Roulette bet line is two rows (it was three): "last" is hidden in Repeat last at 340 px and under, so the button reads "Repeat" there. At 390 px and wider the text is unchanged. The wheel cover falls from 81% to 56% (Roulette) and from 94% to 69% (Roulette Boost); both are still over the 20% limit. (UI-L523-1, `js/games/roulette.js` and `css/app.css`.)
-
-## Art lane: the lobby's crown is sharper on a 1920 by 1080 screen at 1.75 device pixels
-
-The crown symbol on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew a 192 copy at 187 pixels (39.9 dB against its master). It now draws a 224 copy (45.7 dB) in that window only. The layout is unchanged.
 
 ## UI lane: Roulette's bet dock and wheel are smaller on short phones
 
