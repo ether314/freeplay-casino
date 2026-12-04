@@ -25521,3 +25521,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `text-widows.cjs --widths 320 --height 568`: 1544 paragraphs and titles measured across 284 screens and the lobby, 0 one-word last lines. The progress "Your numbers" heading is included. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the sixty-sixth set, Vision item 3 (game header "← Lobby" link focus outline on Tab at 1280 px: solid 3 px).
+
+## Sixty-sixth set (2026-12-04): Vision item 3 checked (game "← Lobby" focus outline at 1280 px)
+- Tab on dice at 1280 by 800 reaches the `.back` link: on `:focus-visible` it shows a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the sixty-seventh set, Vision item 4 (lobby search at 390 px: count line above the field, no-match control 44 px or taller; `search320` probe at 390).
