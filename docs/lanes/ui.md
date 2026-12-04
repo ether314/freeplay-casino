@@ -29938,3 +29938,6 @@ Queue, each with its files and check:
   4. `text-widows.cjs --widths 390` exit 0 (checks the pill change did not add widows elsewhere).
   5. Vision: a lobby tile measure at 320 px (tile title and return line), the lobby's next visible candidate. Check: a measured list written here before any change.
 - Next: queue item 1 (wildtriple screenshot at 320).
+- 2026-12-04: Vision 42 PASS (UI-V35-1 corrected, `css/app.css`): the 701 to 709 band was 6 cells because the chip gap (12 px) left 1 px short. Gap 8 px (`body .game.roulette .bj-panel`, higher specificity: the earlier row rule overrode it) and the block now starts at 700 px. Covered 0 at 700, 701, 705, 709, 710, 800 by 800. Audit roulette at 320, 390, 561, 700, 701, 709, 710, 900, 1280: clean.
+- Next: Vision 43 (keyboard focus on the roulette bet buttons at 700 to 900 px, with the BET label hidden).
+
