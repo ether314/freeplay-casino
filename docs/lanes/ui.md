@@ -30703,3 +30703,17 @@ Queue, each with its files and check:
   4. Vision: the Progress card's "Your progress" open buttons (`.pg-open`) at 320 px: the tap height is 44 px or more. Check: the height recorded; a change to `css/app.css` only if below 44 px.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the tile hover lift against the column gap at 1280 px).
+
+## Three-hundred-and-fiftieth set (2026-12-04): hover lift and progress buttons pass; queue rewritten
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, cross-lane.md: no features reply on the progress card. Recorded: no reply.
+- Item 2, tile hover at 1280 px: the hovered tile grows 5 px wide and lifts 8 px; the gap to the next tile is 18 px at hover (20 px at rest). No overlap. Pass; no change.
+- Item 4, the progress card's `.pg-open` buttons at 320 px: 244 by 70 px each. Pass; no change.
+- Item 3 (empty-lobby message) and item 5 (audit): item 3 not measured in this set (no empty filter state found); audit not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the Progress card's heading and its three-line summary at 320 px: no one-word last line in the card's paragraphs. Check: `text-widows.cjs` scope or a measure of the card's last lines; a fix only in css/app.css if a lone word.
+  3. Vision: the Featured hero's eyebrow chip ("Members' salon") text size and contrast at 320 px. Check: size of 11 px or more, and ratio 4.5:1 or more; a change only if either fails.
+  4. Vision: the tile "Play" pill's press at 320 px (`.tile-play:active`, 2 px down): confirm it still moves when the tile is at the bottom of the viewport. Check: offset recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (progress card last lines at 320 px).
