@@ -25450,3 +25450,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit.cjs contrast --ids lobby --widths 390`: `CONTRAST: clean (1 screens at 390 px)`, exit 0. The filter pills are on the lobby, so they are covered. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifty-seventh set, Vision item 4 (the "Your numbers" Close outline at 390 px on Tab).
+
+## Fifty-seventh set (2026-12-04): Vision item 4 checked ("Your numbers" Close outline at 390 px)
+- Tab inside the "Your numbers" dialog on dice, 390 by 844: the Close button takes focus with `:focus-visible` and a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-eighth set, Vision item 5 (lobby first screen at 1280 px: three columns, search field spans the grid; `audit --ids lobby --widths 1280` clean).
