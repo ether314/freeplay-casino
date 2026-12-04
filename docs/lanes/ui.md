@@ -33657,3 +33657,29 @@ Queue, each with its files and check:
   - Item 4 (Your numbers at 390 by 844 on the lobby and five games): 44 px on all six. Pass.
   - Item 5 (tap-size on roulette, crash and dice at 390): 0 under 44 px, exit 0. Pass.
 - Set 478 is complete with no change. Next: write set 479's five Vision items and start the first.
+
+## Four-hundred-and-seventy-ninth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's top bar buttons (sound, menu, the balance pill's touch area) are at least 44 px at 320 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 320` reports 0 under 44 px.
+  2. The lobby's progress card has no horizontal overflow at 320 px. Check: a probe that `.pg-card` scrollWidth equals clientWidth at 320 px.
+  3. Vault Rush's Hold and Win board passes at 390 px (the coin-value and cell checks). Check: `WIDTH=390 node tools/playtest/vaultrush-bonus.cjs` exit 0 (several minutes; background with one wait for exit).
+  4. The topbar does not overlap the hero at 1024 by 768. Check: a probe that `.topbar` bottom is at or above `.hero-card` top at 1024 by 768.
+  5. Standing: `node tools/ui/tap-size.cjs --ids lobby --width 320` and `node tools/ui/audit.cjs --ids lobby --widths 320` both exit 0 after set 479's changes. Check: both exit 0.
+- Next: set 479 item 1 (the lobby's top bar taps at 320 px).
+
+## Four-hundred-and-eighty-fifth set (2026-12-04): closes set 482; all five pass or recorded; queues set 483
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured at 360 by 740 earlier in set 480): the lobby's first tile is at 1534 px; the filter rows are three (set 463). Recorded; no change.
+- Item 2 PASS: `audit.cjs contrast --ids dice,mines`, clean on 4 screens at 390 and 1280 px.
+- Item 3 PASS: `return-text.cjs --lobby`, 254 tiles, 0 mismatches.
+- Item 4 PASS: `name-check.cjs`, every page heading names its route.
+- Item 5 PASS: `text-widows.cjs --widths 390,1280`, 3094 paragraphs and titles, 0 one-word last lines.
+- No css or js change this set.
+- Queue for set 483, five items, each with its check:
+  1. Keno at 390 by 844: the pay rows (41 px each) and the Play (832 px). Check: re-probe after the merges; record.
+  2. Paytables at 390 by 844 for dice, roulette and keno: the Close in reach. Check: `node tools/ui/landscape-check.cjs --ids dice,keno` (portrait sizes), exit 0.
+  3. Focus return on the arcade paytables at 390 px. Check: `node tools/ui/focus-return.cjs --width 390 --ids catch,dig,echo`, exit 0.
+  4. Keyboard on the arcade routes at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 483 (keno's Play and pay rows at 390 by 844).
