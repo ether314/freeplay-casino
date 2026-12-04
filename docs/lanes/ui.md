@@ -29589,3 +29589,6 @@ Queue, each with its files and check:
 - Set 279, queued item (tap targets on roulette, keno and dice at 320 by 568; this also covers the dice roll button): `tap-size.cjs --width 320 --height 568 roulette keno dice`: 156 pointer targets checked, 0 under 44 px. Pass; no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Still queued: keyboard focus after a cash-out (crash, mines) and the slots reel focus ring at 390. Decision: the keyboard focus after a cash-out is the games lane's follow-up already recorded in cross-lane.md (multi-step games keep focus on the next control); no change from this lane.
+- Set 280, last queued item (slots reel focus ring): `audit.cjs keyboard --ids slots,crash,mines`: clean (3 screens); every focused control has an outline. Pass; no change.
+- The queue from set 275 is now closed: items 1 to 5 and the new-angle items all pass or are recorded as decisions. No fix this set.
+- Next: the owner's choice (a new angle or a change to what counts as a finding); until then the lane writes five new Vision items from a fresh angle at the start of the next run.
