@@ -28145,3 +28145,18 @@ Queue, each with its files and check:
   4. The lobby's hero at 360 by 740: the title does not wrap to a one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only).
   5. The wheel page at 360 by 640: the Spin button's bottom inside 640 (probe; record a height limit if it fails).
 - Next: Vision item 1 (the dice mode toggles at 360 by 640).
+
+## Two-hundred-and-twenty-fourth set (2026-12-04): the set 223 queue checked; one widow fixed; five new items
+- Item 1, the dice mode toggles at 360 by 640: "Roll under" and "Roll over", 46 px tall, one line each, no clipping. Pass.
+- Item 2, the dice readout's three stat boxes at 360 by 640: every label and value inside its box. Pass.
+- Item 3, the Gem Rush bet cell at 360 by 640: its bottom at 843 px, 203 px below the screen. Recorded as a height limit, the same class as set 223's dice Roll and set 204's slots Spin. Not changed.
+- Item 4, the lobby hero title at 360, 390 and 320 by 568: FAILED. "Welcome to the House" wrapped with "House" alone on the second line (360 and 390) and "the House" at 320. Fixed (UI-L223-1, `css/app.css`): `.hero-text h1 { text-wrap: balance; }`. After the change the second line is "the House" at all three widths, two words. The words and the size are unchanged. Lobby audit at 320, 390 and 1280 px: clean (exit 0). CHANGELOG entry added.
+- Item 5, the wheel's Spin at 360 by 640: bottom at 628 px, inside the screen. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby hero's eyebrow ("MEMBERS' SALON") and paragraph at 360 by 740: the paragraph has no one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only, or a probe of the `p`'s last line).
+  2. The other lobby headings at 360 by 740: each `h2` and `h3` on the lobby has no one-word last line (probe every visible heading's last line).
+  3. The game titles on the game screens at 360 by 640: no one-word last line in each `h1.sr`-adjacent title or the game's `.hint` text (probe the Gem Rush and dice hints).
+  4. The Gem Rush cabinet plaque title at 360 by 640: one line (probe the `.plaque .logo`).
+  5. The dice readout's "Profit on win" label at 360 by 640: one line (probe the `.dice-stat` label).
+- Next: Vision item 1 (the lobby hero paragraph's last line at 360 by 740).
