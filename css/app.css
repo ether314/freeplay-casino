@@ -1080,6 +1080,10 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 
 @media (max-width: 560px) {
   .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+  /* UI-L165-1: Spin joins Clear and Repeat last on one row, so the pinned panel is about 58 px shorter and clears the wheel's rim at 390 by 844 */
+  .game.roulette .bj-panel > .bet-line { gap: 8px; }
+  .game.roulette .bj-panel > .bet-line > .btn-ghost { padding: 10px 12px; }
+  .game.roulette .bj-panel > .bet-line > .btn.big { flex: 0 0 auto; padding: 12px 22px; }
   /* R1 (ui block 1015 queue): the sticky bet panel covered the status line under the wheel at first view. Here the status line
      moves above the wheel, and the result and history follow the wheel as before (display: contents lifts the side column's items). */
   .game.roulette .rl-side { display: contents; }
@@ -1127,6 +1131,7 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 /* UI-W401-2: at 360 px the nowrap "Pays on your stake" header forced the odds table to 375 px, so the page scrolled sideways.
    In this range the header may wrap to two lines; the table then fits the phone. */
 @media (min-width: 341px) and (max-width: 400px) { body .wheel-table th:last-child { white-space: normal; } }
+body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header ("Pays on your stake") no longer pulls the one-line headers out of line; all three share a bottom edge */
 /* UI-W429-11: at 340 px and under the "Pays on your stake" header may wrap; with nowrap, the table ran past the screen under WCAG text spacing (sideways scroll at 320 by 568) */
 @media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 11px; white-space: normal; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */

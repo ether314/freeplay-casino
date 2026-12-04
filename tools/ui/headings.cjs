@@ -27,7 +27,7 @@ if (arg('--ids')) { const want = new Set(arg('--ids').split(',')); ids = ids.fil
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const pg = await b.newPage({ viewport: { width: Number(arg('--width') || 390), height: Number(arg('--height') || 844) } }); // the fifty-second set: --width and --height
   const rows = [];
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
@@ -48,7 +48,7 @@ if (arg('--ids')) { const want = new Set(arg('--ids').split(',')); ids = ids.fil
   }
   await b.close();
   srv.close();
-  const report = rows.length ? rows.join('\n') : `HEADINGS: clean (${ids.length} routes at 390 px, one title heading each)`;
+  const report = rows.length ? rows.join('\n') : `HEADINGS: clean (${ids.length} routes at ${Number(arg('--width') || 390)} px, one title heading each)`;
   console.log(report);
   if (arg('--report')) fs.writeFileSync(arg('--report'), report + '\n');
   process.exit(rows.length ? 1 : 0);
