@@ -24943,3 +24943,23 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-fourth set: complete (item 1 changed in UI-W428; 2 to 5 pass).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-fifth set from the lane goal (five items with checks) and start its first item.
+
+## Twenty-fifth Vision set (2026-12-04): stability and first-load checks (all pass, no code change)
+1. Claim card at 320 by 568: the one control ("Today's feature") is 89 px tall, no overflow. Pass.
+2. Hero title inside its card at 320 by 568, 390 by 844 and 1280 by 800 (28, 30 and 46 px type): no overflow, no sideways scroll. Pass.
+3. Desktop tile hover at 1280 by 800: only the hovered tile's box moves (its lift); the other 11 tiles checked stay put. Pass.
+4. Layout shift while art loads (lobby scrolled top to bottom at 390 by 844): CLS 0.0007 (threshold 0.1). Pass.
+5. Console and page errors on the lobby, dice, roulette and slots at 390 by 844: 0. Pass.
+- Twenty-fifth set: complete, all five pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-sixth set from the lane goal (five items with checks). Candidate with a real fix: the progress card's height on desktop (features lane's card; decided in UI-W426, so only a measured proposal, not a change).
+
+## Twenty-sixth Vision set (2026-12-04): filters, badges, focus and tap sizes (all pass, no code change)
+1. Filter pills at 320 and 390 px: each pill's text is one rendered line (measured from the text rectangles, not the box height). Pass.
+2. Tile badge against tile text at 320 by 568 (first 80 tiles): 0 overlaps with the title, PLAY, best or pick pill. Pass.
+3. Jump button focus ring at 390 by 844 (Tab reaches it): 3 px solid gold outline. Pass.
+4. Jump button at 320 by 568: 46 px tall, text not clipped, inside the screen. Pass.
+5. "Your numbers" tap height at 390 by 844 over 280 routes: none under 44 px. Pass.
+- Twenty-sixth set: complete, all five pass. Note for the next set: five passing checks in a row mean the remaining lobby and game problems are not in these measures. The next set should measure something a player would notice, not repeat these.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-seventh set (five items, each a measure not yet taken: for example the game screens' scroll position after a bet at 390 by 844, the Paytable's first screen at 390 by 844, and the lobby's tile order against the card's category).
