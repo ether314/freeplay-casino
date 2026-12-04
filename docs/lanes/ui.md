@@ -35200,3 +35200,19 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids plinko,crashboost --viewports 320x568` exit 0.
 5. `node tools/ui/audit.cjs --ids plinko,crashboost --widths 320` exit 0. Any defect from items 1 and 2 becomes set 536.
 - Next: set 535 item 1 (read Plinko at 320 by 568).
+
+
+## Five-hundred-and-sixty-seventh set (2026-12-04): closes set 566; queues set 567 (reduced-motion hover, tap targets, search clear at 390)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 566 results (no css or js change this set): item 1 PASS: lobby at 320 by 568 with a 120 percent root: overflow 0; first tile's ENTER button ends at 150 px inside a tile that ends at 304 px. Item 2 PASS: first six lobby titles at 1280 by 800 with a 120 percent root render one line each (counted from rendered text boxes; the box height alone read 2 lines because the title reserves two lines). Item 3 PASS: `node tools/ui/audit.cjs --widths 320` exit 0, clean (280 game screens and the lobby).
+- Queue for set 567, three items, each with its check (start item 1 next):
+  1. Lobby tile hover lift: under `prefers-reduced-motion: reduce`, a hovered `.tile` has no transform; check: a probe with reduced motion emulated reads `transform: none` after hover.
+  2. Phone 390: tap targets on the lobby (search clear, "Your numbers", sound) at least 44 px; check: `node tools/ui/tap-size.cjs --width 390 --ids lobby` exit 0.
+  3. Search clear at 390 after typing 30 characters: the input and clear control do not overlap; check: probe on `.game-search` and `.search-row button` shows the clear button's left edge at or past the input's right edge minus 44 px.
+- Vision (five, to queue when set 567 closes):
+  a. Lobby empty-search state shows a one-line hint at 390 (check: text under `.search-row` visible when zero matches).
+  b. Game-head back link has a visible focus ring at 1280 (check: keyboard audit on the back link).
+  c. Lobby section titles keep one line at 320 with 120 percent root (check: probe on `.section-title` line count).
+  d. Topbar pill numbers use tabular figures (check: computed `font-variant-numeric` on `.pill.coin` is tabular-nums).
+  e. Filter pill press state is distinct from selected state at 390 (check: probe on `:active` background differs from `.on`).
+- Next: item 1 of set 567 (reduced-motion hover lift on lobby tiles).
