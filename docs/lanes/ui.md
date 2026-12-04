@@ -29022,3 +29022,18 @@ Queue, each with its files and check:
   4. Wheel keyboard focus: `audit.cjs keyboard --ids wheel` exits 0.
   5. Progress text widows at 390: `text-widows.cjs --widths 390` exits 0.
 - Next: item 1 (Hold and Win coin text fill at 390).
+
+## Two-hundred-and-fifty-ninth set (2026-12-04): queue closed; coin fill measured
+- Item 1, Hold and Win coin value fill at 390 px (`WIDTH=390 node tools/playtest/vaultrush-bonus.cjs`): exit 0. Default-bet values run 38 to 39 px in a 48 px coin (base ₿50, mini ₿100, minor ₿250, major ₿750 at 39/48). Higher bets: 38 to 39 px in 48 px. Nothing overflows. Two values fill 81% (₿750 major, ₿2500 minor), just over my 80% reporting threshold; each keeps about 4.5 px either side. Decision: no change for them (they fit); the 80% line is a reporting threshold I set, not a rule in the lane.
+- Item 2, keyboard focus on the Hold and Win board: not testable headlessly (the board mounts only in the bonus with no focus path); recorded as a measurement gap, no change.
+- Item 3, `audit.cjs contrast --ids dice --widths 1280`: exit 0, clean. Pass.
+- Item 4, `audit.cjs keyboard --ids wheel`: exit 0, clean. Pass.
+- Item 5, `text-widows.cjs --widths 390`: exit 0; 1550 paragraphs and titles; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. (Visible change) Hold and Win coin values at 390 with `jp-major` and `jp-minor` on the coin: lower their font by 1 px for the two values that fill 81%, so each keeps 5 px either side. Check: `vaultrush-bonus.cjs` at WIDTH=390 reports every coin value at 40/48 or less, exit 0.
+  2. Same measurement at 320 px: `WIDTH=320 node tools/playtest/vaultrush-bonus.cjs` reports every coin value at 40/48 or less, exit 0 (after item 1).
+  3. Lobby layout at 390 after item 1: no change expected; `audit.cjs --ids vaultrush --widths 390` exits 0.
+  4. Dice keyboard focus: `audit.cjs keyboard --ids dice` exits 0.
+  5. Progress contrast at 1280: `audit.cjs contrast --ids progress --widths 1280` exits 0.
+- Next: item 1 (lower the two 81% coin values by 1 px at phone width, then measure).
