@@ -1,3 +1,7 @@
+## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
+
+In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+
 ## UI lane: the roulette number board clears the bet bar on 768-tall laptops
 
 On a laptop 768 px tall (1024 by 768 and 1366 by 768), the bet bar covered six outside-bet cells (1 to 18, Even, Red and the others). The wheel is now 200 px tall at heights up to 800 px, so no cell is under the bar, and Spin still ends at 756 px. Taller windows keep the 240 px wheel.
