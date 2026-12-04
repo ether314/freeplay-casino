@@ -30022,3 +30022,16 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 1280,1440` exit 0 (checks the tile layout at the new width).
   5. Screenshot review of the lobby at 1280x800 (1x) after item 3. Check: screenshot and record.
 - Next: item 1 (lobby content width at 1280 and 1440).
+
+## Two-hundred-and-ninety-sixth set (2026-12-04): desktop column candidate rejected
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby grid: `.tiles` is capped at 1004 px wide at both 1280 and 1440 px, with a 20 px column gap. Three columns give 321 px tiles.
+- Item 2, four columns: (1004 − 3 × 20) ÷ 4 = 236 px per tile, under the 280 px floor. Rejected (decision, kind 2): the tiles would read as small squares with cramped art. Three columns stay.
+- Items 3–5 (the four-column rule, its audit, its screenshot) are closed with item 2.
+- Queue, five items, each with its check (Vision, lobby):
+  1. Measure the tile art's visible area against the tile at 1280 px (the art's bounding box over its tile). Check: numbers recorded here.
+  2. Measure the tile title's line count at 1280 px over 280 tiles (one line or two). Check: the count of two-line titles recorded.
+  3. Screenshot review of three lobby tiles at 1280x800 (1x), a crop of the first row. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  5. Vision: the tile's hover state at 1280 px (the lift and shadow): measure the hover offset and the box shadow. Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
+- Next: item 1 (tile art box against its tile at 1280).
