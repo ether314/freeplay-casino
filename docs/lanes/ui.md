@@ -34120,3 +34120,6 @@ Queue, each with its files and check:
   4. Slots at 390 by 844: the machine stage and Spin, read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 500 (roulette at 390 by 844, screenshot review).
+- Set 500 results (2026-12-04), screenshots read by eye at 390 by 844, 2x: item 1 roulette with one chip placed: no finding of the ui lane's (the sticky bet dock covers the lower rows of the number board, as the phone dock is designed to). Item 2 lobby search "dice": no finding ("68 games match 'dice'" shows; the filter pills settle into a 2 by 2 grid under "All games", as the phone filters are recorded). Item 3 blackjack before the deal: no finding (dealer and you labels, table, chips and Deal read clearly). Item 4 slots: finding, minor: the "Match 3 or more" caption card sits directly under the machine's bulb frame with no gap, so the two touch at 390 px. The caption is the scene's (art and ui boundary); recorded in cross-lane.md as a request to the art lane. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 501 to be queued from the Vision list at the start of the next pass.
