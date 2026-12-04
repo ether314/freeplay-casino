@@ -36,7 +36,8 @@ const ROUNDS = {
   rouletteboost: [['click', '.rt-grid .spot >> nth=1'], ['click', 'button|spin'], ['wait', 35000]],
   minesboost: [['click', '.game button|₿1'], ['click', '.game button|start'], ['wait', 800], ['click', '.mn-cell:not(:disabled)'], ['wait', 1200]],
   sicboboost: [['click', '.sb-bet'], ['click', '.game button|roll'], ['wait', 6000]],
-  pickthreeboost: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['click', '.game button|draw'], ['wait', 6000]],
+  pickthreeboost: [['click', '.game button|1'], ['click', '.game button|2'], ['click', '.game button|3'], ['click', '.game button|₿1'], ['click', '.game button|draw'], ['wait', 6000]],  // UI-W418-1: craps was in the contrast tool's rounds but not here, so its overlap check reported 0 of 0
+  craps: [['click', '.game button|₿1'], ['click', '.game button|roll'], ['wait', 2500]],
 };
 
 const overlapCheck = () => {
