@@ -32841,3 +32841,13 @@ Queue, each with its files and check:
   4. Dialogs at 320 px: the Paytable's Close is in reach. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids dice,keno,mines`, exit 0.
   5. Standing: audit at 320 px on the merged main. Check: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 456 (lobby hero gutters at 320 px).
+
+## Four-hundred-and-fifty-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's tile titles at 390 px: the ENTER pill and the title do not overlap on the longest names. Check: for every tile, the `.tile-title` box and the `.tile-play` box do not intersect at 390 px (a measure over 280 tiles, no screenshot).
+  2. The filter chip labels at 390 px: none is cut or truncated (scrollWidth equal to clientWidth on each `.filter`). Check: a measure of `.filter` elements at 320 and 390 px: 0 with scrollWidth above clientWidth.
+  3. The lobby's `Your numbers` dialog at 1280 px is centred and no wider than 560 px. Check: a measure of the `.modal` box at 1280 by 800: left and right margins equal to within 2 px, and width at most 560 px.
+  4. The blurb serif on the 1280 grid: no blurb runs to three lines on the 1280 px rows, after the set 450 change. Check: count `.tile-blurb` at three lines at 1280 px; target 0, or each one listed with its copy.
+  5. The lobby's dot check is in the audit (done in set 448); the games' dot check at 844 by 390 is run once more after the set 450 change. Check: `dot-start.cjs --widths 844 --height 390` exits 0.
+- Next: set 453 takes Vision item 1 (the title and ENTER overlap at 390 px).
