@@ -35139,3 +35139,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. The 120 percent root check on blackjack, roulette and crash at 390 by 844: a probe reads the same; check: 0 on each.
   3. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 (run after any css change in items 1 and 2).
 - Next: item 1 of set 565 (arcade and progress at 120 percent root).
+
+
+## Five-hundred-and-sixty-sixth set (2026-12-04): closes set 565; queues set 566 (text-size checks on the phone widths and the 320 audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 565 results: item 1 PASS: arcade and progress at 390 by 844 with a 120 percent root: 0 px sideways overflow on each. Item 2 PASS: blackjack, roulette and crash at 390 by 844 with a 120 percent root: 0 px on each. Item 3: no css change this set; the audit at 390 from set 564 stands (clean). No css or js change this set.
+- Queue for set 566, three items, each with its check (start item 1 next):
+  1. 120 percent root on the lobby at 320 by 568: no sideways overflow and the first tile's ENTER button still inside its tile; check: a probe reads overflow 0 and the button's right edge at or below the tile's right edge.
+  2. 120 percent root on the lobby at 1280 by 800, first tile's title lines: at most 2; check: a probe on the first six tiles.
+  3. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 566 (lobby 320 by 568 at 120 percent root).
