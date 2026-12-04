@@ -52,6 +52,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the Gem Rush logo is sharper on short desktop windows at 1.2x to 1.49x
+
+On a 1366 by 768 or 1280 by 720 window at 1.2 to 1.49 device pixels, the logo drew its 224 copy at about 216 device pixels and read 39 dB, under the 41 dB target. It now draws the 288 copies, base and Boost, which read 42 to 48 dB there. Windows below 1.2x keep their 224 copies.
+
 ## Art lane: the bet stack's coin copy on 1x screens is sharper (32 px)
 
 The three-coin total bet stack is drawn 30 device pixels across on a 1x screen. Its 40 px copy read 40.3 dB there, under the 41 dB target. The new 32 px copy is lossless and reads 43.1 dB at that size, on desktops over 900 px wide and on 1x phones and tablets. The 1.5x and 2x copies are unchanged.

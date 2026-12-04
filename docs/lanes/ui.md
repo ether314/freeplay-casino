@@ -34274,3 +34274,89 @@ Queue, each with its files and check:
 - Next: item 1 of set 505 (Lucky Wheel at 1280 by 800, screenshot review).
 - Set 487 item 1 (12 px on wheel at 320 by 568): 0 items. Pass.
 - Next: set 487 item 2 (the 12 px floor at 1024 by 768 on the lobby).
+- Set 487 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 2 (12 px on the lobby at 1024 by 768): 0 items. Pass.
+  - Item 3 (Keno cells at 320 by 568, at least 36 px): smallest 49 px. Pass.
+  - Item 4 (Mines cells at 320 by 568, at least 36 px): smallest 45 px. Pass.
+  - Item 5 (audit on keno, mines and wheel at 320): exit 0. Pass.
+- Set 487 is complete with no change. Next: write set 488's five Vision items and start the first.
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box text is at least 16 px at 320 px (no iOS zoom on focus). Check: a probe of `input.game-search` font size at 320 by 568: at or above 16 px.
+  2. The game header's subtitle is at least 12 px on every route at 320 px (the header text, not only the 390 px sweep). Check: `small-text --below 12 --width 320 --height 568 --ids dice,roulette,crash,mines,keno` exit 0 with 0 items.
+  3. The "Your numbers" dialog text is at least 12 px at 320 px. Check: a probe of `.modal.wide` text sizes at 320 by 568: min at or above 12 px.
+  4. The arcade's table headers are at least 12 px at 320 px. Check: `small-text --below 12 --width 320 --height 568 --ids arcade` exit 0 with 0 items.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,arcade --widths 320` exit 0 after set 488's changes. Check: exit 0.
+- Next: set 488 item 1 (lobby search text at 320 by 568).
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box text is at least 16 px at 320 px (no iOS zoom on focus). Check: a probe of `input.game-search` font size at 320 by 568: at or above 16 px.
+  2. The game header's subtitle is at least 12 px on every route at 320 px (the header text, not only the 390 px sweep). Check: `small-text --below 12 --width 320 --height 568 --ids dice,roulette,crash,mines,keno` exit 0 with 0 items.
+  3. The "Your numbers" dialog text is at least 12 px at 320 px. Check: a probe of `.modal.wide` text sizes at 320 by 568: min at or above 12 px.
+  4. The arcade's table headers are at least 12 px at 320 px. Check: `small-text --below 12 --width 320 --height 568 --ids arcade` exit 0 with 0 items.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,arcade --widths 320` exit 0 after set 488's changes. Check: exit 0.
+- Next: set 488 item 1 (lobby search text at 320 by 568).
+- Set 505 results (2026-12-04), read by eye: item 1 Lucky Wheel at 1280 by 800: no finding (the wheel, the segment table and the chips and Spin row read clearly; the closing copy sits at the 800 px bottom edge, a normal scroll). Item 2 arcade at 390 by 844: no finding. Item 3 "Your numbers" at 390 by 844: no finding (the chest button is below the first screen, a normal scroll). Item 4 keno at 390 by 844 after one finished round: FINDING, transient: the win banner ("KENO") and the coin shower cover the result line ("6 of 10 matched! You win ...") for the banner's display time, and the features lane's achievement toast sits over the top row of the board. The banner and shower are the feel lane's (`js/fx.js`); the toast is the features lane's. Recorded as requests in cross-lane.md, not changed here. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 506 to be queued at the start of the next pass.
+- Set 488 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 1 (lobby search text at 320 by 568, at least 16 px): 16 px. Pass.
+  - Item 2 (12 px on five games at 320 by 568): 0 items across 5 routes. Pass.
+  - Item 3 (Your numbers text at 320 by 568, at least 12 px): 39 text elements, smallest 13 px. Pass.
+  - Item 4 (12 px on the arcade at 320 by 568): 0 items. Pass.
+  - Item 5 (audit on lobby and arcade at 320): exit 0. Pass.
+- Set 488 is complete with no change. Next: write set 489's five Vision items and start the first.
+
+## Five-hundred-and-sixth set (2026-12-04): closes set 505; queues set 506 (a spin, a roll, a bust, and the arcade's tap sizes)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 506, five items, each with its check:
+  1. Lucky Wheel at 390 by 844 one second after a spin: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  2. Dice at 390 by 844 after one roll: a probe reads the `.dice-message` box and any toast box; if they overlap, record the overlap. Check: both boxes are read and the line is written.
+  3. Mines at 390 by 844 after a bust: screenshot read by eye; record the result line's visibility. Check: as item 1.
+  4. The arcade at 390 by 844: `node tools/ui/tap-size.cjs --width 390 --ids arcade`; record any target under 44 px.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 506 (Lucky Wheel at 390 by 844 after a spin).
+
+## Four-hundred-and-eighty-ninth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's contrast passes at 320 by 568 (AA, the small text). Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 320` exit 0 (run in the foreground, under ten minutes).
+  2. Dice's contrast passes at 320 by 568. Check: `node tools/ui/audit.cjs contrast --ids dice --widths 320` exit 0.
+  3. Mines' contrast passes at 1024 by 768. Check: `node tools/ui/audit.cjs contrast --ids mines --widths 1024` exit 0.
+  4. The arcade's contrast passes at 390 by 844 with more contrast set (`AUDIT_MEDIA_CONTRAST=more`). Check: that command exits 0.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,dice,mines --widths 390` exit 0 after set 489's changes. Check: exit 0.
+- Next: set 489 item 1 (lobby contrast at 320 by 568).
+
+## Four-hundred-and-eighty-ninth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's contrast passes at 320 by 568 (AA, the small text). Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 320` exit 0 (run in the foreground, under ten minutes).
+  2. Dice's contrast passes at 320 by 568. Check: `node tools/ui/audit.cjs contrast --ids dice --widths 320` exit 0.
+  3. Mines' contrast passes at 1024 by 768. Check: `node tools/ui/audit.cjs contrast --ids mines --widths 1024` exit 0.
+  4. The arcade's contrast passes at 390 by 844 with more contrast set (`AUDIT_MEDIA_CONTRAST=more`). Check: that command exits 0.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby,dice,mines --widths 390` exit 0 after set 489's changes. Check: exit 0.
+- Next: set 489 item 1 (lobby contrast at 320 by 568).
+- Set 506 results (2026-12-04): item 1 Lucky Wheel at 390 by 844 one second after a spin: no finding ("Spinning..." shows under the wheel, the segment labels read, the table and Spin row are clear). Item 2 dice at 390 by 844 after one roll: PASS, no overlap: the `.dice-message` box (410 to 434 px) and the live region (an empty node, 0 px) do not overlap; no achievement toast appeared in this probe, so the toast overlap seen in set 499 is not re-measured here. Item 3 mines at 390 by 844 after a bust: the result line ("A mine! You lose") reads clearly; the achievement toast covers the board's top row for its display time, the features-lane request already in cross-lane.md (set 499). Item 4 arcade tap sizes at 390: PASS, 21 targets checked, 0 under 44 px. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 507 to be queued at the start of the next pass.
+
+## Five-hundred-and-seventh set (2026-12-04): closes set 506; queues set 507 (the hero coin at 320 px, then three screen reviews)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 507, five items, each with its check:
+  1. The hero's coin against the "Members' salon" tag at 320 by 568: the set 501 screenshot showed the coin's top edge over the tag's right end. Probe both boxes; if they overlap, move the coin with a rule for widths up to 340 px in `css/app.css`. Check: no overlap between the tag and the coin at 320 by 568, and `audit.cjs --widths 320` exit 0.
+  2. Lobby hero at 390 by 844: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Keno at 320 by 568 with ten picks: screenshot read by eye; record. Check: as item 2.
+  4. Crash at 390 by 844 during a climb: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 507 (the hero coin against the tag at 320 by 568).
+- Set 489 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 1 (lobby contrast at 320 by 568): `audit.cjs contrast --ids lobby --widths 320` exit 0. Pass.
+  - Item 2 (dice contrast at 320): exit 0. Pass.
+  - Item 3 (mines contrast at 1024): exit 0. Pass.
+  - Item 4 (arcade contrast at 390 with more contrast): `AUDIT_MEDIA_CONTRAST=more` exit 0. Pass.
+  - Item 5 (audit on lobby, dice and mines at 390): exit 0. Pass.
+- Set 489 is complete with no change. Next: write set 490's five Vision items and start the first.
