@@ -30307,3 +30307,18 @@ Queue, each with its files and check:
   4. Read docs/lanes/cross-lane.md for the features lane's answer about the progress card's placement, then record it here. Check: the answer recorded (or 'no answer yet').
   5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
 - Next: item 2 (featured card link target at 390).
+
+## Three-hundred-and-fourteenth set (2026-12-04): featured and claim targets pass; no features-lane reply yet
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, featured card link at 390 px: 89 px tall, 324 px wide. Pass.
+- Item 3, claim card control at 390 px: 89 px tall. Pass.
+- Item 4, cross-lane answer on the progress card's placement: no reply in docs/lanes/cross-lane.md yet (the request is at line 667; the features lane's notes have no answer). Recorded as "no answer yet"; not waited on.
+- Item 1 (label copy, features lane's file): the request stands; not re-logged.
+- Item 5 (audit): no change made in this set, so not run.
+- Next queue, five items, each with its check (Vision, lobby; written before any change):
+  1. Measure the lobby hero's text block height at 390 px against the viewport (how much of the first screen the greeting takes). Check: numbers recorded.
+  2. Measure the chips' label line count at 390 px (each chip on one line). Check: all 5 chips one line, recorded.
+  3. Screenshot the lobby's first screen at 1280x800 (1x) for the hero, the claim and the featured card together. Check: screenshot and review recorded.
+  4. Measure the section title "The Gaming Floor" (`.section-title`) size against the tile titles at 390 px. Check: numbers recorded; a change only if the heading is smaller than the tile titles.
+  5. `audit.cjs --ids lobby --widths 390,1280` exit 0 (regression before any change).
+- Next: item 1 (hero text block height at 390).
