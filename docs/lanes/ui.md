@@ -29440,3 +29440,5 @@ Queue, each with its files and check:
   4. Lobby at 1280 by 800 (1x) after set 255 (no visible change since). Check: screenshot and review recorded.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (roulette at 1024 screenshot).
+- Set 268 results after a round at 390 by 844: dice result 410 to 434 px (in view, pass); keno fixed (UI-V11-1, shipped c024b9d4); crash multiplier 64 to 252 px (in view, pass); slots win line 503 to 564 px at rest (in view; a single spin was not confirmed, because the first matched button was "Auto spins"); roulette not measured.
+- Next: roulette result after a spin at 390 (click Spin, read the result line). Then write five new Vision items for the next angle.
