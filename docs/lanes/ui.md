@@ -29964,3 +29964,11 @@ Queue, each with its files and check:
   4. `audit.cjs --ids <lobby route> --widths 390` exit 0 (the lobby route id from `audit.cjs list`).
   5. Any finding from items 1–3: a scoped fix in css/app.css with its check, else record a pass.
 - Next: item 1 (lobby hero measure at 320 and 360).
+
+## Two-hundred-and-ninety-first set (2026-12-04): lobby hero and tap-target measures pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, lobby hero at 320 and 360 px: hero card 189 px, claim 251 px, hero text 153 px, no sideways scroll at either width. The hero and the claim stack and do not overlap. Pass; no change.
+- Item 2, `.tile-play` at 390 px over 280 tiles: minimum 44 px, maximum 44 px, 0 under 44. Pass.
+- Item 3, lobby screenshot at 320x568 (2x): hero and claim stack cleanly; "Daily tokens / collected" heading breaks on a word that the widows check passes. Pass.
+- Items 4 and 5: pending (audit of the lobby route and any finding); item 4 is next.
+- Next: item 4 (`audit.cjs` on the lobby route at 390, exit read directly).
