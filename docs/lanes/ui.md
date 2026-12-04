@@ -30280,3 +30280,17 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 after item 2 (keep it only if this passes).
   5. Decide keep or revert item 2 with the measured numbers written here; the decision is the lane's (kind 2).
 - Next: item 1 (chip block height at 390).
+
+## Three-hundred-and-twelfth set (2026-12-04): the first tile's delay is the progress card, not the chips
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, chip block at 390 px: 152 px tall, 3 rows; the search starts 10 px under it. Pass (measured), but the chips are not the cause of the delay.
+- Correction to set 311's queue item 2: a chip strip would save about 100 px at most. It is not the main cause.
+- The real stack above the first game tile, at 390 px: hero 139 to 376 px; claim 376 to 591 px; featured card 485 to 574 px (inside the hero block); the Your progress card (features lane, `pg-card`) 677 to 1223 px, 546 px tall; the "The Gaming Floor" heading at 1247 px; chips 1301 to 1453 px; search 1463 px; first tile 1525 px.
+- Shrinking the progress card's two `.pg-open` buttons (each 70 px, stacked) would save about 80 px. Not enough alone to bring the first tile above the fold, and its placement is the features lane's call. Recorded as a cross-lane request (docs/lanes/cross-lane.md). No change made.
+- Next queue, five items, each with its check:
+  1. Measure the progress card's height at 390 px with the two `.pg-open` buttons side by side (two columns) in a scratch copy of the rule (no commit). Check: the height before and after recorded.
+  2. If item 1 saves 60 px or more, ship it as a phone-only rule in css/app.css (`@media (max-width: 560px)`, `.lobby > .pg-card > .pg-open`). Check: `audit.cjs --ids lobby --widths 320,390` exit 0.
+  3. Screenshot the lobby at 390x844 (2x) after item 2. Check: screenshot and review recorded.
+  4. Wait for the features lane's answer in cross-lane.md (read it at the start of the next set; no waiting on a clock). Check: recorded.
+  5. Vision: the featured card's button or link target size at 390 px (its height against 44 px). Check: measured and recorded.
+- Next: item 1 (progress card height with the two buttons side by side).
