@@ -26948,3 +26948,65 @@ Queue, each with its files and check:
 - PASS: small-text at 1280 by 800, 0 text elements under 11 px.
 - PASS: picture-gap at 1280 by 800, 101 pictures, 0 closer than 10 px.
 - Fifty-third set: complete, no fix needed. Next: write the fifty-fourth set (a concrete check) and start its first item.
+
+## Fifty-fourth set results (2026-12-04): the queued small items from the 170th set
+1. PASS: roulette "Undo" and "Repeat last" at 320 by 568 are one text line each (Range rects). The wheel route has no Undo or Repeat buttons, so nothing to measure there.
+2. Decision, no change: the wheel table rows are reference rows, not controls (no buttons, no links), so the 44 px tap rule does not apply. Smallest row is 30 px for 14 px text, ordinary table density.
+3. PASS: the lobby hero frame (`.hero-card::before`, css/app.css line 148) is inset 8 px inside the card, and the card sits 16 px from the viewport edge at 320, so the frame is 24 px from the edge (the 8 px floor).
+- Fifty-fourth set: complete. No fix.
+
+## Next
+- Fifty-fifth set: write it from the Vision list with a concrete check, then start item 1.
+
+## Hundred-and-seventy-second set (2026-12-04): Vision items 1 to 5 checked; landscape item started; five new Vision items
+- Vision 1, progress headings: each section starts at the 16 px page gutter (sections have no padding or border). Pass.
+- Vision 2, lobby ENTER pills at 320 px: all 280 pills are one line and at least 44 px tall. Pass.
+- Vision 3, dice stat tiles: each row shares one height (dice 77 px, mines 68 px, twodice and coinflip 76 px, diceduel 66 px per row). Pass.
+- Vision 4, roulette text at 320 px: 0 visible text under 11 px. Pass.
+- Vision 5, slots gutter: game column 16 px each side at 390 and 533 px; no sideways scroll; reels centred inside the column. Pass.
+- Landscape check (`landscape-check.cjs --ids wheel,roulette,dice,slots`): sideways 0; dialogs opened 10, Close out of reach 0. Main action below the viewport on dice and slots (4 rows): the recorded height limit (a 375 to 390 px tall landscape phone cannot show the action row). Pass as recorded.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern to note for the owner: the last 12 Vision checks found no defect. The lane's measurable checks are close to exhausted. The next sets need new kinds of check, listed below.
+- Vision (new, each with its check):
+  1. Wheel at 320 px: check the pointer's tip stays inside the viewport and the wheel's svg has no horizontal overflow (probe `.wheel-pointer` and `svg` boxes at 320).
+  2. Chip row at 320 px: check the four chip buttons keep 44 px or more and do not wrap to a second row (probe `.chips button`).
+  3. Achievements page at 390 px: check each achievement's title and progress line are 11 px or more (`small-text.cjs --below 11` on `#/progress`).
+  4. Arcade hub at 320 px: check every mini-game tile's label fits its tile (`arcade-hud.cjs --widths 320`).
+  5. Lobby at 1280 px: check the tile grid's gap is the same horizontally and vertically (probe the grid's `column-gap` and `row-gap`).
+- Next: Vision item 1 of this set (the wheel pointer and svg at 320 px).
+
+## Hundred-and-seventy-third set (2026-12-04): this set's five Vision items checked; all pass, no change
+- Vision 1, wheel pointer at 320 px: pointer 135 to 163 px across, svg 38 to 282 px, inside the 320 px viewport; no sideways scroll. Pass.
+- Vision 2, chips at 320 px: wheel 4 chips on one row, each 44 px or more; roulette 4 chips on one row, each 52 px or more. Pass.
+- Vision 3, progress page text at 390 px: 0 visible text under 11 px. Pass.
+- Vision 4, arcade stat boxes at 320 px (`arcade-hud.cjs --widths 320`): nine games ok, no overflow, no null. Pass.
+- Vision 5, lobby tile grid at 1280 px: 3 columns; column gap 20 px and row gap 20 px (measured 20 and 20). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: this set and the last two found nothing to change. The checks in the lane's Vision lists now pass across every route and width they name. The lane needs a new kind of check, or a new goal from the owner, to find more defects. Writing notes-only commits does not count as a run, so the next set should try a different kind of check (for example, a keyboard-only walk of one game's bet flow, or a screenshot review against the Vision items) before adding more numeric probes.
+- Next: write five Vision items of a new kind (a keyboard walk and a screenshot review), and start the first.
+## Fifty-fifth set results (2026-12-04): fault hunt on desktop
+1. PASS: title-sizes at 320, 390 and 1280 px: 283 routes, two sizes per width (22 and 22.4 px; 26 and 22.4 px; 26 and 30.4 px). The routes with no visible .game-head h1 are the sin-screen image plaques and the progress, arcade and play-money pages, which the notes already decided.
+2. Desktop review at 1280 by 800, screenshots read: Keno (board, pay pills and the Play row clear the edge) and European Roulette (table and outside bets). No visible fault. The wheel graphic is the art lane's canvas.
+- Fifty-fifth set: complete, no fault found; the lane has no open ui fault in these measures.
+
+## Next
+- Fifty-sixth set: write it from a new measure not yet in the notes (for example the Paytable of Keno at 1280, its pay table columns) with its check, then start item 1.
+
+## Fifty-sixth set results (2026-12-04): Keno pay table
+1. Not applicable as written: Keno has no Paytable button (none in the DOM at 1280), so there is no dialog to measure. Its pay table is the row of seven pills above the board.
+2. PASS: the seven pills (10 hits to 4 hits) are one text line each at 320, 390 and 1280 px, with no clipping.
+3. PASS: the pill figures match `node tools/keno-odds.mjs`: 10 hits 1,144,860.51x; 9 hits 10,000x; 8 hits 1,000x; 7 hits 100x; 6 hits 15x; 5 hits 3x; 4 hits 1x. Its exact return is 96.0000
+## Fifty-sixth set results (2026-12-04): Keno pay table
+1. Not applicable as written: Keno has no Paytable button (none in the DOM at 1280), so there is no dialog to measure. Its pay table is the row of seven pills above the board.
+2. PASS: the seven pills (10 hits to 4 hits) are one text line each at 320, 390 and 1280 px, with no clipping.
+3. PASS: the pill figures match `node tools/keno-odds.mjs`: 10 hits 1,144,860.51x; 9 hits 10,000x; 8 hits 1,000x; 7 hits 100x; 6 hits 15x; 5 hits 3x; 4 hits 1x. Its exact return is 96.0000 percent, the header figure.
+- Fifty-sixth set: complete, no fix.
+
+## Next
+- Fifty-seventh set: write it from a measure not yet in the notes, with its check, then start item 1.
+
+## Hundred-and-seventy-fourth set (2026-12-04): first screenshot review (lobby at 390 by 844, 2x)
+- Check: look at the lobby at 390 px as a player would: hero frame, title, the "Daily tokens" card, the Jump button and the "Your progress" card above the fold.
+- Result: no defect found. The hero frame sits inside its gutter; the title wraps as a two-line heading; the italic body copy breaks at a natural point; the feature card's text stays inside its border; the Jump button is centred. The hero coin overlapping the frame edge is decorative (decided in the 160s). No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: screenshot review of the wheel at 390 by 844 (`wheel-390.png` in the scratchpad), checking the pointer, the bet row and the table together.
