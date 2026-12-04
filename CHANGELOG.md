@@ -1,3 +1,7 @@
+## UI lane: the roulette column bets say which column they are to a screen reader
+
+The three 2:1 column bets on roulette were all announced as "Bet on 2:1", so a screen reader user could not tell them apart. They now say "column 3", "column 2" and "column 1". The screen is unchanged. Checked: the names are distinct on roulette, no page errors, and the route smoke test passes.
+
 ## Art lane: the lobby's Gem Rush crest is sharper on 2x and 3x phones
 
 On a 2x or 3x phone, the Gem Rush and Boost crests on the lobby tiles read 41 to 43 dB at their size (they read 38 to 40 before, and under the bar on a 540 px phone). They are 1 to 3 KB heavier to download: 9 KB on a tile 334 to 400 px wide at 2x (was 8 KB), 11 KB on a wider tile at 2x (was 8 KB) and 13 KB at 3x (was 10 KB). The 1x screens are unchanged by this entry.
