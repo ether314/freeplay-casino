@@ -35738,3 +35738,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Vision (new, for when set 581 closes): the Recent row's chip labels are not clipped at 320 with a 120 percent root (check: each chip's scrollWidth equals clientWidth); the arcade "← Lobby" link is a 44 px tap target at 320 (check: `tap-size.cjs --width 320 --ids arcade` exit 0); the lobby's section title keeps one line at 390 with a 120 percent root (check: Range line count on `.section-title` is 1).
 - Next: item 1 of set 581 (progress week row at 320).
 - 2026-12-04: Set 551 item 3 extended to the game routes (shipped in 4f38c4e0): the same sound-button bound (`soundTopOf`, `TOPBAR_ROW_MAX` 20 px) runs in the game loop. Check: `node tools/ui/audit.cjs --ids lobby,keno,plinko,dice --widths 320,390` exit 0 (clean, 4 game screens and the lobby). Control on keno: a forced 60 px margin reads 70 px, past the bound. The Next line above still stands.
+## Five-hundred-and-eightieth set (2026-12-04): closes set 579; queues set 580 (back link at 320, Recent row heights, hero paragraph lines)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 579 results (no css or js change this set): item 1 PASS: at 390 and 320 by 568 no child of `.pg-card` extends past the card's edges, and the document has no sideways scroll (probe: `/tmp/claude-0/progress-579.cjs`). Item 2 PASS: a keyboard Tab to the lobby's search field (`input.game-search`) gives a 2 px solid outline, rgb(248, 223, 156), with `:focus-visible` true (probe: `/tmp/claude-0/search-579.cjs`). Item 3 PASS: `node tools/ui/arcade-hud.cjs --widths 390` exit 0, nine routes ok, no overflow or null text.
+- Queue for set 580, three items, each with its check (start item 1 next):
+  1. Back link on the arcade route stays on one line at 320 with a 120 percent root (Vision a): a Range line count on `a.back` is 1.
+  2. The Recent row's tiles have the same height at 390 (Vision b): the tiles' heights are equal within 1 px.
+  3. The lobby hero paragraph is at most 3 lines at 320 with a 120 percent root (Vision c): a Range line count on `.hero p` is at most 3.
+- Vision (new, to queue when set 580 closes):
+  a. The Progress card's level number keeps one line at 320 (check: Range line count on `.pg-level` is 1).
+  b. The lobby search placeholder is not clipped at 320 (check: the input's scrollWidth equals its clientWidth plus the placeholder's text width, or a probe that the placeholder text fits).
+  c. The Paytable dialog's first paragraph has no one-word last line at 320 (check: `node tools/ui/dialog-widows.cjs` exit 0 at 320).
+- Next: item 1 of set 580 (back link on the arcade route at 320).
