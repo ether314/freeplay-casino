@@ -35928,3 +35928,16 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Progress card rows at 320: every `pg-` row ends inside the 16 px gutter (right edge at or under 304 px) and the document has no sideways scroll.
   3. Search field at 320 with a 120 percent root: the input's right edge is at or under 304 px and `scrollWidth` does not grow the page.
 - Next: item 1 of set 589 (Recent chips at 320 with a 120 percent root).
+## Five-hundred-and-eighty-ninth set (2026-12-04): closes set 588; queues set 589 (no-match button at 320, Paytable close at 320, filter bar scroll at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- CORRECTION to set 586 item 3: the "accepted" memory measure was a real defect, not a natural case. The earlier probe measured the element's rectangle, not the text's, so it missed that "120 of 120" ran 5 px past its stat box at 320 px with a 120 percent root. Fixed in set 588 (UI-L588-1).
+- Set 588 results: item 1 PASS: the filter chips in each grid row share one height at 390 (44 px, and 50 px for the two-line row at 320) (probe: `/tmp/claude-0/fchips-588.cjs`). Item 2 FAIL, then FIXED (UI-L588-1, `css/app.css` line 839 in the 480 px block): the value's smallest size was `clamp(0.8rem, 4.1vw, 1.5rem)`; at 120 percent root the 0.8rem floor set "120 of 120" 5 px past its box at 320. The floor is now 0.7rem. Verified: the worst text past its box edge is 0 px on nine routes at 320 and 390, at 100 and 120 percent (probe: `/tmp/claude-0/verify-588.cjs`; the text-extent probe is `/tmp/claude-0/mem2-588.cjs`). The floor binds only below about 312 px at 100 percent, so wider phones are unchanged. `tools/ui/arcade-hud.cjs --widths 320,390` exit 0; `tools/ui/audit.cjs --ids lobby,memory,dig --widths 320,390` clean. Shipped as 0d5b96e5 with `--smoke memory,dig,dice`. Item 3 PASS: the slots Paytable heading's spill clears `.modal-body` by 12 px at 100 and at 120 percent root (set 586 probe, `pgap-586.cjs`), against the 8 px bound.
+- Queue for set 589, three items, each with its check (start item 1 next):
+  1. The no-match "Clear search" button is at least 44 px tall with one line of text at 320 (Vision a): its height is 44 px or more, and its text has one line.
+  2. The slots Paytable close button lies inside the dialog at 320 with a 120 percent root (Vision b): its rect is inside the dialog's rect.
+  3. The lobby's `.filters` bar has no horizontal scroll at 320 (Vision c): scrollWidth equals clientWidth.
+- Vision (new, to queue when set 589 closes):
+  a. The arcade stat labels (`.mg-stat span`) stay one line at 390 with a 120 percent root (check: Range line count on each is 1).
+  b. The lobby's game tile ENTER pills keep equal widths across a row at 320 (check: widths within 1 px per row).
+  c. The `.mg-stat strong` values keep the same font size across the nine arcade routes at 320 (check: the computed font size is the same on each route, within 0.5 px).
+- Next: item 1 of set 589 (no-match button height and line count at 320).
