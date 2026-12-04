@@ -35370,3 +35370,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Record the count of text under 11 px at 320 px, with the top classes, in the notes. Check: the count and classes are written.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,dice,slots` (shared tooling change, if any), with the commit message naming what changed.
 - Next: set 540 item 1 (read the argument parsing of `tools/ui/small-text.cjs`).
+
+### Correction to set 539 item 4 (2026-12-04): the small-text zero is a real pass
+- The set 539 note called it inconclusive. The tool's line reads "across N of routes", where N counts the routes that have small text, and 284 is the number of routes measured. So "0 across 0 of 284 routes" means 0 text elements under 11 px on all 284 routes.
+
+### Set 540 results (2026-12-04): no tool bug
+- Item 1, the argument parsing (`--below`, `--width`, `--height`, `--ids`, `--list`) is correct (`tools/ui/small-text.cjs` lines 11 to 13 and 28 to 29).
+- Item 2, `--below 11 --width 320` and `--width 390`: both report 0 text elements under 11 px and 0 of 284 routes with small text.
+- Item 3: not needed; no bug.
+- Item 4: 0 text elements under 11 px at 320 and 390 px on 284 routes; the classes and routes list is empty. Pass.
+- Item 5: no code change, so no shared-tooling commit.
+- Next: set 541 (not yet written): write five concrete items from the Vision list, before the next run.
