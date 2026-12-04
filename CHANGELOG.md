@@ -1,3 +1,7 @@
+## UI lane: roulette's number board clears the bet bar from 561 to 700 px wide
+
+In a window from 561 to 700 px wide, the roulette result panel stacked under the wheel, which pushed the number board down under the bet bar. The panel now sits beside the wheel, so the board clears the bar: no number cell is covered at 561, 640 and 700 px, with Spin ending at 698 to 742 px. From 760 px the bar still covers 6 outside-bet cells, which is recorded as open.
+
 ## UI lane: keno's Play button is in view at 561 to 760 px wide
 
 On a window from 561 to 760 px wide, the keno Play button ended at 828 to 831 px, below an 800 px window. Its bet line now sticks to the screen, as it does on phones, so Play ends at 788 px at 561, 640 and 760 px wide, and at 768 px at 1280 by 800. No number cell is covered.
