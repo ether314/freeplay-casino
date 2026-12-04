@@ -34950,3 +34950,14 @@ Queue, each with its files and check:
   4. Small text at 390 px after the set 498 and 500 changes. Check: `node tools/ui/small-text.cjs --below 12 --width 390` first line says 0.
   5. Standing: `node tools/ui/audit.cjs --ids crash,roulette --widths 320` exit 0. Check: exit 0.
 - Next: set 501 item 1 (tap sizes at 320 px for Roulette, Dice and Crash).
+
+## Five-hundred-and-twenty-second set (2026-12-04): closes set 521; queues set 522 (tap sizes on arcade, focus return at 390, contrast on dice and keno, names and paytable returns)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 521 results: item 1 PASS: tap-size at 340 on lobby, dice, keno checked 122 targets, 0 under 44 px. Item 2 PASS: focus-return at 340 on dice and keno: 2 dialogs closed by Escape, 0 focus losses. Item 3 PASS: small-text at 390 on lobby, dice, keno, roulette: 0 text elements under 12 px. Item 4 PASS: landscape-check on roulette and mines: 4 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 5 PASS: `audit.cjs --widths 320` clean (280 game screens and the lobby). No css or js change this set.
+- Queue for set 522, five items, each with its check:
+  1. Tap sizes on the arcade at 390: `node tools/ui/tap-size.cjs --width 390 --ids gemstack,plinko,scratch`. Check: exit 0.
+  2. Focus return at 390 on roulette and mines: `node tools/ui/focus-return.cjs --width 390 --ids roulette,mines`. Check: exit 0.
+  3. Contrast on dice and keno at 390 and 1280: `node tools/ui/audit.cjs contrast --ids dice,keno --report FILE`. Check: exit 0, or each finding recorded with its reason.
+  4. Names: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`. Check: both exit 0.
+  5. Paytable returns: `node tools/ui/return-text.cjs --paytable`. Check: exit 0; a mismatch is a copy fix in the game's file, named in the commit.
+- Next: item 1 of set 522 (tap sizes on the arcade at 390).
