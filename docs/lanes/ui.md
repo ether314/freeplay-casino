@@ -29938,3 +29938,12 @@ Queue, each with its files and check:
   4. `text-widows.cjs --widths 390` exit 0 (checks the pill change did not add widows elsewhere).
   5. Vision: a lobby tile measure at 320 px (tile title and return line), the lobby's next visible candidate. Check: a measured list written here before any change.
 - Next: queue item 1 (wildtriple screenshot at 320).
+
+## Two-hundred-and-eighty-ninth set (2026-12-04): set 288 queue checks pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, wildtriple at 320x568 (2x), balanced wrap: screenshot reviewed in set 286 (the wrap reads clearly). Pass.
+- Item 2, `audit.cjs --ids wildtriple,wildtripleboost --widths 320`: exit 0, clean.
+- Item 3, odds-row gap sweep at 1280 across 186 routes: 0 rows under 8 px. Pass.
+- Item 4, `text-widows.cjs --widths 390`: exit 0; 1547 paragraphs and titles; 0 one-word last lines.
+- Item 5 (Vision, lobby tile measure at 320 px): not started in this set; it is the next item. Check: a measured list written here before any change.
+- Next: item 5 (lobby tile measure at 320).
