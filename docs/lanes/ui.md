@@ -25308,3 +25308,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Set: complete (no defect in the lane's own CSS or layout here).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fortieth set. Measured checks on the arcade hub's checkbox and "Play today's pick" at 320 by 568, and a screenshot review of the Play-money page at 390 by 844.
+
+## Fortieth set (2026-12-04): focus return re-checked on touched routes (no code change)
+- `node tools/ui/focus-return.cjs --ids lobby,dice,wheel,roulette,progress,arcade` at 390 px: 6 dialogs opened and closed by Escape, 0 not opened, 0 focus mismatches (exit 0). The hashchange fix (UI-W445-1) holds.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-first set, a screenshot review of the Play-money page at 390 by 844 and a measured check of the arcade hub at 320 by 568.
