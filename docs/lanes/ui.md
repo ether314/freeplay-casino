@@ -27325,3 +27325,14 @@ Queue, each with its files and check:
   4. "Your numbers" at 320 by 568: the Close button is inside the viewport without scrolling the dialog's own list (probe Close's bottom against 568).
   5. Escape on the sound panel: focus returns to the Music, effects and volume button (probe `document.activeElement` after Escape).
 - Next: Vision item 5 (Escape returns focus from the sound panel).
+
+## Hundred-and-eighty-fifth set (2026-12-04): Vision items 1 to 5 of the 184th set; the Close button is far down the Your numbers dialog
+- Vision 1, arcade hub text: my 14 px threshold was mine, not the lane's. The lane floor is 11 px, and the hub's smallest text is 13 px (80 text nodes at 13 px, none below 11). Pass by the lane floor; the threshold is dropped.
+- Vision 2, progress page at 320 px: no sideways scroll. Pass.
+- Vision 3, hero at 1280 by 900: the hero card is 31% of the viewport height. Pass.
+- Vision 4, "Your numbers" Close at 320 by 568: Close's bottom is at 1,398 px; it is reachable only by scrolling the dialog a long way (landscape-check counted it reachable). Finding, queued as UI-L185-1 below.
+- Vision 5, Escape from the sound panel: focus returns to the Music, effects and volume button, and `aria-expanded` is true while open. Pass.
+- Queue:
+  - UI-L185-1: at phone heights (568 px or less), keep the Your numbers dialog's Close button in view. Check: at 320 by 568, Close is inside the viewport after the dialog is scrolled to its top (probe Close's rect), and no dialog content is hidden by it. Files: css/app.css (a short-height rule for the modal action row) or js/ui.js if the action row is not sticky.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L185-1 (the sticky Close at short heights).
