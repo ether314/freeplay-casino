@@ -34497,3 +34497,21 @@ Queue, each with its files and check:
   4. Dice at 360 by 740 after one roll: screenshot read by eye; record. Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 510 (the 320 px header probe).
+
+### Set 492 results (2026-12-04)
+- Item 1, Crash at 390: `tap-size.cjs --ids crash --width 390`: 15 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, Keno at 390: `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, lobby ENTER pills at 1280 by 844 (probe `.tile-play`, visible): 280 elements, min 44 px, exit 0. Pass.
+- Item 4, lobby top bar at 390: `tap-size.cjs --ids lobby --width 390`: 23 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids crash,keno --widths 390`: clean, exit 0. Pass.
+- No css or js changed in set 492; nothing to smoke. Notes only.
+
+## Set 493 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Mines' cells at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids mines --width 390` exit 0, 0 under 44 px.
+  2. Roulette's chip row and bet targets at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` exit 0, 0 under 44 px.
+  3. Baccarat's bet zones at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids baccarat --width 390` exit 0, 0 under 44 px.
+  4. Dice's roll-under slider at 390 px has a thumb at least 44 px. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` exit 0, 0 under 44 px.
+  5. Standing: `node tools/ui/landscape-check.cjs --ids crash,keno` prints no sideways scroll and no unreachable button. Check: exit 0.
+- Next: set 493 item 1 (Mines' cells at 390 px).
