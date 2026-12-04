@@ -25654,3 +25654,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The `.mg-back` link on progress at 320 by 568: 44 px tall, its box inside the viewport (top at 155 px). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-eighth set, Vision item 5 (roulette at 390 px: bet controls' row has no sideways scroll; `audit --ids roulette --widths 390` clean).
+
+## Seventy-eighth set (2026-12-04): Vision item 5 checked (roulette at 390 px); next five written
+- `audit --ids roulette --widths 390`: `AUDIT: clean (1 game screens and the lobby)`, exit 0. The bet controls' row has no sideways scroll and no undersized tap target. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Lobby filter pill tap height at 390 px: each pill is 44 px or taller (probe `.filters button`).
+  2. Slots screen at 390 px: layout audit clean (`audit --ids slots --widths 390`).
+  3. Dice screen at 1280 px: the "← Lobby" link and the "Your numbers" button sit on one row with no overlap (2D intersection test on `.game-head` children).
+  4. Progress page at 390 px: no card wider than the viewport minus 32 px (the 16 px gutter on each side; `.pg-page` children).
+  5. Lobby search field at 1280 px: its focus outline is visible on Tab (solid 3 px).
+- Next: the seventy-ninth set, Vision item 1 (lobby filter pill tap height at 390 px).
