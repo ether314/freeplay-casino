@@ -28187,3 +28187,10 @@ Queue, each with its files and check:
   4. The roulette bet-line labels ("TOTAL BET") at 360 by 640: one line each (probe every `.label` on the roulette route).
   5. The Gem Rush HUD labels ("BALANCE", "WIN", "TOTAL BET") at 320 by 568: one line each (probe every `.hud .label`).
 - Next: Vision item 1 (the arcade table headers at 360 by 740).
+
+## Eighty-ninth set (2026-12-04): tap-size now measures selects and text inputs (UI-W89-1)
+- Change to tools/ui/tap-size.cjs: a second pass over visible selects and text inputs (not checkboxes, radios or ranges), flagged under 44 px. It uses getClientRects, not offsetParent (offsetParent is null for a fixed element, which hid the first try). Injected test: a 33 px select is detected ("probe-select 33").
+- Also fixed: --height was read as a route id (the value 844 was checked as a route). The argument filter now skips --height and its value.
+- Result across every route at 390 by 844 (default height): 3,485 pointer targets and inputs checked, 0 under 44 px. PASS.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
