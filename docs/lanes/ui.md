@@ -33403,6 +33403,13 @@ Queue, each with its files and check:
   4. Keyboard on keno and dice at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice`, exit 0.
   5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
 - Next: item 1 of set 475 (keno's bet line at 320 by 568).
+- Set 470 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Featured above the fold at 390 by 844): Featured ends at 574 px. Pass.
+  - Item 2 (subtitles at 390, no more than two lines): 257 subtitles measured, 0 over two lines. Pass for the line count. The "no line over 60 characters" part of the check was not measured; not claimed.
+  - Item 3 (lobby keyboard): `audit.cjs keyboard --ids lobby` exit 0. Pass.
+  - Item 4 (Your numbers at 320 by 844): `focus-return.cjs --width 320` exit 0 (297 dialogs, 0 failures); the first paragraph starts at 562 px and the Close button sits at the dialog's foot (1423 px), so the text is not under Close. Pass.
+  - Item 5 (lobby audit at 320 and 390): clean, exit 0. Pass.
+- Set 470 is complete with no change. Next: write set 471's five Vision items and start the first.
 
 ## Four-hundred-and-seventy-eighth set (2026-12-04): closes set 475; four measured, one decision; queues set 476
 - Usage: weekly figure: not visible; five-hour figure: not visible.
