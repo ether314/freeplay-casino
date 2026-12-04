@@ -9802,3 +9802,13 @@ Queue, three-hundred-and-forty-first (2026-12-04)
 1. Watch row, coin-192 at 191 device px (40.4 dB at 1920x1080 1.75x, queue 338): measure a lossless 192 copy against `coin.webp` in scratch (Lanczos on RGBa, lossless method 6, as the crown test) at 185, 191 and 200 px, with the current file's bytes. Decision written under the result: replace the copy only if the lossless one gains at least 1 dB at 191 px and its bytes are under 1.5 times the current file. Check: the numbers and the decision here; any replacement is a copy in `assets/symbols-3d/webp/` with `win-psnr.py` (or the sweep) re-run at 1920x1080 1.75x, and the lobby part passes.
 2. Band check at 1280 by 1024, DPR 1.5: `SIZES=1280x1024@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Band check at 1366 by 768, DPR 1.5: `SIZES=1366x768@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-forty-first, results (2026-12-04)
+1. Watch row, coin-192 at 191 device px: MEASURED, DECIDED no change. Shipped copy 18,732 B: 42.3 dB at 185 px, 40.4 at 191, 40.5 at 200. A lossless 192 re-encode (scratch, 18,948 B, 1.01 times): 42.8, 40.5, 40.8 dB. The gain at 191 px is 0.1 dB, under the 1 dB bar, so the shipped copy stays. The row stays on watch at 40.4 dB (margin 1.4 dB).
+2. Band check at 1280 by 1024, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 11 copies).
+3. Band check at 1366 by 768, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 33 copies).
+
+Queue, three-hundred-and-forty-second (2026-12-04)
+1. Band check at 2560 by 1080, DPR 1 (ultrawide 21:9): `SIZES=2560x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 2560 by 1080, DPR 1.25 (ultrawide at 125 percent): `SIZES=2560x1080@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 3440 by 1440, DPR 1 (ultrawide 1440p): `SIZES=3440x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; the lobby is wide here, so a part may run long: rerun any part cut off with `ONLY=<part>`.
