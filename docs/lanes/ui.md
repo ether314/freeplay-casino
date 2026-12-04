@@ -34487,3 +34487,13 @@ Queue, each with its files and check:
 - Next: set 492 item 1 (Crash's tap sizes at 390 by 844).
 - Set 509 results (2026-12-04): item 1 DECIDED, no change: the roulette bet dock at 320 by 568 is sticky and stuck at 316 px, so it covers the "Place your chips" line (line at 355 px) at the top of the scroll. Making the dock static moves it to 1555 px and the Spin to 1795 px (worse), so the sticky dock stays; Spin sits at 556 px, inside the 568 px screen. The overlap is the cost of keeping Spin reachable on a 568 px screen. Recorded; the earlier "2 px" note in set 508 was too small: the dock covers the line. Item 2 blackjack at 320 by 568: no new finding (the bet dock is below the fold, the recorded height limit). Item 3 crash at 320 by 568: no new finding (the header wrap is the parked item). Item 4 lobby at 360 by 740: no finding, and new evidence for the parked header item: at 360 the header fits on one row (balance, sound and menu), so the wrap happens only at 320 and below. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
+
+## Five-hundred-and-tenth set (2026-12-04): closes set 509 (the roulette dock decided, sticky kept); queues set 510
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 510, five items, each with its check:
+  1. The 320 px header (parked in Blocked): probe the balance pill's and the sound button's widths at 320 by 568 and at 360 by 740, to find the smallest change that keeps the sound and menu on row 1 at 320. Check: a probe reports the header height at 320 by 568 of 120 px or less after a candidate rule, and `audit.cjs --widths 320` exit 0.
+  2. Keno at 360 by 740 with ten picks: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Mines at 360 by 740 before a round: screenshot read by eye; record. Check: as item 2.
+  4. Dice at 360 by 740 after one roll: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 510 (the 320 px header probe).
