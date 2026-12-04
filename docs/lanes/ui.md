@@ -27939,3 +27939,12 @@ Queue, each with its files and check:
 - Next: eighty-seventh set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-seventh set (2026-12-04): five Vision items with checks
+1. PASS: contrast audit at 390 and 1280: clean on 564 screens (exit 0). Run after the copy and spelling changes of sets 85 and 86.
+2. The Lobby's tile count line and the Featured card agree with the grid after a search (no stale Featured card when a query hides its game): check the Featured card is still in the DOM after a query and its name matches a shown tile or is hidden. (Not yet run.)
+3. The "Skip to games" link goes to the first tile on a game route as well as the lobby (not yet run).
+4. Long game titles fit their tile at 320 (title-check covers the names; a text-overflow check on a.tile titles at 320 is the new probe). (Not yet run.)
+5. Dialog text uses American spelling across every Paytable: a sweep of the Paytable paragraphs for the same British forms. (Not yet run.)
+- Next: eighty-seventh-set item 5 (Paytable spelling sweep), since the sweep found the earlier spelling faults.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
