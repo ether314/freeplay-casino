@@ -669,6 +669,8 @@ async function contrast(browser, base) {
     const h = w < 700 ? 844 : 900;
     await workers(ids, WORKERS, async () => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
+      // AUDIT_MEDIA_CONTRAST=more measures the lobby as a person who asks for more contrast sees it (UI-V460-5); unset, nothing changes
+      if (process.env.AUDIT_MEDIA_CONTRAST) await page.emulateMedia({ contrast: process.env.AUDIT_MEDIA_CONTRAST });
       const ctx = { page, id: 'lobby' };
       page.on('pageerror', (e) => findings.push(`error    ${ctx.id}@${w} ${e.message.slice(0, 120)}`));
       await page.goto(base + '#/', { waitUntil: 'load' });
