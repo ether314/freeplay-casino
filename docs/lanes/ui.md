@@ -34043,3 +34043,6 @@ Queue, each with its files and check:
   4. Keyboard on the lobby at 1280 px after recent merges: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 498 (mines cell press on a phone).
+- Set 498 results (2026-12-04): item 1 PASS: a live mines round at 390 by 844, a held cell moves to translate -2 px (the first probe was invalid because no round was live, so the cells were disabled; the re-run started a round). Item 2 DECIDED, no change: the dice slider uses the native range thumb (`css/dice.css` line 32, accent colour, no custom thumb); the native thumb is the platform's touch size, so styling it risks a cross-browser regression that headless Chromium cannot show; the thumb on a real phone is a Person-only check. Item 3 PASS: `tap-size.cjs --width 320 --ids roulette` lists no target under 44 px. Item 4 PASS: `audit.cjs keyboard --ids lobby`, clean. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 499 to be queued from the Vision list at the start of the next pass.
