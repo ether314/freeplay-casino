@@ -30035,3 +30035,15 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
   5. Vision: the tile's hover state at 1280 px (the lift and shadow): measure the hover offset and the box shadow. Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
 - Next: item 1 (tile art box against its tile at 1280).
+
+## Two-hundred-and-ninety-seventh set (2026-12-04): tile art measured; title-line measure needs a fix
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile art at 1280x800 over 280 tiles: the art fills 56% to 59% of its tile's height. Pass; no clipping measured.
+- Item 2, tile title lines: the height-based count reads 2 lines on all 280 tiles, but `.tile-title` has `min-height: 3em` at 1041 px and up, so the height reflects the minimum, not the text. The measure is inconclusive. Measure limit recorded: count lines by the text's word rectangles instead (as in set 287's `pillwidow`).
+- Queue, five items, each with its check:
+  1. Re-measure tile title lines at 1280 by the word rectangles over 280 tiles. Check: the count of one-line and two-line titles recorded here.
+  2. For any title whose second line is one word, record the word and the tile name. Check: the list recorded (no change yet).
+  3. Screenshot review of three lobby tiles at 1280x800 (1x), a crop of the first row. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  5. Vision: the tile hover state at 1280 px (lift and shadow). Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
+- Next: item 1 (title lines by word rectangles at 1280).
