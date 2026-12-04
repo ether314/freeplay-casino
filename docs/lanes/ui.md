@@ -28114,3 +28114,18 @@ Queue, each with its files and check:
   4. The wheel's Spin at 1280 by 800: the Spin button is 44 px tall or more on screen (probe; the desktop cabinet scale, set 215, applies to the wheel too if it is scaled).
   5. The sound toggle button in the header at 320 by 568: 44 px or taller (probe `.sound` toggle).
 - Next: Vision item 1 (the progress achievement titles at 390 by 844).
+
+## Two-hundred-and-twenty-second set (2026-12-04): the set 221 queue checked, all pass; five new items at 360 px
+- Item 1, the progress achievement titles at 390 by 844: 35 titles, at most two lines each. Pass.
+- Item 2, the lobby hero at 390 by 844: both lines of text inside the 219 px hero. Pass.
+- Item 3, the Gem Rush WIN cell's height with a ₿1,000.00 amount at 390 by 844: 67 px before and after. Pass.
+- Item 4, the wheel's Spin at 1280 by 800: 51 px tall. Pass.
+- Item 5, the header's sound toggle at 320 by 568: 44 px tall. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items at 360 px, a common Android width this lane has not yet measured (each with its check):
+  1. The Gem Rush bet stepper's two buttons at 360 by 640: each 44 px or taller (probe `.bet-stepper .step`).
+  2. The lobby tiles at 360 by 740: no tile narrower than 140 px (probe every `.tile` width).
+  3. Every button on the progress page at 360 by 640: 44 px or taller (probe all visible buttons).
+  4. The dice Roll button at 360 by 640: its bottom inside the 640 px screen (probe).
+  5. The arcade page at 360 by 740: no sideways scroll on the document (probe `document.documentElement.scrollWidth` against `clientWidth`).
+- Next: Vision item 1 (the Gem Rush bet stepper at 360 by 640).
