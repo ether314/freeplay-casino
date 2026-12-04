@@ -26057,3 +26057,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab on the arcade hub at 390 by 844 reaches `.mg-back` ("← Lobby"): `:focus-visible`, solid 3 px outline, rgb(255, 226, 138). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-nineteenth set, a fresh review of the lobby and one game at 390 by 844 px for copy and spacing, then five new items.
+
+## Hundred-and-nineteenth set (2026-12-04): fresh review of lobby and dice at 390 by 844 px (screenshots read, scratchpad only); five new Vision items
+- Lobby: the hero, "Daily tokens" card, the "Jump to the games" button and the progress card all sit in a clean single column with the 16 px gutter. No fault found.
+- Dice: the three stat tiles (MULTIPLIER, PAYOUT ON WIN, PROFIT ON WIN) do not share a label line: "MULTIPLIER" fits on one line, while "PAYOUT ON WIN" and "PROFIT ON WIN" wrap to two. The values still sit on one row, so this is a small unevenness, not a clipped control. Recorded as an observation; the stat tile is a shared rule, so a fix must check every game that uses it before any change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Dice stat tiles at 390 px: the label line counts match across the three tiles, or each label is shortened to one line. Check: count the label's rendered lines on dice (Range rects) and align them, then `audit --ids dice --widths 390` clean.
+  2. The same stat-tile label check across the other games that use the stat tile (measure the label line count per tile on three games). Check: a table of counts recorded; no change unless a game's tiles disagree within one tile row.
+  3. Lobby hero "Welcome to the House" at 390 px: the heading's last line is not one word (text-widows, exit 0).
+  4. The "Jump to the games" button at 390 px sits centred under the hero (offset under 4 px from the viewport centre).
+  5. Dice's "½", "2×" and "Clear" bet buttons at 390 px are each at least 44 px tall (probe the buttons in the bet row).
+- Next: the hundred-and-twentieth set, Vision item 1 (dice stat tile label line counts at 390 px).
