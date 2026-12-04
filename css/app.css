@@ -1131,6 +1131,7 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 /* UI-W401-2: at 360 px the nowrap "Pays on your stake" header forced the odds table to 375 px, so the page scrolled sideways.
    In this range the header may wrap to two lines; the table then fits the phone. */
 @media (min-width: 341px) and (max-width: 400px) { body .wheel-table th:last-child { white-space: normal; } }
+body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header ("Pays on your stake") no longer pulls the one-line headers out of line; all three share a bottom edge */
 /* UI-W429-11: at 340 px and under the "Pays on your stake" header may wrap; with nowrap, the table ran past the screen under WCAG text spacing (sideways scroll at 320 by 568) */
 @media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 11px; white-space: normal; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */

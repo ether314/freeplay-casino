@@ -26865,3 +26865,14 @@ Queue, each with its files and check:
 - Item 5, Undo, Clear and Repeat last: all three share the `btn-ghost` class, so one style. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue is empty again. Next: the hundred-and-sixty-eighth set: a phone-width review of wheel at 390 by 844 with five new Vision items, one started.
+
+## Hundred-and-sixty-eighth set (2026-12-04): wheel segment table headers share a baseline (UI-L168-1)
+- Reviewed the wheel at 390 by 844 (top and scrolled screenshots). The Lucky Wheel reads well; the table headers were misaligned: "Pays on your stake" wraps to two lines and the one-line "Segment" and "Chance" sat mid-height (first line tops 510 and 519).
+- Change: css/app.css, after the wheel-table phone rule: `body .wheel-table th { vertical-align: bottom; }`. Measured: all three headers now bottom-align; "Segment" and "Chance" sit on the second line of "Pays on your stake" (first line tops 529). Audit `--ids wheel --widths 320,390,1280` exit 0.
+- Vision (written from this review; each with its check):
+  2. The pointer triangle at the top of the wheel: check its tip stays inside the rim at 390 px (probe the pointer's box against the wheel's box).
+  3. The "Set your stake and spin." line to the table: check the gap is 8 to 16 px at 390 px.
+  4. The wheel bet row: "Clear" is bolder than "½" and "2×": check the three labels share one computed weight.
+  5. The sticky bet panel on the wheel covers the last table row when pinned at 390 px: check that no segment row is hidden at scroll position 300 px, or decide to pin differently.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 2 (pointer tip inside the rim at 390 px).
