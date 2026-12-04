@@ -32048,7 +32048,7 @@ Queue, each with its files and check:
   5. Landscape: roulette and dice at 844 by 390 px show no sideways scroll and reach their main button. Check: `node tools/ui/landscape-check.cjs --ids roulette,dice`, exit 0 or a recorded limit.
 - Next: item 1 of set 425 (Paytable return text).
 
-## Four-hundred-and-twenty-sixth set (2026-12-04): set 425 checks all pass
+## Four-hundred-and-twenty-sixth set (2026-12-04): closes set 425; all five checks pass
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `return-text.cjs --paytable`, 10 Paytables checked, 0 mismatches.
 - Item 2 PASS: `picture-gap.cjs --min 10`, 100 of 283 routes measured, 0 closer than 10 px.
@@ -32059,7 +32059,7 @@ Queue, each with its files and check:
 - Queue is now empty; set 426 is written below. Vision items not yet queued: lobby search clear button as a measurable target (needs a probe that reads the pseudo-element's computed size, or a tool change); mines bet line `aria-live` (games lane file, cross-lane request); keno pay row at 390 px in one line per two columns (measure first).
 - Next: item 1 of set 426.
 
-## Four-hundred-and-twenty-seventh set (2026-12-04): queued (five checks on the phone play screens)
+## Four-hundred-and-twenty-seventh set (2026-12-04): queues set 426 (five checks on the phone play screens)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue for set 426, five items, each with its check:
   1. Small text: no visible text under 11 px on the lobby at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids lobby`, exit 0.
