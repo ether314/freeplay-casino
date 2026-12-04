@@ -25464,3 +25464,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab inside the "Your numbers" dialog on dice, 390 by 844: the Close button takes focus with `:focus-visible` and a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifty-eighth set, Vision item 5 (lobby first screen at 1280 px: three columns, search field spans the grid; `audit --ids lobby --widths 1280` clean).
+
+## Fifty-eighth set (2026-12-04): Vision item 5 checked (lobby at 1280 px); decision on the search width
+- At 1280 by 800: the tile grid has three columns, the `.tiles` grid is 1004 px wide, and `audit --ids lobby --widths 1280` is clean (exit 0).
+- The search field is 360 px, not the full grid width. My Vision check assumed it should span the grid. Decision: keep the 360 px field. A full-width field would read as a bar, not a search control, and the filter row above it already fills the width. Rejected: stretching the field to 1004 px. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. Lobby tile grid at 1600 px: check the column count stays at three and the grid does not stretch past about 1100 px (`grid1600` probe, measured like the fifty-eighth set).
+  2. Lobby filter row at 320 px: the pills wrap without a sideways scroll on the first screen. Check: `audit --ids lobby --widths 320` clean and `scrollWidth` equals the client width.
+  3. Game screen "Your numbers" dialog at 1280 px: the dialog is centred, its Close button stays in view. Check: `audit --ids dice --widths 1280` clean and the dialog's centre is within 4 px of the viewport centre.
+  4. Lobby "Play money" link at 1280 px: the header shows the link and the balance together with no overlap. Check: header children's rects do not intersect at 1280 by 800.
+  5. Progress page at 1280 px: the Achievements and chip-history cards do not overflow their column. Check: `audit --ids progress --widths 1280` clean.
+- Next: the fifty-ninth set, Vision item 1 (lobby grid at 1600 px).
