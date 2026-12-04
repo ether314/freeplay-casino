@@ -27254,3 +27254,9 @@ Queue, each with its files and check:
 3. Icon-only controls named on the progress and arcade pages at 320: the probe above at 320 by 568 on progress, arcade. Check: 0 unnamed buttons.
 - Next: sixty-seventh-set item 1 (headings).
 
+## Sixty-seventh set results (2026-12-04)
+- Item 1: PASS. headings.cjs at 390 by 844: 284 routes, one title heading each, no skipped levels.
+- Item 2: PASS. title-check: lobby "Freeplay"; 280 game routes, 280 titles naming the game, 0 mismatches.
+- Item 3: PASS at 390 by 844 (progress and arcade: 0 unnamed buttons). The 320 run was not done; the item asked for 320, so it stays open as a re-check.
+- name-check: exit 0 (game headings and Paytable titles name the game).
+- Next: sixty-seventh-set item 3 at 320 by 568 (edit names.cjs width, or rerun at 320).
