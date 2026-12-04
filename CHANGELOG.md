@@ -1,3 +1,7 @@
+## UI lane: the dice scale's 50 sits at the middle of the track
+
+On dice, the middle label of the 0, 50, 100 scale sat about 8 px left of the track's midpoint at 320 px. It is now centred on the midpoint, and the 0 and 100 labels keep their ends. Checked: the layout audit on dice at 320, 390 and 1280 px is clean.
+
 ## UI lane: the Lucky Wheel's bet amount has room from its button on a phone
 
 On a phone from 380 to 560 px the bet amount now sits 8 px from the ½ button instead of 4 px. Spin keeps about 30 px from the edge at 390 px. Checked: the layout audit on the wheel at 320, 390 and 1280 px is clean.

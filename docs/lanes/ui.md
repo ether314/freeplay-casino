@@ -27695,3 +27695,15 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue empty.
 - Next: the next session writes five Vision items from a picture review of the dice screen at 320 by 568 (the smallest phone), which has not been pictured.
+
+## Two-hundred-and-second set (2026-12-04): dice picture review at 320 by 568; UI-L201-1 shipped (the 50 label at the midpoint)
+- Review: title and back link share a line; the Your numbers button is 44 px tall; Roll under and Roll over share one row; the bar's fill and the handle read clearly; the win-chance card is cut at the fold, a scroll cue.
+- Measured: "0" and "100" sit at the track's ends (4 px in); "50" was centred about 8 px left of the midpoint (160 px), because `.dice-scale` spaced its three labels evenly between their own edges.
+- UI-L201-1 (shipped): `css/app.css` (end of file): `body .dice-scale { position: relative }` and the middle span absolutely centred at 50% (`translateX(-50%)`). Now "50" spans 150 to 170 px, centre 160. Dice.css (games lane) is unchanged. Layout audit `--ids dice --widths 320,390,1280` clean. CHANGELOG entry added.
+- Five Vision items from this review (each with its check):
+  2. Dice at 320 by 568: the Roll under and Roll over buttons are the same height (probe).
+  3. Dice at 320 by 568: the result placeholder "—" is centred in its box (probe the glyph's centre against the box's centre).
+  4. Dice at 320 by 568: the "Win if the roll is 50 or less" line fits in one line or wraps without a one-word last line (text-widows at 320).
+  5. Dice at 320 by 568: the win-chance card's 50% figure stays on the card's first row at 320 (probe its top against the card's label).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 (the Roll buttons' heights at 320 by 568).
