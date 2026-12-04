@@ -9434,7 +9434,17 @@ Queue, three-hundred-and-sixty-sixth (2026-12-04)
 2. Sprite ratio with WebGL on, the lobby at 430 by 932 DPR 3: `node tools/assets/sprite-ratio.cjs --routes lobby --cases 430x932@3`, foreground, timeout 580 s. Check: exit 0 and out 0; any parked row named with its rule.
 3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 365 item 3, at fc97518f). Check: one line here.
 
-Next: queue 366 item 1.
+Queue, three-hundred-and-sixty-sixth, results (2026-12-04)
+1. Band check at 430 by 932, DPR 3: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 5 raster icons, sins 33 copies drawn; no failing line). Report: `q366-bands-430x932-3x.txt` in the scratchpad.
+2. Sprite ratio with WebGL on, the lobby at 430 by 932 DPR 3: DONE, exit 0, 6 sprites at 0.99 to 1.20 times, out 0, parked 0. Report: `q366-sprite-430x932-3x.txt` in the scratchpad.
+3. ui reply check: DONE, no new cross-lane lines since 0e9e0fa6. The ui commits since then are lap and notes commits; none changes an art-drawn file.
+
+Queue, three-hundred-and-sixty-seventh (2026-12-04)
+1. Band check at 360 by 800, DPR 2 (a common Android phone, not yet swept at 2x): `SIZES=360x800@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; any named copy under 39 dB recorded here.
+2. Sprite ratio with WebGL off, the lobby at 430 by 932 DPR 3 (the flat fallback at the largest phone): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 430x932@3`, foreground, timeout 580 s. Check: exit 0 and out 0; any parked row named with its rule.
+3. ui reply check, repeats each run: new cross-lane lines since the last check (queue 366 item 3, at 0e9e0fa6). Check: one line here.
+
+Next: queue 367 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
