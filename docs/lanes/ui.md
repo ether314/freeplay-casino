@@ -32980,3 +32980,17 @@ Queue, each with its files and check:
   4. The lobby's `.tile-play` ENTER pill keeps 44 px at 1280 px on a tile whose name runs to two lines. Check: the pill height on the longest-name tile at 1280 px is at least 44 px.
   5. The filter chips' text colour passes the lobby contrast audit at 390 px under prefers-contrast: more. Check: `audit.cjs contrast --ids lobby` with the setting emulated through `Emulation.setEmulatedMedia` exits 0 (the setting already has rules, UI-V380-1).
 - Next: set 461 takes Vision item 3 (subtitle separator scan).
+
+## Four-hundred-and-sixty-second set (2026-12-04): closes set 459 (dock probes, keyboard pass; one flaky fold reading recorded); queues set 460
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 3 (dock at 360 by 740), measured: roulette's `.bj-panel` is sticky (position sticky); keno's `.bet-line` is static, as decided in UI-W336 (on short phone screens keno's dock is not sticky, because it covered the board); dice's `.bj-panel` is static at 360 by 740 (no phone dock rule for dice). Finding: on a 360 by 740 phone, dice's Roll (857 px) is below the fold and not docked, so the player scrolls to Roll. Recorded; a decision to leave it (the same rule as keno's UI-W336) and queued below for a check.
+- Item 4 PASS: `audit.cjs keyboard --ids keno,dice,roulette` at 360 px, clean on 3 screens.
+- Item 5: `fold-check.cjs` at 390 by 844 reported 1 fold once and 0 folds on the next two runs. Dice's Roll is 1 px inside the fold (843 px), so the reading is sensitive to timing; the fix is queued below.
+- No css or js change this set.
+- Queue for set 460, five items, each with its check:
+  1. Dice's Roll at 390 by 844 at least 8 px above the fold (bottom at or above 836 px). Change: a phone rule in css/app.css that trims the dice panel's top margin or padding by 8 px. Check: probe Roll bottom at or above 836 px in two separate runs, and `fold-check.cjs` 0 folds on two runs in a row.
+  2. Dice at 390 by 844 after item 1: the readout and the slider unchanged. Check: `node tools/ui/audit.cjs --ids dice --widths 390`, exit 0.
+  3. Dice's dice-panel picture gap after item 1. Check: `node tools/ui/picture-gap.cjs --min 10 --ids dice`, exit 0.
+  4. Dice at 360 by 740: record the Roll bottom after item 1 (expected about 849 px); no change.
+  5. Standing: keyboard on dice after item 1. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
+- Next: item 1 of set 460 (dice's Roll at least 8 px above the 390 by 844 fold).
