@@ -33484,3 +33484,19 @@ Queue, each with its files and check:
   4. Keyboard on dice at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 478 (keno's Play at a 1150 px scroll, 320 by 568).
+
+## Four-hundred-and-eighty-first set (2026-12-04): closes set 478; all five pass; queues set 479
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 320 by 568, after scrolling keno by 1150 px, Play is at 377 to 430 px, whole and in view.
+- Item 2 PASS (measured): at 360 by 740, after scrolling dice by 400 px, Roll is at 431 to 483 px, in view.
+- Item 3 PASS (measured): at 360 by 740, after scrolling mines by 400 px, Start is at 470 to 522 px, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids dice`, clean.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 479, five items, each with its check:
+  1. Scroll positions for the three main actions on short phones are recorded: keno about 1150 px, dice about 400 px, mines about 400 px. Check: the notes list these, no code change. Done in this set's items 1 to 3; item 1 of 479 records it in the help note in the next session.
+  2. Roulette at 360 by 740: the Spin's scroll position. Check: scroll and probe; record.
+  3. Slots at 360 by 740: the Spin's scroll position. Check: scroll and probe; record.
+  4. Keyboard on roulette and slots at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette,slots`, exit 0.
+  5. Standing: `audit.cjs --widths 360`, exit 0. Check: run it.
+- Next: item 2 of set 479 (roulette's Spin position at 360 by 740).
