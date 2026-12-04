@@ -152,7 +152,7 @@ function weeklySection() {
     weekXpLine,
     resetLine,
     weekGamesLine,
-    h('h3', { class: 'pg-h3', text: "This week's challenges" }),
+    h('h2', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows));
@@ -438,7 +438,7 @@ export function mount(root, ctx) {
       ),
       weeklySection(),
       nextHint(st),
-      h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('h2', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join(' · ') }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
       h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
@@ -454,11 +454,11 @@ export function mount(root, ctx) {
       h('label', { class: 'pg-locked-only' }, lockedBox, h('span', { text: ' Locked only' })),
       h('label', { class: 'pg-locked-only' }, unlockedBox, h('span', { text: ' Unlocked only' })),
       achs,
-      h('h3', { class: 'pg-h3', text: 'Your games' }),
+      h('h2', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length
         ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
         : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
-      h('h3', { class: 'pg-h3', text: `Arcade bests · ${st.arcade.plays} plays` }),
+      h('h2', { class: 'pg-h3', text: `Arcade bests · ${st.arcade.plays} plays` }),
       h(
         'div',
         { class: 'pg-table-wrap pg-bests' },
@@ -477,14 +477,14 @@ export function mount(root, ctx) {
         ),
       ),
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
-      h('h3', { class: 'pg-h3', text: 'Chip history' }),
+      h('h2', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
         : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
-      h('h3', { class: 'pg-h3', text: 'Settings' }),
+      h('h2', { class: 'pg-h3', text: 'Settings' }),
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
       h('div', { class: 'pg-setting pg-transfer' },
