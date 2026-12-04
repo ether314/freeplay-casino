@@ -34193,3 +34193,5 @@ Queue, each with its files and check:
   4. Blackjack at 1280 by 800 before the deal: screenshot read by eye; record. Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 503 (keno's bet dock centring at 1280 by 800).
+- Set 503 item 1 PASS (2026-12-04): keno's bet dock at 1280 by 800 centred on the board: dock 328 px to 640 px (board 640), via `UI-K503-1` at the end of `css/app.css` (auto side margins on `.game.keno .bj-panel > .bet-line`; phones are full width, no change). `audit.cjs --ids keno --widths 390,1280` clean.
+- Next: item 2 of set 503 (roulette at 1280 by 800 screenshot).
