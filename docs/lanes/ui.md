@@ -34918,3 +34918,14 @@ Queue, each with its files and check:
   4. Keyboard on the lobby and the arcade at 1280 by 800: `node tools/ui/audit.cjs keyboard --ids lobby,arcade --report FILE`, exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 520 (tap sizes on five game screens at 390 by 844).
+
+## Five-hundred-and-twenty-first set (2026-12-04): closes set 520; queues set 521 (tap sizes at 340, focus return at 340, small text on phones, landscape)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 520 results: item 1 PASS: tap-size at 390 on dice, keno, mines, roulette, blackjack checked 177 targets, 0 under 44 px. Item 2 PASS: reduced motion counted 0 infinite CSS animations on roulette, mines, dice and keno (default motion: 1 each, the coin icon). Item 3 PASS: 0 on lobby, gemstack, plinko and scratch with reduced motion (default: 1 to 2). Item 4 PASS: keyboard audit on lobby and gemstack at 1280 clean. Item 5 PASS: `audit.cjs --widths 390` clean (280 game screens and the lobby). No css or js change this set.
+- Queue for set 521, five items, each with its check:
+  1. Tap sizes at 340 by 600 on the lobby, dice and keno: `node tools/ui/tap-size.cjs --width 340 --ids lobby,dice,keno`. Check: exit 0.
+  2. Focus return at 340: `node tools/ui/focus-return.cjs --width 340 --ids dice,keno`. Check: exit 0.
+  3. Small text on phones: `node tools/ui/small-text.cjs --below 12 --ids lobby,dice,keno,roulette`. Check: the count is recorded; 0 is the target, any residue is named by class.
+  4. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs --ids roulette,mines`. Check: exit 0, or each finding recorded with its reason.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0, or each finding recorded.
+- Next: item 1 of set 521 (tap sizes at 340 by 600).
