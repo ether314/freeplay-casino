@@ -30879,3 +30879,6 @@ Queue, each with its files and check:
   4. Vision: the progress card's `.pg-open` focus ring at 390 px (keyboard). Check: the outline width recorded (2 px or more).
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the tile entrance animation under reduced motion at 1280 px).
+- 2026-12-04: Vision 74 PASS: contrast audit roulette clean (390 and 1280). Vision 78 PASS: lobby filter chips 44 px tall at 320 by 568.
+- Open in set 308: Vision 75 (keno tap size at 320), 76 (mines width at 320), 77 (crash chart text size at 390). Next: Vision 75.
+
