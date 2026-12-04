@@ -35513,3 +35513,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Roulette bet dock after a 300 px scroll at 390 by 844: the Spin button's bottom is at or above 844; check: a probe reads it.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 3 of set 542 (keno header line count at 390).
+
+### Set 513 results (2026-12-04)
+- Item 1, `return-text.cjs --lobby`: exit 0; 12 NO RETURN ON SCREEN lines, the same screens as set 503 (the machines by design). Rouletteboost is no longer among them. Pass.
+- Item 2, `sticky-cover.cjs --viewports 390x568`: 4 covers above 20%: roulette 74% of its wheel, rouletteboost 83%, each by the sticky dock (73,748 px). Same cause as the 320 by 568 limit (set 511): the dock is sticky by decision (set 509). Recorded; item 1 of set 514 tries to make the dock shorter.
+- Item 3, `audit.cjs keyboard --ids lobby`: clean. Pass.
+- Item 4, `tap-size.cjs --ids arcade --width 390`: 21 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids arcade --widths 390`: clean, exit 0. Pass.
+
+## Set 514 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Why: a shorter dock lets more of the wheel show above it, without moving Spin out of reach (set 512 and the set 509 decision).
+- Vision list:
+  1. On screens 600 px tall or less, the Roulette bet dock is compact: chips and Spin on one row, Undo, Clear and Repeat last below. Edit `css/app.css` only (UI lane). Check: a probe at 390 by 568 shows the dock 180 px tall or less and Spin's bottom at 568 px or less.
+  2. The Roulette and Roulette Boost wheels show at least 40% clear of the dock at 390 by 568 after item 1. Check: `node tools/ui/sticky-cover.cjs --ids roulette,rouletteboost --viewports 390x568` shows the wheel covered 60% or less, or the figure is recorded with its cause.
+  3. Smoke test on the touched routes: `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`. Check: exit 0.
+  4. Tap sizes on Roulette at 390 by 568 after item 1. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` exit 0.
+  5. Standing: `node tools/ui/landscape-check.cjs --ids roulette --viewports 844x390` exit 0, or the recorded limit only. Check: sideways 0 and Close out of reach 0.
+- Next: set 514 item 1 (the compact Roulette dock at 390 by 568).
