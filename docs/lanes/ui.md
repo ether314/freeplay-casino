@@ -30047,3 +30047,17 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
   5. Vision: the tile hover state at 1280 px (lift and shadow). Check: numbers recorded; a fix only if the hover moves a tile outside its grid gap.
 - Next: item 1 (title lines by word rectangles at 1280).
+
+## Two-hundred-and-ninety-eighth set (2026-12-04): tile titles measured by word position at 1280
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile titles at 1280x800 over 280 tiles by word position: 193 on one line, 87 on two. Pass.
+- Item 2: one two-line title leaves one word alone: "Chuck-a-luck / Boost" (the Chuck-a-luck Boost tile). Recorded.
+- Attempt: `text-wrap: pretty` on `.tile-title`: no change; reverted.
+- Decision (kind 2): keep. The break falls on the game's own hyphenated name, and "Chuck-a-luck Boost" cannot fit one line at 19 px in a 321 px tile without a smaller size. Recorded so the next measure reads it as known.
+- Queue, five items, each with its check:
+  1. Screenshot review of the Chuck-a-luck Boost tile at 1280x800 (1x). Check: screenshot and record.
+  2. Hover state measure at 1280 px (lift and shadow of one tile): offset and shadow size. Check: numbers recorded; a fix only if the hover moves a tile outside its 20 px gap.
+  3. `audit.cjs --ids lobby --widths 1280,1440` exit 0.
+  4. Keyboard focus on the filter chips at 390 px. Check: `audit.cjs keyboard --ids lobby` exit 0.
+  5. Vision: the lobby's `.tile-play` button width at 1280 px against its tile (min 44 px high is already met). Check: numbers recorded.
+- Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
