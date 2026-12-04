@@ -6,6 +6,9 @@ On a 320 px phone the five-digit multipliers in a Paytable ran into each other (
 
 After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.
 
+## Art lane: the Gem Rush logo, the reel symbols and the bet coin stack fit their boxes at 1.25x
+On a 1920 by 1080 window at 125 percent scaling the logo drew its 512 copy at 1.66 times its box, the sharp symbols their 288 copies at 1.57 times, and the bet coin stack its 80 copy at 2.13 times. The logo now takes a 384 copy there (1.25 times) and a 320 copy on windows 801 to 900 px high, the symbols their 192 copies (1.05 times, 40.5 to 44.7 dB), and the coin stack a 48 copy (1.26 times, 43.6 dB). Each picture comes from the copy that fits its box at this scaling.
+
 ## Art lane: the Gem Rush logo on 1x desktops is sized to its box
 
 On a 1x screen whose window is 800 px high or less, the Gem Rush logo and its Boost plaque now load a 224 copy instead of the 288. The logo draws 160 to 173 device px there, where the 288 drew 1.67 to 1.80 times its box. The 224 copies read 46 to 47.5 dB at those sizes (16 KB, and 12 KB for Boost, against 23 and 18 KB). Windows 900 px high and up, sideways phones and phones under 601 px wide are unchanged.
