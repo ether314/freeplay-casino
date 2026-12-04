@@ -28318,3 +28318,13 @@ Queue, each with its files and check:
   4. `node tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: the lobby is not listed (its Close and main action are reachable); the game rows are recorded, not fixed, if the height limit applies.
   5. `node tools/ui/fold-check.cjs`: each game's main action is listed; any game newly listed since the last run (set 205) is named and checked.
 - Next: Vision item 1 (`small-text.cjs --below 11`).
+
+## Ninetieth set (2026-12-04): five Vision items with checks
+1. PASS (390): Enter in the search with one match ("dice roll") opens that game (#/dice); with many matches ("dice") Enter does nothing. (A first probe used "diceclimb", which matches no game name: search matches names, not route ids. Recorded so the next probe uses a name.)
+2. The lobby search matches names, not route ids (a query of a route id returns 0 games). Recorded as the search's contract, not a defect.
+3. Not yet run: the Escape key in the Paytable dialog returns focus to the Paytable button on a game route (focus-return covers it; re-run at 320).
+4. Not yet run: the count line's plural: "1 game matches" (checked in set 85) and "2 games match" read correctly at 390.
+5. Not yet run: Enter on a game tile opens its game from the filter tab (not only the search).
+- Next: ninetieth-set item 4 (plural forms).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
