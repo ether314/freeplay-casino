@@ -29787,3 +29787,6 @@ Queue, each with its files and check:
 - Queue of set 301 closed: the roulette board was fixed (79925c57); the other four pass. Known trade-off kept: the outside-bet row sits under the pinned bar at laptop heights.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- 2026-12-04: set 304 (roulette dock, Vision 26 closed): UI-V27-1 PASS. Chips and bet line share one row at 561 px and up (`css/app.css`, 48 px chips). 1280 by 800: dock 82 px tall (was 156), top 718, 0 controls covered, Spin ends at 788. 1024 by 768 and 1366 by 768: still 6 covered (the outside-bet row), accepted trade-off. Audit roulette at 320, 390, 561, 600, 768, 1280: clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle and start the first.
