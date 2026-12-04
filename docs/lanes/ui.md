@@ -24874,3 +24874,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. Paytable dialog at 1280 by 800 on the 14 routes that have one: the dialog sits inside the viewport and its Close button is visible. Check: dialog rect inside viewport, close button rect inside dialog.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: start item 2 (desktop game main action above the fold at 1280 by 800).
+
+## UI-W427 result (2026-12-04): twenty-third set items 2 to 5
+- Item 2 (game action buttons at 1280 by 800): 280 routes checked, 16 with no action button (not measured). Two over the fold: roulette Spin (bottom 1010 px) and rouletteboost Spin (1009 px). A real miss on a desktop screen. Not fixed in this run: queued as item 2b.
+- Item 3 (filter pills on one row at 1280 by 800): five pills, one row (top 778). Pass.
+- Item 4 (search field at 1280 px): 360 px wide, not clipped. Pass.
+- Item 5 (Paytable dialog at 1280 by 800, slots): dialog 40 to 760 px, inside the viewport, Close visible. Pass.
+- Item 1 (desktop lobby first screen): decided in UI-W426 terms, recorded above.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 2b, the Roulette Spin under the fold at 1280 by 800 (a desktop layout change in the roulette game's own CSS or in `css/app.css`): measure the elements above the Spin button first, then make the smallest change that brings Spin to 800 px, with the check that item 2 reruns clean and the 390 and landscape checks stay at their counts.
