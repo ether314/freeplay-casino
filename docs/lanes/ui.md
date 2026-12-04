@@ -24238,3 +24238,10 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 3. Small text across the whole list at 320 by 568 (`small-text.cjs --width 320 --height 568 --below 11`, now 283 routes). Check: count recorded.
 4. Paytable focus return on arcade (it has tiles that open screens, not dialogs; check it has none) -- skip if there are no dialogs, and record that. Check: the dialog count recorded as 0 or the focus return passes.
 - Next: fourteenth-set item 1 (keyboard on arcade and play-money).
+## Fourteenth Vision set results (2026-12-04)
+- 1. Keyboard on arcade and play-money: clean (2 screens), exit 0. Pass.
+- 2. Contrast on arcade and play-money: clean (4 screens at 390 and 1280 px), exit 0. Pass.
+- 3. Small text at 320 by 568 across 284 routes: 0 elements under 11 px. Pass.
+- 4. Still open: count the dialogs on the arcade page before deciding it is skipped.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourteenth-set item 4 (count the dialogs on arcade).
