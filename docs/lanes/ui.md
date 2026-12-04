@@ -24843,3 +24843,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - 270 game routes checked (the three non-game pages excluded): the h1 sits above the first visible control on every route. No code change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twenty-second set item 2 (result-line contrast on the six chip games, `audit.cjs contrast`), then items 3 to 5.
+
+## UI-W425 result (2026-12-04): twenty-second set item 2 (contrast on six chip games): pass
+- `audit.cjs contrast` on crash, keno, roulette, mines, sicbo, pickthree: 12 screens at 390 and 1280 px, clean. No code change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: twenty-second set item 3 (bet chip tap sizes at 390 px on the six games).
