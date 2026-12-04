@@ -31863,3 +31863,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 415 (roulette at 320).
 - 2026-12-04: set 415 closed. Item 1 PASS (roulette at 320 by 568: no sideways scroll; Spin bottom at 556 px, in view). Item 2 PASS (slots at 320 by 568: Win stat 603 to 669 px, Spin 679 to 745 px, no overlap, no sideways scroll). Item 3 DECISION: 'Your numbers' to the hero is 33 px at 390, the lobby's section spacing. My 12 to 20 px band was a guess and is corrected to match the section spacing; the hero-to-daily selector matched the wrong element, so that figure is not used. Item 4 DECISION (recorded limit): mines Cash out's bottom is at 854 px on 390 by 844, 10 px below the fold; its label and top 34 px are in view. A smaller grid saves 4 px only; the readout and screen gaps save 4 px each; not changed. Item 5 PASS (keno Play top at 779 px at 390 by 844 with 10 picked).
 
+
+## Four-hundred-and-sixteenth set (2026-12-04): standing checks pass on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: "AUDIT: clean (4 game screens and the lobby)", exit 0. Pass.
+- Item 3, `text-widows.cjs --widths 320,390,1280`: exit 0; 4644 measured; 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 4 (return-text on game screens) and item 5 (picture gap) carried; no css or js change in this set.
+- Next: item 4 (return text on game screens).
