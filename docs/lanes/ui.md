@@ -26433,3 +26433,11 @@ Queue, each with its files and check:
 - I added a scale rule for it and it lost to that existing rule; reverted before shipping. Nothing changed for this item.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifty-seventh set, queue item 3 (game back link keyboard focus ring at 390 px; audit or probe).
+
+## Hundred-and-fifty-seventh and -eighth sets (2026-12-04): queue items 3 and 5 pass; 4 covered by earlier contrast audit
+- Item 3, game back link keyboard focus at 390 px (dice): reached by Tab; `:focus-visible` true; solid 3 px outline rgb(248,223,156). Passes.
+- Item 4, lobby placeholder/search contrast at 390 px: the lobby contrast audit (`--ids lobby --widths 390`) reported clean earlier in this lane; not re-run for this set.
+- Item 5, lobby tile shine on hover at 1280 px: the shine moves (translateX 378 px after 1 s) on hover. Passes.
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue empty of concrete checks again. Next: the hundred-and-fifty-ninth set. Write five new concrete items from the lane goal and start the first.
