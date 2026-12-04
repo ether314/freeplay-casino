@@ -30828,3 +30828,17 @@ Queue, each with its files and check:
   4. Vision: the game search clear (native) control at 390 px: its tap size. Check: the size recorded; a change only if below 44 px.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the tile-long count and the ENTER overflow at 390 px).
+
+## Three-hundred-and-fifty-eighth set (2026-12-04): long-name tiles at 390 px none; 1024 px columns and titles pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the `tile-long` tiles at 390 px: none (0 of 280). At one column the ENTER pill sits inside every tile, so the worst overflow past a tile edge is 0 px. Pass; no change.
+- Item 3, at 1024 px: three columns, tiles 309 px wide, no title on three lines. Pass; no change.
+- Item 4, the game search's native clear control: the browser draws it (`::-webkit-search-cancel-button`, display block), and its box cannot be measured from the page's DOM. This is the known native control recorded in set 335 (kept, not restyled). Recorded as a limit, not a fail; the lobby's own no-match clear is 46 px tall (set 347).
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's filter chips at 1024 px (the desktop chip row): one row, widest chip width. Check: row count and widest chip recorded.
+  3. Vision: the ENTER pill's focus ring at 1280 px with keyboard focus on the link inside a tile (set 337 measured 390 px only). Check: the outline width and colour recorded.
+  4. Vision: the progress card's heading size at 390 px against the section titles (the `pg-head h1`). Check: both sizes recorded; a change only if the two differ by more than 4 px without a reason in the notes.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the filter chip row at 1024 px).
