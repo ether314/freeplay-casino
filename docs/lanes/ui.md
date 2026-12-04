@@ -29615,3 +29615,6 @@ Queue, each with its files and check:
 - Vision 21 to 25 are closed with no change. The queue is empty again.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write five new Vision items from a fresh angle at the start of the next run.
+- Set 284, new angle: visual review of the lobby at 390 by 844 (2x screenshot, read and judged by eye). Hero, daily card, today's feature line and the progress card all sit inside the 16 px gutter; no clipping, no overlap, no one-word line. The coin on the hero's corner is decoration over the dashed frame, deliberate. No defect found. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the same visual review for one game screen at 390 (dice, 2x), then the win banner mid-animation, each judged by eye.
