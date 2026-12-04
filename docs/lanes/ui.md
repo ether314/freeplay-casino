@@ -30737,3 +30737,23 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 73 PASS (UI-V73-1, cross-lane line in cross-lane.md): dice's win-chance slider had no aria-valuetext (a screen reader said '50'); `js/games/dice.js` paint() sets it to '50%'. Audit dice at 390, 1280: clean. Shipped with the changelog entry.
 - Next: Vision 69 (keyboard focus across all routes; run the keyboard audit in the background, it takes about two minutes).
 
+
+## Three-hundred-and-fifty-first set (2026-12-04): progress card lines and hero eyebrow pass; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the progress card's text at 320 and 390 px: no paragraph or label on the card ends on a one-word line. Pass; no change.
+- Item 3, the hero eyebrow ("Members' salon") at 320 px: 11 px, weight 600, `#f8df9c` on a near-black `rgba(12, 6, 9, 0.84)`: far above 4.5:1. Pass; no change.
+- Item 1: no features reply on the progress card. Item 4 (the pressed ENTER at the viewport's bottom) and item 5 (audit): carried to the next set.
+- Next: item 4 (`.tile-play:active` offset for a tile at the bottom of a 320 by 568 viewport).
+
+## Three-hundred-and-fifty-second set (2026-12-04): ENTER at the bottom edge still presses 2 px; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, a tile's ENTER at 320 by 568 px, scrolled so it sits 12 px above the bottom edge (y 512 to 556): held, it moves `translateY(2px)`. Pass; no change.
+- Item 1: no features reply on the progress card. Recorded.
+- Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the NEW badge at 320 px: text size 11 px or more and contrast 4.5:1 or more against its own background. Check: size and ratio recorded; a change only if either fails.
+  3. Vision: an unselected category chip's label at 390 px: contrast against its gradient background. Check: ratio recorded (the chip's background is `rgba(255, 240, 220, 0.08)` to `0.02` over the lobby's dark ground).
+  4. Vision: the play-money notice in the lobby (the line about play money) at 320 px: size 11 px or more. Check: size recorded; a change only if below 11 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the NEW badge's size and contrast at 320 px).
