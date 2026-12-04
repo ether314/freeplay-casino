@@ -33157,3 +33157,19 @@ Queue, each with its files and check:
   4. Mines at 533 px: the Start's bottom. Check: probe `.game.mines .bj-panel .btn-primary` bottom at 533 by 800; record.
   5. Standing: `audit.cjs --widths 533`, exit 0.
 - Next: item 1 of set 466 (lobby tile titles at 320 px).
+
+## Four-hundred-and-sixty-ninth set (2026-12-04): closes set 466; all five pass; queues set 467
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): at 320 px, all 280 lobby tile titles take at most two lines (0 over two).
+- Item 2 RECORDED (measured): roulette's Spin bottom is 788 px at 533 by 800, in view.
+- Item 3 RECORDED (measured): dice's Roll bottom is 835 px at 533 by 800, in view.
+- Item 4 RECORDED (measured): mines' Start bottom is 788 px at 533 by 800, in view.
+- Item 5 PASS: `audit.cjs --widths 533`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 467, five items, each with its check:
+  1. Keno at 533 by 800: the Play's bottom recorded. Check: probe `.game.keno .bet-line .btn-primary` bottom; record.
+  2. Slots at 533 by 800: the Spin's bottom recorded. Check: probe `.btn-spin` bottom; record.
+  3. Lobby at 533 by 800: the first tile's top recorded. Check: probe the first `.tile` top; record.
+  4. Keyboard on the lobby at 533 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  5. Standing: `text-widows.cjs --widths 533`, exit 0. Check: run it.
+- Next: item 1 of set 467 (keno at 533 by 800).
