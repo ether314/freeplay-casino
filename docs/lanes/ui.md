@@ -25062,3 +25062,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 5 (lobby end reachable at 390 by 844): not measured yet; queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: item 5.
+
+## UI-W435 result (2026-12-04): twenty-ninth set item 5; set complete
+- Item 5 (lobby end at 390 by 844): scrolled to the bottom, the last tile's PLAY ends at 87973 px of an 88153 px page, on screen, no sideways scroll. Pass.
+- Twenty-ninth set: complete. Items 1 to 3 pass (UI-W433 notes), item 4 fixed (UI-W434), item 5 passes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the thirtieth set from the lane goal. Candidates: the 2-column band (560 to 859 px) for lone or uneven tiles at the last row (the 280 count leaves a full row there, but other counts may not), and the Your numbers dialog's grid at 860 to 1024 px.
