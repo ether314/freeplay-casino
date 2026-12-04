@@ -30239,3 +30239,16 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 (after any change from items 1–2).
   5. Vision: the empty-claim state (the daily-tokens card after it is claimed) at 390 px: measure its height and text. Check: a measured list of its controls and heights, recorded.
 - Next: item 1 (search field height and text size at 320).
+
+## Three-hundred-and-ninth set (2026-12-04): search field size passes; the clear control is native and cannot be measured in the DOM
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, search field at 320 and 390 px: 46 px tall, 16 px text (no zoom on focus), no sideways scroll. Pass.
+- Item 2, clear control: the lobby search has no button of its own (checked: no button beside the input). The small "×" in the field is the browser's native search-cancel control, a pseudo-element that the DOM does not expose, so its tap area cannot be measured here. Finding recorded; the next queue item decides whether to restyle it.
+- Items 3 to 5: not yet run in this set; carried to the next queue.
+- Next queue, five items, each with its check:
+  1. Decide the search clear control: measure the native cancel button's rendered size with a screenshot crop at 390 px (2x), then decide between a 44 px tap area by CSS (`::-webkit-search-cancel-button` sizing) and a custom clear button in js/lobby.js. Check: the size recorded and the decision written.
+  2. If a custom clear button is chosen: add it to js/lobby.js beside the input, 44 px, with aria-label "Clear search". Check: `audit.cjs --ids lobby --widths 320,390` exit 0.
+  3. Screenshot the lobby with the search focused at 390x844 (2x). Check: screenshot and review recorded.
+  4. `audit.cjs keyboard --ids lobby` exit 0 (the new control, if any, must be reachable by Tab).
+  5. Vision: the empty-claim state (after the daily tokens are claimed) at 390 px: measure its controls and heights. Check: a measured list recorded.
+- Next: item 1 (native clear control size at 390, screenshot crop).
