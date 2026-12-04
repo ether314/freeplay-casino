@@ -31382,3 +31382,29 @@ Queue, each with its files and check:
 - Item 2, roulette at 1024 by 768 px: 61 buttons, 0 overlapping pairs. Three header controls are under 44 px tall: "Sound on" 145 by 40, "⋯" 46 by 36, "Your numbers" 120 by 38. All three are at least 24 px (WCAG 2.5.8 AA is met); the 44 px rule the lane applies is for phone widths, and these are desktop header controls at 1024 px. Recorded as a decision: kept, since shrinking the desktop header to 44 px changes its layout, and the target meets AA. No change.
 - Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
 - Next: item 3 (the dice roll button's bottom edge at 1280 by 800 px).
+
+## Three-hundred-and-ninety-third set (2026-12-04): dice roll button in view at 1280 by 800 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, dice at 1280 by 800 px: the "Roll under" button's bottom edge is at 405 px of 800, in view. Pass; no change. (The first probe found no `.btn-spin` on dice; the roll control is a plain button labelled by its mode, so the text match is the right selector.)
+- Items 1, 4 and 5: item 1 no features reply; item 4 (slots stage gutters at 390) and item 5 (audit before any css push) carried.
+- Next: item 4 (the slots stage's left and right edges against the 16 px gutter at 390 px).
+
+## Three-hundred-and-ninety-fourth set (2026-12-04): slots stage sits on the 16 px gutter at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `#/slots` at 390 px: the stage's left and right edges are 16 px from the viewport on both sides. Pass; no change.
+- Item 1: no features reply. Item 5 (audit before any css push): no css change this set.
+- Queue for set 395, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` run once on the merged main. Check: exit 0 recorded.
+  3. The roulette wheel's size at 320 by 568 px (the wheel must not clip or cause sideways scroll). Check: the wheel's width and the page's scrollWidth recorded.
+  4. The dice bet-bar buttons (`₿1`, `₿5`…) at 320 px: all 44 px or more, or recorded under the phone rule. Check: the smallest recorded.
+  5. The lobby's search input at 320 px: the placeholder is fully visible (no clip). Check: the placeholder's width against the input's content width recorded.
+- Next: item 2 (the lobby and game audit on the merged main).
+- 2026-12-04: Vision 125 PASS (scope: 760 and 761 to 800 px). Measured by scrolling the page and counting outside bets that are visible and under the sticky dock: 0 at 700, 760, 780, 800, 900 px (12 outside bets each). The earlier 6-cell result is gone. DECISION on phone widths (390 to 560 px): the bet dock is sticky at the bottom (206 px tall at 390 by 844), so it covers the board while the player scrolls past. That is the intended bet-bar behaviour, not a fault; the dock is the only way to place a bet from a phone. Recorded; not changed. Vision 125 closed.
+## Three-hundred-and-eighty-sixth set (2026-12-04): five new Vision items (144 to 148)
+- Vision 144: the roulette bet dock at 390 by 844 stays under 30 percent of the viewport height. Check: `.game.roulette .bj-panel` height at 390 by 844 is under 253 px.
+- Vision 145: the keno ball row wraps to at most three lines at 390 px. Check: the `.kn-drawn` height at 390 px after a round is under 3 ball rows.
+- Vision 146: the dice track scale labels (0, 50, 100) do not overlap at 320 px. Check: their bounding boxes do not intersect at 320.
+- Vision 147: the mines grid cells meet the 44 px tap floor at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids mines,minesboost` exits 0.
+- Vision 148: every game's back link sits above the fold at 390 by 844. Check: `.game-head a.back` top is under 844 px on all game routes (a Playwright loop over `list`).
+- Next: Vision 144 (roulette dock height).
