@@ -32395,3 +32395,19 @@ Queue, each with its files and check:
   4. Picture gaps on the arcade routes. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (already measured for all routes in set 435; re-run after the merges).
   5. Return text on the lobby after the merges. Check: `node tools/ui/return-text.cjs --lobby`, exit 0.
 - Next: item 1 of set 439 (lobby search focus return at 390 px).
+
+## Four-hundred-and-forty-second set (2026-12-04): closes set 439; four pass; item 3 recorded as a tool limit; queues set 440
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `focus-return.cjs --width 390 --ids lobby`, the lobby's dialog opened and closed by Escape, focus returned.
+- Item 2 PASS: `audit.cjs --ids lobby --widths 533`, clean.
+- Item 3 TOOL LIMIT: `small-text.cjs` takes no width flag, so the 320 px figure is not measured. At 390 px the lobby has 0 text elements under 11 px (set 434). Recorded; no change.
+- Item 4 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- Item 5 PASS: `return-text.cjs --lobby`, 254 tiles, 0 mismatches.
+- No css or js change this set.
+- Queue for set 440, five items, each with its check:
+  1. Lobby hero text contrast at 320 px (contrast tool at 390 and 1280 only; check at 390 is the standing one). Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0 (re-run after the merges).
+  2. Arcade stat boxes at 390 px after the merges. Check: `node tools/ui/arcade-hud.cjs --widths 390`, exit 0.
+  3. Dialog widows after the merges. Check: `node tools/ui/dialog-widows.cjs`, exit 0.
+  4. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
+  5. Layout audit on the merged main at 390 px. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 440 (lobby contrast after the merges).
