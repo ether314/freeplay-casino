@@ -27304,3 +27304,16 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Pattern: the accessibility probes now mostly pass. The one real defect this round was the Your numbers buttons (shipped) and the roulette column names (shipped earlier). The Paytable `aria-haspopup` stays a games-lane request.
 - Next: the lane has no open concrete item. The next session should write five new Vision items from a fresh review, starting with the screens not yet probed for names: Achievements, Settings and the arcade hub.
+
+## Hundred-and-eighty-fourth set (2026-12-04): names on the arcade hub and progress page pass
+- Arcade hub: 26 controls, all named. Pass.
+- Progress page (Achievements, Your games, Chip history): 28 controls, all named. Pass.
+- Settings is the sound panel behind the Music, effects and volume button (aria-haspopup true, aria-expanded false when closed). Its controls were named in the 182nd set. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Arcade hub at 390 px: each game tile's title is 14 px or more (`small-text.cjs --below 14 --ids arcade`, count the hub's tile titles).
+  2. Progress page at 320 px: no sideways scroll and no clipped card (`audit.cjs --ids progress --widths 320`).
+  3. Lobby hero at 1280 px: the hero card is 40% of the viewport height or less (probe `.hero-card` height against `innerHeight`).
+  4. "Your numbers" at 320 by 568: the Close button is inside the viewport without scrolling the dialog's own list (probe Close's bottom against 568).
+  5. Escape on the sound panel: focus returns to the Music, effects and volume button (probe `document.activeElement` after Escape).
+- Next: Vision item 5 (Escape returns focus from the sound panel).
