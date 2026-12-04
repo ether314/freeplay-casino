@@ -28297,3 +28297,18 @@ Queue, each with its files and check:
   4. `node tools/ui/return-text.cjs` exits 0 (each game's "102% return" header matches its note; a mismatch is a copy fix in the game's file, named in the commit).
   5. `node tools/ui/dialog-widows.cjs` exits 0 (no one-word last line in "Your numbers" or a Paytable paragraph at 390 px).
 - Next: Vision item 1 (`focus-return.cjs`).
+
+## Two-hundred-and-thirty-first set (2026-12-04): the five lane tools run, all exit 0; five new items
+- Item 1, `tools/ui/focus-return.cjs`: exit 0. 297 dialogs opened and closed by Escape; focus not returned to its opener: 0. Pass.
+- Item 2, `tools/ui/name-check.cjs`: exit 0. Each game screen's heading and Paytable title name its tile's game; the progress route's heading reads "Your numbers" (its own name, as the tool expects). Pass.
+- Item 3, `tools/ui/title-check.cjs`: exit 0. Lobby title "Freeplay"; 280 game routes, 280 titles naming the game, 0 mismatches. Pass.
+- Item 4, `tools/ui/return-text.cjs`: exit 0. 283 routes; 241 with a header return; 221 body returns checked; 0 mismatches. Pass.
+- Item 5, `tools/ui/dialog-widows.cjs`: exit 0. 297 dialogs measured; 608 paragraphs; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/small-text.cjs --below 11` on the lobby and three game routes (slots, dice, wheel): the count of visible text under 11 px is recorded, and each class named by the tool is either 11 px or more or accepted with its reason here.
+  2. `node tools/ui/text-widows.cjs --widths 320` (the full run): exit 0 and zero one-word last lines (a full run, once).
+  3. `node tools/ui/picture-gap.cjs --min 10`: exit 0 (no game picture closer than 10 px to its neighbours at 390 px).
+  4. `node tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: the lobby is not listed (its Close and main action are reachable); the game rows are recorded, not fixed, if the height limit applies.
+  5. `node tools/ui/fold-check.cjs`: each game's main action is listed; any game newly listed since the last run (set 205) is named and checked.
+- Next: Vision item 1 (`small-text.cjs --below 11`).
