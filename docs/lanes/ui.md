@@ -35040,3 +35040,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4, `sticky-cover.cjs --ids roulette,rouletteboost --viewports 360x640,320x640`: no cover above 20% (passes). At 320 by 568: Roulette 39% (was 56%), Boost 52% (was 69%), recorded as a limit (the dock is taller than the 568 phone's wheel space; set 524). At 390 by 568: Boost 60%, unchanged from set 514, recorded.
 - Item 5: shipped with a CHANGELOG entry under "## UI lane".
 - Next: set 530, the 568-tall cover at 320 px (Roulette 39%, Boost 52%). The lever at that height is the same as set 524's: the dock's height against the wheel's top. Write the decision in the notes before any edit; default: record as a limit and move on, because 320 by 568 is the smallest phone size in use.
+
+## Set 530 (2026-12-04): the 568-tall phones at 320 px, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 529 item 4. At 320 by 568 the Roulette cover is 39% and Boost's is 52%. The lever is the same as set 524's (the dock's top against the wheel's bottom), so this set decides it rather than tuning it again.
+1. Measure the 320 by 568 dock top, the wheel box and the hint bottom for both games (`wheel-527.cjs` and `hint-529.cjs`, with `W=320 H=568`). Check: the numbers are written in the notes before any edit.
+2. Decide in the notes: a smaller wheel for 601 px and under at 340 px and under, or a record as a limit. Default: record it as a limit if the wheel at 160 px still covers more than 20%, because a smaller wheel makes the table harder to read on the smallest phone in use.
+3. If the decision is a size change, apply it in `css/app.css` for the 568-tall band only (`max-height: 600px`, `max-width: 340px`). Check: `git diff --stat` shows `css/app.css` only.
+4. `node tools/ui/sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568,390x568` exit 0, or each figure recorded as a limit.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line if the layout changed, or with the limit written in the notes if it did not.
+- Next: set 530 item 1 (measure the 320 by 568 dock and wheel for both games).
