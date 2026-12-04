@@ -24225,3 +24225,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Heading order on the whole route list now that arcade and play-money are in it: `headings.cjs` (full run). Check: exit 0, recorded (it was 281 routes before, now 283).
 3. The layout audit on arcade and play-money at 1024 (`audit.cjs --ids arcade,play-money --widths 1024`). Check: exit 0.
 - Next: thirteenth-set item 1 (source audit).
+## Thirteenth Vision set results (2026-12-04)
+- 1. Source audit (no browser): clean across 431 files in `js/`, exit 0. Pass.
+- 2. Heading order, full run: clean, 284 routes at 390 px (was 281 before arcade, play-money and progress were added), exit 0. Pass.
+- 3. Layout at 1024 for arcade and play-money: clean, exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Fourteenth Vision set (2026-12-04), each with its check
+1. Keyboard audit on arcade and play-money (`audit.cjs keyboard --ids arcade,play-money`): these pages are outside the audit's own list, so check them directly. Check: exit 0, recorded.
+2. Contrast audit on arcade and play-money (`audit.cjs contrast --ids arcade,play-money`). Check: exit 0, recorded.
+3. Small text across the whole list at 320 by 568 (`small-text.cjs --width 320 --height 568 --below 11`, now 283 routes). Check: count recorded.
+4. Paytable focus return on arcade (it has tiles that open screens, not dialogs; check it has none) -- skip if there are no dialogs, and record that. Check: the dialog count recorded as 0 or the focus return passes.
+- Next: fourteenth-set item 1 (keyboard on arcade and play-money).
