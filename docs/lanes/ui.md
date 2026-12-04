@@ -28134,3 +28134,18 @@ Queue, each with its files and check:
 - Tool gap, recorded for the next set: tap-size should also measure select and input controls (not only pointer-cursor elements).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundred-and-twenty-third set (2026-12-04): the 360 px items checked; one height limit recorded
+- Item 1, the Gem Rush bet stepper at 360 by 640: "−" and "+" each 44 by 44 px. Pass.
+- Item 2, the lobby tiles at 360 by 740: all 280 tiles at least 328 px wide (one column at this width). Pass.
+- Item 3, the progress page's buttons at 360 by 640: none under 44 px. Pass.
+- Item 4, the dice Roll button at 360 by 640: its bottom at 841 px, 200 px below the 640 px screen. FAILED, recorded as a height limit (not changed). The page has 139 px of header above the game, then the felt (217 to 434 px), the mode and slider panel (444 to 670 px), and the bet dock (685 to 841 px) with Roll at its foot. Bringing Roll onto this screen would mean removing about 200 px of game content or the header, a restructure, not a spacing change. It is the same class of height limit as set 204's slots Spin at 568 px. At 390 by 844 the Roll is at 512 px and fine.
+- Item 5, the arcade page at 360 by 740: no sideways scroll (scrollWidth 360, clientWidth 360). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The dice mode toggles at 360 by 640: "Roll under" and "Roll over" each 44 px or taller and not clipped (probe, and their text on one line).
+  2. The dice readout's three stat boxes at 360 by 640: each label and value sits inside its box (use `tools/ui/arcade-hud.cjs`'s method on `.dice-stat`).
+  3. The Gem Rush HUD at 360 by 640: all three cells visible without scrolling the cabinet (probe the BET cell's bottom against 640; record the result as a height limit if it fails).
+  4. The lobby's hero at 360 by 740: the title does not wrap to a one-word last line (`tools/ui/text-widows.cjs --widths 360`, lobby only).
+  5. The wheel page at 360 by 640: the Spin button's bottom inside 640 (probe; record a height limit if it fails).
+- Next: Vision item 1 (the dice mode toggles at 360 by 640).
