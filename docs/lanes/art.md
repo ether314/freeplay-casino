@@ -10640,3 +10640,13 @@ Queue, three-hundred-and-ninety-second (2026-12-04)
 1. Document the default run in the header of `tools/playtest/art-bands.sh`: a size with sins takes about four to six minutes, so run one size per call, and the default list is 20 calls (or `SIZES="..."` in chunks of one size). Check: `bash -n tools/playtest/art-bands.sh` exits 0 and `sed -n 1,12p` shows the new line.
 2. Band check at 2560 by 1440, DPR 1.25 (not in the default list): `SIZES=2560x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s, one size per call. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Band check at 1024 by 768, DPR 1.75 (not in the default list): `SIZES=1024x768@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-ninety-second, results (2026-12-04)
+1. Header of `tools/playtest/art-bands.sh`: the one-size-per-call rule is written in. `bash -n` passes. DONE.
+2. Band check at 2560 by 1440, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 15 copies, sprite 9 gems).
+3. Band check at 1024 by 768, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 29 copies, sprite 9 gems).
+
+Queue, three-hundred-and-ninety-third (2026-12-04)
+1. Band check at 1600 by 1000, DPR 1.25 (not yet run): `SIZES=1600x1000@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s, one size per call. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Band check at 1920 by 1200, DPR 2 (a 16:10 window not yet run): `SIZES=1920x1200@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 2560 by 1600, DPR 1 (not yet run): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
