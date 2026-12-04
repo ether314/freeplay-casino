@@ -27480,3 +27480,6 @@ Queue, each with its files and check:
 - Vision 2 (progress status line brightness): not yet measured; still queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 2 of the 190th set (the progress status lines' colour rule).
+- Item 4 PASS: the count line for "dice" reads "68 games match “dice”" at both 390 and 1280.
+- Next: seventy-fifth-set item 5 (Tab from the bet dialog's close control wraps to the first focusable in the dialog).
+
