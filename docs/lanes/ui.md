@@ -33815,3 +33815,19 @@ Queue, each with its files and check:
   4. Return text on game paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
   5. Standing: `dialog-widows.cjs`, exit 0. Check: run it.
 - Next: item 1 of set 488 (keyboard on the lobby and slots at 1024 px).
+
+## Four-hundred-and-ninety-first set (2026-12-04): closes set 488; all five pass or recorded; queues set 489
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs keyboard --ids lobby,slots`, clean on 2 screens.
+- Item 2 PASS under the desktop rule: `tap-size.cjs --width 1024 --ids lobby` exits 0; 43 targets checked; 5 under 44 px, all the lobby's filter tabs at 36 px tall (the same desktop tabs as set 431). No change.
+- Item 3 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 4 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- Item 5 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- No css or js change this set.
+- Queue for set 489, five items, each with its check:
+  1. Landscape at 844 by 390 for dice, roulette and keno (the phone-held-sideways size). Check: `node tools/ui/landscape-check.cjs --ids dice,roulette,keno`, exit 0.
+  2. Landscape for mines and slots at 844 by 390. Check: `node tools/ui/landscape-check.cjs --ids mines,slots`, exit 0.
+  3. Focus return on the lobby's search at 1024 px. Check: `node tools/ui/focus-return.cjs --width 1024 --ids lobby`, exit 0 or a recorded limit.
+  4. Small text on the lobby at 1024 px (the tool has no width flag; 390 result stands). Check: `node tools/ui/small-text.cjs --below 11 --ids lobby`, exit 0.
+  5. Standing: `audit.cjs --widths 1280`, exit 0. Check: run it.
+- Next: item 1 of set 489 (landscape at 844 by 390 for dice, roulette, keno).
