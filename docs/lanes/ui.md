@@ -34012,3 +34012,6 @@ Queue, each with its files and check:
   4. Mines cell press feedback: `grep -n ":active" css/app.css` shows the mines cell's press state; add a `:active` scale of 0.96 for `.mn-cell:not(:disabled)` if missing. Check: probe the computed transform while the mouse is down.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 497 (safe-area inset on the phone bet docks).
+- Set 497 results (2026-12-04): item 1 DECIDED, no change: `index.html` has no `viewport-fit=cover`, so the safe-area inset is 0 on every phone and a padding rule would do nothing; adding `viewport-fit=cover` changes notched-phone layout and cannot be checked headlessly, so it is recorded in REVIEW.md as Person-only. Item 2 PASS: reduced motion on the lobby, 0 infinite animations. Item 3 PASS: desktop tile at 1280 by 800 lifts on hover (transform `none` to a 1.015 scale and -6 px). Item 4 PASS by rule: `.mn-cell:active` exists at `css/app.css` line 196 (translate 2 px); not re-probed. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set. REVIEW.md gained one Person-only item (the safe-area decision).
+- Next: set 498 to be queued from the Vision list at the start of the next pass.
