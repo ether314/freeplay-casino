@@ -1,3 +1,7 @@
+## UI lane: The lobby's tile blurbs are set in the lobby's serif
+
+The blurb under each game's name now uses the lobby's EB Garamond, at 14 px, as the lobby's prose does. Two lines still fit each tile, and fewer blurbs run to three lines on a phone.
+
 ## UI lane: The search box keeps room for its clear control
 
 When a search has a query, the box keeps 36 px on its right, so the clear control no longer sits over the typed text. An empty box looks the same.
