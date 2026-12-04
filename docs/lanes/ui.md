@@ -31845,4 +31845,4 @@ Queue, each with its files and check:
   4. Dice readout labels ('MULTIPLIER', 'PAYOUT ON WIN', 'PROFIT ON WIN') sit on one baseline at 390. Check: label tops differ by at most 2 px.
   5. Mines multiplier and profit numbers share a baseline at 390 (the new 28 px size). Check: their text bottoms differ by at most 3 px.
 - Next: item 1 of set 414 (keno and dice at 320 by 568).
-
+- 2026-12-04: set 414 item 1 (keno and dice at 320 by 568, 2x): keno shows lamps cut at the board's edges (the art lane's bg-keno.svg; request logged in cross-lane.md, no ui change); dice clean. Items 2 to 5 PASS: keno labels 0 px off centre (80 cells); lobby hero, progress card and first tile share a left edge at 1280 (138 px); dice readout labels share a top (626 px) at 390; mines multiplier and profit end on one line (289 px) at 390.
