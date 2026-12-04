@@ -35570,3 +35570,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Keno header return line one line at 320: check: probe reads the `.game-head .muted` line count of 1 at 320 with a 120 percent root (keno).
   3. Standing audit at 320 and 390: `node tools/ui/audit.cjs --widths 320,390` exit 0.
 - Next: item 1 of set 572 (sound label at 1280).
+
+
+## Five-hundred-and-seventy-third set (2026-12-04): closes set 572; queues set 573 (lobby hero widows, dice tap size, landscape games)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 571 shipped (UI-F571-1, filter press colour; main 61182b97 after the notes merge). Smoke on the merged tree (dice, slots, arcade): errors none. Audit at 390 and contrast clean.
+- Set 572 results (no css or js change this set): item 1 PASS: "Sound on" label displayed at 1280 (61 by 20 px). Item 2 PASS: keno header "Pick 10 of 80 · 96% return" is one line at 320 with a 120 percent root, no overflow. Item 3 PASS: `audit.cjs --widths 320,390` exit 0, clean.
+- Ship note: ship.cjs exited 3 three times in a row, because main moved during each smoke run and the notes file conflicted on the retry. Resolved by hand (main's notes, my block appended), then pushed the lane branch and fast-forwarded main with a plain push (no force); smoke re-run on the merged tree passed.
+- Queue for set 573, three items, each with its check (start item 1 next):
+  1. Lobby hero paragraph at 320: no single-word last line; check: `node tools/ui/text-widows.cjs --widths 320` reports 0 for the lobby.
+  2. Dice game head at 390: the "Your numbers" button is a 44 px tap target; check: `node tools/ui/tap-size.cjs --width 390 --ids dice` exit 0.
+  3. Standing landscape check on the games: `node tools/ui/landscape-check.cjs --ids dice,keno` exit 0 (no sideways scroll, no button below the viewport).
+- Vision (five, not yet queued):
+  a. The lobby game count line states the number of games at 390 (check: `.count` text contains a number when no search).
+  b. Dice bet input does not overflow at 320 (check: `scrollWidth` equals `clientWidth` on the input).
+  c. Keno return line stays one line at 390 with a 120 percent root (check: Range line count 1).
+  d. The selected lobby filter carries `aria-pressed="true"` (check: probe on `.filter.on`).
+  e. The lobby search field has an accessible name (check: `input.game-search` has `aria-label` or an associated label).
+- Next: item 1 of set 573 (lobby hero paragraph widows at 320).
