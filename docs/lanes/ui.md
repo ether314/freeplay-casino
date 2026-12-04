@@ -24970,3 +24970,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-sixth set: complete, all five pass. Note for the next set: five passing checks in a row mean the remaining lobby and game problems are not in these measures. The next set should measure something a player would notice, not repeat these.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-seventh set (five items, each a measure not yet taken: for example the game screens' scroll position after a bet at 390 by 844, the Paytable's first screen at 390 by 844, and the lobby's tile order against the card's category).
+
+## Twenty-seventh Vision set (2026-12-04): what a player needs at hand (measures not taken before)
+1. Way back to the lobby on each game at 390 by 844 (the "← Lobby" link): visible on screen on 280 of 280 routes. The first measure flagged vaultrush ("below"), but the link sits at 139 px; a 200 ms wait was too short. With 900 ms, all routes show it at 139 px (the skip link at -60 px is hidden by design). Pass.
+2. Paytable first screen at 390 by 844 (14 routes): title and Close both on screen on all 14. Pass.
+3. Lobby category change: after tapping "Slots" at 390 by 844, the first Slots tile's top is on screen within 2 screens of the filter row (distance measured in px, recorded). Check: a probe; fix only if the first tile is more than 1500 px below the pill row.
+4. Dice roll result at 390 by 844: after pressing Roll, the result line is on screen without scrolling (play money, one round). Check: a probe that presses Roll then reads the result line's top against 844 px.
+5. Game-to-lobby round trip: the lobby's filter choice ("Slots") survives a visit to a game and back (a player's place is kept). Check: set Slots, open dice, press "← Lobby", read the active filter. Record; fix only if it resets to "All games" and the fix is a single line in js/lobby.js.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: start item 3 (lobby category change distance at 390 by 844).
