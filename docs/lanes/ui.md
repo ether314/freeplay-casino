@@ -31949,4 +31949,5 @@ Queue, each with its files and check:
   4. Mines: Start is hidden while a round is live and shown after cash out. Check: Start `hidden` true after Start, false after Cash out.
   5. Slots: the Spin button is disabled during a spin. Check: `.btn-spin` disabled during the spin, enabled after.
 - Next: item 1 of set 421 (roulette Spin disabled while the wheel turns).
+- 2026-12-04: set 421 closed. Item 1 PASS, with a correction: roulette Spin is disabled during the spin and stays disabled after it, because the round spends the bet and the total is then zero; it re-enables when a new bet is placed (spin needs total > 0). Item 2 PASS (keno Play disabled during the draw, enabled after). Item 3 PASS (dice Roll disabled while rolling, enabled after). Item 4 PASS (mines Start hidden during a live round, visible after the round ends). Item 5 PASS (slots Spin disabled during the spin, enabled after).
 
