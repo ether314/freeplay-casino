@@ -30,7 +30,9 @@ server.listen(0, '127.0.0.1', async () => {
   try {
     // WIDTH sets the phone width (default 390); the page must not scroll sideways at any width
     const width = Number(process.env.WIDTH) || 390;
-    const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 2 });
+    // HEIGHT sets the viewport height (default 844); the Vault Rush board is measured at 720 for the landscape check (UI-L246)
+    const height = Number(process.env.HEIGHT) || 844;
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
     // the play money starts at 10000 coins (₿100.00): at the ₿5.00 bet the balance is gone in about 20 spins, so the Hold & Win board (about 1 spin in 125) never came in MAX_SPINS.
     // The check raises the balance in the store's own saved state (freeplay.v1) before the page loads, only when no save exists (round-sixty-seven item RN).
     await page.addInitScript(() => { try { if (!localStorage.getItem('freeplay.v1')) localStorage.setItem('freeplay.v1', JSON.stringify({ balance: 1000000000 })); } catch {} });
@@ -85,6 +87,9 @@ server.listen(0, '127.0.0.1', async () => {
     const respins = ((await page.locator('.hw-respins').first().textContent()) || '').replace(/\s+/g, ' ').trim();
     const total = ((await page.locator('.hw-total').first().textContent()) || '').trim();
     console.log(`respins: "${respins}"; total: "${total}"`);
+    // the Hold & Win cells: the smallest cell (px) at this viewport, so a board too small to tap shows here
+    const cells = await page.evaluate(() => [...document.querySelectorAll('.hw-cell')].map((e) => { const b = e.getBoundingClientRect(); return [b.width, b.height]; }));
+    if (cells.length) console.log(`hold & win cells at ${width}x${height}: ${cells.length}; smallest ${Math.min(...cells.map((c) => c[0])).toFixed(0)} x ${Math.min(...cells.map((c) => c[1])).toFixed(0)} px`);
     await page.evaluate(() => {
       const w = document.querySelector('.hw-wrap');
       if (w) w.scrollIntoView({ block: 'center' });

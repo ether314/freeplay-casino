@@ -10407,3 +10407,13 @@ Queue, three-hundred-and-eightieth (2026-12-04)
 1. Band check at 1366 by 768, DPR 1 (the 1x tile's diamond-144 after the queue 379 fix): `SIZES=1366x768@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 2. Band check at 1600 by 900, DPR 1 (a 1x size not in the default list): `SIZES=1600x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1280 by 720, DPR 1.5 (repeat of the sins part, killed by a restart in queue 333): `SIZES=1280x720@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+
+Queue, three-hundred-and-eightieth, results (2026-12-04)
+1. Band check at 1366 by 768, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 28 copies). Confirms the diamond-144 fix on a 1x laptop.
+2. Band check at 1600 by 900, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 17 copies).
+3. Band check at 1280 by 720, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 27 copies). No restart this time.
+
+Queue, three-hundred-and-eighty-first (2026-12-04)
+1. Band check at 1280 by 800, DPR 1.25 (a size not in the default list): `SIZES=1280x800@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Band check at 1440 by 900, DPR 1 (a 1x size not in the default list): `SIZES=1440x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1366 by 768, DPR 2 (a 2x laptop not in the default list): `SIZES=1366x768@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
