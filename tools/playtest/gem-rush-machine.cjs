@@ -44,7 +44,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(sprites.every((s) => s.w > 0), 'every HD sprite has loaded (no broken picture)');
     // the cabinet frame is the Blender-rendered ring (tools/assets/gemrush-frame.py), used as a 9-slice border
     const frame = await page.$eval('.machine-gem-rush .frame', (f) => getComputedStyle(f).borderImageSource);
-    check(frame.includes('gemrush-frame.'), 'the cabinet frame is the Blender-rendered ring (border-image)');
+    // the base frame's copy per density is gemrush-frame-band-<W>.webp (queue 428 item 12); the 1024 px gemrush-frame.webp is its reference
+    check(/gemrush-frame(-band-\d+(-lossless)?)?\.webp/.test(frame), 'the cabinet frame is the Blender-rendered ring (border-image)');
     const frameOk = await page.evaluate(async () => (await fetch('assets/machine/gemrush-frame.webp')).ok);
     check(frameOk, 'the rendered frame file is served');
     const plaque = await page.$eval('.machine-gem-rush .plaque', (p) => getComputedStyle(p).borderImageSource);
@@ -56,7 +57,8 @@ server.listen(0, '127.0.0.1', async () => {
     const glass = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').backgroundImage);
     check(glass.includes('reel-glass.'), 'the reel glass is the GIMP-painted overlay');
     const bezel = await page.$eval('.machine-gem-rush .frame', (x) => getComputedStyle(x, '::after').borderImageSource);
-    check(bezel.includes('window-bezel.'), 'the window bezel is the Blender-rendered gold ring');
+    // the bezel's copy per density is window-bezel-<W>.webp (queue 428 item 9); window-bezel.webp is its fallback
+    check(/window-bezel(-\d+)?\.webp/.test(bezel), 'the window bezel is the Blender-rendered gold ring');
     const logo = await page.$eval('.machine-gem-rush .logo', (x) => getComputedStyle(x).backgroundImage);
     check(/logo-gem-rush(-\d+)?\./.test(logo), 'the title is the Blender-rendered 3D gold logo');
     const stage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
@@ -1675,7 +1677,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!mid && mid.cls.includes('stack-3') && mid.bg.includes('coin-stack-3'), `at a middle bet the TOTAL BET stack is three coins (${mid?.cls}; ${String(mid?.bg).slice(-30)})`);
     for (let k = 0; k < 4; k++) await page.locator('button.step[aria-label="Raise bet"]').first().click();
     const high = await stackAt();
-    check(!!high && !high.cls.includes('stack-1') && !high.cls.includes('stack-3') && /coin-stack(-40|-80)?\.webp/.test(high.bg), `at the highest bet the TOTAL BET stack is the five-coin stack (${high?.cls}; ${String(high?.bg).slice(-30)})`);
+    check(!!high && !high.cls.includes('stack-1') && !high.cls.includes('stack-3') && /coin-stack-(24|40|56|80|96|128)\.webp/.test(high.bg), `at the highest bet the TOTAL BET stack is the five-coin stack (${high?.cls}; ${String(high?.bg).slice(-30)})`);
     for (let k = 0; k < 6; k++) await page.locator('button.step[aria-label="Lower bet"]').first().click();
     // PM (round-fifty-nine item PM): the win line pulses once while a win stands; reduced motion stops it
     const pulsePM = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.win-lines'); if (!c || !w) return null; c.classList.add('winning'); const n = getComputedStyle(w).animationName; c.classList.remove('winning'); return n; });
@@ -1732,7 +1734,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
     const frameBaseXA = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush .frame'); return f ? getComputedStyle(f).borderImageSource : null; });
-    check(!!frameBaseXA && frameBaseXA.includes('gemrush-frame.webp'), `the base Gem Rush frame keeps its gold (border-image ${frameBaseXA})`);
+    check(!!frameBaseXA && /gemrush-frame(-band-\d+(-lossless)?)?\.webp/.test(frameBaseXA) && !frameBaseXA.includes('boost'), `the base Gem Rush frame keeps its gold (border-image ${frameBaseXA})`);
     const stackBaseXB = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush .hud-cell.bet'); return c ? getComputedStyle(c, '::before').filter : null; });
     check(stackBaseXB === 'none', `the base coin stack keeps its gold (filter ${stackBaseXB})`);
     const plaqueBaseXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
