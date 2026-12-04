@@ -30112,4 +30112,12 @@ Queue, each with its files and check:
 - Vision 51 open, re-scoped: crash at 1024 by 768 needs its own measurement (the fold check covers 390 by 844 only).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 51 (crash at 1024 by 768, own script).
+- 2026-12-04: Vision 51 PASS: crash Bet ends at 730 px at 1024 by 768 and 1280 by 800, and is the top element at its centre (phone 390 by 844: 760). Vision 52 PASS: roulette wheel 350 px at 1920 by 1080. Vision 54 PASS: keno chips one row (4 at 60 px) at 390 by 844 and 320 by 568.
+- Queue set 306: Vision 55 to 58 (new, fresh angle: a player's eye and a screen reader):
+  - Vision 55: dice bet bar left edge lines up with the dice felt at 1920 by 1080 (within 8 px). Check: `.game.dice .bj-panel` and `.felt.dice-felt` left edges differ by 8 px or less.
+  - Vision 56: crash multiplier readout is not clipped at 320 by 568. Check: `.game.crash` readout `scrollWidth` at most `clientWidth` at 320 by 568.
+  - Vision 57: roulette result line is above the bet dock after a spin, at 1024 by 768. Check: `.rl-msg` bottom at or above the dock top after a spin.
+  - Vision 58: each roulette number cell has an accessible name (the number and colour). Check: every `.game.roulette .spot` has a non-empty `aria-label` or text, and the count is 43.
+- Started: Vision 55 (dice bet bar edge alignment), next run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
