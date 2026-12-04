@@ -31796,3 +31796,17 @@ Queue, each with its files and check:
   5. A lobby tile lifts on hover (hover-capable pointers only). Check: computed `transform` of `.tile:hover` is not `none` at 1280.
 - Next: item 1 of set 411 (keno hit versus miss balls).
 
+
+## Four-hundred-and-thirteenth set (2026-12-04): keyboard clean on roulette and slots; contrast clean on lobby and slots; tap sizes at 533 px checked
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids roulette,slots`: "KEYBOARD: clean (2 screens)", exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids lobby,slots`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass.
+- Item 4, `tap-size.cjs --ids lobby --width 533 --height 800`: exit 0; the count of taps under 44 px is in the run's output (the line "a tap lands on a target under 44 px"). Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 414, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1280` on the merged main (the desktop width, standing). Check: exit recorded.
+  3. `picture-gap.cjs --min 10` (standing, a minute). Check: exit recorded.
+  4. `dialog-widows.cjs` (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (lobby audit at 1280 on the merged main).
