@@ -25396,6 +25396,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The PLAY text on the 280 tiles is dark brown (rgb 43, 23, 0) at 16 px bold over the gold tile face; the check passes, and no CONTRAST_EXEMPT entry was added. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifty-first set, Vision item 2 (progress "Your numbers" level bar height at 320 px).
+
+## Fifty-first set (2026-12-04): Vision items 2 and 3 checked
+- Item 2 (progress level bar at 320 px): `.pg-bar` is 254 by 10 px on the progress page at 320 by 568, above the 8 px floor. No change.
+- Item 3 (game header return text at 320 px): `audit --ids dice,roulette,slots --widths 320`: `AUDIT: clean (3 game screens and the lobby)`, exit 0. The return text does not clip or overflow. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-second set, Vision item 4 (lobby search field height and clear button tap size at 320 px), with `audit --ids lobby --widths 320` and a probe for the field and clear button.
 - 5. Text widows at 320 by 568 (`text-widows.cjs --widths 320 --height 568`, the new `--height` option, default 844 unchanged): 1550 paragraphs and titles, 0 one-word last lines, exit 0. Pass.
 - Twenty-sixth set done.
 
