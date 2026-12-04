@@ -1,3 +1,7 @@
+## UI lane: the Hi-Lo Boost rules note ends on a full line at phone widths
+
+The rules note under Hi-Lo Boost now ends "The odds favor the player." instead of a lone "Player-favored.", which sat alone on the last line at 360 px wide. The return (102%) is unchanged.
+
 ## UI lane: Lucky Numbers' Draw button is in view on phones
 
 On a 390 by 844 phone the Draw button sat 42 px below the first screen, under the stat strip and the number grid. The stat strip, the gaps and the number grid are a little tighter on short phones, so Draw is in view with its numbers; the number squares stay at the 44 px target.
