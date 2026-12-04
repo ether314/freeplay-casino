@@ -29357,3 +29357,10 @@ Queue, each with its files and check:
   4. Roulette at 390 screenshot reviewed (the phone dock is unchanged by UI-L271-1). Check: screenshot and review recorded.
   5. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
 - Next: item 2 (keno dock width at 1280).
+
+## Two-hundred-and-sixty-eighth set (2026-12-04): Vision 11-1 (keno result line after a round) shipped
+- Angle: the result line after a round, at 390 by 844 (not at rest). Dice's result stays in view (410 to 434 px). Keno's did not: 831 to 879 px after a play, partly off screen.
+- Fix: one `scrollIntoView({ block: 'nearest' })` at the end of keno's `play()` (UI-V11-1), with the existing keno scroll padding. After: result at 584 to 608 px and the top element at its centre, so the bet bar does not cover it.
+- Check: `node tools/lane/ship.cjs --smoke keno,dice,slots` plus this probe (round, then the result line in view and not covered).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the rest of the new Vision angle: slots, roulette and crash results after a round at 390 (same check).
