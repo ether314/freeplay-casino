@@ -29494,3 +29494,14 @@ Queue, each with its files and check:
   4. Keno at 390 by 844 after set 272: `audit.cjs --ids keno --widths 390` exits 0 (regression).
   5. Any fix from items 1–3: `audit.cjs contrast --ids pickthree --widths 1280` exits 0.
 - Next: item 1 (pick three spacing measured).
+
+## Two-hundred-and-sixty-ninth set (2026-12-04): results after a round at 390 measured; new angle queued
+- Roulette result after a spin at 390 by 844: "25 red. No win this time." at 259 to 289 px, in view. Pass; no change.
+- The after-a-round angle is closed: dice, crash, slots (rest position) and roulette pass; keno was fixed (UI-V11-1, c024b9d4).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 16 (new): keno's result line at 320 by 568 (the smallest phone) is in view after a round. Check: the probe from set 268 at 320 by 568 reports the line in view.
+- Vision 17 (new): roulette's result line at 320 by 568 is in view after a spin. Check: the same probe at 320 by 568 reports it in view.
+- Vision 18 (new): dice's result line at 320 by 568 is in view after a roll. Check: the probe at 320 by 568 reports it in view.
+- Vision 19 (new): crash's multiplier at 320 by 568 is in view during a climb. Check: the crash probe at 320 by 568 reports the multiplier readout in view while it climbs.
+- Vision 20 (new): slots' win line at 320 by 568 is in view at rest. Check: the slots probe at 320 by 568 reports `.win-lines` in view.
+- Next: Vision 16 (keno's result line at 320 by 568).
