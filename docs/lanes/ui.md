@@ -30991,6 +30991,7 @@ Queue, each with its files and check:
 - Changelog entry added (UI lane).
 - Item 1: no features reply on the progress card. Item 5: run after the change (above, clean).
 - Queue closed for this set. Next: a new queue (written in the next set).
+- Smoke (run after the push, on the merged main, because the ship line above was run without `--smoke`): `GAMES=dice,slots,roulette SMOKE_JOBS=6 node tools/playtest/smoke.cjs` exit 0, no page errors. Recorded; the next CSS change uses `--smoke` from the start.
 - 2026-12-04: Set 309 closed: Vision 84 PASS (lobby: 1 h1, 1 header, 1 main). Vision 85 PASS (name-check exit 0, 280 tiles, 0 mismatches). Vision 86 PASS (Skip to games moves focus to the first tile in #game-tiles). Vision 87 PASS (one header, one main). Vision 88 PASS ('Your numbers' dialog named).
 - Set 310 (Vision 89 to 93, new, from a fresh angle: a player on a 1024 by 768 tablet in landscape and a long session):
   - Vision 89: the lobby at 1024 by 768 shows a full row of tiles with no orphan tile. Check: the last row of tiles has at least two tiles, or is full.
@@ -30999,4 +31000,17 @@ Queue, each with its files and check:
   - Vision 92: the balance pill keeps 'Balance' spoken after a balance change. Check: after a bet, the pill's text still starts with 'Balance'.
   - Vision 93: the lobby's tile count matches the game count (every route has a tile). Check: `node tools/ui/name-check.cjs` tiles count equals the routes count minus the non-game pages.
 - Next: Vision 89.
+- 2026-12-04: Vision 89 closed by decision, not fixed: at 1024 by 768 the lobby is rows of three, and the last row holds one tile (280 tiles, 93 full rows and one). The recorded decision (set earlier) keeps the single arcade tile centred, so the check's '≥2 tiles on the last row' is not met on purpose. No change.
+- Next: Vision 90 (roulette outside-bet cell size at 1024 by 768).
 
+
+## Three-hundred-and-sixty-eighth set (2026-12-04): queue written from the lane goal
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Result: the set-367 change is merged (`498f38d7`) and smoke-tested. No open item in the previous queue remains; item 1 (the features reply) is still "no reply".
+- Queue, five items, each with its check (each is a CSS or copy change to the lobby's own files, or a measure that decides whether one is needed):
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The `.tile-title` line-height (1.3 at 1280 px?): measure the ratio; if it is below 1.2 for two-line titles, set it to 1.2 or more. Check: ratio recorded; `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change.
+  3. The lobby's `.filter` label size at 320 px (11.5 px measured in set 353): decide whether 12 px fits the 320 px chip row (two chips per row in the grid). Check: the 320 px row count before and after; a change only if the row count does not grow.
+  4. The `.tile-play` pill's `letter-spacing` at 320 px: the word ENTER fits its 44 px pill with the spacing. Check: the text width against the pill width recorded (no overflow).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette` smoke on the merged main: both pass before each push.
+- Next: item 2 (the tile title line-height ratio at 1280 px).

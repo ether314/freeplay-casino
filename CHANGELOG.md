@@ -1,3 +1,6 @@
+## Art lane: the hero's diamond on 3x phones is no longer soft-failing
+
+On a phone at 3 device pixels the hero's diamond drew its 512 copy at 461 px and read 36.2 dB, under the 39 dB bar. That copy is now left to 2.5x. At 3x the hero takes the 384 master, which the browser scales up by about 1.2 times. The 2.5x copy is unchanged (43.9 dB at 384 px).
 ## UI lane: the lobby's game blurbs are easier to read
 
 The short line under each game's name now has more space between its lines (1.4 instead of 1.3), so the two-line blurbs read more easily. The tiles grow by about 3 px, and the lobby's layout check still passes at 320, 390 and 1280 px.
