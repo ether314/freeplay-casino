@@ -34789,6 +34789,11 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 2 next: move the TOTAL BET label out of the row at 320 px only (a 320 media rule in `css/app.css`, or the markup in roulette.js:286 if the rule cannot reach it). The game file is the games lane's, so this is a cross-lane change.
 - Next: set 523 item 2 (320 px layout probe after the change).
 
+- Item 2 decision (2026-12-04), recorded before any edit. Widths at 320 px: the usable row is about 248 px (268 minus padding). Button widths measured: label 90, amount 67, Undo 68, Clear 68, Repeat last 114, Spin 98.
+  - Rejected A: move the label to its own full-width row. Rows become label / amount+Undo+Clear / Repeat last+Spin: still three rows, so the wheel cover does not change (set 516 found the same).
+  - Rejected B: hide the label at 320 px. It is the only text saying what the amount is, so it stays.
+  - Chosen C: at 320 px only, the words "last" in "Repeat last" are hidden (a span in roulette.js:286 that CSS hides at 340 px and under). Then the row is "TOTAL BET ₿0.00 Undo" (about 241 px) and "Clear Repeat Spin" (about 246 px): two rows. At 390 px and wider the text is unchanged, so no copy changes for players who see the full width.
+  - Check for C: a probe at 320 by 568 reads two bet-line rows, and `sticky-cover.cjs --ids roulette --viewports 320x568` reports the new cover figure, recorded here either way.
 
 
 ## Five-hundred-and-fifty-third set (2026-12-04): closes set 552; queues set 553 (Vision pass 9: five new items)
