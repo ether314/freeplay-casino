@@ -1,3 +1,7 @@
+## UI lane: Dice's Roll button sits above the phone fold
+
+On a 390 by 844 phone, Roll for Dice ended 1 px above the fold, so the fold check flickered and Roll had no room to spare. The bet panel's top margin is 8 px on phones now, and Roll ends 8 px higher.
+
 ## UI lane: The lobby's tile blurbs are set in the lobby's serif
 
 The blurb under each game's name now uses the lobby's EB Garamond, at 14 px, as the lobby's prose does. Two lines still fit each tile, and fewer blurbs run to three lines on a phone.
