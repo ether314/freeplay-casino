@@ -35448,6 +35448,23 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Any defect becomes set 545. A clean pass ends this set with no code change.
 - Next: set 544 item 1 (`return-text.cjs --paytable`).
 
+### Set 544 results (2026-12-04)
+- Item 1, `return-text.cjs --paytable`: 10 Paytable returns checked, 0 mismatches, exit 0. Pass.
+- Item 2, `title-check.cjs`: 280 game titles name their game, 0 mismatches, exit 0. Pass.
+- Item 3, read the Slots Paytable at 390 by 844 (`paytable-slots-544-390x844.png`): title, the symbol table with the 3, 4 and 5 columns, the Star rule and the return box all in view and inside the dialog. No defect found.
+- Item 4, Roulette has no Paytable control (its rules are the header subtitle and the note), the same as Keno. Recorded as "no control"; nothing to read.
+- Item 5: no defect, no code change.
+
+## Set 545 (2026-12-04): the Crash Boost and Plinko header copy at 320 by 568, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the header copy on the boost games carries the return ("102% return") and the rules; those lines have been read at 390 but the 320 by 568 header is measured here.
+1. `node tools/ui/return-text.cjs --lobby` exit 0. Check: exit 0, or each mismatch named.
+2. `node tools/ui/small-text.cjs --below 11 --width 320 --ids crashboost,plinkoboost` count recorded. Check: the count is written in the notes.
+3. Read the Plinko Boost header at 320 by 568 (HTTP screenshot). Check: the note records each defect, or "none".
+4. `node tools/ui/tap-size.cjs --ids plinkoboost,crashboost --width 320` exit 0. Check: exit 0.
+5. Any defect from item 3 becomes set 546. A clean pass ends this set with no code change.
+- Next: set 545 item 1 (`return-text.cjs --lobby`).
+
 ## Five-hundred-and-seventy-second set (2026-12-04): closes set 571; queues set 572 (sound label, keno return line, standing audit)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 571 results: item 1 PASS (already built before this set): the no-match line "No games match “zzzz”. Clear search" is visible at 390 with 0 px overflow; the count line above the field also reports the zero result. The line sits at 909 px, below the fold at 390 by 844, so the count line is the one seen first; not changed. Item 2 CHANGED: the press on an unselected filter changed nothing (background, border, shadow and transform all matched idle; the first probe had the target off-screen, a probe error). Decision: a press colour (UI-F571-1, css/app.css): border rgba(227,180,94,0.75) and a gold tint fill while `:active`, unselected filters only. Measured after the change: the border goes from rgba(218,178,98,0.28) to rgba(227,180,94,0.75) on press. Item 3 PASS: the six lobby art slots are 188 px tall at first paint and after the network is idle. Audits: `audit.cjs --widths 390` clean; `audit.cjs contrast` clean (564 screens at 390 and 1280). Changelog entry added.
