@@ -25440,3 +25440,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab from the lobby's top: the first `.tile` takes focus with `:focus-visible` and a solid 3 px white outline, rgb(255, 255, 255). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the fifty-fifth set, Vision item 2 (the lobby crown's tap size at 320 px, if it links anywhere).
+
+## Fifty-fifth set (2026-12-04): Vision item 2 checked (lobby crown at 320 px)
+- The crown is the header's `.brand` link to `#/`: 44 by 44 px at 320 by 568. The sound, sound-panel and "Your numbers" controls are also 44 px tall. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-sixth set, Vision item 3 (filter pill contrast at 390 px, `contrast --ids lobby --widths 390`, background run with one pid wait).
