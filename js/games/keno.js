@@ -129,7 +129,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
       const isHit = picks.has(n);
       if (isHit) hits.add(n);
       cells[n].classList.add('drawn', isHit ? 'hit' : 'miss');
-      drawn.append(h('span', { class: 'kn-ball' + (isHit ? ' hit' : ''), text: String(n) }));
+      drawn.append(h('span', { class: 'kn-ball' + (isHit ? ' hit' : ''), text: String(n) }, isHit ? h('span', { class: 'sr-only', text: ' (your pick)' }) : null)); // UI-V111-1 (cross-lane change for the games lane): a hit is named in the text, not only by its colour
       sfx('tick');
       if (!reducedMotion()) await sleep(DRAW_MS);
     }

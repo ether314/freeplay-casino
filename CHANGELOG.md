@@ -1,3 +1,26 @@
+## UI lane: the lobby's chips and blurbs get more contrast when the system asks for it
+
+With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text, the game screens' ghost buttons and coin pills, and the progress card and the search box get a solid gold edge. The default look is unchanged.
+## UI lane: a revealed Mines safe cell is named safe
+
+A revealed safe cell in Mines was named only by its position ("Cell 1"). It now reads "Cell 1, safe" for screen readers. The board looks the same.
+
+## UI lane: keno's matching balls are named for screen readers
+
+A drawn keno ball that matches one of your picks was marked only by its colour. A screen reader now hears "(your pick)" after its number. The board looks the same.
+
+## UI lane: a screen reader says the colour of each roulette number
+
+Each number on the roulette board is now named with its colour ("Bet on 3, red"). Before, the colour was only shown visually. Outside bets are unchanged.
+
+## UI lane: the win banner stops its rays when reduced motion is on
+
+With reduced motion turned on, the win banner's spinning rays and pulsing glow kept moving. They now stop. Without reduced motion nothing changes.
+
+## UI lane: roulette's recent results are a named group for screen readers
+
+The strip of recent roulette results had no name, so a screen reader heard loose numbers. It is now named "Recent results".
+
 ## Art lane: the hero's diamond on 3x phones is no longer soft-failing
 
 On a phone at 3 device pixels the hero's diamond drew its 512 copy at 461 px and read 36.2 dB, under the 39 dB bar. That copy is now left to 2.5x. At 3x the hero takes the 384 master, which the browser scales up by about 1.2 times. The 2.5x copy is unchanged (43.9 dB at 384 px).
