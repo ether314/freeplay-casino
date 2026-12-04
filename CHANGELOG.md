@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush diamond reel is sharper on a 1920 by 1080 screen
+
+The diamond on Gem Rush's reels drew a 160 copy at 146 pixels on a 1920 by 1080 screen at 1x (40.6 dB against its master). It now draws a 192 copy (46.7 dB). The layout is unchanged.
+
 ## Art lane: the dice are sharper on 1.5x to 2x screens
 
 A die drew a 192 copy at 1.75 device pixels (40.4 dB against its PNG master, at 167 pixels). It now draws the 288 copy (42.9 dB) at 1.5x to 2x. The layout is unchanged.
