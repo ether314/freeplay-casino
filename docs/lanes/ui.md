@@ -27350,4 +27350,9 @@ Queue, each with its files and check:
 - Item 2 PASS: tap-size on the lobby at 320 by 568: 32 pointer targets checked, 0 under 44 px.
 - Item 3 PASS: "Clear search" focused by Tab shows a solid 3 px outline at 390.
 - Next: item 4 (Paytable Close reached by Tab from its last paragraph on slots at 390).
+- Item 4 PASS (390, slots Paytable): the dialog's only tab stop is Close; Tab keeps focus on Close.
+- Item 5 PASS (320 by 568): the count line "68 games match “dice”" is one line (21 px tall).
+- Seventy-second set complete: all five items pass.
+- Next: seventy-third set. Write five new Vision items from the lane goal with checks, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
