@@ -26004,3 +26004,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Progress page "Claim" buttons at 390 px: the gold button stays inside its card (2D containment probe).
   5. Arcade hub: the "← Lobby" link's focus outline on Tab at 390 px is solid 3 px.
 - Next: the hundred-and-fourteenth set, Vision item 1 (arcade "Arcade bests" heading line count at 320 px).
+
+## Hundred-and-fourteenth set (2026-12-04): Vision item 1 checked ("Arcade bests" heading at 320 px)
+- The heading is on the progress page, not the arcade hub (the item's route was off; the text is "Arcade bests · 0 plays"). At 320 by 568 it renders on 1 line. The check (no third line) passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifteenth set, Vision item 2 (progress chip-history row text at least 14 px at 390 px).
