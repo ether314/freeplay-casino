@@ -32769,3 +32769,19 @@ Queue, each with its files and check:
   4. Dialog widows after the merges. Check: `node tools/ui/dialog-widows.cjs`, exit 0.
   5. Standing: layout audit at 1280 on the merged main. Check: `node tools/ui/audit.cjs --widths 1280`, exit 0.
 - Next: item 1 of set 453 (lobby filter tabs at 390 px).
+
+## Four-hundred-and-fifty-sixth set (2026-12-04): closes set 453; all five pass; queues set 454
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `tap-size.cjs --width 390 --ids lobby`, 23 targets, 0 under 44 px; the search clear is counted (1).
+- Item 2 PASS (measured): the lobby search box is 46 px tall at 320 px.
+- Item 3 PASS: `arcade-hud.cjs --widths 390`, 9 routes, no overflow or null text.
+- Item 4 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- Item 5 PASS: `audit.cjs --widths 1280`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 454, five items, each with its check:
+  1. Lobby tiles at 390 px: each tile's PLAY button 44 px or taller. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby`, exit 0 (the tool counts the tile buttons).
+  2. Roulette at 1280 by 720: the Spin button in view. Check: probe `#rl-spin` or the Spin button's bottom at 1280 by 720 is at or above 720 px; record.
+  3. Dice at 1280 by 720: the Roll button in view (see set 393). Check: the same probe; record.
+  4. Keno at 1280 by 720: the Play button in view. Check: the same probe; record.
+  5. Standing: keyboard on the lobby after the merges. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+- Next: item 1 of set 454 (lobby tile PLAY buttons at 390 px).
