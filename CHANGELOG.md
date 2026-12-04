@@ -1,3 +1,7 @@
+## UI lane: Roulette's bet dock and wheel are smaller on short phones
+
+- On screens 600 px tall or less, the Roulette bet dock is 172 px (was 206 px), with 44 px chips and tighter spacing, and the wheel is 190 px (was 358 px at 390 wide). The wheel now sits above the dock; Spin stays on screen (ends at 560 px at 390 by 568). Taller phones are unchanged. (UI-L514-1 and UI-L514-2, `css/app.css`.)
+
 ## UI lane: European Roulette Boost states its return in the header
 
 - The header reads "Single zero · 36.74:1 straight-up · 102% return", matching its lobby tile and its header on the other screens. It had no return on screen before. (UI-L504-1, one copy line in `js/games/roulette-boost.js`, cross-lane.)
@@ -63,6 +67,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
+
+## Art lane: the reel diamond is sharp on landscape windows 731 to 760 px wide at 1.25x
+
+On a landscape phone 731 to 760 px wide at 1.25x density, the reel diamond drew a copy that read 39.0 dB, under the bar. It draws a 222 px copy there now, which reads 50.5 to 51.2 dB (`js/games/slots.js`, the diamond only; cross-lane change for the games lane). Windows 730 px and narrower are unchanged.
 
 ## Art lane: the SPIN bar has no gap at 179.5 percent scaling on landscape windows 601 to 760 px wide
 At a density of 1.795 the SPIN bar drew a copy that read 38.3 dB, under the 39 dB bar, because the copies for 1.5 to 1.79 and for 1.8 to 2.19 left 1.795 between them. The two bands now meet at 1.8, and the bar reads 45.6 dB there. The layout is unchanged.
