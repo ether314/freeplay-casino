@@ -1,3 +1,7 @@
+## UI lane: the lobby's chips and blurbs get more contrast when the system asks for it
+
+With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text. The default look is unchanged.
+
 ## UI lane: keno's matching balls are named for screen readers
 
 A drawn keno ball that matches one of your picks was marked only by its colour. A screen reader now hears "(your pick)" after its number. The board looks the same.
