@@ -31181,6 +31181,15 @@ Queue, each with its files and check:
 - Item 3 (fold-check) and item 5 (widows) : widows measured again at 320, 390 and 1280: exit 0, 4647 measured, 0 one-word last lines. Pass.
 - Item 1: no features reply on the progress card.
 - Next: item 3 (`fold-check.cjs` on the lobby's first screen at 390 by 844).
+
+## Three-hundred-and-eightieth set (2026-12-04): `prefers-contrast: more` added for the lobby (UI-V380-1); fold check 0; landscape limit recorded
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, `fold-check.cjs` on every route at 390 by 844: 283 routes, 277 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band. Pass.
+- Finding: the lobby had no `prefers-contrast` rule (`forced-colors` is handled at css/app.css line 108). Under "more contrast" the chips' edge (`rgba(218, 178, 98, 0.28)`) and the blurbs (`rgb(217, 207, 191)`) stayed at their default values.
+- Change (css/app.css, end of file, UI-V380-1): `@media (prefers-contrast: more) { body .filter { border-color: var(--gold2); } body .tile-blurb { color: #fff6e4; } }`. Measured with the preference on: chip edge `rgb(248, 223, 156)`, blurb `rgb(255, 246, 228)`. The default values are unchanged (measured with the preference off).
+- Check: `audit.cjs --ids lobby --widths 320,390,1280` run before the push (result in the ship line). Changelog entry added (UI lane).
+- Queue for set 381 (the next, written here): 1. features reply check; 2. `prefers-contrast: more` on a game screen (dice) at 390: the game's own chips and buttons (measure the border colour); 3. `forced-colors` on the lobby tile focus (already in the block, measure the Highlight outline at 390); 4. the progress card under `prefers-contrast: more` (its panel border); 5. `audit.cjs --ids lobby --widths 320,390,1280` and smoke on dice, slots and roulette before each css push.
+- Next: item 2 of set 381 (the dice screen under "more contrast" at 390 px).
 - 2026-12-04: Vision 113 FIXED (UI-V113-1, cross-lane line): a revealed mines safe cell read 'Cell 1'; now 'Cell 1, safe'. Audit mines, minesboost at 390, 1280: clean. Set 314 closed (109 to 113).
 - Queue empty. Next: write set 315 (five new Vision items) and start the first.
 

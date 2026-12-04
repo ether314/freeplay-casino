@@ -1294,3 +1294,6 @@ body .filter:active { transform: translateY(2px); }
 
 /* UI-V99-1: the win banner rays turn for 18 s and the glow pulses; motion.css does not cover them, so reduced motion stops them here */
 @media (prefers-reduced-motion: reduce) { .bw-rays, .bw-glow { animation: none !important; } }
+
+/* UI-V380-1: with prefers-contrast: more, the category chips get a solid gold edge and the tile blurbs a brighter text; the default look is unchanged */
+@media (prefers-contrast: more) { body .filter { border-color: var(--gold2); } body .tile-blurb { color: #fff6e4; } }
