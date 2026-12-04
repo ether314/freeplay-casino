@@ -80,7 +80,7 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
 ## Art lane: the bet stack's coins are sharper on 1.5x and 2.5x desktops
 
-On a desktop wider than 900 px, the five-coin stack in the bet cell was drawn from a copy that stretched it to about 1.7 times its box on a 1.5x or 2.5x screen. Those screens now take a 64 px copy at 1.5x and a lossless 96 px copy from 2.5x to 3.5x, which draw at 0.9 to 1.4 times. Phones, the 900 px and narrower windows, and the 2x desktop are unchanged.
+On a desktop wider than 900 px, the five-coin stack in the bet cell was drawn from a copy that stretched it to about 1.7 times its box on a 1.5x or 2.5x screen. Those screens now take a 64 px copy at 1.5x and a lossless 96 px copy from 2.5x to 3.5x, which draw at 0.9 to 1.4 times. On a desktop up to 900 px high, the stage shrinks the cell, and the coin there was drawn at up to 2.2 times its copy's size; each density band now takes its own copy, drawn at 1.5 times or less. Phones, the 900 px and narrower windows, and the 2x desktop above 900 px high are unchanged.
 
 ## Art lane: the Gem Rush Boost SPIN button is sharper on large desktop windows
 
