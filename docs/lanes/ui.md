@@ -30938,3 +30938,11 @@ Queue, each with its files and check:
   4. Vision: the game search input's height at 390 px (44 px or more). Check: the height recorded.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the section title and underline at 320 px).
+
+## Three-hundred-and-sixty-fifth set (2026-12-04): section title clear of the chips at 320 px; search input 46 px at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, "Gaming Floor" at 320 by 568 px: 22 px, box 1260 to 1294 px; the chip row starts at 1310 px, so the title is clear of the chips by 16 px. The 96 px gold rule sits under the title's left edge. Pass; no change.
+- Item 4, the game search input at 390 px: 46 px tall. Pass; no change.
+- Item 3 (touch-start `:active`): carried. Playwright's touchscreen API taps but does not hold a touch, so the measure needs a CDP touch-start with no end; it is queued for the next set rather than measured with a mouse, which would not show the touch path.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Next: item 3 (touch-start press via CDP `Input.dispatchTouchEvent`, touchStart only, then read `:active`).
