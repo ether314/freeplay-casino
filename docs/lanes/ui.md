@@ -33761,3 +33761,4 @@ Queue, each with its files and check:
   - Item 4 (balance pill text at 390 px, at least 14 px): 16 px. Pass.
   - Item 5 (lobby audit at 390 px): exit 0. Pass.
 - Set 481 item 2 stays open. Next: set 481 item 2 (find each game's odds-pill class, re-measure).
+- Set 481 item 2, partly measured (2026-12-04): the pay-class text at 390 px is dice 20 px (`dice-payout`, 1 element) and keno 13 px (`kn-pay`, 8 elements); both pass the 12 px floor. Roulette, Crash and Mines show no visible element with a "pay" class on load, so their odds text is not measured and not claimed. Item 2 stays open for those three; next step is to find where each one renders its odds (probably a table or a button label, not a pay class).
