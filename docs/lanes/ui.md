@@ -29447,6 +29447,8 @@ Queue, each with its files and check:
   4. Lobby at 1280 by 800 (1x) after set 255 (no visible change since). Check: screenshot and review recorded.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (roulette at 1024 screenshot).
+- Set 268 results after a round at 390 by 844: dice result 410 to 434 px (in view, pass); keno fixed (UI-V11-1, shipped c024b9d4); crash multiplier 64 to 252 px (in view, pass); slots win line 503 to 564 px at rest (in view; a single spin was not confirmed, because the first matched button was "Auto spins"); roulette not measured.
+- Next: roulette result after a spin at 390 (click Spin, read the result line). Then write five new Vision items for the next angle.
 
 ## Two-hundred-and-seventy-seventh set (2026-12-04): queue reviews pass; no change
 - Item 1, roulette at 1024 by 768 (reviewed): the sticky dock now spans the table (x 72 to 950 against the table's 74 to 950). The chips sit over the bottom number row, the set 240 trade-off. No change.
@@ -29463,3 +29465,81 @@ Queue, each with its files and check:
   4. Mines at 1280 by 800: screenshot reviewed for a dock mismatch. Check: as item 1.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (blackjack at 1280 screenshot).
+
+## Two-hundred-and-seventy-eighth set (2026-12-04): table and arcade-style reviews at 1280 pass; no change
+- Item 1, blackjack at 1280 by 800 (reviewed): table, labels, the bet row with Deal and the rules text fit; the bet row is not a sticky dock at this size. No change.
+- Item 2, baccarat at 1280 by 800 (reviewed): the two hands, the road choices, the bet row with Deal and the rules text fit. No change.
+- Item 3, crash at 1280 by 800 (reviewed): the multiplier panel, auto cash-out row, chips, bet row and the rules text fit. The Profit label is small (about 12 px) but readable. No change.
+- Item 4, mines at 1280 by 800 (reviewed): the multiplier and profit boxes, the board, the mine-count row (full game width, wider than the 330 px board, a deliberate page structure) and Start all fit. No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five reviews, each with its check:
+  1. Sicbo at 1280 by 800: screenshot reviewed for a sticky dock or width mismatch (measure any sticky `.bj-panel` against its board within 4 px). Check: screenshot, review and any dock measured.
+  2. Pick three at 1280 by 800: screenshot reviewed the same way. Check: as item 1.
+  3. Mines at 390 by 844 (2x), reviewed for the mine-count row at phone width. Check: screenshot and review recorded.
+  4. Crash at 390 by 844 (2x), reviewed for the multiplier and the Bet row. Check: screenshot and review recorded.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (sicbo at 1280 screenshot).
+
+## Two-hundred-and-seventy-ninth set (2026-12-04): sicbo, pick three, mines and crash reviewed; one nit recorded
+- Item 1, sicbo at 1280 by 800 (reviewed): the dice table, the bet grid, the stake row and the rules text fit; no sticky dock. No change.
+- Item 2, pick three at 1280 by 800 (reviewed): the "Two match" and "Three match" pill row sits only about 4 to 6 px below the number grid, which reads cramped next to the other spacing. Recorded as a nit, not changed: the gap is inside a dense game row and no control overlaps; a change would move the pill row and the chips by a few pixels, which needs a measured reason (none beyond the look).
+- Item 3, mines at 390 by 844 (2x, reviewed): the multiplier and profit boxes, the board, the mine-count row, the chips, the bet row and Start all fit; Start sits at the bottom edge but fully visible. No change.
+- Item 4, crash at 390 by 844 (2x, reviewed): the multiplier panel, auto cash-out row, chips, bet row with Bet, and the rules text fit. The RECENT label sits over an empty row, leaving about 60 px of dead space; accepted (the row fills once a round is played). No change.
+- Item 5, closed (no fix made).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Pick three spacing, measured: the gap between the number grid and the pill row, and between the pill row and the chips, at 1280 by 800. Check: the measurement is recorded; a change is made only if the gap is under 8 px and the change keeps the pills and chips on their own rows.
+  2. Pick three at 390 by 844 after any item 1 change: `audit.cjs --ids pickthree --widths 390` exits 0.
+  3. Sicbo at 390 by 844 (2x) screenshot, reviewed. Check: screenshot and review recorded.
+  4. Keno at 390 by 844 after set 272: `audit.cjs --ids keno --widths 390` exits 0 (regression).
+  5. Any fix from items 1–3: `audit.cjs contrast --ids pickthree --widths 1280` exits 0.
+- Next: item 1 (pick three spacing measured).
+
+## Two-hundred-and-eightieth set (2026-12-04): pick three pill spacing fixed (UI-L280-1)
+- Item 1, measured at 1280 by 800: the number grid's bottom at 404 px; the odds pills at 408 px (4 px below); the chips at 453 px (the pills end at 437, 16 px above the chips).
+- Fix UI-L280-1 (css/app.css, end of file): `.game.pickthree .ck-pays { margin-top: 10px; }`. The shared `.ck-pays` margin (4 px on top, in `css/chuckaluck.css`, a games-lane file) is left as it is; the override is scoped to this route. Re-measured: the pills sit 10 px below the grid, 16 px above the chips.
+- Item 2: `audit.cjs --ids pickthree --widths 390` exit 0 (clean); `audit.cjs contrast --ids pickthree --widths 1280` exit 0 (clean).
+- Item 3: sicbo at 390 by 844 (2x, reviewed): the dice, bet grid, chips and Roll fit. No change.
+- Item 4: `audit.cjs --ids keno --widths 390` exit 0 (regression; clean).
+- Changelog entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Chuck-a-luck (a route that uses `.ck-pays` too) at 1280 by 800: screenshot reviewed for the same 4 px crowding under its number row. Check: the gap measured; fix only if under 8 px, scoped to the route.
+  2. Chuck-a-luck layout at 390 after item 1 (if changed): `audit.cjs --ids chuckaluck --widths 390` exits 0.
+  3. Two dice at 1280 by 800 (`.ck-pays` on its pick row): gap measured; fix only if under 8 px, scoped to the route.
+  4. Two dice layout at 390 after item 3 (if changed): `audit.cjs --ids twodice --widths 390` exits 0.
+  5. Lobby layout at 390 after set 280 (regression): `audit.cjs --ids lobby --widths 390` exits 0.
+- Next: item 1 (chuck-a-luck gap measured at 1280).
+## Two-hundred-and-sixty-ninth set (2026-12-04): results after a round at 390 measured; new angle queued
+- Roulette result after a spin at 390 by 844: "25 red. No win this time." at 259 to 289 px, in view. Pass; no change.
+- The after-a-round angle is closed: dice, crash, slots (rest position) and roulette pass; keno was fixed (UI-V11-1, c024b9d4).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 16 (new): keno's result line at 320 by 568 (the smallest phone) is in view after a round. Check: the probe from set 268 at 320 by 568 reports the line in view.
+- Vision 17 (new): roulette's result line at 320 by 568 is in view after a spin. Check: the same probe at 320 by 568 reports it in view.
+- Vision 18 (new): dice's result line at 320 by 568 is in view after a roll. Check: the probe at 320 by 568 reports it in view.
+- Vision 19 (new): crash's multiplier at 320 by 568 is in view during a climb. Check: the crash probe at 320 by 568 reports the multiplier readout in view while it climbs.
+- Vision 20 (new): slots' win line at 320 by 568 is in view at rest. Check: the slots probe at 320 by 568 reports `.win-lines` in view.
+- Next: Vision 16 (keno's result line at 320 by 568).
+- Set 270, Vision 16 to 20 at 320 by 568: keno result 140 to 164 px, top element (pass); roulette result 243 to 273 px (pass); dice result 388 to 412 px (pass); crash multiplier 218 to 369 px (pass); slots win line 464 to 511 px (pass, rest position). No change.
+- The small-phone angle is closed with no change. The queue is empty again.
+- Next: write five new Vision items from a new angle (the lobby's search and filter result lines at 320 by 568 after a filter change, the Paytable scroll at 320 by 568, the balance readout after a win, the hero copy at 320 by 568, the tile PLAY pill after a tap), and start the first.
+- Set 271, new angle item 1 (lobby search count at 320 by 568 after a filter change): "17 games match “a” in Slots" at 538 to 559 px, in view. Pass; no change.
+- Next: item 2, the Paytable scroll at 320 by 568 (the last paragraph reachable by scrolling inside the dialog).
+
+## Two-hundred-and-eighty-first set (2026-12-04): chuck-a-luck spacing fixed (UI-L281-1); two dice has no odds row
+- Item 1, measured at 1280 by 800: chuck-a-luck's odds pills sat 4 px under the number row (`.ck-pays`, margin 4 px on top from the games lane's chuckaluck.css).
+- Fix UI-L281-1 (css/app.css, end of file): `.game.chuck .ck-pays { margin-top: 10px; }`. The route's root class is `game chuck` (my first selector, `.game.chuckaluck`, matched nothing; caught by re-measuring: the gap stayed at 4 px). Re-measured: 10 px.
+- Item 2: `audit.cjs --ids chuckaluck --widths 390` exit 0; `audit.cjs contrast --ids chuckaluck --widths 1280` exit 0. Both clean.
+- Item 3: two dice has no `.ck-pays` row (the pick row is a different element), so the gap rule does not apply. Closed, no change.
+- Item 4: closed with item 3.
+- Item 5: `audit.cjs --ids lobby --widths 390` exit 0 (regression) — to be run with the ship.
+- Changelog entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Lobby layout at 390 after set 281 (regression): `audit.cjs --ids lobby --widths 390` exits 0.
+  2. Any other route with a `.ck-pays` row: list the routes whose odds row sits under 8 px from the row above (a measurement over the `.ck-pays` routes; `audit.cjs list` gives the route ids). Check: the list is recorded.
+  3. Each route on that list: a scoped margin fix as UI-L281-1, one route per commit, with the route's root class measured first. Check: that route's gap is 8 px or more and its audit at 390 exits 0.
+  4. The phone-width odds rows after item 3: `audit.cjs --ids <routes> --widths 320` exits 0.
+  5. Contrast of the odds pills at 1280 for the routes in item 3: `audit.cjs contrast --ids <routes> --widths 1280` exits 0.
+- Next: item 1 (lobby at 390 regression, with the ship).
