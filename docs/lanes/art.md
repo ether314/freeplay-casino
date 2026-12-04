@@ -10387,3 +10387,8 @@ Queue, three-hundred-and-seventy-ninth (2026-12-04)
 1. Band check at 1280 by 800, DPR 1.5 (a repeat): `SIZES=1280x800@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1440 by 900, DPR 2 (a repeat): `SIZES=1440x900@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1920 by 1080, DPR 1 (a repeat): `SIZES=1920x1080@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-seventy-ninth, results (2026-12-04)
+1. Band check at 1280 by 800, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 9 copies).
+2. Band check at 1440 by 900, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 19 copies).
+3. Band check at 1920 by 1080, DPR 1: MISS, lobby diamond-128 drawn at 130 px read 36.6 dB. Fixed in js/lobby.js: the 1x tile source takes diamond-144 (41.8 dB at 128 px; 1280x800 and 1024x768 at 1x lobby still pass). Shipped with `--smoke dice,slots,lust`; the Paytable and sins parts at 1920 by 1080 passed. The 136 copy was rejected: 39.3 dB at 130 px, too close to the bar.
