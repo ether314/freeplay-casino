@@ -32248,3 +32248,11 @@ Queue, each with its files and check:
   4. Lobby keyboard after item 1. Check: `audit.cjs keyboard --ids lobby`, exit 0.
   5. Return text on the lobby after item 1. Check: `return-text.cjs --lobby`, exit 0.
 - Next: item 1 of set 433 (landscape lobby hero compaction).
+
+## Four-hundred-and-thirty-fifth set (2026-12-04): set 433 item 1 parked (landscape lobby at 740 by 360)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured with a probe at 740 by 360 (lobby children, top to bottom): hero 127 to 593 (466 px); section heading 617 to 747 (130 px; the filter tabs wrap); search row 757 to 803; first tile 819.
+- Attempt 1: `@media (orientation: landscape) and (max-height: 430px) { .hero-card { padding: 16px 20px; } }`. No effect: the hero stays 127 to 593. The height is the hero's copy in a column about 400 px wide, not its padding. Reverted with `git checkout -- css/app.css`.
+- Parked (kind 2, decision): reaching a first tile top at or above 600 px needs about 220 px out of the hero copy or the filter row. Both are design choices (what the hero says, whether filters wrap), not layout fixes, so this is not changed here. Vision for the next attempt: hide the hero's secondary paragraph under 430 px of height only, or let the filter row scroll sideways in landscape. Each needs its own check (landscape-check exit 0 at 740 by 360) and a copy review.
+- The landscape finding stays open. Set 433 items 2 to 5 (standing checks) are run on the unchanged layout.
+- Next: items 2 to 5 of set 433.
