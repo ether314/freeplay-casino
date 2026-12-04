@@ -272,6 +272,9 @@ export function rememberGame(id) {
 // UI-W430-1: the category the player last chose survives a visit to a game and back (the lobby is rebuilt on each visit).
 let lastFilter = 'all';
 
+// UI-W436-1: the page height the player left the lobby at. Back from a game lands here, not at the top (the lobby is rebuilt on each visit).
+let lastLobbyY = 0;
+
 export function mount(root, ctx) {
   const { store, games } = ctx;
   let filter = lastFilter;
@@ -602,6 +605,8 @@ export function mount(root, ctx) {
 
   let hero = null;
   let alive = true;
+  const rememberY = () => { if (alive) lastLobbyY = scrollY; };
+  window.addEventListener('scroll', rememberY, { passive: true });
   const host = root.querySelector('.hero-3d');
   // The 3D hero is decoration: it starts once the page has loaded and the browser is idle, so the tiles' art gets the connection first, and not at all on Save-Data or 2g (the sprite gems stay).
   let cancelHero = () => {};
@@ -627,9 +632,13 @@ export function mount(root, ctx) {
   } else {
     host?.closest('.hero-card')?.classList.add('flat-hero'); // no 3D coming (Save-Data, 2g, no WebGL): the sprite gems are the hero, see scene.css
   }
+  // captured now: the router scrolls to the top after mount, and that scroll event would overwrite the saved value before the restore runs
+  const restoreY = lastLobbyY;
+  if (restoreY > 0) requestAnimationFrame(() => window.scrollTo(0, restoreY));
   return {
     unmount() {
       alive = false;
+      window.removeEventListener('scroll', rememberY);
       cancelHero();
       hero?.dispose();
       progress.dispose();

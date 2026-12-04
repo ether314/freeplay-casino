@@ -25078,3 +25078,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirtieth set: complete, all five pass or are measured. Note: five passing checks again; the next set should target a player-facing behaviour, not a width.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the thirty-first set from a player's point of view (for example: a slow network's first paint, a game's loading state, and what a player sees after a win).
+
+## Thirty-first Vision set (2026-12-04): what a player sees on the way in and out
+1. Back and the Lobby link: Back from Dice to a lobby scrolled to 2400 px landed at 0 px (lost place). Fixed (UI-W436-1, js/lobby.js): the lobby remembers its scroll position while it is on screen (module-level lastLobbyY, a scroll listener removed on unmount) and restores it on mount. The router's scrollTo(0,0) runs after mount and its scroll event overwrote the saved value, so the restore value is captured at mount. After: Back and the Lobby link both return to 2400 px; a fresh load still starts at the top. Lobby audit clean at 390 and 320 px.
+2. Reload on a game route (#/roulette): the game opens (title "European Roulette", Spin present). Pass.
+3. First paint on a slow network: not yet measured (queued).
+4. Loading state of a game route: not yet measured (queued).
+5. The screen after a win: not yet measured (queued).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 3 to 5.
