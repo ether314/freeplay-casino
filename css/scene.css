@@ -426,6 +426,9 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    6.3 times at 1280 by 800 2x); the same three copies, drawn on the Boost button. */
 @media (min-width: 901px) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-96.webp'); } }
 @media (min-width: 901px) and (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-48.webp'); } }
+/* queue 430 item 2 (art lane, 2026-12-04): on an unzoomed desktop (901 px and up, and 901 px and up high) the Boost sheen draws its 96 px copy at 1.1 to 1.49 density (73 device px at 1.25x, 1.32 times) and its 64 px copy at 1x (58 device px, 1.10 times). Zoomed windows keep the 48 px copy above. */
+@media (min-width: 901px) and (min-height: 901px) and (min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-96.webp'); } }
+@media (min-width: 901px) and (min-height: 901px) and (max-resolution: 1.09dppx) { .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost-64.webp'); } }
 /* round fifty-one item 2 (art lane, 2026-12-03): 1x phones draw the sheens at 126 device px (390 by 844), where the 256 px copies were 2.03 times.
    A 128 px copy fits them (about 1.0 times). Base and Boost. */
 @media (max-width: 900px) and (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin::after { background-image: url('../assets/machine/spin-sheen-128.webp'); } }
