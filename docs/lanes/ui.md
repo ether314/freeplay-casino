@@ -35942,7 +35942,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   c. The `.mg-stat strong` values keep the same font size across the nine arcade routes at 320 (check: the computed font size is the same on each route, within 0.5 px).
 - Next: item 1 of set 589 (no-match button height and line count at 320).
 
-
 ## Five-hundred-and-ninetieth set (2026-12-04): closes set 589; queues set 590 (progress rows at 390 and 320, Recent chips at 390, search at 390)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 589 results: item 1 PASS: the four Recent chips at 320 with a 120 percent root have 0 overflow. Item 3 PASS: the search field's right edge is at 304 px at 320 (the gutter), 0 page overflow. Item 2 FAIL THEN FIXED (UI-P589-1, css/app.css, the `max-width: 480px` block): the "Level 1 · Newcomer" label (`.pg-level`, `white-space: nowrap`) was 275 px wide inside a 254 px row, running 21 px past its row and 4 px past the card's 304 px edge at 320 with a 120 percent root. Fix: `white-space: normal`, so the label wraps when it does not fit and stays on one line where it fits. After the fix: 1 line at 390 and at 320, right edge at 262 px, no row past the gutter. Checks on the fix: `audit.cjs --widths 320,390` exit 0; smoke `GAMES=dice,slots,arcade` exit 0. Changelog entry added.

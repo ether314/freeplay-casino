@@ -836,7 +836,8 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 }
 
 @media (max-width: 480px) {
-  body .mg-stat strong { white-space: nowrap; font-size: clamp(0.8rem, 4.1vw, 1.5rem); }
+  /* UI-L588-1: the floor is 0.7rem, not 0.8rem. At 320 px with a 120 percent root the 0.8rem floor set "120 of 120" 5 px past its box (set 588). The floor only applies below about 312 px at 100 percent, so wider phones are unchanged. */
+  body .mg-stat strong { white-space: nowrap; font-size: clamp(0.7rem, 4.1vw, 1.5rem); }
 
   body .mg-stat { padding-left: 2px; padding-right: 2px; }
 }
