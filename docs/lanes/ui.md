@@ -31936,4 +31936,5 @@ Queue, each with its files and check:
   4. Colour: the lobby's 'POPULAR' badge text contrast passes WCAG AA. Check: `node tools/ui/audit.cjs contrast --ids lobby` exits 0 (re-run after any colour change).
   5. Reduced motion: the roulette wheel spin is not animated when reduced motion is set. Check: under emulated reduced motion, `getAnimations()` on the wheel is empty after a spin starts.
 - Next: item 1 of set 420 (focus return for the lobby dialog).
+- 2026-12-04: set 420 closed. Item 1 PASS (focus-return, lobby: 1 dialog, focus back on its opener). Item 2 PASS ('Your numbers' headings run H2, H3, H3, H3: no skipped level). Item 3 PASS (no tile art exposed as an image: 0 of 40). Item 4 PASS (contrast audit, lobby: clean). Item 5 PASS (roulette under reduced motion: 0 running wheel animations after a spin starts).
 
