@@ -31730,3 +31730,17 @@ Queue, each with its files and check:
 - Next: item 1 of set 408 (long lobby titles on one line).
 - 2026-12-04: set 408. Item 1 DECISION, no change: 26 of 280 tile titles are two lines at 390. The tiles reserve two lines on purpose (`.tile-title` min-height 3em, app.css:789 and 795) so every tile keeps one height. Tried letter-spacing 0.02em at phone widths: 17 two-line titles remain, and no smaller size removes the rest without hurting legibility. Kept as is. Item 2 PASS (hero title two lines at 390 by 700). Item 3 RECORDED LIMIT (mines Start bottom at 856 px on 390 by 700; same class as the 568 px limit in set 404). Item 4 RECORDED LIMIT (keno Play bottom at 1458 px on 390 by 700: it sits in the sticky bet panel, reachable by scrolling, not in view without it). Item 5 PASS (roulette Spin bottom at 688 px on 390 by 700).
 
+
+## Four-hundred-and-tenth set (2026-12-04): lobby audit clean at 1024 and 1366 px; title sizes two per width
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 1024,1366`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `title-sizes.cjs`: exit 0; two sizes at 390 px (26 px and 22.4 px) and at 1280 px (26 px and 30.4 px). Pass. (The count of routes without a visible `.game-head h1` moves by one or two between runs: 18 to 20 at 390 px. The set-400 note explains the markup; the tool's list is not a failure.)
+- Item 4 (`dialog-widows` at 533) is not a width run: the tool is fixed at 390, so it is recorded as the 390 case (set 403: exit 0). Carried as the 390 check only.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 411, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tools/ui/name-check.cjs` and `tools/ui/title-check.cjs` on the merged main (standing). Check: both exit 0.
+  3. `tools/ui/focus-return.cjs` (standing). Check: exit 0.
+  4. `node tools/ui/return-text.cjs --lobby` (standing). Check: exit 0 and mismatches 0.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (name and title checks on the merged main).
