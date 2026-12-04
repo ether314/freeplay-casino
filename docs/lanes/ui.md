@@ -34929,3 +34929,12 @@ Queue, each with its files and check:
   4. Landscape at 844 by 390: `node tools/ui/landscape-check.cjs --ids roulette,mines`. Check: exit 0, or each finding recorded with its reason.
   5. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0, or each finding recorded.
 - Next: item 1 of set 521 (tap sizes at 340 by 600).
+
+### Set 500 results (2026-12-04)
+- Item 1, `tools/ui/sticky-cover.cjs`: written, shipped in `cee2df1a`. Reports each route where a pinned panel covers more than 20% of a game's picture; exits 1 on any row; `--report FILE`; `--css CSS` adds a stylesheet as a control.
+- Item 2, flagged routes: none. `sticky-cover.cjs` over 566 screens at 320 by 568 and 390 by 568: covers 0, exit 0.
+- Control, so the 0 means something: with `--css ".game.roulette .bj-panel{position:sticky!important;bottom:0}"` at 320 by 568 the check reports the panel covering the wheel at 99% (72,576 px). So it fires on a whole-picture cover, the case set 498 fixed.
+- Limit, recorded: the check is area-based. Keno's bet bar covers 75 px of the board at 390 by 844: 14% of the visible board, under the 20% line, though it hides rows 43 to 60 on load. Decision (set 496): keep Keno's bar sticky, as before. The check does not change that.
+- Item 3, fixes: none needed. The only whole-picture cover (Roulette) was fixed in set 498 (UI-L498-1).
+- Item 4, the check is committed under `tools/ui/` and exits 0 on the current tree.
+- Item 5, `audit.cjs --ids roulette,keno --widths 390`: see the exit line recorded below.
