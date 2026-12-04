@@ -24151,6 +24151,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - 1. `headings.cjs` flags skipped levels: the control run (`--ids lobby --control`) exits 1 with "SKIP lobby heading 2 is followed by heading 6"; the full run on 281 routes at 390 px exits 0 (no route skips a level). Pass. The control first passed because `arg()` read a flag placed last as no value; fixed with `process.argv.includes`.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: eighth-set item 2 (layout audit at 360 and 414 for progress and lobby).
+
+## UI-W395 result (2026-12-04): ninth Vision set, items 1 to 5
+- Item 1, attribution of 525 to 526: the older commit (d3b668f7^, in a worktree on the same port) gives 525. Diff of the BELOW rows: one extra row, `blackjackboost` at 667 by 375 (Deal bottom 681 px). The blackjack commit d3b668f7 changes only ARIA (`role=group`, `aria-label` on the chip row), with no layout change. Three isolated runs of blackjack and blackjackboost on the current tree do not reproduce the row (blackjackboost not below in 3 of 3). Conclusion: the extra row comes from a state that varies between runs (the deal on the page), not from layout. The baseline stays at 525 and no CSS was changed. The worktree was removed and the server on 8765 is back on main.
+- Item 2, blackjack and roulette at 844 by 390: no BELOW row for blackjack or roulette except the recorded ones (blackjack Deal at 844 by 390 is reachable; roulette Spin at 844 by 390 was already in the baseline). Pass.
+- Item 3, `audit.cjs --ids blackjack,roulette --widths 320,390`: exit 0, AUDIT clean (2 game screens and the lobby).
+- Item 4, lobby filter pills at 1280 by 800: all five show a 2 px solid outline when focused.
+- Item 5, `dialog-widows.cjs`: exit 0. 294 dialogs, 602 paragraphs, 0 one-word last lines.
+- Decision: no change for any item. Flag for the owner's review: the landscape count is 526 in one full run and 525 in the rest, and the extra row is state-dependent.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the tenth Vision set from the lane goal and start item 1.
 - 2. Layout audit at 360 and 414 for progress and lobby: clean, exit 0. Pass.
 - 3. Paytable and "Your numbers" focus return at 320: 294 dialogs opened and closed by Escape, 0 not opened, 0 focus misses, exit 0. Pass.
 - 4. Title sizes at 320: 2 sizes (22px on 255 routes, 22.4px on 9), within the limit of two per width, exit 0. Pass.
@@ -24193,3 +24203,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Small text on the progress route at 390 below 11 px (`small-text.cjs --below 11`, then the progress rows). Check: any count named and fixed, or recorded as zero.
 5. Heading order of the progress page with its Settings region (`headings.cjs --ids progress`). Check: exit 0.
 - Next: eleventh-set item 1 (progress keyboard at 320).
+## Eleventh Vision set results (2026-12-04)
+- 1. Progress keyboard at 320: clean (1 screen), exit 0. Pass.
+- 2. Progress contrast audit (390 and 1280): clean, exit 0. Pass.
+- 3. Progress layout at 1024: clean, exit 0. Pass.
+- 4. Small text at 390: the tool counts 0 under 11 px, but its route list (the same list as `audit.cjs list`) does not include the progress route, so progress is not covered. Partly verified; the gap goes to the twelfth set.
+- 5. Heading order on progress: `headings.cjs --ids progress` checked 0 routes, because the progress route is not in the audit list. Found and fixed (UI-W429-1): `tools/ui/headings.cjs` adds `progress` to its list. Now `--ids progress` checks 1 route: clean, exit 0. The control still exits 1 (SKIP on the lobby).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Twelfth Vision set (2026-12-04), each with its check
+1. Add the progress route to the small-text list, the same way as UI-W429-1 (`tools/ui/small-text.cjs`). Check: `small-text.cjs --width 390 --height 844 --below 11` counts the progress route, and the count is recorded.
+2. Check the other `audit.cjs list` gaps: list every route the lane's checks can reach that the audit list omits (`audit.cjs list` vs the progress route). Check: the list of omitted routes is written in the notes, with the ones that matter fixed.
+- Next: twelfth-set item 1 (small-text covers progress).
