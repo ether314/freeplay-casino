@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reel crown is sharper on a 1366 by 1024 screen at 1x
+
+The crown on Gem Rush's reels drew a 154 copy resampled to 146 pixels on a 1366 by 1024 screen at 1x (40.6 dB against its master, under the 41 dB target). It now draws an exact 146 copy (66.2 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 390 by 844 phone at 2 device pixels
 
 The crown on Gem Rush's reels drew a 117 copy resampled to 114 pixels on a 390 by 844 phone at 2 device pixels (38.8 dB against its master, under the bar). It now draws an exact 114 copy (65.6 dB). The layout is unchanged.
