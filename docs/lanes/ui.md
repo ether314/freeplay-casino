@@ -32714,3 +32714,19 @@ Queue, each with its files and check:
   4. Mines' readout at 390 px: both stats inside their boxes. Check: probe `.dice-stat` children against `.dice-stat` bounds at 390 px; 0 overflows.
   5. Standing: audit at 390 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 451 (roulette chip row at 390 px).
+
+## Four-hundred-and-fifty-fourth set (2026-12-04): closes set 451; all five pass; queues set 452
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `tap-size.cjs --width 390 --ids roulette`, 55 targets, 0 under 44 px.
+- Item 2 PASS (measured): keno's seven `.kn-pay` rows at 390 px are each 41 px tall, above the 24 px floor.
+- Item 3 PASS (measured): dice's bet tools (½, 2×, Clear) sit on one row at 390 px (row top 793).
+- Item 4 PASS (measured): dice's three readout stats at 390 px have 0 overflows.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 452, five items, each with its check:
+  1. Keyboard on the arcade routes after the merges. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
+  2. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, two sizes per width or fewer.
+  3. Return text on the Paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+  4. Contrast on the lobby after the merges at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 452 (keyboard on the arcade routes).
