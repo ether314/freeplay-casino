@@ -26400,3 +26400,9 @@ Queue, each with its files and check:
 - Decision: no motion; reduced-motion unaffected.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifty-fourth set, queue item 5 (lobby "Jump to the games" hover at 390 px: a visible transform or border change; css/app.css).
+
+## Hundred-and-fifty-fourth set (2026-12-04): "Jump to the games" gets a gold edge and glow on hover (UI-L154-1)
+- Change: css/app.css, after the `.jump-floor` phone rule: under `hover: hover`, `.jump-floor:hover` takes a light gold border, label and a 16 px gold glow. There was no hover state before (box-shadow was none; now a glow).
+- Check: at 390 by 844 px the hovered button's box-shadow goes from none to a gold glow; `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is now empty of concrete items. Next: the hundred-and-fifty-fifth set: write five new concrete items from the lane goal (each with files and check), then start the first.
