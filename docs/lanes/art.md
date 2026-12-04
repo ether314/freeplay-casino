@@ -9978,3 +9978,13 @@ Queue, three-hundred-and-fifty-fourth (2026-12-04)
 1. Band check at 1366 by 768, DPR 2.5 (an unusual Windows 250 percent class): `SIZES=1366x768@2.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; name any part under the bar, and if the lobby draws masters, say so.
 2. Band check at 390 by 844, DPR 2 (the standard phone at 2x): `SIZES=390x844@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 2560 by 1440, DPR 1.75: `SIZES=2560x1440@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-fifty-fourth, results (2026-12-04)
+1. Band check at 1366 by 768, DPR 2.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 8 copies).
+2. Band check at 390 by 844, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 5 raster, sins 15 copies).
+3. Band check at 2560 by 1440, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 7 copies).
+
+Queue, three-hundred-and-fifty-fifth (2026-12-04)
+1. Band check at 1440 by 900, DPR 1: `SIZES=1440x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1680 by 1050, DPR 1.25: `SIZES=1680x1050@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1920 by 1200, DPR 1.75: `SIZES=1920x1200@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
