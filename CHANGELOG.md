@@ -1,3 +1,7 @@
+## Art lane: the lobby's diamond tile at 150 percent scaling loads a lighter copy
+
+On a desktop at 150 percent scaling, the lobby's diamond tile now loads a 224 px copy where it loaded the 288 px copy. The new copy is about 35 percent lighter and reads as sharp at the tile's drawn size (44 dB or more). Nothing else changes.
+
 ## Art lane: the lobby's hero gems are sized to their screens without WebGL
 
 On a desktop at 125 and 150 percent scaling, with WebGL off, the lobby's hero gems now draw from copies sized to what they show. The crown and the coin take their 128 px copies (they took 192 px, about 1.8 times their size), the seven its 96 px copy (it took 144 px), and the diamond its 136 or 192 px copy (it took 288 px, up to 2.3 times its size). On tablets from 731 to 870 px wide, the crown takes its 192 px copy at 125 percent, where it took 256 px. Phones keep their copies. Every copy reads at or above the 39 dB bar.
