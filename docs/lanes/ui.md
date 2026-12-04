@@ -31762,3 +31762,17 @@ Queue, each with its files and check:
   4. `node tools/ui/small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568` at 320. Check: count recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (keyboard audit on dice).
+
+## Four-hundred-and-twelfth set (2026-12-04): keyboard clean on dice; contrast clean on roulette and fivecard; small text 0 at 320 by 568
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids dice`: "KEYBOARD: clean (1 screens)", exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids roulette,fivecard`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass.
+- Item 4, `small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568`: exit 0, 0 text elements under 11 px. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 413, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs keyboard --ids roulette,slots` (background). Check: exit recorded.
+  3. `audit.cjs contrast --ids lobby,slots` (background). Check: exit recorded.
+  4. `tap-size.cjs --ids lobby --width 533 --height 800` (the in-between width). Check: count under 44 px recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (keyboard audit on roulette and slots).
