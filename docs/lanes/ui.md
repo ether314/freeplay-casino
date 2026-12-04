@@ -32453,6 +32453,13 @@ Queue, each with its files and check:
   5. The dot-start check on the landscape sizes (844 by 390 and 667 by 375): `dot-start.cjs --widths 844,667` exits 0. Check: exit 0; if not, the findings go to cross-lane.md like the set 428 list.
 - Next: set 441 takes Vision item 5 (landscape dot check), a measurement that the dot kind has not yet had at landscape widths.
 
+## Four-hundred-and-forty-first set (2026-12-04): Vision item 5, the dot check at landscape sizes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `dot-start.cjs` gets a `--height` option (default 844, unchanged for the other runs); the summary line now names the height.
+- 844 by 390 (all 280 routes): 0 findings. Pass.
+- 667 by 375 (all 280 routes): 1 finding, the rock-paper-scissors boost subtitle ('Against the house · 102% return' at 451, 153). Fixed in `js/games/rps-boost.js` line 10 (a no-break space before the dot, cross-lane). Re-checked: `--ids rps,rpsboost --widths 667 --height 375`: 0; the 320 and 390 px checks: 0; the audit on both routes: clean.
+- Vision item 5 done. Vision items 1 to 4 remain (set 440's list); item 4 is parked on the art lane.
+- Next: set 442 takes Vision item 2 (the dice slider's 28 px track, `tap-size.cjs --ids dice` at 390 px), which the games lane has not answered in cross-lane.md; if it is still unanswered, the decision is recorded here and the slider stays (the thumb is the touch target).
 ## Four-hundred-and-forty-third set (2026-12-04): closes set 440; all five pass; queues set 441
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
@@ -32500,6 +32507,13 @@ Queue, each with its files and check:
   4. Roulette at 390 px: the bet dock is above the fold with the Spin button. Check: `node tools/ui/fold-check.cjs` lists no roulette.
   5. Standing: small text on keno and dice at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,dice`, exit 0.
 - Next: item 1 of set 443 (lobby filter tabs at 390 px).
+
+## Four-hundred-and-forty-second set (2026-12-04): Vision item 2, the dice slider decided at AA
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `tap-size.cjs --ids dice --width 390`: 12 pointer targets, 0 under 44 px. It does not count range inputs, so the slider was measured directly: 332 by 28 px at 390 px (`css/dice.css` line 32 min-height 28 px).
+- Decision: no change. 28 px is above the WCAG 2.2 AA target size of 24 px; the 44 px rule in the lane covers buttons and links. Recorded in cross-lane.md as a closed request, with the one-line change the games lane can make if it wants 44 px.
+- Vision items 1 to 4: 1 (landscape lobby) and 3 (wheel labels) are the art and games lanes' measurements; 4 is parked on the art lane. Nothing is open in the ui lane's files.
+- Next: set 443 re-checks the landscape scroll (Vision item 1, `landscape-check.cjs --ids roulette,dice`) on the merged main, then writes five new Vision items if nothing is open.
 
 ## Four-hundred-and-forty-sixth set (2026-12-04): closes set 443; all five pass; queues set 444
 - Usage: weekly figure: not visible; five-hour figure: not visible.
