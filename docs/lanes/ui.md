@@ -27487,3 +27487,6 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Status: the 190th set's five Vision items are all checked (items 1, 3, 4, 5 in the 191st set; item 2 here). The queue is empty again.
 - Next: the next session writes five Vision items from a fresh picture review of the Arcade hub at 1280 by 800, and starts the first.
+- Item 4 PASS: the count line for "dice" reads "68 games match “dice”" at both 390 and 1280.
+- Next: seventy-fifth-set item 5 (Tab from the bet dialog's close control wraps to the first focusable in the dialog).
+
