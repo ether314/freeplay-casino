@@ -33745,6 +33745,25 @@ Queue, each with its files and check:
   5. Standing: `picture-gap.cjs --min 10`, exit 0. Check: run it.
 - Next: item 1 of set 485 (lobby at 1024 by 768 after the merges).
 
+## Four-hundred-and-eighty-first set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's filter chip labels are at least 12 px at 390 px. Check: a probe of `.filters .filter` font size at 390 px: min at or above 12 px.
+  2. Each game's `.ck-pays` odds pill text is at least 12 px at 390 px. Check: a probe over 5 games (roulette, crash, dice, keno, mines) of `.ck-pay` font size: min at or above 12 px.
+  3. The lobby's game search input text is at least 16 px at 390 px (iOS does not zoom on focus at 16 px). Check: a probe of `input.game-search` font size at 390 px at or above 16 px.
+  4. The lobby's top bar balance text is at least 14 px at 390 px. Check: a probe of the `.pill` font size at 390 px at or above 14 px.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 after set 481's changes. Check: exit 0.
+- Next: set 481 item 3 (search input at 16 px at 390 px).
+- Set 481 results (2026-12-04, usage: weekly and five-hour figures not visible; no css or js change):
+  - Item 1 (lobby filter chip labels at 390 px, at least 12 px): smallest 12 px. Pass at the floor.
+  - Item 2 (odds pill text, five games at 390 px, at least 12 px): NOT MEASURED. The `.ck-pay` selector had no visible element on roulette, crash, dice, keno or mines at 390 px in this probe, so the figure is unknown. Next step: find the odds-pill class each of those games renders (the set 412 rule uses `.ck-pays`) and re-measure; not claimed as a pass.
+  - Item 3 (lobby search input at 390 px, at least 16 px): 16 px. Pass.
+  - Item 4 (balance pill text at 390 px, at least 14 px): 16 px. Pass.
+  - Item 5 (lobby audit at 390 px): exit 0. Pass.
+- Set 481 item 2 stays open. Next: set 481 item 2 (find each game's odds-pill class, re-measure).
+- Set 481 item 2, partly measured (2026-12-04): the pay-class text at 390 px is dice 20 px (`dice-payout`, 1 element) and keno 13 px (`kn-pay`, 8 elements); both pass the 12 px floor. Roulette, Crash and Mines show no visible element with a "pay" class on load, so their odds text is not measured and not claimed. Item 2 stays open for those three; next step is to find where each one renders its odds (probably a table or a button label, not a pay class).
+- Set 481 item 2 closed (2026-12-04): Roulette, Crash and Mines render no odds pill (no `pay` class). Their odds are the number spots (roulette), the multiplier grid (crash) and the header return text (mines). Pills exist on dice (20 px) and keno (13 px), both at or above 12 px. For the three without pills, the only measured floor is the all-route small-text check (below 11 px, exit 0 in set 468); a 12 px floor on their spot and grid text was not measured and is not claimed. Recorded as closed on the pill check; the 12 px spot and grid floor is a Vision item for set 482.
+
 ## Four-hundred-and-eighty-eighth set (2026-12-04): closes set 485; all five pass; queues set 486
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 (measured): at 1024 by 768 the first lobby tile is at 886 px, left 28 px; the filter row is one row (unchanged).
