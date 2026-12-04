@@ -33528,3 +33528,13 @@ Queue, each with its files and check:
   - Item 4 (Your numbers fully visible at 1024 by 768): dialog spans 38 to 730 px. Pass.
   - Item 5 (audit on crash and mines at 1024): clean, exit 0. Pass.
 - Set 473 is complete with no change. Next: write set 474's five Vision items and start the first.
+
+## Four-hundred-and-seventy-fourth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's search box at 1024 by 768 is at least 36 px tall (a usable target for a touch laptop). Check: a probe of `input.game-search` height at 1024 by 768 is 36 px or more.
+  2. The lobby's filter chips at 1024 by 768 reach 36 px tall (the set 471 desktop exception, measured, not changed). Check: a probe of `.filters .filter` heights at 1024 by 768: all 36 px or more.
+  3. The keno number board's cells at 390 by 844 are at least 36 px square. Check: a probe of `.kn-board` cell sizes at 390 by 844: min at or above 36 px.
+  4. Mines' cells at 390 by 844 are at least 36 px square. Check: a probe of `.mn-cell` sizes at 390 by 844: min at or above 36 px.
+  5. Standing: `node tools/ui/audit.cjs --ids keno,mines --widths 390` exit 0 after set 474's changes. Check: that command exits 0.
+- Next: set 474 item 1 (the lobby's search box height at 1024 by 768).
