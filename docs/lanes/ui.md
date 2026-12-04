@@ -25748,7 +25748,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 3. Result overlap at 360 by 640 (`result-overlap.cjs --width 360 --height 640`). Check: exit 0, recorded.
 4. Focus return at 844 by 390 (`focus-return.cjs --width 844 --height 390`, a phone held sideways). Check: exit 0, recorded.
 5. Title check and name check after the twenty-eighth set's copy change (`title-check.cjs`, `name-check.cjs`). Check: exit 0, recorded.
-- Next: twenty-ninth-set item 1 (tap-size at 390 by 664).
 
 ## Eighty-fifth set (2026-12-04): Vision item 1 checked (lobby tile row gap, 390 vs 1600 px)
 - Row gap between tile rows: 20 px at 390 by 844 (7 gaps measured) and 20 px at 1600 by 900 (2 gaps). The difference is 0, within the 8 px limit. The check passes. No change.
@@ -25776,3 +25775,18 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Five Vision items of the batch are now all checked (eighty-fourth to eighty-ninth sets). Next: the ninetieth set. Write five new Vision items from the lane goal (a fresh review at 390 by 844 px for the lobby's first screen, the game dialogs at 320 by 568, and two more), then start the first.
 - Next: the ninetieth set, Vision item 1 (lobby first screen at 390 by 844: the search, filters and first tile row fit above the fold with the tile's PLAY visible).
+## Results: twenty-ninth set (2026-12-04), all five pass with no fix
+1. PASS: tap-size at 390 by 664, 38 pointer targets checked, 0 under 44 px.
+2. PASS: text-widows at 320 by 568, 1547 paragraphs and titles, 0 one-word last lines.
+3. PASS: result-overlap at 360 by 640, 22 of 22 clean.
+4. PASS: focus-return at 844 by 390, 297 dialogs opened and closed by Escape, focus returned on each.
+5. PASS: title-check (280 game titles name their game, 0 mismatches) and name-check (progress heading "Your numbers").
+- Twenty-ninth set: complete, no fixes needed.
+
+## Thirtieth Vision set (2026-12-04), each with its check
+1. Tap-target sizes at 360 by 800 (`tap-size.cjs --width 360 --height 800`). Check: exit 0, recorded.
+2. Small text at 390 by 664 (`small-text.cjs --width 390 --height 664`). Check: 0 text under 11 px, or each class named and fixed.
+3. Text widows at 390 by 664 (`text-widows.cjs --widths 390 --height 664`). Check: 0 one-word last lines, or each fixed.
+4. Picture gap at 320 by 568 (`picture-gap.cjs --width 320 --height 568`). Check: exit 0 at `--min 10`.
+5. Focus return at 320 by 568 (`focus-return.cjs --width 320 --height 568`). Check: exit 0.
+- Next: thirtieth-set item 1 (tap-size at 360 by 800).
