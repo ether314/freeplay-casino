@@ -33347,3 +33347,17 @@ Queue, each with its files and check:
 - Set 469 item 4 (chip row to search box gap at 1280 px): chips end at 814 px, search box starts at 824 px: gap 10 px (target 10 px or more). Pass by probe.
 - Set 469 item 5 (768 px last row): the grid's last row at 768 px holds 2 tiles (the probe's "loneLast 0"). Pass by probe.
 - Set 469 is complete with no change. Next: write set 470's five Vision items from the lane goal and start the first.
+
+## Four-hundred-and-seventy-fifth set (2026-12-04): closes set 472; all five pass or recorded; queues set 473
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 3 PASS for the Paytable Close: `landscape-check.cjs --viewports 320x568 --ids dice,roulette,keno` opened 3 dialogs; Close out of reach 0 in each. The same run lists the main action below a 568 px viewport on dice (Roll bottom 849 px) and keno (Play bottom 1528 px): the recorded short-phone height limit (sets 405, 427, 456). No change.
+- Item 4 PASS: `focus-return.cjs --width 320 --ids dice,roulette,keno`, 3 dialogs opened and closed by Escape, focus returned each time.
+- Item 5 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- No css or js change this set.
+- Queue for set 473, five items, each with its check:
+  1. Dice's Roll at 320 by 568: the 849 px figure, a recorded limit. Check: no change; the notes state it once more (done here).
+  2. Roulette at 320 by 568: the Spin's bottom recorded. Check: probe `.game.roulette .btn-primary, .game.roulette button.btn-spin` bottom at 320 by 568; record.
+  3. Mines at 320 by 568: the Start's bottom (840 px, set 437) re-probed. Check: probe; record.
+  4. Lobby tile titles at 390 px: at most two lines each. Check: probe `.tile-title` line counts at 390 px; 0 over two.
+  5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
+- Next: item 1 of set 473 (recorded; then item 2, roulette at 320 by 568).
