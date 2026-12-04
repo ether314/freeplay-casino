@@ -34553,3 +34553,21 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Keno at 1280 by 800: the number grid's cells keep equal widths; check: a probe reads the cell widths, the spread no more than 1 px.
   5. Standing: `node tools/ui/audit.cjs --widths 320,390`, exit 0 after items 1 to 4.
 - Next: item 1 of set 545 (blackjack YOU tag and dealer total at 390).
+
+### Set 514 results (2026-12-04)
+- Item 1, compact Roulette dock at 390 by 568 (UI-L514-1, `css/app.css`): the dock is 172 px (was 206 px); chips 44 px; Spin's bottom at 560 px, on screen. Pass.
+- Item 2, wheel cover at 390 by 568 (UI-L514-2: the wheel is 190 px on these phones, was 358 px): Roulette 45% covered, Roulette Boost 60% (was 74% and 83%). Meets the "60% or less" line. The tool still lists both rows (cover above 20%), as recorded. Pass, with the rows recorded.
+- Item 3, `ship.cjs --smoke roulette,rouletteboost,dice`: passed on the merged tree; shipped `2716490d`. Pass.
+- Item 4, `tap-size.cjs --ids roulette --width 390`: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `landscape-check.cjs --ids roulette --viewports 844x390`: sideways 0, main action below the viewport 0, Close out of reach 0, exit 0. Pass.
+- Note: a screenshot at 390 by 568 once showed a broken-image icon beside the balance pill. The probe on a fresh load (no failed responses, no broken images) did not reproduce it: a load-timing artifact, no change.
+
+## Set 515 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The Roulette wheel and dock at 320 by 568 after UI-L514: the cover figure. Check: `node tools/ui/sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568` figures recorded; the wheel covered 60% or less, or the cause recorded.
+  2. Read the Roulette screen at 844 by 390 (landscape, viewport). Check: the note records each defect or "none".
+  3. Read the Roulette screen at 390 by 844 after UI-L514 (the taller phone must be unchanged). Check: the note states the dock and wheel are as before (dock about 206 px, wheel about 358 px).
+  4. `node tools/ui/audit.cjs --ids roulette,rouletteboost --widths 320` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids roulette --widths 390` exit 0. Check: exit 0.
+- Next: set 515 item 1 (the Roulette wheel and dock at 320 by 568).
