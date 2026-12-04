@@ -34646,3 +34646,23 @@ Queue, each with its files and check:
   4. Dice at 320 by 568 after a roll, the result line: a probe reads the `.dice-message` top against the bar's bottom. Check: the line sits below the bar, or the record says why it does not.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 513 (the 12-digit balance header probe at 320 by 568).
+
+### Set 495 results are in the set above; set 496 results (2026-12-04)
+- Item 1, lobby at 390 (viewport, `$SCRATCH/lobby-view-390.png`): read. No defect. The coin art overlaps the dotted hero frame on purpose. Pass.
+- Item 2, lobby at 1280 (viewport, `$SCRATCH/lobby-view-1280.png`): read. No layout defect. One colour question logged for the features lane in `docs/lanes/cross-lane.md` (progress card lines not one colour). Pass.
+- Item 3, Keno and Mines at 390 (read). Mines: no defect. Keno: the sticky BET bar (`css/app.css` lines 1131 and 1279) covers board cells 43 to 60 at first load (probe: `position: sticky`, top 769, bottom 844, 18 cells touched).
+  - Decision: keep the bar sticky. Play must stay reachable after the ten picks, and the cells come into view as the page scrolls. The alternative rejected: unstick the bar so Play sits under the board, which costs a scroll after every pick.
+- Item 4, `small-text.cjs --below 12 --width 768`: 0 text elements under 12 px. Pass.
+- Item 5, `audit.cjs --ids lobby --widths 320`: clean, exit 0. Pass.
+- Tooling note: `audit.cjs shots --after lobby` starts at the lobby's next route, not the lobby. For the lobby itself, use a viewport screenshot.
+- No css or js changed in set 496. Notes only.
+
+## Set 497 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Read the Roulette and Baccarat screens at 390 px (viewport, not full page). Check: the note records each defect or "none".
+  2. Read the Crash and Dice screens at 390 px. Check: as item 1.
+  3. Read the Progress screen ("Your numbers") at 390 px. Check: as item 1.
+  4. `node tools/ui/landscape-check.cjs --viewports 320x568` exit 0. Check: exit 0.
+  5. `node tools/ui/focus-return.cjs --width 320` exit 0. Check: exit 0.
+- Next: set 497 item 1 (Roulette and Baccarat at 390 px, viewport screenshots).
