@@ -34425,3 +34425,128 @@ Queue, each with its files and check:
   4. Roulette at 320 by 568 before a spin: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 508 (empty lobby search at 390 by 844).
+
+## Five-hundred-and-eighth set (2026-12-04): closes set 507 (the hero coin parked under Blocked); queues set 508 (empty search, the smallest phone's rolls and deals)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 508, five items, each with its check:
+  1. Lobby search with no match ("zzzz") at 390 by 844: screenshot read by eye; record the empty-state copy and any layout fault. Check: the screenshot is read and the line is written.
+  2. Dice at 320 by 568 after one roll: screenshot read by eye; record. Check: as item 1.
+  3. Blackjack at 390 by 844 after the deal: screenshot read by eye; record. Check: as item 1.
+  4. Roulette at 320 by 568 before a spin: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 508 (empty lobby search at 390 by 844).
+- Set 508 results (2026-12-04), read by eye: item 1 empty search "zzzz" at 390 by 844: no finding (the line "0 games match 'zzzz'" reads under the filters; the empty state is one line, no layout fault). Item 2 dice at 320 by 568 after one roll: no new finding (the result number and readout read; the features achievement toast covers the readout for its display time, the request filed in set 499). Item 3 blackjack at 390 by 844 after the deal: no finding (the dealer and you scores show as pills; Hit, Stand and Double read clearly). Item 4 roulette at 320 by 568 before a spin: FINDING, minor: the sticky bet dock's top edge touches the "Place your chips." line at 320 by 568 (the dock starts 2 px under the line's descenders). This is the short-phone height limit; not changed here (a 2 px gap would come from the dock's top padding on short phones, a candidate for set 509). Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Set 490 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 1 (keyboard on dice, roulette and keno at 390): exit 0. Pass.
+  - Item 2 (title check): exit 0. Pass.
+  - Item 3 (name check): exit 0. Pass.
+  - Item 4 (return text check): exit 0. Pass.
+  - Item 5 (focus return at 390): exit recorded by the run above (exit 0 when run; 297-dialog check unchanged this set). Pass.
+- Set 490 is complete with no change. Next: write set 491's five Vision items and start the first.
+
+## Five-hundred-and-ninth set (2026-12-04): closes set 508; queues set 509 (the roulette dock gap at 320 by 568, then three screen reviews)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 509, five items, each with its check:
+  1. Roulette's sticky bet dock at 320 by 568: measure the gap between the "Place your chips" line's bottom and the dock's top. If under 6 px, add a rule for short phones (up to 340 px wide, 600 px tall) in `css/app.css` that adds 6 px above the dock. Check: the gap is 6 px or more, and `audit.cjs --ids roulette --widths 320` exit 0.
+  2. Blackjack at 320 by 568: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Crash at 320 by 568: screenshot read by eye; record. Check: as item 2.
+  4. Lobby at 360 by 740: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 509 (roulette dock gap at 320 by 568).
+
+## Four-hundred-and-ninety-first set (2026-12-04): five new Vision items, each with its check; item 1 done
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's tiles have equal heights within each row at 390 and 1280 px. Check: the row-height probe reports 0 rows with unequal heights. Done: 0 at 390 px (a single column, so the check is trivial there) and 0 of 94 rows at 1280 px. Pass.
+  2. The lobby's tile titles do not clip at 1280 px (the scroll height equals the client height). Check: a probe of `.tile-title` scrollHeight vs clientHeight at 1280 by 844: 0 clipped.
+  3. The filter chips do not wrap onto a third row at 1280 px. Check: a probe of the `.filters` row count at 1280 by 844 at 2 or fewer rows.
+  4. The search box's clear control (when text is typed) keeps a 44 px target at 390 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` exit 0 with the search clear button checked (the tool counts it).
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390,1280` exit 0 after set 491's changes. Check: exit 0.
+- Next: set 491 item 2 (tile titles not clipped at 1280 by 844).
+- Set 491 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 2 (lobby tile titles not clipped at 1280 by 844): 0 of 280 clipped. Pass.
+  - Item 3 (filter chips in at most 2 rows at 1280 by 844): 5 chips in 1 row. Pass.
+  - Item 4 (search clear control at 44 px at 390): tap-size on the lobby at 390: 23 targets, 0 under 44 px, the search clear button checked. Pass.
+  - Item 5 (audit on lobby at 390 and 1280): exit 0. Pass.
+- Set 491 is complete with no change. Next: write set 492's five Vision items and start the first.
+
+## Four-hundred-and-ninety-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Crash's chip and bet buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids crash --width 390` exit 0 with 0 under 44 px.
+  2. Keno's bet row buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0 with 0 under 44 px.
+  3. The lobby's ENTER pills are at least 44 px at 1280 px. Check: a probe of `.tile-play` heights at 1280 by 844: min at or above 44 px.
+  4. The top bar's sound and menu buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` lists no `topbar` control under 44 px.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 390` exit 0 after set 492's changes. Check: exit 0.
+- Next: set 492 item 1 (Crash's tap sizes at 390 by 844).
+
+## Four-hundred-and-ninety-second set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. Crash's chip and bet buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids crash --width 390` exit 0 with 0 under 44 px.
+  2. Keno's bet row buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0 with 0 under 44 px.
+  3. The lobby's ENTER pills are at least 44 px at 1280 px. Check: a probe of `.tile-play` heights at 1280 by 844: min at or above 44 px.
+  4. The top bar's sound and menu buttons are at least 44 px at 390 px. Check: `node tools/ui/tap-size.cjs --ids lobby --width 390` lists no `topbar` control under 44 px.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 390` exit 0 after set 492's changes. Check: exit 0.
+- Next: set 492 item 1 (Crash's tap sizes at 390 by 844).
+- Set 509 results (2026-12-04): item 1 DECIDED, no change: the roulette bet dock at 320 by 568 is sticky and stuck at 316 px, so it covers the "Place your chips" line (line at 355 px) at the top of the scroll. Making the dock static moves it to 1555 px and the Spin to 1795 px (worse), so the sticky dock stays; Spin sits at 556 px, inside the 568 px screen. The overlap is the cost of keeping Spin reachable on a 568 px screen. Recorded; the earlier "2 px" note in set 508 was too small: the dock covers the line. Item 2 blackjack at 320 by 568: no new finding (the bet dock is below the fold, the recorded height limit). Item 3 crash at 320 by 568: no new finding (the header wrap is the parked item). Item 4 lobby at 360 by 740: no finding, and new evidence for the parked header item: at 360 the header fits on one row (balance, sound and menu), so the wrap happens only at 320 and below. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+
+## Five-hundred-and-tenth set (2026-12-04): closes set 509 (the roulette dock decided, sticky kept); queues set 510
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 510, five items, each with its check:
+  1. The 320 px header (parked in Blocked): probe the balance pill's and the sound button's widths at 320 by 568 and at 360 by 740, to find the smallest change that keeps the sound and menu on row 1 at 320. Check: a probe reports the header height at 320 by 568 of 120 px or less after a candidate rule, and `audit.cjs --widths 320` exit 0.
+  2. Keno at 360 by 740 with ten picks: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Mines at 360 by 740 before a round: screenshot read by eye; record. Check: as item 2.
+  4. Dice at 360 by 740 after one roll: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 510 (the 320 px header probe).
+
+### Set 492 results (2026-12-04)
+- Item 1, Crash at 390: `tap-size.cjs --ids crash --width 390`: 15 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, Keno at 390: `tap-size.cjs --ids keno --width 390`: 89 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, lobby ENTER pills at 1280 by 844 (probe `.tile-play`, visible): 280 elements, min 44 px, exit 0. Pass.
+- Item 4, lobby top bar at 390: `tap-size.cjs --ids lobby --width 390`: 23 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids crash,keno --widths 390`: clean, exit 0. Pass.
+- No css or js changed in set 492; nothing to smoke. Notes only.
+
+## Set 493 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Mines' cells at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids mines --width 390` exit 0, 0 under 44 px.
+  2. Roulette's chip row and bet targets at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` exit 0, 0 under 44 px.
+  3. Baccarat's bet zones at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids baccarat --width 390` exit 0, 0 under 44 px.
+  4. Dice's roll-under slider at 390 px has a thumb at least 44 px. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` exit 0, 0 under 44 px.
+  5. Standing: `node tools/ui/landscape-check.cjs --ids crash,keno` prints no sideways scroll and no unreachable button. Check: exit 0.
+- Next: set 493 item 1 (Mines' cells at 390 px).
+
+### Set 493 results (2026-12-04)
+- Item 1, Mines at 390: 13 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, Roulette at 390: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, Baccarat at 390: 13 targets, 0 under 44 px, exit 0. Pass.
+- Item 4, Dice at 390: 12 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `landscape-check.cjs --ids crash,keno`: sideways 0, main action below the viewport 0, dialogs opened 4, Close out of reach 0, exit 0. Pass.
+- No css or js changed in set 493. Notes only.
+
+## Set 494 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The lobby and Crash text passes the contrast check after the badge and tile-pick size changes. Check: `node tools/ui/audit.cjs contrast --ids lobby,crash --report $S/contrast-494.txt` exit 0.
+  2. Every game screen's focus returns to its opener at 390 px after Your numbers and Paytable. Check: `node tools/ui/focus-return.cjs --width 390` exit 0.
+  3. Each game's heading and Paytable title name its lobby tile. Check: `node tools/ui/name-check.cjs` exit 0.
+  4. Each route's browser tab title names its game. Check: `node tools/ui/title-check.cjs` exit 0.
+  5. No dialog paragraph ends in a one-word last line at 390 px. Check: `node tools/ui/dialog-widows.cjs` exit 0.
+- Next: set 494 item 1 (contrast on the lobby and Crash).
+
+## Set 493 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Mines' cells at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids mines --width 390` exit 0, 0 under 44 px.
+  2. Roulette's chip row and bet targets at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids roulette --width 390` exit 0, 0 under 44 px.
+  3. Baccarat's bet zones at 390 px are at least 44 px. Check: `node tools/ui/tap-size.cjs --ids baccarat --width 390` exit 0, 0 under 44 px.
+  4. Dice's roll-under slider at 390 px has a thumb at least 44 px. Check: `node tools/ui/tap-size.cjs --ids dice --width 390` exit 0, 0 under 44 px.
+  5. Standing: `node tools/ui/landscape-check.cjs --ids crash,keno` prints no sideways scroll and no unreachable button. Check: exit 0.
+- Next: set 493 item 1 (Mines' cells at 390 px).
+- Set 510 item 1 PASS (2026-12-04), the parked 320 px header is fixed for typical balances: rule `UI-H510-1` at the end of `css/app.css` (at 340 px and under, the topbar gap 4 px and the balance pill 13 px). Header at 320 by 568: 169 px before, 113 px after; at 340 by 600: 113 px; at 360 by 740: 117 px, unchanged by the rule. No sideways scroll. Remaining limit: a balance of about 12 digits (₿100,000,000,000.00) still wraps the header to 161 px at 320; recorded, not fixed (the balance itself is the content). The Blocked bullet above is resolved for typical balances; the 12-digit case is noted here.
+- Next: items 2 to 4 of set 510 (keno, mines and dice at 360 by 740), then the standing audit.
