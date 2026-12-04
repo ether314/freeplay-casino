@@ -633,7 +633,7 @@ html .hl-calls { margin-top: 12px; }
 
 .machine-gem-rush .hud-cell.bet { position: relative; }
 .machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-80.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
-@media (max-resolution: 2.49dppx) and (max-width: 600px) { .machine-gem-rush .hud-cell.bet::before { background-image: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-64.webp') 2x); } }
+@media (max-resolution: 2.49dppx) and (max-width: 900px) { .machine-gem-rush .hud-cell.bet::before { background-image: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-64.webp') 2x); } }
 
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
