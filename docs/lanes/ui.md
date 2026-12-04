@@ -33550,3 +33550,19 @@ Queue, each with its files and check:
   - Item 4 (Mines cells at 390 by 844, 36 px or more): 25 cells, smallest side 45 px. Pass.
   - Item 5 (audit on keno and mines at 390): see the audit result of this set (exit recorded below).
 - Set 474 is complete with no change. Next: write set 475's five Vision items and start the first.
+
+## Four-hundred-and-eighty-second set (2026-12-04): closes set 479; all five pass or recorded; queues set 480
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (recorded in set 478's notes; no change).
+- Item 2 PASS (measured): at 360 by 740, roulette's Spin is at 728 px unscrolled (in view); its dock stays at 672 to 728 px after scrolling 400 px (sticky).
+- Item 3 RECORDED (measured): at 360 by 740, slots' Spin bottom is 768 px unscrolled (28 px below the fold); after scrolling 400 px it is at 359 to 425 px, in view. No change.
+- Item 4 PASS: `audit.cjs keyboard --ids roulette,slots`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs --widths 360`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 480, five items, each with its check:
+  1. Slots at 360 by 740: the Spin's 28 px below the fold, unscrolled. Check: probe which block sits above the Spin and its height; record; no change unless the block is ui-owned and a 28 px trim is clean.
+  2. Lobby at 360 by 740 after the merges: the first tile's top. Check: probe; record.
+  3. Keno at 390 by 844: the Play's bottom (832 px). Check: re-probe after the merges; record.
+  4. Keyboard on slots at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids slots`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 480 (slots at 360 by 740: the block above the Spin).
