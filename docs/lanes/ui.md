@@ -31736,6 +31736,14 @@ Queue, each with its files and check:
   5. The roulette Spin button is in view at 390 by 700. Check: same as item 3 for `Spin`.
 - Next: item 1 of set 408 (long lobby titles on one line).
 - 2026-12-04: set 408. Item 1 DECISION, no change: 26 of 280 tile titles are two lines at 390. The tiles reserve two lines on purpose (`.tile-title` min-height 3em, app.css:789 and 795) so every tile keeps one height. Tried letter-spacing 0.02em at phone widths: 17 two-line titles remain, and no smaller size removes the rest without hurting legibility. Kept as is. Item 2 PASS (hero title two lines at 390 by 700). Item 3 RECORDED LIMIT (mines Start bottom at 856 px on 390 by 700; same class as the 568 px limit in set 404). Item 4 RECORDED LIMIT (keno Play bottom at 1458 px on 390 by 700: it sits in the sticky bet panel, reachable by scrolling, not in view without it). Item 5 PASS (roulette Spin bottom at 688 px on 390 by 700).
+- 2026-12-04: set 409 closed (functional control checks, Playwright, 390 by 844). Item 1 PASS (lobby search 'zzzqqq': 'No games match' shown). Item 2 PASS (keno: Quick pick gives '10 of 10 picked', Clear gives '0 of 10 picked'). Item 3 PASS (dice: ½ is enabled at the default 500 bet; the rule disables it below 200, so the first draft's expectation was wrong and is corrected). Item 4 PASS (roulette: Clear is enabled with a bet on a spot and disabled after it clears). Item 5 PASS (mines: '10 mines' moves aria-pressed from the first choice to the third).
+- Queue for set 410, five items, each with its check:
+  1. Lobby filter: choosing 'Slots' shows only slot tiles. Check: every visible `.tile` has `data-cat` 'slots' after the click.
+  2. Lobby: clearing the search with Escape restores all 280 tiles (already in set 384; re-run). Check: `.tile` count is 280 after Escape.
+  3. Dice: 'Roll over' changes the target text. Check: the `.dice-target` text starts 'Win if the roll is above' after the click.
+  4. Mines: the 'Cash out' button is disabled before any reveal. Check: disabled after Start with no picks.
+  5. Keno: 'Play' is disabled until 10 numbers are picked. Check: disabled at 0 and at 9 picks, enabled at 10.
+- Next: item 1 of set 410 (lobby filter).
 
 
 ## Four-hundred-and-tenth set (2026-12-04): lobby audit clean at 1024 and 1366 px; title sizes two per width
@@ -31763,3 +31771,29 @@ Queue, each with its files and check:
   4. `node tools/ui/small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568` at 320. Check: count recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (keyboard audit on dice).
+
+## Four-hundred-and-twelfth set (2026-12-04): keyboard clean on dice; contrast clean on roulette and fivecard; small text 0 at 320 by 568
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids dice`: "KEYBOARD: clean (1 screens)", exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids roulette,fivecard`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass.
+- Item 4, `small-text.cjs --below 11 --ids lobby,dice,roulette --width 320 --height 568`: exit 0, 0 text elements under 11 px. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 413, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs keyboard --ids roulette,slots` (background). Check: exit recorded.
+  3. `audit.cjs contrast --ids lobby,slots` (background). Check: exit recorded.
+  4. `tap-size.cjs --ids lobby --width 533 --height 800` (the in-between width). Check: count under 44 px recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (keyboard audit on roulette and slots).
+- 2026-12-04: set 410 closed (functional checks, 390 by 844). Item 1 PASS (Slots filter: 20 tiles shown, 0 that are not slots). Item 2 PASS, with a correction: Escape clears the search text but keeps the chosen category, so the check reads 'restores the current category's tiles' (20 with Slots still chosen, not 280). Item 3 PASS (dice 'Roll over' at 50: 'Win if the roll is above 50'). Item 4 PASS (mines Cash out disabled after Start with no reveal). Item 5 PASS (keno Play disabled at 0 and 9 picks, enabled at 10).
+
+## Four-hundred-and-eleventh set (2026-12-04): five visible-state checks (queue)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, each with its check:
+  1. Keno hit balls and miss balls look different (not colour alone). Check: computed `background-color` or `box-shadow` differs between `.kn-ball.hit` and `.kn-ball:not(.hit)` after a round.
+  2. The dice roll number takes a win or lose class after a roll. Check: `.dice-roll` has class `win` or `lose` after one roll.
+  3. A revealed mines gem tile differs in colour from an unrevealed tile. Check: computed `background-color` of `.mn-cell.safe` differs from `.mn-cell`.
+  4. The roulette result takes a colour class after a spin. Check: `.rl-result` has class `red`, `black` or a green class after a non-zero spin.
+  5. A lobby tile lifts on hover (hover-capable pointers only). Check: computed `transform` of `.tile:hover` is not `none` at 1280.
+- Next: item 1 of set 411 (keno hit versus miss balls).
+
