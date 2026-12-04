@@ -24313,3 +24313,15 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change for either.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twelfth set. Candidates still open: the tile hover lift at 1280 (already measured clean earlier), and the Gem Rush-style tile body on a 320 phone (not yet measured). Write them as checks, then start the first.
+## Seventeenth Vision set results (2026-12-04)
+- 1. Result overlap at 844 by 390: clean, 15 of 15, exit 0. Pass.
+- 2. Result overlap at 390 by 844: clean, 15 of 15, exit 0. Pass.
+- 3. Keyboard on arcade at 320: clean (1 screen), exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Eighteenth Vision set (2026-12-04), each with its check
+1. Result-line contrast at 320 by 568 (`result-contrast.cjs --width 320 --height 568`). Check: exit 0, lowest figure recorded.
+2. Result-line contrast at 390 by 844 (`result-contrast.cjs --width 390 --height 844`). Check: exit 0, lowest figure recorded.
+3. Small text across the list at 1024 (`small-text.cjs --width 1024 --height 768 --below 11`). Check: count recorded, any new small text named.
+4. Layout audit of arcade and play-money at 768 (`audit.cjs --ids arcade,play-money --widths 768`). Check: exit 0.
+- Next: eighteenth-set item 1 (result-line contrast at 320 by 568).
