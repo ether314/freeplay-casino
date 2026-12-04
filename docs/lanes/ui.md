@@ -34908,3 +34908,13 @@ Queue, each with its files and check:
 - Set 519 results (2026-12-04): items 1 to 3 PASS: visible text under 12 px is 0 on the lobby at 320 by 568, and 0 on dice, keno, mines, roulette and blackjack at 390 by 844, and on the arcade at 390 by 844 (a probe over every visible text node, excluding sr-only and aria-hidden). Item 4 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 520 to be queued at the start of the next pass.
+
+## Five-hundred-and-twentieth set (2026-12-04): closes set 519; queues set 520 (tap sizes on the game screens, reduced motion on the games, keyboard on the lobby)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 520, five items, each with its check:
+  1. Tap sizes on five game screens at 390 by 844: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno,mines,roulette,blackjack`. Check: exit 0; any target under 44 px is recorded with its kind.
+  2. Reduced motion on roulette and mines: a probe with `reducedMotion: 'reduce'` counts infinite CSS animations on each route. Check: 0 on each; any that run are recorded.
+  3. Reduced motion on the lobby and the arcade: the same count. Check: as item 2.
+  4. Keyboard on the lobby and the arcade at 1280 by 800: `node tools/ui/audit.cjs keyboard --ids lobby,arcade --report FILE`, exit 0.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 520 (tap sizes on five game screens at 390 by 844).
