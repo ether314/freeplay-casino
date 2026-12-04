@@ -29776,3 +29776,30 @@ Queue, each with its files and check:
     5. Slots at 1280 by 800: the Spin button and the win line are on screen at load. Check: both bottoms are at or above 800.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 26 (roulette board height at 1280 by 800), after this set's notes are shipped.
+- Set 302, Vision 26 (roulette board under the pinned bar at 1280 by 800), shipped with the change:
+  - Measured options (the wheel's height is set by `.wheel-wrap`, 350 px): 350 px covers 16 of 43 visible cells at load; 260 px covers 9; 240 px covers 6; 220 and 200 px cover 6 (the bar's top stays at about 644 px, so smaller wheels stop helping). Spin's bottom stays at 788 px in every case.
+  - Decision: 240 px at `min-width: 561px and max-height: 900px` (`css/app.css`, UI-V26-1). It keeps the wheel readable and brings all the numbers, zero and 2:1 cells into view; only the outside-bet row stays under the bar. Shrinking to about 180 px would clear the row, which is too small a wheel; not chosen.
+  - Check: the layout audit on roulette and keno at 1024 and 1280 is clean; the screenshot is read by eye (numbers visible, Spin at 788 px, wheel readable).
+  - Rejected: unpinning the bar (puts Spin below the fold, the UI-L239-1 problem).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 27 (the same measure at 1024 by 768, tablet landscape), then the rest of the queue (keno, crash, mines, slots).
+- Set 303, the laptop queue (Vision 26 to 30) measured after the roulette change (79925c57):
+  - Vision 26 (roulette at 1280 by 800): shipped in set 302. Now 6 of 49 visible cells covered, all in the outside-bet row; Spin ends at 788 of 800. PASS by the decision recorded in set 302.
+  - Vision 27 (roulette at 1024 by 768): 240 px wheel; 9 of 49 visible cells covered, all outside bets (1st/2nd/3rd 12, 1–18, Even, Red); Spin ends at 756 of 768. Numbers fully visible (screenshot read by eye). PASS with the same trade-off.
+  - Vision 28 (keno at 1280 by 800): 0 of 80 cells covered; Play ends at 788 of 800. PASS.
+  - Vision 29 (crash and mines main action): crash Bet ends at 730 of 800; mines Start ends at 789 of 800. PASS.
+  - Vision 30 (slots at 1280 by 800): SPIN ends at 717 of 800; the win line (`.win-lines`) ends at 591 of 800 on the mines and slots result lines. PASS.
+- Queue of set 301 closed: the roulette board was fixed (79925c57); the other four pass. Known trade-off kept: the outside-bet row sits under the pinned bar at laptop heights.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
+- 2026-12-04: set 304 (roulette dock, Vision 26 closed): UI-V27-1 PASS. Chips and bet line share one row at 561 px and up (`css/app.css`, 48 px chips). 1280 by 800: dock 82 px tall (was 156), top 718, 0 controls covered, Spin ends at 788. 1024 by 768 and 1366 by 768: still 6 covered (the outside-bet row), accepted trade-off. Audit roulette at 320, 390, 561, 600, 768, 1280: clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle and start the first.
+- 2026-12-04: Vision 31-35 (new, from a fresh angle: a player on a 1024 by 768 laptop and a 844 by 390 phone held sideways):
+  - Vision 31 (roulette at 1024 by 768): the dock still covers 6 outside-bet controls at this height. Check: covered 0 at 1024 by 768 and 1366 by 768 (`dockcheck` in the scratchpad), Spin bottom at or above 768.
+  - Vision 32 (dice bet bar at 1280 by 800): is the dice chip row and bet line sticky and does it cover the roll track? Check: covered 0 and Roll ends at or above 800.
+  - Vision 33 (roulette sideways phone, 844 by 390): the dock wraps to two lines and Spin stays reachable. Check: `node tools/ui/landscape-check.cjs --ids roulette` exit 0.
+  - Vision 34 (keno at 1024 by 768): the bet line is sticky and covers no number cells. Check: covered 0 at 1024 by 768.
+  - Vision 35 (chip labels at 48 px): the chip text fits its box at 561 px and up. Check: no chip `scrollWidth` above `clientWidth` on roulette at 561, 600 and 1280.
+- Started: Vision 31 (roulette at 1024 by 768), next run.
+
