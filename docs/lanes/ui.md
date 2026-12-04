@@ -31812,3 +31812,11 @@ Queue, each with its files and check:
   4. `dialog-widows.cjs` (standing). Check: exit recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (lobby audit at 1280 on the merged main).
+
+## Four-hundredth-and-twelfth set (2026-12-04): a screenshot review and three alignment checks
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Review at 390 by 844, 2x (lobby, European Roulette, Dice Roll; screenshots kept in the scratchpad, not the repo): no clear defect. The lobby hero, the daily card and the progress card read in order; the roulette chips, bet line and Spin read as one dock; the dice readout, slider and Roll read as one panel.
+- Item 1 PASS (dice: Roll and the Clear bet tool share a centre line, offset 0 px). Item 2 PASS (roulette: Spin and Repeat last share a centre line at 811 px). Item 3 PASS (lobby: 'Jump to the games' is centred, offset 0 px).
+- Visible notes, not changed: the roulette Spin row sits in a second row under Undo and Clear by design, with Repeat last beside Spin.
+- Next: the set 413 queue (none written yet; write five items from a fresh review of the three game screens not yet looked at: mines, keno and slots at 390).
+
