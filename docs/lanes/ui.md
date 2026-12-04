@@ -32203,3 +32203,10 @@ Queue, each with its files and check:
   4. Desktop tap sizes on the lobby at 1280 px. Check: `node tools/ui/tap-size.cjs --width 1280 --ids lobby`, exit 0.
   5. Keyboard on the lobby. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
 - Next: item 1 of set 431 (layout audit at 320 and 360 px).
+
+## Four-hundred-and-thirty-second set (2026-12-04): queue item 2, Nudge fixed; the list re-measured
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Re-measured all 280 routes at 320 and 390 px before this change: 31 findings, all at 320 px (0 at 390 px). Set 431's note listed fivecardboost as open; it is clean in this measurement.
+- Fixed: `js/games/nudge.js` (lines 151 to 157) and `js/games/nudge-boost.js` (lines 12 to 22), a no-break space before the middle dot. Check: `dot-start.cjs --ids nudge,nudgeboost --widths 320,390`: 0 findings. Pass. `audit.cjs --ids nudge,nudgeboost --widths 320,390`: clean. Pass.
+- Remaining at 320 px (14 routes, games lane's files): aces5, aces5boost, bellbonus, bellbonusboost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, stardouble, stardoubleboost, tworeel, tworeelboost (15; the count was 31 with two at 320 px per route). The list is in cross-lane.md.
+- Next: set 433 takes the next file on the list: bellbonus (`js/games/bellbonus.js` line 46 and `bellbonus-boost.js`), with the same check.
