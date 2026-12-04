@@ -29601,3 +29601,10 @@ Queue, each with its files and check:
   - Vision 25: the lobby's tile PLAY pill is not the only cue to tap a tile at 390 by 844. Check: a decision recorded with the tile's name and blurb (already present), or a measurement that the tile's whole box is a link (`a.tile` is at least 44 px tall).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 21 (the skip link's focus outline at 320 by 568).
+- Set 282, Vision 21 to 24:
+  - Vision 21 (skip link focus at 320 by 568): "Skip to games" is the first Tab stop, 146 by 44 px at 8,8, solid 3 px outline, on screen. Pass; no change.
+  - Vision 22 (lobby chips at 320 by 568): covered by set 281 (0 targets under 44 px). Pass; re-check after any chip change.
+  - Vision 23 (win banner close target): not measured yet; queued.
+  - Vision 24 (first control focused on open at 320): partly measured. `focus-return.cjs --width 320` passes (297 dialogs opened and closed by Escape; focus returned to the opener every time), but that is focus on close, not the first control on open. The open-focus check is still queued as a separate probe.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 23 (win banner close target at 390 by 844), then the open-focus probe for Vision 24.
