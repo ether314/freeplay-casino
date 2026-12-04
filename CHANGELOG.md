@@ -1,3 +1,7 @@
+## Art lane: the hero's crown is sharper on a 1x phone
+
+On a phone at 1 device pixel with Save-Data (the sprite hero, no 3D), the crown gem drew a 128 copy at 120 pixels (40.3 dB against its master). It now draws a 144 copy (44.3 dB). The layout is unchanged.
+
 ## Art lane: the Gem Rush Paytable's icons are sharper at 1.25 device pixels
 
 On a 1366 by 768 screen at 1.25 device pixels, five of the Paytable's symbol icons drew 64 copies at 60 pixels (about 40 dB against their masters). They now draw 96 copies (about 50 dB). The layout is unchanged.
@@ -17,6 +21,10 @@ The dice drew a 128 copy on 1x screens, which read 39.5 dB against its master at
 ## Art lane: the lobby's crown and coin are sharper on a 1920 by 1080 screen at 1.75 device pixels
 
 The crown and coin symbols on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew 192 copies at about 190 pixels (39.9 and 40.3 dB against their masters). They now draw a 224 crown (45.7 dB) and a 288 coin (52.1 dB) in that window only. The layout is unchanged.
+
+## UI lane: Roulette's table hint and wheel fit short narrow phones
+
+- At 340 px wide and under, Roulette's hint ("Place your chips, then spin.") is 17 px and sits on one line, so the wheel starts higher. Roulette Boost's wheel is 160 px there on phones 601 to 700 px tall. At 320 by 640 both games' wheel covers are now under a fifth. Phones 568 px tall are still over the limit (recorded). (UI-L529-1, `css/app.css`.)
 
 ## UI lane: Roulette Boost's wheel is 180 px on taller short phones
 
