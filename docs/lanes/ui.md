@@ -28661,3 +28661,18 @@ Queue, each with its files and check:
 - Item 2 (Bingo feature line at 320 px): `audit.cjs --ids lobby --widths 320` exits 0 (lobby clean: no sideways scroll, no clipped text, 16 px gutter). No overflow, no change. Pass.
 - Next: queue item 3 (sound toggle toast: one live-region text per M press).
 
+
+## Two-hundred-and-forty-second set (2026-12-04): the Vault Rush finding checked; the 720 px height kept as a documented decision; five new items
+- Item 1, the Vault Rush Spin at 1280 by 720: 908 to 982 px, below the screen. The stage is not zoomed at this height (`css/bonus.css`, the comment above the `.stage.vault` rules): a 720 px window would need a zoom of about 0.65, which leaves the Hold and Win values too small to read. The decision is recorded in that file; kept. Recorded, not changed.
+- Item 2, `landscape-check.cjs --viewports 1024x768,1280x800`: exit 1, but only the lobby's first tile (886 px, the recorded landscape limit). Vault Rush is no longer listed at either size. Pass for Vault Rush.
+- Item 3, `audit.cjs --ids vaultrush --widths 320,390,1280`: exit 0 ("AUDIT: clean (1 game screens and the lobby)"). Pass.
+- Item 4, the Vault Rush Spin at 1024 by 768: 708 to 763 px, visible (zoom 0.75 applies at 761 to 920 px high). Pass.
+- Item 5, the Vault Rush Spin at 1280 by 800: 708 to 763 px, visible. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Vault Rush Hold and Win values at 1280 by 720 (unzoomed, the documented decision): the smallest value text is 11 px or larger (probe `.stage.vault` text sizes; if it is not, record the figure).
+  2. `landscape-check.cjs --viewports 1280x768` (the common desktop short height): exit 0 or only recorded limits.
+  3. `audit.cjs contrast --ids vaultrush --widths 1280` exits 0 (the vault's colours have had no contrast run at 1280 since the bonus styles).
+  4. The Gem Rush cabinet at 901 by 720 (the narrowest short desktop): the Spin visible (probe `.btn-spin`'s bottom against 720).
+  5. `dialog-widows.cjs` exits 0 after sets 240 and 242 (no change expected; the check is cheap).
+- Next: Vision item 1 (the Vault Rush Hold and Win value sizes at 1280 by 720).
