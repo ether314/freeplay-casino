@@ -34432,3 +34432,13 @@ Queue, each with its files and check:
 - Next: item 1 of set 508 (empty lobby search at 390 by 844).
 - Set 508 results (2026-12-04), read by eye: item 1 empty search "zzzz" at 390 by 844: no finding (the line "0 games match 'zzzz'" reads under the filters; the empty state is one line, no layout fault). Item 2 dice at 320 by 568 after one roll: no new finding (the result number and readout read; the features achievement toast covers the readout for its display time, the request filed in set 499). Item 3 blackjack at 390 by 844 after the deal: no finding (the dealer and you scores show as pills; Hit, Stand and Double read clearly). Item 4 roulette at 320 by 568 before a spin: FINDING, minor: the sticky bet dock's top edge touches the "Place your chips." line at 320 by 568 (the dock starts 2 px under the line's descenders). This is the short-phone height limit; not changed here (a 2 px gap would come from the dock's top padding on short phones, a candidate for set 509). Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
+
+## Five-hundred-and-ninth set (2026-12-04): closes set 508; queues set 509 (the roulette dock gap at 320 by 568, then three screen reviews)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 509, five items, each with its check:
+  1. Roulette's sticky bet dock at 320 by 568: measure the gap between the "Place your chips" line's bottom and the dock's top. If under 6 px, add a rule for short phones (up to 340 px wide, 600 px tall) in `css/app.css` that adds 6 px above the dock. Check: the gap is 6 px or more, and `audit.cjs --ids roulette --widths 320` exit 0.
+  2. Blackjack at 320 by 568: screenshot read by eye; record. Check: the screenshot is read and the line is written.
+  3. Crash at 320 by 568: screenshot read by eye; record. Check: as item 2.
+  4. Lobby at 360 by 740: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 509 (roulette dock gap at 320 by 568).
