@@ -150,6 +150,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the stage backdrop is sharp on sideways phones 601 to 720 px wide at 1.25x to 1.49x
+
+The stage backdrop on Gem Rush's sideways phones drew an 800 pixel copy stretched to 2.2 times its width, reading 34.5 dB against its master, under the 41 dB target. It now draws a 1056 pixel copy (99 KB) that reads 41.3 dB at every size tested. The layout is unchanged.
+
 ## Art lane: the reel diamond fits its copy on 601 to 645 px sideways phones at 1.25x to 1.49x
 
 On sideways phones 601 to 645 px wide, the reel diamond's 192 copy drew at 1.5 to 1.54 times at 1.25x and 1.33x, which the picture-size check flags. It draws the 144 copy at 1.25x to 1.33x there (41.7 to 44.0 dB at 1.25x), and the 192 copy at 1.375x to 1.49x, where it reads 45 dB or better (`js/games/slots.js`, the diamond only; cross-lane change for the games lane). Windows 646 px and wider are unchanged.
