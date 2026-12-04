@@ -1288,3 +1288,4 @@ body .tile-play:active { transform: translateY(2px); }
 
 /* UI-L338-1: the category chips had no pressed state (set 338: transform none while held), unlike the ENTER button (UI-L334-1). A press moves a chip 2 px down, the same as ENTER. */
 body .filter:active { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { body .tile-play:active { transform: none; } } /* UI-L334-2: the ENTER press (UI-L334-1) is motion too; placed after its rule so it wins */
