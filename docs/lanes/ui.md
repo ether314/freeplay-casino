@@ -24856,3 +24856,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-second set: complete (items 1 to 5 pass or are decided).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-third set from the lane goal (five items with checks) and start its first item.
+
+## Twenty-third Vision set (2026-12-04): desktop first screens
+1. Desktop lobby first screen at 1280 by 800 and 1440 by 900: measured, 0 of 280 PLAY buttons above the fold; hero ends at 359 px, first tile starts at 886 px (both sizes). Decision: the same as UI-W426 item 5. The progress card (features lane) holds the first screen; a compact desktop strip for it is a redesign, queued as a Vision item for a later set, not done here. Pass as a recorded decision.
+2. Desktop game screen at 1280 by 800: the main action button sits above the fold on every route. Check: probe over the 270 game routes, count of main action buttons whose bottom is past 800 px; record the count, and fix only if a route is a real miss.
+3. Lobby filter pills at 1280 px: all five pills on one row. Check: their tops are equal at 1280 by 800.
+4. Lobby search field at 1280 px: input at least 240 px wide and the placeholder not clipped. Check: input width and scroll width.
+5. Paytable dialog at 1280 by 800 on the 14 routes that have one: the dialog sits inside the viewport and its Close button is visible. Check: dialog rect inside viewport, close button rect inside dialog.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: start item 2 (desktop game main action above the fold at 1280 by 800).
