@@ -27327,6 +27327,17 @@ Queue, each with its files and check:
   4. "Your numbers" at 320 by 568: the Close button is inside the viewport without scrolling the dialog's own list (probe Close's bottom against 568).
   5. Escape on the sound panel: focus returns to the Music, effects and volume button (probe `document.activeElement` after Escape).
 - Next: Vision item 5 (Escape returns focus from the sound panel).
+
+## Hundred-and-eighty-fifth set (2026-12-04): Vision items 1 to 5 of the 184th set; the Close button is far down the Your numbers dialog
+- Vision 1, arcade hub text: my 14 px threshold was mine, not the lane's. The lane floor is 11 px, and the hub's smallest text is 13 px (80 text nodes at 13 px, none below 11). Pass by the lane floor; the threshold is dropped.
+- Vision 2, progress page at 320 px: no sideways scroll. Pass.
+- Vision 3, hero at 1280 by 900: the hero card is 31% of the viewport height. Pass.
+- Vision 4, "Your numbers" Close at 320 by 568: Close's bottom is at 1,398 px; it is reachable only by scrolling the dialog a long way (landscape-check counted it reachable). Finding, queued as UI-L185-1 below.
+- Vision 5, Escape from the sound panel: focus returns to the Music, effects and volume button, and `aria-expanded` is true while open. Pass.
+- Queue:
+  - UI-L185-1: at phone heights (568 px or less), keep the Your numbers dialog's Close button in view. Check: at 320 by 568, Close is inside the viewport after the dialog is scrolled to its top (probe Close's rect), and no dialog content is hidden by it. Files: css/app.css (a short-height rule for the modal action row) or js/ui.js if the action row is not sticky.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L185-1 (the sticky Close at short heights).
 - Item 2 PASS (390): ArrowDown from the search field reaches the grid (#/slots); ArrowLeft at the first tile stays there; ArrowRight moves on; ArrowDown moves a row. No wrap. (Shipped with 2ea8607f.)
 - Next: seventieth-set item 3 (the count line after a filter change).
 - Item 3 (count line after a filter change): already PASS from the sixty-first set item 2 ("3 games match gem in Slots"). Not re-run.
@@ -27352,4 +27363,29 @@ Queue, each with its files and check:
 - Item 2 PASS: tap-size on the lobby at 320 by 568: 32 pointer targets checked, 0 under 44 px.
 - Item 3 PASS: "Clear search" focused by Tab shows a solid 3 px outline at 390.
 - Next: item 4 (Paytable Close reached by Tab from its last paragraph on slots at 390).
+- Item 4 PASS (390, slots Paytable): the dialog's only tab stop is Close; Tab keeps focus on Close.
+- Item 5 PASS (320 by 568): the count line "68 games match “dice”" is one line (21 px tall).
+- Seventy-second set complete: all five items pass.
+- Next: seventy-third set. Write five new Vision items from the lane goal with checks, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-third set (2026-12-04): five Vision items
+1. Search field font size is at least 16 px at 320 and 390, so iOS does not zoom on focus. PASS (16 px both).
+2. The page behind an open Paytable (slots, 390 by 664) does not scroll under a wheel. PASS: scrollY stayed 0. Caveat: the wheel point was near the dialog, so this shows the page did not move, not a full scroll lock; a later check can wheel at a point outside the dialog.
+3. Search field has an accessible name (labelled via aria-label or title). Check: labels.cjs (set 68) already covered it at 390; re-run at 320 when set 74 starts.
+4. The lobby hero text is not cut off at 320. Check: `node tools/ui/text-widows.cjs --widths 320`; no clipped line count.
+5. The Paytable title is a heading at each game (headings.cjs clean in set 67). Covered; re-run at 320.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventy-third set item 4 (hero text at 320).
+
+
+## Hundred-and-eighty-sixth set (2026-12-04): UI-L185-1 withdrawn; five new Vision items
+- UI-L185-1 (sticky Close at short heights): withdrawn. Close follows the text by decision UI-W38-1 (`css/app.css` near line 1191: `.modal .modal-actions { position: static }`), so a reader sees the whole text at rest rather than a sticky bar covering it. The dialog scrolls inside its own 90vh box at 320 by 568, so Close is reachable. The decision stands; recorded here so the next session does not reopen it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Lobby filter tabs at 320 px: each tab's text fits on one line or wraps without clipping (probe each `.filter` text against its box).
+  2. The Lucky Wheel's status line at 1280 px: the status line and the wheel are both visible without scrolling at 1280 by 800 (probe the wheel's rect bottom against 800).
+  3. Roulette at 1280 px: the chip row is in one line (probe `.chips` buttons' tops).
+  4. Dice at 390 px: the stat tiles' text is 11 px or more (`small-text.cjs --below 11 --ids dice`).
+  5. Lobby at 390 px: the hero's italic copy is 16 px or more (probe the hero paragraph's computed font-size).
+- Next: Vision item 1 (lobby filter tabs at 320 px).
