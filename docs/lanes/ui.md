@@ -26576,4 +26576,12 @@ Queue, each with its files and check:
 ## Thirty-ninth Vision set (2026-12-04), concrete items
 1. Run `stat-align` at 320 by 568 (`node tools/ui/stat-align.cjs --width 320 --height 568`). Check: exit 0, or each row fixed.
 2. Run `stat-align` at 1280 by 800 (`node tools/ui/stat-align.cjs --width 1280 --height 800`). Check: exit 0, or each row fixed.
-- Next: thirty-ninth-set item 1 (stat-align at 320 by 568).
+
+## Results: thirty-ninth set (2026-12-04), both pass
+1. PASS: stat-align at 320 by 568, 284 routes, every stat row's values share a top within 2 px.
+2. PASS: stat-align at 1280 by 800, 284 routes, the same.
+
+## Fortieth Vision set (2026-12-04), visible review at 320 by 568
+1. Screenshot the lobby, dice and progress at 320 by 568 (one frame each, in the scratchpad) and read them. Check: each visible fault recorded with its file; fixed in a ui-owned file with the smoke test on `dice,slots` plus the route touched, or named as cross-lane.
+2. Screenshot the Paytable of Dice Roll at 320 by 568. Check: as item 1.
+- Next: fortieth-set item 1 (lobby, dice and progress at 320 by 568).
