@@ -26756,5 +26756,8 @@ Queue, each with its files and check:
 2. PASS: `tools/ui/shower-line.cjs` (new, committed): fires the coin shower on every route with a `.dice-message` and checks the line is the pointer target at its centre. 251 routes clean. A first run flagged keno, kenoboost and pachinko only because the line sat below the fold (elementFromPoint returned null); the check now scrolls the line into view first, which is the measurement, not a fix.
 - Item 1 (the win banner and Hold & Win result lines, by screenshot) is not yet done.
 
+1. Gem Rush HD (`gemhd`) at 390 by 844 with `coinShower(110)` (screenshot read): the coins cross the reels, the copy and part of the balance strip for the shower's length, and the WIN readout ("₿0.00") stays clear. Decision, no change: the shower is the celebration over the machine; the readable result is the WIN readout and, on dice-style games, the result line (UI-W48-1). The Hold & Win result line was not reached (its bonus cannot be forced from the page), so it is recorded as not measured.
+- Forty-ninth set: complete, with Hold & Win not measured.
+
 ## Next
-- Forty-ninth set item 1 (screenshot the Gem Rush win banner and the Hold & Win result line under the shower, at 390 by 844). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Write the fiftieth set with a concrete check (the Hold & Win result line needs a forced bonus: check whether `tools/playtest` has a seeded bonus; if not, record it as not measured and move on). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
