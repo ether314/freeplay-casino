@@ -27645,3 +27645,21 @@ Queue, each with its files and check:
   5. The chips row keeps four chips on one row at 320 px with the dock open (probe the chip tops).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 2 (pays at a ₿50 bet).
+## Eightieth set (2026-12-04): the row-width check where it can fail
+- One column at 320 and 480 px (280 rows). Two columns at 560, 640 and 768 px (140 rows, 2 per row). Three at 900 px (94 rows, 3 per row).
+- Row check (tiles in a row share a width within 1 px): spread 0 at 560, 640, 768 and 900 px. PASS. This is the check that can fail; it passes on every multi-column width measured.
+- Five Vision items with checks:
+  1. The lobby's tile grid at 560 px keeps two tiles per row with a gap of at least 12 px between them (check: the horizontal gap between neighbours in a row).
+  2. The lobby's "Featured" card sits above the grid at 390 and 1280 and is not covered by the search field (bounding boxes do not intersect).
+  3. The tile row check (above) at 1024 px: the grid's columns are equal width (check: spread 0, the same as 900 px).
+  4. The count line is announced once per change, not on every keystroke's intermediate state (check: aria-live is polite and the text is set only when the query changes).
+  5. The Escape key in the search field with an empty value leaves the field (UI-V9c-3, already PASS in an earlier set; re-run after the eightieth set's changes).
+- Next: eightieth-set item 1 (gap between tiles at 560).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Eightieth item 1 PASS (560): the gap between neighbouring tiles in a row is 20 px (minimum 20). The rule is at least 12.
+- Next: eightieth-set item 2 (Featured card clear of the search field at 390 and 1280).
+- Eightieth item 2 PASS: the Featured card and the search field do not overlap at 390 (card 485 to 574; search 1463 to 1509) or at 1280 (card 243 to 336; search 824 to 870).
+- Next: eightieth-set item 3 (grid column widths equal at 1024).
+- Eightieth item 3 PASS (1024): three tiles per row, all 309 px wide, spread 0 across 94 rows.
+- Next: eightieth-set item 4 (count line announced once per change: aria-live polite and set only when the query changes).
+
