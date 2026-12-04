@@ -31974,7 +31974,7 @@ Queue, each with its files and check:
 - Next: item 1 of set 422 (roulette Repeat last).
 
 
-## Four-hundred-and-twenty-first set (2026-12-04): disabled states during play pass on roulette, keno, dice and mines
+## Four-hundred-and-twenty-second set (2026-12-04): disabled states during play pass on roulette, keno, dice and mines
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: roulette Repeat last disabled at load, enabled after one spin.
 - Item 2 PASS: keno Quick pick disabled during the draw (true), enabled after (false).
@@ -31983,7 +31983,7 @@ Queue, each with its files and check:
 - Item 5 PASS: keno bet chips disabled during the draw.
 - No css or js change this set; checks only.
 
-## Four-hundred-and-twenty-second set (2026-12-04): five tap-size and fit checks at 320 px (queue)
+## Four-hundred-and-twenty-third set (2026-12-04): five tap-size and fit checks at 320 px (queued)
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue for set 423, five items, each with its check:
   1. Keno: the top row (count, Quick pick, Clear) keeps every control 44 px or taller at 320 px. Check: `tap-size.cjs --width 320 --ids keno`, exit 0.
