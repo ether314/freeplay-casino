@@ -31338,6 +31338,50 @@ Queue, each with its files and check:
   4. The dice win-chance slider's thumb size at 320 px (44 px or more). Check: recorded.
   5. `audit.cjs --ids slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the bet amount's size and width at 320 px on slots).
+
+## Three-hundred-and-eighty-eighth set (2026-12-04): bet amount and roulette chips pass; the dice slider is a cross-lane request
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the slots bet amount at 320 px: 24 px, one line, text 64 px inside a 67 px box. Pass; no change.
+- Item 3, the roulette chips at 390 px: white text on the four discs, contrast 5.0 (green), 5.2 (blue), 6.0 (red), 7.1 (violet). All above 4.5:1. Pass; no change.
+- Item 4, the dice win-chance slider at 320 px: the `input[type=range]` has no rendered box on the first screen (0 by 0 px), so its size cannot be measured there without a state change. Its rule is in `css/dice.css` (the games lane's file, line 32): `min-height: 28px`, which is under 44 px. Not changed by ui: the file is the games lane's, and the slider is not on the first screen, so it does not block a ui item. Logged in `docs/lanes/cross-lane.md` as a request.
+- Item 1: no features reply on the progress card. Item 5: no css change this set; audit not run.
+- Queue for set 389, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The dice slider's on-screen size after the bet is set (the state that shows the slider), at 320 px. Check: the height recorded against 44 px.
+  3. The lobby's `.tiles` gap at 1024 px (three columns): 20 px between tiles, measured. Check: recorded.
+  4. The `.hero-card` text at 1024 px: the H1 is one line or two, with no one-word last line (text-widows already 0). Check: line count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the dice slider's size after the bet is set, at 320 px).
+
+## Three-hundred-and-eighty-ninth set (2026-12-04): the dice slider is on the first screen (correction); its track is 28 px tall
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the dice win-chance slider at 320 by 568 px: the slider box is 288 by 83 px at y 500 and the `input[type=range]` is 266 by 28 px, visible on the first screen. Set 388 said it was not on the first screen; that came from a first probe that read a different, hidden range input. Corrected in `docs/lanes/cross-lane.md`. The games lane's request stands (`min-height: 28px` in `css/dice.css` line 32, under 44 px). Not changed by ui.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
+- Next: item 3 (the lobby's tile gap at 1024 px).
+
+## Three-hundred-and-ninetieth set (2026-12-04): lobby tile gaps at 1024 px are 20 px both ways
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the lobby tiles at 1024 by 768 px: column gap 20 px, row gap 20 px, tile 309 px wide. Pass; no change.
+- Items 1, 2, 4 and 5: item 1 no features reply; item 2 (dice slider) is the games lane's request in cross-lane.md; item 4 (hero H1 line count at 1024) and item 5 (audit and smoke before any css push) carried.
+- Next: item 4 (the hero H1 line count at 1024 px).
+
+## Three-hundred-and-ninety-first set (2026-12-04): hero H1 at 1024 px is two lines with no widow
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, the hero H1 at 1024 by 768 px: 45 px, two lines, last line "the House" (two words). Pass; no change.
+- Items 1, 2 and 5: item 1 no features reply; item 2 is the games lane's request; item 5 no css change this set.
+- Queue for set 392, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The roulette screen's dock at 1024 by 768 px: its buttons all 44 px or more and none overlapping. Check: count and smallest size recorded.
+  3. The dice screen's roll button at 1280 by 800 px: its position in view. Check: its bottom edge recorded against the viewport height.
+  4. The slots screen's stage at 390 px: the reels' frame edges against the 16 px gutter. Check: left and right offsets recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the roulette dock's button sizes at 1024 px).
+
+## Three-hundred-and-ninety-second set (2026-12-04): roulette dock at 1024 px: no overlaps; three desktop header controls are 36 to 40 px tall
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, roulette at 1024 by 768 px: 61 buttons, 0 overlapping pairs. Three header controls are under 44 px tall: "Sound on" 145 by 40, "⋯" 46 by 36, "Your numbers" 120 by 38. All three are at least 24 px (WCAG 2.5.8 AA is met); the 44 px rule the lane applies is for phone widths, and these are desktop header controls at 1024 px. Recorded as a decision: kept, since shrinking the desktop header to 44 px changes its layout, and the target meets AA. No change.
+- Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 no css change this set.
+- Next: item 3 (the dice roll button's bottom edge at 1280 by 800 px).
 - 2026-12-04: Vision 125 PASS (scope: 760 and 761 to 800 px). Measured by scrolling the page and counting outside bets that are visible and under the sticky dock: 0 at 700, 760, 780, 800, 900 px (12 outside bets each). The earlier 6-cell result is gone. DECISION on phone widths (390 to 560 px): the bet dock is sticky at the bottom (206 px tall at 390 by 844), so it covers the board while the player scrolls past. That is the intended bet-bar behaviour, not a fault; the dock is the only way to place a bet from a phone. Recorded; not changed. Vision 125 closed.
 
 ## Three-hundred-and-eighty-sixth set (2026-12-04): five new Vision items (144 to 148)

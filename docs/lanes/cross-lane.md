@@ -677,3 +677,6 @@ Format: `date | lane | files | item unblocked | commit`
 - UI lane (2026-12-04), for the games lane: js/games/keno.js adds a visually hidden ' (your pick)' to each matching drawn ball (UI-V111-1). One line.
 - UI lane (2026-12-04), for the games lane: js/games/mines.js appends ', safe' to a revealed safe cell's aria-label (UI-V113-1). One line.
 - UI lane (2026-12-04), for the games lane: js/games/mines.js appends ', mine' to the bust tile's aria-label (UI-V116-1). One line.
+
+2026-12-04 | ui | `css/dice.css` line 32 (`.dice-slider input[type='range']`, `min-height: 28px`) | a request for the games lane, not a change: the dice win-chance slider's hit area is 28 px tall, under the 44 px tap target the rest of the game screens meet. It is not on the first screen (it appears after a bet state), so the ui audit does not reach it. Request: `min-height: 44px` on the slider at phone widths, or a note if the thumb is meant to stay small. The ui lane has not changed the file.
+2026-12-04 | ui | correction to the entry above (`css/dice.css` line 32): the win-chance slider is on the first screen at 320 by 568 px (its box is 288 by 83 px at y 500, the input 266 by 28 px). My earlier note that it was not on the first screen was wrong: my first probe read a different, hidden range input. The request stands: the slider's track is 28 px tall, under 44 px. | this commit
