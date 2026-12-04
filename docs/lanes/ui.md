@@ -24848,3 +24848,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit.cjs contrast` on crash, keno, roulette, mines, sicbo, pickthree: 12 screens at 390 and 1280 px, clean. No code change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twenty-second set item 3 (bet chip tap sizes at 390 px on the six games).
+
+## UI-W426 result (2026-12-04): twenty-second set items 3 to 5
+- Item 3 (bet chips at 390 by 844): crash, keno, roulette, sicbo and pickthree show 4 chips of 60 px; mines shows 4 chips, the smallest 48 px. None under 44 px. Pass. No code change.
+- Item 4 (hero bottom under 600 px): 591 px at 390 by 844 and 596 px at 360 by 740, measured in UI-W422. Pass.
+- Item 5 (progress card position): measured at 390 by 844, the card is 546 px tall and holds the claim and bonus controls; without it the first tile would sit at about 911 px, under 1000. Decision: the card stays above the games. It is the reason to open the app (the daily claim), and moving it below the games would reorder the features lane's card for a few hundred pixels. Recorded as a decision, not a change.
+- Twenty-second set: complete (items 1 to 5 pass or are decided).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-third set from the lane goal (five items with checks) and start its first item.
