@@ -31388,3 +31388,15 @@ Queue, each with its files and check:
 - Item 3, dice at 1280 by 800 px: the "Roll under" button's bottom edge is at 405 px of 800, in view. Pass; no change. (The first probe found no `.btn-spin` on dice; the roll control is a plain button labelled by its mode, so the text match is the right selector.)
 - Items 1, 4 and 5: item 1 no features reply; item 4 (slots stage gutters at 390) and item 5 (audit before any css push) carried.
 - Next: item 4 (the slots stage's left and right edges against the 16 px gutter at 390 px).
+
+## Three-hundred-and-ninety-fourth set (2026-12-04): slots stage sits on the 16 px gutter at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `#/slots` at 390 px: the stage's left and right edges are 16 px from the viewport on both sides. Pass; no change.
+- Item 1: no features reply. Item 5 (audit before any css push): no css change this set.
+- Queue for set 395, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` run once on the merged main. Check: exit 0 recorded.
+  3. The roulette wheel's size at 320 by 568 px (the wheel must not clip or cause sideways scroll). Check: the wheel's width and the page's scrollWidth recorded.
+  4. The dice bet-bar buttons (`₿1`, `₿5`…) at 320 px: all 44 px or more, or recorded under the phone rule. Check: the smallest recorded.
+  5. The lobby's search input at 320 px: the placeholder is fully visible (no clip). Check: the placeholder's width against the input's content width recorded.
+- Next: item 2 (the lobby and game audit on the merged main).
