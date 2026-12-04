@@ -33744,3 +33744,19 @@ Queue, each with its files and check:
   4. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, exit 0.
   5. Standing: `picture-gap.cjs --min 10`, exit 0. Check: run it.
 - Next: item 1 of set 485 (lobby at 1024 by 768 after the merges).
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): closes set 485; all five pass; queues set 486
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 1024 by 768 the first lobby tile is at 886 px, left 28 px; the filter row is one row (unchanged).
+- Item 2 (measured): at 1280 by 720 the first lobby tile is at 886 px (unchanged from set 437).
+- Item 3 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 4 PASS: `title-sizes.cjs` exits 0 (its listing is the known list of routes with no visible heading).
+- Item 5 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 486, five items, each with its check:
+  1. Dice at 1024 by 768: the Roll's bottom. Check: probe `.game.dice .bj-panel .btn-primary` bottom at 1024 by 768; record.
+  2. Roulette at 1024 by 768: the Spin's bottom. Check: probe; record.
+  3. Keno at 1024 by 768: the Play's bottom. Check: probe; record.
+  4. Mines at 1024 by 768: the Start's bottom. Check: probe; record.
+  5. Standing: `audit.cjs --widths 1024`, exit 0. Check: run it.
+- Next: item 1 of set 486 (dice's Roll at 1024 by 768).
