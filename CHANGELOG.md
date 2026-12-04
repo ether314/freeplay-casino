@@ -166,6 +166,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the SPIN bar is sharp on landscape phones at 2.5x to 3.49x
+
+On landscape phones at 2.5 to 3.49 device pixels, the SPIN bar drew its 560 copy stretched up to 3.96 times. It read 40.7 to 40.9 dB against its master, under the 41 dB target. It now draws 1780 and 2100 pixel copies that read 48.6 to 51.2 dB. The layout is unchanged.
+
 ## Art lane: the stage backdrop is sharp on sideways phones 601 to 720 px wide at 1.25x to 1.49x
 
 The stage backdrop on Gem Rush's sideways phones drew an 800 pixel copy stretched to 2.2 times its width, reading 34.5 dB against its master, under the 41 dB target. It now draws a 1056 pixel copy (99 KB) that reads 41.3 dB at every size tested. The layout is unchanged.
