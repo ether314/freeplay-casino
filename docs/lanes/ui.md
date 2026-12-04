@@ -30882,3 +30882,17 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 74 PASS: contrast audit roulette clean (390 and 1280). Vision 78 PASS: lobby filter chips 44 px tall at 320 by 568.
 - Open in set 308: Vision 75 (keno tap size at 320), 76 (mines width at 320), 77 (crash chart text size at 390). Next: Vision 75.
 
+
+## Three-hundred-and-sixty-first set (2026-12-04): tile entrance, ENTER contrast and progress focus ring pass; queue closed and rewritten
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, tile entrance under reduced motion at 1280 px: the tiles have no entrance animation (`animation-name: none` in both modes); the transition is 0.2 s without the preference and effectively 0 s (1e-05 s) with it. Pass; no change.
+- Item 3, the ENTER pill at 390 px: `#2b1700` on the brass gradient, 16 px, the same stops as the chip (set 348): lowest 5.2:1 (the darkest stop), above 4.5:1. Pass; no change.
+- Item 4, the progress card's `.pg-open` focus at 390 px: `:focus-visible`, a solid 3 px light-gold outline. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's first screen at 320 by 568 px: the hero's H1 and eyebrow sit inside the first 300 px. Check: the top of the H1 and the bottom of the eyebrow recorded.
+  3. Vision: the lobby's page title in the browser tab (`document.title`) names the lobby: "Freeplay" plus a short descriptor. Check: the title text recorded; a change in index.html only if it is missing the product name.
+  4. Vision: the `.tile-play` pill press at 1280 px with the mouse held on the pill's lower half. Check: the 2 px offset recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the hero's H1 and eyebrow at 320 by 568 px).
