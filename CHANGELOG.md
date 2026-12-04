@@ -1,3 +1,10 @@
+## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
+
+In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the hero's gems are sharp on phones and laptops that turn off 3D
+
+On a device that asks for less data (Save-Data, or a 2g connection), the hero draws its gems as sprites. At 1280 by 800 at 1.75 device pixels the crown drew its 144 copy at 151 px (37.5 dB), and at 1024 by 768 at 1.5 the coin drew its 128 copy at 132 px (37.9 dB). Both now take a copy large enough for their drawn size: the crown reads 45.0 dB at 151 px, the coin 39 dB or more at 132 px. Every hero gem passes at 1280 by 800 at 1x and 1.75x, 1366 by 768 at 1x, 1280 by 720 at 1.75x, 1440 by 900 at 1.25x, 1920 by 1080 at 1.25x and 1024 by 768 at 1.5x. The 3D hero is unchanged.
+
 ## UI lane: the roulette number board clears the bet bar on 768-tall laptops
 
 On a laptop 768 px tall (1024 by 768 and 1366 by 768), the bet bar covered six outside-bet cells (1 to 18, Even, Red and the others). The wheel is now 200 px tall at heights up to 800 px, so no cell is under the bar, and Spin still ends at 756 px. Taller windows keep the 240 px wheel.
