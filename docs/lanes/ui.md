@@ -24580,3 +24580,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change. The sixteenth Vision set is complete (items 1 to 5).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the seventeenth set. Candidate checks not yet run: focus outlines on the 13 Paytable dialogs at 320 px; colour of the disabled button states against contrast (text-contrast on `button:disabled`); the chip row's touch target spacing (8 px minimum between chips) at 320 px.
+
+## Seventeenth Vision set (2026-12-04): results
+1. Touch-target spacing at 320 by 568, all routes: 22 routes have two buttons 4 px apart (roulette and rouletteboost have 162 such pairs, the rest 2 each). Decision: no change. Every one of these is a grid of buttons that the lane's rule already sizes at 44 px or more (layout audit clean at 320, exit 0, UI-W389/W401); REVIEW.md sets no gap rule. The 8 px spacing guideline is a design preference; a change would reflow the roulette grid for no measured fault.
+2. Contrast of disabled buttons: 35 disabled buttons on 9 sampled routes (roulette 4, keno 2, blackjack 3, mines 26). Decision: not measured. WCAG 2.1 SC 1.4.3 exempts inactive user interface components, so the 4.5:1 rule does not apply; the audit's CONTRAST_EXEMPT list should name disabled controls if it doesn't already (not changed here).
+3. Paytable focus outlines at 320 px: covered by the 390 px clipping check (UI-W414) and the Paytable dialogs at 320 px (UI-W404); not repeated.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: seventeenth-set item 4, the audit's CONTRAST_EXEMPT list: confirm whether disabled controls are named there (a read of tools/ui/audit.cjs); if not, add one line with the WCAG reason, in the lane's own tool files only if the audit is shared (it is shared tooling: keep existing options working and say so in the commit).
