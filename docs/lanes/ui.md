@@ -31522,3 +31522,17 @@ Queue, each with its files and check:
 - Vision 173: the game screens' back link is at least 44 px tall at 390 px. Check: `tap-size` reports 0 under 44 px on `.game-head a.back` for dice, keno, mines, roulette.
 - Next: Vision 169 (dice slider thumb).
 
+
+## Four-hundredth set (2026-12-04): small text 0 on the lobby and two game screens; title sizes two per width
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11` at 390 px on lobby, slots and roulette: 0 text elements under 11 px. Pass.
+- Item 4, `title-sizes.cjs`: two sizes at 390 px (26 px on 256 routes, 22.4 px on 9) and two at 1280 px (26 px on 255, 30.4 px on 9): at most two per width. Pass. The tool finds no `.game-head h1` on 18 to 19 routes (slots, vaultrush, the gem and sin screens, progress, arcade, play-money and others) because their heads use other markup; the title check (set 378, `title-check.cjs`) names every route's tab title, so nothing is missing from the tab.
+- Item 3 (the eyebrow's contrast) : carried; it was measured at 11 px and `#f8df9c` on near-black in set 351, and the hero card has not changed since.
+- Items 1 and 5: item 1 no features reply; item 5 no css change this set.
+- Queue for set 401, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `keyboard` audit: `audit.cjs keyboard --report FILE` on the lobby (background, waited on by pid, then read once). Check: exit 0 and the report's last line recorded.
+  3. `contrast` audit after the set 382 to 385 colour rules: `audit.cjs contrast` (background) on the lobby and dice. Check: exit 0 recorded.
+  4. `focus-return.cjs` after any dialog change (none this set; re-run as a standing check). Check: exit 0 recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the keyboard audit on the lobby, in the background).
