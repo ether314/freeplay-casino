@@ -25048,3 +25048,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 5. Lobby footer or end-of-list text is reachable at 390 by 844 (the last tile's PLAY is on the page and the page ends after it, with no sideways scroll). Check: scroll to the bottom and read the last tile's PLAY bottom against the page height. Queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 4 and 5.
+
+## UI-W434 result (2026-12-04): twenty-ninth set items 4 and 5
+- Item 4 (last row at desktop widths): the three-column grid (860 px and up) ends with one lone tile (280 = 3 times 93, plus 1). Measured at 1024, 1280, 1440, 1920 and 2560 px: last row 1 tile every time. Fixed (UI-W434-1, css/app.css, `@media (min-width: 860px) { .tiles > .tile:last-child:nth-child(3n+1) { grid-column: 2 } }`). Measured at 900 and 1440 px: the last tile's centre is 0 px from the grid's centre. Two-column widths (560 to 859 px) have a full last row (lastRow 2), so the rule is not applied there. Lobby audit clean at the default widths.
+- Caveat (recorded): the rule works for a count that leaves one tile in the last row. A count of 3n+2 leaves two tiles, which fill left to right, as before.
+- Item 5 (lobby end reachable at 390 by 844): not measured yet; queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 5.
