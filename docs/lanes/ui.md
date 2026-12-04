@@ -31560,3 +31560,17 @@ Queue, each with its files and check:
   4. `name-check.cjs` and `title-check.cjs` on the merged main. Check: both exit 0.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the ENTER press at 390 under reduced motion).
+
+## Four-hundred-and-second set (2026-12-04): ENTER press under reduced motion at 390 px none; the shared checks pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the lobby's ENTER at 390 px held: `transform: none` under reduced motion, `matrix(1, 0, 0, 1, 0, 2)` (2 px down) without it. Pass; no change (UI-L334-2 holds at phone width).
+- Item 3, `landscape-check.cjs --ids slots,roulette --viewports 844x390`: sideways 0; dialogs opened 3, Close out of reach 0; main action below the viewport 1 (slots' Spin bottom at 958 px in a 390 px landscape viewport). That is the tool's recorded height limit, the same class as set 379. No change.
+- Item 4, `name-check.cjs` exit 0; `title-check.cjs` exit 0 (280 game routes, 0 mismatches). Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 403, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `return-text.cjs --lobby` (each tile's "N% return" against its note). Check: exit code and mismatches recorded.
+  3. `picture-gap.cjs --min 10` on the game screens (a measure, about a minute). Check: exit code and the closest gap recorded.
+  4. `dialog-widows.cjs` exit 0 after any copy change in the lobby (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (return text against the lobby's tile notes).
