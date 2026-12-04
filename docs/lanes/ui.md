@@ -27006,6 +27006,13 @@ Queue, each with its files and check:
 ## Next
 - Fifty-seventh set: write it from a measure not yet in the notes, with its check, then start item 1.
 
+## Fifty-seventh set results (2026-12-04): desktop text and result lines
+1. PASS: text-widows at 1280 by 800: 1540 paragraphs and titles, 0 one-word last lines.
+2. PASS: result-overlap at 1280 by 800: 22 of 22 clean.
+- Fifty-seventh set: complete, no fix.
+
+## Next
+- Fifty-eighth set: write it from a measure not yet in the notes, then start item 1.
 ## Hundred-and-seventy-fourth set (2026-12-04): first screenshot review (lobby at 390 by 844, 2x)
 - Check: look at the lobby at 390 px as a player would: hero frame, title, the "Daily tokens" card, the Jump button and the "Your progress" card above the fold.
 - Result: no defect found. The hero frame sits inside its gutter; the title wraps as a two-line heading; the italic body copy breaks at a natural point; the feature card's text stays inside its border; the Jump button is centred. The hero coin overlapping the frame edge is decorative (decided in the 160s). No change.
