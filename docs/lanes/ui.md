@@ -27877,3 +27877,17 @@ Queue, each with its files and check:
   4. Dice at 390 by 844: both Roll buttons sit within the first 844 px (probe their bottoms).
   5. The lobby's filter tabs at 320 by 568: no more than two rows, each tab 44 px tall or more.
 - Next: Vision item 1 (the roulette bet dock at 320 by 568).
+
+## Two-hundred-and-tenth set (2026-12-04): the roulette, arcade, dice and lobby Vision items 1, 2, 4 and 5 checked; five new items
+- Item 1, the roulette bet dock at 320 by 568: scrolled to the bottom, the sticky dock sits at 118 to 370 px, the last table row ends at 85 px, and no spot lies under the dock. Pass, no change.
+- Item 2, the arcade sort buttons at 320 by 568: 47 px tall. Pass.
+- Item 4, the dice Roll buttons at 390 by 844: both end at 512 px, inside the first screen. Pass.
+- Item 5, the lobby's filter tabs at 320 by 568: they show as three rows, each tab 44 px tall, with no sideways scroll. My threshold ("no more than two rows") was wrong: the layout is deliberate, a two-column grid below 480 px with "All games" spanning the full width (`css/app.css`, the `.filters` grid), so it is one row plus two rows of two at every phone width from 320 to 430. Pass against the layout as built.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The arcade's totals line ("N plays") at 320: one line, 11 px or larger (probe).
+  2. The progress page's stat cards at 320: the numbers do not wrap to a second line (probe each `.pg-stat` value's line count).
+  3. The Paytable dialog's close button at 320 by 568: fully visible without scrolling the dialog (probe its bottom against the dialog's visible height).
+  4. The wheel page at 390 by 844: the Spin button sits inside the first screen (probe its bottom against 844).
+  5. The lobby hero's title at 320 by 568: one to two lines, no one-word last line (`tools/ui/text-widows.cjs --widths 320`, lobby only).
+- Next: Vision item 1 (the arcade totals line at 320).
