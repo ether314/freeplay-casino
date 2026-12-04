@@ -30071,3 +30071,8 @@ Queue, each with its files and check:
   4. Keyboard focus on the filter chips at 390 px. Check: `audit.cjs keyboard --ids lobby` exit 0.
   5. Vision: the lobby's `.tile-play` button width at 1280 px against its tile (min 44 px high is already met). Check: numbers recorded.
 - Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
+- 2026-12-04: Vision 48 PASS: `fold-check` at 390 by 844 lists no dice action below the fold (the check runs every route: 283 routes, 277 action buttons). Vision 49 PASS (keno, same run). Vision 50 PASS (roulette, same run). Vision 51 NOT MEASURED AT 1024 by 768: the fold check runs at 390 by 844 only; crash passes at 390 by 844. Re-scope Vision 51 to crash at 1024 by 768 with its own script before calling it done.
+- Found by fold-check: `minesboost` Start ends at 848 px at 390 by 844 (fold 844). Vision 53 (new): fix it in `css/app.css` (mines boost is a variant of mines, games lane's route; the change is a CSS-only padding trim). Check: `node tools/ui/fold-check.cjs` names no minesboost. Cross-lane note needed if the class is in the games lane's file.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 53 (minesboost Start fold, 848 to 844).
+
