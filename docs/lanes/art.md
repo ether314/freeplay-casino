@@ -10591,3 +10591,13 @@ Queue, three-hundred-and-ninetieth (2026-12-04)
 1. Add a `sprite` part to `tools/playtest/art-bands.sh`: `SAVE_DATA=1 SIZES=... IDS= CLICK=0 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` for each size, so the Save-Data sprite hero is checked with the rest (`ONLY=sprite` runs only it). Check: `SIZES=1280x800@1.75 ONLY=sprite tools/playtest/art-bands.sh` prints the RESULT line and exits 0, and `bash -n` passes.
 2. Band check of the sprite hero at 412 by 915, DPR 2.625 (a phone with Save-Data): `SIZES=412x915@2.625 ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0 and the RESULT line says every icon at or above 39 dB.
 3. Band check of the sprite hero at 1366 by 768, DPR 1.25: `SIZES=1366x768@1.25 ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-ninetieth, results (2026-12-04)
+1. Sprite part added to `tools/playtest/art-bands.sh` (`SAVE_DATA=1`, the sprite hero's gems, `ONLY=sprite`). At 1280 by 800 1.75x it passes (9 raster gems). DONE. Also fixed: the default size list had lost the space between `1600x900@1.5` and `390x844@3`, which would have made one invalid size; the 20 default sizes now parse. The default has not been run as a whole before this queue.
+2. `SIZES=412x915@2.625 ONLY=sprite`: DONE, every icon at or above 39 dB (4 raster gems on the phone layout).
+3. `SIZES=1366x768@1.25 ONLY=sprite`: DONE, every icon at or above 39 dB (9 raster gems).
+
+Queue, three-hundred-and-ninety-first (2026-12-04)
+1. The default list in four-size chunks (first chunk): `SIZES="1280x720@1.5 1366x768@1 1366x768@1.25 1600x900@1" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0 (four sizes, four parts each).
+2. The default list, second chunk: `SIZES="1920x1080@1.25 1280x800@1 1280x800@2 1440x900@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. The default list, third chunk: `SIZES="1600x900@1.5 390x844@3 320x568@2 768x1024@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1. Chunks 4 to 5 (the remaining twelve sizes) go in queue 392.
