@@ -181,6 +181,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the SPIN bar is sharp on landscape phones at 3.5x to 3.99x
+
+On landscape phones at 3.5 to 3.99 device pixels, the SPIN bar drew its 560 copy stretched 3.1 to 4.5 times. It now draws a 2400 by 250 pixel copy that reads 47.4 to 49.8 dB against its master, above the 41 dB target. The layout is unchanged.
+
 ## Art lane: the SPIN bar is sharp on landscape phones at 1.05x to 1.09x
 
 On landscape phones at 1.05 to 1.09 device pixels, the SPIN bar drew its 1x copy at 0.87 to 1.15 times its box. It read 40.6 to 40.8 dB against its master, under the 41 dB target. It now draws a 660 by 72 pixel copy that reads 44.1 to 55.7 dB. The layout is unchanged.
