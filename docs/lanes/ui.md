@@ -35960,3 +35960,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   2. Progress week row stays one line at 390 with a 120 percent root: Range line count on `.pg-week-xp` is 1.
   3. Keno header return line stays one line at 390 with a 120 percent root (the same check as set 574, re-run on the current tree).
 - Next: item 1 of set 591 (Recent label at 390 with a 120 percent root).
+## Five-hundred-and-ninetieth set (2026-12-04): closes set 589; queues set 590 (stat labels at 390, ENTER pill widths at 320, stat font sizes across routes)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 589 results (no css or js change this set): item 1 PASS: the "Clear search" button (`.no-match-clear`) at 320 is 46 px tall at 100 percent and 51 px at 120 percent, one line of text, inside the viewport (probe: `/tmp/claude-0/nm-589.cjs`). Item 2 ACCEPTED LIMIT, not a fix: the slots Paytable's Close is the last item of a scrolling dialog (`.modal.wide`, `overflow: auto`, content 923 px in a 507 px box at 320 by 568 with a 120 percent root), so at y 886 it lies outside the visible box until the dialog scrolls. Scrolled into view it sits at y 470 to 521, inside the viewport, and Escape closes the dialog (probes: `/tmp/claude-0/close-589.cjs`, `scroll-589.cjs`). Reason not to change: a sticky footer would alter every Paytable's layout, which is a design choice beyond this item; the alternative is recorded as Vision b. Item 3 PASS: `.filters` has no horizontal overflow at 320 at 100 percent (288 of 288 px) and 120 percent (probe: `/tmp/claude-0/fscroll-589.cjs`).
+- Queue for set 590, three items, each with its check (start item 1 next):
+  1. The arcade stat labels (`.mg-stat span`) are one line at 390 with a 120 percent root (Vision a): a Range line count on each is 1.
+  2. The lobby ENTER pills keep equal widths across a row at 320 (Vision b): the widths within each row are equal within 1 px.
+  3. The `.mg-stat strong` values have the same computed font size across the nine arcade routes at 320 (Vision c): the size is the same on each route, within 0.5 px.
+- Vision (new, to queue when set 590 closes):
+  a. A sticky footer with the Close button on the Paytable dialog at 320 by 568 (check: the Close button's rect is inside the dialog's visible box at scroll top, when the dialog is taller than the viewport). Design decision for a later set: record first, then ship.
+  b. The lobby's search field keeps its placeholder on one line at 320 with a 120 percent root (check: the placeholder's canvas text width is at most the field's content width).
+  c. The Clear search button's copy stays one line at 320 with a 120 percent root and a 44 px minimum height (check: already measured in set 589 item 1; keep as the regression check).
+- Next: item 1 of set 590 (stat labels at 390).
