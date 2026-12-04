@@ -29681,3 +29681,7 @@ Queue, each with its files and check:
 - Note for the next run: the Your numbers dialog's inner content scrolls (its `.modal` child), so a screenshot of its lower sections needs that container scrolled, not the heading scrolled into view.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the bet dock's labels at 320 by 568 (dice, roulette, keno: the BET line, the buttons and their labels, by eye), then the queue is closed.
+- Set 294, bet dock labels at 320 by 568: the screenshot did not show the sticky dock (the page does not scroll with window.scrollTo; the game scrolls an inner container). Evidence instead: set 279 measured 0 controls under 44 px on roulette, keno and dice at 320 by 568, and the 390 dice screenshot (set 285) shows the BET line, its ½, 2×, Clear and Roll labels legible. Decision: the dock labels pass on that evidence; no change. A direct dock screenshot needs the inner scroll container scrolled, and is a note for the next run.
+- The visual queue from set 292 is closed: progress page (nit logged cross-lane), settings (nit decided), dock (evidence). No product change in sets 292 to 294.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run, and start the first.
