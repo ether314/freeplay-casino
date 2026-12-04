@@ -25976,3 +25976,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Arcade at 390 by 844: 20 links and buttons (the "← Lobby" link, the mini-game links, and the achievement and settings links). None is under 44 px; the smallest is 44 px. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-eleventh set, Vision item 4 (progress page at 320 px: the two bottom buttons are each at least 44 px tall and fit without sideways scroll).
+
+## Hundred-and-eleventh set (2026-12-04): Vision item 4 checked (progress page buttons at 320 px)
+- The first probe matched nothing, because the progress page's bottom buttons are claim and chest controls, not the "Achievements" or "Arcade" links (the item's wording was off). A list of the visible controls was taken instead: at 320 by 568 each is 44 to 46 px tall (the "Claim" and "Open the chest" buttons 46 px), and the page has no sideways scroll (scroll width 320 = client width). The check (at least 44 px, no sideways scroll) passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-twelfth set, Vision item 5 (progress page's "← Lobby" focus outline on Tab at 1280 px: solid 3 px).
