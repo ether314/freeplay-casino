@@ -33125,3 +33125,18 @@ Queue, each with its files and check:
   4. The first tile at 390 by 844 after items 2 and 3: recorded, expected about 1275 px or less. Check: probe `.tile` top; record.
   5. Standing: `return-text.cjs --lobby` and `name-check.cjs`, both exit 0. Check: run both.
 - Next: item 1 of set 465 (measure the hero's children at 390 by 844).
+
+## Four-hundred-and-sixty-eighth set (2026-12-04): closes set 465 with two decisions (no change); queues set 466
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): the phone hero's copy is short: eyebrow 166 to 191, title (h1) 203 to 266, body 278 to 334, and the featured card's copy 393 to 574. The hero's 452 px is set by its decorative canvas and rays, which take the card's height. Decision: no change to the hero; the copy is not the cause.
+- Item 2 (measured): the section heading's 207 px is the heading (39 px) plus the five filter tabs on three rows (1301 to 1453). Decision: keep the three rows. A horizontal strip would save about 110 px but would hide two tabs off-screen at 390 px, which costs more discoverability than it gains. Recorded.
+- Item 3: no change (the two decisions above).
+- Item 4 (measured, no change): the first tile stays at 1525 px at 390 by 844 until the features lane's card changes (cross-lane request, set 464).
+- Item 5 PASS: `return-text.cjs --lobby` and `name-check.cjs`, both run again in this set.
+- Queue for set 466, five items, each with its check:
+  1. Lobby tile titles at 320 px: at most two lines each. Check: probe `.tile-title` line counts at 320 px (height over line height); 0 over two.
+  2. Roulette at 533 px: the Spin's bottom and the dock's position. Check: probe `.game.roulette .btn-primary` bottom at 533 by 800; record.
+  3. Dice at 533 px: the Roll's bottom. Check: probe `.game.dice .bj-panel .btn-primary` bottom at 533 by 800; record.
+  4. Mines at 533 px: the Start's bottom. Check: probe `.game.mines .bj-panel .btn-primary` bottom at 533 by 800; record.
+  5. Standing: `audit.cjs --widths 533`, exit 0.
+- Next: item 1 of set 466 (lobby tile titles at 320 px).
