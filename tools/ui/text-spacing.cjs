@@ -49,7 +49,7 @@ const FIND = `(() => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const pg = await b.newPage({ viewport: { width: Number((process.argv.indexOf('--width') > -1 && process.argv[process.argv.indexOf('--width') + 1]) || 390), height: Number((process.argv.indexOf('--height') > -1 && process.argv[process.argv.indexOf('--height') + 1]) || 844) } });
   const rows = [];
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
