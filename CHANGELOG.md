@@ -1,3 +1,7 @@
+## UI lane: long game names keep their ENTER button inside the tile
+
+On a laptop-width lobby, the ENTER button on European Roulette ran about 13 px past the tile's right edge, and on Penalty Shootout about 3 px. Those two tiles now put ENTER on its own row under the blurb, so it stays inside the tile. Other tiles keep ENTER beside the title. The tile is taller by about 29 px, so its row in the grid grows by the same amount.
+
 ## UI lane: the lobby's ENTER buttons are 44 px tall on laptops
 
 On a laptop-width lobby, the ENTER button on each game tile was 42 px tall: the 44 px minimum applied only at phone widths. Every ENTER button is now at least 44 px tall at every width. Its size and colour do not change, so the tile looks the same apart from two pixels of height.

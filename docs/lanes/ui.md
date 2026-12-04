@@ -30157,3 +30157,23 @@ Queue, each with its files and check:
 - 2026-12-04: Vision 66 PASS: keno controls at 390 by 844 all at least 44 px tall (Quick pick 46, Clear 46, ½ 44, 2× 44, Play 53, chips 60).
 - Next: Vision 64 (balance at ₿1,000,000.00 at 320 by 568; needs a balance set in the test profile).
 
+
+## Three-hundred-and-second set (2026-12-04): long-name tiles take ENTER on its own row
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (done): js/lobby.js `fitEnterPills` measures each tile after layout; a tile whose ENTER button overhangs its card gets `tile-long`, and css/app.css moves its ENTER button to its own row (the phone rule's layout). Only two tiles get the class at 1280 px: European Roulette and Penalty Shootout. Measured: overhang tiles 2 → 0.
+- Item 2 (done): screenshot of European Roulette at 1280x800: title on one line; ENTER under the blurb; the tile is 363 px tall against 334 px before (the grid row grows by 29 px). Reviewed: reads correctly.
+- Item 3 (done): `text-widows.cjs --widths 1280`: exit 0; 1550 paragraphs and titles; 0 one-word last lines.
+- Item 4 (done): ENTER height 44 px on 280 of 280 tiles at 1280 px.
+- Item 5 (done): lobby contrast at 1280, `audit.cjs contrast --ids lobby --widths 1280`: exit 0, clean.
+- Lobby audit at 320, 390, 1280: exit 0, clean.
+- Queue is empty. Next: a new Vision set, with the five items written before the next change (candidates: the tile's blurb row height now that ENTER can sit below it; the `tile-long` class on the Boost tiles at 768 px).
+
+## Three-hundred-and-third set (2026-12-04): queue for the next section (written before any change)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Measure the tile blurb row (`.tile-blurb`) height at 1280 px across the 280 tiles, split by `tile-long` and not. Check: min, max and the count of blurbs with two lines, recorded here.
+  2. Measure the lobby tiles' grid row heights at 1280 px: does a `tile-long` tile make its row taller than its neighbours by more than 30 px? Check: the row heights recorded; a fix only if a neighbour's art is stretched.
+  3. Screenshot the lobby row with a `tile-long` tile at 768x1024 (2x), the two-column grid. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 768,1024` exit 0.
+  5. Vision: the tile-frame art's aspect at 1280 px against its frame (object-fit and crop), using the 56% to 59% art fill from set 297. Check: a measured list of any art cropped by its frame, recorded.
+- Next: item 1 (blurb row heights at 1280, split by tile-long).

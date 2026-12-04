@@ -1279,3 +1279,6 @@ body .ck-pays { margin-top: 10px; }
 
 /* UI-L301-1: the ENTER pill was 42 px tall on laptops (the 44 px minimum applied only at phone widths, line ~689), and it ran 13 px and 3 px past the tile's edge on European Roulette and Penalty Shootout at 1280 px (set 301). A 44 px minimum at every width keeps the tap target. The 13 px and 3 px overhang of those two tiles is not fixed here: the title is one unbreakable name (lobby.js joins its last two words), so the fix is a layout change for long titles, queued in set 301. */
 body .tile-play { min-height: 44px; }
+/* UI-L301-3: a tile whose ENTER button would overhang its card (js/lobby.js fitEnterPills) takes the button on its own row, as the phone rules do. */
+.tile.tile-long .tile-info { grid-template-columns: 1fr; }
+.tile.tile-long .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
