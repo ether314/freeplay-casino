@@ -30787,3 +30787,17 @@ Queue, each with its files and check:
   4. Vision: the game search input's placeholder contrast at 390 px. Check: ratio recorded against 4.5:1.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the progress card's height and the first tile's offset at 390 px).
+
+## Three-hundred-and-fifty-fifth set (2026-12-04): progress card offset measured; search placeholder passes; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, at 390 by 844 px: the Your progress card is 546 px tall (677 to 1223 px) and the first game tile starts at 1525 px, 681 px below the fold. The card is the largest block between the hero and the games. The ui lane can shrink its own parts, not move it; the placement is the features lane's call (cross-lane.md, the request logged in this lane). No change in this set.
+- Item 4, the game search placeholder at 390 px: `rgb(217, 207, 191)` at 16 px on a translucent light input (`rgba(255, 255, 255, 0.06)`) over the dark lobby ground: well above 4.5:1. Pass; no change.
+- Items 1 and 5: no features reply on the progress card; audit not run (no change).
+- Item 3 (footer text at 320) is carried to the next set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the Your progress card's "Open" buttons at 390 px: their combined height as a share of the card (the card is 546 px). Check: the share recorded; a change to `css/app.css` only if the buttons stack in a way that adds more than 80 px to the card.
+  3. Vision: the lobby footer's text size at 320 px (the last paragraph of the page). Check: size recorded; a change only if below 11 px.
+  4. Vision: the lobby's section title ("Gaming Floor") size at 320 px against the 11 px minimum for labels. Check: size recorded (22 px at 360 and below, from the rule on line 981).
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the progress card's open buttons as a share of the card at 390 px).
