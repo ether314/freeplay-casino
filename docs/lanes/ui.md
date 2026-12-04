@@ -26257,3 +26257,16 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the wrap is the intended layout; the item's "scrolls, not wraps" was my assumption and is withdrawn. Heights pass. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-thirty-eighth set, Vision item 4 (progress "Your numbers" heading at 320 px: one line, Range count).
+
+## Hundred-and-thirty-eighth and -ninth sets (2026-12-04): Vision items 4 and 5 pass
+- Item 4, progress page headings at 320 px: "Your numbers", "This week's challenges", "Achievements · 0 of 35", "Your games": each 1 line. Passes.
+- Item 5, lobby contrast at 390 px: `node tools/ui/audit.cjs contrast --ids lobby --widths 390` reports clean (exit 0), which covers the tile labels. Passes.
+- Decision: no changes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue now empty of checks. Vision (new; each names its check):
+  1. Lobby tile hover at 390 px with no hover device: no visual state stuck after a tap (probe: no lingering transform after tap on the body; check: transform none after 500 ms).
+  2. Game screens at 1600 px: main column stays centred (probe `main` centre vs viewport centre; check: within 2 px).
+  3. Lobby hero text at 320 px: no sideways scroll (audit --ids lobby --widths 320; check: exit 0).
+  4. Arcade hub tiles at 390 px: each link at least 44 px tall (probe `.mg-*` links; check: 44 or more).
+  5. Play money page at 1280 px: the list stays within a 640 px column (probe the list's width; check: 640 px or less).
+- Next: the hundred-and-fortieth set, Vision item 3 (lobby hero at 320 px: audit exit 0).
