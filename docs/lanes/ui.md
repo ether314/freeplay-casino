@@ -1795,7 +1795,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. `audit.cjs --ids lobby --widths 768` exit 0. Check: exit 0.
 - Next: set 512 item 1 (the lobby's first tile at 667 by 375).
 
-
 ### Set 512 results (2026-12-04)
 - Item 1, decision, no change: the landscape lobby keeps its order (hero, daily tokens, progress, filters, then the first tile). At 667 by 375 the first tile starts at 776 px, so a reader scrolls about 400 px before the first game. Moving the first tile above the progress card would change the lobby's hierarchy while the other session is tuning the landscape CSS (set 529). The figure and cause are recorded here; revisit if the owner asks.
 - Item 2, recorded limit (set 511): the Roulette dock covers the wheel at 320 by 568 (sticky by decision, set 509). No change.
@@ -1812,3 +1811,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Tap sizes on the Arcade hub at 390 px. Check: `node tools/ui/tap-size.cjs --ids arcade --width 390` exit 0.
   5. Standing: `node tools/ui/audit.cjs --ids arcade --widths 390` exit 0. Check: exit 0.
 - Next: set 513 item 1 (return-text on the lobby).
+
