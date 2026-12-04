@@ -28031,3 +28031,41 @@ Queue, each with its files and check:
   4. The lobby hero at 1280 by 800: the hero card is 360 px tall or less (probe the hero's height; the hero is the first card on the lobby).
   5. The wheel page at 390 by 844: the Spin button is 44 px or taller and sits inside the first screen (probe its box against 844).
 - Next: Vision item 1 (the Sound panel at 1280 by 800).
+- Item 2 PASS (390): the Featured card stays on the page under a query (a shortcut to its game, #/bingo).
+- Item 3 PASS (390, #/dice): the skip link moves focus to a game tile.
+- Item 4 PASS (320): no tile has horizontal overflow (0 of the visible tiles).
+- Item 5 PASS: a sweep of js/ for British spellings in visible text leaves none (the remaining hits are internal keys such as penalty's 'centre', which the player sees as "middle", plus comments and identifiers).
+- Eighty-seventh set complete: items 1 to 5 pass.
+- Next: eighty-eighth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+
+## Two-hundred-and-eighteenth set (2026-12-04): the set 217 queue checked; one check raised to the features lane; five new items
+- Item 1, the Sound panel at 1280 by 800: its checkboxes (872 to 892 px) and volume range (930 to 1098 px) lie inside the viewport. Pass. The checkboxes are 20 px; the tap target is the label, so a new item measures the label.
+- Item 2, the "Your numbers" dialog at 390 by 844: the title ends at 99 px and the first stat row at 142 to 195 px. Pass.
+- Item 3, the arcade page at 320 by 568: no sideways scroll on the table (286 px in 286 px). FAILED on the first row: it sits at 1,232 px, because about fifteen status lines (lines 329 to 1027 px) stack above the table at 1,060 px. The fix lives in `js/features/arcade.js` and the features lane's styles, which are not the ui lane's, so it is a cross-lane request (UI-L218-1, `docs/lanes/cross-lane.md`). The ui lane changes nothing here.
+- Item 4, the lobby hero at 1280 by 800: 276 px tall (360 or less). Pass.
+- Item 5, the wheel's Spin at 390 by 844: 60 px tall, bottom at 832 px. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Sound panel's labels at 1280 by 800: each label row is 44 px or taller (probe the `label` elements that wrap the checkboxes).
+  2. The wheel's segment table at 320 by 568: no cell wraps to more than two lines (probe each `td`'s line count).
+  3. The roulette bet dock at 390 by 844: its height is 160 px or less (probe `.bj-panel`).
+  4. The arcade mini-game stat boxes at 320: `node tools/ui/arcade-hud.cjs --widths 320` exits 0 (run the tool).
+  5. The lobby's filter tabs at 1280 by 800: all five in one row (probe the tabs' tops for a single value).
+- Next: Vision item 1 (the Sound panel's label rows at 1280 by 800).
+
+## Two-hundred-and-nineteenth set (2026-12-04): the set 218 queue checked; one threshold missed and kept; five new items
+- Item 1, the Sound panel's label rows at 1280 by 800: "Music" and "Sound effects", 44 px tall each. Pass.
+- Item 2, the wheel's segment table at 320 by 568: 15 cells, each on one line. Pass.
+- Item 3, the roulette bet dock at 390 by 844: 206 px tall, against my 160 px target. MISSED, kept. The dock holds the chips, the bet line and Spin as one unit, and the sticky-dock decision (set 165, UI-L165-1) already accepted its height. The 160 px target was my figure, not a measured limit; no change.
+- Item 4, the arcade stat boxes: `node tools/ui/arcade-hud.cjs --widths 320` exits 0 (no overflow, no "null" text, nine arcade routes). Pass.
+- Item 5, the lobby's filter tabs at 1280 by 800: all five in one row. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Paytable's pays column at 390 by 844: no "×" value wraps to two lines (probe the `td`s that contain "×").
+  2. The lobby's tile-play pill at 320 by 568: it stays inside its tile's box (probe `.tile-play` against `.tile`).
+  3. The roulette Repeat last and Undo buttons at 320 by 568: both on one row with the chips (probe their tops for a single value).
+  4. The dice page at 390 by 844: the mode toggles "Roll under" and "Roll over" are 44 px tall or more (probe).
+  5. The Gem Rush HUD's BALANCE value at 1280 by 800 stays on one line for a ₿1,000.00 balance (set the text and probe the line count).
+- Next: Vision item 1 (the Paytable's pays column at 390 by 844).
