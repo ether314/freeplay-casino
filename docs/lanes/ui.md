@@ -27575,3 +27575,12 @@ Queue, each with its files and check:
   4. Roulette: the "Single zero · 35:1" meta line is announced as part of the screen's heading (probe its placement inside `.game-head`, or give it an `aria-describedby` on the heading).
   5. Roulette at 320 px: the outside bets (1st 12, 2nd 12, 3rd 12) each stay on one line (probe the line count of each).
 - Next: Vision item 1 (the status line's gap below the wheel at 1280 by 800).
+
+## Hundred-and-ninety-eighth set (2026-12-04): roulette Vision items 1 to 3 and 5 of the 197th set
+- Item 1 (status line below the wheel): reworded. The status line sits beside the 3D wheel, not below it (status top 364 px, wheel box bottom 506 px; in the picture the line is right of the wheel, about 48 px clear of its edge). The gap is comfortable. Pass, reframed.
+- Item 2 (2:1 cells and number cells share one row height): 54 px in every cell of row one. Pass.
+- Item 3 (dock covers the zero cell at 390 px): reworded. The dock is pinned to the viewport bottom (UI-L165-1), so the board scrolls beneath it; the zero cell is below the first screen and sits under the dock only when the player scrolls it into view. That is the sticky behaviour decided earlier, not a fault. Decision: no change.
+- Item 4 (the meta line as part of the heading): still queued, not measured.
+- Item 5 (outside bets on one line at 320 px): 1st 12, 2nd 12 and 3rd 12 each one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the 197th set's item 4 (the meta line's place in the heading, at 1280 by 800).
