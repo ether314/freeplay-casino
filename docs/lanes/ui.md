@@ -34938,3 +34938,13 @@ Queue, each with its files and check:
 - Item 3, fixes: none needed. The only whole-picture cover (Roulette) was fixed in set 498 (UI-L498-1).
 - Item 4, the check is committed under `tools/ui/` and exits 0 on the current tree.
 - Item 5, `audit.cjs --ids roulette,keno --widths 390`: see the exit line recorded below.
+
+## Set 501 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Tap sizes at 320 px for the Roulette, Dice and Crash bet controls. Check: `node tools/ui/tap-size.cjs --ids roulette,dice,crash --width 320` exit 0.
+  2. Tap sizes at 320 px for Keno and Mines. Check: exit 0, or the short-phone limit recorded with its count.
+  3. The pinned-panel check at a tall phone (390 by 844), to list the partial covers the 20% line lets through. Check: `node tools/ui/sticky-cover.cjs --viewports 390x844` prints each route with its percentage; the notes record Keno's 14% as the known partial cover.
+  4. Small text at 390 px after the set 498 and 500 changes. Check: `node tools/ui/small-text.cjs --below 12 --width 390` first line says 0.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,roulette --widths 320` exit 0. Check: exit 0.
+- Next: set 501 item 1 (tap sizes at 320 px for Roulette, Dice and Crash).
