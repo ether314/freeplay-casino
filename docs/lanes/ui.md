@@ -25920,3 +25920,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Roulette at 390 by 844: 4 bet-chip buttons (₿ amounts) in one row, with gaps of 14 px between neighbours. The minimum gap is 14 px, above the 8 px floor. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fourth set, Vision item 3 (dice roll button at 390 px: height at least 44 px and inside the viewport without scrolling).
+
+## Hundred-and-fourth set (2026-12-04): Vision item 3 checked (dice roll buttons at 390 px)
+- Dice at 390 by 844: "Roll under" and "Roll over" are 46 px tall at top 466 px; "Roll" is 56 px tall at top 771 px. All three are inside the viewport without scrolling, and each is at least 44 px tall. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifth set, Vision item 4 (gem3d Paytable title at 320 px: no third rendered line, counted by Range rects).
