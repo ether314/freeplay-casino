@@ -25,9 +25,14 @@ const srv = http.createServer((q, r) => {
 // --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
-const ids = process.argv.includes('--ids')
-  ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s) => s !== undefined)
-  : ALL_IDS;
+// An id that `audit.cjs list` does not print is refused (exit 1), not measured: a wrong list must not print clean.
+const idsArg = process.argv.includes('--ids') ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => s.trim()).filter(Boolean) : null;
+const unknownIds = idsArg ? idsArg.filter((s) => s !== 'lobby' && !ALL_IDS.includes(s)) : [];
+if (unknownIds.length) {
+  console.error(`unknown route id${unknownIds.length > 1 ? 's' : ''} for --ids: ${unknownIds.join(', ')} (audit.cjs list prints the route ids)`);
+  process.exit(1);
+}
+const ids = idsArg ? idsArg.map((s) => (s === 'lobby' ? '' : s)) : ALL_IDS;
 
 const MEASURE = `(() => {
   const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
