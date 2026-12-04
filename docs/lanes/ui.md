@@ -27954,3 +27954,18 @@ Queue, each with its files and check:
 - Next: eighty-seventh set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundred-and-fourteenth set (2026-12-04): the set 213 queue checked; five new items
+- Item 1, the dice message after a roll at 320 by 568: "Rolled 62. Not this time." 16 px, one line, no overflow. Pass. (The Roll action is the button labelled "Roll"; "Roll under" and "Roll over" are the mode toggles.)
+- Item 2, the dice Paytable: FOES NOT APPLY. Dice has no Paytable button; its odds and result are on the page itself. Recorded; no change.
+- Item 3, the sound panel's volume slider at 320 by 568: 44 px tall. Pass.
+- Item 4, the lobby filter tabs at 320 by 568: no label clipped (scrollWidth within clientWidth on all five). Pass.
+- Item 5, the "Your numbers" Close at 320 by 568: below the screen before the scroll (1,352 px) and inside the dialog's scroll area; after scrolling into view it is the element at its centre. Pass, as with the Paytable (set 211).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby hero's "Jump to floor" controls at 390 by 844: each 44 px or more tall (probe `.jump-floor`).
+  2. The arcade page's sort buttons at 390 by 844: no label clipped (scrollWidth within clientWidth on each `.arcade-sort`).
+  3. The progress page's chest card at 1280 by 800: its text lines are three or fewer, with no one-word last line (`tools/ui/text-widows.cjs --widths 1280`, progress only).
+  4. The wheel page at 1280 by 800: the bet dock does not overlap the wheel's box (probe the two rectangles).
+  5. The slots' Turbo and Auto spins at 1280 by 800: both 44 px tall or more, and their labels one line each (probe).
+- Next: Vision item 1 (the lobby hero's Jump to floor controls at 390 by 844).
