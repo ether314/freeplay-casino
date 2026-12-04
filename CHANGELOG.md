@@ -181,6 +181,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the Gem Rush logo is sharper on 1366 by 768 and 1280 by 720 screens at 1.16x to 1.19x
+
+The Boost logo drew its 224 copy at 1.19 device pixels on a 1366 by 768 screen, reading 40.7 dB against its master, under the 41 dB target (the normal logo read 41.1). It now draws a 256 copy at those densities that reads 44.6 to 47.4 dB. The layout is unchanged.
+
 ## Art lane: the TOTAL BET coin stack and the SPIN sheen download at their drawn size on 1280 by 800 windows
 
 On a 1280 by 800 window at 1x the stage zooms to 70%, so the 32 pixel coin stack drew at 21 pixels and the 64 pixel sheen at 41 by 83. Each downloaded about 1.5 times what it drew. They now use 24 and 48 pixel copies there, which read 43 to 45 dB against their masters. The layout is unchanged.
