@@ -25517,7 +25517,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 4. PASS: picture-gap at 360 by 640 (`--height` added to picture-gap.cjs): 101 pictures, 0 closer than 10 px.
 5. text-widows at 360 by 640 (`--widths 360 --height 640`): 2 one-word last lines at first (`dig` status "12 digs. 3 gems hidden in the field." and `hiloboost` note "Player-favored."). Fixed: `.hint` and the status classes take `text-wrap: pretty` (css/app.css, UI-W28-5), which fixed dig only; the hiloboost note needed its last sentence reworded in `js/games/hilo-boost.js` (a cross-lane copy change, logged in cross-lane.md; 102% kept). Rerun: 0 one-word last lines. Two tries that did not help hiloboost: `text-wrap: balance` on `.hint`, and `text-wrap: pretty` on every `p`; both reverted.
 - Twenty-eighth set: items 1 to 5 done, 2 fixes (5 and the tools' size options).
-- Next: write the twenty-ninth Vision set, then start its first item.
 
 ## Fifty-second set (2026-12-04): Vision item 4 checked (lobby search field and clear control at 320 px)
 - Search field at 320 by 568: 288 by 46 px. Clear control on a no-match query (`.no-match-clear`): 138 by 46 px. Both meet 44 px. No change.
@@ -25723,3 +25722,11 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Five new Vision items were not written this batch: the lane has written and checked five full batches since the last full review. Next set: a fresh review of the lane goal, writing five new items from it (see the first item below).
 - Next: the eighty-fourth set, a fresh review: the lobby and one game at 1600 by 900 px for stacked-element or spacing faults; write five new Vision items from the result, each with its check.
+
+## Twenty-ninth Vision set (2026-12-04), each with its check
+1. Tap-target sizes at 390 by 664 (a common Android height, `tap-size.cjs --width 390 --height 664`). Check: exit 0, or each undersized control fixed and rerun.
+2. Text widows at 320 by 568 (`text-widows.cjs --widths 320 --height 568`). Check: one-word last lines recorded; each one fixed by CSS, or by copy with a cross-lane line.
+3. Result overlap at 360 by 640 (`result-overlap.cjs --width 360 --height 640`). Check: exit 0, recorded.
+4. Focus return at 844 by 390 (`focus-return.cjs --width 844 --height 390`, a phone held sideways). Check: exit 0, recorded.
+5. Title check and name check after the twenty-eighth set's copy change (`title-check.cjs`, `name-check.cjs`). Check: exit 0, recorded.
+- Next: twenty-ninth-set item 1 (tap-size at 390 by 664).
