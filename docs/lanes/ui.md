@@ -29662,3 +29662,6 @@ Queue, each with its files and check:
 - Next: a visual review of one Paytable with a wider table (the bonus games at 320 by 568), then the win banner mid-animation.
 - Set 288, wide Paytable check at 320 by 568: the only Paytable with five columns is slots (Gem Rush), already reviewed and fixed in set 286. No other Paytable has that many columns. Recorded; no change.
 - Next: the win banner mid-animation at 390 (screenshot at about 1 s, judged by eye).
+- Set 289, visual review of the win banner mid-animation at 390 by 844 (screenshot 1 s in, judged by eye): the title (DICE HIGH ROLLER) and the counting amount (₿117.81) read clearly over the dimmed game; the ribbon and rays are clean. One nit: the faint "Roll under / Roll over" text shows through behind the amount. Decision: no change. The banner lasts 3.8 s and dims the game by design, and the amount is legible.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: a visual review of the lobby's Your numbers dialog at 320 by 568 (screenshot, judged by eye), then the Paytable of a 4-column game at 320.
