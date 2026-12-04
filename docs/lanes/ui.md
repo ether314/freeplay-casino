@@ -1794,3 +1794,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. `audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
   5. `audit.cjs --ids lobby --widths 768` exit 0. Check: exit 0.
 - Next: set 512 item 1 (the lobby's first tile at 667 by 375).
+
