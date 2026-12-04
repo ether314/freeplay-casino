@@ -1,3 +1,7 @@
+## UI lane: the Recent games chips show every label at a phone width with large text
+
+With the text size at 120 percent on a 320 px phone, the name "European Roulette" ran past its chip in the Recent row. The label now wraps inside the chip on phone widths. Desktop keeps the one-line label. The layout audit, the lobby tap sizes and the smoke test on dice, slots and arcade are clean.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 1366 by 1024 screen at 1x
 
 The crown on Gem Rush's reels drew a 154 copy resampled to 146 pixels on a 1366 by 1024 screen at 1x (40.6 dB against its master, under the 41 dB target). It now draws an exact 146 copy (66.2 dB). The layout is unchanged.
