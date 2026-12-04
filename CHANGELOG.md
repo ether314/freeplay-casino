@@ -1,3 +1,7 @@
+## UI lane: a press on a lobby filter now shows in colour
+
+Touching an unselected filter (All games, Slots and so on) gave no change at all until the finger lifted. It now lights its border gold and tints its fill while pressed. The selected filter looks as before, and the colour stays under reduced motion. The layout audit and the contrast check are clean at 390 px.
+
 ## Art lane: the Gem Rush reel crown is sharper on a 1280 by 720 screen at 1.25 device pixels
 
 The crown on Gem Rush's reels drew a 128 copy at 119 pixels on a 1280 by 720 screen at 1.25 device pixels (40.6 dB against its master, under the 41 dB target). It now draws an exact 119 copy (65.9 dB). The layout is unchanged.
