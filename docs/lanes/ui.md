@@ -29555,3 +29555,14 @@ Queue, each with its files and check:
 - Set 273, new angle items 3 and 4: item 3 (hero height at 320 by 568) is the hero-first order decided in sets 265 and 267 (the first tile row is below the fold on every phone size checked, by design); recorded as a decision, no change. Item 4 (tile tap targets) is covered by the 44 px check in `tap-size.cjs` (set 265: 280 PLAY buttons at 390, none under 44 px). No change.
 - The new angle's five items are measured: 1 and 2 pass, 3 is a recorded decision, 4 is covered by an existing check, 5 (balance readout after a win) is open.
 - Next: item 5, the balance readout after a win at 320 by 568 (the readout fits its box and does not wrap a ₿ amount onto two lines).
+- Set 274, new angle item 5 (balance readout at 320 by 568): `.bal-num` is one line at ₿100.00 (66 px wide) and one line at ₿99,999,999.99 (127 px wide). Pass; no change.
+- The small-phone new angle is closed with no change: items 1, 2 and 5 pass, 3 is a recorded decision, 4 is covered by `tap-size.cjs`.
+- Queue is empty. Next session: write five new Vision items from a new angle (for example, the game screens' stake and chip rows at 320 by 568, the lobby's tile art loading state, the daily card at 390 by 664, the settings dialog at 320, and the win banner's position over the result line at 390), each with its check, and start the first.
+- Set 275, queue of five (angle: small phone and tap targets on the game screens, 320 by 568):
+  1. Stake chip rows at 320 by 568: every chip button is at least 44 px and inside 320 px. Check: the probe reports 0 under 44 px and a rightmost edge within 320 on dice, roulette and keno. Result: PASS on all three (chips 4 each, 0 under 44 px, rightmost edges 257, 276, 289).
+  2. Win banner position over the result line at 390 by 844 (the banner must not cover the result line for more than its own run). Check: the banner's box and the result line's box do not overlap after a keno jackpot-sized win (probe: `winBanner` with a forced win).
+  3. Daily card at 390 by 664: the card's action button is at least 44 px and inside the viewport. Check: the probe on the lobby reports the daily button's height at least 44 px and its bottom within 664 px, or the position is recorded as a decision.
+  4. Settings dialog at 320 by 568: every control in the dialog is at least 44 px tall. Check: `tap-size.cjs --width 320 --height 568` lists no settings control under 44 px.
+  5. Tile art loading state at 390: the art placeholder shows no broken-image icon before the art loads. Check: the probe reads each `.art-slot` at 390 with no `img` in a broken state (`naturalWidth === 0` after load).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 2 (win banner over the result line at 390).
