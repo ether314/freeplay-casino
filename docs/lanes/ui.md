@@ -35978,3 +35978,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby's search field keeps its placeholder on one line at 320 with a 120 percent root (check: the placeholder's canvas text width is at most the field's content width).
   c. The Clear search button's copy stays one line at 320 with a 120 percent root and a 44 px minimum height (check: already measured in set 589 item 1; keep as the regression check).
 - Next: item 1 of set 590 (stat labels at 390).
+
+
+## Five-hundred-and-ninety-second set (2026-12-04): closes set 591; queues set 593 (Back link at 390, Recent chips at 320, arcade heading at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 591 results (no css or js change this set): item 1 PASS: "JUMP BACK IN" is one line at 390 with a 120 percent root. Item 2 PASS: the progress week row is one line at 390 with a 120 percent root. Item 3 PASS: the keno header "Pick 10 of 80 · 96% return" is one line at 390 with a 120 percent root.
+- Set 592 results (folded in, no change): the dice bet amount (`.bet-amount`) at 390 with a 120 percent root has 0 overflow and ends at 162 px; the lobby hero title takes 2 lines at 390 with a 120 percent root.
+- Queue for set 593, three items, each with its check (start item 1 next):
+  1. Arcade "← Lobby" link is one line at 390 with a 120 percent root: Range line count on `a.mg-back` is 1.
+  2. Recent chips at 320 with a 120 percent root have no overflow (four games seeded).
+  3. Arcade heading "Arcade" is one line at 320 with a 120 percent root.
+- Next: item 1 of set 593 (arcade Lobby link at 390 with a 120 percent root).
