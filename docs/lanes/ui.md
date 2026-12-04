@@ -34784,3 +34784,8 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Commit with the message starting `cross-lane change for the games lane:`, add one line to `docs/lanes/cross-lane.md`, add a CHANGELOG line under "## UI lane", and ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`.
 - Next: set 523 item 1 (read the Roulette bet panel markup).
 
+### Set 523 results so far (2026-12-04)
+- Item 1 done: the Roulette bet line is built in `js/games/roulette.js:286` (`h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'TOTAL BET' }), totalEl, undoBtn, clearBtn, rebetBtn, spinBtn)`), inside `.bj-panel` at line 269. `js/games/wheel.js:139` is a different bet line (label "BET"), not Roulette's. A probe at 320 by 568 (`roulette-probe.cjs` in the scratchpad) reads six children on one bet line: label 90 px wide, amount 67, Undo 68, Clear 68, Repeat last 114, Spin 98 (top 504, height 56).
+- Item 2 next: move the TOTAL BET label out of the row at 320 px only (a 320 media rule in `css/app.css`, or the markup in roulette.js:286 if the rule cannot reach it). The game file is the games lane's, so this is a cross-lane change.
+- Next: set 523 item 2 (320 px layout probe after the change).
+
