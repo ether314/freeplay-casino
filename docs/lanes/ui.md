@@ -33700,3 +33700,23 @@ Queue, each with its files and check:
   4. The Your numbers dialog's body text is at least 13 px at 390 px. Check: a probe of `.modal.wide p` font size at 390 px at or above 13 px.
   5. Standing: `node tools/ui/small-text.cjs --below 11` exit 0 after set 480's changes. Check: exit 0.
 - Next: set 480 item 1 (tile titles at 390 px).
+## Four-hundred-and-eighty-sixth set (2026-12-04): closes set 483; all five pass; queues set 484
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): keno at 390 by 844, Play bottom 832 px (in view); pay rows 41 px each.
+- Item 2 PASS: `landscape-check.cjs --ids dice,keno` (phone sizes), 4 dialogs opened, Close in reach in all 4, 0 sideways, 0 main actions below the viewport.
+- Item 3 PASS: `focus-return.cjs --width 390 --ids catch,dig,echo`, 3 dialogs, focus returned each time.
+- Item 4 PASS: `audit.cjs keyboard --ids catch,dig,echo`, clean on 3 screens.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 484, five items, each with its check:
+  1. Arcade routes at 390 by 844: the first action's bottom (for routes with a main button). Check: `node tools/ui/fold-check.cjs`, arcade routes absent from its FOLD lines.
+  2. Arcade stat boxes at 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 390`, exit 0 (standing).
+  3. Arcade routes' contrast at 390 px. Check: `node tools/ui/audit.cjs contrast --ids catch,dig,echo`, exit 0 (standing).
+  4. Lobby filter tabs at 390 px: each tab 44 px or taller. Check: `node tools/ui/tap-size.cjs --width 390 --ids lobby`, exit 0 (standing).
+  5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
+- Next: item 1 of set 484 (arcade fold at 390 by 844).
+- Set 480 results (2026-12-04, usage: weekly and five-hour figures not visible; no css or js change so far):
+  - Item 1 (tile titles at 390 px, at least 13 px): smallest 17 px. Pass.
+  - Item 2 (tile blurbs at 390 px, at least 13 px): smallest 14 px. Pass.
+  - Item 3 (featured blurb at 390 px, at least 13 px): 13 px. Pass at the floor.
+  - Items 4 and 5: next (the Your numbers body text, then small-text exit 0).
