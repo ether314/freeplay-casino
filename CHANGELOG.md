@@ -1,3 +1,7 @@
+## UI lane: the win banner stops its rays when reduced motion is on
+
+With reduced motion turned on, the win banner's spinning rays and pulsing glow kept moving. They now stop. Without reduced motion nothing changes.
+
 ## UI lane: roulette's recent results are a named group for screen readers
 
 The strip of recent roulette results had no name, so a screen reader heard loose numbers. It is now named "Recent results".
