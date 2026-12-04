@@ -34043,6 +34043,16 @@ Queue, each with its files and check:
   4. Keyboard on the lobby at 1280 px after recent merges: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 498 (mines cell press on a phone).
+
+## Five-hundredth set (2026-12-04): closes set 497; four pass, one decided; queues set 498 from the Vision list
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 498, five items, each with its check:
+  1. Mines cell press on a phone: a probe at 390 by 844 presses and holds a `.mn-cell` and reads its computed transform (closes set 497 item 4, which passed by rule only). Check: transform is `translate` 2 px while held.
+  2. Dice slider thumb at 390 px: a probe reads the range thumb's size (the 44 px rule is the track's min-height). Check: the thumb is at least 28 px square; record the figure.
+  3. Roulette number cells at 320 px: `node tools/ui/tap-size.cjs --width 320 --ids roulette`; record the count under 44 px.
+  4. Keyboard on the lobby at 1280 px after recent merges: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 498 (mines cell press on a phone).
 - Set 498 results (2026-12-04): item 1 PASS: a live mines round at 390 by 844, a held cell moves to translate -2 px (the first probe was invalid because no round was live, so the cells were disabled; the re-run started a round). Item 2 DECIDED, no change: the dice slider uses the native range thumb (`css/dice.css` line 32, accent colour, no custom thumb); the native thumb is the platform's touch size, so styling it risks a cross-browser regression that headless Chromium cannot show; the thumb on a real phone is a Person-only check. Item 3 PASS: `tap-size.cjs --width 320 --ids roulette` lists no target under 44 px. Item 4 PASS: `audit.cjs keyboard --ids lobby`, clean. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 499 to be queued from the Vision list at the start of the next pass.
