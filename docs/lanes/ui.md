@@ -34677,3 +34677,13 @@ Queue, each with its files and check:
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 513 (the 12-digit balance header probe at 320 by 568).
 - Set 513 results (2026-12-04): item 1 DECIDED, accepted limit: a 12-digit balance (₿100,000,000,000.00) still makes the 320 px header 161 px tall (13 px pill), and a 12 px pill gives 161 to 159 px, so the lane does not shrink the balance further. Recorded as an accepted limit at 320 px for a balance of this size; typical balances are fixed by `UI-H510-1`. Item 2 "Your numbers" at 320 by 568: no finding. Item 3 keno at 320 by 568 after a round: FINDING, fixed: the bet row's BET label started at 14 px, 2 px outside the dock's 16 px edge, because BET, the amount, half, double and Play are wider than the dock at 320 px. Rule `UI-K513-1` (at 340 px and under: a 6 px gap, start alignment and a 16 px Play) puts every item inside the dock (BET at 26 px, Play ends at 302 px against the 304 px edge). Item 4 dice at 320 by 568: the result line sits at -81 to -57 px, scrolled off the top, so it is not visible under the bar; PASS. Item 5 PASS: `audit.cjs --widths 390`, clean; `audit.cjs --ids keno --widths 320,390` clean after the rule.
+
+## Five-hundred-and-fourteenth set (2026-12-04): closes set 513 (UI-K513-1 shipped; the 12-digit header is an accepted limit); queues set 514 (the smallest phone's bet rows)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 514, five items, each with its check:
+  1. Mines' bet row at 320 by 568 (before a round): a probe reads each item's box against the dock's edges (as set 513 item 3 did for keno). Check: every item sits inside the dock; if one does not, add a rule for 340 px and under in `css/app.css`. Then `audit.cjs --ids mines --widths 320,390` exit 0.
+  2. Roulette's bet row at 320 by 568: the same probe on `.game.roulette .bj-panel > .bet-line` (or the dock's equivalent). Check: as item 1.
+  3. Blackjack's bet row at 320 by 568 before a deal: the same probe. Check: as item 1.
+  4. Dice's bet row at 320 by 568: the same probe on `.game.dice .bj-panel > .bet-line`. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 514 (mines' bet row at 320 by 568).
