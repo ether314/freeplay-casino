@@ -24222,6 +24222,19 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Add the progress route to the small-text list, the same way as UI-W429-1 (`tools/ui/small-text.cjs`). Check: `small-text.cjs --width 390 --height 844 --below 11` counts the progress route, and the count is recorded.
 2. Check the other `audit.cjs list` gaps: list every route the lane's checks can reach that the audit list omits (`audit.cjs list` vs the progress route). Check: the list of omitted routes is written in the notes, with the ones that matter fixed.
 - Next: twelfth-set item 1 (small-text covers progress).
+
+## Tenth Vision set (2026-12-04): run as checks
+1. Lobby return text matches the header and notes. `return-text.cjs --lobby`: exit 0, 280 tiles, 0 mismatches. DONE (UI-W396).
+2. Game headings name the lobby tile. `name-check.cjs`: exit 0. DONE (UI-W396).
+3. Browser tab titles name their game. `title-check.cjs`: exit 0, 280 of 280. DONE (UI-W396).
+4. Picture gaps at 390 px. `picture-gap.cjs --min 10`: exit 0, 101 pictures, 0 closer than 10 px. DONE (UI-W396).
+5. Text under 11 px on every route at 390 px. `small-text.cjs --below 11`: exit 0, 0 across 281 routes. DONE (UI-W396).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W396 result (2026-12-04): tenth Vision set, all five checks clean
+- Items 1 to 5 as above: every check exits 0, with no mismatches, no closer pictures and no text under 11 px.
+- Decision: no change.
+- Next: write the eleventh Vision set (the Paytable dialogs at 320 px, the arcade HUD at 1280 px, and the keyboard audit on two game screens) and start item 1.
 ## Twelfth Vision set results (2026-12-04)
 - 1. Small text now counts the progress route: `small-text.cjs --width 390 --ids progress` covers 1 route, 0 under 11 px. Pass. (Found and fixed in UI-W429-2: the list is `audit.cjs list`, which omits progress.)
 - 2. Routes the audit list omits: `arcade` and `play-money` (plus `progress`). Found from the app's own page routing in `js/main.js`. Covered now: `headings.cjs` and `small-text.cjs` add all three (headings: clean, 3 routes; small text: 0 under 11 px, 3 routes). The layout audit found 2 "play money in the copy" findings on `play-money`, a bug in the copy rule: the rule's own comment says the wording belongs on that page. Fixed (UI-W429-3, `tools/ui/audit.cjs`): the rule skips `#/play-money` only. Now the three pages are clean (exit 0), and the rule still applies to every other page.
@@ -24232,3 +24245,56 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Heading order on the whole route list now that arcade and play-money are in it: `headings.cjs` (full run). Check: exit 0, recorded (it was 281 routes before, now 283).
 3. The layout audit on arcade and play-money at 1024 (`audit.cjs --ids arcade,play-money --widths 1024`). Check: exit 0.
 - Next: thirteenth-set item 1 (source audit).
+## Thirteenth Vision set results (2026-12-04)
+- 1. Source audit (no browser): clean across 431 files in `js/`, exit 0. Pass.
+- 2. Heading order, full run: clean, 284 routes at 390 px (was 281 before arcade, play-money and progress were added), exit 0. Pass.
+- 3. Layout at 1024 for arcade and play-money: clean, exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Fourteenth Vision set (2026-12-04), each with its check
+1. Keyboard audit on arcade and play-money (`audit.cjs keyboard --ids arcade,play-money`): these pages are outside the audit's own list, so check them directly. Check: exit 0, recorded.
+2. Contrast audit on arcade and play-money (`audit.cjs contrast --ids arcade,play-money`). Check: exit 0, recorded.
+3. Small text across the whole list at 320 by 568 (`small-text.cjs --width 320 --height 568 --below 11`, now 283 routes). Check: count recorded.
+4. Paytable focus return on arcade (it has tiles that open screens, not dialogs; check it has none) -- skip if there are no dialogs, and record that. Check: the dialog count recorded as 0 or the focus return passes.
+- Next: fourteenth-set item 1 (keyboard on arcade and play-money).
+## Fourteenth Vision set results (2026-12-04)
+- 1. Keyboard on arcade and play-money: clean (2 screens), exit 0. Pass.
+- 2. Contrast on arcade and play-money: clean (4 screens at 390 and 1280 px), exit 0. Pass.
+- 3. Small text at 320 by 568 across 284 routes: 0 elements under 11 px. Pass.
+- 4. Still open: count the dialogs on the arcade page before deciding it is skipped.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourteenth-set item 4 (count the dialogs on arcade).
+- 4. Dialogs on arcade: 0 (`dialog`, `[role=dialog]`, `.modal`), so the focus-return item does not apply to that page. Closed as not applicable.
+- Fourteenth set done.
+
+## Fifteenth Vision set (2026-12-04), each with its check
+1. Layout audit at 1280 for arcade and play-money (`audit.cjs --ids arcade,play-money --widths 1280`). Check: exit 0, recorded.
+2. Text widows on arcade and play-money: does `text-widows.cjs` read those pages? If not, add them as UI-W429-2 did for the other tools. Check: the tool's route count includes them and exits 0.
+3. Title check on arcade and play-money (`title-check.cjs`, its list): the browser tab title names the page. Check: exit 0, and the two titles recorded.
+- Next: fifteenth-set item 1 (layout at 1280 for arcade and play-money).
+## Fifteenth Vision set results (2026-12-04)
+- 1. Layout at 1280 for arcade and play-money: clean, exit 0. Pass.
+- 2. Text widows: the tool read only the audit list, so it skipped arcade, play-money and progress. Fixed (UI-W429-4, `tools/ui/text-widows.cjs`): the three pages are added when no `--ids` is given. Now 4643 paragraphs and titles measured (was 4299), 0 one-word last lines, exit 0. Pass.
+- 3. Tab titles: arcade "Arcade · Freeplay", play-money "Play money · Freeplay", progress "Your numbers · Freeplay". `title-check` covers game routes only, so these were read by probe. Found a naming split: the app calls the page "Your numbers" (the header button, its dialog, the tab title), but its H1 said "Your progress".
+- Decision (UI-W429-5): the H1 is "Your numbers", so one screen has one name. The cross-lane change is in `js/features/progress.js` (the features lane's file, one word of copy). `tools/ui/name-check.cjs` now compares each page route with its display name (`PAGE_NAMES`), not its route id. Rejected: keeping "Your progress" (two names for one screen). The progress card's `aria-label` stays "Your progress" in the lobby, since that is the card's own name; left as it was.
+- Checks after the change: name-check exit 0; headings on progress clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixteenth set (to write once the ship of this section is in).
+
+## Eleventh Vision set (2026-12-04): phone-width review of the lobby (390 by 844, 2x screenshot)
+- Reviewed the first screen: hero, Daily tokens card, Your progress card. The layout is clean: no sideways scroll, the coin sits on the dashed border as decoration, and the header controls line up.
+- Candidate 1: the italic subline in the Daily tokens card breaks as "...in your / purse. The next arrives tomorrow." The paragraph already has `text-wrap: pretty` (css/app.css:165), so the break is a phrase boundary. Decision: no change.
+- Candidate 2: "Chest waiting: 10 to 50 XP" is brighter than the muted lines around it. The line belongs to the features lane (js/features/progress.js, class pg-chest-card). Decision: probably deliberate, since "waiting" is the actionable state. Not changed here; recorded for the features lane to confirm. Not a ui-lane change.
+- Queue (with checks):
+  1. Measure the hierarchy of the Your progress card at 390 px: each line's colour and size, in one table. Check: `text-contrast.cjs --route lobby --sel ".pg-chest-card"` and the same for the muted lines. Outcome: a written decision on whether the bright chest line should match the others.
+  2. Hero coin on the dashed border at 320 px: check that it does not cover the Members' salon title. Check: `audit.cjs --ids lobby --widths 320` and a screenshot.
+  3. Daily tokens card at 1280 px: the card's own width on desktop. Check: screenshot at 1280 by 800 reviewed by eye, recorded.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: eleventh-set item 1.
+
+## UI-W398 result (2026-12-04): eleventh Vision set, items 1 to 3
+- Item 1, progress-card hierarchy: `text-contrast --sel ".pg-chest-card"` PASS, 17.76:1. `--sel ".pg-card p, .pg-card .small"` PASS, 9 lines, 11.87:1 to 18.14:1. Every line passes; the chest line differs only in brightness. Decision: no change (features lane owns the line; the brighter state marks a waiting chest).
+- Item 2, hero coin at 320 by 568: `audit.cjs --ids lobby --widths 320` exit 0, clean. Screenshot: the coin sits on the dashed border, clear of the Members' salon badge and the title. Pass.
+- Item 3, Daily tokens card at 1280 by 800: the claim card is 310 px wide beside the hero. Its title wraps to two lines and reads fine. Screenshot reviewed. Decision: no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eleventh set has no open visual item left. Write the twelfth set from the Vision list, with a real change at phone width as its first item (the Daily tokens subline break is the best candidate, and the decision there is already recorded as no change, so pick a new one from the next screen of the lobby, below the Your progress card).

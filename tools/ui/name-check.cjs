@@ -86,6 +86,7 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   // Page routes (the arcade and the progress page) have no lobby tile, so they are checked against their own route name:
   // the page's h2 must name the page (UI-W90). Runs only when no --ids list was given, or when it names one of them.
   const PAGE_ROUTES = ['arcade', 'progress'];
+  const PAGE_NAMES = { progress: 'Your numbers', arcade: 'Arcade' }; // UI-W429-5: the name the app shows for each page (the tab title and the header button)
   const wantPages = !process.argv.includes('--ids') || PAGE_ROUTES.some((id) => process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim()).includes(id));
   if (wantPages) {
     const pb = await chromium.launch();
@@ -96,7 +97,7 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
       await pp.waitForTimeout(150);
       const h = await pp.evaluate(() => { const e = document.querySelector('.pg-head :is(h1, h2)'); return e ? e.textContent.trim() : null; });
       if (h === null) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} page has no .pg-head title`); continue; }
-      if (!agrees(id, h)) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} route name "${id}"  page heading "${h}"`); }
+      if (!agrees(PAGE_NAMES[id] || id, h)) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} route name "${id}"  page heading "${h}"`); }
       else console.log(`PAGE ${id.padEnd(20)} page heading "${h}" names the route`);
     }
     await pb.close();
