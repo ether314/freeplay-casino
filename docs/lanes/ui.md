@@ -27489,4 +27489,13 @@ Queue, each with its files and check:
 - Next: the next session writes five Vision items from a fresh picture review of the Arcade hub at 1280 by 800, and starts the first.
 - Item 4 PASS: the count line for "dice" reads "68 games match “dice”" at both 390 and 1280.
 - Next: seventy-fifth-set item 5 (Tab from the bet dialog's close control wraps to the first focusable in the dialog).
+- Item 5 PASS with a caveat (390, "Your numbers"): Tab from Close keeps focus inside the dialog (Close, then the duration group, then Save). Caveat: it did not wrap straight to the first control, so the dialog's tab order is not yet fully mapped. Queued as seventy-sixth-set item 1: map every Tab stop in "Your numbers" in DOM order and check it against the visual order.
+- Seventy-fifth set: items 1 to 5 done (item 5 with the caveat above).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to seventy-fifth item 5: the "duration group" was the interval <select>; its text is its option labels run together. Tab from Close wraps to the first control (the select), then Save. Correct; the caveat is withdrawn.
+- Seventy-sixth set item 1 PASS: the Numbers dialog's tab stops in DOM order are: interval select, Save, Turn off Turbo, three break buttons, Close. Save sits in the same row as the select (a 17 px offset is the row alignment, not a misorder). The order is right.
+- Next: seventy-sixth-set item 2 (ask: does the dialog's first control get focus on open?).
+- Item 2 PASS (390): focus on open lands inside the Numbers dialog, on the "Save reality check interval" button (the first button), not outside it.
+- Seventy-sixth set: items 1 and 2 pass. Next: item 3 (the interval select's label is announced: aria-label or a label element).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
