@@ -25924,3 +25924,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Dice at 390 by 844: "Roll under" and "Roll over" are 46 px tall at top 466 px; "Roll" is 56 px tall at top 771 px. All three are inside the viewport without scrolling, and each is at least 44 px tall. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifth set, Vision item 4 (gem3d Paytable title at 320 px: no third rendered line, counted by Range rects).
+
+## Hundred-and-fifth set (2026-12-04): Vision item 4 checked (gem3d Paytable title at 320 px)
+- The gem3d Paytable title "Gem Rush 3D paytable" renders on 2 lines at 320 px (distinct line tops counted with a Range). It does not reach a third line. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-sixth set, Vision item 5 (dialog body scroll reaches the last paragraph on "Your numbers" at 320 by 568: scroll to the bottom, read the last paragraph's rect).
