@@ -32636,6 +32636,17 @@ Queue, each with its files and check:
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 447 (lobby hero bottom at 1024 by 768).
 
+## Four-hundred-and-forty-seventh set (2026-12-04): Vision item 1 passes; the Vision list is refilled
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 1, the lobby hero at 1024 by 768: the copy sits inside the card (card 640 by 276 px; copy 343 px wide at x 62, the 3D canvas 254 px wide at x 431, so they sit side by side with no overlap). `audit.cjs contrast --ids lobby`: exit 0 (DONE). Pass.
+- Vision list (all five from set 444 resolved: 1 and 2 and 3 in sets 446 and 447, 4 and 5 in set 445).
+- New Vision list, five items, each with its check:
+  1. Reduced transparency: `prefers-reduced-transparency: reduce` takes the backdrop blur off the top bar, the cabinet frame and the progress card. Check: with emulated reduced transparency, `document.querySelectorAll('*')` with a non-`none` `backdrop-filter` on the lobby and one game screen is 0; without it, the count is unchanged from now.
+  2. Lobby tile focus ring not clipped by the tile grid at 390 px: `:focus-visible` outline on the first and last tile of each row, measured against the `.tiles` box. Check: each outline's bounding box is inside the page, not clipped by an overflow ancestor (a measure, no screenshot needed).
+  3. The lobby's `.game-search` clear control (native, at the end of the input) is not overlapped by the placeholder at 320 px. Check: the input's padding-right is at least 28 px when the input has a value (`input.game-search`, measured with a value set).
+  4. Keyboard order on the lobby: the search input comes before the first tile and the filters come before the tile grid. Check: a Tab sequence list (first 12 focusable elements) shows search, then the filter chips, then the tiles (`audit.cjs keyboard --ids lobby` exit 0 as well).
+  5. The top bar at 320 px keeps the balance text readable at the lowest contrast (the wallet pill's text on its gradient). Check: `audit.cjs contrast --ids lobby --widths 320` exit 0 (contrast at 320 is not yet measured; the tool measures 390 and 1280).
+- Next: set 448 takes Vision item 1 (reduced transparency): first the measure of the current count, then the rule.
 ## Four-hundred-and-fiftieth set (2026-12-04): closes set 447; all five pass; queues set 448
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 (measured): the lobby hero ends at 359 px at 1024 by 768. No change.
@@ -32667,3 +32678,60 @@ Queue, each with its files and check:
   4. Roulette's bet line at 320 px fits without sideways scroll. Check: `landscape-check.cjs --viewports 320x568 --ids roulette` exit 0 (it checks sideways scroll and the main action).
   5. Standing: fold check at 390 by 844. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 449 (keno top row on one row at 320 px).
+
+## Four-hundred-and-forty-eighth set (2026-12-04): Vision item 1, reduced transparency
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured before: one element with a backdrop filter on the lobby (the top bar) and on Dice; the dialog backdrop (7 px blur, 80% dark) when a dialog is open.
+- Change, `css/app.css` end (UI-V447-1): under `prefers-reduced-transparency: reduce`, the top bar and the dialog backdrop lose the blur, and the backdrop is 92% dark (was 80%).
+- Check: with reduced transparency emulated through the DevTools protocol (`Emulation.setEmulatedMedia`; the media query matches), the backdrop-filter count is 0 on the lobby and on Dice; without it, 1 on each (unchanged). Pass.
+- `audit.cjs --ids lobby,dice --widths 390`: clean, exit 0. Pass.
+- Next: set 449 takes Vision item 2 (the tile focus ring not clipped by the grid at 390 px).
+## Four-hundred-and-fifty-second set (2026-12-04): closes set 449; four pass, one declined by decision; queues set 450
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 DECLINED (decision): the keno top row stays on two rows at 320 px. `css/app.css` (the phone rule under `.kn-top > :first-child`, flex-basis 100%) gives the count its own row on purpose, an earlier decision. Putting it back on one row would reverse that decision, so it is not changed here. Record: this item is closed, not parked.
+- Item 2 PASS, with a limit: `tap-size.cjs --width 320 --ids dice`, 12 targets, 0 under 44 px. The tool does not appear to count the win-chance slider; the slider's size is not measured here.
+- Item 3 PASS: mines mode buttons at 320 px share one row (row top 690 for all three).
+- Item 4 PASS: `landscape-check.cjs --viewports 320x568 --ids roulette`, 0 sideways scroll, 0 main action below the viewport.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 450, five items, each with its check:
+  1. Dice's win-chance slider at 320 px: its thumb and track are 44 px tall or taller in the hit area. Check: probe the `input[type=range]` bounding box at 320 px; height 44 px or more; if the tool cannot set the hit area, record the measured height and the CSS that sets it.
+  2. Roulette's chip row at 320 px: each chip 44 px or taller. Check: `tap-size.cjs --width 320 --ids roulette`, exit 0 (standing).
+  3. Lobby at 390 px: the search box's height 44 px or taller. Check: probe `.game-search` height at 390 px.
+  4. Keyboard on keno and mines after the merges. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
+  5. Standing: picture gap at 390 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+- Next: item 1 of set 450 (dice win-chance slider hit area at 320 px).
+
+- Found while checking the lobby with the layout audit (its new `dot` kind): four tile blurbs at 390 px started a line with a middle dot ('… · 102% return', '… · 96% return', '… · 97% return', '… first to 1'). The dot check (`dot-start.cjs`) had never included the lobby, so its 0 on 2026-12-04 did not cover the lobby. Fixed in `js/lobby.js` line 447 (UI-V448-1): a no-break space before each dot in the blurb. `dot-start.cjs` now includes the lobby route (`''`) unless `--ids` leaves it out.
+- Check: `audit.cjs --ids lobby --widths 320,390`: clean. Pass. Full `audit.cjs --widths 320,390` (280 screens and the lobby): clean, exit 0. Pass. `dot-start.cjs --ids lobby --widths 320,390`: 0. Pass.
+- Next: set 449 takes Vision item 2 (the tile focus ring), now that the lobby is in every dot check.
+## Four-hundred-and-fifty-third set (2026-12-04): closes set 450; five pass with one change (dice slider 44 px on phones); queues set 451
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 CHANGED and PASS: the dice win-chance slider's box was 28 px tall at 320 px. `css/app.css`, UI-V450-1: `@media (max-width: 560px) { body .game.dice .dice-slider input[type='range'] { min-height: 44px; } }`. Measured 44 px after the change. `audit.cjs --ids dice --widths 320,390` clean; `fold-check.cjs` 0 folds. CHANGELOG entry added.
+- Item 2 PASS: `tap-size.cjs --width 320 --ids roulette`, 55 targets, 0 under 44 px.
+- Item 3 PASS (measured): the lobby search box is 46 px tall at 390 px.
+- Item 4 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens.
+- Item 5 PASS: `picture-gap.cjs --min 10`, 100 of 283 routes, 0 closer than 10 px.
+- Queue for set 451, five items, each with its check:
+  1. Roulette's chip row at 390 px: each chip 44 px or taller. Check: `tap-size.cjs --width 390 --ids roulette`, exit 0.
+  2. Keno's pay table at 390 px: each `.kn-pay` at least 24 px tall (a read-only item; no change unless below). Check: probe `.kn-pay` heights at 390 px.
+  3. Dice's bet tools (½, 2×, Clear) at 390 px in one row. Check: probe `.dice-bet-tools` buttons' tops at 390 px; one row.
+  4. Mines' readout at 390 px: both stats inside their boxes. Check: probe `.dice-stat` children against `.dice-stat` bounds at 390 px; 0 overflows.
+  5. Standing: audit at 390 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 451 (roulette chip row at 390 px).
+
+## Four-hundred-and-fifty-fourth set (2026-12-04): closes set 451; all five pass; queues set 452
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `tap-size.cjs --width 390 --ids roulette`, 55 targets, 0 under 44 px.
+- Item 2 PASS (measured): keno's seven `.kn-pay` rows at 390 px are each 41 px tall, above the 24 px floor.
+- Item 3 PASS (measured): dice's bet tools (½, 2×, Clear) sit on one row at 390 px (row top 793).
+- Item 4 PASS (measured): dice's three readout stats at 390 px have 0 overflows.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 452, five items, each with its check:
+  1. Keyboard on the arcade routes after the merges. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo`, exit 0.
+  2. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, two sizes per width or fewer.
+  3. Return text on the Paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+  4. Contrast on the lobby after the merges at 390 and 1280. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
+- Next: item 1 of set 452 (keyboard on the arcade routes).

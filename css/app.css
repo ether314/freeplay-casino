@@ -1048,6 +1048,8 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (min-width: 845px) { .tiles > a.tile:last-child:nth-child(3n+1) { grid-column: 2; } }
 
 @media (max-width: 560px) { .hero-card { padding: 22px 20px; min-height: 0; } }
+/* UI-V450-1: the dice win-chance slider's hit area is its 28 px box; at phone widths it is 44 px, the lane's control rule. The track stays centred. */
+@media (max-width: 560px) { body .game.dice .dice-slider input[type='range'] { min-height: 44px; } }
 
 @media (max-width: 560px) { body .pg-achs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
 
@@ -1311,3 +1313,9 @@ body .game.keno .bj-panel > .bet-line { background-color: rgb(20, 10, 40); }
 
 /* UI-L4-1 (cross-lane, markup in js/games/topdie.js): the odds of each Top Die pick sit on their own line, so no middle dot starts a line at 390 px. */
 body .td-pick .td-odds { display: block; }
+
+/* UI-V447-1: reduced transparency takes the blur off the top bar and the dialog backdrop. The dialog backdrop goes 92% dark instead of 80%, so the text behind it keeps its contrast without the blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .modal-backdrop { background: rgba(7, 4, 6, 0.92); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
