@@ -9668,3 +9668,13 @@ Queue, three-hundred-and-thirty-ninth (2026-12-04)
 1. Add the sizes that found or guard a miss to the script's default set (tooling): `1920x1080@1.75` (the crown miss, queue 338) and `2560x1440@1.5` (queue 338 item 3) in `SIZES_DEFAULT` of `tools/playtest/art-bands.sh`. Check: `bash -n tools/playtest/art-bands.sh` exit 0; `SIZES=1600x900@1.25 ONLY=paytable tools/playtest/art-bands.sh` exit 0.
 2. Band check at 1600 by 900, DPR 1.25 (a 125 percent laptop class): `SIZES=1600x900@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a miss is fixed as the queue 338 crown was (the failing rung dropped for that symbol in `js/lobby.js` or the chooser in `js/games/slots.js`, cross-lane line, CHANGELOG, `--smoke dice,slots,lust`).
 3. Band check at 1920 by 1200, DPR 1.5: `SIZES=1920x1200@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-thirty-ninth, results (2026-12-04; `tools/playtest/art-bands.sh`)
+1. Script default set: `1920x1080@1.75` and `2560x1440@1.5` added to `SIZES_DEFAULT`. Checks: `bash -n` exit 0; `SIZES=1600x900@1.25 ONLY=paytable` exit 0.
+2. Band check at 1600 by 900, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 36 copies).
+3. Band check at 1920 by 1200, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 3 copies).
+
+Queue, three-hundred-and-fortieth (2026-12-04)
+1. Band check at 1536 by 864, DPR 1.5: `SIZES=1536x864@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a miss is fixed as queue 338 fixed the crown (cross-lane line, CHANGELOG, `--smoke dice,slots,lust`).
+2. Band check at 1440 by 900, DPR 1.25: `SIZES=1440x900@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1280 by 1024, DPR 1.25: `SIZES=1280x1024@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
