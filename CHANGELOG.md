@@ -1,3 +1,7 @@
+## Art lane: the lobby's crown is sharper on a 1920 by 1080 screen at 1.75 device pixels
+
+The crown symbol on the lobby's tiles at 1920 by 1080 and 1.75 device pixels drew a 192 copy at 187 pixels (39.9 dB against its master). It now draws a 224 copy (45.7 dB) in that window only. The layout is unchanged.
+
 ## UI lane: Roulette's bet dock and wheel are smaller on short phones
 
 - On screens 600 px tall or less, the Roulette bet dock is 172 px (was 206 px), with 44 px chips and tighter spacing, and the wheel is 190 px (was 358 px at 390 wide). The wheel now sits above the dock; Spin stays on screen (ends at 560 px at 390 by 568). Taller phones are unchanged. (UI-L514-1 and UI-L514-2, `css/app.css`.)
