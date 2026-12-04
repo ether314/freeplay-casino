@@ -35342,3 +35342,31 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Standing audit: `node tools/ui/audit.cjs --widths 390` exit 0.
 - Vision (not yet queued): see set 568 list (empty search hint, filter press state, art-slot height while loading, sound label at 1280, keno return line at 320).
 - Next: item 1 of set 570 (ENTER gutter at 120 percent root on the lobby).
+
+
+## Five-hundred-and-seventy-first set (2026-12-04): closes set 570; queues set 571 (empty search, filter press, art-slot height)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 570 results (no css or js change this set): item 1 PASS: ENTER right edge at 355 px at 390 with a 120 percent root (limit 374), no overflow. Item 2 PASS: `tap-size.cjs --width 320 --ids dice,keno`: 101 targets, 0 under 44 px (covers the Back link). Item 3 PASS: `audit.cjs --widths 390` exit 0, clean.
+- Queue for set 571, three items from the set 568 Vision list, each with its check (start item 1 next):
+  1. Empty lobby search hint at 390: when the search matches nothing, a one-line hint shows under the search row; check: probe types "zzzz" at 390 and reads a visible element under `.search-row` with text, and `tap-size.cjs` still passes.
+  2. Filter press state distinct from selected at 390: a pressed (`:active`) filter's background differs from the `.on` filter; check: probe reads the two computed backgrounds and they differ.
+  3. Art slot height stable while loading at 390: `.art-slot` keeps its height before and after the image loads; check: probe reads the slot's height at first paint and after `networkidle`; the two are equal.
+- Vision remaining (queue when set 571 closes): sound label at 1280 (`.sound-label` visible at 1280); keno return line one line at 320.
+- Next: item 1 of set 571 (empty lobby search hint at 390).
+
+### Set 539 results (2026-12-04)
+- Item 1, `focus-return.cjs --width 320`: 297 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned to the opener. Pass.
+- Item 2, read "Your numbers" at 320 by 568 (`numbers-539-320x568.png` in the scratchpad): the title, every row, the values and the "Pace this session" dash in view; no defect found. The dialog is content-sized (top 28 px, bottom 540 px, inside 568) and has no scrolling element, so the last row "Biggest single win" is complete.
+- Item 3, `dialog-widows.cjs`: 297 dialogs, 608 paragraphs, 0 one-word last lines, exit 0. Pass.
+- Item 4, INCONCLUSIVE: `small-text.cjs --below 11 --width 320` reports "0 of 284 routes" measured, so it measured nothing. A zero from that run is not a pass. Set 540 finds out why.
+- Item 5: no defect from item 2, so no set 540 from the dialog; set 540 is for item 4.
+
+## Set 540 (2026-12-04): why small-text measured 0 of 284 routes, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 539 item 4. The run was clean in form but measured no route.
+1. Read the header and the argument parsing of `tools/ui/small-text.cjs` (the `--below` and `--width` options). Check: the expected argument form is written in the notes.
+2. Run it with the same arguments as set 539 and with `--width 390`. Check: the two outputs are written in the notes (the routes measured for each).
+3. If the tool reads a different argument, correct the invocation and rerun at 320 px. If the tool has a bug (it skips every route), fix it in `tools/ui/small-text.cjs` (shared tooling: keep the existing options working and say what changed in the commit). Check: the route count is 284 at the width.
+4. Record the count of text under 11 px at 320 px, with the top classes, in the notes. Check: the count and classes are written.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,dice,slots` (shared tooling change, if any), with the commit message naming what changed.
+- Next: set 540 item 1 (read the argument parsing of `tools/ui/small-text.cjs`).
