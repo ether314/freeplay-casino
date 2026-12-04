@@ -25385,3 +25385,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Lobby search field height at 320 px and its clear button tap size (44 px), with `audit --ids lobby --widths 320`.
   5. Play money page: the Back-to-floor button's focus ring at 390 px (keyboard Tab), measured with the outline probe; fix in css/app.css only if the outline is missing.
 - Next: the fiftieth set, Vision item 1 (lobby tile PLAY contrast at 320 px).
+
+## Fiftieth set (2026-12-04): Vision item 1 (lobby tile PLAY contrast at 320 px) checked
+- `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The PLAY text on the 280 tiles is dark brown (rgb 43, 23, 0) at 16 px bold over the gold tile face; the check passes, and no CONTRAST_EXEMPT entry was added. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fifty-first set, Vision item 2 (progress "Your numbers" level bar height at 320 px).
