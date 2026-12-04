@@ -196,6 +196,10 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Gem Rush title plaque is sized to its screen
+
+The gold plate with the four gems now comes from a copy sized for the screen's density and for the short desktop windows, as the frame does. On a 1x screen the base plate downloads 27 KB instead of 132 KB, and the Boost plate 16 KB. At 2x the base plate is 56 KB and the Boost plate 53 KB. At 3x the base plate stays at 131 KB, because its copy has to be lossless to clear 41 dB at that size, and the Boost plate drops to 43 KB from 129 KB. Every copy matches the full-size plate at 41 dB or better.
+
 ## Art lane: the Gem Rush Boost frame is sized to its screen
 
 The Boost frame around the reels now comes from a copy sized for the screen's density and for the short desktop windows, as the base frame does. On a 1x screen it downloads 10 KB instead of 37 KB, and on a 2x screen 26 KB. A 3x phone downloads 39 KB, 2 KB more than before, and a 4x screen 45 KB. Every size reads at least 41 dB against the frame it replaces, and the frame looks the same.

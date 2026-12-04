@@ -49,7 +49,8 @@ server.listen(0, '127.0.0.1', async () => {
     const frameOk = await page.evaluate(async () => (await fetch('assets/machine/gemrush-frame.webp')).ok);
     check(frameOk, 'the rendered frame file is served');
     const plaque = await page.$eval('.machine-gem-rush .plaque', (p) => getComputedStyle(p).borderImageSource);
-    check(plaque.includes('gemrush-plaque.'), 'the title plaque is the Blender-rendered gold plate (border-image)');
+    // the base plaque's copy per density is gemrush-plaque-band-<W>.webp (queue 428 item 13); the 480 px gemrush-plaque.webp is its fallback
+    check(/gemrush-plaque(-band-\d+(-lossless)?)?\.webp/.test(plaque), 'the title plaque is the Blender-rendered gold plate (border-image)');
     const velvet = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
     check(/reel-velvet(-768|-1024)?\./.test(velvet), 'the reel window is the Blender-rendered velvet (512 px on a phone, 768 px on a 1x wide screen, 1024 px on a 2x wide screen)');
     const spin = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x).backgroundImage);
@@ -1808,7 +1809,7 @@ server.listen(0, '127.0.0.1', async () => {
     const lampBasePW = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .reels'); return r ? getComputedStyle(r, '::after').filter : null; });
     check(lampBasePW === 'none', `the base bottom lamp row keeps its gold (filter ${lampBasePW})`);
     const plaqueBaseRL = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p).borderImageSource : null; });
-    check(!!plaqueBaseRL && plaqueBaseRL.includes('gemrush-plaque.webp') && !plaqueBaseRL.includes('boost'), `the base title plaque ring keeps its gold (border-image ${String(plaqueBaseRL).slice(-50)})`);
+    check(!!plaqueBaseRL && /gemrush-plaque(-band-\d+(-lossless)?)?\.webp/.test(plaqueBaseRL) && !plaqueBaseRL.includes('boost'), `the base title plaque ring keeps its gold (border-image ${String(plaqueBaseRL).slice(-50)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && /spin-gem(-\d+)?\.webp/.test(spinBaseYD) && !spinBaseYD.includes('boost'),`the base SPIN keeps its gold (background ${spinBaseYD})`);
     // VB (round-sixty-seven item VB): Boost's big-win crest is the copper picture. The card is appended to the body, so the Boost stage on the page is what selects it.
