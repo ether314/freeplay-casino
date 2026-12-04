@@ -33726,3 +33726,70 @@ Queue, each with its files and check:
   - Item 2 (tile blurbs at 390 px, at least 13 px): smallest 14 px. Pass.
   - Item 3 (featured blurb at 390 px, at least 13 px): 13 px. Pass at the floor.
   - Items 4 and 5: next (the Your numbers body text, then small-text exit 0).
+  - Item 4 (Your numbers body text at 390 px, at least 13 px): 2 paragraphs, smallest 13 px. Pass at the floor.
+  - Item 5 (small-text at 11 px): exit 0. Pass.
+- Set 480 is complete with no change. Next: write set 481's five Vision items and start the first.
+
+## Four-hundred-and-eighty-seventh set (2026-12-04): closes set 484; all five pass; queues set 485
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `fold-check.cjs` at 390 by 844 lists no FOLD line for the arcade routes (0 folds in total).
+- Item 2 PASS: `arcade-hud.cjs --widths 390`, no overflow or null text on 9 routes.
+- Item 3 PASS: `audit.cjs contrast --ids catch,dig,echo`, clean on 6 screens at 390 and 1280 px.
+- Item 4 PASS: `tap-size.cjs --width 390 --ids lobby`, 23 targets, 0 under 44 px; the search clear is counted (1).
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 485, five items, each with its check:
+  1. Lobby at 1024 by 768 after the merges: the first tile's top and the filter row count. Check: probe; record.
+  2. Lobby at 1280 by 720 after the merges: the first tile's top (886 px in set 437). Check: probe; record.
+  3. Keyboard on the lobby at 1280 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  4. Title sizes after the merges. Check: `node tools/ui/title-sizes.cjs`, exit 0.
+  5. Standing: `picture-gap.cjs --min 10`, exit 0. Check: run it.
+- Next: item 1 of set 485 (lobby at 1024 by 768 after the merges).
+
+## Four-hundred-and-eighty-first set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's filter chip labels are at least 12 px at 390 px. Check: a probe of `.filters .filter` font size at 390 px: min at or above 12 px.
+  2. Each game's `.ck-pays` odds pill text is at least 12 px at 390 px. Check: a probe over 5 games (roulette, crash, dice, keno, mines) of `.ck-pay` font size: min at or above 12 px.
+  3. The lobby's game search input text is at least 16 px at 390 px (iOS does not zoom on focus at 16 px). Check: a probe of `input.game-search` font size at 390 px at or above 16 px.
+  4. The lobby's top bar balance text is at least 14 px at 390 px. Check: a probe of the `.pill` font size at 390 px at or above 14 px.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0 after set 481's changes. Check: exit 0.
+- Next: set 481 item 3 (search input at 16 px at 390 px).
+- Set 481 results (2026-12-04, usage: weekly and five-hour figures not visible; no css or js change):
+  - Item 1 (lobby filter chip labels at 390 px, at least 12 px): smallest 12 px. Pass at the floor.
+  - Item 2 (odds pill text, five games at 390 px, at least 12 px): NOT MEASURED. The `.ck-pay` selector had no visible element on roulette, crash, dice, keno or mines at 390 px in this probe, so the figure is unknown. Next step: find the odds-pill class each of those games renders (the set 412 rule uses `.ck-pays`) and re-measure; not claimed as a pass.
+  - Item 3 (lobby search input at 390 px, at least 16 px): 16 px. Pass.
+  - Item 4 (balance pill text at 390 px, at least 14 px): 16 px. Pass.
+  - Item 5 (lobby audit at 390 px): exit 0. Pass.
+- Set 481 item 2 stays open. Next: set 481 item 2 (find each game's odds-pill class, re-measure).
+- Set 481 item 2, partly measured (2026-12-04): the pay-class text at 390 px is dice 20 px (`dice-payout`, 1 element) and keno 13 px (`kn-pay`, 8 elements); both pass the 12 px floor. Roulette, Crash and Mines show no visible element with a "pay" class on load, so their odds text is not measured and not claimed. Item 2 stays open for those three; next step is to find where each one renders its odds (probably a table or a button label, not a pay class).
+- Set 481 item 2 closed (2026-12-04): Roulette, Crash and Mines render no odds pill (no `pay` class). Their odds are the number spots (roulette), the multiplier grid (crash) and the header return text (mines). Pills exist on dice (20 px) and keno (13 px), both at or above 12 px. For the three without pills, the only measured floor is the all-route small-text check (below 11 px, exit 0 in set 468); a 12 px floor on their spot and grid text was not measured and is not claimed. Recorded as closed on the pill check; the 12 px spot and grid floor is a Vision item for set 482.
+
+## Four-hundred-and-eighty-eighth set (2026-12-04): closes set 485; all five pass; queues set 486
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 1024 by 768 the first lobby tile is at 886 px, left 28 px; the filter row is one row (unchanged).
+- Item 2 (measured): at 1280 by 720 the first lobby tile is at 886 px (unchanged from set 437).
+- Item 3 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 4 PASS: `title-sizes.cjs` exits 0 (its listing is the known list of routes with no visible heading).
+- Item 5 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px.
+- No css or js change this set.
+- Queue for set 486, five items, each with its check:
+  1. Dice at 1024 by 768: the Roll's bottom. Check: probe `.game.dice .bj-panel .btn-primary` bottom at 1024 by 768; record.
+  2. Roulette at 1024 by 768: the Spin's bottom. Check: probe; record.
+  3. Keno at 1024 by 768: the Play's bottom. Check: probe; record.
+  4. Mines at 1024 by 768: the Start's bottom. Check: probe; record.
+  5. Standing: `audit.cjs --widths 1024`, exit 0. Check: run it.
+- Next: item 1 of set 486 (dice's Roll at 1024 by 768).
+
+## Four-hundred-and-eighty-ninth set (2026-12-04): closes set 486; all five pass; queues set 487
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 4 PASS (measured at 1024 by 768): dice's Roll bottom 756 px, roulette's Spin 756 px, keno's Play 756 px, mines' Start 763 px. All in view.
+- Item 5 PASS: `audit.cjs --widths 1024`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 487, five items, each with its check:
+  1. Slots at 1024 by 768: the Spin's bottom. Check: probe `.btn-spin` bottom; record.
+  2. Lobby at 1024 by 768: the first tile's bottom after the first tile's row. Check: probe `.tile` bottom; record.
+  3. Keyboard on dice and mines at 1024 px. Check: `node tools/ui/audit.cjs keyboard --ids dice,mines`, exit 0.
+  4. Contrast at 1024 px is not a tool width; the 390 and 1280 result stands. Check: `node tools/ui/audit.cjs contrast --ids roulette`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 487 (slots' Spin at 1024 by 768).
