@@ -28717,3 +28717,18 @@ Queue, each with its files and check:
 - Candidate checked (Dice Roll felt hints): "Win if the roll is 50 or less" states the current bet; "Pick your odds, then roll." is the instruction before the first roll. They answer different questions at different moments, so both stay. Decision: keep, no change. Rejected: merging them into one line, which would lose the live win statement.
 - Lane status: no measured defect remains in the Dice Roll screen at 390 px. The queue has no open item that changes a player-visible thing. The next run needs a target from the owner (a screen, a feature, or a complaint); until then each run can only re-measure.
 
+
+## Two-hundred-and-forty-third set (2026-12-04): the set 242 queue checked, all pass; five new items
+- Item 1, the Vault Rush text at 1280 by 720 (unzoomed): 13 text elements, the smallest 13 px; none under 11 px. Pass.
+- Item 2, `landscape-check.cjs --viewports 1280x768`: exit 1, the lobby's first tile only (the recorded landscape limit). No game listed. Pass for the games.
+- Item 3, `audit.cjs contrast --ids vaultrush --widths 1280`: exit 0 ("CONTRAST: clean (1 screens at 1280 px)"). Pass.
+- Item 4, the Gem Rush Spin at 901 by 720: bottom at 679 px, visible. Pass.
+- Item 5, `dialog-widows.cjs` after sets 240 and 242: exit 0; 297 dialogs; 608 paragraphs; 0 one-word last lines. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The lobby's first tile in landscape (886 px at 1024 by 768 and 1280 by 768): probe the hero block's height (467 px at 667 by 375, set 236) and whether the section heading can sit beside the filter row at landscape widths (a measurement; any change needs the tile top to drop 60 px or more and the title to stay readable).
+  2. `audit.cjs --ids roulette,keno,wheel --widths 390` exits 0 (the phone widths of the sticky-dock games after the desktop rule in set 240).
+  3. `landscape-check.cjs --viewports 844x390` (a phone held sideways, the standing check) exits 0 for the games (the lobby's recorded limit excepted).
+  4. The Vault Rush Hold and Win board at 1280 by 720: the board's cells are 20 px or taller (probe; the values were 13 px minimum text).
+  5. `picture-gap.cjs --min 10 --widths 1280` exits 0 (the desktop width has had no picture-gap run since set 233).
+- Next: Vision item 1 (the lobby's landscape first tile: measure the hero block and the section heading at 1024 by 768).
