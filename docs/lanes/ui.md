@@ -25873,3 +25873,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Opening the gem3d Paytable at 320 by 568: the dialog opens and focus lands inside it, on its "Close" button. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-ninth set, Vision item 4 (lobby tile hover at 1280 px: the tile's gold border or lift visible against its neighbour, one screenshot read from scratchpad).
+
+## Ninety-ninth set (2026-12-04): Vision item 4 checked (lobby tile hover at 1280 px, one screenshot read)
+- A first screenshot was taken before the tile was on screen, so it showed the hero and was discarded as a check. Rerun: the first tile is scrolled into view, hovered, and one screenshot (scratchpad only) was read.
+- The hovered tile (Gem Rush, top left) has a clearly brighter gold border and a lift shadow (computed box-shadow 0 14 px 34 px) against its neighbours' thinner darker gold borders. The hover state stands out. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundredth set, Vision item 5 (progress "Your numbers" card heading at 390 px: at least 18 px, last line not one word, `text-widows --widths 390`, exit 0).
