@@ -29215,3 +29215,5 @@ Queue, each with its files and check:
   4. Lobby layout at 320 after item 2: `audit.cjs --ids lobby --widths 320` exits 0.
   5. Lobby contrast at 390 after item 2: `audit.cjs contrast --ids lobby --widths 390` exits 0.
 - Next: item 1 (phone-width PLAY button sizes in the lobby).
+- 2026-12-04: UI-V10 measured, no change: a filter switch with a query set makes one polite change to #search-count ('17 games match “a” in Slots'). Decision: no code change. Vision 8 and 9 are shipped (crash aria-busy, dice bet live region).
+- Next: the Vision list is now empty; write at least five new Vision items from the lane goal, then start the first.
