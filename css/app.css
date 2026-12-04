@@ -1052,6 +1052,8 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 560px) { .hero-card { padding: 22px 20px; min-height: 0; } }
 /* UI-V450-1: the dice win-chance slider's hit area is its 28 px box; at phone widths it is 44 px, the lane's control rule. The track stays centred. */
 @media (max-width: 560px) { body .game.dice .dice-slider input[type='range'] { min-height: 44px; } }
+/* UI-V460-1: dice's bet panel has a 16 px top margin on phones; Roll sat 1 px inside the 844 px fold at 390 by 844, so fold-check flickered. 8 px puts Roll at 835 px. */
+@media (max-width: 560px) { body .game.dice .bj-panel { margin-top: 8px; } }
 
 @media (max-width: 560px) { body .pg-achs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
 
