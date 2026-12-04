@@ -25953,3 +25953,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Progress page at 320 px: the "Achievements and settings" and "Arcade" buttons are each at least 44 px tall and fit without sideways scroll.
   5. Progress page's Back link ("← Lobby", `.mg-back`) focus outline on Tab at 1280 px: solid 3 px.
 - Next: the hundred-and-eighth set, Vision item 1 (arcade column centred at 1600 px).
+
+## Hundred-and-eighth set (2026-12-04): Vision item 1 checked (arcade column centred at 1600 px)
+- Arcade at 1600 by 900: the `.pg-page.arcade-page` column is 880 px wide, centred (offset 0 px). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-ninth set, Vision item 2 (progress page height at 1600 px recorded as a baseline, 4517 px, with a 5% tolerance).
