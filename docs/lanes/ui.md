@@ -31661,3 +31661,17 @@ Queue, each with its files and check:
   4. `keyboard` audit on slots at 1280 (background, waited on by pid). Check: exit recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (small text on the play screens at 390 px).
+
+## Four-hundred-and-seventh set (2026-12-04): small text 0 on the play screens; tap sizes under 44 px 0 on the lobby; keyboard clean on slots
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11` on slots, roulette, dice and fivecard at 390 px: exit 0, 0 text elements under 11 px. Pass.
+- Item 3, `tap-size.cjs --ids lobby`: exit 0; 23 pointer targets checked, 1 search clear button, 0 taps landing on a target under 44 px. Pass.
+- Item 4, `audit.cjs keyboard --ids slots`: "KEYBOARD: clean (1 screens)", exit 0. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 408, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tap-size.cjs` on the play screens at 320 px (slots, roulette, dice). Check: count under 44 px recorded.
+  3. `contrast` audit on slots and roulette after the set 382 to 385 rules (background). Check: exit recorded.
+  4. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 on the merged main. Check: exit recorded.
+  5. `node tools/ui/picture-gap.cjs --min 10` once more after any css change. Check: exit recorded (standing).
+- Next: item 2 (tap sizes on the play screens at 320 px).
