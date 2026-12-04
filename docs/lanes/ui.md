@@ -27363,3 +27363,14 @@ Queue, each with its files and check:
 - Item 3 PASS: "Clear search" focused by Tab shows a solid 3 px outline at 390.
 - Next: item 4 (Paytable Close reached by Tab from its last paragraph on slots at 390).
 
+
+## Hundred-and-eighty-sixth set (2026-12-04): UI-L185-1 withdrawn; five new Vision items
+- UI-L185-1 (sticky Close at short heights): withdrawn. Close follows the text by decision UI-W38-1 (`css/app.css` near line 1191: `.modal .modal-actions { position: static }`), so a reader sees the whole text at rest rather than a sticky bar covering it. The dialog scrolls inside its own 90vh box at 320 by 568, so Close is reachable. The decision stands; recorded here so the next session does not reopen it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check):
+  1. Lobby filter tabs at 320 px: each tab's text fits on one line or wraps without clipping (probe each `.filter` text against its box).
+  2. The Lucky Wheel's status line at 1280 px: the status line and the wheel are both visible without scrolling at 1280 by 800 (probe the wheel's rect bottom against 800).
+  3. Roulette at 1280 px: the chip row is in one line (probe `.chips` buttons' tops).
+  4. Dice at 390 px: the stat tiles' text is 11 px or more (`small-text.cjs --below 11 --ids dice`).
+  5. Lobby at 390 px: the hero's italic copy is 16 px or more (probe the hero paragraph's computed font-size).
+- Next: Vision item 1 (lobby filter tabs at 320 px).
