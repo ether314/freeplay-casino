@@ -32,7 +32,7 @@ const TILE_SIZES = '(min-resolution: 1.5dppx) and (max-width: 360px) 100px, (min
 // queue 393 item 2 (art lane, cross-lane change for the ui lane): the centre diamond of the slot and Gem Rush 3D tiles draws 124 CSS px (`.art-slots .sym.sym3d.c`), not the
 // tile's 107. At 412 by 915, 2.625 dppx, the 107 sizes took the 288 copy for 333 device px (0.86 times, an upscale: diamond-288 at 337 px read 36.4 dB). The centre takes the
 // tile's copies (136 at 1x, 192 at 1.25x, 224 at 1.4 to 1.55x, 288 or 384 above) and never the 512 hero copy, so it reads the same copies as a tile at its own size.
-const CENTRE_SIZES = '124px';
+const CENTRE_SIZES = '(min-resolution: 1.5dppx) and (max-height: 500px) 85px, 124px'; // queue 409 item 1: a centre on a phone held sideways at 1.5x and up draws 85 CSS px (the tile's landscape size)
 const tileSized = (s) => s === TILE_SIZES || s === CENTRE_SIZES;
 // queue 378 item 2 (art lane, cross-lane change for the ui lane): the crown has no 192 candidate in its srcset (046e7984: at 1920 by 1080, 1.75x, the browser took
 // the 192 copy for a 107 CSS px sizes and drew it at 116, 37.4 dB). At 1.25x the 256 copy drew 1.77 to 1.92 times its device px on the tiles, so the 192 copy is a
@@ -51,7 +51,7 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
       // queue 390 item 2 (art lane, cross-lane change for the ui lane): at 150% the tile draws 184 to 191 device px, where the 288 copy took 1.5 times; the 224 copy is 1.17 to 1.22 times and 45 dB or more there
       tileSized(sizes) ? h('source', { media: '(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)', srcset: 'assets/symbols-3d/webp/diamond-224.webp' }) : null,
       tileSized(sizes) ? null : h('source', { media: '(min-resolution: 2.5dppx)', srcset: 'assets/symbols-3d/webp/diamond-512.webp' }),  // the hero's 2.5x-and-up copy (queue 368): the tiles never need more than 384
-      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: `${tileSized(sizes) ? '' :'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w, '}assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' }))
+      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: `${sizes === TILE_SIZES ? '' :'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w, '}assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' }))
     : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}${n === 'seven' || n === 'star' ? `assets/symbols-3d/webp/${n}-128.webp 128w, ` : ''}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
