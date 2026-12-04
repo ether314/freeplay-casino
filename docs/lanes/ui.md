@@ -26373,7 +26373,6 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 1. Press sweep at 390 by 664 in seven batches (`press-sweep.cjs --width 390 --height 664 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
 2. Fold check at 390 by 664 (`fold-check.cjs --width 390 --height 664`). Check: folds recorded; each stage gap in the 8 to 24 px band.
 3. Result overlap at 390 by 664 (`result-overlap.cjs --width 390 --height 664`). Check: exit 0, recorded.
-- Next: thirty-fourth-set item 1 (press sweep at 390 by 664, batch 1).
 
 ## Hundred-and-forty-third set (2026-12-04): progress heading rule and Play money type size: not done here
 - The progress heading's styles are in css/minigames.css (features lane's file). I did not edit it; a request is logged in docs/lanes/cross-lane.md for the features lane.
@@ -26470,3 +26469,15 @@ Queue, each with its files and check:
 - `node tools/ui/audit.cjs` (layout, all routes): clean (280 game screens and the lobby).
 - Decision: the shared checks find no defect right now. Further hover-state or measurement work would be confirmation only. The lane needs owner direction (a screen, a visual goal, or a bigger item) to produce a real change; logged here and in the notes' Blocked section as Person-only.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Results: thirty-fourth set (2026-12-04)
+1. PASS: press sweep at 390 by 664, seven batches: 305, 373, 358, 328, 366, 348 and 274 controls pressed (24 and 27 covered and skipped), 0 gaps.
+2. Fold check at 390 by 664: 157 folds (height limit, recorded, not fixed), 101 stages measured, 0 stage gaps outside the band.
+3. PASS: result-overlap at 390 by 664, 22 of 22 clean.
+- Thirty-fourth set: complete, no fixes needed.
+
+## Thirty-fifth Vision set (2026-12-04), each with its check
+1. Tap-target sizes at 390 by 844 landscape-free (`tap-size.cjs` at the default 390 by 844, a re-measure after the thirty-first to thirty-fourth sets). Check: exit 0, recorded.
+2. Focus return at 390 by 664 (`focus-return.cjs --width 390 --height 664`). Check: exit 0.
+3. Text widows at 320 by 568 after the copy edits of the twenty-eighth set (`text-widows.cjs --widths 320 --height 568`). Check: 0 one-word last lines.
+- Next: thirty-fifth-set item 1 (tap-size at 390 by 844).
