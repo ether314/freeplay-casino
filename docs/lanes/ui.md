@@ -33485,3 +33485,10 @@ Queue, each with its files and check:
   4. Keyboard on dice at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids dice`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 478 (keno's Play at a 1150 px scroll, 320 by 568).
+- Set 472 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Roulette's Spin above 768 px at 1024 by 768): Spin ends at 756 px. Pass.
+  - Item 2 (Keno's bet row above 768 px at 1024 by 768): bet row ends at 768 px, exactly on the edge. Pass at the "at or above" target.
+  - Item 3 (lobby taps at 390): 23 targets, 0 under 44 px. Pass.
+  - Item 4 (Featured text not clipped at 320 by 568): name 33 of 33 px, blurb 20 of 20 px. Pass.
+  - Item 5 (audit on roulette and keno at 1024): clean, exit 0. Pass.
+- Set 472 is complete with no change. Next: write set 473's five Vision items and start the first.
