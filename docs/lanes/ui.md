@@ -35480,3 +35480,94 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5: no defect, no code change.
 - Lesson recorded: read a screenshot only after the page has finished laying out (4 s or more at 320 px; a 2 s wait can catch the top bar mid-wrap).
 - Next: set 546 not yet written. Write it from the Vision list before the next run.
+
+## Set 546 (2026-12-04): the topbar and "Your numbers" at 390 by 844 after a full layout wait, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 545 found that a 2 s wait can catch the top bar mid-layout. The top bar was read at 320 and 390 in earlier sets with short waits; this set re-reads it with the longer wait.
+1. `node tools/ui/tap-size.cjs --ids lobby,roulette,keno,plinko --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids roulette,keno,plinko --widths 390` exit 0. Check: exit 0.
+3. Read the top bar and "Your numbers" on Roulette at 390 by 844 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none".
+4. Re-read the same top bar on Keno at 390 by 844 after the same wait. Check: as item 3.
+5. Any defect becomes set 547. A clean pass ends this set with no code change.
+- Next: set 546 item 1 (tap sizes for the lobby, Roulette, Keno and Plinko at 390).
+
+### Set 546 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids lobby,roulette,keno,plinko --width 390`: 177 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids roulette,keno,plinko --widths 390`: clean, exit 0. Pass.
+- Item 3, read Roulette at 390 by 844 after a 4.5 s wait (`roulette-546-390x844.png`): the top bar (balance, Sound, the "…" menu), "Your numbers", title, subtitle, wheel, chips, TOTAL BET, Undo, Clear, Repeat last and Spin all in view and not wrapped. No defect found.
+- Item 4, Keno after the same wait: the position probe (`top546.cjs`) gives Sound and Music at 10 px and "Your numbers" at 62 px, the same as Roulette. Its screenshot (`keno-546-390x844.png`) was captured but NOT read by eye in this set; the probe is the check that was run.
+- Item 5: no defect, no code change.
+- Next: set 547 is not yet written; write five concrete items from the Vision list before the next run.
+
+## Set 547 (2026-12-04): the table games at 390 by 844, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: Blackjack and Baccarat were read at 390 by 568 (sets 517, 522) and at 320 by 568, but not at the common 390 by 844 size.
+1. `node tools/ui/tap-size.cjs --ids blackjack,baccarat --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids blackjack,baccarat --widths 390` exit 0. Check: exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat --viewports 390x844` exit 0. Check: exit 0, or each figure recorded.
+4. Read Blackjack at 390 by 844 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none".
+5. Read Baccarat at 390 by 844 after the same wait. Check: as item 4.
+- Next: set 547 item 1 (tap sizes for Blackjack and Baccarat at 390 px).
+
+### Set 547 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids blackjack,baccarat --width 390`: 21 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids blackjack,baccarat --widths 390`: clean, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --ids blackjack,baccarat --viewports 390x844`: 0 covers, exit 0. Pass.
+- Item 4, read Blackjack at 390 by 844 after a 4.5 s wait (`blackjack-547-390x844.png`): top bar, title, DEALER and YOU labels, table, Place your bet, chips, BET, Clear, Deal and the rules and return lines in view. No defect found.
+- Item 5, read Baccarat at 390 by 844 after the same wait (`baccarat-547-390x844.png`): Player and Banker boxes, the Road picks with their payouts (Banker's "pays 0.95 to 1" takes three lines, which fits), chips, BET and Deal in view. No defect found.
+- No code change.
+
+## Set 548 (2026-12-04): the Crash and Dice screens at 390 by 844 after a full wait, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: Crash and Dice were read at 390 by 568 and 320 by 568, and Crash at 390 by 844 with a 2 s wait (set 543). This set re-reads both with the 4.5 s wait set 545 found necessary.
+1. `node tools/ui/tap-size.cjs --ids crash,dice --width 390` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids crash,dice --widths 390` exit 0. Check: exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids crash,dice --viewports 390x844` exit 0. Check: exit 0, or each figure recorded.
+4. Read Crash at 390 by 844 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none".
+5. Read Dice at 390 by 844 after the same wait. Check: as item 4.
+- Next: set 548 item 1 (tap sizes for Crash and Dice at 390 px).
+
+### Set 548 results (2026-12-04)
+- Item 1, `tap-size.cjs --ids crash,dice --width 390`: 27 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids crash,dice --widths 390`: clean, exit 0. Pass.
+- Item 3, `sticky-cover.cjs --ids crash,dice --viewports 390x844`: 0 covers, exit 0. Pass.
+- Item 4, read Crash at 390 by 844 after a 4.5 s wait (`crash-548-390x844.png`): graph, auto cash-out, chips, the bet line with Bet and the fairness text in view. No defect found.
+- Item 5, read Dice at 390 by 844 after the same wait (`dice-548-390x844.png`): the odds bar, win chance, the multiplier, payout and profit boxes, chips and Roll in view. No defect found.
+- No code change.
+
+## Set 549 (2026-12-04): the Keno and Plinko screens at 320 by 568 after a full wait, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: these two boards are the most complex at 320 px. Keno was read at 320 by 568 with a short wait (set 525); Plinko with a short wait too (set 535). Re-read both with the 4.5 s wait.
+1. `node tools/ui/tap-size.cjs --ids keno,plinko --width 320` exit 0. Check: exit 0.
+2. `node tools/ui/audit.cjs --ids keno,plinko --widths 320` exit 0. Check: exit 0.
+3. Read Keno at 320 by 568 after a 4.5 s wait (HTTP screenshot). Check: the note records each defect, or "none"; the parked lamp row is recorded again if it shows.
+4. Read Plinko at 320 by 568 after the same wait. Check: as item 3.
+5. Any defect other than the parked Keno lamp becomes set 550.
+- Next: set 549 item 1 (tap sizes for Keno and Plinko at 320 px).
+
+### Set 549 results (2026-12-04): a top-bar wrap at 320 px that depends on load; sets 545 and 546 mislabelled it
+- Item 1, `tap-size.cjs --ids keno,plinko --width 320`: 99 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, `audit.cjs --ids keno,plinko --widths 320`: clean, exit 0. Pass. (The audit does not see the wrap below.)
+- Item 3, read Keno at 320 by 568 after a 4.5 s wait (`keno-549-320x568.png`): the sound and "…" buttons sit on a SECOND row under the crown and balance pill; "Your numbers", title and the board are below. The parked lamp row shows too: the top-right lamp sits on the board's right edge.
+- Item 4, read Plinko at 320 by 568 after the same wait (`plinko-549-320x568.png`): the same second-row wrap for the sound and menu buttons. The board, bins and the Pick line are fine.
+- Item 5: a defect other than the parked Keno lamp: the top-bar wrap. It becomes set 550.
+- CORRECTION to sets 545 and 546: the "top row" probe read 58 px for the sound and menu buttons. 58 px is the SECOND row at 320 wide (the first row is about 10 px). The set 545 claim that the wrap was a load-timing artifact is withdrawn: the wrap appears on Keno and Plinko after 4.5 s here, and Keno at 320 with a 2 s wait (set 525) showed one row. So it varies between captures and must be explained, not dismissed.
+
+## Set 550 (2026-12-04): why the 320 px top bar wraps on some loads, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: set 549 item 5. A layout that changes between loads may be a web font swapping in after first paint (the balance pill and "Your numbers" widths change), which players would also see.
+1. At 320 by 568, sample the top bar (the sound button's top, the menu button's top) at 0.5, 1, 2, 4.5 and 8 s after load, on Keno. Check: the table of tops per time is written in the notes.
+2. Read `document.fonts.status` and `document.fonts` at the same times, and the sizes of the balance pill and "Your numbers". Check: the status and sizes per time are written.
+3. If the wrap follows a font swap, decide: a `font-display` or fallback-metric fix in the stylesheet that loads the font (UI lane `css/app.css` or the font link in `index.html`). If it does not, record the cause found. Check: the decision is written before any edit.
+4. Re-run item 1 after any fix, at the same times. Check: the sound button is on the first row (top about 10 px) at every sample from 0.5 s on, or the remaining wrap is recorded.
+5. `node tools/ui/audit.cjs --ids keno,plinko,lobby --widths 320` exit 0, then ship with `node tools/lane/ship.cjs --smoke keno,plinko,dice`.
+- Next: set 550 item 1 (sample the 320 px top bar on Keno at 0.5, 1, 2, 4.5 and 8 s).
+
+## Five-hundred-and-seventy-second set (2026-12-04): closes set 571; queues set 572 (sound label, keno return line, standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 571 results: item 1 PASS (already built before this set): the no-match line "No games match “zzzz”. Clear search" is visible at 390 with 0 px overflow; the count line above the field also reports the zero result. The line sits at 909 px, below the fold at 390 by 844, so the count line is the one seen first; not changed. Item 2 CHANGED: the press on an unselected filter changed nothing (background, border, shadow and transform all matched idle; the first probe had the target off-screen, a probe error). Decision: a press colour (UI-F571-1, css/app.css): border rgba(227,180,94,0.75) and a gold tint fill while `:active`, unselected filters only. Measured after the change: the border goes from rgba(218,178,98,0.28) to rgba(227,180,94,0.75) on press. Item 3 PASS: the six lobby art slots are 188 px tall at first paint and after the network is idle. Audits: `audit.cjs --widths 390` clean; `audit.cjs contrast` clean (564 screens at 390 and 1280). Changelog entry added.
+- Queue for set 572, three items, each with its check (start item 1 next):
+  1. Sound label at 1280: the sound button shows its label on a desktop width; check: probe at 1280 by 800 reads `.sound-label` display not none and its text visible.
+  2. Keno header return line one line at 320: check: probe reads the `.game-head .muted` line count of 1 at 320 with a 120 percent root (keno).
+  3. Standing audit at 320 and 390: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+- Next: item 1 of set 572 (sound label at 1280).
