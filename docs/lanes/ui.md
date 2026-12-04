@@ -27080,3 +27080,12 @@ Queue, each with its files and check:
 
 ## Next
 - Write the sixtieth set: a new Vision set of five with checks, then start item 1.
+
+## Sixtieth Vision set (2026-12-04), each with its check
+1. PASS: a search with no match ("zzqx" at 390 by 844) shows "No games match" and "0 games match", not a blank grid.
+2. "Skip to games" link: the first Tab on the lobby focuses it, and Enter moves focus to the first visible tile. Check: the focused element after Enter is an `#game-tiles` link.
+3. The search field's clear control (if any) restores all 280 tiles and the "All games · 280" count. Check: fill "dice", clear, count tiles is 280.
+4. Lobby tile grid at 1280 by 800: no lone tile on a last row. Check: the last row holds at least two tiles, or the grid is full.
+5. Keyboard Enter on a filter tab selects it and the tile count changes to match. Check: Tab to "Slots · 20", press Enter, count tiles is 20.
+- Item 1 result: PASS (above).
+- Next: sixtieth-set item 2 (Skip to games: focus moves to the first tile).
