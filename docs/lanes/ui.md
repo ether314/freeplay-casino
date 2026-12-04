@@ -27652,4 +27652,9 @@ Queue, each with its files and check:
 - Next: eightieth-set item 3 (grid column widths equal at 1024).
 - Eightieth item 3 PASS (1024): three tiles per row, all 309 px wide, spread 0 across 94 rows.
 - Next: eightieth-set item 4 (count line announced once per change: aria-live polite and set only when the query changes).
+- Eightieth item 4 PASS: the count line is aria-live polite (js/lobby.js line 395) and its text changes only when the query does (renderTiles, line 457). Polite, so it does not interrupt; a change per keystroke is the intended announcement.
+- Eightieth item 5 PASS (390): Escape in an empty search field leaves the field (UI-V9c-3 still holds after this set's changes).
+- Eightieth set complete: items 1 to 5 pass.
+- Next: eighty-first set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
 
