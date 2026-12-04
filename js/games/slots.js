@@ -196,7 +196,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // queue 430 item 14 (art lane, cross-lane change for the games lane, 2026-12-04): the diamond at 95 device px (1280 by 720 at 1x) drew the 96 copy
   // resampled by 1 percent, which reads 35.3 dB; the lossless 95 copy reads 67.3 dB there, and 39.1 dB at 88 px (the 96 copy: 39.5). Only the diamond.
   const srcset = SHARP_AT_1X.has(file)
-    ? `${file === 'crown' ? `${base}-57.webp 57w, ` : ''}${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-143.webp 143w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${file === 'crown' ? `${base}-117.webp 117w, ${base}-119.webp 119w, ${base}-154.webp 154w, ${base}-220.webp 220w, ` : ''}${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+    ? `${file === 'crown' ? `${base}-57.webp 57w, ` : ''}${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-143.webp 143w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${file === 'crown' ? `${base}-114.webp 114w, ${base}-117.webp 117w, ${base}-119.webp 119w, ${base}-146.webp 146w, ${base}-154.webp 154w, ${base}-220.webp 220w, ` : ''}${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
     : file === 'diamond'
       ? `${base}-57.webp 57w, ${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-143.webp 143w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-220.webp 220w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
       : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;

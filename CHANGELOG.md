@@ -1,3 +1,11 @@
+## Art lane: the Gem Rush reel crown is sharper on a 1366 by 1024 screen at 1x
+
+The crown on Gem Rush's reels drew a 154 copy resampled to 146 pixels on a 1366 by 1024 screen at 1x (40.6 dB against its master, under the 41 dB target). It now draws an exact 146 copy (66.2 dB). The layout is unchanged.
+
+## Art lane: the Gem Rush reel crown is sharper on a 390 by 844 phone at 2 device pixels
+
+The crown on Gem Rush's reels drew a 117 copy resampled to 114 pixels on a 390 by 844 phone at 2 device pixels (38.8 dB against its master, under the bar). It now draws an exact 114 copy (65.6 dB). The layout is unchanged.
+
 ## Art lane: Gem Rush's reel symbols are sharper on a 1280 by 720 screen at 1.5 device pixels
 
 The reel symbols on Gem Rush drew their 144 copies resampled to 143 pixels on a 1280 by 720 screen at 1.5 device pixels. That copy read 36.0 to 40.5 dB against its masters, under the bar on most symbols. The seven sharp symbols now draw exact 143 copies (66 to 69 dB). The layout is unchanged.
@@ -25,6 +33,10 @@ The crown on Gem Rush's reels drew a 160 copy at 154 pixels on a 1366 by 768 scr
 ## Art lane: the Gem Rush reel crown is sharper on a 2560 by 1440 screen at 1.5 device pixels
 
 The crown on Gem Rush's reels drew a 224 copy at 220 pixels on a 2560 by 1440 screen at 1.5 device pixels (40.9 dB against its master, under the 41 dB target). It now draws an exact 220 copy (68.3 dB). The layout is unchanged.
+
+## UI lane: The top bar stays on one row at 320 px
+
+- At 360 px wide and under, the balance pill's number is 5.5 rem wide (it was 5.75 rem, which pushed the sound and menu buttons onto a second row at 320 px). Wider phones keep 5.75 rem, so the balance still does not jump between digits. (UI-L550-1, `css/app.css`.)
 
 ## UI lane: the balance in the top bar keeps its width as the digits change
 

@@ -172,6 +172,15 @@ const measureDialog = () => {
 // ---- helpers ----
 // A page that is still mounting (a 3D scene, a font) can overflow for a moment. Measure again after a short settle and
 // report only an overflow that is still there.
+// UI-L552-1: the sound button sits on the top bar's first row (about 10 px). A wrap that moves it to a second row (58 px at 320 wide, set 549) is a finding; set 550's regression passed the audit because nothing measured this row.
+const TOPBAR_ROW_MAX = 20;
+async function soundTopOf(page) {
+  return page.evaluate(() => {
+    const s = [...document.querySelectorAll('button')].find((b) => /sound|music/i.test(b.getAttribute('aria-label') || ''));
+    return s ? Math.round(s.getBoundingClientRect().top) : null;
+  });
+}
+
 async function overflowOf(page) {
   let o = await page.evaluate(measureOverflow);
   // the 3D scenes finish mounting after the first paint: a few pixels can move under load, so measure again, twice
@@ -327,6 +336,8 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    const soundTop = await soundTopOf(page);
+    if (soundTop !== null && soundTop > TOPBAR_ROW_MAX) add('topbar', `lobby@${w}`, `the sound button is at ${soundTop}px, on a second row (the first row is about ${TOPBAR_ROW_MAX}px)`);
     if (w <= GUTTER_MAX_WIDTH) {
       const g = await gutterOf(page);
       if (g !== null && g < GUTTER - 0.5) add('gutter', `lobby@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
@@ -393,6 +404,8 @@ async function check(browser, base) {
       await page.waitForTimeout(500);
       const o = await overflowOf(page);
       if (o.over > 0) add('overflow', `${id}@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+      const gameTop = await soundTopOf(page);
+      if (gameTop !== null && gameTop > TOPBAR_ROW_MAX) add('topbar', `${id}@${w}`, `the sound button is at ${gameTop}px, on a second row (the first row is about ${TOPBAR_ROW_MAX}px)`);
       if (w <= GUTTER_MAX_WIDTH) {
         const g = await gutterOf(page);
         if (g !== null && g < GUTTER - 0.5) add('gutter', `${id}@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
