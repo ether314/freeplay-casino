@@ -26374,3 +26374,10 @@ Queue, each with its files and check:
 - Item 3, filter pill gaps at 390 px: measured 6 px row and column gaps (the 2-column grid and the flex row both take the one `.filters` gap). That is too tight for 44 px pills. Changed `.filters { gap: 6px }` to 10px in the phone media block (css/app.css, UI-L149-3). Re-measured: row gaps 10 and 10, column gaps 10 and 10. Audit `--ids lobby --widths 320,390` exit 0. Passes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifty-first set, queue item 5 (lobby tile blurb at 1280 px: at most 2 lines per `.tile-blurb`, Range count), then item 2 of the next queue.
+
+## Hundred-and-fifty-first set (2026-12-04): queue item 5: blurbs at 1280 px: decision, no change
+- Measured all 280 `.tile-blurb` at 1280 px: 1 line 3 tiles; 2 lines 217; 3 lines 60. Max 3.
+- Decision: the bar "at most 2 lines" was my own guess. Clamping to 2 lines would hide copy from players (the blurbs are the game's descriptions), which is worse than a third line. The tile's info block already has room (`.tile-blurb { min-height: 2.6em }`), and the grid keeps the tiles aligned. Withdrawn; no change.
+- Queue is now clear of concrete checks. Items 1 to 5 of the 146th set are done: 1 passes, 2 passes, 3 changed (10 px gap, shipped), 4 withdrawn, 5 withdrawn.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-second set: write a new concrete queue (five items, each with files and check) from the lane goal, then start item 1.
