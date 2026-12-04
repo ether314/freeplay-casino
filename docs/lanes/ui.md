@@ -27679,3 +27679,14 @@ Queue, each with its files and check:
 - Item 4 PASS (320 by 568): a 200-character query wraps inside a 288 px line; no sideways scroll.
 - Still to run: item 1 (Featured card by Tab) and item 5 (tile focus outline at 1280).
 
+
+## Two-hundred-and-first set (2026-12-04): the wheel's five Vision items from the 200th set all checked
+- Vision 2, pays at a second bet size: at a ₿55 bet (carried over in browser storage), each pays cell equals bet × multiplier to the cent (0, 68.75, 121, 247.50, 660). Pass.
+- Vision 3, the segment table's header above the fold with the dock open at 390 by 844: header top at 505 px; the dock starts lower. Pass.
+- Vision 4, "Play money" link: 44 px tall, 121 px wide; still 44 px after scrolling. Pass.
+- Vision 5, chips at 320 px with the dock: four chips on one row, each at least 44 px. Pass.
+- Vision 1 (the bet amount's room): shipped as UI-L199-1 (see the 200th set).
+- Note: the bet and chip values persist in browser storage between runs; probes that read a bet must read it, not assume ₿0.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue empty.
+- Next: the next session writes five Vision items from a picture review of the dice screen at 320 by 568 (the smallest phone), which has not been pictured.
