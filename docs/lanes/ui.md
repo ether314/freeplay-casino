@@ -31048,3 +31048,6 @@ Queue, each with its files and check:
   4. The lobby's `.game-search` placeholder and value at 320 px: the input's text is 16 px (no iOS zoom). Check: the font size recorded; set 348 measured 16 px at 390 px; confirm at 320 px.
   5. `audit.cjs --ids lobby --widths 320,390,1280` and `GAMES=dice,slots,roulette SMOKE_JOBS=6 node tools/playtest/smoke.cjs` both pass before any push that changes css or js.
 - Next: item 2 (the tile frame's non-text contrast at 1280 px).
+- 2026-12-04: Vision 94 PASS: opening 'Your numbers' at 390 by 844 moves focus inside the dialog (onto Save). Vision 97 PASS: the 'Skip to games' link is on screen when focused (top 8 px, 146 px wide at 390 by 844).
+- Open in set 311: 95 (Back link at 320), 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 95.
+
