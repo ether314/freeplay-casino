@@ -31304,3 +31304,14 @@ Queue, each with its files and check:
 - Items 1 and 5: item 1 no features reply; item 5 runs before each css push (no css change this set).
 - Next queue: set 387, to be written from the lane goal in the next set.
 - Next: the set 387 queue (features reply check first).
+- 2026-12-04: Vision 129 PASS (tap-size lobby at 390: 23 targets, 0 under 44 px). Vision 130 PASS (title and subtitle boxes do not overlap on dice, keno, mines, roulette at 390). Vision 131 PASS (Paytable Close 95 by 46 px on slots, vaultrush, gem3d at 390; dice, keno and mines have no Paytable button). Vision 132 PASS (80 keno cells, minimum 51.5 by 51.5 px at 390). Vision 133 PASS (arcade-hud at 320: nine routes ok). Set 383 closed (129 to 133). Vision 125 still open (games-lane board move).
+
+## Three-hundred-and-eighty-fourth set (2026-12-04): five new Vision items (134 to 138)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 134: the lobby's game tiles each have a visible name in the tile text (not only an icon). Check: every `.tile` at 390 px has a non-empty text node with the game name (`name-check.cjs` family or a Playwright read of 280 tiles).
+- Vision 135: the roulette result text ('Rolled 17') is announced once per spin. Check: `aria-live` region holds the final text and `aria-busy` is removed at the end (a Playwright read after a spin: `aria-busy` absent and the live text is the number).
+- Vision 136: the keno Play button keeps its label 'Play' and the disabled state explains itself with a live message at 390 px. Check: with fewer than 10 picks, `#message` text names how many are missing.
+- Vision 137: the dice slider exposes its value as a percentage to screen readers (UI-V73-1 already in place). Check: `aria-valuetext` ends with '%' on dice at all widths (re-verify once after the next merge).
+- Vision 138: the lobby search field clears with Escape. Check: type 'slots', press Escape, input value is empty and the grid shows all games.
+- Next: Vision 134 (tiles carry their names as text).
+
