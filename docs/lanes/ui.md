@@ -26969,3 +26969,13 @@ Queue, each with its files and check:
   4. Arcade hub at 320 px: check every mini-game tile's label fits its tile (`arcade-hud.cjs --widths 320`).
   5. Lobby at 1280 px: check the tile grid's gap is the same horizontally and vertically (probe the grid's `column-gap` and `row-gap`).
 - Next: Vision item 1 of this set (the wheel pointer and svg at 320 px).
+
+## Hundred-and-seventy-third set (2026-12-04): this set's five Vision items checked; all pass, no change
+- Vision 1, wheel pointer at 320 px: pointer 135 to 163 px across, svg 38 to 282 px, inside the 320 px viewport; no sideways scroll. Pass.
+- Vision 2, chips at 320 px: wheel 4 chips on one row, each 44 px or more; roulette 4 chips on one row, each 52 px or more. Pass.
+- Vision 3, progress page text at 390 px: 0 visible text under 11 px. Pass.
+- Vision 4, arcade stat boxes at 320 px (`arcade-hud.cjs --widths 320`): nine games ok, no overflow, no null. Pass.
+- Vision 5, lobby tile grid at 1280 px: 3 columns; column gap 20 px and row gap 20 px (measured 20 and 20). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: this set and the last two found nothing to change. The checks in the lane's Vision lists now pass across every route and width they name. The lane needs a new kind of check, or a new goal from the owner, to find more defects. Writing notes-only commits does not count as a run, so the next set should try a different kind of check (for example, a keyboard-only walk of one game's bet flow, or a screenshot review against the Vision items) before adding more numeric probes.
+- Next: write five Vision items of a new kind (a keyboard walk and a screenshot review), and start the first.
