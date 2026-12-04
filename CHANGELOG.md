@@ -1,6 +1,9 @@
 ## Art lane: the lobby's symbols and roulette wheel are sharper on sideways phones at 1.5x and on 1.25x phones
 
 On a phone held sideways at 1.5 device pixels the coin, emerald and topaz draw a 144 copy instead of a 128 one: 44.8 to 45.0 dB, up from 39.8 to 40.4, and the crown 43.8, up from 39.9. On a 1.25x phone the roulette wheel is the 576 copy instead of the 192 copy, which was stretched there: 44.0 dB, up from 38.1, for 22 KB more on those phones. The other 1x, 2x and 3x copies are unchanged.
+## UI lane: the roulette and keno main action stays on screen on a tablet or a laptop
+
+On a tablet held sideways (1024 by 768) and on a laptop-sized window (1280 by 800), the roulette Spin sat about 1,000 px down the page, and keno's Play about 790 px, so the main action was off screen. Their bet panels now stay at the foot of the screen on windows wider than 560 px and up to 900 px tall, as they already did on phones. Spin sits at 696 to 788 px and Play at 696 to 756 px. A portrait tablet is unchanged. Checked: the layout audit on the roulette and keno routes at 1024 and 1280 px is clean.
 
 ## Art lane: the Gem Rush tile loads a smaller copy on phones at 1.5x
 

@@ -1219,3 +1219,9 @@ body .wheel-table th { text-wrap: balance; }
 
 /* UI-L226-1: "Turbo and Auto spins: On" in Your numbers and the achievement names (Arcade regular, Perfect memory, Weekly sweep) at 320 and 360 px ended on one word. text-wrap: balance gives each two even lines; the words are unchanged. */
 body .setting > span, body .pg-ach { text-wrap: balance; }
+
+/* UI-L239-1: on a tablet in landscape and a laptop-sized window (1024 by 768, 1280 by 800), the roulette Spin sat 940 to 1000 px down the page, below the screen, so the main action was off screen. The bet dock is now sticky at the foot of the screen for widths above 560 px and heights up to 900 px, as it already is on phones. Spin then sits at 696 to 788 px. A portrait tablet (768 by 1024) already shows Spin and keeps its layout. */
+@media (min-width: 561px) and (max-height: 900px) {
+  .game.roulette .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+  .game.keno .bj-panel > .bet-line { position: sticky; bottom: 0; z-index: 6; margin-top: 14px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+}
