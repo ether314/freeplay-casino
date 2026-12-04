@@ -27240,3 +27240,17 @@ Queue, each with its files and check:
 - Item 3: PASS. arcade-hud at 320: 9 arcade routes, no overflow or null text (exit 0).
 - Set 65 complete. Next: the lane writes set 66 from the Vision list when this is shipped.
 
+## Sixty-sixth set (2026-12-04): the 179th set's Vision items, probed
+- Vision 1, unnamed buttons (lobby, dice, slots, wheel, roulette, progress at 390): 0 buttons without a name. Pass.
+- Vision 2, chip names on dice: all four chips read "Add ₿1.00", "Add ₿5.00", "Add ₿10.00", "Add ₿50.00". Pass.
+- Vision 3, `aria-expanded` on toggles: the only toggle, "Your numbers", opens a dialog rather than expanding, so `aria-expanded` does not apply. Pass with no change. Rejected: adding aria-haspopup, which is not needed for WCAG.
+- Vision 4, Numbers dialog Close: named ("Close"), and the dialog is labelled (role dialog with a name). Pass.
+- Vision 5 (the 179th's last): covered by Vision 1.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Sixty-seventh set (2026-12-04), each with its check
+1. Heading order on each game screen at 390: one h1, no skipped levels. Check: `node tools/ui/headings.cjs --width 390 --height 844` exits 0.
+2. Browser tab titles name the game: `node tools/ui/title-check.cjs` exits 0.
+3. Icon-only controls named on the progress and arcade pages at 320: the probe above at 320 by 568 on progress, arcade. Check: 0 unnamed buttons.
+- Next: sixty-seventh-set item 1 (headings).
+
