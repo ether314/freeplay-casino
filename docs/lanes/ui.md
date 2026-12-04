@@ -27607,3 +27607,11 @@ Queue, each with its files and check:
 - Next: seventy-ninth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-ninth set (2026-12-04): five Vision items with checks
+1. PASS (390): the count line equals the number of tiles shown for "dice" (68), "gem" (12), "roll" (11), "dice roll" (1) and "zzzq" (0 with the no-match line).
+2. Every filter tab's count matches its tiles at 390 (the tab's number equals the tiles shown after clicking it): check all five tabs.
+3. Clicking a tile opens its game and "← Lobby" returns to the lobby with the same filter and query (the round trip, set 61 item 3, on a second game, for example #/slots).
+4. The lobby grid's tiles keep their aspect ratio at 320 and 1280 (tile boxes are not squashed): check the width/height ratio of a.tile is the same at both widths.
+5. Keyboard-only: from the grid, Enter on a tile opens its game (check the route changes).
+- Next: seventy-ninth-set item 2 (tab counts against tiles).
+
