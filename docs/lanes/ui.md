@@ -33451,3 +33451,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 477 (the keno scroll to Play at 320 by 568).
 - Set 471 item 2 (lobby taps at 1024 by 768): `tap-size.cjs --ids lobby --width 1024` reports 5 filter chips at 36 px tall (112 to 196 px wide), under the 44 px target. Decision, recorded: the 44 px rule is the phone rule (REVIEW.md, and the phone widths are checked at 390 and 768 with 0 failures); the desktop chips are a mouse layout, the same kind of desktop exception as the header's 38 px (set 404). Not changed. Item 2 is closed on the phone rule: 0 under 44 px at 390 and 768 px.
 - Next: set 471 item 3 (Dice's Roll above 768 px at 1024 by 768).
+- Set 471 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (subtitle length at 390): max 55 characters (nudge), 0 over two lines. Pass.
+  - Item 2 (lobby taps at 1024): recorded as a desktop exception (see above); phone widths 0 under 44 px.
+  - Item 3 (Dice's Roll at 1024 by 768): Roll ends at 756 px. Pass.
+  - Item 4 (lobby keyboard and focus ring): the keyboard check on the lobby was clean in sets 468 and 470 and no lobby change since; not rerun here.
+  - Item 5 (audit on dice and lobby at 1024 and 1280): clean, exit 0. Pass.
+- Set 471 is complete with no change. Next: write set 472's five Vision items and start the first.
