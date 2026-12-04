@@ -27223,3 +27223,14 @@ Queue, each with its files and check:
 3. Vision: a short "Back to your search" hint when a remembered query restores. Check: after a round trip, a hint line shows "Showing your search" for one visit only. Not started; decide with the owner's taste recorded in notes first.
 - Next: sixty-fourth-set item 2 (placeholder at 390).
 
+## Sixty-fourth set results (2026-12-04)
+- Item 1: PASS (regression, from set 61 item 3): the count line reads "68 games match “dice”" after a round trip.
+- Item 2: PASS without a change. At 390 the placeholder is "Search 280 games" (no shortcut hint); at 1280 it is "Search 280 games (press /)".
+- Item 3: REJECTED. Decision: no separate "Showing your search" hint. The count line already names the restored query, so a second line would repeat it and push the tiles down on a phone. Rejected alternative: the hint, for a player who forgets they searched.
+
+## Sixty-fifth set (2026-12-04), each with its check
+1. Clear search on a no-match query returns the full grid with focus in the field at 390 (the earlier check was 320). Check: field "", 280 tiles, activeElement is the search input.
+2. The Escape clear keeps focus in the field and leaves the lobby keys working (UI-V9c-3). Check: after Escape in a non-empty field, the field is empty and focused; a second Escape blurs it.
+3. Stat boxes on the arcade route at 320 by 568: stat-align already clean; re-run arcade-hud.cjs at 320 to confirm labels fit. Check: arcade-hud exits 0 at 320.
+- Next: sixty-fifth-set item 1 (Clear search at 390).
+
