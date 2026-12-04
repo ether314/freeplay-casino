@@ -29393,3 +29393,14 @@ Queue, each with its files and check:
   4. Dice at 1280 by 768 screenshot, reviewed for any dock or width mismatch. Check: the bet row's x-extent against the dice panel, within 4 px; fix only if not.
   5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
 - Next: item 1 (keno at 390 screenshot).
+
+## Two-hundred-and-seventy-fourth set (2026-12-04): keno at 390 reviewed; cross-lane request for the bulbs
+- Item 1, keno at 390 by 844 (2x, reviewed): the board, the pick row, the Quick pick and Clear, and the Play dock read clearly. One finding: the top-left bulb of the board is cut in half by the frame. Cause: `css/scene.css:208` draws `assets/bg-keno.svg` with `background-size: cover`, and the bulbs are part of that art. The art lane owns the asset, so the ui lane did not change it; logged in `docs/lanes/cross-lane.md` as UI-L274-1.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Arcade at 1280 by 800 screenshot, reviewed. Check: screenshot and review recorded.
+  2. Progress at 1280 by 800 screenshot, reviewed. Check: screenshot and review recorded.
+  3. Dice at 1280 by 768 screenshot, reviewed for a dock or width mismatch: the bet row's x-extent against the dice panel within 4 px; fix only if not.
+  4. Keno at 1024 by 768 screenshot, reviewed for the same dock-width check as UI-L272-1 (the board and the bet row). Check: the bet row matches the board within 4 px.
+  5. Any fix from items 1–4: `audit.cjs --ids <route> --widths 1024` exits 0 and `audit.cjs contrast --ids <route> --widths 1280` exits 0.
+- Next: item 1 (arcade at 1280 screenshot).
