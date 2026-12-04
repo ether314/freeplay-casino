@@ -30,7 +30,7 @@ SIZE = int(ARGS[1]) if len(ARGS) > 1 else 136
 BAR = 39.0
 # the device widths the copy is drawn at: a 1x lobby tile draws 95 to 130 (the tile's animation at rest), so the diamond's default is that range
 DRAWN = [int(v) for v in ARGS[2:]] or [100, 107, 116, 128, 130]
-SRC = f"assets/symbols-3d/{NAME}.png"
+SRC = os.environ.get("SRC") or f"assets/symbols-3d/{NAME}.png"  # SRC names another master (queue 368: the 512 px render, diamond-512.png)
 OUT = f"assets/symbols-3d/webp/{NAME}-{SIZE}.webp"
 
 
