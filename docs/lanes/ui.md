@@ -30755,3 +30755,17 @@ Queue, each with its files and check:
   4. Vision: the play-money notice in the lobby (the line about play money) at 320 px: size 11 px or more. Check: size recorded; a change only if below 11 px.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the NEW badge's size and contrast at 320 px).
+
+## Three-hundred-and-fifty-third set (2026-12-04): NEW badge, unselected chip and play-money line pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the NEW badge at 320 px: 11 px, weight 900, `#f8df9c` on a dark maroon gradient (`rgb(100, 20, 38)` to `rgb(46, 8, 16)`): about 9:1. Pass; no change.
+- Item 3, an unselected category chip at 320 px: label `#fffaf2` (near white) at 11.5 px on the dark lobby ground with a light translucent fill: well above 4.5:1. Pass; no change.
+- Item 4, the play-money line ("Play money") at 320 px: 13 px. Pass; no change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the `.tile-title` reserves `min-height: 3em` at 1041 px and up, but its titles run to two lines there: the empty space under each title (px) is measured per tile. Check: the reserved gap in px recorded; a change only if it is more than one line and no title at 1280 px needs the third line.
+  3. Vision: the lobby's hero at 1280 by 800 px: its height as a share of the viewport. Check: the share recorded; a change only if the hero takes more than 40% of the first screen and pushes the first tile below the fold.
+  4. Vision: the whole tile's tap area (`.tile-frame` link) at 320 px: height 44 px or more. Check: the height recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the reserved gap under titles at 1280 px).
