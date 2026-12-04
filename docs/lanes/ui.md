@@ -35381,3 +35381,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4: 0 text elements under 11 px at 320 and 390 px on 284 routes; the classes and routes list is empty. Pass.
 - Item 5: no code change, so no shared-tooling commit.
 - Next: set 541 (not yet written): write five concrete items from the Vision list, before the next run.
+
+## Set 541 (2026-12-04): the lobby at 390 by 844 read and checked, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the lobby is the first screen a player sees. It was read at 360 by 640 (set 526) and at 320 by 568 earlier, but not at the common 390 by 844 size since the recent lobby changes.
+1. Read the lobby at 390 by 844 (HTTP screenshot, as in set 526, with the route `#/`). Check: the note records each defect, or "none".
+2. `node tools/ui/tap-size.cjs --ids lobby --width 390` exit 0. Check: exit 0.
+3. `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
+4. `node tools/ui/fold-check.cjs` for the lobby's main action (the "Jump to the games" button). Check: the button's bottom is at or above 844 px, or the value is recorded.
+5. Any defect from item 1 becomes set 542. A clean pass ends this set with no code change.
+- Next: set 541 item 1 (read the lobby at 390 by 844).
