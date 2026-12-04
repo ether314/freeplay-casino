@@ -1330,3 +1330,11 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 
 /* UI-K503-1: at desktop widths the keno bet dock sat at the left edge while the board and chips are centred (328 px against 640 px at 1280 by 800). Auto side margins centre the dock; on phones the dock is full width, so nothing moves. */
 .game.keno .bj-panel > .bet-line { margin-left: auto; margin-right: auto; }
+
+/* UI-H510-1: at 320 px the balance pill and the sound and menu buttons did not fit one row, so the header took 169 px and the hero started at 191 px. At 13 px and a 4 px gap the sound and menu buttons sit on the first row (header 113 px at 320 by 568). Phones from 341 px up are unchanged. */
+@media (max-width: 340px) { .topbar { gap: 4px; } .topbar .pill { font-size: 13px; padding: 3px 8px 3px 4px; } }
+
+/* UI-L497-1: the Crash screen showed a "RECENT" label with nothing under it until the first round (crash.js renders the chips into .crash-history, which is empty then). The label now hides while the history is empty. */
+.crash-history-wrap:not(:has(.crash-history > *)) > .label { display: none; }
+/* UI-K513-1: at 320 px the keno bet row (BET, the amount, half, double and Play) is wider than the dock, so the label ran 2 px past the dock edge. Tighter gaps and a narrower Play keep every item inside the dock at 320 px (BET starts at 26 px against a 16 px edge). Phones from 341 px up are unchanged. */
+@media (max-width: 340px) { .game.keno .bj-panel > .bet-line { gap: 6px; justify-content: flex-start; } .game.keno .bj-panel > .bet-line > .btn.big { padding: 12px 8px; font-size: 16px; } }
