@@ -1,3 +1,7 @@
+## UI lane: dice's win-chance slider says its percent to a screen reader
+
+A screen reader used to say the bare number of the win-chance slider ("50"). It now says "50%", the same as the readout on screen.
+
 ## UI lane: the category chips move down when pressed
 
 Pressing a category chip (All games, Slots, Table games and the rest) now moves it 2 px down while the mouse or finger is held, the same as the ENTER button. The chip's colours and size are unchanged.
