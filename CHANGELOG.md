@@ -4,7 +4,7 @@ The spin button's sheen on a desktop draws a sharper copy: at 1280 by 800 it rea
 
 ## Art lane: the desktop stage's horizon line is sharper
 
-The desktop stage picture was encoded twice, which softened its thin horizon line most. The line now reads 38 dB against its master (it was 28), and the wall above it 40.5 dB (it was 38.9). The floor's light pools are unchanged. The picture is 6 KB larger.
+The desktop stage picture had been encoded several times over, which softened its thin horizon line most. The horizon line now reads 38 dB against its master (it was 32), the wall above it 40.5 dB (it was 38.9), and the floor 41 dB (it was 40). The crystal bases keep their shading and the feet their highlights, and the floor's light pools are unchanged. The picture is 7 KB larger.
 
 ## Art lane: the Boost spin gem and the Boost crest are sharper
 

@@ -123,6 +123,8 @@ def process(name, scale, quality):
     print(f"wrote {name}: {old_size} -> {len(buf.getvalue())} bytes; outside the shadows mean {mean:.2f}, 99th percentile {p99:.1f}")
 
 
-# each picture keeps close to its own encoding quality (the 2x file was q80, so q90 grew it 26 percent)
-process("stage-gem.webp", 1, 90)
-process("stage-gem-2x.webp", 2, 80)
+# each picture keeps close to its own encoding quality (the 2x file was q80, so q90 grew it 26 percent).
+# Run as a script only: importing this file for darkness() and lowest_crystal_per_column() must not rewrite the pictures (queue 402 item 2).
+if __name__ == "__main__":
+    process("stage-gem.webp", 1, 90)
+    process("stage-gem-2x.webp", 2, 80)

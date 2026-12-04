@@ -26420,3 +26420,9 @@ Queue, each with its files and check:
 - Check: at 1280 px on gem3d the link's colour goes from rgb(248,223,156) to rgb(255,243,196) on hover; a brighter label keeps or raises contrast; `node tools/ui/audit.cjs --ids gem3d --widths 390` exit 0.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-fifty-sixth set, queue item 2 (filter pill press feedback at 390 px).
+
+## Hundred-and-fifty-sixth set (2026-12-04): filter press feedback already exists: no change
+- Item 2, filter press at 390 px: with the pointer held down, `.filter:active` matches and the transform is translateY(2px), from the existing rule at css/app.css:184 (UI-W272-2), switched off under reduced motion at line 580. Passes.
+- I added a scale rule for it and it lost to that existing rule; reverted before shipping. Nothing changed for this item.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fifty-seventh set, queue item 3 (game back link keyboard focus ring at 390 px; audit or probe).
