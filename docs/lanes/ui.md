@@ -35145,6 +35145,23 @@ Queue, each with its files and check:
   4. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 528 (landscape sound label).
 
+### Set 506 results (2026-12-04)
+- Item 1, `small-text.cjs --below 12 --width 390` (full sweep, after UI-L505-1): 0 across 284 routes. Pass.
+- Item 2, same at 768: 0 across 284 routes. Pass.
+- Item 3, Keno, Crash and Slots at 1024 by 768 (viewport): read. Keno and Crash: no defect; the Keno bet bar sits below the board. Slots: a small gold pill sits to the left of the Total bet control, not identified from the screenshot. Logged as set 507 item 1.
+- Item 4, `tap-size.cjs --ids keno,crash,slots --width 1024`: 112 targets, 98 under 44 px, exit 0. Recorded desktop exception (the 44 px rule is a phone rule, sets 471 and 476); no change.
+- Item 5, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
+
+## Set 507 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Identify the gold pill beside the Slots Total bet at 1024 px (probe: the element at the pill's position, its class and whether it is a control). Check: the notes name it; if it is a control with no label, record the label gap and fix it in `css/app.css` only if it is ours.
+  2. Mines and Roulette at 1024 px: record the desktop tap-size exception count, as in set 506 item 4. Check: the notes list the counts.
+  3. The lobby at 1024 px (viewport). Read it. Check: the note records each defect or "none".
+  4. Keno's Clear and Quick pick buttons at 390 px pass the tap-size check (44 px). Check: `node tools/ui/tap-size.cjs --ids keno --width 390` exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids crash,keno --widths 768` exit 0. Check: exit 0.
+- Next: set 507 item 1 (identify the gold pill on Slots at 1024 px).
+
 ## Five-hundred-and-twenty-ninth set (2026-12-04): closes set 528; queues set 529 (lobby section head and hero in landscape)
 - Weekly figure: not visible. Five-hour figure: not visible.
 - Set 528 results: item 1 PASS at 844 by 390: css/app.css UI-L528-1 hides `.sound-label` in landscape (the toggle keeps aria-label 'Sound' and aria-pressed). "Your numbers" is on row 1, topbar 61 px (was 103 px, set 527; 127 px before set 527). At 667 by 375 the bar stays 107 px, because that width is narrower: recorded, not changed. Item 2 NOT MET: first tile top 519 px at 844 by 390 (was 561 px); target was 480 px or less. What sits above it: topbar 61, hero 246, section head 88, search row 46. Item 3 PASS: keyboard on the lobby clean. Item 4 PASS: audit --widths 320 clean (280 screens and the lobby).
