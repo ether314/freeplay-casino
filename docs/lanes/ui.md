@@ -33688,5 +33688,15 @@ Queue, each with its files and check:
   - Item 2 (progress card overflow at 320): scrollWidth 286 equals clientWidth 286. Pass.
   - Item 3 (Vault Rush at 390, `WIDTH=390 vaultrush-bonus.cjs`): exit 0; sideways 0 px; no element past the board's edges; coin values 38 to 39 px in 48 px coins at the default bet. Pass.
   - Item 4 (top bar above the hero at 1024 by 768): top bar ends at 61 px, hero starts at 83 px. Pass.
-  - Item 5 (lobby audit at 320 and the item 1 taps): audit exit recorded in the next line.
+  - Item 5 (lobby audit at 320): exit 0 (run after the probes above; the first record line did not carry the exit, corrected here).
 - Set 479 is complete with no change. Next: write set 480's five Vision items and start the first.
+
+## Four-hundred-and-eightieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's tile titles are at least 13 px at 390 px (legibility). Check: a probe of the `.tile-title` font size at 390 px: min at or above 13 px.
+  2. The lobby's tile blurbs (`.tile-blurb`) are at least 13 px at 390 px. Check: a probe of `.tile-blurb` font size at 390 px: min at or above 13 px.
+  3. The lobby's `.featured-blurb` text is at least 13 px at 390 px. Check: a probe of `.featured-blurb` font size at 390 px at or above 13 px.
+  4. The Your numbers dialog's body text is at least 13 px at 390 px. Check: a probe of `.modal.wide p` font size at 390 px at or above 13 px.
+  5. Standing: `node tools/ui/small-text.cjs --below 11` exit 0 after set 480's changes. Check: exit 0.
+- Next: set 480 item 1 (tile titles at 390 px).
