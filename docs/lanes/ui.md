@@ -27985,3 +27985,18 @@ Queue, each with its files and check:
   7. (new) The lobby's "Jump to the game" control at 1280 by 800: 44 px tall or more (phone rule is at 390; probe at desktop width as a pointer target of 24 px at least).
   8. (new) The arcade page at 1280 by 800: the totals line stays on one line (probe the `.arcade-totals` line count).
 - Next: Vision item 3 (the progress chest card at 1280 by 800).
+
+## Two-hundred-and-sixteenth set (2026-12-04): the set 215 queue checked; five new items
+- Item 3, the progress page's copy at 1280 by 800: zero one-word last lines across 1,547 paragraphs and titles (`text-widows --widths 1280`). Pass. The three-line limit on the chest card was not measured separately; the one-word check is the one that gates.
+- Item 4, the wheel page at 1280 by 800: the wheel spans 117 to 406 px, the bet dock 636 to 750 px. No overlap. Pass.
+- Item 6, the Gem Rush cabinet's scale at 1280 by 760 and 800: the Turbo and Auto draw at 33 px, a scale of 0.825 (40 px unscaled). The scale holds above 0.8 at these heights. Pass.
+- Item 7, the lobby's "Jump to the game" control at 1280 by 800: it is not rendered at desktop width (phone-only), so there is nothing to measure. Recorded as not applicable.
+- Item 8, the arcade totals line at 1280 by 800: "No plays yet." on one line. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The Gem Rush reels at 901 by 800 (the narrowest desktop scale): the reels lie inside the frame on both edges (probe).
+  2. The roulette bet dock at 1280 by 800, scrolled to the bottom: no spot lies under the dock (probe, as in set 210 at 320 by 568).
+  3. The lobby's tiles at 1280 by 800: each tile's hover ring stays inside the grid's box (probe each `.tile` against its grid container).
+  4. The progress page's buttons at 390 by 844: each 44 px tall or more (probe every visible `button`).
+  5. The dice page at 1280 by 800: the Roll button's bottom is inside the first screen (probe against 800).
+- Next: Vision item 1 (the Gem Rush reels at 901 by 800).
