@@ -25105,3 +25105,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: the critical path is the bytes of the stylesheets and the module graph, not three.js. Trimming the CSS is a larger job than this set; queued as a Vision item (measure which CSS rules the first paint needs). At typical mobile speeds (about 1.6 Mbit/s) this is about 5 s, not 19 s.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: items 4 and 5 (loading state of a game route; the screen after a win).
+
+## UI-W438 result (2026-12-04): thirty-first set items 4 and 5; set complete
+- Item 4 (loading a game from the lobby, 400 kbit/s, 400 ms latency): the game heading appears 857 ms (Dice) and 1758 ms (Roulette) after the tap. Acceptable (under 2 s). Pass. No change.
+- Item 5 (the screen after a win): a win is random, so a measured run would need luck. Covered by the existing checks instead: the result lines pass the contrast audit (UI-W425, the six chip games) and the result-overlap check (the result line stays clear of the dock, UI-W417). Decision: recorded as covered, not re-measured.
+- Thirty-first set: complete. Item 1 fixed (UI-W436, the lobby's Back position). Item 2 passes. Items 3 (measured, CSS trim queued), 4 and 5 done.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the thirty-second set. First item: trim the first-paint CSS (UI-W437's queued item): measure which rules the first paint of the lobby needs, using coverage (Chrome devtools coverage via CDP), and decide the smallest safe cut.
