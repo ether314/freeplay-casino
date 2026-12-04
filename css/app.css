@@ -1135,6 +1135,9 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 /* UI-W417-1: on a phone held sideways, the bet panel of the chip games checked for overlap (crash, keno, roulette, mines, sicbo, pickthree)
    sticks to the bottom edge, so the chips and the action stay in view. Scoped to those games: the panel class is shared by many screens,
    and a sticky panel on an unchecked screen could cover its own result (a broad rule measured 524 to 56 rows, unchecked). */
+/* UI-W420-1: the sticky dock covers the bottom of the screen, so a Tab stop under it is scrolled to the dock's top edge, not hidden. Keno's dock is 199 px tall;
+   240 px of scroll padding puts every stop of the six games above it (measured at 844 by 390: keno 39 of 40 obscured at 150 px, 0 of 40 at 210 px). */
+@media (orientation: landscape) and (max-height: 430px) { html:has(.game:is(.crash, .keno, .roulette, .mines, .sicbo, .pickthree)) { scroll-padding-bottom: 240px; } }
 @media (orientation: landscape) and (max-height: 430px) {
   .game.crash .bj-panel, .game.keno .bj-panel, .game.roulette .bj-panel, .game.mines .bj-panel, .game.sicbo .bj-panel, .game.pickthree .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
 }
