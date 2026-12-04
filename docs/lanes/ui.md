@@ -34862,3 +34862,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Decision: shrinking the wheel cannot reach 20% at 320 by 568 (it would need to be under 104 px). Making it shorter at 640 px makes the cover no better. The cover is structural: at 320 px the sticky dock sits over the lower part of the wheel, and the wheel's top starts about 313 px down the page. Recorded as a limit for 320 px, not a rule added to hide the check. The fix is a games-lane layout change (move the wheel up above the title, or stop the dock from pinning at 320 px), which I have not made.
 - The 390 px checks are unaffected: Roulette at 390 by 568 is 0% (set 517 and the sticky-cover check).
 - Next: set 525, a Vision item (the 320 px wheel is out of scope). Standing: all game screens read clean at 390 by 568; the open 320 px items are recorded above.
+
+## Set 525 (2026-12-04): the 320 px read-through, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the same 320 by 568 pass as set 522, on the games not yet read at that width (Keno, Crash, Slots).
+1. Read Keno at 320 by 568 (HTTP screenshot, as in set 522). Check: the note records each defect, or "none".
+2. Read Crash at 320 by 568. Check: as item 1.
+3. `node tools/ui/tap-size.cjs --ids keno,crash,slots --width 320` exit 0.
+4. `node tools/ui/audit.cjs --ids keno,crash,slots --widths 320` exit 0.
+5. Any defect from items 1 and 2 becomes set 526; a clean pass ends this set with no code change.
+- Next: set 525 item 1 (read Keno at 320 by 568).
