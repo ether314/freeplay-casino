@@ -1017,6 +1017,8 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Blocked
 
+- Tried (set 507, 2026-12-04): the hero coin at 320 by 568 (the coin over the "Members' salon" tag, seen in the set 501 screenshot). Two probes found no DOM element at the coin's place (about x 215 to 258, y 197 to 243 CSS px): the first searched `.hero *`, the second the whole body. The coin is likely a canvas or a pseudo-element outside the probe's reach. Parked: the next attempt reads `.hero3d` or the hero canvas by id, and the coin's placement in `js/hero3d.js` (art lane). Evidence: `coin507b.cjs` and `coin507c.cjs` in the scratchpad.
+
 - RESOLVED UI-W429-13 (was UI-W429-7): the arcade stat row `.gs-hud` may wrap (`css/app.css`, one rule). Under WCAG 1.4.12 spacing the lottery and marbles stat blocks pushed the row past the screen; the row now wraps instead. Full list at 390 by 844 under spacing: clean (284 routes). The two earlier attempts stay as evidence: wrapping the labels alone broke normal text, and a wider column also broke 361 px.
 
 - UI-V60-1 keno's Play at 1024 by 768 px (788 px, fold 768): measured blocks: header 83 to 112; top row 124 to 170; board 178 to 485; drawn balls 493 to 531; message 539 to 563; action panel 579 to 788 (its payout pills 579 to 640). Tried (three attempts in all, with UI-V58-3): a 360 px board (828 px), a 340 px board (812 px), a 6 px gap (782 px), board padding 6 px and cell gap 4 px (781 px), panel padding 6 px (788 px), pill gap 4 px (786 px), a 0 px message margin (788 px). None clears 20 px alone. Resolves with: a layout decision to move the drawn-balls row or the message beside the board at this window only, which the lane makes in its next pass (a layout choice, not a person-only item). DECIDED 2026-12-03: the playing-surface case; the board scrolls on a short window (see UI-W34 and UI-W35).
@@ -34353,3 +34355,4 @@ Queue, each with its files and check:
   - Item 4 (arcade contrast at 390 with more contrast): `AUDIT_MEDIA_CONTRAST=more` exit 0. Pass.
   - Item 5 (audit on lobby, dice and mines at 390): exit 0. Pass.
 - Set 489 is complete with no change. Next: write set 490's five Vision items and start the first.
+- Set 507 item 1 PARKED under Blocked (the coin is not measurable as a DOM element; evidence there). Next: items 2 to 4 (screen reviews at 390 and 320), then the standing audit.
