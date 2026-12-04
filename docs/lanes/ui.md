@@ -25169,6 +25169,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - At 400 kbit/s the 224 KB is about 4.5 s of the 19 s hero time, if the link is the limit (the timeline shows it is).
 - Proposal (cross-lane, not made here): js/main.js loads each game and minigame module with a dynamic import when its route opens, and the static imports go. js/main.js is shared, so the games, features and fx owners must agree first. Written up as the thirty-third set's first item, owner: this lane writes the proposal; the games lane owns the change to its modules.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- 3. Keyboard audit at 390 (281 screens): clean, exit 0. Pass.
+- Full text spacing at 320 by 568 after UI-W429-13: clean (284 routes), exit 0. Pass.
+- Twenty-third set done.
+
+## Twenty-fourth Vision set (2026-12-04), each with its check
+1. Text spacing at 844 by 390 (landscape), full list (`text-spacing.cjs --width 844 --height 390`). Check: exit 0, or each row named and fixed.
+2. Text spacing at 360 by 640 (a common Android size), full list. Check: exit 0, recorded.
+3. Dialogs under text spacing at 320 (the Paytables and "Your numbers"): `focus-return.cjs --width 320` with spacing applied is not a tool option, so add it only if the spacing exposes a clipped dialog button. Check: a probe of the Close button's box with spacing on the progress page's Reset dialog, inside the dialog.
+- Next: twenty-fourth-set item 1 (text spacing at 844 by 390).
 
 ## Thirty-third Vision set (2026-12-04): desktop checks and the lazy-load proposal (all pass)
 1. Lazy-load proposal written to the shared log, docs/lanes/cross-lane.md (ui lane entry, measured in UI-W439). Done; the change is the games, features and fx lanes' to agree.
@@ -25179,3 +25188,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirty-third set: complete.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-fourth set (five measures not taken yet, player-facing; to be written from the lane goal).
+
+## Thirty-fourth Vision set (2026-12-04): page-level tap sizes and layout (all pass, no change)
+1. Play-money page at 390 by 844: "Back to the gaming floor" 46 px tall, 298 px wide, no sideways scroll, no overflowing text. Pass.
+2. Progress card buttons at 390 by 844: 3 buttons, 44 to 70 px tall, none overflows. Pass.
+3. Arcade page at 390 by 844: 26 controls, none under 44 px. Pass.
+4. "Your numbers" Close button tap height at 390 by 844, all 280 routes: none under 44 px. Pass.
+5. Lobby jump button tap height (390 by 844): 46 px (UI-W422). Pass.
+- Thirty-fourth set: complete, all five pass. Note for the next set: page-level sizes and focus are now measured across the screens; the next set should target a new surface (for example the arcade mini-games' play screens at 390 by 844, or the Paytable's table layout at 320 px).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
