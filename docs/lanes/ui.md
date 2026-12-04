@@ -29838,4 +29838,6 @@ Queue, each with its files and check:
 - Next: Vision 40 (keno Play in view at 561 to 760 px); then Vision 36 and 37 (roulette board move, cross-lane).
 - 2026-12-04: Vision 40 PASS (UI-V32-1, `css/app.css`): keno `.bj-panel` is display: contents from 561 px up, so the bet line sticks to the screen. Play ends at 788 (561, 640, 760 by 800), 768 (1280 by 800), 756 (1024 by 768). Covered 0. Audit keno at 320, 390, 561, 760, 1024, 1280: clean.
 - Next: Vision 36 and 37 (roulette board move at 561 to 800 px; the games lane's `js/games/roulette.js` is needed: cross-lane change, logged in docs/lanes/cross-lane.md).
+- 2026-12-04: Vision 41 checked, NOT done: the visible roulette wheel is a `<canvas>` (160 by 160 at 561 to 900). The SVG `.wheel` is `display: none`, so a CSS size on its text does nothing. The number labels are drawn by the art lane's `js/wheelart.js` (SVG `font-size` from its `size` argument, `font-weight` 800). Decision: no CSS change; the label size is an art-lane item. Written to docs/lanes/cross-lane.md as a request for the art lane, with the check: labels at least 9 px at 160 px wide.
+- Next: Vision 36 and 37 (roulette board move at 561 to 800 px; cross-lane to `js/games/roulette.js`).
 
