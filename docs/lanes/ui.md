@@ -26175,3 +26175,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Lobby hero at 1280 px: the tiles' grid stays three columns (Range or getComputedStyle count; check: 3 columns).
   5. Dialog focus at 320 px: focus returns to the opener after Escape (`node tools/ui/focus-return.cjs --ids dice,progress --width 320`; check: exit 0).
 - Next: the hundred-and-twenty-eighth set, Vision item 1 (lobby tile PLAY labels one line at 390 px).
+
+## Hundred-and-twenty-eighth set (2026-12-04): lobby tile PLAY labels at 390 px: all one line (partial)
+- Measured 13 visible tiles with a PLAY label at 390 px (Range count): all 1 line. The page has 280 `.tile` elements in the DOM, most not rendered at the first screen, so this is a sample, not all tiles. Caveat recorded; a full pass needs scrolling the lobby or a per-section probe.
+- Decision: no change; the sample shows no wrap.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-twenty-ninth set, a full-lobby PLAY label pass that scrolls the lobby in steps (check: all rendered tiles report 1 line, with the count recorded).
