@@ -30842,6 +30842,15 @@ Queue, each with its files and check:
   4. Vision: the progress card's heading size at 390 px against the section titles (the `pg-head h1`). Check: both sizes recorded; a change only if the two differ by more than 4 px without a reason in the notes.
   5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
 - Next: item 2 (the filter chip row at 1024 px).
+- 2026-12-04: Vision 69 PASS: `audit.cjs keyboard` clean across all 281 screens (every visible control reachable, every focused control outlined). Vision 70 PASS by design: reduced motion shortens the roulette spin to 250 ms (`js/games/roulette.js` line 186), not zero; kept. Vision 71 PASS: focus-return clean, 297 dialogs closed by Escape, focus back on the opener. Vision 72 PASS: the lobby filter chips are a roving tablist (only the selected chip in the tab order, arrows move between them), all named.
+- Queue set 308 closed (Vision 69 to 73). Vision 74 to 78 (new, fresh angle: colour contrast and a small screen):
+  - Vision 74: the roulette result text contrast meets 4.5:1 at 390 by 844. Check: `node tools/ui/audit.cjs contrast --ids roulette` exits 0 (run in the background, about four minutes).
+  - Vision 75: the keno number cells keep 44 px tap targets at 320 by 568. Check: `node tools/ui/tap-size.cjs --width 320` names no keno cell below 44 px (the keno cells may be smaller; if so, record the size and the fix).
+  - Vision 76: the mines grid stays inside the phone's width at 320 by 568. Check: `node tools/ui/audit.cjs --ids mines --widths 320` exits 0.
+  - Vision 77: the crash chart's axis labels are at least 9 px at 390 by 844. Check: the smallest SVG text on crash, scaled to CSS px, is 9 px or more.
+  - Vision 78: the lobby's category chips have 44 px height at 320 by 568. Check: `.filter` height is 44 px or more at 320 by 568.
+- Next: Vision 74 (roulette contrast, background run).
+
 
 ## Three-hundred-and-fifty-ninth set (2026-12-04): desktop chips, 1280 focus ring pass; progress heading kept; queue written
 - Usage: weekly figure: not visible; five-hour figure: not visible.
