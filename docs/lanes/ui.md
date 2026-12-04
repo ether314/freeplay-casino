@@ -28947,3 +28947,32 @@ Queue, each with its files and check:
   4. Keno contrast at 390: `audit.cjs contrast --ids keno --widths 390` exits 0.
   5. Title sizes gap: `title-sizes.cjs` lists every route it measures, and the 19 unmeasured routes are checked by the tool's own heading (no exit-code change); the check is that the 19 routes have a visible heading in some form, measured by `name-check.cjs` (exit 0).
 - Next: Vision item 1 (`audit.cjs --ids slots,roulette --widths 1024`).
+
+## Two-hundred-and-fifty-fourth set (2026-12-04): new items 1 to 5 pass
+- Queue item 1, `audit.cjs --ids slots,roulette --widths 1024`: exit 0, clean (2 game screens and the lobby). Pass.
+- Queue item 2, `text-widows.cjs --widths 768`: exit 0; 1550 paragraphs and titles; 0 one-word last lines. Pass.
+- Queue item 3, `picture-gap.cjs --min 10 --widths 768`: exit 0; 101 pictures; 0 closer than 10 px. Pass.
+- Queue item 4, `audit.cjs contrast --ids keno --widths 390`: exit 0, clean. Pass.
+- Queue item 5, `name-check.cjs`: exit 0; 0 mismatches. It covers the headings the title-sizes check could not measure. Pass.
+- Note for the lane: sets 244 to 254 were checks with no product change. From here, a set ships a visible change, not only checks.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. (Visible change) The lobby's claim card in short landscape: in `css/app.css`, a rule at `(min-width: 561px) and (max-height: 820px)` that tightens the `.claim` column's padding (currently 22 px) and the gap between its parts, so the hero is shorter and the first tile starts higher. Check: at 1024 by 768 the first tile's top moves up by 40 px or more, and `audit.cjs --ids lobby --widths 1024` exits 0.
+  2. Lobby audit at 768 after item 1: `audit.cjs --ids lobby --widths 768` exits 0.
+  3. Landscape check at 1024 by 768 for the lobby's hero: `landscape-check.cjs --viewports 1024x768` shows no sideways scroll (the lobby's height limit is recorded).
+  4. Keyboard focus on the lobby after item 1: `audit.cjs keyboard --ids lobby` exits 0.
+  5. Contrast on the lobby hero after item 1 at 1024: `audit.cjs contrast --ids lobby --widths 1280` exits 0 (a regression check; re-run if the claim colours change).
+- Next: item 1, the claim column tightening in short landscape (measure the `.claim` column first).
+
+## Two-hundred-and-fifty-fifth set (2026-12-04): claim column tried, reverted (2 px); no visible change shipped
+- Queue item 1 (the claim column in short landscape): measured the `.claim` children at 1024 by 768: title block 66 px, copy 49 px, featured card 93 px, label and name and blurb about 86 px. The column is set by its content.
+- Tried: padding 22 to 14 px, title 22 to 19 px, copy 18 to 16 px, at max-height 820 px. The first tile moved 886 to 884 px and the hero 276 to 274 px. The threshold (40 px) is missed by far, so the change was reverted. Nothing shipped.
+- Decision: the claim column's height is its content (the featured card is the bulk). Cutting it further means moving or removing copy, which is a content decision for a person. It stays in the compact-hero item in REVIEW.md; not a Blocked item for the lane, because the rest of the queue is independent.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items. Item 1 changes a visible thing; the rest are checks:
+  1. (Visible change, to measure first) The `.tile-title` line of the lobby tiles at 1280: find any tile whose title wraps to a single word on its last line (`text-widows.cjs` covers this, so use the tile's own text at 1280 with `text-wrap: balance`). Check: `text-widows.cjs --widths 1280` exits 0 and the lobby tiles' titles keep their line count.
+  2. Lobby audit at 1280 after item 1: `audit.cjs --ids lobby --widths 1280` exits 0.
+  3. Lobby keyboard focus: `audit.cjs keyboard --ids lobby` exits 0.
+  4. Dialog widows at 1280 (a regression check on the dialog text): `dialog-widows.cjs` exits 0.
+  5. Game main actions on the fold at 390: `fold-check.cjs` reports 0 folds.
+- Next: item 1 (the lobby tile titles at 1280, measured first).
