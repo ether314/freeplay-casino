@@ -35355,3 +35355,13 @@ Queue, each with its files and check:
   2. Standing: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
   3. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
 - Next: item 1 of set 533 (landscape check on lobby and games).
+
+
+## Five-hundred-and-thirty-fourth set (2026-12-04): closes set 533; queues set 534 (Vision: landscape and small-phone checks on the arcade)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 533 results: item 1: landscape-check on lobby, dice, roulette and mines: 8 screens, 0 sideways, 0 main action below the viewport on the games, 0 dialogs with Close out of reach. The lobby figures: 844 by 390 first tile at 478 px (PLAY bottom 764 px); 667 by 375 first tile at 776 px (set 532 decision: kept). The command exits 1 only for the 667 by 375 lobby line. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 534, three items, each with its check:
+  1. Landscape check on the arcade (gemstack, plinko, scratch) at 844 by 390: `node tools/ui/landscape-check.cjs --ids gemstack,plinko,scratch`. Check: 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach; any finding is recorded with its cause.
+  2. Arcade stat boxes at 320 and 390: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+  3. Small text on the arcade at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids gemstack,plinko,scratch`. Check: the count is recorded; any text under 11 px is named by class.
+- Next: item 1 of set 534 (landscape check on the arcade).
