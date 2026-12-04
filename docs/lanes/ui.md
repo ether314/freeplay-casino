@@ -30093,3 +30093,18 @@ Queue, each with its files and check:
 - Item 5 (play button width at 1280) remains; the measure is a Vision item.
 - Measure note for the next session: the word-position measure (set 298, `titlewords`) and the pill measure (set 287, `pillwidow`) take the first rectangle of each token. A hyphenated token that breaks across lines can read as a widow. Check the screenshot before recording a widow for a hyphenated title.
 - Next: item 5 (play button width at 1280 against its tile).
+
+## Three-hundred-and-first set (2026-12-04): ENTER button height on laptops; two tiles overhang; a layout fix tried and reverted
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measure at 1280x800 (set 301): every lobby ENTER button (`.tile-play`) was 42 px tall; the 44 px minimum applied only at phone widths (css/app.css line ~689). Fixed: `body .tile-play { min-height: 44px; }` at every width. Now 44 px on all 280 tiles.
+- Measure, same width: two tiles' ENTER buttons overhang the card's right edge: European Roulette by 13 px and Penalty Shootout by 3 px. Pre-existing; not fixed in this set.
+- Cause, found: js/lobby.js line 441 joins the last two words of a tile name with a non-breaking space (a widow guard). "European Roulette" is therefore one unbreakable 219 px run, but the title column is 191 px beside the 91 px ENTER pill. Attempt: `minmax(0, 1fr) auto` on `.tile-info`, so the title column can shrink. Result: the title ran under the pill ("ROULETT" hidden). Reverted.
+- Decision (kind 2), next set: for names whose joined pair is too wide for the column (about 16 characters or more), put the ENTER button on the info's second row (grid-row 2, spanning both columns) with a class from js/lobby.js (for example `tile-info-long`, set when the name is longer than 16 characters). Check: at 1280 px, no ENTER button overhangs its card, the title stays clear of it, and `audit.cjs --ids lobby --widths 320,390,1280` exits 0.
+- Checks that passed: lobby audit at 320, 390 and 1280 px: exit 0; the title line counts (193 one line, 87 two) unchanged.
+- Queue, five items, each with its check:
+  1. Implement the long-title layout (the decision above): js/lobby.js class and the css/app.css rule. Check: the overhang measure reads 0 tiles at 1280 px, and the audit exits 0 at 320, 390 and 1280 px.
+  2. Screenshot review of European Roulette and Penalty Shootout at 1280x800 (1x) after item 1. Check: screenshot and record.
+  3. `text-widows.cjs --widths 1280` exit 0 (the title change must not add a widow).
+  4. Re-measure the ENTER button height at 1280 (44 px on all tiles). Check: 280 of 280 at 44 px.
+  5. Vision: the lobby's ENTER button label contrast at 1280 px (`audit.cjs contrast --ids lobby --widths 1280`, exit 0).
+- Next: item 1 (long-title layout in js/lobby.js and css/app.css).

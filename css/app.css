@@ -1274,3 +1274,6 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
 
 /* UI-L282-1: the shared odds row sat 4 px under the row above on 98 of 186 routes (set 282 sweep); a 10 px top margin everywhere. The games lane's chuckaluck.css keeps its other margins. */
 body .ck-pays { margin-top: 10px; }
+
+/* UI-L301-1: the ENTER pill was 42 px tall on laptops (the 44 px minimum applied only at phone widths, line ~689), and it ran 13 px and 3 px past the tile's edge on European Roulette and Penalty Shootout at 1280 px (set 301). A 44 px minimum at every width keeps the tap target. The 13 px and 3 px overhang of those two tiles is not fixed here: the title is one unbreakable name (lobby.js joins its last two words), so the fix is a layout change for long titles, queued in set 301. */
+body .tile-play { min-height: 44px; }

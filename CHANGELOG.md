@@ -1,3 +1,7 @@
+## UI lane: the lobby's ENTER buttons are 44 px tall on laptops
+
+On a laptop-width lobby, the ENTER button on each game tile was 42 px tall: the 44 px minimum applied only at phone widths. Every ENTER button is now at least 44 px tall at every width. Its size and colour do not change, so the tile looks the same apart from two pixels of height.
+
 ## UI lane: roulette's bet bar fits one row from 700 px wide
 
 From 700 to 900 px wide, the roulette chips and bet line share one row. The chips stay 48 px, and the gap between them is 8 px. The BET label is visually hidden in this range, and it is still read by screen readers. No number cell is covered at 700, 701, 709, 710, 760, 800 or 900 px by 800, and Spin ends at 734 to 777 px.
