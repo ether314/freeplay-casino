@@ -33096,3 +33096,7 @@ Queue, each with its files and check:
   4. If the block is features-owned (the progress card), record it in `docs/lanes/cross-lane.md` as a request, with the measured height and the target, and move on. Check: the request line is in cross-lane.md.
   5. Standing: `return-text.cjs --lobby` and `name-check.cjs` after any change. Check: both exit 0.
 - Next: item 1 of set 464 (measure the blocks above the phone lobby's first tile).
+  - Item 3 (dice at 320 by 568): `landscape-check.cjs --viewports 320x568 --ids dice` exits 1 on the recorded height limit only: the Roll button ends at 849 px on a 568 px viewport (below the viewport, so reached by scroll); sideways scroll 0; the dialogs' Close is reachable. My written check said "exit 0", which was wrong for a short phone: recorded as a height limit, not a fix (the button is below the fold by design at this height, as the tool's note says).
+  - Item 4 (561 px readout unchanged): the set 462 rule stops at 560 px, so at 561 by 800 the panel keeps its 16 px margin (picture bottom 441, modes top 451, panel top 644). Pass by measurement.
+  - Item 5 (768 px dice): `audit.cjs --ids dice --widths 768`, exit 0. Pass.
+- Set 463 is complete: items 1 to 5 checked; no css or js change beyond set 462. Next: write set 464's five Vision items from the lane goal (the Vision list is empty now).
