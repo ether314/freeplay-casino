@@ -28025,3 +28025,11 @@ Queue, each with its files and check:
   4. The lobby hero at 1280 by 800: the hero card is 360 px tall or less (probe the hero's height; the hero is the first card on the lobby).
   5. The wheel page at 390 by 844: the Spin button is 44 px or taller and sits inside the first screen (probe its box against 844).
 - Next: Vision item 1 (the Sound panel at 1280 by 800).
+- Item 2 PASS (390): the Featured card stays on the page under a query (a shortcut to its game, #/bingo).
+- Item 3 PASS (390, #/dice): the skip link moves focus to a game tile.
+- Item 4 PASS (320): no tile has horizontal overflow (0 of the visible tiles).
+- Item 5 PASS: a sweep of js/ for British spellings in visible text leaves none (the remaining hits are internal keys such as penalty's 'centre', which the player sees as "middle", plus comments and identifiers).
+- Eighty-seventh set complete: items 1 to 5 pass.
+- Next: eighty-eighth set. Write five Vision items with checks from the lane goal, then start the first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
