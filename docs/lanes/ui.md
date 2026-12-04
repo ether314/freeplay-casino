@@ -35798,3 +35798,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The arcade `.mg-head h2` titles are one line at 390 with a 120 percent root (check: a Range line count on each is 1).
   c. The Paytable dialog's first heading is one line at 320 with a 120 percent root on dice (check: a Range line count on the dialog's `h2` is 1).
 - Next: item 1 of set 583 (Progress eyebrow at 320).
+## Five-hundred-and-eighty-fourth set (2026-12-04): closes set 583; queues set 584 (Your progress bar row at 320, arcade heading lines at 390, Paytable heading at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 583 results (no css or js change this set): item 1 PASS: "YOUR PROGRESS" (`.pg-card .pg-eyebrow`) is one line at 320 by 568 at 100 and 120 percent root (probe: `/tmp/claude-0/eyebrow-583.cjs`). Item 2 PASS: the first six `.tile-title` elements at 390 with a 120 percent root are each one line (max 1) (probe: `/tmp/claude-0/title-583.cjs`). Item 3 PASS: the dice game-head subtitle ("1 to 100 · 96% return") is one line at 320 at 100 and 120 percent root (probe: `/tmp/claude-0/sub-583.cjs`).
+- Queue for set 584, three items, each with its check (start item 1 next):
+  1. The Progress bar's label and value sit on one row at 320 (Vision a): the tops of the `.pg-bar` label and value are equal within 2 px.
+  2. Each arcade `.mg-head h2` is one line at 390 with a 120 percent root (Vision b): a Range line count on each is 1.
+  3. The dice Paytable's first heading (`h2` in the dialog) is one line at 320 with a 120 percent root (Vision c): a Range line count on it is 1.
+- Vision (new, to queue when set 584 closes):
+  a. The lobby's "ENTER" pill keeps one line at 320 with a 120 percent root on the first six tiles (check: Range line count on each `.tile-play` is 1).
+  b. The lobby's game count line (the search field's neighbour) is one line at 390 (check: Range line count on the count element is 1, where one exists).
+  c. The arcade `.mg-stat span` labels stay one line at 320 with a 120 percent root (check: Range line count on each label is 1).
+- Next: item 1 of set 584 (Progress bar label and value at 320).
