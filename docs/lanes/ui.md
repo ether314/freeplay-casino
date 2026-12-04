@@ -28038,3 +28038,12 @@ Queue, each with its files and check:
 - Next: eighty-eighth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-eighth set (2026-12-04): five Vision items with checks
+1. PASS (390 by 844): fold-check: 0 folds across 283 routes (277 action buttons measured). At 390 by 664 the check reports 159 folds: that is the height limit the lane README records for fold-check on a short phone, not a defect.
+2. The lobby's first screen at 390 by 844 shows the search field and the first row of tiles (not yet run).
+3. Game screens at 320 by 568 keep the result line inside the viewport after a spin (result-overlap covers the overlap; the viewport check is new; not yet run).
+4. The header's Sound and "⋯" controls keep 44 px targets at 320 (tap-size covers the lobby; a game route is not yet run).
+5. The Numbers dialog's interval select has 44 px height at 390 (tap-size on the dialog; not yet run).
+- Next: eighty-eighth-set item 2.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
