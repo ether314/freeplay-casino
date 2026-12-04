@@ -24477,6 +24477,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Remaining: fold-check and press-sweep also read the list; run them next.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twentieth-set item 4 (fold-check and press-sweep over the list, which now includes the three pages).
+- fold-check (283 routes incl. the three pages): 0 folds, 0 gaps outside the band. Pass.
+- press-sweep, full list: not completed. Two background runs were stopped by my limits (500 s in the foreground, 900 s in the background), so the full sweep is too long for one call. Split it into batches next session (`--ids` takes a list).
+- press-sweep on arcade, play-money, progress: 4 gaps, all the arcade sort headers (`.arcade-sort`, text-style buttons with no press state). Fixed (UI-W429-8, `css/app.css`, inside the phone-width block): a 1 px sink and a brighter gold while pressed. Now 0 gaps (8 controls pressed). Audit of arcade at 320 and 390: clean.
+- Twentieth set: items 1 to 3 pass, item 4 (fold-check and press-sweep) is done in part: fold-check clean, press-sweep partial (3 pages clean, full list not yet run).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: run press-sweep on the full list in batches of about 40 routes (`--ids` in groups), record each batch's exit and gaps, then fix any real gaps.
 
 ## UI-W404 result (2026-12-04): the Paytable gap from UI-W403 is closed for the routes that have one
 - Mapped the Paytable opener: a visible control whose text contains "Paytable". Scanning all 280 routes at 390 px found 13 routes with one: slots, gem3d, slotsboost, vaultboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gemhd. The other games (wheel, keno, roulette and the rest) have no Paytable control, so the UI-W403 gap was the wrong test for them, not a missing dialog.
