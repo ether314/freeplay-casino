@@ -1,6 +1,9 @@
 // Picture sizes against their drawn boxes: for each route, every raster picture (WebP or PNG, not SVG) that is drawn, with its
 // file's real width (decoded in the page, so a srcset density does not change it) against its drawn width in device pixels
 // (the box's CSS width times the density). A picture is flagged when its file is over 1.5 times its drawn size. Exits 1 on any.
+// A border image (`border-image` on an element or on its ::before or ::after, queue 428 item 10) is read too: its whole picture is drawn at
+// the border width times the zoom times the density, over the slice. The zoom is the element's rendered width over its layout width (the
+// stage zooms on short windows), so the bezel's 480 px copy reads 3.9 times its drawn size at 1x and 6 times at 0.65 zoom.
 //
 // Usage: node tools/playtest/picture-sizes.cjs [route ...]        (default: the lobby, which is route "lobby")
 //        WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs girls sinpride slots
@@ -22,7 +25,11 @@ const LIMIT = 1.5;
 // on the largest. Decided: keep 384 px, no change.
 const ACCEPTED = [{ match: /^assets\/dice\//, reason: 'die family: 192 px at 1x and 2x (1.0 to 1.1 times, but the smallest four-dice box is 1.55), 384 px at 3x, where the smallest box is 2.06 times (RA, RC, PM)' },
   { match: /^assets\/machine\/spin-gem(-boost)?\.webp$/, reason: 'the SPIN pill (base and Boost) at 1x draws at 97 to 138 device px, where 256 px is 1.85 to 2.65 times; a 144 px copy would fit, but its media query is the ui lane\'s css/scene.css for about 6 KB (SE, not done)' },
-  { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' }];
+  { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' },
+  // queue 428 items 12 and 13 (art lane): read as border images since queue 428 item 10. Each draws at 251 CSS px (the frame, 1024 px, slice 98 of 24) or
+  // 152 (the plaque, 480 px, slice 57 of 18) times the zoom times the density: 5.8 times at 1280 by 800 at 1x (0.7 zoom), 3.1 at 1280 by 720 at 2x. Re-cut per density, as the bezel was (item 9)
+  { match: /^assets\/machine\/gemrush-frame(-boost)?\.webp$/, reason: 'queue 428 item 12: the reel frame (1024 px, border 24 px over slice 98) draws at 251 CSS px times the zoom times the density: 5.8 times at 1x on a short window, 3.1 at 2x; to be re-cut per density like the bezel' },
+  { match: /^assets\/machine\/gemrush-plaque(-boost)?\.webp$/, reason: 'queue 428 item 13: the plaque (480 px, border 18 px over slice 57) draws at 152 CSS px times the zoom times the density: 4.5 times at 1x on a short window, 2.4 at 2x; to be re-cut per density like the bezel' }];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
 
 const server = http.createServer((req, res) => {
@@ -85,6 +92,8 @@ server.listen(0, '127.0.0.1', async () => {
       };
       const seenBg = new Set();
       const bgs = [];
+      const seenBorder = new Set();
+      const borders = [];
       for (const el of document.querySelectorAll('body *')) {
         const box = el.getBoundingClientRect();
         if (box.width < 2 || box.height < 2) continue;
@@ -93,6 +102,14 @@ server.listen(0, '127.0.0.1', async () => {
         for (const pseudo of ['', '::before', '::after']) {
           const ps = pseudo ? getComputedStyle(el, pseudo) : cs;
           if (pseudo && (ps.content === 'none' || ps.content === 'normal')) continue;
+          // a border image: its slice is in the picture's own px, and its border width (border-image-width, unzoomed) is drawn at the zoom
+          const bu = ps.borderImageSource && ps.borderImageSource !== 'none' ? urlOf(ps.borderImageSource) : null;
+          if (bu && /\.(webp|png|jpe?g)(\?|$)/i.test(bu)) {
+            const slice = parseFloat(ps.borderImageSlice);
+            const bw = parseFloat(ps.borderImageWidth);
+            const zoom = el.offsetWidth > 0 ? box.width / el.offsetWidth : 1;
+            if (slice > 0 && bw > 0) borders.push({ abs: new URL(bu, location.href).href, slice, thick: bw * zoom * window.devicePixelRatio });
+          }
           const u = pickUrl(ps.backgroundImage);
           if (!u || !/\.(webp|png|jpe?g)(\?|$)/i.test(u)) continue;
           const abs = new URL(u, location.href).href;
@@ -114,6 +131,19 @@ server.listen(0, '127.0.0.1', async () => {
         } catch (e) { out.push({ src: b.abs.replace(location.origin + '/', ''), skipped: true }); continue; }
         const drawnDevice = Math.round(b.drawnCss * window.devicePixelRatio);
         out.push({ src: b.abs.replace(location.origin + '/', ''), fileW, drawnDevice, ratio: +(fileW / (b.drawnCss * window.devicePixelRatio)).toFixed(2), bg: true });
+      }
+      for (const b of borders) {
+        const key = b.abs + '@' + b.thick.toFixed(2) + '/' + b.slice;
+        if (seenBorder.has(key)) continue;
+        seenBorder.add(key);
+        let fileW = 0;
+        try {
+          const bmp = await createImageBitmap(await (await fetch(b.abs)).blob());
+          fileW = bmp.width;
+          bmp.close();
+        } catch (e) { out.push({ src: b.abs.replace(location.origin + '/', ''), skipped: true }); continue; }
+        // the whole picture draws at fileW times the border's thickness over the slice; the ratio is file over drawn: slice over thickness
+        out.push({ src: b.abs.replace(location.origin + '/', ''), fileW, drawnDevice: Math.round(fileW * b.thick / b.slice), ratio: +(b.slice / b.thick).toFixed(2), border: true });
       }
       return out;
     });
@@ -138,7 +168,7 @@ server.listen(0, '127.0.0.1', async () => {
       console.log(`  ACCEPTED ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}: ${note.reason}`);
     }
     // SHOW=all prints every measured picture (the ratio is file over drawn: under 1 is upscaled, over 1.5 is oversized)
-    if (process.env.SHOW === 'all') for (const r of pictures) if (!r.skipped) console.log(`  ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}${r.bg ? ' (background)' : ''}`);
+    if (process.env.SHOW === 'all') for (const r of pictures) if (!r.skipped) console.log(`  ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}${r.bg ? ' (background)' : ''}${r.border ? ' (border image)' : ''}`);
     await ctx.close();
   }
   await browser.close();

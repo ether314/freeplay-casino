@@ -31920,6 +31920,7 @@ Queue, each with its files and check:
   4. Keno: the drawn result message ('N of 10 matched') is announced once after a round. Check: the message element has `aria-live` or is inside one, and is not updated while drawing.
   5. Lobby: the search result count ('No games match') is announced. Check: `.no-match` has `aria-live="polite"` (already true; re-verify).
 - Next: item 1 of set 419 (slots win text in a live region).
+- 2026-12-04: set 419 closed. Item 1 PASS (slots: the win text is in a polite region after a spin: 'No win this spin.'). Item 2 FIXED (UI-V419-1, cross-lane line): dice read each roll twice (the roll number and the result line were both polite); the roll number is no longer a live region, so the result line alone announces. Dice audit at 390: clean. Item 3 PASS (mines message polite). Item 4 PASS (keno message polite). Item 5 PASS (lobby no-match polite).
 
 
 ## Four-hundred-and-eighteenth set (2026-12-04): standing checks all exit 0; no features reply
@@ -31927,3 +31928,17 @@ Queue, each with its files and check:
 - Item 1: `docs/lanes/cross-lane.md` has no features reply to the progress-card placement request (2026-12-03 and 2026-12-04 entries); recorded as "no reply". The ui lane does not move the card.
 - `name-check.cjs`, `title-check.cjs`, `focus-return.cjs` and `return-text.cjs --lobby`: all exit 0 on the merged main. Pass. No css or js change this set.
 - Standing status unchanged: the lane's real levers sit in the features lane's files (card placement and copy); the ui lane keeps its checks green until those lanes act.
+
+## Four-hundred-and-nineteenth set (2026-12-04): layout audit clean and small text 0 on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: "AUDIT: clean (4 game screens and the lobby)", exit 0. Pass.
+- `small-text.cjs --below 11 --ids lobby,slots` at 390 px: 0 text elements under 11 px. Pass.
+- Features reply on the progress card: none (checked against cross-lane.md, as in set 418). No css or js change this set.
+- Queue for set 420, five items, each with its check:
+  1. Keyboard: Escape closes the lobby's 'Your numbers' dialog and returns focus to its button. Check: `node tools/ui/focus-return.cjs --ids lobby` exits 0.
+  2. Dialog: the 'Your numbers' heading is the first focusable-adjacent heading (heading order h1 then h2). Check: a Playwright heading list inside the dialog starts with an h2 or h1 and has no skipped level.
+  3. Images: every game tile's art has `aria-hidden` or an empty alt, so tiles are not read twice. Check: the `.art-slot` and `.tile-frame` art elements carry aria-hidden (or no role img).
+  4. Colour: the lobby's 'POPULAR' badge text contrast passes WCAG AA. Check: `node tools/ui/audit.cjs contrast --ids lobby` exits 0 (re-run after any colour change).
+  5. Reduced motion: the roulette wheel spin is not animated when reduced motion is set. Check: under emulated reduced motion, `getAnimations()` on the wheel is empty after a spin starts.
+- Next: item 1 of set 420 (focus return for the lobby dialog).
+

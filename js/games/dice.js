@@ -46,7 +46,7 @@ export function mount(root, ctx) {
   let alive = true;
 
   const track = buildTrack();
-  const rollEl = h('div', { class: 'dice-roll', text: '—', 'aria-live': 'polite' });
+  const rollEl = h('div', { class: 'dice-roll', text: '—' }); // UI-V419-1 (cross-lane change for the games lane): no live region here; the roll is announced once, in the message line ("Rolled 17. You win…"), not twice
   const message = h('div', { class: 'dice-message', text: 'Pick your odds, then roll.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet), 'aria-live': 'polite' }); // UI-V9-1: one announcement per bet change
   const multEl = h('strong', { class: 'dice-mult' });
