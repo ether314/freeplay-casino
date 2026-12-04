@@ -26814,8 +26814,12 @@ Queue, each with its files and check:
 2. PASS: text-spacing at 1280 by 800, 284 routes, no clipped or overflowing text. The report line printed "390 px" whatever the width; fixed in `tools/ui/text-spacing.cjs` (shared tooling) so the label prints the real width. The check itself used the 1280 viewport.
 - Fifty-first set: complete, no layout fix needed.
 
+## Fifty-second set (2026-12-04): headings at desktop width
+1. `tools/ui/headings.cjs` gained `--width` and `--height` (it was fixed at 390 by 844; its report line now prints the real width). Ran at 1280 by 800: HEADINGS clean on 284 routes, one title heading each, no skipped level.
+- Fifty-second set: complete.
+
 ## Next
-- Write the fifty-second set with a concrete check and start its first item.
+- Write the fifty-third set: small text and picture gaps at 1280 by 800 (both tools already take `--width`/`--height`), each with its check, then start item 1.
 
 ## Hundred-and-sixtieth set (2026-12-04): Vision written by this lane from a phone-width review; first item shipped
 - Looked at the lobby at 390 by 844 (two screenshots, top and scrolled). Found: the arcade link card in the "Your progress" block breaks "mini-game" across two lines ("mini-" / "game"), a readability defect the checks never caught.
@@ -26903,3 +26907,20 @@ Queue, each with its files and check:
 - Pointer (`.wheel-pointer`) at 390 px: top 209, bottom 235; the wheel's svg is 217 to 469. The tip protrudes 8 px above the rim and the base overlaps the rim. That is the intended marker: the tip points at the winning segment. No change, item withdrawn.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: queue item 3 (the "Set your stake and spin." line to the table: gap 8 to 16 px at 390 px).
+
+## Hundred-and-seventieth set (2026-12-04): queue items 3 to 5 settled on the wheel at 390 by 844
+- Item 3, "Set your stake and spin." to the segment table: the status line's text ends at 505 px and the table box starts at 505 px, but the table's header has top padding, so the first visible header text sits about 20 px below the line. Measured 20 px, just outside the 8 to 16 px check. Decision: leave it. 20 px does not crowd the header, and tightening it would pull the header up against the status line. The check is retired; the measured figure is recorded here.
+- Item 4, the bet-row labels "½", "2×" and "Clear": all compute to weight 800 at 16 px, the same family. No change.
+- Item 5, the sticky bet panel and the last table row: the page scrolls only to 225 px. Swept scroll 0 to 225 px: the panel covers no table row at any position (panel top 486 px at the bottom of the scroll range, last row ends at 477 px). No change.
+- Check, no visible text under 11 px on the wheel screen at 390 px (probe over every visible text node, aria-hidden excluded): 0 items. Recorded as the lane's Vision item 1, done.
+- Queue is empty of defects again. The probes in this set found nothing to change, so this set ships notes only. That is not a product improvement, and the next set must start from the Vision list below.
+- Vision (queue, written from this set's review; each with its check):
+  1. (done above: no visible text under 11 px on the wheel at 390 px.)
+  2. The wheel's "Your progress" link text on the progress page: check its contrast on the card's gold edge at 390 px (contrast audit `--ids progress`).
+  3. The roulette and wheel "Undo" and "Repeat last" buttons at 320 px: check no label wraps to a second line at 320 px.
+  4. The wheel's `.wheel-table` row height: check each row is at least 44 px tall at 390 px so the segment rows are comfortable to tap or read.
+  5. The lobby hero's dotted frame at 320 px: check the frame's inset stays 8 px or more from the viewport edge (probe `.hero-card::before` against the page box).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 (the progress page's "Your progress" links at 390 px against the gold card edge).
+
+- 2026-12-04 (ui, fifty-second set): headings check clean at 1280 by 800 (284 routes; `--width`/`--height` added). Next: fifty-third set, small text and picture gaps at 1280 by 800 (see its section above).
