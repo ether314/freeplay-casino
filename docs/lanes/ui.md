@@ -26226,3 +26226,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: this is the intended behaviour (section 110), so no change and no cross-lane edit. The earlier "focus went to MAIN" reading was correct but not a defect.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-thirty-second set, Vision item 2 (lobby tile focus ring on keyboard Tab at 1280 px: check `:focus-visible` outline on the first tile after one Tab from the skip link).
+
+## Hundred-and-thirty-second set (2026-12-04): Vision item 2 passes: keyboard focus ring on lobby tiles
+- At 1280 px, tabbing through the lobby reaches the tiles as `a.tile` with `:focus-visible` true and a solid 3 px outline (first two tiles checked). Passes; no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-thirty-third set, Vision item 4 (lobby search clear control at 320 px: at least 44 px square; the earlier set measured 46 px at 390, so this re-checks at 320).
