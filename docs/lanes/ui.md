@@ -30382,3 +30382,9 @@ Queue, each with its files and check:
   4. Measure the empty-search state's clear button ("Clear search", `.no-match-clear`) tap height at 390 px. Check: 44 px or more, recorded.
   5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
 - Next: item 1 (Slots filter screenshot at 390).
+
+## Three-hundred-and-twenty-first set (2026-12-04): Clear search button passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, "Clear search" (`.no-match-clear`) at 390 px in the no-match state: 46 px tall, 138 px wide. Pass.
+- Items 1 to 3 and 5: carried to the next set (the Slots-selected screenshot, the Slots tile count, the keyboard check with Slots on).
+- Next: item 1 (Slots-selected screenshot at 390).
