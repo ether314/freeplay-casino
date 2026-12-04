@@ -30479,3 +30479,15 @@ Queue, each with its files and check:
 - Item 5, `dialog-widows.cjs`: exit 0; 297 dialogs (283 routes); 608 paragraphs; 0 one-word last lines. This covers "Your numbers" and the Paytables. Pass; the art lane's 2026-12-03 note on Your numbers' last line is not reproduced.
 - Items 1 to 4: items 1 and 2 wait on the features lane; items 3 and 4 run after any change.
 - Next: item 1 (read cross-lane.md at the start of the next set).
+
+## Three-hundred-and-thirty-first set (2026-12-04): progress card reordering tested and rejected (no CSS-only position helps)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Tested in the browser only (no commit): `.lobby` is a block container, so `order` on `.pg-card` does nothing. Moving the card after the tiles would put it under 280 game tiles (a player would not see it). Moving it anywhere above the tiles keeps the first tile below the same stack. Decision (kind 2): no reordering from the ui lane. The only lever that brings the first tile up is the card's own height, which belongs to the features lane (cross-lane.md, lines 418 and 668). Recommended to the features lane: compact the card on phones (its status lines and the two buttons), not move it.
+- No change shipped.
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the card's height (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the claim card's button-free state at 320 px (the claimed card's copy height) against its 16 px padding. Check: height and padding recorded.
+  3. Vision: the hero's `.hero-card` gradient edge at 1280 px (any hard edge where the crimson meets the dark card). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the `.tile-frame` corner radius against `.tile` (22 px outer, inner frame) at 1280 px: any gap showing the gold border's edge. Check: screenshot crop and review recorded.
+- Next: item 1 (cross-lane reply check at the start of the next set).
