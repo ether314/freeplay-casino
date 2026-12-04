@@ -9567,7 +9567,27 @@ Queue, three-hundred-and-seventy-ninth (2026-12-04)
 2. Sprite ratio with WebGL on at 1440 by 900 and 1536 by 864, DPR 1.25 (common desktop widths at 125 percent, not yet checked for the crown's 192 source): `node tools/assets/sprite-ratio.cjs --routes lobby --cases 1440x900@1.25,1536x864@1.25`, foreground, timeout 580 s. Check: exit 0 and out 0; any out row named with its element.
 3. ui reply check, repeats each run: new cross-lane lines and lobby or art-drawn commits from another lane since the last check (queue 378 item 3, at 5c37cf7b; the next check starts from b9982ae9). Check: one line here.
 
-Next: queue 379 item 1.
+Queue, three-hundred-and-seventy-ninth, results (2026-12-04)
+1. Band check at 390 by 844, DPR 1.5: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 5 raster icons; no failing line). Report: `q379-bands-390x844-15.txt` in the scratchpad.
+2. Sprite ratio with WebGL on at 1440 by 900 and 1536 by 864, DPR 1.25: DONE, exit 0, 12 sprites at 1.08 to 1.44 times in each, out 0, parked 0. Report: `q379-sprite-125-desktops.txt` in the scratchpad.
+3. ui reply check: DONE, no ui reply. Since b9982ae9 the only lobby commits are this lane's own (d229567b and ec86d2a9, both cross-lane for the ui lane) and the notes commit 678344c7; origin/main was ee56b365 at this check.
+
+Queue, three-hundred-and-eightieth (2026-12-04)
+1. WebGL-off sweep at 390 by 844 and 430 by 932, DPR 1.5 (the large phone's flat fallback at 150 percent, where the crown's 192 source now applies below 1.6 dppx): `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 390x844@1.5,430x932@1.5`, foreground, timeout 580 s. Check: exit code; each out row named with its element and ratio, and any parked row named with its rule.
+2. Band check at 430 by 932, DPR 1.5 (WebGL on): `ONLY=lobby SIZES=430x932@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. ui reply check, repeats each run: new cross-lane lines and lobby or art-drawn commits from another lane since the last check (queue 379 item 3, at b9982ae9; the next check starts from ee56b365). Check: one line here.
+
+Queue, three-hundred-and-eightieth, results (2026-12-04)
+1. WebGL-off sweep at 390 by 844 and 430 by 932, DPR 1.5: DONE, exit 0, 10 sprites each at 1.01 to 1.48 times, out 0, parked 0. The crown's 192 source applies at both (1.5 is under 1.6 dppx, and both are 360 px and wider). Report: `q380-sweep-webgl-off-15.txt` in the scratchpad.
+2. Band check at 430 by 932, DPR 1.5: DONE, exit 0, the last line reads `ART BANDS: every part at or above 39 dB` (lobby 5 raster icons; no failing line). Report: `q380-bands-430x932-15.txt` in the scratchpad.
+3. ui reply check: DONE, no ui reply. Checked at d3ebfec9: since ee56b365 no lobby, ui, shared or cross-lane file has changed on origin/main, except this lane's own notes commit.
+
+Queue, three-hundred-and-eighty-first (2026-12-04)
+1. Measure the flat hero's drawn sizes with WebGL off at desktop widths: 1280 by 800 at 1.25x and 1.5x, 1366 by 768 at 1.25x, 1920 by 1080 at 1.25x and 1.5x. A Playwright probe (in the scratchpad, as q361 and q374 were) reads each `.hero-gems img` box, in CSS px, and its `sizes`. Check: a table in this block with one row per width and DPR, giving each gem's CSS width and its `sizes` value; no change to the repo yet.
+2. DECIDE the flat hero's `sizes` for widths above 600 px from item 1's table (the Blocked item of queue 373; `heroGems` in `js/lobby.js` is the ui lane's file, so the change is a cross-lane change with a commit message starting `cross-lane change for the ui lane:`). Check: `node tools/assets/sprite-ratio.cjs --webgl-off --routes lobby --cases 1366x768@1.25,1920x1080@1.25,1280x800@1.5`: exit 0 with each out row either gone or parked at its measured ceiling; the 390 by 844 and 320 by 568 rows unchanged. Record the choice and the rejected option in the Blocked bullet.
+3. ui reply check, repeats each run: new cross-lane lines and lobby or art-drawn commits from another lane since the last check (queue 380 item 3, at d3ebfec9; the next check starts from the head it reports). Check: one line here.
+
+Next: queue 381 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -9658,3 +9678,13 @@ Queue, three-hundred-and-thirty-ninth (2026-12-04)
 1. Add the sizes that found or guard a miss to the script's default set (tooling): `1920x1080@1.75` (the crown miss, queue 338) and `2560x1440@1.5` (queue 338 item 3) in `SIZES_DEFAULT` of `tools/playtest/art-bands.sh`. Check: `bash -n tools/playtest/art-bands.sh` exit 0; `SIZES=1600x900@1.25 ONLY=paytable tools/playtest/art-bands.sh` exit 0.
 2. Band check at 1600 by 900, DPR 1.25 (a 125 percent laptop class): `SIZES=1600x900@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a miss is fixed as the queue 338 crown was (the failing rung dropped for that symbol in `js/lobby.js` or the chooser in `js/games/slots.js`, cross-lane line, CHANGELOG, `--smoke dice,slots,lust`).
 3. Band check at 1920 by 1200, DPR 1.5: `SIZES=1920x1200@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-thirty-ninth, results (2026-12-04; `tools/playtest/art-bands.sh`)
+1. Script default set: `1920x1080@1.75` and `2560x1440@1.5` added to `SIZES_DEFAULT`. Checks: `bash -n` exit 0; `SIZES=1600x900@1.25 ONLY=paytable` exit 0.
+2. Band check at 1600 by 900, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 36 copies).
+3. Band check at 1920 by 1200, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 3 copies).
+
+Queue, three-hundred-and-fortieth (2026-12-04)
+1. Band check at 1536 by 864, DPR 1.5: `SIZES=1536x864@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a miss is fixed as queue 338 fixed the crown (cross-lane line, CHANGELOG, `--smoke dice,slots,lust`).
+2. Band check at 1440 by 900, DPR 1.25: `SIZES=1440x900@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1280 by 1024, DPR 1.25: `SIZES=1280x1024@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
