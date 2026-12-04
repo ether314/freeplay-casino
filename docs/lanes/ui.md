@@ -29328,3 +29328,18 @@ Queue, each with its files and check:
   4. Progress page at 390 screenshot reviewed. Check: screenshot and review recorded.
   5. Any visual fix found in items 1–4: `audit.cjs --ids <route> --widths 390` exits 0 and `audit.cjs contrast --ids <route> --widths 390` exits 0.
 - Next: item 1 (slots at 390 screenshot).
+
+## Two-hundred-and-seventy-first set (2026-12-04): visual review found the roulette dock; fixed (UI-L271-1)
+- Item 1, slots at 390 (2x screenshot, reviewed): reels, Spin, tagline and bet area fit; no issue. Pass.
+- Item 2, dice at 390 (2x screenshot, reviewed): readout, odds bar, Roll under and Roll over, bet row with Roll all fit; no issue. Pass.
+- Item 3, roulette at 1280 by 768 (screenshot, reviewed): FOUND. The sticky bet dock was 780 px wide (x 250 to 1030) under a table 876 px wide (x 202 to 1078), so its edges cut into the number grid. Measured, not guessed.
+- Fix UI-L271-1 (css/app.css, the set 240 rule `(min-width: 561px) and (max-height: 900px)`): `max-width: 880px` on `.game.roulette .bj-panel`. Dock now x 200 to 1080 against the table's 202 to 1078. Re-screenshotted: it reads as one tray with the table.
+- Checks after the fix: `audit.cjs --ids roulette --widths 1024` exit 0; `audit.cjs --ids roulette --widths 1280` exit 0; `audit.cjs contrast --ids roulette --widths 1280` exit 0; `audit.cjs keyboard --ids roulette` exit 0. Changelog entry added.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Progress page at 390 screenshot (2x) reviewed. Check: screenshot taken and the review recorded.
+  2. Keno at 1280 by 768 screenshot reviewed for the same dock-width issue (keno's `.bet-line` dock has the same rule). Check: the dock's x-extent is measured against the grid's, within 4 px; fix only if not.
+  3. Keno contrast at 1280 after item 2: `audit.cjs contrast --ids keno --widths 1280` exits 0.
+  4. Roulette at 390 screenshot reviewed (the phone dock is unchanged by UI-L271-1). Check: screenshot and review recorded.
+  5. Lobby at 1024 by 768 screenshot reviewed. Check: screenshot and review recorded.
+- Next: item 2 (keno dock width at 1280).
