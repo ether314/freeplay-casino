@@ -24081,3 +24081,19 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change. The seventh Vision set is complete (items 1 to 5 measured, all clean, no fixes needed).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the eighth Vision set (five items, each with its check) from the lane goal, covering game screens at 1280 px (desktop), the Paytable dialogs at 320 px, and the arcade mini-games' stat boxes (`tools/ui/arcade-hud.cjs`). Start item 1 in the same turn.
+## Seventh Vision set results (2026-12-04)
+- 1. Progress keyboard at 1280: clean, exit 0. Pass.
+- 2. Result overlap at 390 by 568: clean, 15 of 15. Pass.
+- 3. Result overlap at 375 by 667: clean, 15 of 15. Pass.
+- 4. Progress at 844 by 390 (probe): no sideways scroll (scrollWidth 844 = viewport), one H1, six section headings, Settings heading at document y 4206 (reached by scrolling). Pass.
+- 5. Recorded as a note (no code): `name-check` was one commit late on the H1 change, so run it with any heading or title change.
+- Also run: headings.cjs clean (281 routes, one title heading each); small-text at 320 by 568: 0 text elements under 11 px across 281 routes.
+- Gap found: `headings.cjs` checks one title heading per route but not skipped levels, which is how the progress H1-to-H3 jump got past it.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Eighth Vision set (2026-12-04), each with its check
+1. `headings.cjs` also flags a skipped level (an H1 or H2 followed by a heading two levels down, with no level between) on each route at 390 px. Files: `tools/ui/headings.cjs`. Check: exit 0 on the current tree, and a `--control` run that makes one skip on purpose exits 1.
+2. Layout audit at in-between widths for the progress and lobby routes (`audit.cjs --ids progress,lobby --widths 360,414`). Check: exit 0, recorded.
+3. Paytable and "Your numbers" focus return at 320 (`focus-return.cjs --width 320`). Check: exit 0, recorded.
+4. Title sizes at 320 (`title-sizes.cjs --width 320`): at most two per width. Check: exit 0.
+- Next: eighth-set item 1 (teach `headings.cjs` about skipped levels).
