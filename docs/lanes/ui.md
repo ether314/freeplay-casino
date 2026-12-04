@@ -27234,3 +27234,9 @@ Queue, each with its files and check:
 3. Stat boxes on the arcade route at 320 by 568: stat-align already clean; re-run arcade-hud.cjs at 320 to confirm labels fit. Check: arcade-hud exits 0 at 320.
 - Next: sixty-fifth-set item 1 (Clear search at 390).
 
+## Sixty-fifth set results (2026-12-04)
+- Item 1: PASS. Clear search on a no-match query at 390: field "", 280 tiles, focus in the field.
+- Item 2: PASS. Escape in a filled field empties it and keeps focus there; a second Escape leaves the field.
+- Item 3: PASS. arcade-hud at 320: 9 arcade routes, no overflow or null text (exit 0).
+- Set 65 complete. Next: the lane writes set 66 from the Vision list when this is shipped.
+
