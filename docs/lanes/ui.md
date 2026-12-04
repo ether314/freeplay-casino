@@ -32434,3 +32434,15 @@ Queue, each with its files and check:
 - Decision: parked, per the rules (two failed attempts). The fix is the art lane's redraw of `assets/bg-keno.svg` (its viewBox is 1000 by 800, so the lamp row needs fewer or inset lamps for a 288 px board). The ui lane does not redraw art.
 - Blocked (kind 1, art file): "Tried: width fit (seam), stretch (lamp layer is elsewhere); the sixth lamp cut at 320 px. Unblock: the art lane redraws the lamp row (cross-lane.md request, 2026-12-04)."
 - Next: Vision (d), the progress card's two buttons (`pgfold.cjs`, equal heights at 390 px), in set 440.
+
+## Four-hundred-and-fortieth set (2026-12-04): Vision (d) passes; Vision (c) was measured earlier; five new Vision items
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (d), the progress card's two buttons at equal height: measured on the lobby. Both `.pg-open` are 70 px tall at 320 px (244 wide) and at 390 px (314 wide). Pass; no change.
+- Vision (c), the ENTER labels in a 1024 px row: already measured (set 327 and the 1280 px row check, 0 misaligned of 93 rows). Closed by that measurement.
+- Vision list, all empty now; five new items, each with its check:
+  1. The landscape lobby: `landscape-check.cjs --ids roulette,dice` shows no sideways scroll at 844 by 390 px. Check: exit 0 or a recorded limit (it was recorded before; re-measure after any css change).
+  2. The dice slider's hit area (cross-lane request, `css/dice.css` line 32): 28 px track. Check: `tap-size.cjs --ids dice` at 390 px reports the slider 44 px tall, or the games lane replies that the thumb is meant to stay small.
+  3. The roulette wheel's labels at 561 to 900 px (cross-lane request to art, answered in art's entry, 2026-12-04). Check: `tools/playtest/wheel-labels.cjs` reports at least 9 px at 160 px.
+  4. The keno board's lamp row (parked, set 439): a 320 px screenshot after the art lane's redraw, read by eye, with the sixth lamp inside the board.
+  5. The dot-start check on the landscape sizes (844 by 390 and 667 by 375): `dot-start.cjs --widths 844,667` exits 0. Check: exit 0; if not, the findings go to cross-lane.md like the set 428 list.
+- Next: set 441 takes Vision item 5 (landscape dot check), a measurement that the dot kind has not yet had at landscape widths.
