@@ -1,3 +1,6 @@
+## Art lane: the lobby's vault crown is sharp at 1.75 times scaling
+
+On a 1280 by 800 laptop at 1.75 device pixels the vault's centre crown drew the 192 copy at 203 px (37.4 dB, under the bar). It now declares its real 116 CSS px width, so the browser takes the 256 copy for it (47.8 dB). The vault's centre is the same size at every width, so 1x, 1.25x, 1.5x and 2x choose the same copies as before, and the checked sizes still pass.
 ## UI lane: the Paytable's multipliers no longer touch on a 320 px phone
 
 On a 320 px phone the five-digit multipliers in a Paytable ran into each other (for example ×888.6 and ×26352.19 had 4 px between them). The Paytable dialog now uses 8 px at its sides and 11.5 px for the values on phones 360 px wide and narrower, so each value keeps at least 8 px from the next. The table fits inside the dialog.
@@ -5,6 +8,12 @@ On a 320 px phone the five-digit multipliers in a Paytable ran into each other (
 ## UI lane: keno's result line scrolls into view after a round on a phone
 
 After a keno round on a phone, the result line ("3 of 10 matched...") sat below the bottom of the screen, under the bet bar, so the player had to scroll to read it. It is now brought into view when the round ends, above the bet bar.
+
+## Art lane: the SPIN pill on a 2x tablet is sized to its box
+On a 2x tablet 768 wide the SPIN pill draws 276 device px across, where its 560 copy was 2.03 times the box. The normal pill now takes a 384 copy at quality 95 (1.39 times, 41.2 dB), and the Boost pill a 408 copy at quality 95 (1.48 times, 41.3 dB). Both files are smaller than the 560 they replace. At 1.5 times a new band (1.5 to 1.99 density) draws a 304 copy for the normal pill (1.47 times, 41.4 dB) and a 308 copy for Boost (1.49 times, 40.9 dB, under the 41 target: no Boost copy within 1.5 times reaches it at that box).
+
+## Art lane: the Gem Rush logo, the reel symbols and the bet coin stack fit their boxes at 1.25x
+On a 1920 by 1080 window at 125 percent scaling the logo drew its 512 copy at 1.66 times its box, the sharp symbols their 288 copies at 1.57 times, and the bet coin stack its 80 copy at 2.13 times. The logo now takes a 384 copy there (1.25 times) and a 320 copy on windows 801 to 900 px high, the symbols their 192 copies (1.05 times, 40.5 to 44.7 dB), and the coin stack a 48 copy (1.26 times, 43.6 dB). Each picture comes from the copy that fits its box at this scaling.
 
 ## Art lane: the Gem Rush logo on 1x desktops is sized to its box
 

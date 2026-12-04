@@ -131,8 +131,12 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // emerald 45.3, topaz 45.8, ruby 46.4, amethyst 45.2, bars 48.1), so this clause sends them to 128. At 139 px (an 844 wide phone) the 128 and 144 copies
   // read 35.9 to 41.5 dB, under the target, so the 844 wide phone keeps the 192 copies through the 190 px clause.
   const SIDEWAYS_1X_601 = '(min-width: 601px) and (max-width: 700px) and (max-resolution: 1.49dppx) and (max-height: 500px) 107px';
+  // queue 421 item 1 (art lane, cross-lane change for the games lane, 2026-12-04): at 1.25x on a 1920 by 1080 window the sharp symbols draw 146 CSS px
+  // (183 device px). The 190 px clause below was written for 1x, and at 1.25x it asked for 237 device px, so the browser took the 288 copy (1.57 times).
+  // Its density is now 1x only (max 1.1 dppx), so 1.25x takes the `bands` box: 146 px at 1920 by 1080, and the 192 copies there read 40.5 to 44.7 dB
+  // at 183 px (1.05 times; crown 40.5 is under the 41 target and over the 39 bar).
   const sizes = SHARP_AT_1X.has(file)
-    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_601}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
+    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_601}, (min-width: 500px) and (max-resolution: 1.1dppx) 190px, ${bands}`
     : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   const srcset = SHARP_AT_1X.has(file)
