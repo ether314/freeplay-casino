@@ -33055,3 +33055,19 @@ Queue, each with its files and check:
   4. Keyboard on slots and roulette at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids slots,roulette`, exit 0.
   5. Standing: contrast on dice and mines at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids dice,mines`, exit 0.
 - Next: item 1 of set 462 (mines' Start clearance, record).
+
+## Four-hundred-and-sixty-fifth set (2026-12-04): closes set 462; all five pass (measured where asked); queues set 463
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS (measured): mines' Start bottom is 844 px at 390 by 844 (at the fold). Clearance 0 px; met by the at-or-above rule. No change.
+- Item 2 RECORDED (measured): mines' Start bottom is 836 px at 360 by 740, in view.
+- Item 3 RECORDED (measured): slots' Spin bottom is 799 px at 390 by 844, in view.
+- Item 4 PASS: `audit.cjs keyboard --ids slots,roulette`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs contrast --ids dice,mines`, clean on 4 screens at 390 and 1280 px.
+- No css or js change this set.
+- Queue for set 463, five items, each with its check:
+  1. Lobby filter tabs at 360 by 740: the row count recorded (landscape finding was at 740 by 360). Check: probe `.filter` tops at 360 by 740; record the rows.
+  2. Lobby search box at 360 px: 44 px or taller. Check: probe `.game-search` height at 360 px.
+  3. Lobby first tile at 360 by 740: the top recorded. Check: probe the first `.tile` top; record.
+  4. Keyboard on the lobby at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
+  5. Standing: picture gap at 390 px on the merged main. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0.
+- Next: item 1 of set 463 (lobby filter tabs at 360 by 740).
