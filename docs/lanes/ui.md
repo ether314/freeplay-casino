@@ -23809,3 +23809,18 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Game screens: no heading level is skipped on roulette (H1 then H2 or H3). Check: heading level sequence on roulette.
 5. Lobby: each tile name is unique among tiles (no two tiles read identically). Check: count duplicate accessible names among the first 60 tiles.
 - Next: UI-W421-5 (tile name uniqueness).
+
+## UI-W421 results (2026-12-04)
+- 1. Sound copy decision: still open (UI-W419-1); not changed.
+- 2. Paytable on slots: H1 "Gem Rush", then H2 "Gem Rush paytable". Pass.
+- 3. Lobby heading levels: H1, H2 (no skipped level). Pass.
+- 4. Roulette heading levels: H1 only. Pass.
+- 5. Tile name duplicates among the first 60: 0. Pass.
+
+## Section UI-W422: five more Vision items, each with its check
+1. Lobby: the filter tablist's tabs are announced with their counts after the name change (UI-W415-5). Check: tab names include counts.
+2. Game screens: the bet line's total value has a name the screen reader can pair with "TOTAL BET" (order, UI-W398-4). Check: label then value are adjacent in the DOM.
+3. Lobby: no link opens in a new tab without warning (no `target=_blank` on tiles). Check: count `a[target=_blank]` on the lobby.
+4. Game screens: the back link returns focus to the lobby's last-opened tile when navigated back (if feasible). Check: record as a limit if not feasible.
+5. Lobby: the lobby's links all have a visible text or name. Check: count `a` elements with empty accessible name.
+- Next: UI-W422-5 (links without a name).
