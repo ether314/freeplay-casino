@@ -31899,6 +31899,7 @@ Queue, each with its files and check:
   4. Mines: the multiplier is announced after a reveal, not on every paint. Check: `.mn-mult` has no `aria-live` (it is read in the message line instead).
   5. Slots: the Win amount is announced after a spin. Check: `.win-amount` or its parent is in a polite live region, or a message line announces the win.
 - Next: item 1 of set 418 (dice aria-valuetext after a step).
+- 2026-12-04: set 418 closed. Item 1 PASS (dice slider aria-valuetext '70%' after a step). Item 2 FIXED (UI-V418-1, cross-lane line): roulette's TOTAL BET had no live region; now aria-live polite, the amount updates ₿1.00 after a chip and a spot. Roulette audit at 390: clean. Item 3 PASS (keno count aria-live polite). Item 4 PASS (mines multiplier not live; it is read in the message line). Item 5 PASS in part: slots has live regions (win-lines, sr, live-region); the win text after a spin was not read back in this pass, so it stays a note for set 419.
 
 
 ## Four-hundred-and-seventeenth set (2026-12-04): return text on game screens 0 mismatches; picture gaps 0 under 10 px
@@ -31907,3 +31908,17 @@ Queue, each with its files and check:
 - Item 5, `picture-gap.cjs --min 10`: exit 0; 100 of 283 routes with a picture; 0 closer than 10 px. Pass.
 - Item 1: no features reply on the progress card. No css or js change this set.
 - Next: the set 418 queue (to be written in that set from the same standing checks, with a Vision item on the lobby's landscape placement only if the features lane replies).
+- Queue for set 419, five items, each with its check:
+  1. Slots: after a winning spin, the win text is in a polite live region. Check: a Playwright spin on slots, then a read of the live region text containing 'win' or the win amount.
+  2. Dice: the roll message is one polite region, not two (the roll number and the message do not both announce). Check: exactly one `aria-live` element among `.dice-roll` and `.dice-message`.
+  3. Mines: 'A mine!' is announced when a mine is hit. Check: the message line after a bust is a live region or sits in one.
+  4. Keno: the drawn result message ('N of 10 matched') is announced once after a round. Check: the message element has `aria-live` or is inside one, and is not updated while drawing.
+  5. Lobby: the search result count ('No games match') is announced. Check: `.no-match` has `aria-live="polite"` (already true; re-verify).
+- Next: item 1 of set 419 (slots win text in a live region).
+
+
+## Four-hundred-and-eighteenth set (2026-12-04): standing checks all exit 0; no features reply
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1: `docs/lanes/cross-lane.md` has no features reply to the progress-card placement request (2026-12-03 and 2026-12-04 entries); recorded as "no reply". The ui lane does not move the card.
+- `name-check.cjs`, `title-check.cjs`, `focus-return.cjs` and `return-text.cjs --lobby`: all exit 0 on the merged main. Pass. No css or js change this set.
+- Standing status unchanged: the lane's real levers sit in the features lane's files (card placement and copy); the ui lane keeps its checks green until those lanes act.
