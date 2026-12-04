@@ -1,3 +1,7 @@
+## Art lane: the lobby's roulette tile and Gem Rush crest are sharper on a phone at 1x
+
+On a phone at 1x, the lobby's roulette tile is drawn from a copy at its own size, so it is sharper (44 dB, was 41) and 8 KB heavier to download (29 KB, was 21 KB). On a tile 334 to 416 px wide at 1x, the Gem Rush crest and the Boost crest use 96 px copies that read 44 dB at their size (was 39), 1 KB heavier each (4 KB, was 3 KB). Wider and narrower tiles, and the 2x and 3x screens, are unchanged.
+
 ## Art lane: the Gem Rush logo and desktop SPIN download less on 2x screens
 
 On a phone at 2x, the Gem Rush logo and the Boost logo are 15 to 16 KB smaller to download (28 KB and 21 KB, were 44 KB and 37 KB). They read 42 to 43 dB against their masters at the drawn size (they read 52). On a desktop at 2x, the SPIN button is 13 to 23 KB smaller and reads 40 to 42 dB at its size (it read 46). The 1x and 3x screens are unchanged.
