@@ -31,6 +31,10 @@ On a phone at 1.25 device pixels the lobby no longer draws some copies at 1.7 to
 
 On a phone held sideways at 1.5 device pixels the coin, emerald and topaz draw a 144 copy instead of a 128 one: 44.8 to 45.0 dB, up from 39.8 to 40.4, and the crown 43.8, up from 39.9. On a 1.25x phone the roulette wheel is the 576 copy instead of the 192 copy, which was stretched there: 44.0 dB, up from 38.1, for 22 KB more on those phones. The crest on a sideways 1.5x tile draws a 96 copy, 4.4 KB instead of 8.0 KB, which reads 42.0 dB where the 144 copy read 51.4: less detail, still above the target. The centre diamond on the same phones draws a 192 copy, 15.9 KB instead of 19.5 KB, at 48.8 dB against 51.7: less detail, and no longer drawn at 1.77 times its box. The Blackjack card on phones at 1.25 and 1.5 device pixels draws a 192 copy, 11.4 KB instead of 20.4 KB, at 47.6 dB against 50.6. On a phone held sideways at 1x the slot reel draws a 320 copy instead of the 384, at 45.8 dB against 46.0, and is no longer drawn at 1.57 times its box. The other 1x, 2x and 3x copies are unchanged.
 
+## UI lane: the odds rows on about 100 games sit clear of the row above
+
+On 98 of the 186 games that show an odds row, the row sat 4 px under the row above it. Every odds row now has a 10 px gap above it. No game's main action moves below the fold, and the layout and contrast checks pass at 320, 390 and 1280 px.
+
 ## UI lane: the chuck-a-luck odds pills sit clear of the number row
 
 On chuck-a-luck the odds pills sat 4 px under the number row. They now sit 10 px below it, on that route only. Nothing else changes.
