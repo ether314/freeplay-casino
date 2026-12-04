@@ -31471,3 +31471,14 @@ Queue, each with its files and check:
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the featured hero screenshot at 390 px, 2x).
 - 2026-12-04: set 388 partly checked. Vision 154 DECISION: the game hints are 13 px at 390 (dice, keno, mines, roulette). My 14 px threshold was not the lane's bar; the small-text audit's bar is 11 px. Kept at 13 px and the check now reads 'at least 13 px'. Vision 155 PASS (280 tiles at 320, 0 clipped names). Vision 156 PARTIAL: the history strip is named 'Recent results' (role group); its count after four spins is not measured yet (needs spins; carried to the next pass). Vision 157 PASS (contrast audit, dice: clean). Vision 158 DECISION: the keno pay table (7 items) wraps to 3 rows at 390 (95 px); the check wanted 2. Kept as a recorded limit; the rows read top to bottom in order.
+- 2026-12-04: Vision 156 PASS (roulette history grows 1, 2, 3, 4 across four spins at 390; group named 'Recent results'). Set 388 closed (154 and 158 as decisions).
+
+## Three-hundred-and-eighty-ninth set (2026-12-04): five new Vision items (159 to 163)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 159: the roulette result number is readable (font 24 px or more) at 390 px. Check: computed font-size of `.game.roulette .rl-result` at 390 is at least 24 px.
+- Vision 160: the dice roll number is readable (font 28 px or more) at 390 px. Check: computed font-size of `.dice-roll` at 390 is at least 28 px.
+- Vision 161: the mines multiplier readout is the largest number on the mines screen at 390 px. Check: `.mn-mult` font size is greater than every other `strong` on the screen.
+- Vision 162: the lobby's search field has a visible focus ring. Check: `keyboard` audit on `lobby` (re-run after the next merge) reports no outline-less focus on the field.
+- Vision 163: the phone-width game screens do not scroll sideways at 360 px. Check: `scrollWidth <= clientWidth` on dice, keno, mines, roulette at 360.
+- Next: Vision 159 (roulette result size).
+
