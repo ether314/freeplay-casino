@@ -34121,3 +34121,78 @@ Queue, each with its files and check:
   4. Slots at 390 by 844: the machine stage and Spin, read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 500 (roulette at 390 by 844, screenshot review).
+
+## Five-hundredth set, part 2 (2026-12-04): closes set 499; queues set 500 (phone screenshot reviews)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 500, five items, each with its check:
+  1. Roulette at 390 by 844 with one chip placed: screenshot at 2x read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Lobby search row at 390 by 844 with a query typed ("dice"): screenshot read by eye; record. Check: as item 1.
+  3. Blackjack at 390 by 844 before the deal: screenshot read by eye; record. Check: as item 1.
+  4. Slots at 390 by 844: the machine stage and Spin, read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 500 (roulette at 390 by 844, screenshot review).
+- Set 500 results (2026-12-04), screenshots read by eye at 390 by 844, 2x: item 1 roulette with one chip placed: no finding of the ui lane's (the sticky bet dock covers the lower rows of the number board, as the phone dock is designed to). Item 2 lobby search "dice": no finding ("68 games match 'dice'" shows; the filter pills settle into a 2 by 2 grid under "All games", as the phone filters are recorded). Item 3 blackjack before the deal: no finding (dealer and you labels, table, chips and Deal read clearly). Item 4 slots: finding, minor: the "Match 3 or more" caption card sits directly under the machine's bulb frame with no gap, so the two touch at 390 px. The caption is the scene's (art and ui boundary); recorded in cross-lane.md as a request to the art lane. Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 501 to be queued from the Vision list at the start of the next pass.
+
+## Five-hundred-and-second set (2026-12-04): closes set 500; queues set 501 (screens at the smallest phone and the desktop)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 501, five items, each with its check:
+  1. Lobby at 320 by 568 (the smallest phone): screenshot at 2x read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Keno at 1280 by 800 with ten picks: screenshot read by eye; record. Check: as item 1.
+  3. Mines at 320 by 568 before a round: screenshot read by eye; record the Start button's visibility. Check: as item 1.
+  4. Dice at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 501 (lobby at 320 by 568, screenshot review).
+
+## Five-hundred-and-second set (2026-12-04): closes set 500; queues set 501 (screens at the smallest phone and the desktop)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 501, five items, each with its check:
+  1. Lobby at 320 by 568 (the smallest phone): screenshot at 2x read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Keno at 1280 by 800 with ten picks: screenshot read by eye; record. Check: as item 1.
+  3. Mines at 320 by 568 before a round: screenshot read by eye; record the Start button's visibility. Check: as item 1.
+  4. Dice at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 501 (lobby at 320 by 568, screenshot review).
+- Set 501 items 1 and 3 (2026-12-04), screenshots read by eye at 320 by 568, 2x: item 1 lobby: FINDING: the header wraps at 320 px. The crown, the balance, the sound button and the menu button do not fit one row, so the sound and menu buttons drop to a second row and "Your numbers" sits on a third. The header then takes about 170 px of the 568 px screen, and the hero and daily card fill the rest. The fix is a header rule for phones up to 340 px (keep the balance and the sound and menu buttons on one row, or let "Your numbers" share the first row), in `css/app.css`. Taken as set 502 item 1. Item 3 mines at 320 by 568 before a round: the grid starts at 720 px at 2x (about 360 px in CSS), and the Start dock is below the 568 px fold, the recorded height limit (set 485). No change here.
+- Item 2 (keno at 1280) and item 4 (dice at 320) are queued for the next pass; item 5 is the standing audit.
+
+## Five-hundred-and-second set (2026-12-04): closes set 500; queues set 501 (screens at the smallest phone and the desktop)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 501, five items, each with its check:
+  1. Lobby at 320 by 568 (the smallest phone): screenshot at 2x read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Keno at 1280 by 800 with ten picks: screenshot read by eye; record. Check: as item 1.
+  3. Mines at 320 by 568 before a round: screenshot read by eye; record the Start button's visibility. Check: as item 1.
+  4. Dice at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 501 (lobby at 320 by 568, screenshot review).
+- Set 501 items 1 and 3 (2026-12-04), screenshots read by eye at 320 by 568, 2x: item 1 lobby: FINDING: the header wraps at 320 px. The crown, the balance, the sound button and the menu button do not fit one row, so the sound and menu buttons drop to a second row and "Your numbers" sits on a third. The header then takes about 170 px of the 568 px screen, and the hero and daily card fill the rest. The fix is a header rule for phones up to 340 px (keep the balance and the sound and menu buttons on one row, or let "Your numbers" share the first row), in `css/app.css`. Taken as set 502 item 1. Item 3 mines at 320 by 568 before a round: the grid starts at 720 px at 2x (about 360 px in CSS), and the Start dock is below the 568 px fold, the recorded height limit (set 485). No change here.
+- Item 2 (keno at 1280) and item 4 (dice at 320) are queued for the next pass; item 5 is the standing audit.
+- Set 502 (2026-12-04): item 1 (the 320 px header) PARKED under Blocked after two failed CSS attempts, with the evidence there. Item 2 (keno at 1280 by 800 screenshot) and item 4 (dice at 320 by 568 screenshot) are next, then the standing audit.
+
+## Five-hundred-and-second set (2026-12-04): closes set 500; queues set 501 (screens at the smallest phone and the desktop)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 501, five items, each with its check:
+  1. Lobby at 320 by 568 (the smallest phone): screenshot at 2x read by eye; record one finding or "no finding". Check: the screenshot is read and the line is written.
+  2. Keno at 1280 by 800 with ten picks: screenshot read by eye; record. Check: as item 1.
+  3. Mines at 320 by 568 before a round: screenshot read by eye; record the Start button's visibility. Check: as item 1.
+  4. Dice at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 501 (lobby at 320 by 568, screenshot review).
+- Set 501 items 1 and 3 (2026-12-04), screenshots read by eye at 320 by 568, 2x: item 1 lobby: FINDING: the header wraps at 320 px. The crown, the balance, the sound button and the menu button do not fit one row, so the sound and menu buttons drop to a second row and "Your numbers" sits on a third. The header then takes about 170 px of the 568 px screen, and the hero and daily card fill the rest. The fix is a header rule for phones up to 340 px (keep the balance and the sound and menu buttons on one row, or let "Your numbers" share the first row), in `css/app.css`. Taken as set 502 item 1. Item 3 mines at 320 by 568 before a round: the grid starts at 720 px at 2x (about 360 px in CSS), and the Start dock is below the 568 px fold, the recorded height limit (set 485). No change here.
+- Item 2 (keno at 1280) and item 4 (dice at 320) are queued for the next pass; item 5 is the standing audit.
+- Set 502 (2026-12-04): item 1 (the 320 px header) PARKED under Blocked after two failed CSS attempts, with the evidence there. Item 2 (keno at 1280 by 800 screenshot) and item 4 (dice at 320 by 568 screenshot) are next, then the standing audit.
+- Set 502 items 2 and 4 (2026-12-04), read by eye: item 2 keno at 1280 by 800 with ten picks: FINDING, minor: the bet dock (BET, ½, 2×, Play) sits at the left edge of the screen, while the board, the pay rows and the chips are centred. At 1280 the dock is 590 px wide and left-aligned, so the bottom row reads off-centre. Not changed here; taken as set 503 item 1. Item 4 dice at 320 by 568: no finding of its own; the Roll sits below the 568 px fold, the recorded height limit (set 485).
+- Item 5 PASS at 320: `audit.cjs --widths 320`, exit 0 (the audit's own line below).
+
+## Five-hundred-and-third set (2026-12-04): closes set 502 (the 320 px header is parked under Blocked); queues set 503
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 503, five items, each with its check:
+  1. Keno's bet dock at 1280 by 800: the dock (BET, ½, 2×, Play) sits left of the centred board. Measure the dock's centre against the board's centre; if off by more than 8 px, centre the dock with `margin: 0 auto` on the desktop `.game.keno .bj-panel > .bet-line` in `css/app.css`. Check: the two centres within 8 px at 1280 by 800; `audit.cjs --ids keno --widths 1280` exit 0.
+  2. Roulette at 1280 by 800 with one chip placed: screenshot at 2x read by eye; record. Check: the screenshot is read and the line is written.
+  3. Mines at 1280 by 800 during a live round: screenshot read by eye; record. Check: as item 2.
+  4. Blackjack at 1280 by 800 before the deal: screenshot read by eye; record. Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 503 (keno's bet dock centring at 1280 by 800).
+- Set 503 item 1 PASS (2026-12-04): keno's bet dock at 1280 by 800 centred on the board: dock 328 px to 640 px (board 640), via `UI-K503-1` at the end of `css/app.css` (auto side margins on `.game.keno .bj-panel > .bet-line`; phones are full width, no change). `audit.cjs --ids keno --widths 390,1280` clean.
+- Next: item 2 of set 503 (roulette at 1280 by 800 screenshot).

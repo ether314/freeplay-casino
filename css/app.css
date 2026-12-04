@@ -1327,3 +1327,6 @@ body .td-pick .td-odds { display: block; }
 /* UI-V449-3: with a query typed, the search box keeps 36 px on its right, so the native clear control never sits on the text. The empty box (placeholder shown) keeps its padding. */
 body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 /* UI-V450-1: the lobby's prose is EB Garamond (owner, 2026-11-24). The tile blurbs had fallen back to the body's sans; at 14 px the serif fits the same two lines (390 px: 3-line blurbs fell from 22 to 3 of 280). */
+
+/* UI-K503-1: at desktop widths the keno bet dock sat at the left edge while the board and chips are centred (328 px against 640 px at 1280 by 800). Auto side margins centre the dock; on phones the dock is full width, so nothing moves. */
+.game.keno .bj-panel > .bet-line { margin-left: auto; margin-right: auto; }
