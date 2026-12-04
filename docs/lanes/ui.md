@@ -30697,3 +30697,27 @@ Queue, each with its files and check:
 - Item 3, the selected category chip (`.filter.on`, text `#2b1700` on the brass gradient): contrast against each gradient stop is 14.2 (top), 9.4, 5.2 (the darkest stop, `#b98431`) and 10.3. The lowest is above WCAG AA's 4.5:1 for normal text (the chip text is 13 px, so AA applies, not the 3:1 large-text rule). Pass; no change. The contrast audit (set 346) also reported the lobby clean.
 - Items 1, 4 and 5: item 1 no features reply; item 4 (`.tile-title` line counts) is next; item 5 (audit) runs after any change.
 - Next: item 4 (the `.tile-title` three-line count at 390 px).
+
+## Three-hundred-and-forty-ninth set (2026-12-04): tile titles never reach three lines; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `.tile-title` line counts (by rendered height over line height): 320 px, all 280 titles on one line; 390 px, 254 on one line and 26 on two (the longest, "Two From the Bag Boost"), none on three; 1280 px, all titles on two lines (the title's reserved `min-height: 3em` is not a line count, and the rows align). Pass; no title reaches three lines, so no tile row grows from its title. No change.
+- Item 5 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's tile hover at 1280 px on touch-less screens: the lift (`translateY(-6px)`) keeps the frame inside the tile's column gap (20 px). Check: the overlap measured between neighbouring tiles at the hover; a change only if the lift overlaps the next tile.
+  3. Vision: the empty lobby message (a filter with no games, if one exists) at 390 px: its text size is 11 px or more and its contrast is 4.5:1 or more. Check: the size and ratio recorded; a change only if either fails.
+  4. Vision: the Progress card's "Your progress" open buttons (`.pg-open`) at 320 px: the tap height is 44 px or more. Check: the height recorded; a change to `css/app.css` only if below 44 px.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the tile hover lift against the column gap at 1280 px).
+- 2026-12-04: Vision 64 PASS: balance ₿1,000,000.00 not clipped at 320 by 568 (roulette, dice; scroll 117 of 117). Vision 65 PASS: roulette chips 52 px, no overflow at 320 by 568. Vision 67 PASS: 30 dice rolls at 390 by 844, one result line showing the latest roll. Vision 68 FAILED then FIXED: the balance pill had no spoken name. Fix: `js/main.js` (cross-lane line in cross-lane.md) adds a visually hidden 'Balance ' before the amount, `css/app.css` `.sr-only`. Pill now reads 'Balance ₿100.00'. Shipped 052fa4c8.
+- Whole-lobby smoke (GAMES=all, 6 jobs, run before the merge): 281 routes reported errors 'none', no page errors. Layout audit (roulette, lobby) clean at 320, 390, 561, 1280.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 56 to 58 are closed; Vision 59 to 68 mostly closed. Open: 6 roulette cells at 760 and 761 to 800 px wide (Vision 36/37, games-lane board move).
+- Queue set 308 (Vision 69 to 73, new, from a fresh angle: a keyboard-only player and a reduced-motion setting):
+  - Vision 69: every game's main action has a visible keyboard focus ring at 1280 by 800. Check: `node tools/ui/audit.cjs keyboard` exits 0 across all routes.
+  - Vision 70: with reduced motion on, the roulette wheel does not spin on a result. Check: `prefers-reduced-motion: reduce` emulated; the wheel's animation duration is 0 or none.
+  - Vision 71: the Paytable dialogs close with Escape and return focus at 320 by 568. Check: `node tools/ui/focus-return.cjs` exits 0.
+  - Vision 72: the lobby filter chips are reachable and labelled by keyboard at 390 by 844. Check: every `.filter` button has text and is in the tab order.
+  - Vision 73: the dice slider has a value announced for screen readers. Check: `input[type=range]` on dice has `aria-valuetext` or a labelled value readout.
+- Next: Vision 69.
+
