@@ -35056,3 +35056,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids roulette,rouletteboost --viewports 320x568,390x568` exit 0, or each figure recorded as a limit.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line if the layout changed, or with the limit written in the notes if it did not.
 - Next: set 530 item 1 (measure the 320 by 568 dock and wheel for both games).
+
+### Set 530 results (2026-12-04)
+- Item 1, measured at 320 by 568 (`wheel-527.cjs`, `hint-529.cjs`): the dock starts at 396 px for both games. Roulette: wheel 190 px at 281 to 471, cover 39%; hint bottom 267. Boost: wheel 190 px at 305 to 495, cover 52%; hint bottom 291.
+- Item 2, decision: record as a limit, no size change. To reach 20%, Roulette's wheel would need to be 144 px or less and Boost's 114 px or less; the default rule (record when 160 px still covers over 20%) applies, and a wheel that small is unreadable on the smallest phone in use. Rejected: shrinking Roulette to 140 px (cover 18%, passes, but it is a quarter smaller than the wheel the 568 layout was built around, and Boost still fails).
+- Item 3: no change, so `css/app.css` is untouched in this set.
+- Item 4: `sticky-cover.cjs` at 320 by 568 and 390 by 568 is recorded as a limit (Roulette 39% and 45%, Boost 52% and 60%), exit 1 on the 568-tall sizes, unchanged from set 529.
+- Item 5: no code change ships from this set; the limit is recorded here and in the CHANGELOG's set 529 entry.
+
+## Set 531 (2026-12-04): the Roulette pair at larger phone sizes, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: sets 527 to 530 changed the Roulette wheel and hint rules in the 340 and 420 px bands. Check that the rules do not reach wider phones.
+1. `node tools/ui/tap-size.cjs --ids roulette,rouletteboost --width 390` exit 0.
+2. `node tools/ui/audit.cjs --ids roulette,rouletteboost --widths 390,768` exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids roulette,rouletteboost --viewports 390x844,768x1024` exit 0.
+4. Read Roulette at 390 by 844 (HTTP screenshot). Check: the note records each defect, or "none".
+5. Read Boost at 390 by 844 (HTTP screenshot). Check: as item 4.
+- Next: set 531 item 1 (tap sizes at 390 px for the Roulette pair).
