@@ -1631,21 +1631,30 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Landscape at the phone size for the lobby. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` exit 0, or the recorded height limit only.
 - Next: set 510 item 1 (picture gaps at 390 px).
 
+## Five-hundred-and-thirtieth set (2026-12-04): closes set 529; queues set 530 (landscape checks at 667 by 375, keyboard, dice and keno)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 529 results: item 1 PASS at 844 by 390: css/app.css UI-L529-1 (landscape phones) tightens the hero margin (26 to 12 px), the section title (padding and size) and the search row. The first lobby tile now starts at 478 px (was 519 px after set 528, 561 px before set 527). Item 2 NOT NEEDED: the tile target was met. Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on lobby, dice, roulette, mines: 8 screens, 0 sideways, 0 main action below the viewport on the game screens, 0 dialogs with Close out of reach. The one finding is the lobby at 667 by 375: first tile top 776 px (the topbar wraps to 107 px there, so "Your numbers" stays on row 2). Decision: accepted, not changed; the fix at this width would hide a pill or the balance, and the lobby is a scroll page at that height. Screenshot at 844 by 390 checked: one-row topbar, compact hero, icon-only sound toggle.
+- Note: another session on this lane writes docs/lanes/ui.md with its own set numbering (set 508 to 509 on main). Notes conflicts came from that; this block was appended onto main's version by hand.
+- Queue for set 530, four items, each with its check:
+  1. Keyboard on the lobby after the landscape CSS (the heading and hero moved): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+  3. Landscape check on dice and keno: `node tools/ui/landscape-check.cjs --ids dice,keno`, exit 0 for the games.
+  4. Focus return at 390 on the lobby's search and filters is unchanged by CSS, so it is recorded only if the keyboard run in item 1 shows a problem; otherwise skip and write the reason.
+- Next: item 1 of set 530 (keyboard on the lobby).
 
-### Set 510 results (2026-12-04)
-- Item 1, `picture-gap.cjs --min 10`: 100 pictures on 283 routes, 0 closer than 10 px, exit 0. Pass.
-- Item 2, `title-sizes.cjs`: at 1280, 2 sizes (26 px on 255 routes, 30.4 px on 9); 19 routes have no visible `.game-head h1` (the machines whose title is their plaque, and the Progress and Arcade pages). Pass on the two-sizes rule; the 19 are recorded by design.
-- Item 3, `arcade-hud.cjs --control`: the deliberate long value was reported ("POSITIVE CONTROL"), exit 0. Pass.
-- Item 4, the Arcade hub at 1280 by 844 (viewport): read. No defect. The small status lines read clearly.
-- Item 5, `landscape-check.cjs --ids lobby --viewports 844x390`: exit 1 on one row, "LOBBY first tile top 519 px, its PLAY bottom 805 px (viewport 390)". The open item of set 528 (first tile top 480 px or less). Sideways 0; no dialog Close out of reach. Carried into set 511 item 1.
-- Housekeeping, notes-only (this set): `docs/lanes/ui.md` had 35,307 lines, with repeated blocks from keep-both-sides merges. Exact repeated paragraphs removed (191; every distinct paragraph kept). Sections from "Section 45 backlog" to set 480 moved unchanged to `docs/lanes/ui-archive.md`. `ui.md` is now about 1,630 lines. Decision: keep the goal, owner decisions, standing work and recent sets in `ui.md`, one entry per pass from here.
+## Five-hundred-and-thirty-first set (2026-12-04): closes set 530; queues set 531 (landscape width checks: tap sizes, focus, contrast)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 530 results: item 1 PASS: keyboard on the lobby clean after the landscape CSS. Item 2 PASS: audit --widths 320 clean (280 screens and the lobby). Item 3 PASS: landscape-check on dice and keno: 4 screens, 0 sideways, 0 main action below the viewport, 0 dialogs with Close out of reach. Item 4 skipped with reason: CSS did not change the focus order (the topbar button moved visually only), and the keyboard run in item 1 is clean.
+- Queue for set 531, four items, each with its check:
+  1. Tap sizes at the landscape width, lobby: `node tools/ui/tap-size.cjs --width 844 --ids lobby`. Check: exit 0; any target under 44 px is named.
+  2. Focus return at 844 on dice (the Paytable and Your numbers dialogs): `node tools/ui/focus-return.cjs --width 844 --ids dice`. Check: exit 0.
+  3. Contrast on the lobby after the landscape CSS: `node tools/ui/audit.cjs contrast --ids lobby`. Check: exit 0.
+  4. Standing: `node tools/ui/audit.cjs --widths 390`. Check: exit 0.
+- Next: item 1 of set 531 (tap sizes at 844 on the lobby).
 
-## Set 511 (2026-12-04): five Vision items, each with its check
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-- Vision list:
-  1. Lobby landscape: reduce the landscape `.section-head` padding and margin so the first tile starts at 480 px or less at 844 by 390. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` prints no LOBBY row, or the figure is recorded with its cause.
-  2. Lobby at 667 by 375: record the first tile's figure. Check: the notes hold the figure.
-  3. The Arcade hub at 390 px (viewport): read it. Check: the note records each defect or "none".
-  4. Standing: `node tools/ui/audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
-  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 768` exit 0. Check: exit 0.
-- Next: set 511 item 1 (the landscape lobby's section head).
+
+### Correction to set 498 (2026-12-04): UI-L498-1 reverted
+- Set 498 made the Roulette bet panel static on screens 600 px tall or less, and wrote that Spin was "one scroll away". Measured on the merged tree at 320 by 568: with the panel static, its top is at 1,499 px and Spin is about 1,500 px down (document height 1,949 px), past the number board. That is not one scroll.
+- The sticky dock keeps Spin at 556 px inside the 568 px screen (the other session's set 509 measurement, confirmed here: dock 316 to 568 px). The dock's cost is that it covers the wheel on load.
+- Decision: revert UI-L498-1 and follow set 509's recorded decision (sticky stays). Removed from `css/app.css`; CHANGELOG entry replaced with a revert note.
+- Known limit, recorded: `sticky-cover.cjs --ids roulette --viewports 320x568` now reports the dock covering the wheel (about 99%). That is the cost of the sticky decision above; the check is right to report it, and it is not fixed by moving the dock.

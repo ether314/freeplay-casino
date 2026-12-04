@@ -1339,8 +1339,6 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 /* UI-K513-1: at 320 px the keno bet row (BET, the amount, half, double and Play) is wider than the dock, so the label ran 2 px past the dock edge. Tighter gaps and a narrower Play keep every item inside the dock at 320 px (BET starts at 26 px against a 16 px edge). Phones from 341 px up are unchanged. */
 @media (max-width: 340px) { .game.keno .bj-panel > .bet-line { gap: 6px; justify-content: flex-start; } .game.keno .bj-panel > .bet-line > .btn.big { padding: 12px 8px; font-size: 16px; } }
 
-/* UI-L498-1: on a short phone (568 px tall, 320 px wide) the sticky Roulette bet panel pinned to the bottom of the viewport and covered the whole 288 px wheel on load. On screens 600 px tall or less the panel now sits after the wheel, so the wheel shows on load and Spin is one scroll away. */
-@media (max-width: 560px) and (max-height: 600px) { .game.roulette .bj-panel { position: static; } }
 
 /* UI-L517-1: at 320 px the "Player-favored · 127" filter pill was 6 px too narrow for its label (143 against 137 px) and the text ran past the pill. At 340 px and under the label may wrap to two lines inside the same 44 px pill, so no label is clipped. Wider phones keep one line. */
 @media (max-width: 340px) { .filter { white-space: normal; text-align: center; } }
@@ -1359,4 +1357,19 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 /* UI-L528-1: a phone held sideways: the sound toggle drops its text label (its aria-label stays), so "Your numbers" fits on the first topbar row */
 @media (orientation: landscape) and (max-height: 430px) {
   .sound-label { display: none; }
+}
+
+/* UI-L529-1: a phone held sideways: the lobby heading, filters and search take less height so the first tile starts sooner */
+@media (orientation: landscape) and (max-height: 430px) {
+  .section-head { margin-bottom: 6px; }
+  .section-title { font-size: 18px; line-height: 1.2; }
+  .search-row { margin-bottom: 8px; }
+  .game-search { min-height: 38px; height: 38px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .hero { margin-bottom: 12px; }
+  .section-title { padding-bottom: 4px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .section-head { margin-bottom: 2px; }
 }
