@@ -327,6 +327,9 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    // UI-L552-1: the sound button is on the top row (about 10 px). A wrap that puts it on a second row (58 px at 320 wide, set 549) is a finding; the audit missed it before because nothing measured the row.
+    const soundTop = await page.evaluate(() => { const s = [...document.querySelectorAll('button')].find((b) => /sound|music/i.test(b.getAttribute('aria-label') || '')); return s ? Math.round(s.getBoundingClientRect().top) : null; });
+    if (soundTop !== null && soundTop > 20) add('topbar', `lobby@${w}`, `the sound button is at ${soundTop}px, on a second row (the first row is about 10px)`);
     if (w <= GUTTER_MAX_WIDTH) {
       const g = await gutterOf(page);
       if (g !== null && g < GUTTER - 0.5) add('gutter', `lobby@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);

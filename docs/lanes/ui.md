@@ -35686,3 +35686,16 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   d. The lobby's Progress card keeps its rows inside its box at 390 (check: `node tools/ui/arcade-hud.cjs --widths 390` exit 0, or a probe of the card's children).
   e. The lobby's search field keeps a visible focus outline at 390 when focused by keyboard (check: probe `:focus-visible` outline width at least 2 px).
 - Next: item 1 of set 577 (Recent row probe at 390).
+- 2026-12-04: Set 551 item 3 done (the row check, which set 552's old queue named but later sets never ran): `tools/ui/audit.cjs` lobby block reads the sound button's top at each lobby width and adds a `topbar` finding when it is below 20 px (the first row is about 10 px). Check: `node tools/ui/audit.cjs --ids lobby,keno --widths 320` exit 0 (clean). Control: a probe that forces `.sound-btn` to a 60 px margin reads 70 px, past the bound, so the check would report it. Decision: lobby only in this change, since set 550's regression was found there and it adds one measurement per width. The game routes' top bar is not measured yet (next: add it to the game loop, same bound).
+
+
+## Five-hundred-and-seventy-eighth set (2026-12-04): closes set 577; queues set 578 (ENTER widths, heading gap, game-head title line)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 577 results (no css or js change this set): item 1 PASS (Vision a, confirmed): with `freeplay.recent` holding dice, an unknown id and keno, the Recent row links only `#/dice` and `#/keno`. Item 2 PASS: `audit.cjs keyboard --ids lobby` exit 0, clean. Item 3 PASS: `audit.cjs --widths 320,390` exit 0, clean (280 screens and the lobby).
+- Note: the recent-games key is `freeplay.recent` (`js/lobby.js` line 268); the probe first used a wrong key and read nothing, then was corrected.
+- Queue for set 578, three items, each with its check (start item 1 next):
+  1. Lobby ENTER pills in one row have equal width at 390 (Vision a): probe the `.tile-play` widths of the first row of tiles; the widths differ by at most 2 px.
+  2. Gap between "The Gaming Floor" heading and the first tile is 8 to 24 px at 390 (Vision b): probe the gap between `.section-title` bottom and the first `.tile` top.
+  3. Dice game-head title is one line at 320 with a 120 percent root (Vision c): Range line count on the dice heading, equal to 1.
+- Vision still open: d (Progress card rows inside its box at 390), e (search field focus outline at least 2 px at 390).
+- Next: item 1 of set 578 (ENTER pill widths at 390).
