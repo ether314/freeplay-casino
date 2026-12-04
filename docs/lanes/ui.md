@@ -35304,3 +35304,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 5: `tap-size` and `audit` for plinko were passed in set 536 (10 targets, 0 under 44 px; clean at 320 and 390).
 - Lesson recorded: a shape that touches its container's edge is not a clip until `elementsFromPoint` finds a clipping ancestor above it.
 - Next: set 539 (not yet written). Write five concrete items from the Vision list before the next run.
+
+## Set 539 (2026-12-04): the "Your numbers" dialog at 320 px, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the dialog is opened on every game screen and has been measured by tools (focus, widows) but not read by eye at 320 px.
+1. `node tools/ui/focus-return.cjs --width 320` exit 0. Check: exit 0, or each failing dialog named.
+2. Read "Your numbers" at 320 by 568 (open it from the header button on the Roulette screen, then screenshot over HTTP). Check: the note records each defect, or "none".
+3. `node tools/ui/dialog-widows.cjs` exit 0. Check: exit 0, or each widowed paragraph named.
+4. `node tools/ui/small-text.cjs --below 11 --width 320`, the count of text under 11 px on the dialog's route. Check: the count is written in the notes (a measurement, exit 0).
+5. Any defect from item 2 becomes set 540. A clean pass ends this set with no code change.
+- Next: set 539 item 1 (`focus-return.cjs --width 320`).
