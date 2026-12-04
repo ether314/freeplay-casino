@@ -30473,3 +30473,9 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390` exit 0 (run after any layout change).
   5. Vision: the Your numbers dialog's last line under Close at 390 px (the art lane's note of 2026-12-03). Check: `dialog-widows.cjs` exit 0 recorded.
 - Next: item 5 (dialog-widows check for Your numbers).
+
+## Three-hundred-and-thirtieth set (2026-12-04): dialog widows pass, including Your numbers
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, `dialog-widows.cjs`: exit 0; 297 dialogs (283 routes); 608 paragraphs; 0 one-word last lines. This covers "Your numbers" and the Paytables. Pass; the art lane's 2026-12-03 note on Your numbers' last line is not reproduced.
+- Items 1 to 4: items 1 and 2 wait on the features lane; items 3 and 4 run after any change.
+- Next: item 1 (read cross-lane.md at the start of the next set).
