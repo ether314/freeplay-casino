@@ -48,7 +48,6 @@ ACCEPTED = {
 
 # copies under 39 dB when the check was written; each is tracked to the queue item that fixes or settles it (queue 428 in the art notes)
 KNOWN = {
-    "assets/machine/logo-gem-rush.webp": "queue 428 item 4: the 480 px lossy copy reads 36.3 dB at its own size; judge each drawn box with logo-psnr.py and re-encode",
     "assets/machine/window-bezel.webp": "queue 428 item 5: a 480 px copy at 36.5 dB at its own size; judge its drawn box and re-encode if it is drawn near 480 px",
     "assets/machine/spin-gem.webp": "queue 428 item 6: the SPIN pill copies read 37.7 to 39.0 dB at their own size; judge each at its drawn box (picture-sizes.cjs slots) and re-encode the ones drawn near native",
     "assets/machine/spin-gem-192.webp": "queue 428 item 6: SPIN pill copy, 38.2 dB at its own size",
