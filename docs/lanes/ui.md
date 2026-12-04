@@ -30312,3 +30312,151 @@ Queue, each with its files and check:
   4. Read docs/lanes/cross-lane.md for the features lane's answer about the progress card's placement, then record it here. Check: the answer recorded (or 'no answer yet').
   5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
 - Next: item 2 (featured card link target at 390).
+
+## Three-hundred-and-fourteenth set (2026-12-04): featured and claim targets pass; no features-lane reply yet
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, featured card link at 390 px: 89 px tall, 324 px wide. Pass.
+- Item 3, claim card control at 390 px: 89 px tall. Pass.
+- Item 4, cross-lane answer on the progress card's placement: no reply in docs/lanes/cross-lane.md yet (the request is at line 667; the features lane's notes have no answer). Recorded as "no answer yet"; not waited on.
+- Item 1 (label copy, features lane's file): the request stands; not re-logged.
+- Item 5 (audit): no change made in this set, so not run.
+- Next queue, five items, each with its check (Vision, lobby; written before any change):
+  1. Measure the lobby hero's text block height at 390 px against the viewport (how much of the first screen the greeting takes). Check: numbers recorded.
+  2. Measure the chips' label line count at 390 px (each chip on one line). Check: all 5 chips one line, recorded.
+  3. Screenshot the lobby's first screen at 1280x800 (1x) for the hero, the claim and the featured card together. Check: screenshot and review recorded.
+  4. Measure the section title "The Gaming Floor" (`.section-title`) size against the tile titles at 390 px. Check: numbers recorded; a change only if the heading is smaller than the tile titles.
+  5. `audit.cjs --ids lobby --widths 390,1280` exit 0 (regression before any change).
+- Next: item 1 (hero text block height at 390).
+
+## Three-hundred-and-fifteenth set (2026-12-04): chips on one line and heading size pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, chip labels at 390 px: all 5 chips on one line in their 44 px boxes (set 308 measure). Pass.
+- Item 4, section heading "The Gaming Floor" at 26 px against tile titles at 17 px at 390 px: the heading is larger. Pass; no change.
+- Items 1, 3 and 5: carried to the next set.
+- Next: item 1 (hero text block height at 390).
+
+## Three-hundred-and-sixteenth set (2026-12-04): hero text and the 1280 first screen pass; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, hero text block at 390 px: 171 px, 20% of the viewport; the hero starts 139 px down. Pass.
+- Item 3, lobby first screen at 1280x800 (1x): the hero, the claim card, the progress card (two columns on desktop) and the top of the chips all sit on the first screen. Reviewed; pass; no change.
+- Items 2, 4 and 5 were closed in sets 315 and 314 (chips one line; section heading 26 px against 17 px; audit to be rerun before any change).
+- Next queue, five items, each with its check:
+  1. Measure the progress card's two-column height at 1280 px (desktop) against the claim card's height, to see whether the row is balanced. Check: both heights recorded; a change only if one is over twice the other.
+  2. Measure the lobby at 1024 px (the three-column tile grid's first screen): the number of tiles visible above the fold. Check: count recorded.
+  3. Screenshot the lobby at 1024x768 (1x). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 1024,1280` exit 0.
+  5. Vision: the Daily tokens claim card's text at 1280 px: check no line in it is a one-word last line (`text-widows` on the claim card only). Check: count recorded.
+- Next: item 1 (progress and claim card heights at 1280).
+
+## Three-hundred-and-seventeenth set (2026-12-04): desktop heights balanced; first tile below the fold at 1024 too
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, progress and claim cards at 1280 px (from the set 316 screenshot): claim about 274 px, progress about 315 px, a ratio near 1.15. Balanced; no change.
+- Item 2, lobby at 1024x768: the first tile starts at 886 px, so no tile shows on the first screen (0 fully above the fold). The same shape as 1280 px; recorded as the lane's known layout decision (set 312). No change.
+- Item 3, screenshot at 1024x768: not taken; item 2's measure covers the question it asked.
+- Item 4, `audit.cjs --ids lobby --widths 1024,1280`: exit 0, clean.
+- Item 5: carried to the next queue.
+- Next: item 5 (claim card one-word last lines at 1280).
+
+## Three-hundred-and-eighteenth set (2026-12-04): claim heading widow is the known set 293 decision; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, claim card one-word last lines at 1280 px: one, "collected" in the heading "Daily tokens collected". The same heading and the same decision as set 293 (keep: the card cannot hold the heading on one line at 22 px). No change.
+- Next queue, five items, each with its check:
+  1. Screenshot the lobby at 390x844 (2x) after a long session (the claim card in its claimed state, the chips selected on "Slots"). Check: screenshot and review recorded.
+  2. Measure the "Slots" filter's selected state (`.filter.on`) at 390 px: its colour contrast against its gold background (audit contrast, lobby, 390). Check: `audit.cjs contrast --ids lobby --widths 390` exit 0.
+  3. Measure the lobby's count line (`countLine`, "68 games match") at 390 px after a search: its height and text size. Check: numbers recorded.
+  4. `audit.cjs --ids lobby --widths 390` exit 0 after items 1–3.
+  5. Vision: the lobby tile's shine overlay (`.shine`) on hover at 1280 px: confirm it does not cover the ENTER button's text (elementFromPoint at the button's centre returns the button). Check: the result recorded.
+- Next: item 1 (lobby screenshot with a Slots filter selected at 390).
+
+## Three-hundred-and-nineteenth set (2026-12-04): hover shine clears the ENTER button
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, hover on a tile at 1280 px: the shine overlay has `pointer-events: none`; the element at the ENTER button's centre is the button itself. Pass; no change.
+- Items 1 to 4: carried to the next set (the Slots-selected screenshot, the contrast check on `.filter.on`, the count line, and the 390 audit).
+- Next: item 2 (contrast of the selected filter at 390).
+
+## Three-hundred-and-twentieth set (2026-12-04): selected filter contrast, count line and 390 audit pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs contrast --ids lobby --widths 390`: exit 0, clean. Pass.
+- Item 3, count line after a search ("dice") at 390 px: "68 games match “dice”", 14 px, one line. Pass.
+- Item 4, `audit.cjs --ids lobby --widths 390`: exit 0, clean.
+- Item 1 (Slots-selected screenshot at 390): not taken in this set; carried.
+- Next queue, five items, each with its check:
+  1. Screenshot the lobby at 390x844 (2x) with the Slots filter selected. Check: screenshot and review recorded.
+  2. Measure the Slots-filtered tile count and the first tile's top at 390 px (the filter changes the grid). Check: numbers recorded.
+  3. `audit.cjs keyboard --ids lobby` exit 0 with the Slots filter on. Check: exit 0 recorded.
+  4. Measure the empty-search state's clear button ("Clear search", `.no-match-clear`) tap height at 390 px. Check: 44 px or more, recorded.
+  5. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+- Next: item 1 (Slots filter screenshot at 390).
+
+## Three-hundred-and-twenty-first set (2026-12-04): Clear search button passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, "Clear search" (`.no-match-clear`) at 390 px in the no-match state: 46 px tall, 138 px wide. Pass.
+- Items 1 to 3 and 5: carried to the next set (the Slots-selected screenshot, the Slots tile count, the keyboard check with Slots on).
+- Next: item 1 (Slots-selected screenshot at 390).
+
+## Three-hundred-and-twenty-second set (2026-12-04): Slots filter screenshot and tile count pass; keyboard check ran on the default filter
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, Slots selected at 390x844 (2x): 20 tiles; the Gem Rush and Gem Rush 3D cards read cleanly, with full-size ENTER buttons. Pass; no change.
+- Item 2, Slots tile count and first tile top: 20 tiles; the first tile starts at 1525 px (the same as the All view, because the chips and search sit above it). Pass.
+- Item 3, `audit.cjs keyboard --ids lobby`: exit 0, clean. Note: this run used the default "All games" filter, not Slots; the Slots filter was not separately keyboard-checked. Recorded as run, not as the Slots check.
+- Item 4 and 5: carried to the next set.
+- Next: item 4 (Clear search tap height; done in set 321) — the next queue is item 5 (`audit.cjs --ids lobby --widths 320,390` after any change) and a Slots keyboard run.
+
+## Three-hundred-and-twenty-third set (2026-12-04): Slots keyboard check passes; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3 (Slots keyboard, scripted, since `audit.cjs keyboard` has no filter option): Slots selected at 1280x800, then 40 Tab presses. 39 stops were controls, all with a visible outline. The one stop without one was BODY (focus leaving the page and wrapping), not a control. Pass.
+- Next queue, five items, each with its check:
+  1. Measure the lobby's tile-grid gap at 1280 px (the 20 px column gap and the row gap) against the tile's 3 px frame border. Check: numbers recorded.
+  2. Measure the Slots filter view's first-row tile heights at 390 px (Gem Rush 3D's two-line blurb makes its tile taller): the row's height and the neighbour's stretch. Check: recorded; a change only if a stretched neighbour shows empty space above 24 px.
+  3. Screenshot a two-line-blurb tile beside a one-line tile at 390x844 (2x). Check: screenshot and review recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 (regression check before any change).
+  5. Vision: the tile's BOOSTED or POPULAR badge against the art at 390 px (contrast of its text on the badge, `audit.cjs contrast --ids lobby --widths 390` exit 0). Check: exit 0 recorded.
+- Next: item 1 (tile-grid gaps at 1280).
+
+## Three-hundred-and-twenty-fourth set (2026-12-04): tile grid gaps and the 320/390 audit pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, tile grid at 1280 px: column gap 20 px, row gap 20 px (measured between rows: 20 px). Pass.
+- Item 4, `audit.cjs --ids lobby --widths 320,390`: exit 0, clean. Pass.
+- Items 2, 3 and 5: carried to the next set.
+- Next: item 5 (badge contrast at 390; `audit.cjs contrast --ids lobby --widths 390`).
+
+## Three-hundred-and-twenty-fifth set (2026-12-04): set 323 queue closed; next queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2 (row stretch at 390): not applicable; at 390 px the grid is one column, so no neighbour shares a row. The 1280 px stretch is recorded (set 304).
+- Item 3 (two-line and one-line tiles): covered by the Slots screenshot (set 322).
+- Item 5 (badge contrast at 390): covered by the lobby contrast audit at 390 px (set 320, exit 0).
+- Next queue, five items, each with its check:
+  1. Measure the lobby hero's gradient text contrast (the greeting "Welcome to the House" on the crimson gradient) at 390 px: `audit.cjs contrast --ids lobby --widths 390` exit 0 (already clean; re-read the figure from the report). Check: the report line recorded.
+  2. Measure the claim card's italic body text size at 390 px against 11 px (small-text). Check: `small-text.cjs --below 11` on the lobby, count recorded.
+  3. Measure the featured card's label size ("TODAY'S FEATURE") at 390 px against 11 px. Check: recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+  5. Vision: the lobby's "Your numbers" header button tap height at 390 px (44 px). Check: height recorded.
+- Next: item 2 (small text on the lobby at 390).
+
+## Three-hundred-and-twenty-sixth set (2026-12-04): small text and the Your numbers button pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11 --ids lobby` at 390 px: 0 text elements under 11 px. Pass.
+- Item 3, the featured card label: covered by item 2 (0 under 11 px). Pass.
+- Item 5, "Your numbers" header button at 390 px: 44 px tall, 358 px wide. Pass.
+- Item 1 (hero gradient contrast): covered by the lobby contrast audit at 390 px (set 320, exit 0).
+- Item 4: no change, not run.
+- Next queue: the lobby passes every width, contrast, keyboard and small-text check in the queue so far. The next visible-change candidate is the decision in set 312 (the progress card's placement), which waits on the features lane's reply in docs/lanes/cross-lane.md. The next section: measure the first game tile's position at 320 px against the chips and search (the same delay as at 390, expected to be larger).
+
+## Three-hundred-and-twenty-seventh set (2026-12-04): first tile at 320 px measured; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, first game tile at 320x568: 1534 px (390 px: 1525 px). The delay is the same at both phone widths: the progress card and the hero stack set it, not the width. Recorded; no change.
+- Next queue, five items, each with its check:
+  1. Measure the hero's height at 320 px against 390 px (the hero copy wraps more at 320). Check: both heights recorded.
+  2. Measure the progress card's `.pg-open` button heights at 320 px (single column). Check: heights recorded; a request to the features lane only if the labels could shorten by 40 px or more.
+  3. Measure the claim card's height at 320 px against the progress card's. Check: both recorded.
+  4. `audit.cjs --ids lobby --widths 320,390` exit 0 after any change above.
+  5. Vision: the lobby's search field in the 320 px layout keeps its 46 px height and 16 px text (set 309 at 390 px). Check: both recorded at 320.
+- Next: item 1 (hero height at 320 against 390).
+
+## Three-hundred-and-twenty-eighth set (2026-12-04): 320 px stack measured; no request to the features lane
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, hero at 320 vs 390 px: 457 px vs 424 px (the copy wraps more at 320). Recorded.
+- Item 2, progress `.pg-open` buttons: 70 px each at both widths (three-line labels). Shortening them 40 px or more would mean cutting the labels, which is the features lane's copy; no request made.
+- Item 3, claim card at 320 vs 390 px: 251 px vs 218 px; the progress card 565 px vs 546 px. Recorded.
+- Items 4 and 5: no change made this set; item 5 (search at 320: 46 px, 16 px text) carried.
+- Next: item 5 (search at 320: height and text size).
