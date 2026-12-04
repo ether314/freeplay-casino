@@ -27707,3 +27707,12 @@ Queue, each with its files and check:
   5. Dice at 320 by 568: the win-chance card's 50% figure stays on the card's first row at 320 (probe its top against the card's label).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 2 (the Roll buttons' heights at 320 by 568).
+
+## Two-hundred-and-third set (2026-12-04): the dice review's Vision items 2 to 5 all pass at 320 by 568
+- Item 2, Roll under and Roll over heights: 46 px each. Pass.
+- Item 3, the result placeholder "—": glyph centre 160 px, box centre 160 px. Pass.
+- Item 4, "Win if the roll is 50 or less" at 320: one line. Pass.
+- Item 5, the 50% figure on the win-chance row: same row as "WIN CHANCE" (the figure is larger, so its top sits 9 px above the label's top, on a shared line). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue empty.
+- Next: the next session writes five Vision items from a picture review of the slots screen at 320 by 568 (not yet pictured at the smallest phone).
