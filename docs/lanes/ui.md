@@ -32609,6 +32609,11 @@ Queue, each with its files and check:
   5. Focus return on the arcade routes that have a paytable (catch, dig, echo). Check: `node tools/ui/focus-return.cjs --width 390 --ids catch,dig,echo`, exit 0 or a recorded limit.
 - Next: item 1 of set 446 (lobby at 1024 by 768).
 
+## Four-hundred-and-forty-sixth set (2026-12-04): Vision items 2 and 3 pass; item 1 is next
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 2, the game header's subtitle (the return) on one line at 320 px: measured on 280 routes; 257 have a `.game-head .muted` subtitle and 23 have none (arcade headers). 256 of the 257 are one line. One exception, listed: `nudge`, 'Three reels · one line · nudge a near miss · 96% return' runs to two lines, and the return sits whole on the second line. Recorded as the exception; no change (the copy belongs to the games lane and it reads cleanly).
+- Vision 3, Vault Rush Hold & Win at 320 px (`WIDTH=320 node tools/playtest/vaultrush-bonus.cjs`, background, waited on its exit): exit 0; 16 spins; board shown; coin values 28 px of text in a 37 px coin at the default bet; smallest cell 45 by 45 px; sideways 0; nothing past the board's edges. Pass.
+- Open: Vision 1 (the lobby hero at 1024 px). Next: set 447 measures it.
 ## Four-hundred-and-forty-ninth set (2026-12-04): closes set 446; all five pass; queues set 447
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 (measured): at 1024 by 768 the first lobby tile is at 886 px, left 28 px; the filter row is one row.
@@ -32624,3 +32629,19 @@ Queue, each with its files and check:
   4. Dice and roulette title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0 (standing).
   5. Standing: fold check at 390 by 844 on the merged main. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 447 (lobby hero bottom at 1024 by 768).
+
+## Four-hundred-and-fiftieth set (2026-12-04): closes set 447; all five pass; queues set 448
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): the lobby hero ends at 359 px at 1024 by 768. No change.
+- Item 2 PASS: `audit.cjs --ids lobby --widths 1024`, clean.
+- Item 3 PASS: `audit.cjs keyboard --ids lobby`, clean.
+- Item 4 PASS: `title-check.cjs`, 280 game routes, 0 mismatches.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 448, five items, each with its check:
+  1. Dice readout labels at 320 px: each `.dice-stat .label` fits on at most two lines. Check: probe `.dice-stat .label` line counts (height / line-height) at 320 px; 0 labels over two lines, or the notes record the count.
+  2. Keno top row at 320 px: count, Quick pick and Clear stay on one row. Check: probe `.kn-top` children tops at 320 px; one row, or the notes record the rows.
+  3. Roulette contrast at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids roulette`, exit 0.
+  4. Keyboard on dice and roulette after the merges. Check: `node tools/ui/audit.cjs keyboard --ids dice,roulette`, exit 0.
+  5. Standing: layout audit at 390 px on the merged main. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 448 (dice readout labels at 320 px).
