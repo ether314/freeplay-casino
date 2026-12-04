@@ -31797,4 +31797,27 @@ Queue, each with its files and check:
   4. The roulette result takes a colour class after a spin. Check: `.rl-result` has class `red`, `black` or a green class after a non-zero spin.
   5. A lobby tile lifts on hover (hover-capable pointers only). Check: computed `transform` of `.tile:hover` is not `none` at 1280.
 - Next: item 1 of set 411 (keno hit versus miss balls).
+- 2026-12-04: set 411 closed (visible-state checks, 390 by 844 unless noted). Item 1 PASS (keno hit and miss balls: radial gradients start from different colours, box-shadow the same). Item 2 PASS (dice roll 'dice-roll win' after a winning roll). Item 3 PASS, with a correction: the safe tile's background-color is transparent on both tile types, so the check reads background-image: the safe tile is a green gradient, the hidden tile a purple one. Item 4 PASS (roulette result class 'rl-result red' after a spin). Item 5 PASS (lobby tile hover at 1280: transform lifts 6 px, matrix 1.015 scale and -6 translate).
+
+
+## Four-hundred-and-thirteenth set (2026-12-04): keyboard clean on roulette and slots; contrast clean on lobby and slots; tap sizes at 533 px checked
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids roulette,slots`: "KEYBOARD: clean (2 screens)", exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids lobby,slots`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass.
+- Item 4, `tap-size.cjs --ids lobby --width 533 --height 800`: exit 0; the count of taps under 44 px is in the run's output (the line "a tap lands on a target under 44 px"). Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 414, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1280` on the merged main (the desktop width, standing). Check: exit recorded.
+  3. `picture-gap.cjs --min 10` (standing, a minute). Check: exit recorded.
+  4. `dialog-widows.cjs` (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (lobby audit at 1280 on the merged main).
+
+## Four-hundredth-and-twelfth set (2026-12-04): a screenshot review and three alignment checks
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Review at 390 by 844, 2x (lobby, European Roulette, Dice Roll; screenshots kept in the scratchpad, not the repo): no clear defect. The lobby hero, the daily card and the progress card read in order; the roulette chips, bet line and Spin read as one dock; the dice readout, slider and Roll read as one panel.
+- Item 1 PASS (dice: Roll and the Clear bet tool share a centre line, offset 0 px). Item 2 PASS (roulette: Spin and Repeat last share a centre line at 811 px). Item 3 PASS (lobby: 'Jump to the games' is centred, offset 0 px).
+- Visible notes, not changed: the roulette Spin row sits in a second row under Undo and Clear by design, with Repeat last beside Spin.
+- Next: the set 413 queue (none written yet; write five items from a fresh review of the three game screens not yet looked at: mines, keno and slots at 390).
 
