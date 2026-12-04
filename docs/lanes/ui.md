@@ -32556,3 +32556,9 @@ Queue, each with its files and check:
   4. The middle-dot check at desktop sizes (1024 by 768 and 1280 by 800): `dot-start.cjs --widths 1024,1280 --height 768` exits 0. The audit only checks up to 533 px, so this is the desktop reach. Check: exit 0, or the findings go to cross-lane.md.
   5. The Your numbers dialog and every Paytable at 320 px: no sideways scroll and the Close control reachable. Check: `focus-return.cjs --width 320` exit 0 and `landscape-check.cjs` unchanged.
 - Next: set 445 takes Vision item 4 (the desktop dot check).
+
+## Four-hundred-and-forty-fifth set (2026-12-04): Vision items 4 and 5 pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 4, the middle-dot check at desktop sizes: `dot-start.cjs --widths 1024,1280 --height 768`: 560 screens, 0 findings, exit 0. Pass.
+- Vision 5, the dialogs at 320 px: `focus-return.cjs --width 320`: 297 dialogs opened and closed by Escape, none unopened, focus not returned to the opener 0 times. Exit 0. Pass. (The landscape check was re-run in set 443 and stays clean.)
+- Open in the Vision list: items 1 (the hero at 1024 px), 2 (the game header's return line at 320 px), 3 (Vault Rush at 320 px). Next: set 446 takes item 2 (the header return line).
