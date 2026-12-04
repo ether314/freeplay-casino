@@ -26803,3 +26803,11 @@ Queue, each with its files and check:
   5. "Today's allowance is in your purse. The next arrives tomorrow." wraps with "purse." alone on the second line at 390 px; check: no one-word last line (text-widows --widths 390 for the lobby).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: queue item 2 (the "Your numbers" hover edge at 390 px).
+
+## Hundred-and-sixty-first set (2026-12-04): queue items from the 160th set, decided
+- Item 2 ("Your numbers" hover edge): withdrawn. The button (`.numbers-btn`) already brightens on hover (`filter: brightness(1.2)`, border 0.5 gold). Nothing to add.
+- Item 3 (link card text colour): withdrawn. The white bold links are the readable choice on dark; the test to change them (gold at 4.5:1) is a taste call with no defect behind it. Kept as is.
+- Item 4 (hero coin over the dotted frame): decision: keep. The coin overlapping the frame's corner reads as a deliberate layered detail; no measured clip or collision, so no change.
+- Item 5 ("purse." on its own line): withdrawn. The line is two lines with a multi-word last line ("purse. The next arrives tomorrow."); `text-widows --widths 390` exits 0. I misread it in the screenshot.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the next five Vision items from a fresh phone-width review of a game screen (dice at 390 px), and take the first one.
