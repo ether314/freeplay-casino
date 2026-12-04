@@ -27735,3 +27735,17 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue empty.
 - Next: the next session writes five Vision items from a picture review of the Gem Rush cabinet at 390 by 844, the lane's most-used game screen, which has not been pictured with a bet placed.
+
+## Two-hundred-and-fifth set (2026-12-04): the Gem Rush HUD's labels share a top line
+- Item 1, Gem Rush HUD row (from set 204's Gem Rush review at 390 by 844): BALANCE and WIN labels were 3 to 4 px apart. Cause: `.hud` centres its cells vertically (`app.css:340`), and the WIN cell is taller because its amount is 30 px, so its label sat higher.
+- Decision: top-align the cells on Gem Rush only (`css/scene.css`, `.machine-gem-rush .hud { align-items: start; }`). The rest of the lane's HUDs keep their centring. Rejected: equal vertical padding on the WIN cell, which would also have moved the amount.
+- Measured, label tops (BALANCE / WIN): before 320 px 624 / 621, 390 px 678 / 674. After 320 px 621 / 621, 390 px 674 / 674. Values: 320 px 642 / 642, 390 px 696 / 696.
+- Check: `node tools/ui/audit.cjs --ids slots --widths 320,390,1280` is clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five Vision items from the Gem Rush review at 390 by 844 with a bet placed (each with its check):
+  1. TOTAL BET row below the fold at 390 by 844: probe its top against 844 and record it as a height limit, or move it into the cabinet's first screen without covering the reels.
+  2. HUD values: the WIN amount is 30 px and BALANCE 13 px-label values are a different size; probe the value font sizes at 320 and 390 and keep them within two sizes per row.
+  3. Spin's placement against the cabinet at 390: probe that Spin sits 16 px or more from the cabinet's bottom edge and is not clipped by the bet dock.
+  4. Turbo and Auto spins: probe both are 44 px or taller at 320 and 390 (tap targets).
+  5. The cabinet's plaque at 390 wraps without a one-word last line (`tools/ui/text-widows.cjs --widths 390`).
+- Next: Vision item 1 (TOTAL BET below the fold at 390 by 844).

@@ -1,3 +1,7 @@
+## UI lane: the Gem Rush labels share a top line
+
+On the Gem Rush screen, the BALANCE and WIN labels were 3 to 4 px apart at 320 and 390 px, because the taller WIN cell was centred. The HUD cells now align at the top, so both labels and both values sit on one line. Checked: the layout audit on the slots route at 320, 390 and 1280 px is clean.
+
 ## UI lane: the dice scale's 50 sits at the middle of the track
 
 On dice, the middle label of the 0, 50, 100 scale sat about 8 px left of the track's midpoint at 320 px. It is now centred on the midpoint, and the 0 and 100 labels keep their ends. Checked: the layout audit on dice at 320, 390 and 1280 px is clean.

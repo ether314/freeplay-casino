@@ -969,3 +969,6 @@ body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { backgrou
 @media (prefers-reduced-motion: reduce) { .tile-frame:has(> .art-boost) > .badge { animation: none; } }
 
 .stage.machine-gem-rush.boost .reels { background-color: rgb(200, 60, 55); background-blend-mode: overlay; }
+
+/* UI-L205-1: the Gem Rush HUD centred its cells vertically, so the taller WIN cell (its amount is set larger) lifted its label 3 to 4 px above BALANCE's. The cells now align at the top, so BALANCE and WIN labels share one line. */
+.machine-gem-rush .hud { align-items: start; }
