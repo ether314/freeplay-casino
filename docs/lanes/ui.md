@@ -31893,4 +31893,5 @@ Queue, each with its files and check:
   4. Mines: the multiplier is announced after a reveal, not on every paint. Check: `.mn-mult` has no `aria-live` (it is read in the message line instead).
   5. Slots: the Win amount is announced after a spin. Check: `.win-amount` or its parent is in a polite live region, or a message line announces the win.
 - Next: item 1 of set 418 (dice aria-valuetext after a step).
+- 2026-12-04: set 418 closed. Item 1 PASS (dice slider aria-valuetext '70%' after a step). Item 2 FIXED (UI-V418-1, cross-lane line): roulette's TOTAL BET had no live region; now aria-live polite, the amount updates ₿1.00 after a chip and a spot. Roulette audit at 390: clean. Item 3 PASS (keno count aria-live polite). Item 4 PASS (mines multiplier not live; it is read in the message line). Item 5 PASS in part: slots has live regions (win-lines, sr, live-region); the win text after a spin was not read back in this pass, so it stays a note for set 419.
 
