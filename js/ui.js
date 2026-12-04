@@ -51,6 +51,7 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     const close = (value) => {
       backdrop.remove();
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('hashchange', onHash);
       if (opener && opener.isConnected) opener.focus({ preventScroll: true });
       resolve(value);
     };
@@ -66,6 +67,8 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
       if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
     };
+    // UI-W445-1: a route change (the phone's Back gesture, a link) closes the dialog, so it never stays over the next screen
+    const onHash = () => close(undefined);
     const box = h(
       'div',
       { class: 'modal ' + className, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
@@ -86,6 +89,7 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
     document.body.append(backdrop);
     document.addEventListener('keydown', onKey);
+    window.addEventListener('hashchange', onHash);
     // preventScroll: focusing the button at the foot would scroll a tall dialog past its title
   box.querySelector('button')?.focus({ preventScroll: true });
   });

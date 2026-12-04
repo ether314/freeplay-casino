@@ -38,6 +38,10 @@ Going back from a game (or pressing Lobby) used to land at the top of the lobby.
 
 On a phone the button under the hero sat at the left edge, detached from the cards above and below. It is now centred under the hero. Same size and place in the page.
 
+## UI lane: Back closes an open dialog
+
+A Paytable or "Your numbers" left open stayed over the next screen when the phone's Back gesture (or any route change) moved on, and the player had to tap Close first. A route change now closes the dialog.
+
 ## UI lane: bet chips stay on screen on six games when the phone is held sideways
 
 On a phone held sideways (844 by 390 and 667 by 375), the chips of Crash, Keno, Roulette, Mines, Sic Bo and Pick Three (and their Boost versions) were below the screen. Their bet panel now stays at the bottom edge there, as the Lucky Wheel's already does. The result line still clears the game, checked at both sizes. Dice keeps its layout, because the panel covered its rolled number.
