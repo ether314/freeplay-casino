@@ -209,15 +209,15 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 
 .tile { display: flex; flex-direction: column; }
 .tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #2a161d, #120a0d); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: start; gap: 2px 10px; align-items: center; }
-.tile-title { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; color: var(--gold2); text-wrap: balance; }
+.tile-title { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; letter-spacing: 0.05em; color: var(--gold2); text-wrap: balance; }
 
-@media (min-width: 561px) and (max-width: 700px) { .tile-title { font-size: 18px; } }
+@media (min-width: 561px) and (max-width: 700px) { .tile-title { font-size: 1.125rem; } }
 
 @media (max-width: 480px) {
-  .tile-title { font-size: 17px; }
+  .tile-title { font-size: 1.0625rem; }
 }
 
-@media (max-width: 359px) { .tile-title { font-size: 15px; } }
+@media (max-width: 359px) { .tile-title { font-size: 0.9375rem; } }
 .tile-blurb { grid-column: 1; color: var(--muted); font-family: var(--serif); font-size: 14px; line-height: 1.4; min-height: 2.8em; text-wrap: pretty; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .tile:hover .tile-play { filter: brightness(1.12); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(227, 180, 94, 0.45); } } /* UI-L141-1: the hover gives the ENTER pill a gold ring (the brightness alone was too quiet) */
@@ -1393,9 +1393,27 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
   .game.roulette .wheel-wrap.is3d { width: 200px; height: 200px; }
   .game.roulette .wheel-wrap.is3d canvas { width: 200px !important; height: 200px !important; }
 }
+/* UI-L528-1: Roulette Boost's dock is taller, so its wheel is 180 px in the same band (360 by 640 cover 26% at 200 px, about 14% at 180 px) */
+@media (max-width: 420px) and (min-height: 601px) and (max-height: 700px) {
+  .game.roulette.boost .wheel-wrap.is3d { width: 180px; height: 180px; }
+  .game.roulette.boost .wheel-wrap.is3d canvas { width: 180px !important; height: 180px !important; }
+}
+/* UI-L529-1: at 340 px and under the table's hint ("Place your chips, then spin.", 20 px) sets on one line, so the wheel starts higher; wider phones keep 20 px */
+@media (max-width: 340px) { .game.roulette .rl-msg { font-size: 17px; line-height: 26px; } }
+@media (max-width: 340px) and (min-height: 601px) and (max-height: 700px) {
+  .game.roulette.boost .wheel-wrap.is3d { width: 160px; height: 160px; }
+  .game.roulette.boost .wheel-wrap.is3d canvas { width: 160px !important; height: 160px !important; }
+}
 
 /* UI-A553-1: a pointer over an arcade row shows which game the row is */
 @media (hover: hover) {
   .pg-table tbody tr { transition: background-color 0.15s ease; }
   .pg-table tbody tr:hover { background: rgba(227, 180, 94, 0.08); }
 }
+
+/* UI-K560-1: a tap on a touch screen leaves the keno cell in its :hover state; a plain cell keeps its resting tint on a screen with no hover (a picked cell keeps its purple) */
+@media (hover: none) {
+  body .kn-cell:not(.pick):hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+}
+/* UI-K560-2: a picked keno cell keeps its purple under the pointer (the hover tint of keno.css outranked .pick) */
+body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9a63ff, #5a2cc0); }

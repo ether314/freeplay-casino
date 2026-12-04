@@ -16,6 +16,9 @@ import os
 import re
 import sys
 
+import numpy as np
+from PIL import Image
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location('win_psnr', os.path.join(HERE, 'win-psnr.py'))
@@ -26,6 +29,13 @@ BAR = 39.0
 TARGET = 41.0
 
 
+def load_box(path, w, h):
+    """A picture drawn in a w by h box, over the game's background, as win-psnr.py's load does for a square."""
+    im = Image.open(path).convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+    bg = Image.new('RGBA', (w, h), wp.BG)
+    return np.asarray(Image.alpha_composite(bg, im).convert('RGB')).astype(float)
+
+
 def truth_for(name):
     """The PNG truth for a copy, or None. A copy larger than the 384 master has its own PNG (diamond-512.png, the truth
     it was made from); otherwise the PNG of its stem (crown-224.webp -> crown.png)."""
@@ -34,6 +44,8 @@ def truth_for(name):
         own = wp.find_asset(f'{m.group(1)}-{m.group(2)}.png')
         if own:
             return own
+    if not re.search(r'-\d+\.webp$', name) or re.match(r'^die-\d\.webp$', name):
+        return wp.find_asset(name[:-len('.webp')] + '.png')     # a master: crown.webp -> crown.png, die-5.webp -> die-5.png
     stem = re.sub(r'-\d+\.webp$', '', name)
     return wp.find_asset(stem + '.png')
 
@@ -47,7 +59,11 @@ def measure(px, name):
         label = os.path.basename(truth) + ' (no PNG truth: webp master used)'
     if not os.path.exists(copy) or not os.path.exists(truth):
         return None, f'missing file (copy {copy}, truth {truth})'
-    value = wp.psnr(wp.load(copy, px), wp.load(truth, px))
+    # the copy's own aspect: a square copy is px by px, a logo (4 to 1) is px wide and px over 4 tall
+    with Image.open(copy) as im:
+        cw, ch = im.size
+    h = max(1, round(px * ch / cw))
+    value = wp.psnr(load_box(copy, px, h), load_box(truth, px, h))
     return value, label
 
 
@@ -66,9 +82,11 @@ def main(argv):
             failed = True
             continue
         # a master has no size suffix; a die's master is die-N.webp (its face number is not a size)
+        # a master is measured against its PNG truth too (the 384 webp is lossy); with no PNG it is the reference itself
         if not re.search(r'-\d+\.webp$', name) or re.match(r'^die-\d\.webp$', name):
-            print(f'{name} at {px} px: master (99 dB by construction)')
-            continue
+            if wp.find_asset(name[:-5] + '.png') is None:
+                print(f'{name} at {px} px: master (99 dB by construction; no PNG truth)')
+                continue
         value, label = measure(px, name)
         if value is None:
             print(f'{name} at {px} px: {label}')
