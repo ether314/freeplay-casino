@@ -32211,6 +32211,12 @@ Queue, each with its files and check:
   5. Keyboard on the lobby. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
 - Next: item 1 of set 431 (layout audit at 320 and 360 px).
 
+## Four-hundred-and-thirty-second set (2026-12-04): queue item 2, Nudge fixed; the list re-measured
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Re-measured all 280 routes at 320 and 390 px before this change: 31 findings, all at 320 px (0 at 390 px). Set 431's note listed fivecardboost as open; it is clean in this measurement.
+- Fixed: `js/games/nudge.js` (lines 151 to 157) and `js/games/nudge-boost.js` (lines 12 to 22), a no-break space before the middle dot. Check: `dot-start.cjs --ids nudge,nudgeboost --widths 320,390`: 0 findings. Pass. `audit.cjs --ids nudge,nudgeboost --widths 320,390`: clean. Pass.
+- Remaining at 320 px (14 routes, games lane's files): aces5, aces5boost, bellbonus, bellbonusboost, cherryscatter, cherryscatterboost, chuckaluckboost, diceduel, diceduelboost, faces, facesboost, stardouble, stardoubleboost, tworeel, tworeelboost (15; the count was 31 with two at 320 px per route). The list is in cross-lane.md.
+- Next: set 433 takes the next file on the list: bellbonus (`js/games/bellbonus.js` line 46 and `bellbonus-boost.js`), with the same check.
 ## Four-hundred-and-thirty-third set (2026-12-04): closes set 431; all five pass
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `audit.cjs --widths 320,360`, clean on 280 game screens and the lobby.
@@ -32226,3 +32232,19 @@ Queue, each with its files and check:
   4. Picture gaps at 320 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (it runs at 390; this run records the 320 result by a width flag if the tool has one, else the note says so).
   5. Return text on game paytables again after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
 - Next: item 1 of set 432 (lobby contrast at 390 and 1280 px).
+
+## Four-hundred-and-thirty-fourth set (2026-12-04): closes set 432; four pass, one finding (lobby landscape at 740 by 360, queued)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 2 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens.
+- Item 3 FINDING: `landscape-check.cjs --viewports 740x360 --ids lobby,dice,keno` exits 1. Dice and keno pass (sideways 0, main action in view, Close in reach). The lobby's first tile top is at 819 px on a 360 px viewport, so the first game is reached by scrolling. Set 411 recorded this as the landscape lobby hero, and that compaction would move the tile about 80 px. Set 433 tries it.
+- Item 4 PASS: `picture-gap.cjs --min 10`, 101 of 283 routes, 0 closer than 10 px. (The tool runs at 390 px; no 320 flag exists, so the 320 result is not measured here.)
+- Item 5 PASS: `return-text.cjs --paytable`, 10 Paytables, 0 mismatches.
+- No css or js change this set.
+- Queue for set 433, five items, each with its check:
+  1. Lobby hero at max-height 400 px: compact the hero so the first tile top is at or above 600 px at 740 by 360. Change: a `@media (max-height: 400px) and (orientation: landscape)` rule in css/app.css (ui-owned). Check: `landscape-check.cjs --viewports 740x360 --ids lobby`, exit 0.
+  2. Lobby at 390 by 844 after item 1: no change in the portrait layout. Check: `fold-check.cjs` and `audit.cjs --ids lobby`, both exit 0.
+  3. Lobby at 1280 by 800 after item 1: no change. Check: `audit.cjs --ids lobby --widths 1280`, exit 0.
+  4. Lobby keyboard after item 1. Check: `audit.cjs keyboard --ids lobby`, exit 0.
+  5. Return text on the lobby after item 1. Check: `return-text.cjs --lobby`, exit 0.
+- Next: item 1 of set 433 (landscape lobby hero compaction).
