@@ -25359,3 +25359,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 4 is now fully checked: return to the opener (forty-sixth set) and focus inside on open. Recorded: the first focused control is "Save", not the Close button; the dialog's focus order is the game's choice and is not changed here.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-eighth set, Vision item 2 (the "⋯" sound panel's whole-row tap target at 320 px).
+
+## Forty-eighth set (2026-12-04): Vision item 2 (sound panel row target at 320 px) checked
+- The "Music, effects and volume" panel (the `.sound-more` button) at 320 by 568: "Music" and "Sound effects" label rows are 256 by 44 px; their checkboxes are 20 by 20 px inside them. The whole row is the target, at the 44 px minimum. The check is met. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-ninth set, Vision item 3 (decide and record the "← Lobby" link styling), with the probe from the thirty-ninth set on dice, progress and arcade.
