@@ -33403,3 +33403,17 @@ Queue, each with its files and check:
   4. Keyboard on keno and dice at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,dice`, exit 0.
   5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
 - Next: item 1 of set 475 (keno's bet line at 320 by 568).
+
+## Four-hundred-and-seventy-eighth set (2026-12-04): closes set 475; four measured, one decision; queues set 476
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Items 1 to 3 (measured at 320 by 568): keno's `.bet-line` is static (bottom 1592 px); dice's `.bj-panel` is static (bottom 901 px); mines' `.bj-panel` is static (bottom 892 px). None docks on a short phone. Decision (the rule of UI-W336, which kept keno's dock static on short screens because a sticky dock covered the board): dice and mines are the same, so they stay static here. Recorded; no change.
+- Item 4 PASS: `audit.cjs keyboard --ids keno,dice`, clean on 2 screens.
+- Item 5 PASS: `audit.cjs --widths 320`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 476, five items, each with its check:
+  1. Dice at 320 by 568: the Roll reachable by scrolling; the scroll position that shows Roll (its top at or above 568 px after scrolling 320 px down). Check: scroll dice by 400 px at 320 by 568 and probe Roll's bottom; record.
+  2. Mines at 320 by 568: the same probe for Start. Check: scroll by 400 px; record Start's bottom.
+  3. Keno at 320 by 568: the same probe for Play. Check: scroll by 900 px; record Play's bottom.
+  4. Keyboard on mines at 320 px. Check: `node tools/ui/audit.cjs keyboard --ids mines`, exit 0.
+  5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
+- Next: item 1 of set 476 (dice's Roll after a scroll at 320 by 568).
