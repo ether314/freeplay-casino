@@ -24214,3 +24214,16 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 1. Add the progress route to the small-text list, the same way as UI-W429-1 (`tools/ui/small-text.cjs`). Check: `small-text.cjs --width 390 --height 844 --below 11` counts the progress route, and the count is recorded.
 2. Check the other `audit.cjs list` gaps: list every route the lane's checks can reach that the audit list omits (`audit.cjs list` vs the progress route). Check: the list of omitted routes is written in the notes, with the ones that matter fixed.
 - Next: twelfth-set item 1 (small-text covers progress).
+
+## Tenth Vision set (2026-12-04): run as checks
+1. Lobby return text matches the header and notes. `return-text.cjs --lobby`: exit 0, 280 tiles, 0 mismatches. DONE (UI-W396).
+2. Game headings name the lobby tile. `name-check.cjs`: exit 0. DONE (UI-W396).
+3. Browser tab titles name their game. `title-check.cjs`: exit 0, 280 of 280. DONE (UI-W396).
+4. Picture gaps at 390 px. `picture-gap.cjs --min 10`: exit 0, 101 pictures, 0 closer than 10 px. DONE (UI-W396).
+5. Text under 11 px on every route at 390 px. `small-text.cjs --below 11`: exit 0, 0 across 281 routes. DONE (UI-W396).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## UI-W396 result (2026-12-04): tenth Vision set, all five checks clean
+- Items 1 to 5 as above: every check exits 0, with no mismatches, no closer pictures and no text under 11 px.
+- Decision: no change.
+- Next: write the eleventh Vision set (the Paytable dialogs at 320 px, the arcade HUD at 1280 px, and the keyboard audit on two game screens) and start item 1.
