@@ -471,6 +471,7 @@ export function mount(root, ctx) {
           role: 'tab',
           'aria-controls': 'game-tiles', // UI-W391-1: each tab names the grid it filters
           'aria-selected': filter === id ? 'true' : 'false',
+          tabindex: filter === id ? '0' : '-1', // UI-W70-1: roving tabindex, so Tab lands on the selected tab only (the tabs pattern)
           text: `${label} · ${id === 'all' ? games.length : games.filter((g) => g.cat === id).length}`,
           onclick: () => {
             filter = id; lastFilter = id;
