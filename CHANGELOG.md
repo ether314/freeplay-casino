@@ -1,3 +1,7 @@
+## UI lane: Triple Seven odds stay off the line start
+
+On a phone, a Triple Seven odds pill could start its second line with the middle dot. A no-break space now joins the dot to the pill's name, on Triple Seven and its boost. The odds and wording are unchanged.
+
 ## UI lane: Five Card odds stay off the line start
 
 On a phone, a Five Card odds pill could start its second line with the middle dot. A no-break space now joins the dot to the hand's name, so the dot stays on the first line with its hand. The odds and wording are unchanged.

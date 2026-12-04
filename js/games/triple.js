@@ -131,7 +131,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Triple Seven',
     subtitle: 'Three reels · one line · 96.11% return',
-    pays: [`Three sevens · ${PAY.seven}:1`, `Three bars · ${PAY.bar}:1`, `Three bells · ${PAY.bell}:1`, `Three cherries · ${PAY.cherry}:1`, `Cherry on the first reel · ${PAY.firstCherry}:1`],
+    pays: [`Three sevens\u00a0· ${PAY.seven}:1`, `Three bars\u00a0· ${PAY.bar}:1`, `Three bells\u00a0· ${PAY.bell}:1`, `Three cherries\u00a0· ${PAY.cherry}:1`, `Cherry on the first reel\u00a0· ${PAY.firstCherry}:1`],
     note: 'Three reels, one payline. Each reel has 20 stops; the stops are drawn when you spin. The return is 96.11% on average.',
   });
 }

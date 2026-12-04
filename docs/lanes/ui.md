@@ -32182,6 +32182,12 @@ Queue, each with its files and check:
   5. Small text on keno and mines at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids keno,mines`, exit 0.
 - Next: item 1 of set 430 (lobby tile return text).
 
+## Four-hundred-and-thirty-first set (2026-12-04): queue item 2 continues, Triple Seven fixed
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Change (cross-lane, text only): `js/games/triple.js` line 134 and `js/games/triple-boost.js` line 11, a no-break space before the middle dot in each pill's text.
+- Check: `dot-start.cjs --ids triple,tripleboost --widths 320,390`: 0 findings, exit 0. Pass. `audit.cjs --ids triple,tripleboost --widths 320,390`: clean, exit 0. Pass.
+- Remaining from the list of 36 at 320 px: nudge, nudgeboost, bellbonus, bellbonusboost, stardouble, stardoubleboost, diceduel, diceduelboost, tworeel, tworeelboost, faces, facesboost, aces5, aces5boost, cherryscatter, cherryscatterboost, chuckaluckboost, fivecardboost (now 0 at 320 px? re-measured in set 432), and the games files that hold them.
+- Next: set 432 re-measures the full list with `dot-start.cjs --widths 320,390` and takes the next file in the list (nudge, then bellbonus).
 ## Four-hundred-and-thirty-second set (2026-12-04): closes set 430; all five pass
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 PASS: `return-text.cjs --lobby`, 254 tiles stating a return, 240 compared with the header, 0 mismatches. The "NO RETURN ON SCREEN" lines are screens with no return in their header, reported for information.

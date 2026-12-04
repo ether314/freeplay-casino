@@ -8,7 +8,7 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Triple Seven Boost',
     subtitle: 'Player-favored · 102% return',
-    pays: [`Three sevens · ${BOOST_PAY.seven}:1`, `Three bars · ${BOOST_PAY.bar}:1`, `Three bells · ${BOOST_PAY.bell}:1`, `Three cherries · ${BOOST_PAY.cherry}:1`, `Cherry on the first reel · ${BOOST_PAY.firstCherry}:1`],
+    pays: [`Three sevens\u00a0· ${BOOST_PAY.seven}:1`, `Three bars\u00a0· ${BOOST_PAY.bar}:1`, `Three bells\u00a0· ${BOOST_PAY.bell}:1`, `Three cherries\u00a0· ${BOOST_PAY.cherry}:1`, `Cherry on the first reel\u00a0· ${BOOST_PAY.firstCherry}:1`],
     note: 'Player-favored: the same reels as Triple Seven, with a richer paytable. The return is 102.05% on average, so over time the house pays back more than it takes.',
   });
 }
