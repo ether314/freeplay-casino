@@ -35,7 +35,7 @@ for size in $SIZES; do
       run "lobby $size" env SIZES="$size" IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs
     fi
   fi
-  if [ "$ONLY" = all ] || [ "$ONLY" = sins ]; then
+  if { [ "$ONLY" = all ] || [ "$ONLY" = sins ]; } && [ "${SKIP_SINS:-0}" != 1 ]; then
     run "sins $size" env IDS=lust SIZES="$size" MAX_MS=300000 node tools/playtest/win-sweep.cjs
   fi
   if [ "$ONLY" = all ] || [ "$ONLY" = sprite ]; then
