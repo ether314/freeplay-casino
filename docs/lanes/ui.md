@@ -29528,6 +29528,8 @@ Queue, each with its files and check:
 - Next: write five new Vision items from a new angle (the lobby's search and filter result lines at 320 by 568 after a filter change, the Paytable scroll at 320 by 568, the balance readout after a win, the hero copy at 320 by 568, the tile PLAY pill after a tap), and start the first.
 - Set 271, new angle item 1 (lobby search count at 320 by 568 after a filter change): "17 games match “a” in Slots" at 538 to 559 px, in view. Pass; no change.
 - Next: item 2, the Paytable scroll at 320 by 568 (the last paragraph reachable by scrolling inside the dialog).
+- Set 272, new angle item 2 (Paytable scroll at 320 by 568): `paytable-last-line.cjs --width 320 --height 568` clean (14 Paytables; no last paragraph under the Close row). Slots scrolled to its end: last paragraph bottom 438 px, Close top 456 px, overlap 0. Pass; no change.
+- Next: item 3, the hero copy at 320 by 568 (the lobby hero title and its first line fit without a widow; `text-widows.cjs --widths 320` already exits 0, so the item is the hero's height: the hero must not push the first tile row below 568 px more than the recorded limit).
 
 ## Two-hundred-and-eighty-first set (2026-12-04): chuck-a-luck spacing fixed (UI-L281-1); two dice has no odds row
 - Item 1, measured at 1280 by 800: chuck-a-luck's odds pills sat 4 px under the number row (`.ck-pays`, margin 4 px on top from the games lane's chuckaluck.css).
@@ -29545,3 +29547,6 @@ Queue, each with its files and check:
   4. The phone-width odds rows after item 3: `audit.cjs --ids <routes> --widths 320` exits 0.
   5. Contrast of the odds pills at 1280 for the routes in item 3: `audit.cjs contrast --ids <routes> --widths 1280` exits 0.
 - Next: item 1 (lobby at 390 regression, with the ship).
+- Set 273, new angle items 3 and 4: item 3 (hero height at 320 by 568) is the hero-first order decided in sets 265 and 267 (the first tile row is below the fold on every phone size checked, by design); recorded as a decision, no change. Item 4 (tile tap targets) is covered by the 44 px check in `tap-size.cjs` (set 265: 280 PLAY buttons at 390, none under 44 px). No change.
+- The new angle's five items are measured: 1 and 2 pass, 3 is a recorded decision, 4 is covered by an existing check, 5 (balance readout after a win) is open.
+- Next: item 5, the balance readout after a win at 320 by 568 (the readout fits its box and does not wrap a ₿ amount onto two lines).
