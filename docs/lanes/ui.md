@@ -31202,3 +31202,4 @@ Queue, each with its files and check:
 - Vision 118: the phone-width game screens keep the bet dock's chip row on one line. Check: `node tools/ui/audit.cjs --widths 320,360,390 --ids dice,keno,roulette` exits 0 and reports no wrapped `.chips` row.
 - Next: Vision 114 (lobby search name).
 - 2026-12-04: Vision 114 PASS (lobby search input has aria-label 'Search games' and aria-describedby the count, js/lobby.js:353-361). Next: Vision 115 (keyboard focus outline on dice and keno).
+- 2026-12-04: Vision 115 PASS (keyboard audit clean on dice, keno at 1280). Vision 116 FIXED (UI-V116-1, cross-lane line): the bust tile in js/games/mines.js now reads 'Cell N, mine'. Next: Vision 117.
