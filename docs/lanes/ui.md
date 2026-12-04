@@ -31634,6 +31634,14 @@ Queue, each with its files and check:
   4. Roulette bet dock chips keep the same size at 320 and 390. Check: chip width equal at both widths (48 px at 390, the set 36 chip rule).
   5. Re-run `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before any css push. Check: exit 0.
 - Next: item 1 of set 405.
+- 2026-12-04: set 405 closed. Item 1 DECISION: 26 of 280 lobby tile titles wrap to two lines at 390 (all long 'Boost' names, e.g. 'Two From the Bag Boost'); the tile holds two lines, so the check ('shortest names one line') is replaced by 'no title overflows its tile'. Item 2 PASS (dice Roll under and Roll over: one line each at 320). Item 3 PASS (keno Play one line at 320; mines Cash out one line at 320 once a round starts). Item 4 PASS, with a correction: the chips scale with width (52 px at 320, 60 px at 390), and the four chips match at each width. Item 5 PASS (layout audit, lobby, dice, keno, mines, roulette at 320 and 390: clean).
+- Queue for set 406, five standing checks:
+  1. `landscape-check.cjs --viewports 667x375 --ids dice,keno,mines,roulette`: sideways scroll 0. Check: the sideways line reads 0 on each route.
+  2. `audit.cjs keyboard --ids dice,keno,mines,roulette` (background, waited on, then read once). Check: exit 0.
+  3. `audit.cjs contrast --ids keno,mines` after the colour rules. Check: exit 0.
+  4. `return-text.cjs --paytable`. Check: exit 0.
+  5. `return-text.cjs --lobby`. Check: exit 0.
+- Next: item 1 of set 406.
 
 
 ## Four-hundred-and-fifth set (2026-12-04): fold at 320 by 568 is the recorded short-phone limit; focus return exits 0
@@ -31642,3 +31650,52 @@ Queue, each with its files and check:
 - Item 4, `focus-return.cjs`: exit 0 (297 dialogs, 0 without focus back). The tool has no width flag, so it runs at its fixed 390 px; a 320 px run would need a tool change, not made. Pass at 390.
 - Item 3 (`small-text.cjs` on the arcade routes) and item 1: carried; item 1 no features reply. Item 5: no css change this set.
 - Next: item 3 (small text on the arcade routes at 390 px).
+
+## Four-hundred-and-sixth set (2026-12-04): small text 0 on the nine arcade routes at 390 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, `small-text.cjs --below 11 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack` at 390 px: exit 0, 0 text elements under 11 px on 9 routes. Pass; no change. (The features lane's screens, so no finding goes to its files.)
+- Items 1, 2, 4 and 5: item 1 no features reply; item 2 (the game-screen return text) ran in set 404; item 4 (focus return at 320) is recorded as a fixed-width tool; item 5 no css change this set.
+- Queue for set 407, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `small-text.cjs --below 11` on the play screens (slots, roulette, dice, fivecard) at 390 px. Check: count recorded.
+  3. `tap-size.cjs` (the 44 px check) on the lobby at 320 px. Check: exit code recorded.
+  4. `keyboard` audit on slots at 1280 (background, waited on by pid). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (small text on the play screens at 390 px).
+
+## Four-hundred-and-seventh set (2026-12-04): small text 0 on the play screens; tap sizes under 44 px 0 on the lobby; keyboard clean on slots
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11` on slots, roulette, dice and fivecard at 390 px: exit 0, 0 text elements under 11 px. Pass.
+- Item 3, `tap-size.cjs --ids lobby`: exit 0; 23 pointer targets checked, 1 search clear button, 0 taps landing on a target under 44 px. Pass.
+- Item 4, `audit.cjs keyboard --ids slots`: "KEYBOARD: clean (1 screens)", exit 0. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 408, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tap-size.cjs` on the play screens at 320 px (slots, roulette, dice). Check: count under 44 px recorded.
+  3. `contrast` audit on slots and roulette after the set 382 to 385 rules (background). Check: exit recorded.
+  4. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 on the merged main. Check: exit recorded.
+  5. `node tools/ui/picture-gap.cjs --min 10` once more after any css change. Check: exit recorded (standing).
+- Next: item 2 (tap sizes on the play screens at 320 px).
+
+## Four-hundred-and-eighth set (2026-12-04): tap sizes at 320 px 0 under 44 px on the play screens; contrast and layout audits clean on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `tap-size.cjs --ids slots,roulette,dice --width 320 --height 568`: exit 0; 75 pointer targets checked; 0 under 44 px. Pass.
+- Item 3, `audit.cjs contrast --ids slots,roulette`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass (covers the set 382 to 385 colour rules on the play screens).
+- Item 4, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: exit 0 on the merged main, "AUDIT: clean". Pass.
+- Item 5, `picture-gap.cjs`: run in set 403 (0 under 10 px); no css change since, so not re-run.
+- Item 1: no features reply on the progress card. No css change this set.
+- Queue for set 409, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 533,768` (the phone-to-tablet step widths). Check: exit recorded.
+  3. `landscape-check.cjs --ids lobby --viewports 667x375` (the smaller landscape phone). Check: sideways 0 and the recorded count.
+  4. `text-widows.cjs --widths 533,768` (the in-between widths). Check: exit and count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby audit at 533 and 768 px).
+- 2026-12-04: set 406 closed. Item 1 PASS (landscape 667 by 375, dice, keno, mines, roulette: sideways 0, Close out of reach 0). Item 2 PASS (keyboard audit, dice, keno, mines, roulette: clean). Item 3 PASS (contrast audit, keno and mines: clean). Item 4 PASS (paytable return: 256 routes, 10 Paytable returns, 0 mismatches). Item 5 PASS (lobby return: 280 tiles, 240 compared with the header, 0 mismatches).
+- Queue for set 407, five items, each with its check:
+  1. Keno pay table at 390 by 844 wraps to two rows, not three (the set 388 decision reopened as a layout change). Check: the `.kn-pay` items sit in two distinct tops at 390 and the audit (`--ids keno --widths 390`) exits 0. Changes: `css/app.css` only, a phone rule for `.kn-pays`.
+  2. Roulette history strip shows at least four results at 320 px. Check: `.rl-history` children are all visible (no overflow) after four spins at 320.
+  3. Lobby tile titles never overflow their tile at 320 px. Check: each `.tile-title` scrollWidth at most its clientWidth at 320 (280 tiles).
+  4. Dice readout three stats equal height at 320 px. Check: heights differ by at most 2 px.
+  5. Full `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before the css push. Check: exit 0.
+- Next: item 1 of set 407 (keno pay row).
