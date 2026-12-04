@@ -35010,3 +35010,47 @@ Queue, each with its files and check:
   4. `node tools/ui/return-text.cjs --lobby` exit 0. Check: exit 0.
   5. `node tools/ui/return-text.cjs --paytable` exit 0. Check: exit 0.
 - Next: set 502 item 1 (the lobby at 320 px, viewport screenshot).
+
+### Set 502 results (2026-12-04)
+- Item 1, the lobby at 320 by 568 (viewport): read. No defect. The coin accent overlaps the hero frame by design.
+- Item 2, Keno, Mines and Crash at 1280 by 844 (viewport): read. No defect.
+- Item 3, the same at 1280 (Crash): read. No defect. (Covered by item 2's capture.)
+- Item 4, `return-text.cjs --lobby`: exit 0. Informational finding: tile "wrath" states 99% and its screen shows no return in the header (`NO RETURN ON SCREEN wrath tile 99%`). 12 screens have no return at all. Logged as set 503 item 1.
+- Item 5, `return-text.cjs --paytable`: 11 Paytables opened, 10 returns checked, 0 mismatches, exit 0. Pass.
+
+## Set 503 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. The Wrath screen states its return in the header, as its tile does (99%). Check: `node tools/ui/return-text.cjs --lobby` lists no `NO RETURN ON SCREEN wrath` line. If the header return is missing by design (a feature without a return note), record the reason instead and close the item.
+  2. The 12 screens with no return at all are listed in the notes, each with its reason (no return note, or a non-game). Check: the notes name all 12.
+  3. Read the Wrath screen at 390 px (viewport). Check: the note records each defect or "none".
+  4. `node tools/ui/tap-size.cjs --ids wrath --width 390` exit 0. Check: exit 0.
+  5. Standing: `node tools/ui/audit.cjs --ids wrath --widths 390` exit 0. Check: exit 0.
+- Next: set 503 item 1 (the Wrath header return).
+## Five-hundred-and-twenty-fourth set (2026-12-04): closes set 523; queues set 524 (12-digit balance header at 320, then tap, landscape and small-text checks)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 523 results: item 1 PASS: reduced motion on blackjack and crash: 0 infinite animations (default: 1 each). Item 2 PASS: dialog-widows at 390: 297 dialogs, 608 paragraphs, 0 one-word last lines. Item 3 PASS: picture-gap --min 10: 100 pictures, 0 closer than 10 px. Item 4 PASS: text-widows at 390 and 320: 3,109 paragraphs and titles, 0 one-word last lines. Item 5 PASS: fold-check at 390 by 844: 278 action buttons, 0 below the fold; 101 stages, 0 gaps outside 8 to 24 px. No css or js change this set.
+- Queue for set 524, five items, each with its check:
+  1. Header at 320 with a 12-digit balance (the accepted limit from set 513, 161 px wide): at 340 px and below, `.topbar .pill` gets `font-variant-numeric: tabular-nums` and `letter-spacing: -0.02em` in css/app.css. Check: with a 12-digit balance at 320 by 568 the header fits one row (height 60 px or less) by probe. If not, revert and park it under Blocked with the measurement.
+  2. Standing after item 1: `node tools/ui/audit.cjs --widths 320`. Check: exit 0.
+  3. Tap sizes on the lobby at 320: `node tools/ui/tap-size.cjs --width 320 --ids lobby`. Check: exit 0.
+  4. Landscape on the lobby and dice: `node tools/ui/landscape-check.cjs --ids lobby,dice`. Check: exit 0, or each finding recorded with its reason.
+  5. Small text on the lobby at 390 below 11 px: `node tools/ui/small-text.cjs --below 11 --ids lobby`. Check: the count is recorded; any text under 11 px is named by class.
+- Next: item 1 of set 524 (12-digit balance header at 320).
+
+### Set 503 results (2026-12-04)
+- Items 1 and 2, the 12 screens with no return in the header: decision, by design. The 12 are the seven Sins machines (envy, gluttony, greed, lust, pride, sloth, wrath), Gem Rush HD (gemhd), Girls, and the boosts (slotsboost, vaultboost, rouletteboost). The shared slot and table layouts put the tagline in the plaque and the return in the Paytable (the "Paytable" link at the top of each machine), not in the header. Their tiles still state the figure, and the Paytable check (`return-text.cjs --paytable`) covers the Paytables it can open. Rejected: adding a return line to every machine's header, a copy change in the games lane's slot layout for a figure the Paytable already states. Recorded, not changed.
+  - Follow-up in set 504 item 1: check that each of the 12 Paytables states the same figure as its tile.
+- Item 3, Wrath at 390 (viewport): read. No defect.
+- Item 4, `tap-size.cjs --ids wrath --width 390`: 8 targets, 0 under 44 px, exit 0. Pass.
+- Item 5, `audit.cjs --ids wrath --widths 390`: clean, exit 0. Pass.
+
+## Set 504 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Open the Paytable of each of the 12 screens named in set 503 and read its return figure against its tile. Check: the notes list each one with its figure; mismatches 0.
+  2. Read the Girls screen at 390 px (viewport). Check: the note records each defect or "none".
+  3. Read Gem Rush HD at 390 px (viewport). Check: as item 2.
+  4. Read Roulette Boost at 390 px (viewport). Check: as item 2.
+  5. Standing: `node tools/ui/audit.cjs --ids girls,gemhd,rouletteboost --widths 390` exit 0. Check: exit 0.
+- Next: set 504 item 1 (the Paytable figures of the 12 screens).
