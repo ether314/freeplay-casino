@@ -35699,3 +35699,17 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Dice game-head title is one line at 320 with a 120 percent root (Vision c): Range line count on the dice heading, equal to 1.
 - Vision still open: d (Progress card rows inside its box at 390), e (search field focus outline at least 2 px at 390).
 - Next: item 1 of set 578 (ENTER pill widths at 390).
+
+
+## Five-hundred-and-seventy-ninth set (2026-12-04): closes set 578; queues set 579 (Progress card rows, search focus outline, arcade stat boxes)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 578 results (no css or js change this set): item 1 PASS (Vision a): the six ENTER pills at 390 are each 103 px wide, spread 0. Item 2 PASS on corrected premise: the heading is not directly above the tiles; the order is heading, filters, search, tiles. Measured: heading to filters 16 px, filters to search 10 px, search to tiles 16 px; all between 8 and 24 px (the 240 px first reading was heading to first tile across the filters and search). Item 3 PASS (Vision c): the dice title "Dice Roll" is one line at 320 with a 120 percent root, 0 overflow.
+- Queue for set 579, three items, each with its check (start item 1 next):
+  1. Lobby Progress card rows stay inside the card at 390 (Vision d): probe each row's right edge is at or under the card's right edge, and the document has no sideways overflow.
+  2. Search field focus outline at least 2 px at 390 (Vision e): focus the field with the keyboard and read the computed outline width.
+  3. Arcade stat boxes at 390: `node tools/ui/arcade-hud.cjs --widths 390` exit 0.
+- Vision (new, to queue when set 579 closes):
+  a. Back link text stays on one line at 320 with a 120 percent root on the arcade route (check: Range line count on `a.back` is 1).
+  b. The Recent row's tiles have the same height at 390 (check: heights equal within 1 px).
+  c. The lobby hero paragraph stays at most 3 lines at 320 with a 120 percent root (check: Range line count on `.hero p` at most 3).
+- Next: item 1 of set 579 (Progress card rows at 390).
