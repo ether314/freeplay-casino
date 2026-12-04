@@ -28606,3 +28606,18 @@ Queue, each with its files and check:
   4. The roulette bet dock at 1024 by 768 does not cover the table's last row when scrolled to the bottom (probe, as in set 210).
   5. The keno bet dock at 1024 by 768 does not cover the last grid row when scrolled to the bottom (probe).
 - Next: Vision item 1 (the Gem Rush Spin at 1280 by 720).
+
+## Two-hundred-and-forty-first set (2026-12-04): the set 240 queue checked; one new finding queued first; five new items
+- Item 1, the Gem Rush Spin at 1280 by 720: 631 to 679 px, visible. Pass.
+- Item 2, the sticky-dock games at 1024 and 1280 (`audit.cjs --widths 1024,1280 --ids wheel,crash,mines,sicbo,pickthree`): exit 0 ("AUDIT: clean (5 game screens and the lobby)"). Pass.
+- Item 3, `landscape-check.cjs --viewports 1280x720`: exit 1. NEW FINDING: the Vault Rush Spin at 982 px on a 720 px screen (`vaultrush`). The lobby's first tile at 886 px is the landscape limit already recorded. Gem Rush is fine at this size. Queued as the first item below; not changed in this set.
+- Item 4, the roulette bet dock at 1024 by 768 scrolled to the bottom: 0 of 49 table cells under the dock. Pass.
+- Item 5, the keno bet dock at 1024 by 768 scrolled to the bottom: 0 of 82 grid cells under the dock. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items (each with its check):
+  1. The Vault Rush Spin at 1280 by 720: measure its bottom, its stage's height and the stage's bottom against 720, then find which block sets the height (probe the children as in set 210); a fix in the ui lane's own CSS that brings Spin inside 720 px without shrinking the reels below their current size, or a recorded limit with the figures.
+  2. `landscape-check.cjs --viewports 1024x768,1280x720` re-run after item 1: vaultrush no longer listed, or recorded.
+  3. `audit.cjs --ids vaultrush --widths 320,390,1280` exits 0 after item 1.
+  4. The Vault Rush Spin at 1024 by 768 (a tablet landscape): probe its bottom against 768.
+  5. The Vault Rush Spin at 1280 by 800 (a laptop): probe its bottom against 800.
+- Next: Vision item 1 (the Vault Rush stage's height and Spin at 1280 by 720).
