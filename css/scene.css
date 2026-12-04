@@ -838,6 +838,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-32.webp') 1x, url('../assets/machine/coin-stack-3-48.webp') 1.5x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
 @media (max-resolution: 2.49dppx) and (max-width: 900px) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-32.webp') 1x, url('../assets/machine/coin-stack-3-48.webp') 1.5x, url('../assets/machine/coin-stack-3-64.webp') 2x); } }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: url('../assets/machine/coin-stack-3-48.webp'); } }
+/* queue 430 item 33 (art lane, cross-lane change for the ui lane, 2026-12-04): the TOTAL BET three-coin stack at density 3 to 3.99 on 601 to 760 px landscape windows (90 to 120 device px). The 80 copy read 38.4 to 39.0 dB there. coin-stack-3-128.webp (lossless, tools/assets/coin-stack-3-128-lossless.py) takes that band. */
+@media (min-width: 601px) and (max-width: 760px) and (max-height: 500px) and (min-resolution: 3dppx) and (max-resolution: 3.99dppx) { .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: url('../assets/machine/coin-stack-3-128.webp'); } }
 
 .stage.machine-gem-rush.boost .hud-cell.bet::before { filter: hue-rotate(-14deg) saturate(1.2); }
 
