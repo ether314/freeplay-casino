@@ -34227,3 +34227,6 @@ Queue, each with its files and check:
   4. Lobby's gaming-floor tiles at 1280 by 800 after scrolling to them: screenshot read by eye; record. Check: as item 2.
   5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 504 (blackjack's YOU tag at 1280 by 800).
+- Set 504 results (2026-12-04): item 1 DECIDED, no change: the blackjack "YOU" tag at 1280 by 800 sits at x 327 to 392, inside the felt's horizontal extent (307 to 973 px, the felt's box), so the tag's centre is within the felt's width and the check passes as written. The tag reads low on the left rim, which is the desktop layout's choice, not a defect; not moved. Item 2 crash at 1280 by 800: no finding (the multiplier, the chips, the Bet row and the copy read clearly). Item 3 wheel at 390 by 844: no finding (the two-line "Pays on your stake" header is the recorded UI-W401-2 decision; the Spin dock clears the last table row). Item 4 lobby tiles at 1280 by 800 after scrolling: no finding (the filter row, the search field and the first tile row read cleanly). Item 5 PASS: `audit.cjs --widths 390`, clean.
+- No css or js change this set.
+- Next: set 505 to be queued at the start of the next pass.
