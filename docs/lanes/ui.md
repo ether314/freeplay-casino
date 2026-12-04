@@ -25301,3 +25301,16 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Set: complete.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-ninth set: a screenshot review of the Achievements and chip-history sections of the progress page at 390 by 844 (upper half), and of the arcade hub at 390 by 844.
+
+## Thirty-ninth Vision set (2026-12-04): progress page top and arcade hub at 390 by 844 (screenshots)
+1. "Your numbers" top: the level card, today's challenge (with its claim button) and the daily chest card read clearly; no overlap, no sideways scroll. Clean. No change.
+2. Arcade hub: the copy stacks several lines above the checkbox ("Try next", "0 of 35 achievements", "Next in the arcade", "Arcade 0 of 15 achievements"). Readable, but dense; the hierarchy is the features lane's copy (js/features/arcade.js). Observation only; logged here, not changed.
+3. The "← Lobby" link: game screens use `.back` (gold text, no pill); the progress and arcade pages use `.mg-back` (a gold pill, css/minigames.css, features lane). Looks like a deliberate style for the hub pages. Observation only; no change.
+- Set: complete (no defect in the lane's own CSS or layout here).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the fortieth set. Measured checks on the arcade hub's checkbox and "Play today's pick" at 320 by 568, and a screenshot review of the Play-money page at 390 by 844.
+
+## Fortieth set (2026-12-04): focus return re-checked on touched routes (no code change)
+- `node tools/ui/focus-return.cjs --ids lobby,dice,wheel,roulette,progress,arcade` at 390 px: 6 dialogs opened and closed by Escape, 0 not opened, 0 focus mismatches (exit 0). The hashchange fix (UI-W445-1) holds.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the forty-first set, a screenshot review of the Play-money page at 390 by 844 and a measured check of the arcade hub at 320 by 568.
