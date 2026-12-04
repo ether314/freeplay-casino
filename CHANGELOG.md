@@ -200,9 +200,13 @@ In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line o
 
 On a desktop window at least 901 px wide and 901 px high with a screen density from 1.1 to 1.49 (1920 by 1080 at 1.25x, for example), the Gem Rush SPIN pill now draws from a lossless 216 px copy, and the Boost pill from its 192 px copy. The base pill's 128 px copy was stretched to about 1.35 times its size there and read under 39 dB; the new copy reads 50 dB. Layout does not change.
 
+## Art lane: the Gem Rush Boost SPIN pill and the reel symbols are sized for 1x desktops
+
+On a 1x desktop window at least 901 px wide and 901 px high (1920 by 1080 at 1x, for example), the Gem Rush Boost SPIN pill now draws from a lossless 144 px copy. Its 128 px copy was stretched to about 1.08 times its size there and read 40.8 dB; the new copy reads 43.2 dB. On the same windows the reel's sharp symbols draw from their 160 px copies instead of the 224 px copies. The 224 copies were 1.53 times the box, over the size limit, while the 160 copies are 1.10 times and read 42 to 46 dB. The diamond's 160 copy reads 40.6 dB there, just under the 41 dB target and over the 39 dB bar. The reel downloads less on those windows, and the symbols carry a little less detail than the 224 copies would have shown (the diamond's 224 copy reads 50.6 dB at that box). Layout does not change.
+
 ## Art lane: the reel symbols read sharper at 145 to 224 px
 
-The six sharp reel symbols (ruby, topaz, amethyst, emerald, crown, bars) and the diamond now draw from 160 and 224 px copies in place of the 192 px copy on reel boxes from 145 to 224 device px. On a 1280 by 720 window at 2x the 192 copies read under 39 dB; the new copies read 41 dB or better across their range. Layout and timing do not change.
+The six sharp reel symbols (ruby, topaz, amethyst, emerald, crown, bars) and the diamond now draw from 160 and 224 px copies in place of the 192 px copy on reel boxes from 145 to 224 device px. On a 1280 by 720 window at 2x the 192 copies read under 39 dB; the new copies read 41 dB or better at the sizes checked, except the diamond's 160 copy, which reads 40.6 dB at 146 px (above the 39 dB bar). Layout and timing do not change.
 
 ## Art lane: the Gem Rush title plaque is sized to its screen
 
