@@ -31050,4 +31050,6 @@ Queue, each with its files and check:
 - Next: item 2 (the tile frame's non-text contrast at 1280 px).
 - 2026-12-04: Vision 94 PASS: opening 'Your numbers' at 390 by 844 moves focus inside the dialog (onto Save). Vision 97 PASS: the 'Skip to games' link is on screen when focused (top 8 px, 146 px wide at 390 by 844).
 - Open in set 311: 95 (Back link at 320), 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 95.
+- 2026-12-04: Vision 95 PASS: the game screens' back link (text '← Lobby') is visible at the top (top 139 px) at 320 by 568 on roulette, dice, keno, crash, mines, slots.
+- Open in set 311: 96 (win banner text in the DOM), 98 (roulette history name). Next: Vision 96.
 
