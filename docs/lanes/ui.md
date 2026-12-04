@@ -27648,4 +27648,6 @@ Queue, each with its files and check:
 - Next: eightieth-set item 2 (Featured card clear of the search field at 390 and 1280).
 - Eightieth item 2 PASS: the Featured card and the search field do not overlap at 390 (card 485 to 574; search 1463 to 1509) or at 1280 (card 243 to 336; search 824 to 870).
 - Next: eightieth-set item 3 (grid column widths equal at 1024).
+- Eightieth item 3 PASS (1024): three tiles per row, all 309 px wide, spread 0 across 94 rows.
+- Next: eightieth-set item 4 (count line announced once per change: aria-live polite and set only when the query changes).
 
