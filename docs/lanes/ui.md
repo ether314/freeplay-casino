@@ -30664,3 +30664,17 @@ Queue, each with its files and check:
 - Item 2, `audit.cjs contrast --report` (background, waited on by pid, then read once): "CONTRAST: clean (564 screens at 390, 1280 px)", DONE exit 0. Pass; no change.
 - Items 1, 3, 4, 5: item 1 still no features reply; items 3 and 5 carried to the next set.
 - Next: item 3 (the shortest last line of two-line tile blurbs at 390 px).
+
+## Three-hundred-and-forty-seventh set (2026-12-04): blurb last lines and the no-match clear control pass; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, cross-lane.md: still no features reply on the progress card. Recorded: no reply.
+- Item 3, the shortest last line of the 274 two-line tile blurbs at 390 px: no one-word last line (0). The shortest are "96% return" and "102% return" (two tokens, which read as a unit). Pass; no change.
+- Item 5, the no-match clear control (typed "zzqqxx", no matches) at 390 px: 138 by 46 px, above 44 px. Pass; no change.
+- Item 4 (audit): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the game search input's keyboard focus ring at 390 px (Tab to the input): a visible outline against the lobby background. Check: outline width and colour measured; a change only if it is under 2 px or matches the background.
+  3. Vision: the selected category chip (`.filter.on`, dark brown text on brass) contrast at 390 px. Check: the ratio measured against WCAG 4.5:1; a change only if below 4.5.
+  4. Vision: `.tile-title` line counts at 390 px: how many titles run to three lines, and whether the tallest tile sets its row height. Check: the count and the row height recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (search input focus ring at 390).
