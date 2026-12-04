@@ -31675,3 +31675,18 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 on the merged main. Check: exit recorded.
   5. `node tools/ui/picture-gap.cjs --min 10` once more after any css change. Check: exit recorded (standing).
 - Next: item 2 (tap sizes on the play screens at 320 px).
+
+## Four-hundred-and-eighth set (2026-12-04): tap sizes at 320 px 0 under 44 px on the play screens; contrast and layout audits clean on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `tap-size.cjs --ids slots,roulette,dice --width 320 --height 568`: exit 0; 75 pointer targets checked; 0 under 44 px. Pass.
+- Item 3, `audit.cjs contrast --ids slots,roulette`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass (covers the set 382 to 385 colour rules on the play screens).
+- Item 4, `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390`: exit 0 on the merged main, "AUDIT: clean". Pass.
+- Item 5, `picture-gap.cjs`: run in set 403 (0 under 10 px); no css change since, so not re-run.
+- Item 1: no features reply on the progress card. No css change this set.
+- Queue for set 409, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 533,768` (the phone-to-tablet step widths). Check: exit recorded.
+  3. `landscape-check.cjs --ids lobby --viewports 667x375` (the smaller landscape phone). Check: sideways 0 and the recorded count.
+  4. `text-widows.cjs --widths 533,768` (the in-between widths). Check: exit and count recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the lobby audit at 533 and 768 px).
