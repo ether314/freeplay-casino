@@ -37,8 +37,8 @@ srv.listen(0, '127.0.0.1', async () => {
     const pg = await ctx.newPage();
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
-    // FREEZE=1 (default): pause the page's animations (the hero gems float) so each capture reads the same drawn size
-    if (process.env.FREEZE !== '0') await pg.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
+    // FREEZE=1 (default): pause the page's animations at time 0 (the hero gems float) so each capture reads the same drawn size and position
+    if (process.env.FREEZE !== '0') await pg.evaluate(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = 0; })); // at time 0, so every run reads the same frame (a pause at a random phase moved the gem 10 px in some runs)
     if (CLICK) { await pg.getByText('Paytable', { exact: true }).first().click().catch(() => {}); await pg.waitForTimeout(1500); }
     if (SCROLL_PX) {
       // one fixed scroll (e.g. 400 px): the first screen after a known scroll, for the lazy tiles
