@@ -35425,3 +35425,33 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   5. Standing: `node tools/ui/audit.cjs --ids arcade --widths 390` exit 0. Check: exit 0.
 - Next: set 513 item 1 (return-text on the lobby).
 
+
+
+## Five-hundred-and-thirty-seventh set (2026-12-04): closes the set 536 Vision list; queues set 538 (lobby tile press, then the next Vision pass)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 536/537 results on the five Vision items: item 1 DECIDED (set 532 stays: "Your numbers" keeps its label; no change). Item 2 PASS: desktop lobby at 1280 by 800: hero card and claim card both top at 83 px, both 276 px tall. No change. Item 3 NOT MEASURED: a press probe on the lobby's `.tile` cards at 390 found no tiles after 1.5 s (the probe re-queried the DOM; the tiles were not present for the first query). Re-check in set 538. The arcade has no tiles: it is a table of links (js/features/arcade.js), so the press item is for the lobby cards only. Item 4 PASS: return-text --lobby: 254 tile returns checked, 240 against the header and 5 against the note, 0 mismatches. Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 538, three items, each with its check:
+  1. Lobby tile press at 390: fix the probe (wait for `.tile` with `page.waitForSelector('.tile')` before reading), then check the transform on press for three tiles (`scale` below 1). Check: a non-identity transform on press for each.
+  2. If item 1 shows no press feedback, the tile `:active` rule (css/app.css UI-W232-2) is the place to fix. Check: item 1 passes after the fix, and `node tools/ui/audit.cjs --widths 390` exits 0.
+  3. Vision pass: write five new items from the lane goal, each with its check, if items 1 and 2 are done.
+- Next: item 1 of set 538 (the lobby tile press probe with waitForSelector).
+
+
+## Five-hundred-and-thirty-eighth set (2026-12-04): closes set 538 item 1 (parked); queues set 539 (lobby tile press via a visible tile, and checks)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 538 result: item 1 PARKED under Blocked (two probe attempts, the evidence below). Tried: (1) a press probe that re-queried `.tile` after scrolling: no tiles at 390 after 1.5 s; (2) a probe that waits for `.tile` with waitForSelector, then scrolls: the tile list is empty by index 0 after the first scroll, so the lobby appears to render tiles lazily. Next step is to read js/main.js for the lobby tile render before any CSS change. Not a CSS fault as far as is known.
+- Queue for set 539, three items, each with its check:
+  1. Read the lobby tile render in js/main.js (the lazy or paged tile list) and record how tiles mount: `grep -n "tile" js/main.js js/lobby.js`. Check: the note says how many tiles mount at first paint and when more mount; no code change in this item.
+  2. Press probe using only the first mounted tile, with no scrolling: `node <scratchpad>/press538.cjs` modified to press `.tile` at index 0 without scrolling it. Check: a non-identity transform on press. If the transform is identity, the fix is the `.tile:active` rule (css/app.css UI-W232-2); record before changing it.
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 539 (read how lobby tiles mount).
+
+
+## Five-hundred-and-thirty-ninth set (2026-12-04): closes set 539 item 1; queues set 540 (lobby tile press, from the tile list, and the standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 539 item 1 result: js/lobby.js (around line 430) builds each tile at once; only the tile's art is lazy (an IntersectionObserver swaps an `.art-slot` placeholder for the art when the slot nears the screen, with a 600 px margin). So the `.tile` elements should exist from the start. The probe still saw no `.tile` at index 0 after a scroll at 390 px, and that is not explained yet. Not a CSS fault as far as is known. Next: count `.tile` before and after the scroll in the probe (one line of output) before changing either the probe or the CSS.
+- Queue for set 540, three items, each with its check:
+  1. Count `.tile` at 390 before and after one scrollIntoView, and log any element that leaves the DOM (a route re-render or a filter reset). Check: the counts are recorded; the cause is named.
+  2. Press probe on the first mounted tile without scrolling it. Check: a non-identity transform on press. If identity, record it before changing the `.tile:active` rule (css/app.css, UI-W232-2).
+  3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 540 (count tiles before and after a scroll).
