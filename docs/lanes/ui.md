@@ -23920,3 +23920,7 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 4. Lobby: the lobby's H2 and the progress page's H1 are the only H1 in their pages. Check: one H1 per route (lobby, progress).
 5. Game screens: each game page has one H1. Check: count H1 on dice, roulette, slots.
 - Next: UI-W427-2 (progress H3 after H1: skipped level decision).
+## UI-W382 result (2026-12-04): fifth Vision set, item 4
+- Keyboard audit at 390 px (portrait, after the landscape CSS): KEYBOARD clean across 281 screens. Exit 0. Pass; the landscape rules do not reach portrait.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fifth-set item 1 (Paytable Close buttons inside 390 px at 844 by 390).
