@@ -26075,3 +26075,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. The "Jump to the games" button at 390 px sits centred under the hero (offset under 4 px from the viewport centre).
   5. Dice's "½", "2×" and "Clear" bet buttons at 390 px are each at least 44 px tall (probe the buttons in the bet row).
 - Next: the hundred-and-twentieth set, Vision item 1 (dice stat tile label line counts at 390 px).
+
+## Hundred-and-twentieth set (2026-12-04): Vision item 1 decided (dice stat tile labels at 390 px): no change
+- Measured on dice at 390 by 844: "MULTIPLIER" renders on 1 line, "PAYOUT ON WIN" and "PROFIT ON WIN" on 2. The three values all top at 662 px, on one row. So the values align; only the labels differ in line count.
+- The `.label` rule is shared (css/app.css:89: 13 px, 0.16em tracking, used by many games and the lobby). Changing it to force a line count would touch every game that uses it, for a unevenness that does not move any value or control. Decision: keep the rule; no change. The item's check is met in the form that matters (values aligned, no clipped control). Rejected: shortening the labels, which is copy owned by the games lane (js/games/dice.js).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-twenty-first set, Vision item 2 (the stat-tile label line counts across three other games at 390 px, recorded as a table).
