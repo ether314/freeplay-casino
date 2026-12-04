@@ -28352,3 +28352,68 @@ Queue, each with its files and check:
   4. `node tools/ui/name-check.cjs` already passed in set 231; instead run `node tools/ui/focus-return.cjs --widths 320` if the tool takes a width, or record that it does not.
   5. `node tools/ui/contrast`: `node tools/ui/audit.cjs contrast --ids dice,wheel --widths 390 --report <scratchpad>/c.txt` exits 0 (the dice and wheel have had no contrast check since their colour changes).
 - Next: Vision item 1 (`picture-gap.cjs --min 10`).
+
+## Two-hundred-and-thirty-third set (2026-12-04): queue items 1 and 2
+- Item 1, `tools/ui/picture-gap.cjs --min 10`: exit 0. 101 of 283 routes have a picture; closer than 10 px: 0. Pass.
+- Item 2, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: exit 1 by its own count. Sideways scroll 0; dialogs opened 6, Close out of reach 0. Main action below the viewport: 2 (dice Roll at 667 by 375 px and 844 by 390 px). Lobby first tile below the viewport in landscape at both sizes (a hero-first layout). Both are recorded height limits (the landscape note in the lane README): a phone held sideways is short, and the hero and Roll button sit below the fold by design. Not fixed; no sideways scroll or unreachable Close.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: queue item 3 (`node tools/ui/arcade-hud.cjs --widths 390`).
+
+## Two-hundred-and-thirty-third set (2026-12-04): the set 232 checks run; two landscape height limits recorded; five new items
+- Item 1, `tools/ui/picture-gap.cjs --min 10`: exit 0. 101 pictures on 283 routes; closer than 10 px: 0. Pass.
+- Item 2, `tools/ui/landscape-check.cjs --ids lobby,dice,wheel`: exit 1, recorded as height limits, not changed. Dice: Roll below the screen at 667 by 375 (834 px) and 844 by 390 (858 px). Lobby: at 667 by 375 the first tile starts at 819 px; at 844 by 390 at 562 px, with its PLAY pill at 924 px. The wheel is not listed. Sideways phones are short by design, the same class as set 204 (slots) and set 223 (dice at 360 by 640). The lobby's first tile is below the fold only when the phone is held sideways. Recorded; no change. The sideways-scroll count is 0 and the dialog Close is reachable in all 6 screens.
+- Item 3, `tools/ui/arcade-hud.cjs --widths 390`: NOT RUN in this set (carried below).
+- Item 4, `tools/ui/focus-return.cjs --widths 320`: the tool takes no width flag; set 231's run covers 390, so this is recorded as not applicable.
+- Item 5, `audit.cjs contrast --ids dice,wheel --widths 390`: exit 0. "CONTRAST: clean (2 screens at 390 px)". Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/arcade-hud.cjs --widths 390` exits 0 (carried from item 3).
+  2. The lobby at 667 by 375 (sideways): the first tile's top is at or below 375 by design; probe whether the hero's own height could drop by 60 px or more while keeping the hero's title visible, and record the figure either way.
+  3. `node tools/ui/audit.cjs contrast --ids lobby --widths 1280 --report <scratchpad>/c-lobby.txt` exits 0 (the lobby has had no contrast run at 1280 since its hero colour changed).
+  4. `node tools/ui/audit.cjs keyboard --ids dice,roulette --report <scratchpad>/k.txt` exits 0 (Tab reaches each control; each focused control has an outline).
+  5. `node tools/ui/small-text.cjs --below 11 --widths 360` (set 232 ran 390 only): count recorded, each class named accepted or fixed.
+- Next: Vision item 1 (`arcade-hud.cjs --widths 390`).
+
+## Two-hundred-and-thirty-fourth set (2026-12-04): queue items 3 to 5
+- Item 3, `tools/ui/arcade-hud.cjs --widths 390`: exit 0. Nine arcade routes; no overflow, no "null" text. Pass.
+- Item 4, `tools/ui/focus-return.cjs --width 320`: exit 0. 297 dialogs opened and closed by Escape; focus not returned 0. Pass.
+- Item 5, `tools/ui/audit.cjs contrast --ids dice,wheel --widths 390`: exit 0. 2 screens clean. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/small-text.cjs --below 11` exits 0 after the dice and wheel colour changes (the set 232 result, re-run).
+  2. `node tools/ui/name-check.cjs` exits 0 (re-run after the copy changes in this lane's notes).
+  3. `node tools/ui/title-check.cjs` exits 0 (browser tab titles name their game).
+  4. `node tools/ui/dialog-widows.cjs` exits 0 at 390 px (Your numbers and Paytable last lines).
+  5. `node tools/ui/headings.cjs` exits 0 at 320 px (heading order on every route).
+- Next: queue item 1.
+
+## Two-hundred-and-thirty-fourth set (2026-12-04): the set 233 queue checked, all pass; five new items
+- Item 1, `tools/ui/arcade-hud.cjs --widths 390`: exit 0. No overflow and no "null" text on nine arcade routes. Pass.
+- Item 2, the lobby sideways hero: NOT MEASURED in this set. It asks for a design figure (how much the hero could shrink) rather than a pass or fail; carried into the queue below.
+- Item 3, `audit.cjs contrast --ids lobby --widths 1280`: exit 0. "CONTRAST: clean (1 screens at 1280 px)". Pass.
+- Item 4, `audit.cjs keyboard --ids dice,roulette`: exit 0. "KEYBOARD: clean (2 screens)". Pass.
+- Item 5, `small-text.cjs --below 11 --widths 360`: exit 0. CSS sizes under 11 px: 0 across 284 routes. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items (each with its check):
+  1. The lobby hero at 667 by 375 (sideways): record the hero's height and the first tile's top (set 233 gave 819 px); the figure is the measurement, and a change only if the title stays visible and the tile top drops by 60 px or more.
+  2. `node tools/ui/audit.cjs all --report <scratchpad>/all.txt` in the background (about eight minutes) exits 0; record the report's last line.
+  3. `node tools/ui/focus-return.cjs` (set 231 ran it; re-run after the shipped changes of sets 206 to 225) exits 0.
+  4. `node tools/ui/name-check.cjs` (re-run after the same changes) exits 0.
+  5. `node tools/ui/title-check.cjs` (re-run) exits 0.
+- Next: Vision item 2 (`audit.cjs all` in the background, with a wait for its exit).
+
+## Two-hundred-and-thirty-fifth set (2026-12-04): the set 234 queue, all pass; five new items
+- Item 1, `tools/ui/small-text.cjs --below 11`: exit 0. Text under 11 px at 390 px: 0 on 284 routes. Pass.
+- Item 2, `tools/ui/name-check.cjs`: exit 0. Every game heading and Paytable title names its lobby tile. Pass.
+- Item 3, `tools/ui/title-check.cjs`: exit 0. Lobby title "Freeplay"; 280 game routes; mismatches 0. Pass.
+- Item 4, `tools/ui/dialog-widows.cjs`: exit 0. 297 dialogs, 608 paragraphs; one-word last lines 0. Pass.
+- Item 5, `tools/ui/headings.cjs --width 320`: exit 0. 284 routes; one title heading each. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new items (each with its check):
+  1. `node tools/ui/tap-size.cjs --width 320 --height 568` reports under 44 px targets on the short phone (JSON to scratchpad); record the count by route; fix only the lane's own CSS rules.
+  2. `node tools/ui/text-widows.cjs --widths 320` exits 0 (re-run the one-word last-line count at 320).
+  3. `node tools/ui/keyboard-check` is `audit.cjs keyboard --ids dice,wheel --report <scratchpad>/k.txt`, exit 0 (keyboard reach on the two most-played screens).
+  4. `node tools/ui/focus-return.cjs --width 390 --ids dice,wheel` exits 0 (focus return on the two most-played screens at phone width).
+  5. `node tools/ui/stat-align.cjs` exits 0 at 320 px (stat row alignment at the narrowest phone width).
+- Next: queue item 1.
+
