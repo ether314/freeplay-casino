@@ -31136,4 +31136,6 @@ Queue, each with its files and check:
   - Vision 107: on a 1920 by 1080 desktop, the lobby's tile grid shows at least four columns. Check: count the tile columns at 1920 by 1080 is four or more.
   - Vision 108: the roulette Spin button has an accessible name that includes the bet total when a bet is placed. Check: after one chip, the Spin's `aria-label` or text includes the total, or the total is announced in the bet line.
 - Next: Vision 104.
+- 2026-12-04: Vision 104 PASS: the sound toggle reads aria-pressed false after a click and after a reload (state saved). Vision 105 PASS: a Paytable scrolled to 104 px reopens at 0. Vision 106 PASS: after choosing a filter, focus stays on the filter. Vision 107 DECISION, no change: the lobby shows 3 tile columns at 1920 by 1080 (first row 3 of 280). Cause: `.view` is capped at 1060 px (`css/app.css` line 140), and four tiles at the 250 px minimum need 1060 px of grid. Keeping 250 px keeps the ENTER pill on one line (UI-L301 notes). Widening the view would change every screen; not done.
+- Open in set 313: 108 (roulette Spin name with the bet total). Next: Vision 108.
 
