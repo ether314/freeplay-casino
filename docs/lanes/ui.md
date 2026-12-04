@@ -36075,3 +36075,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby's search field keeps its placeholder one line at 390 with a 120 percent root (check: canvas text width at most the field's content width).
   c. The arcade `.mg-stat span` labels keep one line at 320 with a 120 percent root on all nine routes (check: Range line count on each is 1; the set 585 probe at 120 percent is the baseline).
 - Next: item 1 of set 594 (jump name overflow at 320).
+
+
+## Five-hundred-and-ninety-eighth set (2026-12-04): closes set 598; queues set 599 (crash and roulette headings at 390, standing audit)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 598 results (no css or js change this set): item 1 PASS: the Recent chip labels at 390 with a 120 percent root take 1 or 2 lines each (max 2, within the limit). Item 2 PASS: the first six lobby tile titles at 320 with a 120 percent root take 1 line each. Item 3 PASS: the arcade route at 320 has 0 sideways scroll.
+- Queue for set 599, three items, each with its check (start item 1 next):
+  1. Crash heading one line at 390 with a 120 percent root: Range line count on the route's first `h1`, `h2` or `.game-head .title` is 1.
+  2. Roulette heading one line at 390 with a 120 percent root: the same check on `#/roulette`.
+  3. Standing audit: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+- Next: item 1 of set 599 (crash heading at 390 with a 120 percent root).
