@@ -32406,3 +32406,19 @@ Queue, each with its files and check:
   4. Title check after the merges. Check: `node tools/ui/title-check.cjs`, exit 0.
   5. Layout audit on the merged main at 390 px. Check: `node tools/ui/audit.cjs --widths 390`, exit 0.
 - Next: item 1 of set 440 (lobby contrast after the merges).
+
+## Four-hundred-and-forty-third set (2026-12-04): closes set 440; all five pass; queues set 441
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs contrast --ids lobby`, clean at 390 and 1280 px.
+- Item 2 PASS: `arcade-hud.cjs --widths 390`, 9 routes, no overflow or null text.
+- Item 3 PASS: `dialog-widows.cjs`, 297 dialogs, 0 one-word last lines.
+- Item 4 PASS: `title-check.cjs`, 280 game routes, 0 mismatches.
+- Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 441, five items, each with its check:
+  1. Keyboard on every arcade route. Check: `node tools/ui/audit.cjs keyboard --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
+  2. Focus return on the arcade routes' paytables at 390 px, where they have one. Check: `node tools/ui/focus-return.cjs --width 390 --ids catch,dig,echo`, exit 0 or a recorded limit.
+  3. Small text on the arcade routes at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids catch,dig,echo,lockpick,memory,reaction,stack,strike,whack`, exit 0.
+  4. Tap sizes at 1280 px on the play screens. Check: `node tools/ui/tap-size.cjs --width 1280 --ids dice,keno,roulette`, exit 0.
+  5. Return text on game paytables after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+- Next: item 1 of set 441 (keyboard on the arcade routes).
