@@ -30539,3 +30539,15 @@ Queue, each with its files and check:
 - Item 3, hover shine at 390 px: the shine's bottom is at 535 px and the title starts at 549 px, so the shine does not overlap the title text. Pass.
 - Items 1, 4 and 5: item 1 waits on the features lane; item 4 passes after the 334 change (set 334 audit); item 5 (featured focus ring) carried.
 - Next: item 5 (featured card focus ring at 390).
+
+## Three-hundred-and-thirty-sixth set (2026-12-04): featured focus ring passes; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 5, featured card with keyboard focus at 390 px: a solid 2 px pale-gold outline (rgb 248, 223, 156), clearly visible on the dark card. Pass.
+- Queue closed: items 2, 3 and 5 done (334, 335, 336); item 4 passes after the 334 change; item 1 waits on the features lane.
+- Next queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the ENTER button's focus ring (`:focus-visible`) at 390 px with keyboard focus on a tile's ENTER: visible outline against the brass. Check: screenshot and review recorded.
+  3. Vision: the pressed state on the filter chips (`.filter:active`) at 390 px: the same 2 px pattern as ENTER, if it reads as a press. Check: measured offset recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the Clear search button's pressed state at 390 px (`.no-match-clear:active`). Check: measured offset recorded.
+- Next: item 2 (ENTER keyboard focus ring at 390).
