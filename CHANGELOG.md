@@ -1,3 +1,14 @@
+## UI lane: Dice's Roll button clears the fold on a 390 by 844 phone
+
+At 390 by 844 the Roll button ended one pixel below the top of the fold's edge; the bet panel's top margin is now 8 px at phone heights (was 16 px), so Roll ends at 835 px. Layout, picture gap and keyboard checks on Dice all pass.
+## UI lane: Dice's Roll button sits above the phone fold
+
+On a 390 by 844 phone, Roll for Dice ended 1 px above the fold, so the fold check flickered and Roll had no room to spare. The bet panel's top margin is 8 px on phones now, and Roll ends 8 px higher.
+
+## UI lane: The lobby's tile blurbs are set in the lobby's serif
+
+The blurb under each game's name now uses the lobby's EB Garamond, at 14 px, as the lobby's prose does. Two lines still fit each tile, and fewer blurbs run to three lines on a phone.
+
 ## UI lane: The search box keeps room for its clear control
 
 When a search has a query, the box keeps 36 px on its right, so the clear control no longer sits over the typed text. An empty box looks the same.
@@ -185,6 +196,10 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Gem Rush Boost frame is sized to its screen
+
+The Boost frame around the reels now comes from a copy sized for the screen's density and for the short desktop windows, as the base frame does. On a 1x screen it downloads 10 KB instead of 37 KB, and on a 2x screen 26 KB. A 3x phone downloads 39 KB, 2 KB more than before, and a 4x screen 45 KB. Every size reads at least 41 dB against the frame it replaces, and the frame looks the same.
+
 ## Art lane: the Gem Rush cabinet frame is sized to its screen
 
 The gold frame around the reels now comes from a copy sized for the screen's density and for the short desktop windows, where the stage zooms out. On a 1x or 1.5x screen it downloads 9 to 18 KB instead of 38 KB, and on a 2x screen 18 to 27 KB. A 1x short window downloads 20 KB. The 3x phone's copy is 39 KB, the same as before. Only a 4x screen downloads more, 46 KB. Every size reads at least 41 dB against the frame it replaces, and the frame looks the same.
