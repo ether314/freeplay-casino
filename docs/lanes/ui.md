@@ -33880,3 +33880,29 @@ Queue, each with its files and check:
   4. Lobby first tile at 844 by 390 re-measured after main moved. Check: probe `.tile` top; compare with the 1525 px in cross-lane.md; record.
   5. Standing: `node tools/ui/audit.cjs --widths 390` clean. Check: exit 0.
 - Next: item 1 of set 491 (dice and mines at 667 by 375).
+
+## Four-hundred-and-ninety-fourth set (2026-12-04): closes set 491; all five pass; queues set 492
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 491 results: item 1 PASS: `landscape-check.cjs --ids dice,mines --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach. Item 2 PASS: keno's Play bottom 378 px at 844 by 390. Item 3 PASS: roulette's primary bottom 378 px at 844 by 390. Item 4 MEASURED: the lobby's first tile is at 562 px at 844 by 390 (the 1525 px in cross-lane.md is the 390 by 844 portrait figure, a different width). Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 492, five items, each with its check:
+  1. Roulette in landscape at 667 by 375: `node tools/ui/landscape-check.cjs --ids roulette,keno --viewports 667x375`, record the height limits.
+  2. Lobby at 390 by 844: first tile top re-measured after main moved (the 1525 px figure). Check: probe `.tile` top; record in the notes.
+  3. Keyboard on roulette and keno at 390 px: `node tools/ui/audit.cjs keyboard --ids roulette,keno --report` exit 0.
+  4. Focus return on dice and mines at 390 px: `node tools/ui/focus-return.cjs --width 390 --ids dice,mines` exit 0.
+  5. Standing: `node tools/ui/fold-check.cjs` 0 folds at 390 by 844.
+- Next: item 1 of set 492 (roulette and keno at 667 by 375).
+
+## Four-hundred-and-ninety-fourth set (2026-12-04): closes set 491; all five pass; queues set 492
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 491 results: item 1 PASS: `landscape-check.cjs --ids dice,mines --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach. Item 2 PASS: keno's Play bottom 378 px at 844 by 390. Item 3 PASS: roulette's primary bottom 378 px at 844 by 390. Item 4 MEASURED: the lobby's first tile is at 562 px at 844 by 390 (the 1525 px in cross-lane.md is the 390 by 844 portrait figure, a different width). Item 5 PASS: `audit.cjs --widths 390`, clean on 280 game screens and the lobby.
+- No css or js change this set.
+- Queue for set 492, five items, each with its check:
+  1. Roulette in landscape at 667 by 375: `node tools/ui/landscape-check.cjs --ids roulette,keno --viewports 667x375`, record the height limits.
+  2. Lobby at 390 by 844: first tile top re-measured after main moved (the 1525 px figure). Check: probe `.tile` top; record in the notes.
+  3. Keyboard on roulette and keno at 390 px: `node tools/ui/audit.cjs keyboard --ids roulette,keno --report` exit 0.
+  4. Focus return on dice and mines at 390 px: `node tools/ui/focus-return.cjs --width 390 --ids dice,mines` exit 0.
+  5. Standing: `node tools/ui/fold-check.cjs` 0 folds at 390 by 844.
+- Next: item 1 of set 492 (roulette and keno at 667 by 375).
+- Set 492 item 1 PASS (2026-12-04): `landscape-check.cjs --ids roulette,keno --viewports 667x375`, 0 sideways, 0 actions below the viewport, 0 dialogs with Close out of reach.
+- Next: item 2 of set 492 (lobby first tile at 390 by 844, re-measured).
