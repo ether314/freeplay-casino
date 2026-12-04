@@ -29505,3 +29505,6 @@ Queue, each with its files and check:
 - Vision 19 (new): crash's multiplier at 320 by 568 is in view during a climb. Check: the crash probe at 320 by 568 reports the multiplier readout in view while it climbs.
 - Vision 20 (new): slots' win line at 320 by 568 is in view at rest. Check: the slots probe at 320 by 568 reports `.win-lines` in view.
 - Next: Vision 16 (keno's result line at 320 by 568).
+- Set 270, Vision 16 to 20 at 320 by 568: keno result 140 to 164 px, top element (pass); roulette result 243 to 273 px (pass); dice result 388 to 412 px (pass); crash multiplier 218 to 369 px (pass); slots win line 464 to 511 px (pass, rest position). No change.
+- The small-phone angle is closed with no change. The queue is empty again.
+- Next: write five new Vision items from a new angle (the lobby's search and filter result lines at 320 by 568 after a filter change, the Paytable scroll at 320 by 568, the balance readout after a win, the hero copy at 320 by 568, the tile PLAY pill after a tap), and start the first.
