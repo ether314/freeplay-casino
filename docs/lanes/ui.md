@@ -26695,5 +26695,10 @@ Queue, each with its files and check:
 2. Stat-align at 414 by 736 (`node tools/ui/stat-align.cjs --width 414 --height 736`). Check: exit 0.
 - Next: forty-seventh-set item 1 (landscape check).
 
+## Forty-seventh set results
+1. PASS: landscape-check after the static Close row: sideways 0 on 568 screens; dialogs opened 596, Close out of reach 0. Main action below the viewport on 499 screens is the recorded height limit (exit 1 for that count only).
+2. PASS: stat-align at 414 by 736, 284 routes clean.
+- Forty-seventh set: complete; no fault.
+
 ## Next
-- Forty-seventh set item 1, then item 2. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- Write the forty-eighth set with a concrete check and start its first item. Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
