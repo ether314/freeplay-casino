@@ -24936,3 +24936,13 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Twenty-fourth set: complete (item 1 changed in UI-W428; 2 to 5 pass).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the twenty-fifth set from the lane goal (five items with checks) and start its first item.
+
+## Twenty-fifth Vision set (2026-12-04): stability and first-load checks (all pass, no code change)
+1. Claim card at 320 by 568: the one control ("Today's feature") is 89 px tall, no overflow. Pass.
+2. Hero title inside its card at 320 by 568, 390 by 844 and 1280 by 800 (28, 30 and 46 px type): no overflow, no sideways scroll. Pass.
+3. Desktop tile hover at 1280 by 800: only the hovered tile's box moves (its lift); the other 11 tiles checked stay put. Pass.
+4. Layout shift while art loads (lobby scrolled top to bottom at 390 by 844): CLS 0.0007 (threshold 0.1). Pass.
+5. Console and page errors on the lobby, dice, roulette and slots at 390 by 844: 0. Pass.
+- Twenty-fifth set: complete, all five pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twenty-sixth set from the lane goal (five items with checks). Candidate with a real fix: the progress card's height on desktop (features lane's card; decided in UI-W426, so only a measured proposal, not a change).
