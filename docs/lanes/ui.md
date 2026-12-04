@@ -26752,5 +26752,13 @@ Queue, each with its files and check:
 1. Gem Rush HD (`gemhd`) at 390 by 844 with `coinShower(110)` (screenshot read): the coins cross the reels, the copy and part of the balance strip for the shower's length, and the WIN readout ("₿0.00") stays clear. Decision, no change: the shower is the celebration over the machine; the readable result is the WIN readout and, on dice-style games, the result line (UI-W48-1). The Hold & Win result line was not reached (its bonus cannot be forced from the page), so it is recorded as not measured.
 - Forty-ninth set: complete, with Hold & Win not measured.
 
+## Fiftieth set (2026-12-04): Hold & Win result line
+1. Forced the bonus at 390 by 844 with `tools/playtest/bonus.cjs` (copied to the scratchpad with the phone viewport; the script itself is unchanged). Result: the bonus paid ₿170.00 on a ₿10 stake, no page errors. Frame 24 (the win): the "HOLD & WIN" banner and the coin shower are on screen; the "Hold & Win paid ₿170.00." line sits under the banner's dim backdrop but reads. Frame 30 and 36 (after): the line is clear with no coins. Decision, no change: the banner is the celebration and is above the shower by design (motion.css), and the result line is legible through the dim.
+- Fiftieth set item 1: measured.
+
+## Blocked
+- Person-only: none.
+- Git sign-in refused (fetch returned HTTP 403 "Claude's own sign-in to this Git host was refused"). Not a lane fix: the person must reconnect GitHub at https://claude.ai/connect-github. Commits are kept locally until the push works. Nothing merged to `main` after bd05d1dd.
+
 ## Next
-- Write the fiftieth set with a concrete check (the Hold & Win result line needs a forced bonus: check whether `tools/playtest` has a seeded bonus; if not, record it as not measured and move on). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
+- When the push works again: `node tools/lane/ship.cjs` ships the local commits. Then write the fifty-first set (the lane has no unchecked ui item that needs a fix; candidates are in the forty-fifth and forty-ninth notes). Concrete candidates not yet measured: the Paytable's close focus at 320 by 568 after the static-row change (`focus-return` already passes), and the lobby filter tabs' wrap at 320 by 568 (`text-widows` clean; `stat-align` clean).
