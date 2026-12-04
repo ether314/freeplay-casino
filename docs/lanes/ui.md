@@ -35039,3 +35039,10 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   3. Title lines at 120% root after item 1: a probe with `document.documentElement.style.fontSize = '120%'` reads at most 2 lines on the first six tiles at 390 by 844.
   4. Standing: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
 - Next: item 1 of set 561 (rem title sizes on the lobby tiles).
+### Set 529 results (2026-12-04)
+- Item 1, measured (`hint-529.cjs` in the scratchpad): the hint is the shared `.rl-msg` element, 20 px text, 288 px wide at 320 by 640: two lines (60 px tall, bottom at 323). At 360 by 640 it is one line (bottom at 273). The same element serves base Roulette and Boost.
+- Item 2, decision: a font step at 340 px and under (17 px, one line, 254 px wide), for both games, in `css/app.css`. Rejected: a Boost-only rule (the element is shared, and the base game wraps too). Rejected: a copy change (it would show at every width). Plus a Boost-only 160 px wheel at 340 px and under in the 601 to 700 px band, after the 180 px rule (UI-L529-1).
+- Item 3, applied: `css/app.css` only (`git diff --stat`). No games-lane file changed.
+- Item 4, `sticky-cover.cjs --ids roulette,rouletteboost --viewports 360x640,320x640`: no cover above 20% (passes). At 320 by 568: Roulette 39% (was 56%), Boost 52% (was 69%), recorded as a limit (the dock is taller than the 568 phone's wheel space; set 524). At 390 by 568: Boost 60%, unchanged from set 514, recorded.
+- Item 5: shipped with a CHANGELOG entry under "## UI lane".
+- Next: set 530, the 568-tall cover at 320 px (Roulette 39%, Boost 52%). The lever at that height is the same as set 524's: the dock's height against the wheel's top. Write the decision in the notes before any edit; default: record as a limit and move on, because 320 by 568 is the smallest phone size in use.
