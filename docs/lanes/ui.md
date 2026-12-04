@@ -25617,3 +25617,10 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Probe note: check a control exists on the route before measuring it; a null result means the game has no such control, not that it is missing a size.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the seventy-sixth set, Vision item 3 (lobby tile hover at 320 px: the tile's gold border stays inside its grid column).
+
+## Seventy-sixth set (2026-12-04): Vision item 3 checked (lobby tile hover at 320 px)
+- The first probe compared horizontal edges only, and at 320 px the grid is one column, so the next tile is below, not beside it (its left edge is the same 16 px). That reading (overlap of -288) was an axis error and is discarded.
+- Rerun with a full two-axis intersection on the first 12 tiles at 320 by 568, with the first tile hovered: 0 overlapping pairs. The tile is 288 by 328 px at 16 px from the left edge. The check passes. No change.
+- Probe note: at one column, a tile's next sibling is vertically below it; test overlap on both axes.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventy-seventh set, Vision item 4 (progress "← Lobby" link at 320 px: 44 px tall and inside the viewport).
