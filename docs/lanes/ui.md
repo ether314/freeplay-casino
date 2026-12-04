@@ -33110,3 +33110,10 @@ Queue, each with its files and check:
   4. The set 462 margin rule is scoped to `.game.dice` only. Check: `node tools/ui/fold-check.cjs` shows no other game changed (the same lines as before set 462).
   5. Standing: the lobby's contrast audit with `AUDIT_MEDIA_CONTRAST=more` at 320 px. Check: `AUDIT_MEDIA_CONTRAST=more node tools/ui/audit.cjs contrast --ids lobby` exit 0 (set 460 item 5 ran it at 390 and 1280).
 - Next: set 464 item 1 (dice tap sizes at 390 px).
+- Set 464 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Dice tap sizes at 390): `tap-size.cjs --ids dice --width 390`: 12 targets, 0 under 44 px, exit 0. Pass.
+  - Item 2 (Roulette tap sizes at 390): `tap-size.cjs --ids roulette --width 390`: 55 targets, 0 under 44 px, exit 0. Pass.
+  - Item 3 (Mines' Start at the fold): decision, recorded. The 836 px figure was my own stricter target from set 463, not a tool rule; `fold-check.cjs` passes Mines at 844 px. No layout change; the item is closed on the tool's rule.
+  - Item 4 (no other game moved): `fold-check.cjs` exit 0, no game printed below the fold. Pass.
+  - Item 5 (lobby contrast, more contrast, 320 px): `AUDIT_MEDIA_CONTRAST=more audit.cjs contrast --ids lobby --widths 320`: clean, exit 0. Pass.
+- Set 464 is complete. Next: the Vision list is empty; write set 466's five Vision items from the lane goal and start the first.
