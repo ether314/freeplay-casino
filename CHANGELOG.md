@@ -8,6 +8,10 @@ On a 1x screen whose window is 800 px high or less, the Gem Rush logo and its Bo
 
 On the same short 1x desktops the slot reel's background is the 512 copy, 10.5 KB, instead of the 768 copy, 57 KB. The 768 drew 1.61 times its box on a 1280 by 720 window. The 512 reads 41.3 to 41.8 dB there.
 
+## Art lane: the SPIN button on a sideways 1x phone is sized to its box
+
+On a phone held sideways at 1x the SPIN button drew a 560 copy at four times its box. It now loads the 128 copy (41.1 dB), and the Boost button the 192 copy (52.4 dB). The button's shine layer loads a 96 copy, which is 1.66 times its box, down from 2.2 times. Portrait phones and desktops are unchanged.
+
 ## Art lane: the lobby's diamond on 1x screens is sharper at 1920 by 1080
 
 On a 1x screen the lobby's centre diamond at 100 to 150 px now loads the 144 copy instead of the 128 copy. At 1920 by 1080 the 128 copy drew at 130 px and read 36.6 dB; the 144 copy reads 41.8 dB there, for about 2 KB more. 1.25x, 1.5x and 2x phones and screens are unchanged.
