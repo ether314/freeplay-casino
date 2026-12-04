@@ -35840,3 +35840,15 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Keno cells are 44 px tap targets at 390: `node tools/ui/tap-size.cjs --width 390 --ids keno` exit 0.
   5. The arcade route heading is one line at 390 with a 120 percent root: Range line count on the first `h1` is 1.
 - Next: item 1 of set 586 (roulette return line at 390).
+## Five-hundred-and-eighty-fifth set (2026-12-04): closes set 584; queues set 585 (ENTER pill at 320, count line at 390, stat labels at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 584 results (no css or js change this set): item 1 WITHDRAWN, the premise was wrong: `.pg-card .pg-bar` is a bare track with no label or value (probe: `/tmp/claude-0/bar-584.cjs`). The card's top row (eyebrow above level at 320) stacks by design: `css/app.css` line 749 wraps `.pg-card-top` at 480 px and below, and the level is `nowrap` (line 750), so the eyebrow sits 26 px above the level (probe: `/tmp/claude-0/top-584.cjs`). Not a defect. Item 2 PASS: every arcade `.mg-head h2` is one line at 390 with a 120 percent root (probe: `/tmp/claude-0/mghead-584.cjs`). Item 3 MOVED: dice has no Paytable (no visible "Paytable" control on dice, keno, roulette, blackjack, crash, plinko or mines; only slots has one, found by the exact-text rule in `tools/ui/dialog-widows.cjs`). On slots at 320, the dialog heading "Gem Rush paytable" wraps to two lines at 100 and at 120 percent root (probes: `/tmp/claude-0/pay3-584.cjs` and `pay4-584.cjs`). That is an ordinary wrap of a long title, not a 120 percent problem, so no change. I did not measure whether the heading box clips it; the item's one-line expectation is withdrawn.
+- Queue for set 585, three items, each with its check (start item 1 next):
+  1. The lobby's ENTER pill (`.tile-play`) is one line at 320 with a 120 percent root on the first six tiles (Vision a): a Range line count on each is 1.
+  2. The lobby's game count line is one line at 390 (Vision b): a Range line count on the count element is 1, where one exists; if no count element exists, the item is withdrawn with the evidence.
+  3. The arcade `.mg-stat span` labels are one line at 320 with a 120 percent root (Vision c): a Range line count on each is 1.
+- Vision (new, to queue when set 585 closes):
+  a. The slots Paytable dialog's heading box holds its two lines with no clipping at 320 (check: the heading's scrollHeight equals its clientHeight, or its rect bottom is within the dialog).
+  b. The lobby filter chips are one line each at 320 with a 120 percent root (check: Range line count on each `.chip` or filter button is 1).
+  c. The arcade `.mg-stat strong` values keep their width inside their box at 320 (check: scrollWidth equals clientWidth on each).
+- Next: item 1 of set 585 (ENTER pill at 320).
