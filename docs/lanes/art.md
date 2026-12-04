@@ -10628,3 +10628,11 @@ Queue, three-hundred-and-ninety-first (2026-12-04)
    Chunk 1 (1280x720@1.5, 1366x768@1, 1366x768@1.25, 1600x900@1): DONE, all four parts pass at each size. The 580 s limit cut off the sins part at 1366x768 at 1x and at 1600x900 at 1x, a pair of sizes not fitting in one call (sins alone is about five minutes per size). Both reruns alone passed, and the sprite parts passed.
    Chunk 2 (1920x1080@1.25, 1280x800@1, 1280x800@2, 1440x900@2): DONE, all four parts pass at each size, one size per call.
    Chunk 3 part: 1600x900@1.5 DONE, all four parts pass. 390x844@3: the sprite part failed, the hero's diamond 512 copy at 461 px read 36.2 dB. Fixed in js/lobby.js: the 512 source is bounded to 2.5 to 2.99 dppx, so 3x takes the 384 master (passes by construction). 2.5x still uses the 512 copy (43.9 dB at 384 px). Shipped with `--smoke dice,slots,lust`.
+   Chunk 3 rest: 320x568@2 DONE (all four parts pass); 768x1024@2 DONE (all four parts pass).
+   Chunk 4 (the last eight sizes, one per call): 1024x768@1, 2560x1440@1, 1920x1080@1.75, 2560x1440@1.5, 3440x1440@1.25, 3840x2160@1.5, 412x915@2.625, 360x800@3: DONE, all four parts pass at each size. The default list (20 sizes) has now passed whole, with one fix (390x844@3, the hero's 512 source bounded below 3x).
+   Queue 391 complete.
+
+Queue, three-hundred-and-ninety-second (2026-12-04)
+1. Document the default run in the header of `tools/playtest/art-bands.sh`: a size with sins takes about four to six minutes, so run one size per call, and the default list is 20 calls (or `SIZES="..."` in chunks of one size). Check: `bash -n tools/playtest/art-bands.sh` exits 0 and `sed -n 1,12p` shows the new line.
+2. Band check at 2560 by 1440, DPR 1.25 (not in the default list): `SIZES=2560x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s, one size per call. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Band check at 1024 by 768, DPR 1.75 (not in the default list): `SIZES=1024x768@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
