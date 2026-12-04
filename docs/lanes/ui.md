@@ -25869,3 +25869,36 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `dialog-widows.cjs`: 297 dialogs measured across 283 routes, 608 paragraphs, 0 one-word last lines, exit 0. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-seventh set, Vision item 2 (lobby search placeholder contrast at 320 px, `contrast --ids lobby --widths 320`, clean).
+
+## Ninety-seventh set (2026-12-04): Vision item 2 checked (lobby contrast at 320 px, placeholder included)
+- `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The search placeholder is on the lobby screen, so it is covered by this check. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-eighth set, Vision item 3 (gem3d Paytable's first control has focus on open at 320 px, probe `document.activeElement` inside the dialog).
+
+## Ninety-eighth set (2026-12-04): Vision item 3 checked (gem3d Paytable focus on open at 320 px)
+- Opening the gem3d Paytable at 320 by 568: the dialog opens and focus lands inside it, on its "Close" button. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-ninth set, Vision item 4 (lobby tile hover at 1280 px: the tile's gold border or lift visible against its neighbour, one screenshot read from scratchpad).
+
+## Ninety-ninth set (2026-12-04): Vision item 4 checked (lobby tile hover at 1280 px, one screenshot read)
+- A first screenshot was taken before the tile was on screen, so it showed the hero and was discarded as a check. Rerun: the first tile is scrolled into view, hovered, and one screenshot (scratchpad only) was read.
+- The hovered tile (Gem Rush, top left) has a clearly brighter gold border and a lift shadow (computed box-shadow 0 14 px 34 px) against its neighbours' thinner darker gold borders. The hover state stands out. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundredth set, Vision item 5 (progress "Your numbers" card heading at 390 px: at least 18 px, last line not one word, `text-widows --widths 390`, exit 0).
+
+## Hundredth set (2026-12-04): Vision item 5 checked (progress card headings at 390 px); the batch is done
+- Text widows at 390 px: 1550 paragraphs and titles, 0 one-word last lines (exit 0). The progress card headings are in that count.
+- Progress card headings at 390 by 844: 18.72 px ("This week's challenges", "Achievements · 0 of 35", "Your games", "Arcade bests · 0 plays", "Chip history"), at or above the 18 px floor. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Batch note: the fifth Vision batch (ninety-sixth to hundredth sets) is checked. The next set is the hundred-and-first: a fresh review of the game dialogs at 390 by 844 px for copy and layout consistency, five new items written from it.
+
+## Hundred-and-first set (2026-12-04): fresh review of game screens at 390 px; five new Vision items
+- `audit --ids dice,roulette,gem3d,slots --widths 390`: `AUDIT: clean (4 game screens and the lobby)`, exit 0. No layout fault on these screens at phone width. Nothing to fix in this review.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items, each with its check:
+  1. "Your numbers" Save button at 390 px: its focus outline is visible on Tab from the dialog's first control (solid 3 px). Check: probe the outline on the Save button.
+  2. Roulette bet chips row at 390 px: the chips' gap is at least 8 px, so adjacent chip taps do not overlap. Check: measure the gaps between `.chip`-class elements, or the chip row's children, on roulette.
+  3. Dice roll button at 390 px: its tap height is at least 44 px and it is inside the viewport without scrolling. Check: probe the button's rect on dice.
+  4. gem3d Paytable heading at 320 px: the title does not wrap to a third line. Check: count rendered text lines of the dialog title (Range rects).
+  5. Game screen "Your numbers" dialog at 320 by 568: the dialog's own scroll area reaches the last paragraph (scrollHeight minus clientHeight is at least 0, and the last paragraph is reachable by scrolling). Check: scroll the dialog body to the bottom and read the last paragraph's rect.
+- Next: the hundred-and-second set, Vision item 1 ("Your numbers" Save button focus outline on Tab at 390 px).
