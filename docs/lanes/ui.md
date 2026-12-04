@@ -29972,3 +29972,14 @@ Queue, each with its files and check:
 - Item 3, lobby screenshot at 320x568 (2x): hero and claim stack cleanly; "Daily tokens / collected" heading breaks on a word that the widows check passes. Pass.
 - Items 4 and 5: pending (audit of the lobby route and any finding); item 4 is next.
 - Next: item 4 (`audit.cjs` on the lobby route at 390, exit read directly).
+
+## Two-hundred-and-ninety-second set (2026-12-04): lobby audit passes; new queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `audit.cjs --ids lobby --widths 390`: exit 0, clean. Item 5: no finding, so no fix; pass.
+- Queue, five items, each with its check (from the lane goal, measured before any change):
+  1. Measure the Daily-tokens claim card's heading at 320 px: the heading wraps to two lines ("Daily tokens / collected"); record whether the second line is one word and whether the card's gap above the feature line is 8 to 24 px. Check: numbers recorded here.
+  2. Measure the lobby search row and filter chips at 390 px: each control's tap height (44 px minimum) and the gap between chips (8 px minimum). Check: numbers recorded here.
+  3. Measure the first screen of the lobby at 1280x800: the number of tiles visible above the fold and the hero's share of the height. Check: numbers recorded; a change only if the hero takes more than half the fold.
+  4. Screenshot review of one game screen at 1280x800 (1x) that has a sticky bet dock (roulette): check the dock does not hide the table's bottom row. Check: screenshot and record.
+  5. `text-widows.cjs --widths 1280` exit 0.
+- Next: item 1 (claim heading measure at 320).
