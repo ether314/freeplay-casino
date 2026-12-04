@@ -27789,3 +27789,12 @@ Queue, each with its files and check:
 - Next: eighty-fourth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Eighty-fourth set (2026-12-04): five Vision items with checks
+1. PASS: the sound toast sits in a role=status, aria-live polite region (liveRegion in js/ui.js line 100).
+2. PASS (390): the M key turns sound off and on again; each press shows its toast ("Sound off (press M to turn it back on)" then "Sound on"). The first probe read the older toast still fading out; both are present when read together.
+3. Not yet run: the Paytable dialog's first paragraph is read first (the dialog's first text is its title, then the copy) at 390.
+4. Not yet run: the lobby's search field is announced with its count after a clear (the count line is polite; check the value after Clear search is "" and the count is hidden).
+5. Not yet run: on a game screen, the "← Lobby" link is named and reachable by Tab first (the first focusable on a game route).
+- Next: eighty-fourth-set item 3.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
