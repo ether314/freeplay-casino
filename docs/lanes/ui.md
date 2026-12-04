@@ -32197,3 +32197,19 @@ Queue, each with its files and check:
   4. Desktop tap sizes on the lobby at 1280 px. Check: `node tools/ui/tap-size.cjs --width 1280 --ids lobby`, exit 0.
   5. Keyboard on the lobby. Check: `node tools/ui/audit.cjs keyboard --ids lobby`, exit 0.
 - Next: item 1 of set 431 (layout audit at 320 and 360 px).
+
+## Four-hundred-and-thirty-third set (2026-12-04): closes set 431; all five pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `audit.cjs --widths 320,360`, clean on 280 game screens and the lobby.
+- Item 2 PASS: `arcade-hud.cjs --widths 390`, 9 routes, no overflow or null text.
+- Item 3 PASS: `text-widows.cjs --widths 390,1280`, 3097 paragraphs and titles, 0 one-word last lines.
+- Item 4 PASS under the tool's rule: `tap-size.cjs --width 1280 --ids lobby` exits 0. Five lobby filter tabs are 36 px tall at 1280 px (157, 112, 166, 196 and 138 px wide). Desktop mouse targets are held to 36 px in the notes (V9ag-5); the 44 px rule is the phone rule. No change.
+- Item 5 PASS: `audit.cjs keyboard --ids lobby`, clean on the lobby.
+- No css or js change this set.
+- Queue for set 432, five items, each with its check:
+  1. Contrast on the lobby at 390 and 1280 px. Check: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+  2. Keyboard on keno and mines at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids keno,mines`, exit 0.
+  3. Landscape at 360 by 740 px for the lobby and the play screens. Check: `node tools/ui/landscape-check.cjs --viewports 740x360 --ids lobby,dice,keno`, exit 0 or a recorded limit.
+  4. Picture gaps at 320 px. Check: `node tools/ui/picture-gap.cjs --min 10`, exit 0 (it runs at 390; this run records the 320 result by a width flag if the tool has one, else the note says so).
+  5. Return text on game paytables again after the merges. Check: `node tools/ui/return-text.cjs --paytable`, exit 0.
+- Next: item 1 of set 432 (lobby contrast at 390 and 1280 px).
