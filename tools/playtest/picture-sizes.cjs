@@ -112,7 +112,9 @@ server.listen(0, '127.0.0.1', async () => {
           const sizeMatch = /^([\d.]+)px/.exec(ps.backgroundSize || '');
           // a pseudo-element's resolved width is the box it is drawn in (its own width, or its parent's plus a negative inset), so use it
           const pseudoW = pseudo ? parseFloat(ps.width) : NaN;
-          const drawnCss = sizeMatch ? +sizeMatch[1] : (pseudo && pseudoW > 0 ? pseudoW : box.width);
+          // a background drawn at a px size is drawn at the zoom too (queue 430 item 13): the stage zooms on short windows, so a 30 px background is drawn at 21 device px at 0.7
+          const bgZoom = el.offsetWidth > 0 ? box.width / el.offsetWidth : 1;
+          const drawnCss = sizeMatch ? +sizeMatch[1] * bgZoom : (pseudo && pseudoW > 0 ? pseudoW * bgZoom : box.width);
           bgs.push({ abs, drawnCss, bg: true });
         }
       }
