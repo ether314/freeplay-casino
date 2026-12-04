@@ -10108,3 +10108,13 @@ Queue, three-hundred-and-fifty-ninth (2026-12-04)
 1. Band check at 2560 by 1440, DPR 1: `SIZES=2560x1440@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 1920 by 1080, DPR 1.75 (the 175 percent full-HD class; the crown fix is in this run): `SIZES=1920x1080@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 390 by 844, DPR 1.5 (a 1.5x phone, not yet measured): `SIZES=390x844@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1; if the lobby draws masters, name the count.
+
+Queue, three-hundred-and-fifty-ninth, results (2026-12-04)
+1. Band check at 2560 by 1440, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 6 copies).
+2. Band check at 1920 by 1080, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 13 copies). The crown fix of queue 338 holds in this run.
+3. Band check at 390 by 844, DPR 1.5: DONE, every part at or above 39 dB (Paytable 8, sins 20 copies). The lobby's five are REAL copies (crown-192 at 160 and 174 px, seven-192 at 160 px, coin-192 at 164 px, diamond-224 at 192 px); the lowest is crown-192 at 174 px, 41.8 dB.
+
+Queue, three-hundred-and-sixtieth (2026-12-04)
+1. Band check at 1280 by 720, DPR 1.5 with the sins part only, after the other session's changes: `SIZES=1280x720@1.5 ONLY=sins tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the sins line and exit 0.
+2. Band check at 1366 by 768, DPR 1 (a repeat of the 1x laptop with the lobby and Paytable): `SIZES=1366x768@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Band check at 1600 by 900, DPR 1 (the 1x 900p class): `SIZES=1600x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
