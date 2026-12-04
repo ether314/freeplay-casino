@@ -9375,7 +9375,16 @@ Queue, three-hundred-and-sixtieth (2026-12-04)
 2. The flat hero on a desktop at 1280 by 800, 1x, WebGL off: a viewport screenshot (not an element shot: the hero's box is partly off screen at narrow widths, and a clip is safer) clipped to the hero's gems (`page.screenshot` with a `clip` from the diamond's box, the route of `q350-hero.cjs`), enlarged for viewing, read by eye for softness at the 96 px draw of the 192 copy. Check: one line, sharp or soft.
 3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 359 item 3 onward). Check: one line here.
 
-Next: queue 360 item 1.
+1. The other art routes at 1280 by 800, 2x: DONE, exit 0, parked 0, out 0. `slots`: 28 sprites, 1.0 to 1.4 times. `vaultrush`: 8 sprites at 1.41 times (in band). `gem3d`: no flat sprites (3D route, nothing to measure).
+2. The flat hero's diamond at 1280 by 800, 1x, WebGL off (`diamond-192.webp`, 96 CSS px, 1.99 times): DONE, reads sharp by eye at 4 times (`q360-hero-1280-1x-4x.png`, scratchpad): the facets and the rim hold on the wine-coloured ground; the softness a 96 px draw of a 192 copy would give is not visible at this scale.
+3. Not run here: the whole-lobby smoke test is moved to queue 361 item 1, since it takes about six minutes and needs the background-wait protocol.
+
+Queue, three-hundred-and-sixty-first (2026-12-04)
+1. The whole-lobby smoke test, since the lobby changes began (`lobby.js` reaches every route through the lobby tiles): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, started in the background with `PROGRESS=<file>` and the output to a file, then one wait for its exit (the protocol in `docs/lanes/README.md`, "Never sit waiting on a test"). Check: the final line and its exit code, recorded here; any route that fails is named with its error, and no check is skipped or weakened to get a pass.
+2. The flat hero's diamond at 390 by 844, 1x, WebGL off (`q360-hero-clip.cjs` with a 390 viewport, the 150 CSS px draw of the 192 copy, 1.28 times): an enlarged clip read by eye. Check: one line, sharp or soft.
+3. ui reply check, repeats each run: new replies on origin/main beyond `docs/lanes/cross-lane.md` since the last check (queue 359 item 3, after df2f40a8). Check: one line here.
+
+Next: queue 361 item 1.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
