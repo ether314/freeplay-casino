@@ -1,3 +1,7 @@
+## UI lane: the roulette board shows more of its numbers at first view on a laptop
+
+On a laptop-sized window (1280 by 800), the bet bar is pinned to the bottom of the screen so Spin stays visible. It covered 16 of the 43 number cells at first view, because the wheel above took 350 px. The wheel is now 240 px tall at this height (up to 900 px), so the number board starts higher: 6 cells stay under the bar, all of them in the outside-bet row (1 to 18, Even, Red, and the others). Spin stays on screen. Phones and wider or taller screens are unchanged.
+
 ## Art lane: the lobby's vault crown is sharp at 1.75 times scaling
 
 On a 1280 by 800 laptop at 1.75 device pixels the vault's centre crown drew the 192 copy at 203 px (37.4 dB, under the bar). It now declares its real 116 CSS px width, so the browser takes the 256 copy for it (47.8 dB). The vault's centre is the same size at every width, so 1x, 1.25x, 1.5x and 2x choose the same copies as before, and the checked sizes still pass.

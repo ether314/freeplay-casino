@@ -29771,3 +29771,10 @@ Queue, each with its files and check:
     5. Slots at 1280 by 800: the Spin button and the win line are on screen at load. Check: both bottoms are at or above 800.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 26 (roulette board height at 1280 by 800), after this set's notes are shipped.
+- Set 302, Vision 26 (roulette board under the pinned bar at 1280 by 800), shipped with the change:
+  - Measured options (the wheel's height is set by `.wheel-wrap`, 350 px): 350 px covers 16 of 43 visible cells at load; 260 px covers 9; 240 px covers 6; 220 and 200 px cover 6 (the bar's top stays at about 644 px, so smaller wheels stop helping). Spin's bottom stays at 788 px in every case.
+  - Decision: 240 px at `min-width: 561px and max-height: 900px` (`css/app.css`, UI-V26-1). It keeps the wheel readable and brings all the numbers, zero and 2:1 cells into view; only the outside-bet row stays under the bar. Shrinking to about 180 px would clear the row, which is too small a wheel; not chosen.
+  - Check: the layout audit on roulette and keno at 1024 and 1280 is clean; the screenshot is read by eye (numbers visible, Spin at 788 px, wheel readable).
+  - Rejected: unpinning the bar (puts Spin below the fold, the UI-L239-1 problem).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision 27 (the same measure at 1024 by 768, tablet landscape), then the rest of the queue (keno, crash, mines, slots).
