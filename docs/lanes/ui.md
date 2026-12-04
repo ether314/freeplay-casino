@@ -31095,3 +31095,12 @@ Queue, each with its files and check:
 - Item 2, the ENTER pill on a hovered tile at 1280 px: the text stays `rgb(43, 23, 0)`; the pill gets `filter: brightness(1.12)`, which lightens the brass. Dark text on a lighter ground has higher contrast, so the hover cannot fall below the rest state's 5.2:1. Pass; no change.
 - Items 1, 3, 4 and 5: item 1 no features reply; items 3 and 4 carried; item 5 (audit and smoke) runs before any css or js push.
 - Next: item 3 (the `.badge` colour on a hovered tile at 1280 px).
+- 2026-12-04: Vision 96 PASS: winBanner sets the title text when the banner is created (`js/fx.js` line 258); the amount counts up after that, and the game's result line (a live region) announces the win. Set 311 closed (94 to 98).
+- Set 312 (Vision 99 to 103, new, from a fresh angle: a player with reduced motion and a player who uses a large text size):
+  - Vision 99: with reduced motion on, the win banner does not animate its rays. Check: `prefers-reduced-motion: reduce` emulated; the `.bw-rays` animation is `none`.
+  - Vision 100: the lobby's text stays readable at 200 % browser zoom (320 px CSS width). Check: no horizontal scroll at 320 by 568 with the zoom emulated by a 160 px width.
+  - Vision 101: the roulette bet dock's text does not clip at a 1.25 text scale. Check: the `.bet-line` `scrollWidth` at most `clientWidth` with `font-size` ×1.25 on the dock.
+  - Vision 102: the dice message line keeps its text when the window is resized. Check: after resizing 390 to 1024 and back, `.dice-message` still has the latest text.
+  - Vision 103: every game's main action reads its state (for example 'Roll', 'Spin', 'Play'). Check: the main button text is non-empty on every game with a bet control (sample six).
+- Next: Vision 99.
+
