@@ -29091,4 +29091,23 @@ Queue, each with its files and check:
 - Next: the ui lane's keyboard walk to the main action on the other sticky-dock games at 320 px (crash, mines, sicbo, pickthree): their main action is reached by Tab, so the walk is a Tab-to-main-action check with the focused stop visible; probe next run.
 - Keyboard reach and post-round focus at 320 by 568 (set 256): crash (Bet) kept focus; sicbo (Roll) kept focus; mines (Start) lost focus, a known multi-step game (games-lane follow-up); pickthree NOT CHECKED: its main action is Draw, disabled until three numbers and a stake are set, so the probe needs the setup first (next run: pick three numbers and a chip by Tab, then Tab to Draw and press Enter).
 - Note: crash keeps focus at 320 but lost it at 1280 in the earlier probe (set 249); the difference is the round's timing, not the layout. Recorded; the crash result is re-run at 1280 in the next sweep.
+- Pick-three keyboard flow at 320 by 568 (set 257): three numbers by Enter, the ₿1 chip by Enter, Tab to Draw (enabled), Enter. Focus stays on Draw through the draw (six samples over 9 seconds). PASS, no change. This closes the sticky-dock keyboard walk at 320 for crash, sicbo, pickthree and roulette (mines is the games-lane follow-up).
+- Next: the ui lane's next Vision item: the same keyboard flow at 390 px for the same four, then the Your numbers dialog's focus return after a round (focus-return already covers dialogs; this is the round-to-dialog path).
+- At 390 by 844 (set 258): pick-three keyboard flow: Draw keeps focus through the draw (PASS). Roulette keyboard flow: focus lands on Repeat last after the spin (PASS).
+- Round-to-dialog path (set 258): after a roulette round (focus on Repeat last), Tab to "Your numbers", Enter opens the dialog, Escape closes it and focus returns to "Your numbers" (PASS). No change.
+- Next: the ui lane's Vision list needs a new item; the keyboard check is closed for the sticky-dock games, mines is the games-lane follow-up. Next run: write five new Vision items from the lobby, the dialogs and a game screen, each with its check, and start the first.
 
+
+## Two-hundred-and-sixtieth set (2026-12-04): coin step had no effect; reverted
+- Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing.
+- Measured after it (`WIDTH=390 vaultrush-bonus.cjs`, exit 0): ₿750 and ₿2500 still at 39 of 48 px; no change. The rule does not move the measured text, so the cause is not the amount's font size. Reverted in a follow-up commit; nothing shipped as a change.
+- Finding: the value that fills 81% is measured by the check's text box, not by the `.amt` font. Not investigated further; the coins fit (no overflow at any tier, 390 and 1280), so no change is needed.
+- Earlier results in set 259 stand: exit 0 at 390, no overflow, and the queue items 3–5 pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check (next pass):
+  1. Measure what the coin text box is at 390: the `.hw-coin` and `.amt` boxes for jp-major, with `getBoundingClientRect` (a measurement; no change unless the box is not what the check reports).
+  2. Hold and Win at 320 px after item 1: `WIDTH=320 node tools/playtest/vaultrush-bonus.cjs` exits 0 with no coin value overflowing.
+  3. Lobby layout at 390 after the revert: `audit.cjs --ids lobby --widths 390` exits 0.
+  4. Keno keyboard focus: `audit.cjs keyboard --ids keno` exits 0.
+  5. Wheel contrast at 1280: `audit.cjs contrast --ids wheel --widths 1280` exits 0.
+- Next: item 1 (measure the coin text boxes).
