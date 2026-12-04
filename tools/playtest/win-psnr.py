@@ -54,6 +54,13 @@ def find_asset(name):
 
 
 def master_for(name):
+    # a copy larger than the 384 webp master (diamond-512.webp) is measured against its own PNG master (diamond-512.png, the truth
+    # it was made from); against the 384 it reads 38.5 dB at 407 px, where the truth gives 73.7 (art queue 406 item 5)
+    m = re.match(r'^([a-z-]+)-(\d+)\.webp$', name)
+    if m and int(m.group(2)) > 384:
+        png = os.path.join(ROOT, 'assets', 'symbols-3d', f'{m.group(1)}-{m.group(2)}.png')
+        if os.path.exists(png):
+            return png
     base = re.sub(r'-\d+\.webp$', '.webp', name)
     if re.match(r'^[a-z]+-win\.webp$', base) and os.path.exists(os.path.join(SINS, base)):
         return os.path.join(SINS, base)

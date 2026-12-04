@@ -31,6 +31,9 @@ RESOLVED (2026-12-03): the star burst at 390 by 844, 2x was seen with `tools/pla
 RESOLVED (2026-12-03): the 1x phone draw path was seen with `tools/playtest/win-draws.cjs` at 390 by 844, 1x, after 11 spins: halo 64 copies at 57 and 59 px (topaz 44.6, bars 46.4, crown 43.2, ruby 44.3, diamond 41.6, amethyst 43.8, crown at 59 px 42.8 dB) and the star 288 at 57 px (47.3 dB). The earlier probe was the cause (it stopped at the first win).
 
 Blocked (2026-12-03, WK5, the diamond's material): Tried: `tools/playtest/hero-diamond.cjs` (new, XC5) measures the stone as it is seen, the hero at t 2.5 with and without the diamond. Committed, as of ZA5 (after YB5 and YE5 changed the coin and the ruby behind the stone): 390 by 844 at 2x, luma sd 17.8, centre (186, 154, 157), not neutral; 1280 by 800 at 1x, sd 20.3, centre (255, 251, 255), neutral. The earlier 41.0 and 23.6 are withdrawn: they were measured before the coin's tilt changed what the stone sits over. The bar is twice the committed sd with a neutral centre. One gem setting at a time, in a scratchpad copy of `tools/assets/gem.py` (the committed GLB is reproduced byte for byte first): The phone ratios of the first round (coat 0 1.12, emission 0 0.95, opaque 1.14, IOR 1.5 1.35) were measured against 41.0 and are withdrawn with it. ZA5 re-measured the six trial GLBs at 1280 against 20.3: sd 19.2 to 20.3, every centre neutral, none at 40.6 (twice). Their settings were not logged, so they are not named. The stone stays parked. The readings of about twice the committed spread that this item first gave came from the fixed 600 ms wait, which caught stale frames; they are withdrawn. Exposure 1.0 and 1.2 at 1280 do not help: the stone is a translucent white (its body is 255 at alpha 160), and the spread comes from the alpha over the card. The phone centre is pink because the hero is at `opacity: 0.55` on phones (`css/scene.css` line 142, the ui lane's readability fade for the copy over the coin): a near-white stone at 55 percent over the maroon card reads (182, 150, 151). No material can make that centre neutral. Would unblock: a person's choice of the phone fade (REVIEW.md, Person-only). The phone glow (XB5) is re-opened as ZB5 against the new phone baseline; the desktop lights (XA5) were closed in ZA5 with no effect.
+Blocked (2026-12-04, queue 398 item 3, the sideways centre diamond): Tried: `SKIP_SINS=1 SIZES=900x480@1.5 ONLY=lobby tools/playtest/art-bands.sh` and `SIZES=720x360@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs` both fail on the committed `js/lobby.js` too: the centre diamond takes the 144 copy at 139 px (38.9 dB, 900 by 480 at 1.5x) and at 162 px (34.4 dB, 720 by 360 at 1.25x). The centre is drawn 94 CSS px at 900 by 480 and about 130 at 720 by 360, so no single `CENTRE_SIZES` value fits both; the 106 px clause for 1.5x to 2.49x (kept, it fixes 667 by 375 at 2x) did not change 900 by 480 at 1.5x. Would unblock: a measured `sizes` per sideways viewport (the browser's computed centre width from `getBoundingClientRect` at the three sideways widths), then one clause each. Not a person's choice; parked for the next session.
+Blocked (2026-12-04, queue 403 and 405, the sideways tile symbols, corrected): Tried: the Save-Data sprite part at 1000 by 450 and 1280 by 500 at 1.5x fails on the TILE symbols, not the hero gems: `crown-144` at 149 px (`art-slots` left), `seven-144` at 149 px (art-slots right), `coin-144` at 152 px and `crown-144` at 151 px (`art-vault`), each 34 to 38 dB. The hero gems draw 108 to 148 px with copies that pass (the diamond 192 at 148 px, 46.6 dB). The committed lobby fails the same tile symbols. The sweep's pixel count is right (it is `getBoundingClientRect().width` times the DPR for each `img.sym3d`); the earlier mismatch came from reading the hero's gems alone. Would unblock: the tile symbols' `sizes` at sideways windows over 720 px: a 144 copy at 149 to 152 px is a 0.95 to 0.97 ratio and fails, the same as the diamond at 139 px; the fix is a 192 copy for those drawn widths, measured per tile with the viewport width.
+Blocked (2026-12-04, queue 400 item 2, the same centre diamond on the Save-Data sprite path): Tried: `SAVE_DATA=1 SIZES=720x360@1.25 IDS= CLICK=0 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` fails: `diamond-144.webp` at 157 px, 34.9 dB, the same copy and the same sideways centre as the lobby path. `SIZES=900x480@1.5 ONLY=sprite` failed inside the band run and passed on a direct rerun (9 gems, every one at or above 39 dB), so that size is not stable on this path; the lobby path fails it every time (38.9 dB at 139 px). Would unblock: the same measured `sizes` per sideways viewport as above. Repeats (queue 401 item 1) failed, passed, failed; with the animation frozen (`paytable-sweep.cjs`, queue 402 item 1) it fails on every run: `diamond-144` at 139 px, 38.9 dB. So the miss is real and the earlier pass was a capture taken mid-float.
 
 RESOLVED (2026-12-03): the star burst at 1920 by 1080, 2x was seen with `tools/playtest/win-draws.cjs` after 9 spins: `star-burst.webp` (the master) at 293 px, which is 99 dB by construction (no copy involved).
 
@@ -69,6 +72,7 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 - weekly figure: not visible (this session has no usage display; the pause rule waits until it is visible)
 - five-hour figure: not visible
+- Queue 406 item 2 (2026-12-04, DONE, PASS, one cross-lane change): the 1.5x sideways tile at a window over 720 px takes 106 CSS px (the 192 copy, was 96 and the 144 copy at 149 to 152 px, 37.5 dB); the vault's centre crown at 1.45 to 1.6x over 720 px takes 106 px too (crown-144 at 151 px was 37.5 dB, now the 192). Lobby and sprite bands exit 0 at 1000 by 450 and 1280 by 500 at 1.5x, 900 by 480 and 844 by 390 at 1.5x, 700 by 360 and 667 by 375 at 2x, 1366 by 768 at 1x and 1600 by 1000 at 1.5x. Watch: the sprite band at 720 by 360 at 1.5x failed 2 runs of 6. The failing icon is the centre `diamond-192` at 189 to 190 device px (38.2 to 40.1 dB across runs): the same copy is drawn each time, so the variation is the capture phase of the floating gem, not the size. Queued as a tooling item: the sprite sweep should wait for the gem's transform to settle before it reads. Queue 406 item 4 (2026-12-04, DONE, PASS, one tool change): the flake was the pause, not the size. `FREEZE` paused the float animation at whatever phase it had reached, so the gem's translate and rotate moved between runs (the copy drawn was always 192 px). `tools/playtest/paytable-sweep.cjs` now pauses every animation at time 0. 720 by 360 at 1.5x sprite: 6 of 6 runs pass, the diamond at 51.4 dB (was 38.2 to 40.1). Regression: sprite band exits 0 at 900 by 480, 1000 by 450, 1280 by 500 and 844 by 390 at 1.5x and 390 by 844 at 3x; the Paytable sweep on slots at 390 by 844 at 2x is clean. Queue 406 item 5 (2026-12-04, DONE, PASS, one tool change): the default list, 20 sizes, paytable, lobby and sprite parts (`SKIP_SINS=1`, sins not run here). 19 sizes pass in every part. The one failure, the sprite part at 412 by 915 and 2.625x, was the checker, not the art: the hero's diamond draws `diamond-512.webp` at 407 px, and `win-psnr.py` compared it with the 384 `diamond.webp`, which holds less detail, so it read 38.5 dB. Against its own 512 PNG master (the truth it was made from) it reads 73.7 dB. `win-psnr.py` now uses the matching PNG for any copy above 384 px (`tools/playtest/win-psnr.py`, `master_for`). The 412 by 915 sprite and 390 by 844 at 2x bands pass after the change. Next: queue 407, run the sins part (`ONLY=sins`, one size per call, the list above) at 1366 by 768 at 1x and 1920 by 1080 at 1.25x, record each sin copy's lowest dB, and fix any copy under 41 dB whose cause is the art (not the checker).
 - Shipped this run: queue 428 items 9 and 10. Item 9 is the bezel's nine copies per density and its short-window bands (`9f301b2a`); item 10 is `picture-sizes.cjs` reading border images (`3491f769`), which surfaced the reel frame and plaque (queue 428 items 12 and 13, next).
 - Shipped this run: queue 428 item 12, the base reel frame (section A: fourteen bands, `gemrush-frame-band-<W>.webp`, PASS). The Boost frame is section B and is still open. Details under item 12.
 - Blocked, queue 428 item 11 (the 191 px symbol copies): Tried: a lossless re-encode of the four `-192` copies from their 384 px masters reads 38.2 to 38.7 dB at 191 px, and quality 100 reads 32 to 37 dB (both encodings, 2026-12-04), so the encoding is not the cause. The cause is the box: the 192 copy draws at 1.01 times, and the browser takes it for every slots box from 145 to 192 device px (`js/games/slots.js` line 147, the games lane's file). A 224 copy at 1.17 times reads 44.6 to 46.1 dB, and a 256 at 1.34 reads 49.2 to 50.2 dB. Unblock: the srcset for the SHARP symbols gets a 224 candidate in place of 192, which moves the 145 to 149 boxes to 1.54 times, so it also needs a 160 candidate, a change in the games lane's file that the games lane takes, or the owner says which boxes the 192 copy must serve.
@@ -10641,3 +10645,146 @@ Queue, three-hundred-and-ninety-second (2026-12-04)
 1. Document the default run in the header of `tools/playtest/art-bands.sh`: a size with sins takes about four to six minutes, so run one size per call, and the default list is 20 calls (or `SIZES="..."` in chunks of one size). Check: `bash -n tools/playtest/art-bands.sh` exits 0 and `sed -n 1,12p` shows the new line.
 2. Band check at 2560 by 1440, DPR 1.25 (not in the default list): `SIZES=2560x1440@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s, one size per call. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
 3. Band check at 1024 by 768, DPR 1.75 (not in the default list): `SIZES=1024x768@1.75 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-ninety-second, results (2026-12-04)
+1. Header of `tools/playtest/art-bands.sh`: the one-size-per-call rule is written in. `bash -n` passes. DONE.
+2. Band check at 2560 by 1440, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 15 copies, sprite 9 gems).
+3. Band check at 1024 by 768, DPR 1.75: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 29 copies, sprite 9 gems).
+
+Queue, three-hundred-and-ninety-third (2026-12-04)
+1. Band check at 1600 by 1000, DPR 1.25 (not yet run): `SIZES=1600x1000@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s, one size per call. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Band check at 1920 by 1200, DPR 2 (a 16:10 window not yet run): `SIZES=1920x1200@2 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 2560 by 1600, DPR 1 (not yet run): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-third, results (2026-12-04)
+1. Band check at 1600 by 1000, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 34 copies, sprite 9 gems).
+2. Band check at 1920 by 1200, DPR 2: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 34 copies, sprite 9 gems).
+3. Band check at 2560 by 1600, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 19 raster-or-vector, sins 30 copies, sprite 9 gems).
+
+Queue, three-hundred-and-ninety-fourth (2026-12-04)
+The sprite part has no sins run, so several sizes fit in one call (about a minute each).
+1. Sprite part at phone widths: `SIZES="390x844@2 360x800@2 320x568@1" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Sprite part at laptop and desktop widths: `SIZES="1280x800@1 1440x900@1.75 1920x1080@1.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Sprite part at tablets and wide windows: `SIZES="768x1024@1 1024x768@1.25 1366x768@1.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-fourth, results (2026-12-04)
+1. Sprite part at 390 by 844 at 2x, 360 by 800 at 2x, 320 by 568 at 1x: DONE, every gem at or above 39 dB (4 raster gems each).
+2. Sprite part at 1280 by 800 at 1x, 1440 by 900 at 1.75x, 1920 by 1080 at 1.5x: DONE, every gem at or above 39 dB (9 raster gems each).
+3. Sprite part at 768 by 1024 at 1x, 1024 by 768 at 1.25x, 1366 by 768 at 1.5x: DONE, every gem at or above 39 dB (9 raster gems each).
+
+Queue, three-hundred-and-ninety-fifth (2026-12-04)
+Sprite-only batches, several sizes per call.
+1. Sprite part at 1920 by 1080 at 2.5x, 2560 by 1440 at 2x, 3440 by 1440 at 1x: `SIZES="1920x1080@2.5 2560x1440@2 3440x1440@1" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Sprite part at phones at 2.5x and 3x: `SIZES="390x844@2.5 412x915@3 360x800@2.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Sprite part at 3840 by 2160 at 2x, 2560 by 1440 at 1.25x, 1600 by 900 at 2x: `SIZES="3840x2160@2 2560x1440@1.25 1600x900@2" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-fifth, results (2026-12-04)
+1. Sprite part at 1920 by 1080 at 2.5x, 2560 by 1440 at 2x, 3440 by 1440 at 1x: DONE, every gem at or above 39 dB (9 raster gems each).
+2. Sprite part at 390 by 844 at 2.5x, 412 by 915 at 3x, 360 by 800 at 2.5x: DONE, every gem at or above 39 dB (4 raster gems each).
+3. Sprite part at 3840 by 2160 at 2x, 2560 by 1440 at 1.25x, 1600 by 900 at 2x: DONE, every gem at or above 39 dB (9 raster gems each).
+
+Queue, three-hundred-and-ninety-sixth (2026-12-04)
+1. Add `SKIP_SINS=1` to `tools/playtest/art-bands.sh`: the sins part is skipped (the paytable, lobby and sprite parts still run), so a quick pass at several sizes takes about a minute per size. Shared tooling; the default still runs every part. Check: `bash -n` exits 0; `SKIP_SINS=1 SIZES="1280x800@1" tools/playtest/art-bands.sh` prints no sins line and exits 0.
+2. Quick pass at 1280 by 800 at 1.75x, 1920 by 1200 at 1.25x, 1366 by 768 at 2x with `SKIP_SINS=1`: `SKIP_SINS=1 SIZES="1280x800@1.75 1920x1200@1.25 1366x768@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Quick pass at 1024 by 768 at 2x, 1600 by 1000 at 1x, 2560 by 1600 at 1.5x with `SKIP_SINS=1`: `SKIP_SINS=1 SIZES="1024x768@2 1600x1000@1 2560x1600@1.5" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 2.
+
+Queue, three-hundred-and-ninety-sixth, results (2026-12-04)
+1. `SKIP_SINS=1` added to `tools/playtest/art-bands.sh` (the sins part is skipped; the default still runs every part). `bash -n` passes, and `SKIP_SINS=1 SIZES=1280x800@1` runs three parts and exits 0. DONE.
+2. Quick pass without sins at 1280 by 800 at 1.75x, 1920 by 1200 at 1.25x, 1366 by 768 at 2x: DONE, every part at or above 39 dB.
+3. Quick pass without sins at 1024 by 768 at 2x, 1600 by 1000 at 1x, 2560 by 1600 at 1.5x: DONE, every part at or above 39 dB.
+
+Queue, three-hundred-and-ninety-seventh (2026-12-04)
+1. Quick pass without sins at 1280 by 720 at 2x, 1440 by 900 at 1x, 1920 by 1080 at 1x: `SKIP_SINS=1 SIZES="1280x720@2 1440x900@1 1920x1080@1" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Quick pass without sins at 1366 by 768 at 1.75x, 1536 by 864 at 1.25x, 1600 by 900 at 1.25x (1536 by 864 is not yet run): `SKIP_SINS=1 SIZES="1366x768@1.75 1536x864@1.25 1600x900@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Quick pass without sins at 2560 by 1440 at 2x, 3840 by 2160 at 1.25x, 1280 by 1024 at 1.5x (1280 by 1024 is not yet run): `SKIP_SINS=1 SIZES="2560x1440@2 3840x2160@1.25 1280x1024@1.5" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-seventh, results (2026-12-04)
+1. Quick pass without sins at 1280 by 720 at 2x, 1440 by 900 at 1x, 1920 by 1080 at 1x: DONE, every part at or above 39 dB.
+2. Quick pass without sins at 1366 by 768 at 1.75x, 1536 by 864 at 1.25x, 1600 by 900 at 1.25x: DONE, every part at or above 39 dB.
+3. Quick pass without sins at 2560 by 1440 at 2x, 3840 by 2160 at 1.25x, 1280 by 1024 at 1.5x: DONE, every part at or above 39 dB.
+Note: the sweeps have passed at every size since the 390 by 844 at 3x diamond fix (queue 391). The next queue adds sizes that are not yet measured, and the phone sprite gems are the watch row.
+
+Queue, three-hundred-and-ninety-eighth (2026-12-04)
+1. Quick pass without sins at 1440 by 810 at 1.5x (a 16:9 window not yet run), 1280 by 900 at 1.25x (not yet run), 1680 by 1050 at 1.25x (not yet run): `SKIP_SINS=1 SIZES="1440x810@1.5 1280x900@1.25 1680x1050@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Quick pass without sins at phone widths not yet run: 375 by 667 at 2x, 414 by 896 at 2x, 393 by 852 at 3x: `SKIP_SINS=1 SIZES="375x667@2 414x896@2 393x852@3" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Quick pass without sins on a sideways phone: 844 by 390 at 3x, 915 by 412 at 2.625x, 667 by 375 at 2x: `SKIP_SINS=1 SIZES="844x390@3 915x412@2.625 667x375@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-ninety-eighth, results (2026-12-04)
+1. Quick pass without sins at 1440 by 810 at 1.5x, 1280 by 900 at 1.25x, 1680 by 1050 at 1.25x: DONE, every part at or above 39 dB.
+2. Quick pass without sins at 375 by 667 at 2x, 414 by 896 at 2x, 393 by 852 at 3x: DONE, every part at or above 39 dB.
+3. Quick pass without sins on sideways phones, 844 by 390 at 3x, 915 by 412 at 2.625x, 667 by 375 at 2x: MISS at 667 by 375 at 2x (the centre diamond's 192 copy at 212 px, 35.7 dB). Fixed in `js/lobby.js`: `CENTRE_SIZES` takes 106 px at 1.5x to 2.49x sideways (was 96), and `TILE_SIZES` takes 106 px at 1.75x to 2.49x sideways. Re-checked: 667 by 375 at 2x passes; 800 by 400 at 2x passes (a second miss there, the tiles' 192 copies at 213 px, 36.2 and 38.3 dB, fixed by the same tile clause); 844 by 390 at 3x, 915 by 412 at 2.625x, 700 by 360 at 1.5x, 1280 by 720 at 1.5x, 1366 by 768 at 1.25x and 390 by 844 at 2x all pass.
+   Parked (Blocked, above): 900 by 480 at 1.5x and 720 by 360 at 1.25x fail on the committed file as well, so they are not from this change.
+
+Queue, three-hundred-and-ninety-ninth (2026-12-04)
+1. Commit and ship the sideways fix with `--smoke dice,slots,lust`, and check that the cross-lane line and the CHANGELOG entry are in `main`. Check: ship exit 0 and `git log origin/main --oneline -1` shows the commit.
+2. Re-check the parked centre with a measurement, not a guess: at 900 by 480 (1.5x) and 720 by 360 (1.25x), read `getBoundingClientRect().width` of `img.sym3d.c` and the `sizes` clause each candidate would match, then record the width per viewport in the notes. Check: the two widths are written in these notes; no code change unless a clause fits both (a fit is a change that keeps the queue-398 sizes passing).
+3. Quick pass without sins at 1600 by 900 at 1.5x, 1280 by 800 at 2x, and 1920 by 1080 at 2x (sizes that touch the new clauses at 1.5x and 2x): `SKIP_SINS=1 SIZES="1600x900@1.5 1280x800@2 1920x1080@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+
+Queue, three-hundred-and-ninety-ninth, results (2026-12-04)
+1. Ship of the sideways fix: DONE, shipped as `c511140f` on attempt 2 after two `main moved` merges (the CHANGELOG top conflicted each time; resolved by keeping both sides).
+2. Centre widths measured for the parked item (`getBoundingClientRect` on `img.sym3d.c`): 900 by 480 at 1.5x, 94 CSS px (sizes clause 106 px, drawn 94); 720 by 360 at 1.25x, about 130 CSS px (162 device px, the 144 copy); 667 by 375 at 2x, 106 CSS px; 844 by 390 at 3x, 87 CSS px; 915 by 412 at 2.625x, 95 CSS px. No single clause fits 94 and 130, so the parked item stays parked.
+3. Quick pass without sins at 1600 by 900 at 1.5x, 1280 by 800 at 2x, 1920 by 1080 at 2x on the merged tree: DONE, every part at or above 39 dB.
+
+Queue, four-hundredth (2026-12-04)
+1. Quick pass without sins at 1280 by 800 at 1.25x, 1024 by 768 at 1.5x, 1440 by 900 at 2x (1440 by 900 at 2x ran in queue 381 with sins; this run is the sins-free quick pass): `SKIP_SINS=1 SIZES="1280x800@1.25 1024x768@1.5 1440x900@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+2. Sprite part at the sideways sizes that touch the parked centre: `SIZES="900x480@1.5 720x360@1.25 667x375@2 844x390@3" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: the RESULT lines are recorded; any miss is written under Blocked with its `Tried:` evidence, not fixed in this item.
+3. Quick pass without sins at 2560 by 1440 at 1.5x, 1920 by 1200 at 1.25x, 1366 by 768 at 1.75x: `SKIP_SINS=1 SIZES="2560x1440@1.5 1920x1200@1.25 1366x768@1.75" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, four-hundredth, results (2026-12-04)
+1. Quick pass without sins at 1280 by 800 at 1.25x, 1024 by 768 at 1.5x, 1440 by 900 at 2x: DONE, every part at or above 39 dB.
+2. Sprite part at the sideways sizes: 667 by 375 at 2x and 844 by 390 at 3x pass; 900 by 480 at 1.5x failed in the band run and passed on a direct rerun; 720 by 360 at 1.25x fails (`diamond-144` at 157 px, 34.9 dB). Both written under Blocked with the evidence; not fixed in this item, as the queue asks.
+
+Queue, four-hundred-and-first (2026-12-04)
+1. Repeat the sprite part at 900 by 480 at 1.5x three times, one run per call: `SIZES=900x480@1.5 ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s each. Check: three RESULT lines recorded here; if all three pass, the lobby miss stays the only one at that size and the Blocked note says so. If one fails, the note keeps the failing run.
+2. Quick pass without sins at 2560 by 1440 at 1.5x, 1920 by 1200 at 1.25x, 1366 by 768 at 1.75x: `SKIP_SINS=1 SIZES="2560x1440@1.5 1920x1200@1.25 1366x768@1.75" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Sprite part at 1280 by 720 at 1.75x and 1600 by 900 at 1.75x (sizes the sideways change does not reach, a control): `SIZES="1280x720@1.75 1600x900@1.75" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0.
+
+Queue, four-hundred-and-first, results (2026-12-04)
+1. Sprite part at 900 by 480, 1.5x, three runs one per call: fail, pass, fail (the failing copy is `diamond-144`). The flake is written under Blocked above.
+2. Quick pass without sins at 2560 by 1440 at 1.5x, 1920 by 1200 at 1.25x, 1366 by 768 at 1.75x: DONE, every part at or above 39 dB.
+3. Sprite control at 1280 by 720 at 1.75x and 1600 by 900 at 1.75x: DONE, every gem at or above 39 dB.
+
+Queue, four-hundred-and-second (2026-12-04)
+1. Freeze the float animation in the measurement, not in the page: in `tools/playtest/paytable-sweep.cjs`, before the capture, pause the hero gems' animation (`document.getAnimations().forEach(a => a.pause())` after the wait) so every capture of one size reads the same drawn size. Then run `SAVE_DATA=1 SIZES=900x480@1.5 IDS= CLICK=0 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` five times, one per call. Check: the five runs agree (all pass, or all fail with the same copy and px), and the RESULT lines are recorded. If they still disagree, the animation is not the cause and the note says so.
+2. Quick pass without sins at 1280 by 720 at 1x, 1600 by 1000 at 1.25x, 1024 by 768 at 1.25x: `SKIP_SINS=1 SIZES="1280x720@1 1600x1000@1.25 1024x768@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Sprite control at 1366 by 768 at 1x and 1920 by 1080 at 1x: `SIZES="1366x768@1 1920x1080@1" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0.
+
+Queue, four-hundred-and-second, results (2026-12-04)
+1. Freeze in `tools/playtest/paytable-sweep.cjs` (the default; `FREEZE=0` turns it off): the page's animations are paused after the wait. At 900 by 480 at 1.5x the sprite capture now fails on three runs out of three, the same copy at the same size (`diamond-144` at 139 px, 38.9 dB). The earlier pass and the flake were captures taken mid-float. DONE; the Blocked note is corrected.
+2. Quick pass without sins at 1280 by 720 at 1x, 1600 by 1000 at 1.25x, 1024 by 768 at 1.25x (with the freeze): DONE, every part at or above 39 dB.
+3. Sprite control at 1366 by 768 at 1x and 1920 by 1080 at 1x: DONE, every gem at or above 39 dB.
+
+Queue, four-hundred-and-third (2026-12-04)
+1. Find which `sizes` clause the centre diamond matches at 900 by 480 at 1.5x: in the browser, for `img.sym3d.c` whose `currentSrc` is `diamond-144`, split the `sizes` attribute on the top-level commas, and print each clause with `matchMedia(clause).matches` and its width. Check: the matched clause and its px value are written here. (The clause for 1.5 to 2.49 sideways reads 106 px, which would take 192 at 139 px, not 144; the measurement says which clause the browser really used.)
+2. Quick pass without sins at 1440 by 810 at 1x, 1280 by 900 at 1x, 1680 by 1050 at 1x (1x sizes with the freeze): `SKIP_SINS=1 SIZES="1440x810@1 1280x900@1 1680x1050@1" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Sprite part at 2560 by 1440 at 1.25x and 3440 by 1440 at 1.5x (controls with the freeze): `SIZES="2560x1440@1.25 3440x1440@1.5" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0.
+
+Queue, four-hundred-and-third, results (2026-12-04)
+1. Clause measured: at 900 by 480 at 1.5x the centre's `<picture>` takes the source `(min-resolution: 1.45dppx) and (max-resolution: 1.6dppx) and (min-width: 721px) and (max-height: 500px)` (diamond-144), not the `sizes` clause; the `sizes` clause reads 106 px and is not what was drawn. Fixed, see the next line.
+2. Fix in `js/lobby.js` (cross-lane log): that source takes diamond-288 (was 144); the 1.25x source for a 601 to 720 px window takes diamond-192 (was 144). After: 900 by 480 at 1.5x lobby and sprite pass (the diamond 53.3 dB at 153 px); 720 by 360 at 1.25x lobby and sprite pass; 844 by 390 at 1.5x and 667 by 375 at 1.25x pass. Shipped with `--smoke dice,slots,lust`.
+3. Sideways controls: 1000 by 450 at 1.5x and 1280 by 500 at 1.5x fail on the sprite part on the hero gems (crown-144 and coin-144 at 149 to 174 px), and the committed file fails the same gems. Written under Blocked. Quick pass items below.
+
+Queue, four-hundred-and-fourth (2026-12-04)
+1. Hero gems on sideways windows over 720 px (the Blocked item above): measure each gem's drawn CSS width (`img.sym3d` in `.hero-gems`) and its `sizes` clause at 1000 by 450 and 1280 by 500 at 1.5x, then write the widths here. Check: the four gems' widths are recorded; no code change in this item.
+2. Quick pass without sins at 844 by 390 at 1.5x, 900 by 480 at 1.5x and 720 by 360 at 1.25x (the sizes this change touches): `SKIP_SINS=1 SIZES="844x390@1.5 900x480@1.5 720x360@1.25" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Sprite part at 1366 by 768 at 1.25x and 1600 by 900 at 1x (controls that do not touch the sideways clauses): `SIZES="1366x768@1.25 1600x900@1" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0.
+
+Queue, four-hundred-and-fourth, results (2026-12-04)
+1. Hero gems measured at 1000 by 450 and 1280 by 500 (1.5x): the browser's boxes read 126 to 130 device px for the crown and coin (copies 144: 1.1x), where the sweep reads 149 to 174. Written under Blocked; the two measures must be reconciled first.
+2. Quick pass without sins at 844 by 390 at 1.5x, 900 by 480 at 1.5x and 720 by 360 at 1.25x: DONE, every part at or above 39 dB (the sprite part included).
+3. Sprite control at 1366 by 768 at 1.25x and 1600 by 900 at 1x: DONE, every gem at or above 39 dB.
+
+Queue, four-hundred-and-fifth (2026-12-04)
+1. Reconcile the sweep's pixel count with the browser's box for the hero gems: in `tools/playtest/paytable-sweep.cjs`, find how the device px is computed for each icon (`grep -n "px" tools/playtest/paytable-sweep.cjs`), and print, for the crown at 1000 by 450 at 1.5x on the Save-Data path, both that px and `getBoundingClientRect().width * 1.5`. Check: the two numbers are written here, with the reason they differ (a transform, the rotation's bounding box, or the sweep's own rounding). No change to the page in this item.
+2. Quick pass without sins at 1440 by 810 at 1.25x, 1920 by 1200 at 1x, 1024 by 768 at 2x (sizes not in the last quick passes): `SKIP_SINS=1 SIZES="1440x810@1.25 1920x1200@1 1024x768@2" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.
+3. Sprite part at 2560 by 1600 at 1.5x and 412 by 915 at 2x (controls): `SIZES="2560x1600@1.5 412x915@2" ONLY=sprite tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: exit 0.
+
+Queue, four-hundred-and-fifth, results (2026-12-04)
+1. Reconciled: the sweep's pixel count is right. It is `getBoundingClientRect().width` times the DPR, for every `img.sym3d` on the page. My earlier gem measurement read only `.hero-gems`, and the failing 144 copies are tile symbols (the `art-slots` and `art-vault` left, centre and right symbols) at 149 to 152 px. The Blocked note is corrected above. DONE.
+2. Quick pass without sins at 1440 by 810 at 1.25x, 1920 by 1200 at 1x, 1024 by 768 at 2x: DONE, every part at or above 39 dB (see the run).
+3. Sprite control at 2560 by 1600 at 1.5x and 412 by 915 at 2x: DONE, every gem at or above 39 dB.
+
+Queue, four-hundred-and-sixth (2026-12-04)
+1. Measure the tile symbols at sideways windows over 720 px: at 1000 by 450 and 1280 by 500 (1.5x), for each `img.sym3d` in `.art-slots` and `.art-vault`, write its drawn CSS width, its `sizes` value and the copy it draws. Check: the table is written here; no code change in this item.
+2. From that table, the smallest change: if the tile's `sizes` is below its drawn width, add a clause for the 1.5x sideways window over 720 px (like the diamond's line 58 in `js/lobby.js`), with the 192 copy or the 288 copy as the measurement says. Check: `SKIP_SINS=1 SIZES="1000x450@1.5 1280x500@1.5" ONLY=lobby tools/playtest/art-bands.sh` and the sprite part (`ONLY=sprite`) both exit 0, then ship with `--smoke dice,slots,lust`.
+3. Quick pass without sins at 1366 by 768 at 1x and 1600 by 1000 at 1.5x (sizes not in the last passes): `SKIP_SINS=1 SIZES="1366x768@1 1600x1000@1.5" tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0.

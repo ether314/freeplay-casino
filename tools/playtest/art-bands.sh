@@ -5,7 +5,8 @@
 #   ONLY=lobby tools/playtest/art-bands.sh          run one part: lobby, paytable, sins or sprite (the Save-Data sprite hero)
 # Each part prints its own RESULT line. The script exits 1 if any part reports a copy under the bar,
 # or a part fails to run. A part is a foreground run of about a minute per size: give the call a
-# time limit of 580 s, or run it in chunks by passing SIZES.
+# time limit of 580 s, or run it in chunks by passing SIZES. A size with the sins part takes four to six minutes, so run one
+# size per call: the default list is twenty calls (SIZES="1280x720@1.5" ... for each size), and two sizes in one call hit the limit.
 # Stops early on the first failing part only when STOP_ON_FAIL=1; otherwise it runs every size and reports all.
 set -u
 cd "$(dirname "$0")/../.." || exit 2
@@ -34,7 +35,7 @@ for size in $SIZES; do
       run "lobby $size" env SIZES="$size" IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs
     fi
   fi
-  if [ "$ONLY" = all ] || [ "$ONLY" = sins ]; then
+  if { [ "$ONLY" = all ] || [ "$ONLY" = sins ]; } && [ "${SKIP_SINS:-0}" != 1 ]; then
     run "sins $size" env IDS=lust SIZES="$size" MAX_MS=300000 node tools/playtest/win-sweep.cjs
   fi
   if [ "$ONLY" = all ] || [ "$ONLY" = sprite ]; then
