@@ -14,6 +14,10 @@ On a phone at 1.25 device pixels the lobby no longer draws some copies at 1.7 to
 
 On a phone held sideways at 1.5 device pixels the coin, emerald and topaz draw a 144 copy instead of a 128 one: 44.8 to 45.0 dB, up from 39.8 to 40.4, and the crown 43.8, up from 39.9. On a 1.25x phone the roulette wheel is the 576 copy instead of the 192 copy, which was stretched there: 44.0 dB, up from 38.1, for 22 KB more on those phones. The crest on a sideways 1.5x tile draws a 96 copy, 4.4 KB instead of 8.0 KB, which reads 42.0 dB where the 144 copy read 51.4: less detail, still above the target. The centre diamond on the same phones draws a 192 copy, 15.9 KB instead of 19.5 KB, at 48.8 dB against 51.7: less detail, and no longer drawn at 1.77 times its box. The Blackjack card on phones at 1.25 and 1.5 device pixels draws a 192 copy, 11.4 KB instead of 20.4 KB, at 47.6 dB against 50.6. On a phone held sideways at 1x the slot reel draws a 320 copy instead of the 384, at 45.8 dB against 46.0, and is no longer drawn at 1.57 times its box. The other 1x, 2x and 3x copies are unchanged.
 
+## UI lane: the keno bet row is as wide as the number board on a laptop
+
+On a laptop-sized window the keno bet row that stays at the foot of the screen was 10 px narrower on each side than the 80-number board above it. It now matches the board's width, so the bet row reads as part of the board. The phone layout is unchanged.
+
 ## UI lane: the roulette bet dock is as wide as the table on a laptop
 
 On a laptop-sized window (1280 by 768) the roulette bet dock that stays at the foot of the screen was 48 px narrower on each side than the table it sits under, so it read as a box cut into the numbers. It now matches the table's width (the dock is capped at 880 px, the table is 876 px at that size), so the dock reads as one tray with the table. Nothing else changes: the bet buttons and Spin stay where they were.
