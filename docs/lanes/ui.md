@@ -33356,3 +33356,13 @@ Queue, each with its files and check:
   4. Lobby tile titles at 390 px: at most two lines each. Check: probe `.tile-title` line counts at 390 px; 0 over two.
   5. Standing: `audit.cjs --widths 320`, exit 0. Check: run it.
 - Next: item 1 of set 473 (recorded; then item 2, roulette at 320 by 568).
+
+## Four-hundred-and-seventieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby hero's art (`.hero-3d`) does not push the Featured card below the fold at 390 by 844. Check: a probe of the `.featured` bottom at 390 by 844 at or above 844 px.
+  2. Each game's subtitle (`.game-head .muted`) fits on one or two lines at 390 px with no line over 60 characters. Check: a probe over 280 routes: no subtitle wraps to more than two lines at 390 px.
+  3. The lobby's filter chips have a visible focus ring at 1280 px (keyboard). Check: `node tools/ui/audit.cjs keyboard --ids lobby` exit 0 (the focus-outline rule).
+  4. The Your numbers dialog's first line of text is not hidden under its Close button at 320 px. Check: `node tools/ui/focus-return.cjs --width 320` exit 0 and a probe that the dialog's first paragraph top is below the Close button's bottom.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 320,390` exit 0 after set 470's changes. Check: that command exits 0.
+- Next: set 470 item 1 (the lobby's Featured card above the fold at 390 by 844).
