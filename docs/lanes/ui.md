@@ -32068,3 +32068,19 @@ Queue, each with its files and check:
   4. Arcade stat boxes: values stay inside their boxes at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320`, exit 0.
   5. Fold: the main action button is above the fold on dice and roulette at 390 by 844 px. Check: `node tools/ui/fold-check.cjs`, and dice and roulette are not named in its output.
 - Next: item 1 of set 426 (lobby small text at 390 px).
+
+## Four-hundred-and-twenty-eighth set (2026-12-04): closes set 426; fold check exits 1 on mines (a finding, queued below)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PASS: `small-text.cjs --below 11 --ids lobby`, 0 text elements under 11 px.
+- Item 2 PASS: `tap-size.cjs --width 390 --ids dice,keno,mines`, 114 targets, 0 under 44 px.
+- Item 3 PASS: `text-widows.cjs --widths 320`, 1547 paragraphs and titles, 0 one-word last lines.
+- Item 4 PASS: `arcade-hud.cjs --widths 320`, 9 routes, no overflow or null text.
+- Item 5 PARTLY: `fold-check.cjs` exits 1. Dice and roulette pass. Mines does not: its Start button's bottom is at 854 px on an 844 px viewport (`FOLD mines` and `FOLD minesboost`), 10 px below the fold. This was recorded earlier as an accepted limit; set 427 reopens it, because a 10 px fix is cheap.
+- No css or js change this set; checks only.
+- Queue for set 427, five items, each with its check:
+  1. Mines: Start's bottom is at or above 844 px at 390 by 844 px. Change: tighten the `.mn-screen` grid or readout spacing in css/app.css (ui-owned). Check: `fold-check.cjs` exits 0 with `mines` and `minesboost` absent, and `tap-size.cjs --width 390 --ids mines` exits 0.
+  2. Mines: the mine-count buttons and the grid keep their spacing after item 1. Check: `picture-gap.cjs --min 10` exit 0.
+  3. Mines: the 3 by 5 grid still fits at 320 px. Check: `landscape-check.cjs --viewports 320x568 --ids mines` exit 0, or a recorded limit.
+  4. Fold at 320 by 568: record the mines main action's bottom there, no change. Check: `fold-check.cjs --width 320 --height 568` output saved in the notes.
+  5. Re-run `fold-check.cjs` on the merged main. Check: exit 0 once item 1 ships, or the remaining named routes listed in the notes.
+- Next: item 1 of set 427 (mines Start above the 844 px fold).
