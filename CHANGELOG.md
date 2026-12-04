@@ -1,3 +1,7 @@
+## UI lane: Top Die odds sit on their own line
+
+On a phone, the odds of Top Die's six picks started their second line with a dot on some picks and not others. The odds now sit on a line of their own, so every pick reads the same way. The pick's wording and the odds are unchanged, but the dot between them is gone.
+
 ## UI lane: Odd odds pills span the row
 
 On a phone, the odds list of Bell Bonus, Crown Wild Triple and Triple Seven could end with one pill centred on its own row. The odd last pill now spans the full row, so it reads as a row of its own. The layout audit now flags a centred lone pill, so this does not come back unnoticed.
