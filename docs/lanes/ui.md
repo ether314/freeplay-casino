@@ -31895,3 +31895,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 418 (dice aria-valuetext after a step).
 - 2026-12-04: set 418 closed. Item 1 PASS (dice slider aria-valuetext '70%' after a step). Item 2 FIXED (UI-V418-1, cross-lane line): roulette's TOTAL BET had no live region; now aria-live polite, the amount updates ₿1.00 after a chip and a spot. Roulette audit at 390: clean. Item 3 PASS (keno count aria-live polite). Item 4 PASS (mines multiplier not live; it is read in the message line). Item 5 PASS in part: slots has live regions (win-lines, sr, live-region); the win text after a spin was not read back in this pass, so it stays a note for set 419.
 
+
+## Four-hundred-and-seventeenth set (2026-12-04): return text on game screens 0 mismatches; picture gaps 0 under 10 px
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 4, `return-text.cjs` on game screens: exit 0; 283 routes, 241 with a header return, 221 body returns, 0 mismatches. Pass.
+- Item 5, `picture-gap.cjs --min 10`: exit 0; 100 of 283 routes with a picture; 0 closer than 10 px. Pass.
+- Item 1: no features reply on the progress card. No css or js change this set.
+- Next: the set 418 queue (to be written in that set from the same standing checks, with a Vision item on the lobby's landscape placement only if the features lane replies).
