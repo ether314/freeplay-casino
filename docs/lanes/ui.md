@@ -25364,3 +25364,16 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - The "Music, effects and volume" panel (the `.sound-more` button) at 320 by 568: "Music" and "Sound effects" label rows are 256 by 44 px; their checkboxes are 20 by 20 px inside them. The whole row is the target, at the 44 px minimum. The check is met. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-ninth set, Vision item 3 (decide and record the "← Lobby" link styling), with the probe from the thirty-ninth set on dice, progress and arcade.
+
+## Forty-ninth set (2026-12-04): Vision item 3 decided ("← Lobby" link styling)
+- Measured at 390 by 844: dice's `.back` link, progress's and arcade's `.mg-back` link are all 44 px tall, and each shows a 3 px solid focus outline on keyboard focus. Both meet the target and focus rules.
+- Decision: keep the two styles. The game link stays gold text on the dark floor (css/app.css, this lane). The hub pill stays as the features lane's style (css/minigames.css). Rejected: restyling the game link to a pill. It would change every game screen to match one hub page, and the pill's rule belongs to another lane. Recorded as a difference, not a defect.
+- Item 3 is done. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Five new Vision items (queue), each with its check:
+  1. Lobby tile PLAY text: confirm its contrast at 320 px is at least 4.5:1 with `contrast --ids lobby --widths 320` (run in the background, one pid wait).
+  2. Progress page "Your numbers" cards: the level bar's height at 320 px is at least 8 px, measured with the probe pattern; no change unless it is smaller.
+  3. Game header return text ("102% return") at 320 px: check it wraps without clipping on dice, roulette and slots (`audit --ids dice,roulette,slots --widths 320`).
+  4. Lobby search field height at 320 px and its clear button tap size (44 px), with `audit --ids lobby --widths 320`.
+  5. Play money page: the Back-to-floor button's focus ring at 390 px (keyboard Tab), measured with the outline probe; fix in css/app.css only if the outline is missing.
+- Next: the fiftieth set, Vision item 1 (lobby tile PLAY contrast at 320 px).
