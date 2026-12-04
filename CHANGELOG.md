@@ -1,3 +1,6 @@
+## UI lane: The lobby's game-odds check for a middle dot
+
+Not a player change: `tools/ui/dot-start.cjs` finds a middle dot that starts a line of text, on every route at 320 and 390 px. It has a positive control. The Top Die odds fix is checked by it.
 ## UI lane: Mines' Start sits above the phone fold
 
 On a 390 by 844 phone, Start for Mines was 10 px below the fold. The bet panel's top margin is 6 px on phones now, so Start fits. The picture gap is unchanged.

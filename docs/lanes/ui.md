@@ -32125,6 +32125,17 @@ Queue, each with its files and check:
 - Blocked (UI lane): the mines Start at 390 by 844 stays 10 px below the fold until that probe is run. Items 2 to 5 of set 427 depend on item 1 and are parked with it.
 - Next: set 428. Five items: (1) the probe above, (2) mines Start 390 by 844 fix from the probe, (3) picture-gap and tap checks on mines after (2), (4) fold-check on the merged main, (5) fold at 320 by 568 recorded, no change.
 
+## Four-hundred-and-twenty-eighth set (2026-12-04): a middle-dot line-start check, and 38 findings recorded
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- New tool: `tools/ui/dot-start.cjs` (`--ids`, `--widths`, `--control`). It finds a visible '·' whose line box is lower than the previous letter's, on each route. Positive control: a 70 px box that wraps before the dot is reported. Pass.
+- On the Top Die routes after the item 4 fix: 0 findings. Pass.
+- `dot-start` over all 280 routes at 320 and 390 px: 38 findings (36 at 320 px, 2 at 390 px), all in game odds pills (`.ck-pay`) in the games lane's files. The lobby: 0 findings. Recorded in `docs/lanes/cross-lane.md` with the route list and the ask (no-break space around the dot). The ui lane has not changed the games' files.
+- Decision: the check is a measurement, not in `audit.cjs`, because adding it now would fail `main` on the games' pills. It joins the audit when the 38 are fixed.
+- Queue (each with its check):
+  1. Ask the games lane (cross-lane.md) for the no-break spaces. Check: `node tools/ui/dot-start.cjs --widths 320,390` exits 0.
+  2. If the games lane has not acted in two sets, ui makes the change itself, file by file, as a cross-lane change (the `.ck-pay` text only), starting with fivecard (2 findings at 390 px). Check: each file's routes exit 0 on the same command, and `audit.cjs --ids <route> --widths 320,390` stays clean.
+  3. Add `dot-start` to `audit.cjs` once item 1 or 2 has taken it to 0. Check: `audit.cjs --widths 320,390` exits 0 with the new kind, and a probe with a 70 px dot box exits 1.
+- Next: item 2 of this queue waits for item 1's reply; until then, item 3 of set 425's standing checks run as usual.
 ## Four-hundred-and-thirtieth set (2026-12-04): set 428 item 2 shipped; mines Start above the fold at 390 by 844
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Probe (set 428 item 1): the 16 px top margin of `.bj-panel` on mines, not the grid or the screen margin, holds the 10 px (dice-modes bottom 660, panel top 676).
