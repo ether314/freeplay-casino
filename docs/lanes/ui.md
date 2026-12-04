@@ -34267,3 +34267,9 @@ Queue, each with its files and check:
 - Next: item 1 of set 505 (Lucky Wheel at 1280 by 800, screenshot review).
 - Set 487 item 1 (12 px on wheel at 320 by 568): 0 items. Pass.
 - Next: set 487 item 2 (the 12 px floor at 1024 by 768 on the lobby).
+- Set 487 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 2 (12 px on the lobby at 1024 by 768): 0 items. Pass.
+  - Item 3 (Keno cells at 320 by 568, at least 36 px): smallest 49 px. Pass.
+  - Item 4 (Mines cells at 320 by 568, at least 36 px): smallest 45 px. Pass.
+  - Item 5 (audit on keno, mines and wheel at 320): exit 0. Pass.
+- Set 487 is complete with no change. Next: write set 488's five Vision items and start the first.
