@@ -1,3 +1,7 @@
+## Art lane: the Boost SPIN is sharper on a small phone
+
+On a phone under 600 px at 1x, the Boost machine's SPIN button reads 43 dB against its master at the drawn size (it read 41), and its picture is 3 KB smaller.
+
 ## UI lane: Red Dog's note says the narrower gap pays more
 
 The Red Dog note said the wider the gap, the bigger the payout. The payouts have always gone the other way (a gap of 1 pays 3.5 to 1, a gap of 3 pays 1.17 to 1), so the note now says the narrower gap pays more. The odds, the payouts and the 96% return are unchanged.
