@@ -28826,3 +28826,17 @@ Queue, each with its files and check:
 - Post-round focus on dice (same check): before the fix, focus fell to "Skip to games" after Roll and stayed there for 9 seconds. FIXED in js/games/dice.js (UI-L243-1, cross-lane to games, logged): after a roll, focus returns to Roll. Re-checked: focus is on Roll six samples over 9 seconds.
 - Slots: the probe found no keyboard stop named "Spin" (its main button has another label). NOT CHECKED yet; the next run reads the slots screen's main button label and repeats the probe.
 
+
+## Two-hundred-and-forty-eighth set (2026-12-04): queue items 3 to 5 pass; item 2 running
+- Item 3, `audit.cjs contrast --ids slots --widths 1280`: exit 0, "clean (1 screens at 1280 px)". Pass.
+- Item 4, `audit.cjs --ids keno --widths 320`: exit 0, "clean (1 game screens and the lobby)". Pass.
+- Item 5, `focus-return.cjs`: exit 0; 297 dialogs opened and closed by Escape; 0 focus not returned. Pass.
+- Item 2 (Hold and Win at 844 by 390): running in the background with `MAX_SPINS=400` (the foreground run hit the 580 s limit at 124, so the landscape bonus takes longer than the phone run's 51 spins). Result goes in set 249.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items, each with its check:
+  1. Gem Rush at 320 by 568: `audit.cjs --ids slots --widths 320` exits 0.
+  2. Lobby contrast at 390: `audit.cjs contrast --ids lobby --widths 390` exits 0 (the lobby was checked at 1280 only).
+  3. Fold of the main action in the games: `fold-check.cjs` (no width flag) lists no game whose main action is below the fold at 390 by 844, as in set 243.
+  4. Arcade page layout at 1280: `audit.cjs --ids arcade --widths 1280` exits 0.
+  5. Game headings name their tile: `name-check.cjs` exits 0.
+- Next: Vision item 1 (`audit.cjs --ids slots --widths 320`).
