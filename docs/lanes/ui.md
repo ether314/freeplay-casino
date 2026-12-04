@@ -32056,5 +32056,15 @@ Queue, each with its files and check:
 - Item 4 PASS: `focus-return.cjs --width 390 --ids keno,mines`, 2 dialogs opened and closed by Escape, focus returned in each.
 - Item 5 PASS: `landscape-check.cjs --ids roulette,dice`, 4 screens at 2 phone sizes, 0 sideways scroll, 0 main actions below the viewport, 0 Close buttons out of reach.
 - No css or js change this set; checks only.
-- Queue is now empty: set 427 must be written next, with five items and checks, before any new work. Vision items not yet queued: lobby search clear button as a measurable target (needs a probe that reads the pseudo-element's computed size, or a tool change); mines bet line `aria-live` (games lane file, cross-lane request); keno pay row at 390 px in one line per two columns (measure first).
-- Next: write set 427 (five items), then item 1.
+- Queue is now empty; set 426 is written below. Vision items not yet queued: lobby search clear button as a measurable target (needs a probe that reads the pseudo-element's computed size, or a tool change); mines bet line `aria-live` (games lane file, cross-lane request); keno pay row at 390 px in one line per two columns (measure first).
+- Next: item 1 of set 426.
+
+## Four-hundred-and-twenty-seventh set (2026-12-04): queued (five checks on the phone play screens)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue for set 426, five items, each with its check:
+  1. Small text: no visible text under 11 px on the lobby at 390 px. Check: `node tools/ui/small-text.cjs --below 11 --ids lobby`, exit 0.
+  2. Tap sizes: no target under 44 px on dice, keno and mines at 390 px. Check: `node tools/ui/tap-size.cjs --width 390 --ids dice,keno,mines`, exit 0.
+  3. Text widows: no one-word last line in the lobby's text or titles at 320 px. Check: `node tools/ui/text-widows.cjs --widths 320`, exit 0.
+  4. Arcade stat boxes: values stay inside their boxes at 320 px. Check: `node tools/ui/arcade-hud.cjs --widths 320`, exit 0.
+  5. Fold: the main action button is above the fold on dice and roulette at 390 by 844 px. Check: `node tools/ui/fold-check.cjs`, and dice and roulette are not named in its output.
+- Next: item 1 of set 426 (lobby small text at 390 px).
