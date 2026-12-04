@@ -27549,3 +27549,10 @@ Queue, each with its files and check:
 5. Dialog heading order: each dialog's title is a heading or names the dialog (headings.cjs clean at 390 in set 67; re-run at 320 by 568).
 - Next: seventy-eighth-set item 2 (shower-line at 390).
 
+
+## Hundred-and-ninety-fifth set (2026-12-04): UI-L193-2 and UI-L193-3 settled; UI-L193-1 re-scoped
+- UI-L193-2 (header tiers): withdrawn as written. The 14.72 px size is the game table's own header and body cells (`.arcade-sort`, `.num`), a deliberate table tier; the header block itself uses 24, 16, 13 and 11 px. Four tiers in the header, one for the table: the check mismeasured the target. No change.
+- UI-L193-3 ("No plays yet." as a heading): withdrawn. It is a totals paragraph (`p.arcade-totals`, 16 px, weight 600) like the other summary lines, so it is not a heading to be styled as one. No change.
+- UI-L193-1 (line gaps within 12 px): re-scoped. The header has groups (subtitle, achievements and the next game, the stat lines, the pick), so the gaps between groups should differ. The check becomes: gaps within a group are equal, and no gap is larger than 48 px between groups. Still queued; measurement first.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L193-1, re-scoped (measure the within-group gaps first).
