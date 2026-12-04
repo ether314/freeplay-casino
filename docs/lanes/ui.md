@@ -25868,3 +25868,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - `audit.cjs contrast --ids lobby --widths 320`: `CONTRAST: clean (1 screens at 320 px)`, exit 0. The search placeholder is on the lobby screen, so it is covered by this check. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-eighth set, Vision item 3 (gem3d Paytable's first control has focus on open at 320 px, probe `document.activeElement` inside the dialog).
+
+## Ninety-eighth set (2026-12-04): Vision item 3 checked (gem3d Paytable focus on open at 320 px)
+- Opening the gem3d Paytable at 320 by 568: the dialog opens and focus lands inside it, on its "Close" button. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-ninth set, Vision item 4 (lobby tile hover at 1280 px: the tile's gold border or lift visible against its neighbour, one screenshot read from scratchpad).
