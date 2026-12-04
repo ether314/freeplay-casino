@@ -30946,3 +30946,15 @@ Queue, each with its files and check:
 - Item 3 (touch-start `:active`): carried. Playwright's touchscreen API taps but does not hold a touch, so the measure needs a CDP touch-start with no end; it is queued for the next set rather than measured with a mouse, which would not show the touch path.
 - Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
 - Next: item 3 (touch-start press via CDP `Input.dispatchTouchEvent`, touchStart only, then read `:active`).
+
+## Three-hundred-and-sixty-sixth set (2026-12-04): touch press could not be measured by CDP (method limit); queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the touch-start press (CDP `touchStart` held, then `touchCancel`): the ENTER pill reads `transform: none` and `:active` is false, and the control chip under the same method reads the same. So the method does not drive `:active` in this headless Chromium; the result is a limit of the method, not a defect in the press rule (the rule is the same `:active` the mouse path uses, measured in sets 334 and 338). Recorded as a limit; no change. A real touch on a phone is a person-only check (REVIEW.md) if the owner wants it confirmed.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change in this set).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby's category chips at 320 px against the search input's width: the chips and the input share a left and right edge (16 px gutter). Check: both boxes' left and right recorded.
+  3. Vision: the lobby's tile titles at 320 px: none clipped by the tile frame's overflow. Check: the count of titles whose box exceeds the tile's inner width (0 expected).
+  4. Vision: the `.hero-eyebrow` and the `.tile-blurb` at 1280 px for their line-height (1.4 or more). Check: the line-height ratio recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (chips and search input edges at 320 px).
