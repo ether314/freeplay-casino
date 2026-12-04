@@ -25820,3 +25820,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Opening "Your numbers" on roulette at 390 by 844: the dialog opens and focus lands inside it, on its "Save" button (the same first control as dice, forty-seventh set). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-third set, Vision item 4 (the progress page's Your numbers level bar at 390 px is at least 8 px; re-check of the pg-bar height after the merges).
+
+## Ninety-third set (2026-12-04): Vision item 4 re-checked (progress level bar at 390 px)
+- `.pg-bar` on progress at 390 by 844: 324 by 10 px, above the 8 px floor. Unchanged after the later merges. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the ninety-fourth set, Vision item 5 (lobby header controls at 390 px: all six outermost controls at least 44 px tall, probed as the outermost-element rule from the sixty-second set).
