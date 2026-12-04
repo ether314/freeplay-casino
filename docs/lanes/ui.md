@@ -34933,3 +34933,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4, read the lobby at 360 by 640 (`lobby-526-360x640.png`): the hero, Daily tokens, today's feature and "Jump to the games" all in view, nothing clipped. No defect found.
 - Item 5, read Roulette at 360 by 640 (`roulette-526-360x640.png`): title, subtitle, chips, TOTAL BET with Undo on one row, and Clear, Repeat last and Spin on the next. The dock covers the lower half of the wheel, the structural limit from set 524. No new defect.
 - Next: set 527 is not yet written. Standing: the structural wheel cover at narrow widths (320 by 568, 320 by 640, 360 by 640) is the one open Roulette limit, and it belongs to the games lane's layout (set 524 decision). Write set 527 from the Vision list before the next run.
+
+## Set 527 (2026-12-04): raise the Roulette wheel on short narrow phones, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the set 524 and 526 measurements. At 360 by 640 the wheel box starts about 60 CSS px below the "Place your chips" line (its top near 302 px, the line's bottom near 240 px), and the sticky dock starts near 434 px. Taking the gap up moves the wheel's bottom off the dock. The change is the space above the wheel, not the wheel's size, so the bet panel and the wheel keep their sizes.
+1. Measure the gap: `wheel-524.cjs` (scratchpad) with `W=360 H=640`, and read the hint's bottom and the wheel box's top. Check: the two numbers are written in the notes before any edit.
+2. Find the rule that sets the space above the wheel (`grep -n "wheel-wrap\|rl-hint\|\.wheel" css/app.css`). Check: the rule and its file are named in the notes; if it is in a games-lane file, the change is a cross-lane change.
+3. Reduce that space only at `(max-width: 420px) and (max-height: 700px)`, for Roulette only. Check: `wheel-524.cjs` at 360 by 640 shows the wheel top at least 40 px higher, and the wheel's size is unchanged.
+4. `node tools/ui/sticky-cover.cjs --ids roulette --viewports 320x568,360x640,390x568` exit 0 or the new figures recorded; `node tools/ui/tap-size.cjs --ids roulette --width 360` exit 0.
+5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, a CHANGELOG line under "## UI lane", and a line in `docs/lanes/cross-lane.md` if a games-lane file changed.
+- Next: set 527 item 1 (measure the hint and wheel positions at 360 by 640).
