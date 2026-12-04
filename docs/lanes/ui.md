@@ -1777,3 +1777,20 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - The sticky dock keeps Spin at 556 px inside the 568 px screen (the other session's set 509 measurement, confirmed here: dock 316 to 568 px). The dock's cost is that it covers the wheel on load.
 - Decision: revert UI-L498-1 and follow set 509's recorded decision (sticky stays). Removed from `css/app.css`; CHANGELOG entry replaced with a revert note.
 - Known limit, recorded: `sticky-cover.cjs --ids roulette --viewports 320x568` now reports the dock covering the wheel (about 99%). That is the cost of the sticky decision above; the check is right to report it, and it is not fixed by moving the dock.
+
+### Set 511 results (2026-12-04)
+- Item 1, lobby at 844 by 390 (landscape): the first tile starts at 478 px, which meets the 480 px target (set 528 item 1, the other session's set 529 landscape CSS). `landscape-check` still prints a LOBBY row, because the first tile's PLAY pill ends at 764 px, below the 390 px viewport: a scroll, not a clipped control. Sideways 0; dialog Close in reach. Pass on the target; the row is recorded.
+- Item 2, lobby at 667 by 375 (landscape): the first tile starts at 776 px, its PLAY at 1,081 px. The hero, daily tokens card, progress card and filters stack above it at this height, so a reader scrolls about 400 px before the first game. Cause: the stacked lobby sections, not a clipped control. Recorded for a later set (item 1 of set 512).
+- Item 3, the Arcade hub at 390 (viewport): not captured in this set (set 510 read it at 1280 px). Carried to set 512 item 3.
+- Item 4, `audit.cjs --ids lobby --widths 390`: see set 512.
+- Item 5, `audit.cjs --ids lobby --widths 768`: see set 512.
+
+## Set 512 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Lobby at 667 by 375: decide whether the first game tile should move above the progress card in landscape (the figure is 776 px). Check: the decision is recorded with the figure it rests on; if moved, `landscape-check.cjs --ids lobby --viewports 667x375` shows the first tile top at 480 px or less, or a recorded cause.
+  2. Known limit, recorded: `sticky-cover.cjs --ids roulette --viewports 320x568` reports the dock covering the wheel (set 511 correction). Check: the note keeps the limit with its reason; no change.
+  3. The Arcade hub at 390 px (viewport): read it. Check: the note records each defect or "none".
+  4. `audit.cjs --ids lobby --widths 390` exit 0. Check: exit 0.
+  5. `audit.cjs --ids lobby --widths 768` exit 0. Check: exit 0.
+- Next: set 512 item 1 (the lobby's first tile at 667 by 375).
