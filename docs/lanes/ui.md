@@ -31620,3 +31620,12 @@ Queue, each with its files and check:
 - Vision 177: the mines 'Start' button is in view at 320 by 568 without scrolling. Check: `.game.mines .btn.big` bottom is under 568 px at 320 by 568.
 - Vision 178: the roulette 'Spin' button label stays on one line at 320 px. Check: its height at 320 is under 1.6 times its font size.
 - Next: Vision 174 (lobby brand on one line at 320).
+- 2026-12-04: set 404 closed. Vision 174 PASS (lobby brand one line at 320). Vision 175 PASS (dice Roll one line at 320). Vision 176 PASS (keno Quick pick one line at 320). Vision 178 PASS (roulette Spin one line at 320). Vision 177 RECORDED LIMIT: at 320 by 568 the mines Start button sits at 854 px (grid bottom 622). A smaller grid does not bring it into view: at a 200 px grid, Start is at 738 px, because the game head, readout, message, mode row and bet dock stack taller than 568 px. Same class as the recorded landscape and short-screen limits; the 390 by 844 target passes the fold check. Not changed.
+- Queue for set 405, five items, each with its check:
+  1. Lobby at 390 by 844: the tile name line does not wrap to a second line for the shortest game names. Check: a Playwright line count on 20 tiles shows one line each.
+  2. Dice mode buttons ('Roll under', 'Roll over') keep one line at 320. Check: line count 1 each at 320.
+  3. Keno 'Play' and mines 'Cash out' keep one line at 320. Check: line count 1 each at 320.
+  4. Roulette bet dock chips keep the same size at 320 and 390. Check: chip width equal at both widths (48 px at 390, the set 36 chip rule).
+  5. Re-run `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before any css push. Check: exit 0.
+- Next: item 1 of set 405.
+
