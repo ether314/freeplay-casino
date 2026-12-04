@@ -25914,3 +25914,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Tab inside "Your numbers" on dice at 390 by 844 reaches "Save": `:focus-visible`, solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the hundred-and-third set, Vision item 2 (roulette bet chips gap at least 8 px at 390 px).
+
+## Hundred-and-third set (2026-12-04): Vision item 2 checked (roulette bet chips gap at 390 px)
+- Roulette at 390 by 844: 4 bet-chip buttons (₿ amounts) in one row, with gaps of 14 px between neighbours. The minimum gap is 14 px, above the 8 px floor. The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the hundred-and-fourth set, Vision item 3 (dice roll button at 390 px: height at least 44 px and inside the viewport without scrolling).
