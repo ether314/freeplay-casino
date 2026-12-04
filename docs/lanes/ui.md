@@ -24439,3 +24439,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirteenth Vision set is open. Candidate checks: (1) the 13 Paytable dialogs at 360 by 640 and 844 by 390 (same loop, two more sizes); (2) "Your numbers" at 320 px for overflow (focus-return covers it at 390 only); (3) the wheel dock result line at 360 by 640 (result-overlap at 360 by 640, not yet run).
+
+## UI-W405 result (2026-12-04): thirteenth Vision set, items 1 and 3
+- Item 3, `result-overlap.cjs --width 360 --height 640 --ids wheel`: clean, 1 pass, 0 overlaps.
+- Item 1, the 13 Paytable dialogs at 360 by 640: no element crosses its dialog edge in any of the 13; the page stays 360 px wide. Clean.
+- Decision: no change for either.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: item 2, "Your numbers" at 320 px for overflow (open it on a sample of routes, check contents against the dialog).
+
+## Thirteenth Vision set (2026-12-04): queue with checks
+1. Paytable dialogs at 360 by 640 (13 routes). DONE, clean (UI-W405).
+2. "Your numbers" at 320 px: contents inside the dialog, sampled on 12 routes. Check: script in the scratchpad; outcome recorded.
+3. Wheel result line at 360 by 640. DONE, clean (UI-W405).
