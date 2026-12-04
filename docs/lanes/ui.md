@@ -27011,3 +27011,11 @@ Queue, each with its files and check:
 - Result: no defect found. The hero frame sits inside its gutter; the title wraps as a two-line heading; the italic body copy breaks at a natural point; the feature card's text stays inside its border; the Jump button is centred. The hero coin overlapping the frame edge is decorative (decided in the 160s). No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: screenshot review of the wheel at 390 by 844 (`wheel-390.png` in the scratchpad), checking the pointer, the bet row and the table together.
+
+## Hundred-and-seventy-fifth set (2026-12-04): wheel screenshot review at 390 by 844; bet-row "Clear" tried and reverted
+- Check: the wheel at 390 as a player sees it (pointer, wheel, status line, table, bet dock).
+- Finding: "Clear" fills its button (5 px of room either side at 320 px; 42 px label in a 52 px button), while "½" and "2×" have 15 to 19 px. Nothing clips.
+- Tried: `.game.wheel-game .dice-bet-tools .btn { min-width: 52px }` on phones up to 560 px. The three buttons matched, but "Clear" kept 5 px of room (its label is the same width), and Spin moved from 40 to 15 px from the right edge at 320 px (the gutter is 16). Reverted; no product change.
+- Decision: keep the widths. The bet row is at capacity at 320 px; a wider "Clear" would need the row to shrink elsewhere. Recorded limit, not a fault.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Pattern: two screenshot reviews found no change to make. The next item is a keyboard walk through one game's bet flow (wheel: Tab from the chips to Spin), checking the focus outline is visible on each control.
