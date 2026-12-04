@@ -142,7 +142,8 @@ const measureCopy = () => {
   const clone = document.body.cloneNode(true);
   clone.querySelectorAll('footer, script, style').forEach((e) => e.remove());
   // the tokens are crypto tokens (₿), never dollars: a dollar amount on a screen is reported too
-  if (/play money/i.test(clone.textContent)) return 'play money in the copy';
+  // UI-W429-3: the play-money page is the disclosure itself, so the wording belongs there (the comment above says so)
+  if (location.hash !== '#/play-money' && /play money/i.test(clone.textContent)) return 'play money in the copy';
   return /\$\s?\d/.test(clone.textContent) ? 'a dollar amount in the copy (the tokens are ₿)' : '';
 };
 const measureDialog = () => {
