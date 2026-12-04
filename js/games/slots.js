@@ -157,13 +157,13 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // density 1.375 and up keep `SIDEWAYS_1X_601` (107 px), as before. The 700 by 390 at 1.49x read under the bar (37.6 to 38.7 dB) and is a new queue item.
   // Density 1 and below keep `SIDEWAYS_1X_601`.
   const SIDEWAYS_125_SHARP_601 = '(min-resolution: 1.25dppx) and (max-resolution: 1.37dppx) and (min-width: 601px) and (max-width: 700px) and (max-height: 500px) 116px';
-  // queue 430 item 27 (art lane, cross-lane change for the games lane, 2026-12-04): the diamond on a sideways window 601 to 650 wide at density 1.375 to 1.49 asked
-  // for 125 CSS px through `bands` (186 device px at 1.49x), so the 222 copy drew the reel at 1.56 times (picture-sizes; 1.69 at 601 by 340 at 1.375). A request that
-  // lands on the 160 copy draws it at 1.1 to 1.2 times there: 116 px at 1.25 to 1.375x (601 to 650 wide), and 107 px at 1.375 to 1.49x for 601 to 609 wide, where the
-  // 222 copy would be 1.5 times or more. 610 wide and up at 1.49x keeps `bands` (the 222 copy at 1.41 to 1.5 times). 700 wide keeps `bands` too: its 160 copy reads
-  // 36 to 38.5 dB at 156 to 169 px (upscaled). Only the diamond.
-  const DIAMOND_601_125 = '(min-resolution: 1.25dppx) and (max-resolution: 1.375dppx) and (min-width: 601px) and (max-width: 650px) and (max-height: 500px) 116px';
-  const DIAMOND_601_1375 = '(min-resolution: 1.375dppx) and (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 609px) and (max-height: 500px) 107px';
+  // queue 430 item 27 (art lane, cross-lane change for the games lane, 2026-12-04), revised for item 29 (2026-12-04): the diamond on a sideways window 601 to 645 wide
+  // asked for 125 CSS px, and the srcset has no 160 copy now (art queue 421 put the 192 there), so bands took the 192 copy at 1.25x, 1.5 to 1.6 times at 601 to 625 wide.
+  // 107 px takes the 144 copy where its box is at least 1.1 times (1.25 to 1.29x on 601 to 645 wide, and 1.3 to 1.374x on 601 to 620 wide: 645 by 360 at 1.33x read 39.0 dB
+  // at 1.04 times), and the 192 copy above 1.375x (1.2 to 1.5 times). 1.3 to 1.374x on 621 to 645 wide keeps bands (the 192 copy at 1.4 to 1.5 times). Only the diamond.
+  const DIAMOND_601_129 = '(min-resolution: 1.25dppx) and (max-resolution: 1.29dppx) and (min-width: 601px) and (max-width: 645px) and (max-height: 500px) 107px';
+  const DIAMOND_13_601_620 = '(min-resolution: 1.3dppx) and (max-resolution: 1.374dppx) and (min-width: 601px) and (max-width: 620px) and (max-height: 500px) 107px';
+  const DIAMOND_601_1375 = '(min-resolution: 1.375dppx) and (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 645px) and (max-height: 500px) 107px';
   // queue 430 item 28 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp six on a sideways window 670 to 700 wide at density 1.375 to 1.49
   // drew their 160 copies at 1.03 to 1.1 times at 1.375x (crown 40.4, emerald 40.5 at 156 px at 700 wide) and upscaled at 1.49x (emerald, amethyst, topaz and crown 37.5 to
   // 38.8 dB at 161 px at 670 wide). 125 px asks for 172 to 186 device px, so the 224 copy draws the reel at 1.33 to 1.49 times. Below 670 wide the 224 copy is 1.5 times
@@ -188,7 +188,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // takes the 144 copies (1.15 times), which read 42.9 to 47.3 dB at 125 px. Density 1.09 or less only: the 1.25x tablet keeps its 125 px request.
   const sizes = SHARP_AT_1X.has(file)
     ? `(min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.09dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 130px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_125_SHARP_601}, ${SHARP_1375_680}, ${SHARP_14_670}, ${SIDEWAYS_1X_601}, ${SIDEWAYS_1X_701}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
-    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ${DIAMOND_601_125}, ${DIAMOND_601_1375}, ` : `${SIDEWAYS_125_601}, `}${bands}`;
+    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${SIDEWAYS_1X_701}, ${file === 'diamond' ? `${SIDEWAYS_125_731}, ${SIDEWAYS_2X_701}, ${DIAMOND_601_129}, ${DIAMOND_13_601_620}, ${DIAMOND_601_1375}, ` : `${SIDEWAYS_125_601}, `}${bands}`;
   // ninety-second queue, item 3 (art lane): the 64 px copy serves the 1x phone's 57 device px reel (1.12 times), where the 96 px copy was 1.68
   // queue 428 item 11 (art lane, cross-lane change for the games lane, 2026-12-04): the sharp symbols and the diamond drop their 192 copy. At 191 device px
   // (1280 by 720 at 2x) the 192 copies read under 39 dB; the 224 copy reads 44.9 to 49.8 dB there, and the 160 copy serves the 145 to 160
