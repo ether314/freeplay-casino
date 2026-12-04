@@ -35979,3 +35979,45 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The lobby's search field keeps its placeholder on one line at 320 with a 120 percent root (check: the placeholder's canvas text width is at most the field's content width).
   c. The Clear search button's copy stays one line at 320 with a 120 percent root and a 44 px minimum height (check: already measured in set 589 item 1; keep as the regression check).
 - Next: item 1 of set 590 (stat labels at 390).
+
+
+## Five-hundred-and-ninety-second set (2026-12-04): closes set 591; queues set 593 (Back link at 390, Recent chips at 320, arcade heading at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 591 results (no css or js change this set): item 1 PASS: "JUMP BACK IN" is one line at 390 with a 120 percent root. Item 2 PASS: the progress week row is one line at 390 with a 120 percent root. Item 3 PASS: the keno header "Pick 10 of 80 · 96% return" is one line at 390 with a 120 percent root.
+- Set 592 results (folded in, no change): the dice bet amount (`.bet-amount`) at 390 with a 120 percent root has 0 overflow and ends at 162 px; the lobby hero title takes 2 lines at 390 with a 120 percent root.
+- Queue for set 593, three items, each with its check (start item 1 next):
+  1. Arcade "← Lobby" link is one line at 390 with a 120 percent root: Range line count on `a.mg-back` is 1.
+  2. Recent chips at 320 with a 120 percent root have no overflow (four games seeded).
+  3. Arcade heading "Arcade" is one line at 320 with a 120 percent root.
+- Next: item 1 of set 593 (arcade Lobby link at 390 with a 120 percent root).
+## Five-hundred-and-ninety-first set (2026-12-04): closes set 590; queues set 591 (hero title lines at 390, Progress card buttons at 320, Paytable close decision)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 590 results (no css or js change this set): item 1 PASS: the arcade stat labels (`.mg-stat span`) are one line on all nine routes at 390 with a 120 percent root (probe: `/tmp/claude-0/statlbl390-590.cjs`). Item 2 PASS: the first six ENTER pills at 320 are each 103 px wide, spread 0; each tile is its own row at this width (probe: `/tmp/claude-0/enterw-590.cjs`). Item 3 PASS: every arcade stat value is 13.12 px on all nine routes at 320 (probe: `/tmp/claude-0/fsize-590.cjs`). Two of the Vision items queued for this set (search placeholder, Clear search button) were already measured in sets 581 and 589, so they are replaced in set 591.
+- Queue for set 591, three items, each with its check (start item 1 next):
+  1. The lobby hero title (`.hero h1`) is at most two lines at 390 with a 120 percent root: a Range line count on it is 2 or fewer.
+  2. Each Progress card button (`.pg-card .btn`) is one line at 320 with a 120 percent root: a Range line count on each is 1.
+  3. Decision record for the Paytable Close button (set 589 item 2): write the choice in the notes, a sticky footer or the current scrolling placement, with the rejected option and its reason; no layout change in this item.
+- Vision (new, to queue when set 591 closes):
+  a. The Progress card's action buttons stay inside the card at 390 with a 120 percent root (check: each button's rect lies inside `.pg-card`).
+  b. The lobby's "Jump back in" chips keep equal heights across a row at 390 (check: the heights in each row are equal within 1 px).
+  c. The arcade `.game-head` title stays one line at 320 with a 120 percent root on the nine arcade routes (check: a Range line count on `.mg-head h2` is 1; the set 584 probe, widened to 320).
+- Next: item 1 of set 591 (hero title lines at 390).
+
+## Five-hundred-and-ninety-third set (2026-12-04): closes set 593; queues set 594 (game-head returns at 320, dice slider at 390, Recent label at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 593 results (no css or js change this set): item 1 PASS: the arcade "← Lobby" link is one line at 390 with a 120 percent root. Item 2 PASS: the four Recent chips at 320 with a 120 percent root have 0 overflow. Item 3 PASS: the arcade heading "Arcade" is one line at 320 with a 120 percent root, 0 page overflow.
+- Queue for set 594, three items, each with its check (start item 1 next):
+  1. Dice header return line is one line at 320 with a 120 percent root: Range line count on the `.game-head .muted` line containing "return" is 1.
+  2. Dice slider is at least 44 px tall at 390 with a 120 percent root: visible `input[type=range]` height at least 44.
+  3. Recent label "JUMP BACK IN" is one line at 320 with a 120 percent root: Range line count on `.jump > .label` is 1.
+- Next: item 1 of set 594 (dice header return line at 320).
+
+
+## Five-hundred-and-ninety-fourth set (2026-12-04): closes set 594; queues set 595 (keno cells at 320 with a 120 percent root, dice bet dock tap sizes, lobby tile ENTER at 390 with a 120 percent root)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 594 results (no css or js change this set): item 1 PASS: the dice return line "1 to 100 · 96% return" is one line at 320 with a 120 percent root. Item 2 PASS: the dice slider is 44 px tall at 390. Item 3 PASS: "JUMP BACK IN" is one line at 320 with a 120 percent root.
+- Queue for set 595, three items, each with its check (start item 1 next):
+  1. Keno header return line and cells at 320 with a 120 percent root: the header line is one line (Range count) and `.kn-cell` has no horizontal overflow.
+  2. Dice bet dock tap sizes at 320: `node tools/ui/tap-size.cjs --width 320 --ids dice` exit 0 (re-run on the current tree).
+  3. Lobby tile ENTER buttons at 390 with a 120 percent root end inside their tiles: every `.tile-play` right edge is at or under its `.tile` right edge.
+- Next: item 1 of set 595 (keno header and cells at 320 with a 120 percent root).
