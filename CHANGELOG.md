@@ -1,3 +1,7 @@
+## UI lane: the Lucky Wheel's bet row and odds table fit a 320 to 400 px phone
+
+On a phone 320 px wide, Spin ran past the bet panel into the side margin. At 360 px the odds table's last header made the whole page scroll sideways. The bet row is tighter up to 400 px wide (each button keeps its 44 px width), and the odds table's last header wraps to two lines from 341 to 400 px wide. Wider phones are unchanged.
+
 ## UI lane: lobby tiles stack on phones 360 px wide or narrower
 
 On a 320 px phone, the ENTER button ran past the right edge of the European Roulette tile (the name is kept on one line, so the title column could not make room). At 360 px and below, the tile now stacks like the mid-size phone range: the name takes the full width and ENTER sits under it. Wider phones are unchanged.

@@ -918,7 +918,8 @@ server.listen(0, '127.0.0.1', async () => {
     browser = await chromium.launch({ args: ['--no-sandbox', ...(process.env.AUDIT_NO_WEBGL ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
     if (mode === 'list') {
       const page = await browser.newPage();
-      console.log((await gameIds(page, base)).join('\n'));
+      // UI-W429-6: the non-game pages are listed too, so the tools that read this list cover them; the audit's own run is unchanged
+      console.log([...(await gameIds(page, base)), 'progress', 'arcade', 'play-money'].join('\n'));
     } else if (mode === 'shots') {
       await shots(browser, base);
     } else if (mode === 'all') {

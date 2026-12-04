@@ -24357,6 +24357,14 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Cost: tiles at 320 px are taller (the button sits on its own row). Accepted: a clipped button is worse than height.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: twelfth set item 1, check the 320 px tile height and the fold on game screens after the stacking (the fold check runs at 390 only, so it is not affected); then look for other overflowing buttons on the game screens at 320 px with `audit.cjs --widths 320`.
+
+## UI-W401 (2026-12-04): the sweep found two wheel defects at phone widths, both fixed
+- Sweep (scratchpad, btn-escape.cjs): every button on every route checked against its panel at 320 px. Only the wheel was real; the keno hits came from a zero-width panel (not a fault).
+- Defect 1, Spin past the bet panel: at 320 px the bet row (₿5.00, ½, 2×, Clear, Spin) was 302 px in a 268 px dock, so Spin ended at 311 px, 7 px past the dock (304) into the side gutter. At 375 px it still ended 1 px past. Options: (a) wrap the row: rejected, the dock grows by 52 px and Spin drops to its own row; (b) tighten the row: chosen, a 16 px amount, smaller gaps and padding, each button kept at 44 px wide, at 400 px and below. Spin now ends inside the dock at 320, 360, 375, 390 and 400 px.
+- Defect 2, sideways scroll at 360 px: the odds table (Segment, Chance, Pays on your stake) was 375 px, so the page scrolled. The last header is nowrap from 341 to 560 px and set the table's minimum width. Option chosen: the header wraps to two lines from 341 to 400 px. The page is now 360 px wide at 360 px. Wider phones keep the one-line header.
+- Checks: `result-overlap.cjs --width 320 --height 568 --ids wheel`: clean. `audit.cjs --ids wheel,lobby --widths 320,360,390`: exit 0. Button sweep on wheel and lobby at 320: 0 hits. Page widths 320 to 400: equal to the viewport each time.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sweep the other game screens at 360 px for the same two faults (a table wider than the viewport, a button past its panel). Run `btn-escape.cjs` at 360 px and `document.documentElement.scrollWidth` per route.
 ## Eighteenth Vision set results (2026-12-04)
 - 1. Result-line contrast at 320 by 568: exit 0 (the tool's summary line names the last game it printed; the exit covers its full list). Pass.
 - 2. Result-line contrast at 390 by 844: exit 0. Pass.
@@ -24365,3 +24373,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Eighteenth set done. Nineteenth set to be written from the next run's measurements.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the nineteenth set (five items with checks) and start its first item.
+## Nineteenth Vision set (2026-12-04): coverage of the non-game pages
+Found: most UI tools read `audit.cjs list`, which omits progress, arcade and play-money, so those three pages were outside them. Fixed once, at the source (UI-W429-6, `tools/ui/audit.cjs`): the `list` command now prints the three pages after the game ids. The audit's own default run uses the game list directly and is unchanged.
+1. focus-return at 390 (reads the list): 297 dialogs opened and closed by Escape (was 294), 0 focus misses, exit 0. Pass.
+2. tap-size (reads the list, no ids): exit 0, no undersized target reported. Pass.
+3. landscape-check (reads the list): exit 1 only on the recorded main-action height limit (526, unchanged); 0 sideways scroll; 596 dialogs, Close out of reach 0. Pass for the new checks.
+4. picture-gap at 390 (reads the list): 99 of 283 routes with a picture, 0 closer than 10 px, exit 0. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the twentieth set (five items) and start its first item.
