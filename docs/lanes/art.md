@@ -9836,9 +9836,14 @@ Queue, four-hundred-and-third (2026-12-04, written for the next run)
 Queue, four-hundred-and-fourth (2026-12-04, written for the next run)
 1. DONE (scope corrected): the one-coin copies draw only on the `slots` route. `js/games/slots.js` sets `stack-1` when the bet is 200 or less, and `stack-3` from 500 to 1000; `gem3d` and `slotsboost` never set a stack class, so `gem3d`'s bet cell always shows the default five-coin copies (its rows under `STATE=lowbet` are that default, not a state), and no TOTAL BET copy appears in any `slotsboost` run. Measured on `slots` under `STATE=lowbet`: `coin-stack-1-40` at 21 px reads 46.6 dB (1280 by 800 at 1x), `coin-stack-1-80` at 42 px reads 49.3 (1280 by 800 at 2x), at 60 px 48.0 (390 by 844 at 2x) and at 59 px 48.1 (768 by 1024 at 2x). All pass (59 pairs, every copy at or above 39 dB). Nothing to change.
 2. DONE: the rule now runs to 900 px wide (`css/scene.css`, cross-lane commit ed79e650). The five-coin stack at 2x reads `coin-stack-64` on the 768 by 1024 tablet at 46.1 dB at 59 px (was 39.2 with the 80 copy), and on the 844 by 390 sideways phone at 46.1 dB at 59 px. The probe listed no copy for the sideways view in its first two-view run, so the view was re-run alone and reads that. The default run is 86 pairs with `roulette-wheel` the only one under the bar.
-3. The three-coin stack on phones at 2x: `coin-stack-3-80` at 60 px reads 42.0 dB, which passes with 3 dB to spare. Cut `coin-stack-3-64.webp` lossless from its master (the probe's reference is `coin-stack-3.webp`), as `coin-stack-64-lossless.py` does for the five-coin stack, and draw it from a `.stack-3` rule in the same phone media query. Check: `STATE=midbet ROUTES=slots VIEWS=390x844@2 node tools/playtest/machine-draws.cjs` reads the three-coin copy at 60 px at 45 dB or more, and the default run stays at 86 pairs.
+3. DONE: `coin-stack-3-64.webp` (lossless, 4.3 KB, `tools/assets/coin-stack-3-64-lossless.py`, cut from the three-coin master `coin-stack-3.webp`) draws the three-coin stack at 2x on a phone, tablet and sideways phone (cross-lane commit 8e118677). At 60 px on the 390 by 844 phone it reads 48.6 dB (was 42.0), and on the 768 by 1024 tablet 48.3 at 59 px (was 42.2). The 360 px phone keeps `coin-stack-3-56`, which reads 40.1 dB at 44 px (`STATE=midbet ROUTES=slots VIEWS=390x844@2,360x640@2`). The default run is 86 pairs with `roulette-wheel` the only one under the bar.
 
-Next: queue 404 item 3 (the three-coin phone copy). Item 3 of queue 403 (the optional 384 boost spin) stays open.
+Queue, four-hundred-and-fifth (2026-12-04, written for the next run)
+1. DONE: `coin-stack-3-48.webp` (lossless, 2.8 KB, `tools/assets/coin-stack-3-48-lossless.py`) replaces the 56 copy in the 360 px rule (cross-lane commit 41e60928). At 44 px on a 360 by 640 phone at 2x it reads 47.7 dB (was 40.1). `coin-stack-3-56.webp` had no reader and no writer in `tools/`, so it is retired in the same commit as this note.
+2. The spin gem on a tablet at 2x: `spin-gem-384.webp` drawn at 276 by 148 px on the 768 by 1024 tablet reads 40.7 dB, a 1.7 dB margin. Point the tablet's 2x spin at `spin-gem-560.webp`, which is already in the repo (it reads 45.0 dB when drawn at 553 px on the landscape run), in the 601 to 900 px band of `css/scene.css`. Record the byte cost. Check: `ROUTES=slots VIEWS=768x1024@2 node tools/playtest/machine-draws.cjs` lists the spin at 43 dB or more, and the default run stays at 86 pairs.
+3. Does the Boost machine have a TOTAL BET cell? `js/games/slots-boost.js` has no `.hud-cell.bet` markup of its own, and no coin copy appears in any probe run on `slotsboost`. Read the page's DOM (a short Playwright script in the scratchpad, as the bet cell check was: `#/slotsboost` at 390 by 844 at 2x). If a cell exists under another class, add its selector to the probe's `DRAWN` and measure its copies. If none exists, record that, and close the item. Check: the answer is written in this queue, and any copy found is at 39 dB or more.
+
+Next: queue 405 item 2 (the tablet's spin gem), then item 3 (the Boost machine's bet cell). Item 3 of queue 403 (the optional 384 boost spin) stays open.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
@@ -10190,3 +10195,13 @@ Queue, three-hundred-and-sixty-fifth (2026-12-04)
 1. Band check at 1366 by 768, DPR 1.25 (a repeat after the other session's changes): `SIZES=1366x768@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
 2. Band check at 2560 by 1600, DPR 1 (a repeat): `SIZES=2560x1600@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
 3. Band check at 1440 by 900, DPR 1 (a repeat): `SIZES=1440x900@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+
+Queue, three-hundred-and-sixty-fifth, results (2026-12-04)
+1. Band check at 1366 by 768, DPR 1.25: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 16 copies).
+2. Band check at 2560 by 1600, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 12 raster, sins 7 copies).
+3. Band check at 1440 by 900, DPR 1: DONE, every part at or above 39 dB (Paytable 8, lobby 7 raster, sins 11 copies).
+
+Queue, three-hundred-and-sixty-sixth (2026-12-04)
+1. Band check at 1600 by 900, DPR 1.5 (a repeat): `SIZES=1600x900@1.5 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: last line `ART BANDS: every part at or above 39 dB` and exit 0; a part cut off by a restart is rerun alone with `ONLY=<part>`, and the rerun is recorded here.
+2. Band check at 1280 by 1024, DPR 1.25 (a repeat): `SIZES=1280x1024@1.25 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
+3. Band check at 1920 by 1200, DPR 1 (a repeat): `SIZES=1920x1200@1 tools/playtest/art-bands.sh`, foreground, timeout 580 s. Check: as item 1.
