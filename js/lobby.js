@@ -450,11 +450,22 @@ export function mount(root, ctx) {
     return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
   }
 
+  // UI-L301-3: a name whose joined last two words are wider than the title column (European Roulette, Penalty Shootout) runs its ENTER button past the card;
+  // such a tile takes the button on its own row (the class tile-long, css/app.css). Measured after layout, so only the overhanging tiles change.
+  const fitEnterPills = () => {
+    for (const t of tiles.querySelectorAll('.tile')) {
+      t.classList.remove('tile-long');
+      const pl = t.querySelector('.tile-play');
+      if (pl && pl.getBoundingClientRect().right > t.getBoundingClientRect().right - 8) t.classList.add('tile-long');
+    }
+  };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => requestAnimationFrame(fitEnterPills)).observe(tiles);
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
     shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
+    requestAnimationFrame(fitEnterPills);
     noMatch.hidden = shown.length > 0;
     // UI-V9b-4: with a category chip on, the line names the category too ("in Slots")
     const catLabel = { slots: 'Slots', table: 'Table games', bonus: 'Player-favored', arcade: 'Free play' }[filter];

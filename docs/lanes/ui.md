@@ -30136,3 +30136,13 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 59 (balance not clipped at 320 by 568).
 
+
+## Three-hundred-and-second set (2026-12-04): long-name tiles take ENTER on its own row
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (done): js/lobby.js `fitEnterPills` measures each tile after layout; a tile whose ENTER button overhangs its card gets `tile-long`, and css/app.css moves its ENTER button to its own row (the phone rule's layout). Only two tiles get the class at 1280 px: European Roulette and Penalty Shootout. Measured: overhang tiles 2 → 0.
+- Item 2 (done): screenshot of European Roulette at 1280x800: title on one line; ENTER under the blurb; the tile is 363 px tall against 334 px before (the grid row grows by 29 px). Reviewed: reads correctly.
+- Item 3 (done): `text-widows.cjs --widths 1280`: exit 0; 1550 paragraphs and titles; 0 one-word last lines.
+- Item 4 (done): ENTER height 44 px on 280 of 280 tiles at 1280 px.
+- Item 5 (pending): lobby contrast at 1280, `audit.cjs contrast --ids lobby --widths 1280`. Carried to the next set.
+- Lobby audit at 320, 390, 1280: exit 0, clean.
+- Next: item 5 (lobby contrast at 1280).
