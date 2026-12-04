@@ -30163,6 +30163,6 @@ Queue, each with its files and check:
 - Item 2 (done): screenshot of European Roulette at 1280x800: title on one line; ENTER under the blurb; the tile is 363 px tall against 334 px before (the grid row grows by 29 px). Reviewed: reads correctly.
 - Item 3 (done): `text-widows.cjs --widths 1280`: exit 0; 1550 paragraphs and titles; 0 one-word last lines.
 - Item 4 (done): ENTER height 44 px on 280 of 280 tiles at 1280 px.
-- Item 5 (pending): lobby contrast at 1280, `audit.cjs contrast --ids lobby --widths 1280`. Carried to the next set.
+- Item 5 (done): lobby contrast at 1280, `audit.cjs contrast --ids lobby --widths 1280`: exit 0, clean.
 - Lobby audit at 320, 390, 1280: exit 0, clean.
-- Next: item 5 (lobby contrast at 1280).
+- Queue is empty. Next: a new Vision set, with the five items written before the next change (candidates: the tile's blurb row height now that ENTER can sit below it; the `tile-long` class on the Boost tiles at 768 px).
