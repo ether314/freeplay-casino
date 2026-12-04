@@ -31020,3 +31020,9 @@ Queue, each with its files and check:
 - Item 2, `.tile-title` at 1280 px: 19 px, line-height 1.50 (28.5 px). Above the 1.2 floor. Pass; no change.
 - Item 1: no features reply on the progress card. Items 3 to 5 carried to the next set (item 3 is a size decision that needs the 320 px row count measured before and after).
 - Next: item 3 (the chip label at 12 px at 320 px: row count before and after).
+
+## Three-hundred-and-seventieth set (2026-12-04): chip label 12 px rejected (one chip overflows); 11.5 px kept
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 3, the chip label at 320 px: at 12 px the row count stays at 3 and no chip grows taller, but one nowrap chip overflows its own box (`scrollWidth` above `clientWidth`). The 11.5 px rule at line 687 (for 360 px and below, nowrap) fits every label, so it stays. Rejected; no change. Decision recorded: 11.5 px is the chip size at phone width, and the 11 px floor is met.
+- Item 1: no features reply on the progress card. Items 4 and 5 carried (item 4, the ENTER letter-spacing, is the next measure).
+- Next: item 4 (the ENTER pill's text width against its pill at 320 px).
