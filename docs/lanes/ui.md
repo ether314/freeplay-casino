@@ -25252,3 +25252,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Note: a saved balance does not persist this way (the daily top-up restores ₿100.00 on a fresh load); only a play-through reaches the state. Recorded in UI-W442.
 - Thirty-fifth set: complete (items 1, 2, 3 pass; 4 passes via play-through; 5 passes via the sound panel).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Thirty-sixth Vision set (2026-12-04): a visual review, then a fix
+1. Screenshot review of the lobby at 390 by 844 (top and mid-page), by eye: the hero, the daily card, the tiles, the badges and ENTER buttons read cleanly. One defect: "Jump to the games" sat at the left edge, detached from the cards around it (inline-flex ignores the auto margins). Fixed (UI-W444-1, css/app.css): `display: flex; width: max-content; margin: 0 auto 12px`. Measured centred (0 px off the page centre) at 390 by 844 and 320 by 568, 46 px tall, no sideways scroll. Lobby audit at 390 and 320 px: see below.
+2. Mid-page tile review (screenshot at 1500 px scroll): clean, no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: items 3 to 5: a screenshot review of a game screen at 390 by 844 (Roulette and Dice), of the Paytable at 390 by 844, and of the progress card at 390 by 844.
