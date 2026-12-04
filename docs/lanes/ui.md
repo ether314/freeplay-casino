@@ -34353,3 +34353,13 @@ Queue, each with its files and check:
   - Item 4 (arcade contrast at 390 with more contrast): `AUDIT_MEDIA_CONTRAST=more` exit 0. Pass.
   - Item 5 (audit on lobby, dice and mines at 390): exit 0. Pass.
 - Set 489 is complete with no change. Next: write set 490's five Vision items and start the first.
+
+## Four-hundred-and-ninetieth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The keyboard pass reaches every control on dice, roulette and keno at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids dice,roulette,keno` exit 0.
+  2. The title check: every game route's browser tab title names its lobby tile. Check: `node tools/ui/title-check.cjs` exit 0.
+  3. The name check: every game screen's heading names its lobby tile. Check: `node tools/ui/name-check.cjs` exit 0.
+  4. The return text check: every game's header "return" matches its note. Check: `node tools/ui/return-text.cjs` exit 0.
+  5. Standing: `node tools/ui/focus-return.cjs --width 390` exit 0 after set 490's changes. Check: exit 0.
+- Next: set 490 item 2 (the title check).
