@@ -37,7 +37,7 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
     ? h('picture', { style: 'display: contents' },
       h('source', { media: '(max-resolution: 1dppx)', srcset: sizes === TILE_SIZES ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-192.webp' }),
       sizes === TILE_SIZES ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
-      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
+      h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: 'assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w, assets/symbols-3d/webp/diamond-512.webp 512w', sizes, alt: '', loading: 'lazy', draggable: 'false' }))
     : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
