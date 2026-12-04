@@ -35901,3 +35901,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   b. The memory stat value "120 of 120" fits its element at 320 (check: scrollWidth equals clientWidth at 120 percent root).
   c. The slots Paytable heading's spill stays 12 px or more clear of `.modal-body` at 320 (check: the gap is at least 8 px at 100 percent root).
 - Next: item 1 of set 587 (jump names at 390).
+
+
+## Five-hundred-and-eighty-ninth set (2026-12-04): closes set 588; queues set 589 (Recent chip width at 320, Progress card at 320, search at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 588 results (no css or js change this set): items 1 to 3 PASS: `tap-size.cjs --width 320` on blackjack (8 targets), roulette (55) and crash (15): 0 under 44 px each. Item 4 PASS on its conditions: `landscape-check.cjs --ids dice,keno,mines`: sideways 0, main action below the viewport 0, Close out of reach 0 (6 screens). Item 5 PASS: `audit.cjs --widths 390` exit 0, clean.
+- Queue for set 589, three items, each with its check (start item 1 next):
+  1. Recent chips at 320 with a 120 percent root: no chip overflows (every `.jump-chip` scrollWidth equals clientWidth) with four recent games seeded.
+  2. Progress card rows at 320: every `pg-` row ends inside the 16 px gutter (right edge at or under 304 px) and the document has no sideways scroll.
+  3. Search field at 320 with a 120 percent root: the input's right edge is at or under 304 px and `scrollWidth` does not grow the page.
+- Next: item 1 of set 589 (Recent chips at 320 with a 120 percent root).
