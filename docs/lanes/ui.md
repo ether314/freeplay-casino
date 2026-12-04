@@ -25542,3 +25542,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Progress page "Your numbers" card at 1280 px: the card is centred (offset under 4 px) on the same basis as the dialog check.
   5. Lobby tile grid at 320 px: each tile's PLAY text stays on one line (`.tile-play` height under 24 px).
 - Next: the sixty-ninth set, Vision item 1 (Sound button focus outline on Tab at 1280 px).
+
+## Sixty-ninth set (2026-12-04): Vision item 1 checked (lobby Sound button focus outline at 1280 px)
+- Tab on the lobby at 1280 by 800 reaches `.sound-btn`: on `:focus-visible` it shows a solid 3 px gold outline, rgb(248, 223, 156). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the seventieth set, Vision item 2 (lobby "Play money" link text is at least 11 px: `small-text.cjs --below 11`, no lobby line).
