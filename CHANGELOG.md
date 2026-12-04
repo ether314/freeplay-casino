@@ -1,3 +1,7 @@
+## UI lane: the ENTER button moves down when pressed
+
+Pressing a game tile's ENTER button now moves it 2 px down while the mouse or finger is held, so the tap reads as a press before the game opens. Nothing else about the button changes.
+
 ## UI lane: long game names keep their ENTER button inside the tile
 
 On a laptop-width lobby, the ENTER button on European Roulette ran about 13 px past the tile's right edge, and on Penalty Shootout about 3 px. Those two tiles now put ENTER on its own row under the blurb, so it stays inside the tile. Other tiles keep ENTER beside the title. The tile is taller by about 29 px, so its row in the grid grows by the same amount.
