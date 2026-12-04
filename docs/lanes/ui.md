@@ -27844,3 +27844,10 @@ Queue, each with its files and check:
   4. The Turbo and Auto buttons' labels at 390: probe the text is one line and its contrast meets 4.5:1 (`audit.cjs contrast --ids slots --widths 390`).
   5. The Gem Rush cabinet's frame at 320 by 568: probe the reels sit wholly inside the frame (the reels' box inside the frame's box, both edges).
 - Next: Vision item 1 (the win strip's last line at 390 by 844).
+
+## Eighty-fifth set (2026-12-04): American spelling in visible copy (UI-W85-1)
+- Found: two visible achievement names in js/features/achievements.js used British spelling ("Well travelled", "Dead centre"). The organisation rule asks for American English. Changed to "Well traveled" and "Dead center" (cross-lane change, logged in docs/lanes/cross-lane.md). The playtest labels in tools/playtest/features.cjs match the new names; checks match by achievement id, so no behaviour changes.
+- Other British spellings in code are identifiers (colour in js/fx.js and js/lobby.js, centre keys in penalty.js); not visible copy, left alone.
+- Next: run the progress smoke and ship; then the rest of the eighty-fifth set.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
