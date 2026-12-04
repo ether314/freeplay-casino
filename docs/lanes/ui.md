@@ -34903,3 +34903,13 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 - Item 4, `audit.cjs --ids keno,crash,slots --widths 320`: clean, exit 0. Pass.
 - Item 5: the Keno lamp is the only defect, and it belongs to the art lane's parked item, so set 526 is not started from this set. No code change.
 - Next: nothing unblocked in set 525. Vision: write set 526 from the Keno lamp only if the art lane's parked item is released; otherwise write new items from the lane goal before the next run.
+
+## Set 526 (2026-12-04): the 360 by 640 pass, five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: 360 by 640 is a common Android size no set has measured yet. Set 525's Keno lamp stays with the art lane (parked), so this set does not depend on it.
+1. `node tools/ui/tap-size.cjs --ids lobby,roulette,blackjack --width 360` exit 0.
+2. `node tools/ui/audit.cjs --ids lobby,roulette,blackjack --widths 360` exit 0.
+3. `node tools/ui/sticky-cover.cjs --ids roulette,blackjack --viewports 360x640` exit 0; any cover is recorded with its figure.
+4. Read the lobby at 360 by 640 (HTTP screenshot, as in set 522). Check: the note records each defect, or "none".
+5. Read Roulette at 360 by 640 (HTTP screenshot). Check: as item 4.
+- Next: set 526 item 1 (tap sizes at 360 px for the lobby, Roulette and Blackjack).
