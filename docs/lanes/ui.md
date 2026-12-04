@@ -27018,3 +27018,15 @@ Queue, each with its files and check:
 - Decision: keep the widths. The bet row is at capacity at 320 px; a wider "Clear" would need the row to shrink elsewhere. Recorded limit, not a fault.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Pattern: two screenshot reviews found no change to make. The next item is a keyboard walk through one game's bet flow (wheel: Tab from the chips to Spin), checking the focus outline is visible on each control.
+
+## Hundred-and-seventy-sixth set (2026-12-04): keyboard walk through the wheel's bet flow at 1280 px
+- Check: Tab from the top of the Lucky Wheel; each focused control shows an outline and the order follows the bet flow.
+- Result: pass. Order: skip link, Freeplay, sound, music, Your numbers, ← Lobby, the four chips (Add ₿1.00 to ₿50.00), Halve bet, Double bet, Clear, Spin, Play money. Every focused control shows a gold outline. Recorded: the bet-row controls draw a 2.35 px outline where the rest draw 3 px, which suggests a scale on the dock. The outline is still clearly visible, so no change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new, each with its check; the set mixes kinds of check):
+  1. Keyboard walk on the roulette screen: Tab order follows the table, then the bet dock, then Spin (probe `document.activeElement` after each Tab; outline present on each).
+  2. Screenshot review of the dice screen at 390 by 844 (2x), checking the roll button, stat tiles and bet dock together as one column.
+  3. Screen-reader names: every chip and bet-row button on wheel and roulette has an accessible name that matches its visible text or says what it does (probe `aria-label` and text).
+  4. Focus return after closing "Your numbers" on the wheel at 390 px (`focus-return.cjs`, then a manual check that focus lands on the Your numbers button).
+  5. Reduced motion on the wheel: with `prefers-reduced-motion: reduce`, the spin animation duration is cut or removed (probe the svg's computed `transition` or animation on spin).
+- Next: Vision item 1 (roulette keyboard walk).
