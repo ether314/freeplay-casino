@@ -24470,3 +24470,9 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: fourteenth-set item 3 (the tile grid at 1280 by 800: no card wider than its column). Check: measure each tile's width at 1280 and compare with its grid column; record the count of tiles wider than the column.
+
+## UI-W409 result (2026-12-04): fourteenth Vision set, item 3 (tile grid at desktop widths)
+- 280 tiles at 1280 by 800 and 1024 by 768: 3 grid columns; 0 tiles outside the grid; no sideways scroll (scroll width equals the viewport). Clean.
+- Decision: no change. Fourteenth set items 1 to 3 done; items 4 and 5 not yet written up.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: fourteenth-set item 4, the landscape Paytable dialogs at 844 by 390 (the 13 routes): Close in view, no element past the dialog. Check: the same loop as UI-W408 at 844 by 390.
