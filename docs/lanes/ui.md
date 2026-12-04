@@ -31649,3 +31649,12 @@ Queue, each with its files and check:
 - Item 4, `focus-return.cjs`: exit 0 (297 dialogs, 0 without focus back). The tool has no width flag, so it runs at its fixed 390 px; a 320 px run would need a tool change, not made. Pass at 390.
 - Item 3 (`small-text.cjs` on the arcade routes) and item 1: carried; item 1 no features reply. Item 5: no css change this set.
 - Next: item 3 (small text on the arcade routes at 390 px).
+- 2026-12-04: set 406 closed. Item 1 PASS (landscape 667 by 375, dice, keno, mines, roulette: sideways 0, Close out of reach 0). Item 2 PASS (keyboard audit, dice, keno, mines, roulette: clean). Item 3 PASS (contrast audit, keno and mines: clean). Item 4 PASS (paytable return: 256 routes, 10 Paytable returns, 0 mismatches). Item 5 PASS (lobby return: 280 tiles, 240 compared with the header, 0 mismatches).
+- Queue for set 407, five items, each with its check:
+  1. Keno pay table at 390 by 844 wraps to two rows, not three (the set 388 decision reopened as a layout change). Check: the `.kn-pay` items sit in two distinct tops at 390 and the audit (`--ids keno --widths 390`) exits 0. Changes: `css/app.css` only, a phone rule for `.kn-pays`.
+  2. Roulette history strip shows at least four results at 320 px. Check: `.rl-history` children are all visible (no overflow) after four spins at 320.
+  3. Lobby tile titles never overflow their tile at 320 px. Check: each `.tile-title` scrollWidth at most its clientWidth at 320 (280 tiles).
+  4. Dice readout three stats equal height at 320 px. Check: heights differ by at most 2 px.
+  5. Full `node tools/ui/audit.cjs --ids lobby,dice,keno,mines,roulette --widths 320,390` before the css push. Check: exit 0.
+- Next: item 1 of set 407 (keno pay row).
+
