@@ -25695,3 +25695,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Dice's `.game-head` at 1280 by 800 has three visible children: "← Lobby" (top 85 px), "Dice Roll" (top 83 px) and the return text "1 to 100 · 96% return" (top 88 px). A two-axis intersection test finds 0 overlapping pairs. The check passes. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the eighty-second set, Vision item 4 (progress page at 390 px: no card wider than the viewport minus 32 px).
+
+## Eighty-second set (2026-12-04): Vision item 4 checked (progress cards at 390 px)
+- At 390 by 844: 148 card-like elements on the progress page measured; none is wider than the viewport minus 32 px (the 16 px gutter on each side). The check passes. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: the eighty-third set, Vision item 5 (lobby search field at 1280 px: its focus outline visible on Tab, solid 3 px).
