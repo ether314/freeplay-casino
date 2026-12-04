@@ -92,10 +92,10 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
     const pp = await pb.newPage({ viewport: { width: 390, height: 844 } });
     for (const id of PAGE_ROUTES) {
       await pp.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
-      await pp.waitForFunction(() => !!document.querySelector('.pg-head h2'), null, { timeout: 3000 }).catch(() => {});
+      await pp.waitForFunction(() => !!document.querySelector('.pg-head :is(h1, h2)'), null, { timeout: 3000 }).catch(() => {});
       await pp.waitForTimeout(150);
-      const h = await pp.evaluate(() => { const e = document.querySelector('.pg-head h2'); return e ? e.textContent.trim() : null; });
-      if (h === null) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} page has no .pg-head h2`); continue; }
+      const h = await pp.evaluate(() => { const e = document.querySelector('.pg-head :is(h1, h2)'); return e ? e.textContent.trim() : null; });
+      if (h === null) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} page has no .pg-head title`); continue; }
       if (!agrees(id, h)) { mismatches++; console.log(`MISMATCH ${id.padEnd(20)} route name "${id}"  page heading "${h}"`); }
       else console.log(`PAGE ${id.padEnd(20)} page heading "${h}" names the route`);
     }

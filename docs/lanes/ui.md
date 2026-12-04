@@ -24022,6 +24022,20 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: sixth-set item 4 (lobby caption hover at 844 by 390, `text-contrast --hover --hover-wait 1500`, in background), then item 5 (landscape pill focus ring probe).
+## Sixth Vision set results (2026-12-04)
+- 4. Lobby caption hover at 844 by 390: 280 measured, lowest 11.98:1. Pass.
+- 5. Landscape focus ring reached by Tab: 7 presses to "All games · 280"; 2px solid white outline, gold glow, `:focus-visible`. Pass.
+- Found by the other checks: `name-check.cjs` exited 1 since the progress H1 change (479b350b): it looked for `.pg-head h2`. Fixed in `tools/ui/name-check.cjs` (shared tooling, now `.pg-head :is(h1, h2)`), exit 0, every route names its tile.
+- Also run, all passing: text-widows 0, dialog-widows 0, title-check 0, return-text --lobby 0 mismatches, fold-check 0 folds, picture-gap 0 under 10 px, arcade-hud ok, progress heading contrast lowest 15.17:1, progress audit at 320 and 390 clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Seventh Vision set (2026-12-04), each with its check
+1. Progress route keyboard (`audit.cjs keyboard --ids progress`): clean, exit 0. Pass.
+2. Result overlap at 390 by 568 (`result-overlap.cjs --width 390 --height 568`): clean, 15 of 15, exit 0. Pass.
+3. Result overlap at 375 by 667 (`--width 375 --height 667`): exit 0, recorded with the count. Next.
+4. Progress route at 844 by 390: no sideways scroll and the Settings heading reachable (a probe: `scrollWidth` at 844 by 390 equals the viewport, and the Settings heading's top is within the document). Next.
+5. Keep `name-check.cjs` in the list of checks run before a heading or title change, since it caught the H1 change one commit late. Recorded here; no code.
+- Next: seventh-set item 3 (result overlap at 375 by 667).
 
 ## UI-W387 result (2026-12-04): sixth Vision set, item 4 (lobby caption hover at 844 by 390)
 - `text-contrast --route lobby --sel ".tile-blurb" --width 844 --height 390 --hover --hover-wait 1500` (background, one wait on its pid): PASS, 280 measured, 0 exempt. Lowest 11.98:1, highest 11.98:1 (every caption reads at the same colour and background).
