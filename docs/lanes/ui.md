@@ -27554,6 +27554,9 @@ Queue, each with its files and check:
 4. The lobby count line and the filter bar do not overlap at 320 by 568 (check their bounding boxes do not intersect).
 5. Dialog heading order: each dialog's title is a heading or names the dialog (headings.cjs clean at 390 in set 67; re-run at 320 by 568).
 - Next: seventy-eighth-set item 2 (shower-line at 390).
+- Item 2 PASS: shower-line at 390 by 844: 251 routes with a result line, each the pointer target at its centre under the coin shower.
+- Item 3 PASS (320 by 568, slots Paytable): the dialog scrolls inside itself (overflow auto); after scrolling to the end, Close sits inside the dialog and in the viewport.
+- Next: seventy-eighth-set item 4 (count line and filter bar do not overlap at 320).
 
 
 ## Hundred-and-ninety-fifth set (2026-12-04): UI-L193-2 and UI-L193-3 settled; UI-L193-1 re-scoped
@@ -27595,3 +27598,6 @@ Queue, each with its files and check:
 - Status: every item from the 197th set is checked (items 1 to 5; item 1 and item 3 reworded with recorded reasons). Queue empty.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: five Vision items from a picture review of the wheel at 390 by 844 with the dock open, the screen the lane has pictured least recently.
+- Item 4 PASS (320 by 568, query "dice"): the count line (538 to 559) sits below the filter bar (372 to 524); no overlap.
+- Next: seventy-eighth-set item 5 (headings at 320 by 568).
+
