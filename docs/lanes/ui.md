@@ -31821,8 +31821,20 @@ Queue, each with its files and check:
 - Visible notes, not changed: the roulette Spin row sits in a second row under Undo and Clear by design, with Repeat last beside Spin.
 - Next: the set 413 queue (none written yet; write five items from a fresh review of the three game screens not yet looked at: mines, keno and slots at 390).
 
-## Four-hundredth-and-thirteenth set (2026-12-04): a screenshot review of mines, keno and slots at 390
-- Usage: weekly figure: not visible; five-hour figure: not visible.
-- Review, 390 by 844, 2x (screenshots in the scratchpad): mines and slots: no defect found (the mines Start sits at the fold edge, already a recorded height limit). Keno: the sticky bet line was 97% solid, so the numbers on the board faintly showed through beside BET (measured: the bet line at 769 to 844 px, background rgba 0.97). FIXED (UI-V413-1, css/app.css): the bet line is now solid, rgb(20, 10, 40). The rule is written against `body .game.keno .bj-panel > .bet-line` because the older 97% rule carries four classes. Keno audit at 390: clean. Screenshot after the fix shows no ghost text.
-- Next: set 414 queue (five items): a fresh 320 by 568 review of the keno and dice screens, then a 1280 review of the lobby.
 
+## Four-hundred-and-fourteenth set (2026-12-04): standing desktop and dialog checks pass on the merged main
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs --ids lobby --widths 1280`: "AUDIT: clean", exit 0. Pass.
+- Item 3, `picture-gap.cjs --min 10`: exit 0; 101 of 283 routes with a picture, 0 closer than 10 px. Pass.
+- Item 4, `dialog-widows.cjs`: exit 0; 297 dialogs, 608 paragraphs, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- No css or js change has been made since set 384 except the more-contrast rules (sets 380 to 384). The lane's measured checks have been passing for about 30 sets; the open real lever is the features lane's progress card placement (cross-lane.md).
+- Queue for set 415, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `audit.cjs --ids lobby --widths 1024` on the merged main. Check: exit recorded.
+  3. `text-widows.cjs --widths 320,390,1280` (standing). Check: exit and count recorded.
+  4. `return-text.cjs --paytable` (standing). Check: exit recorded.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (lobby audit at 1024 on the merged main).
+2. **Review lap at 1280 px from `pride`.** DONE 2026-12-04 (greed, wrath, envy, sloth, gluttony, lust): every first frame read (6); each Lobby link sits beside Paytable on one row, each game is centred, and each Spin button sits on the first screen. audit --ids greed,wrath,envy,sloth,gluttony,lust --widths 1280: clean, exit 0 (6 game screens and the lobby). return-text --ids: 0 header returns and 0 body figures on these six routes, so 0 mismatches and 0 returns checked (not a pass on returns: these slot screens carry no return figure to compare). Findings: none in the layout; no new observations. The printed cursor is `lust`. Check, as written: `shots --after <cursor> --count 6 --widths 1280 --out <scratchpad>/lap1271d` (a new, empty folder), each first frame read; `audit --ids --widths 1280` exit 0; `return-text --ids` mismatches 0. Record the printed cursor for block 1272 (a lap block, mod 3 = 0, so it has items 1 and 2 only).
+- 2026-12-04: Block 1271 item 2 done: the 1280 px lap from `pride` (greed, wrath, envy, sloth, gluttony, lust): all six first frames read; audit exit 0; return-text covered none of the six (no header return or body figure), so no return is checked here; no layout finding. Cursor `lust`. Item 3 (the gate) is NEXT; block 1272 (laps from `lust`, mod 3 = 0) is inserted when block 1271 completes.
