@@ -25171,3 +25171,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirty-third set: complete.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-fourth set (five measures not taken yet, player-facing; to be written from the lane goal).
+
+## Thirty-fourth Vision set (2026-12-04): page-level tap sizes and layout (all pass, no change)
+1. Play-money page at 390 by 844: "Back to the gaming floor" 46 px tall, 298 px wide, no sideways scroll, no overflowing text. Pass.
+2. Progress card buttons at 390 by 844: 3 buttons, 44 to 70 px tall, none overflows. Pass.
+3. Arcade page at 390 by 844: 26 controls, none under 44 px. Pass.
+4. "Your numbers" Close button tap height at 390 by 844, all 280 routes: none under 44 px. Pass.
+5. Lobby jump button tap height (390 by 844): 46 px (UI-W422). Pass.
+- Thirty-fourth set: complete, all five pass. Note for the next set: page-level sizes and focus are now measured across the screens; the next set should target a new surface (for example the arcade mini-games' play screens at 390 by 844, or the Paytable's table layout at 320 px).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
