@@ -24061,3 +24061,9 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - Decision: no change for either.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: seventh-set item 5 (lobby text under 11 px at 844 by 390 is zero; check `small-text.cjs --below 11` on lobby).
+
+## UI-W392 result (2026-12-04): seventh Vision set, item 5 (lobby text under 11 px)
+- `node tools/ui/small-text.cjs --below 11 --ids lobby`: exit 0. Text elements under 11 px at 390 px: 0. CSS-size under 11 px: 0.
+- Decision: no change. The seventh Vision set is complete (items 1 to 5 measured, all clean, no fixes needed).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write the eighth Vision set (five items, each with its check) from the lane goal, covering game screens at 1280 px (desktop), the Paytable dialogs at 320 px, and the arcade mini-games' stat boxes (`tools/ui/arcade-hud.cjs`). Start item 1 in the same turn.
