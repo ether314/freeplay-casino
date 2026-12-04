@@ -1,7 +1,7 @@
 // Checks that no middle dot ('·') starts a line of text at phone width. On each route, every visible '·' that has
 // text before it on the same line is measured: if the dot's line box is lower than the previous letter's, the dot
 // starts a line and the route is printed as a FINDING. Routes are the lobby's tile ids, as in title-check.cjs.
-// Usage: node tools/ui/dot-start.cjs [--ids a,b] [--widths 320,390] [--control]
+// Usage: node tools/ui/dot-start.cjs [--ids a,b] [--widths 320,390] [--height 844] [--control]
 //   --control  adds a button that breaks its dot onto a second line on purpose, and passes only if that is reported.
 // Exits 1 on any finding (or, with --control, when the control is not reported). Found in backlog item 4 (Top Die).
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -21,6 +21,7 @@ const srv = http.createServer((q, r) => {
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
 const widths = (arg('--widths') || '390').split(',').map(Number);
 const control = process.argv.includes('--control');
+const height = Number(arg('--height')) || 844; // --height 390 checks a phone held sideways (landscape)
 
 // runs in the page: returns the text runs whose middle dot begins a line
 function findDots() {
@@ -62,7 +63,7 @@ function findDots() {
   let controlSeen = false;
   let screens = 0;
   for (const w of widths) {
-    const pg = await b.newPage({ viewport: { width: w, height: 844 } });
+    const pg = await b.newPage({ viewport: { width: w, height } });
     for (const id of ids) {
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(200);
@@ -89,7 +90,7 @@ function findDots() {
   srv.close();
 
   for (const f of findings) console.log(`FINDING ${f}`);
-  console.log(`dot-start: ${screens} screens at ${widths.join(',')} px; findings ${findings.length}`);
+  console.log(`dot-start: ${screens} screens at ${widths.join(",")} px wide, ${height} px high; findings ${findings.length}`);
   const bad = findings.length > 0 || (control && !controlSeen);
   process.exit(bad ? 1 : 0);
 })();
