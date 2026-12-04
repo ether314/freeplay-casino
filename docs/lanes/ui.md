@@ -25789,10 +25789,23 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 3. Text widows at 390 by 664 (`text-widows.cjs --widths 390 --height 664`). Check: 0 one-word last lines, or each fixed.
 4. Picture gap at 320 by 568 (`picture-gap.cjs --width 320 --height 568`). Check: exit 0 at `--min 10`.
 5. Focus return at 320 by 568 (`focus-return.cjs --width 320 --height 568`). Check: exit 0.
-- Next: thirtieth-set item 1 (tap-size at 360 by 800).
 
 ## Ninetieth set (2026-12-04): Vision item 1 measured; first screen is intentional (jump button), no change
 - Lobby at 390 by 844: the search field's bottom is at 1501 px and the first tile's bottom at 1803 px, both below the fold. So the first tile row is not on the first screen.
 - Decision: this is intended, not a defect. The lobby's hero is tall at phone width, and the "Jump to the games" button (`.jump-floor`, UI-W422-1) is visible in view at 617 px, 46 px tall, on this first screen. It is the designed way to reach the games from the hero. Rejected: shrinking the hero to pull the first row above the fold, which would cut the lobby's welcome copy and the shell's art for one measurement. The Vision item's check is rewritten to the actual intent: the jump button is in view on the first screen at 390 by 844 px. That check passes.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the ninety-first set, Vision item 2 (game dialogs at 320 by 568: the Paytable's Close button is in view when opened, `gem3d`).
+
+## Results: thirtieth set (2026-12-04), all five pass with no fix
+1. PASS: tap-size at 360 by 800, 40 pointer targets, 0 under 44 px.
+2. PASS: small-text at 390 by 664, 0 text under 11 px.
+3. PASS: text-widows at 390 by 664, 1547 paragraphs and titles, 0 one-word last lines.
+4. PASS: picture-gap at 320 by 568, 101 pictures, 0 closer than 10 px.
+5. PASS: focus-return at 320 by 568, 297 dialogs, focus returned on each.
+- Thirtieth set: complete, no fixes needed.
+
+## Thirty-first Vision set (2026-12-04), each with its check
+1. Result overlap at 320 by 568 (`result-overlap.cjs --width 320 --height 568`). Check: exit 0, recorded.
+2. Fold check at 414 by 736 (`fold-check.cjs --width 414 --height 736`). Check: folds recorded; each stage gap in the 8 to 24 px band.
+3. Press sweep at 414 by 736 in seven batches (`press-sweep.cjs --width 414 --height 736 --ids <batch>`). Check: 0 gaps, or each fixed and rerun.
+- Next: thirty-first-set item 1 (result overlap at 320 by 568).
