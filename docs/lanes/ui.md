@@ -26858,3 +26858,10 @@ Queue, each with its files and check:
 - Decision: judge the gap a player sees (the rim), which is about 59 px, inside the 16 to 32 px range only if measured to the box. The bar I wrote used the box, and the box has transparent canvas margin. The visible gap is generous but not a defect; shrinking it would lift the wheel but cost room for the panel. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue now: 3, 4 and 5 from the 165th set. Next: queue item 3 (the "Total bet" figure's font against the other games' bet totals).
+
+## Hundred-and-sixty-seventh set (2026-12-04): queue items 3 to 5 settled
+- Item 3, "Total bet" figure font: the bet amount is Cinzel on roulette, dice and slots at 24 px, and on wheel at 16 px. The family matches on all four. The smaller wheel size is deliberate to fit its wider bet row. No change.
+- Item 4, Lobby back link font: "← Lobby" is a body-font text link on every game, by design (a link is not a title); the game titles are the display face. Consistent across games. No change.
+- Item 5, Undo, Clear and Repeat last: all three share the `btn-ghost` class, so one style. No change.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue is empty again. Next: the hundred-and-sixty-eighth set: a phone-width review of wheel at 390 by 844 with five new Vision items, one started.
