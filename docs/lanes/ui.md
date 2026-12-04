@@ -35022,3 +35022,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids rouletteboost --viewports 320x640` exit 0, or the new figure recorded.
 5. Ship with `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice`, with a CHANGELOG line under "## UI lane" if the layout changed.
 - Next: set 529 item 1 (read the Boost hint's line count at 320 by 640).
+
+
+## Five-hundred-and-sixty-first set (2026-12-04): closes set 560; queues set 561 (rem text sizes on the lobby tiles, then checks)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 560 results: item 1 FIXED, two rules in css/app.css. Probe: keno.css gives `.kn-cell:hover:not(:disabled)` a 0.14 background with no `(hover: hover)` guard, and that selector outranks `.kn-cell.pick`. So a picked cell showed 0.14 white, not its purple, under the pointer; on a touch screen a tap leaves it under hover. UI-K560-2: `body .kn-cell.pick:hover:not(:disabled)` keeps the purple gradient (probe: the background-image is the purple gradient after a tap). UI-K560-1: under `(hover: none)` a resting cell does not tint on hover (`.kn-cell:not(.pick)`). The unpicked-cell touch case is not probed (a tap always picks a cell), so it is recorded as covered by the rule, not measured. Item 2 NOT PROVEN, a real gap: `.tile-title` is `font-size: 19px` (px, css/app.css line 212), so browser text-size settings do not reach it. Not changed here (it needs rem sizes across the lobby). Queued as set 561 item 1. Item 3: no change (the 117 px topbar figure recorded in set 559). Item 4 PASS: arcade links at 390 by 844 are 45 px tall (9 links). Item 5 PASS: audit --widths 320,390 clean (280 screens and the lobby). Set 559 item 2 closed by these fixes.
+- Queue for set 561, four items, each with its check (start item 1 next):
+  1. Lobby tile titles in rem: change `.tile-title` font sizes in css/app.css from px to rem (19px = 1.1875rem at a 16px root, same at default settings). Check: at the default root size, the first six tiles' title font sizes compute the same as before (19px, 18px, 17px, 15px by breakpoint); at a 120% root the title grows.
+  2. Audit after item 1: `node tools/ui/audit.cjs --widths 320,390`, exit 0 (a larger title could wrap to a third line; if it does, record it and stop).
+  3. Title lines at 120% root after item 1: a probe with `document.documentElement.style.fontSize = '120%'` reads at most 2 lines on the first six tiles at 390 by 844.
+  4. Standing: `node tools/ui/audit.cjs contrast --ids lobby`, exit 0.
+- Next: item 1 of set 561 (rem title sizes on the lobby tiles).

@@ -44,6 +44,8 @@ def truth_for(name):
         own = wp.find_asset(f'{m.group(1)}-{m.group(2)}.png')
         if own:
             return own
+    if not re.search(r'-\d+\.webp$', name) or re.match(r'^die-\d\.webp$', name):
+        return wp.find_asset(name[:-len('.webp')] + '.png')     # a master: crown.webp -> crown.png, die-5.webp -> die-5.png
     stem = re.sub(r'-\d+\.webp$', '', name)
     return wp.find_asset(stem + '.png')
 
@@ -80,9 +82,11 @@ def main(argv):
             failed = True
             continue
         # a master has no size suffix; a die's master is die-N.webp (its face number is not a size)
+        # a master is measured against its PNG truth too (the 384 webp is lossy); with no PNG it is the reference itself
         if not re.search(r'-\d+\.webp$', name) or re.match(r'^die-\d\.webp$', name):
-            print(f'{name} at {px} px: master (99 dB by construction)')
-            continue
+            if wp.find_asset(name[:-5] + '.png') is None:
+                print(f'{name} at {px} px: master (99 dB by construction; no PNG truth)')
+                continue
         value, label = measure(px, name)
         if value is None:
             print(f'{name} at {px} px: {label}')
