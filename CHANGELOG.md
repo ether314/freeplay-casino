@@ -1,3 +1,7 @@
+## UI lane: Progress card eyebrows at 12 px, and its middle dots stay off the line start
+
+The progress card's eyebrows (YOUR PROGRESS, LEVEL and others) are 12 px (were 11.5 px), `css/minigames.css`. The progress card's middle dots have a no-break space before them, so no dot starts a line at 320 px (`js/features/progress.js`). Both are cross-lane changes for the features lane, logged in `docs/lanes/cross-lane.md`. The progress audit is clean at 320 and 390 px.
+
 ## UI lane: The lobby's tile badges are 12 px (was 11 px)
 
 The NEW and HOT badges on the lobby's tiles were 11 px; they are 12 px now, in both the base rule and the phone rule (`css/app.css`, lines 226 and 905). Text under 12 px on the site falls from 289 items to 9 (the rest are progress-card eyebrows and three lobby labels, recorded as the next items). The lobby audit at 320 and 390 px is clean.
