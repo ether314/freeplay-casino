@@ -34605,3 +34605,13 @@ Queue, each with its files and check:
   4. The arcade mini-games' stat boxes hold their labels and values at 320 and 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0.
   5. Each game's header return matches its note. Check: `node tools/ui/return-text.cjs` exit 0.
 - Next: set 495 item 1 (picture gaps at 390 px).
+
+## Five-hundred-and-twelfth set (2026-12-04): closes set 511; queues set 512 (sticky bar and result lines, then the phone's lobby filters)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 512, five items, each with its check:
+  1. Blackjack's result line after a stand at 360 by 740, waiting for the deal to finish (poll the "Dealing..." text until it clears, up to 10 s): screenshot read by eye; record. Check: the screenshot is read with the result shown, and the line is written.
+  2. Lobby filters at 360 by 740 after a tap on "Table games": a probe reads the active pill's height and the tile list's first tile top. Check: the pill is 44 px or more, and the first tile starts below the filter row; record.
+  3. Lobby search at 360 by 740 with "keno" typed: screenshot read by eye; record. Check: as item 1.
+  4. The lobby's arcade page at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
+- Next: item 1 of set 512 (blackjack's result after a stand at 360 by 740).
