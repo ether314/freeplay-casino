@@ -181,6 +181,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the Gem Rush logo downloads at about its drawn size on landscape phones at 2.5x to 3.49x
+
+On landscape phones at 2.5 to 3.49 device pixels, the logo drew its 896 pixel copy at 1.6 to 2 times its size, so most of that download was never seen. It now draws 640 and 780 pixel copies, which are smaller (52 to 85 KB) and read 42 to 54 dB against the master. The layout is unchanged.
+
 ## Art lane: the TOTAL BET coin stack is sharp on landscape phones at 3x to 3.99x
 
 On landscape phones at 3 to 3.99 device pixels, the TOTAL BET three-coin stack drew its 80 copy stretched 1.1 to 1.5 times. It read 38.4 to 39.0 dB against its master, under the 41 dB target. It now draws a 128 pixel copy that reads 54 to 57 dB. The layout is unchanged.
