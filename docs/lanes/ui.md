@@ -28714,4 +28714,6 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Queue is empty of measurement items. Next section (must change a player-visible thing, with a check that fails before and passes after): write it from the lane goal. Candidate: the Dice Roll "Pick your odds, then roll." hint sits on the felt at 390 px and reads as a second heading under "Win if the roll is 50 or less". Decide whether to merge the two lines into one hint; check: one hint element on the felt, and `text-widows.cjs --widths 390` still 0.
 - Next: that candidate, checked against the screenshot first.
+- Candidate checked (Dice Roll felt hints): "Win if the roll is 50 or less" states the current bet; "Pick your odds, then roll." is the instruction before the first roll. They answer different questions at different moments, so both stay. Decision: keep, no change. Rejected: merging them into one line, which would lose the live win statement.
+- Lane status: no measured defect remains in the Dice Roll screen at 390 px. The queue has no open item that changes a player-visible thing. The next run needs a target from the owner (a screen, a feature, or a complaint); until then each run can only re-measure.
 
