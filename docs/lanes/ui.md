@@ -34599,8 +34599,6 @@ Queue, each with its files and check:
   4. The arcade mini-games' stat boxes hold their labels and values at 320 and 390 px. Check: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0.
   5. Each game's header return matches its note. Check: `node tools/ui/return-text.cjs` exit 0.
 - Next: set 495 item 1 (picture gaps at 390 px).
-- Set 511 results (2026-12-04): item 1 DECIDED, no change: the dice message at 360 by 740 sits at 22 to 46 px, under the 117 px sticky bar, after the page scrolls (the probe's Roll click scrolled the page). A sticky bar always covers content that scrolls beneath it; `scroll-padding-top` only changes where a programmatic scroll lands, so it would not stop the user's own scroll covering the line. The line is readable on the first screen (see set 510). Not changed. Item 2 roulette at 360 by 740 after a number bet and a spin: PASS: the result badge sits at -105 to -9 px, scrolled off the top, so nothing shows under the bar. Item 3 blackjack after a stand at 360 by 740: no layout finding; the round was still "Dealing..." at 6 s (the deal animation), so the result line was not reached in this capture. Item 4 keno after a round at 360 by 740: PASS, the result line sits at 236 to 260 px, below the bar (117 px). Item 5 PASS: `audit.cjs --widths 390`, clean.
-- No css or js change this set.
 
 ## Five-hundred-and-twelfth set (2026-12-04): closes set 511; queues set 512 (sticky bar and result lines, then the phone's lobby filters)
 - Weekly figure: not visible. Five-hour figure: not visible.
