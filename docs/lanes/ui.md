@@ -29081,4 +29081,6 @@ Queue, each with its files and check:
 - Next: the ui lane's Vision item: the same sweep at 320 px for roulette and keno (their Spin and Play are not in the probe's list) by hand, then the bet-dock focus check at 320.
 - CORRECTION (set 252): the general focus rule does NOT cover roulette. Spin stays disabled after a round (the bets clear, so nothing re-enables it), and the rule only restores a control that is enabled again. The roulette keyboard flow lost focus at 1280 and 320 (and the earlier note that roulette needed no game change was wrong). Restored the roulette change (Repeat last takes focus after a round, logged in cross-lane.md); the flow now lands on Repeat last at 1280 and 320.
 - Lesson: a probe of the general rule must include every game in the family. Roulette was never in the probe list, so the sweep's coverage claim was too wide.
+- Keno post-round focus (set 253, keyboard only at 1280): picked 10 numbers with Enter, Tab to Play, Enter. Focus was on the page top for the draw, then back on Play from about 3 seconds (the general rule in js/ui.js). PASS, no change.
+- Next: the eight multi-step games are the games lane's (cross-lane.md); the ui lane's next Vision item is the same keno flow at 320 px.
 
