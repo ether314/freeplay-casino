@@ -24643,6 +24643,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Decision: no change. The sixteenth Vision set is complete (items 1 to 5).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: write the seventeenth set. Candidate checks not yet run: focus outlines on the 13 Paytable dialogs at 320 px; colour of the disabled button states against contrast (text-contrast on `button:disabled`); the chip row's touch target spacing (8 px minimum between chips) at 320 px.
+## Press-sweep, full list (2026-12-04), in seven batches of routes
+- Batches 1 to 6 (routes 1 to 240): 0 gaps each (304, 367, 350, 320, 358 and 336 controls pressed).
+- Batch 7 (routes 241 to 300): 60 gaps, all on two button classes with no press state: `.dp-face` (doublepick, doublepickboost, triplepick, triplepickboost) and `.pr-rank` (pickcolor, pickcolorboost, pickrank, pickrankboost, picksuit, picksuitboost). Fixed (UI-W429-9, `css/app.css`): both sink 2 px while pressed, not while disabled. Rerun: 0 gaps (326 controls pressed, 27 covered and skipped).
+- The whole list is swept: 0 gaps remain at 390 px.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: run the press sweep again at 844 by 390 (`press-sweep.cjs --width 844` in batches) and record any gaps.
 
 ## Seventeenth Vision set (2026-12-04): results
 1. Touch-target spacing at 320 by 568, all routes: 22 routes have two buttons 4 px apart (roulette and rouletteboost have 162 such pairs, the rest 2 each). Decision: no change. Every one of these is a grid of buttons that the lane's rule already sizes at 44 px or more (layout audit clean at 320, exit 0, UI-W389/W401); REVIEW.md sets no gap rule. The 8 px spacing guideline is a design preference; a change would reflow the roulette grid for no measured fault.
