@@ -26551,5 +26551,13 @@ Queue, each with its files and check:
 ## Blocked (this set)
 - Person-only: none new. The features-lane duplicate line is a cross-lane item waiting on the features lane; it does not block the ui lane.
 
-## Next
-- The lane has run several check-only sets with no fix. Next run: write the thirty-eighth set around concrete ui-owned work from the Vision list, not more measure-only sweeps, and start its first item.
+
+## Thirty-eighth set (2026-12-04): a stat-value check, and the dice label decision
+1. Decision, no change: the Dice Roll stat labels ("Multiplier" on one line, "Payout on win" and "Profit on win" on two) already share a bottom edge: `css/dice.css` line 71 gives `.dice-stat .label` `min-height: 2.5em` with `align-items: flex-end` at phone width, and the values line up (see the thirty-seventh set's item 2). Recorded as intended; the candidate is closed.
+2. New check committed: `tools/ui/stat-align.cjs` finds the dice, mini-game and arcade stat boxes, groups them into rows, and reports any row whose value tops differ by more than 2 px. Check at 390 by 844: `node tools/ui/stat-align.cjs` exit 0 on all 284 routes (clean). Confirmed the probe sees the three dice boxes before trusting its clean result.
+- Thirty-eighth set: complete.
+
+## Thirty-ninth Vision set (2026-12-04), concrete items
+1. Run `stat-align` at 320 by 568 (`node tools/ui/stat-align.cjs --width 320 --height 568`). Check: exit 0, or each row fixed.
+2. Run `stat-align` at 1280 by 800 (`node tools/ui/stat-align.cjs --width 1280 --height 800`). Check: exit 0, or each row fixed.
+- Next: thirty-ninth-set item 1 (stat-align at 320 by 568).

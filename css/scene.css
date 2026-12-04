@@ -290,9 +290,9 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .reels { background: image-set(url('../assets/machine/reel-velvet-320.webp') 1x, url('../assets/machine/reel-velvet.webp') 2x) center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
 /* the lightbar's copy by width (art lane, queue 400 item 1): the desktop reel window draws the bar about 514 px wide at 1x and 1028 px at 2x, past the phone copies */
-.machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); }
+.machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar-640.webp') 2x, url('../assets/machine/lightbar.webp') 3x); }
 @media (min-width: 901px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
-@media (min-width: 601px) and (max-width: 900px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-320.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
+@media (min-width: 601px) and (max-width: 900px) { .machine-gem-rush { --lightbar-set: image-set(url('../assets/machine/lightbar-640.webp') 1x, url('../assets/machine/lightbar.webp') 2x, url('../assets/machine/lightbar.webp') 3x); } }
 .machine-gem-rush .reels { position: relative; }
 .machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--lightbar-set) center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }
 
@@ -305,6 +305,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
 
 @media (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-192.webp'); } }
+@media (max-resolution: 1.49dppx) and (max-width: 600px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-384.webp'); } }
 @media (max-resolution: 1.49dppx) and (min-width: 901px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-128.webp'); } }
 
 .machine-gem-rush .btn-spin { overflow: hidden; }
@@ -632,8 +633,6 @@ html .hl-calls { margin-top: 12px; }
 
 .machine-gem-rush .hud-cell.bet { position: relative; }
 .machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-80.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
-
-@media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .hud-cell.bet::before { background-image: url('../assets/machine/coin-stack-56.webp'); } }
 
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-80.webp') 2x); }

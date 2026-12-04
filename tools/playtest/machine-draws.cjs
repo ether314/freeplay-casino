@@ -143,7 +143,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await pg.waitForTimeout(4000);
       for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 700); await pg.waitForTimeout(250); }
       await pg.waitForTimeout(800);
-      if ((STATE === 'lowbet' || STATE === 'midbet') && route) { for (let k = 0; k < 6; k++) await pg.locator('button.step[aria-label="Lower bet"]').first().click(); if (STATE === 'midbet') for (let k = 0; k < 2; k++) await pg.locator('button.step[aria-label="Raise bet"]').first().click(); await pg.waitForTimeout(600); }
+      if ((STATE === 'lowbet' || STATE === 'midbet' || STATE === 'highbet') && route) { for (let k = 0; k < 6; k++) await pg.locator('button.step[aria-label="Lower bet"]').first().click(); for (let k = 0; k < ({ midbet: 2, highbet: 6 }[STATE] ?? 0); k++) await pg.locator('button.step[aria-label="Raise bet"]').first().click(); await pg.waitForTimeout(600); }
       const drawn = await pg.evaluate(DRAWN);
       await ctx.close();
       const copies = drawn.filter((d) => /\.webp$/.test(d.f));
