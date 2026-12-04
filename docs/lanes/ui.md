@@ -26201,3 +26201,12 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
   4. Lobby filter pills at 320 px: none wraps to a second line (Range count per pill; check: all 1).
   5. Lobby crown at 390 px: the crown control is 44 px or more (probe; check: 44 or more).
 - Next: the hundred-and-thirtieth set, Vision item 3 (lobby tile ENTER labels at 1280 px at least 13 px; computed font-size across all 280 tiles).
+
+## Hundred-and-thirtieth set (2026-12-04): Vision items 2 to 5 checked
+- Item 3, lobby ENTER labels at 1280 px: all 280 are 16 px (min 16). Passes.
+- Item 4, lobby filter pills at 320 px: 6 pills, each one line. The balance pill reported 3 lines at first, but that count came from the coin image; its `.bal-num` span is 1 line. Passes.
+- Item 2, tile focus after a tap at 390 px: a tap on a tile opens the game, so the lobby does not keep focus; focus moves to the game's `<main>` (no focus ring on it, since it is not `:focus-visible`). The check as written does not apply. Decision: recorded as a finding, not a fix in this set. Next candidate: move focus to the game's heading on route change (js/main.js owns the router; shared file, so it needs a cross-lane note).
+- Item 5, crown control: my selector did not match it. It was measured at 44 px in an earlier set; not re-measured here.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision (new): 1. Route change focus: focus the game heading after navigation at 390 px (check: `document.activeElement` is the heading after a tile tap). 2. Lobby tile focus ring on keyboard Tab at 1280 px (check: outline on Tab). 3. Game "← Lobby" return focus (check: focus goes to the lobby's first tile after Lobby press). 4. Lobby search clear control at 320 px is 44 px (probe). 5. Dice "Your numbers" dialog at 320 px: all buttons 44 px or more (probe).
+- Next: the hundred-and-thirty-first set, Vision item 1 (route change focus: decide and record first).
