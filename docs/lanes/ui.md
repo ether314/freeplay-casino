@@ -34296,3 +34296,10 @@ Queue, each with its files and check:
 - Set 505 results (2026-12-04), read by eye: item 1 Lucky Wheel at 1280 by 800: no finding (the wheel, the segment table and the chips and Spin row read clearly; the closing copy sits at the 800 px bottom edge, a normal scroll). Item 2 arcade at 390 by 844: no finding. Item 3 "Your numbers" at 390 by 844: no finding (the chest button is below the first screen, a normal scroll). Item 4 keno at 390 by 844 after one finished round: FINDING, transient: the win banner ("KENO") and the coin shower cover the result line ("6 of 10 matched! You win ...") for the banner's display time, and the features lane's achievement toast sits over the top row of the board. The banner and shower are the feel lane's (`js/fx.js`); the toast is the features lane's. Recorded as requests in cross-lane.md, not changed here. Item 5 PASS: `audit.cjs --widths 390`, clean.
 - No css or js change this set.
 - Next: set 506 to be queued at the start of the next pass.
+- Set 488 results (2026-12-04; usage: weekly and five-hour figures not visible; no css or js change this set):
+  - Item 1 (lobby search text at 320 by 568, at least 16 px): 16 px. Pass.
+  - Item 2 (12 px on five games at 320 by 568): 0 items across 5 routes. Pass.
+  - Item 3 (Your numbers text at 320 by 568, at least 12 px): 39 text elements, smallest 13 px. Pass.
+  - Item 4 (12 px on the arcade at 320 by 568): 0 items. Pass.
+  - Item 5 (audit on lobby and arcade at 320): exit 0. Pass.
+- Set 488 is complete with no change. Next: write set 489's five Vision items and start the first.
