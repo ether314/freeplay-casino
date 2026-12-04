@@ -34706,3 +34706,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids wrath,bingo --viewports 390x568` exit 0.
 5. `node tools/ui/audit.cjs --ids wrath,bingo --widths 390` exit 0.
 - Next: set 520 item 1 (read Wrath at 390 by 568).
+
