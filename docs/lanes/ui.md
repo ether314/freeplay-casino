@@ -32008,3 +32008,13 @@ Queue, each with its files and check:
   4. Keyboard: Tab reaches every control on keno and mines. Check: `keyboard --ids keno,mines --report FILE`, exit 0.
   5. Titles: every game route's browser tab title names its tile. Check: `node tools/ui/title-check.cjs`, exit 0.
 - Next: item 1 of set 424 (lobby search clear button at 390 px).
+
+## Four-hundred-and-twenty-fourth set (2026-12-04): five checks on the lobby, roulette, slots, keyboard and titles
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 PARTLY: the lobby search's native clear button is a pseudo-element (`.game-search::-webkit-search-cancel-button`, css/app.css:965, 44 by 44 px). `tap-size.cjs` cannot measure a pseudo-element (it reports "search clear buttons checked 0"), so the check passes by rule, not by measurement. Recorded as a tool limit.
+- Item 2 PASS: roulette tap-size at 320 px, 55 targets, 0 under 44 px.
+- Item 3 PASS: slots tap-size at 320 px, 8 targets, 0 under 44 px.
+- Item 4 PASS: `audit.cjs keyboard --ids keno,mines`, clean on 2 screens. (`keyboard-audit.cjs` is not a script; the mode is `audit.cjs keyboard`.)
+- Item 5 PASS: `title-check.cjs`, 280 game routes, 280 titles name their game, 0 mismatches.
+- No css or js change this set; checks only.
+- Next: set 425 is not yet written. The notes must always say what is next, so set 425 is written next, with five items and checks, before any new work.
