@@ -62,10 +62,12 @@ const DRAWN = () => {
   }
   for (const i of document.querySelectorAll('img')) {
     const src = i.currentSrc || '';
-    if (!/\/assets\/machine\//.test(src)) continue;
+    // the lobby's symbol pictures (queue 408 item 3) are measured the same way: their copies sit in assets/symbols-3d/webp, their masters in assets/symbols-3d
+    const machine = /\/assets\/machine\//.test(src), symbol = /\/assets\/symbols-3d\/webp\//.test(src);
+    if (!machine && !symbol) continue;
     const r = i.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
-    out.push({ f: src.split('/').pop().split('?')[0], x: 1, dpr: DPR, bw: r.width * DPR, bh: r.height * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
+    out.push({ f: src.split('/').pop().split('?')[0], dir: symbol ? 'symbols-3d/webp' : 'machine', x: 1, dpr: DPR, bw: r.width * DPR, bh: r.height * DPR, size: 'img', rep: 'no-repeat', kind: 'img' });
   }
   return out;
 };
@@ -105,19 +107,20 @@ def box_for(nat, x, dpr, bw, bh, size):
 items = json.load(sys.stdin)
 out = []
 for it in items:
-    f = it['f']; copy = os.path.join(REPO, 'assets', 'machine', f)
+    f = it['f']; cdir = it.get('dir', 'machine'); mdir = 'symbols-3d' if cdir.startswith('symbols-3d') else 'machine'; copy = os.path.join(REPO, 'assets', cdir, f)
     if not os.path.exists(copy): out.append({'f': f, 'err': 'missing copy'}); continue
     nat = Image.open(copy).size
     W, H = box_for(nat, it['x'], it['dpr'], it['bw'], it['bh'], it['size'])  # 'auto' is the copy's own size, so a tiled auto layer draws at it too
     W, H = max(1, round(W)), max(1, round(H))
     stem = re.sub(r'-q\\d+\\.webp$', '.webp', f)  # a quality tag names the same picture: spin-gem-384-q95 is spin-gem-384
     base = re.sub(r'(-\\d+)?\\.webp$', '', stem)
-    png = os.path.join(REPO, 'assets', 'machine', base + '.png')
-    numbered = os.path.join(REPO, 'assets', 'machine', f[:-len('.webp')] + '.png')  # a numbered copy with its own render (reel-velvet-1024.png) is measured against that render, not the unnumbered master
+    png = os.path.join(REPO, 'assets', mdir, base + '.png')
+    numbered = os.path.join(REPO, 'assets', mdir, f[:-len('.webp')] + '.png')  # a numbered copy with its own render (reel-velvet-1024.png) is measured against that render, not the unnumbered master
     if os.path.exists(numbered): png = numbered
     cut_from = {'spin-gem-904.webp': 'spin-gem-960.png', 'spin-gem-boost-904.webp': 'spin-gem-boost-960.png'}  # the 904 SPIN faces are cut from their 960 renders (queue 407 item 9), not the 560 master
     if f in cut_from and os.path.exists(os.path.join(REPO, 'assets', 'machine', cut_from[f])): png = os.path.join(REPO, 'assets', 'machine', cut_from[f])
-    master = os.path.join(REPO, 'assets', 'machine', base + '.webp')
+    master = os.path.join(REPO, 'assets', mdir, base + '.webp')
+    if not os.path.exists(master) and cdir.startswith('symbols-3d'): master = os.path.join(REPO, 'assets', cdir, base + '.webp')  # a gem symbol has no PNG master: its copies are cut from its 384 webp (seven-gem.webp in webp/)
     if not os.path.exists(png) and f == base + '.webp':
         out.append({'f': f, 'skip': 'a master with no PNG: its own webp is the only reference, so it is not measured'}); continue
     pooled = f == 'stage-gem.webp' and os.path.exists(png)  # the 1x backdrop's reference is the PNG with the caustic pools on it, as the picture is shipped (queue 401 item 2)
