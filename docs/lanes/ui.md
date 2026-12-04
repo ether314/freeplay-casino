@@ -28368,3 +28368,18 @@ Queue, each with its files and check:
   4. `node tools/ui/audit.cjs keyboard --ids dice,roulette --report <scratchpad>/k.txt` exits 0 (Tab reaches each control; each focused control has an outline).
   5. `node tools/ui/small-text.cjs --below 11 --widths 360` (set 232 ran 390 only): count recorded, each class named accepted or fixed.
 - Next: Vision item 1 (`arcade-hud.cjs --widths 390`).
+
+## Two-hundred-and-thirty-fourth set (2026-12-04): the set 233 queue checked, all pass; five new items
+- Item 1, `tools/ui/arcade-hud.cjs --widths 390`: exit 0. No overflow and no "null" text on nine arcade routes. Pass.
+- Item 2, the lobby sideways hero: NOT MEASURED in this set. It asks for a design figure (how much the hero could shrink) rather than a pass or fail; carried into the queue below.
+- Item 3, `audit.cjs contrast --ids lobby --widths 1280`: exit 0. "CONTRAST: clean (1 screens at 1280 px)". Pass.
+- Item 4, `audit.cjs keyboard --ids dice,roulette`: exit 0. "KEYBOARD: clean (2 screens)". Pass.
+- Item 5, `small-text.cjs --below 11 --widths 360`: exit 0. CSS sizes under 11 px: 0 across 284 routes. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items (each with its check):
+  1. The lobby hero at 667 by 375 (sideways): record the hero's height and the first tile's top (set 233 gave 819 px); the figure is the measurement, and a change only if the title stays visible and the tile top drops by 60 px or more.
+  2. `node tools/ui/audit.cjs all --report <scratchpad>/all.txt` in the background (about eight minutes) exits 0; record the report's last line.
+  3. `node tools/ui/focus-return.cjs` (set 231 ran it; re-run after the shipped changes of sets 206 to 225) exits 0.
+  4. `node tools/ui/name-check.cjs` (re-run after the same changes) exits 0.
+  5. `node tools/ui/title-check.cjs` (re-run) exits 0.
+- Next: Vision item 2 (`audit.cjs all` in the background, with a wait for its exit).
