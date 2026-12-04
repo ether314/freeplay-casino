@@ -27525,6 +27525,14 @@ Queue, each with its files and check:
   5. UI-L193-5: the Arcade column's width matches the lobby's content column (probe `.game` width against the lobby's `.tiles` width at 1280).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: UI-L193-1 (measure first, then decide the spacing rule).
+
+## Hundred-and-ninety-fourth set (2026-12-04): UI-L193-4 withdrawn; UI-L193-5 decided; UI-L193-2 measured
+- UI-L193-4 (first row above the fold): withdrawn. The game table's first row is at 886 px at 1280 by 800, but the hub's action (today's pick and Play) sits above it, and a six-column table is meant to be scrolled. Decision recorded; no change.
+- UI-L193-5 (column width): decided. The arcade column is 880 px and the lobby's content column is about 1003 px. The table's six columns need the narrower width to read, so the hub keeps 880 px. No change.
+- UI-L193-2 (text tiers): measured. The arcade header uses five font sizes: 24 px (title), 16 px (links and headline), 14.72 px (an unexplained size, likely a rem or em fraction), 13 px (stats) and 11 px (small print). The check needs two tiers for the header. Still queued; the 14.72 px size is the first thing to settle.
+- Queue now: UI-L193-1 (line gaps within 12 px), UI-L193-2 (tiers), UI-L193-3 ("No plays yet." as a real label or heading).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: UI-L193-2 (find the 14.72 px element and set it to a tier already in use).
 - Item 3 PASS (390, reduced motion): the backdrop's fadein animation runs for 0.00001 s, so there is no visible fade.
 - Next: seventy-seventh-set item 4 (dialog focus trap after the set 76 re-run), then item 5 (Save reachable at 320).
 - Item 5 PASS (320 by 568): Save is reachable inside the Numbers dialog. Focusing it after a blur scrolls the dialog to 628 and Save sits inside the dialog's view. The first probe was a false alarm: the dialog already opens with focus on its first Save, so a second focus() on that element does nothing and does not scroll. The body rule from UI-W74-1 is not the cause (checked with it switched off: same result).
