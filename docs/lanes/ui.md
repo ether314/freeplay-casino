@@ -29098,8 +29098,8 @@ Queue, each with its files and check:
 
 
 ## Two-hundred-and-sixtieth set (2026-12-04): coin step had no effect; reverted
-- Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing.
-- Measured after it (`WIDTH=390 vaultrush-bonus.cjs`, exit 0): ₿750 and ₿2500 still at 39 of 48 px; no change. The rule does not move the measured text, so the cause is not the amount's font size. Reverted in a follow-up commit; nothing shipped as a change.
+- Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing. A `git revert` failed (89a3eabe is a merge commit), so the rule was removed by hand in the next commit.
+- Measured after it (`WIDTH=390 vaultrush-bonus.cjs`, exit 0): ₿750 and ₿2500 still at 39 of 48 px; no change. The rule does not move the measured text, so the cause is not the amount's font size. Removed by hand in the next commit (the rule is back at 3vw); nothing shipped as a change.
 - Finding: the value that fills 81% is measured by the check's text box, not by the `.amt` font. Not investigated further; the coins fit (no overflow at any tier, 390 and 1280), so no change is needed.
 - Earlier results in set 259 stand: exit 0 at 390, no overflow, and the queue items 3–5 pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
