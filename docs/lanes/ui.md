@@ -27455,3 +27455,12 @@ Queue, each with its files and check:
   4. Lobby hero at 1280 px: the coin does not cover the hero title (probe the coin svg's box against the h2 box).
   5. Wheel at 1280 by 800: the pays table and the wheel do not overlap the bet dock (probe the dock's top against the table's bottom).
 - Next: Vision item 1 (the Daily tokens heading's last line at 1280 px).
+
+## Hundred-and-ninety-first set (2026-12-04): Vision items 1, 3, 4 and 5 of the 190th set
+- Vision 1, one-word last lines at 1280 px: 0 across 1,544 paragraphs and titles (`text-widows.cjs --widths 1280`). Pass.
+- Vision 3, filter bar at 1280 by 800: the bar spans 778 to 814 px, so its top row is visible and the bottom of the bar is just below the fold. That is a scroll cue, not a fault: the page continues below. Pass as a cue; no change.
+- Vision 4, hero coin against the title at 1280: the 3D coin's box is 563 to 832 px; the title's box is 172 to 537 px. No overlap. Pass.
+- Vision 5, wheel dock against the table at 1280 by 800: dock top 636 px, table bottom 622 px. No overlap. Pass.
+- Vision 2 (progress status line brightness): not yet measured; still queued.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: Vision item 2 of the 190th set (the progress status lines' colour rule).
