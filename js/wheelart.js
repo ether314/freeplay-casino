@@ -65,6 +65,7 @@ export function buildWheelArt(segments) {
 
   // labels: tangential on wide slices, along the radius on thin ones, and a thin sliver's label sits nearer the hub where
   // it cannot run into its neighbours' labels
+  const labels = [];
   for (const { seg, mid, span } of spans) {
     const wide = span >= 40;
     const r = wide ? 56 : span >= 10 ? 66 : 34;
@@ -77,17 +78,43 @@ export function buildWheelArt(segments) {
       transform: `rotate(${num(angle)} ${num(tx)} ${num(ty)})`, 'font-family': 'system-ui, sans-serif',
     });
     t.textContent = seg.label;
+    let tag = null;
     if (!wide && span < 10) {
       // a sliver is narrower than its label, so the label sits on a small dark tag that reads over the neighbouring slices (art lane, 2026-11-25)
       const w = seg.label.length * size * 0.62 + 5;
-      svg.append(el('rect', {
+      tag = el('rect', {
         x: num(tx - w / 2), y: num(ty - (size + 4) / 2), width: num(w), height: num(size + 4), rx: 3,
         fill: 'rgba(20,6,40,0.85)', stroke: '#f1d37e', 'stroke-width': 0.5,
         transform: `rotate(${num(angle)} ${num(tx)} ${num(ty)})`,
-      }));
+      });
+      svg.append(tag);
     }
     svg.append(t);
+    labels.push({ t, tag, label: seg.label, tx, ty, base: size, size });
   }
+  // queue 427 item 5 (art lane, from the UI lane's note): a face 160 px wide draws a 9 unit label at 7.2 px, and the medium and thin
+  // labels at 8.4 and 7.2 px. The sizes are in the 200 unit viewBox, so once the face is narrower than 200 px the labels are set to at
+  // least 9 px on screen. At 200 px and wider nothing changes, because the bases are 9 units or more and need is 9 units or less there.
+  // The sliver's tag grows with its label. The face measures itself, so the wheel's CSS size needs no change.
+  const fitLabels = (px) => {
+    if (!(px > 0)) return;
+    const need = (9 * 200) / px;
+    for (const p of labels) {
+      const size = Math.max(p.base, need);
+      if (size === p.size) continue;
+      p.size = size;
+      p.t.setAttribute('font-size', size);
+      p.t.setAttribute('stroke-width', size * 0.28);
+      if (p.tag) {
+        const w = p.label.length * size * 0.62 + 5;
+        p.tag.setAttribute('x', num(p.tx - w / 2));
+        p.tag.setAttribute('y', num(p.ty - (size + 4) / 2));
+        p.tag.setAttribute('width', num(w));
+        p.tag.setAttribute('height', num(size + 4));
+      }
+    }
+  };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([entry]) => fitLabels(entry.contentRect.width)).observe(svg);
 
   // hub
   svg.append(

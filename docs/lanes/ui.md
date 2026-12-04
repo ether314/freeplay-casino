@@ -30646,3 +30646,20 @@ Queue, each with its files and check:
   4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
   5. Vision: the Featured card's main button height at 320 px. Check: the button's height measured; 44 px or more, or a change to its padding.
 - Next: item 1 (cross-lane check), then item 3 (text widows at three widths).
+
+## Three-hundred-and-forty-fifth set (2026-12-04): widows 0 in 4638; chip grid kept; search font and hero layering pass; no change
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, cross-lane.md: still no reply from the features lane on the progress card. Recorded: no reply.
+- Item 2 (the chip row at 390 px): the three rows are the phone grid's design (css/app.css lines 681 to 682: a two-column grid with All on its own full-width row, so 5 chips make 1 + 2 + 2). Not a wrap accident; kept. No change.
+- Item 3, `text-widows.cjs --widths 320,390,1280`: exit 0; 4638 paragraphs and titles measured on 284 screens and the lobby; one-word last lines: 0.
+- Item 4 (the search input font): 16 px at 320 and 390 px (iOS does not zoom on focus at 16 px). Pass.
+- Item 5 (hero H1 against the 3D coin, the bounding box overlap): the coin's canvas is z 1, the text is z 2, so the text sits above it. The overlap is the H1's empty line box, not glyphs; the screenshot at 320 px (2x) shows every line legible and the coin clear of the title. Pass; no change.
+- Retired: the Featured card's main button. The hero card has no button (it is a heading, eyebrow and paragraph), so there is nothing to measure.
+- Item 6 (audit lobby): not run, no change in this set.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Contrast on the lobby after the last colour change (`node tools/ui/audit.cjs contrast --report FILE`, in the background with a `.git/lane-waiting` pid): exit 0, or each failing line recorded with its measure. Check: the report file ends in its result line.
+  3. Vision: the `.tile-blurb` widow at 390 px for the longest blurbs (`text-widows.cjs` counted 0 for the whole lobby; check the two-line blurbs' last line length). Check: the shortest last line recorded; a fix only if one word is alone.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the lobby's empty-search message at 390 px (type a name with no match): the message's contrast and its clear control's size (44 px). Check: the control's height recorded; a change only if below 44 px.
+- Next: item 2 (contrast on the lobby, in the background).
