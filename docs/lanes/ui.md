@@ -34741,3 +34741,29 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Ship with `node tools/lane/ship.cjs --smoke bingo,dice,slots` and add a CHANGELOG line under "## UI lane".
 - Next: set 521 item 1 (find the Bingo stat markup).
 
+### Correction to set 520 (2026-12-04): the Bingo "wrap" is not a defect
+- Set 520 item 2 said "Quickest bingo –" wraps. A probe (`bingo-probe.cjs` in the scratchpad) shows two separate blocks (`.gs-best`, each one line, 24 px tall) at 390 and 320 px, both `nowrap` at 390. The dash is the placeholder shown before a best time exists (`js/games/bingo.js:54`), which is intended. Retracted; no change.
+- Set 521 is withdrawn. No file changes, and the cross-lane question about `js/games/bingo.js` does not arise.
+
+## Set 522 (2026-12-04): five items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Basis: the read-only pass over the game screens is now complete at 390 by 568 (sets 517 to 520 read Blackjack, Baccarat, Keno, Crash, Slots, Dice, Mines, Wrath and Bingo), with no defect beyond the recorded Roulette 320 limit. The next real improvement is to measure the same screens at 320 by 568, where the recorded limits sit.
+1. `node tools/ui/tap-size.cjs --ids blackjack,baccarat,dice,mines --width 320` exit 0. Check: exit 0, or each failure named in the notes with its fix.
+2. `node tools/ui/sticky-cover.cjs --ids blackjack,baccarat,dice,mines --viewports 320x568` exit 0 or each cover recorded as a limit.
+3. `node tools/ui/audit.cjs --ids blackjack,baccarat,dice,mines --widths 320` exit 0.
+4. Read Blackjack and Dice at 320 by 568 (HTTP screenshot). Check: the note records each defect, or "none".
+5. Standing: nothing ships without a real change. If item 1 to 4 pass, pick the first defect found in item 4 and move it into set 523.
+- Next: set 522 item 1 (tap sizes at 320 px for Blackjack, Baccarat, Dice and Mines).
+
+
+
+## Five-hundred-and-fifty-second set (2026-12-04): closes set 551; queues set 552 (Vision pass 8: five new items)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 551 results: item 1 PASS: crash at 320 by 568: one visible primary button before a round, no overlap. Item 2 NOT MEASURED by DOM: the blackjack dealer cards are not in `.hand-dealer .cards` when probed (zero box after a deal), so the containment check cannot be read this way; the set 545 screenshot showed the table and pills without overlap at 390. Recorded, not a pass or a fail. Item 3 PASS: roulette at 320 by 568: page width 320 equals the client width (no sideways scroll). Item 4 PASS: mines at 320 by 568: all 8 bet-row and chip children sit inside `.bj-panel`. Item 5 PASS: audit --widths 320 clean (280 screens and the lobby). No css or js change this set.
+- Queue for set 552, five items, each with its check (start item 1 next):
+  1. Blackjack at 390 by 844: a screenshot after a deal, read by eye, for the dealer cards on the felt. Check: the image shows the dealer's cards inside the felt and no card under the pills.
+  2. Keno at 320 by 568: the Play button stays inside the viewport after a 300 px scroll; check: a probe reads its bottom at or above 568.
+  3. Dice at 320 by 568: the Roll button's bottom is at or above 568 at load (or recorded as a height limit); check: a probe reads it.
+  4. Lobby tiles at 1280 by 800: the first row of tiles starts inside 800 px; check: a probe reads the first `.tile` top below 800 is false.
+  5. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0 after items 1 to 4.
+- Next: item 1 of set 552 (blackjack screenshot after a deal at 390).
