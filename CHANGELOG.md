@@ -1,3 +1,7 @@
+## UI lane: Reduced transparency takes the blur off
+
+When a phone or computer asks for reduced transparency, the top bar and the dialog backdrop no longer blur what is behind them. The dialog backdrop is a little darker, so its text keeps its contrast. Nothing changes when reduced transparency is off.
+
 ## UI lane: Rock Paper Scissors Boost's subtitle stays on one line at landscape
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.

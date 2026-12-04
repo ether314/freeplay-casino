@@ -32673,3 +32673,11 @@ Queue, each with its files and check:
   4. Roulette's bet line at 320 px fits without sideways scroll. Check: `landscape-check.cjs --viewports 320x568 --ids roulette` exit 0 (it checks sideways scroll and the main action).
   5. Standing: fold check at 390 by 844. Check: `node tools/ui/fold-check.cjs`, 0 folds.
 - Next: item 1 of set 449 (keno top row on one row at 320 px).
+
+## Four-hundred-and-forty-eighth set (2026-12-04): Vision item 1, reduced transparency
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Measured before: one element with a backdrop filter on the lobby (the top bar) and on Dice; the dialog backdrop (7 px blur, 80% dark) when a dialog is open.
+- Change, `css/app.css` end (UI-V447-1): under `prefers-reduced-transparency: reduce`, the top bar and the dialog backdrop lose the blur, and the backdrop is 92% dark (was 80%).
+- Check: with reduced transparency emulated through the DevTools protocol (`Emulation.setEmulatedMedia`; the media query matches), the backdrop-filter count is 0 on the lobby and on Dice; without it, 1 on each (unchanged). Pass.
+- `audit.cjs --ids lobby,dice --widths 390`: clean, exit 0. Pass.
+- Next: set 449 takes Vision item 2 (the tile focus ring not clipped by the grid at 390 px).
