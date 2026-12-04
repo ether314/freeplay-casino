@@ -27427,3 +27427,11 @@ Queue, each with its files and check:
 - Next: seventy-fifth set. Write five Vision items with checks from the lane goal, then start the first.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+## Seventy-fifth set (2026-12-04): five Vision items with checks
+1. PASS: result-overlap at 320 by 568: 22 games, 0 result lines under another element.
+2. The backdrop wheel lock on every dialog kind at 320 (Paytable, Numbers, the bet dialogs): scrollY stays 0. Check: a probe per dialog kind; start with Paytable and Numbers (both PASS, sets 73 and 74).
+3. The no-match line at 390 names the query with its curly quotes (“ ”), not straight ones. Check: text of `.no-match` on a no-match query contains “zzzq”.
+4. The filter count line at 1280 and 390 is the same text (both read the same count). Check: count line text equal at both widths for "dice".
+5. Tab order from the dialog's close button wraps to the first focusable in the dialog (Close is the only stop on Paytable; check on a dialog with more than one control, such as the bet dialog).
+- Next: seventy-fifth-set item 3.
+
