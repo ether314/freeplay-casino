@@ -28492,3 +28492,18 @@ Queue, each with its files and check:
   4. The lobby's tile grid at 768 by 1024: no tile narrower than 150 px (probe every `.tile`).
   5. The dice felt at 768 by 1024: the Roll button is inside the 1024 px screen (probe).
 - Next: Vision item 1 (`title-check.cjs` and `name-check.cjs` after set 236).
+
+## Two-hundred-and-thirty-eighth set (2026-12-04): the set 237 queue checked, all pass; five new items
+- Item 1, `title-check.cjs` and `name-check.cjs` re-run: both exit 0. Pass.
+- Item 2, `focus-return.cjs --widths 768`: exit 0; 297 dialogs; focus not returned: 0. Same width caveat as set 237 (the output does not show the width). Pass, with the caveat.
+- Item 3, the Gem Rush HUD at 768 by 1024: the three cells (balance 146 px, win 146 px, bet 182 px) sit in one row, all at 841 px. Pass.
+- Item 4, the lobby tiles at 768 by 1024: 280 tiles, narrowest 351 px (the 150 px check is met with room). Pass.
+- Item 5, the dice Roll at 768 by 1024: bottom at 883 px, inside the 1024 px screen. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. `node tools/ui/audit.cjs --widths 1024 --ids slots,dice,wheel,roulette` exits 0 (the desktop-tablet boundary).
+  2. The Gem Rush HUD at 1024 by 768 (landscape tablet): the BET cell is in the same row as BALANCE and WIN, or its wrap is recorded (probe the cells' tops).
+  3. The lobby's filter tabs at 1024 by 768: all five on one row (probe the tabs' tops for one value).
+  4. The progress page at 1024 by 768: the achievement grid's cards are 200 px or wider (probe `.pg-ach`).
+  5. The Paytable dialog at 1024 by 768: its height is 768 px or less (probe).
+- Next: Vision item 1 (the audit at 1024 px on slots, dice, wheel and roulette).
