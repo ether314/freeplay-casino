@@ -34715,5 +34715,15 @@ Queue, each with its files and check:
   4. Lucky Wheel at 320 by 568: screenshot read by eye; record. Check: as item 1.
   5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
 - Next: item 1 of set 515 (the lobby's first tile at 320 by 568).
+
+## Five-hundred-and-fifteenth set (2026-12-04): closes set 514 (bet rows fit at 320 px); queues set 515 (the smallest phone's lobby, slots, crash and wheel)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Queue for set 515, five items, each with its check:
+  1. Lobby's first game tile at 320 by 568: screenshot at 2x read by eye for the tile's name, badge and Enter button; record. Check: the screenshot is read and the line is written.
+  2. Slots at 320 by 568: a probe reads Spin's bottom against 568 px; record the height limit (the art lane's stage, set 469). Check: the bottom is recorded, and the line says whether the limit is the known one.
+  3. Crash at 320 by 568 during a climb: screenshot read by eye; record. Check: as item 1.
+  4. Lucky Wheel at 320 by 568: screenshot read by eye; record. Check: as item 1.
+  5. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+- Next: item 1 of set 515 (the lobby's first tile at 320 by 568).
 - Set 515 results (2026-12-04), read at 320 by 568: item 1 lobby's first tile: no finding (the Gem Rush tile, its POPULAR badge, the description and the ENTER button read clearly). Item 2 slots: Spin's bottom at 741 px, 173 px below the 568 px fold, the known art-lane stage height (set 469 request in cross-lane.md); recorded, no ui change. Item 3 crash during a climb (after a bet): no finding (the BET row, Cash out and the copy read; the chip row is under the sticky bar while the page is scrolled, a normal sticky-bar scroll). Item 4 Lucky Wheel at 320 by 568: DECIDED, no change: the sticky Spin dock covers the wheel's lower edge and the table's first row, as the roulette dock does; Spin sits at about 555 px, inside the screen. Same reasoning as set 509. Item 5 PASS: `audit.cjs --widths 320`, clean.
 - No css or js change this set.
