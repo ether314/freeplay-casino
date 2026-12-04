@@ -30076,3 +30076,20 @@ Queue, each with its files and check:
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision 53 (minesboost Start fold, 848 to 844).
 
+
+## Two-hundred-and-ninety-ninth set (2026-12-04): tile hover and lobby desktop audit pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (Chuck-a-luck Boost screenshot): not taken this set; carried to the next set.
+- Item 2, hover on a lobby tile at 1280x800: lift 6 px (transform scale 1.015, width +5 px); the tile's edges stay 2.5 px into the 20 px gap, clear of its neighbour. The shadow grows (22 px offset, 50 px blur) and is decorative. Pass; no change.
+- Item 3, `audit.cjs --ids lobby --widths 1280,1440`: exit 0, clean.
+- Items 4 and 5 are carried to the next set (keyboard focus on the filter chips at 390 px; the play button width at 1280).
+- Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
+
+## Three-hundredth set (2026-12-04): a set 298 measure was wrong; corrected; lobby keyboard pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Correction to set 298: the "Chuck-a-luck / Boost" widow was a measure artifact. The word measure read only the first rectangle of a hyphenated token, so "Boost" looked alone on its line. The screenshot (Chuck-a-luck Boost tile, 1280x800, 321 by 334 px) shows the title as "CHUCK-A- / LUCK BOOST", which reads correctly. The decision to keep it stands on the screenshot, not the measure. No CSS change was needed or made. The set 287 pill measure flagged no hyphenated tokens, so its findings stand.
+- Item 1, Chuck-a-luck Boost screenshot: taken and reviewed; pass.
+- Item 4, `audit.cjs keyboard --ids lobby`: exit 0, clean (1 screen).
+- Item 5 (play button width at 1280) remains; the measure is a Vision item.
+- Measure note for the next session: the word-position measure (set 298, `titlewords`) and the pill measure (set 287, `pillwidow`) take the first rectangle of each token. A hyphenated token that breaks across lines can read as a widow. Check the screenshot before recording a widow for a hyphenated title.
+- Next: item 5 (play button width at 1280 against its tile).
