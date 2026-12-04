@@ -196,6 +196,10 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the SPIN pill is sharper on tall 1.25x desktops
+
+On a desktop window at least 901 px wide and 901 px high with a screen density from 1.1 to 1.49 (1920 by 1080 at 1.25x, for example), the Gem Rush SPIN pill now draws from a lossless 216 px copy, and the Boost pill from its 192 px copy. The base pill's 128 px copy was stretched to about 1.35 times its size there and read under 39 dB; the new copy reads 50 dB. Layout does not change.
+
 ## Art lane: the reel symbols read sharper at 145 to 224 px
 
 The six sharp reel symbols (ruby, topaz, amethyst, emerald, crown, bars) and the diamond now draw from 160 and 224 px copies in place of the 192 px copy on reel boxes from 145 to 224 device px. On a 1280 by 720 window at 2x the 192 copies read under 39 dB; the new copies read 41 dB or better across their range. Layout and timing do not change.
