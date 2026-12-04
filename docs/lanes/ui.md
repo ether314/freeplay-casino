@@ -25229,3 +25229,15 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 5: the header's "⋯" button (aria "Music, effects and volume") opens a sound panel at 320 by 568: Music and Sound effects are 20 px checkboxes, but each sits in a 44 px label row, and the label is the tap target (44 px tall, 256 px wide). Volume is a 44 px range input. No sideways scroll. Pass. No change.
 - Item 4 (the "Add" button under the balance) is still not measured: it shows only when the purse is low, which needs a state change. Left queued.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1. "Your numbers" dialog Close button on dice, roulette and progress at 390 by 844, normal and spaced: inside the dialog and inside the viewport in all six probes (bottom 774 of 844). Pass.
+- 2. Lobby layout at 1280: clean, exit 0. Pass.
+- 3. Heading order, full list: clean (284 routes), exit 0. Pass.
+- Twenty-fifth set done.
+
+## Twenty-sixth Vision set (2026-12-04), each with its check
+1. Lobby contrast at 320 by 568 (`audit.cjs contrast --ids lobby --widths 320`). Check: exit 0, recorded.
+2. Small text at 360 by 640, full list (`small-text.cjs --width 360 --height 640 --below 11`). Check: count recorded.
+3. Focus return at 320 (`focus-return.cjs --width 320`, already run in the 21st set's neighbour; rerun after the filter and dialog changes). Check: exit 0.
+4. Result overlap at 360 by 640 (`result-overlap.cjs --width 360 --height 640`). Check: exit 0, recorded.
+5. Text widows on the full list at 320 by 568 (`text-widows.cjs` takes no size; add `--width`/`--height` the way text-spacing got them, defaults unchanged). Check: 0 one-word last lines at 320.
+- Next: twenty-sixth-set item 1 (lobby contrast at 320 by 568).
