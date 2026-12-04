@@ -1360,3 +1360,18 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
 @media (orientation: landscape) and (max-height: 430px) {
   .sound-label { display: none; }
 }
+
+/* UI-L529-1: a phone held sideways: the lobby heading, filters and search take less height so the first tile starts sooner */
+@media (orientation: landscape) and (max-height: 430px) {
+  .section-head { margin-bottom: 6px; }
+  .section-title { font-size: 18px; line-height: 1.2; }
+  .search-row { margin-bottom: 8px; }
+  .game-search { min-height: 38px; height: 38px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .hero { margin-bottom: 12px; }
+  .section-title { padding-bottom: 4px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .section-head { margin-bottom: 2px; }
+}

@@ -35289,3 +35289,32 @@ Queue, each with its files and check:
   3. Standing: `node tools/ui/audit.cjs --widths 390`, exit 0.
   4. Landscape check on the lobby, dice, roulette and mines after item 1: `node tools/ui/landscape-check.cjs --ids lobby,dice,roulette,mines`. Check: the games stay clean; the lobby figure is recorded.
 - Next: item 1 of set 529 (landscape section head).
+
+### Set 509 results (2026-12-04)
+- Item 1, Keno's Paytable at 1024: Keno has no Paytable control (the click timed out on every label match). Its pay table is the inline pill rows under the board, which set 502 and set 506 read at 1024 px. Recorded: no dialog to read; no change.
+- Item 2, "Your numbers" at 1280 by 844 (viewport): read. No defect. The dialog scrolls to its speed tools; the scroll is the dialog's own.
+- Item 3, decision: the lobby's five filter chips stay at 36 px on desktop. The 44 px rule is a phone rule (set 471), and each chip clears WCAG 2.2 AA's 24 px minimum with room to spare. Rejected: raising them to 44 px, which would wrap the filter row onto a second line on a 1024 px screen. No change.
+- Item 4, `focus-return.cjs --width 1024`: 297 dialogs closed by Escape, 0 not opened, 0 without focus back, exit 0. Pass.
+- Item 5, `audit.cjs --ids keno --widths 768`: clean, exit 0. Pass.
+
+## Set 510 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Picture gaps at 390 px after the set 498 Roulette change. Check: `node tools/ui/picture-gap.cjs --min 10` exit 0.
+  2. The title sizes per width. Check: `node tools/ui/title-sizes.cjs` reports at most two sizes per width.
+  3. The arcade guard detects its own control. Check: `node tools/ui/arcade-hud.cjs --control` exit 0 (it passes only when the deliberate fault is reported).
+  4. The Arcade hub at 1280 px (viewport). Read it. Check: the note records each defect or "none".
+  5. Landscape at the phone size for the lobby. Check: `node tools/ui/landscape-check.cjs --ids lobby --viewports 844x390` exit 0, or the recorded height limit only.
+- Next: set 510 item 1 (picture gaps at 390 px).
+
+
+## Five-hundred-and-thirtieth set (2026-12-04): closes set 529; queues set 530 (landscape checks at 667 by 375, keyboard, dice and keno)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 529 results: item 1 PASS at 844 by 390: css/app.css UI-L529-1 (landscape phones) tightens the hero margin (26 to 12 px), the section title (padding and size) and the search row. The first lobby tile now starts at 478 px (was 519 px after set 528, 561 px before set 527). Item 2 NOT NEEDED: the tile target was met. Item 3 PASS: audit --widths 390 clean (280 screens and the lobby). Item 4: landscape-check on lobby, dice, roulette, mines: 8 screens, 0 sideways, 0 main action below the viewport on the game screens, 0 dialogs with Close out of reach. The one finding is the lobby at 667 by 375: first tile top 776 px (the topbar wraps to 107 px there, so "Your numbers" stays on row 2). Decision: accepted, not changed; the fix at this width would hide a pill or the balance, and the lobby is a scroll page at that height. Screenshot at 844 by 390 checked: one-row topbar, compact hero, icon-only sound toggle.
+- Note: another session on this lane writes docs/lanes/ui.md with its own set numbering (set 508 to 509 on main). Notes conflicts came from that; this block was appended onto main's version by hand.
+- Queue for set 530, four items, each with its check:
+  1. Keyboard on the lobby after the landscape CSS (the heading and hero moved): `node tools/ui/audit.cjs keyboard --ids lobby --report FILE`, clean.
+  2. Standing: `node tools/ui/audit.cjs --widths 320`, exit 0.
+  3. Landscape check on dice and keno: `node tools/ui/landscape-check.cjs --ids dice,keno`, exit 0 for the games.
+  4. Focus return at 390 on the lobby's search and filters is unchanged by CSS, so it is recorded only if the keyboard run in item 1 shows a problem; otherwise skip and write the reason.
+- Next: item 1 of set 530 (keyboard on the lobby).
