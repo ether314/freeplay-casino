@@ -29104,3 +29104,17 @@ Queue, each with its files and check:
 - Vision 5: the results line on a win keeps its contrast on the win glow. Check: `audit.cjs contrast --ids dice --widths 390` exits 0 after a win (run the contrast audit with a won round on screen).
 - Next: Vision 2 (the dialog's button height at 320 by 568).
 
+
+## Two-hundred-and-sixtieth set (2026-12-04): coin step had no effect; reverted
+- Tried: `.hw-cell[class*="jp-"] .hw-coin .amt` from 3vw to 2.8vw (UI-L260-1), shipped at 89a3eabe with the smoke test passing.
+- Measured after it (`WIDTH=390 vaultrush-bonus.cjs`, exit 0): ₿750 and ₿2500 still at 39 of 48 px; no change. The rule does not move the measured text, so the cause is not the amount's font size. Reverted in a follow-up commit; nothing shipped as a change.
+- Finding: the value that fills 81% is measured by the check's text box, not by the `.amt` font. Not investigated further; the coins fit (no overflow at any tier, 390 and 1280), so no change is needed.
+- Earlier results in set 259 stand: exit 0 at 390, no overflow, and the queue items 3–5 pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check (next pass):
+  1. Measure what the coin text box is at 390: the `.hw-coin` and `.amt` boxes for jp-major, with `getBoundingClientRect` (a measurement; no change unless the box is not what the check reports).
+  2. Hold and Win at 320 px after item 1: `WIDTH=320 node tools/playtest/vaultrush-bonus.cjs` exits 0 with no coin value overflowing.
+  3. Lobby layout at 390 after the revert: `audit.cjs --ids lobby --widths 390` exits 0.
+  4. Keno keyboard focus: `audit.cjs keyboard --ids keno` exits 0.
+  5. Wheel contrast at 1280: `audit.cjs contrast --ids wheel --widths 1280` exits 0.
+- Next: item 1 (measure the coin text boxes).
