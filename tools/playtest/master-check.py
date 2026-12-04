@@ -44,11 +44,11 @@ ACCEPTED = {
     "assets/machine/stage-gem.webp": "the shipped stage render carries the contact-shadow pass (tools/assets/gemrush-contact.py), which the PNG does not",
     "assets/machine/stage-gem-portrait.webp": "the shipped portrait stage carries the contact-shadow pass, which the PNG does not",
     "assets/machine/coin-pile.webp": "queue 428 item 1: an unused 512 base copy (no route loads it); the generator's quality 95 gives about 39.8 dB, and a lossless copy would add about 37 KB that nothing draws (tools/assets/coin-pile-base.py)",
+    "assets/machine/window-bezel.webp": "queue 428 item 5: a border image drawn at 123 to 494 device px (tools/playtest/bezel-boxes.py: 41.0 dB or more at 1x to 3x, 40.7 at 3.5x, 39.8 at 4x); its own 480 px size reads 38.2 dB and is drawn only at about 4.1x",
 }
 
 # copies under 39 dB when the check was written; each is tracked to the queue item that fixes or settles it (queue 428 in the art notes)
 KNOWN = {
-    "assets/machine/window-bezel.webp": "queue 428 item 5: a 480 px copy at 36.5 dB at its own size; judge its drawn box and re-encode if it is drawn near 480 px",
     "assets/machine/spin-gem.webp": "queue 428 item 6: the SPIN pill copies read 37.7 to 39.0 dB at their own size; judge each at its drawn box (picture-sizes.cjs slots) and re-encode the ones drawn near native",
     "assets/machine/spin-gem-192.webp": "queue 428 item 6: SPIN pill copy, 38.2 dB at its own size",
     "assets/machine/spin-gem-216-q100.webp": "queue 428 item 6: SPIN pill copy, 38.7 dB at its own size",

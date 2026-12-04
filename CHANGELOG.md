@@ -59,6 +59,10 @@ From 761 to 900 px wide the roulette wheel is now 160 px tall (it was 200). At 9
 ## UI lane: roulette's bet bar covers fewer number cells at 561 to 760 px wide
 
 In a window from 561 to 760 px wide, the roulette bet bar wrapped its bet line onto two rows and covered 49 of the number cells. The wheel is now 160 px here, and the bet line stays on one row with tighter buttons. The bar now covers 9 to 30 cells, and Spin still ends at 788 px. Wider and taller windows are unchanged, and no cell is covered at 1024 by 768 or 1280 by 800. The last few cells at these widths are still open.
+## Art lane: the Gem Rush reel frame is sharper at every size
+
+The metal frame around the reels is drawn from a sharper copy. On a 3x phone it reads 41.0 dB against its master, up from 38.8, and the rim is crisper at 1x and 2x too. The copy is about 15 KB larger, a small cost on the first load of the slots route.
+
 ## Art lane: the Lucky Wheel's labels stay at 9 px or more on a narrow wheel
 
 On a window 561 to 900 px wide the Lucky Wheel is 160 px across, and its smaller multiplier labels drew at 7.2 and 8.4 px. They now draw at 9 px or more on any face narrower than 200 px. Wheels 200 px and wider are unchanged.
