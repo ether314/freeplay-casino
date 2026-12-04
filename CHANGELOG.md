@@ -1,3 +1,15 @@
+## UI lane: a revealed Mines safe cell is named safe
+
+A revealed safe cell in Mines was named only by its position ("Cell 1"). It now reads "Cell 1, safe" for screen readers. The board looks the same.
+
+## UI lane: keno's matching balls are named for screen readers
+
+A drawn keno ball that matches one of your picks was marked only by its colour. A screen reader now hears "(your pick)" after its number. The board looks the same.
+
+## UI lane: a screen reader says the colour of each roulette number
+
+Each number on the roulette board is now named with its colour ("Bet on 3, red"). Before, the colour was only shown visually. Outside bets are unchanged.
+
 ## UI lane: the win banner stops its rays when reduced motion is on
 
 With reduced motion turned on, the win banner's spinning rays and pulsing glow kept moving. They now stop. Without reduced motion nothing changes.

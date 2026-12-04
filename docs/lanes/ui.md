@@ -31141,4 +31141,54 @@ Queue, each with its files and check:
   - Vision 107: on a 1920 by 1080 desktop, the lobby's tile grid shows at least four columns. Check: count the tile columns at 1920 by 1080 is four or more.
   - Vision 108: the roulette Spin button has an accessible name that includes the bet total when a bet is placed. Check: after one chip, the Spin's `aria-label` or text includes the total, or the total is announced in the bet line.
 - Next: Vision 104.
+- 2026-12-04: Vision 104 PASS: the sound toggle reads aria-pressed false after a click and after a reload (state saved). Vision 105 PASS: a Paytable scrolled to 104 px reopens at 0. Vision 106 PASS: after choosing a filter, focus stays on the filter. Vision 107 DECISION, no change: the lobby shows 3 tile columns at 1920 by 1080 (first row 3 of 280). Cause: `.view` is capped at 1060 px (`css/app.css` line 140), and four tiles at the 250 px minimum need 1060 px of grid. Keeping 250 px keeps the ENTER pill on one line (UI-L301 notes). Widening the view would change every screen; not done.
+- Open in set 313: 108 (roulette Spin name with the bet total). Next: Vision 108.
 
+
+## Three-hundred-and-seventy-eighth set (2026-12-04): the shared checks on every route pass; tile press and hero motion checked under reduced motion; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the tile press under reduced motion at 1280 px: `transform: none` held; without the preference, `scale(0.985) translateY(-1px)`. Pass; no change.
+- Item 3, the hero coin under reduced motion: `js/hero3d.js` line 112 sets the spin factor to 0 when `reducedMotion()` is on, so the coin holds still. Pass (read from the code, not measured in frames).
+- Shared checks, every route, all exit 0 (no change in this set):
+  - `tools/ui/name-check.cjs`: every game screen's heading names its tile.
+  - `tools/ui/title-check.cjs`: lobby title "Freeplay"; 280 game routes; 0 mismatches.
+  - `tools/ui/focus-return.cjs`: 297 dialogs opened and closed by Escape; 0 without focus back on the opener.
+  - `tools/ui/dialog-widows.cjs`: 297 dialogs, 608 paragraphs, 0 one-word last lines.
+- Item 1: no features reply on the progress card. Item 4 (the progress card's `.pg-open` at reduced motion): carried; the buttons have no motion of their own.
+- Next queue (set 379): five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. `tools/ui/small-text.cjs --below 11` on the lobby at 390: the count of visible text under 11 px. Check: the count recorded; a change only for lobby text (the games' text is their own lane's).
+  3. `tools/ui/fold-check.cjs` on the lobby's first screen at 390 by 844: the first game tile's offset recorded (no change; placement is the features lane's).
+  4. `tools/ui/landscape-check.cjs` on the lobby at 844 by 390: sideways scroll 0 and the main button reachable. Check: result recorded.
+  5. `tools/ui/picture-gap.cjs` is a game-screen check; skip. Replace with `tools/ui/text-widows.cjs --widths 320,390,1280` after any copy change in the lobby. Check: exit 0.
+- Next: item 2 (small text on the lobby at 390 px).
+- 2026-12-04: Vision 108 PASS by its second clause: after one chip and one spot bet, the bet line reads 'TOTAL BET ₿1.00 Undo Clear Repeat last Spin' (the total is in the same line as Spin, in reading order). Set 313 closed (104 to 108; 107 kept as a decision).
+- Set 314 (Vision 109 to 113, new, from a fresh angle: a screen-reader user at a phone width and a colour-blind player):
+  - Vision 109: each roulette number's colour is also in its name (red or black), not only its colour. Check: spot `aria-label` for 1 includes 'red' (or 'black').
+  - Vision 110: the dice roll result states win or lose in words, not only colour. Check: the `.dice-message` says 'win' or 'Not this time' after each roll (the words already present; confirm on 30 rolls).
+  - Vision 111: the keno ball colours (hit and miss) are also in the text of each ball. Check: `.kn-ball` text or `aria-label` differs between hit and miss.
+  - Vision 112: the lobby's game category filter says the count with the name. Check: each `.filter` text includes a number and a name.
+  - Vision 113: the mines covered and revealed cells have names (safe or mine) when revealed. Check: revealed `.mn-cell` text or `aria-label` says 'mine' or 'safe' after a reveal.
+- Next: Vision 109.
+- 2026-12-04: Vision 109 FIXED (UI-V109-1, cross-lane line): roulette number spots named without colour; now 'Bet on 3, red' / 'black' (outside bets unchanged). 18 red numbers checked. Audit roulette at 390, 1280: clean. Next: Vision 110.
+- 2026-12-04: Vision 110 PASS (dice results say 'You win' or 'Not this time' in words). Vision 111 FIXED (UI-V111-1, cross-lane line): keno hit balls now carry a visually hidden ' (your pick)'; one round played, 4 hits named, no page errors. Vision 112 PASS (filters read 'All games · 280', 'Slots · 20'). Open: 113 (mines revealed cells named safe or mine). Next: Vision 113.
+
+## Three-hundred-and-seventy-ninth set (2026-12-04): lobby small text 0; widows 0; landscape sideways 0 (the height limit recorded)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11 --ids lobby` at 390 px: 0 text elements under 11 px on the lobby. Pass.
+- Item 4, `landscape-check.cjs --viewports 844x390`: exit 1, from the height limit that the tool records (247 game screens whose main action sits below a 390 px landscape viewport, the same count class as the recorded baseline); sideways scroll 0 on every route; dialogs opened 298, Close out of reach 0. The lobby at 844 by 390: the first tile starts at 562 px, below the viewport, because the progress card is above the tiles (the features lane's placement). No change; both are recorded limits, not new findings.
+- Item 3 (fold-check) and item 5 (widows) : widows measured again at 320, 390 and 1280: exit 0, 4647 measured, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card.
+- Next: item 3 (`fold-check.cjs` on the lobby's first screen at 390 by 844).
+- 2026-12-04: Vision 113 FIXED (UI-V113-1, cross-lane line): a revealed mines safe cell read 'Cell 1'; now 'Cell 1, safe'. Audit mines, minesboost at 390, 1280: clean. Set 314 closed (109 to 113).
+- Queue empty. Next: write set 315 (five new Vision items) and start the first.
+
+## Three-hundred-and-eightieth set (2026-12-04): five new Vision items from the lobby and game screens (Vision 114 to 118)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision 114: the lobby search box has an accessible name that says what it searches. Check: `input` in the lobby header has a non-empty `aria-label` or a `<label>`, read with `getComputedStyle` and the accessibility tree at 390 and 1280 px.
+- Vision 115: the dice roll-under/roll-over and the keno pick cells show a visible focus outline when reached by Tab. Check: `keyboard` audit (`node tools/ui/audit.cjs keyboard --report FILE`) reports no focused control with no outline on `dice` and `keno`.
+- Vision 116: the Mines bust tile names itself as a mine. Check: after a mine is hit, the `.mn-cell.boom` tile's `aria-label` contains 'mine'. Cross-lane if it touches `js/games/mines.js` (log in `cross-lane.md`).
+- Vision 117: the lobby hero's animated backdrop stops under reduced motion. Check: with `prefers-reduced-motion: reduce` emulated, no element in `.hero` has a running animation (`getAnimations()` is empty for the hero subtree).
+- Vision 118: the phone-width game screens keep the bet dock's chip row on one line. Check: `node tools/ui/audit.cjs --widths 320,360,390 --ids dice,keno,roulette` exits 0 and reports no wrapped `.chips` row.
+- Next: Vision 114 (lobby search name).
+- 2026-12-04: Vision 114 PASS (lobby search input has aria-label 'Search games' and aria-describedby the count, js/lobby.js:353-361). Next: Vision 115 (keyboard focus outline on dice and keno).
