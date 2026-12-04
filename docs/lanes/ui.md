@@ -35073,3 +35073,14 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. Read Roulette at 390 by 844 (HTTP screenshot). Check: the note records each defect, or "none".
 5. Read Boost at 390 by 844 (HTTP screenshot). Check: as item 4.
 - Next: set 531 item 1 (tap sizes at 390 px for the Roulette pair).
+
+
+## Five-hundred-and-sixty-second set (2026-12-04): closes set 561; queues set 562 (rem sizes for the rest of the lobby text)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 561 results: item 1 PASS: css/app.css `.tile-title` sizes converted from px to rem (19px, 18px, 17px and 15px become 1.1875, 1.125, 1.0625 and 0.9375rem; 16px root gives the same px). At 390 by 844 the title computes 17px, as before. Item 2 PASS: audit --widths 320,390 clean (280 screens and the lobby). Item 3 PASS: at a 120 percent root the title grows to 20.4 px and the first six tiles keep one line each. Item 4 PASS: contrast on the lobby at 390 and 1280 clean. Set 559 item 4 and set 560 item 2 are closed for the tile titles.
+- Queue for set 562, four items, each with its check (start item 1 next):
+  1. Tile blurbs (`.tile-blurb`, 14px) and the hero paragraph (`.hero p`, 20px): convert to rem at the same px. Check: the computed size at the default root is unchanged at 390 by 844; at a 120 percent root the blurb grows.
+  2. Section titles (`.section-title`, 26px) to rem. Check: the computed size at the default root is unchanged; a 120 percent root grows it.
+  3. Audit after items 1 and 2: `node tools/ui/audit.cjs --widths 320,390`, exit 0. A new wrap or overflow is recorded and the change reverted for that selector.
+  4. Lobby at 120 percent root: `node tools/ui/landscape-check.cjs --ids lobby` is not the check here; use the title-lines probe from set 561 item 3 extended to the blurbs (at most 3 lines each on the first six tiles at 390 by 844).
+- Next: item 1 of set 562 (rem sizes for the tile blurbs and hero paragraph).
