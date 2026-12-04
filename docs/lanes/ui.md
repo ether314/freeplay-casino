@@ -31167,3 +31167,11 @@ Queue, each with its files and check:
 - Next: Vision 109.
 - 2026-12-04: Vision 109 FIXED (UI-V109-1, cross-lane line): roulette number spots named without colour; now 'Bet on 3, red' / 'black' (outside bets unchanged). 18 red numbers checked. Audit roulette at 390, 1280: clean. Next: Vision 110.
 - 2026-12-04: Vision 110 PASS (dice results say 'You win' or 'Not this time' in words). Vision 111 FIXED (UI-V111-1, cross-lane line): keno hit balls now carry a visually hidden ' (your pick)'; one round played, 4 hits named, no page errors. Vision 112 PASS (filters read 'All games · 280', 'Slots · 20'). Open: 113 (mines revealed cells named safe or mine). Next: Vision 113.
+
+## Three-hundred-and-seventy-ninth set (2026-12-04): lobby small text 0; widows 0; landscape sideways 0 (the height limit recorded)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `small-text.cjs --below 11 --ids lobby` at 390 px: 0 text elements under 11 px on the lobby. Pass.
+- Item 4, `landscape-check.cjs --viewports 844x390`: exit 1, from the height limit that the tool records (247 game screens whose main action sits below a 390 px landscape viewport, the same count class as the recorded baseline); sideways scroll 0 on every route; dialogs opened 298, Close out of reach 0. The lobby at 844 by 390: the first tile starts at 562 px, below the viewport, because the progress card is above the tiles (the features lane's placement). No change; both are recorded limits, not new findings.
+- Item 3 (fold-check) and item 5 (widows) : widows measured again at 320, 390 and 1280: exit 0, 4647 measured, 0 one-word last lines. Pass.
+- Item 1: no features reply on the progress card.
+- Next: item 3 (`fold-check.cjs` on the lobby's first screen at 390 by 844).
