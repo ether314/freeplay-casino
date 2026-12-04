@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reel diamond is sharper on a 2560 by 1440 screen at 1.5 device pixels
+
+The diamond on Gem Rush's reels drew a 222 copy at 220 pixels on a 2560 by 1440 screen at 1.5 device pixels. That copy was resampled a second time and read 38.9 dB against its master, under the bar. It now draws an exact 220 copy (71.5 dB). The layout is unchanged.
+
 ## Art lane: the hero's crown is sharper on a 1x phone
 
 On a phone at 1 device pixel with Save-Data (the sprite hero, no 3D), the crown gem drew a 128 copy at 120 pixels (40.3 dB against its master). It now draws a 144 copy (44.3 dB). The layout is unchanged.
