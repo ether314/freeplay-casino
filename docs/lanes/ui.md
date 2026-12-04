@@ -31157,3 +31157,12 @@ Queue, each with its files and check:
   4. `tools/ui/landscape-check.cjs` on the lobby at 844 by 390: sideways scroll 0 and the main button reachable. Check: result recorded.
   5. `tools/ui/picture-gap.cjs` is a game-screen check; skip. Replace with `tools/ui/text-widows.cjs --widths 320,390,1280` after any copy change in the lobby. Check: exit 0.
 - Next: item 2 (small text on the lobby at 390 px).
+- 2026-12-04: Vision 108 PASS by its second clause: after one chip and one spot bet, the bet line reads 'TOTAL BET ₿1.00 Undo Clear Repeat last Spin' (the total is in the same line as Spin, in reading order). Set 313 closed (104 to 108; 107 kept as a decision).
+- Set 314 (Vision 109 to 113, new, from a fresh angle: a screen-reader user at a phone width and a colour-blind player):
+  - Vision 109: each roulette number's colour is also in its name (red or black), not only its colour. Check: spot `aria-label` for 1 includes 'red' (or 'black').
+  - Vision 110: the dice roll result states win or lose in words, not only colour. Check: the `.dice-message` says 'win' or 'Not this time' after each roll (the words already present; confirm on 30 rolls).
+  - Vision 111: the keno ball colours (hit and miss) are also in the text of each ball. Check: `.kn-ball` text or `aria-label` differs between hit and miss.
+  - Vision 112: the lobby's game category filter says the count with the name. Check: each `.filter` text includes a number and a name.
+  - Vision 113: the mines covered and revealed cells have names (safe or mine) when revealed. Check: revealed `.mn-cell` text or `aria-label` says 'mine' or 'safe' after a reveal.
+- Next: Vision 109.
+
