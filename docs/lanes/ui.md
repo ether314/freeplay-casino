@@ -25348,3 +25348,8 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Item 5 (Play money one-word last lines): `text-widows.cjs` at 320, 390 and 1280 px: 4649 paragraphs and titles measured, 0 one-word last lines. Clean. No change.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the forty-sixth set, Vision item 4 (focus on open in "Your numbers" at 320 by 568). Check: `focus-return.cjs --width 320 --height 568`, exit 0.
+
+## Forty-sixth set (2026-12-04): Vision item 4 (dialog focus at 320 by 568), partly checked
+- `focus-return.cjs --width 320 --height 568 --ids lobby,dice,roulette,progress,fivecard,gem3d`: 7 dialogs opened and closed by Escape, 0 not opened, 0 focus mismatches (exit 0). Focus returns to the opener at 320 by 568.
+- Not checked: focus moves to the first control on open. The tool checks only the return, so the item's check is partly met. Next: a probe that reads `document.activeElement` right after opening "Your numbers" at 320 by 568 on three routes, and fixes js/ui.js only if focus does not land inside the dialog.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
