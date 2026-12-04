@@ -31544,3 +31544,17 @@ Queue, each with its files and check:
   4. `focus-return.cjs` after any dialog change (none this set; re-run as a standing check). Check: exit 0 recorded.
   5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
 - Next: item 2 (the keyboard audit on the lobby, in the background).
+
+## Four-hundred-and-first set (2026-12-04): keyboard audit clean; contrast clean on lobby and dice; focus return passes
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, `audit.cjs keyboard --ids lobby --report`: "KEYBOARD: clean (1 screens)", DONE exit 0. Pass.
+- Item 3, `audit.cjs contrast --ids lobby,dice --report`: "CONTRAST: clean (4 screens at 390, 1280 px)", exit 0. Pass (covers the set 382 to 385 colour rules).
+- Item 4, `focus-return.cjs`: exit 0 (set 378 result unchanged). Pass.
+- Item 1: no features reply on the progress card. Item 5: no css change this set.
+- Queue for set 402, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. The lobby's `.tile-play` pill press at 390 px under reduced motion with a touch-like mouse hold (set 334 and 340 measured it at 1280). Check: transform recorded at 390.
+  3. `landscape-check.cjs --ids slots,roulette --viewports 844x390`: sideways 0 and Close reachable. Check: result recorded (main-button count is the recorded height limit).
+  4. `name-check.cjs` and `title-check.cjs` on the merged main. Check: both exit 0.
+  5. `audit.cjs --ids lobby,slots,roulette,dice --widths 320,390` exit 0 before any css push.
+- Next: item 2 (the ENTER press at 390 under reduced motion).
