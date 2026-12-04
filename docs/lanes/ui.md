@@ -28216,3 +28216,18 @@ Queue, each with its files and check:
 - Next: eighty-ninth-set item 2.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 
+
+## Two-hundred-and-twenty-seventh set (2026-12-04): the set 226 queue checked; one fixed, two accepted with reasons; five new items
+- Item 1, the Paytable dialog's headers at 360 by 640: none ends on one word. Pass.
+- Item 2, the "Your numbers" labels at 360 by 640: FAILED ("Turbo and Auto spins: On" left "On" alone). Fixed (UI-L226-1, `css/app.css`, `body .setting > span`). Now clean. Slots audit clean.
+- Item 3, the lobby filter labels at 320 by 568: none ends on one word. Pass.
+- Item 4, the achievement names at 320 by 568: FAILED on "Arcade regular", "Perfect memory" and "Weekly sweep", which wrap to two lines of one word each. These are two-word names; no balanced split can do better than one word per line, so the rule is not a fix for them. Accepted with that reason: the `.pg-ach` balance rule is kept for longer names, and the progress audit is clean. Not changed further.
+- Item 5, the lobby tile titles at 320 by 568: none ends on one word. Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five new Vision items (each with its check):
+  1. The wheel's status line ("Set your stake and spin.") at 320 by 568: no one-word last line (probe the `.dice-message` on the wheel route).
+  2. The Gem Rush paytable's pays rows at 320 by 568: none wraps (the `td`s with "×" each on one line; set 221 measured 390 only).
+  3. The roulette Paytable dialog's first screen at 390 by 844: the title and first row visible (probe the `h2` and the first `tr`).
+  4. The progress page's task descriptions at 390 by 844: no one-word last line (probe every `.pg-ach` text line, set 212 measured 320 only).
+  5. The lobby's hero eyebrow "MEMBERS' SALON" at 320 by 568: one line (probe the `.hero-eyebrow`).
+- Next: Vision item 1 (the wheel's status line at 320 by 568).

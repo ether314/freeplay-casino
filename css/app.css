@@ -1216,3 +1216,6 @@ body .dice-stat { text-wrap: balance; }
 
 /* UI-L225-1: the wheel's "Pays on your stake" header left "stake" alone on its second line at 360 px. text-wrap: balance gives the two lines even widths; the words are unchanged. */
 body .wheel-table th { text-wrap: balance; }
+
+/* UI-L226-1: "Turbo and Auto spins: On" in Your numbers and the achievement names (Arcade regular, Perfect memory, Weekly sweep) at 320 and 360 px ended on one word. text-wrap: balance gives each two even lines; the words are unchanged. */
+body .setting > span, body .pg-ach { text-wrap: balance; }
