@@ -30071,3 +30071,11 @@ Queue, each with its files and check:
   4. Keyboard focus on the filter chips at 390 px. Check: `audit.cjs keyboard --ids lobby` exit 0.
   5. Vision: the lobby's `.tile-play` button width at 1280 px against its tile (min 44 px high is already met). Check: numbers recorded.
 - Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
+
+## Two-hundred-and-ninety-ninth set (2026-12-04): tile hover and lobby desktop audit pass
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (Chuck-a-luck Boost screenshot): not taken this set; carried to the next set.
+- Item 2, hover on a lobby tile at 1280x800: lift 6 px (transform scale 1.015, width +5 px); the tile's edges stay 2.5 px into the 20 px gap, clear of its neighbour. The shadow grows (22 px offset, 50 px blur) and is decorative. Pass; no change.
+- Item 3, `audit.cjs --ids lobby --widths 1280,1440`: exit 0, clean.
+- Items 4 and 5 are carried to the next set (keyboard focus on the filter chips at 390 px; the play button width at 1280).
+- Next: item 1 (Chuck-a-luck Boost tile screenshot at 1280).
