@@ -30607,3 +30607,17 @@ Queue, each with its files and check:
 - Item 2, chip press at 320x568: a 139 by 44 px chip moves `translateY(2px)` while held. Pass; no change.
 - Items 1, 3, 4, 5: item 1 waits on the features lane; item 3 (step press) and item 5 (section rule width) carried to the next set.
 - Next: item 3 (`.step:active` offset against the ENTER press).
+
+## Three-hundred-and-forty-third set (2026-12-04): step press matches ENTER; section rule kept; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1, cross-lane.md: no reply from the features lane to the progress-card request (ui line of 2026-12-04, "consider placing the card after the games grid on phone widths"). Recorded: no reply; ui does not move the card.
+- Item 3, `.step:active` (css/app.css line 299, the bet stepper's +/- buttons): measured on `#/slots` at 390 px, held mouse: rest `none`, held `matrix(1, 0, 0, 1, 0, 2)`, i.e. 2 px down, the same as ENTER (`matrix(... 2)`) and the chips. Under 5 px threshold. Pass; no change. (`#/dice` and `#/roulette` have no `.step`.)
+- Item 5, `.section-title` rule at 390 px: the gold rule (`::after`, 96 px wide, 1 px tall) sits under the title's left edge; the title box is 16 to 326 px, the chip row 16 to 354 px. The rule is a deliberate short accent (about 28% of the chip row), not a full-width divider, so it reads as a heading mark. Kept; no change.
+- Item 4 (audit): not run, because nothing in css or js changed in this set. Carried to the next change.
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: tile blurbs at 320, 390 and 1280 px: count any blurb whose scrollHeight exceeds its clientHeight (clipped text). Check: the count per width recorded; a fix only if the count is above zero.
+  3. Vision: the filter chip row at 1280 px: does it stay on one row, and where does it wrap? Check: the row count and the widest chip recorded.
+  4. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+  5. Vision: the NEW badge against the longest tile name at 320 px: does the badge cover any name letters? Check: the overlap measured (px) and recorded.
+- Next: item 2 (blurb clipping at 320, 390 and 1280).
