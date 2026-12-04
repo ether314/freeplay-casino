@@ -1,3 +1,7 @@
+## UI lane: the Mines multiplier is the largest number on its screen
+
+At phone widths the multiplier shared its size with the profit readout. It is now 28 px, so the number you are playing for reads first. Layout is unchanged.
+
 ## UI lane: the lobby's chips and blurbs get more contrast when the system asks for it
 
 With the system's "more contrast" setting on, the category chips get a solid gold edge and the game blurbs a brighter text, the game screens' ghost buttons and coin pills, and the progress card and the search box get a solid gold edge. The default look is unchanged.
