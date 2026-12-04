@@ -35235,3 +35235,19 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/tap-size.cjs --ids plinko --width 320` exit 0.
 5. `node tools/ui/audit.cjs --ids plinko --widths 320,390` exit 0.
 - Next: set 536 item 1 (2x crop of Plinko's top edge at 320 by 568).
+
+
+## Five-hundred-and-sixty-eighth set (2026-12-04): closes set 567; queues set 568 (search clear decision and lobby focus ring)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 567 results (no css or js change this set): item 1 PASS: tile hover under reduced motion gives transform none (hover media query matches). Item 2 PASS: `tap-size.cjs --width 390 --ids lobby`: 23 targets, 0 under 44 px. Item 3 PREMISE WRONG: the lobby has no search clear button (js/lobby.js line 618 renders the input alone), so the check cannot pass as written. Decision: do not add a clear control in this set (it is a feature, not a layout fix, and nothing asks for it). Measured instead: input right edge 374 px at 390, which is the 16 px gutter; typed text scrolls inside the field (scroll width 311 over 304), which is normal for a text input. Item 3 closed on that measurement.
+- Queue for set 568, three items, each with its check (start item 1 next):
+  1. Game-head back link focus ring at 1280: a visible outline on keyboard focus; check: `node tools/ui/audit.cjs keyboard --ids dice` reports no focused control without an outline on the back link.
+  2. Lobby section titles keep one line at 320 with a 120 percent root; check: probe on `.section-title` (rendered line count is 1 each).
+  3. Topbar coin pill uses tabular figures so the balance does not shift as digits change; check: computed `font-variant-numeric` on `.pill.coin` contains `tabular-nums`, and the pill width is equal for 500,000.00 and 111,111.11 at 390.
+- Vision (five, not yet queued):
+  a. Empty lobby search shows a one-line hint at 390 when nothing matches (check: text under `.search-row` visible at zero matches).
+  b. Filter pill press state differs from selected state at 390 (check: `:active` background differs from `.on`).
+  c. Tile art placeholder keeps its height while loading at 390 (check: `.art-slot` height unchanged before and after load).
+  d. Topbar sound button has a visible label at 1280 (check: `.sound-label` display is not none at 1280).
+  e. Keno header return line stays one line at 320 (check: `node tools/ui/return-text.cjs` exit 0 and a line count of 1 on `.game-head .muted` for keno).
+- Next: item 1 of set 568 (game-head back link focus ring at 1280).
