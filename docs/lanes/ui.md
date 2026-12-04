@@ -29668,3 +29668,7 @@ Queue, each with its files and check:
 - Set 290, visual review of "Your numbers" at 320 by 568 (screenshot, by eye): labels and values align, long labels ("Paid back per ₿1 wagered", "On Turbo or Auto spins") wrap cleanly, dashes read as empty values. One nit: the "This session" value breaks after "₿0.00 ·", which splits the pair across two lines. Decision: readable as it is; no change (the copy belongs to the features lane's session row).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: a visual review of one 4-column Paytable at 320 by 568 (for example roulette or wheel, whichever has a table), then the queue is closed.
+- Set 291, Paytable column survey at 320 by 568: all 14 Paytables are the same five-column slots table (slots, gem3d, vaultrush, slotsboost, vaultboost, pride, and others); none has four columns. The UI-V12-1 fix covers the whole family; vaultrush measures 20.6 px minimum gap at 320 (the smaller values). No change.
+- The visual-review queue from sets 284 to 291 is closed: lobby, dice, Paytable (fixed in 4bfe1938), win banner, Your numbers. One real defect found and fixed in that run.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: write five new Vision items from a fresh angle at the start of the next run (for example the game picture art at 320 by 568 by eye, the bet dock's button labels at 320, the keyboard focus ring on the chip row, the settings toggles' on/off state by eye, and the achievements dialog at 390 by eye).
