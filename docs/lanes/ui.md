@@ -28717,3 +28717,9 @@ Queue, each with its files and check:
 - Candidate checked (Dice Roll felt hints): "Win if the roll is 50 or less" states the current bet; "Pick your odds, then roll." is the instruction before the first roll. They answer different questions at different moments, so both stay. Decision: keep, no change. Rejected: merging them into one line, which would lose the live win statement.
 - Lane status: no measured defect remains in the Dice Roll screen at 390 px. The queue has no open item that changes a player-visible thing. The next run needs a target from the owner (a screen, a feature, or a complaint); until then each run can only re-measure.
 
+## Two-hundred-and-forty-fifth set (2026-12-04): whole-lobby smoke test, both halves
+- Command: `GAMES=<half> SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, halves of 142 and 141 routes (283 routes from `audit.cjs list`).
+- Half 1: exit 0. Half 2: exit 0. Errors reported "none" on every route; no other error lines.
+- Recorded as main's health check. No change to the lane's files.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
