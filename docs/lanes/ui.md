@@ -30851,3 +30851,17 @@ Queue, each with its files and check:
   - Vision 78: the lobby's category chips have 44 px height at 320 by 568. Check: `.filter` height is 44 px or more at 320 by 568.
 - Next: Vision 74 (roulette contrast, background run).
 
+
+## Three-hundred-and-fifty-ninth set (2026-12-04): desktop chips, 1280 focus ring pass; progress heading kept; queue written
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 2, the filter chips at 1024 px: five chips in one row, widest 196 px, row 800 px wide. Pass; no change.
+- Item 3, keyboard focus on a tile's link at 1280 px (reached by Tab): `:focus-visible`, a solid 3 px white outline. Pass; no change.
+- Item 4, the progress card's level line ("Level 1 · Newcomer") is 20.8 px, against the section title's 26 px at 390 px: they are different roles (a level line inside the card, and a section heading on the page), so the 5 px gap has a reason and is kept. No change.
+- Item 1: no features reply on the progress card. Item 5 (audit): not run (no change).
+- Queue, five items, each with its check:
+  1. Read cross-lane.md for the features lane's reply on the progress card (start of each set). Check: reply or "no reply" recorded.
+  2. Vision: the lobby at 1280 px, the hover state of a filter chip (`.filter:hover`) against the selected chip's brass: the hovered unselected chip must not look selected. Check: the hover colours recorded; a change only if the hovered chip's background matches `.filter.on`.
+  3. Vision: the lobby's `tile-blurb` text colour against the tile frame at 390 px: contrast recorded (4.5:1 for normal text). Check: ratio recorded; a change only if below 4.5:1.
+  4. Vision: the reduced-motion check on the tile `:hover` lift at 390 px (no hover on touch, so the check is the media query only): the lift is removed under `prefers-reduced-motion: reduce`. Check: the computed transform under the media emulation recorded.
+  5. `audit.cjs --ids lobby --widths 320,390,1280` exit 0 after any change above.
+- Next: item 2 (the hovered unselected chip against the selected chip at 1280 px).
