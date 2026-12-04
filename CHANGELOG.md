@@ -108,6 +108,10 @@ When a phone or computer asks for reduced transparency, the top bar and the dial
 
 On a phone held sideways, the subtitle 'Against the house · 102% return' broke before its middle dot. A no-break space keeps the dot with the words before it. The text is unchanged.
 
+## Art lane: the reel diamond fits its copy on 601 to 645 px sideways phones at 1.25x to 1.49x
+
+On sideways phones 601 to 645 px wide, the reel diamond's 192 copy drew at 1.5 to 1.54 times at 1.25x and 1.33x, which the picture-size check flags. It draws the 144 copy at 1.25x to 1.33x there (41.7 to 44.0 dB at 1.25x), and the 192 copy at 1.375x to 1.49x, where it reads 45 dB or better (`js/games/slots.js`, the diamond only; cross-lane change for the games lane). Windows 646 px and wider are unchanged.
+
 ## Art lane: the sharp symbols fit their copies on 670 to 700 px sideways phones at 1.375x to 1.49x
 
 On sideways phones 670 to 700 px wide at 1.375x to 1.49x density, the sharp symbols drew their 160 copies at 1.03 to 1.1 times, and at 1.49x upscaled, so emerald, amethyst, topaz and crown read 37.5 to 38.8 dB. They draw the 224 copies there now (1.33 to 1.48 times), which read 48 dB or better (`js/games/slots.js`, the sharp symbols only; cross-lane change for the games lane). At 1.375x the 670 to 679 px windows keep their 160 copies, which read 41 dB or better. Windows 1.25x and below, and the diamond, are unchanged.
