@@ -34658,7 +34658,6 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 5. Read Slots at 390 by 568 (viewport screenshot): record each defect, or "none". Check: the note names each one, and any defect becomes a set 519 item.
 - Next: set 518 item 1 (tap sizes for Keno, Crash and Slots at 390 px).
 
-
 ### Set 518 results (2026-12-04)
 - Item 1, `tap-size.cjs --ids keno,crash,slots --width 390`: 112 targets, 0 under 44 px, exit 0. Pass.
 - Item 2, `audit.cjs --ids keno,crash,slots --widths 390`: clean, exit 0. Pass.
@@ -34677,3 +34676,4 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
 4. `node tools/ui/sticky-cover.cjs --ids dice,mines --viewports 390x568` exit 0.
 5. `node tools/ui/audit.cjs --ids dice,mines --widths 390` exit 0.
 - Next: set 519 item 1 (read Dice at 390 by 568).
+
