@@ -33577,3 +33577,10 @@ Queue, each with its files and check:
 - Next: item 1 of set 480 (slots at 360 by 740: the block above the Spin).
 - Set 475 item 1 (ENTER pills at 1024 by 768): 280 pills, minimum height 44 px. Pass.
 - Next: set 475 item 2 (the Your numbers button at 1024 by 768), then items 3 to 5.
+- Set 475 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (ENTER pills at 1024 by 768): 280 pills, minimum 44 px. Pass.
+  - Item 2 (Your numbers at 1024 by 768, dice): 38 px. Below 44 px, so recorded as the desktop header exception (set 404: 38 px at 1280 px; AA met). Not changed.
+  - Item 3 (Dice slider at 390 px): the slider input is 44 px tall (the 24 px floor). Pass.
+  - Item 4 (hero text and art at 390 by 844): the text box (right edge 352 px) and the art box (left edge 202 px) overlap as boxes. A screenshot shows the figure above the heading and clear of the letters, so no glyph touches the art. Pass on the screenshot; the probe measured boxes, which is why it reported overlap. Note for a future check: measure glyph rects, not the block box.
+  - Item 5 (audit on lobby at 1024): clean, exit 0. Pass.
+- Set 475 is complete with no change. Next: write set 476's five Vision items and start the first.
