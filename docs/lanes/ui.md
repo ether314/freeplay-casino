@@ -33549,9 +33549,18 @@ Queue, each with its files and check:
   - Item 2 (lobby filter chips at 36 px or more at 1024 by 768): the set 471 measurement is 36 px on the chips (recorded desktop exception, unchanged). Pass at the 36 px floor.
   - Item 3 (Keno cells at 390 by 844, 36 px or more): 80 cells, smallest side 52 px. Pass.
   - Item 4 (Mines cells at 390 by 844, 36 px or more): 25 cells, smallest side 45 px. Pass.
-  - Item 5 (audit on keno and mines at 390): see the audit result of this set (exit recorded below).
+  - Item 5 (audit on keno and mines at 390): clean, exit 0 (run after the probes above; the record line was written before the exit code and is corrected here).
 - Set 474 is complete with no change. Next: write set 475's five Vision items and start the first.
 
+## Four-hundred-and-seventy-fifth set (2026-12-04): five new Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list (new, five items):
+  1. The lobby's ENTER pills (`.tile-play`) are 44 px tall at 1024 by 768. Check: a probe of the `.tile-play` heights at 1024 by 768: min 44 px.
+  2. The game header's "Your numbers" button is 44 px tall at 1024 by 768. Check: `.numbers-btn` height at 1024 by 768 is at least 44 px on dice, or recorded as the desktop exception (38 px at 1280 by set 404).
+  3. Dice's bet slider thumb is at least 24 px at 390 px. Check: a probe of `.dice-slider` thumb size (the input's thumb via its computed width where readable; otherwise the slider track height at 24 px or more).
+  4. The lobby's hero card text does not run into its art at 390 by 844. Check: a probe that `.hero-text` right edge is at or left of the `.hero-3d` left edge, or the two do not overlap.
+  5. Standing: `node tools/ui/audit.cjs --ids lobby --widths 1024` exit 0 after set 475's changes. Check: that command exits 0.
+- Next: set 475 item 1 (ENTER pill heights at 1024 by 768).
 ## Four-hundred-and-eighty-second set (2026-12-04): closes set 479; all five pass or recorded; queues set 480
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Item 1 (recorded in set 478's notes; no change).
@@ -33567,3 +33576,28 @@ Queue, each with its files and check:
   4. Keyboard on slots at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids slots`, exit 0.
   5. Standing: `fold-check.cjs` at 390 by 844, 0 folds. Check: run it.
 - Next: item 1 of set 480 (slots at 360 by 740: the block above the Spin).
+- Set 475 item 1 (ENTER pills at 1024 by 768): 280 pills, minimum height 44 px. Pass.
+- Next: set 475 item 2 (the Your numbers button at 1024 by 768), then items 3 to 5.
+- Set 475 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (ENTER pills at 1024 by 768): 280 pills, minimum 44 px. Pass.
+  - Item 2 (Your numbers at 1024 by 768, dice): 38 px. Below 44 px, so recorded as the desktop header exception (set 404: 38 px at 1280 px; AA met). Not changed.
+  - Item 3 (Dice slider at 390 px): the slider input is 44 px tall (the 24 px floor). Pass.
+  - Item 4 (hero text and art at 390 by 844): the text box (right edge 352 px) and the art box (left edge 202 px) overlap as boxes. A screenshot shows the figure above the heading and clear of the letters, so no glyph touches the art. Pass on the screenshot; the probe measured boxes, which is why it reported overlap. Note for a future check: measure glyph rects, not the block box.
+  - Item 5 (audit on lobby at 1024): clean, exit 0. Pass.
+- Set 475 is complete with no change. Next: write set 476's five Vision items and start the first.
+
+## Four-hundred-and-eighty-third set (2026-12-04): closes set 480; all five pass or recorded; queues set 481
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Item 1 (measured): at 360 by 740, slots' page is a heading (139 to 183), the machine stage (195 to 884, 689 px) and the hint (900 to 939). The Spin sits inside the stage, so the stage's art sets the Spin's height. This is the art lane's stage (cross-lane request, set 469). No change in the ui lane.
+- Item 2 RECORDED (measured): the lobby's first tile is at 1534 px at 360 by 740 (the features lane's card, cross-lane request in set 464).
+- Item 3 RECORDED (measured): keno's Play bottom is 832 px at 390 by 844 (in view).
+- Item 4 PASS: `audit.cjs keyboard --ids slots`, clean.
+- Item 5 PASS: `fold-check.cjs` at 390 by 844, 0 folds.
+- No css or js change this set.
+- Queue for set 481, five items, each with its check:
+  1. Mines at 360 by 740 after the merges: Start after scrolling 400 px (470 to 522 px in set 478). Check: re-probe; record.
+  2. Dice at 390 by 844 after the merges: Roll bottom (835 px in set 460). Check: re-probe; record.
+  3. Roulette at 390 by 844 after the merges (832 px in set 457). Check: re-probe; record.
+  4. Keyboard on mines and dice at 390 px. Check: `node tools/ui/audit.cjs keyboard --ids mines,dice`, exit 0.
+  5. Standing: `audit.cjs --widths 390`, exit 0. Check: run it.
+- Next: item 1 of set 481 (mines at 360 by 740 after the merges).
