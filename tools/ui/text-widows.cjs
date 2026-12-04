@@ -24,6 +24,7 @@ let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'li
 // --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
 const idsFilter = process.argv.includes('--ids') ? new Set(process.argv[process.argv.indexOf('--ids') + 1].split(',').map((x) => x.trim())) : null;
 if (idsFilter) ids = [...idsFilter].map((x) => (x === 'lobby' ? '' : x)); // the named routes, page routes included
+if (!idsFilter) for (const extra of ['progress', 'arcade', 'play-money']) if (!ids.includes(extra)) ids.push(extra); // UI-W429-4: these pages are not in audit.cjs list
 // --widths 1024 (a comma list) replaces the default set with routes at those widths, for the tablet band (UI lane, U2).
 const widthArg = process.argv.indexOf('--widths');
 const JOBS = widthArg > -1

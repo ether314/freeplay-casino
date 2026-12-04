@@ -24253,3 +24253,11 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 2. Text widows on arcade and play-money: does `text-widows.cjs` read those pages? If not, add them as UI-W429-2 did for the other tools. Check: the tool's route count includes them and exits 0.
 3. Title check on arcade and play-money (`title-check.cjs`, its list): the browser tab title names the page. Check: exit 0, and the two titles recorded.
 - Next: fifteenth-set item 1 (layout at 1280 for arcade and play-money).
+## Fifteenth Vision set results (2026-12-04)
+- 1. Layout at 1280 for arcade and play-money: clean, exit 0. Pass.
+- 2. Text widows: the tool read only the audit list, so it skipped arcade, play-money and progress. Fixed (UI-W429-4, `tools/ui/text-widows.cjs`): the three pages are added when no `--ids` is given. Now 4643 paragraphs and titles measured (was 4299), 0 one-word last lines, exit 0. Pass.
+- 3. Tab titles: arcade "Arcade · Freeplay", play-money "Play money · Freeplay", progress "Your numbers · Freeplay". `title-check` covers game routes only, so these were read by probe. Found a naming split: the app calls the page "Your numbers" (the header button, its dialog, the tab title), but its H1 said "Your progress".
+- Decision (UI-W429-5): the H1 is "Your numbers", so one screen has one name. The cross-lane change is in `js/features/progress.js` (the features lane's file, one word of copy). `tools/ui/name-check.cjs` now compares each page route with its display name (`PAGE_NAMES`), not its route id. Rejected: keeping "Your progress" (two names for one screen). The progress card's `aria-label` stays "Your progress" in the lobby, since that is the card's own name; left as it was.
+- Checks after the change: name-check exit 0; headings on progress clean.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Next: sixteenth set (to write once the ship of this section is in).
