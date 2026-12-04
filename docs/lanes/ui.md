@@ -25181,3 +25181,14 @@ Found: most UI tools read `audit.cjs list`, which omits progress, arcade and pla
 - Thirty-third set: complete.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: the thirty-fourth set (five measures not taken yet, player-facing; to be written from the lane goal).
+## Twenty-fourth Vision set results (2026-12-04)
+- 1. Text spacing at 844 by 390, full list: clean (284 routes), exit 0. Pass.
+- 2. Text spacing at 360 by 640, full list: clean (284 routes), exit 0. Pass.
+- 3. Progress "Reset progress" dialog at 320 by 568: both buttons inside the dialog at normal and spaced text (Keep it and Reset progress, right edge 290 inside 304; spaced bottoms 420 and 476, inside the 494 dialog). Pass.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Twenty-fifth Vision set (2026-12-04), each with its check
+1. Text spacing with the dialogs open at 390 by 844 for the Paytable and "Your numbers" on three games (dice, roulette, progress): `text-spacing` does not open dialogs, so probe the Close button inside each. Check: all Close buttons inside their dialog, spaced and normal.
+2. Layout audit at 1280 for the lobby (`audit.cjs --ids lobby --widths 1280`). Check: exit 0.
+3. Heading order on the full list after all changes (`headings.cjs`). Check: exit 0, recorded (expected 284 routes).
+- Next: twenty-fifth-set item 3 (heading order on the full list), then items 2 and 1.
