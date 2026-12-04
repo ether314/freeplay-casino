@@ -26819,7 +26819,6 @@ Queue, each with its files and check:
 
 ## Next
 - Write the fifty-third set: small text and picture gaps at 1280 by 800 (both tools already take `--width`/`--height`), each with its check, then start item 1.
-- Write the fifty-second set with a concrete check and start its first item.
 
 ## Hundred-and-sixtieth set (2026-12-04): Vision written by this lane from a phone-width review; first item shipped
 - Looked at the lobby at 390 by 844 (two screenshots, top and scrolled). Found: the arcade link card in the "Your progress" block breaks "mini-game" across two lines ("mini-" / "game"), a readability defect the checks never caught.
@@ -26921,3 +26920,5 @@ Queue, each with its files and check:
   5. The lobby hero's dotted frame at 320 px: check the frame's inset stays 8 px or more from the viewport edge (probe `.hero-card::before` against the page box).
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: Vision item 2 (the progress page's "Your progress" links at 390 px against the gold card edge).
+
+- 2026-12-04 (ui, fifty-second set): headings check clean at 1280 by 800 (284 routes; `--width`/`--height` added). Next: fifty-third set, small text and picture gaps at 1280 by 800 (see its section above).
