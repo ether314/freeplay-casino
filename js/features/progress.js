@@ -136,7 +136,7 @@ function weeklySection() {
     });
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
       h('strong', { text: c.text.replace(/ (\S+)$/, '\u00a0$1') }),
-      h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
+      h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week\u00a0· ${c.xp} XP` }),
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
   });
@@ -241,7 +241,7 @@ export function progressCard() {
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
-    levelEl.textContent = `Level ${lb.level} · ${levelTitle(lb.level)}`;
+    levelEl.textContent = `Level ${lb.level}\u00a0· ${levelTitle(lb.level)}`;
     bar.style.width = lb.pct + '%';
     xpLine.textContent = `${xpToNext(st.xp)} XP to level ${lb.level + 1}`;
     const ready = readyWeekly(st.week);
@@ -249,13 +249,13 @@ export function progressCard() {
     readyLine.hidden = !ready;
     weekXpLine.textContent = `This week: +${weekClaimedXp(st.week)} XP from challenges.`;
     const top = mostPlayed(st.arcade.counts);
-    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top} · ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
+    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}\u00a0· ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
     const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
     const chestsWeek = st.week.chests || 0;
-    chestLine.textContent = (store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`) + (chestsWeek ? ` · ${chestsWeek} this week` : '');
+    chestLine.textContent = (store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`) + (chestsWeek ? `\u00a0· ${chestsWeek} this week` : '');
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
-    line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements\u00a0· ${dailyLine()}`;
     floorLine.textContent = daysLine(st.stats.days || 0);
     const tried = ARCADE_IDS.filter((id) => (st.arcade.counts?.[id] || 0) > 0).length;
     triedLine.textContent = `${tried} of ${ARCADE_IDS.length} mini-games tried`;
@@ -273,7 +273,7 @@ export function progressCard() {
     continueLink.hidden = !last;
     if (last) {
       continueLink.href = '#/' + last;
-      continueLink.textContent = `Continue: ${GAME_NAMES[last] || last} · best ${st.arcade.best[last] ?? 0}`;
+      continueLink.textContent = `Continue: ${GAME_NAMES[last] || last}\u00a0· best ${st.arcade.best[last] ?? 0}`;
     }
   };
   const off = store.subscribe(render);
@@ -341,7 +341,7 @@ export function mount(root, ctx) {
         { class: 'pg-ach' + (when ? ' on' : '') },
         h('strong', { text: a.name }),
         h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
-        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()}\u00a0· +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked\u00a0· ${pr.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP`; })() }),
       );
     });
     achs.append(...badges);
@@ -383,7 +383,7 @@ export function mount(root, ctx) {
       h(
         'div',
         { class: 'pg-top' },
-        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('p', { class: 'pg-title', text: levelTitle(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
+        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('p', { class: 'pg-title', text: levelTitle(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1}\u00a0· ${st.xp} XP total` })),
         h(
           'div',
           { class: 'pg-daily' },
@@ -438,8 +438,8 @@ export function mount(root, ctx) {
       ),
       weeklySection(),
       nextHint(st),
-      h('h2', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
-      h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join(' · ') }),
+      h('h2', { class: 'pg-h3', text: `Achievements\u00a0· ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join('\u00a0· ') }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
       h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
       h('p', { class: 'muted small pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
@@ -448,7 +448,7 @@ export function mount(root, ctx) {
         { class: 'pg-recent' },
         h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
         recentAchievements(st.achievements).length
-          ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
+          ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${new Date(when).toLocaleDateString()}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
       h('label', { class: 'pg-locked-only' }, lockedBox, h('span', { text: ' Locked only' })),
@@ -458,7 +458,7 @@ export function mount(root, ctx) {
       gameRows.length
         ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
         : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
-      h('h2', { class: 'pg-h3', text: `Arcade bests · ${st.arcade.plays} plays` }),
+      h('h2', { class: 'pg-h3', text: `Arcade bests\u00a0· ${st.arcade.plays} plays` }),
       h(
         'div',
         { class: 'pg-table-wrap pg-bests' },
