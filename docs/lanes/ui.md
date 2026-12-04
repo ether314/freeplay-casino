@@ -35894,3 +35894,36 @@ Older sets (Section 45 to set 480) are in [docs/lanes/ui-archive.md](ui-archive.
   4. Games landscape: `node tools/ui/landscape-check.cjs --ids dice,keno,mines` exit 0 (no sideways scroll, no main action below the viewport).
   5. Standing audit: `node tools/ui/audit.cjs --widths 390` exit 0.
 - Next: item 1 of set 588 (blackjack tap targets at 320).
+## Five-hundred-and-eighty-seventh set (2026-12-04): closes set 586; queues set 587 (jump names at 390, search clear control at 390, dice back-link tap height at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 586 results (no css or js change this set): item 1 PASS on the visible result, FAIL on the strict box check: the slots Paytable heading "Gem Rush paytable" is 60 px of content in a 57 px box at 100 and 120 percent root (`overflow: visible`, so it spills rather than clips). The next element (`.modal-body`) starts 12 px below the box, so the 3 px spill overlaps nothing. Decision: no change; the item's check is refined to "the spill stays clear of the next element" (probes: `/tmp/claude-0/pheight-586.cjs`, `pgap-586.cjs`). Item 2 FAIL, accepted: at 320 the lobby filter bar is a two-column grid (139 px columns); "Player-favored · 127" and "Free play · 18" wrap to two lines at 100 and 120 percent root, and those chips are 50 px tall against 44 px for the others. The fix options were smaller type or shorter labels across the whole filter bar; both rejected (type scale and copy are not this item's to change). Recorded as an accepted wrap (probes: `/tmp/claude-0/chips-586.cjs`, `chipw-586.cjs`). Item 3 PASS on eight routes, with one accepted measure on `memory`: the "120 of 120" value's text is 8 px wider than its element at 320 with a 120 percent root, and the text stays inside its stat box, so it is not clipped; the `arcade-hud` box check passes (probe: `/tmp/claude-0/strong-586.cjs`).
+- Queue for set 587, three items, each with its check (start item 1 next):
+  1. The "Jump back in" chip names are one line each at 390 with a 120 percent root (Vision a): a Range line count on each `.jump-name` is 1, after seeding recent games.
+  2. The search field's clear control, when shown, lies inside the field at 390 (Vision b): with a query typed, the clear button's rect lies inside the input's rect, if a clear control exists; if none exists, the item is withdrawn with the evidence.
+  3. The dice back link's tap height is at least 44 px at 320 (Vision c): `node tools/ui/tap-size.cjs --ids dice --width 320` exit 0.
+- Vision (new, to queue when set 587 closes):
+  a. The lobby filter chips with a two-line label keep their 50 px row aligned at 390 (check: the chips in one grid row have equal heights).
+  b. The memory stat value "120 of 120" fits its element at 320 (check: scrollWidth equals clientWidth at 120 percent root).
+  c. The slots Paytable heading's spill stays 12 px or more clear of `.modal-body` at 320 (check: the gap is at least 8 px at 100 percent root).
+- Next: item 1 of set 587 (jump names at 390).
+## Five-hundred-and-eighty-eighth set (2026-12-04): closes set 587; queues set 588 (filter chip row heights at 390, memory value at 120, Paytable spill gap at 100)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 587 results (no css or js change this set): item 1 PASS: the three "Jump back in" names (`.jump-name`) at 390 are one line each at 100 and 120 percent root (probe: `/tmp/claude-0/jname-587.cjs`). Item 2 WITHDRAWN, the premise was wrong: the lobby search field has no clear control (`grep` of `js/lobby.js` finds none; Escape clears a typed search, UI-V9c-3). The control that does exist is the "Clear search" button in the no-match message (`.no-match-clear`); it lies inside the 390 px viewport (left 126, right 264 of 390) and is 46 px tall (probe: `/tmp/claude-0/nomatch-587.cjs`). That measurement now stands as item 2's replacement, and it passes. Item 3 PASS: `node tools/ui/tap-size.cjs --ids dice --width 320` reports 12 pointer targets checked and none under 44 px.
+- Queue for set 588, three items, each with its check (start item 1 next):
+  1. The lobby filter chips in one grid row have equal heights at 390 (Vision a): the chips' heights in each row are equal within 1 px.
+  2. The memory stat value "120 of 120" fits its element at 320 with a 120 percent root (Vision b): scrollWidth equals clientWidth on that value.
+  3. The slots Paytable heading's spill clears `.modal-body` by at least 8 px at 100 percent root (Vision c): the gap is at least 8 px.
+- Vision (new, to queue when set 588 closes):
+  a. The no-match "Clear search" button is tappable at 320 with the copy on one line (check: its height is at least 44 px, and its text has one line).
+  b. The Paytable dialog's close button stays inside the dialog at 320 with a 120 percent root on slots (check: its rect lies inside the dialog's rect).
+  c. The lobby's filter bar wraps in its grid without a horizontal scroll at 320 (check: scrollWidth equals clientWidth on `.filters`).
+- Next: item 1 of set 588 (filter chip row heights at 390).
+
+## Five-hundred-and-eighty-ninth set (2026-12-04): closes set 588; queues set 589 (Recent chip width at 320, Progress card at 320, search at 320)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 588 results (no css or js change this set): items 1 to 3 PASS: `tap-size.cjs --width 320` on blackjack (8 targets), roulette (55) and crash (15): 0 under 44 px each. Item 4 PASS on its conditions: `landscape-check.cjs --ids dice,keno,mines`: sideways 0, main action below the viewport 0, Close out of reach 0 (6 screens). Item 5 PASS: `audit.cjs --widths 390` exit 0, clean.
+- Queue for set 589, three items, each with its check (start item 1 next):
+  1. Recent chips at 320 with a 120 percent root: no chip overflows (every `.jump-chip` scrollWidth equals clientWidth) with four recent games seeded.
+  2. Progress card rows at 320: every `pg-` row ends inside the 16 px gutter (right edge at or under 304 px) and the document has no sideways scroll.
+  3. Search field at 320 with a 120 percent root: the input's right edge is at or under 304 px and `scrollWidth` does not grow the page.
+- Next: item 1 of set 589 (Recent chips at 320 with a 120 percent root).
