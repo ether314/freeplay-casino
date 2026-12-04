@@ -2,6 +2,10 @@
 
 On a phone held sideways at 1.5 device pixels in a window over 720 px wide (1000 by 450, 1280 by 500), the lobby's side tiles and the vault's centre crown drew their 144 copies at about 150 px, at 37.5 dB. They now draw the 192 copies. The 844 by 390, 900 by 480, 667 by 375 and 720 by 360 views are unchanged in layout.
 
+## UI lane: The last odds pills stay off the line start
+
+On a phone, the odds pills of Faces, Aces 5, Cherry Scatter and Chuck-a-luck could start their second line with the middle dot. A no-break space now joins the dot to each pill's name. The odds and wording are unchanged, and the middle-dot check now passes on every game route at 320 and 390 px.
+
 ## Art lane: the sideways lobby's centre diamond is sharp at 1.25x and 1.5x wide windows
 
 On a phone held sideways at 1.25 device pixels in a 601 to 720 px window (720 by 360) the centre diamond drew its 144 copy at 162 px (34.4 dB); it now draws the 192 copy. On a 1.5x window wider than 720 px (900 by 480) it drew the 144 copy at 139 to 141 px (38.9 dB) and now draws the 288 copy (about 53 dB at 153 px). 844 by 390 at 1.5x, 667 by 375 at 1.25x and the 2x and 3x sideways sizes are unchanged.
@@ -13,6 +17,7 @@ On a phone, a Two Reel odds pill could start its second line with the middle dot
 ## UI lane: Dice Duel odds stay off the line start
 
 On a phone, a Dice Duel odds pill could start its second line with the middle dot. A no-break space now joins the dot to each pill's name, on Dice Duel and its boost. The odds and wording are unchanged.
+
 
 ## Art lane: the sideways lobby's centre diamond and tiles are sharper at 2x
 

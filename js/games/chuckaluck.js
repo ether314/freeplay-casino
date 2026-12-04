@@ -41,7 +41,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRow = h('div', { class: 'ck-pays' }, [['1 match', payLabel(1)], ['2 matches', payLabel(2)], ['3 matches', payLabel(3)]].map(([a, b]) => h('span', { class: 'ck-pay', text: `${a} · ${b}` })));
+  const payRow = h('div', { class: 'ck-pays' }, [['1 match', payLabel(1)], ['2 matches', payLabel(2)], ['3 matches', payLabel(3)]].map(([a, b]) => h('span', { class: 'ck-pay', text: `${a}\u00a0· ${b}` })));
 
   function setPick(n) {
     if (busy) return;
