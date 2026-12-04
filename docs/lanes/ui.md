@@ -33521,3 +33521,10 @@ Queue, each with its files and check:
   4. Keyboard on roulette and slots at 360 px. Check: `node tools/ui/audit.cjs keyboard --ids roulette,slots`, exit 0.
   5. Standing: `audit.cjs --widths 360`, exit 0. Check: run it.
 - Next: item 2 of set 479 (roulette's Spin position at 360 by 740).
+- Set 473 results (2026-12-04, no css or js change; usage: weekly and five-hour figures not visible):
+  - Item 1 (Crash's main action at 1024 by 768): Bet ends at 730 px (cash-out appears only mid-round; measured the Bet button). Pass.
+  - Item 2 (Mines' Start at 1024 by 768): Start ends at 763 px. Pass.
+  - Item 3 (lobby title lines at 1024): at most 2 lines (Gem Rush). Pass.
+  - Item 4 (Your numbers fully visible at 1024 by 768): dialog spans 38 to 730 px. Pass.
+  - Item 5 (audit on crash and mines at 1024): clean, exit 0. Pass.
+- Set 473 is complete with no change. Next: write set 474's five Vision items and start the first.
