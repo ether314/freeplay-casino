@@ -1,3 +1,7 @@
+## UI lane: Red Dog's note says the narrower gap pays more
+
+The Red Dog note said the wider the gap, the bigger the payout. The payouts have always gone the other way (a gap of 1 pays 3.5 to 1, a gap of 3 pays 1.17 to 1), so the note now says the narrower gap pays more. The odds, the payouts and the 96% return are unchanged.
+
 ## Art lane: the reel's light bar downloads less on a small phone
 
 On a phone under 600 px at 1x (a standard screen), the reel's light bar is 6 KB smaller to download: 5 KB, was 11 KB. It reads 45 dB against its master at the drawn size, where the bigger copy read 47. 2x and 3x phones and the wider screens are unchanged.
