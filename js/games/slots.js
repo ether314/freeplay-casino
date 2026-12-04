@@ -198,7 +198,7 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   const srcset = SHARP_AT_1X.has(file)
     ? `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-160.webp 160w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
     : file === 'diamond'
-      ? `${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
+      ? `${base}-64.webp 64w, ${base}-95.webp 95w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-220.webp 220w, ${base}-222.webp 222w, ${base}-224.webp 224w, ${base}-288.webp 288w, ${base}.webp 384w`
       : `${base}-64.webp 64w, ${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
