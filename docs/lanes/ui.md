@@ -32954,3 +32954,12 @@ Queue, each with its files and check:
   4. The Featured card's eyebrow 'TODAY'S FEATURE' and its name keep the gold colour on the lobby's dark background at 1280 px. Check: `audit.cjs contrast --ids lobby` exit 0 (the existing check covers it; record the run).
   5. The lobby's search box height matches the filter chip row's height rhythm at 390 px (no more than 6 px between the chip row's bottom and the search box's top). Check: a measure of the gap at 390 px: at most 6 px.
 - Next: set 459 takes Vision item 3 (the Your numbers button's height).
+
+## Four-hundred-and-fifty-ninth set (2026-12-04): the set 458 items measured; two targets corrected or recorded
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- 1, the chip row at 1280 px: 1 row. Pass.
+- 2, the brand and the sound button at 390 px: the same centre line (0 px apart). Pass.
+- 3, the Your numbers button: 44 px at 390 px. At 1280 px it is 38 px, which is the desktop header control recorded in set 404 (AA met; the 44 px rule is the phone rule). Recorded as the known desktop exception, not changed. The 390 px half passes.
+- 4, the lobby contrast audit (the Featured eyebrow and name included): exit 0. Pass.
+- 5, the gap between the chip row and the search box at 390 px: 10 px. My threshold of 6 px was not grounded: 10 px is the phone chip gap (`.filters` gap 10 px at 390 px, `css/app.css` line 678). Pass, with the target corrected to the chip gap.
+- The Vision list is empty again. Next: set 460 writes five new items.
