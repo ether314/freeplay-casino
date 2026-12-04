@@ -31124,3 +31124,4 @@ Queue, each with its files and check:
 - Item 4, "No games match “zzqqxx”." at 1280 px: 16 px, colour `rgb(217, 207, 191)` on the dark ground (about 12:1). Pass; no change.
 - Items 1 and 5: item 1 no features reply; item 5 runs before any css or js push. The set-374 queue is closed (items 2, 3 and 4 passed in sets 375, 376 and this set).
 - Next: a new queue in set 378. The lane has no open measure left in the current queue; the next set writes five new concrete items from the lane goal.
+- 2026-12-04: Vision 99 FIXED (UI-V99-1, `css/app.css`): win banner `.bw-rays` (18 s spin) and `.bw-glow` were not covered by motion.css; a reduced-motion rule stops them. Check: rays `animation-name` none under reduce, spin without it. Shipped with changelog entry. Next: Vision 100.
