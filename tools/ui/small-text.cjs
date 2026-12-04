@@ -76,6 +76,9 @@ const SMALL = `((below) => {
       // UI-L486-1: 1.2 s, not 0.4 s. The 3D wheel replaces the 2D one after the page loads; at 0.4 s, under six workers, the 2D labels
       // (9.2 units) were still drawn and were counted (the roulette and rouletteboost counts)
       await pg.waitForTimeout(1200);
+      // UI-L505-1: a roulette route swaps its 2D wheel (svg.wheel) for the 3D one after load; under six workers the swap can land after the
+      // fixed wait, and the 2D labels (11 px, hidden) were counted. Wait until no 2D wheel is shown (5 s at most, then measure as before).
+      await pg.waitForFunction(() => { const w = document.querySelector('svg.wheel'); return !w || getComputedStyle(w).display === 'none'; }, null, { timeout: 5000 }).catch(() => {});
       rows.push({ id, items: await pg.evaluate(SMALL) });
       await ctx.close();
     }

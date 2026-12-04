@@ -35093,3 +35093,43 @@ Queue, each with its files and check:
   4. Small text at 1280 px. Check: `node tools/ui/small-text.cjs --below 12 --width 1280` first line says 0.
   5. Standing: `node tools/ui/audit.cjs --ids rouletteboost --widths 1280` exit 0. Check: exit 0.
 - Next: set 505 item 1 (tap sizes at 390 px for Girls, Gem Rush HD and Roulette Boost).
+
+## Five-hundred-and-twenty-sixth set (2026-12-04): closes set 525; queues set 526 (lobby tiles in landscape)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 525 results: item 1 DECIDED, no change kept. Measured at 844 by 390, lobby: the hero is 246 px, the section head 88 px, the search row 46 px, so the first tile starts at 557 px. Each tile is 388 px tall and its PLAY button is 369 px below its top, so no tile can sit inside a 390 px fold as the lobby is built. A hero-only landscape rule (margin, padding, type, gems hidden) moved the tile 5 px (562 to 557 px) and hid the decorative gems, so it was reverted (git checkout, never committed). Items 2 (probe after item 1) dropped: nothing changed. Item 3 PASS: audit --widths 320 clean (280 screens and the lobby). Item 4 (contrast on the lobby) not needed: no colour change. Item 5 PASS: keyboard on the lobby: clean. No css or js change kept this set.
+- Lesson for the next pass: a landscape check on the lobby needs a tile change, not a hero change.
+- Queue for set 526, four items, each with its check:
+  1. Landscape lobby tiles at 844 by 390 and 667 by 375 (`@media (orientation: landscape) and (max-height: 430px)`, css/app.css): tiles lay out as a row of compact cards (title, return and PLAY visible), not 388 px tall tiles. Check: `node tools/ui/landscape-check.cjs --ids lobby,dice` shows the first tile top at 390 px or less at 844 by 390, exit 0; `node tools/ui/audit.cjs --widths 390` exit 0.
+  2. The same landscape tile layout at 320 and 390 portrait is unchanged: `node tools/ui/audit.cjs --widths 320,390` exit 0.
+  3. Contrast on the lobby after item 1 (new card text): `node tools/ui/audit.cjs contrast --ids lobby` exit 0.
+  4. Keyboard on the lobby after item 1: `node tools/ui/audit.cjs keyboard --ids lobby --report FILE` clean.
+- Next: item 1 of set 526 (landscape lobby tiles).
+
+## Five-hundred-and-twenty-seventh set (2026-12-04): closes set 526; queues set 527 (landscape topbar and lobby fold)
+- Weekly figure: not visible. Five-hour figure: not visible.
+- Set 526 results: item 1 PARTLY DONE. css/app.css UI-L526-1 (landscape phones, orientation landscape and max-height 430 px): the tile picture is a 21:9 banner, cropped with object-fit cover. At 844 by 390 the tile is 286 px tall (was 388), its PLAY bottom 848 px (was 931). The first tile's top stays at 562 px, so the check "top at 390 px or less" is NOT met; the rest of the stack (topbar 127 px, hero 246, section head 88, search 46) sits above it. Screenshot checked: art, title, blurb and PLAY read correctly. Item 2 PASS: audit --widths 320,390 clean (280 screens and the lobby). Item 3 PASS: contrast on the lobby at 390 and 1280 clean. Item 4 (keyboard) not run: no focus change; recorded as not needed. Portrait unchanged (rule is landscape only).
+- Finding for set 527: at 844 by 390 the topbar is 127 px: "Your numbers" wraps to its own row under the balance and sound controls, and the sticky bar covers a third of the viewport.
+- Queue for set 527, four items, each with its check:
+  1. Landscape topbar at 844 by 390: keep "Your numbers" on the first row (smaller padding, or the button beside the sound control) in css/app.css under the landscape rule. Check: the topbar height at 844 by 390 is 70 px or less, by probe; `landscape-check.cjs --ids lobby,dice` exit 0.
+  2. Lobby first tile top at 844 by 390 after item 1: measured, the figure goes in the notes. Check: 480 px or less; a figure above that is recorded with its cause.
+  3. Standing: `node tools/ui/audit.cjs --widths 390` exit 0.
+  4. Landscape check on roulette and mines after item 1: `node tools/ui/landscape-check.cjs --ids roulette,mines` exit 0.
+- Next: item 1 of set 527 (landscape topbar).
+
+### Set 505 results (2026-12-04)
+- Item 1, tap sizes at 390 for Girls, Gem Rush HD and Roulette Boost: 71 targets, 0 under 44 px, exit 0. Pass.
+- Item 2, tap sizes at 320 for Roulette Boost: 55 targets, 0 under 44 px, exit 0. Pass.
+- Item 3, `name-check.cjs` and `title-check.cjs`: both exit 0 (280 game titles name their game, 0 mismatches). Pass.
+- Item 4, `small-text.cjs --below 12 --width 1280`: first run 37 elements under 12 px, all "text in wheel" 11 px on rouletteboost. Not reproducible alone (two runs of rouletteboost and roulette: 0). The 2D wheel is hidden after load (probe: `svg.wheel` display none, 3D shown). Cause: the timing race of sets 484 and 485, which the fixed 1.2 s wait can lose under six workers. Fix (shared tooling, UI-L505-1): `small-text.cjs` now waits until no 2D wheel is shown (5 s at most) before measuring. Full sweep after the fix: 0 text elements under 12 px across 284 routes. Pass.
+- Item 5, `audit.cjs --ids rouletteboost --widths 1280`: clean, exit 0. Pass.
+- Tooling change for the commit message: `tools/ui/small-text.cjs` gains one wait (`waitForFunction` for the 2D wheel). No option changed.
+
+## Set 506 (2026-12-04): five Vision items, each with its check
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Vision list:
+  1. Small text at 390 px after UI-L505-1, full sweep. Check: `node tools/ui/small-text.cjs --below 12 --width 390` first line says 0.
+  2. Small text at 768 px after UI-L505-1, full sweep. Check: first line says 0.
+  3. The lobby's wheel-free screens at 1024 px (viewport): Keno, Crash, Slots. Read them. Check: the note records each defect or "none".
+  4. Tap sizes at 1024 px for the same three. Check: `node tools/ui/tap-size.cjs --ids keno,crash,slots --width 1024` exit 0 or the desktop exception recorded (set 471 and 476 rule: 44 px is a phone rule).
+  5. Standing: `node tools/ui/audit.cjs --ids keno,crash,slots --widths 390` exit 0. Check: exit 0.
+- Next: set 506 item 1 (small text at 390 px after the wait fix).
