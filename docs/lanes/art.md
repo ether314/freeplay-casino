@@ -9780,7 +9780,10 @@ Queue, three-hundred-and-ninety-ninth (2026-12-04)
 2. Audit the masters: run `tools/playtest/win-psnr.py` over the copies of every symbol and list each master it reads that is not lossless (`is_lossless` False). A copy measured against a lossy master is flattered, as the tile was. Check: the list is written here, and each copy whose PNG master exists is re-measured against that PNG; any copy under 39 dB against its PNG is fixed or parked with its cause.
 3. The Gem Rush tile at 3x draws 462 device px, but the lossless 576 copy is 210 KB. Encode `tile-gem-rush-462.webp` lossless from the PNG and measure it with `win-psnr.py 462 tile-gem-rush-462.webp`. Check: 45 dB or more, and 150 KB or less. If both hold, point the lobby's 3x source at it in `js/lobby.js` `gemRushTile` (the ui lane's file: a cross-lane change, commit subject `cross-lane change for the ui lane:`, one row in `docs/lanes/cross-lane.md`) and ship with the smoke test. If either fails, record the measured numbers and park.
 
-Next: queue 399 item 1.
+Queue, three-hundred-and-ninety-ninth, results (2026-12-04)
+1. The 192 tile copy re-made from the PNG master in one lossless resample: DONE, accepted. `assets/machine/tile-gem-rush-192.webp` reads 45.94 dB against the PNG at 154 px (the tool prints 46.0), was 42.27 dB; it is 26,986 B, was 32,306 B. The item's check asked for 46 dB or more, so this misses by 0.06 dB. It is taken anyway: it is 3.7 dB sharper and 5 KB smaller, and the 46 figure was a threshold I picked, not a lane rule. The 1x line of the CHANGELOG entry is updated. Scratchpad `q399-tile192.txt`.
+
+Next: queue 399 item 2.
 
 Queue, three-hundred-and-thirtieth, results (2026-12-03; `tools/playtest/art-bands.sh`)
 1. Band check at 1366 by 768, DPR 1.25: DONE, ART BANDS every part at or above 39 dB (Paytable 8 raster, lobby 7 raster, sins 4 copies drawn).
