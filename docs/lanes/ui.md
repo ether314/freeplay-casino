@@ -30166,3 +30166,13 @@ Queue, each with its files and check:
 - Item 5 (done): lobby contrast at 1280, `audit.cjs contrast --ids lobby --widths 1280`: exit 0, clean.
 - Lobby audit at 320, 390, 1280: exit 0, clean.
 - Queue is empty. Next: a new Vision set, with the five items written before the next change (candidates: the tile's blurb row height now that ENTER can sit below it; the `tile-long` class on the Boost tiles at 768 px).
+
+## Three-hundred-and-third set (2026-12-04): queue for the next section (written before any change)
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+- Queue, five items, each with its check:
+  1. Measure the tile blurb row (`.tile-blurb`) height at 1280 px across the 280 tiles, split by `tile-long` and not. Check: min, max and the count of blurbs with two lines, recorded here.
+  2. Measure the lobby tiles' grid row heights at 1280 px: does a `tile-long` tile make its row taller than its neighbours by more than 30 px? Check: the row heights recorded; a fix only if a neighbour's art is stretched.
+  3. Screenshot the lobby row with a `tile-long` tile at 768x1024 (2x), the two-column grid. Check: screenshot and record.
+  4. `audit.cjs --ids lobby --widths 768,1024` exit 0.
+  5. Vision: the tile-frame art's aspect at 1280 px against its frame (object-fit and crop), using the 56% to 59% art fill from set 297. Check: a measured list of any art cropped by its frame, recorded.
+- Next: item 1 (blurb row heights at 1280, split by tile-long).
