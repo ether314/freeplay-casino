@@ -30735,6 +30735,8 @@ Queue, each with its files and check:
   - Vision 72: the lobby filter chips are reachable and labelled by keyboard at 390 by 844. Check: every `.filter` button has text and is in the tab order.
   - Vision 73: the dice slider has a value announced for screen readers. Check: `input[type=range]` on dice has `aria-valuetext` or a labelled value readout.
 - Next: Vision 69.
+- 2026-12-04: Vision 73 PASS (UI-V73-1, cross-lane line in cross-lane.md): dice's win-chance slider had no aria-valuetext (a screen reader said '50'); `js/games/dice.js` paint() sets it to '50%'. Audit dice at 390, 1280: clean. Shipped with the changelog entry.
+- Next: Vision 69 (keyboard focus across all routes; run the keyboard audit in the background, it takes about two minutes).
 
 
 ## Three-hundred-and-fifty-first set (2026-12-04): progress card lines and hero eyebrow pass; no change
