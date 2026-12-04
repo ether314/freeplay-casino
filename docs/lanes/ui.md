@@ -23740,3 +23740,13 @@ The open decisions for the owner are unchanged: roulette's dock at 320 by 700 (c
 - `--width 844 --height 390`: clean, 15 of 15 games pass, 0 overlaps. Exit 0. Pass.
 - Usage: weekly figure: not visible; five-hour figure: not visible.
 - Next: third-set item 5 (reduced-motion covered in the keyboard audit at every width), then item 4 is done (UI-W378-4).
+
+## Third set complete (2026-12-04); item 5 covered by UI-W375-1 (reduced motion parks the shine sweep, measured at 150 ms into a hover).
+
+## Vision items written from the lane goal (fourth set, 2026-12-04), each with its check
+1. Lobby at 844 by 390 with a search typed (`--type blackjack`): the search field and count sit above the first tile without covering it. Check: a layout probe shows the count's bottom above the first tile's top, recorded.
+2. Game screens at 844 by 390: the main action button is reachable without scrolling for the games that fit (`landscape-check.cjs` row count, recorded against the 525 baseline; the count must not grow).
+3. Result-line contrast at 844 by 390 for three games (dice, roulette, sicbo), with `result-contrast.cjs --width 844` if the tool can set a height, else recorded at 390 only. Check: each exits 0.
+4. The lobby hero at 320 by 568 (a small phone portrait): the welcome text and claim card do not overlap. Check: `audit.cjs --ids lobby --widths 320` clean, plus a layout probe of the hero's text against the claim card.
+5. Lobby tile tap targets in landscape: the tile's play button is at least 44 px tall at 844 by 390. Check: a measured play-button height, recorded, at 844 by 390.
+- Next: fourth-set item 4 (hero at 320 by 568, probe then audit).
