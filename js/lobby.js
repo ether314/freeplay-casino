@@ -46,7 +46,7 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
     // source of a `picture`; the tile's 192 copy is also offered at 1.25x (48.4 dB at 134 px, 43.7 at 163). 7e109131 keeps the 192 copy out of the srcset (36.6 dB at 193 device px, 150 percent),
     // and the media rules keep it off 1.5x and 2x.
     ? h('picture', { style: 'display: contents' },
-      h('source', { media: '(max-resolution: 1dppx)', srcset: tileSized(sizes) ? 'assets/symbols-3d/webp/diamond-136.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(tileSized(sizes) ? {} : { sizes }) }),
+      h('source', { media: '(max-resolution: 1dppx)', srcset: tileSized(sizes) ? 'assets/symbols-3d/webp/diamond-128.webp' : 'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w', ...(tileSized(sizes) ? {} : { sizes }) }),
       tileSized(sizes) ? h('source', { media: '(min-resolution: 1.2dppx) and (max-resolution: 1.3dppx)', srcset: 'assets/symbols-3d/webp/diamond-192.webp' }) : null,
       // queue 390 item 2 (art lane, cross-lane change for the ui lane): at 150% the tile draws 184 to 191 device px, where the 288 copy took 1.5 times; the 224 copy is 1.17 to 1.22 times and 45 dB or more there
       tileSized(sizes) ? h('source', { media: '(min-resolution: 1.4dppx) and (max-resolution: 1.55dppx)', srcset: 'assets/symbols-3d/webp/diamond-224.webp' }) : null,
