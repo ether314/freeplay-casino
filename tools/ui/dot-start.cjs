@@ -57,6 +57,8 @@ function findDots() {
   await lp.waitForTimeout(400);
   let ids = await lp.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => (t.getAttribute('href') || '').replace(/^#\//, '')));
   if (arg('--ids')) { const want = new Set(arg('--ids').split(',').map((x) => x.trim())); ids = ids.filter((id) => want.has(id)); }
+  // the lobby itself is a route ('#/'): its tile blurbs are checked too (set 448 found four dots there, which this tool had missed)
+  if (!arg('--ids') || arg('--ids').split(',').map((x) => x.trim()).includes('lobby')) ids.unshift('');
   await lp.close();
 
   const findings = [];
