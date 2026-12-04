@@ -33339,3 +33339,6 @@ Queue, each with its files and check:
 - Next: set 469 item 3 (the main action button above the fold at 1280 by 800).
 - Set 469 item 3 (Dice's Roll above the fold at 1280 by 800): Roll ends at 765 px on an 800 px window (the panel is sticky from 561 px). Pass by probe, no change.
 - Next: set 469 item 4 (lobby chip row to search box gap at 1280 px), then item 5 (the 768 px last-row probe).
+- Set 469 item 4 (chip row to search box gap at 1280 px): chips end at 814 px, search box starts at 824 px: gap 10 px (target 10 px or more). Pass by probe.
+- Set 469 item 5 (768 px last row): the grid's last row at 768 px holds 2 tiles (the probe's "loneLast 0"). Pass by probe.
+- Set 469 is complete with no change. Next: write set 470's five Vision items from the lane goal and start the first.
